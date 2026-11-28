@@ -986,21 +986,49 @@ describe("WorkerPool", () => {
 		it("runs calls with the same key on one thread", async () => {
 			const pool = createThreadPool({ max: 3 });
 			/** @type {Promise<CloneableValue>[]} */
-			const calls = [];
+			const keyed = [];
 			for (let i = 0; i < 6; i++) {
-				calls.push(pool.runJob(TARGET, "infoAfter", [20], { key: "a" }));
-				calls.push(pool.run(TARGET, "infoAfter", [20]));
+				keyed.push(pool.runJob(TARGET, "infoAfter", [20], { key: "a" }));
 			}
 			const infos = /** @type {{ threadId: number }[]} */ (
-				await Promise.all(calls)
+				await Promise.all(keyed)
 			);
-			const keyed = new Set(
-				infos.filter((_, i) => i % 2 === 0).map((info) => info.threadId)
+			expect(new Set(infos.map((info) => info.threadId)).size).toBe(1);
+			// unkeyed calls still spread over the pool, the keyed thread included
+			/** @type {Promise<CloneableValue>[]} */
+			const burst = [];
+			for (let i = 0; i < 3; i++)
+				burst.push(pool.run(TARGET, "infoAfter", [50]));
+			const spread = /** @type {{ threadId: number }[]} */ (
+				await Promise.all(burst)
 			);
-			const all = new Set(infos.map((info) => info.threadId));
-			expect(keyed.size).toBe(1);
-			// unkeyed calls still spread over the pool
-			expect(all.size).toBe(3);
+			expect(new Set(spread.map((info) => info.threadId)).size).toBe(3);
+			await pool.end();
+		});
+
+		it("runs a keyed call from the main-thread handler of a job with its key", async () => {
+			const pool = createThreadPool({ max: 2 });
+			const value = await pool.runJob(TARGET, "rpcAdd", [2, 3], {
+				key: "a",
+				rpc: (method, args) => pool.runJob(TARGET, method, args, { key: "a" })
+			});
+			expect(value).toBe(5);
+			await pool.end();
+		});
+
+		it("rejects a call whose key function throws", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const worker = new Worker(pool, TARGET, {
+				computeWorkerKey: () => {
+					throw new Error("no key");
+				}
+			});
+			/** @type {Promise<unknown> | undefined} */
+			let result;
+			expect(() => {
+				result = worker.run("add", 1, 2);
+			}).not.toThrow();
+			await expect(result).rejects.toThrow("no key");
 			await pool.end();
 		});
 
