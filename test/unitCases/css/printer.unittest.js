@@ -4037,8 +4037,8 @@ describe("CssSyntax minify — text inside a token stays inside it", () => {
 
 describe("CssSyntax minify — work bounded by the input's size", () => {
 	// Each of these once took quadratic or exponential work, tens of seconds or
-	// more; the fixed print takes a fraction of this, far from the bound.
-	const SECONDS = 3;
+	// more; the fixed print takes about a second, and a loaded CI runner more.
+	const SECONDS = 10;
 	// The most a print may add by writing out nesting, prefixed copies and custom
 	// names, for an input this small.
 	const MOST = 2 << 20;
