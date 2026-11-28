@@ -27548,7 +27548,7 @@ exports[`JavaScript syntax — invariants one-pass-swapped-left-folding-to-a-com
 
 exports[`JavaScript syntax — invariants one-pass-swapped-left-folding-to-a-comparison parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants one-pass-swapped-left-folding-to-a-comparison prints {"mode":"minify","compress":{},"mangle":true} 1`] = `"!function(o){\\"phrase // with a quote\\"!==o.v||console.log(\\"matched\\")}({v:String(Math.random()>2)}),console.log(\\"done\\");"`;
+exports[`JavaScript syntax — invariants one-pass-swapped-left-folding-to-a-comparison prints {"mode":"minify","compress":{},"mangle":true} 1`] = `"!function(o){\\"phrase // with a quote\\"===o.v&&console.log(\\"matched\\")}({v:String(Math.random()>2)}),console.log(\\"done\\");"`;
 
 exports[`JavaScript syntax — invariants one-pass-swapped-left-folding-to-a-comparison prints {"mode":"minify"} 1`] = `"(function(input){var phrase=\\"phrase // with a quote\\";(phrase===input.v||\\"production\\"===\\"development\\")&&console.log(\\"matched\\")})({v:String(Math.random()>2)});console.log(\\"done\\");"`;
 
