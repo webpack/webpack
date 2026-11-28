@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fold more code when minifying, drop unread arithmetic, and fix wrong output.
+Fold more code when minifying while preserving references and side effects.
