@@ -20,6 +20,9 @@
 .declaration-colon {
 	animation-name:global(foo);
 }
+.declaration-colon-comment {
+	animation-name/* a:b */:global(bar);
+}
 .bare-marker/:global*{
 	color: red;
 }
