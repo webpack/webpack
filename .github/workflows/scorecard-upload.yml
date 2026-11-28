@@ -1,0 +1,52 @@
+name: Scorecard code-scanning upload
+
+# Runs after scorecard.yml, whose publish_results mode allows no `run` steps.
+# Drops findings in test fixtures and examples (Binary-Artifacts flags their
+# .wasm files), then uploads the rest to the code-scanning dashboard.
+on:
+  workflow_run:
+    workflows: ["Scorecard supply-chain security"]
+    types: [completed]
+
+permissions: read-all
+
+jobs:
+  upload:
+    name: Upload filtered results
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Needed to download the artifact of the Scorecard run.
+      actions: read
+      # Needed to upload the results to code-scanning dashboard.
+      security-events: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Download results
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: SARIF file
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/scorecard
+
+      - name: Drop findings in tests and examples
+        run: |
+          jq '.runs[].results |= map(select(
+            [.locations[]?.physicalLocation.artifactLocation.uri // empty]
+            | any(test("^(test|examples)/")) | not
+          ))' "$RUNNER_TEMP/scorecard/results.sarif" > "$RUNNER_TEMP/results.sarif"
+
+      - name: Upload to code-scanning
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: ${{ runner.temp }}/results.sarif
+          ref: refs/heads/${{ github.event.workflow_run.head_branch }}
+          sha: ${{ github.event.workflow_run.head_sha }}
