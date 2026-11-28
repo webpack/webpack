@@ -5893,7 +5893,8 @@ describe("Parser", () => {
 			["a-function-or-class-expression", 12, 0],
 			["a-keyword-or-of-after-optional-chaining", 6, 0],
 			["an-identifier-named-of", 4, 2],
-			["a-class-or-function-property-after-optional-chaining", 9, 0]
+			["a-class-or-function-property-after-optional-chaining", 9, 0],
+			["a-class-with-a-conditional-in-extends", 6, 1]
 		])) {
 			it(`reads the slashes after ${name.replace(/-/g, " ")}`, () => {
 				const source = fixture(
