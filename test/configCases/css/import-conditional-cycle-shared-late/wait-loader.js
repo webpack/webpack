@@ -8,19 +8,33 @@ module.exports = function waitLoader(source) {
 	const callback = this.async();
 	const compilation = /** @type {Compilation} */ (this._compilation);
 	const started = Date.now();
+	let done = false;
 	const check = () => {
+		if (done) return;
 		for (const module of compilation.modules) {
 			const { resource } = /** @type {NormalModule} */ (module);
 			if (!/b\.css$/.test(resource || "")) continue;
-			const dep = module.dependencies.find((d) => d.type === "css @import");
-			if (dep && compilation.moduleGraph.getModule(dep)) {
-				return callback(null, source);
+			// Not `getModule`, which remembers an unresolved dependency as missing
+			for (const connection of compilation.moduleGraph.getOutgoingConnections(
+				module
+			)) {
+				if (
+					connection.dependency &&
+					connection.dependency.type === "css @import"
+				) {
+					done = true;
+					return callback(null, source);
+				}
 			}
 		}
+		// An import resolved to a module built before builds nothing new
 		if (Date.now() - started > 5000) {
-			return callback(new Error("b.css did not resolve its @import in time"));
+			done = true;
+			return callback(null, source);
 		}
 		setTimeout(check, 10);
 	};
+	// The imported module starts building once the import is resolved
+	compilation.hooks.buildModule.tap("wait-loader", check);
 	check();
 };

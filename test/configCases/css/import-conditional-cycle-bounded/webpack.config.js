@@ -1,0 +1,33 @@
+"use strict";
+
+const webpack = require("../../../../");
+
+/** @import { Configuration } from "../../../../" */
+
+/** @type {Configuration[]} */
+module.exports = ["link", "style", "text", "css-style-sheet"].map(
+	(exportType, i) => ({
+		target: "web",
+		mode: "development",
+		devtool: false,
+		entry:
+			exportType === "link"
+				? { main: "./link.js", x: "./x.css" }
+				: { main: "./index.js" },
+		output: {
+			uniqueName: exportType,
+			filename: `bundle${i}-[name].js`,
+			cssFilename: `bundle${i}-[name].css`
+		},
+		module: {
+			rules: [{ test: /\.css$/, type: "css", parser: { exportType } }]
+		},
+		plugins: [
+			new webpack.DefinePlugin({
+				CASE: { exportType: JSON.stringify(exportType) }
+			})
+		],
+		node: { __dirname: false },
+		experiments: { css: true }
+	})
+);

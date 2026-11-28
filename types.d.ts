@@ -7010,6 +7010,7 @@ declare abstract class CssModule extends NormalModule {
 	supports: Supports;
 	media: Media;
 	inheritance?: [CssLayer, Supports, Media][];
+	inheritanceTargets?: string[];
 	exportType?: "link" | "text" | "css-style-sheet" | "style";
 }
 type CssModuleBuildInfo = exports.KnownBuildInfo &
