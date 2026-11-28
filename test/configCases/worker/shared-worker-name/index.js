@@ -68,9 +68,10 @@ it("should preserve literal SharedWorker options", () => {
 		name: "literal-object",
 		type: "classic"
 	});
+	// module output keeps an explicit classic type, which it would otherwise replace
 	expect(worker.options).toEqual({
 		name: "literal-object",
-		type: expectedWorkerType
+		type: expectedWorkerType ? "classic" : undefined
 	});
 });
 

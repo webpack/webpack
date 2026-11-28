@@ -1,7 +1,7 @@
 "use strict";
 
 const path = require("path");
-const { pathToFileURL } = require("url");
+const { fileURLToPath, pathToFileURL } = require("url");
 const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 
 /** @typedef {{ terminate(): Promise<number> }} LiveWorker */
@@ -142,7 +142,10 @@ if (${options.type === "module"}) {
 		isFileURL ? file : pathToFileURL(/** @type {string} */ (file)).href
 	)});
 } else {
-	scopedRequire(${JSON.stringify(file)});
+	scopedRequire(${JSON.stringify(
+		// `require` takes a path, not a file URL
+		isFileURL ? fileURLToPath(/** @type {string | URL} */ (file)) : file
+	)});
 }
 `;
 			this.worker = new (require("worker_threads").Worker)(workerBootstrap, {
