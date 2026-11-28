@@ -78,6 +78,18 @@ No `bind`, no `end`, no `warmup`, no `release`, no handles, no shared references
 
 Coming from jest-worker: `numWorkers` and `threads.max` are its `numWorkers`. The facade has no `end()`: `compiler.close()` is what ends the pool.
 
+`options.computeWorkerKey(method, ...args)`, as in jest-worker, keeps state a module holds between calls warm (a TypeScript program, a lint cache): calls that return the same key run on the thread that ran the first of them, waiting for it when it is busy, and a thread holding a key is not replaced for another module's calls. The binding ends when the thread exits; the next call with the key binds to whichever thread takes it. A call returning `null` or `undefined` goes to any thread. A facade made with `computeWorkerKey` is not shared with other callers of the module.
+
+The rest of jest-worker's options have no counterpart, on purpose:
+
+| jest-worker                                    | Here                                                                                                                             |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `setupArgs`                                    | A module is loaded once per thread and stays cached: keep setup in module scope, keyed by the options it needs.                  |
+| `maxRetries`                                   | Pool and per-call option (default 3), then the main thread. Not a webpack option.                                                |
+| `idleMemoryLimit`                              | Not needed: over 10 watch rebuilds a warm thread stayed at 112–231 MB without growing; idle threads are released between builds. |
+| `enableWorkerThreads: false` (child processes) | Threads only. Code that can crash natively belongs on the main thread.                                                           |
+| `resourceLimits`, `forkOptions`                | Node's own flags.                                                                                                                |
+
 New `options` fields reuse the `jest-worker` or `thread-loader` name for the same purpose; pool-wide settings stay in `experiments.threads`.
 
 `compiler.worker` is a `Compiler` method:

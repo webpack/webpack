@@ -22,6 +22,8 @@ const SLOW = path.resolve(__dirname, "../fixtures/worker-pool/slow.js");
 const THEN = path.resolve(__dirname, "../fixtures/worker-pool/then.js");
 
 /** @typedef {import("../../lib/worker/WorkerPool").WorkerPoolOptions} WorkerPoolOptions */
+/** @typedef {import("../../lib/worker/protocol").CloneableValue} CloneableValue */
+/** @typedef {typeof import("../fixtures/worker-pool/worker.js")} WorkerFixture */
 
 /**
  * @param {Partial<WorkerPoolOptions>=} options overrides
@@ -981,6 +983,58 @@ describe("WorkerPool", () => {
 			await pool.end();
 		});
 
+		it("runs calls with the same key on one thread", async () => {
+			const pool = createThreadPool({ max: 3 });
+			/** @type {Promise<CloneableValue>[]} */
+			const calls = [];
+			for (let i = 0; i < 6; i++) {
+				calls.push(pool.runJob(TARGET, "infoAfter", [20], { key: "a" }));
+				calls.push(pool.run(TARGET, "infoAfter", [20]));
+			}
+			const infos = /** @type {{ threadId: number }[]} */ (
+				await Promise.all(calls)
+			);
+			const keyed = new Set(
+				infos.filter((_, i) => i % 2 === 0).map((info) => info.threadId)
+			);
+			const all = new Set(infos.map((info) => info.threadId));
+			expect(keyed.size).toBe(1);
+			// unkeyed calls still spread over the pool
+			expect(all.size).toBe(3);
+			await pool.end();
+		});
+
+		it("binds a key to another thread once its thread exits", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const first = /** @type {{ threadId: number }} */ (
+				await pool.runJob(TARGET, "info", [], { key: "a" })
+			);
+			await pool.release();
+			const second = /** @type {{ threadId: number }} */ (
+				await pool.runJob(TARGET, "info", [], { key: "a" })
+			);
+			expect(second.threadId).not.toBe(first.threadId);
+			expect(await pool.runJob(TARGET, "info", [], { key: "a" })).toEqual(
+				second
+			);
+			await pool.end();
+		});
+
+		it("keeps a keyed thread from being replaced for another module", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const first = /** @type {{ threadId: number }} */ (
+				await pool.runJob(TARGET, "info", [], { key: "a" })
+			);
+			for (let i = 0; i < 10; i++) await pool.run(TARGET, "add", [1, i]);
+			// a thread worn by one module is normally replaced for another one
+			await pool.run(OTHER, "info", []);
+			expect(await pool.runJob(TARGET, "info", [], { key: "a" })).toEqual(
+				first
+			);
+			expect(pool.stats.spawned).toBe(1);
+			await pool.end();
+		});
+
 		it("spreads concurrent loader jobs over the pool", async () => {
 			const pool = createThreadPool({ max: 4 });
 			const jobs = [];
@@ -1374,7 +1428,7 @@ describe("WorkerPool", () => {
 					expect(pool.stats.spawned).toBe(before.spawned);
 					expect(pool.stats.completed - before.completed).toBe(3);
 				});
-				compiler.options.experiments.threads = { max, maxRetries: 1 };
+				compiler.options.experiments.threads = { max };
 				const fallback = jest.fn();
 				compiler.hooks.infrastructureLog.tap("test", (origin, type) => {
 					if (origin === "WorkerFarm" && type === "error") fallback();
@@ -1408,6 +1462,35 @@ describe("WorkerPool", () => {
 				}
 			}
 		);
+
+		it("keys calls with computeWorkerKey and does not share a keyed facade", async () => {
+			/** @type {{ threadId: number }[]} */
+			const infos = [];
+			/** @type {Worker<WorkerFixture>[]} */
+			const facades = [];
+			const compiler = createCompiler(async (compiler) => {
+				const computeWorkerKey = (
+					/** @type {string} */ _method,
+					/** @type {CloneableValue[]} */ ...args
+				) => (args[0] === 20 ? "slow" : undefined);
+				/** @type {Worker<WorkerFixture>} */
+				const keyed = compiler.worker(TARGET, { computeWorkerKey });
+				facades.push(keyed, compiler.worker(TARGET, { computeWorkerKey }));
+				facades.push(compiler.worker(TARGET), compiler.worker(TARGET));
+				const calls = [];
+				for (let i = 0; i < 4; i++) calls.push(keyed.run("infoAfter", 20));
+				infos.push(...(await Promise.all(calls)));
+			});
+			compiler.options.experiments.threads = { max: 2 };
+			try {
+				await run(compiler);
+				expect(new Set(infos.map((info) => info.threadId)).size).toBe(1);
+				expect(facades[0]).not.toBe(facades[1]);
+				expect(facades[2]).toBe(facades[3]);
+			} finally {
+				await close(compiler);
+			}
+		});
 
 		it("logs a crashed call that ran on the main thread and finishes the build", async () => {
 			/** @type {unknown} */
