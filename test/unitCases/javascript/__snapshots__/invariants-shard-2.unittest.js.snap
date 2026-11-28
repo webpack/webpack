@@ -19045,6 +19045,16 @@ exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-wi
 
 exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-3 tokenizes 1`] = `"\`[0,1] template[1,2] \${[2,4] name[4,5] }[5,6] template[6,7] \`[7,8] ;[8,9] eof[9,9]"`;
 
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-remove-a-node parses 1`] = `"Program[0,4](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name=\\"a\\")),ExpressionStatement[2,4](expression=Identifier[2,3](name=\\"b\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-remove-a-node parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-remove-a-node parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-remove-a-node prints {"mode":"minify"} 1`] = `"a;b;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-remove-a-node tokenizes 1`] = `"name[0,1] ;[1,2] name[2,3] ;[3,4] eof[4,4]"`;
+
 exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-remove-a parses 1`] = `"Program[0,19](body=[ExpressionStatement[0,15](expression=CallExpression[0,14](callee=MemberExpression[0,11](object=Identifier[0,7](name=\\"console\\") property=Identifier[8,11](name=\\"log\\") computed=false optional=false) arguments=[Literal[12,13](value=1 raw=\\"1\\")] optional=false)),ExpressionStatement[15,19](expression=CallExpression[15,18](callee=Identifier[15,16](name=\\"a\\") arguments=[] optional=false))] sourceType=\\"module\\")"`;
 
 exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-remove-a parses 2`] = `""`;
@@ -19352,6 +19362,16 @@ exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-o
 exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-print-nothing prints {"mode":"minify"} 1`] = `"a;b;"`;
 
 exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-print-nothing tokenizes 1`] = `"name[0,1] ;[1,2] name[2,3] ;[3,4] eof[4,4]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-read-a-node-s-children parses 1`] = `"Program[0,7](body=[ExpressionStatement[0,7](expression=CallExpression[0,6](callee=Identifier[0,1](name=\\"f\\") arguments=[Identifier[2,3](name=\\"a\\"),Identifier[4,5](name=\\"b\\")] optional=false))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-read-a-node-s-children parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-read-a-node-s-children parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-read-a-node-s-children prints {"mode":"minify"} 1`] = `"f(a,b);"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-read-a-node-s-children tokenizes 1`] = `"name[0,1] ([1,2] name[2,3] ,[3,4] name[4,5] )[5,6] ;[6,7] eof[7,7]"`;
 
 exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-refuse-an-edit parses 1`] = `"Program[0,8](body=[ExpressionStatement[0,8](expression=CallExpression[0,7](callee=Identifier[0,1](name=\\"f\\") arguments=[CallExpression[2,6](callee=Identifier[2,3](name=\\"g\\") arguments=[Identifier[4,5](name=\\"a\\")] optional=false)] optional=false))] sourceType=\\"module\\")"`;
 

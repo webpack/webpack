@@ -3374,6 +3374,118 @@ describe("CssSyntax — node path edits", () => {
 		).toBe("a{--x:a 3 4;b:c}");
 	});
 
+	it("sets the value of each token type, which reads back", () => {
+		/** @type {(string | number)[]} */
+		const seen = [];
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-the-value-of-each-token-type-which-reads-back"
+				),
+				{
+					[NodeType.String]: (path) => path.setValue('q"\n'),
+					[NodeType.Hash]: (path) => path.setValue("k"),
+					[NodeType.Number]: (path) => path.setValue(7),
+					[NodeType.Percentage]: (path) => path.setValue(25),
+					[NodeType.Dimension]: (path) => path.setValue(3),
+					[NodeType.Delim]: (path) => path.setValue("-"),
+					[NodeType.Declaration]: {
+						exit: (path) => {
+							for (const child of path.children()) {
+								if (path.type(child) !== NodeType.Whitespace) {
+									seen.push(path.value(child));
+								}
+							}
+						}
+					}
+				}
+			)
+		).toBe("a{b:x'q\"\\a '#k 7 25%3px -}");
+		expect(seen).toEqual(["x", 'q"\n', "k", 7, 25, 3, "-"]);
+	});
+
+	it("clears the important flag and puts rules in a rule's rules", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-clears-the-important-flag-and-puts-rules-in-a-rule"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						path.setFlag(Flag.important, false);
+					},
+					[NodeType.QualifiedRule]: (path) => {
+						if (path.source().startsWith("a")) {
+							path.insert(Field.rules, "d{e:f}");
+						}
+					}
+				}
+			)
+		).toBe("a{b:c;d{e:f}}");
+	});
+
+	it("grows the store as edits write a rule's lists anew", () => {
+		/** @type {string[]} */
+		const declarations = [];
+		// Each insert writes the list anew: 400 of them outgrow the store a
+		// parse of a small stylesheet leaves.
+		for (let i = 0; i < 400; i++) declarations.push(`y${i}:1`);
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						if (path.name() !== "b") return;
+						for (let i = 0; i < 400; i++) path.insert(Field.value, "x");
+					},
+					[NodeType.QualifiedRule]: (path) => {
+						for (const declaration of declarations) {
+							path.insert(Field.declarations, declaration);
+						}
+					}
+				}
+			)
+		).toBe(`a{b:c${" x".repeat(400)};${declarations.join(";")}}`);
+	});
+
+	it("visits what an edit adds to a rule the walk is done with, printing nothing", () => {
+		/** @type {string[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: (path) => {
+					seen.push(path.name());
+				},
+				[NodeType.Ident]: (path) => {
+					seen.push(String(path.value()));
+				},
+				[NodeType.QualifiedRule]: {
+					exit: (path) => {
+						if (!path.source().startsWith("e")) return;
+						const done = path.field(0, Field.rules, path.parent || 0);
+						path.insert(Field.declarations, "x:y", done);
+						path.insert(
+							Field.value,
+							"z",
+							path.field(0, Field.declarations, done)
+						);
+					}
+				}
+			})
+			.process(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-visits-what-an-edit-adds-to-a-rule-the-walk-is-done-with"
+				)
+			);
+		expect(seen).toEqual(["a", "b", "c", "d", "e", "f", "g", "x", "y", "z"]);
+	});
+
 	it("prints an edited tree as the source it spells", () => {
 		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
 		const hash = { [NodeType.Hash]: (path) => path.replaceWith("blue") };
@@ -3677,6 +3789,83 @@ describe("CssSyntax — node path edits", () => {
 				(path) => path.setText(Part.value, "x")
 			)
 		).toThrow("a Declaration has no text part 2");
+		const rule = fixture(
+			"css",
+			"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+		);
+		const number = fixture(
+			"css",
+			"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-5"
+		);
+		/** @type {[string, number, (path: CssPath) => void, string][]} */
+		const refusals = [
+			[
+				number,
+				NodeType.Declaration,
+				(path) => path.setValue("x"),
+				"a Declaration has no value an edit sets"
+			],
+			[rule, NodeType.Ident, (path) => path.setValue(1), "an Ident holds no 1"],
+			[rule, NodeType.Declaration, (path) => path.setName(""), '"" is no name'],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-names-values-and-the-important-flag-which-the"
+				),
+				NodeType.Dimension,
+				(path) => path.setName("e1"),
+				'"e1" is no unit'
+			],
+			[
+				rule,
+				NodeType.Ident,
+				(path) => path.setFlag(Flag.important, true),
+				"an Ident has no flag 1"
+			],
+			[
+				rule,
+				NodeType.Declaration,
+				(path) => path.insert(Field.rules, "x"),
+				"a Declaration has no field rules"
+			],
+			[
+				rule,
+				NodeType.Declaration,
+				(path) => path.insert(Field.value, 0),
+				"a Declaration's value hold no hole"
+			],
+			[
+				rule,
+				NodeType.QualifiedRule,
+				(path) => path.insert("after", path.field(0, Field.declarations)),
+				"a Stylesheet's rules hold no Declaration"
+			],
+			[
+				rule,
+				NodeType.QualifiedRule,
+				(path) => path.insert(Field.rules, path.field(0, Field.declarations)),
+				"a QualifiedRule's rules hold no Declaration"
+			],
+			[
+				number,
+				NodeType.Declaration,
+				(path) => {
+					const node = path.node;
+					path.remove();
+					path.remove(node);
+				},
+				"the Declaration is not in the tree"
+			]
+		];
+		for (const [css, type, edit, message] of refusals) {
+			expect(editing(css, type, edit)).toThrow(`css syntax: ${message}`);
+		}
+		// A type flag set as its text already reads is no edit.
+		expect(
+			print(number, {
+				[NodeType.Number]: (path) => path.setFlag(Flag.integer, true)
+			})
+		).toBe("a{b:1}");
 	});
 
 	it("refuses an edit to what the print wrote already", () => {

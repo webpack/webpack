@@ -52043,6 +52043,24 @@ exports[`HTML syntax — invariants source-processor-node-path-edits-moves-nodes
 
 exports[`HTML syntax — invariants source-processor-node-path-edits-moves-nodes-and-takes-them-out-2 tokenizes 1`] = `"open[0,5|1,4] open[5,8|6,7] text[8,9] close[9,13|11,12] open[13,16|14,15] text[16,17] close[17,21|19,20] close[21,27|23,26] end=27"`;
 
+exports[`HTML syntax — invariants source-processor-node-path-edits-parses-markup-as-the-content-of-a-foreign-element parses 1`] = `
+"| <html>
+|   <head>
+|   <body>
+|     <svg svg>
+|       <svg g>
+|     <math math>
+|       <math mrow>
+|         <math mi>
+|           \\"x\\""
+`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-parses-markup-as-the-content-of-a-foreign-element parses 2`] = `"warning[0,5]:expected-doctype-but-got-start-tag"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-parses-markup-as-the-content-of-a-foreign-element prints {"mode":"minify"} 1`] = `"<svg><g></g></svg><math><mrow><mi>x</mi></mrow></math>"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-parses-markup-as-the-content-of-a-foreign-element tokenizes 1`] = `"open[0,5|1,4] open[5,8|6,7] close[8,12|10,11] close[12,18|14,17] open[18,24|19,23] open[24,30|25,29] open[30,34|31,33] text[34,35] close[35,40|37,39] close[40,47|42,46] close[47,54|49,53] end=54"`;
+
 exports[`HTML syntax — invariants source-processor-node-path-edits-parses-markup-as-the-content-of-where-it-goes parses 1`] = `
 "| <html>
 |   <head>
@@ -52127,6 +52145,24 @@ exports[`HTML syntax — invariants source-processor-node-path-edits-reads-an-ed
 `;
 
 exports[`HTML syntax — invariants source-processor-node-path-edits-reads-an-edited-tag-s-source-and-place tokenizes 1`] = `"open[0,3|1,2] text[3,4] attr[7,9|10,11] open[4,12|5,6] text[12,13] close[13,17|15,16] close[17,21|19,20] end=21"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-reads-fields-of-an-edited-element parses 1`] = `
+"| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <p>
+|         a=\\"1\\"
+|         \\"a\\"
+|       <i>
+|         \\"b\\""
+`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-reads-fields-of-an-edited-element parses 2`] = `"warning[0,5]:expected-doctype-but-got-start-tag"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-reads-fields-of-an-edited-element prints {"mode":"minify"} 1`] = `"<div><p a=1>a</p><i>b</i></div>"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-reads-fields-of-an-edited-element tokenizes 1`] = `"open[0,5|1,4] attr[8,9|10,11] open[5,12|6,7] text[12,13] close[13,17|15,16] open[17,20|18,19] text[20,21] close[21,25|23,24] close[25,31|27,30] end=31"`;
 
 exports[`HTML syntax — invariants source-processor-node-path-edits-reads-the-edited-tree-in-a-walk-that-prints parses 1`] = `
 "| <html>
@@ -52303,6 +52339,59 @@ exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-wha
 
 exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-11 tokenizes 1`] = `"comment[0,8|4,5] end=8"`;
 
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-12 parses 1`] = `
+"| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <i>
+|       <b>
+|       <s>"
+`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-12 parses 2`] = `"warning[0,5]:expected-doctype-but-got-start-tag"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-12 prints {"mode":"minify"} 1`] = `"<div><i></i><b></b><s></s></div>"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-12 tokenizes 1`] = `"open[0,5|1,4] open[5,8|6,7] close[8,12|10,11] open[12,15|13,14] close[15,19|17,18] open[19,22|20,21] close[22,26|24,25] close[26,32|28,31] end=32"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-13 parses 1`] = `
+"| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <template>
+|         shadowrootmode=\\"open\\"
+|         content
+|           <i>
+|     <p>"
+`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-13 parses 2`] = `"warning[0,5]:expected-doctype-but-got-start-tag"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-13 prints {"mode":"minify"} 1`] = `"<div><template shadowrootmode=open><i></i></template></div><p>"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-13 tokenizes 1`] = `"open[0,5|1,4] attr[15,29|31,35]\\" open[5,37|6,14] open[37,40|38,39] close[40,44|42,43] close[44,55|46,54] close[55,61|57,60] open[61,64|62,63] close[64,68|66,67] end=68"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-14 parses 1`] = `
+"| <html>
+|   <head>
+|   <body>
+|     <plaintext>
+|       \\"b</table>\\"
+|     <table>
+|       <tbody>
+|         <tr>
+|           <td>
+|             \\"a\\""
+`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-14 parses 2`] = `"warning[0,7]:expected-doctype-but-got-start-tag warning[26,37]:unexpected-start-tag-implies-table-voodoo warning[37,38]:unexpected-character-implies-table-voodoo warning[38,39]:unexpected-character-implies-table-voodoo warning[39,40]:unexpected-character-implies-table-voodoo warning[40,41]:unexpected-character-implies-table-voodoo warning[41,42]:unexpected-character-implies-table-voodoo warning[42,43]:unexpected-character-implies-table-voodoo warning[43,44]:unexpected-character-implies-table-voodoo warning[44,45]:unexpected-character-implies-table-voodoo warning[45,46]:unexpected-character-implies-table-voodoo warning[46,46]:expected-closing-tag-but-got-eof"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-14 prints {"mode":"minify"} 1`] = `"<table><tr><td>a</td></tr><plaintext>b</table>"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-14 tokenizes 1`] = `"open[0,7|1,6] open[7,11|8,10] open[11,15|12,14] text[15,16] close[16,21|18,20] close[21,26|23,25] open[26,37|27,36] text[37,46] end=46"`;
+
 exports[`HTML syntax — invariants source-processor-node-path-edits-sets-names-values-and-identifiers-which-the parses 1`] = `
 "| <html>
 |   <head>
@@ -52335,6 +52424,20 @@ exports[`HTML syntax — invariants source-processor-node-path-edits-sets-names-
 exports[`HTML syntax — invariants source-processor-node-path-edits-sets-names-values-and-identifiers-which-the-2 prints {"mode":"minify"} 1`] = `"<!doctype html><p>x"`;
 
 exports[`HTML syntax — invariants source-processor-node-path-edits-sets-names-values-and-identifiers-which-the-2 tokenizes 1`] = `"doctype[0,15|10,14|-1,-1|-1,-1] open[15,18|16,17] text[18,19] end=19"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-writes-a-doctype-and-a-valueless-attribute-anew parses 1`] = `
+"| <html>
+|   <head>
+|   <body>
+|     <input>
+|       disabled=\\"\\""
+`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-writes-a-doctype-and-a-valueless-attribute-anew parses 2`] = `"warning[0,16]:expected-doctype-but-got-start-tag"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-writes-a-doctype-and-a-valueless-attribute-anew prints {"mode":"minify"} 1`] = `"<input disabled>"`;
+
+exports[`HTML syntax — invariants source-processor-node-path-edits-writes-a-doctype-and-a-valueless-attribute-anew tokenizes 1`] = `"attr[7,15|-1,-1] open[0,16|1,6] end=16"`;
 
 exports[`HTML syntax — invariants source-processor-node-path-ends-a-foreign-element-with-the-end-tag-naming-it parses 1`] = `
 "| <html>

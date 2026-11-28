@@ -4236,6 +4236,22 @@ exports[`XML syntax — invariants source-processor-node-path-edits-edits-a-temp
 
 exports[`XML syntax — invariants source-processor-node-path-edits-edits-a-template-s-content-and-an-xml-document tokenizes 1`] = `"open[0,3|1,2] open[3,7|4,5]/ close[7,11|9,10] end=11"`;
 
+exports[`XML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold parses 1`] = `"[{\\"type\\":3,\\"tagName\\":\\"a\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[{\\"type\\":7,\\"target\\":\\"pi\\",\\"data\\":\\"data\\",\\"start\\":3,\\"end\\":14}],\\"selfClosing\\":false,\\"start\\":0,\\"end\\":18,\\"tagEnd\\":3,\\"nameEnd\\":2,\\"contentEnd\\":14}]"`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold parses 2`] = `""`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold prints {"xml":true,"mode":"minify"} 1`] = `"<a><?pi data?></a>"`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-refuses-what-the-markup-cannot-hold tokenizes 1`] = `"open[0,3|1,2] comment[3,14|5,12] close[14,18|16,17] end=18"`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-writes-a-processing-instruction-and-an-xml-attribute-anew parses 1`] = `"[{\\"type\\":3,\\"tagName\\":\\"a\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"x\\",\\"value\\":\\"1\\",\\"nameStart\\":3,\\"nameEnd\\":4,\\"valueStart\\":6,\\"valueEnd\\":7}],\\"children\\":[{\\"type\\":7,\\"target\\":\\"pi\\",\\"data\\":\\"data\\",\\"start\\":9,\\"end\\":20}],\\"selfClosing\\":false,\\"start\\":0,\\"end\\":24,\\"tagEnd\\":9,\\"nameEnd\\":2,\\"contentEnd\\":20}]"`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-writes-a-processing-instruction-and-an-xml-attribute-anew parses 2`] = `""`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-writes-a-processing-instruction-and-an-xml-attribute-anew prints {"xml":true,"mode":"minify"} 1`] = `"<a x=\\"1\\"><?pi data?></a>"`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-writes-a-processing-instruction-and-an-xml-attribute-anew tokenizes 1`] = `"attr[3,4|6,7]\\" open[0,9|1,2] comment[9,20|11,18] close[20,24|22,23] end=24"`;
+
 exports[`XML syntax — invariants source-processor-svg-minification-should-build-complete-deferred-style-attributes parses 1`] = `"[{\\"type\\":3,\\"tagName\\":\\"svg\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"xmlns\\",\\"value\\":\\"http://www.w3.org/2000/svg\\",\\"nameStart\\":5,\\"nameEnd\\":10,\\"valueStart\\":12,\\"valueEnd\\":38}],\\"children\\":[{\\"type\\":3,\\"tagName\\":\\"g\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"style\\",\\"value\\":\\"/* empty */\\",\\"nameStart\\":43,\\"nameEnd\\":48,\\"valueStart\\":50,\\"valueEnd\\":61}],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":40,\\"end\\":64,\\"tagEnd\\":64,\\"nameEnd\\":42,\\"contentEnd\\":64}],\\"selfClosing\\":false,\\"start\\":0,\\"end\\":70,\\"tagEnd\\":40,\\"nameEnd\\":4,\\"contentEnd\\":64}]"`;
 
 exports[`XML syntax — invariants source-processor-svg-minification-should-build-complete-deferred-style-attributes parses 2`] = `""`;

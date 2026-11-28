@@ -404,6 +404,21 @@ describe("JavaScript node path edits", () => {
 			).toBe(expected);
 		});
 
+		it("should read a name beside a default import as a named one", () => {
+			expect(
+				edited(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-name-beside"
+					),
+					[NodeType.ImportDeclaration],
+					(path) => {
+						path.insert(Field.specifiers, "b as c");
+					}
+				)
+			).toBe('import a,{b as c}from"m";a;');
+		});
+
 		it("should read a function's body as its kind does", () => {
 			expect(
 				edited(
@@ -762,6 +777,25 @@ describe("JavaScript node path edits", () => {
 					}
 				)
 			).toBe("if(a)b;");
+		});
+
+		it("should refuse to remove a node taken out already", () => {
+			expect(() =>
+				edited(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-remove-a-node"
+					),
+					[NodeType.ExpressionStatement],
+					(path) => {
+						const node = path.node;
+						path.remove();
+						path.remove(node);
+					}
+				)
+			).toThrow(
+				"javascript syntax: the ExpressionStatement is not in the tree"
+			);
 		});
 
 		it("should refuse to empty what must hold a node", () => {
@@ -1202,6 +1236,46 @@ describe("JavaScript node path edits", () => {
 			expect(seen).toEqual(["a"]);
 		});
 
+		it("should end the walk where a visitor stops it without an edit", () => {
+			/** @type {string[]} */
+			const seen = [];
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					seen.push(path.name());
+					if (named(path, "b")) path.stop();
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-the-walk-over-an-edited-tree-should-end-the-walk-without"
+					)
+				);
+			expect(seen).toEqual(["a", "b"]);
+		});
+
+		it("should read a node's children as edits leave them", () => {
+			/** @type {(number | string[])[]} */
+			const seen = [];
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-the-walk-over-an-edited-tree-should-read-a-node-s-children"
+				),
+				[NodeType.CallExpression],
+				(path) => {
+					path.insert(Field.arguments, "c");
+					const second = path.field(1, Field.arguments);
+					seen.push(
+						path.childCount(),
+						path.children().map((child) => path.name(child)),
+						path.child(2) === second ? 1 : 0,
+						path.child(4)
+					);
+				}
+			);
+			expect(seen).toEqual([4, ["f", "a", "b", "c"], 1, 0]);
+		});
+
 		it("should visit a moved node where it went, not where it was", () => {
 			/** @type {string[]} */
 			const seen = [];
@@ -1304,6 +1378,33 @@ describe("JavaScript node path edits", () => {
 				`a<${NodeType.CallExpression}`,
 				`late<${NodeType.CallExpression}`
 			]);
+		});
+
+		it("should visit, on a walk that prints nothing, what is added past a hole", () => {
+			/** @type {(string | number)[]} */
+			const seen = [];
+			let array = 0;
+			new SourceProcessor()
+				.use([NodeType.ArrayExpression], (path) => {
+					array = path.node;
+				})
+				.use([NodeType.CallExpression], {
+					exit: (path) => {
+						if (path.name(path.field(0, Field.callee)) !== "g") return;
+						path.insert(Field.elements, [0, "late"], array);
+						seen.push(path.fieldCount(Field.elements, array));
+					}
+				})
+				.use([NodeType.Identifier], (path) => {
+					seen.push(path.name());
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-the-walk-over-an-edited-tree-should-visit-on-a-walk-past-a-hole"
+					)
+				);
+			expect(seen).toEqual(["x", "a", "g", "late", 3]);
 		});
 
 		it("should edit only during a walk", () => {
@@ -2248,6 +2349,19 @@ describe("JavaScript node path edits", () => {
 					source.startsWith('"use') ? "script" : "module"
 				)
 			).toThrow(message);
+		});
+
+		it("should refuse a raw spelling that reads as no literal", () => {
+			expect(() =>
+				edited(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-set-text-should-refuse-a-raw-spelling-that-reads-as-no-literal"
+					),
+					[NodeType.Literal],
+					(path) => path.setText(Part.raw, '"open')
+				)
+			).toThrow('javascript syntax: "\\"open" is no literal');
 		});
 
 		it("should refuse text that is no string", () => {

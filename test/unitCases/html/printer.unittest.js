@@ -2071,6 +2071,163 @@ describe("SourceProcessor — node path edits", () => {
 		expect(seen).toEqual(["html", "head", "body", "div", "p", "q", "2"]);
 	});
 
+	it("writes a doctype and a valueless attribute anew", () => {
+		const doctype = fixture(
+			"html",
+			"source-processor-node-path-edits-sets-names-values-and-identifiers-which-the-2"
+		);
+		expect(
+			edited(
+				doctype,
+				{
+					[NodeType.Doctype]: (path) => {
+						path.setName("HTML");
+						path.setText(Part.systemId, "about:legacy-compat");
+						path.setText(Part.publicId, 'a"b');
+						expect(path.textOf(Part.systemId)).toBe("about:legacy-compat");
+					}
+				},
+				"minify"
+			)
+		).toBe('<!doctype html PUBLIC \'a"b\' "about:legacy-compat"><p>x');
+		expect(
+			edited(
+				doctype,
+				{
+					[NodeType.Doctype]: (path) => path.setText(Part.systemId, "s")
+				},
+				"minify"
+			)
+		).toBe('<!doctype html SYSTEM "s"><p>x');
+		expect(
+			edited(
+				fixture(
+					"html",
+					"source-processor-node-path-edits-writes-a-doctype-and-a-valueless-attribute-anew"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (!on(path, "input")) return;
+						path.setName("hidden", path.field(0, Field.attributes));
+						path.insert(Field.attributes, "readonly");
+					}
+				}
+			)
+		).toBe("<input hidden readonly>");
+	});
+
+	it("writes a processing instruction and an XML attribute anew", () => {
+		expect(
+			edited(
+				fixture(
+					"xml",
+					"source-processor-node-path-edits-writes-a-processing-instruction-and-an-xml-attribute-anew"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						const x = path.fieldNamed(Field.attributes, "x");
+						path.setValue('2&"', x);
+						expect(path.value(x)).toBe('2&"');
+					},
+					[NodeType.ProcessingInstruction]: (path) => {
+						path.setName("q");
+						path.setValue("new");
+						expect([path.name(), path.value()]).toEqual(["q", "new"]);
+					}
+				},
+				"minify",
+				{ xml: true }
+			)
+		).toBe("<a x='2&amp;\"'><?q new?></a>");
+	});
+
+	it("parses markup as the content of a foreign element or a fragment", () => {
+		expect(
+			edited(
+				fixture(
+					"html",
+					"source-processor-node-path-edits-parses-markup-as-the-content-of-a-foreign-element"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "g")) path.insert(Field.childNodes, "<rect/>");
+						if (on(path, "mrow")) path.insert(Field.childNodes, "<mn>1</mn>");
+						if (on(path, "mi")) path.insert(Field.attributes, "class=b");
+					}
+				},
+				"minify"
+			)
+		).toBe(
+			"<svg><g><rect/></g></svg><math><mrow><mi class=b>x</mi><mn>1</mn></mrow></math>"
+		);
+		expect(
+			edited(
+				fixture(
+					"html",
+					"source-processor-node-path-edits-edits-a-template-s-content-and-an-xml-document"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (!on(path, "template")) return;
+						const content = path.field(0, Field.content);
+						path.insert(Field.childNodes, "<i>b</i>", content);
+					}
+				}
+			)
+		).toBe("<template><p>a</p><i>b</i></template>");
+	});
+
+	it("reads the fields of an edited element", () => {
+		/** @type {(number | string | boolean)[]} */
+		const seen = [];
+		edited(
+			fixture(
+				"html",
+				"source-processor-node-path-edits-reads-fields-of-an-edited-element"
+			),
+			{
+				[NodeType.Element]: (path) => {
+					if (!on(path, "div")) return;
+					const p = path.fieldNamed(Field.childNodes, "p");
+					const [title] = path.insert(Field.attributes, "t=1", p);
+					seen.push(
+						path.name(p),
+						path.fieldNamed(Field.childNodes, "u"),
+						path.field(-1, Field.childNodes),
+						path.fieldNamed(Field.attributes, "t", p) === title,
+						path.fieldNamed(Field.attributes, "a", p) ===
+							path.field(0, Field.attributes, p),
+						path.fieldNamed(Field.attributes, "z", p)
+					);
+				}
+			}
+		);
+		expect(seen).toEqual(["p", 0, 0, true, true, 0]);
+	});
+
+	it("visits what an edit adds to an element the walk is done with, printing nothing", () => {
+		/** @type {string[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Element]: (path) => {
+					seen.push(path.name());
+					if (on(path, "i")) {
+						const done = path.child(0, path.parent || 0);
+						path.insert(Field.childNodes, "<b>c</b>", done);
+						expect(path.childCount(done)).toBe(2);
+					}
+				}
+			})
+			.process(
+				fixture(
+					"html",
+					"source-processor-node-path-edits-moves-nodes-and-takes-them-out-2"
+				)
+			);
+		expect(seen).toEqual(["html", "head", "body", "div", "p", "i", "b"]);
+	});
+
 	it("refuses what the markup cannot hold", () => {
 		/**
 		 * @param {string} source the markup
@@ -2198,6 +2355,258 @@ describe("SourceProcessor — node path edits", () => {
 				}
 			)
 		).toThrow('"b-->" cannot stand in a comment');
+		const doctype = fixture(
+			"html",
+			"source-processor-node-path-edits-sets-names-values-and-identifiers-which-the-2"
+		);
+		const paragraph = fixture(
+			"html",
+			"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-3"
+		);
+		const attributed = fixture(
+			"html",
+			"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-4"
+		);
+		/** @type {[string, Record<number, (path: HtmlPath) => void>, string][]} */
+		const refusals = [
+			[
+				doctype,
+				{ [NodeType.Doctype]: (path) => path.setName("a b") },
+				'"a b" is no doctype name'
+			],
+			[
+				doctype,
+				{ [NodeType.Doctype]: (path) => path.setText(Part.publicId, "a>") },
+				'"a>" cannot stand in a doctype'
+			],
+			[
+				doctype,
+				{
+					[NodeType.Doctype]: (path) =>
+						path.setText(Part.publicId, /** @type {EXPECTED_ANY} */ (1))
+				},
+				"an identifier is text"
+			],
+			[
+				paragraph,
+				{ [NodeType.Element]: (path) => path.setText(Part.publicId, "x") },
+				"an Element has no text part"
+			],
+			[
+				paragraph,
+				{
+					[NodeType.Element]: (path) =>
+						path.setName(/** @type {EXPECTED_ANY} */ (1))
+				},
+				"a name is text"
+			],
+			[
+				paragraph,
+				{
+					[NodeType.Text]: (path) =>
+						path.setValue(/** @type {EXPECTED_ANY} */ (1))
+				},
+				"a value is text"
+			],
+			[
+				paragraph,
+				{ [NodeType.Text]: (path) => path.setName("x") },
+				"a Text has no name"
+			],
+			[
+				paragraph,
+				{ [NodeType.Text]: (path) => path.insert(Field.attributes, "a=1") },
+				"a Text has no field attributes"
+			],
+			[
+				attributed,
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "p"))
+							path.setName("a=", path.field(0, Field.attributes));
+					}
+				},
+				'"a=" is no attribute name'
+			],
+			[
+				attributed,
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "p")) {
+							path.setFlag(Flag.svg, true, path.field(0, Field.attributes));
+						}
+					}
+				},
+				"an Attribute has no flag"
+			],
+			[
+				attributed,
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "p")) path.insert(Field.attributes, 0);
+					}
+				},
+				"an Element's attributes hold no hole"
+			],
+			[
+				attributed,
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "p")) path.insert(Field.attributes, path.child(0));
+					}
+				},
+				"an Element's attributes hold no Text"
+			],
+			[
+				attributed,
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "p")) path.insert(Field.attributes, "a=2");
+					}
+				},
+				"an Element holds one attribute named a"
+			],
+			[
+				attributed,
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "p")) {
+							path.insert(Field.childNodes, path.field(0, Field.attributes));
+						}
+					}
+				},
+				"an Element's childNodes hold no Attribute"
+			],
+			[
+				fixture(
+					"html",
+					"source-processor-node-path-edits-edits-a-template-s-content-and-an-xml-document"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "template")) path.remove(path.field(0, Field.content));
+					}
+				},
+				"a template's content follows from it"
+			],
+			[
+				fixture(
+					"html",
+					"source-processor-node-path-edits-edits-a-template-s-content-and-an-xml-document"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "template")) {
+							path.insert("after", path.field(0, Field.content));
+						}
+					}
+				},
+				"moving the DocumentFragment would leave an Element's content empty"
+			],
+			[
+				fixture(
+					"html",
+					"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "div")) path.setName("template");
+					}
+				},
+				'a <div> cannot be renamed to "template"'
+			],
+			[
+				fixture(
+					"html",
+					"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-12"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "s")) {
+							path.insert("after", "<u></u>", path.child(0, path.parent || 0));
+						}
+					}
+				},
+				"the walk printed the Element after where the nodes would go already"
+			],
+			[
+				fixture(
+					"html",
+					"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-14"
+				),
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "td")) path.setName("th");
+					}
+				},
+				"this document prints as written, which would drop the edits a visitor made"
+			]
+		];
+		for (const [source, visitors, message] of refusals) {
+			expect(() => edited(source, visitors)).toThrow(`html syntax: ${message}`);
+		}
+		/** @type {number[]} */
+		const kept = [];
+		expect(() =>
+			edited(doctype, {
+				[NodeType.Doctype]: (path) => {
+					kept.push(path.node);
+				},
+				[NodeType.Element]: (path) => {
+					if (on(path, "p")) path.insert(Field.childNodes, kept[0]);
+				}
+			})
+		).toThrow("an Element's childNodes hold no Doctype");
+		expect(() =>
+			edited(doctype, {
+				[NodeType.Doctype]: (path) => {
+					kept.push(path.node);
+				},
+				[NodeType.Text]: (path) => path.insert("after", path.node, kept[1])
+			})
+		).toThrow("a Document's childNodes hold no Text");
+		// A walk that prints nothing reaches the shadow root, a printed one would refuse first.
+		expect(() =>
+			new SourceProcessor()
+				.use({
+					[NodeType.Element]: (path) => {
+						if (on(path, "template")) kept.push(path.node);
+						if (on(path, "p")) path.insert(Field.childNodes, kept[2]);
+					}
+				})
+				.process(
+					fixture(
+						"html",
+						"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-13"
+					)
+				)
+		).toThrow("a declarative shadow root stays on its host");
+		/** @type {[string, (path: HtmlPath) => void, string][]} */
+		const instructions = [
+			[
+				"a b",
+				(path) => path.setName("a b"),
+				'"a b" is no processing instruction target'
+			],
+			[
+				"?>",
+				(path) => path.setValue("?>"),
+				'"?>" cannot stand in a processing instruction'
+			]
+		];
+		for (const [, edit, message] of instructions) {
+			expect(() =>
+				edited(
+					fixture(
+						"xml",
+						"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold"
+					),
+					{ [NodeType.ProcessingInstruction]: edit },
+					"minify",
+					{ xml: true }
+				)
+			).toThrow(`xml syntax: ${message}`);
+		}
 	});
 
 	it("refuses an edit to what the print wrote already", () => {
