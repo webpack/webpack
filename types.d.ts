@@ -7009,7 +7009,7 @@ declare abstract class CssModule extends NormalModule {
 	cssLayer: CssLayer;
 	supports: Supports;
 	media: Media;
-	inheritance?: [CssLayer, Supports, Media][];
+	inheritance?: [CssLayer, Supports, Media, undefined | string][];
 	exportType?: "link" | "text" | "css-style-sheet" | "style";
 }
 type CssModuleBuildInfo = exports.KnownBuildInfo &
@@ -23557,7 +23557,7 @@ declare interface ModuleFactoryCacheEntry {
 	/**
 	 * - The inheritance chain
 	 */
-	inheritance: [CssLayer, Supports, Media][];
+	inheritance: [CssLayer, Supports, Media, undefined | string][];
 
 	/**
 	 * - The cached source
