@@ -219,8 +219,9 @@ for examples.
 
 `WatchIncrementalTestCases` and `WatchNonIncrementalTestCases` run the same
 `watchCases/` corpus with `experiments.incremental` forced to `true` and `false`,
-including fixtures that set it explicitly. Both default `sideEffects` and
-`concatenateModules` to `false`, while preserving explicit fixture optimizations.
+including fixtures that set it explicitly. Both preserve each fixture's other
+options and their defaults. Dedicated incremental fixtures disable `sideEffects`
+and `concatenateModules` explicitly to exercise graph reuse.
 Unsupported configurations exercise the normal-build fallback in the enabled
 suite. Each step compares against a fresh compiler with the same incremental
 option. The fresh compiler has no previous graph to reuse. The existing
