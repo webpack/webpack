@@ -32,7 +32,8 @@ those files are imported as modules.
 reuse. HMR and plugins that change the graph or add late entries are outside this
 first experiment's supported scope.
 
-Resolution dependencies remain watched conservatively after imports are removed.
+Resolution dependencies remain watched conservatively in a build that removes modules.
+The next build uses a fresh graph to drop those discarded dependencies before reuse resumes.
 This version still checks every retained module's build snapshot. It does not
 promise rebuild cost proportional only to the number of changed files.
 
