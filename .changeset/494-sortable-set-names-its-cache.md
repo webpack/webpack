@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Type a SortableSet as caching nothing unless its type names what it caches.
+Name SortableSet cache types and let plugins type hot update manifest fields.
