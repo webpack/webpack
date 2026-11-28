@@ -19553,6 +19553,426 @@ exports[`JavaScript syntax — invariants j-spellings-12 prints {"mode":"minify"
 
 exports[`JavaScript syntax — invariants j-spellings-12 tokenizes 1`] = `"var[0,3] name[4,5] =[6,7] {[8,9] name[10,18] :[18,19] num[20,21] ,[21,22] string[23,34]=\\"-Infinity\\" :[34,35] num[36,37] }[38,39] ;[39,40] name[41,48] .[48,49] name[49,52] ([52,53] name[53,54] [[54,55] name[55,63] ][63,64] ,[64,65] name[66,67] [[67,68] +/-[68,69] name[69,77] ][77,78] ,[78,79] string[80,85]=\\"abc\\" [[85,86] +/-[86,87] name[87,95] ][95,96] ,[96,97] name[98,99] ?.[99,101] [[101,102] name[102,110] ][110,111] )[111,112] ;[112,113] eof[114,114]"`;
 
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-insert-into-a-2 parses 1`] = `"Program[0,6](body=[IfStatement[0,6](test=Identifier[3,4](name=\\"a\\") consequent=EmptyStatement[5,6]() alternate=null)] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-insert-into-a-2 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-insert-into-a-2 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-insert-into-a-2 prints {"mode":"minify"} 1`] = `"if(a);"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-insert-into-a-2 tokenizes 1`] = `"if[0,2] ([2,3] name[3,4] )[4,5] ;[5,6] eof[6,6]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-move-a-node-4 parses 1`] = `"Program[0,7](body=[ExpressionStatement[0,7](expression=CallExpression[0,6](callee=Identifier[0,1](name=\\"f\\") arguments=[Identifier[2,3](name=\\"a\\"),Identifier[4,5](name=\\"b\\")] optional=false))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-move-a-node-4 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-move-a-node-4 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-move-a-node-4 prints {"mode":"minify"} 1`] = `"f(a,b);"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-move-a-node-4 tokenizes 1`] = `"name[0,1] ([1,2] name[2,3] ,[3,4] name[4,5] )[5,6] ;[6,7] eof[7,7]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-a-move-4 parses 1`] = `"Program[0,4](body=[ExpressionStatement[0,4](expression=CallExpression[0,3](callee=Identifier[0,1](name=\\"f\\") arguments=[] optional=false))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-a-move-4 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-a-move-4 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-a-move-4 prints {"mode":"minify"} 1`] = `"f();"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-a-move-4 tokenizes 1`] = `"name[0,1] ([1,2] )[2,3] ;[3,4] eof[4,4]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-2 parses 1`] = `"Program[0,7](body=[ExpressionStatement[0,7](expression=SequenceExpression[1,5](expressions=[Identifier[1,2](name=\\"a\\"),Identifier[4,5](name=\\"b\\")]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-2 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-2 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-2 prints {"mode":"minify"} 1`] = `"a,b;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-2 tokenizes 1`] = `"([0,1] name[1,2] ,[2,3] name[4,5] )[5,6] ;[6,7] eof[7,7]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-6 parses 1`] = `"Program[0,2](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name=\\"a\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-6 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-6 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-6 prints {"mode":"minify"} 1`] = `"a;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-refuse-to-6 tokenizes 1`] = `"name[0,1] ;[1,2] eof[2,2]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-replace-with parses 1`] = `"Program[0,4](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name=\\"a\\")),ExpressionStatement[2,4](expression=Identifier[2,3](name=\\"b\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-replace-with parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-replace-with parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-replace-with prints {"mode":"minify"} 1`] = `"a;b;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-replace-with-insert-and-remove-should-replace-with tokenizes 1`] = `"name[0,1] ;[1,2] name[2,3] ;[3,4] eof[4,4]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own parses 1`] = `"Program[0,27](body=[FunctionDeclaration[0,27](id=Identifier[15,16](name=\\"f\\") expression=false generator=false async=true params=[] body=BlockStatement[18,27](body=[ExpressionStatement[19,26](expression=AwaitExpression[19,26](argument=Identifier[25,26](name=\\"a\\")))]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own prints {"mode":"minify"} 1`] = `"async function f(){await a}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own tokenizes 1`] = `"name[0,5] function[6,14] name[15,16] ([16,17] )[17,18] {[18,19] name[19,24] name[25,26] }[26,27] eof[27,27]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own-5 parses 1`] = `"Program[0,38](body=[FunctionDeclaration[0,38](id=Identifier[15,16](name=\\"f\\") expression=false generator=false async=true params=[] body=BlockStatement[18,38](body=[ExpressionStatement[19,37](expression=ArrowFunctionExpression[20,36](id=null expression=true generator=false async=true params=[] body=AwaitExpression[29,36](argument=Identifier[35,36](name=\\"a\\"))))]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own-5 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own-5 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own-5 prints {"mode":"minify"} 1`] = `"async function f(){async()=>await a}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-keep-a-function-s-kind-as-its-own-5 tokenizes 1`] = `"name[0,5] function[6,14] name[15,16] ([16,17] )[17,18] {[18,19] ([19,20] name[20,25] ([25,26] )[26,27] =>[27,29] name[29,34] name[35,36] )[36,37] }[37,38] eof[38,38]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse parses 1`] = `"Program[0,4](body=[ExpressionStatement[0,4](expression=MemberExpression[0,3](object=Identifier[0,1](name=\\"a\\") property=Identifier[2,3](name=\\"b\\") computed=false optional=false))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse prints {"mode":"minify"} 1`] = `"a.b;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse tokenizes 1`] = `"name[0,1] .[1,2] name[2,3] ;[3,4] eof[4,4]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-5 parses 1`] = `"Program[0,4](body=[ExpressionStatement[0,4](expression=MemberExpression[0,3](object=Identifier[0,1](name=\\"a\\") property=Identifier[2,3](name=\\"b\\") computed=false optional=false))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-5 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-5 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-5 prints {"mode":"minify"} 1`] = `"a.b;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-5 tokenizes 1`] = `"name[0,1] .[1,2] name[2,3] ;[3,4] eof[4,4]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-9 parses 1`] = `"Program[0,3](body=[ExpressionStatement[0,3](expression=UnaryExpression[0,2](operator=\\"!\\" prefix=true argument=Identifier[1,2](name=\\"a\\")))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-9 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-9 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-9 prints {"mode":"minify"} 1`] = `"!a;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-9 tokenizes 1`] = `"!/~[0,1] name[1,2] ;[2,3] eof[3,3]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-10 parses 1`] = `"Program[0,8](body=[ExpressionStatement[0,8](expression=ArrowFunctionExpression[1,6](id=null expression=true generator=false async=false params=[] body=Literal[5,6](value=1 raw=\\"1\\")))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-10 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-10 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-10 prints {"mode":"minify"} 1`] = `"()=>1;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-10 tokenizes 1`] = `"([0,1] ([1,2] )[2,3] =>[3,5] num[5,6] )[6,7] ;[7,8] eof[8,8]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-14 parses 1`] = `"Program[0,26](body=[FunctionDeclaration[0,26](id=Identifier[9,10](name=\\"f\\") expression=false generator=false async=false params=[] body=BlockStatement[12,26](body=[ForOfStatement[13,25](await=false left=Identifier[17,18](name=\\"a\\") right=Identifier[22,23](name=\\"b\\") body=EmptyStatement[24,25]())]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-14 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-14 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-14 prints {"mode":"minify"} 1`] = `"function f(){for(a of b);}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-flag-should-refuse-14 tokenizes 1`] = `"function[0,8] name[9,10] ([10,11] )[11,12] {[12,13] for[13,16] ([16,17] name[17,18] name[19,21] name[22,23] )[23,24] ;[24,25] }[25,26] eof[26,26]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-refuse-a-name-that-does-not-read-3 parses 1`] = `"Program[0,2](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name=\\"x\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-refuse-a-name-that-does-not-read-3 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-refuse-a-name-that-does-not-read-3 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-refuse-a-name-that-does-not-read-3 prints {"mode":"minify"} 1`] = `"x;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-refuse-a-name-that-does-not-read-3 tokenizes 1`] = `"name[0,1] ;[1,2] eof[2,2]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-rename-a-re-exported-name-to-any parses 1`] = `"Program[0,25](body=[ExportNamedDeclaration[0,25](declaration=null specifiers=[ExportSpecifier[8,14](local=Identifier[8,9](name=\\"a\\") exported=Identifier[13,14](name=\\"b\\"))] source=Literal[21,24](value=\\"x\\" raw=\\"\\\\\\"x\\\\\\"\\") attributes=[])] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-rename-a-re-exported-name-to-any parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-rename-a-re-exported-name-to-any parses 3`] = `"throws: 'import' and 'export' may appear only with 'sourceType: module' (1:0)"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-rename-a-re-exported-name-to-any prints {"mode":"minify"} 1`] = `"export{a as b}from\\"x\\";"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-name-should-rename-a-re-exported-name-to-any tokenizes 1`] = `"export[0,6] {[7,8] name[8,9] name[10,12] name[13,14] }[14,15] name[16,20] string[21,24]=\\"x\\" ;[24,25] eof[25,25]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-4 parses 1`] = `"Program[0,6](body=[ExpressionStatement[0,6](expression=AssignmentExpression[0,5](operator=\\"=\\" left=ArrayPattern[0,3](elements=[Identifier[1,2](name=\\"a\\")]) right=Identifier[4,5](name=\\"b\\")))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-4 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-4 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-4 prints {"mode":"minify"} 1`] = `"[a]=b;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-4 tokenizes 1`] = `"[[0,1] name[1,2] ][2,3] =[3,4] name[4,5] ;[5,6] eof[6,6]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-8 parses 1`] = `"Program[0,11](body=[ExpressionStatement[0,11](expression=ObjectExpression[1,9](properties=[Property[2,8](method=true shorthand=false computed=false key=Identifier[2,3](name=\\"a\\") value=FunctionExpression[3,8](id=null expression=false generator=false async=false params=[Identifier[4,5](name=\\"b\\")] body=BlockStatement[6,8](body=[])) kind=\\"init\\")]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-8 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-8 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-8 prints {"mode":"minify"} 1`] = `"({a(b){}});"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-8 tokenizes 1`] = `"([0,1] {[1,2] name[2,3] ([3,4] name[4,5] )[5,6] {[6,7] }[7,8] }[8,9] )[9,10] ;[10,11] eof[11,11]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-11 parses 1`] = `"Program[0,10](body=[ExpressionStatement[0,10](expression=ObjectExpression[1,8](properties=[Property[2,7](method=true shorthand=false computed=false key=Identifier[2,3](name=\\"a\\") value=FunctionExpression[3,7](id=null expression=false generator=false async=false params=[] body=BlockStatement[5,7](body=[])) kind=\\"init\\")]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-11 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-11 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-11 prints {"mode":"minify"} 1`] = `"({a(){}});"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-11 tokenizes 1`] = `"([0,1] {[1,2] name[2,3] ([3,4] )[4,5] {[5,6] }[6,7] }[7,8] )[8,9] ;[9,10] eof[10,10]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-15 parses 1`] = `"Program[0,18](body=[ImportDeclaration[0,18](specifiers=[ImportDefaultSpecifier[7,8](local=Identifier[7,8](name=\\"a\\"))] source=Literal[14,17](value=\\"b\\" raw=\\"\\\\\\"b\\\\\\"\\") attributes=[])] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-15 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-15 parses 3`] = `"throws: 'import' and 'export' may appear only with 'sourceType: module' (1:0)"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-15 prints {"mode":"minify"} 1`] = `"import a from\\"b\\";"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-15 tokenizes 1`] = `"import[0,6] name[7,8] name[9,13] string[14,17]=\\"b\\" ;[17,18] eof[18,18]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-text-that-is-no-string parses 1`] = `"Program[0,4](body=[ExpressionStatement[0,4](expression=BinaryExpression[0,3](left=Identifier[0,1](name=\\"a\\") operator=\\"+\\" right=Identifier[2,3](name=\\"b\\")))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-text-that-is-no-string parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-text-that-is-no-string parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-text-that-is-no-string prints {"mode":"minify"} 1`] = `"a+b;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-text-should-refuse-text-that-is-no-string tokenizes 1`] = `"name[0,1] +/-[1,2] name[2,3] ;[3,4] eof[4,4]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds parses 1`] = `"Program[0,2](body=[ExpressionStatement[0,2](expression=Literal[0,1](value=1 raw=\\"1\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds prints {"mode":"minify"} 1`] = `"1;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds tokenizes 1`] = `"num[0,1] ;[1,2] eof[2,2]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds-5 parses 1`] = `"Program[0,2](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name=\\"x\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds-5 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds-5 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds-5 prints {"mode":"minify"} 1`] = `"x;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds-5 tokenizes 1`] = `"name[0,1] ;[1,2] eof[2,2]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-the-field-holding-3 parses 1`] = `"Program[0,10](body=[ExpressionStatement[0,10](expression=ObjectExpression[1,8](properties=[Property[2,7](method=false shorthand=false computed=false key=Literal[2,5](value=\\"a\\" raw=\\"\\\\\\"a\\\\\\"\\") value=Literal[6,7](value=1 raw=\\"1\\") kind=\\"init\\")]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-the-field-holding-3 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-the-field-holding-3 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-the-field-holding-3 prints {"mode":"minify"} 1`] = `"({a:1});"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-refuse-a-value-the-field-holding-3 tokenizes 1`] = `"([0,1] {[1,2] string[2,5]=\\"a\\" :[5,6] num[6,7] }[7,8] )[8,9] ;[9,10] eof[10,10]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write parses 1`] = `"Program[0,8](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name=\\"x\\")),ExpressionStatement[2,8](expression=Literal[2,7](value=\\"dev\\" raw=\\"\\\\\\"dev\\\\\\"\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write prints {"mode":"minify"} 1`] = `"x;\\"dev\\";"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write tokenizes 1`] = `"name[0,1] ;[1,2] string[2,7]=\\"dev\\" ;[7,8] eof[8,8]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write-a-template-element-s-text-3 parses 1`] = `"Program[0,4](body=[ExpressionStatement[0,4](expression=TemplateLiteral[0,3](expressions=[] quasis=[TemplateElement[1,2](value={\\"raw\\":\\"a\\",\\"cooked\\":\\"a\\"} tail=true)]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write-a-template-element-s-text-3 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write-a-template-element-s-text-3 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write-a-template-element-s-text-3 prints {"mode":"minify"} 1`] = `"\`a\`;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write-a-template-element-s-text-3 tokenizes 1`] = `"\`[0,1] template[1,2] \`[2,3] ;[3,4] eof[4,4]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read parses 1`] = `"Program[0,4](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name=\\"a\\")),ExpressionStatement[2,4](expression=Identifier[2,3](name=\\"b\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read prints {"mode":"minify"} 1`] = `"a;b;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read tokenizes 1`] = `"name[0,1] ;[1,2] name[2,3] ;[3,4] eof[4,4]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-5 parses 1`] = `"Program[0,15](body=[FunctionDeclaration[0,15](id=Identifier[9,10](name=\\"f\\") expression=false generator=false async=false params=[] body=BlockStatement[12,15](body=[ExpressionStatement[13,14](expression=Identifier[13,14](name=\\"a\\"))]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-5 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-5 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-5 prints {"mode":"minify"} 1`] = `"function f(){a}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-5 tokenizes 1`] = `"function[0,8] name[9,10] ([10,11] )[11,12] {[12,13] name[13,14] }[14,15] eof[15,15]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-9 parses 1`] = `"Program[0,8](body=[ExpressionStatement[0,8](expression=AssignmentExpression[0,7](operator=\\"=\\" left=ArrayPattern[0,3](elements=[Identifier[1,2](name=\\"a\\")]) right=Identifier[6,7](name=\\"d\\")))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-9 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-9 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-9 prints {"mode":"minify"} 1`] = `"[a]=d;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-9 tokenizes 1`] = `"[[0,1] name[1,2] ][2,3] =[4,5] name[6,7] ;[7,8] eof[8,8]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-10 parses 1`] = `"Program[0,12](body=[VariableDeclaration[0,12](declarations=[VariableDeclarator[4,11](id=ObjectPattern[4,7](properties=[Property[5,6](method=false shorthand=true computed=false key=Identifier[5,6](name=\\"a\\") value=Identifier[5,6](name=\\"a\\") kind=\\"init\\")]) init=Identifier[10,11](name=\\"d\\"))] kind=\\"var\\")] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-10 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-10 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-10 prints {"mode":"minify"} 1`] = `"var{a:a}=d;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-10 tokenizes 1`] = `"var[0,3] {[4,5] name[5,6] }[6,7] =[8,9] name[10,11] ;[11,12] eof[12,12]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-14 parses 1`] = `"Program[0,18](body=[SwitchStatement[0,18](discriminant=Identifier[7,8](name=\\"a\\") cases=[SwitchCase[10,17](consequent=[] test=Literal[15,16](value=1 raw=\\"1\\"))])] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-14 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-14 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-14 prints {"mode":"minify"} 1`] = `"switch(a){case 1:}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-14 tokenizes 1`] = `"switch[0,6] ([6,7] name[7,8] )[8,9] {[9,10] case[10,14] num[15,16] :[16,17] }[17,18] eof[18,18]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-18 parses 1`] = `"Program[0,14](body=[TryStatement[0,14](block=BlockStatement[3,5](body=[]) handler=null finalizer=BlockStatement[12,14](body=[]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-18 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-18 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-18 prints {"mode":"minify"} 1`] = `"try{}finally{}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-18 tokenizes 1`] = `"try[0,3] {[3,4] }[4,5] finally[5,12] {[12,13] }[13,14] eof[14,14]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-21 parses 1`] = `"Program[0,18](body=[ImportDeclaration[0,18](specifiers=[ImportDefaultSpecifier[7,8](local=Identifier[7,8](name=\\"a\\"))] source=Literal[14,17](value=\\"x\\" raw=\\"\\\\\\"x\\\\\\"\\") attributes=[])] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-21 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-21 parses 3`] = `"throws: 'import' and 'export' may appear only with 'sourceType: module' (1:0)"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-21 prints {"mode":"minify"} 1`] = `"import a from\\"x\\";"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-21 tokenizes 1`] = `"import[0,6] name[7,8] name[9,13] string[14,17]=\\"x\\" ;[17,18] eof[18,18]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-25 parses 1`] = `"Program[0,17](body=[ExportDefaultDeclaration[0,17](declaration=Literal[15,16](value=1 raw=\\"1\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-25 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-25 parses 3`] = `"throws: 'import' and 'export' may appear only with 'sourceType: module' (1:0)"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-25 prints {"mode":"minify"} 1`] = `"export default 1;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-25 tokenizes 1`] = `"export[0,6] default[7,14] num[15,16] ;[16,17] eof[17,17]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-29 parses 1`] = `"Program[0,16](body=[ClassDeclaration[0,16](id=Identifier[6,7](name=\\"A\\") superClass=null body=ClassBody[7,16](body=[MethodDefinition[8,15](static=false computed=false key=Identifier[8,9](name=\\"m\\") kind=\\"method\\" value=FunctionExpression[9,15](id=null expression=false generator=false async=false params=[] body=BlockStatement[11,15](body=[ExpressionStatement[12,14](expression=Identifier[12,13](name=\\"a\\"))])))]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-29 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-29 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-29 prints {"mode":"minify"} 1`] = `"class A{m(){a}}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-29 tokenizes 1`] = `"class[0,5] name[6,7] {[7,8] name[8,9] ([9,10] )[10,11] {[11,12] name[12,13] ;[13,14] }[14,15] }[15,16] eof[16,16]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-32 parses 1`] = `"Program[0,15](body=[ExpressionStatement[0,13](expression=Literal[0,12](value=\\"use strict\\" raw=\\"\\\\\\"use strict\\\\\\"\\") directive=\\"use strict\\"),ExpressionStatement[13,15](expression=Identifier[13,14](name=\\"a\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-32 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-32 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-32 prints {"mode":"minify"} 1`] = `"\\"use strict\\";a;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-32 tokenizes 1`] = `"string[0,12]=\\"use strict\\" ;[12,13] name[13,14] ;[14,15] eof[15,15]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a parses 1`] = `"Program[0,21](body=[FunctionDeclaration[0,21](id=Identifier[15,16](name=\\"f\\") expression=false generator=true async=true params=[] body=BlockStatement[18,21](body=[ExpressionStatement[19,20](expression=Identifier[19,20](name=\\"a\\"))]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a prints {"mode":"minify"} 1`] = `"async function*f(){a}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a tokenizes 1`] = `"name[0,5] function[6,14] *[14,15] name[15,16] ([16,17] )[17,18] {[18,19] name[19,20] }[20,21] eof[21,21]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-5 parses 1`] = `"Program[0,15](body=[LabeledStatement[0,15](body=BlockStatement[2,15](body=[ForStatement[3,14](init=null test=null update=null body=BlockStatement[10,14](body=[ExpressionStatement[11,13](expression=Identifier[11,12](name=\\"x\\"))]))]) label=Identifier[0,1](name=\\"a\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-5 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-5 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-5 prints {"mode":"minify"} 1`] = `"a:{for(;;){x}}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-5 tokenizes 1`] = `"name[0,1] :[1,2] {[2,3] for[3,6] ([6,7] ;[7,8] ;[8,9] )[9,10] {[10,11] name[11,12] ;[12,13] }[13,14] }[14,15] eof[15,15]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-9 parses 1`] = `"Program[0,15](body=[FunctionDeclaration[0,15](id=Identifier[9,10](name=\\"f\\") expression=false generator=false async=false params=[] body=BlockStatement[12,15](body=[ExpressionStatement[13,14](expression=Identifier[13,14](name=\\"x\\"))]))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-9 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-9 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-9 prints {"mode":"minify"} 1`] = `"function f(){x}"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-9 tokenizes 1`] = `"function[0,8] name[9,10] ([10,11] )[11,12] {[12,13] name[13,14] }[14,15] eof[15,15]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-10 parses 1`] = `"Program[0,4](body=[ExpressionStatement[0,4](expression=Literal[0,3](value=\\"a\\" raw=\\"\\\\\\"a\\\\\\"\\") directive=\\"a\\")] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-10 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-10 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-10 prints {"mode":"minify"} 1`] = `"\\"a\\";"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-10 tokenizes 1`] = `"string[0,3]=\\"a\\" ;[3,4] eof[4,4]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-3 parses 1`] = `"Program[0,12](body=[VariableDeclaration[0,12](declarations=[VariableDeclarator[4,11](id=ArrayPattern[4,7](elements=[Identifier[5,6](name=\\"a\\")]) init=Identifier[10,11](name=\\"d\\"))] kind=\\"var\\")] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-3 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-3 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-3 prints {"mode":"minify"} 1`] = `"var[a]=d;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-3 tokenizes 1`] = `"var[0,3] [[4,5] name[5,6] ][6,7] =[8,9] name[10,11] ;[11,12] eof[12,12]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-7 parses 1`] = `"Program[0,10](body=[ExportNamedDeclaration[0,10](declaration=null specifiers=[] source=null attributes=[])] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-7 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-7 parses 3`] = `"throws: 'import' and 'export' may appear only with 'sourceType: module' (1:0)"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-7 prints {"mode":"minify"} 1`] = `"export{};"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-refuse-7 tokenizes 1`] = `"export[0,6] {[7,8] }[8,9] ;[9,10] eof[10,10]"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-edit-only-2 parses 1`] = `"Program[0,5](body=[ExpressionStatement[0,5](expression=CallExpression[0,4](callee=Identifier[0,1](name=\\"f\\") arguments=[Identifier[2,3](name=\\"a\\")] optional=false))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-edit-only-2 parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-edit-only-2 parses 3`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-edit-only-2 prints {"mode":"minify"} 1`] = `"f(a);"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-the-walk-over-an-edited-tree-should-edit-only-2 tokenizes 1`] = `"name[0,1] ([1,2] name[2,3] )[3,4] ;[4,5] eof[5,5]"`;
+
 exports[`JavaScript syntax — invariants javascript-minifier-calls-an-unread-write-s-reduced-optional-member-as-a-tag-with-no-this parses 1`] = `"Program[0,285](body=[ExportNamedDeclaration[156,219](declaration=FunctionDeclaration[163,219](id=Identifier[172,173](name=\\"a\\") expression=false generator=false async=false params=[Identifier[174,175](name=\\"o\\")] body=BlockStatement[177,219](body=[VariableDeclaration[179,185](declarations=[VariableDeclarator[183,184](id=Identifier[183,184](name=\\"t\\") init=null)] kind=\\"var\\"),ReturnStatement[186,217](argument=TaggedTemplateExpression[193,216](tag=AssignmentExpression[194,212](operator=\\"=\\" left=Identifier[194,195](name=\\"t\\") right=CallExpression[198,212](callee=ArrowFunctionExpression[199,209](id=null expression=true generator=false async=false params=[] body=ChainExpression[205,209](expression=MemberExpression[205,209](object=Identifier[205,206](name=\\"o\\") property=Identifier[208,209](name=\\"f\\") computed=false optional=true))) arguments=[] optional=false)) quasi=TemplateLiteral[213,216](expressions=[] quasis=[TemplateElement[214,215](value={\\"raw\\":\\"x\\",\\"cooked\\":\\"x\\"} tail=true)])))])) specifiers=[] source=null attributes=[]),ExportNamedDeclaration[220,284](declaration=FunctionDeclaration[227,284](id=Identifier[236,237](name=\\"b\\") expression=false generator=false async=false params=[Identifier[238,239](name=\\"f\\")] body=BlockStatement[241,284](body=[VariableDeclaration[243,249](declarations=[VariableDeclarator[247,248](id=Identifier[247,248](name=\\"t\\") init=null)] kind=\\"var\\"),ReturnStatement[250,282](argument=TaggedTemplateExpression[257,281](tag=AssignmentExpression[258,277](operator=\\"=\\" left=Identifier[258,259](name=\\"t\\") right=CallExpression[262,277](callee=ArrowFunctionExpression[263,274](id=null expression=true generator=false async=false params=[] body=ChainExpression[269,274](expression=CallExpression[269,274](callee=Identifier[269,270](name=\\"f\\") arguments=[] optional=true))) arguments=[] optional=false)) quasi=TemplateLiteral[278,281](expressions=[] quasis=[TemplateElement[279,280](value={\\"raw\\":\\"x\\",\\"cooked\\":\\"x\\"} tail=true)])))])) specifiers=[] source=null attributes=[])] sourceType=\\"module\\")"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-calls-an-unread-write-s-reduced-optional-member-as-a-tag-with-no-this parses 2`] = `""`;
