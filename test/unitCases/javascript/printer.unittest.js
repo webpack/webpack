@@ -5067,3 +5067,14 @@ describe("jsMinify source maps", () => {
 		expect(typeof withMap.map).toBe("object");
 	});
 });
+
+describe("one-pass minify of joined templates", () => {
+	it("should keep apart pieces that would spell a closing script tag", () => {
+		const { code } = minifyOnePass(
+			fixture("javascript", "one-pass-joined-template-spelling-a-script-tag"),
+			{ compress: {}, mangle: true }
+		);
+		expect(code).not.toMatch(/<\/script|<!--/i);
+		expect(code).toContain("`${x}ab`");
+	});
+});
