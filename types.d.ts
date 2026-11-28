@@ -9137,7 +9137,7 @@ declare interface DllReferencePluginOptionsContentValue {
 	/**
 	 * Meta information about the module.
 	 */
-	buildMeta?: { [index: string]: any };
+	buildMeta?: JsonObjectFs;
 
 	/**
 	 * Information about the provided exports of the module.
