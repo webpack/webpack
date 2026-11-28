@@ -8392,6 +8392,29 @@ ident[0,1] colon[1,2] ident[2,10] left-curly-bracket[10,11] ident[11,12] colon[1
 y-bracket[238,239] right-curly-bracket[239,240] right-curly-bracket[240,241] right-curly-bracket[241,242] right-curly-bracket[242,243] right-curly-bracket[243,244] right-curly-bracket[244,245] end=245"
 `;
 
+exports[`CSS syntax — invariants css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound parses 1`] = `
+"length 55030, sha256 392be563b35874a3
+[[\\"qualified rule\\",[\\".\\",[\\"ident\\",\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+…
+3\\",253,\\"integer\\",\\"px\\"]],\\".\\",[\\"ident\\",\\"c254\\"],[\\"{}\\",[\\"ident\\",\\"top\\"],\\":\\",[\\"dimension\\",\\"254\\",254,\\"integer\\",\\"px\\"]],\\".\\",[\\"ident\\",\\"c255\\"],[\\"{}\\",[\\"ident\\",\\"top\\"],\\":\\",[\\"dimension\\",\\"255\\",255,\\"integer\\",\\"px\\"]]]]]"
+`;
+
+exports[`CSS syntax — invariants css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound parses 2`] = `""`;
+
+exports[`CSS syntax — invariants css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound prints {"mode":"minify"} 1`] = `
+"length 36714, sha256 0b59ee205e08841b
+.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+…
+:243px}.c244{top:244px}.c245{top:245px}.c246{top:246px}.c247{top:247px}.c248{top:248px}.c249{top:249px}.c250{top:250px}.c251{top:251px}.c252{top:252px}.c253{top:253px}.c254{top:254px}.c255{top:255px}}"
+`;
+
+exports[`CSS syntax — invariants css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound tokenizes 1`] = `
+"length 45710, sha256 ed63fbe4cfc43ce7
+delim[0,1] ident[1,32769] left-curly-bracket[32769,32770] delim[32770,32771] ident[32771,32776] left-curly-bracket[32776,32777] ident[32777,32789] colon[32789,32790] ident[32790,32795] whitespace[3279
+…
+ ident[36706,36710] left-curly-bracket[36710,36711] ident[36711,36714] colon[36714,36715] dimension[36715,36720|36718,36720] right-curly-bracket[36720,36721] right-curly-bracket[36721,36722] end=36722"
+`;
+
 exports[`CSS syntax — invariants css-syntax-minify-bounded-work-same-selector-rules-parted-by-others parses 1`] = `
 "length 3697781, sha256 99b496ea8295745f
 [[\\"qualified rule\\",[\\".\\",[\\"ident\\",\\"a\\"]],[[\\"ident\\",\\"--p0\\"],\\":\\",[\\"number\\",\\"1\\",1,\\"integer\\"]]],[\\"qualified rule\\",[\\".\\",[\\"ident\\",\\"b0\\"]],[[\\"ident\\",\\"top\\"],\\":\\",[\\"number\\",\\"0\\",0,\\"integer\\"]]],[\\"qualified rule\\",[\\".

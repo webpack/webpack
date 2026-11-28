@@ -4188,6 +4188,24 @@ describe("CssSyntax minify — work bounded by the input's size", () => {
 		expect(warnings).toEqual([expect.stringContaining("left nested")]);
 	});
 
+	it("leaves the rules a nested rule writes of its own past the size bound in the same copy of their parent", () => {
+		const { code, seconds, warnings } = timed(
+			fixture(
+				"css",
+				"css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound"
+			),
+			{ environment: { browsers: ["chrome 100"] } }
+		);
+		expect(seconds).toBeLessThan(SECONDS);
+		expect(code.length).toBeLessThan(MOST);
+		// The dark-scheme rule names the rule it is for, not the parent again.
+		expect(code).toContain(
+			"@media (prefers-color-scheme:dark){.child{--webpack-light:;--webpack-dark:initial}}b:-webkit-autofill{top:0}b:autofill{top:0}.c0{top:0}"
+		);
+		expect(code.split(`.${"a".repeat(32768)}{`)).toHaveLength(2);
+		expect(warnings).toEqual([expect.stringContaining("left nested")]);
+	});
+
 	it("writes no prefixed copy of a nested at-rule past the size bound, and says so", () => {
 		const { code, seconds, warnings } = timed(
 			fixture(
