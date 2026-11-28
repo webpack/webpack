@@ -1812,10 +1812,14 @@ describe("SourceProcessor", () => {
 				print(html, "exit", (path) => {
 					if (path.value() === "b") path.replace("B");
 					if (path.name() === "br") path.remove();
-					// Printed in pieces already, it keeps what it printed.
-					if (path.name() === "div") path.replace("<span></span>");
 				})
 			).toBe("<div><p>a</p>B<i>c</i></div>");
+			// An element whose type has `exit` visitors prints whole once they return.
+			expect(
+				print(html, "exit", (path) => {
+					if (path.name() === "div") path.replace("<span></span>");
+				})
+			).toBe("<span></span>");
 			expect(
 				print(
 					fixture(
