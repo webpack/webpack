@@ -1,8 +1,43 @@
 "use strict";
 
+/** @import { Compilation, Module } from "../../../../" */
+
+/**
+ * Tells whether b.css's import of a.css is in the module graph yet.
+ * @param {Compilation} compilation the compilation
+ * @returns {boolean} true once b.css connects to a.css
+ */
+const isCycleConnected = (compilation) => {
+	for (const module of compilation.modules) {
+		const resource = /** @type {{ resource?: string }} */ (module).resource;
+		if (!resource || !resource.endsWith("b.css")) continue;
+		for (const connection of compilation.moduleGraph.getOutgoingConnections(
+			module
+		)) {
+			const target = /** @type {Module & { resource?: string }} */ (
+				connection.module
+			);
+			if (target && target.resource && target.resource.endsWith("a.css")) {
+				return true;
+			}
+		}
+	}
+	return false;
+};
+
 /** @type {import("../../../../").LoaderDefinition} */
 module.exports = function delayLoader(source) {
 	const callback = this.async();
-	// Lets a.css import b.css and b.css import a.css before c.css imports b.css
-	setTimeout(() => callback(null, source), 200);
+	const compilation = /** @type {Compilation} */ (this._compilation);
+	const started = Date.now();
+	// Holds c.css back until a.css → b.css → a.css is in the graph, so c.css
+	// imports b.css last, as a slow file system ordered it.
+	const wait = () => {
+		if (isCycleConnected(compilation) || Date.now() - started > 10000) {
+			callback(null, source);
+		} else {
+			setTimeout(wait, 5);
+		}
+	};
+	wait();
 };
