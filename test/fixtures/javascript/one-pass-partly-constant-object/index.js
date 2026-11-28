@@ -40,7 +40,21 @@ function keep() {
 		}
 	];
 }
+// A call in the initializer reads the object before it is set, so it throws.
+function early() {
+	var captured;
+	var object = { value: 1, other: (captured = read()) };
+	function read() {
+		return object.value;
+	}
+	return [captured, read()];
+}
 var made = make();
 var kept = keep();
 log.push(made[0]({ code: -101 }), made[1]({ code: 7 }), made[2](), kept[0](2000), kept[1]());
+try {
+	log.push(early());
+} catch (error) {
+	log.push(error.name);
+}
 console.log(log.join());
