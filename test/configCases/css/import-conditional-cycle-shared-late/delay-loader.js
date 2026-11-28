@@ -33,8 +33,10 @@ module.exports = function delayLoader(source) {
 	// Holds c.css back until a.css → b.css → a.css is in the graph, so c.css
 	// imports b.css last, as a slow file system ordered it.
 	const wait = () => {
-		if (isCycleConnected(compilation) || Date.now() - started > 10000) {
+		if (isCycleConnected(compilation)) {
 			callback(null, source);
+		} else if (Date.now() - started > 10000) {
+			callback(new Error("b.css never imported a.css, so the order is untested"));
 		} else {
 			setTimeout(wait, 5);
 		}
