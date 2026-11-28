@@ -9,6 +9,7 @@ require("../helpers/warmup-webpack");
 /**
  * @typedef {object} SuiteConfig
  * @property {string} name suite name
+ * @property {boolean=} incremental override experiments.incremental for every fixture
  * @property {Configuration["experiments"]=} experiments experiments overrides
  * @property {Configuration["optimization"]=} optimization optimization overrides
  */
@@ -297,6 +298,10 @@ const describeCases = (config) => {
 								if (config.optimization) {
 									if (!options.optimization) options.optimization = {};
 									fillUnset(options.optimization, config.optimization);
+								}
+								if (config.incremental !== undefined) {
+									if (!options.experiments) options.experiments = {};
+									options.experiments.incremental = config.incremental;
 								}
 							};
 							if (Array.isArray(options)) {
@@ -695,6 +700,11 @@ const describeCases = (config) => {
 									/** @type {Map<Compiler, Stats>} */
 									const latestStats = new Map();
 									for (const child of compilers) {
+										if (config.incremental !== undefined) {
+											expect(child.options.experiments.incremental).toBe(
+												config.incremental
+											);
+										}
 										child.hooks.watchRun.tap("WatchTestCasesTest", () => {
 											buildCount.started++;
 											childBuilds.set(child, (childBuilds.get(child) || 0) + 1);
