@@ -29,6 +29,13 @@ const emptyModules = import.meta.glob(['./order/*.js', '!./order/**'], {
   eager: true,
 })
 
+// A trailing `**` spans every level below it, in a negative pattern too.
+const deepExcludedModules = import.meta.glob(
+  ['./deep/**/*.js', '!./deep/a/**'],
+  { eager: true },
+)
+const deepAllModules = import.meta.glob('./deep/**', { eager: true })
+
 import { modules as selfModules, withoutSelf } from './self/importer'
 
 it('returns keys already sorted by request (Vite/Turbopack/Rspack parity)', () => {
@@ -64,6 +71,14 @@ it('matches ** across multiple directory levels', () => {
   ])
   expect(deepModules['./deep/a/b/c/leaf.js'].default).toBe('leaf')
   expect(deepModules['./deep/top.js'].default).toBe('shallow')
+})
+
+it('excludes every level below a negative pattern ending in **', () => {
+  expect(Object.keys(deepExcludedModules)).toEqual(['./deep/top.js'])
+  expect(Object.keys(deepAllModules).sort()).toEqual([
+    './deep/a/b/c/leaf.js',
+    './deep/top.js',
+  ])
 })
 
 it('returns an empty object when every match is negated', () => {

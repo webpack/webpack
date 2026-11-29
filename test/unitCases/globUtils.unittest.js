@@ -624,6 +624,20 @@ describe("globUtils", () => {
 	});
 
 	describe("globUserRequest", () => {
+		it("excludes every level below a negative pattern ending in **", () => {
+			const context = path.resolve("test/fixtures");
+			const patterns = ["./widgets/**/*.js", "!./widgets/private/**"].map(
+				(pattern) => resolveContextModuleGlobPattern(pattern, context, context)
+			);
+			/** @param {string} file file relative to the context */
+			const request = (file) =>
+				globUserRequest(patterns, path.join(context, file), false);
+			expect(request("widgets/clock.js")).toBe("./widgets/clock.js");
+			expect(request("widgets/private/a.js")).toBeUndefined();
+			expect(request("widgets/private/b/a.js")).toBeUndefined();
+			expect(request("widgets/private/b/c/a.js")).toBeUndefined();
+		});
+
 		it("returns user-facing keys for matched files", () => {
 			const brackets = path.resolve(
 				"test/cases/context/import-meta-glob/escape/[brackets]"
