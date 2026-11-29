@@ -57,9 +57,14 @@ it("should rewrite the fragment of a link to the page's own file", () => {
 	);
 	expect(body).toContain('<a href="page.html#page_html-style-1-help">self-3</a>');
 	expect(body).toContain("<a href='page.html#page_html-style-1-help'>self-4</a>");
-	// An unquoted value, a query, another page, another origin and a
-	// root-relative path stay as written.
-	expect(body).toContain("<a href=page.html#help>self-5</a>");
+	// An unquoted value is scoped in place, writing a character reference for
+	// what it cannot hold.
+	expect(body).toContain("<a href=page.html#page_html-style-1-help>self-5</a>");
+	expect(body).toContain(
+		"<a href=page.html#page_html-style-1-a&#62;b>self-14</a>"
+	);
+	// A query, another page, another origin and a root-relative path stay as
+	// written.
 	expect(body).toContain('<a href="page.html?x=1#help">self-6</a>');
 	expect(body).toContain('<a href="other.html#help">self-7</a>');
 	expect(body).toContain(
