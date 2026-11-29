@@ -12,10 +12,7 @@ module.exports = function () {
 			.sort();
 		callback(
 			null,
-			`module.exports = ${JSON.stringify({
-				files,
-				random: Math.random()
-			})};`
+			`module.exports = ${JSON.stringify(files)};`
 		);
 	});
 };

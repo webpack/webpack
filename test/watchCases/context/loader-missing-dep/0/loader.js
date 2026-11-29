@@ -11,10 +11,7 @@ module.exports = function () {
 		}
 		callback(
 			null,
-			`module.exports = ${JSON.stringify({
-				exists: Boolean(stat),
-				random: Math.random()
-			})};`
+			`module.exports = ${JSON.stringify(Boolean(stat))};`
 		);
 	});
 };
