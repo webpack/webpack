@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Preserve valid update and assignment targets when minifying JavaScript.
+Preserve valid update, assignment and destructuring targets when minifying.
