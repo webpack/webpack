@@ -21311,9 +21311,9 @@ declare class LoaderOptionsPlugin {
 	 * Creates an instance of LoaderOptionsPlugin.
 	 */
 	constructor(
-		options?: LoaderOptionsPluginOptions & MatchObject & Record<string, any>
+		options?: LoaderOptionsPluginOptions & MatchObject & Record<string, unknown>
 	);
-	options: LoaderOptionsPluginOptions & MatchObject & Record<string, any>;
+	options: LoaderOptionsPluginOptions & MatchObject & Record<string, unknown>;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
@@ -21340,7 +21340,7 @@ declare interface LoaderOptionsPluginOptions {
 	 * Where loaders can be switched to minimize mode.
 	 */
 	minimize?: boolean;
-	options?: LoaderOptionsPluginLoaderOptions & Record<string, any>;
+	options?: LoaderOptionsPluginLoaderOptions & Record<string, unknown>;
 }
 
 /**
@@ -22007,7 +22007,7 @@ type MemCache = {
 type MemCacheProvided<K, V> =
 	Required<K> extends { readonly __memCacheValue: [infer W] } ? W : V;
 type MemCacheValue<K> =
-	Required<K> extends { readonly __memCacheValue: [infer V] } ? V : any;
+	Required<K> extends { readonly __memCacheValue: [infer V] } ? V : unknown;
 
 /**
  * Options object for in-memory caching.
@@ -24931,14 +24931,14 @@ declare class NormalModule extends Module {
 				[
 					string | Buffer,
 					undefined | string | RawSourceMap,
-					undefined | PreparsedAst
+					undefined | AdditionalData
 				],
 				NormalModule
 			],
 			[
 				string | Buffer,
 				undefined | string | RawSourceMap,
-				undefined | PreparsedAst
+				undefined | AdditionalData
 			]
 		>;
 		/**
@@ -28175,7 +28175,12 @@ declare class Parser<TModule extends NormalModule = NormalModule> {
 	 * Parses the provided source and updates the parser state.
 	 */
 	parse(
-		source: string | Buffer | PreparsedAst,
+		source:
+			| string
+			| Buffer
+			| JsonObjectFs
+			| JsonValueFs[]
+			| { type: "Program"; comments?: CommentJavascriptParser[] },
 		state: ParserState<NormalModule>
 	): ParserState<NormalModule>;
 }
@@ -28791,9 +28796,6 @@ declare class PrefixSource extends Source {
 		) => void,
 		onName: (nameIndex: number, name: string) => void
 	): GeneratedSourceInfo;
-}
-declare interface PreparsedAst {
-	[index: string]: any;
 }
 type PreprocessedAsset = Asset & {
 	type: string;
@@ -38864,7 +38866,10 @@ declare namespace exports {
 		/**
 		 * the AST webpack should parse instead of the source
 		 */
-		webpackAST?: PreparsedAst;
+		webpackAST?:
+			| JsonObjectFs
+			| JsonValueFs[]
+			| { type: "Program"; comments?: CommentJavascriptParser[] };
 	}
 
 	/**
