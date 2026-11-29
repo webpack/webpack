@@ -239,5 +239,52 @@ describe("ContextModuleFactory", () => {
 				}
 			);
 		});
+
+		it("lists every path through symlinks to one directory with one file system call per real path", (done) => {
+			const depth = 10;
+			memfs.mkdirSync(`/levels/l${depth}`, { recursive: true });
+			memfs.writeFileSync(`/levels/l${depth}/f.js`, "");
+			memfs.mkdirSync("/x");
+			for (let i = 0; i < depth; i++) {
+				const dir = i === 0 ? "/x" : `/levels/l${i}`;
+				memfs.mkdirSync(dir, { recursive: true });
+				for (const link of ["a", "b"]) {
+					memfs.symlinkSync(`/levels/l${i + 1}`, `${dir}/${link}`);
+				}
+			}
+			/** @type {Record<string, number>} */
+			const calls = { readdir: 0, stat: 0, realpath: 0 };
+			const fs = /** @type {EXPECTED_ANY} */ (memfs);
+			for (const method of Object.keys(calls)) {
+				const original = fs[method].bind(memfs);
+				fs[method] = (/** @type {EXPECTED_ANY[]} */ ...args) => {
+					calls[method]++;
+					return original(...args);
+				};
+			}
+			factory.resolveDependencies(
+				/** @type {InputFileSystem} */ (/** @type {unknown} */ (memfs)),
+				/** @type {ContextModuleOptions} */ (
+					/** @type {unknown} */ ({
+						resource: "/x",
+						recursive: true,
+						regExp: /\.js$/
+					})
+				),
+				(err, res) => {
+					if (err) return done(err);
+					const requests = /** @type {EXPECTED_ANY[]} */ (res).map(
+						(dep) => dep.userRequest
+					);
+					expect(new Set(requests).size).toBe(2 ** depth);
+					expect(requests).toContain(`./${"a/".repeat(depth)}f.js`);
+					expect(requests).toContain(`./${"b/".repeat(depth)}f.js`);
+					expect(calls.readdir).toBe(depth + 1);
+					expect(calls.stat).toBeLessThanOrEqual(3 * depth);
+					expect(calls.realpath).toBeLessThanOrEqual(3 * depth);
+					done();
+				}
+			);
+		});
 	});
 });
