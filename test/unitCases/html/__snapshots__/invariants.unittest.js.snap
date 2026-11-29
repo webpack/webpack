@@ -72644,6 +72644,22 @@ exports[`HTML syntax — invariants syntax-fuzz-a-value-holding-an-ampersand-and
 
 exports[`HTML syntax — invariants syntax-fuzz-a-value-holding-an-ampersand-and-hash-prints-the-same-whatever-its-spelling tokenizes 1`] = `"warning[7,8]:absence-of-digits-in-numeric-character-reference attr[3,4|5,7] open[0,8|1,2] end=8"`;
 
+exports[`HTML syntax — invariants syntax-fuzz-an-adoption-agency-clone-is-not-the-element-its-range-matches parses 1`] = `
+"| <html>
+|   <head>
+|   <body>
+|     <b>
+|       <b>
+|       <p>
+|         <b>"
+`;
+
+exports[`HTML syntax — invariants syntax-fuzz-an-adoption-agency-clone-is-not-the-element-its-range-matches parses 2`] = `"warning[0,3]:expected-doctype-but-got-start-tag warning[9,13]:adoption-agency-1.3 warning[13,13]:expected-closing-tag-but-got-eof"`;
+
+exports[`HTML syntax — invariants syntax-fuzz-an-adoption-agency-clone-is-not-the-element-its-range-matches prints {"mode":"minify"} 1`] = `"<b><b></b><p><b></b></p></b>"`;
+
+exports[`HTML syntax — invariants syntax-fuzz-an-adoption-agency-clone-is-not-the-element-its-range-matches tokenizes 1`] = `"open[0,3|1,2] open[3,6|4,5] open[6,9|7,8] close[9,13|11,12] end=13"`;
+
 exports[`HTML syntax — invariants syntax-fuzz-an-ampersand-and-hash-stays-escaped-only-before-a-digit parses 1`] = `
 "| <html>
 |   <head>
