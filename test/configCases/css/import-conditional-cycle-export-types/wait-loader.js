@@ -27,10 +27,12 @@ module.exports = function waitLoader(source) {
 				}
 			}
 		}
-		// An import resolved to a module built before builds nothing new
+		// Releasing `c.css` now would not test the order the case is about
 		if (Date.now() - started > 5000) {
 			done = true;
-			return callback(null, source);
+			return callback(
+				new Error("b.css did not resolve its import of a.css in time")
+			);
 		}
 		setTimeout(check, 10);
 	};
