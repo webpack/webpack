@@ -45,7 +45,11 @@ for (const devtool of ["eval", "eval-source-map"]) {
 			mode: "development",
 			target: "node",
 			devtool,
-			output: { devtoolNamespace: namespace },
+			output: {
+				filename: `bundle${index}.js`,
+				clean: false,
+				devtoolNamespace: namespace
+			},
 			plugins: [
 				{
 					apply(compiler) {
