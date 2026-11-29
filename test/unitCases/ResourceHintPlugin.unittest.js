@@ -24,7 +24,7 @@ describe("ResourceHintPlugin guessAsAttribute", () => {
 	it("guesses from the path part and ignores the query", () => {
 		expect(guessAsAttribute("./img.png")).toBe("image");
 		expect(guessAsAttribute("./img.PNG?v=1")).toBe("image");
-		expect(guessAsAttribute("./font.woff2?#iefix")).toBe("font");
+		expect(guessAsAttribute("./font.woff2?#hash")).toBe("font");
 		expect(guessAsAttribute("./a.css?b.png")).toBe("style");
 		expect(guessAsAttribute("./a.mjs")).toBe("script");
 		expect(guessAsAttribute("./a.tsx?x")).toBe("script");

@@ -512,7 +512,7 @@ describe("globUtils", () => {
 			).toBe(false);
 		});
 
-		it("stays polynomial in the number of globstars", () => {
+		it("stays polynomial in the number of globstar segments", () => {
 			const depth = 12;
 			const dirs = Array.from({ length: depth }, (_, i) => `d${i}`).join("/");
 			const start = Date.now();
@@ -636,6 +636,20 @@ describe("globUtils", () => {
 			expect(request("widgets/private/a.js")).toBeUndefined();
 			expect(request("widgets/private/b/a.js")).toBeUndefined();
 			expect(request("widgets/private/b/c/a.js")).toBeUndefined();
+		});
+
+		it("keeps a globstar before a character class to whole directories", () => {
+			const context = path.resolve("test/fixtures");
+			const patterns = ["./**/*.js", "!./**/[ab].js"].map((pattern) =>
+				resolveContextModuleGlobPattern(pattern, context, context)
+			);
+			/** @param {string} file file relative to the context */
+			const request = (file) =>
+				globUserRequest(patterns, path.join(context, file), false);
+			expect(request("dir/za.js")).toBe("./dir/za.js");
+			expect(request("dir/a.js")).toBeUndefined();
+			expect(request("a.js")).toBeUndefined();
+			expect(request("dir/deep/b.js")).toBeUndefined();
 		});
 
 		it("returns user-facing keys for matched files", () => {
