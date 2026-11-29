@@ -39,6 +39,11 @@ export default (order, witness) => {
 				"a",
 				"@media screen a"
 			]);
+			// the roots a JS entry imports, in its import order
+			expect(rules(readCss("roots"))).toEqual(["c", "a", "d", "@layer foo a"]);
+			expect(rules(readCss("nested"))).toEqual(["c", "a", "d", "@layer foo a"]);
+			// one root only: the import of it back repeats it
+			expect(rules(readCss("async-roots"))).toEqual(["c", "a"]);
 			return;
 		}
 		// merged text keeps the first and the last place of each stylesheet

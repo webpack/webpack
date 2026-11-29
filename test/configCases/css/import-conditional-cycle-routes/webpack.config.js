@@ -11,12 +11,21 @@ module.exports = ["link", "text"].map((exportType, i) => ({
 	devtool: false,
 	entry:
 		exportType === "link"
-			? { main: "./link.js", order: "./order.css", witness: "./witness.css" }
+			? {
+					main: "./link.js",
+					order: "./order.css",
+					witness: "./witness.css",
+					roots: "./roots.js",
+					nested: "./nested.js",
+					async: "./async.js"
+				}
 			: { main: "./text.js" },
 	output: {
 		uniqueName: `routes-${exportType}`,
 		filename: `bundle${i}-[name].js`,
-		cssFilename: `bundle${i}-[name].css`
+		chunkFilename: `bundle${i}-[name].js`,
+		cssFilename: `bundle${i}-[name].css`,
+		cssChunkFilename: `bundle${i}-[name].css`
 	},
 	module: {
 		rules: [{ test: /\.css$/, type: "css", parser: { exportType } }]
