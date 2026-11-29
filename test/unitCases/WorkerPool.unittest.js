@@ -1548,7 +1548,7 @@ describe("WorkerPool", () => {
 					expect(result.buffer).not.toBe(buffer);
 					expect([...view]).toEqual([0, 0, 0, 0]);
 				});
-				compiler.options.experiments.threads = { max, maxRetries: 0 };
+				compiler.options.experiments.threads = { max };
 				compiler.hooks.infrastructureLog.tap("test", () => true);
 				try {
 					await run(compiler);
