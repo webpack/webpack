@@ -7,7 +7,8 @@ module.exports = {
 	target: "web",
 	devtool: false,
 	output: {
-		module: true
+		module: true,
+		workerChunkFilename: "[name].mjs"
 	},
 	module: {
 		rules: [

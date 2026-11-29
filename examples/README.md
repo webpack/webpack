@@ -163,6 +163,8 @@
 
 [web-worker](./worker) example demonstrating creating WebWorkers with webpack.
 
+[classic-worker](./classic-worker) example demonstrating keeping `type: "classic"` workers as scripts under `output.module`.
+
 ## Requests
 
 If you think an example is missing, please report it as issue. :)
