@@ -555,7 +555,7 @@ const htmlSpans = (html) =>
 	});
 
 /**
- * @typedef {{ what: string, type: number, tag: string, start: number, end: number, size: number, lo: number, hi: number, context: string, rebuilt: boolean }} NodeRun
+ * @typedef {{ what: string, type: number, tag: string, start: number, end: number, size: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean }} NodeRun
  */
 
 // §13.2.4.3's formatting elements: the ones the parser rebuilds, with no tag of
@@ -586,8 +586,9 @@ const SLICE_BUDGET_FACTOR = 4;
  * Every node in one document, in post-order with the size of its subtree —
  * which is what lets a subtree be read as a run rather than walked again. `lo`
  * and `hi` are how far that subtree reaches, `context` the tag the node sat in,
- * which is what the fragment parsing algorithm needs to read it back, and
- * `rebuilt` whether it sits inside a formatting element the parser rebuilt.
+ * which is what the fragment parsing algorithm needs to read it back,
+ * `rebuilt` whether it sits inside a formatting element the parser rebuilt, and
+ * `cloned` whether it is one: a clone wrote no start tag and starts at 0.
  * @param {string} html a document
  * @param {string=} fragmentContext the element to parse it as the contents of
  * @returns {NodeRun[]} each node, children before parents
@@ -595,28 +596,36 @@ const SLICE_BUDGET_FACTOR = 4;
 const htmlNodeRuns = (html, fragmentContext) => {
 	/** @type {NodeRun[]} */
 	const runs = [];
-	/** @type {{ held: number, lo: number, hi: number, context: string, rebuilt: boolean }[]} */
+	/** @type {{ held: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean }[]} */
 	const stack = [
-		{ held: 0, lo: html.length, hi: 0, context: "", rebuilt: false }
+		{
+			held: 0,
+			lo: html.length,
+			hi: 0,
+			context: "",
+			rebuilt: false,
+			cloned: false
+		}
 	];
 	/** @type {Record<number, { enter: (nodePath: EXPECTED_ANY) => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
 	const visitors = {};
 	for (const type of Object.values(NodeType)) {
 		visitors[type] = {
 			enter: (nodePath) => {
+				// A rebuilt or adoption-agency clone has no start tag of its own,
+				// though an end tag closing it later gives it a range.
+				const cloned =
+					nodePath.type() === NodeType.Element &&
+					nodePath.rangeOf(Part.startTag) === null &&
+					_namespaceOf(nodePath.node) === Namespace.HTML &&
+					FORMATTING_ELEMENTS.has(nodePath.name());
 				stack.push({
 					held: 0,
 					lo: html.length,
 					hi: 0,
 					context: fragmentContextOf(nodePath),
-					// A rebuilt element has no start tag of its own, though an end
-					// tag closing it later gives it a range.
-					rebuilt:
-						stack[stack.length - 1].rebuilt ||
-						(nodePath.type() === NodeType.Element &&
-							nodePath.rangeOf(Part.startTag) === null &&
-							_namespaceOf(nodePath.node) === Namespace.HTML &&
-							FORMATTING_ELEMENTS.has(nodePath.name()))
+					rebuilt: stack[stack.length - 1].rebuilt || cloned,
+					cloned
 				});
 			},
 			exit: (nodePath) => {
@@ -642,7 +651,8 @@ const htmlNodeRuns = (html, fragmentContext) => {
 					lo,
 					hi,
 					context: parent.context,
-					rebuilt: frame.rebuilt
+					rebuilt: frame.rebuilt,
+					cloned: frame.cloned
 				});
 			}
 		};
@@ -755,6 +765,7 @@ const htmlSlices = (html) => {
 		// contents of: each is the document saying where the node came from.
 		if (
 			node.end <= node.start ||
+			node.cloned ||
 			node.start > node.lo ||
 			node.end < node.hi ||
 			node.context === "" ||
@@ -787,9 +798,13 @@ const htmlSlices = (html) => {
 				} catch (_error) {
 					return null;
 				}
+				// A clone starts at 0, so it can span the whole slice as well.
 				const want = again.findIndex(
 					(one) =>
-						one.what === node.what && one.start === 0 && one.end === text.length
+						!one.cloned &&
+						one.what === node.what &&
+						one.start === 0 &&
+						one.end === text.length
 				);
 				return want === -1 ? null : runDigest(again, want);
 			}
