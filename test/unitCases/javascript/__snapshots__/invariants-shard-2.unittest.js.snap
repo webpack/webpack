@@ -24685,13 +24685,13 @@ exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-p
 
 exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-printed-in-brackets parses 2`] = `""`;
 
-exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-printed-in-brackets prints {"mode":"minify","compress":{},"mangle":{"properties":{}},"format":{"ie8":true},"sourceType":"script"} 1`] = `"!let.undefined,obj[void 0]();(let).undefined;!let[\\"default\\"];(let)[\\"default\\"];(let).foo;"`;
+exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-printed-in-brackets prints {"mode":"minify","compress":{},"mangle":{"properties":{}},"format":{"ie8":true},"sourceType":"script"} 1`] = `"!let.undefined,obj[void 0](),let.undefined,!let[\\"default\\"],let[\\"default\\"],let.foo;"`;
 
 exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-printed-in-brackets prints {"mode":"minify","compress":{},"mangle":{"properties":{}},"sourceType":"script"} 1`] = `"let.undefined,obj[void 0](),let.undefined,let.default,let.default,let.foo;"`;
 
-exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-printed-in-brackets prints {"mode":"minify","compress":{},"mangle":{},"format":{"ie8":true},"sourceType":"script"} 1`] = `"!let[void 0],obj[void 0]();(let)[void 0];!let[\\"default\\"];(let)[\\"default\\"];let.foo;"`;
+exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-printed-in-brackets prints {"mode":"minify","compress":{},"mangle":{},"format":{"ie8":true},"sourceType":"script"} 1`] = `"!let[void 0],obj[void 0](),let[void 0],!let[\\"default\\"],let[\\"default\\"],let.foo;"`;
 
-exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-printed-in-brackets prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"} 1`] = `"!let[void 0],obj[void 0]();(let)[void 0];let.default,let.default,let.foo;"`;
+exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-printed-in-brackets prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"} 1`] = `"!let[void 0],obj[void 0](),let[void 0],let.default,let.default,let.foo;"`;
 
 exports[`JavaScript syntax — invariants minify-keeps-a-let-read-before-a-key-printed-in-brackets prints {"mode":"minify"} 1`] = `"throws: The keyword 'let' is reserved (1:1)"`;
 
