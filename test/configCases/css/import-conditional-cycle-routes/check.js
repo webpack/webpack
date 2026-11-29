@@ -30,6 +30,26 @@ const rules = (css) => {
  */
 export default (order, witness, sized) => {
 	it(`should order and keep the copies a route without a cycle reaches (${EXPORT_TYPE})`, () => {
+		if (EXPORT_TYPE === "shared") {
+			// a chunk two entries share: both ask for the roots in the same order
+			expect(rules(readCss("shared-roots"))).toEqual([
+				"c",
+				"a",
+				"d",
+				"@layer foo a"
+			]);
+			return;
+		}
+		if (EXPORT_TYPE === "conflict") {
+			// the entries ask for the roots in different orders, so no one order holds
+			expect(rules(readCss("shared-roots")).sort()).toEqual([
+				"@layer foo a",
+				"a",
+				"c",
+				"d"
+			]);
+			return;
+		}
 		if (EXPORT_TYPE === "link") {
 			// each stylesheet once, where a route without a cycle first reaches it
 			expect(rules(readCss("order"))).toEqual(["b", "a", "d", "@layer foo a", "c"]);

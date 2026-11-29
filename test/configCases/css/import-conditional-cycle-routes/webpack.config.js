@@ -5,12 +5,12 @@ const webpack = require("../../../../");
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration[]} */
-module.exports = ["link", "text"].map((exportType, i) => ({
+module.exports = ["link", "text", "shared", "conflict"].map((name, i) => ({
 	target: "web",
 	mode: "development",
 	devtool: false,
 	entry:
-		exportType === "link"
+		name === "link"
 			? {
 					main: "./link.js",
 					order: "./order.css",
@@ -19,20 +19,45 @@ module.exports = ["link", "text"].map((exportType, i) => ({
 					nested: "./nested.js",
 					async: "./async.js"
 				}
-			: { main: "./text.js" },
+			: name === "shared"
+				? { main: "./shared.js", other: "./roots.js" }
+				: name === "conflict"
+					? { main: "./shared.js", other: "./roots-reversed.js" }
+					: { main: "./text.js" },
 	output: {
-		uniqueName: `routes-${exportType}`,
+		uniqueName: `routes-${name}`,
 		filename: `bundle${i}-[name].js`,
 		chunkFilename: `bundle${i}-[name].js`,
 		cssFilename: `bundle${i}-[name].css`,
 		cssChunkFilename: `bundle${i}-[name].css`
 	},
 	module: {
-		rules: [{ test: /\.css$/, type: "css", parser: { exportType } }]
+		rules: [
+			{
+				test: /\.css$/,
+				type: "css",
+				parser: { exportType: name === "text" ? "text" : "link" }
+			}
+		]
 	},
-	plugins: [
-		new webpack.DefinePlugin({ EXPORT_TYPE: JSON.stringify(exportType) })
-	],
+	// both entries load the roots from one chunk, so it belongs to two groups
+	optimization:
+		name === "shared" || name === "conflict"
+			? {
+					splitChunks: {
+						cacheGroups: {
+							roots: {
+								test: /roots-[a-z]\.css$/,
+								type: "css",
+								chunks: "all",
+								name: "shared-roots",
+								enforce: true
+							}
+						}
+					}
+				}
+			: undefined,
+	plugins: [new webpack.DefinePlugin({ EXPORT_TYPE: JSON.stringify(name) })],
 	node: { __dirname: false },
 	experiments: { css: true }
 }));
