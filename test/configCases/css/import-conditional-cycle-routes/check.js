@@ -27,8 +27,9 @@ const rules = (css) => {
  * @param {EXPECTED_ANY=} order the namespace of order.css
  * @param {EXPECTED_ANY=} witness the namespace of witness.css
  * @param {EXPECTED_ANY=} sized the namespace of sized.css
+ * @param {EXPECTED_ANY=} reverse the namespace of reverse.css
  */
-export default (order, witness, sized) => {
+export default (order, witness, sized, reverse) => {
 	it(`should order and keep the copies a route without a cycle reaches (${EXPORT_TYPE})`, () => {
 		if (EXPORT_TYPE === "shared") {
 			// a chunk two entries share: both ask for the roots in the same order
@@ -95,5 +96,7 @@ export default (order, witness, sized) => {
 			"x",
 			"b"
 		]);
+		// the full order is x z a b d z x b a r: the last `x` follows `d`
+		expect(rules(reverse.default)).toEqual(["x", "z", "a", "b", "d", "z", "x", "b", "a", "r"]);
 	});
 };
