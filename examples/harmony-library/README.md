@@ -5,7 +5,9 @@
 
 const path = require("path");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: "./example",
@@ -115,7 +117,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset MyLibrary.umd.js 605 bytes [emitted] [minimized] (name: main)
+asset MyLibrary.umd.js 612 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) MyLibrary.umd.js (main) 92 bytes (javascript) 583 bytes (runtime) [entry] [rendered]
   > ./example main
   runtime modules 583 bytes 3 modules

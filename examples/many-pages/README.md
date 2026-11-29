@@ -27,7 +27,9 @@ Note: decreasing `maxInitial/AsyncRequest` will increase duplication further to 
 ```
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: {
@@ -63,13 +65,13 @@ assets by chunk 940 bytes (id hint: vendors)
   asset 301.js 140 bytes [emitted] [minimized] (id hint: vendors)
   asset 811.js 140 bytes [emitted] [minimized] (id hint: vendors)
   asset 876.js 140 bytes [emitted] [minimized] (id hint: vendors)
-asset pageB.js 976 bytes [emitted] [minimized] (name: pageB)
-asset pageC.js 976 bytes [emitted] [minimized] (name: pageC)
-asset pageA.js 903 bytes [emitted] [minimized] (name: pageA)
-asset pageD.js 903 bytes [emitted] [minimized] (name: pageD)
-asset pageF.js 901 bytes [emitted] [minimized] (name: pageF)
-asset pageE.js 886 bytes [emitted] [minimized] (name: pageE)
-asset pageG.js 868 bytes [emitted] [minimized] (name: pageG)
+asset pageB.js 983 bytes [emitted] [minimized] (name: pageB)
+asset pageC.js 983 bytes [emitted] [minimized] (name: pageC)
+asset pageA.js 910 bytes [emitted] [minimized] (name: pageA)
+asset pageD.js 910 bytes [emitted] [minimized] (name: pageD)
+asset pageF.js 908 bytes [emitted] [minimized] (name: pageF)
+asset pageE.js 893 bytes [emitted] [minimized] (name: pageE)
+asset pageG.js 875 bytes [emitted] [minimized] (name: pageG)
 asset 554.js 165 bytes [emitted] [minimized]
 chunk (runtime: pageA) 122.js (id hint: vendors) 43 bytes [initial] [rendered] split chunk (cache group: defaultVendors)
   > ./pages/a pageA

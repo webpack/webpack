@@ -6,6 +6,8 @@
 const path = require("path");
 const { ModuleFederationPlugin } = require("../../").container;
 
+/** @import { Configuration } from "webpack" */
+
 const rules = [
 	{
 		test: /\.js$/,
@@ -19,7 +21,7 @@ const rules = [
 	}
 ];
 
-/** @type {import("webpack").Configuration["optimization"]} */
+/** @type {Configuration["optimization"]} */
 const optimization = {
 	chunkIds: "named", // for this example only: readable filenames in production too
 	nodeEnv: "production" // for this example only: always production version of react
@@ -31,7 +33,7 @@ const stats = {
 	chunkOrigins: true
 };
 
-/** @type {(env: "development" | "production") => import("webpack").Configuration[]} */
+/** @type {(env: "development" | "production") => Configuration[]} */
 const config = (env = "development") => [
 	// For this example we have 3 configs in a single file
 	// In practice you probably would have separate config
@@ -719,19 +721,19 @@ module.exports = new Promise((resolve, reject) => {
 /******/ 	(() => {
 /******/ 		var parseVersion = (str) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			var p=p=>{return p.split(".").map(p=>{return+p==p?+p:p})},n=/^([^-+]+)?(?:-([^+]+))?(?:\+(.+))?$/.exec(str),r=n[1]?p(n[1]):[];return n[2]&&(r.length++,r.push.apply(r,p(n[2]))),n[3]&&(r.push([]),r.push.apply(r,p(n[3]))),r;
+/******/ 			var t=t=>{return t.split(".").map(t=>{return+t==t?+t:t})},r=/^([^-+]+)?(?:-([^+]+))?(?:\+(.+))?$/.exec(str),e=r[1]?t(r[1]):[];if(r[2])e.length++,e.push.apply(e,t(r[2]));if(r[3])e.push([]),e.push.apply(e,t(r[3]));return e;
 /******/ 		}
 /******/ 		var versionLt = (a, b) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			for(var r=parseVersion(a),e=parseVersion(b),n=0;;){if(n>=r.length)return n<e.length&&"u"!=(typeof e[n])[0];var t=r[n],f=(typeof t)[0];if(n>=e.length)return"u"==f;var o=e[n],u=(typeof o)[0];if(f!=u)return"o"==f&&"n"==u||("s"==u||"u"==f);if("o"!=f&&"u"!=f&&t!=o)return t<o;n++}
+/******/ 			var e=parseVersion(a),r=parseVersion(b),t=0;for(;;){if(t>=e.length)return t<r.length&&(typeof r[t])[0]!="u";var u=e[t],p=(typeof u)[0];if(t>=r.length)return p=="u";var i=r[t],s=(typeof i)[0];if(p==s){if(p!="o"&&p!="u"&&u!=i)return u<i;t++}else return p=="o"&&s=="n"?!0:s=="s"||p=="u"}
 /******/ 		}
 /******/ 		var rangeToString = (range) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			var r=range[0],n="";if(1===range.length)return"*";if(r+.5){n+=0==r?">=":-1==r?"<":1==r?"^":2==r?"~":r>0?"=":"!=";for(var e=1,a=1;a<range.length;a++){e--,n+="u"==(typeof(t=range[a]))[0]?"-":(e>0?".":"")+(e=2,t)}return n}var g=[];for(a=1;a<range.length;a++){var t=range[a];g.push(0===t?"not("+o()+")":1===t?"("+o()+" || "+o()+")":2===t?g.pop()+" "+g.pop():rangeToString(t))}return o();function o(){return g.pop().replace(/^\((.+)\)$/,"$1")}
+/******/ 			var t=range[0],e="";if(range.length===1)return"*";if(t+.5){e+=t==0?">=":t==-1?"<":t==1?"^":t==2?"~":t>0?"=":"!=";for(var r=1,n=1;n<range.length;n++){var i=range[n],o=(typeof i)[0];r--,e+=o=="u"?"-":(r>0?".":"")+(r=2,i)}return e}var a=[];for(var n=1;n<range.length;n++){var i=range[n];a.push(i===0?"not("+p()+")":i===1?"("+p()+" || "+p()+")":i===2?a.pop()+" "+a.pop():rangeToString(i))}return p();function p(){return a.pop().replace(/^\((.+)\)$/,"$1")}
 /******/ 		}
 /******/ 		var satisfy = (range, version) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			if(0 in range){var e=parseVersion(version),r=range[0],n=r<0;n&&(r=-r-1);for(var i=0,a=1,f=!0;;a++,i++){var s,g,t=a<range.length?(typeof range[a])[0]:"";if(i>=e.length||"o"==(g=(typeof(s=e[i]))[0]))return!f||("u"==t?a>r&&!n:""==t!=n);if("u"==g){if(!f||"u"!=t)return!1}else if(f)if(t==g)if(a<=r){if(s!=range[a])return!1}else{if(n?s>range[a]:s<range[a])return!1;s!=range[a]&&(f=!1)}else if("s"!=t&&"n"!=t){if(n||a<=r)return!1;f=!1,a--}else{if(a<=r||g<t!=n)return!1;f=!1}else"s"!=t&&"n"!=t&&(f=!1,a--)}}var u=[],o=u.pop.bind(u);for(i=1;i<range.length;i++){var l=range[i];u.push(1==l?o()|o():2==l?o()&o():l?satisfy(l,version):!o())}return!!o();
+/******/ 			if(0 in range){var e=parseVersion(version),r=range[0],a=r<0;if(a)r=-r-1;for(var n=0,i=1,s=!0;;i++,n++){var t=i<range.length?(typeof range[i])[0]:"",f,u;if(n>=e.length||(f=e[n],(u=(typeof f)[0])=="o"))return!s?!0:t=="u"?i>r&&!a:t==""!=a;if(u=="u"){if(!s||t!="u")return!1}else if(s)if(t==u)if(i<=r){if(f!=range[i])return!1}else{if(a?f>range[i]:f<range[i])return!1;if(f!=range[i])s=!1}else if(t!="s"&&t!="n"){if(a||i<=r)return!1;s=!1,i--}else if(i<=r||u<t!=a)return!1;else s=!1;else if(t!="s"&&t!="n")s=!1,i--}}var l=[],o=l.pop.bind(l);for(var n=1;n<range.length;n++){var p=range[n];l.push(p==1?o()|o():p==2?o()&o():p?satisfy(p,version):!o())}return!!o();
 /******/ 		}
 /******/ 		var exists = (scope, key) => {
 /******/ 			return scope && __webpack_require__.o(scope, key);
@@ -1211,19 +1213,19 @@ __webpack_require__.d(exports, {
 /******/ 	(() => {
 /******/ 		var parseVersion = (str) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			var p=p=>{return p.split(".").map(p=>{return+p==p?+p:p})},n=/^([^-+]+)?(?:-([^+]+))?(?:\+(.+))?$/.exec(str),r=n[1]?p(n[1]):[];return n[2]&&(r.length++,r.push.apply(r,p(n[2]))),n[3]&&(r.push([]),r.push.apply(r,p(n[3]))),r;
+/******/ 			var t=t=>{return t.split(".").map(t=>{return+t==t?+t:t})},r=/^([^-+]+)?(?:-([^+]+))?(?:\+(.+))?$/.exec(str),e=r[1]?t(r[1]):[];if(r[2])e.length++,e.push.apply(e,t(r[2]));if(r[3])e.push([]),e.push.apply(e,t(r[3]));return e;
 /******/ 		}
 /******/ 		var versionLt = (a, b) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			for(var r=parseVersion(a),e=parseVersion(b),n=0;;){if(n>=r.length)return n<e.length&&"u"!=(typeof e[n])[0];var t=r[n],f=(typeof t)[0];if(n>=e.length)return"u"==f;var o=e[n],u=(typeof o)[0];if(f!=u)return"o"==f&&"n"==u||("s"==u||"u"==f);if("o"!=f&&"u"!=f&&t!=o)return t<o;n++}
+/******/ 			var e=parseVersion(a),r=parseVersion(b),t=0;for(;;){if(t>=e.length)return t<r.length&&(typeof r[t])[0]!="u";var u=e[t],p=(typeof u)[0];if(t>=r.length)return p=="u";var i=r[t],s=(typeof i)[0];if(p==s){if(p!="o"&&p!="u"&&u!=i)return u<i;t++}else return p=="o"&&s=="n"?!0:s=="s"||p=="u"}
 /******/ 		}
 /******/ 		var rangeToString = (range) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			var r=range[0],n="";if(1===range.length)return"*";if(r+.5){n+=0==r?">=":-1==r?"<":1==r?"^":2==r?"~":r>0?"=":"!=";for(var e=1,a=1;a<range.length;a++){e--,n+="u"==(typeof(t=range[a]))[0]?"-":(e>0?".":"")+(e=2,t)}return n}var g=[];for(a=1;a<range.length;a++){var t=range[a];g.push(0===t?"not("+o()+")":1===t?"("+o()+" || "+o()+")":2===t?g.pop()+" "+g.pop():rangeToString(t))}return o();function o(){return g.pop().replace(/^\((.+)\)$/,"$1")}
+/******/ 			var t=range[0],e="";if(range.length===1)return"*";if(t+.5){e+=t==0?">=":t==-1?"<":t==1?"^":t==2?"~":t>0?"=":"!=";for(var r=1,n=1;n<range.length;n++){var i=range[n],o=(typeof i)[0];r--,e+=o=="u"?"-":(r>0?".":"")+(r=2,i)}return e}var a=[];for(var n=1;n<range.length;n++){var i=range[n];a.push(i===0?"not("+p()+")":i===1?"("+p()+" || "+p()+")":i===2?a.pop()+" "+a.pop():rangeToString(i))}return p();function p(){return a.pop().replace(/^\((.+)\)$/,"$1")}
 /******/ 		}
 /******/ 		var satisfy = (range, version) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			if(0 in range){var e=parseVersion(version),r=range[0],n=r<0;n&&(r=-r-1);for(var i=0,a=1,f=!0;;a++,i++){var s,g,t=a<range.length?(typeof range[a])[0]:"";if(i>=e.length||"o"==(g=(typeof(s=e[i]))[0]))return!f||("u"==t?a>r&&!n:""==t!=n);if("u"==g){if(!f||"u"!=t)return!1}else if(f)if(t==g)if(a<=r){if(s!=range[a])return!1}else{if(n?s>range[a]:s<range[a])return!1;s!=range[a]&&(f=!1)}else if("s"!=t&&"n"!=t){if(n||a<=r)return!1;f=!1,a--}else{if(a<=r||g<t!=n)return!1;f=!1}else"s"!=t&&"n"!=t&&(f=!1,a--)}}var u=[],o=u.pop.bind(u);for(i=1;i<range.length;i++){var l=range[i];u.push(1==l?o()|o():2==l?o()&o():l?satisfy(l,version):!o())}return!!o();
+/******/ 			if(0 in range){var e=parseVersion(version),r=range[0],a=r<0;if(a)r=-r-1;for(var n=0,i=1,s=!0;;i++,n++){var t=i<range.length?(typeof range[i])[0]:"",f,u;if(n>=e.length||(f=e[n],(u=(typeof f)[0])=="o"))return!s?!0:t=="u"?i>r&&!a:t==""!=a;if(u=="u"){if(!s||t!="u")return!1}else if(s)if(t==u)if(i<=r){if(f!=range[i])return!1}else{if(a?f>range[i]:f<range[i])return!1;if(f!=range[i])s=!1}else if(t!="s"&&t!="n"){if(a||i<=r)return!1;s=!1,i--}else if(i<=r||u<t!=a)return!1;else s=!1;else if(t!="s"&&t!="n")s=!1,i--}}var l=[],o=l.pop.bind(l);for(var n=1;n<range.length;n++){var p=range[n];l.push(p==1?o()|o():p==2?o()&o():p?satisfy(p,version):!o())}return!!o();
 /******/ 		}
 /******/ 		var exists = (scope, key) => {
 /******/ 			return scope && __webpack_require__.o(scope, key);
@@ -1727,19 +1729,19 @@ __webpack_require__.d(exports, {
 /******/ 	(() => {
 /******/ 		var parseVersion = (str) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			var p=p=>{return p.split(".").map(p=>{return+p==p?+p:p})},n=/^([^-+]+)?(?:-([^+]+))?(?:\+(.+))?$/.exec(str),r=n[1]?p(n[1]):[];return n[2]&&(r.length++,r.push.apply(r,p(n[2]))),n[3]&&(r.push([]),r.push.apply(r,p(n[3]))),r;
+/******/ 			var t=t=>{return t.split(".").map(t=>{return+t==t?+t:t})},r=/^([^-+]+)?(?:-([^+]+))?(?:\+(.+))?$/.exec(str),e=r[1]?t(r[1]):[];if(r[2])e.length++,e.push.apply(e,t(r[2]));if(r[3])e.push([]),e.push.apply(e,t(r[3]));return e;
 /******/ 		}
 /******/ 		var versionLt = (a, b) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			for(var r=parseVersion(a),e=parseVersion(b),n=0;;){if(n>=r.length)return n<e.length&&"u"!=(typeof e[n])[0];var t=r[n],f=(typeof t)[0];if(n>=e.length)return"u"==f;var o=e[n],u=(typeof o)[0];if(f!=u)return"o"==f&&"n"==u||("s"==u||"u"==f);if("o"!=f&&"u"!=f&&t!=o)return t<o;n++}
+/******/ 			var e=parseVersion(a),r=parseVersion(b),t=0;for(;;){if(t>=e.length)return t<r.length&&(typeof r[t])[0]!="u";var u=e[t],p=(typeof u)[0];if(t>=r.length)return p=="u";var i=r[t],s=(typeof i)[0];if(p==s){if(p!="o"&&p!="u"&&u!=i)return u<i;t++}else return p=="o"&&s=="n"?!0:s=="s"||p=="u"}
 /******/ 		}
 /******/ 		var rangeToString = (range) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			var r=range[0],n="";if(1===range.length)return"*";if(r+.5){n+=0==r?">=":-1==r?"<":1==r?"^":2==r?"~":r>0?"=":"!=";for(var e=1,a=1;a<range.length;a++){e--,n+="u"==(typeof(t=range[a]))[0]?"-":(e>0?".":"")+(e=2,t)}return n}var g=[];for(a=1;a<range.length;a++){var t=range[a];g.push(0===t?"not("+o()+")":1===t?"("+o()+" || "+o()+")":2===t?g.pop()+" "+g.pop():rangeToString(t))}return o();function o(){return g.pop().replace(/^\((.+)\)$/,"$1")}
+/******/ 			var t=range[0],e="";if(range.length===1)return"*";if(t+.5){e+=t==0?">=":t==-1?"<":t==1?"^":t==2?"~":t>0?"=":"!=";for(var r=1,n=1;n<range.length;n++){var i=range[n],o=(typeof i)[0];r--,e+=o=="u"?"-":(r>0?".":"")+(r=2,i)}return e}var a=[];for(var n=1;n<range.length;n++){var i=range[n];a.push(i===0?"not("+p()+")":i===1?"("+p()+" || "+p()+")":i===2?a.pop()+" "+a.pop():rangeToString(i))}return p();function p(){return a.pop().replace(/^\((.+)\)$/,"$1")}
 /******/ 		}
 /******/ 		var satisfy = (range, version) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			if(0 in range){var e=parseVersion(version),r=range[0],n=r<0;n&&(r=-r-1);for(var i=0,a=1,f=!0;;a++,i++){var s,g,t=a<range.length?(typeof range[a])[0]:"";if(i>=e.length||"o"==(g=(typeof(s=e[i]))[0]))return!f||("u"==t?a>r&&!n:""==t!=n);if("u"==g){if(!f||"u"!=t)return!1}else if(f)if(t==g)if(a<=r){if(s!=range[a])return!1}else{if(n?s>range[a]:s<range[a])return!1;s!=range[a]&&(f=!1)}else if("s"!=t&&"n"!=t){if(n||a<=r)return!1;f=!1,a--}else{if(a<=r||g<t!=n)return!1;f=!1}else"s"!=t&&"n"!=t&&(f=!1,a--)}}var u=[],o=u.pop.bind(u);for(i=1;i<range.length;i++){var l=range[i];u.push(1==l?o()|o():2==l?o()&o():l?satisfy(l,version):!o())}return!!o();
+/******/ 			if(0 in range){var e=parseVersion(version),r=range[0],a=r<0;if(a)r=-r-1;for(var n=0,i=1,s=!0;;i++,n++){var t=i<range.length?(typeof range[i])[0]:"",f,u;if(n>=e.length||(f=e[n],(u=(typeof f)[0])=="o"))return!s?!0:t=="u"?i>r&&!a:t==""!=a;if(u=="u"){if(!s||t!="u")return!1}else if(s)if(t==u)if(i<=r){if(f!=range[i])return!1}else{if(a?f>range[i]:f<range[i])return!1;if(f!=range[i])s=!1}else if(t!="s"&&t!="n"){if(a||i<=r)return!1;s=!1,i--}else if(i<=r||u<t!=a)return!1;else s=!1;else if(t!="s"&&t!="n")s=!1,i--}}var l=[],o=l.pop.bind(l);for(var n=1;n<range.length;n++){var p=range[n];l.push(p==1?o()|o():p==2?o()&o():p?satisfy(p,version):!o())}return!!o();
 /******/ 		}
 /******/ 		var exists = (scope, key) => {
 /******/ 			return scope && __webpack_require__.o(scope, key);
@@ -2012,9 +2014,9 @@ app:
   asset src_bootstrap_js.js 46.9 KiB [emitted]
   asset app.js 30 KiB [emitted] (name: app)
   asset vendors-node_modules_react_index_js.js 29.8 KiB [emitted] (id hint: vendors)
-  chunk (runtime: app) app.js (app) 672 bytes (javascript) 42 bytes (share-init) 18.8 KiB (runtime) [entry] [rendered]
+  chunk (runtime: app) app.js (app) 672 bytes (javascript) 42 bytes (share-init) 18.9 KiB (runtime) [entry] [rendered]
     > ./src/index.js app
-    runtime modules 18.8 KiB 14 modules
+    runtime modules 18.9 KiB 14 modules
     built modules 672 bytes (javascript) 42 bytes (share-init) [built]
       ./src/index.js 588 bytes [built] [code generated]
       external "mfeBBB@/dist/bbb/mfeBBB.js" 42 bytes [built] [code generated]
@@ -2107,12 +2109,12 @@ mfe-c:
 
 ```
 app:
-  asset src_bootstrap_js.js 13.1 KiB [emitted] [minimized] 1 related asset
-  asset node_modules_react_index_js.js 7.84 KiB [emitted] [minimized] 1 related asset
-  asset app.js 7.82 KiB [emitted] [minimized] (name: app)
-  chunk (runtime: app) app.js (app) 672 bytes (javascript) 42 bytes (share-init) 19.1 KiB (runtime) [entry] [rendered]
+  asset src_bootstrap_js.js 13.2 KiB [emitted] [minimized] 1 related asset
+  asset node_modules_react_index_js.js 7.85 KiB [emitted] [minimized] 1 related asset
+  asset app.js 7.81 KiB [emitted] [minimized] (name: app)
+  chunk (runtime: app) app.js (app) 672 bytes (javascript) 42 bytes (share-init) 19.2 KiB (runtime) [entry] [rendered]
     > ./src/index.js app
-    runtime modules 19.1 KiB 15 modules
+    runtime modules 19.2 KiB 15 modules
     built modules 672 bytes (javascript) 42 bytes (share-init) [built]
       ./src/index.js 588 bytes [built] [code generated]
       external "mfeBBB@/dist/bbb/mfeBBB.js" 42 bytes [built] [code generated]
@@ -2134,10 +2136,10 @@ app:
   app (webpack X.X.X) compiled successfully
 
 mfe-b:
-  asset vendors-node_modules_date-fns_index_js.js 70.4 KiB [emitted] [minimized] (id hint: vendors)
-  asset node_modules_react_index_js.js 7.84 KiB [emitted] [minimized] 1 related asset
-  asset mfeBBB.js 6.22 KiB [emitted] [minimized] (name: mfeBBB)
-  asset src-b_Component_js.js 669 bytes [emitted] [minimized]
+  asset vendors-node_modules_date-fns_index_js.js 70.3 KiB [emitted] [minimized] (id hint: vendors)
+  asset node_modules_react_index_js.js 7.85 KiB [emitted] [minimized] 1 related asset
+  asset mfeBBB.js 6.24 KiB [emitted] [minimized] (name: mfeBBB)
+  asset src-b_Component_js.js 712 bytes [emitted] [minimized] 1 related asset
   chunk (runtime: mfeBBB) mfeBBB.js (mfeBBB) 42 bytes (javascript) 84 bytes (share-init) 15.9 KiB (runtime) [entry] [rendered]
     > mfeBBB
     runtime modules 15.9 KiB 11 modules
@@ -2161,14 +2163,14 @@ mfe-b:
   mfe-b (webpack X.X.X) compiled successfully
 
 mfe-c:
-  asset vendors-node_modules_date-fns_index_js.js 70.4 KiB [emitted] [minimized] (id hint: vendors)
-  asset mfeCCC.js 6.88 KiB [emitted] [minimized] (name: mfeCCC)
-  asset node_modules_lodash_random_js.js 3.13 KiB [emitted] [minimized]
-  asset src-c_LazyComponent_js.js 704 bytes [emitted] [minimized]
-  asset src-c_Component_js.js 648 bytes [emitted] [minimized]
-  chunk (runtime: mfeCCC) mfeCCC.js (mfeCCC) 42 bytes (javascript) 84 bytes (share-init) 16.5 KiB (runtime) [entry] [rendered]
+  asset vendors-node_modules_date-fns_index_js.js 70.3 KiB [emitted] [minimized] (id hint: vendors)
+  asset mfeCCC.js 6.9 KiB [emitted] [minimized] (name: mfeCCC)
+  asset node_modules_lodash_random_js.js 3.11 KiB [emitted] [minimized]
+  asset src-c_LazyComponent_js.js 763 bytes [emitted] [minimized] 1 related asset
+  asset src-c_Component_js.js 699 bytes [emitted] [minimized] 1 related asset
+  chunk (runtime: mfeCCC) mfeCCC.js (mfeCCC) 42 bytes (javascript) 84 bytes (share-init) 16.6 KiB (runtime) [entry] [rendered]
     > mfeCCC
-    runtime modules 16.5 KiB 12 modules
+    runtime modules 16.6 KiB 12 modules
     built modules 42 bytes (javascript) 84 bytes (share-init) [built]
       container entry 42 bytes [built] [code generated]
       provide shared module (default) date-fns@4.4.0 = ../../node_modules/dat...(truncated) 42 bytes [built] [code generated]

@@ -38,7 +38,9 @@ With this bundle configuration, you would load your third party libraries, then 
 
 const path = require("path");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: {
@@ -715,13 +717,13 @@ webpack X.X.X compiled successfully
 assets by chunk 274 bytes (id hint: commons)
   asset commons-utility2_js.js 137 bytes [emitted] [minimized] (id hint: commons)
   asset commons-utility3_js.js 137 bytes [emitted] [minimized] (id hint: commons)
-asset pageA.js 898 bytes [emitted] [minimized] (name: pageA)
-asset pageB.js 893 bytes [emitted] [minimized] (name: pageB)
-asset pageC.js 877 bytes [emitted] [minimized] (name: pageC)
+asset pageA.js 905 bytes [emitted] [minimized] (name: pageA)
+asset pageB.js 900 bytes [emitted] [minimized] (name: pageB)
+asset pageC.js 884 bytes [emitted] [minimized] (name: pageC)
 asset vendor.js 151 bytes [emitted] [minimized] (name: vendor) (id hint: vendor)
-Entrypoint pageA 1.16 KiB = vendor.js 151 bytes commons-utility2_js.js 137 bytes pageA.js 898 bytes
-Entrypoint pageB 1.29 KiB = vendor.js 151 bytes commons-utility2_js.js 137 bytes commons-utility3_js.js 137 bytes pageB.js 893 bytes
-Entrypoint pageC 1.12 KiB = commons-utility2_js.js 137 bytes commons-utility3_js.js 137 bytes pageC.js 877 bytes
+Entrypoint pageA 1.17 KiB = vendor.js 151 bytes commons-utility2_js.js 137 bytes pageA.js 905 bytes
+Entrypoint pageB 1.29 KiB = vendor.js 151 bytes commons-utility2_js.js 137 bytes commons-utility3_js.js 137 bytes pageB.js 900 bytes
+Entrypoint pageC 1.13 KiB = commons-utility2_js.js 137 bytes commons-utility3_js.js 137 bytes pageC.js 884 bytes
 chunk (runtime: pageA, pageB, pageC) commons-utility2_js.js (id hint: commons) 28 bytes [initial] [rendered] split chunk (cache group: commons)
   > ./pageA pageA
   > ./pageB pageB

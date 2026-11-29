@@ -77,7 +77,9 @@ export function render(message) {
 
 const path = require("path");
 
-/** @type {import("../../").Configuration} */
+/** @import { Configuration } from "../../" */
+
+/** @type {Configuration} */
 const config = {
 	// The universal target: one compiler emits a single bundle that runs in the
 	// browser, web workers, Node.js, Electron and NW.js. Output is always ESM, so
@@ -372,8 +374,8 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.mjs 1.09 KiB [emitted] [javascript module] [minimized] (name: main)
-asset render_js.mjs 193 bytes [emitted] [javascript module] [minimized]
+asset output.mjs 1.08 KiB [emitted] [javascript module] [minimized] (name: main)
+asset render_js.mjs 185 bytes [emitted] [javascript module] [minimized]
 chunk (runtime: main) output.mjs (main) 1.16 KiB (javascript) 2.58 KiB (runtime) [entry] [rendered]
   > ./example.js main
   runtime modules 2.58 KiB 4 modules

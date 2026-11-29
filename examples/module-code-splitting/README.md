@@ -207,7 +207,7 @@ setTimeout(async () => {
 # dist/output.js (production)
 
 ```javascript
-var e,t,r,o={},a={};function n(e){var t=a[e];if(void 0!==t)return t.exports;var r=a[e]={exports:{}};return o[e](r,r.exports,n),r.exports}n.m=o,n.d=(e,t)=>{for(var r in t)n.o(t,r)&&!n.o(e,r)&&Object.defineProperty(e,r,{enumerable:!0,get:t[r]})},n.f={},n.e=e=>{var t=[];return n.f.j(e,t),Promise.all(t)},n.o=(e,t)=>Object.hasOwn(e,t),n.r=e=>Object.defineProperties(e,{[Symbol.toStringTag]:{value:"Module"},__esModule:{value:!0}}),e={481:()=>import("./dist/481.output.js")},t={792:0},r=e=>{let{__webpack_esm_ids__:r,__webpack_esm_modules__:o,__webpack_esm_runtime__:a}=e;var s,i=0;for(Object.assign(n.m,o),a&&a(n);i<r.length;i++)s=r[i],n.o(t,s)&&t[s]&&t[s][0](),t[s]=0},n.f.j=(o,a)=>{var s=n.o(t,o)?t[o]:void 0;if(0!==s)if(s)a.push(s[1]);else{var i=Promise.race([e[o]().then(r,e=>{throw 0!==t[o]&&(t[o]=void 0),e}),new Promise(e=>s=t[o]=[e])]);a.push(s[1]=i)}};const s=e=>console.log(e);setTimeout(async()=>{const e=await n.e(481).then(()=>n(481));s(e.value),e.increment(),e.increment(),e.increment(),s(e.value),await(async()=>{(await n.e(481).then(()=>n(481))).reset()})(),s(e.value)},100);
+var e={},_={};function r(n){var u=_[n];if(u!==void 0)return u.exports;var a=_[n]={exports:{}};return e[n](a,a.exports,r),a.exports}r.m=e,r.d=(e,_)=>{for(var n in _)if(r.o(_,n)&&!r.o(e,n))Object.defineProperty(e,n,{enumerable:!0,get:_[n]})},r.f={},r.e=e=>{var _=[];return r.f.j(e,_),Promise.all(_)},r.o=(e,_)=>Object.hasOwn(e,_),r.r=e=>Object.defineProperties(e,{[Symbol.toStringTag]:{value:`Module`},__esModule:{value:!0}});var u={481:()=>import("./dist/481.output.js")},a={792:0},i=e=>{let{__webpack_esm_ids__:_,__webpack_esm_modules__:n,__webpack_esm_runtime__:u}=e;var i,t=0;Object.assign(r.m,n);if(u)u(r);for(;t<_.length;t++){i=_[t];if(r.o(a,i)&&a[i])a[i][0]();a[i]=0}};r.f.j=(e,_)=>{var n=r.o(a,e)?a[e]:void 0;if(n!==0)if(n)_.push(n[1]);else{var t=Promise.race([u[e]().then(i,_=>{if(a[e]!==0)a[e]=void 0;throw _}),new Promise(_=>n=a[e]=[_])]);_.push(n[1]=t)}};let n=e=>console.log(e);setTimeout(async()=>{let e=await r.e(481).then(()=>r(481));n(e.value),e.increment(),e.increment(),e.increment(),n(e.value),await(async()=>{(await r.e(481).then(()=>r(481))).reset()})(),n(e.value)},100);
 ```
 
 # Info
@@ -238,7 +238,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.06 KiB [emitted] [javascript module] [minimized] (name: main)
+asset output.js 1.07 KiB [emitted] [javascript module] [minimized] (name: main)
 asset 481.output.js 209 bytes [emitted] [javascript module] [minimized]
 chunk (runtime: main) 481.output.js 146 bytes [rendered]
   > ./counter ./methods.js 2:8-27

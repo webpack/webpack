@@ -21,7 +21,9 @@ console.log(_);
 
 const path = require("path");
 
-/** @type {(env: "development" | "production") => import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {(env: "development" | "production") => Configuration} */
 const config = (env = "development") => ({
 	mode: env,
 	infrastructureLogging: {
@@ -67,9 +69,9 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 532 KiB [emitted] [minimized] [big] (name: main) 1 related asset
+asset output.js 537 KiB [emitted] [minimized] [big] (name: main) 1 related asset
 asset output.css 20 bytes [emitted] [minimized] (name: main)
-Entrypoint main [big] 532 KiB = output.js 532 KiB output.css 20 bytes
+Entrypoint main [big] 538 KiB = output.js 537 KiB output.css 20 bytes
 chunk (runtime: main) output.js, output.css (main) 2.23 MiB (javascript) 27 bytes (css) 1.29 KiB (runtime) [entry]
   > ./example.js main
   cached modules 2.23 MiB (javascript) 27 bytes (css) 1.29 KiB (runtime) [cached] 38 modules
@@ -77,11 +79,11 @@ chunk (runtime: main) output.js, output.css (main) 2.23 MiB (javascript) 27 byte
 WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
 This can impact web performance.
 Assets: 
-  output.js (532 KiB)
+  output.js (537 KiB)
 
 WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
 Entrypoints:
-  main (532 KiB)
+  main (538 KiB)
       output.js
       output.css
 

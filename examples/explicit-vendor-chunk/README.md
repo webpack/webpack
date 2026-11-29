@@ -6,7 +6,9 @@
 const path = require("path");
 const webpack = require("../../");
 
-/** @type {import("webpack").Configuration[]} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration[]} */
 const config = [
 	{
 		name: "vendor",
@@ -273,7 +275,7 @@ app:
 
 ```
 vendor:
-  asset vendor.js 293 bytes [emitted] [minimized] (name: main)
+  asset vendor.js 286 bytes [emitted] [minimized] (name: main)
   chunk (runtime: main) vendor.js (main) 65 bytes [entry] [rendered]
     > main
     dependent modules 53 bytes [dependent] 2 modules
@@ -283,8 +285,8 @@ vendor:
   vendor (webpack X.X.X) compiled successfully
 
 app:
-  asset pageB.js 288 bytes [emitted] [minimized] (name: pageB)
-  asset pageA.js 286 bytes [emitted] [minimized] (name: pageA)
+  asset pageB.js 290 bytes [emitted] [minimized] (name: pageB)
+  asset pageA.js 288 bytes [emitted] [minimized] (name: pageA)
   asset pageC.js 173 bytes [emitted] [minimized] (name: pageC)
   chunk (runtime: pageB) pageB.js (pageB) 144 bytes [entry] [rendered]
     > ./pageB pageB

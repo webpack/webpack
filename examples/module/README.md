@@ -84,7 +84,7 @@ export { increment as inc, print };
 # dist/output.js (production)
 
 ```javascript
-let o=0;function n(){o++}const c=o=>console.log(o);c(o),n(),n(),n(),c(o),o=0,c(o);export{n as inc,c as print};
+let e=0;function n(){e++}let t=e=>console.log(e);t(e),n(),n(),n(),t(e),e=0,t(e);export{n as inc,t as print};
 ```
 
 # Info
@@ -106,7 +106,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 110 bytes [emitted] [javascript module] [minimized] (name: main)
+asset output.js 108 bytes [emitted] [javascript module] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 453 bytes [entry] [rendered]
   > ./example.js main
   ./example.js + 2 modules 453 bytes [built] [code generated]

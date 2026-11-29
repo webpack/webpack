@@ -379,7 +379,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.49 KiB [emitted] [minimized] (name: main)
+asset output.js 2.5 KiB [emitted] [minimized] (name: main)
 asset 994.output.js 149 bytes [emitted] [minimized] (name: chunk-bar-baz0)
 asset 45.output.js 148 bytes [emitted] [minimized] (name: chunk-foo)
 asset 792.output.js 148 bytes [emitted] [minimized] (name: chunk-bar-baz2)

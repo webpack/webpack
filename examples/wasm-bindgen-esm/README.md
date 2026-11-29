@@ -387,7 +387,7 @@ webpack X.X.X compiled successfully
 
 ```
 asset d9d80d430272dc67db6b.wasm 14.8 KiB [emitted] [immutable] (auxiliary name: main)
-asset output.js 3.41 KiB [emitted] [minimized] (name: main)
+asset output.js 3.35 KiB [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 3.03 KiB (javascript) 14.8 KiB (webassembly) 3.65 KiB (runtime) [entry] [rendered]
   > ./example.js main
   runtime modules 3.65 KiB 4 modules

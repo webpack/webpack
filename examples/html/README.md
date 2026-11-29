@@ -33,6 +33,8 @@ const {
 	html: { HtmlModulesPlugin }
 } = require("../../");
 
+/** @import { Compiler, Configuration } from "../../" */
+
 // The modern icon set a web app ships: a legacy `favicon.ico`, an
 // `apple-touch-icon`, two manifest icons, and a theme color.
 const APPLE_TOUCH_SIZE = 180;
@@ -67,7 +69,7 @@ const pngToIco = (png) => {
 // and injects all the `<link>`/`<meta>` tags via the `injectTags` hook.
 class GenerateFaviconPlugin {
 	/**
-	 * @param {import("../../").Compiler} compiler the compiler
+	 * @param {Compiler} compiler the compiler
 	 */
 	apply(compiler) {
 		const NAME = "GenerateFaviconPlugin";
@@ -152,7 +154,7 @@ class GenerateFaviconPlugin {
 	}
 }
 
-/** @type {import("../../").Configuration} */
+/** @type {Configuration} */
 const config = {
 	// `target: "web"` makes the CSS generator emit `.css` chunks (for the
 	// `<link rel="stylesheet">` and the inline `<style>`).
@@ -382,14 +384,14 @@ assets by path *.png 77.9 KiB
   asset icon-192.png 14.6 KiB [emitted]
   asset icon-512.png 14.6 KiB [emitted]
 assets by path *.js 1.13 KiB
-  asset app.js 985 bytes [emitted] [minimized] (name: src-index-1)
+  asset app.js 984 bytes [emitted] [minimized] (name: src-index-1)
   asset index.js 171 bytes [emitted] [minimized] (name: src-index-2)
 asset favicon.ico 14.6 KiB [emitted]
 asset index.html 712 bytes [emitted] [minimized] (auxiliary name: page)
 asset manifest.webmanifest 208 bytes [emitted]
 asset styles.css 40 bytes [emitted] [minimized] (name: src-index-0)
 Entrypoint page (34.9 KiB) = 3 auxiliary assets
-Entrypoint src-index-1 985 bytes (14.6 KiB) = app.js 1 auxiliary asset
+Entrypoint src-index-1 984 bytes (14.6 KiB) = app.js 1 auxiliary asset
 Entrypoint src-index-2 171 bytes = index.js
 Entrypoint src-index-0 40 bytes = styles.css
 chunk (runtime: src-index-0) styles.css (src-index-0) 64 bytes (css) 0 bytes (runtime) [entry] [rendered]

@@ -87,7 +87,9 @@ export default function createModule(moduleArg = {}) {
 ```javascript
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	module: {
@@ -410,7 +412,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.24 KiB [emitted] [minimized] (name: main)
+asset output.js 2.23 KiB [emitted] [minimized] (name: main)
 asset f5155e54cc54c8650d10.module.wasm 96 bytes [emitted] [immutable] (auxiliary name: main)
 chunk (runtime: main) output.js (main) 1.74 KiB (javascript) 96 bytes (webassembly) 3.04 KiB (runtime) [entry] [rendered]
   > ./example.js main

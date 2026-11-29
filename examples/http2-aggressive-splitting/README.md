@@ -18,7 +18,9 @@ The backward compatibility (non-HTTP2 client) improves with bigger `maxSize`, as
 const path = require("path");
 const webpack = require("../../");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: "./example",
@@ -66,13 +68,13 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset 09d0b9a1209678a18d1f.js 9.29 KiB [emitted] [immutable] [minimized] (name: main) 1 related asset
-asset 6fcd480c1a739bce1c23.js 3.89 KiB [emitted] [immutable] [minimized] 1 related asset
-chunk (runtime: main) 6fcd480c1a739bce1c23.js 8.48 KiB [rendered]
+asset a041e2751e3d7f653dcf.js 9.31 KiB [emitted] [immutable] [minimized] (name: main) 1 related asset
+asset 62c951b680dd45d4781c.js 3.88 KiB [emitted] [immutable] [minimized] 1 related asset
+chunk (runtime: main) 62c951b680dd45d4781c.js 8.48 KiB [rendered]
   > react-dom ./example.js 2:0-22
   dependent modules 7.15 KiB [dependent] 1 module
   ../../node_modules/react-dom/index.js 1.33 KiB [built] [code generated]
-chunk (runtime: main) 09d0b9a1209678a18d1f.js (main) 17.8 KiB (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) a041e2751e3d7f653dcf.js (main) 17.8 KiB (javascript) 4.72 KiB (runtime) [entry] [rendered]
   > ./example main
   runtime modules 4.72 KiB 6 modules
   dependent modules 17.8 KiB [dependent] 2 modules
