@@ -2248,6 +2248,26 @@ describe("SourceProcessor — node path edits", () => {
 		).toBe("<a x='2&amp;\"'><?q new?></a>");
 	});
 
+	it("edits a document with an XML declaration", () => {
+		const declared = fixture(
+			"xml",
+			"source-processor-node-path-edits-edits-a-document-with-an-xml-declaration"
+		);
+		/** @type {Record<number, (path: HtmlPath) => void>} */
+		const visitors = {
+			[NodeType.Element]: (path) => {
+				if (on(path, "b")) path.setName("c");
+			}
+		};
+		// Minifying drops a declaration stating only the defaults.
+		expect(edited(declared, visitors, "minify", { xml: true })).toBe(
+			"<a><c/></a>"
+		);
+		expect(edited(declared, visitors, "beautify", { xml: true })).toBe(
+			'<?xml version="1.0"?><a><c/></a>'
+		);
+	});
+
 	it("parses markup as the content of a foreign element or a fragment", () => {
 		expect(
 			edited(
