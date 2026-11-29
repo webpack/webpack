@@ -38679,7 +38679,10 @@ declare interface WorkerOptions {
 declare interface WorkerRunOptions {
 	[index: string]: never;
 }
-declare interface WorkerTask<M extends WorkerModule, K extends string> {
+declare interface WorkerTask<
+	M extends Record<string, unknown>,
+	K extends string
+> {
 	/**
 	 * name of the export to call
 	 */
