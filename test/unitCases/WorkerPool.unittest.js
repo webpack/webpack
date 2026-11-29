@@ -114,10 +114,45 @@ describe("WorkerPool", () => {
 			expect(await pool.run(TARGET, "echo", [fn])).toEqual([fn]);
 		});
 
-		it("rejects an invalid method instead of throwing", async () => {
+		it("rejects invalid task shapes instead of throwing", async () => {
 			const pool = createPool({ max: 0 });
 			const worker = new Worker(pool, TARGET);
 			await expect(worker.run("")).rejects.toThrow(TypeError);
+			await expect(worker.run({ method: "", args: [] })).rejects.toThrow(
+				TypeError
+			);
+			await expect(
+				worker.run(/** @type {EXPECTED_ANY} */ (null))
+			).rejects.toThrow(TypeError);
+			await expect(
+				worker.run({
+					method: "add",
+					args: /** @type {EXPECTED_ANY} */ ("not an array")
+				})
+			).rejects.toThrow(TypeError);
+			await expect(
+				worker.run(/** @type {EXPECTED_ANY} */ ({ method: "info" }))
+			).rejects.toThrow(/'task.args' must be an array/);
+			await expect(
+				worker.run(
+					{ method: "add", args: [1, 2] },
+					/** @type {EXPECTED_ANY} */ (null)
+				)
+			).rejects.toThrow(/'options' must be an object/);
+			await expect(
+				worker.run(
+					{ method: "add", args: [1, 2] },
+					/** @type {EXPECTED_ANY} */ ({ maxRetries: 0 })
+				)
+			).rejects.toThrow(/no supported fields/);
+			await expect(
+				// @ts-expect-error task mode takes at most one options argument
+				worker.run({ method: "add", args: [1, 2] }, {}, {})
+			).rejects.toThrow(/at most one options argument/);
+			const args = [1, 2];
+			const result = worker.run({ method: "add", args });
+			args[0] = 99;
+			expect(await result).toBe(3);
 			await pool.end();
 		});
 
@@ -209,9 +244,11 @@ describe("WorkerPool", () => {
 			expect(compiler.worker(TARGET)).toBe(worker);
 			expect(worker._pool.options.max).toBe(0);
 			expect(worker._pool.options.strictClone).toBe(false);
-			expect(await worker.run("add", 1, 2)).toBe(3);
-			expect((await worker.run("info")).threadId).toBe(threadId);
-			expect((await worker.run("echo", fn))[0]).toBe(fn);
+			expect(await worker.run({ method: "add", args: [1, 2] })).toBe(3);
+			expect((await worker.run({ method: "info", args: [] })).threadId).toBe(
+				threadId
+			);
+			expect((await worker.run({ method: "echo", args: [fn] }))[0]).toBe(fn);
 			await new Promise((resolve, reject) => {
 				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
 			});
@@ -270,7 +307,9 @@ describe("WorkerPool", () => {
 			await many._pool.end();
 
 			const inline = workerFor({ max: 0 });
-			expect(await inline.run("info")).toEqual(callerThread());
+			expect(await inline.run({ method: "info", args: [] })).toEqual(
+				callerThread()
+			);
 			await inline._pool.release();
 		});
 
@@ -285,6 +324,12 @@ describe("WorkerPool", () => {
 
 			expect(worker).toBeInstanceOf(Worker);
 			expect(await worker.run("add", 1, 2)).toBe(3);
+			expect(await worker.run("echo")).toEqual([]);
+			// quick mode has no options slot: an object is the first argument
+			expect(await worker.run("echo", { maxRetries: 0 })).toEqual([
+				{ maxRetries: 0 }
+			]);
+			expect(await worker.run({ method: "add", args: [1, 2] }, {})).toBe(3);
 
 			// the facade can name the module's exports for checked calls
 			const typed =
@@ -292,13 +337,16 @@ describe("WorkerPool", () => {
 					worker
 				);
 			expect(await typed.run("add", 1, 2)).toBe(3);
+			expect(await typed.run({ method: "add", args: [1, 2] })).toBe(3);
 
 			// exports may include constants; async methods unwrap their promise
 			const typedAsync = /** @type {import("../../lib/worker/Worker")<{
 					version: string,
 					addAsync: (a: number, b: number) => Promise<number>
-				}>} */ (worker);
-			expect(await typedAsync.run("addAsync", 1, 2)).toBe(3);
+				}>} */ (/** @type {unknown} */ (worker));
+			expect(await typedAsync.run({ method: "addAsync", args: [1, 2] })).toBe(
+				3
+			);
 			await worker._pool.end();
 		});
 
@@ -337,7 +385,7 @@ describe("WorkerPool", () => {
 				shutdowns++;
 			});
 			const worker = compiler.worker(TARGET);
-			await worker.run("add", 1, 2);
+			await worker.run({ method: "add", args: [1, 2] });
 			await Promise.all([
 				new Promise((resolve, reject) => {
 					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
@@ -413,11 +461,10 @@ describe("WorkerPool", () => {
 				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
 			});
 			await expect(
-				/** @type {import("../../lib/worker/Worker")} */ (early).run(
-					"add",
-					1,
-					2
-				)
+				/** @type {import("../../lib/worker/Worker")} */ (early).run({
+					method: "add",
+					args: [1, 2]
+				})
 			).rejects.toThrow("The worker pool is ending");
 		});
 
@@ -443,7 +490,7 @@ describe("WorkerPool", () => {
 				child.close((err) => (err ? reject(err) : resolve(undefined)));
 			});
 			expect(child.worker(TARGET)).toBe(worker);
-			expect(await worker.run("add", 1, 2)).toBe(3);
+			expect(await worker.run({ method: "add", args: [1, 2] })).toBe(3);
 			await new Promise((resolve, reject) => {
 				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
 			});
@@ -462,7 +509,7 @@ describe("WorkerPool", () => {
 			});
 
 			expect(compiler.worker(TARGET)).toBe(worker);
-			await expect(worker.run("add", 1, 2)).rejects.toThrow(
+			await expect(worker.run({ method: "add", args: [1, 2] })).rejects.toThrow(
 				"The worker pool is ending"
 			);
 		});
@@ -482,7 +529,7 @@ describe("WorkerPool", () => {
 				expect(compiler._workerFarm).toBeUndefined();
 				const worker = compiler.worker(TARGET);
 				expect(worker._pool.options.max).toBe(0);
-				expect(await worker.run("add", 1, 2)).toBe(3);
+				expect(await worker.run({ method: "add", args: [1, 2] })).toBe(3);
 				const stats = await new Promise((resolve, reject) => {
 					compiler.run((err, stats) => {
 						if (err) return reject(err);
@@ -1297,7 +1344,9 @@ describe("WorkerPool", () => {
 			/** @type {unknown} */
 			let result;
 			const compiler = createCompiler(async (compiler) => {
-				result = await compiler.worker(TARGET).run("crash");
+				result = await compiler
+					.worker(TARGET)
+					.run({ method: "crash", args: [] });
 			});
 			compiler.options.experiments.threads = { max: 1, maxRetries: 1 };
 			/** @type {string[]} */
@@ -1321,13 +1370,15 @@ describe("WorkerPool", () => {
 
 		it("keeps each compiler's retry policy on the shared pool", async () => {
 			const first = createCompiler(async (compiler) => {
-				await compiler.worker(TARGET).run("add", 1, 2);
+				await compiler.worker(TARGET).run({ method: "add", args: [1, 2] });
 			});
 			first.options.experiments.threads = { max: 1, maxRetries: 3 };
 			/** @type {unknown} */
 			let result;
 			const second = createCompiler(async (compiler) => {
-				result = await compiler.worker(TARGET).run("crash");
+				result = await compiler
+					.worker(TARGET)
+					.run({ method: "crash", args: [] });
 			});
 			second.options.experiments.threads = { max: 1, maxRetries: 0 };
 			/** @type {string[]} */
@@ -1395,7 +1446,7 @@ describe("WorkerPool", () => {
 
 		it("stops keeping threads alive once watching closes", async () => {
 			const compiler = createCompiler(async (compiler) => {
-				await compiler.worker(TARGET).run("add", 1, 2);
+				await compiler.worker(TARGET).run({ method: "add", args: [1, 2] });
 			});
 			const farm = /** @type {import("../../lib/worker/WorkerFarm")} */ (
 				compiler._workerFarm
@@ -1428,10 +1479,14 @@ describe("WorkerPool", () => {
 				const worker = /** @type {InfoWorker} */ (compiler.worker(TARGET));
 				// an idle gap longer than the timeout must not cost a respawn
 				worker._pool.options.idleTimeout = 20;
-				threadIds.push((await worker.run("info")).threadId);
+				threadIds.push(
+					(await worker.run({ method: "info", args: [] })).threadId
+				);
 				await sleep(100);
 				const other = /** @type {InfoWorker} */ (compiler.worker(OTHER));
-				threadIds.push((await other.run("info")).threadId);
+				threadIds.push(
+					(await other.run({ method: "info", args: [] })).threadId
+				);
 			});
 			try {
 				await run(compiler);
@@ -1482,7 +1537,9 @@ describe("WorkerPool", () => {
 			await close(a);
 			// the other compiler still runs on the shared threads
 			expect(pool.ending).toBe(false);
-			expect(await b.worker(TARGET).run("add", 1, 2)).toBe(3);
+			expect(await b.worker(TARGET).run({ method: "add", args: [1, 2] })).toBe(
+				3
+			);
 			await close(b);
 			expect(pool.ending).toBe(true);
 			// a new compiler starts a fresh pool
@@ -1550,7 +1607,9 @@ describe("WorkerPool", () => {
 								compilation.hooks.processAssets.tapPromise("test", async () => {
 									const worker = compiler.worker(TARGET);
 									await Promise.all(
-										[1, 2, 3, 4].map((n) => worker.run("sleep", n * 5))
+										[1, 2, 3, 4].map((n) =>
+											worker.run({ method: "sleep", args: [n * 5] })
+										)
 									);
 								});
 							});
@@ -1661,12 +1720,16 @@ describe("WorkerPool", () => {
 
 				expect(threaded).not.toBe(inline);
 				expect(compiler.worker(TARGET, { numWorkers: 1 })).toBe(threaded);
-				expect((await threaded.run("info")).isMainThread).toBe(false);
-				expect(await inline.run("info")).toEqual(callerThread());
+				expect(
+					(await threaded.run({ method: "info", args: [] })).isMainThread
+				).toBe(false);
+				expect(await inline.run({ method: "info", args: [] })).toEqual(
+					callerThread()
+				);
 				expect(
 					await /** @type {InfoWorker} */ (
 						compiler.worker(TARGET, { numWorkers: 0 })
-					).run("info")
+					).run({ method: "info", args: [] })
 				).toEqual(callerThread());
 				// the configured pool is still the inline one
 				expect(compiler._getWorkerPool()).toBe(inline._pool);
@@ -1709,12 +1772,16 @@ describe("WorkerPool", () => {
 					);
 					// created mid-build: the gap must not cost a respawn
 					worker._pool.options.idleTimeout = 20;
-					threadIds.push((await worker.run("info")).threadId);
+					threadIds.push(
+						(await worker.run({ method: "info", args: [] })).threadId
+					);
 					await sleep(100);
 					const other = /** @type {InfoWorker} */ (
 						compiler.worker(OTHER, { numWorkers: 1 })
 					);
-					threadIds.push((await other.run("info")).threadId);
+					threadIds.push(
+						(await other.run({ method: "info", args: [] })).threadId
+					);
 				});
 				try {
 					await new Promise((resolve, reject) => {
@@ -1733,7 +1800,9 @@ describe("WorkerPool", () => {
 
 		itWithCores("keeps the threads between watch rebuilds", async () => {
 			const compiler = createCompiler(undefined, async (compiler) => {
-				await compiler.worker(TARGET, { numWorkers: 1 }).run("add", 1, 2);
+				await compiler
+					.worker(TARGET, { numWorkers: 1 })
+					.run({ method: "add", args: [1, 2] });
 			});
 			try {
 				/** @type {import("../../lib/watch/Watching") | undefined} */

@@ -38629,6 +38629,14 @@ declare abstract class Worker<
 		method: K,
 		...args: Parameters<Extract<M[K], (...args: never[]) => void>>
 	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
+
+	/**
+	 * Calls one export with an explicit task and per-call options.
+	 */
+	run<K extends string>(
+		task: WorkerTask<M, K>,
+		options?: WorkerRunOptions
+	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
 }
 
 /**
@@ -38662,6 +38670,25 @@ declare interface WorkerOptions {
 	 * without `experiments.threads`, run on up to this many threads (at most one less than the CPUs) instead of inline; `0` runs inline. Ignored when `experiments.threads` is set, which configures the threads.
 	 */
 	numWorkers?: number;
+}
+
+/**
+ * Per-call options. Reserved for transfer, cancellation and timing controls;
+ * no field is supported yet.
+ */
+declare interface WorkerRunOptions {
+	[index: string]: never;
+}
+declare interface WorkerTask<M extends WorkerModule, K extends string> {
+	/**
+	 * name of the export to call
+	 */
+	method: K;
+
+	/**
+	 * arguments
+	 */
+	args: Parameters<Extract<M[K], (...args: never[]) => void>>;
 }
 
 /**
