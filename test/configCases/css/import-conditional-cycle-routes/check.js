@@ -1,0 +1,52 @@
+const fs = __non_webpack_require__("fs");
+const path = __non_webpack_require__("path");
+
+/**
+ * @param {string} name entry name
+ * @returns {string} the css file of that entry
+ */
+const readCss = (name) =>
+	fs.readFileSync(path.join(__dirname, `bundle${__STATS_I__}-${name}.css`), "utf-8");
+
+/**
+ * @param {string} css the stylesheet text
+ * @returns {string[]} its rules in order, each with the condition it is under
+ */
+const rules = (css) =>
+	Array.from(
+		css.matchAll(/(?:(@layer foo|@media screen) \{\s*)?\.([a-z]+) \{/g),
+		([, condition, name]) => (condition ? `${condition} ${name}` : name)
+	);
+
+/**
+ * @param {EXPECTED_ANY=} order the namespace of order.css
+ * @param {EXPECTED_ANY=} witness the namespace of witness.css
+ */
+export default (order, witness) => {
+	it(`should order and keep the copies a route without a cycle reaches (${EXPORT_TYPE})`, () => {
+		if (EXPORT_TYPE === "link") {
+			// each stylesheet once, where a route without a cycle first reaches it
+			expect(rules(readCss("order"))).toEqual(["b", "a", "d", "@layer foo a", "c"]);
+			expect(rules(readCss("witness"))).toEqual([
+				"y",
+				"x",
+				"b",
+				"a",
+				"@media screen a"
+			]);
+			return;
+		}
+		// merged text keeps the first and the last place of each stylesheet
+		expect(rules(order.default)).toEqual(["b", "a", "d", "@layer foo a", "b", "c"]);
+		expect(rules(witness.default)).toEqual([
+			"y",
+			"x",
+			"b",
+			"a",
+			"@media screen a",
+			"y",
+			"x",
+			"b"
+		]);
+	});
+};
