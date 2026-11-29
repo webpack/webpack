@@ -40546,6 +40546,31 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-writes-p-title-a-amp-b-c-2 tokenizes 1`] = `"attr[3,8|10,15]\\" open[0,17|1,2] text[17,18] end=18"`;
 
+exports[`HTML syntax — invariants source-processor-beautifying-keeps-a-pre-text-after-an-ignored-end-tag-stable parses 1`] = `
+"| <html>
+|   <head>
+|   <body>
+|     <pre>
+|       \\"
+>\\""
+`;
+
+exports[`HTML syntax — invariants source-processor-beautifying-keeps-a-pre-text-after-an-ignored-end-tag-stable parses 2`] = `"warning[0,5]:expected-doctype-but-got-start-tag warning[5,11]:unexpected-end-tag warning[13,13]:expected-closing-tag-but-got-eof"`;
+
+exports[`HTML syntax — invariants source-processor-beautifying-keeps-a-pre-text-after-an-ignored-end-tag-stable prints {"mode":"beautify"} 1`] = `
+"<pre>
+
+></pre>"
+`;
+
+exports[`HTML syntax — invariants source-processor-beautifying-keeps-a-pre-text-after-an-ignored-end-tag-stable prints {"mode":"minify"} 1`] = `
+"<pre>
+
+></pre>"
+`;
+
+exports[`HTML syntax — invariants source-processor-beautifying-keeps-a-pre-text-after-an-ignored-end-tag-stable tokenizes 1`] = `"open[0,5|1,4] close[5,11|7,10] text[11,13] end=13"`;
+
 exports[`HTML syntax — invariants source-processor-beautifying-should-beautify-a-foreign-script parses 1`] = `
 "| <html>
 |   <head>
