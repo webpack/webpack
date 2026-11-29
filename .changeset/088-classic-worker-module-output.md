@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep `type: "classic"` workers runnable as scripts under `output.module`.
+Run `type: "classic"` workers as scripts under `output.module`, and skip resource hints in workers.

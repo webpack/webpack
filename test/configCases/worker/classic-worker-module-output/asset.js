@@ -1,1 +1,4 @@
-export const legacyUrl = new URL("./legacy.js", import.meta.url).href;
+export const legacyUrl = new URL(
+	/* webpackPrefetch: true */ "./legacy.js",
+	import.meta.url
+).href;

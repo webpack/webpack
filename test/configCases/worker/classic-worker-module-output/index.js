@@ -30,7 +30,7 @@ it("should keep the classic type and emit the worker as a script", () => {
 		path.join(__STATS__.outputPath, "classic-worker.js"),
 		"utf8"
 	);
-	expect(worker).not.toMatch(/^\s*(import|export)\s/m);
+	expect(worker).not.toMatch(/^(\/\*{6}\/)?\s*(import|export)\s/m);
 	expect(worker).not.toContain("import.meta");
 	expect(
 		fs.readdirSync(__STATS__.outputPath).filter((file) => file.includes("lazy"))

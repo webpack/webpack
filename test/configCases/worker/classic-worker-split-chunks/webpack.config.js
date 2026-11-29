@@ -10,7 +10,6 @@ module.exports = {
 		filename: "[name].mjs"
 	},
 	optimization: {
-		emitOnErrors: true,
 		splitChunks: {
 			chunks: "all",
 			minSize: 0

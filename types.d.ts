@@ -32276,16 +32276,13 @@ declare abstract class RuntimeTemplate {
 	 * Whether a `type: "classic"` worker runs code generated for this runtime. Its chunk
 	 * is a script, where `import.meta` does not parse, so no analyzable form may reach it.
 	 */
-	isClassicWorkerRuntime(runtime: RuntimeSpec): boolean;
+	isClassicWorkerRuntime(runtime?: RuntimeSpec): boolean;
 
 	/**
 	 * Keeps the runtime form in code a classic worker runs, recording why on the module.
 	 * Asked beside `supportsAnalyzable`, whose other answers don't vary by runtime.
 	 */
-	classicWorkerBailout(
-		module: undefined | Module,
-		runtime: RuntimeSpec
-	): boolean;
+	classicWorkerBailout(module?: Module, runtime?: RuntimeSpec): boolean;
 
 	/**
 	 * `output.publicPath` as the constant it will be, for code that would otherwise read
@@ -32865,7 +32862,8 @@ declare abstract class RuntimeTemplate {
 		overridePublicPath: undefined | string,
 		chunk: Chunk,
 		module: Module,
-		chunkGraph: ChunkGraph
+		chunkGraph: ChunkGraph,
+		runtime?: RuntimeSpec
 	): null | string;
 
 	/**
@@ -39101,6 +39099,11 @@ declare namespace exports {
 		 * module uses top-level `for await...of` or `await using`, which can't be lowered to a generator
 		 */
 		usesTopLevelAwaitForOf?: boolean;
+
+		/**
+		 * module keeps an `import.meta` access as written, which only parses in a module
+		 */
+		nativeImportMeta?: boolean;
 
 		/**
 		 * what the build recorded for stats and the performance hints to report
