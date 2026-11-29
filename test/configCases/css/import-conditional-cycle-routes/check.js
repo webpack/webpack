@@ -26,8 +26,9 @@ const rules = (css) => {
 /**
  * @param {EXPECTED_ANY=} order the namespace of order.css
  * @param {EXPECTED_ANY=} witness the namespace of witness.css
+ * @param {EXPECTED_ANY=} sized the namespace of sized.css
  */
-export default (order, witness) => {
+export default (order, witness, sized) => {
 	it(`should order and keep the copies a route without a cycle reaches (${EXPORT_TYPE})`, () => {
 		if (EXPORT_TYPE === "link") {
 			// each stylesheet once, where a route without a cycle first reaches it
@@ -54,6 +55,22 @@ export default (order, witness) => {
 			"b",
 			"a",
 			"@media screen a",
+			"y",
+			"x",
+			"b"
+		]);
+		// `sized-a.css` layer(foo) first comes after `sized-d.css`
+		expect(rules(sized.default)).toEqual([
+			"y",
+			"x",
+			"b",
+			"a",
+			"d",
+			"@layer foo y",
+			"@layer foo x",
+			"@layer foo b",
+			"@layer foo a",
+			"@layer foo a",
 			"y",
 			"x",
 			"b"
