@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "[o]?",
+		"presets": ["default"],
+		"why": "a fold opening its statement with an object takes parentheses around what it opens; printed again, the object is written there and takes them alone, as long"
+	}
+]

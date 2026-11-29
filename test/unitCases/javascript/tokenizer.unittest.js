@@ -23,6 +23,18 @@ const acornPort = /** @type {ParserExports} */ (/** @type {unknown} */ (acorn));
 
 describe("WebpackParser", () => {
 	describe("token context (finishToken exprAllowed)", () => {
+		it("should keep a class context past a `?:` in its `extends`", () => {
+			// acorn's colon hook pops the class context there and reads a regexp
+			const source = fixture(
+				"javascript",
+				"parser-division-after-an-operand-a-class-with-a-conditional-in-extends"
+			);
+			const labels = [...Parser.tokenizer(source, { ecmaVersion: "latest" })]
+				.map((token) => token.type.label)
+				.filter((label) => label === "/" || label === "regexp");
+			expect(labels).toEqual(["/", "/", "/", "/", "/", "/", "regexp"]);
+		});
+
 		it("should re-read a `/=` the tokenizer took for division as a regexp", () => {
 			// `await` and a block's `}` leave the tokenizer guessing division, but
 			// an expression belongs there, so the spec reads a regexp (acorn throws)

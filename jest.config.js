@@ -82,9 +82,9 @@ const config = {
 const partsArg = process.argv.find((arg) => arg.startsWith("--parts="));
 const partsValue = partsArg ? partsArg.slice("--parts=".length) : "1";
 
-// What one part of test262 takes at its peak: 1.6 GB of heap, plus coverage
-// and the code outside the heap. More parts than this fits swap, then die.
-const PART_MEMORY = 3.5 * 1024 ** 3;
+// What one part of test262 takes at its peak with coverage on Node.js 26: about
+// 4.3 GB resident. More parts than this fits swap, then die.
+const PART_MEMORY = 4.5 * 1024 ** 3;
 
 /**
  * Counts the parts `--parts=auto` runs on this machine: one per core, as long
