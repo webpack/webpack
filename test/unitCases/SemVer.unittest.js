@@ -185,6 +185,23 @@ describe("SemVer", () => {
 				}
 			});
 		}
+
+		it("stays linear on long runs of whitespace", () => {
+			const blanks = " ".repeat(40000);
+			const start = Date.now();
+			for (const range of [`1${blanks}x`, `1${blanks}|`, `1${blanks}-`]) {
+				try {
+					parseRange(range);
+				} catch (_err) {
+					// only the time it takes matters here
+				}
+			}
+			expect(parseRange(`5${blanks}||${blanks}6`)).toEqual(
+				parseRange("5 || 6")
+			);
+			expect(parseRange(`1${blanks}-${blanks}2`)).toEqual(parseRange("1 - 2"));
+			expect(Date.now() - start).toBeLessThan(500);
+		});
 	});
 
 	describe("rangeToString", () => {
