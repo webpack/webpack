@@ -51,6 +51,7 @@ describe("HtmlInlineStyleDependency", () => {
 			`color:red;${" ".repeat(200000)}background:red\n`
 		);
 		expect(seconds).toBeLessThan(5);
+		expect(code.startsWith('<div style="color:red;')).toBe(true);
 		expect(code.endsWith(' background:red">')).toBe(true);
 	});
 });
