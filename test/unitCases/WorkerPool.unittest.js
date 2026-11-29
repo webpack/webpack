@@ -23,7 +23,7 @@ const THEN = path.resolve(__dirname, "../fixtures/worker-pool/then.js");
 
 /** @typedef {import("../../lib/worker/WorkerPool").WorkerPoolOptions} WorkerPoolOptions */
 /** @typedef {import("../../lib/worker/protocol").CloneableValue} CloneableValue */
-/** @typedef {typeof import("../fixtures/worker-pool/worker.js")} WorkerFixture */
+/** @typedef {{ infoAfter: (ms: number) => { threadId: number } }} WorkerFixture */
 
 /**
  * @param {Partial<WorkerPoolOptions>=} options overrides
