@@ -12,11 +12,16 @@ const readCss = (name) =>
  * @param {string} css the stylesheet text
  * @returns {string[]} its rules in order, each with the condition it is under
  */
-const rules = (css) =>
-	Array.from(
-		css.matchAll(/(?:(@layer foo|@media screen) \{\s*)?\.([a-z]+) \{/g),
-		([, condition, name]) => (condition ? `${condition} ${name}` : name)
-	);
+const rules = (css) => {
+	const pattern = /(?:(@layer foo|@media screen) \{\s*)?\.([a-z]+) \{/g;
+	/** @type {string[]} */
+	const found = [];
+	let match;
+	while ((match = pattern.exec(css)) !== null) {
+		found.push(match[1] ? `${match[1]} ${match[2]}` : match[2]);
+	}
+	return found;
+};
 
 /**
  * @param {EXPECTED_ANY=} order the namespace of order.css
