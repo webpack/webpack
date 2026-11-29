@@ -117,6 +117,38 @@ describe("WorkerPool", () => {
 			expect(await pool.run(TARGET, "echo", [fn])).toEqual([fn]);
 		});
 
+		// Bun has structuredClone but does not implement v8.Serializer.
+		const itV8 = process.versions.bun ? it.skip : it;
+		itV8("preserves shared buffers without structuredClone", async () => {
+			const descriptor = Object.getOwnPropertyDescriptor(
+				global,
+				"structuredClone"
+			);
+			Object.defineProperty(global, "structuredClone", {
+				configurable: true,
+				value: undefined
+			});
+			const pool = createPool({ max: 0 });
+			try {
+				const buffer = new ArrayBuffer(8);
+				const view = new Uint8Array(buffer, 2, 4);
+				const result = /** @type {[ArrayBuffer, Uint8Array]} */ (
+					await pool.run(TARGET, "echo", [buffer, view])
+				);
+				expect(result[1].buffer === result[0]).toBe(true);
+				expect(result[1].byteOffset).toBe(2);
+				expect(result[1].byteLength).toBe(4);
+				expect(result[0]).not.toBe(buffer);
+			} finally {
+				if (descriptor) {
+					Object.defineProperty(global, "structuredClone", descriptor);
+				} else {
+					Reflect.deleteProperty(global, "structuredClone");
+				}
+				await pool.end();
+			}
+		});
+
 		it("rejects invalid task shapes instead of throwing", async () => {
 			const pool = createPool({ max: 0 });
 			const worker = new Worker(pool, TARGET);
@@ -1433,6 +1465,57 @@ describe("WorkerPool", () => {
 				);
 			return compiler;
 		};
+
+		it.each([
+			{ max: 0, crash: false },
+			{ max: 1, crash: false },
+			{ max: 1, crash: true }
+		])(
+			"preserves buffers shared by views at max $max with crash $crash",
+			async ({ max, crash }) => {
+				const compiler = createCompiler(async (compiler) => {
+					const worker = compiler.worker(TARGET);
+					const buffer = new ArrayBuffer(16);
+					const view = new Uint8Array(buffer, 4, 4);
+					const result =
+						/** @type {{ buffer: ArrayBuffer, view: Uint8Array, dataView: DataView, bufferView: Uint8Array, observed: number }} */ (
+							await worker.run(
+								"mutateBufferViews",
+								buffer,
+								view,
+								new DataView(buffer, 4, 4),
+								Buffer.from(buffer, 4, 4),
+								crash
+							)
+						);
+					expect(result.observed).toBe(42);
+					for (const clonedView of [
+						result.view,
+						result.dataView,
+						result.bufferView
+					]) {
+						expect(clonedView.buffer).toBe(result.buffer);
+						expect(clonedView.byteOffset).toBe(4);
+						expect(clonedView.byteLength).toBe(4);
+					}
+					expect(result.view).toBeInstanceOf(Uint8Array);
+					expect(result.bufferView).toBeInstanceOf(Uint8Array);
+					result.view[1] = 43;
+					expect(result.dataView.getUint8(1)).toBe(43);
+					expect(result.bufferView[1]).toBe(43);
+					expect(new Uint8Array(result.buffer)[5]).toBe(43);
+					expect(result.buffer).not.toBe(buffer);
+					expect([...view]).toEqual([0, 0, 0, 0]);
+				});
+				compiler.options.experiments.threads = { max, maxRetries: 0 };
+				compiler.hooks.infrastructureLog.tap("test", () => true);
+				try {
+					await run(compiler);
+				} finally {
+					await close(compiler);
+				}
+			}
+		);
 
 		it.each([0, 1])(
 			"preserves errors with unreadable fields without retries at max %i",

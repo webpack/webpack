@@ -238,7 +238,7 @@ Ordering rules:
 
 A call runs inline when `max === 0`, or when a pool is used on a runtime without `worker_threads`.
 
-Inline requires the module on the main thread, caches it, and calls the method. With `strictClone`, arguments and results go through `v8.serialize` / `v8.deserialize`, which approximates structured clone for the values tests cover; it does not model `MessagePort` or transfer. With threads on, the compiler passes `strictClone: true`, so inline calls (`max: 0`) reject values the thread path cannot clone. With threads off or without `worker_threads`, it passes `strictClone: false`: a call is a plain call, with no clone and no extra cost.
+Inline requires the module on the main thread, caches it, and calls the method. With `strictClone`, arguments and results go through `structuredClone`, or the basic `v8.Serializer` and `v8.deserialize` on older Node versions. Both preserve buffers shared by multiple views; the inline path does not transfer ownership or support `MessagePort`. With threads on, the compiler passes `strictClone: true`, so inline calls (`max: 0`) reject values the thread path cannot clone. With threads off or without `worker_threads`, it passes `strictClone: false`: a call is a plain call, with no clone and no extra cost.
 
 ## Configuration
 
