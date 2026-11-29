@@ -159,6 +159,25 @@ describe("WorkerPool", () => {
 			})
 		);
 
+		itV8(
+			"rejects a value whose getter throws once without structuredClone",
+			() =>
+				withoutStructuredClone(async (pool) => {
+					let reads = 0;
+					const value = {
+						get field() {
+							reads++;
+							if (reads === 1) throw new Error("first read");
+							return 2;
+						}
+					};
+					await expect(pool.run(TARGET, "echo", [value])).rejects.toThrow(
+						"first read"
+					);
+					expect(reads).toBe(1);
+				})
+		);
+
 		itV8("copies a SharedArrayBuffer view without structuredClone", () =>
 			withoutStructuredClone(async (pool) => {
 				const view = new Uint8Array(new SharedArrayBuffer(8), 2, 4);
