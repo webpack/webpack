@@ -4,8 +4,10 @@ const webpack = require("../../../../");
 
 /** @import { Configuration } from "../../../../" */
 
+const builds = ["link", "text", "shared", "conflict", "agree"];
+
 /** @type {Configuration[]} */
-module.exports = ["link", "text", "shared", "conflict"].map((name, i) => ({
+module.exports = builds.map((name, i) => ({
 	target: "web",
 	mode: "development",
 	devtool: false,
@@ -24,7 +26,9 @@ module.exports = ["link", "text", "shared", "conflict"].map((name, i) => ({
 				? { main: "./shared.js", other: "./roots.js" }
 				: name === "conflict"
 					? { main: "./shared.js", other: "./roots-reversed.js" }
-					: { main: "./text.js" },
+					: name === "agree"
+						? { main: "./shared.js", other: "./roots-agree.js" }
+						: { main: "./text.js" },
 	output: {
 		uniqueName: `routes-${name}`,
 		filename: `bundle${i}-[name].js`,
@@ -43,7 +47,7 @@ module.exports = ["link", "text", "shared", "conflict"].map((name, i) => ({
 	},
 	// both entries load the roots from one chunk, so it belongs to two groups
 	optimization:
-		name === "shared" || name === "conflict"
+		name === "shared" || name === "conflict" || name === "agree"
 			? {
 					splitChunks: {
 						cacheGroups: {

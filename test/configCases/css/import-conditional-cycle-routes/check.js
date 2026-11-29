@@ -41,6 +41,16 @@ export default (order, witness, sized, reverse) => {
 			]);
 			return;
 		}
+		if (EXPORT_TYPE === "agree") {
+			// both entries ask for `roots-a.css` first, so its plain copy stays first
+			expect(rules(readCss("shared-roots"))).toEqual([
+				"c",
+				"a",
+				"@layer foo a",
+				"d"
+			]);
+			return;
+		}
 		if (EXPORT_TYPE === "conflict") {
 			// the entries ask for the roots in different orders, so no one order holds
 			expect(rules(readCss("shared-roots")).sort()).toEqual([
