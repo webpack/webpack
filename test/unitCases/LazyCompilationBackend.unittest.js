@@ -95,7 +95,7 @@ const makeModule = (id) =>
  */
 const connect = (api, server, url, writeHead = jest.fn()) => {
 	const socket = makeSocket();
-	const req = { url, socket };
+	const req = { method: "GET", url, socket };
 	const res = { writeHead, write() {}, end() {} };
 	server.emit("connection", socket);
 	server.emit("request", req, res);
@@ -564,5 +564,22 @@ describe("lazyCompilationBackend on its own server", () => {
 				return false;
 			});
 			expect(received).toMatch(/^HTTP\/1\.1 400 /);
+		}));
+
+	it("answers and ends requests that do not open the event stream", () =>
+		withBackend(async (port) => {
+			const request = (/** @type {string} */ method) =>
+				`${method} ${PREFIX}x HTTP/1.1\r\nHost: a\r\n\r\n`;
+			// pipelined on one connection: each answer must end for the next one
+			const received = await exchange(
+				port,
+				request("HEAD") + request("OPTIONS") + request("POST"),
+				(socket, received) => received().includes("405")
+			);
+			expect(received.match(/HTTP\/1\.1 \d+/g)).toEqual([
+				"HTTP/1.1 200",
+				"HTTP/1.1 200",
+				"HTTP/1.1 405"
+			]);
 		}));
 });
