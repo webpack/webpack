@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>inline script</title>
+<!-- webpackChunkName: "main" -->
+<script type="module" src="./index.js"></script>
+</head>
+<body>
+<script type="module">window.__inline = "version 1";</script>
+</body>
+</html>
+---
+<!DOCTYPE html>
+<html>
+<head>
+<title>inline script</title>
+<!-- webpackChunkName: "main" -->
+<script type="module" src="./index.js"></script>
+</head>
+<body>
+<script type="module">window.__inline = "version 2";</script>
+</body>
+</html>
