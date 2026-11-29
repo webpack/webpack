@@ -5,9 +5,9 @@ exports[`ConfigCacheTestCases html css-modules-references exported tests should 
 <html>
 <head>
 <base href=\\"https://example.com/other/\\">
-<style module>/*!********************************************************************************!*\\\\
-  !*** css data:text/css;base64,I2hlbHAgeyBtYXJnaW46IDA7IH0= (exportType: text) ***!
-  \\\\********************************************************************************/
+<style module>/*!******************************************************************************************!*\\\\
+  !*** css data:text/css;page=base;base64,I2hlbHAgeyBtYXJnaW46IDA7IH0= (exportType: text) ***!
+  \\\\******************************************************************************************/
 #base_html-style-1-help { margin: 0; }</style>
 </head>
 <body>
@@ -46,9 +46,9 @@ exports[`ConfigCacheTestCases html css-modules-references exported tests should 
 <html>
 <head>
 <link rel=\\"stylesheet\\" href=\\"theme.module.css\\" module=\\"theme\\">
-<style module>/*!****************************************************************************************************************************************************************************************************************************************************************!*\\\\
-  !*** css data:text/css;base64,Ci5idG4geyBjb2xvcjogcmVkOyB9Ci5iYXNlIHsgbWFyZ2luOiAwOyB9Ci5wcmltYXJ5IHsgY29tcG9zZXM6IGJhc2U7IGNvbG9yOiBibHVlOyB9CiNoZWxwIHsgcGFkZGluZzogMDsgfQojZ3JhZCB7IGNvbG9yOiByZWQ7IH0KI2NsaXAgeyBjb2xvcjogcmVkOyB9Cg== (exportType: text) ***!
-  \\\\****************************************************************************************************************************************************************************************************************************************************************/
+<style module>/*!**************************************************************************************************************************************************************************************************************************************************************************!*\\\\
+  !*** css data:text/css;page=page;base64,Ci5idG4geyBjb2xvcjogcmVkOyB9Ci5iYXNlIHsgbWFyZ2luOiAwOyB9Ci5wcmltYXJ5IHsgY29tcG9zZXM6IGJhc2U7IGNvbG9yOiBibHVlOyB9CiNoZWxwIHsgcGFkZGluZzogMDsgfQojZ3JhZCB7IGNvbG9yOiByZWQ7IH0KI2NsaXAgeyBjb2xvcjogcmVkOyB9Cg== (exportType: text) ***!
+  \\\\**************************************************************************************************************************************************************************************************************************************************************************/
 
 .page_html-style-1-btn { color: red; }
 .page_html-style-1-base { margin: 0; }
@@ -57,9 +57,9 @@ exports[`ConfigCacheTestCases html css-modules-references exported tests should 
 #page_html-style-1-grad { color: red; }
 #page_html-style-1-clip { color: red; }
 </style>
-<style module=\\"card\\">/*!********************************************************************************************************************!*\\\\
-  !*** css data:text/css;base64,Ci5idG4geyBjb2xvcjogd2hpdGU7IH0KI2ZpZWxkIHsgY29sb3I6IGdyYXk7IH0K (exportType: text) ***!
-  \\\\********************************************************************************************************************/
+<style module=\\"card\\">/*!******************************************************************************************************************************!*\\\\
+  !*** css data:text/css;page=page;base64,Ci5idG4geyBjb2xvcjogd2hpdGU7IH0KI2ZpZWxkIHsgY29sb3I6IGdyYXk7IH0K (exportType: text) ***!
+  \\\\******************************************************************************************************************************/
 
 .page_html-style-2-btn { color: white; }
 #page_html-style-2-field { color: gray; }

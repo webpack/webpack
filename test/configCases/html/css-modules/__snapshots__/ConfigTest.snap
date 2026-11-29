@@ -7,9 +7,9 @@ exports[`ConfigTestCases html css-modules exported tests should generate the pag
 <link rel=\\"stylesheet\\" href=\\"card.module.css\\">
 <link rel=\\"stylesheet\\" href=\\"global1.css\\">
 <link rel=\\"stylesheet\\" href=\\"by-rule.css\\">
-<style module>/*!************************************************************************************************************************************************************************************************************************************************************************************************************!*\\\\
-  !*** css data:text/css;base64,Ci5idG4geyBjb2xvcjogcmVkOyB9Ci5jYXJkIHsgY29sb3I6IHdoaXRlOyB9Ci5iYXNlIHsgbWFyZ2luOiAwOyB9Ci5wcmltYXJ5IHsgY29tcG9zZXM6IGJhc2U7IGNvbG9yOiBibHVlOyB9CiNtYWluIHsgcGFkZGluZzogMDsgfQojaGVscCB7IG1hcmdpbjogMDsgfQo6Z2xvYmFsKC5zaGVsbCkgeyBjb2xvcjogYmxhY2s7IH0K (exportType: text) ***!
-  \\\\************************************************************************************************************************************************************************************************************************************************************************************************************/
+<style module>/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************!*\\\\
+  !*** css data:text/css;page=page;base64,Ci5idG4geyBjb2xvcjogcmVkOyB9Ci5jYXJkIHsgY29sb3I6IHdoaXRlOyB9Ci5iYXNlIHsgbWFyZ2luOiAwOyB9Ci5wcmltYXJ5IHsgY29tcG9zZXM6IGJhc2U7IGNvbG9yOiBibHVlOyB9CiNtYWluIHsgcGFkZGluZzogMDsgfQojaGVscCB7IG1hcmdpbjogMDsgfQo6Z2xvYmFsKC5zaGVsbCkgeyBjb2xvcjogYmxhY2s7IH0K (exportType: text) ***!
+  \\\\**********************************************************************************************************************************************************************************************************************************************************************************************************************/
 
 .m_btn { color: red; }
 .m_card { color: white; }
@@ -19,16 +19,16 @@ exports[`ConfigTestCases html css-modules exported tests should generate the pag
 #m_help { margin: 0; }
 .shell { color: black; }
 </style>
-<style module lang=\\"less\\">/*!*************************************************************************************************************************!*\\\\
-  !*** css data:text/less;base64,CkBhY2NlbnQ6IGdyZWVuOwoubGVzcy1zY29wZWQgeyBjb2xvcjogQGFjY2VudDsgfQo= (exportType: text) ***!
-  \\\\*************************************************************************************************************************/
+<style module lang=\\"less\\">/*!***********************************************************************************************************************************!*\\\\
+  !*** css data:text/less;page=page;base64,CkBhY2NlbnQ6IGdyZWVuOwoubGVzcy1zY29wZWQgeyBjb2xvcjogQGFjY2VudDsgfQo= (exportType: text) ***!
+  \\\\***********************************************************************************************************************************/
 .m_less-scoped {
   color: green;
 }
 </style>
-<style module lang=\\"scss\\">/*!***************************************************************************************************************************!*\\\\
-  !*** css data:text/x-scss;base64,CiRhY2NlbnQ6IHB1cnBsZTsgLnNjc3Mtc2NvcGVkIHsgY29sb3I6ICRhY2NlbnQ7IH0K (exportType: text) ***!
-  \\\\***************************************************************************************************************************/
+<style module lang=\\"scss\\">/*!*************************************************************************************************************************************!*\\\\
+  !*** css data:text/x-scss;page=page;base64,CiRhY2NlbnQ6IHB1cnBsZTsgLnNjc3Mtc2NvcGVkIHsgY29sb3I6ICRhY2NlbnQ7IH0K (exportType: text) ***!
+  \\\\*************************************************************************************************************************************/
 
  .m_scss-scoped { color: purple; }
 </style>
