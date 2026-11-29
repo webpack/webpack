@@ -22,6 +22,8 @@ const SLOW = path.resolve(__dirname, "../fixtures/worker-pool/slow.js");
 const THEN = path.resolve(__dirname, "../fixtures/worker-pool/then.js");
 
 /** @typedef {import("../../lib/worker/WorkerPool").WorkerPoolOptions} WorkerPoolOptions */
+/** @typedef {import("../../lib/worker/protocol").CloneableValue} CloneableValue */
+/** @typedef {{ infoAfter: (ms: number) => { threadId: number } }} WorkerFixture */
 
 /**
  * @param {Partial<WorkerPoolOptions>=} options overrides
@@ -981,6 +983,86 @@ describe("WorkerPool", () => {
 			await pool.end();
 		});
 
+		it("runs calls with the same key on one thread", async () => {
+			const pool = createThreadPool({ max: 3 });
+			/** @type {Promise<CloneableValue>[]} */
+			const keyed = [];
+			for (let i = 0; i < 6; i++) {
+				keyed.push(pool.runJob(TARGET, "infoAfter", [20], { key: "a" }));
+			}
+			const infos = /** @type {{ threadId: number }[]} */ (
+				await Promise.all(keyed)
+			);
+			expect(new Set(infos.map((info) => info.threadId)).size).toBe(1);
+			// unkeyed calls still spread over the pool, the keyed thread included
+			/** @type {Promise<CloneableValue>[]} */
+			const burst = [];
+			for (let i = 0; i < 3; i++)
+				burst.push(pool.run(TARGET, "infoAfter", [50]));
+			const spread = /** @type {{ threadId: number }[]} */ (
+				await Promise.all(burst)
+			);
+			expect(new Set(spread.map((info) => info.threadId)).size).toBe(3);
+			await pool.end();
+		});
+
+		it("runs a keyed call from the main-thread handler of a job with its key", async () => {
+			const pool = createThreadPool({ max: 2 });
+			const value = await pool.runJob(TARGET, "rpcAdd", [2, 3], {
+				key: "a",
+				rpc: (method, args) => pool.runJob(TARGET, method, args, { key: "a" })
+			});
+			expect(value).toBe(5);
+			await pool.end();
+		});
+
+		it("rejects a call whose key function throws", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const worker = new Worker(pool, TARGET, {
+				computeWorkerKey: () => {
+					throw new Error("no key");
+				}
+			});
+			/** @type {Promise<unknown> | undefined} */
+			let result;
+			expect(() => {
+				result = worker.run("add", 1, 2);
+			}).not.toThrow();
+			await expect(result).rejects.toThrow("no key");
+			await pool.end();
+		});
+
+		it("binds a key to another thread once its thread exits", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const first = /** @type {{ threadId: number }} */ (
+				await pool.runJob(TARGET, "info", [], { key: "a" })
+			);
+			await pool.release();
+			const second = /** @type {{ threadId: number }} */ (
+				await pool.runJob(TARGET, "info", [], { key: "a" })
+			);
+			expect(second.threadId).not.toBe(first.threadId);
+			expect(await pool.runJob(TARGET, "info", [], { key: "a" })).toEqual(
+				second
+			);
+			await pool.end();
+		});
+
+		it("keeps a keyed thread from being replaced for another module", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const first = /** @type {{ threadId: number }} */ (
+				await pool.runJob(TARGET, "info", [], { key: "a" })
+			);
+			for (let i = 0; i < 10; i++) await pool.run(TARGET, "add", [1, i]);
+			// a thread worn by one module is normally replaced for another one
+			await pool.run(OTHER, "info", []);
+			expect(await pool.runJob(TARGET, "info", [], { key: "a" })).toEqual(
+				first
+			);
+			expect(pool.stats.spawned).toBe(1);
+			await pool.end();
+		});
+
 		it("spreads concurrent loader jobs over the pool", async () => {
 			const pool = createThreadPool({ max: 4 });
 			const jobs = [];
@@ -1374,7 +1456,7 @@ describe("WorkerPool", () => {
 					expect(pool.stats.spawned).toBe(before.spawned);
 					expect(pool.stats.completed - before.completed).toBe(3);
 				});
-				compiler.options.experiments.threads = { max, maxRetries: 1 };
+				compiler.options.experiments.threads = { max };
 				const fallback = jest.fn();
 				compiler.hooks.infrastructureLog.tap("test", (origin, type) => {
 					if (origin === "WorkerFarm" && type === "error") fallback();
@@ -1409,6 +1491,35 @@ describe("WorkerPool", () => {
 			}
 		);
 
+		it("keys calls with computeWorkerKey and does not share a keyed facade", async () => {
+			/** @type {{ threadId: number }[]} */
+			const infos = [];
+			/** @type {Worker<WorkerFixture>[]} */
+			const facades = [];
+			const compiler = createCompiler(async (compiler) => {
+				const computeWorkerKey = (
+					/** @type {string} */ _method,
+					/** @type {CloneableValue[]} */ ...args
+				) => (args[0] === 20 ? "slow" : undefined);
+				/** @type {Worker<WorkerFixture>} */
+				const keyed = compiler.worker(TARGET, { computeWorkerKey });
+				facades.push(keyed, compiler.worker(TARGET, { computeWorkerKey }));
+				facades.push(compiler.worker(TARGET), compiler.worker(TARGET));
+				const calls = [];
+				for (let i = 0; i < 4; i++) calls.push(keyed.run("infoAfter", 20));
+				infos.push(...(await Promise.all(calls)));
+			});
+			compiler.options.experiments.threads = { max: 2 };
+			try {
+				await run(compiler);
+				expect(new Set(infos.map((info) => info.threadId)).size).toBe(1);
+				expect(facades[0]).not.toBe(facades[1]);
+				expect(facades[2]).toBe(facades[3]);
+			} finally {
+				await close(compiler);
+			}
+		});
+
 		it("logs a crashed call that ran on the main thread and finishes the build", async () => {
 			/** @type {unknown} */
 			let result;
@@ -1417,7 +1528,7 @@ describe("WorkerPool", () => {
 					.worker(TARGET)
 					.run({ method: "crash", args: [] });
 			});
-			compiler.options.experiments.threads = { max: 1, maxRetries: 1 };
+			compiler.options.experiments.threads = { max: 1 };
 			/** @type {string[]} */
 			const errors = [];
 			compiler.hooks.infrastructureLog.tap("test", (origin, type, args) => {
@@ -1434,41 +1545,6 @@ describe("WorkerPool", () => {
 				);
 			} finally {
 				await close(compiler);
-			}
-		});
-
-		it("keeps each compiler's retry policy on the shared pool", async () => {
-			const first = createCompiler(async (compiler) => {
-				await compiler.worker(TARGET).run({ method: "add", args: [1, 2] });
-			});
-			first.options.experiments.threads = { max: 1, maxRetries: 3 };
-			/** @type {unknown} */
-			let result;
-			const second = createCompiler(async (compiler) => {
-				result = await compiler
-					.worker(TARGET)
-					.run({ method: "crash", args: [] });
-			});
-			second.options.experiments.threads = { max: 1, maxRetries: 0 };
-			/** @type {string[]} */
-			const errors = [];
-			second.hooks.infrastructureLog.tap("test", (origin, type, args) => {
-				if (type === "error") errors.push((args || []).join(" "));
-				return true;
-			});
-			try {
-				await run(first);
-				await run(second);
-				expect(second._getWorkerPool()).toBe(first._getWorkerPool());
-				expect(result).toBe("main thread");
-				// `maxRetries: 0`: the first exit falls back, whatever the first compiler set
-				expect(
-					/** @type {WorkerPool} */ (second._getWorkerPool()).stats.crashed
-				).toBe(1);
-				expect(errors).toHaveLength(1);
-			} finally {
-				await close(second);
-				await close(first);
 			}
 		});
 

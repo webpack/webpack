@@ -14,6 +14,12 @@ module.exports.info = () => {
 	}
 };
 
+// Sleeps a little and reports the thread, so calls overlap.
+module.exports.infoAfter = async (ms) => {
+	await new Promise((resolve) => setTimeout(resolve, ms));
+	return module.exports.info();
+};
+
 module.exports.fail = () => {
 	const error = new Error("boom");
 	error.code = "E_BOOM";

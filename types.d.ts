@@ -36771,12 +36771,6 @@ declare interface ThreadsOptions {
 	 * @since 5.113.0
 	 */
 	max?: number;
-
-	/**
-	 * Times a call whose thread exits (out of memory, `process.exit`) is sent to another thread; after that it runs on the main thread and the error is logged, so the build does not fail. Defaults to `3`.
-	 * @since 5.114.0
-	 */
-	maxRetries?: number;
 }
 
 /**
@@ -38670,6 +38664,14 @@ declare interface WorkerOptions {
 	 * without `experiments.threads`, run on up to this many threads (at most one less than the CPUs) instead of inline; `0` runs inline. Ignored when `experiments.threads` is set, which configures the threads.
 	 */
 	numWorkers?: number;
+
+	/**
+	 * as in jest-worker: calls that return the same key run on the thread that ran the first of them, while it lives, so state the module keeps between calls (a TypeScript program, a warm cache) is reused; a call returning `null` or `undefined` goes to any thread
+	 */
+	computeWorkerKey?: (
+		method: string,
+		...args: CloneableValue[]
+	) => undefined | null | string;
 }
 
 /**
