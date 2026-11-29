@@ -42322,6 +42322,14 @@ exports[`CSS syntax — invariants css-syntax-node-path-edits-refuses-what-the-s
 
 exports[`CSS syntax — invariants css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-5 tokenizes 1`] = `"ident[0,1] left-curly-bracket[1,2] ident[2,3] colon[3,4] number[4,5] right-curly-bracket[5,6] end=6"`;
 
+exports[`CSS syntax — invariants css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold parses 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"a\\"]],[[\\"ident\\",\\"b\\"],\\":\\",[\\"url\\",\\"u\\"],\\" \\",[\\"url\\",\\"u\\"],\\" \\",[\\"url\\",\\"u\\"]]]]"`;
+
+exports[`CSS syntax — invariants css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold parses 2`] = `""`;
+
+exports[`CSS syntax — invariants css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold prints {"mode":"minify"} 1`] = `"a{b:url(u)url(u)url(u)}"`;
+
+exports[`CSS syntax — invariants css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold tokenizes 1`] = `"ident[0,1] left-curly-bracket[1,2] ident[2,3] colon[3,4] url[4,10|8,9] whitespace[10,11] url[11,17|15,16] whitespace[17,18] url[18,24|22,23] right-curly-bracket[24,25] end=25"`;
+
 exports[`CSS syntax — invariants css-syntax-node-path-edits-sets-names-values-and-the-important-flag-which-the parses 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"a\\"]],[[\\"ident\\",\\"color\\"],\\":\\",[\\"ident\\",\\"red\\"],\\";\\",[\\"ident\\",\\"width\\"],\\":\\",[\\"dimension\\",\\"1\\",1,\\"integer\\",\\"px\\"]]]]"`;
 
 exports[`CSS syntax — invariants css-syntax-node-path-edits-sets-names-values-and-the-important-flag-which-the parses 2`] = `""`;

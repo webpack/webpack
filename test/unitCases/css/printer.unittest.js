@@ -3405,6 +3405,28 @@ describe("CssSyntax — node path edits", () => {
 		expect(seen).toEqual(["x", 'q"\n', "k", 7, 25, 3, "-"]);
 	});
 
+	it("sets a url's value, escaping what a url-token cannot hold", () => {
+		const values = ["v", "a b(c)'\"\\d", "\n\u0001\t\u007fé"];
+		/** @type {(string | number)[]} */
+		const seen = [];
+		let i = 0;
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold"
+				),
+				{
+					[NodeType.Url]: (path) => {
+						path.setValue(values[i++]);
+						seen.push(path.value());
+					}
+				}
+			)
+		).toBe("a{b:url(v)url(a\\ b\\(c\\)\\'\\\"\\\\d)url(\\a \\1 \\\t\\7f é)}");
+		expect(seen).toEqual(values);
+	});
+
 	it("clears the important flag and puts rules in a rule's rules", () => {
 		expect(
 			print(
@@ -3806,6 +3828,24 @@ describe("CssSyntax — node path edits", () => {
 				"a Declaration has no value an edit sets"
 			],
 			[rule, NodeType.Ident, (path) => path.setValue(1), "an Ident holds no 1"],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold"
+				),
+				NodeType.Url,
+				(path) => path.setValue("\0"),
+				'an Url holds no "\\u0000"'
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold"
+				),
+				NodeType.Url,
+				(path) => path.setValue("\uDC00"),
+				'an Url holds no "\\udc00"'
+			],
 			[rule, NodeType.Declaration, (path) => path.setName(""), '"" is no name'],
 			[
 				fixture(
