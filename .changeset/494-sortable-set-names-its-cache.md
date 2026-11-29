@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Type SortableSet caches, DLL meta, hot updates, rule options and preparsed ASTs.
+Name SortableSet cache types, type DLL build meta and hot update fields.

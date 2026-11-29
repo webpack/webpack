@@ -176,9 +176,8 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("types a module memo cache by its keys, undefined included", () => {
-		const memCache = /** @type {import("../../lib/Compiler").MemCache} */ (
-			new WeakTupleMap()
-		);
+		/** @type {import("../../lib/Compiler").MemCache} */
+		const memCache = new WeakTupleMap();
 		/** @type {import("../../lib/Compiler").MemCacheKey<string>} */
 		const stringKey = "string";
 		/** @type {import("../../lib/Compiler").MemCacheKey<string | undefined>} */
@@ -207,12 +206,10 @@ describe("WeakTupleMap", () => {
 		};
 		expect(typeof refused).toBe("function");
 
-		// A plain key reads as unknown, so a plugin types its key to read it
-		// back; provide answers with what its function returns.
+		// A plain key holds whatever a plugin stored, and provide answers with
+		// what its function returns.
 		memCache.set("plain", { count: 1 });
-		/** @type {import("../../lib/Compiler").MemCacheKey<{ count: number }>} */
-		const countKey = "plain";
-		expect(memCache.get(countKey)).toEqual({ count: 1 });
+		expect(memCache.get("plain").count).toBe(1);
 		/** @type {number} */
 		const provided = memCache.provide("other", () => 2);
 		expect(provided).toBe(2);

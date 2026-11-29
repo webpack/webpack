@@ -892,7 +892,7 @@ export type Dependencies =
  */
 export type DevServer =
 	| /** Disable dev server. */ false
-	| /** Options for the webpack-dev-server. */ { [key: string]: unknown };
+	| /** Options for the webpack-dev-server. */ { [key: string]: any };
 
 /**
  * A developer tool to enhance debugging (false | eval | [inline-|hidden-|eval-][nosources-][cheap-[module-]]source-map).
@@ -1939,7 +1939,7 @@ export interface GeneratorOptionsByModuleTypeUnknown {
 	 * Options for generating.
 	 * @additionalProperties
 	 */
-	[key: string]: { [key: string]: unknown };
+	[key: string]: { [key: string]: any };
 }
 
 /**
@@ -2884,7 +2884,7 @@ export type LibraryType =
 /**
  * Custom values available in the loader context.
  */
-export type Loader = { [key: string]: unknown };
+export type Loader = { [key: string]: any };
 
 /**
  * Options object for in-memory caching.
@@ -4918,7 +4918,7 @@ export interface ParserOptionsByModuleTypeUnknown {
 	 * Options for parsing.
 	 * @additionalProperties
 	 */
-	[key: string]: { [key: string]: unknown };
+	[key: string]: { [key: string]: any };
 }
 
 /**
@@ -5506,7 +5506,7 @@ export type RuleSetLoader = NonEmptyString;
 /**
  * Options passed to a loader.
  */
-export type RuleSetLoaderOptions = string | { [key: string]: unknown };
+export type RuleSetLoaderOptions = string | { [key: string]: any };
 
 /**
  * Logic operators and glob patterns used in a condition matcher.
@@ -5598,7 +5598,7 @@ export interface RuleSetRule {
 	/**
 	 * The options for the module generator.
 	 */
-	generator?: import("../lib/module/NormalModuleFactory").RuleSetGeneratorOptions;
+	generator?: { [key: string]: any };
 	/**
 	 * Match the module resource against glob patterns, `!` in front of a pattern excludes it. Combines with `test`, `include` and `exclude`.
 	 * @since 5.110.0
@@ -5641,7 +5641,7 @@ export interface RuleSetRule {
 	 * Options for parsing.
 	 * @additionalProperties
 	 */
-	parser?: import("../lib/module/NormalModuleFactory").RuleSetParserOptions;
+	parser?: { [key: string]: any };
 	/**
 	 * Match the import phase of the dependency.
 	 */
