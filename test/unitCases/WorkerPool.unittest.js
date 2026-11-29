@@ -1548,6 +1548,33 @@ describe("WorkerPool", () => {
 			}
 		});
 
+		it("waits for a fallback call before closing from its error log", async () => {
+			/** @type {string[]} */
+			const events = [];
+			/** @type {Promise<void> | undefined} */
+			let closing;
+			const compiler = createCompiler(async (compiler) => {
+				expect(await compiler.worker(TARGET).run("crash")).toBe("main thread");
+				events.push("task settled");
+			});
+			compiler.options.experiments.threads = { max: 1 };
+			compiler.hooks.infrastructureLog.tap("test", (origin, type) => {
+				if (origin === "WorkerFarm" && type === "error") {
+					closing = close(compiler).then(() => {
+						events.push("closed");
+					});
+				}
+				return true;
+			});
+			try {
+				await run(compiler);
+				await closing;
+				expect(events).toEqual(["task settled", "closed"]);
+			} finally {
+				await close(compiler);
+			}
+		});
+
 		it("keeps idle threads alive while on and lets them retire when off", async () => {
 			const pool = createPool({ max: 1, idleTimeout: 20 });
 			try {
