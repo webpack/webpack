@@ -119,7 +119,11 @@ describe("WorkerPool", () => {
 
 		// Bun has structuredClone but does not implement v8.Serializer.
 		const itV8 = process.versions.bun ? it.skip : it;
-		itV8("preserves shared buffers without structuredClone", async () => {
+		/**
+		 * @param {(pool: WorkerPool) => Promise<void>} fn what runs on an inline pool
+		 * @returns {Promise<void>} settled once the pool ended and structuredClone is back
+		 */
+		const withoutStructuredClone = async (fn) => {
 			const descriptor = Object.getOwnPropertyDescriptor(
 				global,
 				"structuredClone"
@@ -130,6 +134,19 @@ describe("WorkerPool", () => {
 			});
 			const pool = createPool({ max: 0 });
 			try {
+				await fn(pool);
+			} finally {
+				if (descriptor) {
+					Object.defineProperty(global, "structuredClone", descriptor);
+				} else {
+					Reflect.deleteProperty(global, "structuredClone");
+				}
+				await pool.end();
+			}
+		};
+
+		itV8("preserves shared buffers without structuredClone", () =>
+			withoutStructuredClone(async (pool) => {
 				const buffer = new ArrayBuffer(8);
 				const view = new Uint8Array(buffer, 2, 4);
 				const result = /** @type {[ArrayBuffer, Uint8Array]} */ (
@@ -139,15 +156,20 @@ describe("WorkerPool", () => {
 				expect(result[1].byteOffset).toBe(2);
 				expect(result[1].byteLength).toBe(4);
 				expect(result[0]).not.toBe(buffer);
-			} finally {
-				if (descriptor) {
-					Object.defineProperty(global, "structuredClone", descriptor);
-				} else {
-					Reflect.deleteProperty(global, "structuredClone");
-				}
-				await pool.end();
-			}
-		});
+			})
+		);
+
+		itV8("copies a SharedArrayBuffer view without structuredClone", () =>
+			withoutStructuredClone(async (pool) => {
+				const view = new Uint8Array(new SharedArrayBuffer(8), 2, 4);
+				view[0] = 7;
+				const result = /** @type {[Uint8Array]} */ (
+					await pool.run(TARGET, "echo", [view])
+				);
+				expect([...result[0]]).toEqual([7, 0, 0, 0]);
+				expect(result[0]).not.toBe(view);
+			})
+		);
 
 		it("rejects invalid task shapes instead of throwing", async () => {
 			const pool = createPool({ max: 0 });
