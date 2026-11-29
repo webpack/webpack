@@ -3865,6 +3865,12 @@ describe("CssSyntax — node path edits", () => {
 			[
 				rule,
 				NodeType.Declaration,
+				(path) => path.setFlag(Flag.integer, true),
+				`a Declaration has no flag ${Flag.integer}`
+			],
+			[
+				rule,
+				NodeType.Declaration,
 				(path) => path.insert(Field.rules, "x"),
 				"a Declaration has no field rules"
 			],

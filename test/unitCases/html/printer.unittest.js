@@ -2471,6 +2471,25 @@ describe("SourceProcessor — node path edits", () => {
 				}
 			)
 		).toThrow('a <style>\'s text cannot hold "</style"');
+		const script = fixture(
+			"html",
+			"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-7"
+		);
+		// Only a `<script` behind `<!--` keeps the end tag from ending the element.
+		expect(
+			edited(
+				script,
+				{ [NodeType.Text]: (path) => path.setValue("b<!--c") },
+				"minify"
+			)
+		).toBe("<script>b<!--c</script>");
+		expect(() =>
+			edited(script, {
+				[NodeType.Text]: (path) => path.setValue("<!--<script>")
+			})
+		).toThrow(
+			'a <script>\'s text cannot hold "<!--" before "<script": its end tag would no longer end it'
+		);
 		expect(() =>
 			edited(
 				fixture(
