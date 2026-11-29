@@ -22,6 +22,6 @@ it("should read a preserved import.meta without it in a classic worker", () => {
 		"utf8"
 	);
 	expect(worker).not.toContain("Object.create(import.meta)");
-	// only the one the user kept as written is left, and reported
-	expect(worker.match(/import\.meta/g)).toEqual(["import.meta"]);
+	// only the ones the user kept as written are left, and reported
+	expect(worker.match(/import\.meta/g)).toEqual(["import.meta", "import.meta"]);
 });

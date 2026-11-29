@@ -1,4 +1,5 @@
-import { foo } from "./preserved";
+import { env } from "./env";
 import { url } from "./kept";
+import { foo } from "./preserved";
 
-self.postMessage([foo, url]);
+self.postMessage([foo, url, env]);

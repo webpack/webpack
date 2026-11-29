@@ -17,6 +17,13 @@ module.exports = {
 	},
 	module: {
 		parser: { javascript: { classicWorker: "preserve" } },
-		rules: [{ test: /legacy\.js$/, type: "asset/resource" }]
+		rules: [
+			{ test: /legacy\.js$/, type: "asset/resource" },
+			{
+				test: /cdn\.txt$/,
+				type: "asset/resource",
+				generator: { publicPath: "https://cdn.example/assets/" }
+			}
+		]
 	}
 };

@@ -16,6 +16,11 @@ const start = () => [
 		new URL("./worker.js?invalid", import.meta.url),
 		{ type: "classic" }
 	),
+	new Worker(
+		/* webpackChunkName: "quoted", webpackClassicWorker: "preserve" */
+		new URL("./worker.js?quoted", import.meta.url),
+		{ "type": "classic" }
+	),
 	startLegacy(),
 	startLegacyAsModule()
 ];
@@ -26,17 +31,20 @@ it("should pick each worker's type from the option and its comment", () => {
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	const types = Object.fromEntries(
-		[
-			...bundle.matchAll(
-				/new Worker\([^;]*?worker import \*\/ "\.\/([^".]+)[^;]*?type: "(\w+)"/g
-			)
-		].map((match) => [match[1], match[2]])
-	);
+	const workerRegExp =
+		/new Worker\([^;]*?worker import \*\/ "\.\/([^".]+)[^;]*?(\{[^}]*\})/g;
+	const types = {};
+	let match;
+	while ((match = workerRegExp.exec(bundle)) !== null) {
+		// the last `type` in the options is the one the worker gets
+		const found = match[2].match(/"?type"?: "\w+"/g);
+		types[match[1]] = /"(\w+)"$/.exec(found[found.length - 1])[1];
+	}
 	expect(types).toEqual({
 		default: "module",
 		comment: "classic",
 		invalid: "module",
+		quoted: "classic",
 		legacy: "classic",
 		"legacy-as-module": "module"
 	});

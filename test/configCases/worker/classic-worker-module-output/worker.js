@@ -1,7 +1,8 @@
-import { legacyUrl } from "./asset";
+import { cdnUrl, legacyUrl } from "./asset";
 import { upper } from "./module";
 
 self.importScripts(legacyUrl);
+self.cdnUrl = cdnUrl;
 
 // never spawned: it is here for the url webpack writes for it
 if (Math.random() < 0) {

@@ -22,6 +22,10 @@ module.exports = {
 			{
 				test: /kept\.js$/,
 				parser: { importMeta: { url: false } }
+			},
+			{
+				test: /env\.js$/,
+				parser: { importMeta: { env: false } }
 			}
 		]
 	}
