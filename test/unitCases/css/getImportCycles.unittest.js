@@ -120,6 +120,31 @@ describe("getImportCycles", () => {
 		]);
 	});
 
+	it("should place a stylesheet before the one importing it back", () => {
+		// a -> b -> a: `a` has one copy, so only the route's modules stop the cycle
+		const a = mod("a");
+		const b = mod("b");
+		const bScreen = mod("b screen");
+		const bases = new Map([
+			[a, "a"],
+			[b, "b"],
+			[bScreen, "b"]
+		]);
+		const imports = new Map([
+			[a, [b]],
+			[b, [a]]
+		]);
+		const order = getImportCycles.getRouteOrder(
+			[a],
+			(module) => imports.get(module) || [],
+			bases
+		);
+		expect([.../** @type {Map<Module, number>} */ (order).keys()]).toEqual([
+			b,
+			a
+		]);
+	});
+
 	it("should not walk the graph for each import of a root", () => {
 		const root = mod("root");
 		const bases = new CountingMap();
