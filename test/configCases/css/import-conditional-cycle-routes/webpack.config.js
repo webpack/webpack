@@ -17,6 +17,7 @@ module.exports = ["link", "text", "shared", "conflict"].map((name, i) => ({
 					witness: "./witness.css",
 					roots: "./roots.js",
 					nested: "./nested.js",
+					weak: "./weak.js",
 					async: "./async.js"
 				}
 			: name === "shared"
