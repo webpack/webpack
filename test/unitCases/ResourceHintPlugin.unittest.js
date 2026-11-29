@@ -15,3 +15,29 @@ describe("ResourceHintPlugin.getCompilationResolver", () => {
 		expect(resolver.getEntrypointHints("any")).toEqual([]);
 	});
 });
+
+describe("ResourceHintPlugin guessAsAttribute", () => {
+	const {
+		guessAsAttribute
+	} = require("../../lib/prefetch/parseResourceHintOptions");
+
+	it("guesses from the path part and ignores the query", () => {
+		expect(guessAsAttribute("./img.png")).toBe("image");
+		expect(guessAsAttribute("./img.PNG?v=1")).toBe("image");
+		expect(guessAsAttribute("./font.woff2?#iefix")).toBe("font");
+		expect(guessAsAttribute("./a.css?b.png")).toBe("style");
+		expect(guessAsAttribute("./a.mjs")).toBe("script");
+		expect(guessAsAttribute("./a.tsx?x")).toBe("script");
+		expect(guessAsAttribute("./a.ogg")).toBe("audio");
+		expect(guessAsAttribute("./a.webm")).toBe("video");
+		expect(guessAsAttribute("./a.vtt")).toBe("track");
+		expect(guessAsAttribute("./data.json")).toBe("fetch");
+	});
+
+	it("stays linear on a long query that holds a newline", () => {
+		const request = `./img.png?${".png?".repeat(16000)}\nx`;
+		const start = Date.now();
+		expect(guessAsAttribute(request)).toBe("image");
+		expect(Date.now() - start).toBeLessThan(500);
+	});
+});
