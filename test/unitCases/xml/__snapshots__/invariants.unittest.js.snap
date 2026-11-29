@@ -4228,6 +4228,14 @@ attr[5,10|12,38]\\" open[0,40|1,4] open[40,47|41,46] text[47,62] close[62,70|64,
 ]/ attr[1048,1049|1051,1053]\\" attr[1055,1060|1062,1072]\\" open[1040,1075|1041,1047]/ attr[1083,1084|1086,1088]\\" attr[1090,1095|1097,1107]\\" open[1075,1110|1076,1082]/ close[1110,1116|1112,1115] end=1116"
 `;
 
+exports[`XML syntax — invariants source-processor-node-path-edits-edits-a-document-with-an-xml-declaration parses 1`] = `"[{\\"type\\":7,\\"target\\":\\"xml\\",\\"data\\":\\"version=\\\\\\"1.0\\\\\\"\\",\\"start\\":0,\\"end\\":21},{\\"type\\":3,\\"tagName\\":\\"a\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[{\\"type\\":3,\\"tagName\\":\\"b\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":24,\\"end\\":28,\\"tagEnd\\":28,\\"nameEnd\\":26,\\"contentEnd\\":28}],\\"selfClosing\\":false,\\"start\\":21,\\"end\\":32,\\"tagEnd\\":24,\\"nameEnd\\":23,\\"contentEnd\\":28}]"`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-edits-a-document-with-an-xml-declaration parses 2`] = `""`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-edits-a-document-with-an-xml-declaration prints {"xml":true,"mode":"minify"} 1`] = `"<a><b/></a>"`;
+
+exports[`XML syntax — invariants source-processor-node-path-edits-edits-a-document-with-an-xml-declaration tokenizes 1`] = `"comment[0,21|2,19] open[21,24|22,23] open[24,28|25,26]/ close[28,32|30,31] end=32"`;
+
 exports[`XML syntax — invariants source-processor-node-path-edits-edits-a-template-s-content-and-an-xml-document parses 1`] = `"[{\\"type\\":3,\\"tagName\\":\\"a\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[{\\"type\\":3,\\"tagName\\":\\"b\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":3,\\"end\\":7,\\"tagEnd\\":7,\\"nameEnd\\":5,\\"contentEnd\\":7}],\\"selfClosing\\":false,\\"start\\":0,\\"end\\":11,\\"tagEnd\\":3,\\"nameEnd\\":2,\\"contentEnd\\":7}]"`;
 
 exports[`XML syntax — invariants source-processor-node-path-edits-edits-a-template-s-content-and-an-xml-document parses 2`] = `""`;

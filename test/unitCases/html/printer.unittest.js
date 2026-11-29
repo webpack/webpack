@@ -1660,7 +1660,7 @@ describe("SourceProcessor — node path edits", () => {
 	 * @param {string} source the markup
 	 * @param {Record<number, ((path: HtmlPath) => void) | { enter?: (path: HtmlPath) => void, exit?: (path: HtmlPath) => void }>} visitors the visitors
 	 * @param {"minify" | "beautify"=} mode the print
-	 * @param {{ xml?: boolean }=} options process options
+	 * @param {{ xml?: boolean, transforms?: { comments?: boolean } }=} options process options
 	 * @returns {string} what it prints as
 	 */
 	const edited = (source, visitors, mode = "beautify", options = {}) =>
@@ -2069,6 +2069,113 @@ describe("SourceProcessor — node path edits", () => {
 				)
 			);
 		expect(seen).toEqual(["html", "head", "body", "div", "p", "q", "2"]);
+	});
+
+	it("parses markup put in the document as the document's own children", () => {
+		const doctype = fixture(
+			"html",
+			"source-processor-node-path-edits-sets-names-values-and-identifiers-which-the-2"
+		);
+		const paragraph = fixture(
+			"html",
+			"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-3"
+		);
+		/** @type {number[][]} */
+		const seen = [];
+		const keepComments = { transforms: { comments: true } };
+		expect(
+			edited(
+				doctype,
+				{
+					[NodeType.Document]: (path) => {
+						seen.push(
+							path.insert(Field.childNodes, "<!--d-->").map((n) => path.type(n))
+						);
+					},
+					[NodeType.Doctype]: (path) => path.insert("after", "<!--a-->"),
+					[NodeType.Element]: (path) => {
+						if (!on(path, "html")) return;
+						path.insert("before", "<!--b-->");
+						path.insert("after", "<!--c-->");
+						seen.push(
+							(path.parent ? path.children(path.parent) : []).map((n) =>
+								path.type(n)
+							)
+						);
+					}
+				},
+				"minify",
+				keepComments
+			)
+		).toBe("<!doctype html><!--a--><!--b--><p>x</html><!--c--><!--d-->");
+		expect(seen).toEqual([
+			[NodeType.Comment],
+			[
+				NodeType.Doctype,
+				NodeType.Comment,
+				NodeType.Comment,
+				NodeType.Element,
+				NodeType.Comment,
+				NodeType.Comment
+			]
+		]);
+		expect(
+			edited(
+				paragraph,
+				{
+					[NodeType.Element]: (path) => {
+						if (on(path, "html"))
+							path.insert("before", "<!--a--><!DOCTYPE html>");
+					}
+				},
+				"minify",
+				keepComments
+			)
+		).toBe("<!--a--><!doctype html><p>x");
+		/** @type {[string, Record<number, ((path: HtmlPath) => void) | { exit: (path: HtmlPath) => void }>, string][]} */
+		const refusals = [
+			[
+				paragraph,
+				{
+					[NodeType.Document]: (path) => path.insert(Field.childNodes, "<p>y")
+				},
+				'"<p>y" does not read as a Document\'s childNodes, which hold comments, one doctype and one <html>'
+			],
+			[
+				paragraph,
+				{
+					[NodeType.Document]: {
+						exit: (path) => path.insert(Field.childNodes, "<!--c-->")
+					}
+				},
+				"the walk printed the <html> already, as if nothing followed it; insert after it from its own visitors"
+			],
+			[
+				doctype,
+				{
+					[NodeType.Document]: (path) =>
+						path.insert(Field.childNodes, "<!DOCTYPE html>")
+				},
+				"a Document holds one doctype, before its element"
+			],
+			[
+				fixture(
+					"xml",
+					"source-processor-node-path-edits-edits-a-document-with-an-xml-declaration"
+				),
+				{
+					[NodeType.Document]: (path) => path.insert(Field.childNodes, "<b/>")
+				},
+				"a Document holds one element"
+			]
+		];
+		for (const [source, visitors, message] of refusals) {
+			expect(() =>
+				edited(source, visitors, "minify", {
+					xml: source.startsWith("<?xml")
+				})
+			).toThrow(message);
+		}
 	});
 
 	it("writes a doctype and a valueless attribute anew", () => {
