@@ -230,3 +230,37 @@ describe("DotenvPlugin expansion", () => {
 		expect(compared).toBeGreaterThan(2500);
 	});
 });
+
+describe("DotenvPlugin parsing", () => {
+	/**
+	 * @param {string} content content of the `.env` file
+	 * @returns {Promise<Env>} the parsed values
+	 */
+	const parseWithPlugin = async (content) => {
+		const plugin = /** @type {EXPECTED_ANY} */ (
+			new DotenvPlugin({ template: [".env"] })
+		);
+		const fs = {
+			/**
+			 * @param {string} _file file path
+			 * @param {(err: Error | null, content?: Buffer) => void} callback callback
+			 */
+			readFile: (_file, callback) => callback(null, Buffer.from(content))
+		};
+		const { parsed } = await plugin._getParsed(fs, "/project", "development");
+		return { ...parsed };
+	};
+
+	it("parses keys after runs of blank lines and a bare key", async () => {
+		expect(
+			await parseWithPlugin("\n\n  A=1\n \t\nBARE\n\n export B = 2 # c\n")
+		).toEqual({ A: "1", B: "2" });
+	});
+
+	it("stays linear on a long run of blank lines", async () => {
+		const content = `${"\n".repeat(40000)}BARE\n${"\n".repeat(40000)}A=1`;
+		const start = Date.now();
+		expect(await parseWithPlugin(content)).toEqual({ A: "1" });
+		expect(Date.now() - start).toBeLessThan(500);
+	});
+});
