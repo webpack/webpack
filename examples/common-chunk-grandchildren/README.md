@@ -86,7 +86,9 @@ module.exports = function() {
 
 const path = require("path");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: {
@@ -482,7 +484,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.75 KiB [emitted] [minimized] (name: main)
+asset output.js 1.76 KiB [emitted] [minimized] (name: main)
 asset pageB_js.output.js 260 bytes [emitted] [minimized]
 asset reusableComponent_js.output.js 173 bytes [emitted] [minimized]
 asset pageC_js.output.js 170 bytes [emitted] [minimized]

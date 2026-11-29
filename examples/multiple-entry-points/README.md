@@ -52,7 +52,9 @@ require.ensure(["./shared"], function(require) {
 ```javascript
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: {
@@ -690,12 +692,12 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset pageA.js 1.97 KiB [emitted] [minimized] (name: pageA)
-asset pageB.js 1.95 KiB [emitted] [minimized] (name: pageB)
+asset pageA.js 1.99 KiB [emitted] [minimized] (name: pageA)
+asset pageB.js 1.97 KiB [emitted] [minimized] (name: pageB)
 asset shared_js.js 154 bytes [emitted] [minimized]
 asset commons.js 123 bytes [emitted] [minimized] (name: commons) (id hint: commons)
-Entrypoint pageA 2.09 KiB = commons.js 123 bytes pageA.js 1.97 KiB
-Entrypoint pageB 2.07 KiB = commons.js 123 bytes pageB.js 1.95 KiB
+Entrypoint pageA 2.11 KiB = commons.js 123 bytes pageA.js 1.99 KiB
+Entrypoint pageB 2.09 KiB = commons.js 123 bytes pageB.js 1.97 KiB
 chunk (runtime: pageA, pageB) commons.js (commons) (id hint: commons) 26 bytes [initial] [rendered] split chunk (cache group: commons) (name: commons)
   > ./pageA pageA
   > ./pageB pageB

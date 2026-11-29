@@ -24,7 +24,9 @@ require.ensure(["./a", "./e"], function(require) {
 ```javascript
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	optimization: {
@@ -341,7 +343,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.92 KiB [emitted] [minimized] (name: main)
+asset output.js 1.94 KiB [emitted] [minimized] (name: main)
 asset 210.output.js 112 bytes [emitted] [minimized]
 asset 670.output.js 112 bytes [emitted] [minimized]
 asset 899.output.js 112 bytes [emitted] [minimized]

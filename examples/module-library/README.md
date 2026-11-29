@@ -71,7 +71,7 @@ export { decrement, increment, print, counter_reset as reset, counter_reset as r
 # dist/output.js (production)
 
 ```javascript
-let n=0;function o(){n++}function t(){n--}function e(){n=0}const s=n=>console.log(n);export{t as decrement,o as increment,s as print,e as reset,e as resetCounter,n as value};
+let e=0;function t(){e++}function n(){e--}function r(){e=0}let u=e=>console.log(e);export{n as decrement,t as increment,u as print,r as reset,r as resetCounter,e as value};
 ```
 
 # Info
@@ -93,7 +93,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 174 bytes [emitted] [javascript module] [minimized] (name: main)
+asset output.js 172 bytes [emitted] [javascript module] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 302 bytes [entry] [rendered]
   > ./example.js main
   ./example.js + 2 modules 302 bytes [built] [code generated]

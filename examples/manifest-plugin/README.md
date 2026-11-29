@@ -24,7 +24,9 @@ export default [fooURL, barURL];
 const YAML = require("yamljs");
 const webpack = require("../../");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	devtool: "source-map",
 	output: {
@@ -49,11 +51,7 @@ const config = {
 			filename: "manifest.yml",
 			prefix: "/nested/[publicpath]",
 			filter(item) {
-				if (/.map$/.test(item.file)) {
-					return false;
-				}
-
-				return true;
+				return !/.map$/.test(item.file);
 			},
 			generate(manifest) {
 				delete manifest.assets["manifest.json"];
@@ -207,13 +205,13 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-assets by path *.js 3.08 KiB
-  asset output.js 2.87 KiB [emitted] [minimized] (name: main) 1 related asset
-  asset async_js.6a8f17a9fd4084081060.js 216 bytes [emitted] [immutable] [minimized] 1 related asset
-asset manifest.json 507 bytes [emitted]
+assets by path *.js 3.04 KiB
+  asset output.js 2.88 KiB [emitted] [minimized] (name: main) 1 related asset
+  asset async_js.c699edad4473ef4605cf.js 158 bytes [emitted] [immutable] [minimized]
+asset manifest.json 417 bytes [emitted]
 asset manifest.yml 309 bytes [emitted]
 asset 3ee037f347c64cc372ad18857b0db91f.txt 4 bytes [emitted] [immutable] [from: foo.txt] (auxiliary name: main)
-chunk (runtime: main) async_js.6a8f17a9fd4084081060.js 24 bytes [rendered]
+chunk (runtime: main) async_js.c699edad4473ef4605cf.js 24 bytes [rendered]
   > ./async.js ./example.js 6:8-28
   ./async.js 24 bytes [built] [code generated]
     [exports: default]

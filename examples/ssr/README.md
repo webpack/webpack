@@ -228,6 +228,8 @@ server.listen(3000, () => {
 const path = require("path");
 const webpack = require("../../");
 
+/** @import { Configuration } from "webpack" */
+
 const jsx = {
 	test: /\.js$/,
 	include: [path.resolve(__dirname, ".")],
@@ -237,7 +239,7 @@ const jsx = {
 	}
 };
 
-/** @type {import("webpack").Configuration} */
+/** @type {Configuration} */
 const client = {
 	name: "client",
 	target: "web",
@@ -260,7 +262,7 @@ const client = {
 	]
 };
 
-/** @type {import("webpack").Configuration} */
+/** @type {Configuration} */
 const server = {
 	name: "server",
 	// a node target has no DOM, so `import.meta.env.SSR` is `true` here and the
@@ -483,7 +485,7 @@ server:
 
 ```
 client:
-  assets by path *.js 218 KiB
+  assets by path *.js 217 KiB
     asset main.js 217 KiB [emitted] [minimized] (name: main) 1 related asset
     asset page_js-page_css.js 597 bytes [emitted] [minimized]
   assets by path *.json 2.07 KiB
@@ -516,8 +518,8 @@ client:
   client (webpack X.X.X) compiled successfully
 
 server:
-  asset main.mjs 4.69 KiB [emitted] [javascript module] [minimized] (name: main)
-  asset page_js-page_css.mjs 634 bytes [emitted] [javascript module] [minimized]
+  asset main.mjs 4.6 KiB [emitted] [javascript module] [minimized] (name: main)
+  asset page_js-page_css.mjs 591 bytes [emitted] [javascript module] [minimized]
   asset page_js-page_css.css 209 bytes [emitted] [minimized]
   chunk (runtime: main) main.mjs (main) 5.07 KiB (javascript) 6.06 KiB (runtime) [entry] [rendered]
     > ./server.js main

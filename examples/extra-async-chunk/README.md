@@ -381,7 +381,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.71 KiB [emitted] [minimized] (name: main)
+asset output.js 1.72 KiB [emitted] [minimized] (name: main)
 asset b_js-c_js.output.js 142 bytes [emitted] [minimized]
 asset a_js.output.js 115 bytes [emitted] [minimized]
 chunk (runtime: main) a_js.output.js 21 bytes [rendered] reused as split chunk (cache group: default)

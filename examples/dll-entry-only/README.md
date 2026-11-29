@@ -39,7 +39,9 @@ export { c } from "./cjs";
 const path = require("path");
 const webpack = require("../../");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: {
@@ -234,7 +236,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset dll.js 614 bytes [emitted] [minimized] (name: dll)
+asset dll.js 608 bytes [emitted] [minimized] (name: dll)
 chunk (runtime: dll) dll.js (dll) 211 bytes (javascript) 583 bytes (runtime) [entry] [rendered]
   > dll
   runtime modules 583 bytes 3 modules

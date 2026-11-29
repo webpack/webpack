@@ -61,7 +61,7 @@ this natively today; the map webpack already computes makes it a few lines.
 
 const fs = require("fs");
 
-/** @import { Compiler } from "webpack" */
+/** @import { Compiler, NormalModule, Configuration } from "webpack" */
 
 /**
  * Renders a CSS module's export map into a `.d.ts`, using the object form that
@@ -118,8 +118,7 @@ class CssModuleTypesPlugin {
 							if (!cssData || !cssData.exports || cssData.exports.size === 0) {
 								continue;
 							}
-							const { resource } =
-								/** @type {import("webpack").NormalModule} */ (module);
+							const { resource } = /** @type {NormalModule} */ (module);
 							fs.writeFileSync(`${resource}.d.ts`, toDts(cssData.exports));
 						}
 					}
@@ -129,7 +128,7 @@ class CssModuleTypesPlugin {
 	}
 }
 
-/** @type {import("webpack").Configuration} */
+/** @type {Configuration} */
 const config = {
 	output: {
 		uniqueName: "app"
@@ -574,7 +573,7 @@ body {
 ## production
 
 ```javascript
-@import url(https://fonts.googleapis.com/css?family=Open+Sans);.img{background:url(dist/89a353e9c515885abd8e.png);width:150px;height:150px}body{background:red;font-family:Open Sans}:root{--QRIlVD:72px}.zI6JBT{color:#00008b;font-size:var(--QRIlVD)}@media (min-width:1024px){.zI6JBT{color:green}}@supports (display:grid){.zI6JBT{display:grid}}
+@import url(https://fonts.googleapis.com/css?family=Open+Sans);.img{background:url(dist/89a353e9c515885abd8e.png);width:150px;height:150px}body{background:red;font-family:Open Sans}:root{--QRIlVD:72px}.zI6JBT{color:#00008b;font-size:var(--QRIlVD)}@media (min-width:1024px){.zI6JBT{color:green}}@supports(display:grid){.zI6JBT{display:grid}}
 ```
 
 # dist/1.output.css
@@ -680,14 +679,14 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-assets by path *.js 3.07 KiB
-  asset output.js 2.95 KiB [emitted] [minimized] (name: main)
+assets by path *.js 3.15 KiB
+  asset output.js 3.04 KiB [emitted] [minimized] (name: main)
   asset 822.output.js 120 bytes [emitted] [minimized]
-assets by path *.css 357 bytes
-  asset output.css 341 bytes [emitted] [minimized] (name: main)
+assets by path *.css 356 bytes
+  asset output.css 340 bytes [emitted] [minimized] (name: main)
   asset 822.output.css 16 bytes [emitted] [minimized]
 asset 89a353e9c515885abd8e.png 14.6 KiB [emitted] [immutable] [from: images/file.png] (auxiliary name: main)
-Entrypoint main 3.28 KiB (14.6 KiB) = output.js 2.95 KiB output.css 341 bytes 1 auxiliary asset
+Entrypoint main 3.37 KiB (14.6 KiB) = output.js 3.04 KiB output.css 340 bytes 1 auxiliary asset
 chunk (runtime: main) output.js, output.css (main) 425 bytes (javascript) 14.6 KiB (asset) 42 bytes (asset-url) 454 bytes (css) 42 bytes (css-import) 8.29 KiB (runtime) [entry] [rendered]
   > ./example.js main
   runtime modules 8.29 KiB 8 modules

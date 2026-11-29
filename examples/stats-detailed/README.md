@@ -15,7 +15,9 @@ console.log("Hello World!");
 
 const path = require("path");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	output: {
 		path: path.join(__dirname, "dist"),
@@ -83,5 +85,5 @@ LOG from webpack.FileSystemInfo
     Directory info in cache: 0 timestamps 0 hashes 0 timestamp hash combinations
     Managed items info in cache: 0 items
 
-XXXX-XX-XX XXXX:XX:XX: webpack X.X.X compiled successfully (8a276fcbebc5d8b21c1b)
+XXXX-XX-XX XXXX:XX:XX: webpack X.X.X compiled successfully (9f6e15aafb8d4a07e8bf)
 ```

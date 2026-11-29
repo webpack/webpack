@@ -5,7 +5,9 @@ This example shows how to use Code Splitting with entrypoint dependOn
 ```javascript
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	entry: {
 		app: { import: "./app.js", dependOn: ["other-vendors"] },
@@ -595,16 +597,16 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset runtime.js 2.1 KiB [emitted] [minimized] (name: runtime)
-asset page1.js 303 bytes [emitted] [minimized] (name: page1)
+asset runtime.js 2.12 KiB [emitted] [minimized] (name: runtime)
+asset page1.js 317 bytes [emitted] [minimized] (name: page1)
 asset other-vendors.js 264 bytes [emitted] [minimized] (name: other-vendors)
+asset app.js 239 bytes [emitted] [minimized] (name: app)
 asset react-vendors.js 229 bytes [emitted] [minimized] (name: react-vendors)
-asset app.js 225 bytes [emitted] [minimized] (name: app)
 asset lazy_js.js 189 bytes [emitted] [minimized]
-Entrypoint app 225 bytes = app.js
-Entrypoint page1 303 bytes = page1.js
-Entrypoint react-vendors 2.33 KiB = runtime.js 2.1 KiB react-vendors.js 229 bytes
-Entrypoint other-vendors 2.36 KiB = runtime.js 2.1 KiB other-vendors.js 264 bytes
+Entrypoint app 239 bytes = app.js
+Entrypoint page1 317 bytes = page1.js
+Entrypoint react-vendors 2.35 KiB = runtime.js 2.12 KiB react-vendors.js 229 bytes
+Entrypoint other-vendors 2.38 KiB = runtime.js 2.12 KiB other-vendors.js 264 bytes
 chunk (runtime: runtime) app.js (app) 116 bytes <{other-vendors}> <{runtime}> >{page1}< [initial] [rendered]
   > ./app.js app
   ./app.js 116 bytes [built] [code generated]

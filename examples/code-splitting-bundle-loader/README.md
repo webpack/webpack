@@ -306,7 +306,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.77 KiB [emitted] [minimized] (name: main)
+asset output.js 1.79 KiB [emitted] [minimized] (name: main)
 asset file_js.output.js 125 bytes [emitted] [minimized]
 chunk (runtime: main) file_js.output.js 28 bytes [rendered]
   > ../../node_modules/bundle-loader/index.js!./file.js 7:0-14:2

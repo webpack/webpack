@@ -5,7 +5,9 @@
 
 const path = require("path");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: {
@@ -566,13 +568,13 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset pageA.bundle.js 2.56 KiB [emitted] [minimized] (name: pageA)
-asset pageB.bundle.js 2.56 KiB [emitted] [minimized] (name: pageB)
-asset router_js.bundle.js 614 bytes [emitted] [minimized]
+asset pageA.bundle.js 2.57 KiB [emitted] [minimized] (name: pageA)
+asset pageB.bundle.js 2.57 KiB [emitted] [minimized] (name: pageB)
+asset router_js.bundle.js 604 bytes [emitted] [minimized]
 asset aPage.bundle.js 148 bytes [emitted] [minimized] (name: aPage)
 asset bPage.bundle.js 148 bytes [emitted] [minimized] (name: bPage)
-Entrypoint pageA 3.3 KiB = router_js.bundle.js 614 bytes aPage.bundle.js 148 bytes pageA.bundle.js 2.56 KiB
-Entrypoint pageB 3.3 KiB = router_js.bundle.js 614 bytes bPage.bundle.js 148 bytes pageB.bundle.js 2.56 KiB
+Entrypoint pageA 3.3 KiB = router_js.bundle.js 604 bytes aPage.bundle.js 148 bytes pageA.bundle.js 2.57 KiB
+Entrypoint pageB 3.3 KiB = router_js.bundle.js 604 bytes bPage.bundle.js 148 bytes pageB.bundle.js 2.57 KiB
 chunk (runtime: pageA, pageB) aPage.bundle.js (aPage) 59 bytes [initial] [rendered] reused as split chunk (cache group: default)
   > ./aPage ././ lazy ^\.\/.*Page$ referencedExports: default chunkName: [request] namespace object ./aPage
   > ./aEntry pageA
