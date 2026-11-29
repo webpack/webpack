@@ -8192,23 +8192,23 @@ type DefineConfigInput =
 	| Configuration
 	| MultiConfiguration
 	| ((
-			env: Record<string, unknown>,
-			argv: Record<string, unknown>
+			env: Record<string, any>,
+			argv: Record<string, any>
 	  ) => MaybePromise<Configuration | MultiConfiguration>)
 	| ((
-			env: Record<string, unknown>,
-			argv: Record<string, unknown>
+			env: Record<string, any>,
+			argv: Record<string, any>
 	  ) => MaybePromise<Configuration | MultiConfiguration>)[]
 	| Promise<
 			| Configuration
 			| MultiConfiguration
 			| ((
-					env: Record<string, unknown>,
-					argv: Record<string, unknown>
+					env: Record<string, any>,
+					argv: Record<string, any>
 			  ) => MaybePromise<Configuration | MultiConfiguration>)
 			| ((
-					env: Record<string, unknown>,
-					argv: Record<string, unknown>
+					env: Record<string, any>,
+					argv: Record<string, any>
 			  ) => MaybePromise<Configuration | MultiConfiguration>)[]
 	  >;
 declare class DefinePlugin {
@@ -9647,7 +9647,7 @@ declare interface EffectBasic {
 		| CssModuleParserOptions
 		| JavascriptParserOptions
 		| JsonParserOptions
-		| { [index: string]: unknown };
+		| { [index: string]: any };
 }
 
 /**
@@ -9677,7 +9677,7 @@ declare interface EffectUse {
 	type: EffectUseType;
 	value: {
 		loader: string;
-		options?: null | string | { [index: string]: unknown };
+		options?: null | string | { [index: string]: any };
 		ident?: string;
 		sourceTest?: (value: string) => boolean;
 	};
@@ -12647,7 +12647,7 @@ declare interface GeneratorOptionsByModuleTypeKnown {
  * Specify options for each generator.
  */
 declare interface GeneratorOptionsByModuleTypeUnknown {
-	[index: string]: { [index: string]: unknown };
+	[index: string]: { [index: string]: any };
 }
 declare class GetChunkFilenameRuntimeModule extends RuntimeModule {
 	constructor(
@@ -21199,7 +21199,7 @@ declare class LoadScriptRuntimeModule extends HelperRuntimeModule {
  * Custom values available in the loader context.
  */
 declare interface Loader {
-	[index: string]: unknown;
+	[index: string]: any;
 }
 type LoaderContextLibIndex<OptionsType> =
 	NormalModuleLoaderContext<OptionsType> &
@@ -21263,7 +21263,7 @@ declare interface LoaderDefinitionFunction<
 	): string | void | Buffer | Promise<string | Buffer>;
 }
 declare interface LoaderEntry<
-	OptionsType = { [index: string]: unknown },
+	OptionsType = { [index: string]: any },
 	DataType = LoaderData
 > {
 	request: string;
@@ -21285,7 +21285,7 @@ declare interface LoaderEntry<
 }
 declare interface LoaderItem {
 	loader: string;
-	options?: null | string | { [index: string]: unknown };
+	options?: null | string | { [index: string]: any };
 	ident?: null | string;
 	type?: null | string;
 
@@ -21311,9 +21311,9 @@ declare class LoaderOptionsPlugin {
 	 * Creates an instance of LoaderOptionsPlugin.
 	 */
 	constructor(
-		options?: LoaderOptionsPluginOptions & MatchObject & Record<string, unknown>
+		options?: LoaderOptionsPluginOptions & MatchObject & Record<string, any>
 	);
-	options: LoaderOptionsPluginOptions & MatchObject & Record<string, unknown>;
+	options: LoaderOptionsPluginOptions & MatchObject & Record<string, any>;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
@@ -21340,7 +21340,7 @@ declare interface LoaderOptionsPluginOptions {
 	 * Where loaders can be switched to minimize mode.
 	 */
 	minimize?: boolean;
-	options?: LoaderOptionsPluginLoaderOptions & Record<string, unknown>;
+	options?: LoaderOptionsPluginLoaderOptions & Record<string, any>;
 }
 
 /**
@@ -21434,7 +21434,7 @@ declare interface LoaderRunnerMutableContext<OptionsType> {
 	 * An array of all the loaders. It is writeable in the pitch phase.
 	 * loaders = [{request: string, path: string, query: string, module: function}]
 	 */
-	loaders: LoaderEntry<{ [index: string]: unknown }, LoaderData>[];
+	loaders: LoaderEntry<{ [index: string]: any }, LoaderData>[];
 
 	/**
 	 * The resource path.
@@ -24035,7 +24035,7 @@ declare interface ModuleSettings {
 		| CssModuleParserOptions
 		| JavascriptParserOptions
 		| JsonParserOptions
-		| { [index: string]: unknown };
+		| { [index: string]: any };
 
 	/**
 	 * The options for the module generator.
@@ -24047,7 +24047,7 @@ declare interface ModuleSettings {
 		| CssModuleGeneratorOptions
 		| HtmlGeneratorOptions
 		| JsonGeneratorOptions
-		| { [index: string]: unknown };
+		| { [index: string]: any };
 
 	/**
 	 * Enable/Disable extracting source map.
@@ -24826,7 +24826,7 @@ declare class NormalModule extends Module {
 		| CssModuleParserOptions
 		| JavascriptParserOptions
 		| JsonParserOptions
-		| { [index: string]: unknown };
+		| { [index: string]: any };
 	generator?: Generator;
 	generatorOptions?:
 		| AssetGeneratorOptions
@@ -24835,7 +24835,7 @@ declare class NormalModule extends Module {
 		| CssModuleGeneratorOptions
 		| HtmlGeneratorOptions
 		| JsonGeneratorOptions
-		| { [index: string]: unknown };
+		| { [index: string]: any };
 	resource: string;
 	resourceResolveData?: ResourceSchemeData & Partial<ResolveRequest>;
 	matchResource?: string;
@@ -28299,7 +28299,7 @@ declare interface ParserOptionsByModuleTypeKnown {
  * Specify options for each parser.
  */
 declare interface ParserOptionsByModuleTypeUnknown {
-	[index: string]: { [index: string]: unknown };
+	[index: string]: { [index: string]: any };
 }
 
 /**
@@ -31432,8 +31432,8 @@ type RuleSetGeneratorOptions =
 	| CssModuleGeneratorOptions
 	| HtmlGeneratorOptions
 	| JsonGeneratorOptions
-	| { [index: string]: unknown };
-type RuleSetLoaderOptions = string | { [index: string]: unknown };
+	| { [index: string]: any };
+type RuleSetLoaderOptions = string | { [index: string]: any };
 
 /**
  * Logic operators and glob patterns used in a condition matcher.
@@ -31503,7 +31503,7 @@ type RuleSetParserOptions =
 	| CssModuleParserOptions
 	| JavascriptParserOptions
 	| JsonParserOptions
-	| { [index: string]: unknown };
+	| { [index: string]: any };
 
 /**
  * A rule description with conditions and effects for modules.
@@ -31580,7 +31580,7 @@ declare interface RuleSetRule {
 		| CssModuleGeneratorOptions
 		| HtmlGeneratorOptions
 		| JsonGeneratorOptions
-		| { [index: string]: unknown };
+		| { [index: string]: any };
 
 	/**
 	 * Match the module resource against glob patterns, `!` in front of a pattern excludes it. Combines with `test`, `include` and `exclude`.
@@ -31646,7 +31646,7 @@ declare interface RuleSetRule {
 	/**
 	 * Shortcut for use.options.
 	 */
-	options?: string | { [index: string]: unknown };
+	options?: string | { [index: string]: any };
 
 	/**
 	 * Options for parsing.
@@ -31658,7 +31658,7 @@ declare interface RuleSetRule {
 		| CssModuleParserOptions
 		| JavascriptParserOptions
 		| JsonParserOptions
-		| { [index: string]: unknown };
+		| { [index: string]: any };
 
 	/**
 	 * Match the import phase of the dependency.
@@ -31774,7 +31774,7 @@ declare interface RuleSetRule {
 						/**
 						 * Loader options.
 						 */
-						options?: string | { [index: string]: unknown };
+						options?: string | { [index: string]: any };
 						/**
 						 * Run the loader's normal function only when its current input matches this condition, the same kind of condition 'test' takes. Input that is not valid UTF-8 text always runs it.
 						 * @since 5.113.0
@@ -31800,7 +31800,7 @@ declare interface RuleSetRule {
 				/**
 				 * Loader options.
 				 */
-				options?: string | { [index: string]: unknown };
+				options?: string | { [index: string]: any };
 				/**
 				 * Run the loader's normal function only when its current input matches this condition, the same kind of condition 'test' takes. Input that is not valid UTF-8 text always runs it.
 				 * @since 5.113.0
@@ -31839,7 +31839,7 @@ type RuleSetUse =
 					/**
 					 * Loader options.
 					 */
-					options?: string | { [index: string]: unknown };
+					options?: string | { [index: string]: any };
 					/**
 					 * Run the loader's normal function only when its current input matches this condition, the same kind of condition 'test' takes. Input that is not valid UTF-8 text always runs it.
 					 * @since 5.113.0
@@ -31865,7 +31865,7 @@ type RuleSetUse =
 			/**
 			 * Loader options.
 			 */
-			options?: string | { [index: string]: unknown };
+			options?: string | { [index: string]: any };
 			/**
 			 * Run the loader's normal function only when its current input matches this condition, the same kind of condition 'test' takes. Input that is not valid UTF-8 text always runs it.
 			 * @since 5.113.0
@@ -31892,7 +31892,7 @@ type RuleSetUseFunction = (data: EffectData) =>
 			/**
 			 * Loader options.
 			 */
-			options?: string | { [index: string]: unknown };
+			options?: string | { [index: string]: any };
 			/**
 			 * Run the loader's normal function only when its current input matches this condition, the same kind of condition 'test' takes. Input that is not valid UTF-8 text always runs it.
 			 * @since 5.113.0
@@ -31923,7 +31923,7 @@ type RuleSetUseFunction = (data: EffectData) =>
 					/**
 					 * Loader options.
 					 */
-					options?: string | { [index: string]: unknown };
+					options?: string | { [index: string]: any };
 					/**
 					 * Run the loader's normal function only when its current input matches this condition, the same kind of condition 'test' takes. Input that is not valid UTF-8 text always runs it.
 					 * @since 5.113.0
@@ -31951,7 +31951,7 @@ type RuleSetUseItem =
 			/**
 			 * Loader options.
 			 */
-			options?: string | { [index: string]: unknown };
+			options?: string | { [index: string]: any };
 			/**
 			 * Run the loader's normal function only when its current input matches this condition, the same kind of condition 'test' takes. Input that is not valid UTF-8 text always runs it.
 			 * @since 5.113.0
@@ -37467,7 +37467,7 @@ declare interface VirtualModule {
 	 * The source function that provides the virtual content.
 	 */
 	source: (
-		loaderContext: LoaderContextNormalModule<{ [index: string]: unknown }>
+		loaderContext: LoaderContextNormalModule<{ [index: string]: any }>
 	) => string | Buffer | Promise<string | Buffer>;
 
 	/**
@@ -37483,7 +37483,7 @@ declare interface VirtualModule {
 type VirtualModuleContent =
 	| string
 	| ((
-			loaderContext: LoaderContextNormalModule<{ [index: string]: unknown }>
+			loaderContext: LoaderContextNormalModule<{ [index: string]: any }>
 	  ) => string | Buffer | Promise<string | Buffer>)
 	| VirtualModule;
 declare interface VirtualModules {
@@ -38007,7 +38007,7 @@ declare interface WebpackOptionsNormalized {
 	/**
 	 * Options for the webpack-dev-server.
 	 */
-	devServer?: false | { [index: string]: unknown };
+	devServer?: false | { [index: string]: any };
 
 	/**
 	 * A developer tool to enhance debugging (false | eval | [inline-|hidden-|eval-][nosources-][cheap-[module-]]source-map).
@@ -39939,7 +39939,7 @@ declare namespace exports {
 			| CssModuleParserOptions
 			| JavascriptParserOptions
 			| JsonParserOptions
-			| { [index: string]: unknown };
+			| { [index: string]: any };
 		generatorOptions?:
 			| AssetGeneratorOptions
 			| EmptyGeneratorOptions
@@ -39947,7 +39947,7 @@ declare namespace exports {
 			| CssModuleGeneratorOptions
 			| HtmlGeneratorOptions
 			| JsonGeneratorOptions
-			| { [index: string]: unknown };
+			| { [index: string]: any };
 	}
 
 	/**
@@ -42215,7 +42215,7 @@ declare namespace exports {
 				/**
 				 * Loader options.
 				 */
-				options?: string | { [index: string]: unknown };
+				options?: string | { [index: string]: any };
 				/**
 				 * Run the loader's normal function only when its current input matches this condition, the same kind of condition 'test' takes. Input that is not valid UTF-8 text always runs it.
 				 * @since 5.113.0
@@ -42246,7 +42246,7 @@ declare namespace exports {
 						/**
 						 * Loader options.
 						 */
-						options?: string | { [index: string]: unknown };
+						options?: string | { [index: string]: any };
 						/**
 						 * Run the loader's normal function only when its current input matches this condition, the same kind of condition 'test' takes. Input that is not valid UTF-8 text always runs it.
 						 * @since 5.113.0
@@ -42309,8 +42309,8 @@ declare namespace exports {
 		compiler: MultiCompiler
 	) => void;
 	export type ConfigurationFactory = (
-		env: Record<string, unknown>,
-		argv: Record<string, unknown>
+		env: Record<string, any>,
+		argv: Record<string, any>
 	) => MaybePromise<Configuration | MultiConfiguration>;
 	export type ObjectSerializerContext =
 		typeof ObjectSerializerContextObjectMiddlewareObject_3;
