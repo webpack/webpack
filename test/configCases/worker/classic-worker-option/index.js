@@ -1,5 +1,13 @@
 import { startLegacy, startLegacyAsModule } from "./legacy-caller";
 
+// the last `type` is known only at runtime, so the worker isn't kept classic
+const startDynamic = (kind) =>
+	new Worker(
+		/* webpackChunkName: "dynamic", webpackClassicWorker: "preserve" */
+		new URL("./worker.js?dynamic", import.meta.url),
+		{ type: "classic", type: kind }
+	);
+
 const start = () => [
 	// no comment at all
 	new Worker(new URL("./worker.js?default", import.meta.url), {
@@ -28,6 +36,7 @@ const start = () => [
 		"__proto__": new URL("./proto.txt", import.meta.url).href,
 		type: "classic"
 	}),
+	startDynamic("module"),
 	startLegacy(),
 	startLegacyAsModule()
 ];
@@ -53,6 +62,7 @@ it("should pick each worker's type from the option and its comment", () => {
 		invalid: "module",
 		quoted: "classic",
 		keys: "module",
+		dynamic: "module",
 		legacy: "classic",
 		"legacy-as-module": "module"
 	});
