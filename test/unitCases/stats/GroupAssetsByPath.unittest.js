@@ -58,7 +58,9 @@ const build = (names) =>
 const groupNames = (assets, names = []) => {
 	for (const asset of assets) {
 		if (asset.type === "assets by path") names.push(asset.name);
-		if (asset.children) groupNames(asset.children, names);
+		if (asset.children) {
+			groupNames(/** @type {StatsAsset[]} */ (asset.children), names);
+		}
 	}
 	return names;
 };
@@ -72,7 +74,9 @@ describe("groupAssetsByPath", () => {
 			groupAssetsByPath: true,
 			groupAssetsByExtension: true
 		});
-		const names = groupNames(/** @type {StatsAsset[]} */ (assets));
+		const names = groupNames(
+			/** @type {StatsAsset[]} */ (/** @type {unknown} */ (assets))
+		);
 		expect(names).toContain("img/*.svg");
 		expect(names.some((name) => name.includes("?"))).toBe(false);
 	});
@@ -91,8 +95,8 @@ describe("groupAssetsByPath", () => {
 			groupAssetsByExtension: true
 		});
 		expect(Date.now() - start).toBeLessThan(500);
-		expect(groupNames(/** @type {StatsAsset[]} */ (assets))).toContain(
-			"img/*.svg"
-		);
+		expect(
+			groupNames(/** @type {StatsAsset[]} */ (/** @type {unknown} */ (assets)))
+		).toContain("img/*.svg");
 	});
 });
