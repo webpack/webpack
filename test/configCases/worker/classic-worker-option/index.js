@@ -21,6 +21,13 @@ const start = () => [
 		new URL("./worker.js?quoted", import.meta.url),
 		{ "type": "classic" }
 	),
+	new Worker(new URL("./worker.js?keys", import.meta.url), {
+		// both values are walked, though only the last `name` is the option
+		name: new URL("./first.txt", import.meta.url).href,
+		name: "keys",
+		"__proto__": new URL("./proto.txt", import.meta.url).href,
+		type: "classic"
+	}),
 	startLegacy(),
 	startLegacyAsModule()
 ];
@@ -45,7 +52,14 @@ it("should pick each worker's type from the option and its comment", () => {
 		comment: "classic",
 		invalid: "module",
 		quoted: "classic",
+		keys: "module",
 		legacy: "classic",
 		"legacy-as-module": "module"
 	});
+});
+
+it("should walk every worker option value", () => {
+	const files = fs.readdirSync(__STATS__.outputPath);
+	expect(files).toContain("first.txt");
+	expect(files).toContain("proto.txt");
 });

@@ -8,7 +8,8 @@ module.exports = {
 	devtool: false,
 	output: {
 		module: true,
-		workerChunkFilename: "[name].mjs"
+		workerChunkFilename: "[name].mjs",
+		assetModuleFilename: "[name][ext]"
 	},
 	module: {
 		rules: [
