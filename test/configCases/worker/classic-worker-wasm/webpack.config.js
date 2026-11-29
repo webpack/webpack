@@ -15,6 +15,7 @@ module.exports = {
 		chunkIds: "named"
 	},
 	module: {
+		parser: { javascript: { classicWorker: "preserve" } },
 		rules: [
 			{ test: /\.wat$/, loader: "wast-loader", type: "webassembly/async" }
 		]

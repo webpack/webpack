@@ -5,6 +5,9 @@
 /** @type {Configuration} */
 module.exports = {
 	target: "web",
+	module: {
+		parser: { javascript: { classicWorker: "preserve" } }
+	},
 	output: {
 		module: true,
 		filename: "[name].mjs"

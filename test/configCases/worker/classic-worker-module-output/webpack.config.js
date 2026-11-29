@@ -16,6 +16,7 @@ module.exports = {
 		chunkIds: "named"
 	},
 	module: {
+		parser: { javascript: { classicWorker: "preserve" } },
 		rules: [{ test: /legacy\.js$/, type: "asset/resource" }]
 	}
 };

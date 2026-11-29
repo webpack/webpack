@@ -13,6 +13,7 @@ module.exports = {
 		chunkIds: "named"
 	},
 	module: {
+		parser: { javascript: { classicWorker: "preserve" } },
 		rules: [
 			{
 				test: /preserved\.js$/,

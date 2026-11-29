@@ -19306,6 +19306,12 @@ declare interface JavascriptParserOptions {
 	browserify?: boolean;
 
 	/**
+	 * How `output.module` builds a worker created with `type: "classic"`: "module" rewrites it to a module worker, "preserve" keeps it a classic script, which can call `importScripts()`.
+	 * @since 5.114.0
+	 */
+	classicWorker?: "module" | "preserve";
+
+	/**
 	 * Enable/disable parsing of CommonJs syntax.
 	 */
 	commonjs?: boolean;
