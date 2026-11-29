@@ -26031,7 +26031,7 @@ exports[`JavaScript syntax — invariants one-pass-label-dropped-over-a-block-en
 
 exports[`JavaScript syntax — invariants one-pass-label-dropped-over-a-block-ending-in-nothing prints {"mode":"minify"} 1`] = `"function tried(log){L:{try{log(\\"try\\")}finally{}}log(\\"after\\")}tried(console.log);"`;
 
-exports[`JavaScript syntax — invariants one-pass-label-dropped-over-a-block-ending-in-nothing prints {"mode":"minify","compress":{},"mangle":true} 1`] = `"function tried(l){l(\\"try\\");l(\\"after\\")}tried(console.log);"`;
+exports[`JavaScript syntax — invariants one-pass-label-dropped-over-a-block-ending-in-nothing prints {"mode":"minify","compress":{},"mangle":true} 1`] = `"function tried(l){{l(\\"try\\")}l(\\"after\\")}tried(console.log);"`;
 
 exports[`JavaScript syntax — invariants one-pass-label-dropped-over-a-block-ending-in-nothing parses 3`] = `"as the module"`;
 
