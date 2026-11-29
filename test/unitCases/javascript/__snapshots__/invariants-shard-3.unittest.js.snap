@@ -19019,6 +19019,16 @@ exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-
 
 exports[`JavaScript syntax — invariants java-script-node-path-edits-set-value-should-write-a-template-element-s-text tokenizes 1`] = `"\`[0,1] template[1,2] \${[2,4] name[4,5] }[5,6] template[6,7] \`[7,8] ;[8,9] eof[9,9]"`;
 
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-hold-import-specifiers-in-order parses 1`] = `"Program[0,22](body=[ImportDeclaration[0,20](specifiers=[ImportSpecifier[8,9](imported=Identifier[8,9](name=\\"a\\") local=Identifier[8,9](name=\\"a\\"))] source=Literal[16,19](value=\\"m\\" raw=\\"\\\\\\"m\\\\\\"\\") attributes=[]),ExpressionStatement[20,22](expression=Identifier[20,21](name=\\"a\\"))] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-hold-import-specifiers-in-order parses 2`] = `""`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-hold-import-specifiers-in-order parses 3`] = `"throws: 'import' and 'export' may appear only with 'sourceType: module' (1:0)"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-hold-import-specifiers-in-order prints {"mode":"minify"} 1`] = `"import{a}from\\"m\\";a;"`;
+
+exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-hold-import-specifiers-in-order tokenizes 1`] = `"import[0,6] {[7,8] name[8,9] }[9,10] name[11,15] string[16,19]=\\"m\\" ;[19,20] name[20,21] ;[21,22] eof[22,22]"`;
+
 exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-3 parses 1`] = `"Program[0,5](body=[ExpressionStatement[0,5](expression=CallExpression[0,4](callee=Identifier[0,1](name=\\"f\\") arguments=[Identifier[2,3](name=\\"a\\")] optional=false))] sourceType=\\"module\\")"`;
 
 exports[`JavaScript syntax — invariants java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-3 parses 2`] = `""`;

@@ -419,6 +419,34 @@ describe("JavaScript node path edits", () => {
 			).toBe('import a,{b as c}from"m";a;');
 		});
 
+		it("should hold an import's specifiers in the order its grammar takes", () => {
+			const named = fixture(
+				"javascript",
+				"java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-hold-import-specifiers-in-order"
+			);
+			const defaulted = fixture(
+				"javascript",
+				"java-script-node-path-edits-text-parsed-for-the-field-it-goes-in-should-read-a-name-beside"
+			);
+			/**
+			 * @param {string} source the module
+			 * @param {string[]} texts the specifiers, inserted in turn
+			 * @returns {string} what it prints as
+			 */
+			const inserting = (source, texts) =>
+				edited(source, [NodeType.ImportDeclaration], (path) => {
+					for (const text of texts) path.insert(Field.specifiers, text);
+				});
+			expect(inserting(defaulted, ["* as ns"])).toBe(
+				'import a,*as ns from"m";a;'
+			);
+			expect(inserting(named, ["d"])).toBe('import{a,d}from"m";a;');
+			const order =
+				"an ImportDeclaration's specifiers take a default first, then a namespace or named ones, not both";
+			expect(() => inserting(named, ["* as ns"])).toThrow(order);
+			expect(() => inserting(defaulted, ["* as ns", "b"])).toThrow(order);
+		});
+
 		it("should read a function's body as its kind does", () => {
 			expect(
 				edited(
