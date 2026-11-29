@@ -153,6 +153,7 @@ Reuse:
 ## Worker module contract
 
 A target module is CommonJS. Each export called through the pool has the shape `(...args) => result | Promise<result>`.
+An export named `then` is an ordinary method; loading or preloading the module does not call it.
 
 - Arguments and results cross by structured clone: no functions, no class prototypes, no symbols.
 - Each thread caches the module with `require`. Module-level caches may exist, but a result must not depend on which calls ran before it.
@@ -160,6 +161,7 @@ A target module is CommonJS. Each export called through the pool has the shape `
 - A call whose arguments cannot be cloned rejects with `WorkerJobCloneError` before its thread runs.
 - Any call may run on any thread.
 - Errors cross as `[constructorName, message, stack, fields?]`; the constructor name is rebuilt into a built-in `Error` subclass where possible, and `error.type` keeps the constructor name. Own enumerable fields are copied when they survive structured clone; a prototype `name` such as a `DOMException`'s `AbortError` is not preserved, matching jest-worker.
+- An extra enumerable field whose getter throws is omitted; other readable fields are preserved.
 
 ## Protocol
 

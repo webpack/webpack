@@ -19,6 +19,7 @@ const TARGET = path.resolve(__dirname, "../fixtures/worker-pool/worker.js");
 const OTHER = path.resolve(__dirname, "../fixtures/worker-pool/other.js");
 const BROKEN = path.resolve(__dirname, "../fixtures/worker-pool/broken.js");
 const SLOW = path.resolve(__dirname, "../fixtures/worker-pool/slow.js");
+const THEN = path.resolve(__dirname, "../fixtures/worker-pool/then.js");
 
 /** @typedef {import("../../lib/worker/WorkerPool").WorkerPoolOptions} WorkerPoolOptions */
 
@@ -661,6 +662,14 @@ describe("WorkerPool", () => {
 			expect(pool.stats.workers).toBe(0);
 		});
 
+		it("preloads a module exporting then without calling it", async () => {
+			const pool = createThreadPool({ max: 1 });
+			await pool.warmup([THEN], 1);
+			expect(await pool.run(THEN, "echo", [42])).toBe(42);
+			expect(await pool.run(THEN, "then", [42])).toBe(43);
+			expect(pool.stats.spawned).toBe(1);
+		});
+
 		it("retires a released worker when its preload settles", async () => {
 			const pool = createThreadPool({ max: 1, idleTimeout: 5000 });
 			const preloading = pool.warmup([SLOW], 1);
@@ -1270,7 +1279,10 @@ describe("WorkerPool", () => {
 		 */
 		const createCompiler = (task) => {
 			const { createFsFromVolume, Volume } = require("memfs");
-			const webpack = require("../../lib/webpack");
+			const webpack =
+				/** @type {typeof import("../../lib/webpack") & typeof import("webpack")} */ (
+					require("webpack")
+				);
 			const compiler = webpack({
 				entry: "data:text/javascript,1",
 				experiments: { threads: { max: 1 } },
@@ -1292,6 +1304,63 @@ describe("WorkerPool", () => {
 				);
 			return compiler;
 		};
+
+		it.each([0, 1])(
+			"preserves errors with unreadable fields without retries at max %i",
+			async (max) => {
+				const compiler = createCompiler(async (compiler) => {
+					const worker = compiler.worker(TARGET);
+					const pool = worker._pool;
+					const first = await worker.run("info");
+					const before = pool.stats;
+					for (const withFunction of [false, true]) {
+						await expect(
+							worker.run("failWithGetter", withFunction)
+						).rejects.toMatchObject({
+							message: "original failure",
+							code: "E_TASK",
+							after: "preserved"
+						});
+					}
+					expect(await worker.run("info")).toEqual(first);
+					expect(pool.stats.crashed).toBe(before.crashed);
+					expect(pool.stats.spawned).toBe(before.spawned);
+					expect(pool.stats.completed - before.completed).toBe(3);
+				});
+				compiler.options.experiments.threads = { max, maxRetries: 1 };
+				const fallback = jest.fn();
+				compiler.hooks.infrastructureLog.tap("test", (origin, type) => {
+					if (origin === "WorkerFarm" && type === "error") fallback();
+					return true;
+				});
+				try {
+					await run(compiler);
+					expect(fallback).not.toHaveBeenCalled();
+				} finally {
+					await close(compiler);
+				}
+			}
+		);
+
+		it.each([0, 1])(
+			"runs methods from a module exporting then at max %i",
+			async (max) => {
+				const compiler = createCompiler(async (compiler) => {
+					const worker = compiler.worker(THEN);
+					expect(
+						await Promise.all([worker.run("echo", 42), worker.run("then", 42)])
+					).toEqual([42, 43]);
+					expect(await worker.run("echo", 7)).toBe(7);
+					expect(await worker.run("then", 7)).toBe(8);
+				});
+				compiler.options.experiments.threads = { max };
+				try {
+					await run(compiler);
+				} finally {
+					await close(compiler);
+				}
+			}
+		);
 
 		it("logs a crashed call that ran on the main thread and finishes the build", async () => {
 			/** @type {unknown} */

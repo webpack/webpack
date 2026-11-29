@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Add `experiments.threads` and `compiler.worker()` for crash-safe shared plugin threads.
+Add crash-safe shared plugin threads via `experiments.threads` and `compiler.worker()`, with safe error fields and `then` exports.
