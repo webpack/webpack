@@ -128,6 +128,11 @@ Directories come first, in alphabetical order, then the individual files worth t
 - **Usage**: Ensures live reloading and hot updates work correctly.
 - **Every HMR change is covered twice**: a case for the default output (JSONP on `web`, `require` on `node`, `importScripts` on `webworker`) and a twin under `hotCases/esm-output/` with `output.module: true` and `chunkFormat: "module"`. The ES module hot update wraps runtime code in a function, so it breaks in ways the default output never shows. A Worker twin there needs `publicPath: "auto"`: a Node ES module worker can't import the harness's `https://` default.
 
+### `devServerCases/`
+
+- **Purpose**: Proves Hot Module Replacement (HMR) works where users meet it: each case builds an app, serves it with a real webpack-dev-server and opens it in Chrome. `hotCases/` drive the HMR runtime directly in jsdom; these go through the dev server's own client.
+- **Usage**: `WebpackDevServer.longtest.js` runs every `<group>/<case>/` holding a `test.config.js`, from Node.js 22.15 up. A case has a `webpack.config.js` (the runner sets `context`, `output.path` and the dev server plugin), its sources and a `test.config.js` with `devServer` options, an optional `page` served at `/` (left out, the build's own `index.html` is served), and `steps`. The first step loads the page; each later one writes its `edit` and waits until the page shows its `expect` checks (an element's text or a computed style) and the error `overlay`. `update: "hot"` or `"reload"` says how the page took the edit, read from a marker on `window` that survives an in-place update but not a reload. A timeout quotes what the page logged; `devServer: { client: { logging: "verbose" } }` makes that tell more.
+
 ### `hotPlayground/`
 
 - **Purpose**: A hand-driven counterpart to `hotCases/` — those assert what an update does, this one lets you watch it happen in a browser. One panel per module type and ECMAScript form: an html entry, CommonJS, CSS, CSS modules, JSON via an import attribute, all three asset types, async and source-phase WebAssembly, `import defer` and an async chunk, plus a panel driving the HMR API itself (`data`/`dispose`, `addStatusHandler`, `check`, `invalidate`). Nothing here runs in CI.
