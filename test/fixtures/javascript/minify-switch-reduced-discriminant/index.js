@@ -127,3 +127,51 @@ console.log(withPrefix(2), withPrefix(1));
 
 	console.log(matchBoolean(1), matchBoolean(10));
 })();
+
+(function () {
+	function nestedBits(n) {
+		switch ((function () {
+			return (function () {
+				return n & 10;
+			})();
+		})()) {
+			case 2:
+				return "match";
+		}
+		return "miss";
+	}
+
+	console.log(nestedBits(2), nestedBits(4));
+})();
+
+(function () {
+	function nestedCase(n) {
+		switch (false) {
+			case (function () {
+				return (function () {
+					return n === 10;
+				})();
+			})():
+				return "match";
+			default:
+				return "miss";
+		}
+	}
+
+	console.log(nestedCase(1), nestedCase(10));
+})();
+
+(function () {
+	function commaCase(n) {
+		switch (2) {
+			case (function () {
+				return (console.log("evaluated"), n & 10);
+			})():
+				return "match";
+			default:
+				return "miss";
+		}
+	}
+
+	console.log(commaCase(2), commaCase(4));
+})();
