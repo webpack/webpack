@@ -82,6 +82,44 @@ describe("getImportCycles", () => {
 		expect(cycles.has(m.y)).toBe(false);
 	});
 
+	it("should order a copy that only a later route reaches without a repeat", () => {
+		// r -> a, c; a, c -> b; b -> a layer(foo): through `a` the import repeats
+		// `a`, through `c` it does not, so no import is skipped on every route
+		const r = mod("r");
+		const a = mod("a");
+		const b = mod("b");
+		const c = mod("c");
+		const aFoo = mod("a foo");
+		const bases = new Map([
+			[r, "r"],
+			[a, "a"],
+			[b, "b"],
+			[c, "c"],
+			[aFoo, "a"]
+		]);
+		const imports = new Map([
+			[r, new Set([a, c])],
+			[a, new Set([b])],
+			[c, new Set([b])],
+			[b, new Set([aFoo])]
+		]);
+		const { cycles, repeats } = getImportCycles([r], imports, bases);
+		expect(cycles.size).toBe(0);
+		expect(repeats).toBe(true);
+		const order = getImportCycles.getRouteOrder(
+			[r],
+			(module) => [...(imports.get(module) || [])],
+			bases
+		);
+		expect([.../** @type {Map<Module, number>} */ (order).keys()]).toEqual([
+			b,
+			a,
+			aFoo,
+			c,
+			r
+		]);
+	});
+
 	it("should not walk the graph for each import of a root", () => {
 		const root = mod("root");
 		const bases = new CountingMap();
