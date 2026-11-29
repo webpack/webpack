@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "[this]),g}()",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a call printing in place as its body parenthesizes a first argument opening the statement whole, where a second pass parenthesizes only the object it opens with"
+	}
+]

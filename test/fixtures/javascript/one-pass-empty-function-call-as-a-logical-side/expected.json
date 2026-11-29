@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "(n(l>1?\"c\":\"d\"))",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a dropped call's one argument, a conditional, takes parentheses before it prints, though it prints as a call its branches merge into, which a second pass leaves bare"
+	}
+]
