@@ -74,11 +74,13 @@ const fs = require("fs");
 const path = require("path");
 const webpack = require("../../");
 
+/** @import { Configuration, LoaderContext } from "webpack" */
+
 const routesPath = path.join(__dirname, "./routes");
 
 const VERSION = "1.0.0";
 
-/** @type {(env: "development" | "production") => import("webpack").Configuration} */
+/** @type {(env: "development" | "production") => Configuration} */
 const config = (env = "development") => ({
 	mode: env,
 	// Just for examples, you can use any target
@@ -133,9 +135,7 @@ const value: string = "value-from-typescript";
 export default value;`
 				},
 				routes: {
-					source(
-						/** @type {import("webpack").LoaderContext<unknown>} */ loaderContext
-					) {
+					source(/** @type {LoaderContext<unknown>} */ loaderContext) {
 						// Use `loaderContext.addContextDependency` to monitor the addition or removal of subdirectories in routesPath to trigger the rebuilding of virtual modules.
 						// See more - https://webpack.js.org/api/loaders/#the-loader-context
 						loaderContext.addContextDependency(routesPath);
@@ -144,15 +144,14 @@ export default value;`
 
 						return `export const routes = {${files
 							.map(
-								(key) => `${key.split(".")[0]}: () => import('./routes/${key}')`
+								(key) =>
+									`${key.split(".", 1)[0]}: () => import('./routes/${key}')`
 							)
 							.join(",\n")}}`;
 					}
 				},
 				"code-from-file": {
-					async source(
-						/** @type {import("webpack").LoaderContext<unknown>} */ loaderContext
-					) {
+					async source(/** @type {LoaderContext<unknown>} */ loaderContext) {
 						const pathToFile = path.resolve(__dirname, "./code.js");
 
 						// Will trigger rebuild on changes in the file
@@ -712,7 +711,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.48 KiB [emitted] [minimized] (name: main)
+asset output.js 2.49 KiB [emitted] [minimized] (name: main)
 asset 263.output.js 93 bytes [emitted] [minimized]
 asset 722.output.js 93 bytes [emitted] [minimized]
 asset logo.svg 78 bytes [emitted] [from: virtual:logo.svg] (auxiliary name: main)

@@ -19,7 +19,7 @@ Two details the plugin has to respect, and one to know:
 
 const { NormalModule } = require("../../");
 
-/** @import { Compiler } from "../../" */
+/** @import { Compiler, Configuration } from "../../" */
 
 const PLUGIN_NAME = "AddImportsPlugin";
 
@@ -78,7 +78,7 @@ class AddImportsPlugin {
 	}
 }
 
-/** @type {import("../../").Configuration} */
+/** @type {Configuration} */
 module.exports = {
 	plugins: [
 		new AddImportsPlugin([
@@ -305,7 +305,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 873 bytes [emitted] [minimized] (name: main)
+asset output.js 874 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 725 bytes (javascript) 1.04 KiB (runtime) [entry] [rendered]
   > ./example.js main
   runtime modules 1.04 KiB 4 modules

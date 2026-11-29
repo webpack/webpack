@@ -38,6 +38,29 @@ module.exports.failWithFunction = () => {
 	throw error;
 };
 
+/**
+ * @param {boolean} withFunction whether an additional field cannot be cloned
+ * @returns {never} throws an error with readable and unreadable fields
+ */
+module.exports.failWithGetter = (withFunction) => {
+	const error = new Error("original failure");
+	Object.defineProperties(error, {
+		code: {
+			enumerable: true,
+			get: () => "E_TASK"
+		},
+		details: {
+			enumerable: true,
+			get: () => {
+				throw new Error("details failed");
+			}
+		},
+		after: { enumerable: true, value: "preserved" }
+	});
+	if (withFunction) error.fn = () => {};
+	throw error;
+};
+
 module.exports.throwString = () => {
 	throw "not an error";
 };

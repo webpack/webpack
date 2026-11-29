@@ -1873,7 +1873,7 @@ declare class Chunk {
 	ids: null | ChunkId[];
 	debugId: number;
 	name?: null | string;
-	idNameHints: SortableSet<string, never>;
+	idNameHints: SortableSet<string>;
 	preventIntegration: boolean;
 	filenameTemplate?:
 		string | ((pathData: PathDataChunk, assetInfo?: AssetInfo) => string);
@@ -2060,7 +2060,7 @@ declare class Chunk {
 	/**
 	 * Gets groups iterable.
 	 */
-	get groupsIterable(): SortableSet<ChunkGroup, never>;
+	get groupsIterable(): SortableSet<ChunkGroup>;
 
 	/**
 	 * Disconnects from groups.
@@ -2808,7 +2808,7 @@ declare abstract class ChunkGroup {
 	 * Registers an async entrypoint that is rooted in this chunk group.
 	 */
 	addAsyncEntrypoint(entrypoint: Entrypoint): boolean;
-	get asyncEntrypointsIterable(): SortableSet<ChunkGroup, never>;
+	get asyncEntrypointsIterable(): SortableSet<ChunkGroup>;
 
 	/**
 	 * Returns the async dependency blocks that create or reference this group.
@@ -4727,7 +4727,7 @@ declare class Compiler {
 	 * @since 5.113.0
 	 * @experimental
 	 */
-	worker<M extends WorkerModule = WorkerDefaultModule>(
+	worker<M extends Record<string, unknown> = WorkerDefaultModule>(
 		workerPath: string | URL,
 		options?: WorkerOptions
 	): Worker<M>;
@@ -6456,6 +6456,7 @@ declare abstract class CssModule extends NormalModule {
 	supports: Supports;
 	media: Media;
 	inheritance?: [CssLayer, Supports, Media][];
+	inheritanceTargets?: string[];
 	exportType?: "link" | "text" | "css-style-sheet" | "style";
 }
 type CssModuleBuildInfo = exports.KnownBuildInfo &
@@ -11304,9 +11305,7 @@ declare abstract class ExportsInfo {
 	/**
 	 * Returns set of used exports, or true (when namespace object is used), or false (when unused), or null (when unknown).
 	 */
-	getUsedExports(
-		runtime: RuntimeSpec
-	): null | boolean | SortableSet<string, never>;
+	getUsedExports(runtime: RuntimeSpec): null | boolean | SortableSet<string>;
 
 	/**
 	 * Gets provided exports.
@@ -13280,21 +13279,7 @@ declare interface HotUpdateCssManifest {
 	l?: ChunkId[];
 	n?: Record<ChunkId, string>;
 }
-
-/**
- * The manifest a runtime downloads first in a hot update; every download handler gets it
- * whole, so a plugin adds a field here for its own handler. It is sent as JSON; the field stays open so a
- * plugin's interface-typed value, which carries no index signature, still fits.
- */
-declare interface HotUpdateManifest {
-	[index: string]: unknown;
-	c: ChunkId[];
-	r: ChunkId[];
-	m: ModuleId[];
-	f?: ChunkId[];
-	s?: ModuleId[];
-	css?: HotUpdateCssManifest;
-}
+type HotUpdateManifest = exports.KnownHotUpdateManifest & Record<string, any>;
 
 /**
  * What a plugin needs to fill its manifest field.
@@ -22398,7 +22383,7 @@ declare class Module extends DependenciesBlock {
 	/**
 	 * @deprecated
 	 */
-	get usedExports(): null | boolean | SortableSet<string, never>;
+	get usedExports(): null | boolean | SortableSet<string>;
 
 	/**
 	 * Gets optimization bailout.
@@ -23417,7 +23402,7 @@ declare class ModuleGraph {
 	getUsedExports(
 		module: Module,
 		runtime: RuntimeSpec
-	): null | boolean | SortableSet<string, never>;
+	): null | boolean | SortableSet<string>;
 
 	/**
 	 * Gets pre order index.
@@ -33829,7 +33814,7 @@ declare interface SortFunction<T> {
 /**
  * A subset of Set that offers sorting functionality
  */
-declare class SortableSet<T, C = unknown> extends Set<T> {
+declare class SortableSet<T, C = never> extends Set<T> {
 	/**
 	 * Create a new sortable set
 	 */
@@ -38634,13 +38619,23 @@ declare interface WithOptions {
  * @since 5.113.0
  * @experimental
  */
-declare abstract class Worker<M extends WorkerModule = WorkerDefaultModule> {
+declare abstract class Worker<
+	M extends Record<string, unknown> = WorkerDefaultModule
+> {
 	/**
 	 * Calls one export of the module.
 	 */
 	run<K extends string>(
 		method: K,
 		...args: Parameters<Extract<M[K], (...args: never[]) => void>>
+	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
+
+	/**
+	 * Calls one export with an explicit task and per-call options.
+	 */
+	run<K extends string>(
+		task: WorkerTask<M, K>,
+		options?: WorkerRunOptions
 	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
 }
 
@@ -38668,14 +38663,6 @@ declare interface WorkerDefaultModule {
 }
 
 /**
- * Constraint for a worker module: any exports. Only the ones a caller runs
- * need to be functions.
- */
-declare interface WorkerModule {
-	[index: string]: unknown;
-}
-
-/**
  * Options for `compiler.worker()`. Fields reuse the jest-worker or thread-loader name when the purpose matches.
  */
 declare interface WorkerOptions {
@@ -38683,6 +38670,25 @@ declare interface WorkerOptions {
 	 * without `experiments.threads`, run on up to this many threads (at most one less than the CPUs) instead of inline; `0` runs inline. Ignored when `experiments.threads` is set, which configures the threads.
 	 */
 	numWorkers?: number;
+}
+
+/**
+ * Per-call options. Reserved for transfer, cancellation and timing controls;
+ * no field is supported yet.
+ */
+declare interface WorkerRunOptions {
+	[index: string]: never;
+}
+declare interface WorkerTask<M extends WorkerModule, K extends string> {
+	/**
+	 * name of the export to call
+	 */
+	method: K;
+
+	/**
+	 * arguments
+	 */
+	args: Parameters<Extract<M[K], (...args: never[]) => void>>;
 }
 
 /**
@@ -39175,6 +39181,43 @@ declare namespace exports {
 		 * true when a node core module is read through `process.getBuiltinModule()`
 		 */
 		builtinGetter?: boolean;
+	}
+
+	/**
+	 * The manifest a runtime downloads first in a hot update, sent as JSON; every download handler
+	 * gets it whole, so a plugin adds a field here for its own handler.
+	 * A plugin types its own fields by declaration merging: `declare module "webpack" { interface KnownHotUpdateManifest { myField?: MyType } }`.
+	 */
+	export interface KnownHotUpdateManifest {
+		/**
+		 * the chunks the update changes
+		 */
+		c: ChunkId[];
+
+		/**
+		 * the chunks the update removes
+		 */
+		r: ChunkId[];
+
+		/**
+		 * the modules the update removes
+		 */
+		m: ModuleId[];
+
+		/**
+		 * the chunks the client must load so a module whose only loaded chunk left a runtime keeps an installed owner
+		 */
+		f?: ChunkId[];
+
+		/**
+		 * the unchanged modules the update ships for clients that lack them
+		 */
+		s?: ModuleId[];
+
+		/**
+		 * the CSS chunks the update removes and loads
+		 */
+		css?: HotUpdateCssManifest;
 	}
 
 	/**

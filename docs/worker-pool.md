@@ -47,12 +47,14 @@ This file is the spec. When code and spec disagree, fix one of them in the same 
 const worker = compiler.worker(require.resolve("./worker"));
 
 await worker.run("minify", options);
+await worker.run({ method: "minify", args: [options] });
 ```
 
 | Member                                  | Behavior                                                                                                                                                  |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `compiler.worker(workerPath, options?)` | Absolute path or `file:` URL, required. Returns the facade; without `experiments.threads` or `worker_threads`, its calls run directly on the main thread. |
-| `worker.run(method, ...args)`           | One call.                                                                                                                                                 |
+| `worker.run(method, ...args)`           | Quick call; keeps the existing main API shape and has no per-call options.                                                                                |
+| `worker.run(task, options?)`            | Task call; `task` is `{ method, args }`, `options` is reserved and must be empty for now. Use this mode for per-call controls.                            |
 
 `options.numWorkers` asks for threads without `experiments.threads`, for work that ran on `jest-worker` before, such as minification:
 
@@ -61,7 +63,7 @@ const worker = compiler.worker(require.resolve("./minify"), {
 	numWorkers: os.availableParallelism() - 1
 });
 
-await worker.run("minify", options);
+await worker.run({ method: "minify", args: [options] });
 ```
 
 | `experiments.threads` | `numWorkers`   | Calls run on                                                      |
@@ -119,11 +121,10 @@ class MinifyPlugin {
 					);
 					await Promise.all(
 						names.map(async (name) => {
-							const code = await worker.run(
-								"minify",
-								assets[name].source().toString(),
-								{ compress: true }
-							);
+							const code = await worker.run({
+								method: "minify",
+								args: [assets[name].source().toString(), { compress: true }]
+							});
 							compilation.updateAsset(name, new RawSource(code));
 						})
 					);
@@ -153,6 +154,7 @@ Reuse:
 ## Worker module contract
 
 A target module is CommonJS. Each export called through the pool has the shape `(...args) => result | Promise<result>`.
+An export named `then` is an ordinary method; loading or preloading the module does not call it.
 
 - Arguments and results cross by structured clone: no functions, no class prototypes, no symbols.
 - Each thread caches the module with `require`. Module-level caches may exist, but a result must not depend on which calls ran before it.
@@ -160,6 +162,7 @@ A target module is CommonJS. Each export called through the pool has the shape `
 - A call whose arguments cannot be cloned rejects with `WorkerJobCloneError` before its thread runs.
 - Any call may run on any thread.
 - Errors cross as `[constructorName, message, stack, fields?]`; the constructor name is rebuilt into a built-in `Error` subclass where possible, and `error.type` keeps the constructor name. Own enumerable fields are copied when they survive structured clone; a prototype `name` such as a `DOMException`'s `AbortError` is not preserved, matching jest-worker.
+- An extra enumerable field whose getter throws is omitted; other readable fields are preserved.
 
 ## Protocol
 
@@ -248,6 +251,6 @@ module.exports = {
 
 ## First consumer
 
-`minimizer-webpack-plugin` today builds a `jest-worker` pool per compilation. With the pool it binds `dist/minify.js` once per compiler, calls `run("minify", options)` or `run("transform", serialized)`, and warms up only the threads its asset count needs. That change lands in the plugin's repository; webpack only exposes `compiler.worker`.
+`minimizer-webpack-plugin` today builds a `jest-worker` pool per compilation. With the pool it binds `dist/minify.js` once per compiler, calls `run({ method: "minify", args: [options] })` or `run({ method: "transform", args: [serialized] })`, and warms up only the threads its asset count needs. That change lands in the plugin's repository; webpack only exposes `compiler.worker`.
 
 Source maps were measured and rejected for the farm: shipping an asset's `Source` tree to a thread costs more on the main thread than composing its map in place. Work fits the pool when its compute per byte of input is high.

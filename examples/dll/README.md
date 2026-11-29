@@ -12,7 +12,9 @@ This is the _reference_ bundle (with the manifests) for [dll user example](https
 const path = require("path");
 const webpack = require("../../");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	resolve: {
@@ -173,8 +175,8 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset MyDll.alpha.js 311 bytes [emitted] [minimized] (name: alpha)
-asset MyDll.beta.js 305 bytes [emitted] [minimized] (name: beta)
+asset MyDll.alpha.js 304 bytes [emitted] [minimized] (name: alpha)
+asset MyDll.beta.js 298 bytes [emitted] [minimized] (name: beta)
 chunk (runtime: beta) MyDll.beta.js (beta) 81 bytes [entry] [rendered]
   > beta
   dependent modules 69 bytes [dependent] 3 modules

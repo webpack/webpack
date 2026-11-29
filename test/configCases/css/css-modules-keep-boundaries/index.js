@@ -48,5 +48,7 @@ it("should keep the text around a CSS modules rewrite as written", () => {
 	expect(css).toMatch(/content:\s*"a:b"/);
 	expect(css).toMatch(/background:\s*url\(http:\/\/example\.com\/a\.png\)/);
 	expect(css).toMatch(/animation-name:\s*foo/);
+	// A `:` in a comment before the declaration's own `:` is not its separator.
+	expect(css).toMatch(/animation-name:\s*bar/);
 	expect(css).not.toContain(".evil");
 });

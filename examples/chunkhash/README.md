@@ -22,7 +22,9 @@ import("./async2");
 
 const path = require("path");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	entry: {
@@ -49,7 +51,7 @@ module.exports = config;
 	<body>
 		<!-- inlined minimized file "runtime~main.[chunkhash].js" -->
 		<script>
-			(()=>{"use strict";var e,r,t,o,n={},a={};function i(e){var r=a[e];if(void 0!==r)return r.exports;var t=a[e]={exports:{}};return n[e](t,t.exports,i),t.exports}i.m=n,e=[],i.O=(r,t,o)=>{if(!t){for(var n=0;n<e.length;n++){let[t,o]=e[n];for(var a=!0,u=0;u<t.length;u++)i.O.j(t[u])?t.splice(u--,1):a=!1;if(a){e.splice(n--,1);var f=o();void 0!==f&&(r=f)}}return r}e.push([t,o])},t=Object.getPrototypeOf,i.t=function(e,o){if(1&o&&(e=this(e)),8&o)return e;if("object"==typeof e&&e){if(4&o&&e.__esModule)return e;if(16&o&&"function"==typeof e.then)return e}var n=Object.create(null);i.r(n);var a=Object.create(null);r=r||[null,t({}),t([]),t(t)];for(var u=2&o&&e;("object"==typeof u||"function"==typeof u)&&!~r.indexOf(u);u=t(u))Object.getOwnPropertyNames(u).forEach(r=>a[r]=()=>e[r]);return a.default=()=>e,i.d(n,a),n},i.d=(e,r)=>{for(var t in r)i.o(r,t)&&!i.o(e,t)&&Object.defineProperty(e,t,{enumerable:!0,get:r[t]})},i.f={},i.e=e=>{var r=[];return i.f.j(e,r),Promise.all(r)},i.u=e=>e+".[chunkhash].js",i.o=(e,r)=>Object.prototype.hasOwnProperty.call(e,r),o={},i.l=(e,r,t,n)=>{if(o[e])o[e].push(r);else{var a,u;if(void 0!==t)for(var f=document.getElementsByTagName("script"),s=0;s<f.length;s++){var l=f[s];if(l.getAttribute("src")==e){a=l;break}}a||(u=!0,(a=document.createElement("script")).charset="utf-8",i.nc&&a.setAttribute("nonce",i.nc),a.src=e),o[e]=[r];var c=(r,t)=>{a.onerror=a.onload=null,clearTimeout(d);var n=o[e];if(delete o[e],a.parentNode?.removeChild(a),n?.forEach(e=>e(t)),r)return r(t)},d=setTimeout(c.bind(0,0,{type:"timeout",target:a}),12e4);a.onerror=c.bind(0,a.onerror),a.onload=c.bind(0,a.onload),u&&document.head.appendChild(a)}},i.r=e=>Object.defineProperties(e,{[Symbol.toStringTag]:{value:"Module"},__esModule:{value:!0}}),i.p="dist/",(()=>{var e={354:0};i.f.j=(r,t)=>{var o=i.o(e,r)?e[r]:void 0;if(0!==o)if(o)t.push(o[2]);else if(354!=r){var n=new Promise((t,n)=>o=e[r]=[t,n]);t.push(o[2]=n);var a=new Error;i.l(i.p+i.u(r),t=>{if(i.o(e,r)&&(0!==(o=e[r])&&(e[r]=void 0),o)){var n=t&&("load"===t.type?"missing":t.type),u=t?.target?.src;a.message="Loading chunk "+r+" failed.\n("+n+": "+u+")",a.name="ChunkLoadError",a.type=n,a.request=u,a.event=t,o[1](a)}},"chunk-"+r,r)}else e[r]=0},i.O.j=r=>0===e[r];var r=(r,t)=>{let[o,n,a]=t;var u,f;if(o.some(r=>0!==e[r])){for(u in n)i.o(n,u)&&(i.m[u]=n[u]);if(a)var s=a(i)}for(f of(r&&r(t),o))i.o(e,f)&&e[f]&&e[f][0](),e[f]=0;return i.O(s)},t=self.webpackChunk;Array.isArray(t)||(t=self.webpackChunk=[]),t.forEach(r.bind(0,0)),t.push=r.bind(0,t.push.bind(t))})()})();
+			(()=>{"use strict";var e={},r={};function n(t){var u=r[t];if(u!==void 0)return u.exports;var a=r[t]={exports:{}};return e[t](a,a.exports,n),a.exports}n.m=e;var t=[];n.O=(e,r,u)=>{if(r){t.push([r,u]);return}for(var a=0;a<t.length;a++){let[r,u]=t[a];var i=!0;for(var o=0;o<r.length;o++)n.O.j(r[o])?r.splice(o--,1):i=!1;if(i){t.splice(a--,1);var _=u();if(_!==void 0)e=_}}return e};var u=Object.getPrototypeOf,a;n.t=function(e,r){if(r&1)e=this(e);if(r&8)return e;if("object"==typeof e&&e)if(r&4&&e.__esModule||r&16&&"function"==typeof e.then)return e;var t=Object.create(null);n.r(t);var i=Object.create(null);a=a||[null,u({}),u([]),u(u)];for(var o=r&2&&e;("object"==typeof o||"function"==typeof o)&&!~a.indexOf(o);o=u(o))Object.getOwnPropertyNames(o).forEach(r=>i[r]=()=>e[r]);return i.default=()=>e,n.d(t,i),t},n.d=(e,r)=>{for(var t in r)if(n.o(r,t)&&!n.o(e,t))Object.defineProperty(e,t,{enumerable:!0,get:r[t]})},n.f={},n.e=e=>{var r=[];return n.f.j(e,r),Promise.all(r)},n.u=e=>e+".[chunkhash].js",n.o=(e,r)=>Object.prototype.hasOwnProperty.call(e,r);var i={};n.l=(e,r,t,u)=>{if(i[e]){i[e].push(r);return}var a,o;if(t!==void 0){var _=document.getElementsByTagName("script");for(var d=0;d<_.length;d++){var l=_[d];if(l.getAttribute("src")==e){a=l;break}}}if(!a){o=!0,(a=document.createElement("script")).charset="utf-8";if(n.nc)a.setAttribute("nonce",n.nc);a.src=e}i[e]=[r];var c=(r,n)=>{a.onerror=a.onload=null,clearTimeout(s);var t=i[e];delete i[e],a.parentNode?.removeChild(a),t?.forEach(e=>e(n));if(r)return r(n)},s=setTimeout(c.bind(0,0,{type:"timeout",target:a}),12e4);a.onerror=c.bind(0,a.onerror),a.onload=c.bind(0,a.onload),o&&document.head.appendChild(a)},n.r=e=>Object.defineProperties(e,{[Symbol.toStringTag]:{value:"Module"},__esModule:{value:!0}}),n.p="dist/";var o={354:0};n.f.j=(e,r)=>{var t=n.o(o,e)?o[e]:void 0;if(t!==0)if(t)r.push(t[2]);else if(354!=e){var u=new Promise((r,n)=>t=o[e]=[r,n]);r.push(t[2]=u);var a=Error();n.l(n.p+n.u(e),r=>{if(n.o(o,e)){if((t=o[e])!==0)o[e]=void 0;if(t){var u=r&&(r.type==="load"?"missing":r.type),i=r?.target?.src;a.message="Loading chunk "+e+" failed.\n("+u+": "+i+")",a.name="ChunkLoadError",a.type=u,a.request=i,a.event=r,t[1](a)}}},"chunk-"+e,e)}else o[e]=0},n.O.j=e=>o[e]===0;var _=(e,r)=>{let[t,u,a]=r;var i,_;if(t.some(e=>o[e]!==0)){for(i in u)if(n.o(u,i))n.m[i]=u[i];if(a)var d=a(n)}if(e)e(r);for(_ of t){if(n.o(o,_)&&o[_])o[_][0]();o[_]=0}return n.O(d)},d=self.webpackChunk;if(!Array.isArray(d))d=self.webpackChunk=[];d.forEach(_.bind(0,0)),d.push=_.bind(0,d.push.bind(d))})();
 		</script>
 
 		<script src="dist/main.[chunkhash].js"></script>
@@ -395,11 +397,11 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset runtime~main.[chunkhash].js 2.46 KiB [emitted] [minimized] (name: runtime~main)
+asset runtime~main.[chunkhash].js 2.48 KiB [emitted] [minimized] (name: runtime~main)
 asset main.[chunkhash].js 174 bytes [emitted] [minimized] (name: main)
 asset 471.[chunkhash].js 98 bytes [emitted] [minimized]
 asset 18.[chunkhash].js 96 bytes [emitted] [minimized]
-Entrypoint main 2.63 KiB = runtime~main.[chunkhash].js 2.46 KiB main.[chunkhash].js 174 bytes
+Entrypoint main 2.65 KiB = runtime~main.[chunkhash].js 2.48 KiB main.[chunkhash].js 174 bytes
 chunk (runtime: runtime~main) 18.[chunkhash].js 28 bytes [rendered]
   > ./async1 ./example.js 2:0-18
   ./async1.js 28 bytes [built] [code generated]

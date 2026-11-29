@@ -15,7 +15,7 @@ The assignment runs when the module is evaluated, so something still has to impo
 
 const { NormalModule } = require("../../");
 
-/** @import { Compiler } from "../../" */
+/** @import { Compiler, Configuration } from "../../" */
 
 const PLUGIN_NAME = "ExposeGlobalPlugin";
 
@@ -59,7 +59,7 @@ class ExposeGlobalPlugin {
 	}
 }
 
-/** @type {import("../../").Configuration} */
+/** @type {Configuration} */
 module.exports = {
 	plugins: [
 		new ExposeGlobalPlugin([
@@ -256,7 +256,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 220 bytes [emitted] [minimized] (name: main)
+asset output.js 215 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 535 bytes [entry] [rendered]
   > ./example.js main
   ./example.js + 2 modules 535 bytes [built] [code generated]

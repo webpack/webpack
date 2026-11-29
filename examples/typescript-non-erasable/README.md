@@ -65,7 +65,9 @@ for (const user of users) {
 
 const ForkTsCheckerWebpackPlugin = require("fork-ts-checker-webpack-plugin");
 
-/** @type {(env: "development" | "production") => import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {(env: "development" | "production") => Configuration} */
 const config = (env = "development") => ({
 	mode: env,
 	module: {
@@ -206,7 +208,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 495 bytes [emitted] [minimized] (name: main)
+asset output.js 487 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 939 bytes [entry] [rendered]
   > ./example.js main
   dependent modules 906 bytes [dependent] 1 module

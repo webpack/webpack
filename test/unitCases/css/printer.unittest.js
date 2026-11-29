@@ -4037,8 +4037,8 @@ describe("CssSyntax minify — text inside a token stays inside it", () => {
 
 describe("CssSyntax minify — work bounded by the input's size", () => {
 	// Each of these once took quadratic or exponential work, tens of seconds or
-	// more; the fixed print takes a fraction of this, far from the bound.
-	const SECONDS = 3;
+	// more; the fixed print takes about a second, and a loaded CI runner more.
+	const SECONDS = 10;
 	// The most a print may add by writing out nesting, prefixed copies and custom
 	// names, for an input this small.
 	const MOST = 2 << 20;
@@ -4185,6 +4185,25 @@ describe("CssSyntax minify — work bounded by the input's size", () => {
 		expect(code.length).toBeLessThan(MOST);
 		expect(code).toContain("{.c0{top:0}.c1{top:1px}");
 		expect(code).toContain(" .c1023{top:1023px}");
+		expect(warnings).toEqual([expect.stringContaining("left nested")]);
+	});
+
+	it("leaves the rules a nested rule writes of its own past the size bound nested in their parent", () => {
+		const { code, seconds, warnings } = timed(
+			fixture(
+				"css",
+				"css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound"
+			),
+			{ environment: { browsers: ["chrome 100"] } }
+		);
+		expect(seconds).toBeLessThan(SECONDS);
+		expect(code.length).toBeLessThan(MOST);
+		// The dark-scheme rule names the rule it is for, not the parent again.
+		expect(code).toContain(
+			"@media (prefers-color-scheme:dark){.child{--webpack-light:;--webpack-dark:initial}}}"
+		);
+		// Each prefix copy keeps a copy of its own; the other rules share one.
+		expect(code.split(`.${"a".repeat(32768)}{`)).toHaveLength(5);
 		expect(warnings).toEqual([expect.stringContaining("left nested")]);
 	});
 

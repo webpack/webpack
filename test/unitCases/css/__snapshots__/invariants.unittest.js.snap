@@ -8392,6 +8392,29 @@ ident[0,1] colon[1,2] ident[2,10] left-curly-bracket[10,11] ident[11,12] colon[1
 y-bracket[238,239] right-curly-bracket[239,240] right-curly-bracket[240,241] right-curly-bracket[241,242] right-curly-bracket[242,243] right-curly-bracket[243,244] right-curly-bracket[244,245] end=245"
 `;
 
+exports[`CSS syntax — invariants css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound parses 1`] = `
+"length 55030, sha256 392be563b35874a3
+[[\\"qualified rule\\",[\\".\\",[\\"ident\\",\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+…
+3\\",253,\\"integer\\",\\"px\\"]],\\".\\",[\\"ident\\",\\"c254\\"],[\\"{}\\",[\\"ident\\",\\"top\\"],\\":\\",[\\"dimension\\",\\"254\\",254,\\"integer\\",\\"px\\"]],\\".\\",[\\"ident\\",\\"c255\\"],[\\"{}\\",[\\"ident\\",\\"top\\"],\\":\\",[\\"dimension\\",\\"255\\",255,\\"integer\\",\\"px\\"]]]]]"
+`;
+
+exports[`CSS syntax — invariants css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound parses 2`] = `""`;
+
+exports[`CSS syntax — invariants css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound prints {"mode":"minify"} 1`] = `
+"length 36714, sha256 0b59ee205e08841b
+.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+…
+:243px}.c244{top:244px}.c245{top:245px}.c246{top:246px}.c247{top:247px}.c248{top:248px}.c249{top:249px}.c250{top:250px}.c251{top:251px}.c252{top:252px}.c253{top:253px}.c254{top:254px}.c255{top:255px}}"
+`;
+
+exports[`CSS syntax — invariants css-syntax-minify-bounded-work-rules-of-their-own-left-nested-past-the-bound tokenizes 1`] = `
+"length 45710, sha256 ed63fbe4cfc43ce7
+delim[0,1] ident[1,32769] left-curly-bracket[32769,32770] delim[32770,32771] ident[32771,32776] left-curly-bracket[32776,32777] ident[32777,32789] colon[32789,32790] ident[32790,32795] whitespace[3279
+…
+ ident[36706,36710] left-curly-bracket[36710,36711] ident[36711,36714] colon[36714,36715] dimension[36715,36720|36718,36720] right-curly-bracket[36720,36721] right-curly-bracket[36721,36722] end=36722"
+`;
+
 exports[`CSS syntax — invariants css-syntax-minify-bounded-work-same-selector-rules-parted-by-others parses 1`] = `
 "length 3697781, sha256 99b496ea8295745f
 [[\\"qualified rule\\",[\\".\\",[\\"ident\\",\\"a\\"]],[[\\"ident\\",\\"--p0\\"],\\":\\",[\\"number\\",\\"1\\",1,\\"integer\\"]]],[\\"qualified rule\\",[\\".\\",[\\"ident\\",\\"b0\\"]],[[\\"ident\\",\\"top\\"],\\":\\",[\\"number\\",\\"0\\",0,\\"integer\\"]]],[\\"qualified rule\\",[\\".
@@ -13017,6 +13040,14 @@ exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rej
 
 exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-drops-the-source-mapping-url-2 tokenizes 1`] = `"comment[0,11] delim[11,12] ident[12,13] left-curly-bracket[13,14] ident[14,19] colon[19,20] ident[20,23] right-curly-bracket[23,24] end=24"`;
 
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-a-bare-identifier-in-an-unclosed-block parses 1`] = `"[[\\"qualified rule\\",[],[[\\"ident\\",\\"a\\"]]]]"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-a-bare-identifier-in-an-unclosed-block parses 2`] = `"error[2,2]:eof-in-qualified-rule"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-a-bare-identifier-in-an-unclosed-block prints {"mode":"minify"} 1`] = `"{a}"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-a-bare-identifier-in-an-unclosed-block tokenizes 1`] = `"left-curly-bracket[0,1] ident[1,2] end=2"`;
+
 exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-a-declaration-neither parses 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"a\\"]],[\\"*\\",[\\"ident\\",\\"zoom\\"],\\":\\",[\\"number\\",\\"1\\",1,\\"integer\\"],\\";\\",[\\"ident\\",\\"_height\\"],\\":\\",[\\"dimension\\",\\"1\\",1,\\"integer\\",\\"px\\"],\\";\\",[\\"ident\\",\\"color\\"],\\":\\",[\\"ident\\",\\"red\\"]]]]"`;
 
 exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-a-declaration-neither parses 2`] = `"warning[9,10]:missing-qualified-rule-block"`;
@@ -13057,6 +13088,28 @@ exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rej
 
 exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-rejected-input-in-a-2 tokenizes 1`] = `"ident[0,1] left-curly-bracket[1,2] ident[2,7] colon[7,8] left-curly-bracket[8,9] left-curly-bracket[9,10] ident[10,11] right-curly-bracket[11,12] right-curly-bracket[12,13] right-curly-bracket[13,14] end=14"`;
 
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-the-newline-after-a-space-ending-a-bad-string parses 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"x\\"]],[[\\"error\\",\\"bad-string\\"],\\" \\"]],[\\"qualified rule\\",[[\\"ident\\",\\"y\\"]],[[\\"ident\\",\\"color\\"],\\":\\",[\\"ident\\",\\"red\\"]]]]"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-the-newline-after-a-space-ending-a-bad-string parses 2`] = `"warning[5,6]:newline-in-string warning[6,7]:unexpected-right-curly-bracket"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-the-newline-after-a-space-ending-a-bad-string prints {"mode":"minify"} 1`] = `
+"x{'a 
+}y{color:red}"
+`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-the-newline-after-a-space-ending-a-bad-string tokenizes 1`] = `"ident[0,1] left-curly-bracket[1,2] bad-string[2,5] whitespace[5,6] right-curly-bracket[6,7] ident[7,8] left-curly-bracket[8,9] ident[9,14] colon[14,15] ident[15,18] right-curly-bracket[18,19] end=19"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-the-newline-ending-a-bad-string parses 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"x\\"]],[[\\"error\\",\\"bad-string\\"],\\" \\"]],[\\"qualified rule\\",[[\\"ident\\",\\"y\\"]],[[\\"ident\\",\\"color\\"],\\":\\",[\\"ident\\",\\"red\\"]]]]"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-the-newline-ending-a-bad-string parses 2`] = `"warning[3,4]:newline-in-string warning[4,5]:unexpected-right-curly-bracket"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-the-newline-ending-a-bad-string prints {"mode":"minify"} 1`] = `
+"x{'
+}y{color:red}"
+`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-keeps-the-newline-ending-a-bad-string tokenizes 1`] = `"ident[0,1] left-curly-bracket[1,2] bad-string[2,3] whitespace[3,4] right-curly-bracket[4,5] ident[5,6] left-curly-bracket[6,7] ident[7,12] colon[12,13] ident[13,16] right-curly-bracket[16,17] end=17"`;
+
 exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-never-materializes-rejected parses {"entry":"parseAStylesheet","fields":["childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules"]} 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"a\\"]],[\\"*\\",[\\"ident\\",\\"zoom\\"],\\":\\",[\\"number\\",\\"1\\",1,\\"integer\\"],\\";\\",[\\"ident\\",\\"color\\"],\\":\\",[\\"ident\\",\\"red\\"]]]]"`;
 
 exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-never-materializes-rejected parses {"entry":"parseAStylesheet","fields":["childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules"]} 2`] = `"warning[9,10]:missing-qualified-rule-block"`;
@@ -13076,6 +13129,24 @@ exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rej
 exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-never-materializes-rejected prints {"mode":"minify"} 1`] = `"a{*zoom:1;color:red}"`;
 
 exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-never-materializes-rejected tokenizes 1`] = `"ident[0,1] left-curly-bracket[1,2] delim[2,3] ident[3,7] colon[7,8] number[8,9] semicolon[9,10] ident[10,15] colon[15,16] ident[16,19] right-curly-bracket[19,20] end=20"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-reports-the-newline-ending-a-bad-string-once parses 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"x\\"]],[[\\"error\\",\\"bad-string\\"],\\" \\"]],[\\"qualified rule\\",[[\\"ident\\",\\"y\\"]],[[\\"ident\\",\\"color\\"],\\":\\",[\\"ident\\",\\"red\\"]]]]"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-reports-the-newline-ending-a-bad-string-once parses 2`] = `"warning[3,4]:newline-in-string warning[4,5]:unexpected-right-curly-bracket"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-reports-the-newline-ending-a-bad-string-once prints {"mode":"minify","parseError":{"fixture":"parseError"},"check":{"fixture":"check"}} 1`] = `
+"x{'
+}y{color:red}"
+`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-reports-the-newline-ending-a-bad-string-once prints {"mode":"minify","parseError":{"fixture":"parseError"},"check":{"fixture":"check"}} 2`] = `"{\\"parseError\\":[[[\\"x{'\\\\n}y{color:red}\\",\\"newline-in-string\\",3,4,\\"warning\\"]],[[\\"x{'\\\\n}y{color:red}\\",\\"unexpected-right-curly-bracket\\",4,5,\\"warning\\"]]]}"`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-reports-the-newline-ending-a-bad-string-once prints {"mode":"minify"} 1`] = `
+"x{'
+}y{color:red}"
+`;
+
+exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-reports-the-newline-ending-a-bad-string-once tokenizes 1`] = `"ident[0,1] left-curly-bracket[1,2] bad-string[2,3] whitespace[3,4] right-curly-bracket[4,5] ident[5,6] left-curly-bracket[6,7] ident[7,12] colon[12,13] ident[13,16] right-curly-bracket[16,17] end=17"`;
 
 exports[`CSS syntax — invariants css-syntax-minify-keeps-input-the-grammar-rejects-trims-to-the-rejected-input parses 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"a\\"]],[\\" \\",\\"*\\",[\\"ident\\",\\"zoom\\"],\\":\\",[\\"number\\",\\"1\\",1,\\"integer\\"],\\" \\",\\";\\",[\\"ident\\",\\"color\\"],\\":\\",[\\"ident\\",\\"red\\"]]]]"`;
 

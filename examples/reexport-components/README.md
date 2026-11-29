@@ -372,7 +372,7 @@ const Login = () => {
 
 ```javascript
 /*! For license information please see pages_Login_js.output.js.LICENSE.txt */
-"use strict";(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([["pages_Login_js"],{"./components/index.js"(e,s,n){n.d(s,{$n:()=>d,Sc:()=>r,lG:()=>t});var o=n("../../node_modules/react/jsx-dev-runtime.js");const d=()=>(0,o.jsxDEV)("button",{},void 0,!1),r=()=>(0,o.jsxDEV)("input",{type:"checkbox"},void 0,!1),t=({children:e})=>(0,o.jsxDEV)("dialog",{children:e},void 0,!1)},"./pages/Login.js"(e,s,n){n.r(s);var o=n("./components/index.js"),d=n("../../node_modules/react/jsx-dev-runtime.js");n.d(s,["default",0,()=>(0,d.jsxDEV)(d.Fragment,{children:[(0,d.jsxDEV)(o.$n,{},void 0,!1),(0,d.jsxDEV)(o.lG,{},void 0,!1)]},void 0,!0)])},"../../node_modules/react/cjs/react-jsx-dev-runtime.production.js"(e,s){var n=Symbol.for("react.fragment");s.Fragment=n,s.jsxDEV=void 0},"../../node_modules/react/jsx-dev-runtime.js"(e,s,n){e.exports=n("../../node_modules/react/cjs/react-jsx-dev-runtime.production.js")}}]);
+"use strict";(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([["pages_Login_js"],{"./components/index.js"(_,e,r){r.d(e,{$n:()=>n,Sc:()=>o,lG:()=>t});var s=r("../../node_modules/react/jsx-dev-runtime.js");let n=()=>(0,s.jsxDEV)("button",{},void 0,!1),o=()=>(0,s.jsxDEV)("input",{type:"checkbox"},void 0,!1),t=({children})=>(0,s.jsxDEV)("dialog",{children},void 0,!1)},"./pages/Login.js"(_,e,r){r.r(e);var s=r("./components/index.js"),n=r("../../node_modules/react/jsx-dev-runtime.js");let o=()=>(0,n.jsxDEV)(n.Fragment,{children:[(0,n.jsxDEV)(s.$n,{},void 0,!1),(0,n.jsxDEV)(s.lG,{},void 0,!1)]},void 0,!0);r.d(e,["default",0,o])},"../../node_modules/react/cjs/react-jsx-dev-runtime.production.js"(_,e){e.Fragment=Symbol.for("react.fragment"),e.jsxDEV=void 0},"../../node_modules/react/jsx-dev-runtime.js"(_,e,r){_.exports=r("../../node_modules/react/cjs/react-jsx-dev-runtime.production.js")}}]);
 ```
 
 # Info
@@ -435,8 +435,8 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.54 KiB [emitted] [minimized] (name: main)
-asset pages_Dashboard_js.output.js 1 KiB [emitted] [minimized] 1 related asset
+asset output.js 2.55 KiB [emitted] [minimized] (name: main)
+asset pages_Dashboard_js.output.js 1020 bytes [emitted] [minimized] 1 related asset
 asset pages_Login_js.output.js 1010 bytes [emitted] [minimized] 1 related asset
 chunk (runtime: main) output.js (main) 208 bytes (javascript) 5.55 KiB (runtime) [entry] [rendered]
   > ./example.js main

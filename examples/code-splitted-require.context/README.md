@@ -348,8 +348,8 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.75 KiB [emitted] [minimized] (name: main)
-asset require_context_templates_sync_recursive_.output.js 684 bytes [emitted] [minimized]
+asset output.js 1.77 KiB [emitted] [minimized] (name: main)
+asset require_context_templates_sync_recursive_.output.js 666 bytes [emitted] [minimized]
 chunk (runtime: main) output.js (main) 266 bytes (javascript) 4.72 KiB (runtime) [entry] [rendered]
   > ./example.js main
   runtime modules 4.72 KiB 6 modules

@@ -46,3 +46,10 @@ it("should evaluate import options before resolving a source context", async () 
 	expect(calls).toEqual(["request", "options"]);
 	expect(source).toBeInstanceOf(WebAssembly.Module);
 });
+
+it("should read a source context property without using module exports", () => {
+	const name = String("imported");
+	return import.source(`./modules/${name}.wat?property`).then(({ constructor }) => {
+		expect(constructor).toBe(WebAssembly.Module);
+	});
+});

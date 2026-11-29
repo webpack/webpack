@@ -5,7 +5,9 @@ This example shows how to use Code Splitting with entrypoint dependOn
 ```javascript
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	entry: {
 		app: { import: "./app.js", dependOn: ["react-vendors"] },
@@ -324,7 +326,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset react-vendors.js 1.03 KiB [emitted] [minimized] (name: react-vendors)
+asset react-vendors.js 1.04 KiB [emitted] [minimized] (name: react-vendors)
 asset app.js 212 bytes [emitted] [minimized] (name: app)
 chunk (runtime: react-vendors) app.js (app) 139 bytes <{react-vendors}> [initial] [rendered]
   > ./app.js app

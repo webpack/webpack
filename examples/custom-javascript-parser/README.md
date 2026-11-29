@@ -22,12 +22,12 @@ import("./async-loaded").then(function (asyncLoaded) {
 
 const acorn = require("acorn");
 
-/** @import { Comment, SourceLocation } from "estree" */
+/** @import { Comment, SourceLocation, Program } from "estree" */
 /**
  * @import {
  * 	ParseOptions,
  * 	ParseResult
- * } from "../../../lib/javascript/JavascriptParser"
+ * } from "../../../lib/javascript/JavascriptParser.js"
  */
 
 /**
@@ -40,7 +40,7 @@ const acornParse = (sourceCode, options) => {
 	const comments = [];
 
 	const ast =
-		/** @type {import("estree").Program} */
+		/** @type {Program} */
 		(
 			acorn.parse(sourceCode, {
 				...options,
@@ -68,7 +68,7 @@ const oxc = require("oxc-parser");
  * @import {
  * 	ParseOptions,
  * 	ParseResult
- * } from "../../../lib/javascript/JavascriptParser"
+ * } from "../../../lib/javascript/JavascriptParser.js"
  */
 
 /**
@@ -168,7 +168,7 @@ const meriyah = require("meriyah");
  * @import {
  * 	ParseOptions,
  * 	ParseResult
- * } from "../../../lib/javascript/JavascriptParser"
+ * } from "../../../lib/javascript/JavascriptParser.js"
  */
 
 /**
@@ -181,7 +181,7 @@ const meriyahParse = (sourceCode, options) => {
 	const comments = [];
 
 	const ast =
-		/** @type {import("estree").Program} */
+		/** @type {Program} */
 		(
 			meriyah.parse(sourceCode, {
 				...options,
@@ -220,7 +220,9 @@ const meriyahParse = require("./internals/meriyah-parse");
 const oxcParse = require("./internals/oxc-parse");
 const swcNextParse = require("./internals/swc-next-parse.mjs").default;
 
-/** @type {import("webpack").Configuration[]} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration[]} */
 const config = [
 	// oxc
 	{
@@ -350,8 +352,8 @@ chunk (runtime: main) output.js (main) 457 bytes (javascript) 5.2 KiB (runtime) 
     entry ./example.js main
 webpack X.X.X compiled successfully
 
-asset output.js 11.2 KiB [emitted] (name: main)
-asset 655.output.js 800 bytes [emitted]
+asset output.js 11.2 KiB [compared for emit] (name: main)
+asset 655.output.js 800 bytes [compared for emit]
 chunk (runtime: main) 655.output.js 24 bytes [rendered]
   > ./async-loaded ./example.js 6:0-24
   ./async-loaded.js 24 bytes [built] [code generated]
@@ -408,39 +410,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.88 KiB [emitted] [minimized] (name: main)
-asset 655.output.js 153 bytes [emitted] [minimized]
-chunk (runtime: main) 655.output.js 24 bytes [rendered]
-  > ./async-loaded ./example.js 6:0-24
-  ./async-loaded.js 24 bytes [built] [code generated]
-    [exports: answer]
-    import() ./async-loaded ./example.js + 2 modules ./example.js 6:0-24
-chunk (runtime: main) output.js (main) 457 bytes (javascript) 5.2 KiB (runtime) [entry] [rendered]
-  > ./example.js main
-  runtime modules 5.2 KiB 8 modules
-  ./example.js + 2 modules 457 bytes [built] [code generated]
-    [no exports]
-    [no exports used]
-    entry ./example.js main
-webpack X.X.X compiled successfully
-
-asset output.js 1.88 KiB [emitted] [minimized] (name: main)
-asset 655.output.js 153 bytes [emitted] [minimized]
-chunk (runtime: main) 655.output.js 24 bytes [rendered]
-  > ./async-loaded ./example.js 6:0-24
-  ./async-loaded.js 24 bytes [built] [code generated]
-    [exports: answer]
-    import() ./async-loaded ./example.js + 2 modules ./example.js 6:0-24
-chunk (runtime: main) output.js (main) 457 bytes (javascript) 5.2 KiB (runtime) [entry] [rendered]
-  > ./example.js main
-  runtime modules 5.2 KiB 8 modules
-  ./example.js + 2 modules 457 bytes [built] [code generated]
-    [no exports]
-    [no exports used]
-    entry ./example.js main
-webpack X.X.X compiled successfully
-
-asset output.js 1.88 KiB [compared for emit] [minimized] (name: main)
+asset output.js 1.92 KiB [compared for emit] [minimized] (name: main)
 asset 655.output.js 153 bytes [compared for emit] [minimized]
 chunk (runtime: main) 655.output.js 24 bytes [rendered]
   > ./async-loaded ./example.js 6:0-24
@@ -456,8 +426,40 @@ chunk (runtime: main) output.js (main) 457 bytes (javascript) 5.2 KiB (runtime) 
     entry ./example.js main
 webpack X.X.X compiled successfully
 
-asset output.js 1.88 KiB [compared for emit] [minimized] (name: main)
+asset output.js 1.92 KiB [compared for emit] [minimized] (name: main)
 asset 655.output.js 153 bytes [compared for emit] [minimized]
+chunk (runtime: main) 655.output.js 24 bytes [rendered]
+  > ./async-loaded ./example.js 6:0-24
+  ./async-loaded.js 24 bytes [built] [code generated]
+    [exports: answer]
+    import() ./async-loaded ./example.js + 2 modules ./example.js 6:0-24
+chunk (runtime: main) output.js (main) 457 bytes (javascript) 5.2 KiB (runtime) [entry] [rendered]
+  > ./example.js main
+  runtime modules 5.2 KiB 8 modules
+  ./example.js + 2 modules 457 bytes [built] [code generated]
+    [no exports]
+    [no exports used]
+    entry ./example.js main
+webpack X.X.X compiled successfully
+
+asset output.js 1.92 KiB [compared for emit] [minimized] (name: main)
+asset 655.output.js 153 bytes [compared for emit] [minimized]
+chunk (runtime: main) 655.output.js 24 bytes [rendered]
+  > ./async-loaded ./example.js 6:0-24
+  ./async-loaded.js 24 bytes [built] [code generated]
+    [exports: answer]
+    import() ./async-loaded ./example.js + 2 modules ./example.js 6:0-24
+chunk (runtime: main) output.js (main) 457 bytes (javascript) 5.2 KiB (runtime) [entry] [rendered]
+  > ./example.js main
+  runtime modules 5.2 KiB 8 modules
+  ./example.js + 2 modules 457 bytes [built] [code generated]
+    [no exports]
+    [no exports used]
+    entry ./example.js main
+webpack X.X.X compiled successfully
+
+asset output.js 1.92 KiB [emitted] [minimized] (name: main)
+asset 655.output.js 153 bytes [emitted] [minimized]
 chunk (runtime: main) 655.output.js 24 bytes [rendered]
   > ./async-loaded ./example.js 6:0-24
   ./async-loaded.js 24 bytes [built] [code generated]

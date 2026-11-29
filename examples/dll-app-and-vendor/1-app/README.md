@@ -10,9 +10,11 @@ The previously built vendor dll is used. The DllReferencePlugin reads the conten
 const path = require("path");
 const webpack = require("../../../");
 
+/** @import { Configuration } from "webpack" */
+
 const manifest = "../0-vendor/dist/vendor-manifest.json";
 
-/** @type {import("webpack").Configuration} */
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	context: __dirname,

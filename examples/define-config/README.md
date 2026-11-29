@@ -10,6 +10,7 @@ or a `Promise` resolving to any of those.
 ```javascript
 "use strict";
 
+// eslint-disable-next-line import-x/no-extraneous-dependencies
 const { defineConfig } = require("webpack");
 
 // `defineConfig` is an identity function at runtime; it exists so editors type-check
@@ -119,7 +120,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 241 bytes [emitted] [minimized] (name: main)
+asset output.js 240 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) output.js (main) 127 bytes [entry] [rendered]
   > ./example.js main
   dependent modules 72 bytes [dependent] 1 module

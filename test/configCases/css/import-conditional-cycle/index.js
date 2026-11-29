@@ -13,4 +13,10 @@ it("should skip a conditional @import of a stylesheet it is already inside", () 
 	expect(css).toMatch(
 		/@media print \{\s*@media \(min-width: 1px\) \{\s*\.loop-b \{/
 	);
+	expect(css.match(/\.deep-p \{/g)).toHaveLength(1);
+	expect(css.match(/\.deep-q \{/g)).toHaveLength(1);
+	expect(css.match(/\.deep-r \{/g)).toHaveLength(1);
+	expect(css).toMatch(
+		/@media print \{\s*@media screen \{\s*@media \(min-width: 3px\) \{\s*\.deep-r \{/
+	);
 });

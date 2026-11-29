@@ -30,6 +30,8 @@ const {
 	html: { HtmlModulesPlugin }
 } = require("../../");
 
+/** @import { Compiler, Configuration } from "../../" */
+
 // Safari 10.1 (and a few old Edge/Firefox builds) support ES modules but not
 // the `nomodule` attribute, so they run *both* scripts. This standard one-liner
 // marks such engines so the `nomodule` classic bundle doesn't double-execute.
@@ -46,7 +48,7 @@ const LEGACY_FILE = "app.legacy.js";
 // skip it and run the `nomodule` bundle instead.
 class NoModuleFallbackPlugin {
 	/**
-	 * @param {import("../../").Compiler} compiler the compiler
+	 * @param {Compiler} compiler the compiler
 	 */
 	apply(compiler) {
 		compiler.hooks.compilation.tap("NoModuleFallbackPlugin", (compilation) => {
@@ -68,7 +70,7 @@ class NoModuleFallbackPlugin {
 	}
 }
 
-/** @type {import("../../").Configuration[]} */
+/** @type {Configuration[]} */
 const config = [
 	{
 		name: "modern",
@@ -186,9 +188,9 @@ legacy:
 ```
 modern:
   asset index.html 584 bytes [emitted] [minimized] (auxiliary name: page)
-  asset app.modern.js 90 bytes [emitted] [javascript module] [minimized] (name: src-index-0)
+  asset app.modern.js 80 bytes [emitted] [javascript module] [minimized] (name: src-index-0)
   Entrypoint page (584 bytes) = 1 auxiliary asset
-  Entrypoint src-index-0 90 bytes = app.modern.js
+  Entrypoint src-index-0 80 bytes = app.modern.js
   chunk (runtime: src-index-0) app.modern.js (src-index-0) 300 bytes [entry] [rendered]
     > ./app.js src-index-0
     ./src/app.js 300 bytes [built] [code generated]
@@ -203,7 +205,7 @@ modern:
   modern (webpack X.X.X) compiled successfully
 
 legacy:
-  asset app.legacy.js 100 bytes [emitted] [minimized] (name: app)
+  asset app.legacy.js 80 bytes [emitted] [minimized] (name: app)
   chunk (runtime: app) app.legacy.js (app) 300 bytes [entry] [rendered]
     > ./src/app.js app
     ./src/app.js 300 bytes [built] [code generated]

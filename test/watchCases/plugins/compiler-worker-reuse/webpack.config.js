@@ -55,7 +55,7 @@ module.exports = {
 							// the first build warmed two threads but used one
 							trimmed = warmed && (await waitForWorkers(pool, 1));
 						}
-						threadIds.push(await worker.run("threadId"));
+						threadIds.push(await worker.run({ method: "threadId", args: [] }));
 						// from here only watch mode can keep a thread between steps
 						pool.options.idleTimeout = 1;
 					}

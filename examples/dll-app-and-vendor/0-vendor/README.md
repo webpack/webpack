@@ -14,7 +14,9 @@ A manifest is created which includes mappings from module names to internal ids.
 const path = require("path");
 const webpack = require("../../../");
 
-/** @type {import("webpack").Configuration} */
+/** @import { Configuration } from "webpack" */
+
+/** @type {Configuration} */
 const config = {
 	// mode: "development" || "production",
 	context: __dirname,
@@ -173,7 +175,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset vendor.js 576 bytes [emitted] [minimized] (name: main)
+asset vendor.js 571 bytes [emitted] [minimized] (name: main)
 chunk (runtime: main) vendor.js (main) 57 bytes (javascript) 583 bytes (runtime) [entry] [rendered]
   > main
   runtime modules 583 bytes 3 modules
