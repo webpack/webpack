@@ -1,3 +1,5 @@
+import { legacyUrl } from "./asset";
+
 it("should run a classic worker, which can call importScripts", async () => {
 	const worker = new Worker(new URL("./worker.js", import.meta.url), {
 		type: "classic",
@@ -19,6 +21,11 @@ it("should keep the classic type and emit the worker as a script", () => {
 		"utf8"
 	);
 	expect(bundle).toMatch(/type: "classic"/);
+	// the code the main bundle shares with the worker keeps the analyzable form there
+	expect(bundle).toMatch(
+		/new URL\(\/\* asset import \*\/ "\.\/legacy\.js", import\.meta\.url\)/
+	);
+	expect(legacyUrl).toMatch(/\/legacy\.js$/);
 	const worker = fs.readFileSync(
 		path.join(__STATS__.outputPath, "classic-worker.js"),
 		"utf8"

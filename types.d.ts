@@ -10154,10 +10154,11 @@ declare interface EntryOptionPluginHooks {
 		undefined | string
 	>;
 }
-type EntryOptions = { name?: string; worklet?: boolean } & Omit<
-	EntryDescriptionNormalized,
-	"import"
->;
+type EntryOptions = {
+	name?: string;
+	worklet?: boolean;
+	classicWorker?: boolean;
+} & Omit<EntryDescriptionNormalized, "import">;
 declare class EntryPlugin {
 	/**
 	 * An entry plugin which will handle creation of the EntryDependency
@@ -32270,6 +32271,21 @@ declare abstract class RuntimeTemplate {
 	 * entry that omits it disagrees with one that sets it.
 	 */
 	entryBaseUri(runtime: RuntimeSpec): undefined | null | string;
+
+	/**
+	 * Whether a `type: "classic"` worker runs code generated for this runtime. Its chunk
+	 * is a script, where `import.meta` does not parse, so no analyzable form may reach it.
+	 */
+	isClassicWorkerRuntime(runtime: RuntimeSpec): boolean;
+
+	/**
+	 * Keeps the runtime form in code a classic worker runs, recording why on the module.
+	 * Asked beside `supportsAnalyzable`, whose other answers don't vary by runtime.
+	 */
+	classicWorkerBailout(
+		module: undefined | Module,
+		runtime: RuntimeSpec
+	): boolean;
 
 	/**
 	 * `output.publicPath` as the constant it will be, for code that would otherwise read
