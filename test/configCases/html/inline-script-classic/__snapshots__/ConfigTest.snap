@@ -21,7 +21,7 @@ exports[`ConfigTestCases html inline-script-classic exported tests should rewrit
 <head>
 <title>Inline Script Classic Test</title>
 <script src=\\"page.js\\"></script>
-<script src=\\"page1.js\\"></script>
+<script src=\\"page1.js\\" defer></script>
 <!-- Non-JS type stays untouched -->
 <script type=\\"application/ld+json\\">
 {\\"@context\\": \\"https://schema.org\\"}
