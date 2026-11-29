@@ -512,6 +512,29 @@ describe("globUtils", () => {
 			).toBe(false);
 		});
 
+		it("stays polynomial in the number of globstars", () => {
+			const depth = 12;
+			const dirs = Array.from({ length: depth }, (_, i) => `d${i}`).join("/");
+			const start = Date.now();
+			expect(
+				patternHasExplicitDotFor(
+					`./fixtures/${"**/".repeat(depth)}*.js`,
+					baseDir,
+					`./fixtures/${dirs}/.hidden.js`,
+					defaultOptions
+				)
+			).toBe(false);
+			expect(
+				patternHasExplicitDotFor(
+					`./fixtures/${"**/".repeat(depth)}.*.js`,
+					baseDir,
+					`./fixtures/${dirs}/.hidden.js`,
+					defaultOptions
+				)
+			).toBe(true);
+			expect(Date.now() - start).toBeLessThan(250);
+		});
+
 		it("respects case insensitive matching", () => {
 			expect(
 				patternHasExplicitDotFor(
