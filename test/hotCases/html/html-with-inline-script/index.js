@@ -1,5 +1,8 @@
 import html from "./page.html";
 
+// The page updates as any module it reads does, through this accept.
+import.meta.webpackHot.accept("./page.html");
+
 it("should hot-update an HTML module whose inline <script> body changed", (done) => {
 	// Inline `<script>` bodies become their own data-URI entries; the
 	// rewritten HTML references them via `<script src=…>` (so the body
@@ -9,7 +12,7 @@ it("should hot-update an HTML module whose inline <script> body changed", (done)
 
 	NEXT(
 		require("../../update")(done, true, () => {
-			// The HTML module is self-accepting, and the new inline-script body produces a
+			// The page update is accepted, and the new inline-script body produces a
 			// different data-URI entry, so the rewritten src differs too. The exported string
 			// reflects the new title at minimum.
 			const updated = require("./page.html");
