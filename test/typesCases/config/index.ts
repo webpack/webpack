@@ -30,3 +30,19 @@ export const unnamed = webpack.defineConfig((env) => {
 	const production: boolean = env.production;
 	return { name: String(production) };
 });
+
+// The result keeps its input's shape: a factory stays callable with the
+// arguments it declares, a list indexable and a promise awaitable.
+export const shapes = async (argv: ConfigurationArgv) => {
+	named({ production: true }, argv);
+	const listed = webpack.defineConfig([(env: Env) => ({ name: String(env.production) })]);
+	listed[0]({ production: false }, argv);
+	const promised = await webpack.defineConfig(Promise.resolve((env: Env) => ({ name: String(env.production) })));
+	promised({}, argv);
+	const all = await list;
+	all[0]({}, argv);
+};
+
+export const json = webpack.defineConfig((env, argv) => ({
+	name: typeof argv.json === "string" ? argv.json : "stdout"
+}));

@@ -5485,7 +5485,7 @@ declare interface ConfigurationArgv {
 	failOnWarnings?: boolean;
 	progress?: boolean | "profile";
 	analyze?: boolean;
-	json?: boolean;
+	json?: string | boolean;
 	entry?: string | string[];
 	disableInterpret?: boolean;
 }
@@ -38909,14 +38909,29 @@ declare interface _functionDefineConfig {
 	 * function's own `env` and `argv` types are kept, else they are webpack-cli's.
 	 */
 	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
-		config: MaybePromise<
-			| ConfigurationFactoryDefineConfigObject_1<E, A>
-			| ConfigurationFactoryDefineConfigObject_1<E, A>[]
-		>
-	): MaybePromise<
-		| ConfigurationFactoryDefineConfigObject_1<E, A>
-		| ConfigurationFactoryDefineConfigObject_1<E, A>[]
-	>;
+		config: ConfigurationFactoryDefineConfigObject_1<E, A>
+	): ConfigurationFactoryDefineConfigObject_1<E, A>;
+
+	/**
+	 * A type helper for a list of function style configurations, no-op at runtime.
+	 */
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: ConfigurationFactoryDefineConfigObject_1<E, A>[]
+	): ConfigurationFactoryDefineConfigObject_1<E, A>[];
+
+	/**
+	 * A type helper for a promise of a function style configuration, no-op at runtime.
+	 */
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: Promise<ConfigurationFactoryDefineConfigObject_1<E, A>>
+	): Promise<ConfigurationFactoryDefineConfigObject_1<E, A>>;
+
+	/**
+	 * A type helper for a promise of a list of function style configurations, no-op at runtime.
+	 */
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: Promise<ConfigurationFactoryDefineConfigObject_1<E, A>[]>
+	): Promise<ConfigurationFactoryDefineConfigObject_1<E, A>[]>;
 
 	/**
 	 * A type helper for authoring configuration files, no-op at runtime.
