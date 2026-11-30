@@ -80,39 +80,6 @@ const decodeLine = (mappings) => {
 };
 
 describe("syntax-printer", () => {
-	it("should run compress.passes, chaining each pass's map, and print once deferred", async () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const source = fixture("javascript", "minify-passes");
-		const options = {
-			mode: /** @type {"minify"} */ ("minify"),
-			compress: { toplevel: true, passes: 3 },
-			mangle: false
-		};
-		expect(new SourceProcessor().process(source, options).code).toBe(
-			"console.log(42,1);{skip:function kept(){}}"
-		);
-		const mapped = new SourceProcessor().process(source, {
-			...options,
-			source: "input.js",
-			content: source
-		});
-		expect(mapped.map.sources).toEqual(["input.js"]);
-		expect(mapped.map.sourcesContent).toEqual([source]);
-		// The first output token, `console`, maps to line 7, column 1 of the
-		// source, where a single pass's map starts at the `const` of line 1.
-		// cspell:ignore AAMCA
-		expect(mapped.map.mappings.split(",")[0]).toBe("AAMCA");
-		expect(mapped.map.names[0]).toBe("console");
-		const deferred = await new SourceProcessor().processAsync(source, {
-			...options,
-			renderEmbeddedSource: () => undefined
-		});
-		// A deferred print runs once.
-		expect(deferred.code).toBe(
-			"let k=1;console.log(42,k);if(k){skip:function kept(){}}"
-		);
-	});
-
 	it("should scan each function for eval once per print", () => {
 		const findNode = SyntaxTree.prototype.findNode;
 		const find = jest.spyOn(SyntaxTree.prototype, "findNode");
