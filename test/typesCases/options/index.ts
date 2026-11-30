@@ -37,3 +37,10 @@ export const config: Configuration = {
 export const factory = webpack.defineConfig((env: Env) => ({
 	mode: env.production ? "production" : "development"
 }));
+
+// The CLI writes its arguments into a configuration typed as one.
+export const problems = webpack.cli.processArguments(
+	webpack.cli.getArguments(),
+	config,
+	{ mode: ["production"] }
+);
