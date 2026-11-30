@@ -29,5 +29,8 @@ module.exports = [
 	],
 	[
 		/http:\/\/localhost:9990\/resolve\.js\?not-modified request status code = 304/
+	],
+	[
+		/http:\/\/localhost:9990\/resolve\.js\?not-modified-location request status code = 304/
 	]
 ];

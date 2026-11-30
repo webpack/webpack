@@ -45,6 +45,13 @@ function createServer() {
 			res.end();
 			return;
 		}
+		// the same with a Location header, which only a redirect follows
+		if (query === "not-modified-location") {
+			res.statusCode = 304;
+			res.setHeader("Location", "/resolve.js");
+			res.end();
+			return;
+		}
 		// basic auth from the URL's userinfo, to check credentials still reach the server
 		if (
 			query === "auth" &&
