@@ -25,6 +25,9 @@ module.exports = [
 	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-br/],
 	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-deflate/],
 	[
+		/http:\/\/localhost:9990\/resolve\.js doesn't match the allowedUris policy after redirect/
+	],
+	[
 		/http:\/\/localhost:9990\/resolve\.js\?not-modified request status code = 304/
 	]
 ];

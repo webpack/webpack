@@ -144,6 +144,21 @@ module.exports = (env, { testPath }) => [
 		]
 	},
 	{
+		name: "locked-redirect-policy",
+		...base,
+		entry: "./index.locked-redirect-policy.js",
+		plugins: [
+			new HttpUriPlugin({
+				// the locked redirect target, resolve.js, is not allowed any more
+				allowedUris: ["http://localhost:9990/resolve.js?redirect"],
+				lockfileLocation: path.join(__dirname, "prod-defaults.webpack.lock"),
+				cacheLocation: path.join(__dirname, "prod-defaults.webpack.lock.data"),
+				upgrade: false,
+				frozen: true
+			})
+		]
+	},
+	{
 		name: "not-modified",
 		...base,
 		entry: "./index.not-modified.js",
