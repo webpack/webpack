@@ -828,6 +828,9 @@ describe("CssSyntax — normalizeUrl", () => {
 		expect(normalizeUrl("https://example.com/a%21b.png", false)).toBe(
 			"https://example.com/a!b.png"
 		);
+		expect(normalizeUrl("https://example.com/a!b%21c.png", false)).toBe(
+			"https://example.com/a!b!c.png"
+		);
 	});
 });
 
