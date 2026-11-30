@@ -1,5 +1,8 @@
 import html from "./page.html";
 
+// The page updates as any module it reads does, through this accept.
+import.meta.webpackHot.accept("./page.html");
+
 it("should hot-update an HTML module that contains both inline <style> and inline <script>", (done) => {
 	// Inline `<style>` bodies go through the CSS pipeline and the processed CSS is
 	// inlined back into the rewritten HTML, so it appears verbatim. Inline `<script>`
