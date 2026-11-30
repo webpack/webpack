@@ -38771,7 +38771,7 @@ declare class WorkerAndWorkletPlugin {
 }
 declare interface WorkerAndWorkletPluginHooks {
 	/**
-	 * requests every Web Worker entrypoint runs before its own module (e.g. a dev server client); called once per compilation, after the entries are added
+	 * requests every Web Worker entrypoint runs before its own module (e.g. a dev server client); called once per compilation, after the synchronous `make` taps, so entries a dynamic `entry` function adds are not there yet
 	 */
 	additionalEntries: SyncWaterfallHook<[string[]], string[]>;
 }
