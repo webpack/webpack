@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "/@a[1]: css-tree @a;, tool nothing",
+		"why": "a string is no byte stream, so no BOM is decoded away (§5.3.3): U+FEFF opens an identifier and the statement, opening no `{}` block, is dropped; css-tree skips it as a BOM"
+	}
+]

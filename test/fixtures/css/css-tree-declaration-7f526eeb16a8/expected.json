@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "respelling escape",
+		"contains": "-> \\66 ilter",
+		"why": "a property name opening with a symbol is no declaration but an IE hack an engine drops, which the printer writes back as authored, escape included"
+	}
+]
