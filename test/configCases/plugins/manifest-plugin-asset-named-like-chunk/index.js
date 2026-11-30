@@ -22,5 +22,6 @@ it("should key an asset by an unused name when its own file is named like a chun
 	);
 
 	expect(manifest.assets["main.js"]).toEqual({ file: "bundle0.js" });
-	expect(manifest.assets["main.js~1"]).toEqual({ file: "main.js" });
+	expect(manifest.assets["main.js~1"]).toEqual({ file: "main.js~1" });
+	expect(manifest.assets["main.js~2"]).toEqual({ file: "main.js" });
 });

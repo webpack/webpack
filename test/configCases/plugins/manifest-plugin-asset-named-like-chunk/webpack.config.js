@@ -24,6 +24,8 @@ module.exports = {
 					() => {
 						// both its name and its own file are named like the entry chunk's
 						compilation.emitAsset("main.js", new sources.RawSource("other"));
+						// keyed by its own name, which the one above must not take
+						compilation.emitAsset("main.js~1", new sources.RawSource("tilde"));
 					}
 				);
 			});
