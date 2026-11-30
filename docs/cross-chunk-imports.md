@@ -6,7 +6,7 @@ With `true`, a size check keeps a module in the registry when linking it would g
 
 Stats show why a module another chunk imports stays in the registry: its `optimizationBailout` holds `Cross-chunk imports bailout: <reason>`.
 
-CI's `cross-chunk-imports` job runs every config case again with the option forced on wherever `output.module` and concatenation are on (`TEST_CROSS_CHUNK_IMPORTS=1`, see `test/templates/ConfigTestCases.js`).
+CI's `cross-chunk-imports` job runs every config case again with the option forced to `"always"` wherever `output.module` and concatenation are on (`TEST_CROSS_CHUNK_IMPORTS=1`, see `test/templates/ConfigTestCases.js`).
 
 ## What links
 
