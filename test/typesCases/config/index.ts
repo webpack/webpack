@@ -1,0 +1,32 @@
+// A function style configuration gets webpack-cli's `env` and `argv` types,
+// unless it names its own.
+import webpack from "webpack";
+import type { ConfigurationArgv, ConfigurationEnv } from "webpack";
+
+export const cli = webpack.defineConfig((env, argv) => {
+	const serve: boolean | undefined = env.WEBPACK_SERVE;
+	const configs: string[] | undefined = argv.config;
+	const custom: ConfigurationEnv[string] = env.custom;
+	return { mode: serve ? "development" : "production", name: String(custom), entry: configs };
+});
+
+interface Env {
+	production?: boolean;
+}
+
+export const named = webpack.defineConfig((env: Env, argv: ConfigurationArgv) => ({
+	mode: env.production ? "production" : "development",
+	watch: argv.watch
+}));
+
+export const list = webpack.defineConfig(
+	Promise.resolve([(env: Env) => ({ name: String(env.production) }), () => ({})])
+);
+
+export const object = webpack.defineConfig({ mode: "production" });
+
+export const unnamed = webpack.defineConfig((env) => {
+	// @ts-expect-error an `--env` value is narrowed before use as a boolean
+	const production: boolean = env.production;
+	return { name: String(production) };
+});
