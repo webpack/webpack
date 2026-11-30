@@ -19,3 +19,10 @@ it("emits the entry .html (extract default) but not the inline srcdoc module", (
 	);
 	expect(page).not.toContain("./image.png");
 });
+
+it("emits no JavaScript for a page whose only module is its srcdoc's", () => {
+	// The srcdoc module is read only for its markup, so the entry, a page with
+	// nothing to bundle, carries no chunk of its own.
+	const scripts = fs.readdirSync(__dirname).filter((f) => f.endsWith(".js"));
+	expect(scripts).toEqual(["test.js"]);
+});

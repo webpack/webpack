@@ -512,6 +512,29 @@ describe("globUtils", () => {
 			).toBe(false);
 		});
 
+		it("stays polynomial in the number of globstar segments", () => {
+			const depth = 12;
+			const dirs = Array.from({ length: depth }, (_, i) => `d${i}`).join("/");
+			const start = Date.now();
+			expect(
+				patternHasExplicitDotFor(
+					`./fixtures/${"**/".repeat(depth)}*.js`,
+					baseDir,
+					`./fixtures/${dirs}/.hidden.js`,
+					defaultOptions
+				)
+			).toBe(false);
+			expect(
+				patternHasExplicitDotFor(
+					`./fixtures/${"**/".repeat(depth)}.*.js`,
+					baseDir,
+					`./fixtures/${dirs}/.hidden.js`,
+					defaultOptions
+				)
+			).toBe(true);
+			expect(Date.now() - start).toBeLessThan(250);
+		});
+
 		it("respects case insensitive matching", () => {
 			expect(
 				patternHasExplicitDotFor(
@@ -601,6 +624,34 @@ describe("globUtils", () => {
 	});
 
 	describe("globUserRequest", () => {
+		it("excludes every level below a negative pattern ending in **", () => {
+			const context = path.resolve("test/fixtures");
+			const patterns = ["./widgets/**/*.js", "!./widgets/private/**"].map(
+				(pattern) => resolveContextModuleGlobPattern(pattern, context, context)
+			);
+			/** @param {string} file file relative to the context */
+			const request = (file) =>
+				globUserRequest(patterns, path.join(context, file), false);
+			expect(request("widgets/clock.js")).toBe("./widgets/clock.js");
+			expect(request("widgets/private/a.js")).toBeUndefined();
+			expect(request("widgets/private/b/a.js")).toBeUndefined();
+			expect(request("widgets/private/b/c/a.js")).toBeUndefined();
+		});
+
+		it("keeps a globstar before a character class to whole directories", () => {
+			const context = path.resolve("test/fixtures");
+			const patterns = ["./**/*.js", "!./**/[ab].js"].map((pattern) =>
+				resolveContextModuleGlobPattern(pattern, context, context)
+			);
+			/** @param {string} file file relative to the context */
+			const request = (file) =>
+				globUserRequest(patterns, path.join(context, file), false);
+			expect(request("dir/za.js")).toBe("./dir/za.js");
+			expect(request("dir/a.js")).toBeUndefined();
+			expect(request("a.js")).toBeUndefined();
+			expect(request("dir/deep/b.js")).toBeUndefined();
+		});
+
 		it("returns user-facing keys for matched files", () => {
 			const brackets = path.resolve(
 				"test/cases/context/import-meta-glob/escape/[brackets]"

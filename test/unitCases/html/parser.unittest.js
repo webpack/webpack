@@ -1188,6 +1188,36 @@ describe("parseHtml — arcs the conformance corpus leaves out", () => {
 	});
 });
 
+describe("parseHtml — work bounded by the nesting depth", () => {
+	// Each of these once took time quadratic in the depth, over ten seconds;
+	// the fixed parse takes milliseconds, and a loaded CI runner more.
+	const SECONDS = 3;
+	const DEPTH = 80000;
+	const name =
+		"parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth";
+
+	/**
+	 * @param {string} dir the fixture directory
+	 * @returns {number} how long parsing its page nested `DEPTH` deep took, in seconds
+	 */
+	const timed = (dir) => {
+		/** @type {{ source: (n?: number) => string }} */
+		const { source } = require(`../../fixtures/html/${dir}/fixture.js`);
+		const page = source(DEPTH);
+		const start = process.hrtime.bigint();
+		parseHtmlRefs(page, 0);
+		return Number(process.hrtime.bigint() - start) / 1e9;
+	};
+
+	it("checks for an open `p` at each nested block start tag in linear time", () => {
+		expect(timed(name)).toBeLessThan(SECONDS);
+	});
+
+	it("checks for a `p` out of button scope at each nested block start tag in linear time", () => {
+		expect(timed(`${name}-2`)).toBeLessThan(SECONDS);
+	});
+});
+
 describe("keepTemplateOpenersEscaped", () => {
 	const {
 		keepTemplateOpenersEscaped

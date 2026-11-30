@@ -25906,6 +25906,74 @@ exports[`HTML syntax — invariants parse-html-arcs-the-conformance-corpus-leave
 
 exports[`HTML syntax — invariants parse-html-arcs-the-conformance-corpus-leaves-out-reads-the-whole-input-as-the-6 tokenizes 1`] = `"close[0,8|2,7] open[8,11|9,10] end=11"`;
 
+exports[`HTML syntax — invariants parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth parses 1`] = `
+"length 11358, sha256 0892e82f82bd5be7
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       <div>
+|         <div>
+|           <div>
+|             <div>
+|               <div>
+|                 <div>
+|                   <div>
+…
+                                                                                                                                                                                                     \\"x\\""
+`;
+
+exports[`HTML syntax — invariants parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth parses 2`] = `"warning[522,522]:expected-closing-tag-but-got-eof"`;
+
+exports[`HTML syntax — invariants parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth prints {"mode":"minify"} 1`] = `
+"length 1129, sha256 d4e42f7d80a03926
+<!doctype html><body><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div
+…
+></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></body>"
+`;
+
+exports[`HTML syntax — invariants parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth tokenizes 1`] = `
+"length 2209, sha256 30d6a6bcfe6dd0b1
+doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,26|22,25] open[26,31|27,30] open[31,36|32,35] open[36,41|37,40] open[41,46|42,45] open[46,51|47,50] open[51,56|52,55] open[56,61|57,60] open[6
+…
+0] open[481,486|482,485] open[486,491|487,490] open[491,496|492,495] open[496,501|497,500] open[501,506|502,505] open[506,511|507,510] open[511,516|512,515] open[516,521|517,520] text[521,522] end=522"
+`;
+
+exports[`HTML syntax — invariants parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth-2 parses 1`] = `
+"length 11789, sha256 aa1a59763435a68c
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       <button>
+|         <div>
+|           <div>
+|             <div>
+|               <div>
+|                 <div>
+|                   <div
+…
+                                                                                                                                                                                                     \\"x\\""
+`;
+
+exports[`HTML syntax — invariants parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth-2 parses 2`] = `"warning[533,533]:expected-closing-tag-but-got-eof"`;
+
+exports[`HTML syntax — invariants parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth-2 prints {"mode":"minify"} 1`] = `
+"length 1149, sha256 664481a84f377bb4
+<!doctype html><body><p><button><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><di
+…
+div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></button></body>"
+`;
+
+exports[`HTML syntax — invariants parse-html-block-start-tags-check-for-an-open-p-in-linear-time-at-any-depth-2 tokenizes 1`] = `
+"length 2253, sha256 fc867b14b2232c33
+doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,24|22,23] open[24,32|25,31] open[32,37|33,36] open[37,42|38,41] open[42,47|43,46] open[47,52|48,51] open[52,57|53,56] open[57,62|58,61] open[6
+…
+1] open[492,497|493,496] open[497,502|498,501] open[502,507|503,506] open[507,512|508,511] open[512,517|513,516] open[517,522|518,521] open[522,527|523,526] open[527,532|528,531] text[532,533] end=533"
+`;
+
 exports[`HTML syntax — invariants parse-html-clones-template-content-when-mirroring-into-selectedcontent parses 1`] = `
 "| <html>
 |   <head>

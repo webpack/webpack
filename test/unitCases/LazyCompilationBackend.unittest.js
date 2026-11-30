@@ -95,7 +95,7 @@ const makeModule = (id) =>
  */
 const connect = (api, server, url, writeHead = jest.fn()) => {
 	const socket = makeSocket();
-	const req = { url, socket };
+	const req = { method: "GET", url, socket };
 	const res = { writeHead, write() {}, end() {} };
 	server.emit("connection", socket);
 	server.emit("request", req, res);
@@ -483,5 +483,108 @@ describe("lazyCompilationBackend on a shared server", () => {
 				await get(server, prefixOf(client, urlOf(server)) + restarted.data)
 			).toEqual(expect.objectContaining({ type: "text/event-stream" }));
 			await dispose(second);
+		}));
+});
+
+describe("lazyCompilationBackend on its own server", () => {
+	const http = require("http");
+	const net = require("net");
+
+	/**
+	 * @param {(port: number) => Promise<void>} fn the test body
+	 * @returns {Promise<void>} settles once the backend is disposed
+	 */
+	const withBackend = async (fn) => {
+		/** @type {Server | undefined} */
+		let server;
+		const api = await new Promise((resolve, reject) => {
+			createBackend({
+				client: "client",
+				server: () => (server = http.createServer()),
+				listen: { port: 0, host: "127.0.0.1" }
+			})(
+				/** @type {import("../../lib/Compiler")} */ (
+					/** @type {unknown} */ ({
+						getInfrastructureLogger: () => ({ log() {}, warn() {} })
+					})
+				),
+				(err, result) => (err ? reject(err) : resolve(result))
+			);
+		});
+		try {
+			await fn(
+				/** @type {import("net").AddressInfo} */ (
+					/** @type {Server} */ (server).address()
+				).port
+			);
+		} finally {
+			await new Promise((resolve) => {
+				/** @type {import("../../lib/hmr/LazyCompilationPlugin").BackendApi} */ (
+					api
+				).dispose(() => resolve(undefined));
+			});
+		}
+	};
+
+	/**
+	 * @param {number} port the backend's port
+	 * @param {string} data what the client sends
+	 * @param {(socket: Socket, received: () => string) => boolean} done whether the exchange is over
+	 * @returns {Promise<string>} what the client received, or "timeout"
+	 */
+	const exchange = (port, data, done) =>
+		new Promise((resolve) => {
+			let received = "";
+			const socket = net.connect(port, "127.0.0.1", () => {
+				socket.write(data);
+				if (done(socket, () => received)) finish();
+			});
+			const timer = setTimeout(() => {
+				socket.destroy();
+				resolve("timeout");
+			}, 2000);
+			const finish = () => {
+				clearTimeout(timer);
+				socket.destroy();
+				resolve(received);
+			};
+			socket.on("data", (chunk) => {
+				received += chunk;
+				if (done(socket, () => received)) finish();
+			});
+			socket.on("close", finish);
+			socket.on("error", () => {});
+		});
+
+	it("closes a connection whose request is cut off", () =>
+		withBackend(async (port) => {
+			const received = await exchange(port, "GET / HT", (socket) => {
+				// half-close, as a client that disconnects mid-request does
+				socket.end();
+				return false;
+			});
+			// every runtime closes the connection; Node's http also lets the
+			// listener answer it, while Deno's compatibility layer does not
+			expect(received).not.toBe("timeout");
+			if (!process.versions.bun && !process.versions.deno) {
+				expect(received).toMatch(/^HTTP\/1\.1 400 /);
+			}
+		}));
+
+	it("answers and ends requests that do not open the event stream", () =>
+		withBackend(async (port) => {
+			const request = (/** @type {string} */ method) =>
+				`${method} ${PREFIX}x HTTP/1.1\r\nHost: a\r\n\r\n`;
+			// pipelined on one connection: each answer must end for the next one
+			const received = await exchange(
+				port,
+				request("HEAD") + request("OPTIONS") + request("POST"),
+				(socket, received) => received().includes("405")
+			);
+			expect(received.match(/HTTP\/1\.1 \d+/g)).toEqual([
+				"HTTP/1.1 200",
+				"HTTP/1.1 200",
+				"HTTP/1.1 405"
+			]);
 		}));
 });
