@@ -43912,6 +43912,22 @@ exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-o
 
 exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-value-token-a tokenizes 1`] = `"ident[0,1] left-curly-bracket[1,2] ident[2,7] colon[7,8] hash[8,15]# semicolon[15,16] ident[16,26] colon[26,27] dimension[27,30|28,30] right-curly-bracket[30,31] ident[31,32] left-curly-bracket[32,33] ident[33,38] colon[38,39] ident[39,42] right-curly-bracket[42,43] end=43"`;
 
+exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block parses 1`] = `"[[\\"at-rule\\",\\"container\\",[\\" \\",[\\"function\\",\\"style\\",[\\"ident\\",\\"--a\\"],\\":\\",\\" \\",[\\"ident\\",\\"red\\"],\\" \\"],\\" \\"],[\\" \\",[\\"ident\\",\\"a\\"],\\" \\",[\\"{}\\",\\" \\",[\\"ident\\",\\"b\\"],\\":\\",\\" \\",[\\"ident\\",\\"c\\"],\\";\\",\\" \\"],\\" \\"]]]"`;
+
+exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block parses 2`] = `""`;
+
+exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block prints {"mode":"minify"} 1`] = `"@container style(--a: red /* k */){a{b:c}}"`;
+
+exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block tokenizes 1`] = `"at-keyword[0,10] whitespace[10,11] function[11,17] ident[17,20] colon[20,21] whitespace[21,22] ident[22,25] whitespace[25,26] comment[26,33] right-parenthesis[33,34] whitespace[34,35] left-curly-bracket[35,36] whitespace[36,38] ident[38,39] whitespace[39,40] left-curly-bracket[40,41] whitespace[41,44] ident[44,45] colon[45,46] whitespace[46,47] ident[47,48] semicolon[48,49] whitespace[49,51] right-curly-bracket[51,52] whitespace[52,53] right-curly-bracket[53,54] whitespace[54,55] end=55"`;
+
+exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block-2 parses 1`] = `"[[\\"at-rule\\",\\"media\\",[\\" \\",[\\"()\\",[\\"ident\\",\\"min-width\\"],\\":\\",\\" \\",[\\"dimension\\",\\"1\\",1,\\"integer\\",\\"px\\"],\\" \\"],\\" \\",[\\"ident\\",\\"and\\"],\\" \\",[\\"[]\\",[\\"ident\\",\\"x\\"]],\\" \\"],[\\" \\",[\\"ident\\",\\"a\\"],\\" \\",[\\"{}\\",\\" \\",[\\"ident\\",\\"b\\"],\\":\\",\\" \\",[\\"ident\\",\\"c\\"],\\";\\",\\" \\"],\\" \\"]]]"`;
+
+exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block-2 parses 2`] = `""`;
+
+exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block-2 prints {"mode":"minify"} 1`] = `"@media (width>=1px) and [x]{a{b:c}}"`;
+
+exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block-2 tokenizes 1`] = `"at-keyword[0,6] whitespace[6,7] left-parenthesis[7,8] ident[8,17] colon[17,18] whitespace[18,19] dimension[19,22|20,22] whitespace[22,23] comment[23,30] right-parenthesis[30,31] whitespace[31,32] ident[32,35] whitespace[35,36] left-square-bracket[36,37] ident[37,38] right-square-bracket[38,39] whitespace[39,40] left-curly-bracket[40,41] whitespace[41,43] ident[43,44] whitespace[44,45] left-curly-bracket[45,46] whitespace[46,49] ident[49,50] colon[50,51] whitespace[51,52] ident[52,53] semicolon[53,54] whitespace[54,56] right-curly-bracket[56,57] whitespace[57,58] right-curly-bracket[58,59] whitespace[59,60] end=60"`;
+
 exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-refuses-an-edit-from-a parses 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"a\\"]],[[\\"ident\\",\\"color\\"],\\":\\",[\\"ident\\",\\"red\\"]]],[\\"qualified rule\\",[[\\"ident\\",\\"b\\"]],[[\\"ident\\",\\"top\\"],\\":\\",[\\"number\\",\\"0\\",0,\\"integer\\"]]]]"`;
 
 exports[`CSS syntax — invariants css-syntax-printing-what-a-visitor-replaced-or-removed-refuses-an-edit-from-a parses 2`] = `""`;
