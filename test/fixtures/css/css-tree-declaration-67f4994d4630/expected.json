@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "/a[1]: css-tree property: !important, tool property: !IE7",
+		"why": "only `!` followed by the identifier `important` marks a declaration important (§5.4.5); css-tree reads the IE hacks `!ie`, `!IE7` and `!important\\9` as `!important`"
+	}
+]

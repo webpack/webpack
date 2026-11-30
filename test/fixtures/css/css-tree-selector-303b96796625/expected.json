@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "respelling leading-zero",
+		"contains": "-> 0.3n",
+		"why": "a non-integer An+B makes the selector invalid, so an engine drops the rule, and the printer writes it back as authored"
+	}
+]

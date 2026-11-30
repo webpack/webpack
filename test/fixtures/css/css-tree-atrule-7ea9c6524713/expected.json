@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "/@font-face[1]: css-tree unparsed a {}, tool rule a",
+		"why": "an at-rule's block holds declarations and rules, as any block does; css-tree reads `@font-face`'s as declarations alone"
+	}
+]
