@@ -252,7 +252,16 @@ describe("util/identifier", () => {
 						"c:\\some\\\\dir\\to\\\\somewhere|some/other/dir!../more/dir",
 						"./to/somewhere|some/other/dir!../more/dir"
 					],
-					["/dir", "/dir/to/somewhere??ref-123", "./to/somewhere??ref-123"]
+					["/dir", "/dir/to/somewhere??ref-123", "./to/somewhere??ref-123"],
+					["/dir", "/dir/page.html#x/../q", "./page.html#x/../q"],
+					["/dir", "/dir/a.js#http://x", "./a.js#http://x"],
+					["/dir", "/dir/a.js#x?y/../z", "./a.js#x?y/../z"],
+					["/dir#1", "/dir#1/a.js", "./a.js"],
+					["/dir/a", "/dir/a#b/c.js", "../a#b/c.js"],
+					["/dir", "/dir/#b/c.js", "./#b/c.js"],
+					["/long/context", "/a.js#x/../q", "../../a.js#x/../q"],
+					["/dir#1/deep", "/a.js#x/../q", "../../a.js#x/../q"],
+					["/dir#1", "/dir#1-other/../q", "../dir#1-other/../q"]
 				]) {
 					expect(identifierUtil.makePathsRelative(context, pathConstruct)).toBe(
 						expected
@@ -538,6 +547,10 @@ describe("util/identifier", () => {
 			["..x/../../main.js", undefined],
 			["../main.js", undefined],
 			["a/..", undefined],
+			["media/uploads/", undefined],
+			["media/uploads/.", "media/uploads"],
+			["media/uploads/./?v=1", undefined],
+			["a\0b.js", undefined],
 			["/main.js", "main.js"],
 			["/js/main.js", "js/main.js"],
 			["/../main.js", undefined],
