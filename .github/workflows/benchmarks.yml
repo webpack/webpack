@@ -52,6 +52,10 @@ jobs:
       # Single libuv thread → deterministic fs-completion order, so a build
       # runs the same instructions and allocations every time.
       UV_THREADPOOL_SIZE: 1
+      # The CodSpeed CLI both CodSpeed steps install, and the one the checks
+      # before them wait for: the action's default, `.codspeed-runner-version`
+      # of the pinned action, so bump it with the action.
+      CODSPEED_RUNNER_VERSION: 5.8.0
     permissions:
       # A job's own block replaces the workflow's, so checkout's read and
       # CodSpeed's OIDC upload are granted again here.
@@ -97,7 +101,7 @@ jobs:
       # here until it serves the installer lets the action's own download through;
       # `--max-time` ends a stalled transfer so it is retried too.
       - name: Wait for the CodSpeed installer
-        run: node tooling/retry.js curl -fsSL --max-time 30 -o /dev/null https://codspeed.io/install.sh
+        run: node tooling/retry.js curl -fsSL --max-time 30 -o /dev/null "https://codspeed.io/v$CODSPEED_RUNNER_VERSION/install.sh"
         env:
           RETRY_ATTEMPTS: 6
 
@@ -108,6 +112,7 @@ jobs:
         with:
           run: yarn benchmark --ci
           mode: "memory"
+          runner-version: ${{ env.CODSPEED_RUNNER_VERSION }}
           token: ${{ secrets.CODSPEED_TOKEN }}
         env:
           # A unit case's JS heap does not show in this count (parsing typescript.js
@@ -115,7 +120,7 @@ jobs:
           NEGATIVE_FILTER: ${{ github.event_name != 'schedule' && 'on-schedule|-local$|-unit$' || '-local$|-unit$' }}
 
       - name: Wait for the CodSpeed installer again
-        run: node tooling/retry.js curl -fsSL --max-time 30 -o /dev/null https://codspeed.io/install.sh
+        run: node tooling/retry.js curl -fsSL --max-time 30 -o /dev/null "https://codspeed.io/v$CODSPEED_RUNNER_VERSION/install.sh"
         env:
           RETRY_ATTEMPTS: 6
 
@@ -124,6 +129,7 @@ jobs:
         with:
           run: yarn benchmark --ci
           mode: "simulation"
+          runner-version: ${{ env.CODSPEED_RUNNER_VERSION }}
           # Walltime, for a runner whose CPU is fixed (`runs-on: codspeed-macro`);
           # the harness still supports it:
           # mode: "walltime"
