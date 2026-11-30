@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Type stats hook values a registry does not name as unknown.
+Let plugins name the stats hook types of keys no registry lists.

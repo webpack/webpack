@@ -1,5 +1,6 @@
-// A plugin types the stats keys it adds by declaration merging; a key no
-// registry names gives its hooks unknown values, to be narrowed before use.
+// A plugin types the stats keys it adds: by declaration merging into a
+// registry, or by naming the values at the hook. A key typed neither way has
+// hooks over `never`, so its values cannot be used unnamed.
 import type { Compiler } from "webpack";
 
 declare module "webpack" {
@@ -15,11 +16,21 @@ export const apply = (compiler: Compiler) => {
 				object.count = data.count;
 			});
 			factory.hooks.extract
-				.for("unregistered")
+				.for<{ size?: number }, { size: number }>("myOtherStats")
 				.tap("MyPlugin", (object, data) => {
-					// @ts-expect-error a key no registry names has unknown values
-					object.count = data;
+					object.size = data.size;
 				});
+			factory.hooks.extract
+				.for("unnamedStats")
+				.tap("MyPlugin", (object, data) => {
+					// @ts-expect-error a key typed neither way has no usable values
+					object.size = data.size;
+				});
+		});
+		compilation.hooks.statsPrinter.tap("MyPlugin", (printer) => {
+			printer.hooks.print
+				.for<{ size: number }>("myOtherStats")
+				.tap("MyPlugin", (object) => `${object.size} bytes`);
 		});
 	});
 };
