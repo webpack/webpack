@@ -350,7 +350,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:655d338f",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:1716ec00",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:ffab34ae",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:c76f1218",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:65455001",
