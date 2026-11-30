@@ -1,7 +1,7 @@
 "use strict";
 
 const path = require("path");
-const { ManifestPlugin } = require("../../../../");
+const { Compilation, ManifestPlugin, sources } = require("../../../../");
 
 /** @import { Configuration } from "../../../../" */
 
@@ -16,5 +16,18 @@ module.exports = {
 			}
 		]
 	},
-	plugins: [new ManifestPlugin({})]
+	plugins: [
+		(compiler) => {
+			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+				compilation.hooks.processAssets.tap(
+					{ name: "Test", stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL },
+					() => {
+						// both its name and its own file are named like the entry chunk's
+						compilation.emitAsset("main.js", new sources.RawSource("other"));
+					}
+				);
+			});
+		},
+		new ManifestPlugin({})
+	]
 };

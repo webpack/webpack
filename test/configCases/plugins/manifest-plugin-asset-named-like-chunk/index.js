@@ -15,3 +15,12 @@ it("should keep the entry chunk's record when an asset has the same name", () =>
 		src: "main.js"
 	});
 });
+
+it("should key an asset by an unused name when its own file is named like a chunk file", () => {
+	const manifest = JSON.parse(
+		fs.readFileSync(path.join(__dirname, "manifest.json"), "utf-8")
+	);
+
+	expect(manifest.assets["main.js"]).toEqual({ file: "bundle0.js" });
+	expect(manifest.assets["main.js~1"]).toEqual({ file: "main.js" });
+});
