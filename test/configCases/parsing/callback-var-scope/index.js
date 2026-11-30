@@ -19,3 +19,19 @@ it("should let a var in an AMD require callback shadow an import", (done) => {
 	});
 	expect(a).toBe("IMPORTED");
 });
+
+it("should keep a function in a block of a strict require.ensure callback in that block", (done) => {
+	require("./sloppy.js")((value) => {
+		expect(value).toBe("ONLY");
+		done();
+	});
+});
+
+it("should keep an AMD require parameter that a var redeclares", (done) => {
+	require(["require"], function (require) {
+		// eslint-disable-next-line no-redeclare
+		var require;
+		expect(require("./only.js")).toBe("ONLY");
+		done();
+	});
+});

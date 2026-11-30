@@ -24,3 +24,7 @@ it("should let a var in a class static block shadow require", () => {
 	expect(C).toBeDefined();
 	expect(value).toBe("local ./a.js");
 });
+
+it("should keep a function in a block of a class static block in that block", () => {
+	expect(require("./sloppy.js")).toBe("ONLY");
+});
