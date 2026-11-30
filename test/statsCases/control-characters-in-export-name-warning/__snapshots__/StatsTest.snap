@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`StatsTestCases control-characters-in-export-name-warning should print correct stats for control-characters-in-export-name-warning 1`] = `
+"WARNING in ./index.js 3:12-13
+export '\\\\x1b]0;TITLE/x07/x1b[31mRED' (imported as 'x') was not found in './y' (possible exports: a)
+"
+`;
