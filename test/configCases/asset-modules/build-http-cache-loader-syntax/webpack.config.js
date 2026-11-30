@@ -46,7 +46,13 @@ const config = (name, cacheLocation) => ({
 	mode: "development",
 	resolve: {
 		alias: {
-			"remote-cache": cacheDirectory
+			"remote-cache": cacheDirectory,
+			value: path.resolve(__dirname, "./value.js")
+		}
+	},
+	resolveLoader: {
+		alias: {
+			changer: path.resolve(__dirname, "./changer.js")
 		}
 	},
 	experiments: {
