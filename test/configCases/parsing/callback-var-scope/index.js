@@ -35,3 +35,13 @@ it("should keep an AMD require parameter that a var redeclares", (done) => {
 		done();
 	});
 });
+
+it("should keep a function declaration that replaces an AMD require parameter", (done) => {
+	require(["require"], function (require) {
+		function require(request) {
+			return `local ${request}`;
+		}
+		expect(require("./not-a-module")).toBe("local ./not-a-module");
+		done();
+	});
+});
