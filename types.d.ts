@@ -38771,12 +38771,9 @@ declare class WorkerAndWorkletPlugin {
 }
 declare interface WorkerAndWorkletPluginHooks {
 	/**
-	 * extra entry dependencies of a worker entrypoint, evaluated after the worker module (e.g. a dev server client)
+	 * requests every Web Worker entrypoint runs before its own module (e.g. a dev server client); called once per compilation, after the entries are added
 	 */
-	additionalEntries: SyncWaterfallHook<
-		[Dependency[], WorkerEntryContext],
-		Dependency[]
-	>;
+	additionalEntries: SyncWaterfallHook<[string[]], string[]>;
 }
 
 /**
@@ -38800,22 +38797,6 @@ declare interface WorkerDefaultModule {
 		| CloneableValue[]
 		| CloneableObject
 		| Promise<CloneableValue>;
-}
-declare interface WorkerEntryContext {
-	/**
-	 * entry options of the worker entrypoint
-	 */
-	entryOptions: EntryOptions;
-
-	/**
-	 * module that creates the worker
-	 */
-	module: Module;
-
-	/**
-	 * url of the worker script
-	 */
-	request: string;
 }
 
 /**

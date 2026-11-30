@@ -14,11 +14,9 @@ module.exports = {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				webpack.WorkerAndWorkletPlugin.getCompilationHooks(
 					compilation
-				).additionalEntries.tap("Test", (dependencies) => [
-					...dependencies,
-					new webpack.dependencies.EntryDependency(
-						path.resolve(__dirname, "injected.js")
-					)
+				).additionalEntries.tap("Test", (requests) => [
+					...requests,
+					path.resolve(__dirname, "injected.js")
 				]);
 			});
 		}

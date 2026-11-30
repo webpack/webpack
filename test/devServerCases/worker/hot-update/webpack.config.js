@@ -14,17 +14,14 @@ class WorkerGlobalEntriesPlugin {
 		compiler.hooks.thisCompilation.tap(PLUGIN_NAME, (compilation) => {
 			webpack.WorkerAndWorkletPlugin.getCompilationHooks(
 				compilation
-			).additionalEntries.tap(PLUGIN_NAME, (dependencies) => {
-				for (const dependency of compilation.globalEntry.dependencies) {
-					dependencies.push(
-						new webpack.dependencies.EntryDependency(
-							/** @type {import("../../../../").dependencies.EntryDependency} */
-							(dependency).request
-						)
-					);
-				}
-				return dependencies;
-			});
+			).additionalEntries.tap(PLUGIN_NAME, (requests) => [
+				...requests,
+				...compilation.globalEntry.dependencies.map(
+					(dependency) =>
+						/** @type {import("../../../../").dependencies.EntryDependency} */
+						(dependency).request
+				)
+			]);
 		});
 	}
 }
