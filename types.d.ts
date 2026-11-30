@@ -21129,6 +21129,11 @@ declare interface LinkedBinding {
 	 * whether the scope runs the module in an init function each importer calls where its import stands
 	 */
 	init: boolean;
+
+	/**
+	 * whether the init function takes `__webpack_require__`, as a member of the scope reads the runtime
+	 */
+	runtime: boolean;
 }
 
 /**
