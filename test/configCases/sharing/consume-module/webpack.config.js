@@ -61,6 +61,10 @@ module.exports = {
 				singletonWithoutVersion: {
 					requiredVersion: false,
 					singleton: true
+				},
+				singletonLoadedLast: {
+					requiredVersion: false,
+					singleton: true
 				}
 			}
 		})

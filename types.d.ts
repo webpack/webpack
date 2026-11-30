@@ -39407,6 +39407,11 @@ declare namespace exports {
 		inlineExports?: boolean;
 
 		/**
+		 * the module has a `return` at its top level, so it cannot be inlined unwrapped
+		 */
+		topLevelReturn?: boolean;
+
+		/**
 		 * what a TypeScript module's parse skipped, as the syntax parser's `typeRanges`, which its generated code blanks
 		 */
 		typeScriptRanges?: number[];

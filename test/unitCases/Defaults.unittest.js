@@ -523,10 +523,22 @@ describe("snapshots", () => {
 		        },
 		      },
 		      Object {
+		        "assert": Object {
+		          "type": "text",
+		        },
+		        "type": "asset/source",
+		      },
+		      Object {
 		        "type": "asset/bytes",
 		        "with": Object {
 		          "type": "bytes",
 		        },
+		      },
+		      Object {
+		        "assert": Object {
+		          "type": "bytes",
+		        },
+		        "type": "asset/bytes",
 		      },
 		      Object {
 		        "dependency": "url",
