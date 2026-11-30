@@ -65,10 +65,25 @@ const config = (name, cacheLocation) => ({
 	}
 });
 
+const localDirectory = path.resolve(__dirname, "./local");
+// a case-insensitive file system has no other directory named `LOCAL`
+const caseSensitive = !fs.existsSync(localDirectory.toUpperCase());
+
 /** @type {Configuration[]} */
 module.exports = [
 	config("canonical", cacheDirectory),
 	// the same directory, spelled through a directory and back out of it
 	config("non-canonical", [lockFiles, "unused", "..", "test"].join(path.sep)),
-	config("symlinked", linkCacheLocation())
+	config("symlinked", linkCacheLocation()),
+	...(caseSensitive
+		? [
+				{
+					...config(
+						"case-sensitive",
+						path.join(__dirname, path.basename(localDirectory).toUpperCase())
+					),
+					entry: "./local.js"
+				}
+			]
+		: [])
 ];
