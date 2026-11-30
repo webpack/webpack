@@ -18,4 +18,6 @@ it("should keep the JS asset of an HTML entry exposed as a library", () => {
 
 	// The library hands back the page markup.
 	expect(require("./page.js")).toContain("<title>HTML entry exposed as a library</title>");
+	// The page the script carries under HMR is not what the script exports.
+	expect(require("./script.js")).toBe("html-entry-script");
 });
