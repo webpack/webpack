@@ -38754,6 +38754,32 @@ declare abstract class Worker<
 		options?: WorkerRunOptions
 	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
 }
+declare class WorkerAndWorkletPlugin {
+	/**
+	 * Creates an instance of WorkerAndWorkletPlugin.
+	 */
+	constructor(
+		chunkLoading?: string | false,
+		wasmLoading?: string | false,
+		module?: boolean,
+		workerPublicPath?: string,
+		workletDefault?: boolean
+	);
+
+	/**
+	 * Applies the plugin by registering its hooks on the compiler.
+	 */
+	apply(compiler: Compiler): void;
+	static getCompilationHooks: (
+		compilation: Compilation
+	) => WorkerAndWorkletPluginHooks;
+}
+declare interface WorkerAndWorkletPluginHooks {
+	/**
+	 * requests every Web Worker entrypoint runs before its own module (e.g. a dev server client); called once per compilation, after the synchronous `make` taps, so entries a dynamic `entry` function adds are not there yet
+	 */
+	additionalEntries: SyncWaterfallHook<[string[]], string[]>;
+}
 
 /**
  * Untyped facade: every method takes and returns cloneable values.
@@ -40546,7 +40572,8 @@ declare namespace exports {
 			ConstDependency,
 			NullDependency,
 			EntryDependency,
-			StaticExportsDependency
+			StaticExportsDependency,
+			WorkerAndWorkletPlugin
 		};
 	}
 	export namespace ids {
