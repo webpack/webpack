@@ -21215,10 +21215,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-474 parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-474 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"semicolons":false}} 1`] = `
-"function f(f){if(f)x()
-else y()}"
-`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-474 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"semicolons":false}} 1`] = `"function f(f){f?x():y()}"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-474 prints {"mode":"minify"} 1`] = `"function f(a){if(a){x();return}y()}"`;
 

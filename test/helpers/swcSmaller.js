@@ -30,7 +30,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/yui/12/input.js",
 			"swc minifier: fixture/projects/yui/9/input.js",
 			"swc minifier: fixture/terser/issue-2535-2/2/input.js",
-			"terser compress: collapse_vars/collapse_rhs_conditional_2",
 			"terser compress: conditionals/cond_7_1",
 			"terser compress: conditionals/ifs_3_should_warn",
 			"terser compress: const/issue_1396",
@@ -413,7 +412,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc restructures conditionals: an `if` as `&&` or `?:`, a shared tail or call factored out, `continue` and `break` folded into the condition",
 		[
-			"swc minifier: fixture/issues/10986/input.js",
 			"swc minifier: fixture/issues/2926/1/input.js",
 			"swc minifier: fixture/issues/5846/input.js",
 			"swc minifier: fixture/issues/7412/input.js",

@@ -1006,7 +1006,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
 		[
-			"swc minifier: fixture/issues/10986/input.js",
 			"swc minifier: fixture/issues/12565/if_generator_alt/input.js",
 			"swc minifier: fixture/issues/7784/3/input.js",
 			"swc minifier: fixture/issues/7847/input.js",
