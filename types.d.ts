@@ -38749,6 +38749,35 @@ declare abstract class Worker<
 		options?: WorkerRunOptions
 	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
 }
+declare class WorkerAndWorkletPlugin {
+	/**
+	 * Creates an instance of WorkerAndWorkletPlugin.
+	 */
+	constructor(
+		chunkLoading?: string | false,
+		wasmLoading?: string | false,
+		module?: boolean,
+		workerPublicPath?: string,
+		workletDefault?: boolean
+	);
+
+	/**
+	 * Applies the plugin by registering its hooks on the compiler.
+	 */
+	apply(compiler: Compiler): void;
+	static getCompilationHooks: (
+		compilation: Compilation
+	) => WorkerAndWorkletPluginHooks;
+}
+declare interface WorkerAndWorkletPluginHooks {
+	/**
+	 * extra entry dependencies of a worker entrypoint, evaluated after the worker module (e.g. a dev server client)
+	 */
+	additionalEntries: SyncWaterfallHook<
+		[Dependency[], WorkerEntryContext],
+		Dependency[]
+	>;
+}
 
 /**
  * Untyped facade: every method takes and returns cloneable values.
@@ -38771,6 +38800,22 @@ declare interface WorkerDefaultModule {
 		| CloneableValue[]
 		| CloneableObject
 		| Promise<CloneableValue>;
+}
+declare interface WorkerEntryContext {
+	/**
+	 * entry options of the worker entrypoint
+	 */
+	entryOptions: EntryOptions;
+
+	/**
+	 * module that creates the worker
+	 */
+	module: Module;
+
+	/**
+	 * url of the worker script
+	 */
+	request: string;
 }
 
 /**
@@ -42437,6 +42482,7 @@ declare namespace exports {
 		Template,
 		WatchIgnorePlugin,
 		WebpackError,
+		WorkerAndWorkletPlugin,
 		/** Reads a resolved configuration into the plugins it implies. @deprecated use `config.WebpackOptionsApply` - TODO in the next major release: remove */ WebpackOptionsApply,
 		WebpackOptionsDefaulter,
 		ValidationError as WebpackOptionsValidationError,
