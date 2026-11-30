@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import webpackDevServer from "webpack-dev-server" */
+/** @import webpackDevServer, { Configuration as DevServerConfiguration } from "webpack-dev-server" */
 /** @import { Page, Browser } from "playwright-core" */
 /** @import { RequestHandler } from "express" */
 /** @import { Configuration, Watching } from "../../" */
@@ -37,7 +37,7 @@ const launchBrowser = require("../helpers/launchBrowser");
 
 /**
  * @typedef {object} DevServerCaseConfig
- * @property {NonNullable<ConstructorParameters<typeof webpackDevServer>[0]>=} devServer options beside the runner's own
+ * @property {DevServerConfiguration=} devServer options beside the runner's own
  * @property {string=} page markup served at `/`; without it the build's own `index.html` is
  * @property {Step[]} steps the first loads the page, each later one edits it
  */
@@ -86,8 +86,16 @@ const sleep = (ms) =>
  * @param {webpackDevServer} server server
  * @returns {Promise<unknown>} promise
  */
-const stopServer = (server) =>
-	Promise.race([server.stop().catch(() => {}), sleep(8000)]);
+const stopServer = (server) => {
+	/** @type {NodeJS.Timeout | undefined} */
+	let timer;
+	return Promise.race([
+		server.stop().catch(() => {}),
+		new Promise((resolve) => {
+			timer = setTimeout(resolve, 8000);
+		})
+	]).finally(() => clearTimeout(timer));
+};
 
 /**
  * @returns {Promise<number>} a free TCP port on the loopback interface
@@ -215,12 +223,14 @@ const copyCase = (caseDir) => {
 /**
  * Start the dev server as a compiler plugin and wait until it is listening and
  * the first compilation is done.
- * @param {string} dir case copy
+ * @param {string} caseDir case directory, which its `webpack.config.js` is read from
+ * @param {string} dir case copy, which is built and edited
  * @param {number} port port to listen on
  * @param {DevServerCaseConfig} testConfig the case's test config
- * @returns {Promise<{ server: webpackDevServer, watching: Watching }>} handles to stop
+ * @param {{ server?: webpackDevServer, watching?: Watching }} resources filled with each handle as soon as it exists, for the caller to stop
+ * @returns {Promise<void>} resolves once the server listens and the first build is done
  */
-const startServer = (dir, port, testConfig) => {
+const startServer = (caseDir, dir, port, testConfig, resources) => {
 	const Server = /** @type {typeof webpackDevServer} */ (
 		require("webpack-dev-server")
 	);
@@ -241,19 +251,37 @@ const startServer = (dir, port, testConfig) => {
 		});
 		return middlewares;
 	};
+	/** @type {DevServerConfiguration} */
+	const devServer = testConfig.devServer || {};
+	const caseMiddlewares = devServer.setupMiddlewares;
+	/**
+	 * Runs the case's own `setupMiddlewares` first, then adds the page route.
+	 * @param {{ name?: string, path?: string, middleware: RequestHandler }[]} middlewares the stack
+	 * @param {webpackDevServer} devServerInstance the server
+	 * @returns {{ name?: string, path?: string, middleware: RequestHandler }[]} the stack
+	 */
+	const composedMiddlewares = (middlewares, devServerInstance) =>
+		setupMiddlewares(
+			caseMiddlewares
+				? caseMiddlewares(middlewares, devServerInstance)
+				: middlewares
+		);
 	const server = new Server({
-		port,
-		host: "127.0.0.1",
 		static: false,
 		hot: true,
 		liveReload: false,
 		client: { logging: "none", overlay: false },
-		setupMiddlewares,
-		...testConfig.devServer
+		...devServer,
+		// The runner probes and opens this address, and serves the case's page.
+		port,
+		host: "127.0.0.1",
+		setupMiddlewares: composedMiddlewares
 	});
+	resources.server = server;
 
+	// Read from the checkout, so a package the config requires resolves there.
 	/** @type {Configuration} */
-	const options = require(path.join(dir, "webpack.config.js"));
+	const options = require(path.join(caseDir, "webpack.config.js"));
 
 	const compiler = webpack({
 		mode: "development",
@@ -273,19 +301,15 @@ const startServer = (dir, port, testConfig) => {
 
 	return new Promise((resolve, reject) => {
 		let started = false;
-		/** @type {Watching} */
-		let watching;
 		compiler.hooks.done.tap("DevServerTestCases", () => {
 			if (started) return;
 			started = true;
-			waitForPort(port)
-				.then(() => resolve({ server, watching }))
-				.catch((err) => reject(err));
+			waitForPort(port).then(() => resolve(), reject);
 		});
 		// Poll instead of native file watching: libuv's Windows fs.watch aborts the
 		// process on temp-dir paths ("Assertion failed ... fs-event.c"), and it keeps
 		// edit detection reliable under Bun/Deno too.
-		watching = /** @type {Watching} */ (
+		resources.watching = /** @type {Watching} */ (
 			compiler.watch({ poll: 200 }, (err) => {
 				if (err) reject(err);
 			})
@@ -305,19 +329,26 @@ const runCase = async (browser, caseDir) => {
 	const testConfig = require(path.join(caseDir, "test.config.js"));
 
 	const dir = copyCase(caseDir);
-	const port = await findPort();
-	const { server, watching } = await startServer(dir, port, {
-		page: DEFAULT_PAGE,
-		...testConfig
-	});
-	const page = await browser.newPage();
+	/** @type {{ server?: webpackDevServer, watching?: Watching }} */
+	const resources = {};
+	/** @type {Page | undefined} */
+	let page;
 	/** @type {string[]} */
 	const pageErrors = [];
-	page.on("pageerror", (err) => pageErrors.push(String(err)));
 	/** @type {string[]} */
 	const logs = [];
-	page.on("console", (message) => logs.push(message.text()));
 	try {
+		const port = await findPort();
+		await startServer(
+			caseDir,
+			dir,
+			port,
+			{ page: DEFAULT_PAGE, ...testConfig },
+			resources
+		);
+		page = await browser.newPage();
+		page.on("pageerror", (err) => pageErrors.push(String(err)));
+		page.on("console", (message) => logs.push(message.text()));
 		await page.goto(`http://127.0.0.1:${port}/`, {
 			waitUntil: "domcontentloaded"
 		});
@@ -329,6 +360,19 @@ const runCase = async (browser, caseDir) => {
 			await page.evaluate((marker) => {
 				/** @type {EXPECTED_ANY} */ (window).__devServerCaseMarker = marker;
 			}, index);
+			// A step the page already shows would pass before its edit lands.
+			const before = await readPage(page, step.expect || []);
+			const expected = (step.expect || []).map((check) =>
+				"style" in check ? check.value : check.text
+			);
+			if (
+				before.overlay === (step.overlay === true) &&
+				before.values.every((value, at) => value === expected[at])
+			) {
+				throw new Error(
+					`step ${index + 1} expects what the page shows before its edit, so it cannot tell the edit landed`
+				);
+			}
 			for (const [file, content] of Object.entries(step.edit || {})) {
 				const target = path.join(dir, file);
 				if (content === null) fs.rmSync(target);
@@ -342,12 +386,35 @@ const runCase = async (browser, caseDir) => {
 		}
 		expect(pageErrors).toEqual([]);
 	} finally {
-		await page.close();
-		await new Promise((resolve) => {
-			watching.close(resolve);
-		});
-		await stopServer(server);
-		fs.rmSync(dir, { recursive: true, force: true });
+		// Every step runs even when one before it fails, so nothing is left open.
+		/** @type {unknown[]} */
+		const cleanupErrors = [];
+		/**
+		 * @param {() => Promise<unknown> | void} cleanup one cleanup step
+		 * @returns {Promise<void>} resolves once it ran, whether or not it threw
+		 */
+		const attempt = async (cleanup) => {
+			try {
+				await cleanup();
+			} catch (err) {
+				cleanupErrors.push(err);
+			}
+		};
+		const { server, watching } = resources;
+		if (page) await attempt(() => /** @type {Page} */ (page).close());
+		if (watching) {
+			await attempt(
+				() =>
+					new Promise((resolve) => {
+						watching.close(resolve);
+					})
+			);
+		}
+		if (server) await attempt(() => stopServer(server));
+		await attempt(() => fs.rmSync(dir, { recursive: true, force: true }));
+		if (cleanupErrors.length > 0) {
+			console.error("dev server case cleanup failed:", cleanupErrors);
+		}
 	}
 };
 
