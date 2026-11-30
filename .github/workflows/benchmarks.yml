@@ -91,6 +91,15 @@ jobs:
       - name: Check CPU
         run: lscpu | grep -E '^(Model name|CPU\(s\)|Thread\(s\) per core|Core\(s\) per socket|Socket\(s\)):'
 
+      # The CodSpeed action downloads its CLI from codspeed.io on every step, with
+      # no retry: that host answers some requests with `Error 618 jwt:expired`
+      # for minutes at a time, failing the job before any benchmark runs. Waiting
+      # here until it serves the installer lets the action's own download through.
+      - name: Wait for the CodSpeed installer
+        run: node tooling/retry.js curl -fsSL -o /dev/null https://codspeed.io/install.sh
+        env:
+          RETRY_ATTEMPTS: 6
+
       # Each case is measured in its own fresh process, so its result does not
       # depend on the shard. All cases in one job exceed CodSpeed's upload limit.
       - name: Run memory benchmarks
@@ -103,6 +112,11 @@ jobs:
           # A unit case's JS heap does not show in this count (parsing typescript.js
           # reports ~450 KB), so it holds V8's own native allocations, which move run to run.
           NEGATIVE_FILTER: ${{ github.event_name != 'schedule' && 'on-schedule|-local$|-unit$' || '-local$|-unit$' }}
+
+      - name: Wait for the CodSpeed installer again
+        run: node tooling/retry.js curl -fsSL -o /dev/null https://codspeed.io/install.sh
+        env:
+          RETRY_ATTEMPTS: 6
 
       - name: Run benchmarks
         uses: CodSpeedHQ/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c # v5.8.0
