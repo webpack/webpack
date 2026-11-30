@@ -1276,11 +1276,7 @@ describe("snapshots", () => {
 		+     "minimizeOptions": Object {
 		+       "css": Object {},
 		+       "html": Object {},
-		+       "javascript": Object {
-		+         "compress": Object {
-		+           "passes": 2,
-		+         },
-		+       },
+		+       "javascript": Object {},
 		+       "json": false,
 		+     },
 		@@ ... @@
@@ -1387,11 +1383,7 @@ describe("snapshots", () => {
 		+     "minimizeOptions": Object {
 		+       "css": Object {},
 		+       "html": Object {},
-		+       "javascript": Object {
-		+         "compress": Object {
-		+           "passes": 2,
-		+         },
-		+       },
+		+       "javascript": Object {},
 		+       "json": false,
 		+     },
 		@@ ... @@
@@ -6429,7 +6421,7 @@ describe("optimization.minimize", () => {
 	const DEFAULT_MINIMIZE_OPTIONS = {
 		css: {},
 		html: {},
-		javascript: { compress: { passes: 2 } },
+		javascript: {},
 		json: false
 	};
 
@@ -6585,8 +6577,8 @@ describe("optimization.minimize", () => {
 		};
 
 		// Both minifiers read the same options, so the switch leaves them alone.
-		expect(javascriptOptions(false)).toEqual({ compress: { passes: 2 } });
-		expect(javascriptOptions(true)).toEqual({ compress: { passes: 2 } });
+		expect(javascriptOptions(false)).toEqual({});
+		expect(javascriptOptions(true)).toEqual({});
 	});
 
 	it("should accept a shorthand assigned after normalization", () => {
