@@ -3372,46 +3372,45 @@ exports[`HTML syntax — invariants invariants-extra-script-and-style-rawtext pa
 |     <style>
 |       \\"
       .x::before {
-        content: \\"\\"
-|     \\" \\"
-|   <body>
-|     \\"stays text\\";
+        content: \\"<\\\\/style> stays text\\";
       }
-    
-  
-  
+    \\"
+|     \\"
+  \\"
+|   \\"
+  \\"
+|   <body>
+|     \\"
     \\"
 |     <script>
 |       \\"
-      const s = \\"\\"
-|     \\" stays text\\";
+      const s = \\"<\\\\/script> stays text\\";
       console.log(s.length);
-    
+    \\"
+|     \\"
   
 
 \\""
 `;
 
-exports[`HTML syntax — invariants invariants-extra-script-and-style-rawtext parses 2`] = `"warning[115,123]:unexpected-end-tag warning[126,133]:unexpected-end-tag warning[136,142]:unexpected-start-tag warning[229,238]:unexpected-end-tag"`;
+exports[`HTML syntax — invariants invariants-extra-script-and-style-rawtext parses 2`] = `""`;
 
 exports[`HTML syntax — invariants invariants-extra-script-and-style-rawtext prints {"mode":"minify"} 1`] = `
 "<!doctype html><head><style>
       .x::before {
-        content: \\"</style></head>stays text\\";
+        content: \\"<\\\\/style> stays text\\";
       }
-    
-  
-  
+    </style></head><body>
     <script>
-      const s = \\"</script> stays text\\";
+      const s = \\"<\\\\/script> stays text\\";
       console.log(s.length);
-    
+    </script>
   
 
 </body></html>"
 `;
 
-exports[`HTML syntax — invariants invariants-extra-script-and-style-rawtext tokenizes 1`] = `"doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,25] open[25,31|26,30] text[31,36] open[36,43|37,42] text[43,81] close[81,89|83,88] text[89,115] close[115,123|117,122] text[123,126] close[126,133|128,132] text[133,136] open[136,142|137,141] text[142,147] open[147,155|148,154] text[155,173] close[173,182|175,181] text[182,229] close[229,238|231,237] text[238,241] close[241,248|243,247] text[248,249] close[249,256|251,255] text[256,257] end=257"`;
+exports[`HTML syntax — invariants invariants-extra-script-and-style-rawtext tokenizes 1`] = `"doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,25] open[25,31|26,30] text[31,36] open[36,43|37,42] text[43,116] close[116,124|118,123] text[124,127] close[127,134|129,133] text[134,137] open[137,143|138,142] text[143,148] open[148,156|149,155] text[156,231] close[231,240|233,239] text[240,243] close[243,250|245,249] text[250,251] close[251,258|253,257] text[258,259] end=259"`;
 
 exports[`HTML syntax — invariants invariants-extra-template-and-foreign-object parses 1`] = `
 "| <!DOCTYPE html>

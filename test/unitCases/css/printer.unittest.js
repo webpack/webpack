@@ -45,6 +45,40 @@ const minifyForWith = (css, browsers, transforms) =>
 		transforms
 	}).code;
 
+describe("CssSyntax minify — fuzz regressions", () => {
+	const browsers = ["chrome 100", "firefox 100", "safari 15.4"];
+
+	it("does not forgive an invalid pseudo-element when lowering nesting", () => {
+		const source = fixture(
+			"css",
+			"syntax-fuzz-lowering-a-single-colon-slotted-parent-applies-a-nested-rule"
+		);
+		expect(minifyFor(source, browsers)).toBe(
+			`:not(:not(:slotted(a)#\\ ,[a='"'])) *{border-style:solid ridge}`
+		);
+		expect(
+			minifyFor(source.replace(",:slotted", ",::before,:slotted"), browsers)
+		).not.toContain(":is(");
+	});
+
+	it.each([
+		"syntax-fuzz-a-lowered-autofill-rule-before-namespace-prints-shorter-again",
+		"syntax-fuzz-an-unclosed-block-in-unclosed-blocks-prints-shorter-again"
+	])("prints %s identically on a second pass", (name) => {
+		const first = minifyFor(fixture("css", name), browsers);
+		expect(minifyFor(first, browsers)).toBe(first);
+	});
+
+	it("lowers rules after an empty preceding rule but not a live one", () => {
+		expect(minifyFor("a{.x{}color:red;.y{a:b}}", browsers)).toBe(
+			"a{color:red}a .y{a:b}"
+		);
+		expect(minifyFor("a{.x{color:red}color:blue;.y{a:b}}", browsers)).toBe(
+			"a{.x{color:red}color:blue;.y{a:b}}"
+		);
+	});
+});
+
 describe("CssSyntax — block streaming", () => {
 	// A block streams once it holds more than `_STREAM_MIN_NODES` nodes; under that
 	// it is collected and walked in one batch. `BIG` clears the threshold, the
