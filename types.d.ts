@@ -5307,12 +5307,12 @@ declare interface Configuration {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url";
@@ -6107,7 +6107,7 @@ type CreateGeneratorHook<T extends string> =
 				[exports.ParsersAndGeneratorsByModuleType[T][3]],
 				exports.ParsersAndGeneratorsByModuleType[T][2]
 			>
-		: SyncBailHook<[GeneratorOptions], Generator>;
+		: SyncBailHook<[RuleSetGeneratorOptions], Generator>;
 
 /**
  * The `createGenerator` hooks, each over its module type's `ParsersAndGeneratorsByModuleType` entry.
@@ -6118,7 +6118,7 @@ declare interface CreateGeneratorHookMap {
 	get<T extends string>(key: T): undefined | CreateGeneratorHook<T>;
 	intercept(
 		interceptor: HookMapInterceptor<
-			SyncBailHook<[GeneratorOptions], Generator>,
+			SyncBailHook<[RuleSetGeneratorOptions], Generator>,
 			string
 		>
 	): void;
@@ -6129,7 +6129,7 @@ type CreateParserHook<T extends string> =
 				[exports.ParsersAndGeneratorsByModuleType[T][1]],
 				exports.ParsersAndGeneratorsByModuleType[T][0]
 			>
-		: SyncBailHook<[ParserOptions], Parser>;
+		: SyncBailHook<[RuleSetParserOptions], Parser>;
 
 /**
  * The `createParser` hooks, each over its module type's `ParsersAndGeneratorsByModuleType` entry.
@@ -6140,7 +6140,7 @@ declare interface CreateParserHookMap {
 	get<T extends string>(key: T): undefined | CreateParserHook<T>;
 	intercept(
 		interceptor: HookMapInterceptor<
-			SyncBailHook<[ParserOptions], Parser>,
+			SyncBailHook<[RuleSetParserOptions], Parser>,
 			string
 		>
 	): void;
@@ -6268,9 +6268,9 @@ declare interface CssAutoOrModuleParserOptions {
 }
 type CssComponentValueType =
 	| 1
-	| 2
-	| 3
 	| 4
+	| 3
+	| 2
 	| 5
 	| 6
 	| 7
@@ -6387,7 +6387,7 @@ declare interface CssImportDependencyMeta {
 	sheet?: boolean;
 }
 type CssLayer = undefined | string;
-type CssListField = 1 | 2 | 3 | 4;
+type CssListField = 1 | 4 | 3 | 2;
 declare class CssLoadingRuntimeModule extends RuntimeModule {
 	constructor(runtimeRequirements: ReadonlySet<string>);
 	static getCompilationHooks: (compilation: Compilation) => {
@@ -6436,8 +6436,8 @@ declare class CssLoadingRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -6784,8 +6784,8 @@ type CssNodePath<T = number, S = undefined> = Omit<
 					"21": never;
 					"22": 2;
 					"23": 2;
-					"24": 1 | 3 | 4;
-					"25": 1 | 3 | 4;
+					"24": 1 | 4 | 3;
+					"25": 1 | 4 | 3;
 					"26": 4;
 					"27": never;
 					"28": never;
@@ -6830,8 +6830,8 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"21": never;
 				"22": 2;
 				"23": 2;
-				"24": 1 | 3 | 4;
-				"25": 1 | 3 | 4;
+				"24": 1 | 4 | 3;
+				"25": 1 | 4 | 3;
 				"26": 4;
 				"27": never;
 				"28": never;
@@ -6871,8 +6871,8 @@ type CssNodePath<T = number, S = undefined> = Omit<
 					"21": never;
 					"22": 2;
 					"23": 2;
-					"24": 1 | 3 | 4;
-					"25": 1 | 3 | 4;
+					"24": 1 | 4 | 3;
+					"25": 1 | 4 | 3;
 					"26": 4;
 					"27": never;
 					"28": never;
@@ -6924,7 +6924,7 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 4
+			1 | 4 | 2
 		>,
 		n?: R
 	): boolean;
@@ -6961,7 +6961,7 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 3
+			1 | 3 | 2
 		>,
 		n?: R
 	): null | [number, number];
@@ -6998,7 +6998,7 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 3
+			1 | 3 | 2
 		>,
 		n?: R
 	): number;
@@ -7035,7 +7035,7 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 3
+			1 | 3 | 2
 		>,
 		n?: R
 	): number;
@@ -7072,16 +7072,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 				"27": never;
 				"28": never;
 			},
-			1 | 2 | 3
+			1 | 3 | 2
 		>,
 		n?: R
 	): null | string;
 };
 type CssNodeType =
 	| 1
-	| 2
-	| 3
 	| 4
+	| 3
+	| 2
 	| 5
 	| 6
 	| 7
@@ -7283,9 +7283,9 @@ declare interface CssParserOptions {
 declare interface CssParts {
 	types: CssNodeType;
 	field: CssListField;
-	flag: 1 | 2 | 4;
-	part: 1 | 2 | 3;
-	text: 1 | 2 | 3;
+	flag: 1 | 4 | 2;
+	part: 1 | 3 | 2;
+	text: 1 | 3 | 2;
 	fields: {
 		"1": never;
 		"2": 2;
@@ -7310,8 +7310,8 @@ declare interface CssParts {
 		"21": never;
 		"22": 2;
 		"23": 2;
-		"24": 1 | 3 | 4;
-		"25": 1 | 3 | 4;
+		"24": 1 | 4 | 3;
+		"25": 1 | 4 | 3;
 		"26": 4;
 		"27": never;
 		"28": never;
@@ -9632,7 +9632,22 @@ declare interface EffectBasic {
 	 * the rule's value of the setting the effect is named for
 	 */
 	value?:
-		string | boolean | ResolveOptionsWebpackOptions | { [index: string]: any };
+		| string
+		| boolean
+		| ResolveOptionsWebpackOptions
+		| AssetGeneratorOptions
+		| EmptyGeneratorOptions
+		| CssGeneratorOptions
+		| CssModuleGeneratorOptions
+		| HtmlGeneratorOptions
+		| JsonGeneratorOptions
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
+		| { [index: string]: any };
 }
 
 /**
@@ -9690,12 +9705,12 @@ declare class ElectronTargetPlugin {
 			| "umd2"
 			| "jsonp"
 			| "system"
+			| "asset"
 			| "amd-async"
 			| "promise"
 			| "module-import"
 			| "script"
 			| "node-commonjs"
-			| "asset"
 			| "asset-url"
 			| "css-import"
 			| "css-url"
@@ -11129,7 +11144,7 @@ type ExportModeType =
 	| "reexport-undefined"
 	| "normal-reexport"
 	| "dynamic-reexport";
-type ExportPresenceMode = 0 | 1 | 2 | 3;
+type ExportPresenceMode = 0 | 1 | 3 | 2;
 
 /**
  * Defines the export spec type used by this module.
@@ -11672,8 +11687,8 @@ declare class ExternalModule extends Module {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -11837,12 +11852,12 @@ declare class ExternalsPlugin {
 			| "umd2"
 			| "jsonp"
 			| "system"
+			| "asset"
 			| "amd-async"
 			| "promise"
 			| "module-import"
 			| "script"
 			| "node-commonjs"
-			| "asset"
 			| "asset-url"
 			| "css-import"
 			| "css-url"
@@ -11868,12 +11883,12 @@ declare class ExternalsPlugin {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url"
@@ -11980,12 +11995,12 @@ type ExternalsType =
 	| "umd2"
 	| "jsonp"
 	| "system"
+	| "asset"
 	| "amd-async"
 	| "promise"
 	| "module-import"
 	| "script"
 	| "node-commonjs"
-	| "asset"
 	| "asset-url"
 	| "css-import"
 	| "css-url";
@@ -12530,7 +12545,7 @@ type GeneratorHook<T extends string> =
 					exports.ParsersAndGeneratorsByModuleType[T][3]
 				]
 			>
-		: SyncHook<[Generator, GeneratorOptions]>;
+		: SyncHook<[Generator, RuleSetGeneratorOptions]>;
 
 /**
  * The `generator` hooks, each over its module type's `ParsersAndGeneratorsByModuleType` entry.
@@ -12541,17 +12556,10 @@ declare interface GeneratorHookMap {
 	get<T extends string>(key: T): undefined | GeneratorHook<T>;
 	intercept(
 		interceptor: HookMapInterceptor<
-			SyncHook<[Generator, GeneratorOptions]>,
+			SyncHook<[Generator, RuleSetGeneratorOptions]>,
 			string
 		>
 	): void;
-}
-
-/**
- * The options of a generator whose module type `ParsersAndGeneratorsByModuleType` does not name.
- */
-declare interface GeneratorOptions {
-	[index: string]: any;
 }
 type GeneratorOptionsByModuleType = GeneratorOptionsByModuleTypeKnown &
 	GeneratorOptionsByModuleTypeUnknown;
@@ -12693,8 +12701,8 @@ declare class GetChunkFilenameRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -13631,14 +13639,14 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": never;
-				"3": 1 | 2 | 4;
+				"3": 1 | 4 | 2;
 				"4": never;
 				"5": never;
 				"6": never;
 				"7": never;
 				"8": never;
 			},
-			1 | 2 | 4
+			1 | 4 | 2
 		>,
 		n?: R
 	): boolean;
@@ -13648,14 +13656,14 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": never;
-				"3": 1 | 3 | 4 | 5;
+				"3": 1 | 4 | 3 | 5;
 				"4": never;
 				"5": never;
 				"6": 6 | 7;
 				"7": never;
 				"8": 1 | 2;
 			},
-			1 | 2 | 3 | 4 | 5 | 6 | 7
+			1 | 4 | 3 | 2 | 5 | 6 | 7
 		>,
 		n?: R
 	): null | [number, number];
@@ -13665,14 +13673,14 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": never;
-				"3": 1 | 3 | 4 | 5;
+				"3": 1 | 4 | 3 | 5;
 				"4": never;
 				"5": never;
 				"6": 6 | 7;
 				"7": never;
 				"8": 1 | 2;
 			},
-			1 | 2 | 3 | 4 | 5 | 6 | 7
+			1 | 4 | 3 | 2 | 5 | 6 | 7
 		>,
 		n?: R
 	): number;
@@ -13682,14 +13690,14 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": never;
-				"3": 1 | 3 | 4 | 5;
+				"3": 1 | 4 | 3 | 5;
 				"4": never;
 				"5": never;
 				"6": 6 | 7;
 				"7": never;
 				"8": 1 | 2;
 			},
-			1 | 2 | 3 | 4 | 5 | 6 | 7
+			1 | 4 | 3 | 2 | 5 | 6 | 7
 		>,
 		n?: R
 	): number;
@@ -13711,7 +13719,7 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 		n?: R
 	): null | string;
 };
-type HtmlNodeType = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+type HtmlNodeType = 1 | 4 | 3 | 2 | 5 | 6 | 7 | 8;
 type HtmlNormalModule = NormalModule & { buildInfo?: HtmlModuleBuildInfo };
 declare interface HtmlParseOptions {
 	/**
@@ -13867,8 +13875,8 @@ declare interface HtmlParserOptions {
 declare interface HtmlParts {
 	types: HtmlNodeType;
 	field: 1 | 2;
-	flag: 1 | 2 | 4;
-	part: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+	flag: 1 | 4 | 2;
+	part: 1 | 4 | 3 | 2 | 5 | 6 | 7;
 	text: 6 | 7;
 	fields: {
 		"1": never;
@@ -13883,7 +13891,7 @@ declare interface HtmlParts {
 	flags: {
 		"1": never;
 		"2": never;
-		"3": 1 | 2 | 4;
+		"3": 1 | 4 | 2;
 		"4": never;
 		"5": never;
 		"6": never;
@@ -13893,7 +13901,7 @@ declare interface HtmlParts {
 	parts: {
 		"1": never;
 		"2": never;
-		"3": 1 | 3 | 4 | 5;
+		"3": 1 | 4 | 3 | 5;
 		"4": never;
 		"5": never;
 		"6": 6 | 7;
@@ -19023,7 +19031,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		name: string,
 		tag: symbol | Tag<T>,
 		data?: T,
-		flags?: 0 | 1 | 2 | 4
+		flags?: 0 | 1 | 4 | 2
 	): void;
 
 	/**
@@ -20019,8 +20027,8 @@ declare class JsonpChunkLoadingRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -21178,8 +21186,8 @@ declare class LoadScriptRuntimeModule extends HelperRuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -21236,7 +21244,7 @@ declare interface LoaderContextUtils {
  * loader stores whatever it likes, and reads it back without narrowing.
  */
 declare interface LoaderData {
-	[index: string]: any;
+	[index: string]: unknown;
 }
 type LoaderDefinition<
 	OptionsType = {},
@@ -21262,7 +21270,7 @@ declare interface LoaderDefinitionFunction<
 	): string | void | Buffer | Promise<string | Buffer>;
 }
 declare interface LoaderEntry<
-	OptionsType = Record<string, any>,
+	OptionsType = { [index: string]: any },
 	DataType = LoaderData
 > {
 	request: string;
@@ -21284,7 +21292,7 @@ declare interface LoaderEntry<
 }
 declare interface LoaderItem {
 	loader: string;
-	options?: null | string | Record<string, any>;
+	options?: null | string | { [index: string]: any };
 	ident?: null | string;
 	type?: null | string;
 
@@ -21433,7 +21441,7 @@ declare interface LoaderRunnerMutableContext<OptionsType> {
 	 * An array of all the loaders. It is writeable in the pitch phase.
 	 * loaders = [{request: string, path: string, query: string, module: function}]
 	 */
-	loaders: LoaderEntry<Record<string, any>, LoaderData>[];
+	loaders: LoaderEntry<{ [index: string]: any }, LoaderData>[];
 
 	/**
 	 * The resource path.
@@ -21875,7 +21883,7 @@ declare interface ManifestObjectKnown {
 	entrypoints: Record<string, ManifestEntrypoint>;
 }
 declare interface ManifestObjectUnknown {
-	[index: string]: any;
+	[index: string]: unknown;
 }
 declare class ManifestPlugin {
 	/**
@@ -22006,7 +22014,7 @@ type MemCache = {
 type MemCacheProvided<K, V> =
 	Required<K> extends { readonly __memCacheValue: [infer W] } ? W : V;
 type MemCacheValue<K> =
-	Required<K> extends { readonly __memCacheValue: [infer V] } ? V : any;
+	Required<K> extends { readonly __memCacheValue: [infer V] } ? V : unknown;
 
 /**
  * Options object for in-memory caching.
@@ -22605,8 +22613,8 @@ declare class Module extends DependenciesBlock {
 		K extends
 			| "html"
 			| "runtime"
-			| "normal"
 			| "css"
+			| "normal"
 			| "context"
 			| "remote"
 			| "consume-shared"
@@ -22728,8 +22736,8 @@ declare class Module extends DependenciesBlock {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -22780,8 +22788,8 @@ declare class ModuleChunkLoadingRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -23093,12 +23101,12 @@ declare interface ModuleFederationPluginOptions {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url";
@@ -24027,12 +24035,26 @@ declare interface ModuleSettings {
 	/**
 	 * Options for parsing.
 	 */
-	parser?: { [index: string]: any };
+	parser?:
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
+		| { [index: string]: any };
 
 	/**
 	 * The options for the module generator.
 	 */
-	generator?: { [index: string]: any };
+	generator?:
+		| AssetGeneratorOptions
+		| EmptyGeneratorOptions
+		| CssGeneratorOptions
+		| CssModuleGeneratorOptions
+		| HtmlGeneratorOptions
+		| JsonGeneratorOptions
+		| { [index: string]: any };
 
 	/**
 	 * Enable/Disable extracting source map.
@@ -24804,9 +24826,23 @@ declare class NormalModule extends Module {
 	rawRequest: string;
 	binary: boolean;
 	parser?: Parser;
-	parserOptions?: ParserOptions;
+	parserOptions?:
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
+		| { [index: string]: any };
 	generator?: Generator;
-	generatorOptions?: GeneratorOptions;
+	generatorOptions?:
+		| AssetGeneratorOptions
+		| EmptyGeneratorOptions
+		| CssGeneratorOptions
+		| CssModuleGeneratorOptions
+		| HtmlGeneratorOptions
+		| JsonGeneratorOptions
+		| { [index: string]: any };
 	resource: string;
 	resourceResolveData?: ResourceSchemeData & Partial<ResolveRequest>;
 	matchResource?: string;
@@ -24902,14 +24938,14 @@ declare class NormalModule extends Module {
 				[
 					string | Buffer,
 					undefined | string | RawSourceMap,
-					undefined | PreparsedAst
+					undefined | AdditionalData
 				],
 				NormalModule
 			],
 			[
 				string | Buffer,
 				undefined | string | RawSourceMap,
-				undefined | PreparsedAst
+				undefined | AdditionalData
 			]
 		>;
 		/**
@@ -24923,8 +24959,8 @@ declare class NormalModule extends Module {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -25058,8 +25094,8 @@ declare abstract class NormalModuleFactory extends ModuleFactory {
 	ruleSet: RuleSet;
 	context: string;
 	fs: InputFileSystem;
-	parserCache: Map<string, WeakMap<ParserOptions, Parser>>;
-	generatorCache: Map<string, WeakMap<GeneratorOptions, Generator>>;
+	parserCache: Map<string, WeakMap<RuleSetParserOptions, Parser>>;
+	generatorCache: Map<string, WeakMap<RuleSetGeneratorOptions, Generator>>;
 	cleanupForCache(): void;
 
 	/**
@@ -28146,14 +28182,19 @@ declare class Parser<TModule extends NormalModule = NormalModule> {
 	 * Parses the provided source and updates the parser state.
 	 */
 	parse(
-		source: string | Buffer | PreparsedAst,
+		source:
+			| string
+			| Buffer
+			| JsonObjectFs
+			| JsonValueFs[]
+			| { type: "Program"; comments?: CommentJavascriptParser[] },
 		state: ParserState<NormalModule>
 	): ParserState<NormalModule>;
 }
 type ParserAndGeneratorOf<T extends string> =
 	T extends keyof exports.ParsersAndGeneratorsByModuleType
 		? exports.ParsersAndGeneratorsByModuleType[T]
-		: [Parser, ParserOptions, Generator, GeneratorOptions];
+		: [Parser, RuleSetParserOptions, Generator, RuleSetGeneratorOptions];
 type ParserHook<T extends string> =
 	T extends keyof exports.ParsersAndGeneratorsByModuleType
 		? SyncHook<
@@ -28162,7 +28203,7 @@ type ParserHook<T extends string> =
 					exports.ParsersAndGeneratorsByModuleType[T][1]
 				]
 			>
-		: SyncHook<[Parser, ParserOptions]>;
+		: SyncHook<[Parser, RuleSetParserOptions]>;
 
 /**
  * The `parser` hooks, each over its module type's `ParsersAndGeneratorsByModuleType` entry.
@@ -28172,15 +28213,11 @@ declare interface ParserHookMap {
 	for<T extends string>(key: T): ParserHook<T>;
 	get<T extends string>(key: T): undefined | ParserHook<T>;
 	intercept(
-		interceptor: HookMapInterceptor<SyncHook<[Parser, ParserOptions]>, string>
+		interceptor: HookMapInterceptor<
+			SyncHook<[Parser, RuleSetParserOptions]>,
+			string
+		>
 	): void;
-}
-
-/**
- * The options of a parser whose module type `ParsersAndGeneratorsByModuleType` does not name.
- */
-declare interface ParserOptions {
-	[index: string]: any;
 }
 type ParserOptionsByModuleType = ParserOptionsByModuleTypeKnown &
 	ParserOptionsByModuleTypeUnknown;
@@ -28766,9 +28803,6 @@ declare class PrefixSource extends Source {
 		) => void,
 		onName: (nameIndex: number, name: string) => void
 	): GeneratedSourceInfo;
-}
-declare interface PreparsedAst {
-	[index: string]: any;
 }
 type PreprocessedAsset = Asset & {
 	type: string;
@@ -31398,6 +31432,14 @@ type RuleSetConditionOrConditions =
 	| ((value: string) => boolean)
 	| RuleSetLogicalConditions
 	| RuleSetCondition[];
+type RuleSetGeneratorOptions =
+	| AssetGeneratorOptions
+	| EmptyGeneratorOptions
+	| CssGeneratorOptions
+	| CssModuleGeneratorOptions
+	| HtmlGeneratorOptions
+	| JsonGeneratorOptions
+	| { [index: string]: any };
 type RuleSetLoaderOptions = string | { [index: string]: any };
 
 /**
@@ -31461,6 +31503,14 @@ declare interface RuleSetLogicalConditionsAbsolute {
 	 */
 	or?: RuleSetConditionAbsolute[];
 }
+type RuleSetParserOptions =
+	| AssetParserOptions
+	| EmptyParserOptions
+	| CssParserOptions
+	| CssModuleParserOptions
+	| JavascriptParserOptions
+	| JsonParserOptions
+	| { [index: string]: any };
 
 /**
  * A rule description with conditions and effects for modules.
@@ -31530,7 +31580,14 @@ declare interface RuleSetRule {
 	/**
 	 * The options for the module generator.
 	 */
-	generator?: { [index: string]: any };
+	generator?:
+		| AssetGeneratorOptions
+		| EmptyGeneratorOptions
+		| CssGeneratorOptions
+		| CssModuleGeneratorOptions
+		| HtmlGeneratorOptions
+		| JsonGeneratorOptions
+		| { [index: string]: any };
 
 	/**
 	 * Match the module resource against glob patterns, `!` in front of a pattern excludes it. Combines with `test`, `include` and `exclude`.
@@ -31601,7 +31658,14 @@ declare interface RuleSetRule {
 	/**
 	 * Options for parsing.
 	 */
-	parser?: { [index: string]: any };
+	parser?:
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
+		| { [index: string]: any };
 
 	/**
 	 * Match the import phase of the dependency.
@@ -32007,8 +32071,8 @@ declare class RuntimeModule extends Module {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -34530,8 +34594,8 @@ declare class StartupEntrypointRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "html"
 		| "runtime"
-		| "normal"
 		| "css"
+		| "normal"
 		| "context"
 		| "remote"
 		| "consume-shared"
@@ -37364,7 +37428,7 @@ declare interface UrlHintRule {
 	type?: string;
 }
 type Usage = string | true | TopLevelSymbol;
-type UsageStateType = 0 | 1 | 2 | 3 | 4;
+type UsageStateType = 0 | 1 | 4 | 3 | 2;
 type UsedName = string | false | string[] | InlinedUsedName;
 type Value = string | number | boolean | RegExp;
 type ValueCacheVersion = string | Set<string>;
@@ -37408,7 +37472,7 @@ declare class VariableInfo {
 	 */
 	isTagged(): boolean;
 }
-type VariableInfoFlagsType = 0 | 1 | 2 | 4;
+type VariableInfoFlagsType = 0 | 1 | 4 | 2;
 
 /**
  * A virtual module definition.
@@ -37423,7 +37487,7 @@ declare interface VirtualModule {
 	 * The source function that provides the virtual content.
 	 */
 	source: (
-		loaderContext: LoaderContextNormalModule<Record<string, any>>
+		loaderContext: LoaderContextNormalModule<{ [index: string]: any }>
 	) => string | Buffer | Promise<string | Buffer>;
 
 	/**
@@ -37439,7 +37503,7 @@ declare interface VirtualModule {
 type VirtualModuleContent =
 	| string
 	| ((
-			loaderContext: LoaderContextNormalModule<Record<string, any>>
+			loaderContext: LoaderContextNormalModule<{ [index: string]: any }>
 	  ) => string | Buffer | Promise<string | Buffer>)
 	| VirtualModule;
 declare interface VirtualModules {
@@ -38029,12 +38093,12 @@ declare interface WebpackOptionsNormalized {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url";
@@ -38203,12 +38267,12 @@ type WebpackOptionsNormalizedWithDefaults = WebpackOptionsNormalized & {
 		| "umd2"
 		| "jsonp"
 		| "system"
+		| "asset"
 		| "amd-async"
 		| "promise"
 		| "module-import"
 		| "script"
 		| "node-commonjs"
-		| "asset"
 		| "asset-url"
 		| "css-import"
 		| "css-url"
@@ -38854,7 +38918,10 @@ declare namespace exports {
 		/**
 		 * the AST webpack should parse instead of the source
 		 */
-		webpackAST?: PreparsedAst;
+		webpackAST?:
+			| JsonObjectFs
+			| JsonValueFs[]
+			| { type: "Program"; comments?: CommentJavascriptParser[] };
 	}
 
 	/**
@@ -39890,8 +39957,22 @@ declare namespace exports {
 		 * resolve options
 		 */
 		resolveOptions?: ResolveOptionsWebpackOptions;
-		parserOptions?: ParserOptions;
-		generatorOptions?: GeneratorOptions;
+		parserOptions?:
+			| AssetParserOptions
+			| EmptyParserOptions
+			| CssParserOptions
+			| CssModuleParserOptions
+			| JavascriptParserOptions
+			| JsonParserOptions
+			| { [index: string]: any };
+		generatorOptions?:
+			| AssetGeneratorOptions
+			| EmptyGeneratorOptions
+			| CssGeneratorOptions
+			| CssModuleGeneratorOptions
+			| HtmlGeneratorOptions
+			| JsonGeneratorOptions
+			| { [index: string]: any };
 	}
 
 	/**

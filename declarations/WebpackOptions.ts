@@ -5603,7 +5603,7 @@ export interface RuleSetRule {
 	/**
 	 * The options for the module generator.
 	 */
-	generator?: { [key: string]: any };
+	generator?: import("../lib/module/NormalModuleFactory").RuleSetGeneratorOptions;
 	/**
 	 * Match the module resource against glob patterns, `!` in front of a pattern excludes it. Combines with `test`, `include` and `exclude`.
 	 * @since 5.110.0
@@ -5646,7 +5646,7 @@ export interface RuleSetRule {
 	 * Options for parsing.
 	 * @additionalProperties
 	 */
-	parser?: { [key: string]: any };
+	parser?: import("../lib/module/NormalModuleFactory").RuleSetParserOptions;
 	/**
 	 * Match the import phase of the dependency.
 	 */

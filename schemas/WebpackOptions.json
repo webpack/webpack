@@ -7410,7 +7410,8 @@
         },
         "generator": {
           "description": "The options for the module generator.",
-          "type": "object"
+          "type": "object",
+          "tsType": "import('../lib/module/NormalModuleFactory').RuleSetGeneratorOptions"
         },
         "glob": {
           "description": "Match the module resource against glob patterns, `!` in front of a pattern excludes it. Combines with `test`, `include` and `exclude`.",
@@ -7497,7 +7498,8 @@
         "parser": {
           "description": "Options for parsing.",
           "type": "object",
-          "additionalProperties": true
+          "additionalProperties": true,
+          "tsType": "import('../lib/module/NormalModuleFactory').RuleSetParserOptions"
         },
         "phase": {
           "description": "Match the import phase of the dependency.",
