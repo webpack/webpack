@@ -159,6 +159,22 @@ module.exports = (env, { testPath }) => [
 		]
 	},
 	{
+		name: "proxy",
+		...base,
+		entry: "./index.proxy.js",
+		plugins: [
+			new HttpUriPlugin({
+				// nothing listens on this port: only the proxy reaches the server
+				allowedUris: ["http://localhost:9994/"],
+				proxy: "http://localhost:9990",
+				lockfileLocation: path.join(testPath, "proxy.webpack.lock"),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
+	},
+	{
 		name: "not-modified",
 		...base,
 		entry: "./index.not-modified.js",

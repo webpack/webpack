@@ -1,4 +1,5 @@
 const http = require("http");
+const net = require("net");
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
@@ -135,6 +136,18 @@ function createServer() {
 			return;
 		}
 		res.end(file);
+	});
+	// a proxy too: whatever host CONNECT names, the tunnel leads to this server
+	server.on("connect", (req, socket, head) => {
+		const port = /** @type {number} */ (req.socket.localPort);
+		const upstream = net.connect(port, "localhost", () => {
+			socket.write("HTTP/1.1 200 Connection Established\r\n\r\n");
+			upstream.write(head);
+			upstream.pipe(socket);
+			socket.pipe(upstream);
+		});
+		upstream.on("error", () => socket.destroy());
+		socket.on("error", () => upstream.destroy());
 	});
 	server.unref();
 	return server;
