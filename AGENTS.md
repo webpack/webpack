@@ -199,6 +199,8 @@ Work waiting for the next breaking release is marked `// TODO in the next major 
 
 When the root cause is in a dependency (`watchpack`, `enhanced-resolve`, `webpack-sources`, …), **fix it there**: a PR to that repository with its own test, never a workaround here, which hides the bug from the package's other users. This repository's PR then only bumps the dependency to the release with the fix, plus a regression test showing the symptom gone. Only if the requester asks for a stopgap, open its comment with `// WORKAROUND(<package>):` naming the gap, so `grep -rn "WORKAROUND(" lib` lists what to remove after the bump.
 
+**Security stopgaps expire with the update that fixes them.** `osv-scanner.toml` (root and `tooling/comparison/*/`) ignores advisories with no reachable fix, and `package.json` `resolutions` forces patched versions. On every dependency update, re-run `yarn audit` (or `npm audit --package-lock-only` beside a `package-lock.json`) and delete each entry the update fixed or whose package left the lockfile.
+
 ## Testing
 
 Directory structure, naming and running one case: [TESTING_DOCS.md](./TESTING_DOCS.md).
