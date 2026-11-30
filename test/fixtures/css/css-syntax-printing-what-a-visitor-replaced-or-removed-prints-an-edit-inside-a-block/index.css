@@ -1,0 +1,5 @@
+@container style(--a: red /* k */) {
+	a {
+		b: c;
+	}
+}

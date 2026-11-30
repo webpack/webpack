@@ -3026,6 +3026,34 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 		);
 	});
 
+	it("prints an edit inside a block or function it writes as written", () => {
+		// A style query and a beautified at-rule prelude print their source as
+		// written, so an edit to a child has to reach that text.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block"
+				),
+				{
+					[NodeType.Ident]: (path) => {
+						if (path.value() === "red") path.setValue("blue");
+					}
+				}
+			)
+		).toBe("@container style(--a: blue ){a{b:c}}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block-2"
+				),
+				{ [NodeType.Dimension]: (path) => path.setValue(2) },
+				"beautify"
+			)
+		).toBe("@media (min-width: 2px ) and [x] {\na {\nb: c;\n}\n}");
+	});
+
 	it("refuses an edit from a comment's visitor", () => {
 		// A comment is read from the token stream, not walked as a node.
 		expect(() =>
