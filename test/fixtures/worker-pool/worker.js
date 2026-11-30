@@ -133,6 +133,26 @@ module.exports.returnFunction = () => () => {};
 
 module.exports.echo = (...args) => args;
 
+/**
+ * @param {ArrayBuffer} buffer backing buffer
+ * @param {Uint8Array} view typed view
+ * @param {DataView} dataView data view
+ * @param {Uint8Array} bufferView Node buffer view
+ * @param {boolean} crash whether to force the call to fall back
+ * @returns {{ buffer: ArrayBuffer, view: Uint8Array, dataView: DataView, bufferView: Uint8Array, observed: number }} views and the byte read through their buffer
+ */
+module.exports.mutateBufferViews = (buffer, view, dataView, bufferView, crash) => {
+	if (crash && onPoolThread()) process.exit(3);
+	view[0] = 42;
+	return {
+		buffer,
+		view,
+		dataView,
+		bufferView,
+		observed: new Uint8Array(buffer)[view.byteOffset]
+	};
+};
+
 module.exports.rpcAdd = (context, a, b) => context.callMain("add", [a, b]);
 
 module.exports.rpcCloneFail = (context) => context.callMain("echo", [() => {}]);
