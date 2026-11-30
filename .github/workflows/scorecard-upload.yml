@@ -23,10 +23,11 @@ jobs:
       security-events: write
 
     steps:
+      # No `ref`: checking out workflow_run.head_sha is flagged by Scorecard's
+      # Dangerous-Workflow check; the triggering run only fires on main anyway.
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
 
       - name: Download results
