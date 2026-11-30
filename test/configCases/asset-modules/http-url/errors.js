@@ -23,5 +23,8 @@ module.exports = [
 	],
 	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-gzip/],
 	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-br/],
-	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-deflate/]
+	[/while decompressing http:\/\/localhost:9990\/resolve\.js\?invalid-deflate/],
+	[
+		/http:\/\/localhost:9990\/resolve\.js\?not-modified request status code = 304/
+	]
 ];

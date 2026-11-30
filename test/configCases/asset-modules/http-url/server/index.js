@@ -37,6 +37,13 @@ function createServer() {
 			res.end();
 			return;
 		}
+		// not modified, whatever the request asks, to exercise a 304 without a
+		// cached response
+		if (query === "not-modified") {
+			res.statusCode = 304;
+			res.end();
+			return;
+		}
 		// basic auth from the URL's userinfo, to check credentials still reach the server
 		if (
 			query === "auth" &&

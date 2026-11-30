@@ -142,5 +142,19 @@ module.exports = (env, { testPath }) => [
 				frozen: false
 			})
 		]
+	},
+	{
+		name: "not-modified",
+		...base,
+		entry: "./index.not-modified.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris,
+				lockfileLocation: path.join(testPath, "not-modified.webpack.lock"),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
 	}
 ];
