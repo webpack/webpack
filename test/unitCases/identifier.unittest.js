@@ -252,7 +252,13 @@ describe("util/identifier", () => {
 						"c:\\some\\\\dir\\to\\\\somewhere|some/other/dir!../more/dir",
 						"./to/somewhere|some/other/dir!../more/dir"
 					],
-					["/dir", "/dir/to/somewhere??ref-123", "./to/somewhere??ref-123"]
+					["/dir", "/dir/to/somewhere??ref-123", "./to/somewhere??ref-123"],
+					["/dir", "/dir/page.html#x/../q", "./page.html#x/../q"],
+					["/dir", "/dir/a.js#http://x", "./a.js#http://x"],
+					["/dir", "/dir/a.js#x?y/../z", "./a.js#x?y/../z"],
+					["/dir#1", "/dir#1/a.js", "./a.js"],
+					["/dir/a", "/dir/a#b/c.js", "../a#b/c.js"],
+					["/dir", "/dir/#b/c.js", "./#b/c.js"]
 				]) {
 					expect(identifierUtil.makePathsRelative(context, pathConstruct)).toBe(
 						expected
