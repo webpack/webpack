@@ -8,6 +8,7 @@ import protocolRelative from "./protocol-relative.html";
 import escape from "./escape.html";
 import query from "./query.html";
 import entity from "./entity.html";
+import noscript from "./noscript.html";
 
 it("should resolve relative URLs against a relative <base href>", () => {
 	// `logo.png` only exists under `nested/`; a successful build with a rewritten
@@ -77,4 +78,10 @@ it("should drop a base's query and fragment and decode its entities", () => {
 	// resolved to that directory, and the emitted URL cancels it.
 	expect(query).toMatch(/<img src="\.\.\/[^"]+\.png" alt="query and fragment ignored">/);
 	expect(entity).toMatch(/<img src="\.\.\/[^"]+\.png" alt="entity decoded">/);
+});
+
+it("should ignore a <base href> inside <noscript>", () => {
+	// With scripting on, a `<noscript>` holds text, so its `<base>` is no base.
+	expect(noscript).not.toContain('src="abs.png"');
+	expect(noscript).toMatch(/<img src="[^".][^"]*\.png" alt="resolved beside the page">/);
 });
