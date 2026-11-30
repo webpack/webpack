@@ -541,6 +541,7 @@ describe("util/identifier", () => {
 			["media/uploads/", undefined],
 			["media/uploads/.", "media/uploads"],
 			["media/uploads/./?v=1", undefined],
+			["a\0b.js", undefined],
 			["/main.js", "main.js"],
 			["/js/main.js", "js/main.js"],
 			["/../main.js", undefined],
