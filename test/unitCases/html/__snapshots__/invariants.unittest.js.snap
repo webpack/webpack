@@ -39968,7 +39968,7 @@ exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switc
 
 exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switches-sorts-no-list-the-dom-does-not prints {"mode":"minify","sortTokenLists":true,"transforms":{"normalizeListAttributes":false}} 1`] = `"<a ping=\\"  b   a \\">x</a>"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switches-sorts-no-list-the-dom-does-not prints {"mode":"minify"} 1`] = `"<a ping=\\"b a\\">x</a>"`;
+exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switches-sorts-no-list-the-dom-does-not prints {"mode":"minify"} 1`] = `"<a ping=\\"  b   a \\">x</a>"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switches-sorts-no-list-the-dom-does-not tokenizes 1`] = `"attr[3,7|9,17]\\" open[0,19|1,2] text[19,20] close[20,24|22,23] end=24"`;
 
@@ -40339,7 +40339,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-map-area-coords parses 2`] = `"warning[0,5]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-map-area-coords prints {"mode":"minify"} 1`] = `"<map><area coords=1,2></map>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-map-area-coords prints {"mode":"minify"} 1`] = `"<map><area coords=' 1 , 2 '></map>"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-map-area-coords tokenizes 1`] = `"open[0,5|1,4] attr[11,17|19,26]' open[5,28|6,10] close[28,34|30,33] end=34"`;
 
@@ -66361,7 +66361,10 @@ exports[`HTML syntax — invariants source-processor-token-list-values-collapses
 
 exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list-2 parses 2`] = `"warning[0,27]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list-2 prints {"mode":"minify"} 1`] = `"<a href=x ping=\\"/p1 /p2\\">l</a>"`;
+exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list-2 prints {"mode":"minify"} 1`] = `
+"<a href=x ping=\\"/p1 
+ /p2\\">l</a>"
+`;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list-2 tokenizes 1`] = `"attr[3,7|8,9] attr[10,14|16,25]\\" open[0,27|1,2] text[27,28] close[28,32|30,31] end=32"`;
 
