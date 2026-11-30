@@ -38,7 +38,8 @@ const launchBrowser = require("../helpers/launchBrowser");
 /**
  * @typedef {object} DevServerCaseConfig
  * @property {DevServerConfiguration=} devServer options beside the runner's own
- * @property {string=} page markup served at `/`; without it the build's own `index.html` is
+ * @property {string=} page markup served at `/`; left out, the runner's default page loads
+ * `/main.js`, and `page: undefined` serves the build's own `index.html`
  * @property {Step[]} steps the first loads the page, each later one edits it
  */
 
@@ -405,8 +406,8 @@ const runCase = async (browser, caseDir) => {
 		if (watching) {
 			await attempt(
 				() =>
-					new Promise((resolve) => {
-						watching.close(resolve);
+					new Promise((resolve, reject) => {
+						watching.close((err) => (err ? reject(err) : resolve(undefined)));
 					})
 			);
 		}
