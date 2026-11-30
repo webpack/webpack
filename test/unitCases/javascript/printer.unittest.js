@@ -98,6 +98,11 @@ describe("syntax-printer", () => {
 		});
 		expect(mapped.map.sources).toEqual(["input.js"]);
 		expect(mapped.map.sourcesContent).toEqual([source]);
+		// The first output token, `console`, maps to line 7, column 1 of the
+		// source, where a single pass's map starts at the `const` of line 1.
+		// cspell:ignore AAMCA
+		expect(mapped.map.mappings.split(",")[0]).toBe("AAMCA");
+		expect(mapped.map.names[0]).toBe("console");
 		const deferred = await new SourceProcessor().processAsync(source, {
 			...options,
 			renderEmbeddedSource: () => undefined
