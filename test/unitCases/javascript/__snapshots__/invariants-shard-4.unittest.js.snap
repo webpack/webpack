@@ -27686,7 +27686,7 @@ exports[`JavaScript syntax — invariants one-pass-switch-case-names-its-functio
 
 exports[`JavaScript syntax — invariants one-pass-switch-case-names-its-function parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants one-pass-switch-case-names-its-function prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true} 1`] = `"\\"use strict\\";var log=[];!function(){log.push(\\"default\\")}(),function(){log.push(\\"two\\")}(),function(){switch(1){case a:function a(){}break;default:log.push(typeof a)}}(),console.log(1,log);"`;
+exports[`JavaScript syntax — invariants one-pass-switch-case-names-its-function prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true} 1`] = `"\\"use strict\\";var log=[];!function(){log.push(\\"default\\")}(),log.push(\\"two\\"),function(){switch(1){case o:function o(){}break;default:log.push(typeof o)}}(),console.log(1,log);"`;
 
 exports[`JavaScript syntax — invariants one-pass-switch-case-names-its-function prints {"mode":"minify","compress":{},"mangle":false} 1`] = `"\\"use strict\\";var log=[];function known(){return 1}function fallback(){log.push(\\"default\\")}function later(){log.push(\\"two\\")}function read(){switch(1){case named:function named(){}break;default:log.push(typeof named)}}fallback(),later(),read(),console.log(known(),log);"`;
 
