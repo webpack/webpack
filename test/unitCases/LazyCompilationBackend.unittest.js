@@ -563,7 +563,12 @@ describe("lazyCompilationBackend on its own server", () => {
 				socket.end();
 				return false;
 			});
-			expect(received).toMatch(/^HTTP\/1\.1 400 /);
+			// every runtime closes the connection; Node's http also lets the
+			// listener answer it, while Deno's compatibility layer does not
+			expect(received).not.toBe("timeout");
+			if (!process.versions.bun && !process.versions.deno) {
+				expect(received).toMatch(/^HTTP\/1\.1 400 /);
+			}
 		}));
 
 	it("answers and ends requests that do not open the event stream", () =>
