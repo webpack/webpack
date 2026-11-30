@@ -32,10 +32,7 @@ module.exports = {
 						test: /\.(?:[cm]?js|html)(\?.*)?$/i,
 						parallel: false,
 						minify: [jsMinify, htmlMinify],
-						minimizerOptions: [
-							{},
-							{ removeOptionalTags: true, normalizeListAttributes: true }
-						]
+						minimizerOptions: [{}, { removeOptionalTags: true }]
 					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
 				}
 			}

@@ -34,10 +34,7 @@ module.exports = {
 						minify: [jsMinify, htmlMinify],
 						minimizerOptions: [
 							{},
-							{
-								removeRedundantAttributes: /** @type {"all"} */ ("all"),
-								normalizeListAttributes: true
-							}
+							{ removeRedundantAttributes: /** @type {"all"} */ ("all") }
 						]
 					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
 				}

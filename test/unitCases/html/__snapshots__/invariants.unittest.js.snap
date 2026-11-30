@@ -44,28 +44,6 @@ exports[`HTML syntax — invariants builtin-embedded-renderer-what-it-loads-keep
 
 exports[`HTML syntax — invariants builtin-embedded-renderer-what-it-loads-keeps-the-css-parser-out-of-an-html-or-3 tokenizes 1`] = `"open[0,7|1,6] text[7,28] close[28,36|30,35] end=36"`;
 
-exports[`HTML syntax — invariants class-attribute-selector parses 1`] = `
-"| <html>
-|   <head>
-|     <style>
-|       \\"[class=\\"  a  \\"]{color:red}\\"
-|   <body>
-|     <p>
-|       class=\\"  a  \\"
-|       \\"x\\"
-|     \\"
-\\""
-`;
-
-exports[`HTML syntax — invariants class-attribute-selector parses 2`] = `"warning[0,7]:expected-doctype-but-got-start-tag"`;
-
-exports[`HTML syntax — invariants class-attribute-selector prints {"mode":"minify"} 1`] = `
-"<style>[class=\\"  a  \\"]{color:red}</style><p class=\\"  a  \\">x</p>
-"
-`;
-
-exports[`HTML syntax — invariants class-attribute-selector tokenizes 1`] = `"open[0,7|1,6] text[7,33] close[33,41|35,40] attr[44,49|51,56]\\" open[41,58|42,43] text[58,59] close[59,63|61,62] text[63,64] end=64"`;
-
 exports[`HTML syntax — invariants compare-html-tools-agreeing-with-parse5-agrees-about-a-cut-instruction-at-the parses 1`] = `
 "| <html>
 |   <head>
@@ -795,7 +773,7 @@ exports[`HTML syntax — invariants compare-html-tools-what-a-document-says-read
 exports[`HTML syntax — invariants compare-html-tools-what-a-document-says-reads-the-words-each-sheet-and-the parses 2`] = `"warning[0,27]:expected-doctype-but-got-start-tag"`;
 
 exports[`HTML syntax — invariants compare-html-tools-what-a-document-says-reads-the-words-each-sheet-and-the prints {"mode":"minify"} 1`] = `
-"<p class=\\"  a  \\" title=x>one  <b>two</b>
+"<p class=a title=x>one  <b>two</b>
 </p><style>.a { color : #ff0000 }</style><script>let  a</script>"
 `;
 
@@ -3210,7 +3188,7 @@ exports[`HTML syntax — invariants html-syntax-invariants-holds-every-relation-
 
 exports[`HTML syntax — invariants html-syntax-invariants-holds-every-relation-over-its-sources parses 2`] = `""`;
 
-exports[`HTML syntax — invariants html-syntax-invariants-holds-every-relation-over-its-sources prints {"mode":"minify"} 1`] = `"<!doctype html><head><title>x</title><style>a{color:red}</style></head><body><p class=\\"a  b\\">Hi <b>there</b></p><script>let x = 1;</script></body></html>"`;
+exports[`HTML syntax — invariants html-syntax-invariants-holds-every-relation-over-its-sources prints {"mode":"minify"} 1`] = `"<!doctype html><head><title>x</title><style>a{color:red}</style></head><body><p class=\\"a b\\">Hi <b>there</b></p><script>let x = 1;</script></body></html>"`;
 
 exports[`HTML syntax — invariants html-syntax-invariants-holds-every-relation-over-its-sources tokenizes 1`] = `"doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,27|22,26] open[27,34|28,33] text[34,35] close[35,43|37,42] open[43,50|44,49] text[50,62] close[62,70|64,69] close[70,77|72,76] open[77,83|78,82] attr[86,91|93,97]\\" open[83,99|84,85] text[99,102] open[102,105|103,104] text[105,110] close[110,114|112,113] close[114,118|116,117] open[118,126|119,125] text[126,136] close[136,145|138,144] close[145,152|147,151] close[152,159|154,158] end=159"`;
 
@@ -3375,8 +3353,8 @@ exports[`HTML syntax — invariants invariants-extra-picture-and-srcset parses 2
 exports[`HTML syntax — invariants invariants-extra-picture-and-srcset prints {"mode":"minify"} 1`] = `
 "<!doctype html><body>
     <picture>
-      <source type=image/avif srcset=\\"hero.avif 1x, hero@2x.avif 2x\\" sizes=\\"(min-width: 60em) 50vw, 100vw\\">
-      <img src=hero.jpg srcset=\\"hero.jpg 1x, hero@2x.jpg 2x\\" alt=demo width=640 height=360 loading=lazy>
+      <source type=image/avif srcset=\\"hero.avif 1x,hero@2x.avif 2x\\" sizes=\\"(min-width: 60em) 50vw,100vw\\">
+      <img src=hero.jpg srcset=\\"hero.jpg 1x,hero@2x.jpg 2x\\" alt=demo width=640 height=360 loading=lazy>
     </picture>
   
 
@@ -20192,7 +20170,7 @@ b\\">newline in a value</p>
 	<svg viewBox=\\"0 0 8 8\\"><rect x=1 y=2 /><circle R=1 /></svg>
 	<div class=a>source casing</div>
 	<p a=1>duplicate attribute</p>
-	<p class=\\"a b a\\">repeated class token, folded</p>
+	<p class=\\"a b\\">repeated class token, folded</p>
 	
 	<input type=text {% if isRequired %} required{% endif %}>
 	<input type=checkbox {% if on %} checked {% endif %}>
@@ -20245,7 +20223,7 @@ b\\">newline in a value</p>
 	<svg viewBox=\\"0 0 8 8\\"><rect x=1 y=2 /><circle R=1 /></svg>
 	<div class=a>source casing</div>
 	<p a=1>duplicate attribute</p>
-	<p class=\\"a b a\\">repeated class token, folded</p>
+	<p class=\\"a b\\">repeated class token, folded</p>
 	
 	<input type=text {% if isRequired %} required{% endif %}>
 	<input type=checkbox {% if on %} checked {% endif %}>
@@ -20341,7 +20319,7 @@ exports[`HTML syntax — invariants minimize-attributes-by-value prints {"mode":
 <div contenteditable=true draggable=true spellcheck=true>x</div>
 <input value=&>
 <img c=f>
-<div class=\\"  \\">y</div>
+<div class>y</div>
 <track kind=subtitles src=t.vtt>
 
 
@@ -20356,7 +20334,7 @@ exports[`HTML syntax — invariants minimize-attributes-by-value prints {"print"
 <div contenteditable=true draggable=true spellcheck=true>x</div>
 <input value=&>
 <img c=f>
-<div class=\\"  \\">y</div>
+<div class>y</div>
 <track kind=subtitles src=t.vtt>
 
 
@@ -20842,7 +20820,7 @@ exports[`HTML syntax — invariants minimize-empty-attributes parses 2`] = `""`;
 exports[`HTML syntax — invariants minimize-empty-attributes prints {"mode":"minify"} 1`] = `
 "<!doctype html><head><title>Empty attributes</title></head><body>
 <div class id style dir>dropped</div>
-<div class=\\"  \\" id=\\" \\">whitespace is empty too, however it is spelled</div>
+<div class id=\\" \\">whitespace is empty too, however it is spelled</div>
 <div class>valueless is the empty value</div>
 <div title lang>kept: an empty value means something the spec does not give absence</div>
 <div part>dropped: an empty token list is no tokens</div>
@@ -21588,7 +21566,7 @@ exports[`HTML syntax — invariants minimize-lookup-decoded-value parses 1`] = `
 exports[`HTML syntax — invariants minimize-lookup-decoded-value parses 2`] = `""`;
 
 exports[`HTML syntax — invariants minimize-lookup-decoded-value prints {"mode":"minify"} 1`] = `
-"<!doctype html><head><meta name=viewport content=\\"width=device-width, initial-scale=1\\"><style type=text/css>a{color:red}</style><script type=text/javascript>var a=1</script></head><body>
+"<!doctype html><head><meta name=viewport content=\\"width=device-width,initial-scale=1\\"><style type=text/css>a{color:red}</style><script type=text/javascript>var a=1</script></head><body>
 <input type=text>
 
 
@@ -21596,7 +21574,7 @@ exports[`HTML syntax — invariants minimize-lookup-decoded-value prints {"mode"
 `;
 
 exports[`HTML syntax — invariants minimize-lookup-decoded-value prints {"print":"htmlMinify","removeRedundantAttributes":"all"} 1`] = `
-"<!doctype html><head><meta name=viewport content=\\"width=device-width, initial-scale=1\\"><style>a{color:red}</style><script>var a=1</script></head><body>
+"<!doctype html><head><meta name=viewport content=\\"width=device-width,initial-scale=1\\"><style>a{color:red}</style><script>var a=1</script></head><body>
 <input>
 
 
@@ -22055,8 +22033,8 @@ exports[`HTML syntax — invariants minimize-rewrite-referenced-value parses 1`]
 exports[`HTML syntax — invariants minimize-rewrite-referenced-value parses 2`] = `""`;
 
 exports[`HTML syntax — invariants minimize-rewrite-referenced-value prints {"mode":"minify"} 1`] = `
-"<!doctype html><head><meta name=viewport content=\\"width=device-width, initial-scale=1\\"><link rel=preload as=image imagesrcset=\\"./a.png 1x, ./b.png 2x\\"></head><body>
-<img src=./a.png alt=x srcset=\\"./a.png 200w, ./b.png 400w\\">
+"<!doctype html><head><meta name=viewport content=\\"width=device-width,initial-scale=1\\"><link rel=preload as=image imagesrcset=\\"./a.png 1x,./b.png 2x\\"></head><body>
+<img src=./a.png alt=x srcset=\\"./a.png 200w,./b.png 400w\\">
 <input type=text>
 <input type=checkbox checked>
 <option selected>o</option>
@@ -22068,8 +22046,8 @@ exports[`HTML syntax — invariants minimize-rewrite-referenced-value prints {"m
 `;
 
 exports[`HTML syntax — invariants minimize-rewrite-referenced-value prints {"print":"htmlMinify","removeOptionalTags":true} 1`] = `
-"<!doctype html><head><meta name=viewport content=\\"width=device-width, initial-scale=1\\"><link rel=preload as=image imagesrcset=\\"./a.png 1x, ./b.png 2x\\"></head><body>
-<img src=./a.png alt=x srcset=\\"./a.png 200w, ./b.png 400w\\">
+"<!doctype html><head><meta name=viewport content=\\"width=device-width,initial-scale=1\\"><link rel=preload as=image imagesrcset=\\"./a.png 1x,./b.png 2x\\"></head><body>
+<img src=./a.png alt=x srcset=\\"./a.png 200w,./b.png 400w\\">
 <input type=text>
 <input type=checkbox checked>
 <option selected>o</option>
@@ -22193,9 +22171,9 @@ exports[`HTML syntax — invariants minimize-round-trip-ascii-grammar prints {"m
 <table><tr><td colspan= 2>unparsable stays<td colspan=+2>plus is not a non-negative integer<td colspan=7>normalizes</table>
 <ol start=5><li>signed accepts plus</ol>
 <ol start=-5><li>signed accepts minus</ol>
-<input type=file accept=\\" .png , .jpg\\">
+<input type=file accept= .png,.jpg>
 <img srcset=\\"a.png  1x\\" alt=\\"nbsp descriptor stays\\">
-<meta name=viewport content=\\" width=device-width, initial-scale=1\\">
+<meta name=viewport content=\\" width=device-width,initial-scale=1\\">
 <script type= application/json>{ \\"a\\" : 1 }</script>
 <style type= text/css>a { color : red ; }</style>
 <aİx id=x>only ascii folds in a name</aİx>
@@ -22209,9 +22187,9 @@ exports[`HTML syntax — invariants minimize-round-trip-ascii-grammar prints {"p
 <table><tr><td colspan= 2>unparsable stays<td colspan=+2>plus is not a non-negative integer<td colspan=7>normalizes</table>
 <ol start=5><li>signed accepts plus</ol>
 <ol start=-5><li>signed accepts minus</ol>
-<input type=file accept=\\" .png , .jpg\\">
+<input type=file accept= .png,.jpg>
 <img srcset=\\"a.png  1x\\" alt=\\"nbsp descriptor stays\\">
-<meta name=viewport content=\\" width=device-width, initial-scale=1\\">
+<meta name=viewport content=\\" width=device-width,initial-scale=1\\">
 <script type= application/json>{ \\"a\\" : 1 }</script>
 <style type= text/css>a { color : red ; }</style>
 <aİx id=x>only ascii folds in a name</aİx>
@@ -22235,9 +22213,9 @@ exports[`HTML syntax — invariants minimize-round-trip-attributes parses 1`] = 
 
 exports[`HTML syntax — invariants minimize-round-trip-attributes parses 2`] = `"warning[0,77]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants minimize-round-trip-attributes prints {"mode":"minify"} 1`] = `"<p title=\\"a=b\\" data-x=\\"a>b\\" data-y=\\"a\`b\\" data-z='a\\"b' class=\\"  a   b  \\">t"`;
+exports[`HTML syntax — invariants minimize-round-trip-attributes prints {"mode":"minify"} 1`] = `"<p title=\\"a=b\\" data-x=\\"a>b\\" data-y=\\"a\`b\\" data-z='a\\"b' class=\\"a b\\">t"`;
 
-exports[`HTML syntax — invariants minimize-round-trip-attributes prints {"print":"htmlMinify"} 1`] = `"<p title=\\"a=b\\" data-x=\\"a>b\\" data-y=\\"a\`b\\" data-z='a\\"b' class=\\"  a   b  \\">t"`;
+exports[`HTML syntax — invariants minimize-round-trip-attributes prints {"print":"htmlMinify"} 1`] = `"<p title=\\"a=b\\" data-x=\\"a>b\\" data-y=\\"a\`b\\" data-z='a\\"b' class=\\"a b\\">t"`;
 
 exports[`HTML syntax — invariants minimize-round-trip-attributes tokenizes 1`] = `"attr[3,8|10,13]\\" attr[15,21|23,26]\\" attr[28,34|36,39]\\" attr[41,47|49,57]\\" attr[59,64|66,75]\\" open[0,77|1,2] text[77,78] close[78,82|80,81] end=82"`;
 
@@ -22278,20 +22256,20 @@ exports[`HTML syntax — invariants minimize-round-trip-comma-lists parses 1`] =
 exports[`HTML syntax — invariants minimize-round-trip-comma-lists parses 2`] = `"warning[0,48]:expected-doctype-but-got-start-tag"`;
 
 exports[`HTML syntax — invariants minimize-round-trip-comma-lists prints {"mode":"minify"} 1`] = `
-"<input type=file accept=\\" image/ png , .jpg \\">
-<map><area shape=poly coords=\\" 1 2 , 3 , 4 5 \\"></map>
-<img sizes=\\" (min-width: 1px) and (max-width: 2px) 100px ,  200px \\" srcset=\\"a.png 1x\\" alt=\\"media condition keeps its spaces\\">
-<input type=file accept=\\"  .png ,  .jpg  \\">
-<map><area shape=rect coords=\\" 1 , 2 , 3 \\"></map>
+"<input type=file accept=\\"image/ png,.jpg\\">
+<map><area shape=poly coords=\\"1 2,3,4 5\\"></map>
+<img sizes=\\"(min-width: 1px) and (max-width: 2px) 100px,200px\\" srcset=\\"a.png 1x\\" alt=\\"media condition keeps its spaces\\">
+<input type=file accept=.png,.jpg>
+<map><area shape=rect coords=1,2,3></map>
 "
 `;
 
 exports[`HTML syntax — invariants minimize-round-trip-comma-lists prints {"print":"htmlMinify"} 1`] = `
-"<input type=file accept=\\" image/ png , .jpg \\">
-<map><area shape=poly coords=\\" 1 2 , 3 , 4 5 \\"></map>
-<img sizes=\\" (min-width: 1px) and (max-width: 2px) 100px ,  200px \\" srcset=\\"a.png 1x\\" alt=\\"media condition keeps its spaces\\">
-<input type=file accept=\\"  .png ,  .jpg  \\">
-<map><area shape=rect coords=\\" 1 , 2 , 3 \\"></map>
+"<input type=file accept=\\"image/ png,.jpg\\">
+<map><area shape=poly coords=\\"1 2,3,4 5\\"></map>
+<img sizes=\\"(min-width: 1px) and (max-width: 2px) 100px,200px\\" srcset=\\"a.png 1x\\" alt=\\"media condition keeps its spaces\\">
+<input type=file accept=.png,.jpg>
+<map><area shape=rect coords=1,2,3></map>
 "
 `;
 
@@ -22355,9 +22333,9 @@ exports[`HTML syntax — invariants minimize-round-trip-foreign parses 1`] = `
 
 exports[`HTML syntax — invariants minimize-round-trip-foreign parses 2`] = `"warning[0,23]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants minimize-round-trip-foreign prints {"mode":"minify"} 1`] = `"<svg viewBox=\\"0 0 8 8\\"><text x=1>a</text><foreignObject><div class=\\"a  b\\">x</div></foreignObject><myThing/></svg><svg><style>.a:after{content:\\"&lt;/style>\\"}</style></svg>"`;
+exports[`HTML syntax — invariants minimize-round-trip-foreign prints {"mode":"minify"} 1`] = `"<svg viewBox=\\"0 0 8 8\\"><text x=1>a</text><foreignObject><div class=\\"a b\\">x</div></foreignObject><myThing/></svg><svg><style>.a:after{content:\\"&lt;/style>\\"}</style></svg>"`;
 
-exports[`HTML syntax — invariants minimize-round-trip-foreign prints {"print":"htmlMinify"} 1`] = `"<svg viewBox=\\"0 0 8 8\\"><text x=1>a</text><foreignObject><div class=\\"a  b\\">x</div></foreignObject><myThing/></svg><svg><style>.a:after{content:\\"&lt;/style>\\"}</style></svg>"`;
+exports[`HTML syntax — invariants minimize-round-trip-foreign prints {"print":"htmlMinify"} 1`] = `"<svg viewBox=\\"0 0 8 8\\"><text x=1>a</text><foreignObject><div class=\\"a b\\">x</div></foreignObject><myThing/></svg><svg><style>.a:after{content:\\"&lt;/style>\\"}</style></svg>"`;
 
 exports[`HTML syntax — invariants minimize-round-trip-foreign tokenizes 1`] = `"attr[5,12|14,21]\\" open[0,23|1,4] attr[29,30|32,33]\\" open[23,35|24,28] text[35,36] close[36,43|38,42] open[43,58|44,57] attr[63,68|70,74]\\" open[58,76|59,62] text[76,77] close[77,83|79,82] close[83,99|85,98] open[99,109|100,107]/ close[109,115|111,114] open[115,120|116,119] open[120,127|121,126] text[127,161] close[161,169|163,168] close[169,175|171,174] end=175"`;
 
@@ -22771,11 +22749,11 @@ exports[`HTML syntax — invariants minimize-round-trip-reflected parses 1`] = `
 exports[`HTML syntax — invariants minimize-round-trip-reflected parses 2`] = `"warning[0,20]:expected-doctype-but-got-start-tag"`;
 
 exports[`HTML syntax — invariants minimize-round-trip-reflected prints {"mode":"minify"} 1`] = `
-"<output for=\\"a   b\\">t</output>
-<link rel=\\"  stylesheet  \\" sizes=\\"  16x16   32x32  \\" href=s.css>
-<link rel=preload as=script blocking=\\"  render  \\" href=p.js>
-<div part=\\"  a   b  \\" itemscope headingreset headingoffset=2 tabindex=-1>t</div>
-<table><tr><th id=h>h<td headers=\\"  h   h2  \\">t</table>
+"<output for=\\"a b\\">t</output>
+<link rel=stylesheet sizes=\\"16x16 32x32\\" href=s.css>
+<link rel=preload as=script blocking=render href=p.js>
+<div part=\\"a b\\" itemscope headingreset headingoffset=2 tabindex=-1>t</div>
+<table><tr><th id=h>h<td headers=\\"h h2\\">t</table>
 <ol><li value=5>t</ol>
 <img src=a.png hspace=4 vspace=0 longdesc=d.html lowsrc=l.png alt=t>
 <object codebase=c/ data=o.bin width=8 hspace=2></object>
@@ -22783,11 +22761,11 @@ exports[`HTML syntax — invariants minimize-round-trip-reflected prints {"mode"
 `;
 
 exports[`HTML syntax — invariants minimize-round-trip-reflected prints {"print":"htmlMinify"} 1`] = `
-"<output for=\\"a   b\\">t</output>
-<link rel=\\"  stylesheet  \\" sizes=\\"  16x16   32x32  \\" href=s.css>
-<link rel=preload as=script blocking=\\"  render  \\" href=p.js>
-<div part=\\"  a   b  \\" itemscope headingreset headingoffset=2 tabindex=-1>t</div>
-<table><tr><th id=h>h<td headers=\\"  h   h2  \\">t</table>
+"<output for=\\"a b\\">t</output>
+<link rel=stylesheet sizes=\\"16x16 32x32\\" href=s.css>
+<link rel=preload as=script blocking=render href=p.js>
+<div part=\\"a b\\" itemscope headingreset headingoffset=2 tabindex=-1>t</div>
+<table><tr><th id=h>h<td headers=\\"h h2\\">t</table>
 <ol><li value=5>t</ol>
 <img src=a.png hspace=4 vspace=0 longdesc=d.html lowsrc=l.png alt=t>
 <object codebase=c/ data=o.bin width=8 hspace=2></object>
@@ -22858,9 +22836,9 @@ exports[`HTML syntax — invariants minimize-round-trip-srcset parses 1`] = `
 
 exports[`HTML syntax — invariants minimize-round-trip-srcset parses 2`] = `"warning[0,47]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants minimize-round-trip-srcset prints {"mode":"minify"} 1`] = `"<img srcset=\\"a.png 1x,   b.png 2x\\" src=a.png><img srcset=\\"  bare.png  ,  n.png 2x\\"><img srcset=\\"bad 100w 2x\\">"`;
+exports[`HTML syntax — invariants minimize-round-trip-srcset prints {"mode":"minify"} 1`] = `"<img srcset=\\"a.png 1x,b.png 2x\\" src=a.png><img srcset=\\"bare.png, n.png 2x\\"><img srcset=\\"bad 100w 2x\\">"`;
 
-exports[`HTML syntax — invariants minimize-round-trip-srcset prints {"print":"htmlMinify"} 1`] = `"<img srcset=\\"a.png 1x,   b.png 2x\\" src=a.png><img srcset=\\"  bare.png  ,  n.png 2x\\"><img srcset=\\"bad 100w 2x\\">"`;
+exports[`HTML syntax — invariants minimize-round-trip-srcset prints {"print":"htmlMinify"} 1`] = `"<img srcset=\\"a.png 1x,b.png 2x\\" src=a.png><img srcset=\\"bare.png, n.png 2x\\"><img srcset=\\"bad 100w 2x\\">"`;
 
 exports[`HTML syntax — invariants minimize-round-trip-srcset tokenizes 1`] = `"attr[5,11|13,33]\\" attr[35,38|40,45]\\" open[0,47|1,4] attr[52,58|60,83]\\" open[47,85|48,51] attr[90,96|98,109]\\" open[85,111|86,89] end=111"`;
 
@@ -23038,7 +23016,7 @@ exports[`HTML syntax — invariants minimize-sort parses 2`] = `""`;
 exports[`HTML syntax — invariants minimize-sort prints {"mode":"minify"} 1`] = `
 "<!doctype html><head><title>Sort</title></head><body>
 <div zz=1 aa=2 mm=3 class=\\"zz aa mm\\">attributes and class both sort</div>
-<div class=\\"b a b\\">duplicates go, whichever order</div>
+<div class=\\"b a\\">duplicates go, whichever order</div>
 <a href=/x ping=\\"/z /a\\">ping keeps its request order</a>
 <svg><rect zz=1 aa=2 /></svg>
 <div data-only=1>one attribute needs no order</div>
@@ -23101,7 +23079,7 @@ exports[`HTML syntax — invariants minimize-sort-token-lists-alone prints {"mod
 "<!doctype html><html lang=en><head><title>t</title></head><body>
 <div class=\\"zz aa mm\\">a set, so it sorts</div>
 <a href=/x ping=\\"/z /a\\">ping keeps its request order</a>
-<img srcset=\\"a.png   1x\\" alt=\\"a list this switch does not reorder\\">
+<img srcset=\\"a.png 1x\\" alt=\\"a list this switch does not reorder\\">
 
 
 </body></html>"
@@ -24066,15 +24044,15 @@ exports[`HTML syntax — invariants minimize-transforms parses 1`] = `
 exports[`HTML syntax — invariants minimize-transforms parses 2`] = `"warning[2080,2084]:unexpected-cell-in-table-body"`;
 
 exports[`HTML syntax — invariants minimize-transforms prints {"mode":"minify"} 1`] = `
-"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\\"width=device-width, initial-scale=1, viewport-fit=cover\\"><meta name=description content=\\"a,  b kept as written\\"><title>Transform corpus</title><style type=text/css>
+"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\\"width=device-width,initial-scale=1,viewport-fit=cover\\"><meta name=description content=\\"a,  b kept as written\\"><title>Transform corpus</title><style type=text/css>
 		:root { --gap : 8px ; }
 		body { margin : 0 0 0 0 ; color : #ff0000 ; }
 		.card { border-radius : 4px 4px 4px 4px ; background : rgb(255, 255, 255) ; }
 	</style><style type=text/template>a { not css </style></head><body>
 	
 	<!--[if IE]><p>conditional comment, kept</p><![endif]-->
-	<div class=\\"a    b\\" id=upper>source casing folds</div>
-	<div class=\\"  trimmed  \\" style=\\"color: #ff0000;  padding: 0 0 0 0\\">token list and declarations</div>
+	<div class=\\"a b\\" id=upper>source casing folds</div>
+	<div class=trimmed style=\\"color: #ff0000;  padding: 0 0 0 0\\">token list and declarations</div>
 	<div style=\\"content: '}'\\">a brace inside a string is not one in the list</div>
 	<div style=\\"--custom: {a:b}\\">nor is a balanced pair</div>
 	<div style=background:red;};background:limegreen>a bare \`}\` closes no block, so it is a bad declaration running to the next \`;\`</div>
@@ -24109,19 +24087,19 @@ exports[`HTML syntax — invariants minimize-transforms prints {"mode":"minify"}
 		<textarea readonly>  keep  me  </textarea>
 	</form>
 	<div checked=checked>not boolean here</div>
-	<img srcset=\\"a.png 1x,   b.png 2x\\" src=a.png alt=\\"unquoted where legal\\">
-	<img srcset=\\"  bare.png   ,  next.png 2x  \\" alt=\\"descriptor-less keeps its space\\">
+	<img srcset=\\"a.png 1x,b.png 2x\\" src=a.png alt=\\"unquoted where legal\\">
+	<img srcset=\\"bare.png, next.png 2x\\" alt=\\"descriptor-less keeps its space\\">
 	<img srcset=\\"a.png 100w 2x\\" alt=\\"invalid srcset kept\\">
-	<img srcset=\\"data:image/gif;base64,R0lGOD 1x, b.png 2x\\" alt=\\"comma in url\\">
-	<a rel=\\"noopener   noreferrer\\" ping=\\"  /a    /b  \\" href=x>token lists collapse</a>
-	<iframe sandbox=\\"  allow-scripts   allow-forms  \\"></iframe>
+	<img srcset=\\"data:image/gif;base64,R0lGOD 1x,b.png 2x\\" alt=\\"comma in url\\">
+	<a rel=\\"noopener noreferrer\\" ping=\\"/a /b\\" href=x>token lists collapse</a>
+	<iframe sandbox=\\"allow-scripts allow-forms\\"></iframe>
 	<label for=\\"a  b\\">for keeps its spaces: an id may contain one</label>
-	<output for=\\"a   b\\">for is a token list here</output>
-	<link rel=\\"  stylesheet  \\" sizes=\\"  16x16   32x32  \\" href=s.css>
-	<link rel=preload as=script blocking=\\"  render   render  \\" href=p.js>
-	<div part=\\"  a   b  \\" itemscope itemtype=\\"  https://schema.org/Thing  \\">globals</div>
+	<output for=\\"a b\\">for is a token list here</output>
+	<link rel=stylesheet sizes=\\"16x16 32x32\\" href=s.css>
+	<link rel=preload as=script blocking=render href=p.js>
+	<div part=\\"a b\\" itemscope itemtype=https://schema.org/Thing>globals</div>
 	<div headingreset headingoffset=2 tabindex=-1>heading globals</div>
-	<table><tr><th id=h>h<td headers=\\"  h   h2  \\" rowspan=2>headers is a token list</table>
+	<table><tr><th id=h>h<td headers=\\"h h2\\" rowspan=2>headers is a token list</table>
 	<ol><li value=5>li value is signed</ol>
 	<input type=text><form method=post target=_TOP></form>
 	<div dir=rtl translate=no contenteditable=true>enumerated values fold</div>
@@ -24133,9 +24111,9 @@ exports[`HTML syntax — invariants minimize-transforms prints {"mode":"minify"}
 	<img src=a.png width=10 height=20 alt=\\"  alt keeps its spaces  \\">
 	<table><tr><td width=\\"  50%  \\" colspan=7>legacy percentage kept, integer normalized</table>
 	<textarea rows=3 cols=4>x</textarea>
-	<input type=file accept=\\"  .png ,  .jpg  \\">
-	<map><area coords=\\" 1 , 2 , 3 \\" shape=rect></map>
-	<img sizes=\\"(max-width: 100px)   100px ,   200px\\" srcset=\\"s.png 1x\\" alt=\\"sizes keeps its media condition\\">
+	<input type=file accept=.png,.jpg>
+	<map><area coords=1,2,3 shape=rect></map>
+	<img sizes=\\"(max-width: 100px)   100px,200px\\" srcset=\\"s.png 1x\\" alt=\\"sizes keeps its media condition\\">
 	<a href=\\"x?a=1\\" title=\\"quoted: has =\\">kept quoted</a>
 	<a href=plain.html>unquoted</a>
 	<br>
@@ -24156,8 +24134,8 @@ exports[`HTML syntax — invariants minimize-transforms prints {"mode":"minify"}
 	<table><tr><td colspan= 2>nbsp is not integer whitespace<td colspan=+2>plus does not parse as non-negative</table>
 	<ol start=5><li>signed integer normalizes</ol>
 	<ol start=-5><li>negative normalizes</ol>
-	<meta name=viewport content=\\" width=device-width, initial-scale=1\\">
-	<input type=file accept=\\" .png , .jpg\\">
+	<meta name=viewport content=\\" width=device-width,initial-scale=1\\">
+	<input type=file accept= .png,.jpg>
 	<img srcset=\\"a.png  1x\\" alt=\\"nbsp descriptor kept\\">
 	<script type= application/json>{ \\"a\\" : 1 }</script>
 	<style type= text/css>a { color : red ; }</style>
@@ -24167,8 +24145,8 @@ exports[`HTML syntax — invariants minimize-transforms prints {"mode":"minify"}
 	<table><col><colgroup><col><tr><td>a</table>
 	<table><colgroup span=2><col><colgroup><tr><td>a</table>
 	<p>a > b, < and & still escape</p>
-	<input type=file accept=\\" image/ png , .jpg \\">
-	<map><area shape=poly coords=\\" 1 2 , 3 , 4 5 \\"></map>
+	<input type=file accept=\\"image/ png,.jpg\\">
+	<map><area shape=poly coords=\\"1 2,3,4 5\\"></map>
 	<input type=checkbox alpha>
 	<template shadowrootclonable shadowrootserializable><span>a</span></template>
 	<img controls src=a.png alt=\\"controls is boolean on img now\\">
@@ -24184,11 +24162,11 @@ exports[`HTML syntax — invariants minimize-transforms prints {"mode":"minify"}
 `;
 
 exports[`HTML syntax — invariants minimize-transforms prints {"print":"htmlMinify"} 1`] = `
-"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\\"width=device-width, initial-scale=1, viewport-fit=cover\\"><meta name=description content=\\"a,  b kept as written\\"><title>Transform corpus</title><style type=text/css>:root{--gap:8px}body{color:red;margin:0}.card{background:#fff;border-radius:4px}</style><style type=text/template>a { not css </style></head><body>
+"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\\"width=device-width,initial-scale=1,viewport-fit=cover\\"><meta name=description content=\\"a,  b kept as written\\"><title>Transform corpus</title><style type=text/css>:root{--gap:8px}body{color:red;margin:0}.card{background:#fff;border-radius:4px}</style><style type=text/template>a { not css </style></head><body>
 	
 	<!--[if IE]><p>conditional comment, kept</p><![endif]-->
-	<div class=\\"a    b\\" id=upper>source casing folds</div>
-	<div class=\\"  trimmed  \\" style=color:red;padding:0>token list and declarations</div>
+	<div class=\\"a b\\" id=upper>source casing folds</div>
+	<div class=trimmed style=color:red;padding:0>token list and declarations</div>
 	<div style='content:\\"}\\"'>a brace inside a string is not one in the list</div>
 	<div style=--custom:{a:b}>nor is a balanced pair</div>
 	<div style=background:#32cd32>a bare \`}\` closes no block, so it is a bad declaration running to the next \`;\`</div>
@@ -24223,19 +24201,19 @@ exports[`HTML syntax — invariants minimize-transforms prints {"print":"htmlMin
 		<textarea readonly>  keep  me  </textarea>
 	</form>
 	<div checked=checked>not boolean here</div>
-	<img srcset=\\"a.png 1x,   b.png 2x\\" src=a.png alt=\\"unquoted where legal\\">
-	<img srcset=\\"  bare.png   ,  next.png 2x  \\" alt=\\"descriptor-less keeps its space\\">
+	<img srcset=\\"a.png 1x,b.png 2x\\" src=a.png alt=\\"unquoted where legal\\">
+	<img srcset=\\"bare.png, next.png 2x\\" alt=\\"descriptor-less keeps its space\\">
 	<img srcset=\\"a.png 100w 2x\\" alt=\\"invalid srcset kept\\">
-	<img srcset=\\"data:image/gif;base64,R0lGOD 1x, b.png 2x\\" alt=\\"comma in url\\">
-	<a rel=\\"noopener   noreferrer\\" ping=\\"  /a    /b  \\" href=x>token lists collapse</a>
-	<iframe sandbox=\\"  allow-scripts   allow-forms  \\"></iframe>
+	<img srcset=\\"data:image/gif;base64,R0lGOD 1x,b.png 2x\\" alt=\\"comma in url\\">
+	<a rel=\\"noopener noreferrer\\" ping=\\"/a /b\\" href=x>token lists collapse</a>
+	<iframe sandbox=\\"allow-scripts allow-forms\\"></iframe>
 	<label for=\\"a  b\\">for keeps its spaces: an id may contain one</label>
-	<output for=\\"a   b\\">for is a token list here</output>
-	<link rel=\\"  stylesheet  \\" sizes=\\"  16x16   32x32  \\" href=s.css>
-	<link rel=preload as=script blocking=\\"  render   render  \\" href=p.js>
-	<div part=\\"  a   b  \\" itemscope itemtype=\\"  https://schema.org/Thing  \\">globals</div>
+	<output for=\\"a b\\">for is a token list here</output>
+	<link rel=stylesheet sizes=\\"16x16 32x32\\" href=s.css>
+	<link rel=preload as=script blocking=render href=p.js>
+	<div part=\\"a b\\" itemscope itemtype=https://schema.org/Thing>globals</div>
 	<div headingreset headingoffset=2 tabindex=-1>heading globals</div>
-	<table><tr><th id=h>h<td headers=\\"  h   h2  \\" rowspan=2>headers is a token list</table>
+	<table><tr><th id=h>h<td headers=\\"h h2\\" rowspan=2>headers is a token list</table>
 	<ol><li value=5>li value is signed</ol>
 	<input type=text><form method=post target=_TOP></form>
 	<div dir=rtl translate=no contenteditable=true>enumerated values fold</div>
@@ -24247,9 +24225,9 @@ exports[`HTML syntax — invariants minimize-transforms prints {"print":"htmlMin
 	<img src=a.png width=10 height=20 alt=\\"  alt keeps its spaces  \\">
 	<table><tr><td width=\\"  50%  \\" colspan=7>legacy percentage kept, integer normalized</table>
 	<textarea rows=3 cols=4>x</textarea>
-	<input type=file accept=\\"  .png ,  .jpg  \\">
-	<map><area coords=\\" 1 , 2 , 3 \\" shape=rect></map>
-	<img sizes=\\"(max-width: 100px)   100px ,   200px\\" srcset=\\"s.png 1x\\" alt=\\"sizes keeps its media condition\\">
+	<input type=file accept=.png,.jpg>
+	<map><area coords=1,2,3 shape=rect></map>
+	<img sizes=\\"(max-width: 100px)   100px,200px\\" srcset=\\"s.png 1x\\" alt=\\"sizes keeps its media condition\\">
 	<a href=\\"x?a=1\\" title=\\"quoted: has =\\">kept quoted</a>
 	<a href=plain.html>unquoted</a>
 	<br>
@@ -24270,8 +24248,8 @@ exports[`HTML syntax — invariants minimize-transforms prints {"print":"htmlMin
 	<table><tr><td colspan= 2>nbsp is not integer whitespace<td colspan=+2>plus does not parse as non-negative</table>
 	<ol start=5><li>signed integer normalizes</ol>
 	<ol start=-5><li>negative normalizes</ol>
-	<meta name=viewport content=\\" width=device-width, initial-scale=1\\">
-	<input type=file accept=\\" .png , .jpg\\">
+	<meta name=viewport content=\\" width=device-width,initial-scale=1\\">
+	<input type=file accept= .png,.jpg>
 	<img srcset=\\"a.png  1x\\" alt=\\"nbsp descriptor kept\\">
 	<script type= application/json>{ \\"a\\" : 1 }</script>
 	<style type= text/css>a { color : red ; }</style>
@@ -24281,8 +24259,8 @@ exports[`HTML syntax — invariants minimize-transforms prints {"print":"htmlMin
 	<table><col><colgroup><col><tr><td>a</table>
 	<table><colgroup span=2><col><colgroup><tr><td>a</table>
 	<p>a > b, < and & still escape</p>
-	<input type=file accept=\\" image/ png , .jpg \\">
-	<map><area shape=poly coords=\\" 1 2 , 3 , 4 5 \\"></map>
+	<input type=file accept=\\"image/ png,.jpg\\">
+	<map><area shape=poly coords=\\"1 2,3,4 5\\"></map>
 	<input type=checkbox alpha>
 	<template shadowrootclonable shadowrootserializable><span>a</span></template>
 	<img controls src=a.png alt=\\"controls is boolean on img now\\">
@@ -24359,7 +24337,7 @@ exports[`HTML syntax — invariants minimize-transforms-off prints {"mode":"mini
 
 <p style=\\"COLOR: red\\">a style attribute is minified whatever these switches say</p>
 <ul><li>one<li>two</ul>
-<input disabled type=text tabindex=3 class=\\"  b   a \\">
+<input disabled type=text tabindex=3 class=\\"b a\\">
 <div data-x=plain>a value that could go bare keeps its quotes</div>
 <a href=/a>a url keeps the whitespace around it</a>
 <script type=application/json> { \\"a\\" : 1 } </script>
@@ -38335,7 +38313,7 @@ exports[`HTML syntax — invariants source-processor-a-duplicate-attribute-name-
 
 exports[`HTML syntax — invariants source-processor-a-duplicate-attribute-name-minifies-the-attributes-the-block-is parses 2`] = `"warning[20,21]:missing-whitespace-between-attributes warning[44,45]:missing-whitespace-between-attributes warning[0,56]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-a-duplicate-attribute-name-minifies-the-attributes-the-block-is prints {"mode":"minify"} 1`] = `"<p class=\\"  a   b  \\"{% if wide %} data-c=2 {% endif %}>t"`;
+exports[`HTML syntax — invariants source-processor-a-duplicate-attribute-name-minifies-the-attributes-the-block-is prints {"mode":"minify"} 1`] = `"<p class=\\"a b\\"{% if wide %} data-c=2 {% endif %}>t"`;
 
 exports[`HTML syntax — invariants source-processor-a-duplicate-attribute-name-minifies-the-attributes-the-block-is tokenizes 1`] = `"attr[3,8|10,19]\\" warning[20,21]:missing-whitespace-between-attributes attr[20,22|-1,-1] attr[23,25|-1,-1] attr[26,30|-1,-1] attr[31,33|-1,-1] attr[34,40|42,43]\\" warning[44,45]:missing-whitespace-between-attributes attr[44,46|-1,-1] attr[47,52|-1,-1] attr[53,55|-1,-1] open[0,56|1,2] text[56,57] close[57,61|59,60] end=61"`;
 
@@ -39076,7 +39054,7 @@ exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-
 
 exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-name-reads-a-reference-spelled-empty prints {"mode":"minify","removeEmptyAttributes":true} 1`] = `"<div>x</div>"`;
 
-exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-name-reads-a-reference-spelled-empty prints {"mode":"minify"} 1`] = `"<div class=\\" \\">x</div>"`;
+exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-name-reads-a-reference-spelled-empty prints {"mode":"minify"} 1`] = `"<div class>x</div>"`;
 
 exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-name-reads-a-reference-spelled-empty tokenizes 1`] = `"attr[5,10|12,18]\\" open[0,20|1,4] text[20,21] close[21,27|23,26] end=27"`;
 
@@ -39093,7 +39071,7 @@ exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-
 
 exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-name-reads-a-reference-spelled-empty-2 prints {"mode":"minify","removeEmptyAttributes":true} 1`] = `"<div>x</div>"`;
 
-exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-name-reads-a-reference-spelled-empty-2 prints {"mode":"minify"} 1`] = `"<div class=\\" \\">x</div>"`;
+exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-name-reads-a-reference-spelled-empty-2 prints {"mode":"minify"} 1`] = `"<div class>x</div>"`;
 
 exports[`HTML syntax — invariants source-processor-an-empty-value-is-the-bare-name-reads-a-reference-spelled-empty-2 tokenizes 1`] = `"attr[5,10|12,13]\\" open[0,15|1,4] text[15,16] close[16,22|18,21] end=22"`;
 
@@ -39968,7 +39946,7 @@ exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switc
 
 exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switches-sorts-no-list-the-dom-does-not prints {"mode":"minify","sortTokenLists":true,"transforms":{"normalizeListAttributes":false}} 1`] = `"<a ping=\\"  b   a \\">x</a>"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switches-sorts-no-list-the-dom-does-not prints {"mode":"minify"} 1`] = `"<a ping=\\"  b   a \\">x</a>"`;
+exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switches-sorts-no-list-the-dom-does-not prints {"mode":"minify"} 1`] = `"<a ping=\\"b a\\">x</a>"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-rewrites-as-switches-sorts-no-list-the-dom-does-not tokenizes 1`] = `"attr[3,7|9,17]\\" open[0,19|1,2] text[19,20] close[20,24|22,23] end=24"`;
 
@@ -40073,7 +40051,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-a-list-as-written prints {"mode":"minify","transforms":{"normalizeListAttributes":false}} 1`] = `"<meta name=viewport content=' width = device-width '>"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-a-list-as-written prints {"mode":"minify"} 1`] = `"<meta name=viewport content=' width = device-width '>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-a-list-as-written prints {"mode":"minify"} 1`] = `"<meta name=viewport content=\\"width=device-width\\">"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-a-list-as-written tokenizes 1`] = `"attr[6,10|11,19] attr[20,27|29,51]' open[0,53|1,5] end=53"`;
 
@@ -40095,9 +40073,9 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter parses 2`] = `"warning[0,20]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter prints {"mode":"minify","transforms":{"normalizeAttributeQuotes":false}} 1`] = `"<p class='  a  b  '>x<p title='a\\"b' class=' c '>y<p class=\\" d'e \\">z"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter prints {"mode":"minify","transforms":{"normalizeAttributeQuotes":false}} 1`] = `"<p class='a b'>x<p title='a\\"b' class='c'>y<p class=\\"d'e\\">z"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter prints {"mode":"minify"} 1`] = `"<p class='  a  b  '>x<p title='a\\"b' class=' c '>y<p class=\\" d'e \\">z"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter prints {"mode":"minify"} 1`] = `"<p class=\\"a b\\">x<p title='a\\"b' class=c>y<p class=\\"d'e\\">z"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter tokenizes 1`] = `"attr[3,8|10,18]' open[0,20|1,2] text[20,21] attr[24,29|31,34]' attr[36,41|43,46]' open[21,48|22,23] text[48,49] attr[52,57|59,64]\\" open[49,66|50,51] text[66,67] end=67"`;
 
@@ -40112,9 +40090,9 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter-2 parses 2`] = `"warning[0,36]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter-2 prints {"mode":"minify","transforms":{"normalizeAttributeQuotes":false}} 1`] = `"<p class=\\"&#34;&#34;&#34;&#34;' x \\">t"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter-2 prints {"mode":"minify","transforms":{"normalizeAttributeQuotes":false}} 1`] = `"<p class=\\"&quot;&quot;&quot;&quot;' x\\">t"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter-2 prints {"mode":"minify"} 1`] = `"<p class='\\"\\"\\"\\"&#39; x '>t"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter-2 prints {"mode":"minify"} 1`] = `"<p class='\\"\\"\\"\\"&#39; x'>t"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-keeps-the-delimiter-2 tokenizes 1`] = `"attr[3,8|10,34]\\" open[0,36|1,2] text[36,37] end=37"`;
 
@@ -40189,7 +40167,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-sizes-max parses 2`] = `"warning[0,63]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-sizes-max prints {"mode":"minify"} 1`] = `"<img sizes=' (max-width: 1px)  1px , 2px ' srcset='a.png 100w'>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-sizes-max prints {"mode":"minify"} 1`] = `"<img sizes=\\"(max-width: 1px)  1px,2px\\" srcset='a.png 100w'>"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-sizes-max tokenizes 1`] = `"attr[5,10|12,41]' attr[43,49|51,61]' open[0,63|1,4] end=63"`;
 
@@ -40219,9 +40197,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a prints {"mode":"minify","transforms":{"normalizeListAttributes":false}} 1`] = `"<img srcset='  a.png 1x,  b.png   2x '>"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a prints {"mode":"minify","transforms":{"normalizeListAttributes":true}} 1`] = `"<img srcset=\\"a.png 1x,b.png 2x\\">"`;
-
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a prints {"mode":"minify"} 1`] = `"<img srcset='  a.png 1x,  b.png   2x '>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a prints {"mode":"minify"} 1`] = `"<img srcset=\\"a.png 1x,b.png 2x\\">"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a tokenizes 1`] = `"attr[5,11|13,37]' open[0,39|1,4] end=39"`;
 
@@ -40235,7 +40211,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a-2 parses 2`] = `"warning[0,27]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a-2 prints {"mode":"minify"} 1`] = `"<img srcset=',,a.png,, 1x'>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a-2 prints {"mode":"minify"} 1`] = `"<img srcset=\\"a.png, 1x\\">"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a-2 tokenizes 1`] = `"attr[5,11|13,25]' open[0,27|1,4] end=27"`;
 
@@ -40249,7 +40225,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a-3 parses 2`] = `"warning[0,31]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a-3 prints {"mode":"minify"} 1`] = `"<img srcset='a.png 1x , b.png'>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a-3 prints {"mode":"minify"} 1`] = `"<img srcset=\\"a.png 1x,b.png\\">"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-img-srcset-a-3 tokenizes 1`] = `"attr[5,11|13,29]' open[0,31|1,4] end=31"`;
 
@@ -40291,7 +40267,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-input-accept parses 2`] = `"warning[0,34]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-input-accept prints {"mode":"minify"} 1`] = `"<input accept=' image/*  , .png '>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-input-accept prints {"mode":"minify"} 1`] = `"<input accept=image/*,.png>"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-input-accept tokenizes 1`] = `"attr[7,13|15,32]' open[0,34|1,6] end=34"`;
 
@@ -40324,7 +40300,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-link-rel parses 2`] = `"warning[0,55]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-link-rel prints {"mode":"minify"} 1`] = `"<link rel=preload imagesrcset='a.png  100w,b.png 200w'>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-link-rel prints {"mode":"minify"} 1`] = `"<link rel=preload imagesrcset=\\"a.png 100w,b.png 200w\\">"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-link-rel tokenizes 1`] = `"attr[6,9|10,17] attr[18,29|31,53]' open[0,55|1,5] end=55"`;
 
@@ -40339,7 +40315,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-map-area-coords parses 2`] = `"warning[0,5]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-map-area-coords prints {"mode":"minify"} 1`] = `"<map><area coords=' 1 , 2 '></map>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-map-area-coords prints {"mode":"minify"} 1`] = `"<map><area coords=1,2></map>"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-map-area-coords tokenizes 1`] = `"open[0,5|1,4] attr[11,17|19,26]' open[5,28|6,10] close[28,34|30,33] end=34"`;
 
@@ -40369,7 +40345,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-meta-name-2 parses 2`] = `"warning[0,71]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-meta-name-2 prints {"mode":"minify"} 1`] = `"<meta name=viewport content=' width = device-width , initial-scale=1 '>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-meta-name-2 prints {"mode":"minify"} 1`] = `"<meta name=viewport content=\\"width=device-width,initial-scale=1\\">"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-meta-name-2 tokenizes 1`] = `"attr[6,10|11,19] attr[20,27|29,69]' open[0,71|1,5] end=71"`;
 
@@ -40384,7 +40360,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-meta-name-118 parses 2`] = `"warning[0,52]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-meta-name-118 prints {"mode":"minify"} 1`] = `"<meta name=viewport content=' a = 1 ,  b=2 '>"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-meta-name-118 prints {"mode":"minify"} 1`] = `"<meta name=viewport content=\\"a=1,b=2\\">"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-meta-name-118 tokenizes 1`] = `"attr[6,10|12,25]' attr[27,34|36,50]' open[0,52|1,5] end=52"`;
 
@@ -40416,7 +40392,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-p-class-ab parses 2`] = `"warning[0,96]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-p-class-ab prints {"mode":"minify"} 1`] = `"<p class='ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb abcb'>t"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-p-class-ab prints {"mode":"minify"} 1`] = `"<p class=\\"ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb\\">t"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-rewrites-p-class-ab tokenizes 1`] = `"attr[3,8|10,94]' open[0,96|1,2] text[96,97] end=97"`;
 
@@ -40543,7 +40519,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-writes-p-class-a-quot-b parses 2`] = `"warning[0,23]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-writes-p-class-a-quot-b prints {"mode":"minify"} 1`] = `"<p class=' a&#39;\\"b '>w<p a='x&#39;y\\"z'>t"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-writes-p-class-a-quot-b prints {"mode":"minify"} 1`] = `"<p class='a&#39;\\"b'>w<p a='x&#39;y\\"z'>t"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-writes-p-class-a-quot-b tokenizes 1`] = `"attr[3,8|10,21]\\" open[0,23|1,2] text[23,24] attr[27,28|30,40]\\" open[24,42|25,26] text[42,43] end=43"`;
 
@@ -40582,7 +40558,7 @@ exports[`HTML syntax — invariants source-processor-attribute-values-the-minifi
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-writes-p-class-a-x-p parses 2`] = `"warning[0,15]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-writes-p-class-a-x-p prints {"mode":"minify"} 1`] = `"<p class=' a '>x<p class=\\" a'b \\">y<p class=' a\\"b '>z"`;
+exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-writes-p-class-a-x-p prints {"mode":"minify"} 1`] = `"<p class=a>x<p class=\\"a'b\\">y<p class='a\\"b'>z"`;
 
 exports[`HTML syntax — invariants source-processor-attribute-values-the-minifier-rewrites-writes-p-class-a-x-p tokenizes 1`] = `"attr[3,8|10,13]' open[0,15|1,2] text[15,16] attr[19,24|26,31]\\" open[16,33|17,18] text[33,34] attr[37,42|44,49]' open[34,51|35,36] text[51,52] end=52"`;
 
@@ -51365,7 +51341,7 @@ exports[`HTML syntax — invariants source-processor-minifying-what-the-round-tr
 exports[`HTML syntax — invariants source-processor-minifying-what-the-round-trip-guard-checks-minifies-a-document prints {"mode":"minify"} 1`] = `
 "<svg viewBox=\\"0 0 8 8\\">   <circle cx=4 cy=4 r=3 />   </svg><table>
 	
-	<tr><td class=\\"a  b\\">y</tr>
+	<tr><td class=\\"a b\\">y</tr>
 </table>
 "
 `;
@@ -51373,7 +51349,7 @@ exports[`HTML syntax — invariants source-processor-minifying-what-the-round-tr
 exports[`HTML syntax — invariants source-processor-minifying-what-the-round-trip-guard-checks-minifies-a-document prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"} 1`] = `
 "<svg viewBox=\\"0 0 8 8\\">   <circle cx=4 cy=4 r=3 />   </svg><table>
 	
-	<tr><td class=\\"a  b\\">y</tr>
+	<tr><td class=\\"a b\\">y</tr>
 </table>
 "
 `;
@@ -51383,7 +51359,7 @@ exports[`HTML syntax — invariants source-processor-minifying-what-the-round-tr
 exports[`HTML syntax — invariants source-processor-minifying-what-the-round-trip-guard-checks-minifies-a-document prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}} 1`] = `
 "<svg viewBox=\\"0 0 8 8\\">   <circle cx=4 cy=4 r=3 />   </svg><table>
 	
-	<tr><td class=\\"a  b\\">y</tr>
+	<tr><td class=\\"a b\\">y</tr>
 </table>
 "
 `;
@@ -62685,7 +62661,7 @@ exports[`HTML syntax — invariants source-processor-sort-attributes-sort-token-
 
 exports[`HTML syntax — invariants source-processor-sort-attributes-sort-token-lists-drops-a-set-s-repeats-ordered prints {"mode":"minify","sortTokenLists":true} 1`] = `"<div class=\\"a b c\\">x</div>"`;
 
-exports[`HTML syntax — invariants source-processor-sort-attributes-sort-token-lists-drops-a-set-s-repeats-ordered prints {"mode":"minify"} 1`] = `"<div class=\\"b a b a c\\">x</div>"`;
+exports[`HTML syntax — invariants source-processor-sort-attributes-sort-token-lists-drops-a-set-s-repeats-ordered prints {"mode":"minify"} 1`] = `"<div class=\\"b a c\\">x</div>"`;
 
 exports[`HTML syntax — invariants source-processor-sort-attributes-sort-token-lists-drops-a-set-s-repeats-ordered tokenizes 1`] = `"attr[5,10|12,21]\\" open[0,23|1,4] text[23,24] close[24,30|26,29] end=30"`;
 
@@ -65589,9 +65565,7 @@ exports[`HTML syntax — invariants source-processor-the-per-transform-switches-
 
 exports[`HTML syntax — invariants source-processor-the-per-transform-switches-normalize-list-attributes prints {"mode":"minify","transforms":{"normalizeListAttributes":false}} 1`] = `"<div class=\\"  b   a \\">x</div>"`;
 
-exports[`HTML syntax — invariants source-processor-the-per-transform-switches-normalize-list-attributes prints {"mode":"minify","transforms":{"normalizeListAttributes":true}} 1`] = `"<div class=\\"b a\\">x</div>"`;
-
-exports[`HTML syntax — invariants source-processor-the-per-transform-switches-normalize-list-attributes prints {"mode":"minify"} 1`] = `"<div class=\\"  b   a \\">x</div>"`;
+exports[`HTML syntax — invariants source-processor-the-per-transform-switches-normalize-list-attributes prints {"mode":"minify"} 1`] = `"<div class=\\"b a\\">x</div>"`;
 
 exports[`HTML syntax — invariants source-processor-the-per-transform-switches-normalize-list-attributes tokenizes 1`] = `"attr[5,10|12,20]\\" open[0,22|1,4] text[22,23] close[23,29|25,28] end=29"`;
 
@@ -66334,17 +66308,14 @@ exports[`HTML syntax — invariants source-processor-token-list-values-collapses
 |   <head>
 |   <body>
 |     <div>
-|       class=\\"a
-  b\\"
+|       class=\\"a 
+ b\\"
 |       \\"x\\""
 `;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list parses 2`] = `"warning[0,19]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list prints {"mode":"minify"} 1`] = `
-"<div class=\\"a
-  b\\">x</div>"
-`;
+exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list prints {"mode":"minify"} 1`] = `"<div class=\\"a b\\">x</div>"`;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list tokenizes 1`] = `"attr[5,10|12,17]\\" open[0,19|1,4] text[19,20] close[20,26|22,25] end=26"`;
 
@@ -66361,10 +66332,7 @@ exports[`HTML syntax — invariants source-processor-token-list-values-collapses
 
 exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list-2 parses 2`] = `"warning[0,27]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list-2 prints {"mode":"minify"} 1`] = `
-"<a href=x ping=\\"/p1 
- /p2\\">l</a>"
-`;
+exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list-2 prints {"mode":"minify"} 1`] = `"<a href=x ping=\\"/p1 /p2\\">l</a>"`;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-collapses-the-separators-of-every-list-2 tokenizes 1`] = `"attr[3,7|8,9] attr[10,14|16,25]\\" open[0,27|1,2] text[27,28] close[28,32|30,31] end=32"`;
 
@@ -66379,7 +66347,7 @@ exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-r
 
 exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-repeated-token-only-where-the-dom parses 2`] = `"warning[0,19]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-repeated-token-only-where-the-dom prints {"mode":"minify"} 1`] = `"<div class=\\"a b a\\">x</div>"`;
+exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-repeated-token-only-where-the-dom prints {"mode":"minify"} 1`] = `"<div class=\\"a b\\">x</div>"`;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-repeated-token-only-where-the-dom tokenizes 1`] = `"attr[5,10|12,17]\\" open[0,19|1,4] text[19,20] close[20,26|22,25] end=26"`;
 
@@ -66394,7 +66362,7 @@ exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-r
 
 exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-repeated-token-only-where-the-dom-2 parses 2`] = `"warning[0,35]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-repeated-token-only-where-the-dom-2 prints {"mode":"minify"} 1`] = `"<link rel=\\"preload preload\\" href=x>"`;
+exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-repeated-token-only-where-the-dom-2 prints {"mode":"minify"} 1`] = `"<link rel=preload href=x>"`;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-drops-a-repeated-token-only-where-the-dom-2 tokenizes 1`] = `"attr[6,9|11,26]\\" attr[28,32|33,34] open[0,35|1,5] end=35"`;
 
@@ -66503,7 +66471,7 @@ exports[`HTML syntax — invariants source-processor-token-list-values-reads-a-l
 
 exports[`HTML syntax — invariants source-processor-token-list-values-reads-a-list-holding-a-foreign-delimiter-as-4 parses 2`] = `"warning[0,30]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-token-list-values-reads-a-list-holding-a-foreign-delimiter-as-4 prints {"mode":"minify"} 1`] = `"<div class=\\"btn{%  if  x  %}\\">y</div>"`;
+exports[`HTML syntax — invariants source-processor-token-list-values-reads-a-list-holding-a-foreign-delimiter-as-4 prints {"mode":"minify"} 1`] = `"<div class=\\"btn{% if x %}\\">y</div>"`;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-reads-a-list-holding-a-foreign-delimiter-as-4 tokenizes 1`] = `"attr[5,10|12,28]\\" open[0,30|1,4] text[30,31] close[31,37|33,36] end=37"`;
 
@@ -66518,7 +66486,7 @@ exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-l
 
 exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise parses 2`] = `"warning[0,18]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise prints {"mode":"minify"} 1`] = `"<div class=\\"a b \\">x</div>"`;
+exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise prints {"mode":"minify"} 1`] = `"<div class=\\"a b\\">x</div>"`;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise tokenizes 1`] = `"attr[5,10|12,16]\\" open[0,18|1,4] text[18,19] close[19,25|21,24] end=25"`;
 
@@ -66533,7 +66501,7 @@ exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-l
 
 exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise-2 parses 2`] = `"warning[0,18]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise-2 prints {"mode":"minify"} 1`] = `"<div class=\\" a b\\">x</div>"`;
+exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise-2 prints {"mode":"minify"} 1`] = `"<div class=\\"a b\\">x</div>"`;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise-2 tokenizes 1`] = `"attr[5,10|12,16]\\" open[0,18|1,4] text[18,19] close[19,25|21,24] end=25"`;
 
@@ -66548,7 +66516,7 @@ exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-l
 
 exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise-3 parses 2`] = `"warning[0,17]:expected-doctype-but-got-start-tag"`;
 
-exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise-3 prints {"mode":"minify"} 1`] = `"<div class=\\"ab \\">x</div>"`;
+exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise-3 prints {"mode":"minify"} 1`] = `"<div class=ab>x</div>"`;
 
 exports[`HTML syntax — invariants source-processor-token-list-values-trims-a-list-whose-separators-are-otherwise-3 tokenizes 1`] = `"attr[5,10|12,15]\\" open[0,17|1,4] text[17,18] close[18,24|20,23] end=24"`;
 

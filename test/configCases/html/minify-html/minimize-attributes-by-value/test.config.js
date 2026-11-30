@@ -29,6 +29,7 @@ module.exports = {
 		expect(html).toContain("value=&");
 		// `<image>` is renamed to `<img>`, so its tag is rebuilt rather than echoed.
 		expect(html).toContain("<img c=f>");
-		expect(html).toContain('<div class="  ">y</div>');
+		// Whitespace is an empty value, which is the bare name.
+		expect(html).toContain("<div class>y</div>");
 	}
 };

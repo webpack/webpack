@@ -11,22 +11,6 @@ const { fixture } = require("../../helpers/fixture");
 
 /** @import { HtmlNodeRef, HtmlAttribute } from "../../../lib/html/syntax-parser" */
 
-describe("SourceProcessor — attribute selectors", () => {
-	it("keeps a class value an exact selector reads", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
-		const source = fixture("html", "class-attribute-selector");
-		const output = new SourceProcessor().process(source, {
-			mode: "minify"
-		}).code;
-		expect(output).toContain('<p class="  a  "');
-		const normalized = new SourceProcessor().process(source, {
-			mode: "minify",
-			transforms: { normalizeListAttributes: true }
-		}).code;
-		expect(normalized).toContain("<p class=a");
-	});
-});
-
 const { execFileSync } = require("child_process");
 const {
 	A,

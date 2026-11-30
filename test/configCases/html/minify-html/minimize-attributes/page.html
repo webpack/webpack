@@ -46,7 +46,7 @@ b">newline in a value</p>
 	<svg viewBox="0 0 8 8"><rect x="1" y="2"/><circle R="1"/></svg>
 	<DIV CLASS="a">source casing</DIV>
 	<p a=1 a=2>duplicate attribute</p>
-	<p class="a b a">repeated class token, preserved</p>
+	<p class="a b a">repeated class token, folded</p>
 	<!-- `{%` / `%}` tokenize as attribute names and repeat, so the bytes between
 	     the names kept are copied from the source rather than rebuilt (#22013) -->
 	<input type="text"{% if isRequired %} required{% endif %}>

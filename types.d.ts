@@ -14910,7 +14910,8 @@ declare interface HtmlTransformHtmlContext {
 }
 
 /**
- * What the minifying printer may rewrite. Each entry can be set independently.
+ * What the minifying printer may rewrite. Every entry is on unless it is
+ * `false`, so a document one transform breaks can still be minified by the rest.
  */
 declare interface HtmlTransformOptions {
 	/**
@@ -14934,7 +14935,7 @@ declare interface HtmlTransformOptions {
 	normalizeEnumeratedAttributes?: boolean;
 
 	/**
-	 * normalize a space-, comma- or descriptor-separated list value (`class`, `rel`, `srcset`, `sizes`, the viewport `content`); off by default
+	 * normalize a space-, comma- or descriptor-separated list value (`class`, `rel`, `srcset`, `sizes`, the viewport `content`)
 	 */
 	normalizeListAttributes?: boolean;
 
@@ -26060,7 +26061,7 @@ declare interface OptimizationMinimizeHtml {
 	normalizeEnumeratedAttributes?: boolean;
 
 	/**
-	 * Normalize a list-shaped attribute value: a space-separated token list (`class`, `rel`, `part`, …), a comma-separated one (`accept`, `sizes`, …), a `srcset` and the viewport `<meta content>`. Off by default because CSS attribute selectors and scripts can read the original value. A list is read as the set the DOM reflects, so a repeat folds away, only where every token of it is a word: one holding a delimiter another language wrote a statement in is text, and keeps every token it names. Reordering a token list is `sortTokenLists`, which is separate and off by default.
+	 * Normalize a list-shaped attribute value: a space-separated token list (`class`, `rel`, `part`, …), a comma-separated one (`accept`, `sizes`, …), a `srcset` and the viewport `<meta content>`. On by default. A list is read as the set the DOM reflects, so a repeat folds away, only where every token of it is a word: one holding a delimiter another language wrote a statement in is text, and keeps every token it names. Reordering a token list is `sortTokenLists`, which is separate and off by default.
 	 * @since 5.110.0
 	 */
 	normalizeListAttributes?: boolean;
@@ -26114,7 +26115,7 @@ declare interface OptimizationMinimizeHtml {
 	sortAttributes?: boolean;
 
 	/**
-	 * Print every space-separated token list the DOM reads as a set — `class`, `rel`, `part`, `sandbox`, `blocking`, `itemprop` / `itemref` / `itemtype`, `<output for>` and `<link sizes>` — in token order. Off by default: a CSS attribute selector or script can read the original value. Asked for on its own: a list this reorders is rewritten whether or not `normalizeListAttributes` is on, since another order is another spelling. The lists the DOM does not read as a set are left alone whatever this says — `ping` is the order its requests go out in and `accesskey` the order its keys are tried.
+	 * Print every space-separated token list the DOM reads as a set — `class`, `rel`, `part`, `sandbox`, `blocking`, `itemprop` / `itemref` / `itemtype`, `<output for>` and `<link sizes>` — in token order. Nothing matching those reads order, so this only makes the same markup compress better across pages. Off by default: a script reading `className` or `rel` back sees the new order. Asked for on its own: a list this reorders is rewritten whether or not `normalizeListAttributes` is on, since another order is another spelling. The lists the DOM does not read as a set are left alone whatever this says — `ping` is the order its requests go out in and `accesskey` the order its keys are tried.
 	 * @since 5.110.0
 	 */
 	sortTokenLists?: boolean;

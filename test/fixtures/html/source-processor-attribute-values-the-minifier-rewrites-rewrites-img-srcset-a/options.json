@@ -6,9 +6,6 @@
 		}
 	},
 	{
-		"mode": "minify",
-		"transforms": {
-			"normalizeListAttributes": true
-		}
+		"mode": "minify"
 	}
 ]
