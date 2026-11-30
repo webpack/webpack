@@ -54,12 +54,14 @@ it("should hoist the linkable shared modules into one scope with native exports"
 		// namespace importers bind an inline namespace object
 		"const one = 1;",
 		"return this.value;",
-		'[Symbol.toStringTag]: { value: "Module" },'
+		'[Symbol.toStringTag]: { value: "Module" },',
+		// public-path.js reads the runtime its importers pass to its init function
+		"typeof __webpack_require__.p"
 	]) {
 		expect(scope).toContain(declaration);
 	}
-	// the scope runs at the chunk's top level, where the runtime is unbound
-	expect(scope).not.toContain("__webpack_require__");
+	// the scope runs at the chunk's top level, where the registry is unbound
+	expect(scope).not.toMatch(/__webpack_require__\(/);
 	const exportMatch = /^export \{ .* \};$/m.exec(scope);
 	expect(exportMatch).not.toBeNull();
 	const [exported] = /** @type {RegExpExecArray} */ (exportMatch);
@@ -70,7 +72,6 @@ it("should hoist the linkable shared modules into one scope with native exports"
 
 	// each bailout keeps its module in the registry
 	for (const bailout of [
-		"typeof __webpack_require__.p",
 		"const dashed = () => ",
 		"module.exports = {",
 		"const required = () => ",
@@ -122,7 +123,6 @@ it("should report why each module another chunk imports stays in the registry", 
 	collect(__STATS__.modules);
 	const prefix = "Cross-chunk imports bailout: ";
 	expect(reasons).toEqual({
-		"./shared/public-path.js": [`${prefix}module uses the webpack runtime`],
 		"./shared/string-name.js": [
 			`${prefix}export "with-dash" is not an identifier`
 		],

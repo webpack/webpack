@@ -4,7 +4,7 @@ it("should not run a side effect that only a deferred import reaches", async () 
 	const page = await import(/* webpackChunkName: "defer-page-1" */ "./defer-page-1.js");
 	await import(/* webpackChunkName: "defer-page-2" */ "./defer-page-2.js");
 	expect(takeEffects()).toEqual([]);
-	expect(page.run()).toEqual(["b", "a", "string"]);
+	expect(page.run()).toEqual(["b", "a", "boolean"]);
 	expect(takeEffects()).toEqual(["a"]);
 });
 
