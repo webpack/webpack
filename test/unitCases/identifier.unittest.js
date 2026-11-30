@@ -258,7 +258,9 @@ describe("util/identifier", () => {
 					["/dir", "/dir/a.js#x?y/../z", "./a.js#x?y/../z"],
 					["/dir#1", "/dir#1/a.js", "./a.js"],
 					["/dir/a", "/dir/a#b/c.js", "../a#b/c.js"],
-					["/dir", "/dir/#b/c.js", "./#b/c.js"]
+					["/dir", "/dir/#b/c.js", "./#b/c.js"],
+					["/long/context", "/a.js#x/../q", "../../a.js#x/../q"],
+					["/dir#1/deep", "/a.js#x/../q", "../../a.js#x/../q"]
 				]) {
 					expect(identifierUtil.makePathsRelative(context, pathConstruct)).toBe(
 						expected
