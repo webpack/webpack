@@ -8,8 +8,9 @@ exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should compile
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;
 
 exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should compile: development 2`] = `
@@ -20,8 +21,9 @@ exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should compile
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;
 
 exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should compile: production 1`] = `
@@ -32,8 +34,9 @@ exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should compile
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;
 
 exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should compile: production 2`] = `
@@ -44,8 +47,9 @@ exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should compile
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;
 
 exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should pre-compile to fill disk cache (1st): development 1`] = `
@@ -56,8 +60,9 @@ exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should pre-com
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;
 
 exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should pre-compile to fill disk cache (1st): production 1`] = `
@@ -68,8 +73,9 @@ exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should pre-com
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;
 
 exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should pre-compile to fill disk cache (2nd): development 1`] = `
@@ -80,8 +86,9 @@ exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should pre-com
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;
 
 exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should pre-compile to fill disk cache (2nd): production 1`] = `
@@ -92,6 +99,7 @@ exports[`ConfigCacheTestCases lazy-barrel bare-import bare-import should pre-com
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;

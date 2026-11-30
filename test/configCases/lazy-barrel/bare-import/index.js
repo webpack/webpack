@@ -4,6 +4,7 @@ import "./lib/shared.js";
 import { unread } from "./lib/unread.js";
 import { a } from "./lib/a.js";
 import "./pure.js";
+import "./lib/file.custom";
 
 const stats = __STATS__.children[__STATS_I__];
 
@@ -32,4 +33,9 @@ it("should not bundle a side-effect-free module only bare imports reach", () => 
 
 it("should keep a module free of side effects when its bare import is skipped", () => {
 	expect(isBundled("./pure.js")).toBe(stats.name !== "production");
+});
+
+it("should emit the file of a side-effect-free module only a bare import reaches", () => {
+	expect(isBundled("./lib/file.custom")).toBe(true);
+	expect(stats.assets.some((asset) => asset.name === "file.txt")).toBe(true);
 });

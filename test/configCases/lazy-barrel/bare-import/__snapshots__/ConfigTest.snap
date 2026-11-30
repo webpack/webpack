@@ -8,8 +8,9 @@ exports[`ConfigTestCases lazy-barrel bare-import bare-import should compile: dev
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;
 
 exports[`ConfigTestCases lazy-barrel bare-import bare-import should compile: production 1`] = `
@@ -20,6 +21,7 @@ exports[`ConfigTestCases lazy-barrel bare-import bare-import should compile: pro
 ├─ (a) ./lib/a.js [barrel]
 │  ├─ ./dep-a.js [raw] [lazy]
 │  └─ (shared) ./lib/shared.js
-└─ ./pure.js
-   └─ ./lib/dep-pure.js [raw] [lazy]"
+├─ ./pure.js
+│  └─ ./lib/dep-pure.js [raw] [lazy]
+└─ ./lib/file.custom"
 `;
