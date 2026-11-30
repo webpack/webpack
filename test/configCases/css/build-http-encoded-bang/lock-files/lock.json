@@ -1,0 +1,5 @@
+{
+  "http://localhost:9990/a.css": { "integrity": "sha512-x3HWbRWAb5dTw/vAsBF/+7PvAKv8/D94jIYUD1E0fQerFrzy+vUfBW50XY8a3WuqO2LNG5AC+crYHPd/5y3aZQ==", "contentType": "text/css" },
+  "http://localhost:9990/x!y.svg": { "integrity": "sha512-e97JKAnnh43KBl27nSLgYiGWScE33/2loQ5FU/8t690olknAmdRLt4/+Acq1GDEoXmpCGg5P/gBdVQuUAvGh+Q==", "contentType": "image/svg+xml" },
+  "version": 1
+}
