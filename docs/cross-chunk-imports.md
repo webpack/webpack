@@ -33,7 +33,7 @@ These stay in the registry, by design or until future work lifts them:
 | Chunk loaded both initially and on demand                                                   | Two URLs can mean two instances                                                                 | Same as entry chunks                    |
 | Side effects with `output.strictModuleExceptionHandling` and no `strictModuleErrorHandling` | The registry runs a module that threw again on the next import; a native module keeps its error | None planned                            |
 | `import()`, deferred import, re-export the registry checks at runtime                       | Need the registry's exports object or loader                                                    | None planned                            |
-| `new URL()`, `__webpack_module__` and other registry uses                                   | Need a module of the registry, which the chunk installs after its scope runs                    | None planned                            |
+| `new URL()`, `__webpack_module__`                                                           | Read a registry module or module object, which the chunk installs after its scope runs          | None planned                            |
 | Non-identifier used export name                                                             | `export { … as name }` needs an identifier                                                      | Use string export names where supported |
 | Eval devtools, non-module chunk formats                                                     | No native `export` can stand there                                                              | None planned                            |
 

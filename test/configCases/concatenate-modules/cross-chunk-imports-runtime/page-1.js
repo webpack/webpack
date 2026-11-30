@@ -1,3 +1,5 @@
+import "./shared/effect-a.js";
+import "./shared/effect-b.js";
 import { local } from "./local.js";
 import { asset, base, hash } from "./shared/paths.js";
 import { assets } from "./shared/uses-paths.js";

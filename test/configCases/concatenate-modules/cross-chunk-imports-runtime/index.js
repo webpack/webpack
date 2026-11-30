@@ -1,5 +1,9 @@
+import "./effects.js";
+
 it("should bind the runtime before a linked module reads it", async () => {
 	const page2 = await import(/* webpackChunkName: "page-2" */ "./page-2.js");
+	// an effect after one that reads the runtime waits for it, so the order holds
+	expect(globalThis.crossChunkRuntimeEffects).toEqual(["a ./", "b"]);
 	expect(page2.run()).toEqual([
 		"./asset.txt",
 		"./other.txt",
