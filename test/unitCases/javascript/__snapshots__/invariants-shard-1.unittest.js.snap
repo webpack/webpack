@@ -31582,7 +31582,7 @@ exports[`JavaScript syntax — invariants one-pass-native-static-edition-per-pri
 
 exports[`JavaScript syntax — invariants one-pass-native-static-edition-per-print prints {"mode":"minify","compress":{"builtinsEcma":5},"mangle":false} 1`] = `"var log=[];function effect(){return log.push(\\"effect\\"),1}function f(){var v=effect();return Promise.withResolvers(v)}console.log(typeof f(),log.join(\\",\\"));"`;
 
-exports[`JavaScript syntax — invariants one-pass-native-static-edition-per-print prints {"mode":"minify","compress":{"builtinsEcma":2024,"toplevel":true},"mangle":{"toplevel":true}} 1`] = `"var e=[];console.log(typeof Promise.withResolvers(((e.push(\\"effect\\"),1))),e.join(\\",\\"));"`;
+exports[`JavaScript syntax — invariants one-pass-native-static-edition-per-print prints {"mode":"minify","compress":{"builtinsEcma":2024,"toplevel":true},"mangle":{"toplevel":true}} 1`] = `"var e=[];console.log(typeof Promise.withResolvers((e.push(\\"effect\\"),1)),e.join(\\",\\"));"`;
 
 exports[`JavaScript syntax — invariants one-pass-native-static-edition-per-print prints {"mode":"minify","compress":{"builtinsEcma":2024},"mangle":false} 1`] = `"var log=[];function effect(){return log.push(\\"effect\\"),1}function f(){return Promise.withResolvers(effect())}console.log(typeof f(),log.join(\\",\\"));"`;
 
