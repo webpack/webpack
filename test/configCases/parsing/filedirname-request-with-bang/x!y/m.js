@@ -6,6 +6,11 @@ module.exports = {
 	},
 	self: require.resolve(__filename) === module.id,
 	context: require.context(__dirname, false, /dep\.js$/),
+	ensure: function (callback) {
+		require.ensure([__dirname + "/dep.js"], function (require) {
+			callback(require(__dirname + "/dep.js"));
+		});
+	},
 	lazy: function () {
 		return import(__dirname + "/dep.js");
 	},
