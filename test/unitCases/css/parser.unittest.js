@@ -819,6 +819,16 @@ describe("CssSyntax — normalizeUrl", () => {
 	it("should decode percent-encoding outside data: URIs", () => {
 		expect(normalizeUrl("./%2E/img.png", false)).toBe("././img.png");
 	});
+
+	it("should escape a decoded %21 as part of the file name, not a loader separator", () => {
+		expect(normalizeUrl("./a%21b.png", false)).toBe("./a\0!b.png");
+		expect(normalizeUrl("!./loader.js!./a%21b.png", false)).toBe(
+			"!./loader.js!./a\0!b.png"
+		);
+		expect(normalizeUrl("https://example.com/a%21b.png", false)).toBe(
+			"https://example.com/a!b.png"
+		);
+	});
 });
 
 describe("CssSyntax — SourceProcessor without visitors", () => {
