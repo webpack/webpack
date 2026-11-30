@@ -28,8 +28,11 @@ module.exports = {
 		hints: "warning",
 		hotspots: true
 	},
+	// WHY: webpack's own `resolve` and `compilation` hooks take ~300 ms on a slow
+	// macOS runner; both burns stay well above that, or `optimizeModules` falls
+	// out of the three reported hooks.
 	plugins: [
-		burn("SlowSealPlugin", "afterSeal", 600),
-		burn("SlowModulesPlugin", "optimizeModules", 120)
+		burn("SlowSealPlugin", "afterSeal", 1000),
+		burn("SlowModulesPlugin", "optimizeModules", 500)
 	]
 };
