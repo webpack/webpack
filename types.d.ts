@@ -35061,17 +35061,19 @@ declare abstract class StatsFactory {
 type StatsFactoryContext = exports.KnownStatsFactoryContext &
 	Record<string, any>;
 type StatsFactoryExtractHookMap = KnownStatsFactoryExtractHookMap & {
-	for(key: string): SyncBailHook<[any, any, StatsFactoryContext], void>;
-} & HookMap<SyncBailHook<[any, any, StatsFactoryContext], void>>;
+	for(key: string): SyncBailHook<[unknown, unknown, StatsFactoryContext], void>;
+} & HookMap<SyncBailHook<[unknown, unknown, StatsFactoryContext], void>>;
 type StatsFactoryGetItemFactoryHookMap =
 	KnownStatsFactoryGetItemFactoryHookMap & {
 		for(
 			key: string
-		): SyncBailHook<[any, StatsFactoryContext], void | StatsFactory>;
-	} & HookMap<SyncBailHook<[any, StatsFactoryContext], void | StatsFactory>>;
+		): SyncBailHook<[unknown, StatsFactoryContext], void | StatsFactory>;
+	} & HookMap<
+			SyncBailHook<[unknown, StatsFactoryContext], void | StatsFactory>
+		>;
 type StatsFactoryGetItemNameHookMap = KnownStatsFactoryGetItemNameHookMap & {
-	for(key: string): SyncBailHook<[any, StatsFactoryContext], string | void>;
-} & HookMap<SyncBailHook<[any, StatsFactoryContext], string | void>>;
+	for(key: string): SyncBailHook<[unknown, StatsFactoryContext], string | void>;
+} & HookMap<SyncBailHook<[unknown, StatsFactoryContext], string | void>>;
 type StatsFactoryGroup<K extends keyof exports.StatsFactoryItemKeys> =
 	K extends keyof exports.StatsFactoryGroupKeys
 		? exports.StatsFactoryGroupKeys[K]
@@ -35079,8 +35081,10 @@ type StatsFactoryGroup<K extends keyof exports.StatsFactoryItemKeys> =
 type StatsFactoryGroupResultsHookMap = KnownStatsFactoryGroupResultsHookMap & {
 	for(
 		key: string
-	): SyncBailHook<[GroupConfig<any, any>[], StatsFactoryContext], void>;
-} & HookMap<SyncBailHook<[GroupConfig<any, any>[], StatsFactoryContext], void>>;
+	): SyncBailHook<[GroupConfig<unknown, unknown>[], StatsFactoryContext], void>;
+} & HookMap<
+		SyncBailHook<[GroupConfig<unknown, unknown>[], StatsFactoryContext], void>
+	>;
 
 /**
  * Defines the stats factory hooks type used by this module.
@@ -35101,18 +35105,21 @@ declare interface StatsFactoryHooks {
 type StatsFactoryItemFilterHookMap = KnownStatsFactoryItemFilterHookMap & {
 	for(
 		key: string
-	): SyncBailHook<[any, StatsFactoryContext, number, number], boolean | void>;
+	): SyncBailHook<
+		[unknown, StatsFactoryContext, number, number],
+		boolean | void
+	>;
 } & HookMap<
-		SyncBailHook<[any, StatsFactoryContext, number, number], boolean | void>
+		SyncBailHook<[unknown, StatsFactoryContext, number, number], boolean | void>
 	>;
 type StatsFactoryItemSortHookMap = KnownStatsFactoryItemSortHookMap & {
 	for(
 		key: string
-	): SyncBailHook<[Comparator<any>[], StatsFactoryContext], void>;
-} & HookMap<SyncBailHook<[Comparator<any>[], StatsFactoryContext], void>>;
+	): SyncBailHook<[Comparator<unknown>[], StatsFactoryContext], void>;
+} & HookMap<SyncBailHook<[Comparator<unknown>[], StatsFactoryContext], void>>;
 type StatsFactoryMergeHookMap = KnownStatsFactoryMergeHookMap & {
-	for(key: string): SyncBailHook<[any[], StatsFactoryContext], any>;
-} & HookMap<SyncBailHook<[any[], StatsFactoryContext], any>>;
+	for(key: string): SyncBailHook<[unknown[], StatsFactoryContext], unknown>;
+} & HookMap<SyncBailHook<[unknown[], StatsFactoryContext], unknown>>;
 type StatsFactoryMergedItems<K extends keyof exports.StatsFactoryItemKeys> =
 	exports.StatsFactoryItemKeys[K] extends [infer _Object, infer _Item, infer M]
 		? M
@@ -35120,9 +35127,12 @@ type StatsFactoryMergedItems<K extends keyof exports.StatsFactoryItemKeys> =
 type StatsFactoryResultFilterHookMap = KnownStatsFactoryResultFilterHookMap & {
 	for(
 		key: string
-	): SyncBailHook<[any, StatsFactoryContext, number, number], boolean | void>;
+	): SyncBailHook<
+		[unknown, StatsFactoryContext, number, number],
+		boolean | void
+	>;
 } & HookMap<
-		SyncBailHook<[any, StatsFactoryContext, number, number], boolean | void>
+		SyncBailHook<[unknown, StatsFactoryContext, number, number], boolean | void>
 	>;
 type StatsFactoryResultHookMap = {
 	for<K extends keyof exports.StatsFactoryExtractKeys>(
@@ -35137,13 +35147,13 @@ type StatsFactoryResultHookMap = {
 		[StatsFactoryMergedItems<K>, StatsFactoryContext],
 		StatsFactoryMergedItems<K>
 	>;
-	for(key: string): SyncBailHook<[any, StatsFactoryContext], any>;
-} & HookMap<SyncBailHook<[any, StatsFactoryContext], any>>;
+	for(key: string): SyncBailHook<[unknown, StatsFactoryContext], unknown>;
+} & HookMap<SyncBailHook<[unknown, StatsFactoryContext], unknown>>;
 type StatsFactoryResultSortHookMap = KnownStatsFactoryResultSortHookMap & {
 	for(
 		key: string
-	): SyncBailHook<[Comparator<any>[], StatsFactoryContext], void>;
-} & HookMap<SyncBailHook<[Comparator<any>[], StatsFactoryContext], void>>;
+	): SyncBailHook<[Comparator<unknown>[], StatsFactoryContext], void>;
+} & HookMap<SyncBailHook<[Comparator<unknown>[], StatsFactoryContext], void>>;
 type StatsGroup<Item> = exports.KnownStatsGroup & {
 	children?: Item[];
 } & Record<string, StatsJsonValue>;
@@ -35721,14 +35731,14 @@ type StatsPrinterContext = KnownStatsPrinterColorFunctions &
 	exports.KnownStatsPrinterContext &
 	Record<string, any>;
 type StatsPrinterGetItemNameHookMap = KnownStatsPrinterGetItemNameHookMap & {
-	for(key: string): SyncBailHook<[any, StatsPrinterContext], string | void>;
-} & HookMap<SyncBailHook<[any, StatsPrinterContext], string | void>>;
+	for(key: string): SyncBailHook<[unknown, StatsPrinterContext], string | void>;
+} & HookMap<SyncBailHook<[unknown, StatsPrinterContext], string | void>>;
 type StatsPrinterPrintHookMap = KnownStatsPrinterPrintHookMap & {
 	for(
 		key: string
-	): SyncBailHook<[any, StatsPrinterContext], undefined | string | void>;
+	): SyncBailHook<[unknown, StatsPrinterContext], undefined | string | void>;
 } & HookMap<
-		SyncBailHook<[any, StatsPrinterContext], undefined | string | void>
+		SyncBailHook<[unknown, StatsPrinterContext], undefined | string | void>
 	>;
 type StatsPrinterSortItemsHookMap = {
 	for<K extends keyof exports.StatsPrinterItemKeys>(
@@ -35737,8 +35747,10 @@ type StatsPrinterSortItemsHookMap = {
 		[exports.StatsPrinterItemKeys[K][], StatsPrinterContext],
 		boolean | void
 	>;
-	for(key: string): SyncBailHook<[any[], StatsPrinterContext], boolean | void>;
-} & HookMap<SyncBailHook<[any[], StatsPrinterContext], boolean | void>>;
+	for(
+		key: string
+	): SyncBailHook<[unknown[], StatsPrinterContext], boolean | void>;
+} & HookMap<SyncBailHook<[unknown[], StatsPrinterContext], boolean | void>>;
 type StatsProfile = exports.KnownStatsProfile & Record<string, StatsJsonValue>;
 type StatsValue =
 	| boolean
