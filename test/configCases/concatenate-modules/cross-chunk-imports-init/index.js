@@ -54,23 +54,18 @@ if (__STATS_I__ === 0) {
 			);
 			if (bailouts.length > 0) reasons[module.name] = bailouts;
 		}
-		// a linked module imports only modules of its own chunk
-		expect(reasons).toEqual({
-			"./shared/expression.js": [
-				"Cross-chunk imports bailout: imported module ./deep/deep.js stays in the registry"
-			]
-		});
+		expect(reasons).toEqual({});
 		const shared = fs.readFileSync(
 			path.join(__dirname, "shared-0.chunk.mjs"),
 			"utf-8"
 		);
 		// pure.js has no side effects, but it reads what declarations.js sets
-		for (const name of ["declarations", "default", "pure"]) {
+		for (const name of ["declarations", "default", "pure", "expression"]) {
 			expect(shared).toMatch(new RegExp(`^function ${name}_init\\(\\) \\{$`, "m"));
 		}
 		// a function declaration stays outside its module's init function
 		expect(shared).toMatch(/^function hoisted\(\) \{$/m);
-		// the registry's expression.js calls deep.js's init function where it imports it
+		// expression.js's init function calls deep.js's, which the deep chunk exports
 		expect(shared).toMatch(
 			/^import \{ _\$\d+ as __webpack_linked_\S+ \} from "\.\/deep-0\.chunk\.mjs";$/m
 		);
