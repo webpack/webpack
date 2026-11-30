@@ -1,0 +1,9 @@
+# Advisories with no fix reachable from yarn.lock; review when a dependency updates.
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "minimatch 9 and 10 have no patched release, and jest, glob and fork-ts-checker-webpack-plugin still require them. Development only; the amplification needs an attacker-written pattern, and every pattern here comes from this repository's own configuration."
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "glob 10 has no patched release, and babel-plugin-istanbul's test-exclude still requires it. Development only; the bug lets a walk continue after its AbortSignal fires, and test-exclude passes no signal."

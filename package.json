@@ -140,6 +140,9 @@
       "cspell --cache --no-must-find-files"
     ]
   },
+  "resolutions": {
+    "**/micromark-extension-math/katex": "^0.18.2"
+  },
   "dependencies": {
     "@types/estree": "^1.0.8",
     "@types/json-schema": "^7.0.15",
