@@ -105356,6 +105356,22 @@ exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-block-in-unclosed-blo
 
 exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-block-in-unclosed-blocks-prints-shorter-again tokenizes 1`] = `"left-curly-bracket[0,1] left-curly-bracket[1,2] left-curly-bracket[2,3] left-curly-bracket[3,4] right-curly-bracket[4,5] right-curly-bracket[5,6] right-curly-bracket[6,7] ident[7,8] colon[8,9] semicolon[9,10] left-curly-bracket[10,11] delim[11,12] end=12"`;
 
+exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-comment-in-an-import-prelude-beautifies-once parses 1`] = `"[[\\"at-rule\\",\\"import\\",[[\\"[]\\"]],null]]"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-comment-in-an-import-prelude-beautifies-once parses 2`] = `"error[11,11]:eof-in-comment"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-comment-in-an-import-prelude-beautifies-once prints {"mode":"minify"} 1`] = `"@import[];"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-comment-in-an-import-prelude-beautifies-once tokenizes 1`] = `"at-keyword[0,7] left-square-bracket[7,8] comment[8,11] end=11"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-comment-in-an-import-prelude-beautifies-once-2 parses 1`] = `"[[\\"at-rule\\",\\"import\\",[\\" \\",[\\"function\\",\\"a\\"]],null]]"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-comment-in-an-import-prelude-beautifies-once-2 parses 2`] = `"error[13,13]:eof-in-comment"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-comment-in-an-import-prelude-beautifies-once-2 prints {"mode":"minify"} 1`] = `"@import a();"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-comment-in-an-import-prelude-beautifies-once-2 tokenizes 1`] = `"at-keyword[0,7] whitespace[7,8] function[8,10] comment[10,13] end=13"`;
+
 exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-legal-comment-prints-once parses 1`] = `"[[\\"qualified rule\\",[],[\\"&\\"]]]"`;
 
 exports[`CSS syntax — invariants syntax-fuzz-an-unclosed-legal-comment-prints-once parses 2`] = `"error[5,5]:eof-in-comment error[5,5]:eof-in-qualified-rule"`;
