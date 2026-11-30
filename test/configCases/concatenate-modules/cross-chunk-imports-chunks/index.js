@@ -5,17 +5,19 @@ it("should link modules that import modules linked in another chunk", async () =
 	expect(globalThis.crossChunkChunksEffects).toEqual([
 		"deep effect",
 		"shared",
+		"deep late",
 		"page-1"
 	]);
-	expect(page1.run()).toEqual(["deep value", "deep effect", "./deep", "abc"]);
+	expect(page1.run()).toEqual(["deep value", "deep effect", "./deep", "abc", "deep late"]);
 	const page2 = await import(/* webpackChunkName: "page-2" */ "./page-2.js");
 	expect(globalThis.crossChunkChunksEffects).toEqual([
 		"deep effect",
 		"shared",
+		"deep late",
 		"page-1",
 		"page-2"
 	]);
-	expect(page2.run()).toEqual(["deep value", "deep effect", "./deep", "abc"]);
+	expect(page2.run()).toEqual(["deep value", "deep effect", "./deep", "abc", "deep late"]);
 });
 
 if (__STATS_I__ !== 1) {

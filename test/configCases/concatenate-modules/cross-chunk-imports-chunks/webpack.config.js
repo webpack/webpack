@@ -43,6 +43,7 @@ const config = (index, crossChunkImports, strictModuleErrorHandling) => ({
 			cacheGroups: {
 				shared: group("shared"),
 				deep: group("deep"),
+				other: group("other"),
 				cycleX: group("cycle-x"),
 				cycleY: group("cycle-y")
 			}
