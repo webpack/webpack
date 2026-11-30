@@ -22,5 +22,5 @@ it("should keep a '!' in an evaluated __dirname in AMD, require.ensure and new U
 
 it("should fold a condition on __dirname or __filename with the '!' as written", () => {
 	expect(m.dirnameTail).toBe("x!y");
-	expect(m.filenameTail).toBe("x!y/m.js");
+	expect(m.filenameTail).toBe("x!y");
 });

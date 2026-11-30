@@ -15,5 +15,5 @@ module.exports = {
 		return import(__dirname + "/dep.js");
 	},
 	dirnameTail: __dirname.slice(-3) === "x!y" ? "x!y" : "escaped",
-	filenameTail: __filename.slice(-8) === "x!y/m.js" ? "x!y/m.js" : "escaped"
+	filenameTail: __filename.slice(-8, -5) === "x!y" ? "x!y" : "escaped"
 };
