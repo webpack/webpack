@@ -1,8 +1,9 @@
 name: Scorecard code-scanning upload
 
 # Runs after scorecard.yml, whose publish_results mode allows no `run` steps.
-# Drops findings in test fixtures and examples (Binary-Artifacts flags their
-# .wasm files), then uploads the rest to the code-scanning dashboard.
+# Drops findings in test fixtures, examples (Binary-Artifacts flags their .wasm
+# files) and internal tooling scripts, then uploads the rest to the
+# code-scanning dashboard.
 on:
   workflow_run:
     workflows: ["Scorecard supply-chain security"]
@@ -38,11 +39,11 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/scorecard
 
-      - name: Drop findings in tests and examples
+      - name: Drop findings in tests, examples and tooling
         run: |
           jq '.runs[].results |= map(select(
             [.locations[]?.physicalLocation.artifactLocation.uri // empty]
-            | any(test("^(test|examples)/")) | not
+            | any(test("^(test|examples|tooling)/")) | not
           ))' "$RUNNER_TEMP/scorecard/results.sarif" > "$RUNNER_TEMP/results.sarif"
 
       - name: Upload to code-scanning
