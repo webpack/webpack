@@ -211,9 +211,10 @@ const describeCases = (config) => {
 										typeof options.optimization.concatenateModules === "object"
 											? options.optimization.concatenateModules
 											: {};
-									// keep a case's own setting, e.g. "always" skipping the size check
+									// "always" links whatever is correct to link, so the run checks that, not
+									// the size check; a case that sets the option keeps its own value
 									options.optimization.concatenateModules = {
-										crossChunkImports: true,
+										crossChunkImports: "always",
 										...concatenateModules
 									};
 								}
