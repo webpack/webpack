@@ -26549,7 +26549,7 @@ exports[`JavaScript syntax — invariants one-pass-minify-of-dead-code-should-dr
 
 exports[`JavaScript syntax — invariants one-pass-minify-of-dead-code-should-drop-what-never-runs-22 parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants one-pass-minify-of-dead-code-should-drop-what-never-runs-22 prints {"mode":"minify","compress":{},"mangle":false} 1`] = `"function f(){if(a())b();else c()}"`;
+exports[`JavaScript syntax — invariants one-pass-minify-of-dead-code-should-drop-what-never-runs-22 prints {"mode":"minify","compress":{},"mangle":false} 1`] = `"function f(){a()?b():c()}"`;
 
 exports[`JavaScript syntax — invariants one-pass-minify-of-dead-code-should-drop-what-never-runs-22 prints {"mode":"minify"} 1`] = `"function f(){if(a()){b();return}c()}"`;
 
