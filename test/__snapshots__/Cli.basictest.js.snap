@@ -4814,6 +4814,23 @@ Object {
     "multiple": false,
     "simpleType": "boolean",
   },
+  "module-parser-javascript-auto-classic-worker": Object {
+    "configs": Array [
+      Object {
+        "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+        "multiple": false,
+        "path": "module.parser.javascript/auto.classicWorker",
+        "type": "enum",
+        "values": Array [
+          "module",
+          "preserve",
+        ],
+      },
+    ],
+    "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+    "multiple": false,
+    "simpleType": "string",
+  },
   "module-parser-javascript-auto-commonjs": Object {
     "configs": Array [
       Object {
@@ -6055,6 +6072,23 @@ Object {
     "multiple": false,
     "simpleType": "boolean",
   },
+  "module-parser-javascript-classic-worker": Object {
+    "configs": Array [
+      Object {
+        "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+        "multiple": false,
+        "path": "module.parser.javascript.classicWorker",
+        "type": "enum",
+        "values": Array [
+          "module",
+          "preserve",
+        ],
+      },
+    ],
+    "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+    "multiple": false,
+    "simpleType": "string",
+  },
   "module-parser-javascript-commonjs": Object {
     "configs": Array [
       Object {
@@ -6154,6 +6188,23 @@ Object {
     "description": "Enable/disable special handling for browserify bundles.",
     "multiple": false,
     "simpleType": "boolean",
+  },
+  "module-parser-javascript-dynamic-classic-worker": Object {
+    "configs": Array [
+      Object {
+        "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+        "multiple": false,
+        "path": "module.parser.javascript/dynamic.classicWorker",
+        "type": "enum",
+        "values": Array [
+          "module",
+          "preserve",
+        ],
+      },
+    ],
+    "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+    "multiple": false,
+    "simpleType": "string",
   },
   "module-parser-javascript-dynamic-commonjs": Object {
     "configs": Array [
@@ -7538,6 +7589,23 @@ Object {
     "description": "Enable/disable special handling for browserify bundles.",
     "multiple": false,
     "simpleType": "boolean",
+  },
+  "module-parser-javascript-esm-classic-worker": Object {
+    "configs": Array [
+      Object {
+        "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+        "multiple": false,
+        "path": "module.parser.javascript/esm.classicWorker",
+        "type": "enum",
+        "values": Array [
+          "module",
+          "preserve",
+        ],
+      },
+    ],
+    "description": "How \`output.module\` builds a worker created with \`type: \\"classic\\"\`: \\"module\\" rewrites it to a module worker, \\"preserve\\" keeps it a classic script, which can call \`importScripts()\`.",
+    "multiple": false,
+    "simpleType": "string",
   },
   "module-parser-javascript-esm-commonjs": Object {
     "configs": Array [

@@ -10154,10 +10154,11 @@ declare interface EntryOptionPluginHooks {
 		undefined | string
 	>;
 }
-type EntryOptions = { name?: string; worklet?: boolean } & Omit<
-	EntryDescriptionNormalized,
-	"import"
->;
+type EntryOptions = {
+	name?: string;
+	worklet?: boolean;
+	classicWorker?: boolean;
+} & Omit<EntryDescriptionNormalized, "import">;
 declare class EntryPlugin {
 	/**
 	 * An entry plugin which will handle creation of the EntryDependency
@@ -19303,6 +19304,12 @@ declare interface JavascriptParserOptions {
 	 * Enable/disable special handling for browserify bundles.
 	 */
 	browserify?: boolean;
+
+	/**
+	 * How `output.module` builds a worker created with `type: "classic"`: "module" rewrites it to a module worker, "preserve" keeps it a classic script, which can call `importScripts()`.
+	 * @since 5.114.0
+	 */
+	classicWorker?: "module" | "preserve";
 
 	/**
 	 * Enable/disable parsing of CommonJs syntax.
@@ -32272,6 +32279,18 @@ declare abstract class RuntimeTemplate {
 	entryBaseUri(runtime: RuntimeSpec): undefined | null | string;
 
 	/**
+	 * Whether a `type: "classic"` worker runs code generated for this runtime. Its chunk
+	 * is a script, where `import.meta` does not parse, so no analyzable form may reach it.
+	 */
+	isClassicWorkerRuntime(runtime?: RuntimeSpec): boolean;
+
+	/**
+	 * Keeps the runtime form in code a classic worker runs, recording why on the module.
+	 * Asked beside `supportsAnalyzable`, whose other answers don't vary by runtime.
+	 */
+	classicWorkerBailout(module?: Module, runtime?: RuntimeSpec): boolean;
+
+	/**
 	 * `output.publicPath` as the constant it will be, for code that would otherwise read
 	 * `__webpack_require__.p` for a value that never changes. `undefined` when only the
 	 * hash could say, or when a runtime reassigns `__webpack_public_path__` - then the
@@ -32849,7 +32868,8 @@ declare abstract class RuntimeTemplate {
 		overridePublicPath: undefined | string,
 		chunk: Chunk,
 		module: Module,
-		chunkGraph: ChunkGraph
+		chunkGraph: ChunkGraph,
+		runtime?: RuntimeSpec
 	): null | string;
 
 	/**
@@ -39085,6 +39105,11 @@ declare namespace exports {
 		 * module uses top-level `for await...of` or `await using`, which can't be lowered to a generator
 		 */
 		usesTopLevelAwaitForOf?: boolean;
+
+		/**
+		 * module keeps an `import.meta` access as written, which only parses in a module
+		 */
+		nativeImportMeta?: boolean;
 
 		/**
 		 * what the build recorded for stats and the performance hints to report

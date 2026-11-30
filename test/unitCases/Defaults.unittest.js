@@ -622,6 +622,7 @@ describe("snapshots", () => {
 		      },
 		      "javascript": Object {
 		        "anonymousDefaultExportName": true,
+		        "classicWorker": "module",
 		        "createRequire": false,
 		        "deferImport": false,
 		        "dynamicImportFetchPriority": false,
