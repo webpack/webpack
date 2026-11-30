@@ -94,9 +94,10 @@ jobs:
       # The CodSpeed action downloads its CLI from codspeed.io on every step, with
       # no retry: that host answers some requests with `Error 618 jwt:expired`
       # for minutes at a time, failing the job before any benchmark runs. Waiting
-      # here until it serves the installer lets the action's own download through.
+      # here until it serves the installer lets the action's own download through;
+      # `--max-time` ends a stalled transfer so it is retried too.
       - name: Wait for the CodSpeed installer
-        run: node tooling/retry.js curl -fsSL -o /dev/null https://codspeed.io/install.sh
+        run: node tooling/retry.js curl -fsSL --max-time 30 -o /dev/null https://codspeed.io/install.sh
         env:
           RETRY_ATTEMPTS: 6
 
@@ -114,7 +115,7 @@ jobs:
           NEGATIVE_FILTER: ${{ github.event_name != 'schedule' && 'on-schedule|-local$|-unit$' || '-local$|-unit$' }}
 
       - name: Wait for the CodSpeed installer again
-        run: node tooling/retry.js curl -fsSL -o /dev/null https://codspeed.io/install.sh
+        run: node tooling/retry.js curl -fsSL --max-time 30 -o /dev/null https://codspeed.io/install.sh
         env:
           RETRY_ATTEMPTS: 6
 
