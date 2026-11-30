@@ -16,12 +16,12 @@ function readAfterWrite(write) {
 }
 
 it("should throw a TypeError and leave a global of the same name alone", () => {
-	globalThis.value = "GLOBAL";
+	global.value = "GLOBAL";
 	try {
 		expect(writeDestructured).toThrow(TypeError);
-		expect(globalThis.value).toBe("GLOBAL");
+		expect(global.value).toBe("GLOBAL");
 	} finally {
-		delete globalThis.value;
+		delete global.value;
 	}
 });
 
