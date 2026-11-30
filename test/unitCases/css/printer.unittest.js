@@ -45,6 +45,60 @@ const minifyForWith = (css, browsers, transforms) =>
 		transforms
 	}).code;
 
+describe("CssSyntax minify — fuzz regressions", () => {
+	const browsers = ["chrome 100", "firefox 100", "safari 15.4"];
+
+	it("does not forgive an invalid pseudo-element when lowering nesting", () => {
+		const source = fixture(
+			"css",
+			"syntax-fuzz-lowering-a-single-colon-slotted-parent-applies-a-nested-rule"
+		);
+		expect(minifyFor(source, browsers)).toBe(
+			`:not(:not(:slotted(a)#\\ ,[a='"'])) *{border-style:solid ridge}`
+		);
+		expect(
+			minifyFor(
+				fixture("css", "nesting-invalid-slotted-with-element"),
+				browsers
+			)
+		).not.toContain(":is(");
+	});
+
+	it.each([
+		"nesting-unknown-pseudo-with-element",
+		"nesting-unknown-pseudo-in-not"
+	])("does not forgive an unknown pseudo in %s", (name) => {
+		expect(minifyFor(fixture("css", name), browsers)).toContain(":not(:not(");
+	});
+
+	it("keeps forgiving selector lists forgiving when lowering nesting", () => {
+		const source = fixture("css", "nesting-forgiving-is");
+		expect(minifyFor(source, browsers)).toContain(":is(.parent,:is(");
+	});
+
+	it("does not forgive a pseudo-element inside :not()", () => {
+		const source = fixture("css", "nesting-pseudo-element-in-not");
+		expect(minifyFor(source, browsers)).toContain(":not(:not(");
+	});
+
+	it.each([
+		"syntax-fuzz-a-lowered-autofill-rule-before-namespace-prints-shorter-again",
+		"syntax-fuzz-an-unclosed-block-in-unclosed-blocks-prints-shorter-again"
+	])("prints %s identically on a second pass", (name) => {
+		const first = minifyFor(fixture("css", name), browsers);
+		expect(minifyFor(first, browsers)).toBe(first);
+	});
+
+	it("lowers rules after an empty preceding rule but not a live one", () => {
+		expect(
+			minifyFor(fixture("css", "nesting-after-empty-rule"), browsers)
+		).toBe("a{color:red}a .y{a:b}");
+		expect(minifyFor(fixture("css", "nesting-after-live-rule"), browsers)).toBe(
+			"a{.x{color:red}color:blue;.y{a:b}}"
+		);
+	});
+});
+
 describe("CssSyntax — block streaming", () => {
 	// A block streams once it holds more than `_STREAM_MIN_NODES` nodes; under that
 	// it is collected and walked in one batch. `BIG` clears the threshold, the

@@ -1,0 +1,1 @@
+.parent,:not(::before){.target{color:rgb(1,2,3)}}

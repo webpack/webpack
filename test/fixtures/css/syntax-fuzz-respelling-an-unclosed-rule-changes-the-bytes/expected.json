@@ -5,7 +5,7 @@
 		"presets": [
 			"default"
 		],
-		"why": "known bug: an unclosed rule's identifier spelled with an escape, or its number with a leading zero, minifies to other bytes than the plain spelling"
+		"why": "the rejected identifier is kept as authored, including its escape"
 	},
 	{
 		"relation": "respelling leading-zero",
@@ -13,7 +13,7 @@
 		"presets": [
 			"default"
 		],
-		"why": "known bug: an unclosed rule's identifier spelled with an escape, or its number with a leading zero, minifies to other bytes than the plain spelling"
+		"why": "the rejected selector and block are kept as authored"
 	},
 	{
 		"relation": "agreement",
