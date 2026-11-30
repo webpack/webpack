@@ -6,4 +6,5 @@ it("should not quote a self-link's fragment after a path's `=`", () => {
 	expect(page).toContain(
 		"<a href=../eq=#eq_index_html-style-1-a&#62;b>one</a>"
 	);
+	expect(page).toMatchSnapshot();
 });
