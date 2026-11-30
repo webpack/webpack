@@ -12,7 +12,7 @@ class WorkerGlobalEntriesPlugin {
 	 */
 	apply(compiler) {
 		compiler.hooks.thisCompilation.tap(PLUGIN_NAME, (compilation) => {
-			webpack.WorkerAndWorkletPlugin.getCompilationHooks(
+			webpack.dependencies.WorkerAndWorkletPlugin.getCompilationHooks(
 				compilation
 			).additionalEntries.tap(PLUGIN_NAME, (requests) => [
 				...requests,

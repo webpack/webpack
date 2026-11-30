@@ -12,7 +12,7 @@ module.exports = {
 	plugins: [
 		(compiler) => {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
-				webpack.WorkerAndWorkletPlugin.getCompilationHooks(
+				webpack.dependencies.WorkerAndWorkletPlugin.getCompilationHooks(
 					compilation
 				).additionalEntries.tap("Test", (requests) => [
 					...requests,

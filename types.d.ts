@@ -40567,7 +40567,8 @@ declare namespace exports {
 			ConstDependency,
 			NullDependency,
 			EntryDependency,
-			StaticExportsDependency
+			StaticExportsDependency,
+			WorkerAndWorkletPlugin
 		};
 	}
 	export namespace ids {
@@ -42463,7 +42464,6 @@ declare namespace exports {
 		Template,
 		WatchIgnorePlugin,
 		WebpackError,
-		WorkerAndWorkletPlugin,
 		/** Reads a resolved configuration into the plugins it implies. @deprecated use `config.WebpackOptionsApply` - TODO in the next major release: remove */ WebpackOptionsApply,
 		WebpackOptionsDefaulter,
 		ValidationError as WebpackOptionsValidationError,

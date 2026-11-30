@@ -19,7 +19,7 @@ module.exports = {
 	plugins: [
 		(compiler) => {
 			compiler.hooks.thisCompilation.tap("webpack.config", (compilation) => {
-				webpack.WorkerAndWorkletPlugin.getCompilationHooks(
+				webpack.dependencies.WorkerAndWorkletPlugin.getCompilationHooks(
 					compilation
 				).additionalEntries.tap("webpack.config", (requests) => [
 					...requests,
