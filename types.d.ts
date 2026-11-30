@@ -14795,13 +14795,6 @@ declare abstract class HtmlSyntaxPath {
 	stop(): void;
 
 	/**
-	 * Print the current node as `text` in place of what the printer writes; on a
-	 * walk that prints nothing it does nothing. Replaced from `exit`, an element
-	 * already printed in pieces keeps what it printed.
-	 */
-	replace(text: string): void;
-
-	/**
 	 * Walks the parent links, so a `<template>`'s content ends at its fragment.
 	 */
 	ancestor(level: number): number;

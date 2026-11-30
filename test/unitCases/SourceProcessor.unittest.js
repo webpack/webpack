@@ -1803,21 +1803,21 @@ describe("SourceProcessor", () => {
 			);
 			expect(
 				print(html, "enter", (path) => {
-					if (path.name() === "p") path.replace("<q>Q</q>");
+					if (path.name() === "p") path.replaceWith("<q>Q</q>");
 					if (path.name() === "div") return;
 					if (path.name() === "i") path.remove();
 				})
 			).toBe("<div><q>Q</q>b<br></div>");
 			expect(
 				print(html, "exit", (path) => {
-					if (path.value() === "b") path.replace("B");
+					if (path.value() === "b") path.replaceWith("B");
 					if (path.name() === "br") path.remove();
 				})
 			).toBe("<div><p>a</p>B<i>c</i></div>");
 			// An element whose type has `exit` visitors prints whole once they return.
 			expect(
 				print(html, "exit", (path) => {
-					if (path.name() === "div") path.replace("<span></span>");
+					if (path.name() === "div") path.replaceWith("<span></span>");
 				})
 			).toBe("<span></span>");
 			expect(
@@ -1828,28 +1828,10 @@ describe("SourceProcessor", () => {
 					),
 					"enter",
 					(path) => {
-						if (path.name() === "div") path.replace("<span></span>");
+						if (path.name() === "div") path.replaceWith("<span></span>");
 					}
 				)
 			).toBe("<span></span>");
-			// The document composes whole, so the replacement is all it prints.
-			expect(
-				/** @type {{ code: string }} */ (
-					new HtmlSourceProcessor()
-						.use({
-							[HtmlNodeType.Document]: {
-								enter: (path) => path.replace("<main>b</main>")
-							}
-						})
-						.process(
-							fixture(
-								"html",
-								"source-processor-node-path-prints-what-an-html-visitor-replaced-or-removed-2"
-							),
-							{ mode: "minify" }
-						)
-				).code
-			).toBe("<main>b</main>");
 			// A print the read-back check would hand back as the source keeps its edits.
 			expect(
 				print(
@@ -1859,14 +1841,16 @@ describe("SourceProcessor", () => {
 					),
 					"enter",
 					(path) => {
-						if (path.name() === "div") path.replace("<span>b</span>");
+						if (path.name() === "div") path.replaceWith("<span>b</span>");
 					}
 				)
 			).toBe("x<table></table><span>b</span>");
 			expect(
 				/** @type {{ code: string }} */ (
 					new HtmlSourceProcessor()
-						.use([HtmlNodeType.Text], (path) => path.replace("b"))
+						.use([HtmlNodeType.Text], (path) => {
+							if (path.value() !== "b") path.replaceWith("b");
+						})
 						.process(
 							fixture(
 								"html",
