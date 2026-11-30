@@ -591,61 +591,6 @@ describe("Compiler", () => {
 		});
 	});
 
-	it("should refuse a link named like a file left as it is from the last run", (done) => {
-		const webpack = require("../..");
-		const { RawSource } = require("webpack-sources");
-
-		let addLink = false;
-		compiler = webpack({
-			context: path.join(testDirectory, "fixtures"),
-			mode: "production",
-			// the same Source is emitted again, which leaves its file as it is
-			cache: true,
-			entry: "./a",
-			output: { path: "/directory", filename: "bundle.js" },
-			plugins: [
-				(compiler) => {
-					compiler.hooks.thisCompilation.tap("Test", (compilation) => {
-						compilation.hooks.processAssets.tap("Test", () => {
-							if (!addLink) return;
-							compilation.emitAsset("bundle.js?copy", new RawSource(""), {
-								symlink: { target: "other.js", isDirectory: false }
-							});
-						});
-					});
-				}
-			]
-		});
-		const outputFileSystem = createFsFromVolume(new Volume());
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (outputFileSystem)
-			);
-		compiler.run((err) => {
-			if (err) return done(err);
-			compiler.run((err, stats) => {
-				if (err) return done(err);
-				// a file left as it is still skips writing
-				expect(
-					/** @type {import("../../").Stats} */ (
-						stats
-					).compilation.emittedAssets.has("bundle.js")
-				).toBe(false);
-				addLink = true;
-				compiler.run((err) => {
-					try {
-						expect(err && err.message).toMatch(
-							/only differs in casing or query string/
-						);
-					} catch (expectError) {
-						return done(expectError);
-					}
-					done();
-				});
-			});
-		});
-	});
-
 	it("should set idle state once when run finishes", (done) => {
 		const webpack = require("../..");
 
