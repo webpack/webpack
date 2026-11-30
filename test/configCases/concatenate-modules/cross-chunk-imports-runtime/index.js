@@ -18,6 +18,8 @@ it("should bind the runtime before a linked module reads it", async () => {
 		"plain",
 		"boolean"
 	]);
+	// page-1.js imports both effects too, and each still ran once
+	expect(globalThis.crossChunkRuntimeEffects).toEqual(["a ./", "b"]);
 });
 
 if (__STATS_I__ !== 1) {
