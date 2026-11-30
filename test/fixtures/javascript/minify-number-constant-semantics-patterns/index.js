@@ -1,10 +1,12 @@
+"use strict";
+
 // The config case's `it` and `expect`, logging what each assertion reads,
 // so a print that changes a value or a throw runs otherwise.
 var show = function (value) {
 	if (typeof value === "function") return "[function]";
 	try {
 		return String(JSON.stringify(value, function (key, one) {
-			return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : one;
+			return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || (one === 0 && 1 / one === -Infinity)) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
 		}));
 	} catch (error) {
 		return String(value);
@@ -39,7 +41,6 @@ var expect = function (value) {
 	return matchers;
 };
 
-"use strict";
 
 it("should preserve read-only Number constants in assignment patterns", () => {
 	expect(() => {

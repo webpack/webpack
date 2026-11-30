@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix syntax parser and minifier bugs, including CSS nesting lowering.
+Fix syntax parsing, CSS nesting, and HTML attribute minification.

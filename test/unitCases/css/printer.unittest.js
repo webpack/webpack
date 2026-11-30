@@ -57,8 +57,28 @@ describe("CssSyntax minify — fuzz regressions", () => {
 			`:not(:not(:slotted(a)#\\ ,[a='"'])) *{border-style:solid ridge}`
 		);
 		expect(
-			minifyFor(source.replace(",:slotted", ",::before,:slotted"), browsers)
+			minifyFor(
+				fixture("css", "nesting-invalid-slotted-with-element"),
+				browsers
+			)
 		).not.toContain(":is(");
+	});
+
+	it.each([
+		"nesting-unknown-pseudo-with-element",
+		"nesting-unknown-pseudo-in-not"
+	])("does not forgive an unknown pseudo in %s", (name) => {
+		expect(minifyFor(fixture("css", name), browsers)).toContain(":not(:not(");
+	});
+
+	it("keeps forgiving selector lists forgiving when lowering nesting", () => {
+		const source = fixture("css", "nesting-forgiving-is");
+		expect(minifyFor(source, browsers)).toContain(":is(.parent,:is(");
+	});
+
+	it("does not forgive a pseudo-element inside :not()", () => {
+		const source = fixture("css", "nesting-pseudo-element-in-not");
+		expect(minifyFor(source, browsers)).toContain(":not(:not(");
 	});
 
 	it.each([
@@ -70,10 +90,10 @@ describe("CssSyntax minify — fuzz regressions", () => {
 	});
 
 	it("lowers rules after an empty preceding rule but not a live one", () => {
-		expect(minifyFor("a{.x{}color:red;.y{a:b}}", browsers)).toBe(
-			"a{color:red}a .y{a:b}"
-		);
-		expect(minifyFor("a{.x{color:red}color:blue;.y{a:b}}", browsers)).toBe(
+		expect(
+			minifyFor(fixture("css", "nesting-after-empty-rule"), browsers)
+		).toBe("a{color:red}a .y{a:b}");
+		expect(minifyFor(fixture("css", "nesting-after-live-rule"), browsers)).toBe(
 			"a{.x{color:red}color:blue;.y{a:b}}"
 		);
 	});
