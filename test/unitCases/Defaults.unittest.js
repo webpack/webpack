@@ -2037,7 +2037,7 @@ describe("snapshots", () => {
 			+           Object {
 			+             "resourceQuery": /(\\?|&)raw(&|$)/,
 			+             "type": "asset/source",
-			+           },
+			@@ ... @@
 			+           Object {
 			+             "resourceQuery": /(\\?|&)url(&|$)/,
 			+             "type": "asset/resource",
@@ -2049,9 +2049,9 @@ describe("snapshots", () => {
 			+           Object {
 			+             "resourceQuery": /(\\?|&)inline(&|$)/,
 			+             "type": "asset/inline",
-			@@ ... @@
+			+           },
+			+         ],
 			+       },
-			+     ],
 			@@ ... @@
 			-         "localIdentHashFunction": "md4",
 			+         "localIdentHashFunction": "xxhash64",
@@ -2108,9 +2108,6 @@ describe("snapshots", () => {
 			@@ ... @@
 			-     "allowOutside": undefined,
 			+     "allowOutside": false,
-			@@ ... @@
-			-     "charset": true,
-			+     "charset": false,
 			@@ ... @@
 			-     "chunkLoadingGlobal": "webpackChunkwebpack",
 			+     "chunkLoadingGlobal": "webpackChunkmyLib",

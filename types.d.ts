@@ -39887,6 +39887,11 @@ declare namespace exports {
 		encoding?: string;
 
 		/**
+		 * true when the page's source starts with a UTF-8 byte order mark, which its emitted file keeps
+		 */
+		bom?: boolean;
+
+		/**
 		 * `../` per `<base href>` path segment, prepended to the auto-public-path undo path so a relative base doesn't misdirect bundled URLs
 		 */
 		baseUrlPrefix?: string;
@@ -42681,7 +42686,10 @@ declare namespace exports {
 					errors?: (string | Error)[];
 				}[]
 			) => { warnings?: (string | Error)[]; errors?: (string | Error)[] };
-			export let decodeDataURI: (uri: string) => null | Buffer;
+			export let decodeDataURI: (
+				uri: string,
+				asText?: boolean
+			) => null | Buffer;
 			export let decodeDataURIPayload: (parsed: ParsedDataURI) => null | string;
 			export let embeddedText: (
 				answer?: string | { code?: string }

@@ -21,17 +21,29 @@ const startWithCurrentScript = (element, bundle) => () => {
 	}
 };
 
-it("should not scan the page's scripts when currentScript is an image", () => {
+/**
+ * @param {object | null} element the value of `document.currentScript`
+ * @param {string} bundle a bundle not started yet
+ * @returns {string} the public path the bundle computed
+ */
+const publicPathWith = (element, bundle) => {
+	startWithCurrentScript(element, bundle)();
+	const result = global.__decoyPublicPath;
+	delete global.__decoyPublicPath;
+	return result;
+};
+
+it("should use the base url, not the page's scripts, when currentScript is null", () => {
+	expect(publicPathWith(null, "./null.js")).toBe("https://test.cases/path/");
+});
+
+it("should use the base url when currentScript is an image", () => {
 	const image = { tagName: "IMG", src: "https://other.test/image.png" };
-	expect(startWithCurrentScript(image, "./inner/image.js")).toThrow(
-		"Automatic publicPath is not supported in this browser"
-	);
+	expect(publicPathWith(image, "./image.js")).toBe("https://test.cases/path/");
 });
 
 it("should not throw a type error when currentScript has no string tagName", () => {
 	const control = document.createElement("input");
 	const form = { tagName: control, src: control };
-	expect(startWithCurrentScript(form, "./inner/app.js")).toThrow(
-		"Automatic publicPath is not supported in this browser"
-	);
+	expect(publicPathWith(form, "./form.js")).toBe("https://test.cases/path/");
 });
