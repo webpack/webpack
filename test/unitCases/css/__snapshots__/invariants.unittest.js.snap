@@ -118901,6 +118901,14 @@ exports[`CSS syntax — invariants syntax-fuzz-a-lowered-autofill-rule-before-na
 
 exports[`CSS syntax — invariants syntax-fuzz-a-lowered-autofill-rule-before-namespace-prints-shorter-again tokenizes 1`] = `"colon[0,1] ident[1,9] whitespace[9,10] left-curly-bracket[10,11] right-curly-bracket[11,12] at-keyword[12,22] whitespace[22,23] end=23"`;
 
+exports[`CSS syntax — invariants syntax-fuzz-a-lowered-rule-under-an-invalid-parent-prints-once parses 1`] = `"[[\\"qualified rule\\",[\\";\\"],[[\\"ident\\",\\"a\\"],[\\"{}\\",[\\"ident\\",\\"a\\"]]]]]"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-a-lowered-rule-under-an-invalid-parent-prints-once parses 2`] = `"error[5,5]:eof-in-qualified-rule"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-a-lowered-rule-under-an-invalid-parent-prints-once prints {"mode":"minify"} 1`] = `";{a{a}}"`;
+
+exports[`CSS syntax — invariants syntax-fuzz-a-lowered-rule-under-an-invalid-parent-prints-once tokenizes 1`] = `"semicolon[0,1] left-curly-bracket[1,2] ident[2,3] left-curly-bracket[3,4] ident[4,5] end=5"`;
+
 exports[`CSS syntax — invariants syntax-fuzz-a-stray-closer-leaves-a-selector-list-whole parses 1`] = `"[[\\"qualified rule\\",[[\\"ident\\",\\"p\\"],\\",\\",[\\"ident\\",\\"b\\"],[\\"error\\",\\"]\\"]],[[\\"ident\\",\\"x\\"],\\"&\\",[\\"{}\\",[\\"ident\\",\\"c\\"],\\":\\",[\\"ident\\",\\"d\\"]]]],[\\"qualified rule\\",[[\\"ident\\",\\"p\\"],\\",\\",[\\"ident\\",\\"b\\"],[\\"error\\",\\"]\\"]],[[\\"ident\\",\\"x\\"],\\" \\",\\"&\\",[\\"{}\\",[\\"ident\\",\\"c\\"],\\":\\",[\\"ident\\",\\"d\\"]]]],[\\"qualified rule\\",[[\\"ident\\",\\"x\\"],\\" \\",\\":\\",[\\"function\\",\\"is\\",[\\"ident\\",\\"b\\"],[\\"error\\",\\"]\\"],\\",\\",[\\"ident\\",\\"p\\"]]],[[\\"ident\\",\\"c\\"],\\":\\",[\\"ident\\",\\"d\\"]]]]"`;
 
 exports[`CSS syntax — invariants syntax-fuzz-a-stray-closer-leaves-a-selector-list-whole parses 2`] = `""`;

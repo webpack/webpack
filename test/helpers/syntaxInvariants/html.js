@@ -682,16 +682,51 @@ const runDigest = (runs, at) => {
 	return out.join(" ");
 };
 
+// §13.2.4.2's button scope: the elements a `p` above them is out of scope behind,
+// as fragment contexts name them.
+const BUTTON_SCOPE = new Set([
+	"applet",
+	"button",
+	"caption",
+	"html",
+	"marquee",
+	"object",
+	"table",
+	"td",
+	"template",
+	"th",
+	"math annotation-xml",
+	"math mi",
+	"math mn",
+	"math mo",
+	"math ms",
+	"math mtext",
+	"svg desc",
+	"svg foreignObject",
+	"svg title"
+]);
+
 /**
- * Whether a node's subtree has a `table` directly inside a `p`, which only quirks
- * mode builds; a fragment parse is never in quirks mode, so it can't read it back.
+ * Whether a node's subtree has a `table` inside a `p` in button scope, which only
+ * quirks mode builds; a fragment parse is never in quirks mode, so it can't read
+ * it back.
  * @param {readonly NodeRun[]} runs every node in post-order
  * @param {number} at the node
  * @returns {boolean} whether the subtree depends on the document's mode
  */
 const holdsQuirksTable = (runs, at) => {
 	for (let index = at - runs[at].size + 1; index <= at; index++) {
-		if (runs[index].tag === "table" && runs[index].context === "p") return true;
+		if (runs[index].tag !== "table") continue;
+		if (runs[index].context === "p") return true;
+		// Post-order lists the ancestors inside the subtree nearest first, and
+		// each one's `context` names the next one up.
+		let name = runs[index].context;
+		for (let ancestor = index + 1; ancestor <= at; ancestor++) {
+			if (ancestor - runs[ancestor].size + 1 > index) continue;
+			if (name === "p") return true;
+			if (BUTTON_SCOPE.has(name)) break;
+			name = runs[ancestor].context;
+		}
 	}
 	return false;
 };
