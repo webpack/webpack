@@ -181,10 +181,11 @@ module.exports = [
 		plugins: [copyTest]
 	},
 	// inline: true — a chunk containing `</script>`/`</style>` must not close the
-	// wrapping inline element early (development mode keeps the literal raw)
+	// wrapping inline element early (no devtool, so the literal reaches it raw)
 	{
 		name: "escape",
 		mode: "development",
+		devtool: false,
 		target: "web",
 		entry: { escape: "./src/tricky.js" },
 		output: {
