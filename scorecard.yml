@@ -1,0 +1,8 @@
+# OpenSSF Scorecard maintainer annotations, shown next to the check results.
+annotations:
+  - checks:
+      - binary-artifacts
+    reasons:
+      # The .wasm and .node files under test/ and examples/ are fixtures
+      # that tests and examples load; webpack's package ships none of them.
+      - reason: test-data
