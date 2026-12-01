@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "(0,",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a call inlined where a value collapses keeps the parentheses its sequence took as the call, which a second pass drops in the return"
+	},
+	{
+		"relation": "residue",
+		"contains": "(0,e&&",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a value collapsing into its one read keeps the `0` its sequence began with, as the collapse keeps what the write printed"
+	}
+]

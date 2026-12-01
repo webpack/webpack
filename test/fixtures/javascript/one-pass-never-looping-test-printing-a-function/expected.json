@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "())",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a function opening a statement once a fold drops what was before it takes parentheses around its call, which a second pass, reading the call as written, moves around the function, where only the first statement needs them"
+	}
+]

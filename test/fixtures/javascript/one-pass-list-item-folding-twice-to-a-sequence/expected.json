@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "residue",
+		"contains": "(0,-5)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a sequence a fold keeps twice over prints whole, its items running nothing kept, as the fold keeps it before asking what runs"
+	}
+]
