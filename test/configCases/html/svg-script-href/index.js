@@ -1,4 +1,5 @@
 import page from "./page.html";
+import namespace from "./namespace.html";
 
 it("should bundle SVG <script xlink:href> and <script href> as entry chunks", () => {
 	expect(page).not.toContain("./entry.js");
@@ -10,4 +11,14 @@ it("should bundle SVG <script xlink:href> and <script href> as entry chunks", ()
 
 it("should not inline script content when href is present", () => {
 	expect(page).not.toContain("data:text/javascript");
+});
+
+it("should read a script's URL from the attribute its namespace defines", () => {
+	// SVG ignores `src`, and HTML ignores `href`, so neither is bundled.
+	expect(namespace).toContain('<script src="./entry.js">');
+	expect(namespace).toMatch(/<script src="[^"]+\.js" href="\.\/entry2\.js"><\/script>/);
+	expect(namespace).not.toContain("window.htmlInline");
+	// An SVG script loads its extracted body through `href`.
+	expect(namespace).toMatch(/<svg[^>]*>\s*<script href="[^"]+\.js"><\/script>/);
+	expect(namespace).not.toContain("window.svgInline");
 });

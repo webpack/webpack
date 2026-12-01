@@ -34390,7 +34390,7 @@ declare interface SourceBucket {
 declare interface SourceItem {
 	type: SourceTypeOrResolver;
 	filter?: (attributes: Map<string, string>, value: string) => boolean;
-	namespace?: 1 | 2;
+	namespace?: 0 | 1 | 2;
 }
 declare interface SourceLike {
 	/**
