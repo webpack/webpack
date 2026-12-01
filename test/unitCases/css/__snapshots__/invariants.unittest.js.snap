@@ -64794,6 +64794,16 @@ exports[`CSS syntax — invariants nesting-forgiving-is prints {"mode":"minify"}
 
 exports[`CSS syntax — invariants nesting-forgiving-is tokenizes 1`] = `"delim[0,1] ident[1,7] comma[7,8] colon[8,9] function[9,12] delim[12,13] ident[13,18] comma[18,19] colon[19,20] ident[20,23] right-parenthesis[23,24] left-curly-bracket[24,25] delim[25,26] ident[26,32] left-curly-bracket[32,33] ident[33,38] colon[38,39] function[39,43] number[43,44] comma[44,45] number[45,46] comma[46,47] number[47,48] right-parenthesis[48,49] right-curly-bracket[49,50] right-curly-bracket[50,51] whitespace[51,52] end=52"`;
 
+exports[`CSS syntax — invariants nesting-invalid-semicolon-selector parses 1`] = `"[[\\"qualified rule\\",[\\";\\"],[[\\"ident\\",\\"a\\"],[\\"{}\\",[\\"ident\\",\\"a\\"]]]]]"`;
+
+exports[`CSS syntax — invariants nesting-invalid-semicolon-selector parses 2`] = `"error[5,5]:eof-in-qualified-rule"`;
+
+exports[`CSS syntax — invariants nesting-invalid-semicolon-selector prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}} 1`] = `""`;
+
+exports[`CSS syntax — invariants nesting-invalid-semicolon-selector prints {"mode":"minify"} 1`] = `";{a{a}}"`;
+
+exports[`CSS syntax — invariants nesting-invalid-semicolon-selector tokenizes 1`] = `"semicolon[0,1] left-curly-bracket[1,2] ident[2,3] left-curly-bracket[3,4] ident[4,5] end=5"`;
+
 exports[`CSS syntax — invariants nesting-invalid-slotted-with-element parses 1`] = `"[[\\"qualified rule\\",[[\\"[]\\",[\\"ident\\",\\"a\\"],\\"=\\",[\\"string\\",\\"\\\\\\"\\"]],\\",\\",\\":\\",\\":\\",[\\"ident\\",\\"before\\"],\\",\\",\\":\\",[\\"function\\",\\"slotted\\",[\\"ident\\",\\"a\\"]],[\\"hash\\",\\" \\",\\"id\\"]],[[\\"{}\\"],\\"*\\",[\\"{}\\",[\\"ident\\",\\"border-style\\"],\\":\\",[\\"ident\\",\\"solid\\"],\\" \\",[\\"ident\\",\\"ridge\\"]]]]]"`;
 
 exports[`CSS syntax — invariants nesting-invalid-slotted-with-element parses 2`] = `""`;

@@ -1,0 +1,12 @@
+[
+	{
+		"relation": "respelling escape",
+		"contains": "a\n      -> \\61",
+		"why": "an identifier inside a malformed semicolon-prefixed nested rule may be respelled as \\61 in default mode"
+	},
+	{
+		"relation": "agreement",
+		"contains": "/;[1]/a[1]: css-tree unparsed a, tool nothing",
+		"why": "webpack parses the inner block while css-tree leaves the malformed semicolon-prefixed rule unparsed"
+	}
+]
