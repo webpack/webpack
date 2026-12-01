@@ -11,8 +11,6 @@ const webpack = require("../../../../");
 const config = (futureDefaults) => ({
 	target: "web",
 	output: {
-		// `import.meta.resolve` misses a wrapper-less asset in module output
-		module: false,
 		assetModuleFilename: "[name][ext]"
 	},
 	experiments: {
