@@ -21,4 +21,7 @@ it("should read a script's URL from the attribute its namespace defines", () => 
 	// An SVG script loads its extracted body through `href`.
 	expect(namespace).toMatch(/<svg[^>]*>\s*<script href="[^"]+\.js"><\/script>/);
 	expect(namespace).not.toContain("window.svgInline");
+	// A MathML `<script>` is not a script: its body stays text.
+	expect(namespace).toContain('<math><script src="./entry.js">MathML text.</script></math>');
+	expect(namespace).toContain("<math><script>More MathML text.</script></math>");
 });
