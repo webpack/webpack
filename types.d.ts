@@ -28632,7 +28632,7 @@ declare class Parser<TModule extends NormalModule = NormalModule> {
 	 * Whether this parser reads its source as text, so a source fetched with a declared
 	 * charset (as a `data:` URI's) is decoded to UTF-8 for it rather than kept as bytes.
 	 */
-	readsText(): boolean;
+	readsText(): undefined | boolean;
 }
 type ParserAndGeneratorOf<T extends string> =
 	T extends keyof exports.ParsersAndGeneratorsByModuleType
