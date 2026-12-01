@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Inline scripts with and without a nonce</title>
+<script nonce="n0nce">window.first = 1;</script>
+<script>window.second = 2;</script>
+<script nonce="n0nce">window.third = 3;</script>
+<script nonce="n0nce">window.fourth = 4;</script>
+<script nonce="n0nce" crossorigin>window.fifth = 5;</script>
+</head>
+<body></body>
+</html>

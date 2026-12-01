@@ -1,0 +1,29 @@
+const fs = require("fs");
+const path = require("path");
+
+for (const name of ["classic.html", "module.html"]) {
+	it(`should not merge inline scripts loaded with other attributes (${name})`, () => {
+		const html = fs.readFileSync(path.resolve(__dirname, name), "utf-8");
+		const tags = html.match(/<script\b[^>]*>/g);
+		// The third and fourth share a run; the others each start one.
+		expect(tags).toHaveLength(4);
+		expect(tags.map((tag) => (tag.match(/\bnonce="([^"]*)"/) || [])[1])).toEqual([
+			"n0nce",
+			undefined,
+			"n0nce",
+			"n0nce"
+		]);
+		expect(tags[3]).toMatch(/\bcrossorigin\b/);
+		expect(tags.slice(0, 3).join("")).not.toMatch(/\bcrossorigin\b/);
+		const sources = tags.map((tag) =>
+			fs.readFileSync(
+				path.resolve(__dirname, tag.match(/\bsrc="([^"]+)"/)[1]),
+				"utf-8"
+			)
+		);
+		expect(sources[1]).toContain("window.second");
+		expect(sources[1]).not.toContain("window.first");
+		expect(sources[2]).toContain("window.fourth");
+		expect(sources[3]).toContain("window.fifth");
+	});
+}
