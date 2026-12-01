@@ -1230,6 +1230,9 @@ const STRAY_TERMINATIONS = process.versions.deno !== undefined;
 // The timer callbacks a run fires once its own code returns: enough for a
 // chain of timeouts, short of an interval nothing clears.
 const BEHAVIOR_MAX_TIMERS = 100;
+// The lines a run prints before it is taken as looping, so one that prints in a
+// loop cannot fill the heap before its timeout ends it.
+const BEHAVIOR_MAX_LINES = 10000;
 // The CPU time this thread has spent, which a machine busy elsewhere or paused
 // does not add to; Node.js before 23.9 reads only the whole process's.
 const cpuTime =
@@ -1354,11 +1357,18 @@ const runBehavior = (code, timeout, module, watch) => {
 	const show = (value) =>
 		typeof value === "function" ? "[function]" : String(value);
 	let timed = false;
+	let flooded = false;
 	const context = vm.createContext(
 		{
 			console: {
-				log: (/** @type {unknown[]} */ ...values) =>
-					lines.push(values.map(show).join(" "))
+				// Answers the line count, as the fixtures' recorded runs read it.
+				log: (/** @type {unknown[]} */ ...values) => {
+					if (lines.length < BEHAVIOR_MAX_LINES) {
+						return lines.push(values.map(show).join(" "));
+					}
+					flooded = true;
+					return lines.length;
+				}
 			},
 			[TIMER_HOOK]: () => {
 				timed = true;
@@ -1383,12 +1393,12 @@ const runBehavior = (code, timeout, module, watch) => {
 		: () => false;
 	/**
 	 * @param {string | null | undefined} transcript what the run answers
-	 * @returns {BehaviorAnswer} it, with whether the program patched a built-in
+	 * @returns {BehaviorAnswer} it, with whether the program patched a built-in, or a timeout where it printed too much
 	 */
-	const answer = (transcript) => ({
-		transcript,
-		patched: typeof transcript === "string" && patched()
-	});
+	const answer = (transcript) =>
+		flooded
+			? { transcript: null, patched: false }
+			: { transcript, patched: typeof transcript === "string" && patched() };
 	/**
 	 * @param {unknown} error what a step threw
 	 * @param {string=} verb how the transcript notes it
@@ -1535,7 +1545,9 @@ const behaviorHere = (code, module, watch) => {
 // a module was compiled in, about 150 KB each, so they go with their thread.
 const MODULE_RUNS_PER_WORKER = 500;
 // How long a worker's answer is waited for: past every retry `behaviorHere` makes.
-const MODULE_RUN_WAIT = 60000;
+// WORKAROUND(deno): its module `evaluate` ignores `timeout`, so this wait alone
+// ends a module that loops there, and a long one costs the runtimes job its budget.
+const MODULE_RUN_WAIT = process.versions.deno === undefined ? 60000 : 1000;
 
 /**
  * The thread modules run on, with the port it answers on, the word it flips once
