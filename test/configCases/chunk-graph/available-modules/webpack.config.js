@@ -20,7 +20,7 @@ const scenarios = [
 	"two-growing-parents",
 	"inherited-growth",
 	"late-addition-with-restore",
-	"late-worker-addition",
+	"late-worker-same-name",
 	"late-block-same-parent",
 	"late-existing-module"
 ];
@@ -121,17 +121,20 @@ const check = (scenario, compilation) => {
 			countModule(compilation, "child", "x.js") === 0,
 			'"child" should not contain x.js'
 		);
-	} else if (scenario === "late-worker-addition") {
+	} else if (scenario === "late-worker-same-name") {
+		// A worker of another module named "worker" gets its own entrypoint.
 		expect(
-			chunkHasModule(compilation, "worker", "m.js"),
-			'"worker" should contain m.js'
+			!chunkHasModule(compilation, "worker", "m.js"),
+			'"worker" should not contain m.js of another worker module'
 		);
-		for (const name of ["worker-child", "worker-next"]) {
-			expect(
-				countModule(compilation, name, "m.js") === 0,
-				`"${name}" should inherit m.js from the late worker module`
-			);
-		}
+		expect(
+			countModule(compilation, "worker-child", "m.js") === 1,
+			'"worker-child" should contain m.js'
+		);
+		expect(
+			countModule(compilation, "worker-next", "m.js") === 0,
+			'"worker-next" should inherit m.js from its own worker'
+		);
 	}
 	return failures;
 };
@@ -147,7 +150,7 @@ const getModules = (scenario) => ({
 		${scenario === "early-addition" ? "export const early = () => import(/* webpackChunkName: 'parent' */ './parent-b');" : ""}
 		${scenario === "multiple-parents" ? "export const child = () => import(/* webpackChunkName: 'child' */ './child');" : ""}
 		${scenario === "worker-boundary" ? "export const worker = () => new Worker(/* webpackChunkName: 'worker' */ new URL('./worker', import.meta.url));" : ""}
-		${scenario === "late-worker-addition" ? "export const worker = () => new Worker(/* webpackChunkName: 'worker' */ new URL('./worker-a', import.meta.url));" : ""}
+		${scenario === "late-worker-same-name" ? "export const worker = () => new Worker(/* webpackChunkName: 'worker' */ new URL('./worker-a', import.meta.url));" : ""}
 		${scenario === "two-growing-parents" ? "export const second = () => import(/* webpackChunkName: 'parent2' */ './parent2-a');" : ""}
 		it('maintains available modules: ${scenario}', async () => {
 			// First load the direct path, before executing the late named import.
@@ -178,7 +181,7 @@ const getModules = (scenario) => ({
 			? "export const load = async () => (await import(/* webpackChunkName: 'q' */ './q-b')).load();"
 			: `export const load = () => import(/* webpackChunkName: 'parent' */ './${scenario === "late-existing-module" ? "parent-a" : "parent-b"}');`
 	}
-		${scenario === "late-worker-addition" ? "export const worker = () => new Worker(/* webpackChunkName: 'worker' */ new URL('./worker-b', import.meta.url));" : ""}
+		${scenario === "late-worker-same-name" ? "export const worker = () => new Worker(/* webpackChunkName: 'worker' */ new URL('./worker-b', import.meta.url));" : ""}
 		${scenario === "grow-then-shrink" || scenario === "two-growing-parents" ? "export const later = () => import(/* webpackChunkName: 's' */ './s');" : ""}`,
 	"s.js":
 		scenario === "two-growing-parents"
@@ -232,6 +235,8 @@ module.exports = scenarios.map((scenario, index) => ({
 	},
 	optimization: {
 		splitChunks: false,
+		// The name clash of two workers is an error, still emit to run the case.
+		emitOnErrors: scenario === "late-worker-same-name",
 		minimize: false,
 		concatenateModules: false,
 		usedExports: false,
