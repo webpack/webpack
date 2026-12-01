@@ -200,7 +200,7 @@
     "fast-check": "^4.11.0",
     "file-loader": "^6.0.0",
     "fork-ts-checker-webpack-plugin": "^9.0.2",
-    "glob": "^14.0.6",
+    "glob": "^15.0.0",
     "globals": "^17.6.0",
     "hash-wasm": "^4.9.0",
     "html-loader": "^5.1.0",
