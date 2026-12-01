@@ -1614,10 +1614,15 @@ const threadBehavior = (code, module, watch) => {
 		module && process.versions.deno !== undefined
 			? DENO_MODULE_RUN_WAIT
 			: RUN_WAIT;
-	if (Atomics.wait(runner.answered, 0, 0, wait) === "timed-out") {
-		runner.worker.terminate();
-		behaviorRunner = undefined;
-		return { transcript: null, patched: false };
+	// A wake can be the previous run's late notify, so the word is read again.
+	const until = Date.now() + wait;
+	while (Atomics.load(runner.answered, 0) === 0) {
+		const left = until - Date.now();
+		if (left <= 0 || Atomics.wait(runner.answered, 0, 0, left) === "timed-out") {
+			runner.worker.terminate();
+			behaviorRunner = undefined;
+			return { transcript: null, patched: false };
+		}
 	}
 	const reply = receiveMessageOnPort(runner.port);
 	return reply === undefined
