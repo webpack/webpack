@@ -474,6 +474,14 @@ class FakeElement {
 		return `https://test.cases/path/${value}`;
 	}
 
+	get type() {
+		return this._attributes.type || "";
+	}
+
+	set type(value) {
+		this._attributes.type = value;
+	}
+
 	set src(value) {
 		if (this._type === "script") {
 			this._src = this._toRealUrl(/** @type {string} */ (value));
