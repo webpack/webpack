@@ -42195,7 +42195,10 @@ declare namespace exports {
 					errors?: (string | Error)[];
 				}[]
 			) => { warnings?: (string | Error)[]; errors?: (string | Error)[] };
-			export let decodeDataURI: (uri: string) => null | Buffer;
+			export let decodeDataURI: (
+				uri: string,
+				asText?: boolean
+			) => null | Buffer;
 			export let decodeDataURIPayload: (parsed: ParsedDataURI) => null | string;
 			export let embeddedText: (
 				answer?: string | { code?: string }
