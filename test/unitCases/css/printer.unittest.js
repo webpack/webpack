@@ -2998,26 +2998,1034 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 		return result && result.code;
 	};
 
-	it("prints a rule large enough to stream as written, and what follows it too", () => {
-		// Past the streaming threshold the block is written out as it is read.
+	it("prints a value token, a declaration and a rule as their replacement", () => {
+		const css = fixture(
+			"css",
+			"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-value-token-a"
+		);
+		expect(
+			print(css, { [NodeType.Hash]: (path) => path.replaceWith("blue") })
+		).toBe("a{color:blue;margin-top:1px}b{color:red}");
+		expect(
+			print(css, {
+				[NodeType.Declaration]: (path) => {
+					if (path.name() === "margin-top") path.replaceWith("padding:2px");
+				}
+			})
+		).toBe("a{color:red;padding:2px}b{color:red}");
+		expect(
+			print(css, {
+				[NodeType.QualifiedRule]: (path) => {
+					if (path.source().startsWith("b")) path.replaceWith("i{x:y}");
+				}
+			})
+		).toBe("a{color:red;margin-top:1px}i{x:y}");
+		expect(
+			print(
+				css,
+				{ [NodeType.Hash]: (path) => path.replaceWith("blue") },
+				"beautify"
+			)
+		).toBe("a {\ncolor: blue;\nmargin-top: 1px;\n}b {\ncolor: red;\n}");
+	});
+
+	it("removes a node, in an enter visitor too", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-removes-a-node-in-an"
+				),
+				{
+					[NodeType.Declaration]: {
+						enter: (path) => {
+							if (path.name() === "color") path.remove();
+						}
+					}
+				}
+			)
+		).toBe("a{top:0}");
+	});
+
+	it("minifies what holds a replacement as the source it spells", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-minifies-what-holds-a"
+				),
+				{
+					[NodeType.Hash]: (path) => path.replaceWith("1px")
+				}
+			)
+		).toBe("a,b{margin:1px 0 0}");
+	});
+
+	it("composes a style attribute's declarations as they printed", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: (path) => {
+					if (path.name() === "margin-top") path.replaceWith("padding:0");
+				}
+			})
+			.process(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-composes-a-style"
+				),
+				{ mode: "minify", as: "block-contents" }
+			);
+		expect(result && result.code).toBe(
+			"padding:0;margin-bottom:1px;margin-left:2px;margin-right:2px"
+		);
+	});
+
+	it("prints an edit inside a block or function it writes as written", () => {
+		// A style query and a beautified at-rule prelude print their source as
+		// written, so an edit to a child has to reach that text.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block"
+				),
+				{
+					[NodeType.Ident]: (path) => {
+						if (path.value() === "red") path.setValue("blue");
+					}
+				}
+			)
+		).toBe("@container style(--a: blue ){a{b:c}}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-an-edit-inside-a-block-2"
+				),
+				{ [NodeType.Dimension]: (path) => path.setValue(2) },
+				"beautify"
+			)
+		).toBe("@media (min-width: 2px ) and [x] {\na {\nb: c;\n}\n}");
+	});
+
+	it("refuses an edit from a comment's visitor", () => {
+		// A comment is read from the token stream, not walked as a node.
+		expect(() =>
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-refuses-an-edit-from-a"
+				),
+				{
+					[NodeType.Comment]: (path) => path.replaceWith("/*y*/")
+				}
+			)
+		).toThrow(
+			"css syntax: path.replaceWith() cannot edit from a Comment's visitor, which fires as the source is read"
+		);
+	});
+
+	it("refuses an edit in a rule large enough to stream", () => {
+		// Past the streaming threshold the block is walked as it is read.
 		const css = fixture(
 			"css",
 			"css-syntax-source-processor-replacing-a-node-prints-a-rule-large-enough-to"
 		);
-		const plain = print(css, {});
 		for (const event of ["enter", "exit"]) {
-			expect(
+			expect(() =>
 				print(css, {
 					[NodeType.QualifiedRule]: {
 						[event]: (
 							/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
 						) => {
-							if (path.source().startsWith("a{")) path.replace("z{q:1}");
+							if (path.start() === 0) path.replaceWith("z{q:1}");
 						}
 					}
 				})
-			).toBe(plain);
+			).toThrow("not a block of over 16384 nodes, walked as it parses");
 		}
+	});
+
+	it("prints a custom property's value holding a replacement as one written so", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const visitors = { [NodeType.Hash]: (path) => path.replaceWith("blue") };
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property"
+				),
+				visitors
+			)
+		).toBe("a{--x:foo blue bar(blue);color:blue}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property-2"
+				),
+				visitors,
+				"beautify"
+			)
+		).toBe("a {\n--x: foo  blue bar(blue);\n}");
+		// The walk visits what an edit adds: the replacement's whitespace goes too.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property-3"
+				),
+				{
+					[NodeType.Comma]: (path) => path.replaceWith(" / "),
+					[NodeType.Whitespace]: (path) => path.remove()
+				}
+			)
+		).toBe("a{--x:a/bc;b:x}");
+		// A string the input ran out in is left open, as written.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property-4"
+				),
+				visitors
+			)
+		).toBe('a{--x:blue "open');
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-custom-property-5"
+				),
+				visitors
+			)
+		).toBe("a{--x:a b;--y:c blue}");
+	});
+
+	it("prints a replaced node holding a replaced one as its own replacement", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const visitors = {
+			[NodeType.Hash]: (path) => path.replaceWith("blue"),
+			[NodeType.Declaration]: (path) => {
+				if (path.name() === "color") path.replaceWith("fill:red");
+			}
+		};
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-prints-a-replaced-node"
+				),
+				visitors
+			)
+		).toBe("a{fill:red;top:0}b{x:blue}");
+	});
+
+	it("edits a walk that prints nothing, whose later reads see it", () => {
+		let seen = 0;
+		/** @type {number[]} */
+		const types = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Hash]: (path) => {
+					seen++;
+					path.replaceWith("blue");
+				},
+				[NodeType.Declaration]: {
+					exit: (path) => {
+						types.push(path.type(path.child(0)));
+					}
+				}
+			})
+			.process(
+				fixture(
+					"css",
+					"css-syntax-printing-what-a-visitor-replaced-or-removed-edits-a-walk-that-prints"
+				)
+			);
+		expect(seen).toBe(1);
+		expect(types).toEqual([NodeType.Ident]);
+	});
+});
+
+describe("CssSyntax — node path edits", () => {
+	const { A, Flag } = require("../../../lib/css/syntax-parser");
+
+	/** @typedef {import("../../../lib/css/syntax-parser").CssPath} CssPath */
+
+	/**
+	 * @param {string} css source
+	 * @param {import("../../../lib/css/syntax-parser").CssVisitorMap} visitors visitors
+	 * @param {"minify" | "beautify"} mode print mode
+	 * @param {{ as?: "block-contents" }=} options process options
+	 * @returns {string | undefined} the printed code
+	 */
+	const print = (css, visitors, mode = "minify", options = {}) => {
+		const result = new SourceProcessor()
+			.use(visitors)
+			.process(css, { mode, ...options });
+		return result && result.code;
+	};
+
+	it("puts text in a node's place, beside it and at the end of a field", () => {
+		/** @type {string[]} */
+		const seen = [];
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-puts-text-in-a-node-s-place-beside-it-and-at-the-end"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						seen.push(path.name());
+						if (path.name() === "color") path.insert("after", "top:1px");
+						if (path.name() === "margin") path.replaceWith("padding:0");
+					},
+					[NodeType.QualifiedRule]: (path) => {
+						path.insert(Field.declarations, "z-index:1");
+						path.insert(Field.prelude, ",b");
+					}
+				}
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-puts-text-in-a-node-s-place-beside-it-and-at-the-end-2"
+				),
+				{}
+			)
+		);
+		// The walk visits each node an edit adds, the replacement in its place.
+		expect(seen).toEqual(["color", "top", "margin", "padding", "z-index"]);
+	});
+
+	it("visits a node put behind the walk as soon as the visitor returns", () => {
+		/** @type {string[]} */
+		const seen = [];
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-visits-a-node-put-behind-the-walk-as-soon-as-the"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						seen.push(path.name());
+						if (path.name() === "color") path.insert("before", "x:1");
+					}
+				}
+			)
+		).toBe("a{x:1;color:red}");
+		expect(seen).toEqual(["color", "x"]);
+	});
+
+	it("puts top-level rules beside the one the walk is in, and takes it out", () => {
+		/**
+		 * @param {(path: import("../../../lib/css/syntax-parser").CssNodePath<25>) => void} edit the edit, on the rule `a`
+		 * @returns {string | undefined} the printed code
+		 */
+		const top = (edit) =>
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-puts-top-level-rules-beside-the-one-the-walk-is-in"
+				),
+				{
+					[NodeType.QualifiedRule]: (path) => {
+						if (path.source().startsWith("a")) edit(path);
+					}
+				}
+			);
+		expect(top((path) => path.insert("after", "c{z:1}"))).toBe(
+			"a{color:red}c{z:1}b{x:y}"
+		);
+		expect(top((path) => path.insert("before", "@media print{c{z:1}}"))).toBe(
+			"@media print{c{z:1}}a{color:red}b{x:y}"
+		);
+		expect(top((path) => path.replaceWith("c{z:1}d{w:2}"))).toBe(
+			"c{z:1}d{w:2}b{x:y}"
+		);
+		expect(top((path) => path.remove())).toBe("b{x:y}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-puts-top-level-rules-beside-the-one-the-walk-is-in-2"
+				),
+				{
+					[NodeType.QualifiedRule]: { exit: (path) => path.remove() }
+				}
+			)
+		).toBe("");
+	});
+
+	it("edits a style attribute's declarations", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-edits-a-style-attribute-s-declarations"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						if (path.name() === "color") path.insert("after", "top:1");
+						if (path.name() === "margin") path.remove();
+					}
+				},
+				"minify",
+				{ as: "block-contents" }
+			)
+		).toBe("color:red;top:1");
+	});
+
+	it("moves nodes, and edits from exit visitors", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-moves-nodes-and-edits-from-exit-visitors"
+				),
+				{
+					[NodeType.QualifiedRule]: (path) => {
+						const [color, top] = [
+							path.field(0, Field.declarations),
+							path.field(1, Field.declarations)
+						];
+						path.insert("before", top, color);
+					}
+				},
+				"beautify"
+			)
+		).toBe("a {\ntop: 0;\ncolor: red;\n}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-moves-nodes-and-edits-from-exit-visitors"
+				),
+				{
+					[NodeType.Declaration]: {
+						exit: (path) => {
+							if (path.name() === "top") path.remove();
+						}
+					}
+				}
+			)
+		).toBe("a{color:red}");
+	});
+
+	it("sets names, values and the important flag, which the print writes", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-names-values-and-the-important-flag-which-the"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						if (path.name() === "color") {
+							path.setName("background-color");
+							path.setFlag(Flag.important, true);
+							expect(path.name()).toBe("background-color");
+						}
+					},
+					[NodeType.Ident]: (path) => {
+						if (path.value() === "red") path.setValue("blue");
+					},
+					[NodeType.Dimension]: (path) => {
+						path.setValue(2);
+						path.setName("em");
+						expect(path.value()).toBe(2);
+						expect(path.name()).toBe("em");
+					}
+				}
+			)
+		).toBe("a{background-color:blue!important;width:2em}");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-names-values-and-the-important-flag-which-the-2"
+				),
+				{
+					[NodeType.Hash]: (path) => path.replaceWith("3 4")
+				}
+			)
+		).toBe("a{--x:a 3 4;b:c}");
+	});
+
+	it("sets the value of each token type, which reads back", () => {
+		/** @type {(string | number)[]} */
+		const seen = [];
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-the-value-of-each-token-type-which-reads-back"
+				),
+				{
+					[NodeType.String]: (path) => path.setValue('q"\n'),
+					[NodeType.Hash]: (path) => path.setValue("k"),
+					[NodeType.Number]: (path) => path.setValue(7),
+					[NodeType.Percentage]: (path) => path.setValue(25),
+					[NodeType.Dimension]: (path) => path.setValue(3),
+					[NodeType.Delim]: (path) => path.setValue("-"),
+					[NodeType.Declaration]: {
+						exit: (path) => {
+							for (const child of path.children()) {
+								if (path.type(child) !== NodeType.Whitespace) {
+									seen.push(path.value(child));
+								}
+							}
+						}
+					}
+				}
+			)
+		).toBe("a{b:x'q\"\\a '#k 7 25%3px -}");
+		expect(seen).toEqual(["x", 'q"\n', "k", 7, 25, 3, "-"]);
+	});
+
+	it("sets a url's value, escaping what a url-token cannot hold", () => {
+		const values = ["v", "a b(c)'\"\\d", "\n\u0001\t\u007fé"];
+		/** @type {(string | number)[]} */
+		const seen = [];
+		let i = 0;
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold"
+				),
+				{
+					[NodeType.Url]: (path) => {
+						path.setValue(values[i++]);
+						seen.push(path.value());
+					}
+				}
+			)
+		).toBe("a{b:url(v)url(a\\ b\\(c\\)\\'\\\"\\\\d)url(\\a \\1 \\\t\\7f é)}");
+		expect(seen).toEqual(values);
+	});
+
+	it("clears the important flag and puts rules in a rule's rules", () => {
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-clears-the-important-flag-and-puts-rules-in-a-rule"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						path.setFlag(Flag.important, false);
+					},
+					[NodeType.QualifiedRule]: (path) => {
+						if (path.source().startsWith("a")) {
+							path.insert(Field.rules, "d{e:f}");
+						}
+					}
+				}
+			)
+		).toBe("a{b:c;d{e:f}}");
+	});
+
+	it("grows the store as edits write a rule's lists anew", () => {
+		/** @type {string[]} */
+		const declarations = [];
+		// Each insert writes the list anew: 400 of them outgrow the store a
+		// parse of a small stylesheet leaves.
+		for (let i = 0; i < 400; i++) declarations.push(`y${i}:1`);
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						if (path.name() !== "b") return;
+						for (let i = 0; i < 400; i++) path.insert(Field.value, "x");
+					},
+					[NodeType.QualifiedRule]: (path) => {
+						for (const declaration of declarations) {
+							path.insert(Field.declarations, declaration);
+						}
+					}
+				}
+			)
+		).toBe(`a{b:c${" x".repeat(400)};${declarations.join(";")}}`);
+	});
+
+	it("visits what an edit adds to a rule the walk is done with, printing nothing", () => {
+		/** @type {string[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: (path) => {
+					seen.push(path.name());
+				},
+				[NodeType.Ident]: (path) => {
+					seen.push(String(path.value()));
+				},
+				[NodeType.QualifiedRule]: {
+					exit: (path) => {
+						if (!path.source().startsWith("e")) return;
+						const done = path.field(0, Field.rules, path.parent || 0);
+						path.insert(Field.declarations, "x:y", done);
+						path.insert(
+							Field.value,
+							"z",
+							path.field(0, Field.declarations, done)
+						);
+					}
+				}
+			})
+			.process(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-visits-what-an-edit-adds-to-a-rule-the-walk-is-done-with"
+				)
+			);
+		expect(seen).toEqual(["a", "b", "c", "d", "e", "f", "g", "x", "y", "z"]);
+	});
+
+	it("prints an edited tree as the source it spells", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const hash = { [NodeType.Hash]: (path) => path.replaceWith("blue") };
+		// The walk below reads the new name: a custom property's value is opaque.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells"
+				),
+				{
+					[NodeType.Declaration]: (path) => path.setName("--c")
+				}
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-2"
+				),
+				{}
+			)
+		);
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-3"
+				),
+				{
+					...hash,
+					[NodeType.AtRule]: (path) => path.setName("supports")
+				}
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-4"
+				),
+				{}
+			)
+		);
+		// A kept comment in a value no edit changed is written once.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-5"
+				),
+				hash
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-6"
+				),
+				{}
+			)
+		);
+		// Declarations an edit adds keep their place among the nested rules.
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-prints-an-edited-tree-as-the-source-it-spells-7"
+				),
+				{
+					[NodeType.QualifiedRule]: (path) => {
+						if (path.source().startsWith("a")) {
+							path.insert(Field.declarations, "z:1");
+						}
+					}
+				},
+				"beautify"
+			)
+		).toBe("a {\nb: c;\n&:hover {\nd: e;\n}\nf: g;\nz: 1;\n}");
+	});
+
+	it("writes an edited block, prelude and rule list as their source would", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const hash = { [NodeType.Hash]: (path) => path.replaceWith("blue") };
+		for (const [css, spelled] of [
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-2"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-2"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-3"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-3"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-4"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-4"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-5"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-5"
+				)
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-6"
+				),
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-writes-an-edited-block-prelude-and-rule-list-as-their-spelled-6"
+				)
+			]
+		]) {
+			expect(print(css, hash)).toBe(print(spelled, {}));
+		}
+	});
+
+	it("leaves what the input ran out in open after an edit", () => {
+		/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */
+		const hash = { [NodeType.Hash]: (path) => path.replaceWith("blue") };
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-leaves-what-the-input-ran-out-in-open-after-an-edit"
+				),
+				hash
+			)
+		).toBe("a{x:blue}b{--y:f(a");
+		expect(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-leaves-what-the-input-ran-out-in-open-after-an-edit-2"
+				),
+				hash
+			)
+		).toBe(
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-leaves-what-the-input-ran-out-in-open-after-an-edit-3"
+				),
+				{}
+			)
+		);
+	});
+
+	it("maps an edited rule to where its source stood", () => {
+		/**
+		 * @param {string} css source
+		 * @param {import("../../../lib/css/syntax-parser").CssVisitorMap} visitors visitors
+		 * @returns {string} the mappings
+		 */
+		const mappings = (css, visitors) => {
+			const result = new SourceProcessor()
+				.use(visitors)
+				.process(css, { mode: "minify", source: "s.css", content: css });
+			return /** @type {{ mappings: string }} */ (result.map).mappings;
+		};
+		/** @type {[number, number, number, number][]} */
+		const locs = [];
+		const css = fixture(
+			"css",
+			"css-syntax-node-path-edits-maps-an-edited-rule-to-where-its-source-stood"
+		);
+		expect(
+			mappings(css, {
+				[NodeType.Hash]: (path) => path.replaceWith("blue"),
+				[NodeType.QualifiedRule]: { exit: (path) => locs.push(path.loc()) }
+			})
+		).toBe(
+			mappings(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-maps-an-edited-rule-to-where-its-source-stood-2"
+				),
+				{}
+			)
+		);
+		expect(locs).toEqual([
+			[1, 0, 1, 6],
+			[2, 0, 2, 9],
+			[3, 8, 3, 17]
+		]);
+	});
+
+	it("refuses what the stylesheet cannot hold", () => {
+		/**
+		 * @param {string} css source
+		 * @param {number} type the node type to edit at
+		 * @param {(path: CssPath) => void} edit the edit
+		 * @returns {() => void} the print
+		 */
+		const editing = (css, type, edit) => () =>
+			print(
+				css,
+				/** @type {import("../../../lib/css/syntax-parser").CssVisitorMap} */ ({
+					[type]: edit
+				})
+			);
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold"
+				),
+				NodeType.AtRule,
+				(path) => path.insert(Field.declarations, "a:b")
+			)
+		).toThrow("an AtRule with no block holds no declarations");
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				NodeType.QualifiedRule,
+				(path) => path.insert(Field.declarations, "d{e:f}")
+			)
+		).toThrow('"d{e:f}" does not read as a QualifiedRule\'s declarations');
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				NodeType.Declaration,
+				(path) => path.insert(Field.value, path.parent || 0)
+			)
+		).toThrow("a QualifiedRule cannot be put inside itself");
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				NodeType.Ident,
+				(path) => path.setName("x")
+			)
+		).toThrow("an Ident has no name");
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-5"
+				),
+				NodeType.Number,
+				(path) => path.setValue("x")
+			)
+		).toThrow('a Number holds no "x"');
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-5"
+				),
+				NodeType.Number,
+				(path) => path.setFlag(Flag.integer, false)
+			)
+		).toThrow("a Number's type flag follows from its text");
+		expect(
+			editing(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+				),
+				NodeType.Declaration,
+				(path) => path.setText(Part.value, "x")
+			)
+		).toThrow("a Declaration has no text part 2");
+		const rule = fixture(
+			"css",
+			"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-2"
+		);
+		const number = fixture(
+			"css",
+			"css-syntax-node-path-edits-refuses-what-the-stylesheet-cannot-hold-5"
+		);
+		/** @type {[string, number, (path: CssPath) => void, string][]} */
+		const refusals = [
+			[
+				number,
+				NodeType.Declaration,
+				(path) => path.setValue("x"),
+				"a Declaration has no value an edit sets"
+			],
+			[rule, NodeType.Ident, (path) => path.setValue(1), "an Ident holds no 1"],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold"
+				),
+				NodeType.Url,
+				(path) => path.setValue("\0"),
+				'an Url holds no "\\u0000"'
+			],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-a-url-s-value-escaping-what-a-url-token-cannot-hold"
+				),
+				NodeType.Url,
+				(path) => path.setValue("\uDC00"),
+				'an Url holds no "\\udc00"'
+			],
+			[rule, NodeType.Declaration, (path) => path.setName(""), '"" is no name'],
+			[
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-sets-names-values-and-the-important-flag-which-the"
+				),
+				NodeType.Dimension,
+				(path) => path.setName("e1"),
+				'"e1" is no unit'
+			],
+			[
+				rule,
+				NodeType.Ident,
+				(path) => path.setFlag(Flag.important, true),
+				"an Ident has no flag 1"
+			],
+			[
+				rule,
+				NodeType.Declaration,
+				(path) => path.setFlag(Flag.integer, true),
+				`a Declaration has no flag ${Flag.integer}`
+			],
+			[
+				rule,
+				NodeType.Declaration,
+				(path) => path.insert(Field.rules, "x"),
+				"a Declaration has no field rules"
+			],
+			[
+				rule,
+				NodeType.Declaration,
+				(path) => path.insert(Field.value, 0),
+				"a Declaration's value hold no hole"
+			],
+			[
+				rule,
+				NodeType.QualifiedRule,
+				(path) => path.insert("after", path.field(0, Field.declarations)),
+				"a Stylesheet's rules hold no Declaration"
+			],
+			[
+				rule,
+				NodeType.QualifiedRule,
+				(path) => path.insert(Field.rules, path.field(0, Field.declarations)),
+				"a QualifiedRule's rules hold no Declaration"
+			],
+			[
+				number,
+				NodeType.Declaration,
+				(path) => {
+					const node = path.node;
+					path.remove();
+					path.remove(node);
+				},
+				"the Declaration is not in the tree"
+			]
+		];
+		for (const [css, type, edit, message] of refusals) {
+			expect(editing(css, type, edit)).toThrow(`css syntax: ${message}`);
+		}
+		// A type flag set as its text already reads is no edit.
+		expect(
+			print(number, {
+				[NodeType.Number]: (path) => path.setFlag(Flag.integer, true)
+			})
+		).toBe("a{b:1}");
+	});
+
+	it("refuses an edit to what the print wrote already", () => {
+		expect(() =>
+			print(
+				fixture(
+					"css",
+					"css-syntax-node-path-edits-refuses-an-edit-to-what-the-print-wrote-already"
+				),
+				{
+					[NodeType.Declaration]: (path) => {
+						if (path.name() === "d") {
+							path.setName(
+								"x",
+								path.field(0, Field.declarations, path.parent || 0)
+							);
+						}
+					}
+				}
+			)
+		).toThrow(
+			"a Declaration the walk printed already can no longer be edited; edit it before its exit visitors return"
+		);
+	});
+
+	it("refuses an edit outside a walk", () => {
+		// The CSS path is held to the members every editing path shares.
+		/** @type {import("../../../lib/util/SourceProcessor").NodePathEdits<number, string | number>} */
+		const editing = A;
+		expect(() => editing.remove(1)).toThrow(
+			"css syntax: path.remove() edits only"
+		);
 	});
 });
 
