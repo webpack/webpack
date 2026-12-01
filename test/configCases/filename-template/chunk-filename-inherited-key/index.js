@@ -1,5 +1,5 @@
-// the deterministic id of the unnamed chunk `./c`
-const UNNAMED_ID = 964;
+// the id the config's plugin gives the unnamed chunk `./c`
+const UNNAMED_ID = "unnamed";
 
 it("should not read an inherited key as the file name of an unnamed chunk", async () => {
 	expect(__webpack_get_script_filename__(UNNAMED_ID)).toBe(`${UNNAMED_ID}.js`);

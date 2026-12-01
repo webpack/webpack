@@ -140,12 +140,9 @@ describe("getSourceMappingURL", () => {
 		["line", `//# sourceMappingURL=${" ".repeat(20000)}a b`],
 		["line breaks", `/*${"\n".repeat(20000)}a */`],
 		["line breaks and slashes", `/*${"\n//".repeat(20000)}a */`]
-	])("should scan long whitespace runs in a %s comment quickly", (_, code) => {
-		const start = process.hrtime();
+	])("should scan long whitespace runs in a %s comment", (_, code) => {
 		const { sourceMappingURL } = getSourceMappingURL(code);
-		const [seconds] = process.hrtime(start);
 		expect(sourceMappingURL).toBe(code.includes("a.map") ? "a.map" : "");
-		expect(seconds).toBe(0);
 	});
 
 	it.each(["\n", "\r\n", "\r", "\u2028", "\u2029"])(

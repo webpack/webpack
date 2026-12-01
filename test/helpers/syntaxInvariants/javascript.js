@@ -1230,6 +1230,9 @@ const STRAY_TERMINATIONS = process.versions.deno !== undefined;
 // The timer callbacks a run fires once its own code returns: enough for a
 // chain of timeouts, short of an interval nothing clears.
 const BEHAVIOR_MAX_TIMERS = 100;
+// The lines a run prints before it is taken as looping, so one that prints in a
+// loop cannot fill the heap before its timeout ends it.
+const BEHAVIOR_MAX_LINES = 10000;
 // The CPU time this thread has spent, which a machine busy elsewhere or paused
 // does not add to; Node.js before 23.9 reads only the whole process's.
 const cpuTime =
@@ -1354,11 +1357,18 @@ const runBehavior = (code, timeout, module, watch) => {
 	const show = (value) =>
 		typeof value === "function" ? "[function]" : String(value);
 	let timed = false;
+	let flooded = false;
 	const context = vm.createContext(
 		{
 			console: {
-				log: (/** @type {unknown[]} */ ...values) =>
-					lines.push(values.map(show).join(" "))
+				// Answers the line count, as the fixtures' recorded runs read it.
+				log: (/** @type {unknown[]} */ ...values) => {
+					if (lines.length < BEHAVIOR_MAX_LINES) {
+						return lines.push(values.map(show).join(" "));
+					}
+					flooded = true;
+					return lines.length;
+				}
 			},
 			[TIMER_HOOK]: () => {
 				timed = true;
@@ -1383,12 +1393,12 @@ const runBehavior = (code, timeout, module, watch) => {
 		: () => false;
 	/**
 	 * @param {string | null | undefined} transcript what the run answers
-	 * @returns {BehaviorAnswer} it, with whether the program patched a built-in
+	 * @returns {BehaviorAnswer} it, with whether the program patched a built-in, or a timeout where it printed too much
 	 */
-	const answer = (transcript) => ({
-		transcript,
-		patched: typeof transcript === "string" && patched()
-	});
+	const answer = (transcript) =>
+		flooded
+			? { transcript: null, patched: false }
+			: { transcript, patched: typeof transcript === "string" && patched() };
 	/**
 	 * @param {unknown} error what a step threw
 	 * @param {string=} verb how the transcript notes it
@@ -1531,56 +1541,61 @@ const behaviorHere = (code, module, watch) => {
 	}
 };
 
-// Module runs a worker makes before it is replaced: V8 never collects a context
-// a module was compiled in, about 150 KB each, so they go with their thread.
-const MODULE_RUNS_PER_WORKER = 500;
+// Runs a worker makes before it is replaced: V8 never collects a context a
+// module was compiled in, about 150 KB each, and a program may switch off V8's
+// fast paths for its thread, as `Array.prototype[Symbol.isConcatSpreadable]` does.
+const RUNS_PER_WORKER = 500;
 // How long a worker's answer is waited for: past every retry `behaviorHere` makes.
-const MODULE_RUN_WAIT = 60000;
+const RUN_WAIT = 60000;
+// WORKAROUND(deno): its module `evaluate` ignores `timeout`, so this wait alone
+// ends a module that loops there, and a long one costs the runtimes job its budget.
+const DENO_MODULE_RUN_WAIT = 1000;
 
 /**
- * The thread modules run on, with the port it answers on, the word it flips once
+ * The thread programs run on, with the port it answers on, the word it flips once
  * it has, and how many runs it has made.
- * @typedef {object} ModuleRunner
+ * @typedef {object} BehaviorRunner
  * @property {import("worker_threads").Worker} worker the thread
  * @property {import("worker_threads").MessagePort} port where it answers
  * @property {Int32Array} answered 1 once it has answered the last run
  * @property {number} runs how many runs it has made
  */
 
-/** @type {ModuleRunner | undefined} */
-let moduleRunner;
+/** @type {BehaviorRunner | undefined} */
+let behaviorRunner;
 
 /**
- * The code a module runner's thread runs: each message is a module and whether
- * to watch the built-ins, answered once the word is flipped.
+ * The code a behavior runner's thread runs: each message is a program, whether
+ * it is a module and whether to watch the built-ins, answered once the word is flipped.
  * @returns {string} the worker's source
  */
-const moduleRunnerSource = () =>
+const behaviorRunnerSource = () =>
 	"const { workerData } = require('worker_threads');" +
 	`const { behaviorOf } = require(${JSON.stringify(__filename)});` +
 	"const { port, answered } = workerData;" +
-	"port.on('message', ([code, watch]) => {" +
-	"let reply; try { reply = behaviorOf(code, true, watch); } catch (_error) { reply = { transcript: undefined, patched: false }; }" +
+	"port.on('message', ([code, module, watch]) => {" +
+	"let reply; try { reply = behaviorOf(code, module, watch); } catch (_error) { reply = { transcript: undefined, patched: false }; }" +
 	"port.postMessage(reply); Atomics.store(answered, 0, 1); Atomics.notify(answered, 0); });";
 
 /**
- * {@link behaviorOf} of a module, on a thread of its own that is replaced
- * every {@link MODULE_RUNS_PER_WORKER} runs, waited for synchronously.
- * @param {string} code the module
+ * {@link behaviorOf} on a thread of its own that is replaced every
+ * {@link RUNS_PER_WORKER} runs, waited for synchronously.
+ * @param {string} code the program
+ * @param {boolean} module whether it is a module
  * @param {boolean} watch whether to read what it replaces of the built-ins
  * @returns {BehaviorAnswer} what it answers
  */
-const moduleBehavior = (code, watch) => {
+const threadBehavior = (code, module, watch) => {
 	const { MessageChannel, Worker, receiveMessageOnPort } = require("worker_threads");
 
-	if (moduleRunner !== undefined && moduleRunner.runs >= MODULE_RUNS_PER_WORKER) {
-		moduleRunner.worker.terminate();
-		moduleRunner = undefined;
+	if (behaviorRunner !== undefined && behaviorRunner.runs >= RUNS_PER_WORKER) {
+		behaviorRunner.worker.terminate();
+		behaviorRunner = undefined;
 	}
-	if (moduleRunner === undefined) {
+	if (behaviorRunner === undefined) {
 		const { port1, port2 } = new MessageChannel();
 		const answered = new Int32Array(new SharedArrayBuffer(4));
-		const worker = new Worker(moduleRunnerSource(), {
+		const worker = new Worker(behaviorRunnerSource(), {
 			eval: true,
 			// Without the flag's warning on every new thread.
 			execArgv: ["--experimental-vm-modules", "--no-warnings"],
@@ -1589,16 +1604,25 @@ const moduleBehavior = (code, watch) => {
 		});
 		worker.unref();
 		port1.unref();
-		moduleRunner = { worker, port: port1, answered, runs: 0 };
+		behaviorRunner = { worker, port: port1, answered, runs: 0 };
 	}
-	const runner = moduleRunner;
+	const runner = behaviorRunner;
 	runner.runs++;
 	Atomics.store(runner.answered, 0, 0);
-	runner.port.postMessage([code, watch]);
-	if (Atomics.wait(runner.answered, 0, 0, MODULE_RUN_WAIT) === "timed-out") {
-		runner.worker.terminate();
-		moduleRunner = undefined;
-		return { transcript: null, patched: false };
+	runner.port.postMessage([code, module, watch]);
+	const wait =
+		module && process.versions.deno !== undefined
+			? DENO_MODULE_RUN_WAIT
+			: RUN_WAIT;
+	// A wake can be the previous run's late notify, so the word is read again.
+	const until = Date.now() + wait;
+	while (Atomics.load(runner.answered, 0) === 0) {
+		const left = until - Date.now();
+		if (left <= 0 || Atomics.wait(runner.answered, 0, 0, left) === "timed-out") {
+			runner.worker.terminate();
+			behaviorRunner = undefined;
+			return { transcript: null, patched: false };
+		}
 	}
 	const reply = receiveMessageOnPort(runner.port);
 	return reply === undefined
@@ -1626,12 +1650,18 @@ const behaviorOf = (code, module, watch = false) => {
 	if (process.versions.bun !== undefined && MAKES_PROMISES.test(code)) {
 		return { transcript: undefined, patched: false };
 	}
-	if (!module || !require("worker_threads").isMainThread) {
+	// WHY: a program can switch off V8's fast paths for its whole isolate, which
+	// `delete` and a new context do not undo, so it runs on a thread of its own;
+	// Bun, whose engine has no such switch, runs scripts here.
+	if (
+		!require("worker_threads").isMainThread ||
+		(!module && process.versions.bun !== undefined)
+	) {
 		return behaviorHere(code, module, watch);
 	}
-	// Run without the flag, or by a runtime without `vm` modules, no thread is started.
-	return runsModules()
-		? moduleBehavior(code, watch)
+	// Run without the flag, or by a runtime without `vm` modules, no module runs.
+	return !module || runsModules()
+		? threadBehavior(code, module, watch)
 		: { transcript: undefined, patched: false };
 };
 

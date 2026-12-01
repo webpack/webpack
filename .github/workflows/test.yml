@@ -560,6 +560,8 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   # Run webpack's test suite under Deno and Bun (spec validation suites excluded).
+  # Deno also leaves out the syntax invariant suites, which `unit` and Bun run:
+  # in CI they take it over 45 minutes and starve the watch tests beside them.
   runtimes:
     needs: [lint, basic, unit]
     strategy:
@@ -567,8 +569,7 @@ jobs:
       matrix:
         runtime: [deno, bun]
     runs-on: ubuntu-latest
-    # The expanded JavaScript fixture corpus can exceed the old Deno budget.
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
