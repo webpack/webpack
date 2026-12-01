@@ -1294,6 +1294,11 @@ declare abstract class BasicEvaluatedExpression {
 	): BasicEvaluatedExpression;
 
 	/**
+	 * Whether this expression's node was parsed from the same code as another's.
+	 */
+	isFromSourceOf(other: BasicEvaluatedExpression): boolean;
+
+	/**
 	 * Set's the expression to a node of a syntax tree, its object made only
 	 * when `expression` is first read.
 	 */

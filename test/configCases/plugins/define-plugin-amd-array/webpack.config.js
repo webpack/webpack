@@ -13,7 +13,9 @@ module.exports = {
 			LOCAL_DEPS: '["./dep"]',
 			SPECIAL_DEPS: '["exports", "require"]',
 			// Item offsets in the defined code fall inside the identifier's span
-			A_LONG_DEFINED_DEPENDENCY_LIST: '[       "./a", "./b"]'
+			A_LONG_DEFINED_DEPENDENCY_LIST: '[       "./a", "./b"]',
+			// Item offsets in the defined code equal the identifier's span
+			DEPSX: '[     "./a"]'
 		})
 	]
 };

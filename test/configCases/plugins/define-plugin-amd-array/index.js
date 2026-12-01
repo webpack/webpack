@@ -42,3 +42,7 @@ it("should give the module's exports to a defined require array", () => {
 it("should load a defined define array whose item offsets fall in its name", () => {
 	expect(require("./padded")).toBe("ab");
 });
+
+it("should load a defined define array whose item offsets equal its name", () => {
+	expect(require("./exact")).toBe("a");
+});
