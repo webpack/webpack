@@ -854,11 +854,19 @@ const cssTreeTree = (css) => {
 				}
 				events.close(block ? "}" : "");
 			} else if (node.type === "Declaration") {
+				// css-tree stores other `!`-ident suffixes in important as strings,
+				// but only `!important` is a flag; the rest belongs to the value.
+				const important =
+					node.important === true ||
+					(typeof node.important === "string" &&
+						cssTree.ident.decode(node.important).toLowerCase() === "important");
 				declaration(
 					events,
 					node.property,
-					source(node.value),
-					node.important,
+					node.important === false || important
+						? source(node.value)
+						: css.slice(node.value.loc.start.offset, node.loc.end.offset),
+					important,
 					cssTree.ident.decode
 				);
 			} else if (node.type === "Raw") {
