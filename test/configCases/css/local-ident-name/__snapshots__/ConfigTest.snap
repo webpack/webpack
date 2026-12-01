@@ -14,25 +14,25 @@ Object {
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 2`] = `
 Object {
-  "btn--info_is-disabled_1": "IFi2Y1",
-  "btn-info_is-disabled": "KrqLlq",
-  "color-red": "--DeicrI",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "color-red": "--S33ErN",
   "foo": "bar",
-  "foo_bar": "fXKKeh",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
-  "simple": "BTbMAh",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 3`] = `
 Object {
-  "btn--info_is-disabled_1": "_228W8K-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "DhvxvG-btn-info_is-disabled",
-  "color-red": "--_lvU1k-color-red",
+  "btn--info_is-disabled_1": "DehCYa-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "js36Eu-btn-info_is-disabled",
+  "color-red": "--S33ErN-color-red",
   "foo": "bar",
-  "foo_bar": "uKJpHY-foo_bar",
+  "foo_bar": "_1GB0u9-foo_bar",
   "my-btn-info_is-disabled": "value",
-  "simple": "_0P_xqP-simple",
+  "simple": "_1V_WQw-simple",
 }
 `;
 
@@ -86,13 +86,13 @@ Object {
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 8`] = `
 Object {
-  "btn--info_is-disabled_1": "tgsjdmmcabgyhove-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "bjqahratuciglpyn-btn-info_is-disabled",
-  "color-red": "--bgrnnfrltrvjzeit-color-red",
+  "btn--info_is-disabled_1": "brpgfaarpxosrfby-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "vkxiiddljndhabmv-btn-info_is-disabled",
+  "color-red": "--inhzkzcmkupxocra-color-red",
   "foo": "bar",
-  "foo_bar": "bcknxregveukxgtu-foo_bar",
+  "foo_bar": "hftjovnyqtayazjs-foo_bar",
   "my-btn-info_is-disabled": "value",
-  "simple": "cczbhihlbtjmqesr-simple",
+  "simple": "edtngnvlrabugxrk-simple",
 }
 `;
 
@@ -110,25 +110,25 @@ Object {
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 10`] = `
 Object {
-  "btn--info_is-disabled_1": "RNWz-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "_1QJb-btn-info_is-disabled",
-  "color-red": "--NdC5-color-red",
+  "btn--info_is-disabled_1": "DehC-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "js36-btn-info_is-disabled",
+  "color-red": "--S33E-color-red",
   "foo": "bar",
-  "foo_bar": "YXxs-foo_bar",
+  "foo_bar": "_1GB0-foo_bar",
   "my-btn-info_is-disabled": "value",
-  "simple": "Ds_B-simple",
+  "simple": "_1V_W-simple",
 }
 `;
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 11`] = `
 Object {
-  "btn--info_is-disabled_1": "btn--info_is-disabled_1__CATMK",
-  "btn-info_is-disabled": "btn-info_is-disabled__oDuLA",
-  "color-red": "--color-red__ufedo",
+  "btn--info_is-disabled_1": "btn--info_is-disabled_1__DehCY",
+  "btn-info_is-disabled": "btn-info_is-disabled__js36E",
+  "color-red": "--color-red__S33Er",
   "foo": "bar",
-  "foo_bar": "foo_bar__blo73",
+  "foo_bar": "foo_bar__1GB0u",
   "my-btn-info_is-disabled": "value",
-  "simple": "simple__bJYIb",
+  "simple": "simple__1V/WQ",
 }
 `;
 
@@ -146,13 +146,13 @@ Object {
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 13`] = `
 Object {
-  "btn--info_is-disabled_1": "btn--info_is-disabled_1__ZTi_c",
-  "btn-info_is-disabled": "btn-info_is-disabled__fowf8",
-  "color-red": "--color-red__rgLJQ",
+  "btn--info_is-disabled_1": "btn--info_is-disabled_1__DehCY",
+  "btn-info_is-disabled": "btn-info_is-disabled__js36E",
+  "color-red": "--color-red__S33Er",
   "foo": "bar",
-  "foo_bar": "foo_bar__OSiNn",
+  "foo_bar": "foo_bar__1GB0u",
   "my-btn-info_is-disabled": "value",
-  "simple": "simple__XKVrb",
+  "simple": "simple__1V_WQ",
 }
 `;
 
@@ -182,25 +182,25 @@ Object {
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 16`] = `
 Object {
-  "btn--info_is-disabled_1": "IFi2Y1",
-  "btn-info_is-disabled": "KrqLlq",
-  "color-red": "--DeicrI",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "color-red": "--S33ErN",
   "foo": "bar",
-  "foo_bar": "fXKKeh",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
-  "simple": "BTbMAh",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 17`] = `
 Object {
-  "btn--info_is-disabled_1": "_228W8K-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "DhvxvG-btn-info_is-disabled",
-  "color-red": "--_lvU1k-color-red",
+  "btn--info_is-disabled_1": "DehCYa-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "js36Eu-btn-info_is-disabled",
+  "color-red": "--S33ErN-color-red",
   "foo": "bar",
-  "foo_bar": "uKJpHY-foo_bar",
+  "foo_bar": "_1GB0u9-foo_bar",
   "my-btn-info_is-disabled": "value",
-  "simple": "_0P_xqP-simple",
+  "simple": "_1V_WQw-simple",
 }
 `;
 
@@ -254,13 +254,13 @@ Object {
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 22`] = `
 Object {
-  "btn--info_is-disabled_1": "tgsjdmmcabgyhove-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "bjqahratuciglpyn-btn-info_is-disabled",
-  "color-red": "--bgrnnfrltrvjzeit-color-red",
+  "btn--info_is-disabled_1": "brpgfaarpxosrfby-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "vkxiiddljndhabmv-btn-info_is-disabled",
+  "color-red": "--inhzkzcmkupxocra-color-red",
   "foo": "bar",
-  "foo_bar": "bcknxregveukxgtu-foo_bar",
+  "foo_bar": "hftjovnyqtayazjs-foo_bar",
   "my-btn-info_is-disabled": "value",
-  "simple": "cczbhihlbtjmqesr-simple",
+  "simple": "edtngnvlrabugxrk-simple",
 }
 `;
 
@@ -278,25 +278,25 @@ Object {
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 24`] = `
 Object {
-  "btn--info_is-disabled_1": "RNWz-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "_1QJb-btn-info_is-disabled",
-  "color-red": "--NdC5-color-red",
+  "btn--info_is-disabled_1": "DehC-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "js36-btn-info_is-disabled",
+  "color-red": "--S33E-color-red",
   "foo": "bar",
-  "foo_bar": "YXxs-foo_bar",
+  "foo_bar": "_1GB0-foo_bar",
   "my-btn-info_is-disabled": "value",
-  "simple": "Ds_B-simple",
+  "simple": "_1V_W-simple",
 }
 `;
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 25`] = `
 Object {
-  "btn--info_is-disabled_1": "btn--info_is-disabled_1__CATMK",
-  "btn-info_is-disabled": "btn-info_is-disabled__oDuLA",
-  "color-red": "--color-red__ufedo",
+  "btn--info_is-disabled_1": "btn--info_is-disabled_1__DehCY",
+  "btn-info_is-disabled": "btn-info_is-disabled__js36E",
+  "color-red": "--color-red__S33Er",
   "foo": "bar",
-  "foo_bar": "foo_bar__blo73",
+  "foo_bar": "foo_bar__1GB0u",
   "my-btn-info_is-disabled": "value",
-  "simple": "simple__bJYIb",
+  "simple": "simple__1V/WQ",
 }
 `;
 
@@ -314,13 +314,13 @@ Object {
 
 exports[`ConfigTestCases css local-ident-name exported tests should have correct local ident for css export locals 27`] = `
 Object {
-  "btn--info_is-disabled_1": "btn--info_is-disabled_1__ZTi_c",
-  "btn-info_is-disabled": "btn-info_is-disabled__fowf8",
-  "color-red": "--color-red__rgLJQ",
+  "btn--info_is-disabled_1": "btn--info_is-disabled_1__DehCY",
+  "btn-info_is-disabled": "btn-info_is-disabled__js36E",
+  "color-red": "--color-red__S33Er",
   "foo": "bar",
-  "foo_bar": "foo_bar__OSiNn",
+  "foo_bar": "foo_bar__1GB0u",
   "my-btn-info_is-disabled": "value",
-  "simple": "simple__XKVrb",
+  "simple": "simple__1V_WQ",
 }
 `;
 

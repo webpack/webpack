@@ -15,14 +15,14 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: as-is 2`] = `
 Object {
-  "btn--info_is-disabled_1": "h0uRfl",
-  "btn-info_is-disabled": "VKLzea",
-  "class": "_9X1uz4",
-  "default": "IIfZUH",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "DW60ly",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
-  "simple": "nQadhD",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -41,14 +41,14 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: as-is 4`] = `
 Object {
-  "btn--info_is-disabled_1": "h0uRfl",
-  "btn-info_is-disabled": "VKLzea",
-  "class": "_9X1uz4",
-  "default": "IIfZUH",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "DW60ly",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
-  "simple": "nQadhD",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -71,18 +71,18 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case 2`] = `
 Object {
-  "btn--info_is-disabled_1": "_9rzO2d",
-  "btn-info_is-disabled": "qbZx0Y",
-  "btnInfoIsDisabled": "qbZx0Y",
-  "btnInfoIsDisabled1": "_9rzO2d",
-  "class": "uLj_ZJ",
-  "default": "HBbwDb",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "btnInfoIsDisabled": "js36Eu",
+  "btnInfoIsDisabled1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "fooBar": "Kz9Lkr",
-  "foo_bar": "Kz9Lkr",
+  "fooBar": "_1GB0u9",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
   "myBtnInfoIsDisabled": "value",
-  "simple": "bhkrbv",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -105,18 +105,18 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case 4`] = `
 Object {
-  "btn--info_is-disabled_1": "_9rzO2d",
-  "btn-info_is-disabled": "qbZx0Y",
-  "btnInfoIsDisabled": "qbZx0Y",
-  "btnInfoIsDisabled1": "_9rzO2d",
-  "class": "uLj_ZJ",
-  "default": "HBbwDb",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "btnInfoIsDisabled": "js36Eu",
+  "btnInfoIsDisabled1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "fooBar": "Kz9Lkr",
-  "foo_bar": "Kz9Lkr",
+  "fooBar": "_1GB0u9",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
   "myBtnInfoIsDisabled": "value",
-  "simple": "bhkrbv",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -135,14 +135,14 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case-only 2`] = `
 Object {
-  "btnInfoIsDisabled": "rr2V3k",
-  "btnInfoIsDisabled1": "ikUaHx",
-  "class": "NKUbIN",
-  "default": "uj_jzV",
+  "btnInfoIsDisabled": "js36Eu",
+  "btnInfoIsDisabled1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "fooBar": "UPc_7Z",
+  "fooBar": "_1GB0u9",
   "myBtnInfoIsDisabled": "value",
-  "simple": "BbWfGD",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -161,14 +161,14 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case-only 4`] = `
 Object {
-  "btnInfoIsDisabled": "rr2V3k",
-  "btnInfoIsDisabled1": "ikUaHx",
-  "class": "NKUbIN",
-  "default": "uj_jzV",
+  "btnInfoIsDisabled": "js36Eu",
+  "btnInfoIsDisabled1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "fooBar": "UPc_7Z",
+  "fooBar": "_1GB0u9",
   "myBtnInfoIsDisabled": "value",
-  "simple": "BbWfGD",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -190,17 +190,17 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes 2`] = `
 Object {
-  "btn--info_is-disabled_1": "aM7U7f",
-  "btn-info_is-disabled": "c5a9L4",
-  "btnInfo_isDisabled": "c5a9L4",
-  "btnInfo_isDisabled_1": "aM7U7f",
-  "class": "aIIX50",
-  "default": "bCs1Ll",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "btnInfo_isDisabled": "js36Eu",
+  "btnInfo_isDisabled_1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "HLzPse",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
   "myBtnInfo_isDisabled": "value",
-  "simple": "G-zpOE",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -222,17 +222,17 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes 4`] = `
 Object {
-  "btn--info_is-disabled_1": "aM7U7f",
-  "btn-info_is-disabled": "c5a9L4",
-  "btnInfo_isDisabled": "c5a9L4",
-  "btnInfo_isDisabled_1": "aM7U7f",
-  "class": "aIIX50",
-  "default": "bCs1Ll",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "btnInfo_isDisabled": "js36Eu",
+  "btnInfo_isDisabled_1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "HLzPse",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
   "myBtnInfo_isDisabled": "value",
-  "simple": "G-zpOE",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -251,14 +251,14 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes-only 2`] = `
 Object {
-  "btnInfo_isDisabled": "_3VwvU_",
-  "btnInfo_isDisabled_1": "ngZgl6",
-  "class": "tKttCk",
-  "default": "ovH3w9",
+  "btnInfo_isDisabled": "js36Eu",
+  "btnInfo_isDisabled_1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "NfxY76",
+  "foo_bar": "_1GB0u9",
   "myBtnInfo_isDisabled": "value",
-  "simple": "edJxRs",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -277,14 +277,14 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes-only 4`] = `
 Object {
-  "btnInfo_isDisabled": "_3VwvU_",
-  "btnInfo_isDisabled_1": "ngZgl6",
-  "class": "tKttCk",
-  "default": "ovH3w9",
+  "btnInfo_isDisabled": "js36Eu",
+  "btnInfo_isDisabled_1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "NfxY76",
+  "foo_bar": "_1GB0u9",
   "myBtnInfo_isDisabled": "value",
-  "simple": "edJxRs",
+  "simple": "_1V_WQw",
 }
 `;
 
@@ -303,14 +303,14 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper 2`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "cfm2eH",
-  "BTN-INFO_IS-DISABLED": "_12JMcC",
-  "CLASS": "Cu1Zz_",
-  "DEFAULT": "THLMmw",
+  "BTN--INFO_IS-DISABLED_1": "DehCYa",
+  "BTN-INFO_IS-DISABLED": "js36Eu",
+  "CLASS": "Q0FGvN",
+  "DEFAULT": "wHijJZ",
   "FOO": "bar",
-  "FOO_BAR": "_4V_kEI",
+  "FOO_BAR": "_1GB0u9",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "mp6qN-",
+  "SIMPLE": "_1V_WQw",
 }
 `;
 
@@ -329,14 +329,14 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper 4`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "cfm2eH",
-  "BTN-INFO_IS-DISABLED": "_12JMcC",
-  "CLASS": "Cu1Zz_",
-  "DEFAULT": "THLMmw",
+  "BTN--INFO_IS-DISABLED_1": "DehCYa",
+  "BTN-INFO_IS-DISABLED": "js36Eu",
+  "CLASS": "Q0FGvN",
+  "DEFAULT": "wHijJZ",
   "FOO": "bar",
-  "FOO_BAR": "_4V_kEI",
+  "FOO_BAR": "_1GB0u9",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "mp6qN-",
+  "SIMPLE": "_1V_WQw",
 }
 `;
 
@@ -355,14 +355,14 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper-and-no-named-export 2`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "UQMUwM",
-  "BTN-INFO_IS-DISABLED": "GOxKnM",
-  "CLASS": "dqpRO6",
-  "DEFAULT": "KhRR3n",
+  "BTN--INFO_IS-DISABLED_1": "DehCYa",
+  "BTN-INFO_IS-DISABLED": "js36Eu",
+  "CLASS": "Q0FGvN",
+  "DEFAULT": "wHijJZ",
   "FOO": "bar",
-  "FOO_BAR": "f936Ne",
+  "FOO_BAR": "_1GB0u9",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "Tmwxxn",
+  "SIMPLE": "_1V_WQw",
 }
 `;
 
@@ -381,13 +381,13 @@ Object {
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper-and-no-named-export 4`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "UQMUwM",
-  "BTN-INFO_IS-DISABLED": "GOxKnM",
-  "CLASS": "dqpRO6",
-  "DEFAULT": "KhRR3n",
+  "BTN--INFO_IS-DISABLED_1": "DehCYa",
+  "BTN-INFO_IS-DISABLED": "js36Eu",
+  "CLASS": "Q0FGvN",
+  "DEFAULT": "wHijJZ",
   "FOO": "bar",
-  "FOO_BAR": "f936Ne",
+  "FOO_BAR": "_1GB0u9",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "Tmwxxn",
+  "SIMPLE": "_1V_WQw",
 }
 `;
