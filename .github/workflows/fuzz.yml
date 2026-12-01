@@ -4,7 +4,8 @@ name: Fuzz
 # a red run here is a new syntax bug, reproducible from the seed it prints.
 on:
   schedule:
-    - cron: "23 3 * * *"
+    # Days 1, 4, …, 31 of each month: a month's end shortens one gap.
+    - cron: "23 3 */3 * *"
   workflow_dispatch:
     inputs:
       seed:
@@ -14,6 +15,10 @@ on:
         description: Generated sources per syntax
         required: false
         default: "20000"
+      findings:
+        description: Distinct findings to search for per syntax
+        required: false
+        default: "5"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -66,39 +71,55 @@ jobs:
         env:
           FUZZ_SEED: ${{ steps.seed.outputs.seed }}
           FUZZ_RUNS: ${{ inputs.runs || '20000' }}
-          FUZZ_REPORT: ${{ runner.temp }}/fuzz-report.md
+          FUZZ_FINDINGS: ${{ inputs.findings || '5' }}
+          FUZZ_REPORT: ${{ runner.temp }}/fuzz-report.json
 
-      # A nightly failure is a new bug nobody watches for: file it, or add to the
-      # open issue for this syntax. A manual replay reports to whoever started it.
-      - name: Open an issue
+      # A scheduled failure is a new bug nobody watches for: file one issue per
+      # distinct finding, or add to the open one with its title. A manual replay
+      # reports to whoever started it.
+      - name: Open issues
         if: failure() && steps.fuzz.outcome == 'failure' && github.event_name == 'schedule'
         shell: bash
         run: |
-          title="Fuzz: ${SYNTAX} syntax bug found"
-          {
-            echo "The nightly \`Fuzz\` run found a ${SYNTAX} source that breaks an invariant: ${RUN_URL}"
-            echo
-            echo "Replay: \`FUZZ_SEED=${SEED} FUZZ_RUNS=${RUNS} yarn test:base --testPathPatterns=\"unitCases/${SYNTAX}/fuzz\" --testTimeout=3000000\`"
-            echo
-            if [ -f "$REPORT" ]; then
-              cat "$REPORT"
-            else
-              echo "The run wrote no report: it timed out or crashed outside a generated source."
-            fi
-            echo
-            echo "Fix: add the shrunk source as a fixture, or a \`known\` entry if it is no bug (TESTING_DOCS.md, Fuzzing)."
-          } > issue.md
-          number="$(gh issue list --state open --search "\"${title}\" in:title" --json number --jq '.[0].number')"
-          if [ -n "$number" ]; then
-            gh issue comment "$number" --body-file issue.md
-          else
-            gh issue create --title "$title" --body-file issue.md
+          if [ ! -f "$REPORT" ]; then
+            echo '[{"finding":"no report","body":"The run wrote no report: it timed out or crashed outside a generated source."}]' > "$REPORT"
           fi
+          # One finding that fails to file leaves the others to file.
+          failed=0
+          count="$(jq length "$REPORT")"
+          for index in $(seq 0 $((count - 1))); do
+            finding="$(jq -r ".[$index].finding" "$REPORT")"
+            title="Fuzz: ${SYNTAX} ${finding}"
+            {
+              echo "The scheduled \`Fuzz\` run found a ${SYNTAX} source that breaks an invariant: ${RUN_URL}"
+              echo
+              echo "Replay: \`FUZZ_SEED=${SEED} FUZZ_RUNS=${RUNS} FUZZ_FINDINGS=${FINDINGS} yarn test:base --testPathPatterns=\"unitCases/${SYNTAX}/fuzz\" --testTimeout=3000000\`"
+              echo
+              jq -r ".[$index].body" "$REPORT"
+              echo
+              echo "Fix: add the shrunk source as a fixture, or a \`known\` entry if it is no bug (TESTING_DOCS.md, Fuzzing)."
+            } > issue.md
+            # Every open issue, matched on the exact title: a crash message can
+            # hold the `"` a quoted search phrase would end on. A failed lookup
+            # files nothing rather than a duplicate.
+            if ! numbers="$(TITLE="$title" gh api --paginate "repos/${GH_REPO}/issues?state=open&per_page=100" --jq '.[] | select(.pull_request == null and .title == env.TITLE) | .number')"; then
+              failed=1
+              continue
+            fi
+            number="${numbers%%$'\n'*}"
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body-file issue.md || failed=1
+            else
+              gh issue create --title "$title" --body-file issue.md || failed=1
+            fi
+          done
+          exit "$failed"
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           SYNTAX: ${{ matrix.syntax }}
-          REPORT: ${{ runner.temp }}/fuzz-report.md
+          REPORT: ${{ runner.temp }}/fuzz-report.json
           SEED: ${{ steps.seed.outputs.seed }}
           RUNS: ${{ inputs.runs || '20000' }}
+          FINDINGS: ${{ inputs.findings || '5' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
