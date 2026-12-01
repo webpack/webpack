@@ -475,7 +475,9 @@ class FakeElement {
 	}
 
 	get type() {
-		return this._attributes.type || "";
+		// A script reads an absent `type` as "", which the chunk loader matches
+		if (this._type === "script") return this._attributes.type || "";
+		return this._attributes.type;
 	}
 
 	set type(value) {
