@@ -28,8 +28,8 @@ const startWithCurrentScript = (element, bundle) => () => {
  */
 const publicPathWith = (element, bundle) => {
 	startWithCurrentScript(element, bundle)();
-	const result = globalThis.__decoyPublicPath;
-	delete globalThis.__decoyPublicPath;
+	const result = global.__decoyPublicPath;
+	delete global.__decoyPublicPath;
 	return result;
 };
 
