@@ -72,6 +72,15 @@ const withDefaults = (config) => ({
 	entry: { "main\u2029entry": "./index.js" },
 	...config,
 	output: { environment, ...config.output },
+	module: {
+		rules: [
+			{
+				test: /\.txt$/,
+				type: "asset/resource",
+				generator: { filename: "asset\u2028[name][ext]" }
+			}
+		]
+	},
 	optimization: { chunkIds: "named" },
 	plugins: [parsesBeforeES2019, ...(config.plugins || [])]
 });
@@ -85,6 +94,15 @@ module.exports = [
 	}),
 	withDefaults({
 		target: "web",
+		output: { chunkFilename: "l\u2028[name].js" }
+	}),
+	withDefaults({
+		target: "web",
+		output: { chunkFilename: () => "p\u2029[name].js" }
+	}),
+	withDefaults({
+		target: "web",
+		output: { hotUpdateMainFilename: "h\u2028[runtime].[fullhash].json" },
 		plugins: [new webpack.HotModuleReplacementPlugin()]
 	}),
 	withDefaults({ target: "node" }),
