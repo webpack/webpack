@@ -1892,6 +1892,23 @@ describe("cssMinify export", () => {
 		expect(code).toMatchInlineSnapshot('"a{color:red}"');
 	});
 
+	it("keeps a leading character in an embedded stylesheet", async () => {
+		const { cssMinify } = require("../../..").css;
+		const css = fixture(
+			"css",
+			"stylelint-at-charset-rule-no-invalid-9d52c749dd73"
+		);
+
+		expect(
+			(
+				await cssMinify({ "index.html": css }, undefined, {
+					as: "embedded-stylesheet"
+				})
+			).code
+		).toBe("\uFEFFa{color:red}");
+		expect((await cssMinify({ "a.css": css })).code).toBe("a{color:red}");
+	});
+
 	it("keeps escapes and writes no `@charset` for CSS another document embeds", async () => {
 		const { cssMinify } = require("../../..").css;
 		const css = fixture(

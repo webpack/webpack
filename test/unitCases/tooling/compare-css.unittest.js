@@ -387,6 +387,49 @@ describe("compare-css-tools — agreeing with css-tree", () => {
 			};
 		};
 
+	it.each([
+		["a{p:!ie}", "", "ie"],
+		["a{p:red ! IE7}", "red", "IE7"],
+		["a{p:!important\\9}", "", "important\\9"],
+		["a{p:red!IMPORTANT}", "red", "IMPORTANT"],
+		[
+			"a{p:red!\\69\\6d\\70\\6f\\72\\74\\61\\6e\\74}",
+			"red",
+			"\\69\\6d\\70\\6f\\72\\74\\61\\6e\\74"
+		],
+		["a{p:red}", "red", false]
+	])(
+		"reads the css-tree declaration in %s",
+		async (source, value, important) => {
+			const loc = within(source);
+			mockCssTree.parse.mockReturnValue({
+				children: [
+					{
+						type: "Rule",
+						prelude: loc("a"),
+						block: {
+							children: [
+								{
+									type: "Declaration",
+									property: "p",
+									value: loc(value, "p:"),
+									important,
+									loc: {
+										start: { offset: 2 },
+										end: { offset: source.length - 1 }
+									}
+								}
+							]
+						}
+					}
+				]
+			});
+			expect(await agreement("css-tree", TREE_READERS, source)("webpack")).toBe(
+				"yes"
+			);
+		}
+	);
+
 	/**
 	 * A css-tree that answers each parse from a table, keyed by the context
 	 * it is asked for and the offset it starts at.

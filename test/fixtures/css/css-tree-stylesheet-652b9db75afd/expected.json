@@ -2,6 +2,6 @@
 	{
 		"relation": "agreement",
 		"contains": "/@media[1]/;b[1]: css-tree rule ;b, tool rule b",
-		"why": "a `;` in a block's contents is skipped (§5.4.4), not part of the next rule's prelude; css-tree reads it into the prelude"
+		"why": "css-tree keeps the `;` in the @media rule list; webpack's generic block-contents parser skips it, but browsers discard the following rule"
 	}
 ]
