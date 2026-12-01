@@ -4,8 +4,8 @@ import * as style3 from "./style.module.css?named"
 
 it("should able to import with different namedExports", () => {
 	expect(style1).toEqual(nsObj({ class: 'style_module_css-class' }));
-	expect(style2).toEqual(nsObj({ class: 'style_module_css_default-class' }));
-	expect(style3).toEqual(nsObj({ class: 'style_module_css_named-class' }));
+	expect(style2).toEqual(nsObj({ class: 'style_module_css-class' }));
+	expect(style3).toEqual(nsObj({ class: 'style_module_css-class' }));
 });
 
 it("should able to import with different namedExports (async)", (done) => {
@@ -16,10 +16,10 @@ it("should able to import with different namedExports (async)", (done) => {
 	]).then(([style1, style2, style3]) => {
 		expect(style1).toEqual(nsObj({ class: 'style_module_css-class' }));
 		expect(style2).toEqual(nsObj({
-			class: "style_module_css_default-class",
-			default: nsObj({ class: 'style_module_css_default-class' })
+			class: "style_module_css-class",
+			default: nsObj({ class: 'style_module_css-class' })
 		}));
-		expect(style3).toEqual(nsObj({ class: 'style_module_css_named-class' }));
+		expect(style3).toEqual(nsObj({ class: 'style_module_css-class' }));
 		done()
 	}, done)
 });

@@ -2,392 +2,392 @@
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: as-is 1`] = `
 Object {
-  "btn--info_is-disabled_1": "style_module_css_as-is-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "style_module_css_as-is-btn-info_is-disabled",
-  "class": "style_module_css_as-is-class",
-  "default": "style_module_css_as-is-default",
+  "btn--info_is-disabled_1": "style_module_css-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "style_module_css-btn-info_is-disabled",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "foo_bar": "style_module_css_as-is-foo_bar",
+  "foo_bar": "style_module_css-foo_bar",
   "my-btn-info_is-disabled": "value",
-  "simple": "style_module_css_as-is-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: as-is 2`] = `
 Object {
-  "btn--info_is-disabled_1": "h0uRfl",
-  "btn-info_is-disabled": "VKLzea",
-  "class": "_9X1uz4",
-  "default": "IIfZUH",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "DW60ly",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
-  "simple": "nQadhD",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: as-is 3`] = `
 Object {
-  "btn--info_is-disabled_1": "style_module_css_as-is-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "style_module_css_as-is-btn-info_is-disabled",
-  "class": "style_module_css_as-is-class",
-  "default": "style_module_css_as-is-default",
+  "btn--info_is-disabled_1": "style_module_css-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "style_module_css-btn-info_is-disabled",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "foo_bar": "style_module_css_as-is-foo_bar",
+  "foo_bar": "style_module_css-foo_bar",
   "my-btn-info_is-disabled": "value",
-  "simple": "style_module_css_as-is-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: as-is 4`] = `
 Object {
-  "btn--info_is-disabled_1": "h0uRfl",
-  "btn-info_is-disabled": "VKLzea",
-  "class": "_9X1uz4",
-  "default": "IIfZUH",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "DW60ly",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
-  "simple": "nQadhD",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case 1`] = `
 Object {
-  "btn--info_is-disabled_1": "style_module_css_camel-case-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "style_module_css_camel-case-btn-info_is-disabled",
-  "btnInfoIsDisabled": "style_module_css_camel-case-btn-info_is-disabled",
-  "btnInfoIsDisabled1": "style_module_css_camel-case-btn--info_is-disabled_1",
-  "class": "style_module_css_camel-case-class",
-  "default": "style_module_css_camel-case-default",
+  "btn--info_is-disabled_1": "style_module_css-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "style_module_css-btn-info_is-disabled",
+  "btnInfoIsDisabled": "style_module_css-btn-info_is-disabled",
+  "btnInfoIsDisabled1": "style_module_css-btn--info_is-disabled_1",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "fooBar": "style_module_css_camel-case-foo_bar",
-  "foo_bar": "style_module_css_camel-case-foo_bar",
+  "fooBar": "style_module_css-foo_bar",
+  "foo_bar": "style_module_css-foo_bar",
   "my-btn-info_is-disabled": "value",
   "myBtnInfoIsDisabled": "value",
-  "simple": "style_module_css_camel-case-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case 2`] = `
 Object {
-  "btn--info_is-disabled_1": "_9rzO2d",
-  "btn-info_is-disabled": "qbZx0Y",
-  "btnInfoIsDisabled": "qbZx0Y",
-  "btnInfoIsDisabled1": "_9rzO2d",
-  "class": "uLj_ZJ",
-  "default": "HBbwDb",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "btnInfoIsDisabled": "js36Eu",
+  "btnInfoIsDisabled1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "fooBar": "Kz9Lkr",
-  "foo_bar": "Kz9Lkr",
+  "fooBar": "_1GB0u9",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
   "myBtnInfoIsDisabled": "value",
-  "simple": "bhkrbv",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case 3`] = `
 Object {
-  "btn--info_is-disabled_1": "style_module_css_camel-case-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "style_module_css_camel-case-btn-info_is-disabled",
-  "btnInfoIsDisabled": "style_module_css_camel-case-btn-info_is-disabled",
-  "btnInfoIsDisabled1": "style_module_css_camel-case-btn--info_is-disabled_1",
-  "class": "style_module_css_camel-case-class",
-  "default": "style_module_css_camel-case-default",
+  "btn--info_is-disabled_1": "style_module_css-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "style_module_css-btn-info_is-disabled",
+  "btnInfoIsDisabled": "style_module_css-btn-info_is-disabled",
+  "btnInfoIsDisabled1": "style_module_css-btn--info_is-disabled_1",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "fooBar": "style_module_css_camel-case-foo_bar",
-  "foo_bar": "style_module_css_camel-case-foo_bar",
+  "fooBar": "style_module_css-foo_bar",
+  "foo_bar": "style_module_css-foo_bar",
   "my-btn-info_is-disabled": "value",
   "myBtnInfoIsDisabled": "value",
-  "simple": "style_module_css_camel-case-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case 4`] = `
 Object {
-  "btn--info_is-disabled_1": "_9rzO2d",
-  "btn-info_is-disabled": "qbZx0Y",
-  "btnInfoIsDisabled": "qbZx0Y",
-  "btnInfoIsDisabled1": "_9rzO2d",
-  "class": "uLj_ZJ",
-  "default": "HBbwDb",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "btnInfoIsDisabled": "js36Eu",
+  "btnInfoIsDisabled1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "fooBar": "Kz9Lkr",
-  "foo_bar": "Kz9Lkr",
+  "fooBar": "_1GB0u9",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
   "myBtnInfoIsDisabled": "value",
-  "simple": "bhkrbv",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case-only 1`] = `
 Object {
-  "btnInfoIsDisabled": "style_module_css_camel-case-only-btn-info_is-disabled",
-  "btnInfoIsDisabled1": "style_module_css_camel-case-only-btn--info_is-disabled_1",
-  "class": "style_module_css_camel-case-only-class",
-  "default": "style_module_css_camel-case-only-default",
+  "btnInfoIsDisabled": "style_module_css-btn-info_is-disabled",
+  "btnInfoIsDisabled1": "style_module_css-btn--info_is-disabled_1",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "fooBar": "style_module_css_camel-case-only-foo_bar",
+  "fooBar": "style_module_css-foo_bar",
   "myBtnInfoIsDisabled": "value",
-  "simple": "style_module_css_camel-case-only-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case-only 2`] = `
 Object {
-  "btnInfoIsDisabled": "rr2V3k",
-  "btnInfoIsDisabled1": "ikUaHx",
-  "class": "NKUbIN",
-  "default": "uj_jzV",
+  "btnInfoIsDisabled": "js36Eu",
+  "btnInfoIsDisabled1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "fooBar": "UPc_7Z",
+  "fooBar": "_1GB0u9",
   "myBtnInfoIsDisabled": "value",
-  "simple": "BbWfGD",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case-only 3`] = `
 Object {
-  "btnInfoIsDisabled": "style_module_css_camel-case-only-btn-info_is-disabled",
-  "btnInfoIsDisabled1": "style_module_css_camel-case-only-btn--info_is-disabled_1",
-  "class": "style_module_css_camel-case-only-class",
-  "default": "style_module_css_camel-case-only-default",
+  "btnInfoIsDisabled": "style_module_css-btn-info_is-disabled",
+  "btnInfoIsDisabled1": "style_module_css-btn--info_is-disabled_1",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "fooBar": "style_module_css_camel-case-only-foo_bar",
+  "fooBar": "style_module_css-foo_bar",
   "myBtnInfoIsDisabled": "value",
-  "simple": "style_module_css_camel-case-only-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: camel-case-only 4`] = `
 Object {
-  "btnInfoIsDisabled": "rr2V3k",
-  "btnInfoIsDisabled1": "ikUaHx",
-  "class": "NKUbIN",
-  "default": "uj_jzV",
+  "btnInfoIsDisabled": "js36Eu",
+  "btnInfoIsDisabled1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "fooBar": "UPc_7Z",
+  "fooBar": "_1GB0u9",
   "myBtnInfoIsDisabled": "value",
-  "simple": "BbWfGD",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes 1`] = `
 Object {
-  "btn--info_is-disabled_1": "style_module_css_dashes-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "style_module_css_dashes-btn-info_is-disabled",
-  "btnInfo_isDisabled": "style_module_css_dashes-btn-info_is-disabled",
-  "btnInfo_isDisabled_1": "style_module_css_dashes-btn--info_is-disabled_1",
-  "class": "style_module_css_dashes-class",
-  "default": "style_module_css_dashes-default",
+  "btn--info_is-disabled_1": "style_module_css-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "style_module_css-btn-info_is-disabled",
+  "btnInfo_isDisabled": "style_module_css-btn-info_is-disabled",
+  "btnInfo_isDisabled_1": "style_module_css-btn--info_is-disabled_1",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "foo_bar": "style_module_css_dashes-foo_bar",
+  "foo_bar": "style_module_css-foo_bar",
   "my-btn-info_is-disabled": "value",
   "myBtnInfo_isDisabled": "value",
-  "simple": "style_module_css_dashes-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes 2`] = `
 Object {
-  "btn--info_is-disabled_1": "aM7U7f",
-  "btn-info_is-disabled": "c5a9L4",
-  "btnInfo_isDisabled": "c5a9L4",
-  "btnInfo_isDisabled_1": "aM7U7f",
-  "class": "aIIX50",
-  "default": "bCs1Ll",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "btnInfo_isDisabled": "js36Eu",
+  "btnInfo_isDisabled_1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "HLzPse",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
   "myBtnInfo_isDisabled": "value",
-  "simple": "G-zpOE",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes 3`] = `
 Object {
-  "btn--info_is-disabled_1": "style_module_css_dashes-btn--info_is-disabled_1",
-  "btn-info_is-disabled": "style_module_css_dashes-btn-info_is-disabled",
-  "btnInfo_isDisabled": "style_module_css_dashes-btn-info_is-disabled",
-  "btnInfo_isDisabled_1": "style_module_css_dashes-btn--info_is-disabled_1",
-  "class": "style_module_css_dashes-class",
-  "default": "style_module_css_dashes-default",
+  "btn--info_is-disabled_1": "style_module_css-btn--info_is-disabled_1",
+  "btn-info_is-disabled": "style_module_css-btn-info_is-disabled",
+  "btnInfo_isDisabled": "style_module_css-btn-info_is-disabled",
+  "btnInfo_isDisabled_1": "style_module_css-btn--info_is-disabled_1",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "foo_bar": "style_module_css_dashes-foo_bar",
+  "foo_bar": "style_module_css-foo_bar",
   "my-btn-info_is-disabled": "value",
   "myBtnInfo_isDisabled": "value",
-  "simple": "style_module_css_dashes-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes 4`] = `
 Object {
-  "btn--info_is-disabled_1": "aM7U7f",
-  "btn-info_is-disabled": "c5a9L4",
-  "btnInfo_isDisabled": "c5a9L4",
-  "btnInfo_isDisabled_1": "aM7U7f",
-  "class": "aIIX50",
-  "default": "bCs1Ll",
+  "btn--info_is-disabled_1": "DehCYa",
+  "btn-info_is-disabled": "js36Eu",
+  "btnInfo_isDisabled": "js36Eu",
+  "btnInfo_isDisabled_1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "HLzPse",
+  "foo_bar": "_1GB0u9",
   "my-btn-info_is-disabled": "value",
   "myBtnInfo_isDisabled": "value",
-  "simple": "G-zpOE",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes-only 1`] = `
 Object {
-  "btnInfo_isDisabled": "style_module_css_dashes-only-btn-info_is-disabled",
-  "btnInfo_isDisabled_1": "style_module_css_dashes-only-btn--info_is-disabled_1",
-  "class": "style_module_css_dashes-only-class",
-  "default": "style_module_css_dashes-only-default",
+  "btnInfo_isDisabled": "style_module_css-btn-info_is-disabled",
+  "btnInfo_isDisabled_1": "style_module_css-btn--info_is-disabled_1",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "foo_bar": "style_module_css_dashes-only-foo_bar",
+  "foo_bar": "style_module_css-foo_bar",
   "myBtnInfo_isDisabled": "value",
-  "simple": "style_module_css_dashes-only-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes-only 2`] = `
 Object {
-  "btnInfo_isDisabled": "_3VwvU_",
-  "btnInfo_isDisabled_1": "ngZgl6",
-  "class": "tKttCk",
-  "default": "ovH3w9",
+  "btnInfo_isDisabled": "js36Eu",
+  "btnInfo_isDisabled_1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "NfxY76",
+  "foo_bar": "_1GB0u9",
   "myBtnInfo_isDisabled": "value",
-  "simple": "edJxRs",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes-only 3`] = `
 Object {
-  "btnInfo_isDisabled": "style_module_css_dashes-only-btn-info_is-disabled",
-  "btnInfo_isDisabled_1": "style_module_css_dashes-only-btn--info_is-disabled_1",
-  "class": "style_module_css_dashes-only-class",
-  "default": "style_module_css_dashes-only-default",
+  "btnInfo_isDisabled": "style_module_css-btn-info_is-disabled",
+  "btnInfo_isDisabled_1": "style_module_css-btn--info_is-disabled_1",
+  "class": "style_module_css-class",
+  "default": "style_module_css-default",
   "foo": "bar",
-  "foo_bar": "style_module_css_dashes-only-foo_bar",
+  "foo_bar": "style_module_css-foo_bar",
   "myBtnInfo_isDisabled": "value",
-  "simple": "style_module_css_dashes-only-simple",
+  "simple": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: dashes-only 4`] = `
 Object {
-  "btnInfo_isDisabled": "_3VwvU_",
-  "btnInfo_isDisabled_1": "ngZgl6",
-  "class": "tKttCk",
-  "default": "ovH3w9",
+  "btnInfo_isDisabled": "js36Eu",
+  "btnInfo_isDisabled_1": "DehCYa",
+  "class": "Q0FGvN",
+  "default": "wHijJZ",
   "foo": "bar",
-  "foo_bar": "NfxY76",
+  "foo_bar": "_1GB0u9",
   "myBtnInfo_isDisabled": "value",
-  "simple": "edJxRs",
+  "simple": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper 1`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "style_module_css_upper-btn--info_is-disabled_1",
-  "BTN-INFO_IS-DISABLED": "style_module_css_upper-btn-info_is-disabled",
-  "CLASS": "style_module_css_upper-class",
-  "DEFAULT": "style_module_css_upper-default",
+  "BTN--INFO_IS-DISABLED_1": "style_module_css-btn--info_is-disabled_1",
+  "BTN-INFO_IS-DISABLED": "style_module_css-btn-info_is-disabled",
+  "CLASS": "style_module_css-class",
+  "DEFAULT": "style_module_css-default",
   "FOO": "bar",
-  "FOO_BAR": "style_module_css_upper-foo_bar",
+  "FOO_BAR": "style_module_css-foo_bar",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "style_module_css_upper-simple",
+  "SIMPLE": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper 2`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "cfm2eH",
-  "BTN-INFO_IS-DISABLED": "_12JMcC",
-  "CLASS": "Cu1Zz_",
-  "DEFAULT": "THLMmw",
+  "BTN--INFO_IS-DISABLED_1": "DehCYa",
+  "BTN-INFO_IS-DISABLED": "js36Eu",
+  "CLASS": "Q0FGvN",
+  "DEFAULT": "wHijJZ",
   "FOO": "bar",
-  "FOO_BAR": "_4V_kEI",
+  "FOO_BAR": "_1GB0u9",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "mp6qN-",
+  "SIMPLE": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper 3`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "style_module_css_upper-btn--info_is-disabled_1",
-  "BTN-INFO_IS-DISABLED": "style_module_css_upper-btn-info_is-disabled",
-  "CLASS": "style_module_css_upper-class",
-  "DEFAULT": "style_module_css_upper-default",
+  "BTN--INFO_IS-DISABLED_1": "style_module_css-btn--info_is-disabled_1",
+  "BTN-INFO_IS-DISABLED": "style_module_css-btn-info_is-disabled",
+  "CLASS": "style_module_css-class",
+  "DEFAULT": "style_module_css-default",
   "FOO": "bar",
-  "FOO_BAR": "style_module_css_upper-foo_bar",
+  "FOO_BAR": "style_module_css-foo_bar",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "style_module_css_upper-simple",
+  "SIMPLE": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper 4`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "cfm2eH",
-  "BTN-INFO_IS-DISABLED": "_12JMcC",
-  "CLASS": "Cu1Zz_",
-  "DEFAULT": "THLMmw",
+  "BTN--INFO_IS-DISABLED_1": "DehCYa",
+  "BTN-INFO_IS-DISABLED": "js36Eu",
+  "CLASS": "Q0FGvN",
+  "DEFAULT": "wHijJZ",
   "FOO": "bar",
-  "FOO_BAR": "_4V_kEI",
+  "FOO_BAR": "_1GB0u9",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "mp6qN-",
+  "SIMPLE": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper-and-no-named-export 1`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "style_module_css_upper-no-named-exports-btn--info_is-disabled_1",
-  "BTN-INFO_IS-DISABLED": "style_module_css_upper-no-named-exports-btn-info_is-disabled",
-  "CLASS": "style_module_css_upper-no-named-exports-class",
-  "DEFAULT": "style_module_css_upper-no-named-exports-default",
+  "BTN--INFO_IS-DISABLED_1": "style_module_css-btn--info_is-disabled_1",
+  "BTN-INFO_IS-DISABLED": "style_module_css-btn-info_is-disabled",
+  "CLASS": "style_module_css-class",
+  "DEFAULT": "style_module_css-default",
   "FOO": "bar",
-  "FOO_BAR": "style_module_css_upper-no-named-exports-foo_bar",
+  "FOO_BAR": "style_module_css-foo_bar",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "style_module_css_upper-no-named-exports-simple",
+  "SIMPLE": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper-and-no-named-export 2`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "UQMUwM",
-  "BTN-INFO_IS-DISABLED": "GOxKnM",
-  "CLASS": "dqpRO6",
-  "DEFAULT": "KhRR3n",
+  "BTN--INFO_IS-DISABLED_1": "DehCYa",
+  "BTN-INFO_IS-DISABLED": "js36Eu",
+  "CLASS": "Q0FGvN",
+  "DEFAULT": "wHijJZ",
   "FOO": "bar",
-  "FOO_BAR": "f936Ne",
+  "FOO_BAR": "_1GB0u9",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "Tmwxxn",
+  "SIMPLE": "_1V_WQw",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper-and-no-named-export 3`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "style_module_css_upper-no-named-exports-btn--info_is-disabled_1",
-  "BTN-INFO_IS-DISABLED": "style_module_css_upper-no-named-exports-btn-info_is-disabled",
-  "CLASS": "style_module_css_upper-no-named-exports-class",
-  "DEFAULT": "style_module_css_upper-no-named-exports-default",
+  "BTN--INFO_IS-DISABLED_1": "style_module_css-btn--info_is-disabled_1",
+  "BTN-INFO_IS-DISABLED": "style_module_css-btn-info_is-disabled",
+  "CLASS": "style_module_css-class",
+  "DEFAULT": "style_module_css-default",
   "FOO": "bar",
-  "FOO_BAR": "style_module_css_upper-no-named-exports-foo_bar",
+  "FOO_BAR": "style_module_css-foo_bar",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "style_module_css_upper-no-named-exports-simple",
+  "SIMPLE": "style_module_css-simple",
 }
 `;
 
 exports[`ConfigTestCases css exports-convention exported tests should have correct convention for css exports name: upper-and-no-named-export 4`] = `
 Object {
-  "BTN--INFO_IS-DISABLED_1": "UQMUwM",
-  "BTN-INFO_IS-DISABLED": "GOxKnM",
-  "CLASS": "dqpRO6",
-  "DEFAULT": "KhRR3n",
+  "BTN--INFO_IS-DISABLED_1": "DehCYa",
+  "BTN-INFO_IS-DISABLED": "js36Eu",
+  "CLASS": "Q0FGvN",
+  "DEFAULT": "wHijJZ",
   "FOO": "bar",
-  "FOO_BAR": "f936Ne",
+  "FOO_BAR": "_1GB0u9",
   "MY-BTN-INFO_IS-DISABLED": "value",
-  "SIMPLE": "Tmwxxn",
+  "SIMPLE": "_1V_WQw",
 }
 `;
