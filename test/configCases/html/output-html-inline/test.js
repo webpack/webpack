@@ -181,7 +181,9 @@ it("inline: true escapes <!-- so a following <script can't hide the close", () =
 	expect(inlineScripts(html).some((s) => s.includes("__INLINE_MARKER__"))).toBe(
 		true
 	);
-	expect(html).toContain("<\\!--");
+	// The eval devtool already writes `<` as `\u003c`, so the inliner's `<\!--`
+	// form isn't needed; either way no raw `<!--` may reach the script.
+	expect(inlineScripts(html).join("")).not.toContain("<!--");
 });
 
 it("inline: true rebases relative CSS url() to the HTML location", () => {
