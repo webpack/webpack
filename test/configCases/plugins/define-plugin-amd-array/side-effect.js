@@ -1,10 +1,5 @@
-var marked = 0;
+var marks = [];
 
-function mark() {
-	marked++;
-	return 1;
-}
-
-define([mark()] ? ["./a"] : [], function (a) {
-	return a + marked;
+define([marks.push(1)] ? ["./a"] : [], function (a) {
+	return a + marks.length;
 });
