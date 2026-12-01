@@ -1294,6 +1294,11 @@ declare abstract class BasicEvaluatedExpression {
 	): BasicEvaluatedExpression;
 
 	/**
+	 * Whether this expression's node was parsed from the same code as another's.
+	 */
+	isFromSourceOf(other: BasicEvaluatedExpression): boolean;
+
+	/**
 	 * Set's the expression to a node of a syntax tree, its object made only
 	 * when `expression` is first read.
 	 */
@@ -5574,6 +5579,7 @@ declare class ConstDependency extends NullDependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -8491,6 +8497,7 @@ declare class Dependency {
 			| "esm-compatibility"
 			| "commonjs-require"
 			| "commonjs-export-require"
+			| "import-meta-resolve"
 			| "html-source"
 			| "html-entry"
 			| "html-inline-style"
@@ -8669,6 +8676,7 @@ declare class Dependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -9511,6 +9519,7 @@ declare class ESMImportDependency extends ModuleDependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -10271,6 +10280,7 @@ declare class EntryDependency extends ModuleDependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -23270,6 +23280,7 @@ declare class ModuleDependency extends Dependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -25755,6 +25766,7 @@ declare class NullDependency extends Dependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
@@ -35356,6 +35368,7 @@ declare class StaticExportsDependency extends NullDependency {
 		| "esm-compatibility"
 		| "commonjs-require"
 		| "commonjs-export-require"
+		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
 		| "html-inline-style"
