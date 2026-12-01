@@ -100,8 +100,13 @@ jobs:
               echo "Fix: add the shrunk source as a fixture, or a \`known\` entry if it is no bug (TESTING_DOCS.md, Fuzzing)."
             } > issue.md
             # Every open issue, matched on the exact title: a crash message can
-            # hold the `"` a quoted search phrase would end on.
-            number="$(TITLE="$title" gh api --paginate "repos/${GH_REPO}/issues?state=open&per_page=100" --jq '.[] | select(.pull_request == null and .title == env.TITLE) | .number' | head -n 1)" || true
+            # hold the `"` a quoted search phrase would end on. A failed lookup
+            # files nothing rather than a duplicate.
+            if ! numbers="$(TITLE="$title" gh api --paginate "repos/${GH_REPO}/issues?state=open&per_page=100" --jq '.[] | select(.pull_request == null and .title == env.TITLE) | .number')"; then
+              failed=1
+              continue
+            fi
+            number="${numbers%%$'\n'*}"
             if [ -n "$number" ]; then
               gh issue comment "$number" --body-file issue.md || failed=1
             else
