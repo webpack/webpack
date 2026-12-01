@@ -7,8 +7,9 @@ module.exports = {
 	target: "web",
 	entry: {
 		main: "./index.js",
-		"inner/app": "./app.js",
-		"inner/image": "./app.js"
+		null: "./decoy.js",
+		image: "./decoy.js",
+		form: "./decoy.js"
 	},
 	output: { filename: "[name].js" }
 };
