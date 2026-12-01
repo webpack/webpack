@@ -580,7 +580,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what oxc's `peephole/merge_assignments_to_declarations.rs` tests cover",
 		[
-			"oxc minifier: peephole/merge_assignments_to_declarations.rs:merge_assignments_to_declarations_let:94cabaed",
 			"oxc minifier: peephole/merge_assignments_to_declarations.rs:take_leading_assignments_from_statements:fdadcf79",
 			"oxc minifier: peephole/merge_assignments_to_declarations.rs:take_leading_assignments_from_statements:f9d77d0b"
 		]
@@ -1207,7 +1206,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what oxc's `peephole/collapse_variable_declarations.rs` tests cover",
 		[
-			"oxc minifier: peephole/collapse_variable_declarations.rs:test_for:6e2e98b1",
 			"oxc minifier: peephole/collapse_variable_declarations.rs:test_for:c653ed6a",
 			"oxc minifier: peephole/collapse_variable_declarations.rs:test_for_in:857ae255",
 			"oxc minifier: peephole/collapse_variable_declarations.rs:test_for_in:cb19c11b",
@@ -1217,11 +1215,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what oxc's `peephole/statement_fusion.rs` tests cover",
-		[
-			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:032248f2",
-			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:0b9d916c",
-			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:55fd2a60"
-		]
+		["oxc minifier: peephole/statement_fusion.rs:fuse_into_label:0b9d916c"]
 	],
 	[
 		"oxc goes further than webpack on what oxc's `peephole/compression_pass.rs` tests cover",
