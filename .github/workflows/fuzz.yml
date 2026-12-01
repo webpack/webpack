@@ -108,7 +108,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           SYNTAX: ${{ matrix.syntax }}
-          REPORT: ${{ runner.temp }}/fuzz-report.md
+          REPORT: ${{ runner.temp }}/fuzz-report.json
           SEED: ${{ steps.seed.outputs.seed }}
           RUNS: ${{ inputs.runs || '20000' }}
           FINDINGS: ${{ inputs.findings || '5' }}

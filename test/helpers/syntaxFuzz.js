@@ -255,15 +255,32 @@ const fuzzSyntax = (syntax, pieces, options = {}) => {
 		if (!details.failed) break;
 		const [source] = /** @type {[string]} */ (details.counterexample);
 		const error = details.errorInstance;
-		const names =
-			error instanceof FindingsError
-				? error.findings.map(findingName)
-				: [crashName(error)];
-		for (const name of names) named.add(name);
-		reports.push({
-			finding: names[0],
-			body: fuzzReport(syntax, source, error, seed)
-		});
+		if (!(error instanceof FindingsError)) {
+			const name = crashName(error);
+			named.add(name);
+			reports.push({
+				finding: name,
+				body: fuzzReport(syntax, source, error, seed)
+			});
+			continue;
+		}
+		// One source can break several relations: each gets a report of its own.
+		/** @type {Map<string, InvariantFinding[]>} */
+		const groups = new Map();
+		for (const finding of error.findings) {
+			const name = findingName(finding);
+			const group = groups.get(name);
+			if (group === undefined) groups.set(name, [finding]);
+			else group.push(finding);
+		}
+		for (const [name, findings] of groups) {
+			if (reports.length >= most) break;
+			named.add(name);
+			reports.push({
+				finding: name,
+				body: fuzzReport(syntax, source, new FindingsError(findings), seed)
+			});
+		}
 	}
 	if (reports.length === 0) return;
 	// The Fuzz workflow files each one as an issue of its own.
