@@ -4460,6 +4460,52 @@ describe("printing again what the one pass printed", () => {
 			expect(minifyOnePass(once, options).code).toBe(once);
 		}
 	});
+	it("should fold a known left side, an `if` test, a sequence's last value and an unread array's conditional a call prints as a sequence for", () => {
+		const options = {
+			compress: {},
+			mangle: true,
+			module: true,
+			sourceType: /** @type {const} */ ("module"),
+			toplevel: true
+		};
+		for (const [name, expected] of [
+			// `&&`, `||` and `??` whose left side the value decides.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-5",
+				"f((g(),a)),f((h(),b)),f((k(),c));"
+			],
+			// A function returning a sequence.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-6",
+				"f((g(),a)),f((h(),b));"
+			],
+			// An `if`'s test, the function moved to it known once moves are.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-7",
+				"g(),h(),x(),k();"
+			],
+			// The last value of a sequence a known test runs.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-8",
+				"f((g(),h(),b));"
+			],
+			// A conditional an unread array runs, its branches running nothing.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-9",
+				"f((g(),a)),h(),f((k(),a));"
+			],
+			// A template's `${}` takes the known left side's sequence bare.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-10",
+				"f(`${g(),c}`);"
+			]
+		]) {
+			const source = fixture("javascript", name);
+			const once = minifyOnePass(source, options).code;
+			expect(once).toBe(expected);
+			expect(minifyOnePass(once, options).code).toBe(once);
+		}
+	});
 });
 
 describe("folding a `var` set after calls", () => {
