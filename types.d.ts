@@ -340,9 +340,9 @@ declare interface AggressiveSplittingPluginOptions {
 }
 type AnalyzableForm =
 	"import" | "url" | "url-runtime" | "url-inline" | "wasm" | "wasm-relative";
-type AnyLoaderContext = NormalModuleLoaderContext<any> &
-	LoaderRunnerMutableContext<any> &
-	LoaderRunnerReadonlyContext<any, LoaderData> &
+type AnyLoaderContext = NormalModuleLoaderContext<never> &
+	LoaderRunnerMutableContext<never> &
+	LoaderRunnerReadonlyContext<never, LoaderData> &
 	LoaderPluginLoaderContext &
 	HotModuleReplacementPluginLoaderContext;
 
@@ -5472,6 +5472,37 @@ declare interface Configuration {
 	 */
 	watchOptions?: WatchOptions;
 }
+declare interface ConfigurationArgv {
+	[index: string]: ConfigurationArgvValue;
+	env: exports.ConfigurationEnv;
+}
+type ConfigurationArgvValue =
+	| undefined
+	| string
+	| number
+	| boolean
+	| RegExp
+	| exports.ConfigurationEnv
+	| Value[];
+type ConfigurationEnvValue =
+	undefined | string | boolean | { [index: string]: ConfigurationEnvValue };
+
+/**
+ * Function style configuration, called with the `--env` values and CLI arguments.
+ * A configuration may name narrower types for them, as the arguments it expects.
+ */
+declare interface ConfigurationFactoryDefineConfigObject_1<
+	E = exports.ConfigurationEnv,
+	A = ConfigurationArgv
+> {
+	(env: E, argv: A): MaybePromise<Configuration | MultiConfiguration>;
+}
+declare interface ConfigurationFactoryDefineConfigObject_2<
+	E = exports.ConfigurationEnv,
+	A = ConfigurationArgv
+> {
+	(env: E, argv: A): MaybePromise<Configuration | MultiConfiguration>;
+}
 type ConnectionState =
 	boolean | typeof CIRCULAR_CONNECTION | typeof TRANSITIVE_ONLY;
 declare class ConstDependency extends NullDependency {
@@ -8191,25 +8222,25 @@ declare interface DeferredWrite {
 type DefineConfigInput =
 	| Configuration
 	| MultiConfiguration
-	| ((
-			env: Record<string, any>,
-			argv: Record<string, any>
-	  ) => MaybePromise<Configuration | MultiConfiguration>)
-	| ((
-			env: Record<string, any>,
-			argv: Record<string, any>
-	  ) => MaybePromise<Configuration | MultiConfiguration>)[]
+	| ConfigurationFactoryDefineConfigObject_1<
+			exports.ConfigurationEnv,
+			ConfigurationArgv
+	  >
+	| ConfigurationFactoryDefineConfigObject_1<
+			exports.ConfigurationEnv,
+			ConfigurationArgv
+	  >[]
 	| Promise<
 			| Configuration
 			| MultiConfiguration
-			| ((
-					env: Record<string, any>,
-					argv: Record<string, any>
-			  ) => MaybePromise<Configuration | MultiConfiguration>)
-			| ((
-					env: Record<string, any>,
-					argv: Record<string, any>
-			  ) => MaybePromise<Configuration | MultiConfiguration>)[]
+			| ConfigurationFactoryDefineConfigObject_1<
+					exports.ConfigurationEnv,
+					ConfigurationArgv
+			  >
+			| ConfigurationFactoryDefineConfigObject_1<
+					exports.ConfigurationEnv,
+					ConfigurationArgv
+			  >[]
 	  >;
 declare class DefinePlugin {
 	/**
@@ -38885,6 +38916,41 @@ type WriteStreamOptions = StreamOptions & {
 	fs?: null | CreateWriteStreamFSImplementation;
 	flush?: boolean;
 };
+declare interface _functionDefineConfig {
+	/**
+	 * A type helper for a function style configuration, no-op at runtime: the
+	 * function's own `env` and `argv` types are kept, else they are webpack-cli's.
+	 */
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: ConfigurationFactoryDefineConfigObject_1<E, A>
+	): ConfigurationFactoryDefineConfigObject_1<E, A>;
+
+	/**
+	 * A type helper for a list of function style configurations, no-op at runtime.
+	 */
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: ConfigurationFactoryDefineConfigObject_1<E, A>[]
+	): ConfigurationFactoryDefineConfigObject_1<E, A>[];
+
+	/**
+	 * A type helper for a promise of a function style configuration, no-op at runtime.
+	 */
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: Promise<ConfigurationFactoryDefineConfigObject_1<E, A>>
+	): Promise<ConfigurationFactoryDefineConfigObject_1<E, A>>;
+
+	/**
+	 * A type helper for a promise of a list of function style configurations, no-op at runtime.
+	 */
+	<E = exports.ConfigurationEnv, A = ConfigurationArgv>(
+		config: Promise<ConfigurationFactoryDefineConfigObject_1<E, A>[]>
+	): Promise<ConfigurationFactoryDefineConfigObject_1<E, A>[]>;
+
+	/**
+	 * A type helper for authoring configuration files, no-op at runtime.
+	 */
+	<T extends MaybePromise<Configuration | MultiConfiguration>>(config: T): T;
+}
 declare interface _functionSyntaxParserFunction_1 {
 	/**
 	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
@@ -39078,6 +39144,21 @@ declare namespace exports {
 		 * the name each import binding prints as, for source map scopes
 		 */
 		importBindings: Map<string, string>;
+	}
+
+	/**
+	 * The first argument of a function style configuration: the values webpack-cli
+	 * sets by the command it runs (`WEBPACK_BUNDLE` and `WEBPACK_BUILD` for
+	 * `webpack bundle`/`build`, `WEBPACK_WATCH` for `watch` and `--watch`,
+	 * `WEBPACK_SERVE` for `serve`) and the `--env` ones.
+	 * A configuration types its own `--env` names by declaration merging: `declare module "webpack" { interface ConfigurationEnv { production?: boolean } }`.
+	 */
+	export interface ConfigurationEnv {
+		[index: string]: ConfigurationEnvValue;
+		WEBPACK_BUNDLE?: boolean;
+		WEBPACK_BUILD?: boolean;
+		WEBPACK_WATCH?: boolean;
+		WEBPACK_SERVE?: boolean;
 	}
 
 	/**
@@ -40319,7 +40400,7 @@ declare namespace exports {
 		moduleTraceDependency: StatsModuleTraceDependency;
 	}
 	export const webpack: _functionWebpack;
-	export const defineConfig: <T extends DefineConfigInput>(config: T) => T;
+	export const defineConfig: _functionDefineConfig;
 	export const validate: (
 		configuration: Configuration | MultiConfiguration
 	) => void;
@@ -40549,7 +40630,7 @@ declare namespace exports {
 		export { Cache, MemoryCachePlugin };
 	}
 	export namespace config {
-		export const defineConfig: <T extends DefineConfigInput>(config: T) => T;
+		export const defineConfig: _functionDefineConfig;
 		export const validateSchema: (
 			schema: Parameters<typeof validateFunction>[0],
 			options: Parameters<typeof validateFunction>[1],
@@ -42404,10 +42485,6 @@ declare namespace exports {
 		this: MultiCompiler,
 		compiler: MultiCompiler
 	) => void;
-	export type ConfigurationFactory = (
-		env: Record<string, any>,
-		argv: Record<string, any>
-	) => MaybePromise<Configuration | MultiConfiguration>;
 	export type ObjectSerializerContext =
 		typeof ObjectSerializerContextObjectMiddlewareObject_3;
 	export type ObjectDeserializerContext =
@@ -42545,7 +42622,9 @@ declare namespace exports {
 		Problem,
 		Colors,
 		ColorsOptions,
+		ConfigurationFactoryDefineConfigObject_2 as ConfigurationFactory,
 		DefineConfigInput,
+		ConfigurationArgv,
 		StatsAsset,
 		StatsAssetGroup,
 		StatsChunk,
