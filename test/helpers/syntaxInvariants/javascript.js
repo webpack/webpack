@@ -1788,10 +1788,13 @@ const behaviorDifference = (source, printed, run = {}) => {
 		if (STRAY_TERMINATIONS) {
 			// WHY: under Deno one run ended early is enough to part two runs, so
 			// it reads on until two runs agree.
-			const agreed = agreedTranscript(
-				[first.transcript],
-				() => behaviorOf(source, module).transcript
-			);
+			const agreed = agreedTranscript([first.transcript], () => {
+				// A first run timed out has not read what it patches, so each
+				// retry watches the built-ins as it would have.
+				const again = behaviorOf(source, module, lastContained === true);
+				if (again.patched) lastContained = false;
+				return again.transcript;
+			});
 			lastExpected =
 				typeof agreed === "string" &&
 				(asScript || !agreed.startsWith("refused "))
