@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Give a CSS module's classes the same names however its file is imported.
+Give a CSS module's classes one name per file by default.
