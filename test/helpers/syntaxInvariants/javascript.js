@@ -1722,6 +1722,25 @@ const contractual = (transcript, source) =>
 		(line, kind, message) => (source.includes(message) ? line : kind)
 	);
 
+// Runs of one program read before a runtime ending runs early gives up on it.
+const STRAY_TERMINATION_READS = 4;
+
+/**
+ * What a program prints across runs: the first transcript two of its runs
+ * print, as a run ended early prints less. Under Deno alone, where one can be.
+ * @param {(string | null | undefined)[]} seen what its runs so far printed
+ * @param {() => string | null | undefined} again another run of it
+ * @returns {string | null | undefined} what it prints, null where every run timed out, undefined where no two agree
+ */
+const agreedTranscript = (seen, again) => {
+	while (seen.length < STRAY_TERMINATION_READS) {
+		const next = again();
+		if (typeof next === "string" && seen.includes(next)) return next;
+		seen.push(next);
+	}
+	return seen.every((one) => one === null) ? null : undefined;
+};
+
 // The last source run, as which goal, its transcript, whether it patches a
 // built-in and whether it is self-contained: every preset asks of the same one.
 /** @type {string | undefined} */
@@ -1766,15 +1785,32 @@ const behaviorDifference = (source, printed, run = {}) => {
 		lastContained = run.compressed ? selfContained(source, module) : undefined;
 		const first = behaviorOf(source, module, lastContained === true);
 		if (first.patched) lastContained = false;
-		// A run printing and throwing nothing is taken as the only one it has,
-		// which saves a third of the runs: most fixtures print nothing.
-		lastExpected =
-			typeof first.transcript === "string" &&
-			(asScript || !first.transcript.startsWith("refused ")) &&
-			((first.transcript === "" && !STRAY_TERMINATIONS) ||
-				behaviorOf(source, module).transcript === first.transcript)
-				? first.transcript
-				: null;
+		if (STRAY_TERMINATIONS) {
+			// WHY: under Deno one run ended early is enough to part two runs, so
+			// it reads on until two runs agree.
+			const agreed = agreedTranscript([first.transcript], () => {
+				// A first run timed out has not read what it patches, so each
+				// retry watches the built-ins as it would have.
+				const again = behaviorOf(source, module, lastContained === true);
+				if (again.patched) lastContained = false;
+				return again.transcript;
+			});
+			lastExpected =
+				typeof agreed === "string" &&
+				(asScript || !agreed.startsWith("refused "))
+					? agreed
+					: null;
+		} else {
+			// A run printing and throwing nothing is taken as the only one it has,
+			// which saves a third of the runs: most fixtures print nothing.
+			lastExpected =
+				typeof first.transcript === "string" &&
+				(asScript || !first.transcript.startsWith("refused ")) &&
+				(first.transcript === "" ||
+					behaviorOf(source, module).transcript === first.transcript)
+					? first.transcript
+					: null;
+		}
 	}
 	if (lastExpected === null) return null;
 	let expected = lastExpected;
@@ -1804,7 +1840,16 @@ const behaviorDifference = (source, printed, run = {}) => {
 	if (got === expected) return [];
 	// WHY: a collection on a loaded heap can take a run's whole time, so a print
 	// that times out where its source did not runs once more.
-	if (STRAY_TERMINATIONS || typeof got !== "string") {
+	if (STRAY_TERMINATIONS) {
+		const agreed = agreedTranscript(
+			[answered],
+			() => behaviorOf(printed, module).transcript
+		);
+		// No two runs agree, which says nothing of the print.
+		if (agreed === undefined) return null;
+		got = owed(agreed);
+		if (got === expected) return [];
+	} else if (typeof got !== "string") {
 		got = owed(behaviorOf(printed, module).transcript);
 		if (got === expected) return [];
 	}
