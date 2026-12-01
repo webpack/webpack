@@ -27,11 +27,15 @@ const createFakeWorker = (
 			const isFileURL = /^file:/i.test(/** @type {string} */ (resource));
 			const isBlobURL = /^blob:/i.test(/** @type {string} */ (resource));
 
-			if (!isFileURL && !isBlobURL) {
-				expect(/** @type {URL} */ (resource).origin).toBe("https://test.cases");
-				expect(
-					/** @type {URL} */ (resource).pathname.startsWith("/path/")
-				).toBe(true);
+			const url = /** @type {URL} */ (resource);
+			if (
+				!isFileURL &&
+				!isBlobURL &&
+				(url.origin !== "https://test.cases" ||
+					!url.pathname.startsWith("/path/"))
+			) {
+				// a nested worker runs this in a worker thread, which has no `expect`
+				throw new Error(`Worker URL outside the test output: ${resource}`);
 			}
 
 			this.url = resource;
@@ -81,6 +85,16 @@ const urlToPath = url => {
 	try { url = decodeURIComponent(url); } catch (_err) {}
 	return path.resolve(${JSON.stringify(outputDirectory)}, \`./\${url}\`);
 };
+// A worker can create workers of its own, of either type; Deno needs its
+// worker patch in this thread too.
+require(${JSON.stringify(
+				path.join(__dirname, "../harness/runtimes/deno-worker-setup.js")
+			)});
+// The type this worker started as, for a case to check what webpack emitted.
+self.__workerType__ = ${JSON.stringify(options.type || "classic")};
+self.Worker = require(${JSON.stringify(__filename)})({
+	outputDirectory: ${JSON.stringify(outputDirectory)}
+});
 self.importScripts = url => {
 	${
 		options.type === "module"
