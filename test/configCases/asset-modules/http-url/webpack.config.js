@@ -142,5 +142,50 @@ module.exports = (env, { testPath }) => [
 				frozen: false
 			})
 		]
+	},
+	{
+		name: "locked-redirect-policy",
+		...base,
+		entry: "./index.locked-redirect-policy.js",
+		plugins: [
+			new HttpUriPlugin({
+				// the locked redirect target, resolve.js, is not allowed any more
+				allowedUris: ["http://localhost:9990/resolve.js?redirect"],
+				lockfileLocation: path.join(__dirname, "prod-defaults.webpack.lock"),
+				cacheLocation: path.join(__dirname, "prod-defaults.webpack.lock.data"),
+				upgrade: false,
+				frozen: true
+			})
+		]
+	},
+	{
+		name: "proxy",
+		...base,
+		entry: "./index.proxy.js",
+		plugins: [
+			new HttpUriPlugin({
+				// nothing listens on this port: only the proxy reaches the server
+				allowedUris: ["http://localhost:9994/"],
+				proxy: "http://localhost:9990",
+				lockfileLocation: path.join(testPath, "proxy.webpack.lock"),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
+	},
+	{
+		name: "not-modified",
+		...base,
+		entry: "./index.not-modified.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris,
+				lockfileLocation: path.join(testPath, "not-modified.webpack.lock"),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
 	}
 ];

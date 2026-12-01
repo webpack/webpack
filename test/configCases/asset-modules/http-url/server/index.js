@@ -1,4 +1,5 @@
 const http = require("http");
+const net = require("net");
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
@@ -34,6 +35,20 @@ function createServer() {
 				"Location",
 				`http://${req.headers.host}@127.0.0.1:${localPort}/resolve.js`
 			);
+			res.end();
+			return;
+		}
+		// not modified, whatever the request asks, to exercise a 304 without a
+		// cached response
+		if (query === "not-modified") {
+			res.statusCode = 304;
+			res.end();
+			return;
+		}
+		// the same with a Location header, which only a redirect follows
+		if (query === "not-modified-location") {
+			res.statusCode = 304;
+			res.setHeader("Location", "/resolve.js");
 			res.end();
 			return;
 		}
@@ -128,6 +143,18 @@ function createServer() {
 			return;
 		}
 		res.end(file);
+	});
+	// a proxy too: whatever host CONNECT names, the tunnel leads to this server
+	server.on("connect", (req, socket, head) => {
+		const port = /** @type {number} */ (req.socket.localPort);
+		const upstream = net.connect(port, "localhost", () => {
+			socket.write("HTTP/1.1 200 Connection Established\r\n\r\n");
+			upstream.write(head);
+			upstream.pipe(socket);
+			socket.pipe(upstream);
+		});
+		upstream.on("error", () => socket.destroy());
+		socket.on("error", () => upstream.destroy());
 	});
 	server.unref();
 	return server;

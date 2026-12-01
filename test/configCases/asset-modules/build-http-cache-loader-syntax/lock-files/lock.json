@@ -1,4 +1,8 @@
 {
+  "http://localhost:9990/create-require.js": {
+    "integrity": "sha512-s0IYWOEvChLKjb8roJR+BOmRYg4mEbCIM/9NXuPV3IlQPEn1Tx/44tzm5qQeFeRTqiNp/WvZY28x08M9mZKKag==",
+    "contentType": "application/javascript"
+  },
   "http://localhost:9990/remote.js": {
     "integrity": "sha512-5OBjbWCGQiNB5kiu89hte4nN7Z48reYbMRFrKwsDyR9f6gYvHeWbgQuW3tZ5Pzmggnxj+awpNfhgO5HaUF5cDg==",
     "contentType": "application/javascript"

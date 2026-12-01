@@ -2,3 +2,13 @@ it("should read a request in a cached remote module as a file name, not a loader
 	expect(import("http://localhost:9990/remote.js")).rejects.toThrow(
 		/Cannot find module/
 	));
+
+it("should read a request of a remote module as a file name after createRequire moved its context", () =>
+	expect(import("http://localhost:9990/create-require.js")).rejects.toThrow(
+		/Cannot find module/
+	));
+
+it("should read a request of a cached remote module as a file name after createRequire moved its context", () =>
+	expect(
+		import("remote-cache/http_localhost_9990/create-require_6c6b760b592b1c4bf8b0.js")
+	).rejects.toThrow(/Cannot find module/));
