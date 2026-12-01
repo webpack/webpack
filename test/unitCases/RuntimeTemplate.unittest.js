@@ -133,6 +133,20 @@ describe("RuntimeTemplate.concatenation", () => {
 			expect(eval(code)).toBe("a`\\${x}1b");
 			/* eslint-enable */
 		});
+
+		it("should not open a substitution across adjacent strings", () => {
+			/* eslint-disable no-template-curly-in-string */
+			const code = runtimeTemplate.concatenation(
+				"a",
+				{ expr: "1" },
+				"$",
+				"{x}",
+				{ expr: "2" },
+				"b"
+			);
+			expect(eval(code)).toBe("a1${x}2b");
+			/* eslint-enable */
+		});
 	});
 
 	it("should escape U+2028 and U+2029 in string literals", () => {
