@@ -1722,6 +1722,27 @@ const contractual = (transcript, source) =>
 		(line, kind, message) => (source.includes(message) ? line : kind)
 	);
 
+// Runs of one program read before a runtime ending runs early gives up on it.
+const STRAY_TERMINATION_READS = 4;
+
+/**
+ * What a program prints across runs: the first transcript two of its runs
+ * print, as a run ended early prints less. Under Deno alone, where one can be.
+ * @param {string | null | undefined} first what its first run printed
+ * @param {() => string | null | undefined} again another run of it
+ * @returns {string | null | undefined} what it prints, null where no two runs agree
+ */
+const agreedTranscript = (first, again) => {
+	/** @type {(string | null | undefined)[]} */
+	const seen = [first];
+	while (seen.length < STRAY_TERMINATION_READS) {
+		const next = again();
+		if (typeof next === "string" && seen.includes(next)) return next;
+		seen.push(next);
+	}
+	return null;
+};
+
 // The last source run, as which goal, its transcript, whether it patches a
 // built-in and whether it is self-contained: every preset asks of the same one.
 /** @type {string | undefined} */
@@ -1775,6 +1796,20 @@ const behaviorDifference = (source, printed, run = {}) => {
 				behaviorOf(source, module).transcript === first.transcript)
 				? first.transcript
 				: null;
+		// WHY: under Deno one run ended early is enough to part the two above,
+		// so it reads on until two runs agree.
+		if (STRAY_TERMINATIONS && lastExpected === null) {
+			const agreed = agreedTranscript(
+				first.transcript,
+				() => behaviorOf(source, module).transcript
+			);
+			if (
+				typeof agreed === "string" &&
+				(asScript || !agreed.startsWith("refused "))
+			) {
+				lastExpected = agreed;
+			}
+		}
 	}
 	if (lastExpected === null) return null;
 	let expected = lastExpected;
@@ -1804,7 +1839,14 @@ const behaviorDifference = (source, printed, run = {}) => {
 	if (got === expected) return [];
 	// WHY: a collection on a loaded heap can take a run's whole time, so a print
 	// that times out where its source did not runs once more.
-	if (STRAY_TERMINATIONS || typeof got !== "string") {
+	if (STRAY_TERMINATIONS) {
+		got = owed(
+			agreedTranscript(answered, () => behaviorOf(printed, module).transcript)
+		);
+		if (got === expected) return [];
+		// No two runs agree, which says nothing of the print.
+		if (got === null) return null;
+	} else if (typeof got !== "string") {
 		got = owed(behaviorOf(printed, module).transcript);
 		if (got === expected) return [];
 	}
