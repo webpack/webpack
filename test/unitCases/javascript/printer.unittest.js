@@ -4427,6 +4427,39 @@ describe("printing again what the one pass printed", () => {
 		);
 		expect(minifyOnePass(once, options).code).toBe(once);
 	});
+	it("should fold a test a call prints as a sequence for, keeping what runs before its value", () => {
+		const options = {
+			compress: {},
+			mangle: true,
+			module: true,
+			sourceType: /** @type {const} */ ("module"),
+			toplevel: true
+		};
+		for (const [name, expected] of [
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence",
+				"f((g(),a));"
+			],
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-2",
+				"var n=0;f((n++,a)),g(n);"
+			],
+			// An array nobody reads runs its elements, the call's value going.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-3",
+				"var n=0;f((n++,a)),g(n);"
+			],
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-4",
+				"f((g(),h(),b)),f((g(),b));"
+			]
+		]) {
+			const source = fixture("javascript", name);
+			const once = minifyOnePass(source, options).code;
+			expect(once).toBe(expected);
+			expect(minifyOnePass(once, options).code).toBe(once);
+		}
+	});
 });
 
 describe("folding a `var` set after calls", () => {
