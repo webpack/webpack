@@ -38,3 +38,7 @@ it("should give the module's exports to a defined require array", () => {
 		expect(req).toBe("function");
 	});
 });
+
+it("should load a defined define array whose item offsets fall in its name", () => {
+	expect(require("./padded")).toBe("ab");
+});
