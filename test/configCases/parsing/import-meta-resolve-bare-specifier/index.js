@@ -11,3 +11,9 @@ it("should resolve a relative specifier to the sibling file", () => {
 it("should leave a request with loaders to the url resolution", () => {
 	expect(import.meta.resolve("!./pkg")).toMatch(/\/pkg$/);
 });
+
+it("should leave a bare specifier to a matching external", () => {
+	expect(import.meta.resolve("external-pkg")).toBe(
+		"https://example.com/external.js"
+	);
+});

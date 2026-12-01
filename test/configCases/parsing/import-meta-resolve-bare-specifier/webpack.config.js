@@ -16,6 +16,9 @@ const config = (futureDefaults) => ({
 	experiments: {
 		futureDefaults
 	},
+	externals: {
+		"external-pkg": 'var "https://example.com/external.js"'
+	},
 	plugins: [
 		new webpack.DefinePlugin({
 			FUTURE_DEFAULTS: JSON.stringify(futureDefaults)
