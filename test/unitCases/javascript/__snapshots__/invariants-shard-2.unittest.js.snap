@@ -21119,7 +21119,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-475 parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-475 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":"all"}} 1`] = `"for(;;){if(b){x();continue}y()}for(;;){if(b){x();/*c*/continue}y()}for(;;){if(b){if(c)x();continue}y()}for(;;){if(b){x();continue}function q(){}q()}for(;;){if(b){x();continue}y(),y()}function f(){x()}function g(n){if(n)return x(),1;y()}for(;;)if(!b)y();"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-475 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":"all"}} 1`] = `"for(;;)b?x():y();for(;;){if(b){x();/*c*/continue}y()}for(;;){if(b){if(c)x();continue}y()}for(;;){if(b){x();continue}function q(){}q()}for(;;){if(b){x();continue}y(),y()}function f(){x()}function g(n){if(n)return x(),1;y()}for(;;)if(!b)y();"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-475 prints {"mode":"minify"} 1`] = `"l:for(;;){if(b){x();continue l}y()}for(;;){if(b){x();continue}y()}for(;;){if(b){if(c)x();continue}y()}for(;;){if(b){x();continue}function q(){}q()}for(;;){if(b){x();continue}y();y()}function f(){if(1){x();return}y()}function g(a){if(a){x();return 1}y()}for(;;){if(b){continue}y()}"`;
 
@@ -27305,7 +27305,7 @@ exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences
 
 exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-drop-a-label-nothing-names-and-one parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-drop-a-label-nothing-names-and-one prints {"mode":"minify","compress":{},"mangle":{}} 1`] = `"for(var i=0;i<4;i++)for(var j=0;j<3;j++){if(j==1)continue;if(j==2)break;console.log(i,j)}"`;
+exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-drop-a-label-nothing-names-and-one prints {"mode":"minify","compress":{},"mangle":{}} 1`] = `"for(var i=0;i<4;i++)for(var j=0;j<3;j++)if(j!=1){if(j==2)break;console.log(i,j)}"`;
 
 exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-drop-a-label-nothing-names-and-one prints {"mode":"minify"} 1`] = `"for(var i=0;i<4;i++){L:for(var j=0;j<3;j++){if(j==1)continue L;if(j==2)break L;console.log(i,j)}}"`;
 
