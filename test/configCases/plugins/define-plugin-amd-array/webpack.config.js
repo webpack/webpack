@@ -9,7 +9,9 @@ module.exports = {
 	plugins: [
 		new webpack.DefinePlugin({
 			DEPS: '["./a", "./b"]',
-			MIXED: '["./a", Math.random() > 2 ? "./a" : "./b"]'
+			MIXED: '["./a", Math.random() > 2 ? "./a" : "./b"]',
+			LOCAL_DEPS: '["./dep"]',
+			SPECIAL_DEPS: '["exports", "require"]'
 		})
 	]
 };
