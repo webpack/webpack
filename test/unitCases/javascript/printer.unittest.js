@@ -131,6 +131,17 @@ describe("syntax-printer", () => {
 		}
 	});
 
+	it("should print a comparison with an undeclared name alike on every uncompressed print", () => {
+		const source = fixture(
+			"javascript",
+			"minify-uncompressed-comparison-with-an-undeclared-name"
+		);
+		const options = { compress: false, mangle: true };
+		const first = minifyOnePass(source, options).code;
+		expect(minifyOnePass(source, options).code).toBe(first);
+		expect(runProgram(first)).toBe(runProgram(source));
+	});
+
 	it("should preserve numeric spellings after many distinct literals", () => {
 		const {
 			distinct
