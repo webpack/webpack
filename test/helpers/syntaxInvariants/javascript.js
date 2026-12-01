@@ -1730,12 +1730,15 @@ const STRAY_TERMINATION_READS = 4;
  * print, as a run ended early prints less. Under Deno alone, where one can be.
  * @param {(string | null | undefined)[]} seen what its runs so far printed
  * @param {() => string | null | undefined} again another run of it
- * @returns {string | null | undefined} what it prints, null where every run timed out, undefined where no two agree
+ * @returns {string | null | undefined} what it prints, null where every run so far timed out, undefined where no two agree
  */
 const agreedTranscript = (seen, again) => {
 	while (seen.length < STRAY_TERMINATION_READS) {
 		const next = again();
 		if (typeof next === "string" && seen.includes(next)) return next;
+		// WHY: under Deno four runs of a program that loops filled a worker's
+		// 4 GB heap, so two timeouts in a row settle it.
+		if (next === null && seen.every((one) => one === null)) return null;
 		seen.push(next);
 	}
 	return seen.every((one) => one === null) ? null : undefined;
@@ -1788,11 +1791,17 @@ const behaviorDifference = (source, printed, run = {}) => {
 		if (STRAY_TERMINATIONS) {
 			// WHY: under Deno one run ended early is enough to part two runs, so
 			// it reads on until two runs agree.
+			let watched = typeof first.transcript === "string";
 			const agreed = agreedTranscript([first.transcript], () => {
-				// A first run timed out has not read what it patches, so each
-				// retry watches the built-ins as it would have.
-				const again = behaviorOf(source, module, lastContained === true);
+				// A retry watches the built-ins only until a run has answered,
+				// as one that answered has read what the program patches.
+				const again = behaviorOf(
+					source,
+					module,
+					!watched && lastContained === true
+				);
 				if (again.patched) lastContained = false;
+				if (typeof again.transcript === "string") watched = true;
 				return again.transcript;
 			});
 			lastExpected =
