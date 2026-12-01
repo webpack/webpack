@@ -5475,19 +5475,6 @@ declare interface Configuration {
 declare interface ConfigurationArgv {
 	[index: string]: ConfigurationArgvValue;
 	env: exports.ConfigurationEnv;
-	config?: string[];
-	configName?: string[];
-	configNodeEnv?: string;
-	extends?: string[];
-	merge?: boolean;
-	watch?: boolean;
-	watchOptionsStdin?: boolean;
-	failOnWarnings?: boolean;
-	progress?: boolean | "profile";
-	analyze?: boolean;
-	json?: string | boolean;
-	entry?: string | string[];
-	disableInterpret?: boolean;
 }
 type ConfigurationArgvValue =
 	| undefined
@@ -5496,7 +5483,7 @@ type ConfigurationArgvValue =
 	| boolean
 	| RegExp
 	| exports.ConfigurationEnv
-	| (string | number | boolean | RegExp)[];
+	| Value[];
 type ConfigurationEnvValue =
 	undefined | string | boolean | { [index: string]: ConfigurationEnvValue };
 
@@ -21598,8 +21585,8 @@ declare interface LogEntry {
 		| "warn"
 		| "info"
 		| "log"
-		| "profile"
 		| "debug"
+		| "profile"
 		| "clear"
 		| "trace"
 		| "group"
@@ -21617,8 +21604,8 @@ type LogTypeEnum =
 	| "warn"
 	| "info"
 	| "log"
-	| "profile"
 	| "debug"
+	| "profile"
 	| "clear"
 	| "trace"
 	| "group"

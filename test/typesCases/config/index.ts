@@ -5,9 +5,10 @@ import type { ConfigurationArgv, ConfigurationEnv } from "webpack";
 
 export const cli = webpack.defineConfig((env, argv) => {
 	const serve: boolean | undefined = env.WEBPACK_SERVE;
-	const configs: string[] | undefined = argv.config;
 	const custom: ConfigurationEnv[string] = env.custom;
-	return { mode: serve ? "development" : "production", name: String(custom), entry: configs };
+	// a CLI argument is narrowed by the flag's type: `--mode` parses to a string
+	const mode = argv.mode === "production" ? "production" : "development";
+	return { mode: serve ? "development" : mode, name: String(custom) };
 });
 
 interface Env {
@@ -16,7 +17,7 @@ interface Env {
 
 export const named = webpack.defineConfig((env: Env, argv: ConfigurationArgv) => ({
 	mode: env.production ? "production" : "development",
-	watch: argv.watch
+	watch: argv.watch === true
 }));
 
 export const list = webpack.defineConfig(
