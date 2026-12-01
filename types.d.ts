@@ -39397,6 +39397,11 @@ declare namespace exports {
 		encoding?: string;
 
 		/**
+		 * true when the page's source starts with a UTF-8 byte order mark, which its emitted file keeps
+		 */
+		bom?: boolean;
+
+		/**
 		 * `../` per `<base href>` path segment, prepended to the auto-public-path undo path so a relative base doesn't misdirect bundled URLs
 		 */
 		baseUrlPrefix?: string;
