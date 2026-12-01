@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>SVG script namespace</title></head>
+<body>
+
+<svg width="10" height="10">
+	<script src="./entry.js"></script>
+</svg>
+
+<svg width="10" height="10">
+	<script>window.svgInline = 1;</script>
+</svg>
+
+<math><script src="./entry.js">MathML text.</script></math>
+
+<math><script>More MathML text.</script></math>
+
+<script href="./entry2.js">window.htmlInline = 1;</script>
+
+</body>
+</html>

@@ -13715,7 +13715,6 @@ declare interface HtmlEntryInfo {
 		| "modulepreload";
 	css?: boolean;
 	chunkName?: string;
-	noscript?: boolean;
 }
 type HtmlFaviconIcon =
 	| string
@@ -34390,7 +34389,7 @@ declare interface SourceBucket {
 declare interface SourceItem {
 	type: SourceTypeOrResolver;
 	filter?: (attributes: Map<string, string>, value: string) => boolean;
-	namespace?: 1 | 2;
+	namespace?: 0 | 1 | 2;
 }
 declare interface SourceLike {
 	/**
