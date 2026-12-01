@@ -311,45 +311,62 @@ const checkAnalyzableConformance = (compilation) => {
 	// did not reach says nothing.
 	let readEverything = true;
 
-	while (queue.length > 0) {
-		const name = /** @type {string} */ (queue.pop());
-		const code = emittedCode(compilation, root, name);
-		if (code === undefined) {
-			readEverything = false;
-			continue;
-		}
-		const specifiers = literalSpecifiersOf(code);
-		if (specifiers === undefined) {
-			readEverything = false;
-			continue;
-		}
-		const from = path.posix.dirname(name.split(path.sep).join("/"));
-		for (const specifier of specifiers) {
-			const named = placeOf(specifier, from);
-			if (named === undefined) continue;
-			const asset = assetNamed(named.place, assets);
-			if (asset === undefined) {
-				// A sibling compilation writes into the same directory, so the disk
-				// answers for names this one did not emit but the case still ships.
-				if (
-					named.inside &&
-					!fs.existsSync(path.join(root, ...named.place.split("/")))
-				) {
-					findings.push(`${name} names ${specifier}, which was not emitted`);
-				}
+	/**
+	 * Follows every literal specifier from the queued files until none is left.
+	 * @returns {void}
+	 */
+	const drain = () => {
+		while (queue.length > 0) {
+			const name = /** @type {string} */ (queue.pop());
+			const code = emittedCode(compilation, root, name);
+			if (code === undefined) {
+				readEverything = false;
 				continue;
 			}
-			if (!JS_ASSET.test(asset) || reached.has(asset)) continue;
-			reached.add(asset);
-			queue.push(asset);
+			const specifiers = literalSpecifiersOf(code);
+			if (specifiers === undefined) {
+				readEverything = false;
+				continue;
+			}
+			const from = path.posix.dirname(name.split(path.sep).join("/"));
+			for (const specifier of specifiers) {
+				const named = placeOf(specifier, from);
+				if (named === undefined) continue;
+				const asset = assetNamed(named.place, assets);
+				if (asset === undefined) {
+					// A sibling compilation writes into the same directory, so the disk
+					// answers for names this one did not emit but the case still ships.
+					if (
+						named.inside &&
+						!fs.existsSync(path.join(root, ...named.place.split("/")))
+					) {
+						findings.push(`${name} names ${specifier}, which was not emitted`);
+					}
+					continue;
+				}
+				if (!JS_ASSET.test(asset) || reached.has(asset)) continue;
+				reached.add(asset);
+				queue.push(asset);
+			}
 		}
+	};
+	drain();
+	// A file the build explained is an entry to a foreign bundler, so what it
+	// names literally is reached from there.
+	for (;;) {
+		for (const name of javascript) {
+			if (reached.has(name) || !isExplained(compilation, name)) continue;
+			reached.add(name);
+			queue.push(name);
+		}
+		if (queue.length === 0) break;
+		drain();
 	}
 
 	if (!readEverything) return findings;
 
 	const unexplained = [...javascript]
 		.filter((name) => !reached.has(name))
-		.filter((name) => !isExplained(compilation, name))
 		.sort();
 	if (unexplained.length > 0) {
 		findings.push(
