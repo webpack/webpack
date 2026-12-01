@@ -31,3 +31,7 @@ it("should keep the characters in the chunk names, ids and files", function () {
 it("should keep the characters in the entry name", function () {
 	expect(__webpack_chunkname__).toBe("main\u2029entry");
 });
+
+it("should keep the characters in an asset's url", function () {
+	expect(decodeURI(require("./file.txt"))).toMatch(/asset\u2028file\.txt$/);
+});

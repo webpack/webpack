@@ -121,6 +121,34 @@ describe("RuntimeTemplate.concatenation", () => {
 			).toBe("`a${1}b`");
 			/* eslint-enable */
 		});
+
+		it("should escape what ends or interpolates a template literal", () => {
+			/* eslint-disable no-template-curly-in-string */
+			const code = runtimeTemplate.concatenation(
+				"a`\\${x}",
+				{ expr: "1" },
+				"b"
+			);
+			expect(code).toBe("`a\\`\\\\\\${x}${1}b`");
+			expect(eval(code)).toBe("a`\\${x}1b");
+			/* eslint-enable */
+		});
+	});
+
+	it("should escape U+2028 and U+2029 in string literals", () => {
+		const runtimeTemplate = new RuntimeTemplate(
+			/** @type {import("../../lib/Compilation")} */ (
+				/** @type {unknown} */ (undefined)
+			),
+			/** @type {OutputOptions} */ (
+				/** @type {unknown} */ ({ environment: { templateLiteral: false } })
+			),
+			new RequestShortener(testDirectory)
+		);
+		expect(runtimeTemplate.concatenation("a\u2028")).toBe('"a\\u2028"');
+		expect(runtimeTemplate.concatenation({ expr: "p" }, "b\u2029")).toBe(
+			'p + "b\\u2029"'
+		);
 	});
 });
 
