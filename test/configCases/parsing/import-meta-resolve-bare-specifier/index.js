@@ -17,3 +17,12 @@ it("should leave a bare specifier to a matching external", () => {
 		"https://example.com/external.js"
 	);
 });
+
+it("should keep a bare specifier the ESM resolution ignores ignored", () => {
+	const url = import.meta.resolve("ignored-pkg");
+	if (FUTURE_DEFAULTS) {
+		expect(url).toBe("data:,");
+	} else {
+		expect(url).toMatch(/\/ignored-pkg$/);
+	}
+});

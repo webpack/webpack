@@ -16,6 +16,15 @@ const config = (futureDefaults) => ({
 	experiments: {
 		futureDefaults
 	},
+	resolve: {
+		byDependency: {
+			esm: {
+				alias: {
+					"ignored-pkg": false
+				}
+			}
+		}
+	},
 	externals: {
 		"external-pkg": 'var "https://example.com/external.js"'
 	},
