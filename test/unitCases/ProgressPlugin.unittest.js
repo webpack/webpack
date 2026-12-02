@@ -629,4 +629,135 @@ describe("ProgressPlugin", () => {
 			expect(logs).not.toContain("NaN");
 		});
 	});
+
+	it("should use dependenciesCount for percentBy: 'dependencies'", () => {
+		const fs =
+			/** @type {import("../../").InputFileSystem & import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ (
+					createFsFromVolume(
+						Volume.fromJSON(
+							{
+								"/project/src/index.js":
+									'import "./a";\nimport "./b";\nconsole.log("hi");\n',
+								"/project/src/a.js": 'import "./c";\nexport default 1;\n',
+								"/project/src/b.js": "export default 2;\n",
+								"/project/src/c.js": "export default 3;\n"
+							},
+							"/project"
+						)
+					)
+				)
+			);
+		/** @type {{ p: number, text: string }[]} */
+		const buildingCalls = [];
+		const compiler = webpack({
+			context: "/project",
+			mode: "development",
+			entry: "./src/index.js",
+			output: { path: "/project/dist" },
+			plugins: [
+				new webpack.ProgressPlugin({
+					percentBy: "dependencies",
+					dependenciesCount: 10000,
+					entries: true,
+					dependencies: true,
+					modules: true,
+					activeModules: true,
+					handler: (p, msg, ...args) => {
+						if (msg === "building" && args.length > 0) {
+							buildingCalls.push({ p, text: args.join(" ") });
+						}
+					}
+				})
+			]
+		});
+		compiler.inputFileSystem = fs;
+		compiler.outputFileSystem = fs;
+
+		return runCompilerAsync(compiler)
+			.then(
+				() =>
+					new Promise((resolve) => {
+						compiler.close(resolve);
+					})
+			)
+			.then(() => {
+				expect(buildingCalls.length).toBeGreaterThan(2);
+				for (let i = 1; i < buildingCalls.length; i++) {
+					expect(buildingCalls[i].p).toBeGreaterThanOrEqual(
+						buildingCalls[i - 1].p
+					);
+				}
+				const midBuildCalls = buildingCalls.filter((c) =>
+					c.text.includes("dependencies")
+				);
+				expect(midBuildCalls.length).toBeGreaterThan(2);
+				for (const call of midBuildCalls) {
+					expect(call.p).toBeLessThan(0.2);
+				}
+			});
+	});
+
+	it("should not use dependenciesCount for percentBy: 'entries'", () => {
+		const fs =
+			/** @type {import("../../").InputFileSystem & import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ (
+					createFsFromVolume(
+						Volume.fromJSON(
+							{
+								"/project/src/index.js": 'console.log("hi");\n'
+							},
+							"/project"
+						)
+					)
+				)
+			);
+		/** @type {{ p: number, text: string }[]} */
+		const buildingCalls = [];
+		let record = false;
+		const compiler = webpack({
+			context: "/project",
+			mode: "development",
+			entry: {},
+			output: { path: "/project/dist" },
+			plugins: [
+				new webpack.ProgressPlugin({
+					percentBy: "entries",
+					dependenciesCount: 10000,
+					entries: true,
+					handler: (p, msg, ...args) => {
+						if (record && msg === "building" && args.length > 0) {
+							buildingCalls.push({ p, text: args.join(" ") });
+						}
+					}
+				})
+			]
+		});
+		compiler.inputFileSystem = fs;
+		compiler.outputFileSystem = fs;
+
+		return runCompilerAsync(compiler)
+			.then(() => {
+				new webpack.EntryPlugin("/project", "./src/index.js", "main").apply(
+					compiler
+				);
+				record = true;
+				return runCompilerAsync(compiler);
+			})
+			.then(
+				() =>
+					new Promise((resolve) => {
+						compiler.close(resolve);
+					})
+			)
+			.then(() => {
+				const doneEntryCall = buildingCalls.find((c) =>
+					c.text.startsWith("1/1 entries")
+				);
+				expect(doneEntryCall).toBeDefined();
+				expect(
+					/** @type {{ p: number, text: string }} */ (doneEntryCall).p
+				).toBeCloseTo(0.65);
+			});
+	});
 });
