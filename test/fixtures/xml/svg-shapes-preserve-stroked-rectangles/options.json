@@ -1,0 +1,15 @@
+[
+	{
+		"xml": true,
+		"mode": "minify",
+		"convertSvgShapes": true,
+		"behavior": true
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"convertSvgShapes": true,
+		"shortenSvgPathData": true,
+		"behavior": true
+	}
+]
