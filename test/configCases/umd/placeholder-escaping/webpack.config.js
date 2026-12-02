@@ -15,7 +15,8 @@ module.exports = {
 		}
 	},
 	externals: {
-		external: "external-[name]"
+		external: "external-[name]",
+		partial: { commonjs: "partial-[name]", commonjs2: "partial-[name]" }
 	},
 	node: {
 		__filename: false
