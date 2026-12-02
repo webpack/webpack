@@ -513,6 +513,145 @@ ${details(snapshot)}`)
 		});
 	});
 
+	describe("hasAnyPath", () => {
+		const tracked = "/path/tracked";
+		const alsoTracked = "/path/also-tracked";
+		const unrelated = Array.from({ length: 10 }, (_, i) => `/path/other-${i}`);
+
+		/** @type {[string, (snapshot: InstanceType<Snapshot>) => void][]} */
+		const kinds = [
+			[
+				"file timestamps",
+				(s) =>
+					s.setFileTimestamps(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"file hashes",
+				(s) =>
+					s.setFileHashes(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"file tshs",
+				(s) =>
+					s.setFileTshs(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"managed files",
+				(s) => s.setManagedFiles(new Set([tracked, alsoTracked]))
+			],
+			[
+				"context timestamps",
+				(s) =>
+					s.setContextTimestamps(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"context hashes",
+				(s) =>
+					s.setContextHashes(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"context tshs",
+				(s) =>
+					s.setContextTshs(
+						new Map([
+							[tracked, null],
+							[alsoTracked, null]
+						])
+					)
+			],
+			[
+				"managed contexts",
+				(s) => s.setManagedContexts(new Set([tracked, alsoTracked]))
+			],
+			[
+				"missing existence",
+				(s) =>
+					s.setMissingExistence(
+						new Map([
+							[tracked, false],
+							[alsoTracked, false]
+						])
+					)
+			],
+			[
+				"managed missing",
+				(s) => s.setManagedMissing(new Set([tracked, alsoTracked]))
+			]
+		];
+
+		for (const [kind, track] of kinds) {
+			it(`should find a path tracked as ${kind}`, () => {
+				const snapshot = new FileSystemInfo.Snapshot();
+				track(snapshot);
+				// fewer paths than tracked items are looked up one by one
+				expect(snapshot.hasAnyPath(new Set([tracked]))).toBe(true);
+				expect(snapshot.hasAnyPath(new Set(["/path/other"]))).toBe(false);
+				// more paths than tracked items walk the tracked items instead
+				expect(snapshot.hasAnyPath(new Set([...unrelated, tracked]))).toBe(
+					true
+				);
+				expect(snapshot.hasAnyPath(new Set(unrelated))).toBe(false);
+			});
+		}
+
+		it("should ignore the managed item info, like the iterables do", () => {
+			const snapshot = new FileSystemInfo.Snapshot();
+			snapshot.setManagedItemInfo(new Map([[tracked, "info"]]));
+			expect(snapshot.hasAnyPath(new Set([tracked]))).toBe(false);
+			expect(new FileSystemInfo.Snapshot().hasAnyPath(new Set([tracked]))).toBe(
+				false
+			);
+		});
+
+		it("should look through the children", () => {
+			const leaf = new FileSystemInfo.Snapshot();
+			leaf.setFileHashes(
+				new Map([
+					[tracked, null],
+					[alsoTracked, null]
+				])
+			);
+			const chain = new FileSystemInfo.Snapshot();
+			chain.setChildren(new Set([leaf]));
+			const root = new FileSystemInfo.Snapshot();
+			root.setChildren(new Set([chain]));
+			expect(root.hasAnyPath(new Set([tracked]))).toBe(true);
+			expect(root.hasAnyPath(new Set(["/path/other"]))).toBe(false);
+
+			const siblings = new FileSystemInfo.Snapshot();
+			siblings.setChildren(
+				new Set([new FileSystemInfo.Snapshot(), chain, leaf])
+			);
+			expect(siblings.hasAnyPath(new Set([tracked]))).toBe(true);
+			expect(siblings.hasAnyPath(new Set(["/path/other"]))).toBe(false);
+		});
+	});
+
 	describe("path classification cache", () => {
 		const options = { timestamp: true };
 

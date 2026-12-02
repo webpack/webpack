@@ -10,7 +10,7 @@ describe("LazySet", () => {
 		expect(sut.size).toBe(1);
 		sut.addAll(empty);
 		// An empty lazy set is dropped, so the queue is never even allocated
-		expect(sut._toDeepMerge).toBeUndefined();
+		expect(sut._toMerge).toBeUndefined();
 		expect(sut.size).toBe(1);
 		const b = new Set(["b"]);
 		sut.addAll(b);
@@ -18,18 +18,16 @@ describe("LazySet", () => {
 		expect(sut.size).toBe(2);
 		const c = new LazySet(["c"]);
 		sut.addAll(c);
-		expect(sut._toDeepMerge).toContain(c);
+		expect(sut._toMerge).toContain(c._set);
 		expect(sut.size).toBe(3);
-		expect(sut._toDeepMerge).toStrictEqual([]);
+		expect(/** @type {Set<Iterable<string>>} */ (sut._toMerge).size).toBe(0);
 	});
 
-	it("should not allocate merge queues until something is queued", () => {
+	it("should not allocate the merge queue until something is queued", () => {
 		const sut = new LazySet(["a"]);
 		expect(sut._toMerge).toBeUndefined();
-		expect(sut._toDeepMerge).toBeUndefined();
 		sut.add("b");
 		expect(sut._toMerge).toBeUndefined();
-		expect(sut._toDeepMerge).toBeUndefined();
 		expect(sut.size).toBe(2);
 		expect([...sut].sort()).toStrictEqual(["a", "b"]);
 	});
@@ -39,53 +37,79 @@ describe("LazySet", () => {
 		sut.clear();
 		expect(sut.size).toBe(0);
 		expect(sut._toMerge).toBeUndefined();
-		expect(sut._toDeepMerge).toBeUndefined();
 	});
 
-	it("should clear both queues once they exist", () => {
+	it("should clear the queue once it exists", () => {
 		const sut = new LazySet(["a"]);
 		sut.addAll(new Set(["b"]));
 		sut.addAll(new LazySet(["c"]));
 		sut.clear();
 		expect(sut.size).toBe(0);
 		expect(/** @type {Set<Iterable<string>>} */ (sut._toMerge).size).toBe(0);
-		expect(sut._toDeepMerge).toStrictEqual([]);
+		expect([...sut]).toStrictEqual([]);
 	});
 
 	it("should merge a set that only ever queued plain iterables", () => {
 		const sut = new LazySet();
 		sut.addAll(new Set(["a", "b"]));
-		expect(sut._toDeepMerge).toBeUndefined();
 		expect(sut.size).toBe(2);
 	});
 
 	it("should merge a set that only ever queued lazy sets", () => {
 		const sut = new LazySet();
 		sut.addAll(new LazySet(["a", "b"]));
-		expect(sut._toMerge).toBeUndefined();
 		expect(sut.size).toBe(2);
 		expect([...sut].sort()).toStrictEqual(["a", "b"]);
 	});
 
-	// flatten() walks a queued lazy set's own queues, and either of them may be
-	// missing on a nested set.
-	it("should flatten a nested set holding only plain iterables", () => {
-		const inner = new LazySet(["a"]);
-		inner.addAll(new Set(["b"]));
-		const sut = new LazySet(["c"]);
-		sut.addAll(inner);
-		expect([...sut].sort()).toStrictEqual(["a", "b", "c"]);
+	it("should queue what a lazy set holds instead of the lazy set", () => {
+		const shared = new Set(["x"]);
+		const first = new LazySet(["a"]);
+		first.addAll(shared);
+		const second = new LazySet(["b"]);
+		second.addAll(shared);
+		const sut = new LazySet();
+		sut.addAll(first);
+		sut.addAll(second);
+		expect(sut._toMerge).not.toContain(first);
+		expect(sut._toMerge).not.toContain(second);
+		expect(sut._toMerge).toContain(first._set);
+		expect(sut._toMerge).toContain(second._set);
+		// Both lazy sets queued the same iterable, which stays queued once
+		expect(/** @type {Set<Iterable<string>>} */ (sut._toMerge).size).toBe(3);
+		expect([...sut].sort()).toStrictEqual(["a", "b", "x"]);
 	});
 
-	it("should flatten a nested set holding only lazy sets", () => {
+	it("should see an item added to a queued lazy set before the merge", () => {
 		const inner = new LazySet(["a"]);
-		inner.addAll(new LazySet(["b"]));
-		const sut = new LazySet(["c"]);
+		const sut = new LazySet();
 		sut.addAll(inner);
-		expect([...sut].sort()).toStrictEqual(["a", "b", "c"]);
+		inner.add("b");
+		expect([...sut].sort()).toStrictEqual(["a", "b"]);
 	});
 
-	it("should flatten a nested set holding both queue kinds", () => {
+	it("should queue the iterables of a lazy set that holds no item of its own", () => {
+		const queued = new Set(["a"]);
+		const inner = new LazySet();
+		inner.addAll(queued);
+		const sut = new LazySet(["b"]);
+		sut.addAll(inner);
+		expect(sut._toMerge).toContain(queued);
+		expect(sut._toMerge).not.toContain(inner._set);
+		expect([...sut].sort()).toStrictEqual(["a", "b"]);
+	});
+
+	it("should queue a lazy set that was merged before it was added", () => {
+		const inner = new LazySet();
+		inner.addAll(new Set(["a"]));
+		expect(inner.size).toBe(1);
+		const sut = new LazySet();
+		sut.addAll(inner);
+		expect(sut._toMerge).toContain(inner._set);
+		expect([...sut]).toStrictEqual(["a"]);
+	});
+
+	it("should merge a lazy set holding both queue kinds", () => {
 		const inner = new LazySet(["a"]);
 		inner.addAll(new Set(["b"]));
 		inner.addAll(new LazySet(["c"]));
@@ -94,22 +118,52 @@ describe("LazySet", () => {
 		expect([...sut].sort()).toStrictEqual(["a", "b", "c", "d"]);
 	});
 
-	it("should report emptiness across both queues", () => {
+	it("should merge lazy sets nested several levels deep", () => {
+		const leaf = new LazySet(["a"]);
+		const middle = new LazySet(["b"]);
+		middle.addAll(leaf);
+		const top = new LazySet(["c"]);
+		top.addAll(middle);
+		const sut = new LazySet();
+		sut.addAll(top);
+		expect([...sut].sort()).toStrictEqual(["a", "b", "c"]);
+	});
+
+	it("should report emptiness once something is queued", () => {
 		expect(new LazySet()._isEmpty()).toBe(true);
 		expect(new LazySet(["a"])._isEmpty()).toBe(false);
 		const queued = new LazySet();
 		queued.addAll(new Set(["a"]));
 		expect(queued._isEmpty()).toBe(false);
-		const deepQueued = new LazySet();
-		deepQueued.addAll(new LazySet(["a"]));
-		expect(deepQueued._isEmpty()).toBe(false);
+		const nested = new LazySet();
+		nested.addAll(new LazySet(["a"]));
+		expect(nested._isEmpty()).toBe(false);
 	});
 
-	it("should materialize both queues before reporting size", () => {
+	it("should materialize the queue before reporting size", () => {
 		const sut = new LazySet(["a"]);
 		sut.addAll(new Set(["b"]));
 		sut.addAll(new LazySet(["c"]));
 		expect(sut.size).toBe(3);
 		expect([...sut].sort()).toStrictEqual(["a", "b", "c"]);
+	});
+
+	it("should add straight to the set once it was iterated", () => {
+		const sut = new LazySet(["a"]);
+		expect([...sut]).toStrictEqual(["a"]);
+		sut.addAll(new Set(["b"]));
+		sut.addAll(new LazySet(["c"]));
+		expect(sut._toMerge).toBeUndefined();
+		expect([...sut._set].sort()).toStrictEqual(["a", "b", "c"]);
+	});
+
+	it("should merge once the queue holds more than 100000 entries", () => {
+		const sut = /** @type {LazySet<number>} */ (new LazySet());
+		for (let i = 0; i <= 100000; i++) {
+			sut.addAll(new LazySet([i]));
+		}
+		expect(/** @type {Set<Iterable<number>>} */ (sut._toMerge).size).toBe(0);
+		expect(sut._set.size).toBe(100001);
+		expect(sut.size).toBe(100001);
 	});
 });
