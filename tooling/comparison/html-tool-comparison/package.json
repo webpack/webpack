@@ -20,13 +20,13 @@
     "htmlparser2": "12.0.0",
     "js-beautify": "2.0.3",
     "linkedom": "0.18.15",
-    "marked": "18.2.0",
+    "marked": "18.3.0",
     "node-html-parser": "9.0.7",
     "parse5": "8.1.1",
-    "postcss": "8.5.33",
+    "postcss": "8.5.34",
     "prettier": "3.10.1",
     "svgo": "4.1.0",
-    "swagger-ui-dist": "5.35.0",
+    "swagger-ui-dist": "5.36.0",
     "water.css": "2.1.1"
   }
 }

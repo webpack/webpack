@@ -32,7 +32,7 @@
     "cssnano": "9.9.0",
     "cssnano-preset-advanced": "10.0.0",
     "csso": "5.0.5",
-    "daisyui": "5.8.1",
+    "daisyui": "5.8.3",
     "esbuild": "0.28.2",
     "fomantic-ui-css": "2.9.4",
     "foundation-sites": "6.9.0",
@@ -42,7 +42,7 @@
     "nes.css": "2.3.0",
     "normalize.css": "8.0.1",
     "open-props": "1.7.23",
-    "postcss": "8.5.33",
+    "postcss": "8.5.34",
     "postcss-selector-parser": "7.2.1",
     "prettier": "3.10.1",
     "purecss": "3.1.0",
@@ -50,11 +50,11 @@
     "semantic-ui-css": "2.5.0",
     "spectre.css": "0.5.9",
     "stylis": "4.4.0",
-    "swiper": "14.4.0",
+    "swiper": "14.5.0",
     "tachyons": "4.12.0",
     "tailwindcss": "4.3.5",
     "uikit": "3.25.31",
-    "video.js": "10.4.0",
+    "video.js": "10.7.0",
     "water.css": "2.1.1"
   }
 }
