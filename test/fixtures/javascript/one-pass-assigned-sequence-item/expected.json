@@ -1,5 +1,10 @@
 [
 	{
+		"relation": "behavior",
+		"contains": "[object Object] named",
+		"why": "with `keep_fnames` off, as terser and oxc do, a function the sequence held takes the name of the variable it is assigned to, so the `name` the fixture logs changes by contract"
+	},
+	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
