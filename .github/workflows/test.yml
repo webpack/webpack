@@ -415,6 +415,10 @@ jobs:
   syntax-equivalence:
     needs: [lint, basic, unit]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, webkit]
     # Bounded: a hung browser would otherwise hold a runner for the 6h default.
     # The suite takes 25-35 minutes, and a slow runner has passed the hour.
     timeout-minutes: 90
@@ -483,7 +487,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ steps.browser-build.outputs.id }}-${{ steps.browser-build.outputs.image }}
+          key: playwright-${{ steps.browser-build.outputs.id }}-${{ steps.browser-build.outputs.image }}-${{ matrix.browser }}
 
       # WHY: `--with-deps` downloads the system packages from Ubuntu's mirror on
       # every run, which a slow mirror stretched from a minute to 37. apt keeps
@@ -512,7 +516,7 @@ jobs:
         # Bounded: a stalled mirror otherwise holds the runner for the job's hour.
         # Room for a cold cache's slow install; what it fetched is saved anyway.
         timeout-minutes: 40
-        run: node tooling/retry.js yarn setup:browsers chrome firefox webkit --with-deps
+        run: node tooling/retry.js yarn setup:browsers ${{ matrix.browser }} --with-deps
 
       # Keyed on the packages held, and saved even when the install timed out:
       # what it fetched is kept, so the next run resumes rather than restarts.
@@ -543,14 +547,12 @@ jobs:
             jest-syntax-equivalence-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
             jest-syntax-equivalence-${{ runner.os }}-
 
-      # One engine per part (`--parts`, TESTING_DOCS.md), all three at once on
-      # the runner's cores, where each took a runner and one core of its own.
       # WHY: a job that runs out of time is cancelled and keeps no log, so the
       # step stops first, failing the job with a log of where it stood.
-      - run: yarn cover:syntax-equivalence --parts=3 --ci --cacheDirectory .jest-cache
+      - run: yarn cover:syntax-equivalence --ci --cacheDirectory .jest-cache
         timeout-minutes: 80
         env:
-          EQUIVALENCE_BROWSER: chrome,firefox,webkit
+          EQUIVALENCE_BROWSER: ${{ matrix.browser }}
 
       - name: Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
