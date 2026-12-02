@@ -28627,6 +28627,12 @@ declare class Parser<TModule extends NormalModule = NormalModule> {
 			| { type: "Program"; comments?: CommentJavascriptParser[] },
 		state: ParserState<NormalModule>
 	): ParserState<NormalModule>;
+
+	/**
+	 * Whether this parser reads its source as text, so a source fetched with a declared
+	 * charset (as a `data:` URI's) is decoded to UTF-8 for it rather than kept as bytes.
+	 */
+	readsText(): undefined | boolean;
 }
 type ParserAndGeneratorOf<T extends string> =
 	T extends keyof exports.ParsersAndGeneratorsByModuleType
@@ -39671,6 +39677,11 @@ declare namespace exports {
 		 * true, when file is a manifest
 		 */
 		manifest?: boolean;
+
+		/**
+		 * the name a content-hashed HTML page was emitted as, kept until `RealContentHashPlugin` has renamed it
+		 */
+		htmlPageEmittedName?: string;
 
 		/**
 		 * object of pointers to other assets, keyed by type of relation (only points from parent to child)
