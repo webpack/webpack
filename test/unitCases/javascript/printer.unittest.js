@@ -4506,6 +4506,97 @@ describe("printing again what the one pass printed", () => {
 			expect(minifyOnePass(once, options).code).toBe(once);
 		}
 	});
+	it("should fold a loop test a call prints as a sequence for, the function it calls moved into the loop", () => {
+		const options = {
+			compress: {},
+			mangle: true,
+			module: true,
+			sourceType: /** @type {const} */ ("module"),
+			toplevel: true
+		};
+		for (const [name, expected] of [
+			// `while`, `for` never looping and `do` tests of functions running a call first.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-loop-test-a-call-prints-as-a-sequence",
+				"while(g(),1)x();h();do{z()}while(k(),0);"
+			],
+			// A known test's conditional takes the `for` test's place bare.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-loop-test-a-call-prints-as-a-sequence-2",
+				"for(;g(),1;)x();"
+			],
+			// `&&` and `||` whose left side the call's value decides.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-loop-test-a-call-prints-as-a-sequence-3",
+				"g();while(h(),1)y();"
+			],
+			// A loop never looping prints what the call's function runs bare.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-loop-test-a-call-prints-as-a-sequence-4",
+				"var r=0;if(t())r++;k(r);"
+			]
+		]) {
+			const source = fixture("javascript", name);
+			const once = minifyOnePass(source, options).code;
+			expect(once).toBe(expected);
+			expect(minifyOnePass(once, options).code).toBe(once);
+		}
+	});
+	it("should fold an `if` a call prints as a sequence for, whose branches list statements or a sequence", () => {
+		const options = {
+			compress: {},
+			mangle: true,
+			module: true,
+			sourceType: /** @type {const} */ ("module"),
+			toplevel: true
+		};
+		for (const [name, expected] of [
+			// Branches of two statements each, the test known.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-an-if-a-call-prints-as-a-sequence-for",
+				"g(),x(),y(),h(),z(),w();"
+			],
+			// The branch a known test picks lists its sequence bare.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-an-if-a-call-prints-as-a-sequence-for-2",
+				"g(),x(),y(),a?k():(h(),x(),y());"
+			],
+			// The test not known, what runs first opens the `?:` bare.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-an-if-a-call-prints-as-a-sequence-for-3",
+				"for(g(),t()?(x(),y()):z();h(),t()?a:b;)x();"
+			],
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-an-if-a-call-prints-as-a-sequence-for-4",
+				"while(g(),t()&&t())x();if(h(),t()||t())y();"
+			]
+		]) {
+			const source = fixture("javascript", name);
+			const once = minifyOnePass(source, options).code;
+			expect(once).toBe(expected);
+			expect(minifyOnePass(once, options).code).toBe(once);
+		}
+	});
+	it("should keep the parentheses of a call printing as a sequence that opens a statement with an object", () => {
+		const once = minifyOnePass(
+			fixture(
+				"javascript",
+				"printing-again-what-the-one-pass-printed-should-fold-an-if-a-call-prints-as-a-sequence-for-5"
+			),
+			{
+				compress: {},
+				mangle: true,
+				module: true,
+				sourceType: /** @type {const} */ ("module"),
+				toplevel: true
+			}
+		).code;
+		// Bare, `{a:g()}` would open a block.
+		expect(once).toBe("({a:g()}.b.c()),x();");
+		expect(() =>
+			acorn.parse(once, { ecmaVersion: "latest", sourceType: "module" })
+		).not.toThrow();
+	});
 });
 
 describe("folding a `var` set after calls", () => {
