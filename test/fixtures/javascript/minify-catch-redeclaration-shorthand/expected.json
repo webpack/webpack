@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks characters before compression, so a second pass ranks them differently and renames bindings"
+	}
+]
