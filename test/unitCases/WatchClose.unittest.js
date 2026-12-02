@@ -10,6 +10,25 @@ const expectNoDeprecations = require("../helpers/expectNoDeprecations");
 expectNoDeprecations();
 
 describe("WatchClose", () => {
+	it("does not start the initial build after closing", async () => {
+		const webpack = require("../../");
+		const compiler = webpack({ mode: "none", cache: false, entry: {} });
+		let builds = 0;
+		compiler.hooks.watchRun.tap("WatchClose", () => {
+			builds++;
+		});
+		const watching = /** @type {import("../../").Watching} */ (
+			compiler.watch({}, () => {})
+		);
+
+		await new Promise((resolve, reject) => {
+			watching.close((err) => (err ? reject(err) : resolve(undefined)));
+		});
+		await new Promise((resolve) => setImmediate(resolve));
+
+		expect(builds).toBe(0);
+	});
+
 	describe("multiple calls watcher", () => {
 		const fixturePath = path.join(testDirectory, "fixtures");
 		const outputPath = path.join(testDirectory, "js/WatchClose");
