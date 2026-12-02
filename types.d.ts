@@ -20999,8 +20999,8 @@ declare interface LazyOptions {
  */
 declare class LazySet<T> {
 	/**
-	 * Seeds the set with an optional iterable while preparing internal queues for
-	 * deferred merges.
+	 * Seeds the set with an optional iterable while preparing the internal queue
+	 * for deferred merges.
 	 */
 	constructor(iterable?: Iterable<T>);
 
@@ -21016,12 +21016,13 @@ declare class LazySet<T> {
 
 	/**
 	 * Queues another iterable or lazy set for later merging so large bulk adds
-	 * can stay cheap until the set is read.
+	 * can stay cheap until the set is read. A lazy set is queued by what it holds
+	 * now, so later additions to it are not seen.
 	 */
 	addAll(iterable: LazySet<T> | Iterable<T>): LazySet<T>;
 
 	/**
-	 * Removes all items and clears every deferred merge queue.
+	 * Removes all items and clears the deferred merge queue.
 	 */
 	clear(): void;
 
@@ -34166,6 +34167,12 @@ declare abstract class Snapshot {
 	 * Gets missing iterable.
 	 */
 	getMissingIterable(): Iterable<string>;
+
+	/**
+	 * Checks whether the snapshot tracks one of the paths as a file, context or missing item.
+	 * Gives the same answer as looking them up in the three iterables, without iterating the tracked items.
+	 */
+	hasAnyPath(paths: ReadonlySet<string>): boolean;
 }
 type SnapshotNormalizedWithDefaults = SnapshotOptionsWebpackOptions & {
 	managedPaths: (string | RegExp)[];
