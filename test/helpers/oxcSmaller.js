@@ -375,7 +375,15 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:1e8b08b2",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:48e1a076",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:bd15f134",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ee9ac22d"
+			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ee9ac22d",
+			"oxc minifier: peephole/remove_dead_code.rs:keep_names_indirect_anonymous_function_definition:f2c808b0",
+			"oxc minifier: peephole/remove_dead_code.rs:keep_names_indirect_anonymous_function_definition:3741823a",
+			"oxc minifier: peephole/remove_dead_code.rs:keep_names_indirect_anonymous_function_definition:41c673d6",
+			"oxc minifier: peephole/remove_dead_code.rs:keep_names_indirect_anonymous_function_definition:73362607",
+			"oxc minifier: peephole/remove_dead_code.rs:keep_names_indirect_anonymous_function_definition:c8438f6c",
+			"oxc minifier: peephole/remove_dead_code.rs:keep_names_indirect_anonymous_function_definition:6a2bd643",
+			"oxc minifier: peephole/remove_dead_code.rs:keep_names_indirect_anonymous_function_definition:f12468a1",
+			"oxc minifier: peephole/remove_dead_code.rs:keep_names_indirect_anonymous_function_definition:be94333f"
 		]
 	],
 	[
@@ -763,7 +771,10 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what oxc's `peephole/minimize_switch_statements.rs` tests cover",
 		[
-			"oxc minifier: peephole/minimize_switch_statements.rs:test_drop_unreachable_switch_cases_with_sequence_expressions:743a3fbe"
+			"oxc minifier: peephole/minimize_switch_statements.rs:test_drop_unreachable_switch_cases_with_sequence_expressions:743a3fbe",
+			"oxc minifier: peephole/minimize_switch_statements.rs:test_fold_switch_with_default_to_if:0bb5946a",
+			"oxc minifier: peephole/minimize_switch_statements.rs:test_fold_switch_with_default_to_if:7e8d5ff1",
+			"oxc minifier: peephole/minimize_switch_statements.rs:test_fold_switch_with_default_to_if:0508e230"
 		]
 	],
 	[
@@ -808,7 +819,10 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_assignment_optimization_edge_cases:441d72d5",
 			"oxc minifier: peephole/real_world_patterns.rs:test_assignment_optimization:441d72d5",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_subtraction_assignment:d7492cb5",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_subtraction_assignment:c929bbf6"
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_subtraction_assignment:c929bbf6",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rotate_string_addition:f173514f",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rotate_string_addition:e02b26f0",
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rotate_string_addition:846a88a6"
 		]
 	],
 	[
@@ -1108,9 +1122,10 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc's output is wrong: it reads a `let` that a skipped `case` declares as its value, where the input throws a ReferenceError in the binding's dead zone",
+		"oxc's output is wrong: it reads a `let` that a skipped `case` declares as its value, or drops a write to it, where the input throws a ReferenceError in the binding's dead zone",
 		[
-			"oxc minifier: peephole/minimize_switch_statements.rs:test_drop_unreachable_switch_cases_tdz_in_case:b7c87873"
+			"oxc minifier: peephole/minimize_switch_statements.rs:test_drop_unreachable_switch_cases_tdz_in_case:b7c87873",
+			"oxc minifier: peephole/minimize_switch_statements.rs:test_fold_switch_with_default_to_if:424cfbb5"
 		]
 	],
 	[
@@ -1233,7 +1248,8 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_reduce_vars_iife_new",
 			"swc minifier: fixture/issues/12634/input.js",
 			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1",
-			"oxc minifier: peephole/fold_constants.rs:test_fold_int32_add_sub:4f2d04d3"
+			"oxc minifier: peephole/fold_constants.rs:test_fold_int32_add_sub:4f2d04d3",
+			"oxc minifier: peephole/dead_code_elimination.rs:keeps_numeric_identities:ef934d94"
 		]
 	],
 	[
