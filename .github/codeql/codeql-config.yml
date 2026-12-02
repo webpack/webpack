@@ -1,6 +1,8 @@
 name: webpack CodeQL config
 
-# Test fixtures and examples are inputs to webpack, not code it ships.
+# Test fixtures and examples are inputs to webpack, and tooling only runs in
+# this repository on its own files; none of them is code webpack ships.
 paths-ignore:
   - test
   - examples
+  - tooling
