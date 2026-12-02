@@ -225,13 +225,13 @@ svgo-prefix-ids-07: webpack 234, svgo 301, gap -67
 svgo-prefix-ids-08: webpack 234, svgo 301, gap -67
 svgo-prefix-ids-09: webpack 234, svgo 257, gap -23
 svgo-prefix-ids-10: webpack 442, svgo 570, gap -128
-svgo-prefix-ids-11: webpack 197, svgo 320, gap -123
+svgo-prefix-ids-11: webpack 213, svgo 320, gap -107
 svgo-prefix-ids-12: webpack 72, svgo 120, gap -48
 svgo-prefix-ids-13: webpack 72, svgo 160, gap -88
-svgo-remove-attributes-by-selector-01: webpack 131, svgo 139, gap -8
-svgo-remove-attributes-by-selector-02: webpack 131, svgo 122, gap 9
-svgo-remove-attributes-by-selector-03: webpack 143, svgo 122, gap 21
-svgo-remove-attributes-by-selector-04: webpack 131, svgo 154, gap -23
+svgo-remove-attributes-by-selector-01: webpack 136, svgo 139, gap -3
+svgo-remove-attributes-by-selector-02: webpack 136, svgo 122, gap 14
+svgo-remove-attributes-by-selector-03: webpack 148, svgo 122, gap 26
+svgo-remove-attributes-by-selector-04: webpack 136, svgo 154, gap -18
 svgo-remove-attributes-by-selector-05: webpack 106, svgo 119, gap -13
 svgo-remove-attrs-01: webpack 427, svgo 285, gap 142
 svgo-remove-attrs-02: webpack 427, svgo 405, gap 22
@@ -380,7 +380,7 @@ svgo-reuse-paths-06: webpack 730, svgo 778, gap -48
 svgo-sort-attrs-01: webpack 67, svgo 67, gap 0
 svgo-sort-attrs-02: webpack 63, svgo 63, gap 0
 svgo-sort-attrs-03: webpack 158, svgo 160, gap -2
-svgo-sort-attrs-04: webpack 227, svgo 261, gap -34
+svgo-sort-attrs-04: webpack 232, svgo 261, gap -29
 svgo-sort-defs-children-01: webpack 413, svgo 415, gap -2
-total: webpack 105343, svgo 104093"
+total: webpack 105384, svgo 104093"
 `;

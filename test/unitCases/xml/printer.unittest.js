@@ -1,6 +1,12 @@
 "use strict";
 
+const fs = require("fs");
+const path = require("path");
+
 const { fixture } = require("../../helpers/fixture");
+const {
+	encodeUtf16
+} = require("../../fixtures/xml/scour-encoding-utf8/fixture");
 
 const webpack = require("../../../");
 
@@ -8,7 +14,9 @@ const { xmlMinify } = webpack.html;
 
 describe("xmlMinify", () => {
 	it("should describe itself to the minimizer plugin", () => {
-		expect(xmlMinify.supportsWorkerThreads()).toBe(true);
+		expect(xmlMinify.supportsWorker()).toBe(false);
+		expect(xmlMinify.supportsWorkerThreads()).toBe(false);
+		expect(xmlMinify.supportsBinary()).toBe(true);
 		expect(xmlMinify.getTypes()).toEqual(["xml"]);
 		expect(xmlMinify.filter("image.svg")).toBe(true);
 		expect(xmlMinify.filter("feed.XML?v=1")).toBe(true);
@@ -894,6 +902,22 @@ describe("SourceProcessor — SVG minification", () => {
 		}).code;
 		expect(once).toBe(`<svg xmlns="${svg}"><path d="M10 20V30"/></svg>`);
 		expect(processor.process(once, options).code).toBe(once);
+	});
+
+	it("preserves rectangles with inherited strokes and converts the others", () => {
+		const source = fixture("xml", "svg-shapes-preserve-stroked-rectangles");
+		const code = new SourceProcessor().process(source, {
+			xml: true,
+			mode: "minify",
+			convertSvgShapes: true
+		}).code;
+		expect(code).toContain(
+			'<rect x="32" y="0" width="4" height="4" fill="red"/>'
+		);
+		expect(code).toContain(
+			'<path d="M16 0H20V4H16z" fill="red" stroke="none"/>'
+		);
+		expect(code).toContain('<path d="M24 0H28V4H24z" fill="red"/>');
 	});
 
 	it("should merge text exposed by empty containers before scanning namespace references", () => {
@@ -2188,6 +2212,81 @@ describe("xmlMinify — SVG switches", () => {
 });
 
 describe("xmlMinify — what it reads as written", () => {
+	it("keeps a document in another encoding byte for byte", async () => {
+		const bytes = fs.readFileSync(
+			path.join(
+				__dirname,
+				"../../fixtures/xml/scour-encoding-iso-8859-15/source.bin"
+			)
+		);
+		const result = await xmlMinify({ "a.svg": bytes });
+		expect(result.code).toEqual(bytes);
+		expect(result.warnings).toHaveLength(1);
+	});
+
+	it.each([
+		{
+			name: "little endian with a mark",
+			littleEndian: true,
+			byteOrderMark: true
+		},
+		{
+			name: "big endian with a mark",
+			littleEndian: false,
+			byteOrderMark: true
+		},
+		{
+			name: "little endian without a mark",
+			littleEndian: true,
+			byteOrderMark: false
+		},
+		{
+			name: "big endian without a mark",
+			littleEndian: false,
+			byteOrderMark: false
+		}
+	])("keeps UTF-16 bytes in $name", async ({ littleEndian, byteOrderMark }) => {
+		const bytes = encodeUtf16(
+			fixture("xml", "scour-encoding-utf8"),
+			littleEndian,
+			byteOrderMark
+		);
+		const result = await xmlMinify({ "a.svg": bytes });
+		expect(result.code).toEqual(bytes);
+		expect(result.warnings).toHaveLength(1);
+	});
+
+	it("keeps undecodable bytes without an XML declaration", async () => {
+		const bytes = fs.readFileSync(
+			path.join(
+				__dirname,
+				"../../fixtures/xml/scour-encoding-iso-8859-15/source.bin"
+			)
+		);
+		const source = bytes.subarray(bytes.indexOf(10) + 1);
+		const result = await xmlMinify({ "a.svg": source });
+		expect(result.code).toEqual(source);
+		expect(result.warnings).toHaveLength(1);
+	});
+
+	it("minifies UTF-8 bytes", async () => {
+		const source = fixture("xml", "scour-encoding-utf8");
+		const result = await xmlMinify({ "a.svg": Buffer.from(source) });
+		expect(result.code).toContain("こんにちは");
+		expect(result.code).toContain("\uFFFD");
+		expect(result.warnings).toBeUndefined();
+	});
+
+	it("minifies ASCII bytes with another encoding declared", async () => {
+		const source = fixture(
+			"xml",
+			"xml-minify-leaves-a-document-in-another-encoding-as-written-2"
+		);
+		const result = await xmlMinify({ "a.svg": Buffer.from(source) });
+		expect(result.code).toBe(source.replace("<!-- c -->", ""));
+		expect(result.warnings).toBeUndefined();
+	});
+
 	it("leaves a document in another encoding as written", async () => {
 		// Read as UTF-8, the escapes inside the comments would not be text.
 		const source = fixture(

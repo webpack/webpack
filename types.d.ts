@@ -42396,8 +42396,8 @@ declare namespace exports {
 			}
 			export { HtmlSourceProcessor as SourceProcessor };
 		}
-		export function xmlMinify(
-			input: { [index: string]: string | Buffer },
+		export function xmlMinify<T extends string | Buffer>(
+			input: { [index: string]: T },
 			sourceMap?: RawSourceMap,
 			minimizerOptions?: OptimizationMinimizeXml & {
 				environment?: CssEnvironment;
@@ -42419,12 +42419,14 @@ declare namespace exports {
 					| Promise<undefined | string | EmbeddedSourceResult>;
 			}
 		): Promise<{
-			code: string;
+			code: string | T;
 			warnings?: (string | Error)[];
 			errors?: (string | Error)[];
 		}>;
 		export namespace xmlMinify {
+			export let supportsWorker: () => boolean;
 			export let supportsWorkerThreads: () => boolean;
+			export let supportsBinary: () => boolean;
 			export let getTypes: () => string[];
 			export let getEmbeddedTypes: () => string[];
 			export let filter: (name: string) => boolean;

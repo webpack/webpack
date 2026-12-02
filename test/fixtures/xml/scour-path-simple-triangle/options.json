@@ -1,0 +1,54 @@
+[
+	{
+		"xml": true,
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"renderEmbeddedSource": "builtin",
+		"behavior": true
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"sortAttributes": true,
+		"removeSvgMetadata": true,
+		"removeSvgEditorData": true,
+		"removeUnusedSvgNamespaces": true,
+		"removeEmptyAttributes": true,
+		"collapseWhitespace": true,
+		"shortenSvgNumbers": true,
+		"shortenSvgColors": true,
+		"shortenSvgPathData": true,
+		"removeEmptyElements": true,
+		"sortSvgSymbols": true,
+		"convertSvgShapes": true,
+		"cleanupSvgStructure": true,
+		"mergeSvgPaths": true,
+		"reuseSvgPaths": true,
+		"sortSvgDefinitions": true,
+		"behavior": true
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgPathData": true,
+		"behavior": true
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgPathData": true,
+		"svgPrecision": 2,
+		"behavior": true
+	},
+	{
+		"xml": true,
+		"mode": "minify",
+		"shortenSvgPathData": true,
+		"cleanupSvgStructure": true,
+		"behavior": true
+	}
+]
