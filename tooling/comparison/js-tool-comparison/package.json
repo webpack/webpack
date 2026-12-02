@@ -37,7 +37,7 @@
     "react": "19.3.1",
     "rxjs": "7.8.2",
     "swagger-ui-dist": "5.35.0",
-    "terser": "5.51.2",
+    "terser": "5.51.3",
     "three": "0.187.0",
     "typescript": "7.0.2",
     "uglify-js": "3.19.3",
