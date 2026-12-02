@@ -336,7 +336,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_arrays_for_loop",
 			"swc exec: terser_functions_issue_2898",
 			"swc exec: terser_functions_issue_2783",
-			"swc exec: terser_try_catch_catch_destructuring_with_sequence",
 			"swc exec: issue_6903_1",
 			"swc exec: issue_6903_2",
 			"swc exec: issue_6903_3",
@@ -398,7 +397,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:0c0ecc1b",
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:7229043b",
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_coalesce_on_tracked_non_nullish_binding:0015b511",
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_keeps_inferred_class_name_for_executing_class:e77b52b7",
 			"oxc minifier: peephole/dead_code_elimination.rs:block_unwrap_needs_no_extra_pass:199cfb09",
 			"oxc minifier: peephole/dead_code_elimination.rs:block_unwrap_needs_no_extra_pass:067258dd"
 		]
@@ -555,7 +553,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_pure_iife_init:ef075c57",
 			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:0eed9e73",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:e77b52b7",
 			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_class_identifier_heritage_under_assumptions:f76f0549",
 			"oxc minifier: peephole/remove_unused_declaration.rs:keep_class_cycle_with_wrapped_arrow_heritage:289c61a1",
 			"oxc minifier: peephole/remove_unused_declaration.rs:catch_var_preserves_enclosing_binding:55aa1e93",
@@ -1108,9 +1105,10 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc's output is wrong: it reads a `let` that a skipped `case` declares as its value, where the input throws a ReferenceError in the binding's dead zone",
+		"oxc's output is wrong: it reads a `let` that a skipped `case` declares as its value, or drops a write to it, where the input throws a ReferenceError in the binding's dead zone",
 		[
-			"oxc minifier: peephole/minimize_switch_statements.rs:test_drop_unreachable_switch_cases_tdz_in_case:b7c87873"
+			"oxc minifier: peephole/minimize_switch_statements.rs:test_drop_unreachable_switch_cases_tdz_in_case:b7c87873",
+			"oxc minifier: peephole/minimize_switch_statements.rs:test_fold_switch_with_default_to_if:424cfbb5"
 		]
 	],
 	[
@@ -1229,8 +1227,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"terser compress: numbers/evaluate_1",
 			"terser compress: numbers/evaluate_2",
-			"terser compress: reduce_vars/iife_new",
-			"swc exec: terser_reduce_vars_iife_new",
 			"swc minifier: fixture/issues/12634/input.js",
 			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1",
 			"oxc minifier: peephole/fold_constants.rs:test_fold_int32_add_sub:4f2d04d3"
@@ -1239,7 +1235,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc turns switches and their shared return or throw into expressions",
 		[
-			"terser compress: switch/if_else7",
 			"oxc minifier: peephole/esbuild.rs:prune_empty_case_before_default:138c63ba",
 			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_return:a8ef0b7a",
 			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_break_for_throw:8e4078ea",

@@ -87,7 +87,6 @@ const BY_DESIGN = [
 			"terser compress: reduce_vars/var_assign_3",
 			"terser compress: reduce_vars/var_assign_5",
 			"terser compress: sequences/unsafe_undefined",
-			"terser compress: switch/if_else7",
 			"terser compress: try-catch/catch_destructuring_with_sequence"
 		]
 	],
