@@ -1,0 +1,27 @@
+const fs = require("fs");
+const path = require("path");
+
+for (const name of ["external", "relative", "ignored", "late", "rescan", "data", "unicode-space"]) {
+	it(`should preserve fragments redirected by the ${name} base`, () => {
+		const html = fs.readFileSync(path.resolve(__dirname, `${name}.html`), "utf8");
+		expect(html).toContain('id="scoped-target"');
+		expect(html).toContain('<a href="#target">');
+	});
+}
+
+for (const name of ["empty", "hash", "self", "file", "query", "template", "noscript", "target", "invalid", "data-base", "javascript-base"]) {
+	it(`should scope local fragments with the ${name} base`, () => {
+		const html = fs.readFileSync(path.resolve(__dirname, `${name}.html`), "utf8");
+		expect(html).toContain('id="scoped-target"');
+		expect(html).toContain('<a href="#scoped-target">');
+	});
+}
+
+it("should keep rewriting local ID references and CSS fragment URLs under a base", () => {
+	const html = fs.readFileSync(path.resolve(__dirname, "external.html"), "utf8");
+	expect(html).toContain('for="scoped-target"');
+	expect(html).toContain('aria-labelledby="scoped-target"');
+	expect(html).toContain('fill="url(#scoped-target)"');
+	expect(html).toContain('href="#target" xlink:href="#target"');
+	expect(html).toContain('<a href="&#35;t&#97;rget">Encoded</a>');
+});
