@@ -18,6 +18,7 @@ const {
 	snapshotOf,
 	snapshotOfPieces,
 	snapshotText,
+	tokenText,
 	treeLines,
 	unexplained,
 	unlessOverflow,
@@ -50,21 +51,6 @@ const syntax = require("../../helpers/syntaxInvariants/html");
 /** @typedef {import("../../helpers/fixture").ParseEntry} ParseEntry */
 /** @typedef {import("../../helpers/fixture").Printers} Printers */
 /** @typedef {import("../../helpers/syntaxInvariants/relations").Report} Report */
-
-/**
- * @param {string} kind the token kind, or the severity of a parse error
- * @param {number[]} ranges offset pairs, `-1` where a part is absent
- * @param {string=} suffix what follows the ranges
- * @returns {string} the token as the token line holds it
- */
-const tokenText = (kind, ranges, suffix = "") => {
-	/** @type {string[]} */
-	const pairs = [];
-	for (let i = 0; i < ranges.length; i += 2) {
-		pairs.push(`${ranges[i]},${ranges[i + 1]}`);
-	}
-	return `${kind}[${pairs.join("|")}]${suffix}`;
-};
 
 /** @type {Record<number, string>} */
 const QUOTE_TEXT = {
