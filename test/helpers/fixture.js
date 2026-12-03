@@ -559,8 +559,9 @@ const tokenText = (kind, ranges, suffix = "") => {
 };
 
 /**
- * A comment as every language's token line holds it: its range and its
- * text's, then what opens it (`/*`, `//`, `<!--`, `<![CDATA[`, …) as its flag.
+ * A comment as every language's token line holds it: its range, its text's
+ * and its opener's, then the opener (`/*`, `//`, `<!--`, `<![CDATA[`, …) as
+ * its flag.
  * @param {string} source what it was read from
  * @param {number} start where it starts
  * @param {number} end where it ends
@@ -569,11 +570,13 @@ const tokenText = (kind, ranges, suffix = "") => {
  * @returns {string} the entry
  */
 const commentText = (source, start, end, dataStart, dataEnd) =>
-	tokenText(
-		"comment",
-		[start, end, dataStart, dataEnd],
-		source.slice(start, Math.max(start, dataStart))
-	);
+	dataStart > start
+		? tokenText(
+				"comment",
+				[start, end, dataStart, dataEnd, start, dataStart],
+				source.slice(start, dataStart)
+			)
+		: tokenText("comment", [start, end, dataStart, dataEnd]);
 
 /**
  * @param {unknown} err what a read threw

@@ -127,12 +127,12 @@ const errorCodeOf = (message) => {
 /**
  * Where a token's value sits inside its text, for the tokens whose value is a
  * part of it: a string's text between its quotes, a regular expression's
- * pattern and a private name's name after `#`.
+ * pattern, then its flags', and a private name's name after `#`.
  * @param {import("../../lib/javascript/syntax-tokenizer").TokenType} type its type
  * @param {unknown} value its value
  * @param {number} start where it starts
  * @param {number} end where it ends
- * @returns {number[]} the value's offset pair, or none
+ * @returns {number[]} the value's offset pairs, or none
  */
 const valueRange = (type, value, start, end) => {
 	const { tokTypes } = parser;
@@ -140,7 +140,10 @@ const valueRange = (type, value, start, end) => {
 	if (type === tokTypes.privateId) return [start + 1, end];
 	if (type === tokTypes.regexp) {
 		const { flags } = /** @type {{ flags: string }} */ (value);
-		return [start + 1, end - 1 - flags.length];
+		const flagsStart = end - flags.length;
+		return flags === ""
+			? [start + 1, flagsStart - 1]
+			: [start + 1, flagsStart - 1, flagsStart, end];
 	}
 	return [];
 };
