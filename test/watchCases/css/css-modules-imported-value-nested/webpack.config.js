@@ -24,7 +24,8 @@ module.exports = {
 		]
 	},
 	experiments: {
-		css: true
+		css: true,
+		cacheUnaffected: true
 	},
 	node: {
 		__dirname: false

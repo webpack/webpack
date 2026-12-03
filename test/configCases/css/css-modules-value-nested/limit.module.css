@@ -1,0 +1,6 @@
+@value a11 from "./style.module.css";
+@value twice: a11 a11;
+
+.limitRule {
+	content: twice;
+}

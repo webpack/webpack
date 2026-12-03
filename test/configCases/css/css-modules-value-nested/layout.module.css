@@ -4,6 +4,7 @@
 @value spacing: calc(gap * 2) gap;
 @value reexported: tabletUp;
 @value unresolved: calc(missing + gap);
+@value spacingAlias: spacing;
 @value urlUntouched: url(gap) url(between);
 
 @media between {
@@ -14,4 +15,8 @@
 
 .spacingRule {
 	margin: spacing;
+}
+
+:export {
+	exportedSpacing: spacing;
 }

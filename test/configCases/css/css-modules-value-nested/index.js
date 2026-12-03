@@ -2,6 +2,7 @@ import * as style from "./style.module.css";
 import * as breakpoints from "./breakpoints.module.css";
 import * as consumer from "./consumer.module.css";
 import * as layout from "./layout.module.css";
+import * as limit from "./limit.module.css";
 
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
@@ -70,6 +71,8 @@ it("should resolve an imported @value named in a local @value", () => {
 	expect(layout.between).toBe("(min-width: 768px) and (max-width: 1000px)");
 	expect(layout.spacing).toBe("calc(8px * 2) 8px");
 	expect(layout.reexported).toBe("(min-width: 768px)");
+	expect(layout.spacingAlias).toBe("calc(8px * 2) 8px");
+	expect(layout.exportedSpacing).toBe("calc(8px * 2) 8px");
 	expect(layout.unresolved).toBe("calc(missing + 8px)");
 	expect(layout.urlUntouched).toBe("url(gap) url(between)");
 	expect(breakpoints.mdUp).toBe("(min-width: 768px)");
@@ -84,4 +87,9 @@ it("should resolve an imported @value through the module importing it", () => {
 	expect(consumer.wide).toBe(
 		"(min-width: 768px) and (max-width: 1000px) and (orientation: landscape)"
 	);
+});
+
+it("should leave an imported @value as written past the size limit", () => {
+	expect(limit.twice).toBe("a11 a11");
+	expect(declarationValue("limitRule", "content")).toBe("a11 a11");
 });
