@@ -1691,6 +1691,7 @@ ${details(snapshot)}`)
 		// what Node.js's type stripping loads of each fixture, every file it names written
 		for (const [name, loaded] of /** @type {[string, string[]][]} */ ([
 			["build-dependency-type-only-imports", ["type-default", "inline-type"]],
+			["build-dependency-optional-methods", ["v1", "v2", "v3"]],
 			[
 				"build-dependency-import-types",
 				[
