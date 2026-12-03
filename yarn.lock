@@ -2932,6 +2932,11 @@
   resolved "https://registry.yarnpkg.com/@ungap/structured-clone/-/structured-clone-1.4.0.tgz#5e2e1374c0a30b5a42e8b083523a225c6945f88a"
   integrity sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==
 
+"@unicode/unicode-8.0.0@^2.1.0":
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/@unicode/unicode-8.0.0/-/unicode-8.0.0-2.1.0.tgz#879c98f043da913f07bf0e06b22062d469401dd6"
+  integrity sha512-imdalFtse+kk6UaEsSjRKZVtjFuQYEbZGHZLu2EFrzkyOt6QqRab4lU74iCqK2zOhN+jo6EYrOr7TLWZRrCXhg==
+
 "@unrs/resolver-binding-android-arm-eabi@1.12.2":
   version "1.12.2"
   resolved "https://registry.yarnpkg.com/@unrs/resolver-binding-android-arm-eabi/-/resolver-binding-android-arm-eabi-1.12.2.tgz#98a9fee62c01f209747a4ab5855f1ced38a6d03a"
