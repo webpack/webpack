@@ -315,6 +315,14 @@ describe("SourceProcessor — SVG minification", () => {
 
 	const svg = "http://www.w3.org/2000/svg";
 
+	it("shortens an SVG number supplied by a whitespace-containing entity", () => {
+		const { code } = new SourceProcessor().process(
+			fixture("xml", "svg-entity-attribute-number"),
+			{ xml: true, mode: "minify", shortenSvgNumbers: true }
+		);
+		expect(code).toContain('width="1"');
+	});
+
 	const structure = {
 		xml: true,
 		mode: /** @type {const} */ ("minify"),

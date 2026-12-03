@@ -10894,7 +10894,7 @@ exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-su
 
 exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-subset-prints-attribute-list prints {"xml":true,"mode":"beautify"} 1`] = `"<!DOCTYPE d [<!ATTLIST d><!ATTLIST d a NMTOKENS \\"  x  y \\" b CDATA #FIXED \\"q\\" c (u|v) #IMPLIED n NOTATION (p) \\"p\\" e ID #REQUIRED><!ATTLIST d a CDATA \\"z\\" f NMTOKEN 'w'>]><d a=\\" 1  2 \\" c=\\"u\\"/>"`;
 
-exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-subset-prints-attribute-list prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE d [<!ATTLIST d><!ATTLIST d a NMTOKENS \\"  x  y \\" b CDATA #FIXED \\"q\\" c (u|v) #IMPLIED n NOTATION (p) \\"p\\" e ID #REQUIRED><!ATTLIST d a CDATA \\"z\\" f NMTOKEN 'w'>]><d a=\\"1 2\\" c=\\"u\\"/>"`;
+exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-subset-prints-attribute-list prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE d [<!ATTLIST d><!ATTLIST d a NMTOKENS \\"  x  y \\" b CDATA #FIXED \\"q\\" c (u|v) #IMPLIED n NOTATION (p) \\"p\\" e ID #REQUIRED><!ATTLIST d a CDATA \\"z\\" f NMTOKEN 'w'>]><d a=\\" 1  2 \\" c=\\"u\\"/>"`;
 
 exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-subset-prints-attribute-list tokenizes 1`] = `"doctype[0,168|10,11|-1,-1|-1,-1|13,166] attr[171,172|174,180]\\" attr[182,183|185,186]\\" open[168,189|169,170]/ end=189"`;
 
@@ -10924,7 +10924,7 @@ exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-su
 
 exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-subset-prints-declarations-for-two prints {"xml":true,"mode":"beautify"} 1`] = `"<!DOCTYPE d [<!ATTLIST d a NMTOKEN \\" x \\"><!ATTLIST e b NMTOKEN \\" y \\">]><d a=\\" 1 \\"><e/><e b=\\" 2 \\"/></d>"`;
 
-exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-subset-prints-declarations-for-two prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE d [<!ATTLIST d a NMTOKEN \\" x \\"><!ATTLIST e b NMTOKEN \\" y \\">]><d a=\\"1\\"><e/><e b=\\"2\\"/></d>"`;
+exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-subset-prints-declarations-for-two prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE d [<!ATTLIST d a NMTOKEN \\" x \\"><!ATTLIST e b NMTOKEN \\" y \\">]><d a=\\" 1 \\"><e/><e b=\\" 2 \\"/></d>"`;
 
 exports[`XML syntax — invariants source-processor-xml-under-an-internal-dtd-subset-prints-declarations-for-two tokenizes 1`] = `"doctype[0,71|10,11|-1,-1|-1,-1|13,69] attr[74,75|77,80]\\" open[71,82|72,73] open[82,86|83,84]/ attr[89,90|92,95]\\" open[86,98|87,88]/ close[98,102|100,101] end=102"`;
 
@@ -11141,6 +11141,14 @@ exports[`XML syntax — invariants svg-editor-data-keeps-a-style-inside prints {
 exports[`XML syntax — invariants svg-editor-data-keeps-a-style-inside prints {"xml":true,"mode":"minify"} 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\" xmlns:inkscape=\\"http://www.inkscape.org/namespaces/inkscape\\"><inkscape:data><style>rect{fill:red}</style></inkscape:data><inkscape:other/><rect width=\\"1\\" height=\\"1\\"/></svg>"`;
 
 exports[`XML syntax — invariants svg-editor-data-keeps-a-style-inside tokenizes 1`] = `"attr[5,10|12,38]\\" attr[40,54|56,99]\\" open[0,101|1,4] open[101,116|102,115] open[116,123|117,122] text[123,137] close[137,145|139,144] close[145,161|147,160] open[161,178|162,176]/ attr[184,189|191,192]\\" attr[194,200|202,203]\\" open[178,206|179,183]/ close[206,212|208,211] text[212,213] end=213"`;
+
+exports[`XML syntax — invariants svg-entity-attribute-number parses 1`] = `"[{\\"type\\":6,\\"name\\":\\"svg\\",\\"publicId\\":null,\\"systemId\\":null,\\"start\\":0,\\"end\\":43},{\\"type\\":3,\\"tagName\\":\\"svg\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"xmlns\\",\\"value\\":\\"http://www.w3.org/2000/svg\\",\\"nameStart\\":48,\\"nameEnd\\":53,\\"valueStart\\":55,\\"valueEnd\\":81},{\\"name\\":\\"width\\",\\"value\\":\\"&size;\\",\\"nameStart\\":83,\\"nameEnd\\":88,\\"valueStart\\":90,\\"valueEnd\\":96}],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":43,\\"end\\":99,\\"tagEnd\\":99,\\"nameEnd\\":47,\\"contentEnd\\":99}]"`;
+
+exports[`XML syntax — invariants svg-entity-attribute-number parses 2`] = `""`;
+
+exports[`XML syntax — invariants svg-entity-attribute-number prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE svg [<!ENTITY size \\"00001&#9;\\">]><svg xmlns=\\"http://www.w3.org/2000/svg\\" width=\\"&size;\\"/>"`;
+
+exports[`XML syntax — invariants svg-entity-attribute-number tokenizes 1`] = `"doctype[0,43|10,13|-1,-1|-1,-1|15,41] attr[48,53|55,81]\\" attr[83,88|90,96]\\" open[43,99|44,47]/ text[99,100] end=100"`;
 
 exports[`XML syntax — invariants svg-metadata-keeps-a-linked-stylesheet parses 1`] = `"[{\\"type\\":3,\\"tagName\\":\\"svg\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"xmlns\\",\\"value\\":\\"http://www.w3.org/2000/svg\\",\\"nameStart\\":5,\\"nameEnd\\":10,\\"valueStart\\":12,\\"valueEnd\\":38},{\\"name\\":\\"xmlns:h\\",\\"value\\":\\"http://www.w3.org/1999/xhtml\\",\\"nameStart\\":40,\\"nameEnd\\":47,\\"valueStart\\":49,\\"valueEnd\\":77}],\\"children\\":[{\\"type\\":4,\\"data\\":\\"\\\\n\\\\t\\",\\"start\\":79,\\"end\\":81},{\\"type\\":3,\\"tagName\\":\\"metadata\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[{\\"type\\":3,\\"tagName\\":\\"h:link\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"rel\\",\\"value\\":\\"help\\",\\"nameStart\\":99,\\"nameEnd\\":102,\\"valueStart\\":104,\\"valueEnd\\":108},{\\"name\\":\\"href\\",\\"value\\":\\"a.html\\",\\"nameStart\\":110,\\"nameEnd\\":114,\\"valueStart\\":116,\\"valueEnd\\":122}],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":91,\\"end\\":125,\\"tagEnd\\":125,\\"nameEnd\\":98,\\"contentEnd\\":125},{\\"type\\":4,\\"data\\":\\"text\\",\\"start\\":125,\\"end\\":129}],\\"selfClosing\\":false,\\"start\\":81,\\"end\\":140,\\"tagEnd\\":91,\\"nameEnd\\":90,\\"contentEnd\\":129},{\\"type\\":4,\\"data\\":\\"\\\\n\\\\t\\",\\"start\\":140,\\"end\\":142},{\\"type\\":3,\\"tagName\\":\\"metadata\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[{\\"type\\":3,\\"tagName\\":\\"h:link\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"rel\\",\\"value\\":\\"author stylesheet\\",\\"nameStart\\":160,\\"nameEnd\\":163,\\"valueStart\\":165,\\"valueEnd\\":182},{\\"name\\":\\"href\\",\\"value\\":\\"a.css\\",\\"nameStart\\":184,\\"nameEnd\\":188,\\"valueStart\\":190,\\"valueEnd\\":195}],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":152,\\"end\\":198,\\"tagEnd\\":198,\\"nameEnd\\":159,\\"contentEnd\\":198}],\\"selfClosing\\":false,\\"start\\":142,\\"end\\":209,\\"tagEnd\\":152,\\"nameEnd\\":151,\\"contentEnd\\":198},{\\"type\\":4,\\"data\\":\\"\\\\n\\\\t\\",\\"start\\":209,\\"end\\":211},{\\"type\\":3,\\"tagName\\":\\"metadata\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[{\\"type\\":3,\\"tagName\\":\\"h:meta\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"name\\",\\"value\\":\\"a\\",\\"nameStart\\":229,\\"nameEnd\\":233,\\"valueStart\\":235,\\"valueEnd\\":236}],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":221,\\"end\\":239,\\"tagEnd\\":239,\\"nameEnd\\":228,\\"contentEnd\\":239},{\\"type\\":3,\\"tagName\\":\\"h:link\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":239,\\"end\\":248,\\"tagEnd\\":248,\\"nameEnd\\":246,\\"contentEnd\\":248}],\\"selfClosing\\":false,\\"start\\":211,\\"end\\":259,\\"tagEnd\\":221,\\"nameEnd\\":220,\\"contentEnd\\":248},{\\"type\\":4,\\"data\\":\\"\\\\n\\",\\"start\\":259,\\"end\\":260}],\\"selfClosing\\":false,\\"start\\":0,\\"end\\":266,\\"tagEnd\\":79,\\"nameEnd\\":4,\\"contentEnd\\":260}]"`;
 
@@ -24330,6 +24338,22 @@ exports[`XML syntax — invariants tokenize-xml-skips-a-stray-quote-or-inside-a-
 
 exports[`XML syntax — invariants tokenize-xml-skips-a-stray-quote-or-inside-a-start-tag tokenizes 1`] = `"attr[7,8|-1,-1] open[0,9|1,2] end=9"`;
 
+exports[`XML syntax — invariants xml-attribute-invalid-character-reference parses 1`] = `"[{\\"type\\":6,\\"name\\":\\"r\\",\\"publicId\\":null,\\"systemId\\":null,\\"start\\":0,\\"end\\":35},{\\"type\\":3,\\"tagName\\":\\"r\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"b\\",\\"value\\":\\"&e;&#x0000000041;&#0;\\",\\"nameStart\\":38,\\"nameEnd\\":39,\\"valueStart\\":41,\\"valueEnd\\":62}],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":35,\\"end\\":65,\\"tagEnd\\":65,\\"nameEnd\\":37,\\"contentEnd\\":65}]"`;
+
+exports[`XML syntax — invariants xml-attribute-invalid-character-reference parses 2`] = `""`;
+
+exports[`XML syntax — invariants xml-attribute-invalid-character-reference prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE r [<!ENTITY e \\"x&#9;y\\">]><r b=\\"x yA�\\"/>"`;
+
+exports[`XML syntax — invariants xml-attribute-invalid-character-reference tokenizes 1`] = `"doctype[0,35|10,11|-1,-1|-1,-1|13,33] attr[38,39|41,62]\\" open[35,65|36,37]/ text[65,66] end=66"`;
+
+exports[`XML syntax — invariants xml-attribute-undeclared-reference parses 1`] = `"[{\\"type\\":6,\\"name\\":\\"r\\",\\"publicId\\":null,\\"systemId\\":null,\\"start\\":0,\\"end\\":35},{\\"type\\":3,\\"tagName\\":\\"r\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"b\\",\\"value\\":\\"&e;&#x0000000041;&missing;\\",\\"nameStart\\":38,\\"nameEnd\\":39,\\"valueStart\\":41,\\"valueEnd\\":67}],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":35,\\"end\\":70,\\"tagEnd\\":70,\\"nameEnd\\":37,\\"contentEnd\\":70}]"`;
+
+exports[`XML syntax — invariants xml-attribute-undeclared-reference parses 2`] = `""`;
+
+exports[`XML syntax — invariants xml-attribute-undeclared-reference prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE r [<!ENTITY e \\"x&#9;y\\">]><r b=\\"x yA&amp;missing;\\"/>"`;
+
+exports[`XML syntax — invariants xml-attribute-undeclared-reference tokenizes 1`] = `"doctype[0,35|10,11|-1,-1|-1,-1|13,33] attr[38,39|41,67]\\" open[35,70|36,37]/ text[70,71] end=71"`;
+
 exports[`XML syntax — invariants xml-minify-leaves-a-document-in-another-encoding-as-written parses 1`] = `"[{\\"type\\":7,\\"target\\":\\"xml\\",\\"data\\":\\"version=\\\\\\"1.0\\\\\\" encoding=\\\\\\"ISO-2022-JP\\\\\\"\\",\\"start\\":0,\\"end\\":44},{\\"type\\":3,\\"tagName\\":\\"svg\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"xmlns\\",\\"value\\":\\"http://www.w3.org/2000/svg\\",\\"nameStart\\":49,\\"nameEnd\\":54,\\"valueStart\\":56,\\"valueEnd\\":82}],\\"children\\":[{\\"type\\":5,\\"data\\":\\" \\\\u001b$B \\",\\"start\\":84,\\"end\\":96},{\\"type\\":3,\\"tagName\\":\\"g\\",\\"namespace\\":3,\\"attributes\\":[],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":96,\\"end\\":100,\\"tagEnd\\":100,\\"nameEnd\\":98,\\"contentEnd\\":100},{\\"type\\":5,\\"data\\":\\" \\\\u001b(B \\",\\"start\\":100,\\"end\\":112}],\\"selfClosing\\":false,\\"start\\":44,\\"end\\":118,\\"tagEnd\\":84,\\"nameEnd\\":48,\\"contentEnd\\":112}]"`;
 
 exports[`XML syntax — invariants xml-minify-leaves-a-document-in-another-encoding-as-written parses 2`] = `""`;
@@ -24511,6 +24535,14 @@ exports[`XML syntax — invariants xml-minify-what-an-inline-html-read-sees-esca
 exports[`XML syntax — invariants xml-minify-what-an-inline-html-read-sees-escapes-text-an-xhtml-element-holds prints {"xml":true,"mode":"minify"} 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\"><foreignObject><pre xmlns=\\"http://www.w3.org/1999/xhtml\\">&lt;&lt;&lt;&lt;&lt;&gt;&lt;b data-x&gt;&gt;&gt;&gt;</pre><div xmlns=\\"http://www.w3.org/1999/xhtml\\"><style>.a::after{content:\\"&lt;/style&gt;&lt;b data-x&gt;\\"}</style></div></foreignObject></svg>"`;
 
 exports[`XML syntax — invariants xml-minify-what-an-inline-html-read-sees-escapes-text-an-xhtml-element-holds tokenizes 1`] = `"attr[5,10|12,38]\\" open[0,40|1,4] open[40,55|41,54] attr[60,65|67,95]\\" open[55,97|56,59] text[97,149] close[149,155|151,154] attr[160,165|167,195]\\" open[155,197|156,159] open[197,204|198,203] text[204,255] close[255,263|257,262] close[263,269|265,268] close[269,285|271,284] close[285,291|287,290] end=291"`;
+
+exports[`XML syntax — invariants xml-nested-whitespace-entity parses 1`] = `"[{\\"type\\":6,\\"name\\":\\"r\\",\\"publicId\\":null,\\"systemId\\":null,\\"start\\":0,\\"end\\":57},{\\"type\\":3,\\"tagName\\":\\"r\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"b\\",\\"value\\":\\"😀&#65;&amp;&nested;\\",\\"nameStart\\":60,\\"nameEnd\\":61,\\"valueStart\\":63,\\"valueEnd\\":83}],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":57,\\"end\\":86,\\"tagEnd\\":86,\\"nameEnd\\":59,\\"contentEnd\\":86}]"`;
+
+exports[`XML syntax — invariants xml-nested-whitespace-entity parses 2`] = `""`;
+
+exports[`XML syntax — invariants xml-nested-whitespace-entity prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE r [<!ENTITY e \\"x&#9;y\\"><!ENTITY nested \\"&e;\\">]><r b=\\"😀&#65;&amp;&nested;\\"/>"`;
+
+exports[`XML syntax — invariants xml-nested-whitespace-entity tokenizes 1`] = `"doctype[0,57|10,11|-1,-1|-1,-1|13,55] attr[60,61|63,83]\\" open[57,86|58,59]/ text[86,87] end=87"`;
 
 exports[`XML syntax — invariants xml-printer-keeps-declared-handlers parses 1`] = `"[{\\"type\\":6,\\"name\\":\\"svg\\",\\"publicId\\":null,\\"systemId\\":null,\\"start\\":0,\\"end\\":55},{\\"type\\":3,\\"tagName\\":\\"svg\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"xmlns\\",\\"value\\":\\"http://www.w3.org/2000/svg\\",\\"nameStart\\":61,\\"nameEnd\\":66,\\"valueStart\\":68,\\"valueEnd\\":94}],\\"children\\":[{\\"type\\":3,\\"tagName\\":\\"rect\\",\\"namespace\\":3,\\"attributes\\":[{\\"name\\":\\"onclick\\",\\"value\\":\\" declared ( ) \\",\\"nameStart\\":102,\\"nameEnd\\":109,\\"valueStart\\":111,\\"valueEnd\\":125},{\\"name\\":\\"onmouseover\\",\\"value\\":\\" offered ( ) \\",\\"nameStart\\":127,\\"nameEnd\\":138,\\"valueStart\\":140,\\"valueEnd\\":153}],\\"children\\":[],\\"selfClosing\\":true,\\"start\\":96,\\"end\\":156,\\"tagEnd\\":156,\\"nameEnd\\":101,\\"contentEnd\\":156}],\\"selfClosing\\":false,\\"start\\":56,\\"end\\":162,\\"tagEnd\\":96,\\"nameEnd\\":60,\\"contentEnd\\":156}]"`;
 
@@ -25102,7 +25134,7 @@ exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-an-xml-at
 
 exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-an-xml-attribute-first-read-after-the-parse parses 2`] = `""`;
 
-exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-an-xml-attribute-first-read-after-the-parse prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE r [<!ENTITY e \\"x	y\\">]><r a=\\"1 2 3\\" b=\\"x yA\\" c=\\"4 5\\"><s d=\\"6 7\\" e=\\"&amp;\\"/></r>"`;
+exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-an-xml-attribute-first-read-after-the-parse prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE r [<!ENTITY e \\"x	y\\">]><r a=\\"1 2 3\\" b=\\"&e;&#x41;\\" c=\\"4 5\\"><s d=\\"6 7\\" e=\\"&amp;\\"/></r>"`;
 
 exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-an-xml-attribute-first-read-after-the-parse tokenizes 1`] = `"doctype[0,32|10,11|-1,-1|-1,-1|13,30] attr[35,36|38,44]\\" attr[46,47|49,58]\\" attr[60,61|63,66]\\" open[32,68|33,34] attr[71,72|74,77]\\" attr[79,80|82,87]\\" open[68,90|69,70]/ close[90,94|92,93] end=94"`;
 
@@ -25110,7 +25142,7 @@ exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-attribute
 
 exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-attribute-values-as-3-3-3-does parses 2`] = `""`;
 
-exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-attribute-values-as-3-3-3-does prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE r [<!ATTLIST r t NMTOKENS #IMPLIED c CDATA #IMPLIED>]><r t=\\"a b\\" c=\\" a  b&#10;&#9;c \\"/>"`;
+exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-attribute-values-as-3-3-3-does prints {"xml":true,"mode":"minify"} 1`] = `"\\"<!DOCTYPE r [<!ATTLIST r t NMTOKENS #IMPLIED c CDATA #IMPLIED>]><r t=\\\\\\"  a \\\\r\\\\n b  \\\\\\" c=\\\\\\" a  b&#10;&#9;c \\\\\\"/>\\""`;
 
 exports[`XML syntax — invariants xml-syntax-parsing-should-normalize-attribute-values-as-3-3-3-does tokenizes 1`] = `"doctype[0,64|10,11|-1,-1|-1,-1|13,62] attr[67,68|70,80]\\" attr[82,83|85,102]\\" open[64,105|65,66]/ end=105"`;
 
@@ -25390,7 +25422,7 @@ exports[`XML syntax — invariants xml-syntax-parsing-should-read-every-shape-an
 
 exports[`XML syntax — invariants xml-syntax-parsing-should-read-every-shape-an-attribute-list-declaration-takes parses 2`] = `""`;
 
-exports[`XML syntax — invariants xml-syntax-parsing-should-read-every-shape-an-attribute-list-declaration-takes prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE r [<!ATTLIST r n NOTATION (a|b) 'a' e (x | y) 'y' i ID #IMPLIED f CDATA #FIXED \\"f\\" t NMTOKEN ' t '><!ATTLIST q><!ATTLIST r broken (open]><r i=\\"1\\"/>"`;
+exports[`XML syntax — invariants xml-syntax-parsing-should-read-every-shape-an-attribute-list-declaration-takes prints {"xml":true,"mode":"minify"} 1`] = `"<!DOCTYPE r [<!ATTLIST r n NOTATION (a|b) 'a' e (x | y) 'y' i ID #IMPLIED f CDATA #FIXED \\"f\\" t NMTOKEN ' t '><!ATTLIST q><!ATTLIST r broken (open]><r i=' 1 '/>"`;
 
 exports[`XML syntax — invariants xml-syntax-parsing-should-read-every-shape-an-attribute-list-declaration-takes tokenizes 1`] = `"doctype[0,147|10,11|-1,-1|-1,-1|13,145] attr[150,151|153,156]' open[147,159|148,149]/ end=159"`;
 

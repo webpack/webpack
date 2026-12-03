@@ -1,0 +1,4 @@
+@import "./self.css" screen;
+@import "./loop-a.css" print;
+@import "./deep-p.css" print;
+.style { color: red; }
