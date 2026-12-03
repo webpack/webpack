@@ -3557,47 +3557,47 @@ type CodeValuePrimitive =
 	| RegExp;
 type CollectedComment = CommentImport & { start: number; end: number };
 declare interface Colors {
-	reset: (value?: unknown) => string;
-	bold: (value?: unknown) => string;
-	dim: (value?: unknown) => string;
-	italic: (value?: unknown) => string;
-	underline: (value?: unknown) => string;
-	inverse: (value?: unknown) => string;
-	hidden: (value?: unknown) => string;
-	strikethrough: (value?: unknown) => string;
-	black: (value?: unknown) => string;
-	red: (value?: unknown) => string;
-	green: (value?: unknown) => string;
-	yellow: (value?: unknown) => string;
-	blue: (value?: unknown) => string;
-	magenta: (value?: unknown) => string;
-	cyan: (value?: unknown) => string;
-	white: (value?: unknown) => string;
-	gray: (value?: unknown) => string;
-	bgBlack: (value?: unknown) => string;
-	bgRed: (value?: unknown) => string;
-	bgGreen: (value?: unknown) => string;
-	bgYellow: (value?: unknown) => string;
-	bgBlue: (value?: unknown) => string;
-	bgMagenta: (value?: unknown) => string;
-	bgCyan: (value?: unknown) => string;
-	bgWhite: (value?: unknown) => string;
-	blackBright: (value?: unknown) => string;
-	redBright: (value?: unknown) => string;
-	greenBright: (value?: unknown) => string;
-	yellowBright: (value?: unknown) => string;
-	blueBright: (value?: unknown) => string;
-	magentaBright: (value?: unknown) => string;
-	cyanBright: (value?: unknown) => string;
-	whiteBright: (value?: unknown) => string;
-	bgBlackBright: (value?: unknown) => string;
-	bgRedBright: (value?: unknown) => string;
-	bgGreenBright: (value?: unknown) => string;
-	bgYellowBright: (value?: unknown) => string;
-	bgBlueBright: (value?: unknown) => string;
-	bgMagentaBright: (value?: unknown) => string;
-	bgCyanBright: (value?: unknown) => string;
-	bgWhiteBright: (value?: unknown) => string;
+	reset: <T>(value?: T) => string;
+	bold: <T>(value?: T) => string;
+	dim: <T>(value?: T) => string;
+	italic: <T>(value?: T) => string;
+	underline: <T>(value?: T) => string;
+	inverse: <T>(value?: T) => string;
+	hidden: <T>(value?: T) => string;
+	strikethrough: <T>(value?: T) => string;
+	black: <T>(value?: T) => string;
+	red: <T>(value?: T) => string;
+	green: <T>(value?: T) => string;
+	yellow: <T>(value?: T) => string;
+	blue: <T>(value?: T) => string;
+	magenta: <T>(value?: T) => string;
+	cyan: <T>(value?: T) => string;
+	white: <T>(value?: T) => string;
+	gray: <T>(value?: T) => string;
+	bgBlack: <T>(value?: T) => string;
+	bgRed: <T>(value?: T) => string;
+	bgGreen: <T>(value?: T) => string;
+	bgYellow: <T>(value?: T) => string;
+	bgBlue: <T>(value?: T) => string;
+	bgMagenta: <T>(value?: T) => string;
+	bgCyan: <T>(value?: T) => string;
+	bgWhite: <T>(value?: T) => string;
+	blackBright: <T>(value?: T) => string;
+	redBright: <T>(value?: T) => string;
+	greenBright: <T>(value?: T) => string;
+	yellowBright: <T>(value?: T) => string;
+	blueBright: <T>(value?: T) => string;
+	magentaBright: <T>(value?: T) => string;
+	cyanBright: <T>(value?: T) => string;
+	whiteBright: <T>(value?: T) => string;
+	bgBlackBright: <T>(value?: T) => string;
+	bgRedBright: <T>(value?: T) => string;
+	bgGreenBright: <T>(value?: T) => string;
+	bgYellowBright: <T>(value?: T) => string;
+	bgBlueBright: <T>(value?: T) => string;
+	bgMagentaBright: <T>(value?: T) => string;
+	bgCyanBright: <T>(value?: T) => string;
+	bgWhiteBright: <T>(value?: T) => string;
 }
 
 /**
@@ -22330,22 +22330,7 @@ declare interface ManifestItem {
 	 */
 	src?: string;
 }
-type ManifestObject = ManifestObjectKnown & ManifestObjectUnknown;
-
-/**
- * The manifest object.
- */
-declare interface ManifestObjectKnown {
-	/**
-	 * Contains the names of assets.
-	 */
-	assets: Record<string, ManifestItem>;
-
-	/**
-	 * Contains the names of entrypoints.
-	 */
-	entrypoints: Record<string, ManifestEntrypoint>;
-}
+type ManifestObject = exports.ManifestObjectKnown & ManifestObjectUnknown;
 declare interface ManifestObjectUnknown {
 	[index: string]: unknown;
 }
@@ -39202,12 +39187,22 @@ declare abstract class Worker<
 	M extends Record<string, unknown> = WorkerDefaultModule
 > {
 	/**
+	 * The arguments after `methodOrTask` are read from `arguments`: a JSDoc
+	 * `@overload` takes no implementation rest parameter but an `any` one.
+	 */
+
+	/**
 	 * Calls one export of the module.
 	 */
 	run<K extends string>(
 		method: K,
 		...args: Parameters<Extract<M[K], (...args: never[]) => void>>
 	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
+
+	/**
+	 * The arguments after `methodOrTask` are read from `arguments`: a JSDoc
+	 * `@overload` takes no implementation rest parameter but an `any` one.
+	 */
 
 	/**
 	 * Calls one export with an explicit task and per-call options.
@@ -40566,6 +40561,21 @@ declare namespace exports {
 			| HtmlGeneratorOptions
 			| JsonGeneratorOptions
 			| { [index: string]: any };
+	}
+
+	/**
+	 * The manifest object.
+	 */
+	export interface ManifestObjectKnown {
+		/**
+		 * Contains the names of assets.
+		 */
+		assets: Record<string, ManifestItem>;
+
+		/**
+		 * Contains the names of entrypoints.
+		 */
+		entrypoints: Record<string, ManifestEntrypoint>;
 	}
 
 	/**
