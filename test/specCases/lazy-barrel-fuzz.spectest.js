@@ -170,6 +170,9 @@ const check = async (seed, project) => {
 		fs.writeFileSync(manifest, "{}\n");
 		const reference = await build(root, concatenateModules, noDelays);
 		fs.writeFileSync(manifest, project.files["pkg/package.json"]);
+		if (reference.errors.length > 0) {
+			return `errors without lazy barrel: ${reference.errors.join("\n")}`;
+		}
 		const expected = run(reference.bundle);
 		const actual = run(lazy.bundle);
 		if (actual !== expected) {
