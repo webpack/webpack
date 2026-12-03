@@ -2966,7 +2966,7 @@ describe("one-pass minify, family K round 6", () => {
 	it("should read a name a null check assigns as its optional chain", () => {
 		const source = fixture("javascript", "one-pass-K3-1");
 		const { code } = minifyOnePass(source, options);
-		// Babel's `(n=a.x)==null?void 0:n.y`, `===null||n===void 0` too; a `??` would leave `n` set and unread.
+		// Babel's `(n=a.x)==null?void 0:n.y`, `===null||n===void 0` too; `n` read nowhere else goes under `??` as well.
 		expect(code).toMatchSnapshot();
 		// Node 10 cannot parse the `?.` the output prints.
 		if (supportsOptionalChaining())
