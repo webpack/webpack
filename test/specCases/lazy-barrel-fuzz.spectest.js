@@ -93,9 +93,10 @@ const build = (root, concatenateModules, delays) =>
 				}
 				resolve({
 					provided,
-					bundle: /** @type {string} */ (
-						volume.readFileSync("/main.js", "utf8")
-					),
+					// production mode emits nothing when the build has errors
+					bundle: volume.existsSync("/main.js")
+						? /** @type {string} */ (volume.readFileSync("/main.js", "utf8"))
+						: "",
 					errors: compilation.errors.map((item) => item.message)
 				});
 			});
@@ -137,7 +138,9 @@ const compare = (actual, expected) => {
 	}
 	if (actual.bundle !== expected.bundle) return "the bundle differs";
 	if (String(actual.errors) !== String(expected.errors)) {
-		return `errors ${JSON.stringify(expected.errors)} became ${JSON.stringify(actual.errors)}`;
+		return `errors ${JSON.stringify(expected.errors)} became ${JSON.stringify(
+			actual.errors
+		)}`;
 	}
 	return undefined;
 };
