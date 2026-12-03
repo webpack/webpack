@@ -280,6 +280,65 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should rewrite an immutable asset whose file on disk was cut short", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const volume = new Volume();
+		const outputFileSystem = createFsFromVolume(volume);
+		// left by a build stopped while writing it
+		volume.fromJSON({ "/directory/stamped.txt": "stamp" });
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ (outputFileSystem)
+			);
+		compiler.run((err, stats) => {
+			if (err) return done(err);
+			expect(
+				/** @type {import("../../").Stats} */ (
+					stats
+				).compilation.emittedAssets.has("stamped.txt")
+			).toBe(true);
+			expect(
+				outputFileSystem.readFileSync("/directory/stamped.txt", "utf8")
+			).toBe("stamped");
+			done();
+		});
+	});
+
+	it("should keep an immutable asset whose file on disk has its size", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const volume = new Volume();
+		const outputFileSystem = createFsFromVolume(volume);
+		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ (outputFileSystem)
+			);
+		compiler.run((err, stats) => {
+			if (err) return done(err);
+			const { compilation } = /** @type {import("../../").Stats} */ (stats);
+			// accepted without reading it back
+			expect(compilation.emittedAssets.has("stamped.txt")).toBe(false);
+			expect(compilation.comparedForEmitAssets.has("stamped.txt")).toBe(false);
+			done();
+		});
+	});
+
 	it("should fail when the output file system cannot set the times", (done) => {
 		const webpack = require("../..");
 
