@@ -23,6 +23,7 @@ const {
 	printOptions,
 	readPrint,
 	readRun,
+	snapshotEntries,
 	snapshotOf,
 	snapshotText,
 	tokenText,
@@ -262,13 +263,19 @@ const parseEntry = ({ parse, serialize, roots }) => ({
 			fields === undefined || result === undefined
 				? undefined
 				: treeLines(parser, roots(result), fields);
+		/** @type {[string, string][]} */
 		const values = [
-			result === undefined
-				? "undefined"
-				: JSON.stringify(serialize(result, source)),
-			errors.join(" ")
+			[
+				"tree",
+				result === undefined
+					? "undefined"
+					: JSON.stringify(serialize(result, source))
+			],
+			["errors", errors.join(" ")]
 		];
-		if (fields !== undefined) values.push(tree === undefined ? "" : tree);
+		if (fields !== undefined) {
+			values.push(["fields", tree === undefined ? "" : tree]);
+		}
 		return values;
 	}
 });
@@ -348,7 +355,10 @@ const ENTRIES = {
 	SourceProcessor: {
 		walks: true,
 		read: (source, options, log, { visit }) => [
-			walkLine(SourceProcessor, parser, source, skipOptions(options), visit)
+			[
+				"visits",
+				walkLine(SourceProcessor, parser, source, skipOptions(options), visit)
+			]
 		]
 	}
 };
@@ -406,7 +416,7 @@ describe("CSS syntax — invariants", () => {
 						source,
 						unlessOverflow(() => tokenLine(source))
 					)
-				).toMatchSnapshot();
+				).toMatchSnapshot("tokens");
 			});
 
 			it("parses", () => {
@@ -420,18 +430,17 @@ describe("CSS syntax — invariants", () => {
 					});
 					return JSON.stringify(serializeStylesheet(stylesheet, source));
 				});
-				expect(snapshotOf(source, tree)).toMatchSnapshot();
-				// The second entry, so the tree's stays as it was.
-				expect(snapshotOf(source, errors.join(" "))).toMatchSnapshot();
+				snapshotEntries([
+					["tree", snapshotOf(source, tree)],
+					["errors", snapshotOf(source, errors.join(" "))]
+				]);
 			});
 
 			it.each(options.map((one) => [JSON.stringify(one), one]))(
 				"prints %s",
 				async (_title, one) => {
 					if (declaresPrint(one)) {
-						for (const value of await readPrint(PRINTERS, dir, source, one)) {
-							expect(value).toMatchSnapshot();
-						}
+						snapshotEntries(await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
 					const { options: given, log } = printOptions(one);
@@ -441,18 +450,19 @@ describe("CSS syntax — invariants", () => {
 								new SourceProcessor().process(source, given)
 							).code
 					);
-					expect(snapshotOf(source, snapshotText(code))).toMatchSnapshot();
-					if (log !== undefined) {
-						expect(snapshotOf(source, log.join(" "))).toMatchSnapshot();
-					}
+					snapshotEntries([
+						["code", snapshotOf(source, snapshotText(code))],
+						[
+							"offers",
+							log === undefined ? "" : snapshotOf(source, log.join(" "))
+						]
+					]);
 				}
 			);
 
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
-					for (const value of readRun(ENTRIES, source, run)) {
-						expect(value).toMatchSnapshot();
-					}
+					snapshotEntries(readRun(ENTRIES, source, run));
 				});
 			}
 
