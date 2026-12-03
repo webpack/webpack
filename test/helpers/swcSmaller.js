@@ -406,10 +406,6 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"swc goes further than webpack on what swc's `pass-1` tests cover",
-		["swc minifier: pass-1/issue-6788/1/input.js"]
-	],
-	[
 		"swc restructures conditionals: an `if` as `&&` or `?:`, a shared tail or call factored out, `continue` and `break` folded into the condition",
 		[
 			"swc minifier: fixture/issues/2926/1/input.js",
@@ -734,9 +730,7 @@ const SWC_SMALLER_BY_REASON = [
 		"swc merges imports of one module, drops unused specifiers, and folds a declaration into its `export default`",
 		[
 			"swc minifier: fixture/check/1/input.js",
-			"swc minifier: fixture/issues/11257/input.js",
 			"swc minifier: fixture/issues/11321/input.js",
-			"swc minifier: fixture/issues/12185/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/class-fields.43d5f69c/input.js"
 		]
 	],
