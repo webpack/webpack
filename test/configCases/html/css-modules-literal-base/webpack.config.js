@@ -7,7 +7,7 @@ module.exports = {
 	devtool: false,
 	externals: { fs: "commonjs fs", path: "commonjs path" },
 	node: { __dirname: false },
-	entry: { test: "./test.js", page: "./template.html" },
+	entry: { test: "./test.js", page: "./template.html?variant" },
 	output: { filename: "[name].js", htmlFilename: "index.html" },
 	experiments: { html: true, css: true },
 	module: {

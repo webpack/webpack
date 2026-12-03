@@ -19,6 +19,12 @@ it("keeps a fragment when the base names the source but not the emitted page", (
 	expect(html).toContain("href=&#35;target");
 });
 
+it("scopes a fragment when a root-relative base names the emitted page", () => {
+	const html = fs.readFileSync(path.join(__dirname, "pages", "root.out.html"), "utf8");
+	expect(html).toContain('id="scoped-target"');
+	expect(html).toContain('href="#scoped-target"');
+});
+
 it("keeps the existing behavior for HTML imported as a string", () => {
 	expect(same).toContain('href="#target"');
 	expect(other).toContain('href="#scoped-target"');

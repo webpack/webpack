@@ -10,7 +10,8 @@ module.exports = {
 	entry: {
 		test: "./test.js",
 		same: "./same.html",
-		other: "./other.html"
+		other: "./other.html",
+		root: "./root.html"
 	},
 	output: {
 		filename: "[name].js",

@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-for (const name of ["external", "relative", "ignored", "late", "rescan", "data", "unicode-space", "vbscript-base"]) {
+for (const name of ["external", "relative", "ignored", "late", "rescan", "data", "unicode-space", "vbscript-base", "query"]) {
 	it(`should preserve fragments redirected by the ${name} base`, () => {
 		const html = fs.readFileSync(path.resolve(__dirname, `${name}.html`), "utf8");
 		expect(html).toContain('id="scoped-target"');
@@ -9,7 +9,7 @@ for (const name of ["external", "relative", "ignored", "late", "rescan", "data",
 	});
 }
 
-for (const name of ["empty", "hash", "self", "file", "query", "template", "noscript", "target", "invalid", "data-base", "javascript-base"]) {
+for (const name of ["empty", "hash", "self", "file", "template", "noscript", "target", "invalid", "data-base", "javascript-base"]) {
 	it(`should scope local fragments with the ${name} base`, () => {
 		const html = fs.readFileSync(path.resolve(__dirname, `${name}.html`), "utf8");
 		expect(html).toContain('id="scoped-target"');
