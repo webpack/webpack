@@ -559,6 +559,23 @@ const tokenText = (kind, ranges, suffix = "") => {
 };
 
 /**
+ * A comment as every language's token line holds it: its range and its
+ * text's, then what opens it (`/*`, `//`, `<!--`, `<![CDATA[`, …) as its flag.
+ * @param {string} source what it was read from
+ * @param {number} start where it starts
+ * @param {number} end where it ends
+ * @param {number} dataStart where its text starts
+ * @param {number} dataEnd where its text ends
+ * @returns {string} the entry
+ */
+const commentText = (source, start, end, dataStart, dataEnd) =>
+	tokenText(
+		"comment",
+		[start, end, dataStart, dataEnd],
+		source.slice(start, Math.max(start, dataStart))
+	);
+
+/**
  * @param {unknown} err what a read threw
  * @returns {boolean} whether it ran out of stack, as the engine or a parser's own refusal says
  */
@@ -1187,6 +1204,7 @@ module.exports = {
 	INVARIANT_BUDGET,
 	OVERFLOW,
 	answerOf,
+	commentText,
 	declaresPrint,
 	enumValue,
 	fixture,

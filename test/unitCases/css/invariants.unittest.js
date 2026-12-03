@@ -15,6 +15,7 @@ const {
 	parseAStylesheetsContents
 } = require("../../../lib/css/syntax-parser");
 const {
+	commentText,
 	declaresPrint,
 	enumValue,
 	fixtures,
@@ -59,25 +60,36 @@ const KIND_TEXT = new Map(
 );
 
 /**
- * A comment's ranges as every language's token line holds them: the whole
- * comment, then its text inside the delimiters (to the end if unclosed).
+ * A comment as every language's token line holds it, its text running to the
+ * end where it is not closed.
  * @param {string} source a stylesheet
  * @param {number} start where the comment starts
  * @param {number} end where it ends
- * @returns {number[]} the offset pairs
+ * @returns {string} the entry
  */
-const commentRanges = (source, start, end) => [
-	start,
-	end,
-	start + 2,
-	end - start >= 4 && source.startsWith("*/", end - 2) ? end - 2 : end
-];
+const cssCommentText = (source, start, end) =>
+	commentText(
+		source,
+		start,
+		end,
+		start + 2,
+		end - start >= 4 && source.startsWith("*/", end - 2) ? end - 2 : end
+	);
+
+/**
+ * The type flag CSS Syntax §4.3.3 gives a number, percentage or dimension:
+ * `number` where its numeric part has a `.` or an exponent.
+ * @param {string} numeric the numeric part, without unit or `%`
+ * @returns {string} `integer` or `number`
+ */
+const numberType = (numeric) => (/[.eE]/.test(numeric) ? "number" : "integer");
 
 /**
  * Every token the public CSS tokenizer (`readToken`) reads from the start, as
  * one line: each token's kind and offset ranges, then where reading stopped.
- * A comment adds its text's range, a url its content's, a dimension its
- * unit's and an id hash `#`.
+ * A comment adds its text's range and opener, a url its content's range, a
+ * dimension its unit's, a number, percentage or dimension its type flag and an
+ * id hash `#`.
  * @param {string} source a stylesheet
  * @returns {string} the token line
  */
@@ -89,24 +101,30 @@ const tokenLine = (source) => {
 	for (;;) {
 		const read = parser.readToken(source, pos, token);
 		if (read === undefined) break;
+		const { type, start, end } = read;
+		pos = end;
+		if (type === parser.TokenType.Comment) {
+			out.push(cssCommentText(source, start, end));
+			continue;
+		}
 		/** @type {number[]} */
-		const ranges =
-			read.type === parser.TokenType.Comment
-				? commentRanges(source, read.start, read.end)
-				: [read.start, read.end];
-		if (read.type === parser.TokenType.Url) {
+		const ranges = [start, end];
+		let flag = "";
+		if (type === parser.TokenType.Url) {
 			ranges.push(read.contentStart, read.contentEnd);
-		} else if (read.type === parser.TokenType.Dimension) {
-			ranges.push(read.unitStart, read.end);
+		} else if (type === parser.TokenType.Dimension) {
+			ranges.push(read.unitStart, end);
+			flag = numberType(source.slice(start, read.unitStart));
+		} else if (type === parser.TokenType.Percentage) {
+			flag = numberType(source.slice(start, end - 1));
+		} else if (type === parser.TokenType.Number) {
+			flag = numberType(source.slice(start, end));
+		} else if (type === parser.TokenType.Hash && read.isId) {
+			flag = "#";
 		}
 		out.push(
-			tokenText(
-				/** @type {string} */ (KIND_TEXT.get(read.type)),
-				ranges,
-				read.type === parser.TokenType.Hash && read.isId ? "#" : ""
-			)
+			tokenText(/** @type {string} */ (KIND_TEXT.get(type)), ranges, flag)
 		);
-		pos = read.end;
 	}
 	out.push(`end=${pos}`);
 	return out.join(" ");
@@ -159,7 +177,7 @@ const parseEntry = ({ parse, serialize, roots }) => ({
 		};
 		if (log !== undefined) {
 			given.comment = (input, start, end) => {
-				log.push(tokenText("comment", commentRanges(input, start, end)));
+				log.push(cssCommentText(input, start, end));
 				return end;
 			};
 		}
