@@ -28427,7 +28427,7 @@ exports[`JavaScript syntax — invariants one-pass-never-looping-start-placed-th
 
 exports[`JavaScript syntax — invariants one-pass-never-looping-start-placed-through-calls parses 2`] = `""`;
 
-exports[`JavaScript syntax — invariants one-pass-never-looping-start-placed-through-calls prints {"mode":"minify","compress":{},"mangle":true} 1`] = `"var _calls_=10,a=100,b=10,c=0;function f0(f){var r=5;b+=a}var a_2=f0(0);console.log(b);"`;
+exports[`JavaScript syntax — invariants one-pass-never-looping-start-placed-through-calls prints {"mode":"minify","compress":{},"mangle":true} 1`] = `"var _calls_=10,a=100,b=10,c=0;function f0(f){b+=a}var a_2=f0(0);console.log(b);"`;
 
 exports[`JavaScript syntax — invariants one-pass-never-looping-start-placed-through-calls prints {"mode":"minify"} 1`] = `"throws: Binding arguments in strict mode (13:4)"`;
 
