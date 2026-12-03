@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "residue",
+		"contains": "4,2",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: an operation on an operation reading a constant object's member is kept where nothing reads it, as the member's value converts as an unknown kind, then folds where it prints"
+	}
+]
