@@ -297,24 +297,39 @@ describe("Compiler", () => {
 			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
 				/** @type {unknown} */ (outputFileSystem.writeFile)
 			);
+		const fileSystem = {
+			...outputFileSystem,
+			/** @type {typeof writeFile} */
+			writeFile: (file, data, callback) => {
+				written.push(String(file));
+				writeFile(file, data, callback);
+			},
+			/**
+			 * @param {string} from what to move
+			 * @param {string} to where to move it
+			 * @param {(err?: Error | null) => void} callback when moved
+			 * @returns {void}
+			 */
+			rename(from, to, callback) {
+				// a file system whose methods read `this`
+				if (this !== fileSystem) return callback(new Error("no receiver"));
+				outputFileSystem.rename(from, to, callback);
+			}
+		};
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...outputFileSystem,
-					/** @type {typeof writeFile} */
-					writeFile: (file, data, callback) => {
-						written.push(String(file));
-						writeFile(file, data, callback);
-					}
-				})
+				/** @type {unknown} */ (fileSystem)
 			);
 		compiler.run((err) => {
 			if (err) return done(err);
-			// a file the build may keep unread is never cut short under its name
+			// a file the build may keep unread is never cut short under its name,
+			// and is written aside under a short name of its own
 			expect(written).not.toContain("/directory/stamped.txt");
 			expect(
-				written.some((file) => file.startsWith("/directory/stamped.txt."))
-			).toBe(true);
+				written.filter((file) => file.startsWith("/directory/.webpack-"))
+			).toEqual([
+				expect.stringMatching(/^\/directory\/\.webpack-\d+-\d+\.tmp$/)
+			]);
 			// one that is not is written in place
 			expect(written).toContain("/directory/bundle.js");
 			expect(outputFileSystem.readdirSync("/directory").sort()).toEqual([
@@ -343,21 +358,32 @@ describe("Compiler", () => {
 			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
 				/** @type {unknown} */ (outputFileSystem.writeFile)
 			);
+		const fileSystem = {
+			...outputFileSystem,
+			/** @type {typeof writeFile} */
+			writeFile: (file, data, callback) => {
+				if (!String(file).startsWith("/directory/.webpack-")) {
+					return writeFile(file, data, callback);
+				}
+				// as a full disk does: part of it is written, then it fails
+				writeFile(file, "stamp", () => {
+					callback(new Error("no space left on device"));
+				});
+			},
+			/**
+			 * @param {string} file what to remove
+			 * @param {(err?: Error | null) => void} callback when removed
+			 * @returns {void}
+			 */
+			unlink(file, callback) {
+				// a file system whose methods read `this`
+				if (this !== fileSystem) return callback(new Error("no receiver"));
+				outputFileSystem.unlink(file, callback);
+			}
+		};
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...outputFileSystem,
-					/** @type {typeof writeFile} */
-					writeFile: (file, data, callback) => {
-						if (!String(file).startsWith("/directory/stamped.txt")) {
-							return writeFile(file, data, callback);
-						}
-						// as a full disk does: part of it is written, then it fails
-						writeFile(file, "stamp", () => {
-							callback(new Error("no space left on device"));
-						});
-					}
-				})
+				/** @type {unknown} */ (fileSystem)
 			);
 		compiler.run((err) => {
 			expect(/** @type {Error} */ (err).message).toBe(
@@ -366,7 +392,7 @@ describe("Compiler", () => {
 			expect(
 				outputFileSystem
 					.readdirSync("/directory")
-					.filter((file) => String(file).startsWith("stamped.txt"))
+					.filter((file) => String(file) !== "bundle.js")
 			).toEqual([]);
 			done();
 		});
