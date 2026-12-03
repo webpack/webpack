@@ -18,7 +18,7 @@ const acorn = require("acorn");
 // `require()` returns the package's `data.json` itself, while its `require.d.ts`
 // declares that table as a default export, so it is read as the JSON it is —
 // the parts read here, where every built-in and member carries its own row.
-/** @type {{ javascript: { builtins: { [name: string]: { __compat: BcdCompat } & BcdMembers } }, api: { [name: string]: BcdMembers }, css: { properties: { [name: string]: { __compat?: BcdCompat } } }, webextensions: { api: BcdTree }, __meta: MetaBlock }} */
+/** @type {{ javascript: { builtins: { [name: string]: { __compat: BcdCompat } & BcdMembers } }, api: { [name: string]: { __compat?: BcdCompat } & BcdMembers }, css: { properties: { [name: string]: { __compat?: BcdCompat } } }, webextensions: { api: BcdTree }, __meta: MetaBlock }} */
 const bcd = JSON.parse(
 	fs.readFileSync(require.resolve("@mdn/browser-compat-data"), "utf8")
 );
@@ -509,10 +509,15 @@ const collectNativeObjects = () => {
 		 */
 		const gateStatic = (name, unsafe) => {
 			assertStaticInBcd(owner, name);
-			const edition = builtInEdition(`${owner}.${name}`);
+			// A member carries its owner's edition too, as the printer's
+			// `readsNativeStatic` reads a member's conditions alone.
+			const edition = Math.max(
+				ownerEdition,
+				builtInEdition(`${owner}.${name}`)
+			);
 			/** @type {NativeCondition[]} */
 			const nameWhen = unsafe ? ["sloppy"] : [];
-			if (edition > ownerEdition) nameWhen.push(edition);
+			if (edition > 5) nameWhen.push(edition);
 			return nameWhen.length === 0 ? name : { name, when: nameWhen };
 		};
 		const names = sortNames([
@@ -694,13 +699,38 @@ const collectDomProperties = () => {
 			}
 		}
 	}
+	/**
+	 * Add a name BCD lists, and the prefixed and renamed forms browsers ship.
+	 * @param {string} name an interface, global or member
+	 * @param {BcdCompat | undefined} compat its compat data, if it has any
+	 * @returns {void}
+	 */
+	const addBcdName = (name, compat) => {
+		names.add(name);
+		if (!compat) return;
+		for (const statements of Object.values(compat.support)) {
+			for (const statement of Array.isArray(statements)
+				? statements
+				: [statements]) {
+				// `webkit` on `requestFullscreen` ships `webkitRequestFullscreen`.
+				if (statement.prefix) {
+					names.add(statement.prefix + name);
+					names.add(statement.prefix + name[0].toUpperCase() + name.slice(1));
+				}
+				if (statement.alternative_name) {
+					names.add(statement.alternative_name);
+				}
+			}
+		}
+	};
 	for (const tree of [bcd.api, bcd.javascript.builtins]) {
 		for (const owner of Object.keys(tree)) {
-			names.add(owner);
+			addBcdName(owner, tree[owner].__compat);
 			for (const key of Object.keys(tree[owner])) {
 				if (key === "__compat") continue;
-				const name = bcdMemberName(key, tree[owner][key].__compat);
-				if (name !== undefined) names.add(name);
+				const compat = tree[owner][key].__compat;
+				const name = bcdMemberName(key, compat);
+				if (name !== undefined) addBcdName(name, compat);
 			}
 		}
 	}
