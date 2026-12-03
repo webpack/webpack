@@ -8408,12 +8408,12 @@ declare abstract class DependenciesBlock {
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_2): void;
 
 	/**
 	 * Restores this instance from the provided deserializer context.
 	 */
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_1): void;
 }
 
 /**
@@ -8612,12 +8612,12 @@ declare class Dependency {
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_2): void;
 
 	/**
 	 * Restores this instance from the provided deserializer context.
 	 */
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_1): void;
 	module: void;
 	get disconnect(): void;
 
@@ -9213,7 +9213,7 @@ declare interface DllReferencePluginOptionsContentValue {
 	/**
 	 * Meta information about the module.
 	 */
-	buildMeta?: { [index: string]: any };
+	buildMeta?: JsonObjectFs;
 
 	/**
 	 * Information about the provided exports of the module.
@@ -16046,12 +16046,12 @@ declare class InitFragment<GenerateContext> {
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(context: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(context: ObjectSerializerContextObjectMiddlewareObject_2): void;
 
 	/**
 	 * Restores this instance from the provided deserializer context.
 	 */
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_1): void;
 
 	/**
 	 * Adds the provided source to the init fragment.
@@ -16133,8 +16133,8 @@ declare abstract class InlinedValue {
 	renderLiteral(): string;
 	render(comment: string): string;
 	equals(other: InlinedValue): boolean;
-	serialize(context: ObjectSerializerContextObjectMiddlewareObject_1): void;
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_4): void;
+	serialize(context: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_2): void;
 }
 type InlinedValueKind = "string" | "number" | "boolean" | "undefined" | "null";
 declare interface InnerGraphUtils {
@@ -21067,7 +21067,7 @@ declare class LazySet<T> {
 	 * serialization stream.
 	 */
 	serialize(
-		__0: ObjectSerializerContextObjectMiddlewareObject_4<(number | T)[]>
+		__0: ObjectSerializerContextObjectMiddlewareObject_2<(number | T)[]>
 	): void;
 
 	/**
@@ -21079,7 +21079,7 @@ declare class LazySet<T> {
 	 * Restores a `LazySet` from serialized item data.
 	 */
 	static deserialize<T>(
-		__0: ObjectDeserializerContextObjectMiddlewareObject_3<(number | T)[]>
+		__0: ObjectDeserializerContextObjectMiddlewareObject_1<(number | T)[]>
 	): LazySet<T>;
 }
 
@@ -21968,12 +21968,12 @@ declare abstract class LocalModule {
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(context: ObjectSerializerContextObjectMiddlewareObject_2): void;
+	serialize(context: ObjectSerializerContextObjectMiddlewareObject_1): void;
 
 	/**
 	 * Restores this instance from the provided deserializer context.
 	 */
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_1): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
 }
 
 /**
@@ -25391,7 +25391,7 @@ declare class NormalModule extends Module {
 		needBuild: AsyncSeriesBailHook<[NormalModule, NeedBuildContext], boolean>;
 	};
 	static deserialize(
-		context: ObjectDeserializerContextObjectMiddlewareObject_3
+		context: ObjectDeserializerContextObjectMiddlewareObject_1
 	): NormalModule;
 	static KINDS: Set<
 		| "html"
@@ -25788,38 +25788,17 @@ declare class NullDependencyTemplate extends DependencyTemplate {
 declare class NullFactory extends ModuleFactory {
 	constructor();
 }
-declare interface ObjectConfiguration {
-	[index: string]: any;
-}
 
 /**
  * Defines the object deserializer context type used by this module.
  * `T` is the tuple of values read in order: `read` returns the head, and `rest`
  * re-types the same context to `Tail<T>` so successive reads stay positional.
  */
-declare interface ObjectDeserializerContextObjectMiddlewareObject_1 {
-	read: () => string;
-	rest: ObjectDeserializerContextObjectMiddlewareObject_3<[number, boolean]>;
-	setCircularReference: (value: ReferenceableItem) => void;
-}
-declare namespace ObjectDeserializerContextObjectMiddlewareObject_2 {
-	export let read: () => any;
-	export let rest: ObjectDeserializerContextObjectMiddlewareObject_3<
-		ReadonlyArray<any>
-	>;
-	export let setCircularReference: (value: ReferenceableItem) => void;
-}
-
-/**
- * Defines the object deserializer context type used by this module.
- * `T` is the tuple of values read in order: `read` returns the head, and `rest`
- * re-types the same context to `Tail<T>` so successive reads stay positional.
- */
-declare interface ObjectDeserializerContextObjectMiddlewareObject_3<
+declare interface ObjectDeserializerContextObjectMiddlewareObject_1<
 	T = ReadonlyArray<ComplexSerializableType>
 > {
 	read: () => Head<T>;
-	rest: ObjectDeserializerContextObjectMiddlewareObject_3<Tail<T>>;
+	rest: ObjectDeserializerContextObjectMiddlewareObject_1<Tail<T>>;
 	setCircularReference: (value: ReferenceableItem) => void;
 }
 
@@ -25828,11 +25807,22 @@ declare interface ObjectDeserializerContextObjectMiddlewareObject_3<
  * `T` is the tuple of values read in order: `read` returns the head, and `rest`
  * re-types the same context to `Tail<T>` so successive reads stay positional.
  */
-declare interface ObjectDeserializerContextObjectMiddlewareObject_4 {
+declare interface ObjectDeserializerContextObjectMiddlewareObject_2 {
 	read: () => InlinedValueKind;
-	rest: ObjectDeserializerContextObjectMiddlewareObject_3<
+	rest: ObjectDeserializerContextObjectMiddlewareObject_1<
 		[undefined | null | string | number | boolean]
 	>;
+	setCircularReference: (value: ReferenceableItem) => void;
+}
+
+/**
+ * Defines the object deserializer context type used by this module.
+ * `T` is the tuple of values read in order: `read` returns the head, and `rest`
+ * re-types the same context to `Tail<T>` so successive reads stay positional.
+ */
+declare interface ObjectDeserializerContextObjectMiddlewareObject_3 {
+	read: () => string;
+	rest: ObjectDeserializerContextObjectMiddlewareObject_1<[number, boolean]>;
 	setCircularReference: (value: ReferenceableItem) => void;
 }
 
@@ -25882,12 +25872,12 @@ declare interface ObjectEncodingOptionsResolver {
 declare interface ObjectSerializer<T extends object = object> {
 	serialize(
 		value: T,
-		context: ObjectSerializerContextObjectMiddlewareObject_4<
+		context: ObjectSerializerContextObjectMiddlewareObject_2<
 			ReadonlyArray<ComplexSerializableType>
 		>
 	): void;
 	deserialize(
-		context: ObjectDeserializerContextObjectMiddlewareObject_3<
+		context: ObjectDeserializerContextObjectMiddlewareObject_1<
 			ReadonlyArray<ComplexSerializableType>
 		>
 	): T;
@@ -25899,33 +25889,8 @@ declare interface ObjectSerializer<T extends object = object> {
  */
 declare interface ObjectSerializerContextObjectMiddlewareObject_1 {
 	write: (
-		value: InlinedValueKind
-	) => ObjectSerializerContextObjectMiddlewareObject_4<
-		[undefined | null | string | number | boolean]
-	>;
-	setCircularReference: (value: ReferenceableItem) => void;
-	snapshot: () => ObjectSerializerSnapshot;
-	rollback: (snapshot: ObjectSerializerSnapshot) => void;
-	writeLazy?: (item: ComplexSerializableType) => void;
-	writeSeparate?: <T>(
-		item: T | (() => T | Promise<T>),
-		obj?: LazyOptions
-	) => LazyFunction<
-		T,
-		PrimitiveSerializableType[],
-		SerializerMiddleware,
-		LazyOptions
-	>;
-}
-
-/**
- * Defines the object serializer context type used by this module.
- * `T` is the tuple of values written in order; each `write` consumes the head.
- */
-declare interface ObjectSerializerContextObjectMiddlewareObject_2 {
-	write: (
 		value: string
-	) => ObjectSerializerContextObjectMiddlewareObject_4<[number, boolean]>;
+	) => ObjectSerializerContextObjectMiddlewareObject_2<[number, boolean]>;
 	setCircularReference: (value: ReferenceableItem) => void;
 	snapshot: () => ObjectSerializerSnapshot;
 	rollback: (snapshot: ObjectSerializerSnapshot) => void;
@@ -25940,37 +25905,17 @@ declare interface ObjectSerializerContextObjectMiddlewareObject_2 {
 		LazyOptions
 	>;
 }
-declare namespace ObjectSerializerContextObjectMiddlewareObject_3 {
-	export let write: (
-		value?: any
-	) => ObjectSerializerContextObjectMiddlewareObject_4<ReadonlyArray<any>>;
-	export let setCircularReference: (value: ReferenceableItem) => void;
-	export let snapshot: () => ObjectSerializerSnapshot;
-	export let rollback: (snapshot: ObjectSerializerSnapshot) => void;
-	export let writeLazy: undefined | ((item: ComplexSerializableType) => void);
-	export let writeSeparate:
-		| undefined
-		| (<T>(
-				item: T | (() => T | Promise<T>),
-				obj?: LazyOptions
-		  ) => LazyFunction<
-				T,
-				PrimitiveSerializableType[],
-				SerializerMiddleware,
-				LazyOptions
-		  >);
-}
 
 /**
  * Defines the object serializer context type used by this module.
  * `T` is the tuple of values written in order; each `write` consumes the head.
  */
-declare interface ObjectSerializerContextObjectMiddlewareObject_4<
+declare interface ObjectSerializerContextObjectMiddlewareObject_2<
 	T = ReadonlyArray<ComplexSerializableType>
 > {
 	write: (
 		value: Head<T>
-	) => ObjectSerializerContextObjectMiddlewareObject_4<Tail<T>>;
+	) => ObjectSerializerContextObjectMiddlewareObject_2<Tail<T>>;
 	setCircularReference: (value: ReferenceableItem) => void;
 	snapshot: () => ObjectSerializerSnapshot;
 	rollback: (snapshot: ObjectSerializerSnapshot) => void;
@@ -25990,11 +25935,36 @@ declare interface ObjectSerializerContextObjectMiddlewareObject_4<
  * Defines the object serializer context type used by this module.
  * `T` is the tuple of values written in order; each `write` consumes the head.
  */
-declare interface ObjectSerializerContextObjectMiddlewareObject_5 {
+declare interface ObjectSerializerContextObjectMiddlewareObject_3 {
 	write: (
 		value: RestoreProvidedDataExports[]
-	) => ObjectSerializerContextObjectMiddlewareObject_4<
+	) => ObjectSerializerContextObjectMiddlewareObject_2<
 		[undefined | null | boolean, undefined | boolean, boolean]
+	>;
+	setCircularReference: (value: ReferenceableItem) => void;
+	snapshot: () => ObjectSerializerSnapshot;
+	rollback: (snapshot: ObjectSerializerSnapshot) => void;
+	writeLazy?: (item: ComplexSerializableType) => void;
+	writeSeparate?: <T>(
+		item: T | (() => T | Promise<T>),
+		obj?: LazyOptions
+	) => LazyFunction<
+		T,
+		PrimitiveSerializableType[],
+		SerializerMiddleware,
+		LazyOptions
+	>;
+}
+
+/**
+ * Defines the object serializer context type used by this module.
+ * `T` is the tuple of values written in order; each `write` consumes the head.
+ */
+declare interface ObjectSerializerContextObjectMiddlewareObject_4 {
+	write: (
+		value: InlinedValueKind
+	) => ObjectSerializerContextObjectMiddlewareObject_2<
+		[undefined | null | string | number | boolean]
 	>;
 	setCircularReference: (value: ReferenceableItem) => void;
 	snapshot: () => ObjectSerializerSnapshot;
@@ -31786,7 +31756,7 @@ declare abstract class RestoreProvidedData {
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(context: ObjectSerializerContextObjectMiddlewareObject_5): void;
+	serialize(context: ObjectSerializerContextObjectMiddlewareObject_3): void;
 }
 
 /**
@@ -33808,7 +33778,7 @@ type SerializableClassConstructor<T extends SerializingInstance> =
 			): T &
 				SerializingInstance & {
 					deserialize(
-						context: ObjectDeserializerContextObjectMiddlewareObject_3
+						context: ObjectDeserializerContextObjectMiddlewareObject_1
 					): void;
 				};
 			deserialize?: undefined;
@@ -33816,7 +33786,7 @@ type SerializableClassConstructor<T extends SerializingInstance> =
 	| {
 			new (...params: never[]): T;
 			deserialize(
-				context: ObjectDeserializerContextObjectMiddlewareObject_3
+				context: ObjectDeserializerContextObjectMiddlewareObject_1
 			): T;
 	  };
 
@@ -33875,7 +33845,7 @@ declare abstract class SerializerMiddleware<
  * to the values it writes.
  */
 declare interface SerializingInstance {
-	serialize(context: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(context: ObjectSerializerContextObjectMiddlewareObject_2): void;
 }
 type ServerLazyCompilationBackend = ServerImportHttp | ServerImportHttps;
 declare interface SetIterator<T> extends IteratorObject<T, undefined> {
@@ -34139,7 +34109,7 @@ declare abstract class Snapshot {
 	 * then each field the flags say is present.
 	 */
 	serialize(
-		__0: ObjectSerializerContextObjectMiddlewareObject_4<
+		__0: ObjectSerializerContextObjectMiddlewareObject_2<
 			ReadonlyArray<SnapshotStreamValue>
 		>
 	): void;
@@ -34148,7 +34118,7 @@ declare abstract class Snapshot {
 	 * Restores this instance from the provided deserializer context.
 	 */
 	deserialize(
-		__0: ObjectDeserializerContextObjectMiddlewareObject_3<
+		__0: ObjectDeserializerContextObjectMiddlewareObject_1<
 			ReadonlyArray<SnapshotStreamValue>
 		>
 	): void;
@@ -34987,7 +34957,7 @@ declare abstract class StackedMap<K, V> {
  */
 declare interface StarListDeserializerContext {
 	read: () => ESMExportImportedSpecifierDependency[];
-	rest: ObjectDeserializerContextObjectMiddlewareObject_3<[]>;
+	rest: ObjectDeserializerContextObjectMiddlewareObject_1<[]>;
 	setCircularReference: (value: ReferenceableItem) => void;
 }
 
@@ -34998,7 +34968,7 @@ declare interface StarListDeserializerContext {
 declare interface StarListSerializerContext {
 	write: (
 		value: ESMExportImportedSpecifierDependency[]
-	) => ObjectSerializerContextObjectMiddlewareObject_4<[]>;
+	) => ObjectSerializerContextObjectMiddlewareObject_2<[]>;
 	setCircularReference: (value: ReferenceableItem) => void;
 	snapshot: () => ObjectSerializerSnapshot;
 	rollback: (snapshot: ObjectSerializerSnapshot) => void;
@@ -38403,12 +38373,12 @@ declare class WebpackError extends Error {
 	/**
 	 * Serializes this instance into the provided serializer context.
 	 */
-	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_4): void;
+	serialize(__0: ObjectSerializerContextObjectMiddlewareObject_2): void;
 
 	/**
 	 * Restores this instance from the provided deserializer context.
 	 */
-	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_3): void;
+	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_1): void;
 
 	/**
 	 * Whether an error is a webpack error rather than any other thrown value.
@@ -40893,7 +40863,7 @@ declare namespace exports {
 		) => Flags;
 		export const processArguments: (
 			args: Flags,
-			config: ObjectConfiguration,
+			config: Configuration,
 			values: Values
 		) => null | Problem[];
 		export const createColors: (__0?: ColorsOptions) => Colors;
@@ -42935,10 +42905,6 @@ declare namespace exports {
 		this: MultiCompiler,
 		compiler: MultiCompiler
 	) => void;
-	export type ObjectSerializerContext =
-		typeof ObjectSerializerContextObjectMiddlewareObject_3;
-	export type ObjectDeserializerContext =
-		typeof ObjectDeserializerContextObjectMiddlewareObject_2;
 	export {
 		/** Resolves every module of the last build eagerly. @deprecated use `prefetch.AutomaticPrefetchPlugin` - TODO in the next major release: remove */ AutomaticPrefetchPlugin,
 		AsyncDependenciesBlock,
@@ -43092,6 +43058,8 @@ declare namespace exports {
 		StatsModuleTraceDependency,
 		StatsModuleTraceItem,
 		StatsProfile,
+		ObjectSerializerContextObjectMiddlewareObject_2 as ObjectSerializerContext,
+		ObjectDeserializerContextObjectMiddlewareObject_1 as ObjectDeserializerContext,
 		InputFileSystem,
 		OutputFileSystem,
 		LoaderModule,
