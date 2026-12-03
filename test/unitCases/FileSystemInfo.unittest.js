@@ -7,6 +7,7 @@
 const util = require("util");
 const { Volume, createFsFromVolume } = require("memfs");
 const FileSystemInfo = require("../../lib/fs/FileSystemInfo");
+const { fixture } = require("../helpers/fixture");
 const { buffersSerializer } = require("../../lib/util/serialization");
 
 describe("FileSystemInfo", () => {
@@ -1649,6 +1650,103 @@ ${details(snapshot)}`)
 				{ logger, hashFunction: "sha256" }
 			);
 		};
+
+		it("scans TypeScript files missing from the require cache as ES modules", (done) => {
+			const fs = createProjectFs();
+			fs.writeFileSync(
+				"/proj/config.mts",
+				'import type { T } from "./types";\nimport { a } from "./lib.ts";\n'
+			);
+			// no types, then a parse error: both scanned as they are
+			fs.writeFileSync(
+				"/proj/lib.ts",
+				'import "./enum.ts";\nexport const a = 1;\n'
+			);
+			fs.writeFileSync("/proj/enum.ts", 'import "./after.ts";\nenum E { A }\n');
+			fs.writeFileSync("/proj/after.ts", "export {};\n");
+			const fsInfo = createProjectFsInfo(fs);
+			fsInfo.resolveBuildDependencies(
+				"/proj",
+				["/proj/config.mts"],
+				undefined,
+				(err, result_) => {
+					if (err) return done(err);
+					const result =
+						/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+							result_
+						);
+					try {
+						expect(result.files).toContain("/proj/config.mts");
+						expect(result.files).toContain("/proj/lib.ts");
+						expect(result.files).toContain("/proj/enum.ts");
+						expect(result.files).toContain("/proj/after.ts");
+					} catch (error) {
+						return done(error);
+					}
+					done();
+				}
+			);
+		});
+
+		// what Node.js's type stripping loads of each fixture, every file it names written
+		for (const [name, loaded] of /** @type {[string, string[]][]} */ ([
+			["build-dependency-type-only-imports", ["type-default", "inline-type"]],
+			[
+				"build-dependency-import-types",
+				[
+					"v1",
+					"v2",
+					"v3",
+					"v4",
+					"v5",
+					"v6",
+					"v7",
+					"v8",
+					"v9",
+					"v10",
+					"v11",
+					"v12",
+					"v13",
+					"v14",
+					"v15",
+					"v16",
+					"v17"
+				]
+			]
+		])) {
+			it(`tracks what Node.js loads of ${name}`, (done) => {
+				const fs = createProjectFs();
+				const source = fixture("typescript", name);
+				/** @type {string[]} */
+				const named = [];
+				for (const [, file] of source.matchAll(/"\.\/([\w-]+)\.ts"/g)) {
+					named.push(file);
+					fs.writeFileSync(`/proj/${file}.ts`, "export {};\n");
+				}
+				fs.writeFileSync("/proj/entry.mts", source);
+				const fsInfo = createProjectFsInfo(fs);
+				fsInfo.resolveBuildDependencies(
+					"/proj",
+					["/proj/entry.mts"],
+					undefined,
+					(err, result_) => {
+						if (err) return done(err);
+						const { files } =
+							/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+								result_
+							);
+						try {
+							expect(
+								named.filter((file) => files.has(`/proj/${file}.ts`))
+							).toEqual(loaded);
+						} catch (error) {
+							return done(error);
+						}
+						done();
+					}
+				);
+			});
+		}
 
 		it("collects files, directories and resolve results across cjs/esm", (done) => {
 			const fs = createProjectFs();
