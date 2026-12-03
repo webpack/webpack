@@ -236,7 +236,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"real-world code, where no one transform above accounts for half the gap: several cut opposite ways, or the rival restructures the program too far for a token diff to attribute",
 		[
-			"swc minifier: fixture/issues/emotion/react/2/input.js",
 			"swc minifier: fixture/issues/vercel/004/input.js",
 			"swc minifier: benches-full/d3.js",
 			"swc minifier: benches-full/terser.js"
