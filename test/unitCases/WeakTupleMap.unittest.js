@@ -207,11 +207,17 @@ describe("WeakTupleMap", () => {
 		};
 		expect(typeof refused).toBe("function");
 
-		// A plain key reads as unknown, so a plugin types its key to read it
-		// back; provide answers with what its function returns.
-		memCache.set("plain", { count: 1 });
+		// A plain key holds nothing a plugin did not name, so a plugin types its
+		// key to store and read a value; provide answers with what its function
+		// returns.
+		const refusedPlain = () => {
+			// @ts-expect-error a plain key takes no value
+			memCache.set("plain", { count: 1 });
+		};
+		expect(typeof refusedPlain).toBe("function");
 		/** @type {import("../../lib/Compiler").MemCacheKey<{ count: number }>} */
 		const countKey = "plain";
+		memCache.set(countKey, { count: 1 });
 		expect(memCache.get(countKey)).toEqual({ count: 1 });
 		/** @type {number} */
 		const provided = memCache.provide("other", () => 2);
