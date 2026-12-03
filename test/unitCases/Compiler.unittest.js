@@ -523,6 +523,46 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should write an immutable asset in place when it can't be moved there", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ ({
+					...outputFileSystem,
+					/**
+					 * @param {string} from what to move
+					 * @param {string} to where to move it
+					 * @param {(err?: Error | null) => void} callback when moved
+					 * @returns {void}
+					 */
+					rename(from, to, callback) {
+						// as Windows does when a file there is held open
+						callback(new Error("EPERM: operation not permitted, rename"));
+					}
+				})
+			);
+		compiler.run((err) => {
+			if (err) return done(err);
+			expect(outputFileSystem.readdirSync("/directory").sort()).toEqual([
+				"bundle.js",
+				"stamped.txt"
+			]);
+			expect(
+				outputFileSystem.readFileSync("/directory/stamped.txt", "utf8")
+			).toBe("stamped");
+			done();
+		});
+	});
+
 	it("should keep an immutable asset whose file is on disk", (done) => {
 		const webpack = require("../..");
 
