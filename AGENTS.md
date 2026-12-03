@@ -26,6 +26,10 @@ These habits counter the usual coding-agent failures: assuming silently, overbui
 - **Steps**, each with its check: `1. [step] → verify: [check]`.
 - **Assumptions and open questions**: never pick silently between readings that lead to different work. When missing information could waste the work, ask one specific question and wait; otherwise state the assumption, go on and flag it in the report.
 - **Model and effort fit** ([below](#model-and-effort)).
+- **Critique of the solution**, the requester's with the same rigor as yours:
+  - **Attack it**: name its weakest points: a missed input or edge case, a hot-path or memory cost, a broken invariant, duplicated code, a rule in this guide it breaks.
+  - **Look for a better route**: at least one real alternative (simpler, more general, cheaper, or fixing the root cause instead of a symptom); compare them on evidence (code read, a quick run), not taste.
+  - **Report the verdict** in the plan: the chosen route, each rejected one with a one-line reason. When the requester's approach loses, say so and why before building it; build theirs only once they confirm.
 
 Share the plan in the reply, then continue unless a question in it blocks the work. **Skip the plan for small tasks** (a small bug fix, a regression revert, adding tests, a typo or a short docs change): state the goal in one line and go.
 
@@ -34,10 +38,6 @@ Share the plan in the reply, then continue unless a question in it blocks the wo
 - **Simplicity first.** Write the minimum that solves the ask: no unrequested feature, no abstraction for single-use code, no configurability nobody asked for, no error handling for impossible cases. If 200 lines could be 50, rewrite. Performance outranks size: on a hot path, longer code that measurably saves CPU or memory wins ([Performance and memory](#performance-and-memory)), but weigh the measured gain against the code it costs.
 - **Surgical changes.** Every changed line traces to the request. Don't "improve" adjacent code, comments or formatting; match the existing style. Remove imports, variables and functions your change made unused. Remove other dead code only when nothing uses it (no class, function, method or test) and it isn't public API (exported or re-exported, in `types.d.ts`, reachable through `package.json` `exports`, or a deep import `yarn find-deep-imports:check` reports); when unsure, ask.
 - **Push back.** Say when a simpler approach exists or the request looks wrong.
-- **Critique every solution after planning it**, the requester's with the same rigor as yours, before the first edit:
-  - **Attack it**: name its weakest points: a missed input or edge case, a hot-path or memory cost, a broken invariant, duplicated code, a rule in this guide it breaks.
-  - **Look for a better route**: at least one real alternative (simpler, more general, cheaper, or fixing the root cause instead of a symptom); compare them on evidence (code read, a quick run), not taste.
-  - **Report the verdict** in the plan: the chosen route, each rejected one with a one-line reason. When the requester's approach loses, say so and why before building it; build theirs only once they confirm.
 
 **A regression with a known cause in history is reverted first.** When `git log` shows the commit that introduced it, undo that part, push and let CI report what moved (corpus tables, snapshots, sizes); measure or improve only afterwards, in follow-up commits.
 
