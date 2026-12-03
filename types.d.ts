@@ -22463,7 +22463,7 @@ type MemCache = {
 type MemCacheProvided<K, V> =
 	Required<K> extends { readonly __memCacheValue: [infer W] } ? W : V;
 type MemCacheValue<K> =
-	Required<K> extends { readonly __memCacheValue: [infer V] } ? V : unknown;
+	Required<K> extends { readonly __memCacheValue: [infer V] } ? V : never;
 
 /**
  * Options object for in-memory caching.
