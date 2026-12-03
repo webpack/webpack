@@ -109,6 +109,13 @@ describe("loader options validation", () => {
 			expect(getValidationKey(schema, { a: Number.NaN }, HASH)).toBeUndefined();
 			expect(getValidationKey(schema, cyclic, HASH)).toBeUndefined();
 			expect(
+				getValidationKey(
+					schema,
+					Object.defineProperty({}, "name", { value: 1 }),
+					HASH
+				)
+			).toBeUndefined();
+			expect(
 				getValidationKey({ instanceof: /a/ }, { a: 1 }, HASH)
 			).toBeUndefined();
 		});
@@ -141,24 +148,39 @@ describe("loader options validation", () => {
 			expect(getValidatedKeys(compiler).changed).toBe(true);
 		});
 
-		it("validates options that are not plain data once per compilation", () => {
-			const compiler = fakeCompiler();
-			const compilation = fakeCompilation(compiler);
+		it("validates options that are not plain data on every call", () => {
+			const compilation = fakeCompilation(fakeCompiler());
 			const validate = jest.fn();
 			const options = { test: /a/ };
 
 			validateLoaderOptions(compilation, schema, options, options, validate);
 			validateLoaderOptions(compilation, schema, options, options, validate);
-			validateLoaderOptions(
-				fakeCompilation(compiler),
-				schema,
-				options,
-				options,
-				validate
-			);
 
 			expect(validate).toHaveBeenCalledTimes(2);
-			expect(getValidatedKeys(compiler).keys.size).toBe(0);
+			expect(getValidatedKeys(compilation.compiler).keys.size).toBe(0);
+		});
+
+		it("validates an options object again after a loader changes it", () => {
+			const compilation = fakeCompilation(fakeCompiler());
+			const validate = jest.fn();
+			/** @type {{ name: string | number }} */
+			const options = { name: "a" };
+
+			validateLoaderOptions(compilation, schema, options, options, validate);
+			options.name = 1;
+			validateLoaderOptions(compilation, schema, options, options, validate);
+
+			expect(validate).toHaveBeenCalledTimes(2);
+		});
+
+		it("validates an options string once per compilation", () => {
+			const compilation = fakeCompilation(fakeCompiler());
+			const validate = jest.fn();
+
+			validateLoaderOptions(compilation, schema, "a=1", { a: "1" }, validate);
+			validateLoaderOptions(compilation, schema, "a=1", { a: "1" }, validate);
+
+			expect(validate).toHaveBeenCalledTimes(1);
 		});
 
 		it("validates invalid options every time", () => {
