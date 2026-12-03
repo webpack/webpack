@@ -125,9 +125,31 @@ const errorCodeOf = (message) => {
 };
 
 /**
+ * Where a token's value sits inside its text, for the tokens whose value is a
+ * part of it: a string's text between its quotes, a regular expression's
+ * pattern and a private name's name after `#`.
+ * @param {import("../../lib/javascript/syntax-tokenizer").TokenType} type its type
+ * @param {unknown} value its value
+ * @param {number} start where it starts
+ * @param {number} end where it ends
+ * @returns {number[]} the value's offset pair, or none
+ */
+const valueRange = (type, value, start, end) => {
+	const { tokTypes } = parser;
+	if (type === tokTypes.string) return [start + 1, end - 1];
+	if (type === tokTypes.privateId) return [start + 1, end];
+	if (type === tokTypes.regexp) {
+		const { flags } = /** @type {{ flags: string }} */ (value);
+		return [start + 1, end - 1 - flags.length];
+	}
+	return [];
+};
+
+/**
  * Every token and comment the public JavaScript tokenizer reads, in order, as
- * one line: each one's type label and range, then its value where that is not
- * the text it spans, and the error that stops it, then where reading stopped.
+ * one line: each one's type label, range and its value's range, then its value
+ * where that is not the text it spans, and the error that stops it, then where
+ * reading stopped.
  * @param {string} source a script or a module
  * @param {Partial<ParserOptions>} options what it is read as, over the latest grammar with a hashbang allowed
  * @returns {string} the token line
@@ -154,7 +176,7 @@ const tokenLine = (source, options) => {
 			out.push(
 				tokenText(
 					type.label,
-					[start, end],
+					[start, end, ...valueRange(type, value, start, end)],
 					value === undefined || String(value) === source.slice(start, end)
 						? ""
 						: `=${valueText(value)}`
