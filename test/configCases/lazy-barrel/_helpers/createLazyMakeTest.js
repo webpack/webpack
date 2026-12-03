@@ -2,6 +2,7 @@
 
 const path = require("path");
 const LazyMake = require("../../../../lib/optimize/LazyMake");
+const checkBuildOrder = require("./checkBuildOrder");
 
 /** @import { AsyncDependenciesBlock, Compilation, Compiler, Configuration, Dependency, Module, NormalModule } from "../../../../types" */
 /** @import LibDependency from "../../../../lib/graph/Dependency" */
@@ -182,19 +183,17 @@ const createPlugin = (lazyModules, hint) => (compiler) => {
 };
 
 /**
- * Applies the lazy barrel test plugin to a configuration.
+ * Applies the lazy barrel test plugin and the build order check to a configuration.
  * @param {Configuration} options the configuration
  * @param {string[]} lazyModules files, relative to the case, that must never be built
  * @param {string=} hint snapshot hint
  * @returns {Configuration} the configuration with the plugin applied
  */
-const applyPlugin = (options, lazyModules, hint) => ({
-	...options,
-	plugins: [
-		...(options.plugins || []),
-		createPlugin(lazyModules, hint)
-	]
-});
+const applyPlugin = (options, lazyModules, hint) =>
+	checkBuildOrder({
+		...options,
+		plugins: [...(options.plugins || []), createPlugin(lazyModules, hint)]
+	});
 
 /**
  * Creates the lazy barrel test configuration; an array builds each configuration, its snapshot named by `name` or index.
