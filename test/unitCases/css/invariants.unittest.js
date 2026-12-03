@@ -164,6 +164,7 @@ const factsByStart = (source) => {
  * A token adds what the tree reader says of its node (`nodeFacts`), from the
  * whole source's parse or, where that has no such node (a NUL the parse reads
  * as U+FFFD joins tokens), its own; a comment adds its text's range and opener.
+ * @see TESTING_DOCS.md#token-lines for what each pair and flag of a token line means
  * @param {string} source a stylesheet
  * @returns {string} the token line
  */

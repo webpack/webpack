@@ -544,6 +544,7 @@ const OVERFLOW = "overflows the stack";
  * One entry of a token line, the format every language's runner shares:
  * `kind[start,end|start,end…]flag`, a parse error as `severity[start,end]:code`
  * and, ending the line, `end=<offset>` where reading stopped.
+ * @see TESTING_DOCS.md#token-lines for what each pair and flag of a token line means
  * @param {string} kind the token kind, or the severity of a parse error
  * @param {number[]} ranges offset pairs, `-1` where a part is absent
  * @param {string=} suffix what follows the ranges
@@ -636,6 +637,7 @@ const attributeText = (
  * line: each token's kind and offset ranges, then the offset it returns. Each
  * callback returns the offset the tokenizer would advance to without it; with
  * `log`, each call also writes the text it was handed, read off its own input.
+ * @see TESTING_DOCS.md#token-lines for what each pair and flag of a token line means
  * @param {string} source a document
  * @param {object} reading how to read it
  * @param {(input: string, pos: number, callbacks: HtmlTokenCallbacks) => number} reading.tokenize the language's `tokenize` or `tokenizeXml`

@@ -123,6 +123,7 @@ const valueRange = (type, value, start, end) => {
  * one line: each one's type label, range and its value's range, then its value
  * where that is not the text it spans, and the error that stops it, then where
  * reading stopped.
+ * @see TESTING_DOCS.md#token-lines for what each pair and flag of a token line means
  * @param {string} source a script or a module
  * @param {Partial<ParserOptions>} options what it is read as, over the latest grammar with a hashbang allowed
  * @returns {string} the token line
