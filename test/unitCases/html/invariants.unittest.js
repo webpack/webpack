@@ -10,6 +10,7 @@ const {
 } = require("../../../lib/html/syntax-parser");
 const {
 	answerOf,
+	commentText,
 	declaresPrint,
 	fixtures,
 	printOptions,
@@ -78,7 +79,7 @@ const tokenLine = (source, options, pos = 0) => {
 			return end;
 		},
 		comment: (input, start, end, dataStart, dataEnd) => {
-			out.push(tokenText("comment", [start, end, dataStart, dataEnd]));
+			out.push(commentText(input, start, end, dataStart, dataEnd));
 			return end;
 		},
 		openTag: (input, start, end, nameStart, nameEnd, selfClosing) => {

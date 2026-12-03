@@ -4,6 +4,7 @@ const { SourceProcessor, parser } = require("../../lib/javascript/syntax");
 const {
 	OVERFLOW,
 	answerOf,
+	commentText,
 	declaresPrint,
 	fixtures,
 	printOptions,
@@ -79,21 +80,19 @@ const errorText = (severity, start, end, code) =>
 		: tokenText(severity, [start, end], `:${code}`);
 
 /**
- * A comment as every language's token line holds it: its range, then its
- * text's, which `onComment` hands over without the delimiters.
+ * A comment as every language's token line holds it; `onComment` hands over
+ * its text without the delimiters, which locates the text in the source.
+ * @param {string} source what it was read from
  * @param {boolean} block whether it is a block comment
  * @param {string} text its text
  * @param {number} start where it starts
  * @param {number} end where it ends
  * @returns {string} the entry
  */
-const commentText = (block, text, start, end) =>
-	tokenText(
-		"comment",
-		block
-			? [start, end, start + 2, start + 2 + text.length]
-			: [start, end, end - text.length, end]
-	);
+const jsCommentText = (source, block, text, start, end) =>
+	block
+		? commentText(source, start, end, start + 2, start + 2 + text.length)
+		: commentText(source, start, end, end - text.length, end);
 
 /** @type {[RegExp, string][] | undefined} */
 let errorCodes;
@@ -141,7 +140,7 @@ const tokenLine = (source, options) => {
 		allowHashBang: true,
 		...options,
 		onComment: (block, text, start, end) => {
-			out.push(commentText(block, text, start, end));
+			out.push(jsCommentText(source, block, text, start, end));
 		}
 	});
 	try {
@@ -185,17 +184,18 @@ const sourceTypeOf = (source) => {
 };
 
 /**
+ * @param {string} source what the run reads
  * @param {Partial<ParserOptions>} options the run's options
  * @param {string[] | undefined} log where `visit` writes each comment and token read
  * @returns {Partial<ParserOptions>} them, with recorders for both where there is a log
  */
-const recording = (options, log) =>
+const recording = (source, options, log) =>
 	log === undefined
 		? options
 		: {
 				...options,
 				onComment: (block, text, start, end) => {
-					log.push(commentText(block, text, start, end));
+					log.push(jsCommentText(source, block, text, start, end));
 				},
 				onToken: (token) => {
 					log.push(`${token.type.label}[${token.start},${token.end}]`);
@@ -219,6 +219,7 @@ const ENTRIES = {
 							source,
 							/** @type {import("./javascriptParse").EstreeParseOptions} */ (
 								recording(
+									source,
 									log === undefined ? options : { ...options, comments: false },
 									log
 								)

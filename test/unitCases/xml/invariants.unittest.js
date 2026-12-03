@@ -3,6 +3,7 @@
 const { SourceProcessor, parser } = require("../../../lib/html/syntax");
 const { A, parseHtml } = require("../../../lib/html/syntax-parser");
 const {
+	commentText,
 	declaresPrint,
 	fixtures,
 	printOptions,
@@ -68,7 +69,7 @@ const tokenLine = (source, pos = 0, log = undefined) => {
 			return end;
 		},
 		comment: (input, start, end, dataStart, dataEnd) => {
-			out.push(tokenText("comment", [start, end, dataStart, dataEnd]));
+			out.push(commentText(input, start, end, dataStart, dataEnd));
 			record("comment", input, dataStart, dataEnd);
 			return end;
 		},
