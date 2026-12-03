@@ -107,19 +107,20 @@ const setup = () => installPackages(CACHE_NAME);
  */
 /** @typedef {{ parse: (html: string, options?: { sourceCodeLocationInfo: boolean, scriptingEnabled: boolean }) => Parse5Node, serialize: (node: Parse5Node) => string }} Parse5 */
 /** @import { HtmlPath, HtmlParseOptions } from "../lib/html/syntax-parser.js" */
-/** @import { PackageLoader, ToolOutput } from "./compare-tools-harness.js" */
 
-// The packages below have no types in the repo (they install into the cache
-// alone), so each is described by only what this file calls and reads.
+// Of the packages the comparison loads, only prettier has types in the repo;
+// the rest install into the cache alone, so each is described by only what
+// this file calls and reads.
 
+/** @typedef {{ toString(): string }} Printable a tree whose own `toString` prints it */
 /** @typedef {{ parse: (markdown: string) => string }} Marked `marked`'s synchronous renderer */
-/** @typedef {{ type: string }} DomNode a domhandler node, handed from htmlparser2 to dom-serializer unread */
+/** @typedef {{ type: string }} DomNode a DOM handler node, handed from htmlparser2 to dom-serializer unread */
 /** @typedef {{ parseDocument: (html: string) => DomNode }} Htmlparser2 */
 /** @typedef {(node: DomNode) => string} DomRender dom-serializer's `render` */
 /** @typedef {DomRender & { default?: DomRender }} DomSerializer the CommonJS export, `default` as well where it has one */
-/** @typedef {{ parse: (html: string) => ToolOutput }} NodeHtmlParser its root element is only printed */
-/** @typedef {{ parseHTML: (html: string) => { document: ToolOutput } }} Linkedom */
-/** @typedef {{ parse: (html: string) => { rootNodes: ToolOutput[] } }} AngularHtmlParser */
+/** @typedef {{ parse: (html: string) => Printable }} NodeHtmlParser its root element is only printed */
+/** @typedef {{ parseHTML: (html: string) => { document: Printable } }} Linkedom */
+/** @typedef {{ parse: (html: string) => { rootNodes: Printable[] } }} AngularHtmlParser */
 /** @typedef {{ html: (source: string) => string }} JsBeautify */
 /** @typedef {{ exports: { ".": { import: string } } }} HtmlMinifierNextManifest the `exports` entry this file imports by URL */
 /** @typedef {Record<string, boolean>} MinifierFlags a minifier's options, every one a switch */
@@ -132,20 +133,20 @@ const setup = () => installPackages(CACHE_NAME);
 /**
  * What each package this file loads from the cache exports.
  * @typedef {{
- *   "@minify-html/node": MinifyHtml,
- *   "@swc/html": SwcHtml,
- *   "angular-html-parser": AngularHtmlParser,
- *   "dom-serializer": DomSerializer,
- *   "html-minifier-next/package.json": HtmlMinifierNextManifest,
- *   "html-minifier-terser": HtmlMinifier,
- *   htmlnano: Htmlnano,
- *   htmlparser2: Htmlparser2,
- *   "js-beautify": JsBeautify,
- *   linkedom: Linkedom,
- *   marked: { marked: Marked },
- *   "node-html-parser": NodeHtmlParser,
- *   parse5: Parse5,
- *   prettier: typeof import("prettier")
+ * "@minify-html/node": MinifyHtml,
+ * "@swc/html": SwcHtml,
+ * "angular-html-parser": AngularHtmlParser,
+ * "dom-serializer": DomSerializer,
+ * "html-minifier-next/package.json": HtmlMinifierNextManifest,
+ * "html-minifier-terser": HtmlMinifier,
+ * htmlnano: Htmlnano,
+ * htmlparser2: Htmlparser2,
+ * "js-beautify": JsBeautify,
+ * linkedom: Linkedom,
+ * marked: { marked: Marked },
+ * "node-html-parser": NodeHtmlParser,
+ * parse5: Parse5,
+ * prettier: typeof import("prettier"),
  * }} HtmlPackages
  */
 
@@ -542,7 +543,7 @@ const fixtures = async () => {
 /** @import { HtmlPrintOptions, HtmlProcessOptions } from "../lib/html/syntax-printer.js" */
 
 /** @import { BuiltinEmbeddedRendererOptions as CssOptions } from "../lib/html/builtinEmbeddedRenderer.js" */
-/** @import { Tool, TreeReader, Expected } from "./compare-tools-harness.js" */
+/** @import { Tool, TreeReader, Expected, PackageLoader } from "./compare-tools-harness.js" */
 /** @import { Report } from "../test/helpers/syntaxInvariants/relations.js" */
 
 // Each entry builds its callable on demand, so the measuring worker loads only
@@ -551,12 +552,10 @@ const fixtures = async () => {
 const TOOLS = [
 	{
 		// `process` with no mode walks the whole document and prints nothing,
-		// which is exactly the parse stage. It hands back `undefined`, which the
-		// harness holds and never reads: a parse's output is not reported.
+		// which is exactly the parse stage.
 		name: "webpack",
 		stage: "parse",
-		create: () => (html) =>
-			/** @type {ToolOutput} */ (new SourceProcessor().process(html))
+		create: () => (html) => new SourceProcessor().process(html)
 	},
 	{
 		name: "parse5",
