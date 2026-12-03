@@ -47,7 +47,7 @@ const STAGES = ["parse", "beautify", "minify"];
  * What a tool hands back: a tree, printed code or a promise of either. The
  * harness only holds it and prints it with `String`, so any value that prints
  * is one.
- * @typedef {{ toString(): string }} ToolOutput
+ * @typedef {{ toString(): string } | undefined} ToolOutput
  */
 
 /**
@@ -428,7 +428,7 @@ const formatProfile = (result) =>
 
 // Held across the timing loop so a parse whose tree is never read cannot be
 // taken for dead code.
-/** @type {ToolOutput | undefined} */
+/** @type {ToolOutput} */
 let sink;
 
 /**
