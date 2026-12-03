@@ -328,7 +328,7 @@ describe("Compiler", () => {
 			expect(
 				written.filter((file) => file.startsWith("/directory/.webpack-"))
 			).toEqual([
-				expect.stringMatching(/^\/directory\/\.webpack-\d+-\d+\.tmp$/)
+				expect.stringMatching(/^\/directory\/\.webpack-[\da-f]{16}\.tmp$/)
 			]);
 			// one that is not is written in place
 			expect(written).toContain("/directory/bundle.js");
@@ -341,6 +341,60 @@ describe("Compiler", () => {
 			).toBe("stamped");
 			done();
 		});
+	});
+
+	it("should write immutable assets aside under names nothing can guess", (done) => {
+		const webpack = require("../..");
+
+		/** @type {string[]} */
+		const names = [];
+		/**
+		 * @param {() => void} next called once built
+		 * @returns {void}
+		 */
+		const build = (next) => {
+			const outputFileSystem = createFsFromVolume(new Volume());
+			const writeFile =
+				/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+					/** @type {unknown} */ (outputFileSystem.writeFile)
+				);
+			const built = webpack({
+				context: path.join(testDirectory, "fixtures"),
+				mode: "production",
+				entry: "./a",
+				output: { path: "/directory", filename: "bundle.js" },
+				plugins: [emitAssetWithFileAttributes({ immutable: true })]
+			});
+			built.outputFileSystem =
+				/** @type {import("../../").OutputFileSystem} */ (
+					/** @type {unknown} */ ({
+						...outputFileSystem,
+						/** @type {typeof writeFile} */
+						writeFile: (file, data, callback) => {
+							if (String(file).startsWith("/directory/.webpack-")) {
+								names.push(String(file));
+							}
+							writeFile(file, data, callback);
+						}
+					})
+				);
+			built.run((err) => {
+				if (err) return done(err);
+				built.close(next);
+			});
+		};
+		// a link put at the name a build of the same process would pick is
+		// not where the next one writes
+		build(() =>
+			build(() => {
+				expect(names).toHaveLength(2);
+				expect(names[0]).not.toBe(names[1]);
+				for (const name of names) {
+					expect(name).toMatch(/^\/directory\/\.webpack-[\da-f]{16}\.tmp$/);
+				}
+				done();
+			})
+		);
 	});
 
 	it("should leave no immutable asset cut short when writing it fails", (done) => {
