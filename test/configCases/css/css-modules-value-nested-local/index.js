@@ -50,3 +50,12 @@ it("should stop expanding a local @value past the size limit", () => {
 	expect(style.a12).toBe("a11 a11");
 	expect(style.a13).toBe("a11 a11 a11 a11");
 });
+
+it("should count the text after the last substituted value against the size limit", () => {
+	expect(style.trailing).toBe("a11 a10 a9 a8 a3 a2 a1 0123456789abcdefghij");
+});
+
+it("should stop expanding local @values past the module-wide size limit", () => {
+	expect(style.m3).toHaveLength(17 * 2 ** 11 + 17 * 2 ** 10 - 1);
+	expect(style.m4).toBe("a11 a10");
+});

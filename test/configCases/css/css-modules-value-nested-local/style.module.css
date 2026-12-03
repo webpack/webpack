@@ -20,6 +20,11 @@
 @value a11: a10 a10;
 @value a12: a11 a11;
 @value a13: a12 a12;
+@value trailing: a11 a10 a9 a8 a3 a2 a1 0123456789abcdefghij;
+@value m1: a11 a10;
+@value m2: a11 a10;
+@value m3: a11 a10;
+@value m4: a11 a10;
 
 @media lgWide {
 	.media {
