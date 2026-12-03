@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Write hashed output files aside first so a stopped build leaves none cut short.
+Write hashed output files aside first when the output file system can move them.

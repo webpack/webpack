@@ -280,6 +280,77 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should write an immutable asset aside where output may lead outside", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js", allowOutside: true },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		/** @type {string[]} */
+		const written = [];
+		const writeFile =
+			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+				/** @type {unknown} */ (outputFileSystem.writeFile)
+			);
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ ({
+					...outputFileSystem,
+					/** @type {typeof writeFile} */
+					writeFile: (file, data, callback) => {
+						written.push(String(file));
+						writeFile(file, data, callback);
+					}
+				})
+			);
+		compiler.run((err) => {
+			if (err) return done(err);
+			expect(written).not.toContain("/directory/stamped.txt");
+			expect(
+				outputFileSystem.readFileSync("/directory/stamped.txt", "utf8")
+			).toBe("stamped");
+			done();
+		});
+	});
+
+	it("should write an immutable asset through a link leading nowhere where output may lead outside", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js", allowOutside: true },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		outputFileSystem.mkdirSync("/directory");
+		outputFileSystem.mkdirSync("/elsewhere");
+		outputFileSystem.symlinkSync(
+			"/elsewhere/stamped.txt",
+			"/directory/stamped.txt"
+		);
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ (outputFileSystem)
+			);
+		compiler.run((err) => {
+			if (err) return done(err);
+			expect(
+				outputFileSystem.lstatSync("/directory/stamped.txt").isSymbolicLink()
+			).toBe(true);
+			expect(
+				outputFileSystem.readFileSync("/elsewhere/stamped.txt", "utf8")
+			).toBe("stamped");
+			done();
+		});
+	});
+
 	it("should write an immutable asset aside and move it into place", (done) => {
 		const webpack = require("../..");
 
