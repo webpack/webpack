@@ -13,7 +13,7 @@ function kept(a, b, c) {
 	a && b === c;
 	!a.in && console.log("left");
 }
-console.log(logical({ in: 1 }), logical(null));
+console.log(logical({ in: 1 }), logical(0));
 branches(true, { c: 1 });
 branches(false, { d: 2 });
 kept({ in: 0 }, 1, 2);
