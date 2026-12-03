@@ -6971,16 +6971,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": 1;
-				"3": never;
-				"4": never;
-				"5": never;
-				"6": never;
+				"3": 1;
+				"4": 1;
+				"5": 2;
+				"6": 2;
 				"7": 2;
 				"8": never;
 				"9": never;
-				"10": never;
-				"11": never;
-				"12": 1;
+				"10": 2;
+				"11": 2;
+				"12": 1 | 2;
 				"13": never;
 				"14": never;
 				"15": never;
@@ -7008,16 +7008,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": 1;
-				"3": never;
-				"4": never;
-				"5": never;
-				"6": never;
+				"3": 1;
+				"4": 1;
+				"5": 2;
+				"6": 2;
 				"7": 2;
 				"8": never;
 				"9": never;
-				"10": never;
-				"11": never;
-				"12": 1;
+				"10": 2;
+				"11": 2;
+				"12": 1 | 2;
 				"13": never;
 				"14": never;
 				"15": never;
@@ -7045,16 +7045,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": 1;
-				"3": never;
-				"4": never;
-				"5": never;
-				"6": never;
+				"3": 1;
+				"4": 1;
+				"5": 2;
+				"6": 2;
 				"7": 2;
 				"8": never;
 				"9": never;
-				"10": never;
-				"11": never;
-				"12": 1;
+				"10": 2;
+				"11": 2;
+				"12": 1 | 2;
 				"13": never;
 				"14": never;
 				"15": never;
@@ -7082,16 +7082,16 @@ type CssNodePath<T = number, S = undefined> = Omit<
 			{
 				"1": never;
 				"2": 1;
-				"3": never;
-				"4": never;
-				"5": never;
-				"6": never;
+				"3": 1;
+				"4": 1;
+				"5": 2;
+				"6": 2;
 				"7": 2;
 				"8": never;
 				"9": never;
-				"10": never;
-				"11": never;
-				"12": 1;
+				"10": 2;
+				"11": 2;
+				"12": 1 | 2;
 				"13": never;
 				"14": never;
 				"15": never;
@@ -7386,16 +7386,16 @@ declare interface CssParts {
 	parts: {
 		"1": never;
 		"2": 1;
-		"3": never;
-		"4": never;
-		"5": never;
-		"6": never;
+		"3": 1;
+		"4": 1;
+		"5": 2;
+		"6": 2;
 		"7": 2;
 		"8": never;
 		"9": never;
-		"10": never;
-		"11": never;
-		"12": 1;
+		"10": 2;
+		"11": 2;
+		"12": 1 | 2;
 		"13": never;
 		"14": never;
 		"15": never;
@@ -7416,16 +7416,16 @@ declare interface CssParts {
 	texts: {
 		"1": never;
 		"2": 1;
-		"3": never;
-		"4": never;
-		"5": never;
-		"6": never;
+		"3": 1;
+		"4": 1;
+		"5": 2;
+		"6": 2;
 		"7": 2;
 		"8": never;
 		"9": never;
-		"10": never;
-		"11": never;
-		"12": 1;
+		"10": 2;
+		"11": 2;
+		"12": 1 | 2;
 		"13": never;
 		"14": never;
 		"15": never;
@@ -7838,6 +7838,34 @@ declare abstract class CssSyntaxPath {
 	 * Escapes stay as written; `name` and `value` read them resolved.
 	 */
 	textOf(part: number, n?: number): null | string;
+}
+declare interface CssTokenCallbacks {
+	/**
+	 * each token but a comment, as `readToken` fills it; the object is reused, so read it before returning
+	 */
+	token?: (input: string, token: MutableToken) => void;
+
+	/**
+	 * each comment, with its text's range (to the end where it is not closed)
+	 */
+	comment?: (
+		input: string,
+		start: number,
+		end: number,
+		dataStart: number,
+		dataEnd: number
+	) => void;
+
+	/**
+	 * each parse error the tokenizer (CSS Syntax Level 3 §4) finds, as `CssParseOptions` has it
+	 */
+	parseError?: (
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: ParseErrorSeverity
+	) => void;
 }
 
 /**
@@ -41411,6 +41439,7 @@ declare namespace exports {
 					end?: number
 				) => number;
 				export let nonASCIIwhitespace: RegExp;
+				export let parseErrorCode: (message: string) => string;
 				export let parseProgram: _functionSyntaxParserFunction_1;
 				export let parsedTree: () => null | SyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;
@@ -42157,6 +42186,11 @@ declare namespace exports {
 				export let skipEscape: (input: string, pos: number) => number;
 				export let terminateIdentifier: (identifier: string) => string;
 				export let toLowerCaseIfNeeded: (s: string) => string;
+				export let tokenize: (
+					input: string,
+					pos?: number,
+					callbacks?: CssTokenCallbacks
+				) => number;
 				export let unescapeIdentifier: MakeCacheableResult<string> & {
 					bindCache: BindCache<string>;
 				};

@@ -212,17 +212,9 @@ for (const [name, type] of Object.entries(NodeType)) {
 	NODE_TYPE_NAMES[type] = name;
 }
 
-// Which types state a sub-range of their own. One accessor view answers every
-// property for every node, so reading `nameStart` off a token reports whatever
-// that column holds for it — the type decides, never what came back.
-/** @type {Set<number>} */
-const NAMED = new Set([
-	NodeType.Declaration,
-	NodeType.AtRule,
-	NodeType.Function
-]);
-/** @type {Set<number>} */
-const BLOCKED = new Set([NodeType.AtRule, NodeType.QualifiedRule]);
+// Every part the tree reader gives a position, by name; it answers null for a
+// part a node's type does not have.
+const PARTS = Object.entries(Part);
 
 /**
  * The sub-ranges a node names, as the span relation reads them.
@@ -230,18 +222,11 @@ const BLOCKED = new Set([NodeType.AtRule, NodeType.QualifiedRule]);
  * @returns {readonly [string, number, number][] | undefined} each `[name, start, end]`
  */
 const cssInnerRanges = (nodePath) => {
-	const type = nodePath.type();
 	/** @type {[string, number, number][]} */
 	const inner = [];
-	const name = NAMED.has(type) ? nodePath.rangeOf(Part.name) : null;
-	if (name !== null) inner.push(["name", name[0], name[1]]);
-	if (BLOCKED.has(type)) {
-		const block = nodePath.rangeOf(Part.block);
-		inner.push([
-			"block",
-			block === null ? -1 : block[0],
-			block === null ? -1 : block[1]
-		]);
+	for (const [name, part] of PARTS) {
+		const range = nodePath.rangeOf(part);
+		if (range !== null) inner.push([name, range[0], range[1]]);
 	}
 	return inner.length === 0 ? undefined : inner;
 };
@@ -447,12 +432,11 @@ const cssPurityDigest = (css, print) => {
 	) => {
 		const type = nodePath.type();
 		digest.update(`${NODE_TYPE_NAMES[type]}[${nodePath.range().join(",")})`);
-		if (NAMED.has(type)) {
-			const written = nodePath.source(
-				.../** @type {[number, number]} */ (nodePath.rangeOf(Part.name))
-			);
-			digest.update(`|${written}|${nodePath.name()}`);
+		for (const [name, part] of PARTS) {
+			const range = nodePath.rangeOf(part);
+			if (range !== null) digest.update(`|${name}:${nodePath.source(...range)}`);
 		}
+		digest.update(`|${nodePath.name()}`);
 		digest.update("\n");
 	};
 	for (const type of Object.values(NodeType)) {

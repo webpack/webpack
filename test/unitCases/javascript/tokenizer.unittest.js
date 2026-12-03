@@ -15,6 +15,7 @@ const {
 	TokContext,
 	WebpackParser,
 	nextLineBreak,
+	parseErrorCode,
 	tokTypes
 } = require("../../../lib/javascript/syntax-parser");
 
@@ -1336,6 +1337,14 @@ describe("Parser.tokenizer", () => {
 					loc: expect.objectContaining({ line: 3, column: 2 })
 				})
 			);
+		});
+
+		it("should give an error naming its source file the code of one without", () => {
+			const message = "Unterminated string constant";
+			expect(parseErrorCode(`${message} (1:0) in input.js`)).toBe(
+				"unterminated-string"
+			);
+			expect(parseErrorCode(`${message} (1:0)`)).toBe("unterminated-string");
 		});
 	});
 

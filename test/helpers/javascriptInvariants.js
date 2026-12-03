@@ -4,6 +4,7 @@ const { SourceProcessor, parser } = require("../../lib/javascript/syntax");
 const {
 	OVERFLOW,
 	answerOf,
+	commentText,
 	declaresPrint,
 	fixtures,
 	printOptions,
@@ -11,6 +12,7 @@ const {
 	readRun,
 	snapshotOf,
 	snapshotText,
+	tokenText,
 	treeLines,
 	unexplained,
 	unlessOverflow,
@@ -75,12 +77,53 @@ const valueText = (value) => {
 const errorText = (severity, start, end, code) =>
 	code === "not-enough-stack-space"
 		? OVERFLOW
-		: `${severity}[${start},${end}]:${code}`;
+		: tokenText(severity, [start, end], `:${code}`);
+
+/**
+ * A comment as every language's token line holds it; `onComment` hands over
+ * its text without the delimiters, which locates the text in the source.
+ * @param {string} source what it was read from
+ * @param {boolean} block whether it is a block comment
+ * @param {string} text its text
+ * @param {number} start where it starts
+ * @param {number} end where it ends
+ * @returns {string} the entry
+ */
+const jsCommentText = (source, block, text, start, end) =>
+	block
+		? commentText(source, start, end, start + 2, start + 2 + text.length)
+		: commentText(source, start, end, end - text.length, end);
+
+/**
+ * Where a token's value sits inside its text, for the tokens whose value is a
+ * part of it: a string's text between its quotes, a regular expression's
+ * pattern, then its flags', and a private name's name after `#`.
+ * @param {import("../../lib/javascript/syntax-tokenizer").TokenType} type its type
+ * @param {unknown} value its value
+ * @param {number} start where it starts
+ * @param {number} end where it ends
+ * @returns {number[]} the value's offset pairs, or none
+ */
+const valueRange = (type, value, start, end) => {
+	const { tokTypes } = parser;
+	if (type === tokTypes.string) return [start + 1, end - 1];
+	if (type === tokTypes.privateId) return [start + 1, end];
+	if (type === tokTypes.regexp) {
+		const { flags } = /** @type {{ flags: string }} */ (value);
+		const flagsStart = end - flags.length;
+		return flags === ""
+			? [start + 1, flagsStart - 1]
+			: [start + 1, flagsStart - 1, flagsStart, end];
+	}
+	return [];
+};
 
 /**
  * Every token and comment the public JavaScript tokenizer reads, in order, as
- * one line: each one's type label and range, then its value where that is not
- * the text it spans, and the error that stops it.
+ * one line: each one's type label, range and its value's range, then its value
+ * where that is not the text it spans, and the error that stops it, then where
+ * reading stopped.
+ * @see TESTING_DOCS.md#token-lines for what each pair and flag of a token line means
  * @param {string} source a script or a module
  * @param {Partial<ParserOptions>} options what it is read as, over the latest grammar with a hashbang allowed
  * @returns {string} the token line
@@ -93,24 +136,38 @@ const tokenLine = (source, options) => {
 		allowHashBang: true,
 		...options,
 		onComment: (block, text, start, end) => {
-			out.push(`${block ? "block" : "line"}[${start},${end}]`);
+			out.push(jsCommentText(source, block, text, start, end));
 		}
 	});
 	try {
 		for (;;) {
 			const token = tokenizer.getToken();
 			const { type, value, start, end } = token;
+			if (type === parser.tokTypes.eof) {
+				out.push(`end=${end}`);
+				break;
+			}
 			out.push(
-				`${type.label}[${start},${end}]${
+				tokenText(
+					type.label,
+					[start, end, ...valueRange(type, value, start, end)],
 					value === undefined || String(value) === source.slice(start, end)
 						? ""
 						: `=${valueText(value)}`
-				}`
+				)
 			);
-			if (type === parser.tokTypes.eof) break;
 		}
 	} catch (err) {
-		out.push(`throws: ${/** @type {Error} */ (err).message}`);
+		const { message, pos, raisedAt } =
+			/** @type {Error & { pos?: number, raisedAt?: number }} */ (err);
+		if (pos === undefined || raisedAt === undefined) {
+			out.push(`throws: ${message}`);
+		} else {
+			out.push(
+				errorText("error", pos, raisedAt, parser.parseErrorCode(message))
+			);
+			out.push(`end=${pos}`);
+		}
 	}
 	return out.join(" ");
 };
@@ -125,17 +182,18 @@ const sourceTypeOf = (source) => {
 };
 
 /**
+ * @param {string} source what the run reads
  * @param {Partial<ParserOptions>} options the run's options
  * @param {string[] | undefined} log where `visit` writes each comment and token read
  * @returns {Partial<ParserOptions>} them, with recorders for both where there is a log
  */
-const recording = (options, log) =>
+const recording = (source, options, log) =>
 	log === undefined
 		? options
 		: {
 				...options,
 				onComment: (block, text, start, end) => {
-					log.push(`${block ? "block" : "line"}[${start},${end}]`);
+					log.push(jsCommentText(source, block, text, start, end));
 				},
 				onToken: (token) => {
 					log.push(`${token.type.label}[${token.start},${token.end}]`);
@@ -159,6 +217,7 @@ const ENTRIES = {
 							source,
 							/** @type {import("./javascriptParse").EstreeParseOptions} */ (
 								recording(
+									source,
 									log === undefined ? options : { ...options, comments: false },
 									log
 								)
