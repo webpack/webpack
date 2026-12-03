@@ -3,7 +3,7 @@
 // The machinery both equivalence suites share: the helpers installed into the
 // page (an engine is the only thing that can say two spellings mean the same),
 // and the comparisons built on what they report. Nothing here knows which
-// corpus it is reading — `configCases` and `test/external/wpt` go through one path, so
+// corpus it is reading — fixtures and `test/external/wpt` go through one path, so
 // an inline `<style>` is held to exactly the same standard as a `.css` file.
 
 const fs = require("fs");
@@ -77,58 +77,6 @@ const HTML_OPT_IN_RELAX = [
 	"empty-elements",
 	"merged-styles"
 ];
-
-/**
- * Every fixture of one extension under a directory. Synchronous: jest needs one
- * test name per fixture while it collects, which is before it can await.
- * @param {string} dir directory to walk
- * @param {string} extension file extension including the dot
- * @returns {string[]} sorted fixture paths
- */
-const collectFixtures = (dir, extension) => {
-	/** @type {string[]} */
-	const files = [];
-	/**
-	 * @param {string} current directory to read
-	 * @returns {void}
-	 */
-	const walk = (current) => {
-		for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
-			const full = path.join(current, entry.name);
-			if (entry.isDirectory()) walk(full);
-			else if (entry.name.endsWith(extension)) files.push(full);
-		}
-	};
-	walk(dir);
-	return files.sort();
-};
-
-/**
- * Load fixtures and minify each one on its own — concatenating first would let a
- * deliberately malformed page corrupt every fixture after it.
- * @param {string} dir directory to read
- * @param {string} extension file extension including the dot
- * @param {(source: string) => string} minify the printer to run
- * @returns {Fixture[]} the corpus
- */
-const buildCorpus = (dir, extension, minify) => {
-	const files = collectFixtures(dir, extension);
-	return files.map((file) => {
-		const bytes = fs.readFileSync(file);
-		// read as a browser reads it: a UTF-16 byte order mark decides the encoding
-		const raw =
-			bytes[0] === 0xff && bytes[1] === 0xfe
-				? bytes.toString("utf16le", 2)
-				: bytes.toString("utf8");
-		return {
-			name: path
-				.relative(path.join(__dirname, "../.."), file)
-				.replace(/\\/g, "/"),
-			raw,
-			min: minify(raw)
-		};
-	});
-};
 
 /**
  * Read a benchmark cache as a corpus. A file the cache does not hold is left
@@ -3248,6 +3196,166 @@ const cascadeLines = (report) => {
 	return out;
 };
 
+/**
+ * Compare the XML DOMs in the browser. Comments may be removed by the
+ * minifier, and adjacent text and CDATA nodes carry the same characters.
+ * @param {{ name: string, before: string, after: string }[]} pairs documents and their prints
+ * @returns {{ name: string, difference: string | null }[]} a difference, or null when the source is not well-formed XML
+ */
+const compareXml = (pairs) => {
+	const parser = new DOMParser();
+	const errorElement = parser
+		.parseFromString("<", "application/xml")
+		.getElementsByTagName("parsererror")[0];
+	const otherError = parser
+		.parseFromString("<a>", "application/xml")
+		.getElementsByTagName("parsererror")[0];
+	if (
+		errorElement === undefined ||
+		otherError === undefined ||
+		errorElement.namespaceURI !== otherError.namespaceURI
+	) {
+		throw new Error("Cannot identify this browser's XML parser errors");
+	}
+	const markerAttributes = [...errorElement.attributes].filter(
+		(attribute) =>
+			otherError.getAttributeNS(attribute.namespaceURI, attribute.localName) ===
+			attribute.value
+	);
+	const first = errorElement.firstElementChild;
+	const otherFirst = otherError.firstElementChild;
+	const markerHeading =
+		first &&
+		otherFirst &&
+		first.localName === otherFirst.localName &&
+		first.textContent === otherFirst.textContent
+			? [first.localName, first.textContent]
+			: null;
+
+	/**
+	 * @param {Document} document a parsed document
+	 * @returns {boolean} whether the browser reported a parse error
+	 */
+	const invalid = (document) =>
+		[
+			...document.getElementsByTagNameNS(
+				errorElement.namespaceURI,
+				"parsererror"
+			)
+		].some(
+			(element) =>
+				markerAttributes.every(
+					(attribute) =>
+						element.getAttributeNS(
+							attribute.namespaceURI,
+							attribute.localName
+						) === attribute.value
+				) &&
+				(markerHeading === null ||
+					(element.firstElementChild !== null &&
+						element.firstElementChild.localName === markerHeading[0] &&
+						element.firstElementChild.textContent === markerHeading[1]))
+		);
+
+	/**
+	 * @param {Document} document a parsed document
+	 * @returns {string[]} its DOM, with attributes sorted and adjacent text joined
+	 */
+	const shape = (document) => {
+		/** @type {string[]} */
+		const result = [];
+		/** @type {{ node: Node, exit: boolean }[]} */
+		const pending = [{ node: document, exit: false }];
+		let text = "";
+		/** @returns {void} */
+		const flush = () => {
+			if (text !== "") result.push(JSON.stringify(["text", text]));
+			text = "";
+		};
+		while (pending.length > 0) {
+			const { node, exit } = /** @type {{ node: Node, exit: boolean }} */ (
+				pending.pop()
+			);
+			if (exit) {
+				flush();
+				result.push(JSON.stringify(["end"]));
+				continue;
+			}
+			if (node.nodeType === Node.COMMENT_NODE) continue;
+			if (
+				node.nodeType === Node.TEXT_NODE ||
+				node.nodeType === Node.CDATA_SECTION_NODE
+			) {
+				text += node.nodeValue;
+				continue;
+			}
+			flush();
+			if (node.nodeType === Node.ELEMENT_NODE) {
+				const element = /** @type {Element} */ (node);
+				const attributes = Array.from(element.attributes, (attribute) =>
+					JSON.stringify([
+						attribute.namespaceURI,
+						attribute.name,
+						attribute.value
+					])
+				).sort();
+				result.push(
+					JSON.stringify([
+						"element",
+						element.namespaceURI,
+						element.nodeName,
+						attributes
+					])
+				);
+				pending.push({ node, exit: true });
+			} else if (node.nodeType === Node.DOCUMENT_TYPE_NODE) {
+				const doctype = /** @type {DocumentType} */ (node);
+				result.push(
+					JSON.stringify([
+						"doctype",
+						doctype.name,
+						doctype.publicId,
+						doctype.systemId
+					])
+				);
+			} else if (node.nodeType !== Node.DOCUMENT_NODE) {
+				result.push(
+					JSON.stringify([node.nodeType, node.nodeName, node.nodeValue])
+				);
+			}
+			for (let child = node.lastChild; child; child = child.previousSibling) {
+				pending.push({ node: child, exit: false });
+			}
+		}
+		flush();
+		return result;
+	};
+
+	return pairs.map(({ name, before, after }) => {
+		const source = parser.parseFromString(before, "application/xml");
+		if (invalid(source)) return { name, difference: null };
+		if (before === after) return { name, difference: "" };
+		const printed = parser.parseFromString(after, "application/xml");
+		if (invalid(printed)) {
+			return { name, difference: "the print is not well-formed XML" };
+		}
+		const left = shape(source);
+		const right = shape(printed);
+		for (let index = 0; index < Math.max(left.length, right.length); index++) {
+			if (left[index] !== right[index]) {
+				return {
+					name,
+					difference: `node ${index}: ${(left[index] || "<missing>").slice(
+						0,
+						240
+					)} vs ${(right[index] || "<missing>").slice(0, 240)}`
+				};
+			}
+		}
+		return { name, difference: "" };
+	});
+};
+
 module.exports = {
 	CSS_OPT_INS,
 	CSS_OPT_IN_RELAX,
@@ -3257,11 +3365,10 @@ module.exports = {
 	RENDER_WIDTHS,
 	benchmarkDocuments,
 	benchmarkStylesheets,
-	buildCorpus,
 	cascadeLines,
-	collectFixtures,
 	compareRenders,
 	compareStyles,
+	compareXml,
 	facetDifference,
 	installHelpers,
 	numericallyEqual

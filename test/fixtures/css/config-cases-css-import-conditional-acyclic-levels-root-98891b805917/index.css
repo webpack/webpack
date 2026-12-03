@@ -1,0 +1,3 @@
+@import "./1-a.css" screen;
+@import "./1-b.css" screen;
+.root { color: black; }

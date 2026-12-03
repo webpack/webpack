@@ -1,7 +1,7 @@
 "use strict";
 
-// Both printers held to what an engine makes of their output, over `configCases`
-// and `test/external/wpt` alike, through the one path in `helpers/syntaxEquivalence`.
+// The printers held to what an engine makes of their output, over fixtures
+// and `test/external/wpt` alike, through `helpers/syntaxEquivalence`.
 // Nothing is compared as text where the engine can be asked instead. A third
 // tier needs no engine and so reads the whole corpus: webpack's own parser is a
 // DOM oracle, held to that corpus's expected trees by html5lib.spectest.js.
@@ -36,6 +36,7 @@ const {
 	parseHtml
 } = require("../../lib/html/syntax-parser");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
+const { fixtures } = require("../helpers/fixture");
 const launchBrowser = require("../helpers/launchBrowser");
 
 // Which engine the comparisons are held against. `EQUIVALENCE_BROWSER` points
@@ -114,10 +115,10 @@ const {
 	RENDER_WIDTHS,
 	benchmarkDocuments,
 	benchmarkStylesheets,
-	buildCorpus,
 	cascadeLines,
 	compareRenders,
 	compareStyles,
+	compareXml,
 	facetDifference,
 	installHelpers,
 	numericallyEqual
@@ -183,7 +184,6 @@ const styleDifferences = async (page, pairs, types = []) => {
 	return out;
 };
 
-const CONFIG_CASES = path.join(__dirname, "../configCases");
 // How many documents go to the page at once — the wpt corpus is far larger than
 // one `evaluate` argument should carry.
 const BATCH = 150;
@@ -215,16 +215,16 @@ const CUSTOM_PROPERTY = "--webpack-probe";
 // Documents and stylesheets the printers are known to get wrong, per corpus.
 // Each is a filed defect, not a tolerated one; every comparison matches its set
 // exactly, so an entry outlives its defect by one run.
-const FILED_CONFIG_CSS_DEFECTS = new Map([
+const FILED_FIXTURE_CSS_DEFECTS = new Map([
 	[
-		"test/configCases/css/minify-css/minimize-corpus/minimize-values/style.css",
+		"test/fixtures/css/minimize-values",
 		"webkit only: not a printer defect — `shape-image-threshold: 12.5%` prints as `.125`, the number CSS Shapes 1 says the percentage names, but WebKit takes no percentage there, so it drops the source's declaration and reads the printed one"
 	]
 ]);
 
-const FILED_CONFIG_HTML_DEFECTS = new Map([
+const FILED_FIXTURE_HTML_DEFECTS = new Map([
 	[
-		"test/configCases/html/attribute-tables/page.html",
+		"test/fixtures/html/config-cases-html-attribute-tables-page-d23187e72172",
 		"firefox, webkit only: not a printer defect — an IDL attribute the engine does not implement falls back to the attribute as written, so a normalization reads as a difference. Measured in Firefox 156: `writingSuggestions` and `blocking` both read `undefined` where Chrome 147 reflects `false` and `render`; WebKit reads `autofocus`, `enterkeyhint` and `inputmode` apart from Blink the same way"
 	]
 ]);
@@ -248,19 +248,19 @@ const FILED_WPT_HTML_DEFECTS = new Map([
 const FILED_WPT_CSS_DEFECTS = new Map();
 
 // The same, for each corpus printed with every option that is off by default.
-const FILED_CONFIG_HTML_OPT_IN_DEFECTS = new Map([
+const FILED_FIXTURE_HTML_OPT_IN_DEFECTS = new Map([
 	[
-		"test/configCases/html/attribute-tables/page.html",
+		"test/fixtures/html/config-cases-html-attribute-tables-page-d23187e72172",
 		"firefox, webkit only: the unimplemented IDL attributes again — see `attribute-tables` above"
 	]
 ]);
-const FILED_CONFIG_CSS_OPT_IN_DEFECTS = new Map([
+const FILED_FIXTURE_CSS_OPT_IN_DEFECTS = new Map([
 	[
-		"test/configCases/css/minify-css/minimize-corpus/minimize-values/style.css",
+		"test/fixtures/css/minimize-values",
 		"webkit only: the percentage `shape-image-threshold` again — see `minimize-values` above"
 	],
 	[
-		"test/configCases/css/minify-css/minimize-vendor-prefixes/style.css",
+		"test/fixtures/css/minimize-vendor-prefixes",
 		"webkit only: the element read carries every class, so `.t16`'s `display:-webkit-box` lays out the `-webkit-box-align` the opt-in drops from `.t15`, whose block writes `display:flex`; WebKit centers its child in the original only, where Chrome 156 lays both alike"
 	]
 ]);
@@ -468,7 +468,51 @@ const minifyDeclaration = (property, value) => {
  * @returns {Fixture[]} the same pages, printed with them
  */
 const variant = (sources, options, relax) =>
-	sources.map((one) => ({ ...one, min: minifyHtml(one.raw, options), relax }));
+	sources.map(({ name, raw }) => {
+		/** @type {string | undefined} */
+		let min;
+		return {
+			name,
+			raw,
+			get min() {
+				if (min === undefined) min = minifyHtml(raw, options);
+				return min;
+			},
+			relax
+		};
+	});
+
+/**
+ * @param {"css" | "html" | "xml"} language the fixture language
+ * @returns {Fixture[]} each fixture's source, including generated inputs
+ */
+const fixtureCorpus = (language) =>
+	fixtures(language).map(({ name, source }) => ({
+		name: `test/fixtures/${language}/${name}`,
+		raw: source,
+		min: source
+	}));
+
+/**
+ * @param {Fixture[]} sources the stylesheets
+ * @param {object} options extra print options
+ * @param {Relaxation[]=} relax what those options rewrite on purpose
+ * @returns {Fixture[]} the sheets, printed when their tests run
+ */
+const stylesheetVariant = (sources, options, relax) =>
+	sources.map(({ name, raw }) => {
+		/** @type {string | undefined} */
+		let min;
+		return {
+			name,
+			raw,
+			get min() {
+				if (min === undefined) min = minifyCss(raw, options);
+				return min;
+			},
+			relax
+		};
+	});
 
 /**
  * @param {Fixture[]} sheets stylesheets, printed with `CSS_OPT_INS`
@@ -477,36 +521,35 @@ const variant = (sources, options, relax) =>
 const cssOptIns = (sheets) =>
 	sheets.map((one) => ({ ...one, relax: CSS_OPT_IN_RELAX }));
 
+const fixtureHtml = fixtureCorpus("html");
+const fixtureCss = fixtureCorpus("css");
+const fixtureXml = fixtureCorpus("xml");
+
 /**
  * Every corpus, built while jest collects — one test per fixture means the
  * names are needed before anything can be awaited.
  * @returns {Corpus[]} the corpora, `wpt` last and only when it is checked out
  */
 const buildCorpora = () => {
-	const configHtml = buildCorpus(CONFIG_CASES, ".html", (source) => source);
-	const configCss = buildCorpus(CONFIG_CASES, ".css", minifyCss);
-	const configCssOptIns = buildCorpus(CONFIG_CASES, ".css", (source) =>
-		minifyCss(source, CSS_OPT_INS)
-	);
 	/** @type {Corpus[]} */
 	const built = [
 		{
-			label: "configCases",
-			html: variant(configHtml, {}),
+			label: "fixtures",
+			html: variant(fixtureHtml, {}),
 			// `removeImpliedTags` leaves out a tag the parser puts back, so it is
 			// the one option whose whole claim is that the DOM does not notice.
-			htmlAllImpliedTags: variant(configHtml, { removeImpliedTags: true }),
-			htmlSmartTags: variant(configHtml, { removeImpliedTags: "smart" }),
-			htmlOptIns: variant(configHtml, HTML_OPT_INS, HTML_OPT_IN_RELAX),
-			css: configCss,
-			cssOptIns: cssOptIns(configCssOptIns),
-			filedHtml: forEngine(FILED_CONFIG_HTML_DEFECTS),
-			filedCss: forEngine(FILED_CONFIG_CSS_DEFECTS),
-			filedHtmlOptIns: forEngine(FILED_CONFIG_HTML_OPT_IN_DEFECTS),
-			filedCssOptIns: forEngine(FILED_CONFIG_CSS_OPT_IN_DEFECTS)
+			htmlAllImpliedTags: variant(fixtureHtml, { removeImpliedTags: true }),
+			htmlSmartTags: variant(fixtureHtml, { removeImpliedTags: "smart" }),
+			htmlOptIns: variant(fixtureHtml, HTML_OPT_INS, HTML_OPT_IN_RELAX),
+			css: stylesheetVariant(fixtureCss, {}),
+			cssOptIns: stylesheetVariant(fixtureCss, CSS_OPT_INS, CSS_OPT_IN_RELAX),
+			filedHtml: forEngine(FILED_FIXTURE_HTML_DEFECTS),
+			filedCss: forEngine(FILED_FIXTURE_CSS_DEFECTS),
+			filedHtmlOptIns: forEngine(FILED_FIXTURE_HTML_OPT_IN_DEFECTS),
+			filedCssOptIns: forEngine(FILED_FIXTURE_CSS_OPT_IN_DEFECTS)
 		}
 	];
-	// Real projects, where `configCases` and wpt are both written to exercise a
+	// Real projects, where fixtures and wpt are both written to exercise a
 	// rule rather than to ship.
 	const benchHtml = benchmarkDocuments((source) => source);
 	const benchCss = benchmarkStylesheets(minifyCss);
@@ -561,6 +604,62 @@ const buildCorpora = () => {
 };
 
 const corpora = buildCorpora();
+
+describe(`XML fixture DOM in real ${ENGINE}`, () => {
+	/** @type {Browser} */
+	let browser;
+	/** @type {Page} */
+	let page;
+	let compared = 0;
+	let invalid = 0;
+
+	beforeAll(async () => {
+		browser = await launchBrowser({ browser: ENGINE });
+		page = await browser.newPage();
+		await page.setContent(POLICED_PAGE);
+	}, FILE_TIMEOUT);
+
+	afterAll(async () => {
+		if (browser) await browser.close();
+		process.stdout.write(
+			`XML fixture DOM in ${ENGINE}: ${compared} compared, ${invalid} not well-formed\n`
+		);
+	}, FILE_TIMEOUT);
+
+	/**
+	 * @param {Fixture} fixture the document to compare
+	 * @returns {Promise<void>} resolves after comparing it
+	 */
+	const compareFixture = async (fixture) => {
+		const [source] = await page.evaluate(compareXml, [
+			{ name: fixture.name, before: fixture.raw, after: fixture.raw }
+		]);
+		if (source.difference === null) {
+			invalid++;
+			return;
+		}
+		expect(source.difference).toBe("");
+		const printed = /** @type {{ code: string }} */ (
+			new HtmlSourceProcessor().process(fixture.raw, {
+				xml: true,
+				mode: "minify"
+			})
+		).code;
+		const [result] = await page.evaluate(compareXml, [
+			{ name: fixture.name, before: fixture.raw, after: printed }
+		]);
+		compared++;
+		expect(result).toEqual({ name: fixture.name, difference: "" });
+	};
+
+	for (const fixture of fixtureXml) {
+		it(
+			`should build the same DOM from ${fixture.name}`,
+			() => compareFixture(fixture),
+			FILE_TIMEOUT
+		);
+	}
+});
 
 // Pairs named `bad …` style some element differently and must be reported;
 // `good …` only respell, and must not be.
@@ -922,28 +1021,24 @@ describe(`printer output in real ${ENGINE}`, () => {
 	 * @returns {Promise<{ name: string, why: string }[]>} what moved, per page
 	 */
 	const comparePages = async (cases, withStyles) => {
-		// Both forms of every page, so the page is replaced before it holds more
-		// documents than one should.
-		const active = await pageFor(cases.length * 2);
 		/** @type {{ name: string, why: string }[]} */
 		const differences = [];
-		/** @type {StylePair[]} */
-		const sheets = [];
 		for (let at = 0; at < cases.length; at += BATCH) {
-			const collected = await active.evaluate(
-				(batch) => {
-					const { htmlFacets } = /** @type {{ __eq: PageHelpers }} */ (
-						/** @type {unknown} */ (window)
-					).__eq;
-					return batch.map((fixture) => ({
-						name: fixture.name,
-						relax: fixture.relax,
-						before: htmlFacets(fixture.raw, fixture.relax),
-						after: htmlFacets(fixture.min, fixture.relax)
-					}));
-				},
-				cases.slice(at, at + BATCH)
-			);
+			const batch = cases.slice(at, at + BATCH);
+			const active = await pageFor(batch.length * 2);
+			/** @type {StylePair[]} */
+			const sheets = [];
+			const collected = await active.evaluate((batch) => {
+				const { htmlFacets } = /** @type {{ __eq: PageHelpers }} */ (
+					/** @type {unknown} */ (window)
+				).__eq;
+				return batch.map((fixture) => ({
+					name: fixture.name,
+					relax: fixture.relax,
+					before: htmlFacets(fixture.raw, fixture.relax),
+					after: htmlFacets(fixture.min, fixture.relax)
+				}));
+			}, batch);
 			for (const { name, relax, before, after } of collected) {
 				let why = facetDifference(before, after);
 				if (why === "" && withStyles) {
@@ -964,8 +1059,8 @@ describe(`printer output in real ${ENGINE}`, () => {
 				}
 				if (why !== "") differences.push({ name, why });
 			}
+			differences.push(...(await styleDifferences(active, sheets)));
 		}
-		differences.push(...(await styleDifferences(active, sheets)));
 		return differences;
 	};
 
@@ -974,16 +1069,25 @@ describe(`printer output in real ${ENGINE}`, () => {
 	 * @param {Fixture[]} cases the corpus
 	 * @returns {Promise<{ name: string, why: string }[]>} what moved, per sheet
 	 */
-	const compareStylesheets = async (cases) =>
-		styleDifferences(
-			await pageFor(cases.length * 2),
-			cases.map(({ name, raw, min, relax }) => ({
-				name,
-				before: raw,
-				after: min,
-				relax
-			}))
-		);
+	const compareStylesheets = async (cases) => {
+		/** @type {{ name: string, why: string }[]} */
+		const differences = [];
+		for (let at = 0; at < cases.length; at += 20) {
+			const batch = cases.slice(at, at + 20);
+			differences.push(
+				...(await styleDifferences(
+					await pageFor(batch.length * 2),
+					batch.map(({ name, raw, min, relax }) => ({
+						name,
+						before: raw,
+						after: min,
+						relax
+					}))
+				))
+			);
+		}
+		return differences;
+	};
 
 	/**
 	 * What a fixture is expected to differ on: the file itself when a defect is
@@ -1183,12 +1287,13 @@ describe(`printer output in real ${ENGINE}`, () => {
 
 	// A reading that moves between two runs over one sheet would be reported as
 	// a printer defect, so every sheet has to read the same against itself.
-	it("should read every configCases stylesheet the same against itself", async () => {
-		const differences = await compareStylesheets(
-			buildCorpus(CONFIG_CASES, ".css", (source) => source)
-		);
-		expect(differences).toEqual([]);
-	}, 1800000);
+	for (let at = 0; at < fixtureCss.length; at += BATCH) {
+		const batch = fixtureCss.slice(at, at + BATCH);
+
+		it(`should read fixture stylesheets ${at + 1}-${at + batch.length} the same against themselves`, async () => {
+			expect(await compareStylesheets(batch)).toEqual([]);
+		}, 1800000);
+	}
 
 	for (const [label, why] of [
 		["wpt", NO_CORPUS],
@@ -3401,7 +3506,10 @@ describe("a minified page renders as the page it came from", () => {
 				: { name: fixture.name, before: fixture.raw, after };
 		});
 
-	const configPages = buildCorpus(CONFIG_CASES, ".html", (source) => source);
+	// WHY: engines disagree on NUL handling; the DOM tier still checks these pages.
+	const fixturePages = fixtureHtml.filter(
+		(fixture) => !fixture.raw.includes("\0")
+	);
 	const benchmarkPages = benchmarkDocuments((source) => source);
 	/** @type {Map<string, Fixture[]>} */
 	const wptPages = new Map();
@@ -3428,15 +3536,25 @@ describe("a minified page renders as the page it came from", () => {
 		["minified", {}],
 		["minified with every implied tag left out", { removeImpliedTags: true }]
 	])) {
-		it(
-			`over every configCases page, ${label}`,
-			async () => {
-				const pairs = renderPairs(configPages, options);
-				expect(pairs.length).toBeGreaterThan(0);
-				expect(await differing(pairs)).toEqual([]);
-			},
-			FILE_TIMEOUT
-		);
+		it(`has fixture pages to render, ${label}`, () => {
+			expect(
+				fixturePages.some(
+					(fixture) => minifyHtml(fixture.raw, options) !== fixture.raw
+				)
+			).toBe(true);
+		});
+
+		for (let at = 0; at < fixturePages.length; at += 30) {
+			const batch = fixturePages.slice(at, at + 30);
+
+			it(
+				`over fixture pages ${at + 1}-${at + batch.length}, ${label}`,
+				async () => {
+					expect(await differing(renderPairs(batch, options))).toEqual([]);
+				},
+				FILE_TIMEOUT
+			);
+		}
 
 		for (const [group, fixtures] of wptPages) {
 			it(

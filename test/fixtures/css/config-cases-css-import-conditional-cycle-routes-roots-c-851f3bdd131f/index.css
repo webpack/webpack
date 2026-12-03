@@ -1,0 +1,2 @@
+@import "./roots-a.css" layer(foo);
+.c { color: green; }

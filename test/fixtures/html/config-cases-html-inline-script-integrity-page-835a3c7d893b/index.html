@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Inline scripts under integrity</title>
+<script>window.classicRan = true;</script>
+<script type="module">window.moduleRan = true;</script>
+</head>
+<body>
+<p>text</p>
+<script crossorigin="use-credentials" integrity="sha384-authorValue">window.ownRan = true;</script>
+</body>
+</html>
