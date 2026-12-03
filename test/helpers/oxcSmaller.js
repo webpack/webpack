@@ -819,7 +819,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what swc's `fixture/next` tests cover",
 		[
-			"swc minifier: fixture/next/chakra/input.js",
 			"swc minifier: fixture/next/47005/input.js",
 			"swc minifier: fixture/next/66378/input.js",
 			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js",
