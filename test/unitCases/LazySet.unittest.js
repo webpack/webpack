@@ -1,8 +1,58 @@
 "use strict";
 
+const webpack = require("webpack");
 const LazySet = require("../../lib/util/LazySet");
 
 describe("LazySet", () => {
+	it("should not allocate a backing set for empty reads or queued inputs", () => {
+		/** @type {LazySet<string>} */
+		const sut = new LazySet();
+		expect(sut.size).toBe(0);
+		expect(sut.has("a")).toBe(false);
+		expect(sut.delete("a")).toBe(false);
+		sut.addAll(["a"]);
+		expect(sut._set).toBeUndefined();
+		sut.clear();
+		expect(sut.size).toBe(0);
+		expect(sut._set).toBeUndefined();
+	});
+
+	it("should keep an iterator opened on an empty set live", () => {
+		/** @type {LazySet<string>} */
+		const sut = new LazySet();
+		const entries = sut.entries();
+		const keys = sut.keys();
+		const values = sut.values();
+		sut.add("a");
+		sut.forEach((value) => {
+			if (value === "a") sut.addAll(["b"]);
+		}, undefined);
+		expect([...entries]).toEqual([
+			["a", "a"],
+			["b", "b"]
+		]);
+		expect([...keys]).toEqual(["a", "b"]);
+		expect([...values]).toEqual(["a", "b"]);
+	});
+
+	it("should round-trip empty and queued sets", async () => {
+		const { buffersSerializer } = webpack.util.serialization;
+		/** @type {LazySet<string>} */
+		const sut = new LazySet();
+		const empty = await buffersSerializer.serialize(sut, {});
+		expect(sut._set).toBeUndefined();
+		sut.addAll(["a", "b"]);
+		const queued = await buffersSerializer.serialize(sut, {});
+		const restored = /** @type {LazySet<string>} */ (
+			await buffersSerializer.deserialize(queued, {})
+		);
+		expect(await buffersSerializer.deserialize(empty, {})).toHaveProperty(
+			"size",
+			0
+		);
+		expect([...restored]).toEqual(["a", "b"]);
+	});
+
 	it("addAll", () => {
 		const a = new Set(["a"]);
 		const sut = new LazySet(a);
@@ -154,7 +204,7 @@ describe("LazySet", () => {
 		sut.addAll(new Set(["b"]));
 		sut.addAll(new LazySet(["c"]));
 		expect(sut._toMerge).toBeUndefined();
-		expect([...sut._set].sort()).toStrictEqual(["a", "b", "c"]);
+		expect(sut._set).toEqual(new Set(["a", "b", "c"]));
 	});
 
 	it("should merge once the queue holds more than 100000 entries", () => {
@@ -163,7 +213,7 @@ describe("LazySet", () => {
 			sut.addAll(new LazySet([i]));
 		}
 		expect(/** @type {Set<Iterable<number>>} */ (sut._toMerge).size).toBe(0);
-		expect(sut._set.size).toBe(100001);
+		expect(sut._set).toHaveProperty("size", 100001);
 		expect(sut.size).toBe(100001);
 	});
 });

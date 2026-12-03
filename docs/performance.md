@@ -64,3 +64,7 @@ Initialize **every** instance field in the constructor — `undefined`/`null` fo
 Read optional dependency metadata with `getMetaIfExisting`; reserve `getMeta` for writes. Import and reexport conditions share closures per module graph. A shared condition reads the dependency from its connection, which `ModuleGraph.setResolvedModule` pairs with that condition. Keep these caches weak so they do not retain finished compilations.
 
 Star reexports store a prefix length into the module's shared star list, not a copy of every preceding dependency. Reading `otherStarExports` materializes its array for compatibility; serialization preserves compact lengths and still accepts older arrays. A star-reexport check reuses its assignment calculation for both hidden and conflicting names without caching across graph changes.
+
+Keep graph-query fast paths outside closure-heavy walkers. A nested callback capturing local state can allocate a function context even when an earlier branch returns. Check bytecode and allocations in a real build before moving that callback.
+
+Concatenated modules share identical reference strings within a single concatenation. Each source replacement retains its reference, so caching only the encoded export path still leaves a string per use. Key by the rendered text, not the identity of a plugin's mutable export path.

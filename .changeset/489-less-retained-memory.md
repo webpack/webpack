@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Use less memory during builds and do less work when a watched file changes.
+Reduce build memory and rebuild allocations in resolution and code generation.

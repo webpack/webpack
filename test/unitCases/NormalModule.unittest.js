@@ -3,6 +3,7 @@
 const SourceMapSource = require("webpack-sources").SourceMapSource;
 const OriginalSource = require("webpack-sources").OriginalSource;
 const RawSource = require("webpack-sources").RawSource;
+const webpack = require("webpack");
 const NormalModule = require("../../lib/module/NormalModule");
 const ESMImportSideEffectDependency = require("../../lib/dependencies/esm/ESMImportSideEffectDependency");
 
@@ -10,6 +11,7 @@ const ESMImportSideEffectDependency = require("../../lib/dependencies/esm/ESMImp
 /** @import Parser from "../../lib/module/Parser" */
 /** @import Generator from "../../lib/module/Generator" */
 /** @import ModuleGraph from "../../lib/graph/ModuleGraph" */
+/** @import { BuildMeta, ExportsType } from "../../lib/module/Module" */
 /** @import { ImportPhaseType } from "../../lib/dependencies/core/ImportPhase" */
 
 describe("NormalModule", () => {
@@ -309,6 +311,50 @@ describe("NormalModule", () => {
 			expect(normalModule.originalSource()).toBe(
 				/** @type {EXPECTED_ANY} */ (normalModule)._source
 			);
+		});
+	});
+
+	describe("#getExportsType", () => {
+		it.each(
+			/** @type {[BuildMeta["defaultObject"], ExportsType][]} */ ([
+				[false, "default-only"],
+				["redirect", "default-with-named"],
+				["redirect-warn", "default-with-named"]
+			])
+		)(
+			"classifies an unflagged dynamic module with %s",
+			(defaultObject, expected) => {
+				const moduleGraph = new webpack.ModuleGraph();
+				const module = new webpack.Module("javascript/auto");
+				module.buildMeta = { exportsType: "dynamic", defaultObject };
+				moduleGraph.getExportInfo(module, "__esModule").provided = false;
+				expect(module.getExportsType(moduleGraph, false)).toBe(expected);
+			}
+		);
+
+		it.each(
+			/** @type {[BuildMeta["exportsType"], ExportsType][]} */ ([
+				[undefined, "dynamic"],
+				["dynamic", "dynamic"],
+				["default", "default-only"],
+				["namespace", "namespace"],
+				["flagged", "namespace"]
+			])
+		)("follows an ES module flag reexport from %s", (exportsType, expected) => {
+			const moduleGraph = new webpack.ModuleGraph();
+			const module = new webpack.Module("javascript/auto");
+			const target = new webpack.Module("javascript/auto");
+			const dependency = new webpack.Dependency();
+			if (exportsType !== undefined) target.buildMeta = { exportsType };
+			module.buildMeta = { exportsType: "dynamic", defaultObject: false };
+			moduleGraph
+				.getExportInfo(module, "__esModule")
+				.setTarget(
+					dependency,
+					new webpack.ModuleGraphConnection(module, dependency, target),
+					["__esModule"]
+				);
+			expect(module.getExportsType(moduleGraph, false)).toBe(expected);
 		});
 	});
 
