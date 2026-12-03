@@ -709,10 +709,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/pr` tests cover",
-		[
-			"swc minifier: fixture/pr/6169/1/input.js",
-			"swc minifier: fixture/pr/7856/1/input.js"
-		]
+		["swc minifier: fixture/pr/6169/1/input.js"]
 	],
 	[
 		"block scoping: a block of `let` declarations kept where the rival flattens it, renaming the names it would shadow, or the reverse",
