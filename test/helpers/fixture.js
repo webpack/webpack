@@ -541,6 +541,24 @@ const INVARIANT_BUDGET = 20000;
 const OVERFLOW = "overflows the stack";
 
 /**
+ * One entry of a token line, the format every language's runner shares:
+ * `kind[start,end|start,end…]flag`, a parse error as `severity[start,end]:code`
+ * and, ending the line, `end=<offset>` where reading stopped.
+ * @param {string} kind the token kind, or the severity of a parse error
+ * @param {number[]} ranges offset pairs, `-1` where a part is absent
+ * @param {string=} suffix what follows the ranges
+ * @returns {string} the token as the token line holds it
+ */
+const tokenText = (kind, ranges, suffix = "") => {
+	/** @type {string[]} */
+	const pairs = [];
+	for (let i = 0; i < ranges.length; i += 2) {
+		pairs.push(`${ranges[i]},${ranges[i + 1]}`);
+	}
+	return `${kind}[${pairs.join("|")}]${suffix}`;
+};
+
+/**
  * @param {unknown} err what a read threw
  * @returns {boolean} whether it ran out of stack, as the engine or a parser's own refusal says
  */
@@ -1180,6 +1198,7 @@ module.exports = {
 	snapshotOf,
 	snapshotOfPieces,
 	snapshotText,
+	tokenText,
 	treeLines,
 	unexplained,
 	unlessOverflow,

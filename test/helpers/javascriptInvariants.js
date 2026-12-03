@@ -11,6 +11,7 @@ const {
 	readRun,
 	snapshotOf,
 	snapshotText,
+	tokenText,
 	treeLines,
 	unexplained,
 	unlessOverflow,
@@ -75,12 +76,59 @@ const valueText = (value) => {
 const errorText = (severity, start, end, code) =>
 	code === "not-enough-stack-space"
 		? OVERFLOW
-		: `${severity}[${start},${end}]:${code}`;
+		: tokenText(severity, [start, end], `:${code}`);
+
+/**
+ * A comment as every language's token line holds it: its range, then its
+ * text's, which `onComment` hands over without the delimiters.
+ * @param {boolean} block whether it is a block comment
+ * @param {string} text its text
+ * @param {number} start where it starts
+ * @param {number} end where it ends
+ * @returns {string} the entry
+ */
+const commentText = (block, text, start, end) =>
+	tokenText(
+		"comment",
+		block
+			? [start, end, start + 2, start + 2 + text.length]
+			: [start, end, end - text.length, end]
+	);
+
+/** @type {[RegExp, string][] | undefined} */
+let errorCodes;
+
+/**
+ * The code `parseProgram`'s `parseError` names an error by, from the message
+ * a tokenizer throws, as `syntax-parser.js` derives it.
+ * @param {string} message the message, with its position appended
+ * @returns {string} its code
+ */
+const errorCodeOf = (message) => {
+	if (errorCodes === undefined) {
+		/** @type {[string, string][]} */
+		const codes = require("../../lib/javascript/parse-error-codes");
+
+		errorCodes = codes.map(([template, code]) => [
+			new RegExp(
+				`^${template
+					.replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+					.replace(/\*/g, "[\\s\\S]*")}$`
+			),
+			code
+		]);
+	}
+	const bare = message.replace(/ \(\d+:\d+\)$/, "");
+	// The table ends in a template matching any message.
+	let index = 0;
+	while (!errorCodes[index][0].test(bare)) index++;
+	return errorCodes[index][1];
+};
 
 /**
  * Every token and comment the public JavaScript tokenizer reads, in order, as
  * one line: each one's type label and range, then its value where that is not
- * the text it spans, and the error that stops it.
+ * the text it spans, and the error that stops it, then where reading stopped.
  * @param {string} source a script or a module
  * @param {Partial<ParserOptions>} options what it is read as, over the latest grammar with a hashbang allowed
  * @returns {string} the token line
@@ -93,24 +141,36 @@ const tokenLine = (source, options) => {
 		allowHashBang: true,
 		...options,
 		onComment: (block, text, start, end) => {
-			out.push(`${block ? "block" : "line"}[${start},${end}]`);
+			out.push(commentText(block, text, start, end));
 		}
 	});
 	try {
 		for (;;) {
 			const token = tokenizer.getToken();
 			const { type, value, start, end } = token;
+			if (type === parser.tokTypes.eof) {
+				out.push(`end=${end}`);
+				break;
+			}
 			out.push(
-				`${type.label}[${start},${end}]${
+				tokenText(
+					type.label,
+					[start, end],
 					value === undefined || String(value) === source.slice(start, end)
 						? ""
 						: `=${valueText(value)}`
-				}`
+				)
 			);
-			if (type === parser.tokTypes.eof) break;
 		}
 	} catch (err) {
-		out.push(`throws: ${/** @type {Error} */ (err).message}`);
+		const { message, pos, raisedAt } =
+			/** @type {Error & { pos?: number, raisedAt?: number }} */ (err);
+		if (pos === undefined || raisedAt === undefined) {
+			out.push(`throws: ${message}`);
+		} else {
+			out.push(errorText("error", pos, raisedAt, errorCodeOf(message)));
+			out.push(`end=${pos}`);
+		}
 	}
 	return out.join(" ");
 };
@@ -135,7 +195,7 @@ const recording = (options, log) =>
 		: {
 				...options,
 				onComment: (block, text, start, end) => {
-					log.push(`${block ? "block" : "line"}[${start},${end}]`);
+					log.push(commentText(block, text, start, end));
 				},
 				onToken: (token) => {
 					log.push(`${token.type.label}[${token.start},${token.end}]`);

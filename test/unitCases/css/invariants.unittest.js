@@ -23,6 +23,7 @@ const {
 	readRun,
 	snapshotOf,
 	snapshotText,
+	tokenText,
 	treeLines,
 	unexplained,
 	unlessOverflow,
@@ -49,21 +50,6 @@ const syntax = require("../../helpers/syntaxInvariants/css");
 /** @typedef {import("../../helpers/fixture").Printers} Printers */
 /** @typedef {import("../../helpers/syntaxInvariants/relations").Report} Report */
 
-/**
- * @param {string} kind the token kind, or the severity of a parse error
- * @param {number[]} ranges offset pairs
- * @param {string=} suffix what follows the ranges
- * @returns {string} the token as the token line holds it
- */
-const tokenText = (kind, ranges, suffix = "") => {
-	/** @type {string[]} */
-	const pairs = [];
-	for (let i = 0; i < ranges.length; i += 2) {
-		pairs.push(`${ranges[i]},${ranges[i + 1]}`);
-	}
-	return `${kind}[${pairs.join("|")}]${suffix}`;
-};
-
 /** @type {Map<number, string>} */
 const KIND_TEXT = new Map(
 	Object.entries(parser.TokenType).map(([name, type]) => [
@@ -73,9 +59,25 @@ const KIND_TEXT = new Map(
 );
 
 /**
+ * A comment's ranges as every language's token line holds them: the whole
+ * comment, then its text inside the delimiters (to the end if unclosed).
+ * @param {string} source a stylesheet
+ * @param {number} start where the comment starts
+ * @param {number} end where it ends
+ * @returns {number[]} the offset pairs
+ */
+const commentRanges = (source, start, end) => [
+	start,
+	end,
+	start + 2,
+	end - start >= 4 && source.startsWith("*/", end - 2) ? end - 2 : end
+];
+
+/**
  * Every token the public CSS tokenizer (`readToken`) reads from the start, as
  * one line: each token's kind and offset ranges, then where reading stopped.
- * A url adds its content's range, a dimension its unit's and an id hash `#`.
+ * A comment adds its text's range, a url its content's, a dimension its
+ * unit's and an id hash `#`.
  * @param {string} source a stylesheet
  * @returns {string} the token line
  */
@@ -88,7 +90,10 @@ const tokenLine = (source) => {
 		const read = parser.readToken(source, pos, token);
 		if (read === undefined) break;
 		/** @type {number[]} */
-		const ranges = [read.start, read.end];
+		const ranges =
+			read.type === parser.TokenType.Comment
+				? commentRanges(source, read.start, read.end)
+				: [read.start, read.end];
 		if (read.type === parser.TokenType.Url) {
 			ranges.push(read.contentStart, read.contentEnd);
 		} else if (read.type === parser.TokenType.Dimension) {
@@ -154,7 +159,7 @@ const parseEntry = ({ parse, serialize, roots }) => ({
 		};
 		if (log !== undefined) {
 			given.comment = (input, start, end) => {
-				log.push(tokenText("comment", [start, end]));
+				log.push(tokenText("comment", commentRanges(input, start, end)));
 				return end;
 			};
 		}
