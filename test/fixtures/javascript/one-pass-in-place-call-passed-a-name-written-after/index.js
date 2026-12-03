@@ -14,4 +14,16 @@ function closure(bytes) {
 	bytes = 4;
 	return later();
 }
-console.log(toBytes(1), before(1), writes(1), closure(1));
+function aliased(bytes) {
+	var args = arguments;
+	function change() {
+		args[0] = 2;
+	}
+	var result = (function (value) {
+		change();
+		return value;
+	})(bytes);
+	bytes = 3;
+	return result;
+}
+console.log(toBytes(1), before(1), writes(1), closure(1), aliased(1));
