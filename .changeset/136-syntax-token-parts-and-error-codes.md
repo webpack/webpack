@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Expose CSS token parts and JavaScript parse error codes in the syntax API.
+Add CSS `tokenize`, CSS token parts and JS parse error codes to the syntax API.

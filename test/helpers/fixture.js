@@ -629,6 +629,113 @@ const attributeText = (
 	return tokenText("attr", ranges, quote);
 };
 
+/** @import { HtmlTokenCallbacks } from "../../lib/html/syntax-tokenizer.js" */
+
+/**
+ * Every callback the public HTML or XML tokenizer makes, in call order, as one
+ * line: each token's kind and offset ranges, then the offset it returns. Each
+ * callback returns the offset the tokenizer would advance to without it; with
+ * `log`, each call also writes the text it was handed, read off its own input.
+ * @param {string} source a document
+ * @param {object} reading how to read it
+ * @param {(input: string, pos: number, callbacks: HtmlTokenCallbacks) => number} reading.tokenize the language's `tokenize` or `tokenizeXml`
+ * @param {Record<number, string>} reading.quotes each `Quote` as the flag an attribute takes
+ * @param {HtmlTokenCallbacks=} reading.options what else the tokenizer is given, such as `fragmentContext`
+ * @param {number=} reading.pos where it starts reading
+ * @param {string[]=} reading.log receives each call's kind and text
+ * @returns {string} the token line
+ */
+const markupTokenLine = (
+	source,
+	{ tokenize, quotes, options, pos = 0, log }
+) => {
+	/** @type {string[]} */
+	const out = [];
+	/**
+	 * @param {string} kind the callback
+	 * @param {string} input the text it was handed
+	 * @param {number} start where its token starts
+	 * @param {number} end where it ends
+	 * @returns {void}
+	 */
+	const record = (kind, input, start, end) => {
+		if (log !== undefined) {
+			log.push(`${kind} ${JSON.stringify(input.slice(start, end))}`);
+		}
+	};
+	const end = tokenize(source, pos, {
+		...options,
+		text: (input, start, end) => {
+			out.push(tokenText("text", [start, end]));
+			record("text", input, start, end);
+			return end;
+		},
+		comment: (input, start, end, dataStart, dataEnd) => {
+			out.push(commentText(input, start, end, dataStart, dataEnd));
+			record("comment", input, dataStart, dataEnd);
+			return end;
+		},
+		openTag: (input, start, end, nameStart, nameEnd, selfClosing) => {
+			out.push(openTagText(input, start, end, nameStart, nameEnd, selfClosing));
+			record("open", input, nameStart, nameEnd);
+			return end;
+		},
+		closeTag: (input, start, end, nameStart, nameEnd) => {
+			out.push(tokenText("close", [start, end, nameStart, nameEnd]));
+			record("close", input, nameStart, nameEnd);
+			return end;
+		},
+		attribute: (input, nameStart, nameEnd, valueStart, valueEnd, quote) => {
+			const flag = quotes[quote];
+			out.push(
+				attributeText(input, nameStart, nameEnd, valueStart, valueEnd, flag)
+			);
+			record("attr", input, nameStart, nameEnd);
+			if (valueStart === -1) return nameEnd;
+			record("value", input, valueStart, valueEnd);
+			return flag === "" ? valueEnd : valueEnd + 1;
+		},
+		doctype: (
+			input,
+			start,
+			end,
+			nameStart,
+			nameEnd,
+			publicStart,
+			publicEnd,
+			systemStart,
+			systemEnd,
+			forceQuirks,
+			subsetStart,
+			subsetEnd
+		) => {
+			const ranges = [
+				start,
+				end,
+				nameStart,
+				nameEnd,
+				publicStart,
+				publicEnd,
+				systemStart,
+				systemEnd
+			];
+			// Only XML's tokenizer reads an internal subset.
+			if (subsetStart !== undefined) {
+				ranges.push(subsetStart, /** @type {number} */ (subsetEnd));
+			}
+			out.push(tokenText("doctype", ranges, forceQuirks ? "!" : ""));
+			record("doctype", input, start, end);
+			return end;
+		},
+		parseError: (input, code, start, end, severity) => {
+			out.push(tokenText(severity, [start, end], `:${code}`));
+			record(code, input, start, end);
+		}
+	});
+	out.push(`end=${end}`);
+	return out.join(" ");
+};
+
 /**
  * @param {unknown} err what a read threw
  * @returns {boolean} whether it ran out of stack, as the engine or a parser's own refusal says
@@ -1258,14 +1365,13 @@ module.exports = {
 	INVARIANT_BUDGET,
 	OVERFLOW,
 	answerOf,
-	attributeText,
 	commentText,
 	declaresPrint,
 	enumValue,
 	fixture,
 	fixtures,
 	isStackOverflow,
-	openTagText,
+	markupTokenLine,
 	printOptions,
 	readPrint,
 	readRun,

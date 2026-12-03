@@ -46,7 +46,6 @@ const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
 const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
 const syntax = require("../../helpers/syntaxInvariants/css");
 
-/** @typedef {import("../../../lib/css/syntax-tokenizer").MutableToken} MutableToken */
 /** @typedef {import("../../../lib/css/syntax-parser").CssParseOptions} CssParseOptions */
 /** @typedef {import("../../helpers/fixture").ParseEntry} ParseEntry */
 /** @typedef {import("../../helpers/fixture").Printers} Printers */
@@ -61,21 +60,23 @@ const KIND_TEXT = new Map(
 );
 
 /**
- * A comment as every language's token line holds it, its text running to the
- * end where it is not closed.
- * @param {string} source a stylesheet
+ * A comment the parser's `comment` hook hands over, which gives no text range,
+ * as `tokenize` reports it.
+ * @param {string} input what it was read from
  * @param {number} start where the comment starts
  * @param {number} end where it ends
  * @returns {string} the entry
  */
-const cssCommentText = (source, start, end) =>
-	commentText(
-		source,
-		start,
-		end,
-		start + 2,
-		end - start >= 4 && source.startsWith("*/", end - 2) ? end - 2 : end
-	);
+const cssCommentText = (input, start, end) => {
+	/** @type {string[]} */
+	const out = [];
+	parser.tokenize(input.slice(0, end), start, {
+		comment: (text, ...ranges) => {
+			out.push(commentText(text, ...ranges));
+		}
+	});
+	return out.join(" ");
+};
 
 /** @type {Map<number, number>} */
 const NODE_TYPE_OF_TOKEN = new Map(
@@ -158,7 +159,7 @@ const factsByStart = (source) => {
 };
 
 /**
- * Every token the public CSS tokenizer (`readToken`) reads from the start, as
+ * Every callback the public CSS tokenizer (`tokenize`) makes, in call order, as
  * one line: each token's kind and offset ranges, then where reading stopped.
  * A token adds what the tree reader says of its node (`nodeFacts`), from the
  * whole source's parse or, where that has no such node (a NUL the parse reads
@@ -170,35 +171,33 @@ const tokenLine = (source) => {
 	const facts = factsByStart(source);
 	/** @type {string[]} */
 	const out = [];
-	const token = /** @type {MutableToken} */ ({});
-	let pos = 0;
-	for (;;) {
-		const read = parser.readToken(source, pos, token);
-		if (read === undefined) break;
-		const { type, start, end } = read;
-		pos = end;
-		if (type === parser.TokenType.Comment) {
-			out.push(cssCommentText(source, start, end));
-			continue;
-		}
-		const nodeType = NODE_TYPE_OF_TOKEN.get(type);
-		let fact =
-			nodeType === undefined ? undefined : facts.get(`${start}:${nodeType}`);
-		if (fact === undefined && nodeType !== undefined) {
-			const alone = parseAComponentValue(source.slice(start, end), 0, {});
-			if (alone !== undefined && parser.A.type(alone) === nodeType) {
-				fact = nodeFacts(alone, start);
+	const end = parser.tokenize(source, 0, {
+		token: (input, { type, start, end }) => {
+			const nodeType = NODE_TYPE_OF_TOKEN.get(type);
+			let fact =
+				nodeType === undefined ? undefined : facts.get(`${start}:${nodeType}`);
+			if (fact === undefined && nodeType !== undefined) {
+				const alone = parseAComponentValue(input.slice(start, end), 0, {});
+				if (alone !== undefined && parser.A.type(alone) === nodeType) {
+					fact = nodeFacts(alone, start);
+				}
 			}
+			out.push(
+				tokenText(
+					/** @type {string} */ (KIND_TEXT.get(type)),
+					fact === undefined ? [start, end] : [start, end, ...fact.ranges],
+					fact === undefined ? "" : fact.flag
+				)
+			);
+		},
+		comment: (input, start, end, dataStart, dataEnd) => {
+			out.push(commentText(input, start, end, dataStart, dataEnd));
+		},
+		parseError: (input, code, start, end, severity) => {
+			out.push(tokenText(severity, [start, end], `:${code}`));
 		}
-		out.push(
-			tokenText(
-				/** @type {string} */ (KIND_TEXT.get(type)),
-				fact === undefined ? [start, end] : [start, end, ...fact.ranges],
-				fact === undefined ? "" : fact.flag
-			)
-		);
-	}
-	out.push(`end=${pos}`);
+	});
+	out.push(`end=${end}`);
 	return out.join(" ");
 };
 

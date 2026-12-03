@@ -3,11 +3,9 @@
 const { SourceProcessor, parser } = require("../../../lib/html/syntax");
 const { A, parseHtml } = require("../../../lib/html/syntax-parser");
 const {
-	attributeText,
-	commentText,
 	declaresPrint,
 	fixtures,
-	openTagText,
+	markupTokenLine,
 	printOptions,
 	readPrint,
 	readRun,
@@ -41,108 +39,19 @@ const QUOTE_TEXT = {
 };
 
 /**
- * Every callback the public XML tokenizer makes, in call order, as one line:
- * each token's kind and offset ranges, then the offset it returns. With `log`,
- * each call also writes the text it was handed, read off its own `input`.
+ * The XML token line (`markupTokenLine`).
  * @param {string} source a document
  * @param {number=} pos where it starts reading
  * @param {string[]=} log receives each call's kind and text
  * @returns {string} the token line
  */
-const tokenLine = (source, pos = 0, log = undefined) => {
-	/** @type {string[]} */
-	const out = [];
-	/**
-	 * @param {string} kind the callback
-	 * @param {string} input the text it was handed
-	 * @param {number} start where its token starts
-	 * @param {number} end where it ends
-	 * @returns {void}
-	 */
-	const record = (kind, input, start, end) => {
-		if (log !== undefined) {
-			log.push(`${kind} ${JSON.stringify(input.slice(start, end))}`);
-		}
-	};
-	const end = parser.tokenizeXml(source, pos, {
-		text: (input, start, end) => {
-			out.push(tokenText("text", [start, end]));
-			record("text", input, start, end);
-			return end;
-		},
-		comment: (input, start, end, dataStart, dataEnd) => {
-			out.push(commentText(input, start, end, dataStart, dataEnd));
-			record("comment", input, dataStart, dataEnd);
-			return end;
-		},
-		openTag: (input, start, end, nameStart, nameEnd, selfClosing) => {
-			out.push(openTagText(input, start, end, nameStart, nameEnd, selfClosing));
-			record("open", input, nameStart, nameEnd);
-			return end;
-		},
-		closeTag: (input, start, end, nameStart, nameEnd) => {
-			out.push(tokenText("close", [start, end, nameStart, nameEnd]));
-			record("close", input, nameStart, nameEnd);
-			return end;
-		},
-		attribute: (input, nameStart, nameEnd, valueStart, valueEnd, quote) => {
-			out.push(
-				attributeText(
-					input,
-					nameStart,
-					nameEnd,
-					valueStart,
-					valueEnd,
-					QUOTE_TEXT[quote]
-				)
-			);
-			record("attr", input, nameStart, nameEnd);
-			if (valueStart !== -1) record("value", input, valueStart, valueEnd);
-			return valueEnd;
-		},
-		doctype: (
-			input,
-			start,
-			end,
-			nameStart,
-			nameEnd,
-			publicStart,
-			publicEnd,
-			systemStart,
-			systemEnd,
-			forceQuirks,
-			subsetStart = -1,
-			subsetEnd = -1
-		) => {
-			out.push(
-				tokenText(
-					"doctype",
-					[
-						start,
-						end,
-						nameStart,
-						nameEnd,
-						publicStart,
-						publicEnd,
-						systemStart,
-						systemEnd,
-						subsetStart,
-						subsetEnd
-					],
-					forceQuirks ? "!" : ""
-				)
-			);
-			record("doctype", input, start, end);
-			return end;
-		},
-		parseError: (input, code, start, end, severity) => {
-			out.push(tokenText(severity, [start, end], `:${code}`));
-			record(code, input, start, end);
-		}
+const tokenLine = (source, pos = 0, log = undefined) =>
+	markupTokenLine(source, {
+		tokenize: parser.tokenizeXml,
+		quotes: QUOTE_TEXT,
+		pos,
+		log
 	});
-	out.push(`end=${end}`);
-	return out.join(" ");
-};
 
 /**
  * The public entry points a fixture's `parse.json` may name, the document
