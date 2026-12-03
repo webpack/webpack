@@ -29,7 +29,8 @@ module.exports = {
 		data: `data:text/html;base64,${fs.readFileSync(path.join(__dirname, "external.html")).toString("base64")}`,
 		invalid: "./invalid.html",
 		"data-base": "./data-base.html",
-		"javascript-base": "./javascript-base.html"
+		"javascript-base": "./javascript-base.html",
+		"vbscript-base": "./vbscript-base.html"
 	},
 	output: { filename: "[name].js" },
 	experiments: { html: true, css: true },

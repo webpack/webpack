@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-for (const name of ["external", "relative", "ignored", "late", "rescan", "data", "unicode-space"]) {
+for (const name of ["external", "relative", "ignored", "late", "rescan", "data", "unicode-space", "vbscript-base"]) {
 	it(`should preserve fragments redirected by the ${name} base`, () => {
 		const html = fs.readFileSync(path.resolve(__dirname, `${name}.html`), "utf8");
 		expect(html).toContain('id="scoped-target"');
