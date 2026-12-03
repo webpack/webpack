@@ -3,9 +3,11 @@
 const { SourceProcessor, parser } = require("../../../lib/html/syntax");
 const { A, parseHtml } = require("../../../lib/html/syntax-parser");
 const {
+	attributeText,
 	commentText,
 	declaresPrint,
 	fixtures,
+	openTagText,
 	printOptions,
 	readPrint,
 	readRun,
@@ -33,6 +35,7 @@ const syntax = require("../../helpers/syntaxInvariants/xml");
 
 /** @type {Record<number, string>} */
 const QUOTE_TEXT = {
+	[parser.Quote.None]: "",
 	[parser.Quote.Double]: '"',
 	[parser.Quote.Single]: "'"
 };
@@ -73,15 +76,7 @@ const tokenLine = (source, pos = 0, log = undefined) => {
 			return end;
 		},
 		openTag: (input, start, end, nameStart, nameEnd, selfClosing) => {
-			out.push(
-				selfClosing
-					? tokenText(
-							"open",
-							[start, end, nameStart, nameEnd, end - 2, end - 1],
-							"/"
-						)
-					: tokenText("open", [start, end, nameStart, nameEnd])
-			);
+			out.push(openTagText(input, start, end, nameStart, nameEnd, selfClosing));
 			record("open", input, nameStart, nameEnd);
 			return end;
 		},
@@ -92,20 +87,14 @@ const tokenLine = (source, pos = 0, log = undefined) => {
 		},
 		attribute: (input, nameStart, nameEnd, valueStart, valueEnd, quote) => {
 			out.push(
-				quote === parser.Quote.None
-					? tokenText("attr", [nameStart, nameEnd, valueStart, valueEnd])
-					: tokenText(
-							"attr",
-							[
-								nameStart,
-								nameEnd,
-								valueStart,
-								valueEnd,
-								valueStart - 1,
-								valueStart
-							],
-							QUOTE_TEXT[quote]
-						)
+				attributeText(
+					input,
+					nameStart,
+					nameEnd,
+					valueStart,
+					valueEnd,
+					QUOTE_TEXT[quote]
+				)
 			);
 			record("attr", input, nameStart, nameEnd);
 			if (valueStart !== -1) record("value", input, valueStart, valueEnd);

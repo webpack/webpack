@@ -579,6 +579,57 @@ const commentText = (source, start, end, dataStart, dataEnd) =>
 		: tokenText("comment", [start, end, dataStart, dataEnd]);
 
 /**
+ * An open tag as the HTML and XML token lines hold it: its range and its
+ * name's, then a self-closing `/`'s range and the flag.
+ * @param {string} source what it was read from
+ * @param {number} start where it starts
+ * @param {number} end where it ends, past its `>`
+ * @param {number} nameStart where its name starts
+ * @param {number} nameEnd where its name ends
+ * @param {boolean} selfClosing whether it ends `/>`
+ * @returns {string} the entry
+ */
+const openTagText = (source, start, end, nameStart, nameEnd, selfClosing) => {
+	if (!selfClosing) return tokenText("open", [start, end, nameStart, nameEnd]);
+	// Both grammars read a tag as self-closing only where `/` meets `>`.
+	if (source.slice(end - 2, end) !== "/>") {
+		throw new Error(`self-closing tag at ${start} does not end "/>"`);
+	}
+	return tokenText(
+		"open",
+		[start, end, nameStart, nameEnd, end - 2, end - 1],
+		"/"
+	);
+};
+
+/**
+ * An attribute as the HTML and XML token lines hold it: its name's range and
+ * its value's, then its quotes' ranges (the closing one where the value is
+ * closed) and the quote as the flag.
+ * @param {string} source what it was read from
+ * @param {number} nameStart where its name starts
+ * @param {number} nameEnd where its name ends
+ * @param {number} valueStart where its value starts, `-1` without one
+ * @param {number} valueEnd where its value ends
+ * @param {string} quote the quote around the value, `""` without one
+ * @returns {string} the entry
+ */
+const attributeText = (
+	source,
+	nameStart,
+	nameEnd,
+	valueStart,
+	valueEnd,
+	quote
+) => {
+	const ranges = [nameStart, nameEnd, valueStart, valueEnd];
+	if (quote === "") return tokenText("attr", ranges);
+	ranges.push(valueStart - 1, valueStart);
+	if (source[valueEnd] === quote) ranges.push(valueEnd, valueEnd + 1);
+	return tokenText("attr", ranges, quote);
+};
+
+/**
  * @param {unknown} err what a read threw
  * @returns {boolean} whether it ran out of stack, as the engine or a parser's own refusal says
  */
@@ -1207,12 +1258,14 @@ module.exports = {
 	INVARIANT_BUDGET,
 	OVERFLOW,
 	answerOf,
+	attributeText,
 	commentText,
 	declaresPrint,
 	enumValue,
 	fixture,
 	fixtures,
 	isStackOverflow,
+	openTagText,
 	printOptions,
 	readPrint,
 	readRun,
