@@ -113,13 +113,19 @@ const OPAQUE_CALLS = new Set([
  */
 
 /**
- * @param {unknown} value a property of a node
+ * What a node's property holds.
+ * @typedef {Node | (Node | null)[] | string | number | bigint | boolean | RegExp | SourceLocation | [number, number] | null | undefined} NodeField
+ */
+
+/**
+ * @param {NodeField} value a property of a node
  * @returns {value is Node} whether it is a node
  */
 const isNode = (value) =>
 	value !== null &&
 	typeof value === "object" &&
-	typeof (/** @type {{ type?: unknown }} */ (value).type) === "string";
+	"type" in value &&
+	typeof value.type === "string";
 
 /**
  * @param {Node} node a node
@@ -128,11 +134,10 @@ const isNode = (value) =>
 const childrenOf = (node) => {
 	/** @type {Node[]} */
 	const out = [];
-	for (const key of Object.keys(node)) {
+	for (const [key, value] of /** @type {[string, NodeField][]} */ (
+		Object.entries(node)
+	)) {
 		if (key === "loc") continue;
-		const value = /** @type {Record<string, unknown>} */ (
-			/** @type {unknown} */ (node)
-		)[key];
 		if (Array.isArray(value)) {
 			for (const one of value) if (isNode(one)) out.push(one);
 		} else if (isNode(value)) {
@@ -322,9 +327,7 @@ const scopeAt = (node, scope) => {
  */
 const inlineInputs = (code) => {
 	const ast = /** @type {Node} */ (
-		/** @type {unknown} */ (
-			acorn.parse(code, { ecmaVersion: "latest", locations: true })
-		)
+		acorn.parse(code, { ecmaVersion: "latest", locations: true })
 	);
 	/** @type {Map<Node, Scope>} */
 	const scopeOf = new Map();

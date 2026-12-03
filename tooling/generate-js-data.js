@@ -1433,9 +1433,7 @@ const collectPureBuiltIns = () => {
 		globals.push(name);
 		if (!/^[A-Z]/.test(name)) continue;
 		const members = staticMembers(name);
-		// a global looked up by a name from the compat data can hold any value
-		/** @type {unknown} */
-		const value = Reflect.get(global, name);
+		const value = globalThis[/** @type {keyof typeof globalThis} */ (name)];
 		if (Object.getPrototypeOf(value) === TypedArray) {
 			for (const member of typedArrayStatics) {
 				if (!members.includes(member)) members.push(member);
