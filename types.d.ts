@@ -7839,6 +7839,34 @@ declare abstract class CssSyntaxPath {
 	 */
 	textOf(part: number, n?: number): null | string;
 }
+declare interface CssTokenCallbacks {
+	/**
+	 * each token but a comment, as `readToken` fills it; the object is reused, so read it before returning
+	 */
+	token?: (input: string, token: MutableToken) => void;
+
+	/**
+	 * each comment, with its text's range (to the end where it is not closed)
+	 */
+	comment?: (
+		input: string,
+		start: number,
+		end: number,
+		dataStart: number,
+		dataEnd: number
+	) => void;
+
+	/**
+	 * each parse error the tokenizer (CSS Syntax Level 3 §4) finds, as `CssParseOptions` has it
+	 */
+	parseError?: (
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: ParseErrorSeverity
+	) => void;
+}
 
 /**
  * Position-based view over the lexer - webpack's stand-in for the spec's
@@ -42188,6 +42216,11 @@ declare namespace exports {
 				export let skipEscape: (input: string, pos: number) => number;
 				export let terminateIdentifier: (identifier: string) => string;
 				export let toLowerCaseIfNeeded: (s: string) => string;
+				export let tokenize: (
+					input: string,
+					pos?: number,
+					callbacks?: CssTokenCallbacks
+				) => number;
 				export let unescapeIdentifier: MakeCacheableResult<string> & {
 					bindCache: BindCache<string>;
 				};

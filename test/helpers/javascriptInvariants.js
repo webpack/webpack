@@ -95,15 +95,6 @@ const jsCommentText = (source, block, text, start, end) =>
 		: commentText(source, start, end, end - text.length, end);
 
 /**
- * The code `parseProgram`'s `parseError` names an error by, from the message
- * a tokenizer throws.
- * @param {string} message the message, with its position appended
- * @returns {string} its code
- */
-const errorCodeOf = (message) =>
-	parser.parseErrorCode(message.replace(/ \(\d+:\d+\)$/, ""));
-
-/**
  * Where a token's value sits inside its text, for the tokens whose value is a
  * part of it: a string's text between its quotes, a regular expression's
  * pattern, then its flags', and a private name's name after `#`.
@@ -171,7 +162,9 @@ const tokenLine = (source, options) => {
 		if (pos === undefined || raisedAt === undefined) {
 			out.push(`throws: ${message}`);
 		} else {
-			out.push(errorText("error", pos, raisedAt, errorCodeOf(message)));
+			out.push(
+				errorText("error", pos, raisedAt, parser.parseErrorCode(message))
+			);
 			out.push(`end=${pos}`);
 		}
 	}

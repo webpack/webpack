@@ -10,11 +10,9 @@ const {
 } = require("../../../lib/html/syntax-parser");
 const {
 	answerOf,
-	attributeText,
-	commentText,
 	declaresPrint,
 	fixtures,
-	openTagText,
+	markupTokenLine,
 	printOptions,
 	readPrint,
 	readRun,
@@ -63,86 +61,19 @@ const QUOTE_TEXT = {
 };
 
 /**
- * Every callback the public HTML tokenizer makes, in call order, as one line:
- * each token's kind and offset ranges, then the offset it returns. Each
- * callback returns the offset the tokenizer would advance to without it.
+ * The HTML token line (`markupTokenLine`).
  * @param {string} source a document
  * @param {HtmlTokenCallbacks=} options what else the tokenizer is given, such as `fragmentContext`
  * @param {number=} pos where it starts reading
  * @returns {string} the token line
  */
-const tokenLine = (source, options, pos = 0) => {
-	/** @type {string[]} */
-	const out = [];
-	const end = parser.tokenize(source, pos, {
-		...options,
-		text: (input, start, end) => {
-			out.push(tokenText("text", [start, end]));
-			return end;
-		},
-		comment: (input, start, end, dataStart, dataEnd) => {
-			out.push(commentText(input, start, end, dataStart, dataEnd));
-			return end;
-		},
-		openTag: (input, start, end, nameStart, nameEnd, selfClosing) => {
-			out.push(openTagText(input, start, end, nameStart, nameEnd, selfClosing));
-			return end;
-		},
-		closeTag: (input, start, end, nameStart, nameEnd) => {
-			out.push(tokenText("close", [start, end, nameStart, nameEnd]));
-			return end;
-		},
-		attribute: (input, nameStart, nameEnd, valueStart, valueEnd, quote) => {
-			out.push(
-				attributeText(
-					input,
-					nameStart,
-					nameEnd,
-					valueStart,
-					valueEnd,
-					QUOTE_TEXT[quote]
-				)
-			);
-			if (valueStart === -1) return nameEnd;
-			return quote === parser.Quote.None ? valueEnd : valueEnd + 1;
-		},
-		doctype: (
-			input,
-			start,
-			end,
-			nameStart,
-			nameEnd,
-			publicStart,
-			publicEnd,
-			systemStart,
-			systemEnd,
-			forceQuirks
-		) => {
-			out.push(
-				tokenText(
-					"doctype",
-					[
-						start,
-						end,
-						nameStart,
-						nameEnd,
-						publicStart,
-						publicEnd,
-						systemStart,
-						systemEnd
-					],
-					forceQuirks ? "!" : ""
-				)
-			);
-			return end;
-		},
-		parseError: (input, code, start, end, severity) => {
-			out.push(tokenText(severity, [start, end], `:${code}`));
-		}
+const tokenLine = (source, options, pos = 0) =>
+	markupTokenLine(source, {
+		tokenize: parser.tokenize,
+		quotes: QUOTE_TEXT,
+		options,
+		pos
 	});
-	out.push(`end=${end}`);
-	return out.join(" ");
-};
 
 /**
  * @param {(input: string) => unknown} read an attribute-value parser
