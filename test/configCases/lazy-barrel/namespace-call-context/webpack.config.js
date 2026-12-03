@@ -1,9 +1,11 @@
 "use strict";
 
+const checkBuildOrder = require("../_helpers/checkBuildOrder");
+
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration} */
-module.exports = {
+module.exports = checkBuildOrder({
 	mode: "development",
 	devtool: false,
 	module: {
@@ -18,4 +20,4 @@ module.exports = {
 		usedExports: true,
 		concatenateModules: false
 	}
-};
+});
