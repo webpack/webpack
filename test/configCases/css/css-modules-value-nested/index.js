@@ -1,6 +1,7 @@
 import * as style from "./style.module.css";
 import * as breakpoints from "./breakpoints.module.css";
 import * as consumer from "./consumer.module.css";
+import * as cycleA from "./cycle-a.module.css";
 import * as layout from "./layout.module.css";
 import * as limit from "./limit.module.css";
 
@@ -92,4 +93,10 @@ it("should resolve an imported @value through the module importing it", () => {
 it("should leave an imported @value as written past the size limit", () => {
 	expect(limit.twice).toBe("a11 a11");
 	expect(declarationValue("limitRule", "content")).toBe("a11 a11");
+});
+
+it("should stop at a cycle of imported @value", () => {
+	expect(cycleA.cycleA).toMatch(
+		/^calc\((calc\()?cycle[AB] \+ 1px\)( \+ 1px\))?$/
+	);
 });
