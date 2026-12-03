@@ -1,0 +1,46 @@
+import * as style from "./style.module.css";
+
+const fs = __non_webpack_require__("fs");
+const path = __non_webpack_require__("path");
+
+const css = fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
+
+/**
+ * The value of a declaration in the rule holding the given (scoped) class.
+ * @param {string} className unscoped class name
+ * @param {string} property declaration property name
+ * @returns {string} the declaration value
+ */
+const declarationValue = (className, property) => {
+	const rule = new RegExp(
+		`\\.[^\\s{}]*_css-${className}\\s*\\{[^}]*?[\\s{;]${property}:\\s*([^;\\n]+)`
+	).exec(css);
+	expect(rule).not.toBe(null);
+	return rule[1].trim();
+};
+
+it("should resolve a local @value named in a media query @value", () => {
+	expect(css).toMatch(/@media only screen and \(min-width: 1000px\)\s*\{/);
+	expect(style.lgWide).toBe("only screen and (min-width: 1000px)");
+});
+
+it("should resolve a local @value named in a declaration @value", () => {
+	expect(declarationValue("decl", "width")).toBe("calc(1000px * 2)");
+	expect(declarationValue("decl", "height")).toBe("calc(1000px * 2)");
+	expect(declarationValue("decl", "margin")).toBe(
+		"calc((1000px) + max(1000px, 10px))"
+	);
+	expect(style.double).toBe("calc(1000px * 2)");
+	expect(style.doubleAlias).toBe("calc(1000px * 2)");
+});
+
+it("should leave strings, url(), dashed idents, longer idents and class selectors as written", () => {
+	expect(declarationValue("decl", "content")).toBe(
+		'"lg" url(lg.png) var(--lg) lg-x lgWide-x .lg'
+	);
+});
+
+it("should use the definition in effect where the @value is declared", () => {
+	expect(style.lg).toBe("500px");
+	expect(declarationValue("decl", "padding")).toBe("calc(500px * 3)");
+});

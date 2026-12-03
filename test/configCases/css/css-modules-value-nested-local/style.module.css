@@ -1,0 +1,22 @@
+@value lg: 1000px;
+@value lgWide: only screen and (min-width: lg);
+@value double: calc(lg * 2);
+@value doubleAlias: double;
+@value nested: calc((lg) + max(lg, 10px));
+@value untouched: "lg" url(lg.png) var(--lg) lg-x lgWide-x .lg;
+@value lg: 500px;
+@value afterRedefine: calc(lg * 3);
+
+@media lgWide {
+	.media {
+		color: red;
+	}
+}
+
+.decl {
+	width: double;
+	height: doubleAlias;
+	margin: nested;
+	content: untouched;
+	padding: afterRedefine;
+}

@@ -1079,8 +1079,8 @@ Object {
   "uses-composed-shadow": "at-value-extra_module_css-uses-composed-shadow",
   "v-base": "10px",
   "v-color": "red",
-  "v-large": "calc(v-base * 2)",
-  "v-margin": "v-large 0",
+  "v-large": "calc(10px * 2)",
+  "v-margin": "calc(10px * 2) 0",
   "v-shadow-color": "rgba(0, 0, 0, 0.5)",
 }
 `;
@@ -2171,8 +2171,8 @@ Object {
   "uses-composed-shadow": "at-value-extra_module_css-uses-composed-shadow",
   "v-base": "10px",
   "v-color": "red",
-  "v-large": "calc(v-base * 2)",
-  "v-margin": "v-large 0",
+  "v-large": "calc(10px * 2)",
+  "v-margin": "calc(10px * 2) 0",
   "v-shadow-color": "rgba(0, 0, 0, 0.5)",
 }
 `;
@@ -3263,8 +3263,8 @@ Object {
   "uses-composed-shadow": "at-value-extra_module_css-uses-composed-shadow",
   "v-base": "10px",
   "v-color": "red",
-  "v-large": "calc(v-base * 2)",
-  "v-margin": "v-large 0",
+  "v-large": "calc(10px * 2)",
+  "v-margin": "calc(10px * 2) 0",
   "v-shadow-color": "rgba(0, 0, 0, 0.5)",
 }
 `;
@@ -4355,8 +4355,8 @@ Object {
   "uses-composed-shadow": "at-value-extra_module_css-uses-composed-shadow",
   "v-base": "10px",
   "v-color": "red",
-  "v-large": "calc(v-base * 2)",
-  "v-margin": "v-large 0",
+  "v-large": "calc(10px * 2)",
+  "v-margin": "calc(10px * 2) 0",
   "v-shadow-color": "rgba(0, 0, 0, 0.5)",
 }
 `;
@@ -6933,8 +6933,8 @@ a[href=\\"#b.c\\"].basic_module_css-x.basic_module_css-y {
 
 
 .at-value-extra_module_css-spacing {
-	margin: v-large 0;
-	padding: calc(v-base * 2);
+	margin: calc(10px * 2) 0;
+	padding: calc(10px * 2);
 }
 
 

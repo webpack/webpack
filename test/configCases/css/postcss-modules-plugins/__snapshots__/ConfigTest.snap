@@ -305,7 +305,7 @@ Object {
   "exportName2": "(max-width: 599px)",
   "exportName20": "postcss-modules-values_modules_css-exportName20",
   "exportName22": "10px",
-  "exportName23": "calc(exportName22 * 2)",
+  "exportName23": "calc(10px * 2)",
   "exportName24": "postcss-modules-values_modules_css-exportName24",
   "exportName25": "postcss-modules-values_modules_css-exportName25",
   "exportName26": "postcss-modules-values_modules_css-exportName26",
@@ -2527,11 +2527,10 @@ body {
 
 .postcss-modules-values_modules_css-exportName20 { color: #FFF; }
 
-/* TODO bug */
 /* should allow transitive values within calc */
 
 
-.postcss-modules-values_modules_css-exportName24 { margin: calc(exportName22 * 2); }
+.postcss-modules-values_modules_css-exportName24 { margin: calc(10px * 2); }
 
 /* should preserve import order */
 
