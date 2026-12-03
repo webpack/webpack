@@ -119,6 +119,30 @@ describe("loader options validation", () => {
 				getValidationKey({ instanceof: /a/ }, { a: 1 }, HASH)
 			).toBeUndefined();
 		});
+
+		it("gives no key for what the validator could read differently", () => {
+			const iterated = [123];
+			iterated[Symbol.iterator] = () => [456][Symbol.iterator]();
+			const extra = Object.assign([1], { name: 1 });
+			// eslint-disable-next-line no-sparse-arrays
+			const holey = [, 1];
+
+			expect(getValidationKey(schema, { a: iterated }, HASH)).toBeUndefined();
+			expect(getValidationKey(schema, { a: extra }, HASH)).toBeUndefined();
+			expect(getValidationKey(schema, { a: holey }, HASH)).toBeUndefined();
+			expect(
+				getValidationKey(
+					schema,
+					{
+						get name() {
+							return 1;
+						}
+					},
+					HASH
+				)
+			).toBeUndefined();
+			expect(getValidationKey(schema, { a: [1, "b"] }, HASH)).toBeDefined();
+		});
 	});
 
 	describe("validateLoaderOptions", () => {
@@ -133,13 +157,11 @@ describe("loader options validation", () => {
 				fakeCompilation(compiler),
 				schema,
 				options,
-				options,
 				validate
 			);
 			validateLoaderOptions(
 				fakeCompilation(compiler),
 				schema,
-				{ a: 1 },
 				{ a: 1 },
 				validate
 			);
@@ -153,8 +175,8 @@ describe("loader options validation", () => {
 			const validate = jest.fn();
 			const options = { test: /a/ };
 
-			validateLoaderOptions(compilation, schema, options, options, validate);
-			validateLoaderOptions(compilation, schema, options, options, validate);
+			validateLoaderOptions(compilation, schema, options, validate);
+			validateLoaderOptions(compilation, schema, options, validate);
 
 			expect(validate).toHaveBeenCalledTimes(2);
 			expect(getValidatedKeys(compilation.compiler).keys.size).toBe(0);
@@ -166,21 +188,11 @@ describe("loader options validation", () => {
 			/** @type {{ name: string | number }} */
 			const options = { name: "a" };
 
-			validateLoaderOptions(compilation, schema, options, options, validate);
+			validateLoaderOptions(compilation, schema, options, validate);
 			options.name = 1;
-			validateLoaderOptions(compilation, schema, options, options, validate);
+			validateLoaderOptions(compilation, schema, options, validate);
 
 			expect(validate).toHaveBeenCalledTimes(2);
-		});
-
-		it("validates an options string once per compilation", () => {
-			const compilation = fakeCompilation(fakeCompiler());
-			const validate = jest.fn();
-
-			validateLoaderOptions(compilation, schema, "a=1", { a: "1" }, validate);
-			validateLoaderOptions(compilation, schema, "a=1", { a: "1" }, validate);
-
-			expect(validate).toHaveBeenCalledTimes(1);
 		});
 
 		it("validates invalid options every time", () => {
@@ -191,13 +203,7 @@ describe("loader options validation", () => {
 
 			for (let i = 0; i < 2; i++) {
 				expect(() =>
-					validateLoaderOptions(
-						compilation,
-						schema,
-						"a=1",
-						{ a: "1" },
-						validate
-					)
+					validateLoaderOptions(compilation, schema, { a: "1" }, validate)
 				).toThrow("invalid");
 			}
 			expect(validate).toHaveBeenCalledTimes(2);
@@ -208,13 +214,7 @@ describe("loader options validation", () => {
 			const compilation = fakeCompilation(compiler);
 
 			for (let i = 0; i <= MAX_KEYS; i++) {
-				validateLoaderOptions(
-					compilation,
-					schema,
-					`a=${i}`,
-					{ a: i },
-					() => {}
-				);
+				validateLoaderOptions(compilation, schema, { a: i }, () => {});
 			}
 
 			expect(getValidatedKeys(compiler).keys.size).toBe(MAX_KEYS);
