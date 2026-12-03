@@ -1,0 +1,93 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ConfigCacheTestCases lazy-barrel import-and-reexport-order import-and-reexport-order should compile: format-first 1`] = `
+"./format-first.js
+├─ (format) ./pkg/index.js [barrel]
+│  ├─ (*) ./pkg/format.js
+│  └─ (*) ./pkg/parse.js [barrel]
+│     └─ (helper) ./pkg/helper.js
+└─ (useParse) ./late1.js
+   └─ (useParse) ./late2.js
+      └─ (useParse) ./late3.js
+         └─ (useParse) ./late4.js
+            └─ (parse) ./pkg/index.js [barrel] (deduped)"
+`;
+
+exports[`ConfigCacheTestCases lazy-barrel import-and-reexport-order import-and-reexport-order should compile: format-first 2`] = `
+"./format-first.js
+├─ (format) ./pkg/index.js [barrel]
+│  ├─ (*) ./pkg/format.js
+│  └─ (*) ./pkg/parse.js [barrel]
+│     └─ (helper) ./pkg/helper.js
+└─ (useParse) ./late1.js
+   └─ (useParse) ./late2.js
+      └─ (useParse) ./late3.js
+         └─ (useParse) ./late4.js
+            └─ (parse) ./pkg/index.js [barrel] (deduped)"
+`;
+
+exports[`ConfigCacheTestCases lazy-barrel import-and-reexport-order import-and-reexport-order should compile: parse-first 1`] = `
+"./parse-first.js
+├─ (format) ./pkg/index.js [barrel]
+│  ├─ (*) ./pkg/format.js
+│  └─ (*) ./pkg/parse.js [barrel]
+│     └─ (helper) ./pkg/helper.js
+└─ (useParse) ./early.js
+   └─ (parse) ./pkg/index.js [barrel] (deduped)"
+`;
+
+exports[`ConfigCacheTestCases lazy-barrel import-and-reexport-order import-and-reexport-order should compile: parse-first 2`] = `
+"./parse-first.js
+├─ (format) ./pkg/index.js [barrel]
+│  ├─ (*) ./pkg/format.js
+│  └─ (*) ./pkg/parse.js [barrel]
+│     └─ (helper) ./pkg/helper.js
+└─ (useParse) ./early.js
+   └─ (parse) ./pkg/index.js [barrel] (deduped)"
+`;
+
+exports[`ConfigCacheTestCases lazy-barrel import-and-reexport-order import-and-reexport-order should pre-compile to fill disk cache (1st): format-first 1`] = `
+"./format-first.js
+├─ (format) ./pkg/index.js [barrel]
+│  ├─ (*) ./pkg/format.js
+│  └─ (*) ./pkg/parse.js [barrel]
+│     └─ (helper) ./pkg/helper.js
+└─ (useParse) ./late1.js
+   └─ (useParse) ./late2.js
+      └─ (useParse) ./late3.js
+         └─ (useParse) ./late4.js
+            └─ (parse) ./pkg/index.js [barrel] (deduped)"
+`;
+
+exports[`ConfigCacheTestCases lazy-barrel import-and-reexport-order import-and-reexport-order should pre-compile to fill disk cache (1st): parse-first 1`] = `
+"./parse-first.js
+├─ (format) ./pkg/index.js [barrel]
+│  ├─ (*) ./pkg/format.js
+│  └─ (*) ./pkg/parse.js [barrel]
+│     └─ (helper) ./pkg/helper.js
+└─ (useParse) ./early.js
+   └─ (parse) ./pkg/index.js [barrel] (deduped)"
+`;
+
+exports[`ConfigCacheTestCases lazy-barrel import-and-reexport-order import-and-reexport-order should pre-compile to fill disk cache (2nd): format-first 1`] = `
+"./format-first.js
+├─ (format) ./pkg/index.js [barrel]
+│  ├─ (*) ./pkg/format.js
+│  └─ (*) ./pkg/parse.js [barrel]
+│     └─ (helper) ./pkg/helper.js
+└─ (useParse) ./late1.js
+   └─ (useParse) ./late2.js
+      └─ (useParse) ./late3.js
+         └─ (useParse) ./late4.js
+            └─ (parse) ./pkg/index.js [barrel] (deduped)"
+`;
+
+exports[`ConfigCacheTestCases lazy-barrel import-and-reexport-order import-and-reexport-order should pre-compile to fill disk cache (2nd): parse-first 1`] = `
+"./parse-first.js
+├─ (format) ./pkg/index.js [barrel]
+│  ├─ (*) ./pkg/format.js
+│  └─ (*) ./pkg/parse.js [barrel]
+│     └─ (helper) ./pkg/helper.js
+└─ (useParse) ./early.js
+   └─ (parse) ./pkg/index.js [barrel] (deduped)"
+`;
