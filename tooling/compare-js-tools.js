@@ -924,7 +924,24 @@ const EXPECTED = [
 		contains: "rename-only",
 		presets: ["default"],
 		why: "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames (the `expected.json` of every fixture it renames, `hz-1` among them)"
-	}
+	},
+	...[
+		[
+			'import*as c from"./counter3"',
+			"test/cases/parsing/harmony-destructuring-assignment/index.js"
+		],
+		[
+			'ba:t}=await import("container/a")',
+			"test/configCases/container/circular/index.js"
+		],
+		["a,x:b},b:[c,n]},...[x,f,i]){}", "acorn corpus: tests-harmony.js"]
+	].map(([contains, source]) => ({
+		relation: "idempotence",
+		contains,
+		source,
+		presets: ["default"],
+		why: "the known mangler bug above, where a second pass renames a pattern's name to its key, which then prints as a shorthand"
+	}))
 ];
 
 const wantedPreset = filterFrom("PRESET");

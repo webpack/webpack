@@ -327,7 +327,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
 			"swc exec: terser_issue_1447_conditional_false_stray_else_in_loop",
 			"swc exec: terser_labels_labels_3",
-			"swc exec: terser_reduce_vars_side_effects_assign",
 			"swc exec: terser_reduce_vars_recursive_inlining_4",
 			"swc exec: terser_collapse_vars_cond_branch_1",
 			"swc exec: terser_collapse_vars_may_throw_2",
@@ -473,7 +472,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"terser compress: reduce_vars/inner_var_if",
 			"terser compress: reduce_vars/issue_1595_4",
-			"terser compress: reduce_vars/side_effects_assign",
 			"terser compress: reduce_vars/recursive_inlining_4",
 			"terser compress: reduce_vars/var_if",
 			"terser compress: reduce_vars/issue_3068_2",
@@ -675,10 +673,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what oxc's `peephole/merge_imports.rs` tests cover",
-		[
-			"oxc minifier: peephole/merge_imports.rs:merge_imports:d84079f6",
-			"swc minifier: fixture/issues/12185/input.js"
-		]
+		["oxc minifier: peephole/merge_imports.rs:merge_imports:d84079f6"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
