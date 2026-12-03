@@ -94,47 +94,32 @@ const collectIdentifierTables = () => {
 };
 
 /**
- * The identifier tables terser prints against, which it freezes at Unicode 8.0
- * so its output parses in older engines: read out of its source, as it exports
- * only the predicates, and asked one code point at a time.
+ * The identifier tables the printer writes unescaped, frozen at Unicode 8.0 so
+ * its output parses in older engines: that version's `ID_Start` and
+ * `ID_Continue`, with the code points ECMAScript adds to each.
  * @returns {{ start: number[], part: number[] }} the encoded tables
  */
 const collectNarrowIdentifierTables = () => {
-	const source = fs.readFileSync(
-		path.join(
-			path.dirname(require.resolve("terser/package.json")),
-			"lib/unicode.js"
-		),
-		"utf8"
-	);
 	/**
-	 * @param {string} name the table's key in terser's `UNICODE_NARROW`
-	 * @returns {RegExp} the table, matching one whole code point
+	 * @param {string} property the binary property
+	 * @param {number[]} added the code points ECMAScript adds to it
+	 * @returns {number[]} the encoded table
 	 */
-	const read = (name) => {
-		const match = new RegExp(`\\n\\s*${name}: (/.+/),\\n`).exec(source);
-		if (match === null) {
-			throw new Error(
-				`terser no longer states its ${name} table where this generator reads it`
-			);
-		}
-		// eslint-disable-next-line no-new-func
-		const table = /** @type {RegExp} */ (new Function(`return ${match[1]};`)());
-		return new RegExp(`^(?:${table.source})$`);
+	const read = (property, added) => {
+		const { default: codes } = /** @type {{ default: number[] }} */ (
+			require(
+				`@unicode/unicode-8.0.0/Binary_Property/${property}/code-points.mjs`
+			)
+		);
+
+		const accepted = new Set([...codes, ...added]);
+		return encodeRanges((code) => accepted.has(code), 0, MAX_CODE_POINT);
 	};
-	const start = read("ID_Start");
-	const part = read("ID_Continue");
 	return {
-		start: encodeRanges(
-			(code) => start.test(String.fromCodePoint(code)),
-			0,
-			MAX_CODE_POINT
-		),
-		part: encodeRanges(
-			(code) => part.test(String.fromCodePoint(code)),
-			0,
-			MAX_CODE_POINT
-		)
+		// IdentifierStartChar adds `$` and `_`.
+		start: read("ID_Start", [0x24, 0x5f]),
+		// IdentifierPartChar adds `$`, U+200C and U+200D.
+		part: read("ID_Continue", [0x24, 0x200c, 0x200d])
 	};
 };
 
@@ -533,184 +518,42 @@ ${sections
 `;
 };
 
-/**
- * @param {AcornNode} node the node terser's source holds there
- * @param {string} expected what the generator expected to find
- * @returns {Error} the failure naming where terser's source moved
- */
-const unexpectedParserSyntax = (node, expected) =>
-	new Error(
-		`terser's parse.js holds a ${node.type} at offset ${node.start} where this generator expects ${expected}`
-	);
-
-/** @typedef {string | string[] | { words: string[] } | { levels: string[][] }} ParserValue */
-
-/**
- * The value of one of terser's table declarations, as far as tables are
- * written: strings, their concatenation, `makePredicate` over words and
- * `characters` over a string, and the IIFE that numbers operator precedence.
- * @param {AcornNode} node the expression
- * @param {Map<string, ParserValue>} known the tables read before it
- * @returns {ParserValue} its value
- */
-const evaluateParserTable = (node, known) => {
-	if (node.type === "Literal" && typeof node.value === "string") {
-		return node.value;
-	}
-	if (node.type === "Identifier" && known.has(node.name)) {
-		return /** @type {ParserValue} */ (known.get(node.name));
-	}
-	if (node.type === "BinaryExpression" && node.operator === "+") {
-		const left = evaluateParserTable(
-			/** @type {AcornNode} */ (node.left),
-			known
-		);
-		const right = evaluateParserTable(node.right, known);
-		if (typeof left === "string" && typeof right === "string") {
-			return left + right;
-		}
-	}
-	if (node.type === "ArrayExpression") {
-		return node.elements.map((element) => {
-			if (element === null || element.type === "SpreadElement") {
-				throw unexpectedParserSyntax(node, "an array of strings without holes");
-			}
-			const value = evaluateParserTable(
-				/** @type {AcornNode} */ (element),
-				known
-			);
-			if (typeof value !== "string") {
-				throw unexpectedParserSyntax(
-					/** @type {AcornNode} */ (element),
-					"a string"
-				);
-			}
-			return value;
-		});
-	}
-	if (node.type === "CallExpression") {
-		const { callee } = node;
-		const [argument] = /** @type {AcornNode[]} */ (node.arguments);
-		if (callee.type === "Identifier" && callee.name === "characters") {
-			const value = evaluateParserTable(argument, known);
-			if (typeof value === "string") return [...value];
-		}
-		if (callee.type === "Identifier" && callee.name === "makePredicate") {
-			const value = evaluateParserTable(argument, known);
-			// terser's `makePredicate` splits a string at spaces and sorts the words.
-			const words = typeof value === "string" ? value.split(" ") : value;
-			if (Array.isArray(words)) return { words: [...words].sort() };
-		}
-		// The precedence table: an IIFE numbering each group of operators.
-		if (
-			callee.type === "FunctionExpression" &&
-			argument &&
-			argument.type === "ArrayExpression"
-		) {
-			return {
-				levels: argument.elements.map(
-					(level) =>
-						/** @type {string[]} */ (
-							evaluateParserTable(/** @type {AcornNode} */ (level), known)
-						)
-				)
-			};
-		}
-	}
-	throw unexpectedParserSyntax(node, "a table");
-};
-
-// terser's `parse.js` tables the printer reads: the words its tokens are named
-// by, what a name may not be, and each operator's precedence.
-const PARSER_TABLES = [
-	"KEYWORDS",
-	"KEYWORDS_ATOM",
-	"RESERVED_WORDS",
-	"ALL_RESERVED_WORDS",
-	"OPERATORS",
-	"PRECEDENCE"
-];
-
-/**
- * terser's tokenizer and parser tables, parsed out of its `parse.js`: each a
- * list of words in the order terser's `makePredicate` holds them, and the
- * operators of each precedence level, loosest first.
- * @returns {Record<string, string[] | string[][]>} each table by its name there
- */
-const collectParserTables = () => {
-	const source = fs.readFileSync(
-		path.join(
-			path.dirname(require.resolve("terser/package.json")),
-			"lib/parse.js"
+// The words and operators the printer names tokens by, sorted. They are the
+// ported printer's own lists, not the spec's: `KEYWORDS` holds `let` but not
+// `this`, and `??` has a precedence level of its own, loosest first.
+/** @type {Record<string, string[] | string[][]>} */
+const PARSER_TABLES = {
+	KEYWORDS:
+		"break case catch class const continue debugger default delete do else export extends finally for function if in instanceof let new return switch throw try typeof var void while with".split(
+			" "
 		),
-		"utf8"
-	);
-	const program = acorn.parse(source, {
-		ecmaVersion: "latest",
-		sourceType: "module"
-	});
-	/** @type {Map<string, ParserValue>} */
-	const known = new Map();
-	/**
-	 * @param {AcornNode[]} statements a body
-	 * @returns {void}
-	 */
-	const read = (statements) => {
-		for (const statement of statements) {
-			if (statement.type === "VariableDeclaration") {
-				for (const declarator of statement.declarations) {
-					if (
-						declarator.id.type !== "Identifier" ||
-						!PARSER_TABLES.includes(declarator.id.name) ||
-						!declarator.init
-					) {
-						continue;
-					}
-					known.set(
-						declarator.id.name,
-						evaluateParserTable(
-							/** @type {AcornNode} */ (declarator.init),
-							known
-						)
-					);
-				}
-			} else if (
-				statement.type === "ExpressionStatement" &&
-				statement.expression.type === "AssignmentExpression" &&
-				statement.expression.left.type === "Identifier" &&
-				PARSER_TABLES.includes(statement.expression.left.name)
-			) {
-				known.set(
-					statement.expression.left.name,
-					evaluateParserTable(statement.expression.right, known)
-				);
-			} else if (
-				statement.type === "FunctionDeclaration" &&
-				statement.id &&
-				statement.id.name === "parse"
-			) {
-				read(statement.body.body);
-			}
-		}
-	};
-	read(program.body);
-	/** @type {Record<string, string[] | string[][]>} */
-	const tables = {};
-	for (const name of PARSER_TABLES) {
-		const value = known.get(name);
-		if (value === undefined) {
-			throw new Error(`terser's parse.js no longer declares \`${name}\``);
-		}
-		if (typeof value === "string") {
-			throw new Error(`terser's parse.js leaves \`${name}\` a string`);
-		}
-		tables[name.replace(/^_/, "")] = Array.isArray(value)
-			? value
-			: "words" in value
-				? value.words
-				: value.levels;
-	}
-	return tables;
+	KEYWORDS_ATOM: "false null true".split(" "),
+	RESERVED_WORDS:
+		"break case catch class const continue debugger default delete do else enum export extends false finally for function if import in instanceof let new null return super switch this throw true try typeof var void while with".split(
+			" "
+		),
+	ALL_RESERVED_WORDS:
+		"break case catch class const continue debugger default delete do else enum export extends false finally for function if implements import in instanceof interface let new null package private protected public return static super switch this throw true try typeof var void while with".split(
+			" "
+		),
+	OPERATORS:
+		"! != !== % %= & && &&= &= * ** **= *= + ++ += - -- -= / /= < << <<= <= = == === > >= >> >>= >>> >>>= ? ?? ??= ^ ^= delete in instanceof new typeof void | |= || ||= ~".split(
+			" "
+		),
+	PRECEDENCE: [
+		["||"],
+		["??"],
+		["&&"],
+		["|"],
+		["^"],
+		["&"],
+		["==", "===", "!=", "!=="],
+		["<", ">", "<=", ">=", "in", "instanceof"],
+		[">>", "<<", ">>>"],
+		["+", "-"],
+		["*", "/", "%"],
+		["**"]
+	]
 };
 
 /**
@@ -743,12 +586,18 @@ const collectDomProperties = () => {
 				declarator.init &&
 				declarator.init.type === "ArrayExpression"
 			) {
-				return /** @type {string[]} */ (
-					evaluateParserTable(
-						/** @type {AcornNode} */ (declarator.init),
-						new Map()
-					)
-				);
+				return declarator.init.elements.map((element) => {
+					if (
+						!element ||
+						element.type !== "Literal" ||
+						typeof element.value !== "string"
+					) {
+						throw new Error(
+							"terser's tools/domprops.js lists a name that is not a string"
+						);
+					}
+					return element.value;
+				});
 			}
 		}
 	}
@@ -1463,17 +1312,16 @@ const pureBuiltIns = () => (${JSON.stringify(collectPureBuiltIns())});
 `;
 
 /**
- * terser's parser tables, as a section of the data module.
+ * The printer's parser tables, as a section of the data module.
  * @returns {string} its source
  */
 const renderParserTables = () => `
-// terser's tables the printer names tokens by, read out of its \`parse.js\`:
-// each a list of words, and \`PRECEDENCE\` the operators of each level, loosest
-// first.
+// The tables the printer names tokens by: each a list of words, and
+// \`PRECEDENCE\` the operators of each level, loosest first.
 /**
  * @returns {Record<string, string[] | string[][]>} the tables, fresh on each call
  */
-const parserTables = () => (${JSON.stringify(collectParserTables())
+const parserTables = () => (${JSON.stringify(PARSER_TABLES)
 	.replace(
 		/[^\u0020-\u007E]/g,
 		(char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`
@@ -2749,7 +2597,9 @@ const renderData = () => {
 	const tables = collectIdentifierTables();
 	const nodeTables = collectNodeTables();
 	const narrow = collectNarrowIdentifierTables();
-	return `${renderHeader(`acorn ${acorn.version}, ${TERSER_SOURCE}`)}
+	return `${renderHeader(
+		`acorn ${acorn.version}, @unicode/unicode-8.0.0 ${require("@unicode/unicode-8.0.0/package.json").version}`
+	)}
 ${renderTable(
 	"IDENTIFIER_START_RANGES",
 	"Non-ASCII code points in the BMP that may start an identifier.",
@@ -2990,6 +2840,5 @@ module.exports.collectNarrowIdentifierTables = collectNarrowIdentifierTables;
 module.exports.collectNativeObjects = collectNativeObjects;
 module.exports.collectNodeFields = collectNodeFields;
 module.exports.collectNodeTables = collectNodeTables;
-module.exports.collectParserTables = collectParserTables;
 module.exports.collectUnicodeProperties = collectUnicodeProperties;
 module.exports.encodeRanges = encodeRanges;
