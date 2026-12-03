@@ -4132,7 +4132,7 @@ exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-cla
 
 exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-classifies-each-leaf-token-type-4 parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 2`] = `""`;
 
-exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-classifies-each-leaf-token-type-4 parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 3`] = `"Hash[0,3] name=\\"\\" value=\\"id\\" flag:id=true fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=null"`;
+exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-classifies-each-leaf-token-type-4 parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 3`] = `"Hash[0,3] name=\\"\\" value=\\"id\\" flag:id=true fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=[1,3] rangeOf:value=null"`;
 
 exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-classifies-each-leaf-token-type-4 parses {"entry":"parseAComponentValue"} 1`] = `"[\\"hash\\",\\"id\\",\\"id\\"]"`;
 
@@ -4182,7 +4182,7 @@ exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-cla
 
 exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-classifies-each-leaf-token-type-7 parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 3`] = `
 "Function[0,6] name=\\"foo\\" value=\\"\\" flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=[0,3] rangeOf:value=null
-  Number[4,5] name=\\"\\" value=1 flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=null"
+  Number[4,5] name=\\"\\" value=1 flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=[4,5]"
 `;
 
 exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-classifies-each-leaf-token-type-7 parses {"entry":"parseAComponentValue"} 1`] = `"[\\"function\\",\\"foo\\",[\\"number\\",\\"1\\",1,\\"integer\\"]]"`;
@@ -4318,7 +4318,7 @@ exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-dec
 
 exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-decodes-hash-id-vs-unrestricted-and parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 2`] = `""`;
 
-exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-decodes-hash-id-vs-unrestricted-and parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 3`] = `"Hash[0,4] name=\\"\\" value=\\"123\\" flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=null"`;
+exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-decodes-hash-id-vs-unrestricted-and parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 3`] = `"Hash[0,4] name=\\"\\" value=\\"123\\" flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=[1,4] rangeOf:value=null"`;
 
 exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-decodes-hash-id-vs-unrestricted-and parses 1`] = `"[]"`;
 
@@ -4394,11 +4394,11 @@ exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-exp
 
 exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-exposes-function-name-and-nested parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 3`] = `
 "Function[0,11] name=\\"calc\\" value=\\"\\" flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=[0,4] rangeOf:value=null
-  Number[5,6] name=\\"\\" value=1 flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=null
+  Number[5,6] name=\\"\\" value=1 flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=[5,6]
   Whitespace[6,7] name=\\"\\" value=\\" \\" flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=null
   Delim[7,8] name=\\"\\" value=\\"+\\" flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=null
   Whitespace[8,9] name=\\"\\" value=\\" \\" flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=null
-  Number[9,10] name=\\"\\" value=2 flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=null"
+  Number[9,10] name=\\"\\" value=2 flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=[9,10]"
 `;
 
 exports[`CSS syntax — invariants css-syntax-component-values-token-to-node-exposes-function-name-and-nested parses {"entry":"parseAComponentValue"} 1`] = `"[\\"function\\",\\"calc\\",[\\"number\\",\\"1\\",1,\\"integer\\"],\\" \\",\\"+\\",\\" \\",[\\"number\\",\\"2\\",2,\\"integer\\"]]"`;
@@ -42531,7 +42531,7 @@ exports[`CSS syntax — invariants css-syntax-node-token-reads-names-values-and-
 
 exports[`CSS syntax — invariants css-syntax-node-token-reads-names-values-and-parts-through-a-2 parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 2`] = `""`;
 
-exports[`CSS syntax — invariants css-syntax-node-token-reads-names-values-and-parts-through-a-2 parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 3`] = `"String[0,3] name=\\"\\" value=\\"x\\" flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=null"`;
+exports[`CSS syntax — invariants css-syntax-node-token-reads-names-values-and-parts-through-a-2 parses {"entry":"parseAComponentValue","fields":["name","value","flag:id","fieldCount:declarations","fieldCount:rules","rangeOf:name","rangeOf:value"]} 3`] = `"String[0,3] name=\\"\\" value=\\"x\\" flag:id=false fieldCount:declarations=0 fieldCount:rules=0 rangeOf:name=null rangeOf:value=[1,2]"`;
 
 exports[`CSS syntax — invariants css-syntax-node-token-reads-names-values-and-parts-through-a-2 parses 1`] = `"[]"`;
 

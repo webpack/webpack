@@ -94,35 +94,14 @@ const jsCommentText = (source, block, text, start, end) =>
 		? commentText(source, start, end, start + 2, start + 2 + text.length)
 		: commentText(source, start, end, end - text.length, end);
 
-/** @type {[RegExp, string][] | undefined} */
-let errorCodes;
-
 /**
  * The code `parseProgram`'s `parseError` names an error by, from the message
- * a tokenizer throws, as `syntax-parser.js` derives it.
+ * a tokenizer throws.
  * @param {string} message the message, with its position appended
  * @returns {string} its code
  */
-const errorCodeOf = (message) => {
-	if (errorCodes === undefined) {
-		/** @type {[string, string][]} */
-		const codes = require("../../lib/javascript/parse-error-codes");
-
-		errorCodes = codes.map(([template, code]) => [
-			new RegExp(
-				`^${template
-					.replace(/[.+?^${}()|[\]\\]/g, "\\$&")
-					.replace(/\*/g, "[\\s\\S]*")}$`
-			),
-			code
-		]);
-	}
-	const bare = message.replace(/ \(\d+:\d+\)$/, "");
-	// The table ends in a template matching any message.
-	let index = 0;
-	while (!errorCodes[index][0].test(bare)) index++;
-	return errorCodes[index][1];
-};
+const errorCodeOf = (message) =>
+	parser.parseErrorCode(message.replace(/ \(\d+:\d+\)$/, ""));
 
 /**
  * Where a token's value sits inside its text, for the tokens whose value is a
