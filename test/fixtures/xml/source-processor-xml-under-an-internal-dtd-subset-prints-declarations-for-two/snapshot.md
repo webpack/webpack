@@ -20,11 +20,5 @@ Document[0,102]
 ## prints {"mode":"minify"}: code
 
 ```
-<!DOCTYPE d [<!ATTLIST d a NMTOKEN " x "><!ATTLIST e b NMTOKEN " y ">]><d a="1"><e/><e b="2"/></d>
-```
-
-## prints {"mode":"beautify"}: code
-
-```
 <!DOCTYPE d [<!ATTLIST d a NMTOKEN " x "><!ATTLIST e b NMTOKEN " y ">]><d a=" 1 "><e/><e b=" 2 "/></d>
 ```

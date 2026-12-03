@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Preserve SVG rendering and non-UTF-8 XML bytes during minification.
+Preserve SVG rendering, XML attribute values and non-UTF-8 XML bytes during minification.

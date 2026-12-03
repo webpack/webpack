@@ -382,6 +382,7 @@
     "panose",
     "parallelism",
     "parseargs",
+    "parsererror",
     "passthrough",
     "pathinfo",
     "patternfly",

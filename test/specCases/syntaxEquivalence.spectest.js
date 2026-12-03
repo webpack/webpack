@@ -36,6 +36,7 @@ const {
 	parseHtml
 } = require("../../lib/html/syntax-parser");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
+const { fixtures } = require("../helpers/fixture");
 const launchBrowser = require("../helpers/launchBrowser");
 
 // Which engine the comparisons are held against. `EQUIVALENCE_BROWSER` points
@@ -118,6 +119,7 @@ const {
 	cascadeLines,
 	compareRenders,
 	compareStyles,
+	compareXml,
 	facetDifference,
 	installHelpers,
 	numericallyEqual
@@ -561,6 +563,69 @@ const buildCorpora = () => {
 };
 
 const corpora = buildCorpora();
+
+/** @type {Fixture[]} */
+const fixtureXml = fixtures("xml").map(({ name, source }) => ({
+	name: `test/fixtures/xml/${name}`,
+	raw: source,
+	min: source
+}));
+
+describe(`XML fixture DOM in real ${ENGINE}`, () => {
+	/** @type {Browser} */
+	let browser;
+	/** @type {Page} */
+	let page;
+	let compared = 0;
+	let invalid = 0;
+
+	beforeAll(async () => {
+		browser = await launchBrowser({ browser: ENGINE });
+		page = await browser.newPage();
+		await page.setContent(POLICED_PAGE);
+	}, FILE_TIMEOUT);
+
+	afterAll(async () => {
+		if (browser) await browser.close();
+		process.stdout.write(
+			`XML fixture DOM in ${ENGINE}: ${compared} compared, ${invalid} not well-formed\n`
+		);
+	}, FILE_TIMEOUT);
+
+	/**
+	 * @param {Fixture} fixture the document to compare
+	 * @returns {Promise<void>} resolves after comparing it
+	 */
+	const compareFixture = async (fixture) => {
+		const [source] = await page.evaluate(compareXml, [
+			{ name: fixture.name, before: fixture.raw, after: fixture.raw }
+		]);
+		if (source.difference === null) {
+			invalid++;
+			return;
+		}
+		expect(source.difference).toBe("");
+		const printed = /** @type {{ code: string }} */ (
+			new HtmlSourceProcessor().process(fixture.raw, {
+				xml: true,
+				mode: "minify"
+			})
+		).code;
+		const [result] = await page.evaluate(compareXml, [
+			{ name: fixture.name, before: fixture.raw, after: printed }
+		]);
+		compared++;
+		expect(result).toEqual({ name: fixture.name, difference: "" });
+	};
+
+	for (const fixture of fixtureXml) {
+		it(
+			`should build the same DOM from ${fixture.name}`,
+			() => compareFixture(fixture),
+			FILE_TIMEOUT
+		);
+	}
+});
 
 // Pairs named `bad …` style some element differently and must be reported;
 // `good …` only respell, and must not be.
