@@ -18,8 +18,8 @@ const {
 	validateLoaderOptions
 } = require("../../lib/loaders/validatedLoaderOptions");
 
-/** @typedef {import("../../").Compilation} Compilation */
-/** @typedef {import("../../").Compiler} Compiler */
+/** @typedef {import("../../lib/Compilation")} Compilation */
+/** @typedef {import("../../lib/Compiler")} Compiler */
 
 const root = path.resolve(
 	__dirname,
@@ -28,6 +28,7 @@ const root = path.resolve(
 const loaderFile = path.join(root, "loader.js");
 
 const SCHEMA_TITLE = "Counted Loader options";
+const HASH = "xxhash64";
 
 /**
  * Counts the validations of the test loader's options.
@@ -44,7 +45,9 @@ const countValidations = () =>
  * @returns {Compilation} a stand-in compilation of the compiler
  */
 const fakeCompilation = (compiler) =>
-	/** @type {Compilation} */ (/** @type {unknown} */ ({ compiler }));
+	/** @type {Compilation} */ (
+		/** @type {unknown} */ ({ compiler, outputOptions: { hashFunction: HASH } })
+	);
 
 /**
  * @returns {Compiler} a stand-in compiler
@@ -61,18 +64,33 @@ describe("loader options validation", () => {
 		const schema = { type: "object" };
 
 		it("gives the same key for the same content", () => {
-			expect(getValidationKey(schema, { a: [1, "b"] })).toBe(
-				getValidationKey({ type: "object" }, { a: [1, "b"] })
+			expect(getValidationKey(schema, { a: [1, "b"] }, HASH)).toBe(
+				getValidationKey({ type: "object" }, { a: [1, "b"] }, HASH)
 			);
+		});
+
+		it("digests with the given hash function", () => {
+			const options = { a: 1 };
+			const xxhash = /** @type {string} */ (
+				getValidationKey(schema, options, HASH)
+			);
+			const sha = /** @type {string} */ (
+				getValidationKey(schema, options, "sha256")
+			);
+
+			expect(xxhash).not.toBe(sha);
+			// two hex digests: 16 characters each for xxhash64, 64 for sha256
+			expect(xxhash).toHaveLength(16 * 2 + 1);
+			expect(sha).toHaveLength(64 * 2 + 1);
 		});
 
 		it("tells apart what JSON would make equal", () => {
 			const keys = [
-				getValidationKey(schema, {}),
-				getValidationKey(schema, { a: undefined }),
-				getValidationKey(schema, { a: null }),
-				getValidationKey(schema, { a: "1" }),
-				getValidationKey(schema, { a: 1 })
+				getValidationKey(schema, {}, HASH),
+				getValidationKey(schema, { a: undefined }, HASH),
+				getValidationKey(schema, { a: null }, HASH),
+				getValidationKey(schema, { a: "1" }, HASH),
+				getValidationKey(schema, { a: 1 }, HASH)
 			];
 
 			expect(new Set(keys).size).toBe(keys.length);
@@ -83,12 +101,16 @@ describe("loader options validation", () => {
 			const cyclic = {};
 			cyclic.self = cyclic;
 
-			expect(getValidationKey(schema, { a: /a/ })).toBeUndefined();
-			expect(getValidationKey(schema, { a: () => {} })).toBeUndefined();
-			expect(getValidationKey(schema, { a: new Date(0) })).toBeUndefined();
-			expect(getValidationKey(schema, { a: Number.NaN })).toBeUndefined();
-			expect(getValidationKey(schema, cyclic)).toBeUndefined();
-			expect(getValidationKey({ instanceof: /a/ }, { a: 1 })).toBeUndefined();
+			expect(getValidationKey(schema, { a: /a/ }, HASH)).toBeUndefined();
+			expect(getValidationKey(schema, { a: () => {} }, HASH)).toBeUndefined();
+			expect(
+				getValidationKey(schema, { a: new Date(0) }, HASH)
+			).toBeUndefined();
+			expect(getValidationKey(schema, { a: Number.NaN }, HASH)).toBeUndefined();
+			expect(getValidationKey(schema, cyclic, HASH)).toBeUndefined();
+			expect(
+				getValidationKey({ instanceof: /a/ }, { a: 1 }, HASH)
+			).toBeUndefined();
 		});
 	});
 
@@ -202,7 +224,7 @@ describe("loader options validation", () => {
 		/**
 		 * Runs a new compiler against the same filesystem cache.
 		 * @param {Record<string, string | number>} names name option of each module
-		 * @returns {Promise<{ errors: string[], compiler: Compiler }>} errors and the compiler
+		 * @returns {Promise<string[]>} error messages
 		 */
 		const build = (names) => {
 			const files = Object.keys(names);
@@ -238,12 +260,10 @@ describe("loader options validation", () => {
 					if (err) return reject(err);
 					compiler.close((closeErr) => {
 						if (closeErr) return reject(closeErr);
-						resolve({
-							errors: /** @type {import("../../").Stats} */ (stats)
-								.toJson({ all: false, errors: true })
-								.errors.map((error) => error.message),
-							compiler
-						});
+						const { errors = [] } = /** @type {import("../../").Stats} */ (
+							stats
+						).toJson({ all: false, errors: true });
+						resolve(errors.map((error) => error.message));
 					});
 				});
 			});
@@ -255,7 +275,7 @@ describe("loader options validation", () => {
 			expect(countValidations()).toBe(1);
 
 			validateSpy.mockClear();
-			const { errors } = await build({ "a.txt": "a", "b.txt": "b" });
+			const errors = await build({ "a.txt": "a", "b.txt": "b" });
 			// "a" passed in the first run, "b" is new
 			expect(countValidations()).toBe(1);
 			expect(errors).toEqual([]);
@@ -264,7 +284,7 @@ describe("loader options validation", () => {
 		it("validates invalid options again in every run", async () => {
 			for (let run = 0; run < 2; run++) {
 				validateSpy.mockClear();
-				const { errors } = await build({ "a.txt": "a", "b.txt": 1 });
+				const errors = await build({ "a.txt": "a", "b.txt": 1 });
 
 				expect(errors).toEqual([
 					expect.stringMatching(/options\.name should be a string/)
