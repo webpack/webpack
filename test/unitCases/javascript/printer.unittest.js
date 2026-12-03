@@ -4597,6 +4597,95 @@ describe("printing again what the one pass printed", () => {
 			acorn.parse(once, { ecmaVersion: "latest", sourceType: "module" })
 		).not.toThrow();
 	});
+	it("should fold a `switch` a call prints as a sequence for, the function it calls moved there", () => {
+		const options = {
+			compress: {},
+			mangle: true,
+			module: true,
+			sourceType: /** @type {const} */ ("module"),
+			toplevel: true
+		};
+		/** @type {string[]} */
+		const alone = [];
+		for (const [name, expected] of [
+			// The case it matches runs to its `break`.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-switch-a-call-prints-as-a-sequence-for",
+				"g(),y();"
+			],
+			// No case matching, the `default` in the middle runs, falling through.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-switch-a-call-prints-as-a-sequence-for-2",
+				"g(),q(),y(),k();"
+			],
+			// Falling through to the end, and the first of two cases alike.
+			[
+				"printing-again-what-the-one-pass-printed-should-fold-a-switch-a-call-prints-as-a-sequence-for-3",
+				"g(),y(),z(),h(),w();"
+			]
+		]) {
+			const source = fixture("javascript", name);
+			const once = minifyOnePass(source, options).code;
+			expect(once).toBe(expected);
+			expect(minifyOnePass(once, options).code).toBe(once);
+			alone.push(once);
+		}
+		// What one run queued for later reads nothing of the next run's.
+		const first = fixture(
+			"javascript",
+			"printing-again-what-the-one-pass-printed-should-fold-a-switch-a-call-prints-as-a-sequence-for"
+		);
+		const second = fixture(
+			"javascript",
+			"printing-again-what-the-one-pass-printed-should-fold-a-switch-a-call-prints-as-a-sequence-for-3"
+		);
+		expect(minifyOnePass(first, options).code).toBe(alone[0]);
+		expect(minifyOnePass(second, options).code).toBe(alone[2]);
+	});
+	it("should drop the `var` starting a loop a call decides never loops", () => {
+		const options = {
+			compress: {},
+			mangle: true,
+			module: true,
+			sourceType: /** @type {const} */ ("module"),
+			toplevel: true
+		};
+		for (const [name, expected] of [
+			// Its test runs what the call's function runs, nothing more.
+			[
+				"printing-again-what-the-one-pass-printed-should-drop-the-var-of-a-loop-a-call-decides-never-loops",
+				"g();"
+			],
+			// Joined to the statements around it.
+			[
+				"printing-again-what-the-one-pass-printed-should-drop-the-var-of-a-loop-a-call-decides-never-loops-2",
+				"a(),g(),b();"
+			],
+			// A test running nothing: the loop goes whole.
+			[
+				"printing-again-what-the-one-pass-printed-should-drop-the-var-of-a-loop-a-call-decides-never-loops-3",
+				"a(),b();"
+			],
+			// A sequence test.
+			[
+				"printing-again-what-the-one-pass-printed-should-drop-the-var-of-a-loop-a-call-decides-never-loops-4",
+				"g(),k();"
+			]
+		]) {
+			const source = fixture("javascript", name);
+			const once = minifyOnePass(source, options).code;
+			expect(once).toBe(expected);
+			expect(minifyOnePass(once, options).code).toBe(once);
+		}
+		// One a write after the loop sets stays: strict, a write to a name
+		// nothing declares throws.
+		const source = fixture(
+			"javascript",
+			"printing-again-what-the-one-pass-printed-should-drop-the-var-of-a-loop-a-call-decides-never-loops-5"
+		);
+		const once = minifyOnePass(source, options).code;
+		expect(runProgram(`"use strict";${once}`)).toBe("m\nend");
+	});
 });
 
 describe("folding a `var` set after calls", () => {
