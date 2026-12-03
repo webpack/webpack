@@ -3,7 +3,8 @@
 const { fixture, fixtures } = require("../../helpers/fixture");
 const supportsOptionalChaining = require("../../helpers/supportsOptionalChaining");
 
-/** @typedef {{ type: { label: string }, value: unknown, start: number, end: number, loc?: object, range?: [number, number] }} TokenLike */
+/** @typedef {import("../../../tooling/compare-js-tools").AstValue} AstValue */
+/** @typedef {{ type: { label: string }, value: AstValue, start: number, end: number, loc?: import("acorn").SourceLocation, range?: [number, number] }} TokenLike */
 /** @typedef {Record<string, EXPECTED_ANY>} Options */
 /** @typedef {{ file: string, code: string, options: Options, commonjs?: false, error?: string }} Corpus */
 /** @typedef {{ file: string, code: string, options?: Options, error?: string }} RecordedCase */
@@ -2035,7 +2036,7 @@ const isEngineValidated = (ours, theirs) =>
  * A token as both parsers describe one: their `TokenType` instances are
  * different objects of different classes, so the label stands in for the type.
  * @param {TokenLike} token the token either parser reported
- * @returns {object} what the comparison reads
+ * @returns {{ type: string, value: AstValue, start: number, end: number, loc: TokenLike["loc"], range: TokenLike["range"] }} what the comparison reads
  */
 const tokenShape = (token) => ({
 	type: token.type.label,
@@ -2050,7 +2051,7 @@ const tokenShape = (token) => ({
  * The options one case is parsed with, and where its comments and tokens land.
  * @param {Corpus} testCase the case
  * @param {Options} mode what the run asks on top of it
- * @param {object[]} comments where comments are collected
+ * @param {import("acorn").Comment[]} comments where comments are collected
  * @param {TokenLike[]} tokens where tokens are collected
  * @returns {Options} the options both parsers are handed
  */
@@ -2090,11 +2091,11 @@ const compareCase = (
 	trees,
 	verdicts
 ) => {
-	/** @type {object[]} */
+	/** @type {import("acorn").Comment[]} */
 	const ourComments = [];
 	/** @type {TokenLike[]} */
 	const ourTokens = [];
-	/** @type {object[]} */
+	/** @type {import("acorn").Comment[]} */
 	const theirComments = [];
 	/** @type {TokenLike[]} */
 	const theirTokens = [];

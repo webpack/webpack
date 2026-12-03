@@ -67,7 +67,8 @@ describe("the XML tool comparison", () => {
 			(tool) => tool.name === "webpack (sorted attributes)"
 		);
 		const minify = await tool.create();
-		const once = await minify(source);
+		// a minifier answers with its output text
+		const once = /** @type {string} */ (await minify(source));
 		expect(once).toBe(
 			'<svg a="2" xmlns="http://www.w3.org/2000/svg" z="1"><style>path{fill:red}</style></svg>'
 		);
@@ -434,7 +435,8 @@ describe("the XML tool comparison — SVG presets", () => {
 			(tool) => tool.name === "webpack (SVG data removal)"
 		);
 		const minify = await tool.create();
-		const once = await minify(source);
+		// a minifier answers with its output text
+		const once = /** @type {string} */ (await minify(source));
 		expect(once).toBe(
 			'<svg xmlns="http://www.w3.org/2000/svg"><title>Keep</title><style>path{fill:red}</style></svg>'
 		);
@@ -448,7 +450,8 @@ describe("the XML tool comparison — SVG presets", () => {
 			(tool) => tool.name === "webpack (SVG attribute cleanup)"
 		);
 		const minify = await tool.create();
-		const once = await minify(source);
+		// a minifier answers with its output text
+		const once = /** @type {string} */ (await minify(source));
 		expect(once).toBe('<svg xmlns="http://www.w3.org/2000/svg"><g/></svg>');
 		expect(await minify(once)).toBe(once);
 	});
@@ -460,7 +463,8 @@ describe("the XML tool comparison — SVG presets", () => {
 			(tool) => tool.name === "webpack (SVG whitespace cleanup)"
 		);
 		const minify = await tool.create();
-		const once = await minify(source);
+		// a minifier answers with its output text
+		const once = /** @type {string} */ (await minify(source));
 		expect(once).toBe(
 			'<svg xmlns="http://www.w3.org/2000/svg"><g/><text> A  <tspan> B </tspan> C </text></svg>'
 		);
@@ -474,7 +478,8 @@ describe("the XML tool comparison — SVG presets", () => {
 			(tool) => tool.name === "webpack (SVG numeric cleanup)"
 		);
 		const minify = await tool.create();
-		const once = await minify(source);
+		// a minifier answers with its output text
+		const once = /** @type {string} */ (await minify(source));
 		expect(once).toBe(
 			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 20"><style>polygon{fill:red}</style><polygon points="1 2 3 4"/></svg>'
 		);

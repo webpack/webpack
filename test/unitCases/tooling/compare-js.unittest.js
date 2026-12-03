@@ -31,6 +31,7 @@ const {
 const callsWhileRequiring = installed.mock.calls.length;
 
 describe("the JavaScript tool comparison — a program cut short", () => {
+	/** @type {{ sourceType: "module", ecmaVersion: "latest", ranges: boolean, allowHashBang: boolean }} */
 	const options = {
 		sourceType: "module",
 		ecmaVersion: "latest",
