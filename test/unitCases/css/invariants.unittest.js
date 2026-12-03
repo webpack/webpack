@@ -170,26 +170,11 @@ const factsByStart = (source) => {
  */
 const tokenLine = (source) => {
 	const facts = factsByStart(source);
-	/** @type {string[]} */
+	/** @type {(string | { type: number, start: number, end: number })[]} */
 	const out = [];
 	const end = parser.tokenize(source, 0, {
 		token: (input, { type, start, end }) => {
-			const nodeType = NODE_TYPE_OF_TOKEN.get(type);
-			let fact =
-				nodeType === undefined ? undefined : facts.get(`${start}:${nodeType}`);
-			if (fact === undefined && nodeType !== undefined) {
-				const alone = parseAComponentValue(input.slice(start, end), 0, {});
-				if (alone !== undefined && parser.A.type(alone) === nodeType) {
-					fact = nodeFacts(alone, start);
-				}
-			}
-			out.push(
-				tokenText(
-					/** @type {string} */ (KIND_TEXT.get(type)),
-					fact === undefined ? [start, end] : [start, end, ...fact.ranges],
-					fact === undefined ? "" : fact.flag
-				)
-			);
+			out.push({ type, start, end });
 		},
 		comment: (input, start, end, dataStart, dataEnd) => {
 			out.push(commentText(input, start, end, dataStart, dataEnd));
@@ -198,8 +183,27 @@ const tokenLine = (source) => {
 			out.push(tokenText(severity, [start, end], `:${code}`));
 		}
 	});
-	out.push(`end=${end}`);
-	return out.join(" ");
+	// A parse inside a `tokenize` callback would drop its later errors.
+	const texts = out.map((entry) => {
+		if (typeof entry === "string") return entry;
+		const { type, start, end } = entry;
+		const nodeType = NODE_TYPE_OF_TOKEN.get(type);
+		let fact =
+			nodeType === undefined ? undefined : facts.get(`${start}:${nodeType}`);
+		if (fact === undefined && nodeType !== undefined) {
+			const alone = parseAComponentValue(source.slice(start, end), 0, {});
+			if (alone !== undefined && parser.A.type(alone) === nodeType) {
+				fact = nodeFacts(alone, start);
+			}
+		}
+		return tokenText(
+			/** @type {string} */ (KIND_TEXT.get(type)),
+			fact === undefined ? [start, end] : [start, end, ...fact.ranges],
+			fact === undefined ? "" : fact.flag
+		);
+	});
+	texts.push(`end=${end}`);
+	return texts.join(" ");
 };
 
 /**
