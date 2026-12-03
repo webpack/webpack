@@ -26,6 +26,10 @@ These habits counter the usual coding-agent failures: assuming silently, overbui
 - **Steps**, each with its check: `1. [step] → verify: [check]`.
 - **Assumptions and open questions**: never pick silently between readings that lead to different work. When missing information could waste the work, ask one specific question and wait; otherwise state the assumption, go on and flag it in the report.
 - **Model and effort fit** ([below](#model-and-effort)).
+- **Critique of the solution**, the requester's with the same rigor as yours:
+  - **Attack it**: name its weakest points: a missed input or edge case, a hot-path or memory cost, a broken invariant, duplicated code, a rule in this guide it breaks.
+  - **Look for a better route**: at least one real alternative (simpler, more general, cheaper, or fixing the root cause instead of a symptom); compare them on evidence (code read, a quick run), not taste.
+  - **Report the verdict** in the plan: the chosen route, each rejected one with a one-line reason. When the requester's approach loses, say so and why before building it; build theirs only once they confirm.
 
 Share the plan in the reply, then continue unless a question in it blocks the work. **Skip the plan for small tasks** (a small bug fix, a regression revert, adding tests, a typo or a short docs change): state the goal in one line and go.
 
