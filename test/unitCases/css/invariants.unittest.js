@@ -85,11 +85,30 @@ const cssCommentText = (source, start, end) =>
 const numberType = (numeric) => (/[.eE]/.test(numeric) ? "number" : "integer");
 
 /**
+ * @param {string} source a stylesheet
+ * @param {number} start where a string token starts, at its quote
+ * @param {number} end where it ends
+ * @returns {number} where its value ends: before the closing quote, if any
+ */
+const stringValueEnd = (source, start, end) => {
+	if (
+		end - start < 2 ||
+		source.charCodeAt(end - 1) !== source.charCodeAt(start)
+	) {
+		return end;
+	}
+	let escapes = 0;
+	while (source.charCodeAt(end - 2 - escapes) === 0x5c) escapes++;
+	return escapes % 2 === 0 ? end - 1 : end;
+};
+
+/**
  * Every token the public CSS tokenizer (`readToken`) reads from the start, as
  * one line: each token's kind and offset ranges, then where reading stopped.
- * A comment adds its text's range and opener, a url its content's range, a
- * dimension its unit's, a number, percentage or dimension its type flag and an
- * id hash `#`.
+ * A token whose value is part of its text adds the value's range (a comment's
+ * text, a string's, a url's content, a hash's or at-keyword's name, a
+ * function's, a percentage's number, a dimension's number and unit), a comment
+ * its opener, a number, percentage or dimension its type flag and an id hash `#`.
  * @param {string} source a stylesheet
  * @returns {string} the token line
  */
@@ -112,15 +131,25 @@ const tokenLine = (source) => {
 		let flag = "";
 		if (type === parser.TokenType.Url) {
 			ranges.push(read.contentStart, read.contentEnd);
+		} else if (type === parser.TokenType.String) {
+			ranges.push(start + 1, stringValueEnd(source, start, end));
+		} else if (type === parser.TokenType.BadString) {
+			ranges.push(start + 1, end);
+		} else if (type === parser.TokenType.Function) {
+			ranges.push(start, end - 1);
+		} else if (type === parser.TokenType.AtKeyword) {
+			ranges.push(start + 1, end);
+		} else if (type === parser.TokenType.Hash) {
+			ranges.push(start + 1, end);
+			if (read.isId) flag = "#";
 		} else if (type === parser.TokenType.Dimension) {
-			ranges.push(read.unitStart, end);
+			ranges.push(start, read.unitStart, read.unitStart, end);
 			flag = numberType(source.slice(start, read.unitStart));
 		} else if (type === parser.TokenType.Percentage) {
+			ranges.push(start, end - 1);
 			flag = numberType(source.slice(start, end - 1));
 		} else if (type === parser.TokenType.Number) {
 			flag = numberType(source.slice(start, end));
-		} else if (type === parser.TokenType.Hash && read.isId) {
-			flag = "#";
 		}
 		out.push(
 			tokenText(/** @type {string} */ (KIND_TEXT.get(type)), ranges, flag)
