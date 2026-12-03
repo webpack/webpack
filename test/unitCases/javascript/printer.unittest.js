@@ -1751,7 +1751,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 			);
 			expect(codes[0]).toContain("{x:1,");
 			expect(nameCache).toEqual({
-				props: { props: { $zFooBar: "x", $zBazQux: "o", $zOther: "p" } }
+				props: { props: { $zFooBar: "x", $zBazQux: "o", $zOther: "u" } }
 			});
 			expect(codes.map(runProgram)).toEqual(["1 2", "3 4"]);
 		});
@@ -1791,11 +1791,11 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 						mangle: { properties: {} },
 						nameCache: { props: { props: { zFoo: "x" } } }
 					},
-					"var o={o:1,l:2};console.log(o.o,o.l);"
+					"var o={o:1,u:2};console.log(o.o,o.u);"
 				],
 				[
 					{ mangle: { properties: true }, nameCache: { vars: {} } },
-					"var o={o:1,l:2};console.log(o.o,o.l);"
+					"var o={o:1,u:2};console.log(o.o,o.u);"
 				]
 			])) {
 				const { code } = minifyOnePass(source, { compress: {}, ...options });
