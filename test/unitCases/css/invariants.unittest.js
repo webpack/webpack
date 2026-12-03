@@ -19,6 +19,7 @@ const {
 	declaresPrint,
 	enumValue,
 	fixtures,
+	isStackOverflow,
 	printOptions,
 	readPrint,
 	readRun,
@@ -76,43 +77,97 @@ const cssCommentText = (source, start, end) =>
 		end - start >= 4 && source.startsWith("*/", end - 2) ? end - 2 : end
 	);
 
-/**
- * The type flag CSS Syntax §4.3.3 gives a number, percentage or dimension:
- * `number` where its numeric part has a `.` or an exponent.
- * @param {string} numeric the numeric part, without unit or `%`
- * @returns {string} `integer` or `number`
- */
-const numberType = (numeric) => (/[.eE]/.test(numeric) ? "number" : "integer");
+/** @type {Map<number, number>} */
+const NODE_TYPE_OF_TOKEN = new Map(
+	Object.entries(parser.TokenType)
+		.filter(([name]) => name in parser.NodeType)
+		.map(([name, type]) => [
+			type,
+			parser.NodeType[/** @type {keyof typeof parser.NodeType} */ (name)]
+		])
+);
 
 /**
- * @param {string} source a stylesheet
- * @param {number} start where a string token starts, at its quote
- * @param {number} end where it ends
- * @returns {number} where its value ends: before the closing quote, if any
+ * What the tree reader says of a node a token became: the ranges of its parts,
+ * value then name, where they are not the whole token, and its flag.
+ * @param {number} node the node
+ * @param {number} shift what to add to its offsets
+ * @returns {{ ranges: number[], flag: string }} its parts and flag
  */
-const stringValueEnd = (source, start, end) => {
-	if (
-		end - start < 2 ||
-		source.charCodeAt(end - 1) !== source.charCodeAt(start)
-	) {
-		return end;
+const nodeFacts = (node, shift) => {
+	const { A, Flag, NodeType, Part } = parser;
+	/** @type {number[]} */
+	const ranges = [];
+	const [start, end] = A.range(node);
+	for (const part of [Part.value, Part.name]) {
+		const range = A.rangeOf(part, node);
+		if (range !== null && (range[0] !== start || range[1] !== end)) {
+			ranges.push(range[0] + shift, range[1] + shift);
+		}
 	}
-	let escapes = 0;
-	while (source.charCodeAt(end - 2 - escapes) === 0x5c) escapes++;
-	return escapes % 2 === 0 ? end - 1 : end;
+	const type = A.type(node);
+	let flag = "";
+	if (
+		type === NodeType.Number ||
+		type === NodeType.Percentage ||
+		type === NodeType.Dimension
+	) {
+		flag = A.flag(Flag.integer, node) ? "integer" : "number";
+	} else if (A.flag(Flag.id, node)) {
+		flag = "#";
+	}
+	return { ranges, flag };
+};
+
+/**
+ * What the tree reader says of every node a list-of-component-values parse of
+ * the source builds, keyed `start:type`; read at once, as the next parse
+ * reuses the nodes. A source deeper than the parser's stack gives none.
+ * @param {string} source a stylesheet
+ * @returns {Map<string, { ranges: number[], flag: string }>} each node's parts and flag
+ */
+const factsByStart = (source) => {
+	const { A, Field } = parser;
+	const fieldIds = Object.values(Field);
+	/** @type {Map<string, { ranges: number[], flag: string }>} */
+	const facts = new Map();
+	/** @type {number[]} */
+	let work;
+	try {
+		work = [...parseAListOfComponentValues(source, 0, {})];
+	} catch (err) {
+		if (!isStackOverflow(err)) throw err;
+		return facts;
+	}
+	/** @type {Set<number>} */
+	const seen = new Set();
+	while (work.length > 0) {
+		const node = /** @type {number} */ (work.pop());
+		// A function's arguments are both its children and its field's items.
+		if (seen.has(node)) continue;
+		seen.add(node);
+		facts.set(`${A.start(node)}:${A.type(node)}`, nodeFacts(node, 0));
+		for (const child of A.children(node)) work.push(child);
+		for (const id of fieldIds) {
+			for (let i = 0, count = A.fieldCount(id, node); i < count; i++) {
+				work.push(A.field(i, id, node));
+			}
+		}
+	}
+	return facts;
 };
 
 /**
  * Every token the public CSS tokenizer (`readToken`) reads from the start, as
  * one line: each token's kind and offset ranges, then where reading stopped.
- * A token whose value is part of its text adds the value's range (a comment's
- * text, a string's, a url's content, a hash's or at-keyword's name, a
- * function's, a percentage's number, a dimension's number and unit), a comment
- * its opener, a number, percentage or dimension its type flag and an id hash `#`.
+ * A token adds what the tree reader says of its node (`nodeFacts`), from the
+ * whole source's parse or, where that has no such node (a NUL the parse reads
+ * as U+FFFD joins tokens), its own; a comment adds its text's range and opener.
  * @param {string} source a stylesheet
  * @returns {string} the token line
  */
 const tokenLine = (source) => {
+	const facts = factsByStart(source);
 	/** @type {string[]} */
 	const out = [];
 	const token = /** @type {MutableToken} */ ({});
@@ -126,33 +181,21 @@ const tokenLine = (source) => {
 			out.push(cssCommentText(source, start, end));
 			continue;
 		}
-		/** @type {number[]} */
-		const ranges = [start, end];
-		let flag = "";
-		if (type === parser.TokenType.Url) {
-			ranges.push(read.contentStart, read.contentEnd);
-		} else if (type === parser.TokenType.String) {
-			ranges.push(start + 1, stringValueEnd(source, start, end));
-		} else if (type === parser.TokenType.BadString) {
-			ranges.push(start + 1, end);
-		} else if (type === parser.TokenType.Function) {
-			ranges.push(start, end - 1);
-		} else if (type === parser.TokenType.AtKeyword) {
-			ranges.push(start + 1, end);
-		} else if (type === parser.TokenType.Hash) {
-			ranges.push(start + 1, end);
-			if (read.isId) flag = "#";
-		} else if (type === parser.TokenType.Dimension) {
-			ranges.push(start, read.unitStart, read.unitStart, end);
-			flag = numberType(source.slice(start, read.unitStart));
-		} else if (type === parser.TokenType.Percentage) {
-			ranges.push(start, end - 1);
-			flag = numberType(source.slice(start, end - 1));
-		} else if (type === parser.TokenType.Number) {
-			flag = numberType(source.slice(start, end));
+		const nodeType = NODE_TYPE_OF_TOKEN.get(type);
+		let fact =
+			nodeType === undefined ? undefined : facts.get(`${start}:${nodeType}`);
+		if (fact === undefined && nodeType !== undefined) {
+			const alone = parseAComponentValue(source.slice(start, end), 0, {});
+			if (alone !== undefined && parser.A.type(alone) === nodeType) {
+				fact = nodeFacts(alone, start);
+			}
 		}
 		out.push(
-			tokenText(/** @type {string} */ (KIND_TEXT.get(type)), ranges, flag)
+			tokenText(
+				/** @type {string} */ (KIND_TEXT.get(type)),
+				fact === undefined ? [start, end] : [start, end, ...fact.ranges],
+				fact === undefined ? "" : fact.flag
+			)
 		);
 	}
 	out.push(`end=${pos}`);
