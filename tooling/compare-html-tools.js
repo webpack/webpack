@@ -84,12 +84,13 @@ const ROOT = path.resolve(__dirname, "..");
 const CACHE_NAME = "html-tool-comparison";
 const CACHE = path.join(ROOT, "node_modules/.cache", CACHE_NAME);
 const MODULES = path.join(CACHE, "node_modules");
-const load = loaderFor(CACHE);
 
 const setup = () => installPackages(CACHE_NAME);
 /**
- * The parse5 node shape this walk reads. parse5 ships its own types, but it is
- * installed outside the repo (see `setup`), so tsc cannot resolve them.
+ * The parse5 node shape this walk reads. parse5 ships its own types, but the
+ * version compared is installed outside the repo (see `setup`), so tsc cannot
+ * resolve them; the copy hoisted into the repo is another major, pulled in
+ * only as a loader's dependency.
  * @typedef {object} Parse5Node
  * @property {string} nodeName
  * @property {string=} tagName
@@ -104,8 +105,52 @@ const setup = () => installPackages(CACHE_NAME);
  * @property {Parse5Node=} content a `<template>`'s document fragment
  * @property {{ startOffset: number, endOffset: number }=} sourceCodeLocation where it was written, when asked for
  */
-/** @typedef {{ parse: (html: string, options?: { sourceCodeLocationInfo: boolean, scriptingEnabled: boolean }) => Parse5Node }} Parse5 */
+/** @typedef {{ parse: (html: string, options?: { sourceCodeLocationInfo: boolean, scriptingEnabled: boolean }) => Parse5Node, serialize: (node: Parse5Node) => string }} Parse5 */
 /** @import { HtmlPath, HtmlParseOptions } from "../lib/html/syntax-parser.js" */
+/** @import { PackageLoader, ToolOutput } from "./compare-tools-harness.js" */
+
+// The packages below have no types in the repo (they install into the cache
+// alone), so each is described by only what this file calls and reads.
+
+/** @typedef {{ parse: (markdown: string) => string }} Marked `marked`'s synchronous renderer */
+/** @typedef {{ type: string }} DomNode a domhandler node, handed from htmlparser2 to dom-serializer unread */
+/** @typedef {{ parseDocument: (html: string) => DomNode }} Htmlparser2 */
+/** @typedef {(node: DomNode) => string} DomRender dom-serializer's `render` */
+/** @typedef {DomRender & { default?: DomRender }} DomSerializer the CommonJS export, `default` as well where it has one */
+/** @typedef {{ parse: (html: string) => ToolOutput }} NodeHtmlParser its root element is only printed */
+/** @typedef {{ parseHTML: (html: string) => { document: ToolOutput } }} Linkedom */
+/** @typedef {{ parse: (html: string) => { rootNodes: ToolOutput[] } }} AngularHtmlParser */
+/** @typedef {{ html: (source: string) => string }} JsBeautify */
+/** @typedef {{ exports: { ".": { import: string } } }} HtmlMinifierNextManifest the `exports` entry this file imports by URL */
+/** @typedef {Record<string, boolean>} MinifierFlags a minifier's options, every one a switch */
+/** @typedef {{ minify: (html: string, options: MinifierFlags) => Promise<string> }} HtmlMinifier html-minifier-terser, and html-minifier-next its fork */
+/** @typedef {{ minify: (source: Buffer, options: MinifierFlags) => Buffer }} MinifyHtml */
+/** @typedef {Record<string, boolean | number | string | Record<string, boolean | number | string>>} HtmlnanoPreset */
+/** @typedef {{ process: (html: string, options: HtmlnanoPreset, preset: HtmlnanoPreset) => Promise<{ html: string }>, presets: { safe: HtmlnanoPreset, max: HtmlnanoPreset } }} Htmlnano */
+/** @typedef {{ minify: (source: Buffer, options: Record<string, boolean | string>) => Promise<{ code: string }> }} SwcHtml */
+
+/**
+ * What each package this file loads from the cache exports.
+ * @typedef {{
+ *   "@minify-html/node": MinifyHtml,
+ *   "@swc/html": SwcHtml,
+ *   "angular-html-parser": AngularHtmlParser,
+ *   "dom-serializer": DomSerializer,
+ *   "html-minifier-next/package.json": HtmlMinifierNextManifest,
+ *   "html-minifier-terser": HtmlMinifier,
+ *   htmlnano: Htmlnano,
+ *   htmlparser2: Htmlparser2,
+ *   "js-beautify": JsBeautify,
+ *   linkedom: Linkedom,
+ *   marked: { marked: Marked },
+ *   "node-html-parser": NodeHtmlParser,
+ *   parse5: Parse5,
+ *   prettier: typeof import("prettier")
+ * }} HtmlPackages
+ */
+
+/** @type {PackageLoader<HtmlPackages>} */
+const load = loaderFor(CACHE);
 
 // An app shell, whose weight is inline critical CSS and form markup: without
 // it no fixture carries a `<style>`, a `srcset` or a boolean attribute.
@@ -506,10 +551,12 @@ const fixtures = async () => {
 const TOOLS = [
 	{
 		// `process` with no mode walks the whole document and prints nothing,
-		// which is exactly the parse stage.
+		// which is exactly the parse stage. It hands back `undefined`, which the
+		// harness holds and never reads: a parse's output is not reported.
 		name: "webpack",
 		stage: "parse",
-		create: () => (html) => new SourceProcessor().process(html)
+		create: () => (html) =>
+			/** @type {ToolOutput} */ (new SourceProcessor().process(html))
 	},
 	{
 		name: "parse5",
@@ -637,10 +684,16 @@ const TOOLS = [
 			// ESM only, so the entry its own manifest names is imported by URL —
 			// a bare specifier would resolve against this file, not the cache.
 			const manifest = load("html-minifier-next/package.json");
-			const loading = import(
-				pathToFileURL(
-					path.join(MODULES, "html-minifier-next", manifest.exports["."].import)
-				).href
+			const loading = /** @type {Promise<HtmlMinifier>} */ (
+				import(
+					pathToFileURL(
+						path.join(
+							MODULES,
+							"html-minifier-next",
+							manifest.exports["."].import
+						)
+					).href
+				)
 			);
 			return async (html) => (await loading).minify(html, {});
 		}
@@ -650,10 +703,16 @@ const TOOLS = [
 		stage: "minify",
 		create: () => {
 			const manifest = load("html-minifier-next/package.json");
-			const loading = import(
-				pathToFileURL(
-					path.join(MODULES, "html-minifier-next", manifest.exports["."].import)
-				).href
+			const loading = /** @type {Promise<HtmlMinifier>} */ (
+				import(
+					pathToFileURL(
+						path.join(
+							MODULES,
+							"html-minifier-next",
+							manifest.exports["."].import
+						)
+					).href
+				)
 			);
 			// html-minifier-terser's options plus the four this fork adds that leave
 			// the page alone; `removeUnusedCSS` and `minifySVG` change what renders.
@@ -967,7 +1026,7 @@ const doctypeOf = (name, publicId, systemId) =>
  * @returns {TreeEvents} what it says
  */
 const parse5Tree = (html, scripting = false) => {
-	const parse5 = /** @type {Parse5} */ (load("parse5"));
+	const parse5 = load("parse5");
 	const events = new TreeEvents();
 	// Decoding strips a byte order mark before tree construction sees the text;
 	// parse5 is handed text, so it would otherwise read one as content.
@@ -1551,7 +1610,7 @@ const main = async () => {
 	// seconds whether or not there is anything to compare against yet.
 	await reportInvariants();
 	await setup();
-	const parse5 = /** @type {Parse5} */ (load("parse5"));
+	const parse5 = load("parse5");
 	for (const [label, html] of await fixtures()) {
 		if (!wantedFixture(label)) {
 			continue;
@@ -1661,7 +1720,7 @@ const reportInvariantsOnly = async () => {
 // it is named, so reading the dispatch is reading the whole table. `--setup`
 // installs the fixtures and stops, without paying for the comparison.
 const RUNNERS = new Map(
-	/** @type {[string, () => Promise<unknown>][]} */ ([
+	/** @type {[string, () => Promise<string | void>][]} */ ([
 		["--measure", measure.bind(null, TOOLS)],
 		["--setup", setup],
 		["--invariants", reportInvariantsOnly]
@@ -1671,7 +1730,7 @@ const RUNNERS = new Map(
 /**
  * Runs the entry point the mode names, defaulting to the whole comparison.
  * @param {string=} mode which entry point to run
- * @returns {Promise<unknown>} what that entry point resolves to
+ * @returns {Promise<string | void>} what that entry point resolves to: the cache directory for `--setup`, nothing for the rest
  */
 const runMode = (mode = "") => (RUNNERS.get(mode) || main)();
 
