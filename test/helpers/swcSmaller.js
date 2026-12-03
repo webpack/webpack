@@ -41,7 +41,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2476",
 			"terser compress: global_defs/mixed",
 			"terser compress: loops/keep_collapse_const_in_own_block_scope_2",
-			"swc minifier: fixture/issues/10938/input.js",
 			"swc minifier: fixture/issues/12565/while_body/input.js",
 			"swc minifier: fixture/issues/8228/input.js",
 			"swc minifier: fixture/issues/8923/input.js",
@@ -113,7 +112,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: reduce_vars/issue_2423_5",
 			"terser compress: reduce_vars/issue_2423_6",
 			"terser compress: reduce_vars/defun_var_3",
-			"terser compress: reduce_vars/issue_2757_1",
 			"terser compress: reduce_vars/issue_2757_2",
 			"terser compress: reduce_vars/chained_assignments",
 			"terser compress: reduce_vars/issue_3042_2",
@@ -709,10 +707,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/pr` tests cover",
-		[
-			"swc minifier: fixture/pr/6169/1/input.js",
-			"swc minifier: fixture/pr/7856/1/input.js"
-		]
+		["swc minifier: fixture/pr/6169/1/input.js"]
 	],
 	[
 		"block scoping: a block of `let` declarations kept where the rival flattens it, renaming the names it would shadow, or the reverse",
