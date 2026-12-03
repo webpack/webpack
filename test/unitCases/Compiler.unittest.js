@@ -280,7 +280,7 @@ describe("Compiler", () => {
 		});
 	});
 
-	it("should rewrite an immutable asset whose file on disk was cut short", (done) => {
+	it("should write an immutable asset aside and move it into place", (done) => {
 		const webpack = require("../..");
 
 		compiler = webpack({
@@ -290,21 +290,37 @@ describe("Compiler", () => {
 			output: { path: "/directory", filename: "bundle.js" },
 			plugins: [emitAssetWithFileAttributes({ immutable: true })]
 		});
-		const volume = new Volume();
-		const outputFileSystem = createFsFromVolume(volume);
-		// left by a build stopped while writing it
-		volume.fromJSON({ "/directory/stamped.txt": "stamp" });
+		const outputFileSystem = createFsFromVolume(new Volume());
+		/** @type {string[]} */
+		const written = [];
+		const writeFile =
+			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+				/** @type {unknown} */ (outputFileSystem.writeFile)
+			);
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (outputFileSystem)
+				/** @type {unknown} */ ({
+					...outputFileSystem,
+					/** @type {typeof writeFile} */
+					writeFile: (file, data, callback) => {
+						written.push(String(file));
+						writeFile(file, data, callback);
+					}
+				})
 			);
-		compiler.run((err, stats) => {
+		compiler.run((err) => {
 			if (err) return done(err);
+			// a file the build may keep unread is never cut short under its name
+			expect(written).not.toContain("/directory/stamped.txt");
 			expect(
-				/** @type {import("../../").Stats} */ (
-					stats
-				).compilation.emittedAssets.has("stamped.txt")
+				written.some((file) => file.startsWith("/directory/stamped.txt."))
 			).toBe(true);
+			// one that is not is written in place
+			expect(written).toContain("/directory/bundle.js");
+			expect(outputFileSystem.readdirSync("/directory").sort()).toEqual([
+				"bundle.js",
+				"stamped.txt"
+			]);
 			expect(
 				outputFileSystem.readFileSync("/directory/stamped.txt", "utf8")
 			).toBe("stamped");
@@ -312,7 +328,51 @@ describe("Compiler", () => {
 		});
 	});
 
-	it("should keep an immutable asset whose file on disk has its size", (done) => {
+	it("should leave no immutable asset cut short when writing it fails", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		const writeFile =
+			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+				/** @type {unknown} */ (outputFileSystem.writeFile)
+			);
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ ({
+					...outputFileSystem,
+					/** @type {typeof writeFile} */
+					writeFile: (file, data, callback) => {
+						if (!String(file).startsWith("/directory/stamped.txt")) {
+							return writeFile(file, data, callback);
+						}
+						// as a full disk does: part of it is written, then it fails
+						writeFile(file, "stamp", () => {
+							callback(new Error("no space left on device"));
+						});
+					}
+				})
+			);
+		compiler.run((err) => {
+			expect(/** @type {Error} */ (err).message).toBe(
+				"no space left on device"
+			);
+			expect(
+				outputFileSystem
+					.readdirSync("/directory")
+					.filter((file) => String(file).startsWith("stamped.txt"))
+			).toEqual([]);
+			done();
+		});
+	});
+
+	it("should keep an immutable asset whose file is on disk", (done) => {
 		const webpack = require("../..");
 
 		compiler = webpack({
