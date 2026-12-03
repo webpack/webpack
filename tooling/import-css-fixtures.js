@@ -13,6 +13,7 @@
 //   git clone --depth 1 https://github.com/postcss/postcss-parser-tests <postcss>
 //   node tooling/import-css-fixtures.js <css-tree> <postcss>
 
+/** @import { JsonValue } from "../lib/fs/fs.js" */
 const { execFileSync } = require("child_process");
 const crypto = require("crypto");
 const fs = require("fs");
@@ -71,10 +72,34 @@ const filesIn = (dir) => {
 };
 
 /**
- * @param {string} file a JSON file
- * @returns {EXPECTED_ANY} its contents
+ * A css-tree `fixtures/ast` test: an input and the options it parses with.
+ * @typedef {object} AstTest
+ * @property {string} source the input
+ * @property {Record<string, string>=} options its parse options
  */
-const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+
+/**
+ * A css-tree `fixtures/tokenize` file: inputs that tokenize, and ones that do not.
+ * @typedef {object} TokenizeFixture
+ * @property {(string | { value: string })[]=} valid inputs that tokenize
+ * @property {(string | { value: string })[]=} invalid inputs that do not
+ */
+
+/**
+ * A css-tree `fixtures/definition-syntax-match` test: values a definition matches, and does not.
+ * @typedef {object} MatchTest
+ * @property {string[]=} valid values it matches
+ * @property {string[]=} invalid values it does not
+ * @property {Record<string, JsonValue>=} matchResult the match tree of each value
+ */
+
+/**
+ * @template T
+ * @param {string} file a JSON file
+ * @returns {T} its contents, as the fixture format gives them
+ */
+const readJson = (file) =>
+	/** @type {T} */ (JSON.parse(fs.readFileSync(file, "utf8")));
 
 /**
  * @param {string} text an input
@@ -96,7 +121,9 @@ const cssTree = (root) => {
 		const wrap = CONTEXTS[context];
 		if (wrap === undefined) throw new Error(`unknown context ${context}`);
 		for (const file of filesIn(path.join(ast, context))) {
-			for (const value of Object.values(readJson(file))) {
+			/** @type {Record<string, AstTest | AstTest[]>} */
+			const tests = readJson(file);
+			for (const value of Object.values(tests)) {
 				for (const test of Array.isArray(value) ? value : [value]) {
 					const css = wrap(test.source, test.options || {});
 					out.push([`css-tree-${kebab(context)}-${hash(css)}`, css]);
@@ -105,6 +132,7 @@ const cssTree = (root) => {
 		}
 	}
 	for (const file of filesIn(path.join(fixtures, "tokenize"))) {
+		/** @type {TokenizeFixture} */
 		const tests = readJson(file);
 		for (const test of [...(tests.valid || []), ...(tests.invalid || [])]) {
 			const css = typeof test === "string" ? test : test.value;
@@ -113,7 +141,9 @@ const cssTree = (root) => {
 	}
 	// Values matched against a value definition, each as a declaration's.
 	for (const file of filesIn(path.join(fixtures, "definition-syntax-match"))) {
-		for (const test of Object.values(readJson(file))) {
+		/** @type {Record<string, MatchTest>} */
+		const tests = readJson(file);
+		for (const test of Object.values(tests)) {
 			const values = [
 				...(test.valid || []),
 				...(test.invalid || []),
@@ -148,9 +178,9 @@ const postcssParserTests = (root) => {
 		const css = fs.readFileSync(path.join(cases, file), "utf8");
 		out.push([`postcss-parser-tests-${path.basename(file, ".css")}`, css]);
 	}
-	for (const [name, css] of Object.entries(
-		readJson(path.join(root, "extra-cases.json"))
-	)) {
+	/** @type {Record<string, string>} */
+	const extraCases = readJson(path.join(root, "extra-cases.json"));
+	for (const [name, css] of Object.entries(extraCases)) {
 		out.push([`postcss-parser-tests-${name}`, css]);
 	}
 	return out;

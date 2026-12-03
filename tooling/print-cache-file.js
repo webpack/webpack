@@ -7,6 +7,8 @@ const FileMiddleware = require("../lib/serialization/FileMiddleware");
 const Serializer = require("../lib/serialization/Serializer");
 const SerializerMiddleware = require("../lib/serialization/SerializerMiddleware");
 
+/** @import { PrimitiveSerializableType } from "../lib/serialization/types.js" */
+
 /** @typedef {{ size: number, lazySize: number }} SizeInfo */
 
 const binaryMiddleware = new BinaryMiddleware();
@@ -49,7 +51,7 @@ const ESCAPE_END_OBJECT = true;
 const ESCAPE_UNDEFINED = false;
 
 /**
- * @param {EXPECTED_ANY[]} data data
+ * @param {PrimitiveSerializableType[]} data data the cache file holds
  * @param {string} indent indent
  * @returns {Promise<void>} promise
  */
@@ -67,7 +69,8 @@ const printData = async (data, indent) => {
 				await printData(innerData, `${indent}  `);
 				console.log(`${indent}}`);
 			} else {
-				console.log(`${indent}= ${b.toString("hex")}`);
+				// a list starting with a buffer holds only buffers and lazy parts
+				console.log(`${indent}= ${/** @type {Buffer} */ (b).toString("hex")}`);
 			}
 		}
 		return;
