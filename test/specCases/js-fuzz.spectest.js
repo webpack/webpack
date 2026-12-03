@@ -192,7 +192,7 @@ const randomOptions = (random) => {
 
 // V8 reads every argument before an unparenthesized array destructuring
 // assignment as a pattern, refusing `f(a += 1, [b] = c)` and `f([...a, b], [c]
-// = d)` though the spec allows both and terser writes them alike.
+// = d)` though the spec allows both and the printer writes them alike.
 const V8_ARGUMENTS_AS_PATTERN = "V8 reads the arguments as a pattern";
 
 // Outputs the spec allows that the engine refuses, by the message it refuses
@@ -295,7 +295,7 @@ const identifierAt = (code, offset) => {
  * @param {string} code the output
  * @param {string} source the source
  * @param {string} map the source map
- * @param {boolean=} named whether names are checked: terser maps a method's
+ * @param {boolean=} named whether names are checked: the printer maps a method's
  * name at the key's end, so a map read in names the token before it
  * @returns {string | undefined} the misfit
  */
@@ -321,7 +321,7 @@ const sourceMapMisfit = (code, source, map, named = true) => {
 			}
 			if (name === undefined || !named) continue;
 			const at = /** @type {number} */ (originalColumn);
-			// terser maps a computed key's `[` under the key's name too.
+			// The printer maps a computed key's `[` under the key's name too.
 			if (text[at] === "[") continue;
 			// A quoted key is mapped by its text, a private name without its `#`.
 			const quoted = /^(["'])(.*?)\1/.exec(text.slice(at));
@@ -564,7 +564,7 @@ const normalize = (node, tagged) => {
 		);
 		delete out.shorthand;
 	}
-	// An anonymous function or class exported as a value, printed bare as terser
+	// An anonymous function or class exported as a value, printed bare as the printer
 	// prints it, reads back as the declaration it can only differ from in hoisting.
 	if (
 		source.type === "ExportDefaultDeclaration" &&

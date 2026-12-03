@@ -3641,7 +3641,7 @@ declare interface CommentSyntax {
 }
 
 /**
- * A comment the minifier asks a condition about, in the shape terser hands one.
+ * A comment the minifier asks a condition about, in the shape a `comments` callback is handed one.
  */
 declare interface CommentToken {
 	value: string;
@@ -4768,7 +4768,7 @@ type ComplexSerializableType =
 	| (() => ComplexSerializableType[] | Promise<ComplexSerializableType[]>);
 
 /**
- * terser's compress options, defaulted, as the compressor reads them.
+ * The compress options, defaulted, as the compressor reads them.
  */
 declare interface CompressOptions {
 	/**
@@ -9286,7 +9286,7 @@ declare interface DotenvPluginOptions {
 }
 
 /**
- * terser's `mangle` options, as terser's `minify` defaults them.
+ * `mangle` options, as `minify` defaults them.
  */
 declare interface DriverMangleOptions {
 	/**
@@ -13092,7 +13092,7 @@ type GivenCompressOptions = Omit<Partial<CompressOptions>, "globalDefs"> & {
 	TerserOnlyCompressOptions;
 
 /**
- * terser's `format` options as a caller gives them; `sourceMap` is left out,
+ * `format` options as a caller gives them; `sourceMap` is left out,
  * as the minify writes a map from the `SourceProcessor`'s `source` option.
  */
 declare interface GivenFormatOptions {
@@ -19978,7 +19978,7 @@ declare interface JavascriptReadOptions {
 	sourceType?: "module" | "commonjs" | "script" | "event-handler";
 
 	/**
-	 * terser's format options a print reads, as `minify` reads them under `format`
+	 * the format options a print reads, as `minify` reads them under `format`
 	 */
 	format?: GivenFormatOptions;
 
@@ -20494,7 +20494,7 @@ declare class JsonpTemplatePlugin {
 }
 
 /**
- * a comment as a `comments` callback is handed it: terser's comment token, its offset, line from 1 and column from 0, whether a line break comes before it, and the file it was read from
+ * a comment as a `comments` callback is handed it: the comment token, its offset, line from 1 and column from 0, whether a line break comes before it, and the file it was read from
  */
 declare interface KeptComment {
 	type: "comment1" | "comment2" | "comment3" | "comment4";
@@ -22576,8 +22576,8 @@ declare abstract class MinifierLabel {
 }
 
 /**
- * One name declared in one scope, or a global: terser's `SymbolDef`, less
- * what only terser's compressor reads.
+ * One name declared in one scope, or a global: `SymbolDef`, less
+ * what only the printer's compressor reads.
  */
 declare abstract class MinifierVariable extends Variable {
 	kind: number;
@@ -29759,7 +29759,7 @@ declare interface ProgressPluginOptionsProgressBarBranch3Object {
 }
 
 /**
- * terser's `mangle.properties` options, as `propertyNames` defaults them.
+ * `mangle.properties` options, as `propertyNames` defaults them.
  */
 declare interface PropertyMangleOptions {
 	/**
@@ -37153,7 +37153,7 @@ declare interface TerserMangleAliases {
 }
 
 /**
- * terser's `compress` options webpack's printer does not read: terser runs
+ * `compress` options webpack's printer does not read: terser runs
  * them outside `futureDefaults`, and the printer passes them by.
  */
 declare interface TerserOnlyCompressOptions {
@@ -37657,7 +37657,7 @@ type TreeNode<T extends string> = number & { readonly treeNode?: T };
 
 /**
  * Where each node of a `SyntaxTree` starts and ends among its parse's tokens,
- * and what terser's conversion makes of it, by node.
+ * and what the tree conversion makes of it, by node.
  */
 declare interface TreeTokens {
 	/**
@@ -37671,7 +37671,7 @@ declare interface TreeTokens {
 	ends: Int32Array;
 
 	/**
-	 * each node's `NodeType`, as terser's conversion types it
+	 * each node's `NodeType`, as the original's conversion types it
 	 */
 	types: Uint8Array;
 

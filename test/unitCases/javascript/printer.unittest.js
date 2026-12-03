@@ -894,7 +894,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 				}
 			)
 		).toMatchSnapshot();
-		// As terser walks a chain to its root, one on a `console` member goes too, but `bind` makes a function.
+		// Walking a chain to its root, one on a `console` member goes too, but `bind` makes a function.
 		expect(
 			print(
 				fixture(
@@ -1590,7 +1590,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 				{ format: { inline_script: false } },
 				'f(`<D s={${p.s}} />\\nOnly ${m}.\\n\\nEnd.`),f(`a<${`/script>${x}`}`),f(`a<!${`-- ${x}`}`),f(`a--> ${x}`),f(`a<${x}/script>`),f(`${`a${x}<`}/script `),f(`<!-- ${x}b`),f(`a${x}<!-- b`),f(`a<!${--x}${y}`),f(`a<!--${x}`),f(`a--!> ${x}`),f(`</script>${x}!${y}`),f(x+"</script/");'
 			],
-			// A reserved list may be a set, as terser reads it; anything else reserves nothing.
+			// A reserved list may be a set; anything else reserves nothing.
 			[
 				fixture(
 					"javascript",
@@ -3029,7 +3029,7 @@ describe("one-pass minify, family J round 6", () => {
 			ecma: 2020,
 			mangle: false
 		};
-		// terser's `pure_funcs`: the call goes, a call or a member read in its arguments stays; a returned one stays whole.
+		// `pure_funcs`: the call goes, a call or a member read in its arguments stays; a returned one stays whole.
 		expect(
 			minifyOnePass(fixture("javascript", "one-pass-j3-1"), options).code
 		).toMatchSnapshot();
@@ -3337,7 +3337,7 @@ describe("one-pass minify, family P round 7", () => {
 	it("should drop a directive no engine reads", () => {
 		const source = fixture("javascript", "one-pass-p4-5");
 		const { code } = minifyOnePass(source, { compress: {}, mangle: false });
-		// terser's `directives`: `use strict` and `use asm` stay, as does one spelled with escapes.
+		// `directives`: `use strict` and `use asm` stay, as does one spelled with escapes.
 		expect(code).toMatchSnapshot();
 		expect(runProgram(code)).toBe(runProgram(source));
 	});
@@ -3507,7 +3507,7 @@ describe("one-pass minify, family S round 8", () => {
 		// Only a call or a tag of a function shows nothing of its name, but through `arguments.callee`; a class's static block reads its own.
 		expect(code).toMatchSnapshot();
 		expect(runProgram(code)).toBe(runProgram(source));
-		// Under the defaults, as terser, no name is promised: the old folds stay.
+		// Under the defaults no name is promised: the old folds stay.
 		expect(minifyOnePass(source, folds).code).toMatchSnapshot();
 	});
 
@@ -3517,7 +3517,7 @@ describe("one-pass minify, family S round 8", () => {
 		// The default folds it, the value taking no parentheses the assignment took.
 		expect(code).toMatchSnapshot();
 		expect(runProgram(code)).toBe(runProgram(source));
-		// Under the defaults, as terser, no name is promised: the old folds stay.
+		// Under the defaults no name is promised: the old folds stay.
 		expect(minifyOnePass(source, folds).code).toMatchSnapshot();
 	});
 
@@ -3527,7 +3527,7 @@ describe("one-pass minify, family S round 8", () => {
 		// Where the test and the part going are no longer than `(0,)`, the expression stays; a computed key or an element names nothing; a known test keeps a function or class unnamed in either mode.
 		expect(code).toMatchSnapshot();
 		expect(runProgram(code)).toBe(runProgram(source));
-		// Under the defaults, as terser, no name is promised: the old folds stay.
+		// Under the defaults no name is promised: the old folds stay.
 		expect(minifyOnePass(source, folds).code).toMatchSnapshot();
 		const modules = {
 			compress: { keepFnames: true, keepClassnames: true },
@@ -3614,7 +3614,7 @@ describe("one-pass minify, family S round 8", () => {
 		const { code } = minifyOnePass(source, keeps);
 		expect(code).toMatchSnapshot();
 		expect(runProgram(code)).toBe(runProgram(source));
-		// Under the defaults, as terser, no name is promised: the old folds stay.
+		// Under the defaults no name is promised: the old folds stay.
 		expect(minifyOnePass(source, folds).code).toMatchSnapshot();
 	});
 

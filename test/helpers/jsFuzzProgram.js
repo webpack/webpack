@@ -198,7 +198,7 @@ const REGEXP_SUBJECTS = [
 	'"/"'
 ];
 const TYPEOF_OUTCOMES = ["function", "undefined", "string", "number", "object"];
-// BigInts meet only each other: the compressor, as terser's, drops arithmetic
+// BigInts meet only each other: the compressor drops arithmetic
 // nobody reads, though mixing them with numbers throws.
 const BIGINTS = ["0n", "1n", "-2n", "2n ** 64n", "0x10n"];
 const BIGINT_BINARY = [
@@ -272,7 +272,7 @@ const COMMENTED_UPDATES = [
 	"--/* ignore */b",
 	"--(b)"
 ];
-// No `toString` or `valueOf`: the compressor, as terser's, drops a key or an
+// No `toString` or `valueOf`: the compressor drops a key or an
 // operand nobody reads, though converting it would run the method.
 const KEYS = ["a", "b", "c", "length", "0", "1", "constructor"];
 const METHODS = ["a", "b", "c", "length"];
@@ -1065,7 +1065,7 @@ const createProgramGenerator = (seed) => {
 			case 17:
 				return template(context, depth);
 			case 18: {
-				// No parameter: `compress.arguments`, as terser's, reads `arguments[0]`
+				// No parameter: `compress.arguments` reads `arguments[0]`
 				// as the parameter it maps though a destructuring assigned it.
 				const assignable = (/** @type {Binding} */ b) =>
 					b.kind === "var" || b.kind === "let";
@@ -1139,7 +1139,7 @@ const createProgramGenerator = (seed) => {
 	const declaration = (context, keyword) => {
 		const kind = /** @type {Binding["kind"]} */ (keyword);
 		const name = fresh(keyword[0]);
-		// Names join only once declared: the minifier, as terser's, assumes no
+		// Names join only once declared: the minifier assumes no
 		// program reads one early and fails in its temporal dead zone.
 		const value = expression(context, 3);
 		const shape = below(5);
@@ -1591,7 +1591,7 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 			case 15:
 			case 16: {
 				// A sloppy function in a block is a `var` only once its statement
-				// runs, which the minifier, as terser's, hoists past a throw.
+				// runs, which the minifier hoists past a throw.
 				if (!context.scopeTop && !context.strict) {
 					return `_print(${call(context, 3)});`;
 				}

@@ -1182,14 +1182,14 @@ const meaningReports = (source, printed, options) => {
 	return meaningRelation(lastMeaning, jsMeaning(printed, options));
 };
 
-// The comments terser and webpack's printer both keep: a `/*!` or `//!`
+// The comments webpack's printer keeps: a `/*!` or `//!`
 // notice, and one naming `@license` or `@preserve`.
 const LEGAL_NOTICE = /^\**!|@license|@preserve/i;
 
 /**
  * The legal notices a program carries, read by acorn. A compressing print
  * owes only its banner, the notices before its first token: one inside code
- * the compressor removes goes with that code, as terser drops it too.
+ * the compressor removes goes with that code.
  * @param {boolean} module whether the text is a module
  * @param {boolean} banner whether only the notices before the first token count
  * @returns {(code: string) => number | null} how many a program carries, null where acorn refuses it

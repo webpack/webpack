@@ -1023,7 +1023,7 @@ const sweepRespellings = (minify, css, minified) => {
 /**
  * The legal notices a stylesheet carries, read off webpack's own tokenizer, so
  * a quote in an unquoted `url()` opens no string that hides the next one: a
- * `/*!` comment, or one naming `@license` or `@preserve`, as terser keeps.
+ * `/*!` comment, or one naming `@license` or `@preserve`, as the JavaScript minifier keeps.
  * @param {string} css a stylesheet
  * @returns {number} how many it holds
  */
