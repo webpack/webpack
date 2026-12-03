@@ -36,11 +36,17 @@ it("should resolve a local @value named in a declaration @value", () => {
 
 it("should leave strings, url(), dashed idents, longer idents and class selectors as written", () => {
 	expect(declarationValue("decl", "content")).toBe(
-		'"lg" url(lg.png) var(--lg) lg-x lgWide-x .lg'
+		'"lg" url(lg.png) var(--lg) lg-x lgWide-x .lg ./**/lg'
 	);
 });
 
 it("should use the definition in effect where the @value is declared", () => {
 	expect(style.lg).toBe("500px");
 	expect(declarationValue("decl", "padding")).toBe("calc(500px * 3)");
+});
+
+it("should stop expanding a local @value past the size limit", () => {
+	expect(style.a11).toHaveLength(17 * 2 ** 11 - 1);
+	expect(style.a12).toBe("a11 a11");
+	expect(style.a13).toBe("a11 a11 a11 a11");
 });

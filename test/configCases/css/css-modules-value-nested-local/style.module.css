@@ -3,9 +3,23 @@
 @value double: calc(lg * 2);
 @value doubleAlias: double;
 @value nested: calc((lg) + max(lg, 10px));
-@value untouched: "lg" url(lg.png) var(--lg) lg-x lgWide-x .lg;
+@value untouched: "lg" url(lg.png) var(--lg) lg-x lgWide-x .lg ./**/lg;
 @value lg: 500px;
 @value afterRedefine: calc(lg * 3);
+@value a0: 0123456789abcdef;
+@value a1: a0 a0;
+@value a2: a1 a1;
+@value a3: a2 a2;
+@value a4: a3 a3;
+@value a5: a4 a4;
+@value a6: a5 a5;
+@value a7: a6 a6;
+@value a8: a7 a7;
+@value a9: a8 a8;
+@value a10: a9 a9;
+@value a11: a10 a10;
+@value a12: a11 a11;
+@value a13: a12 a12;
 
 @media lgWide {
 	.media {
