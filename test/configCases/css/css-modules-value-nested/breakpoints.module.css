@@ -1,0 +1,4 @@
+@value md: 768px;
+@value gap: 8px;
+@value mdUp: (min-width: md);
+@value mdGap: calc(md - gap);

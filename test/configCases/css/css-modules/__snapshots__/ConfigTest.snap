@@ -184,7 +184,7 @@ exports[`ConfigTestCases css css-modules exported tests should allow to create c
 
 
 
-.my-app-at-rule-value_module_css-class-a { margin: calc(base * 2); }
+.my-app-at-rule-value_module_css-class-a { margin: calc(10px * 2); }
 
 
 
@@ -3043,7 +3043,7 @@ exports[`ConfigTestCases css css-modules exported tests should allow to create c
 
 
 
-.class-a { margin: calc(base * 2); }
+.class-a { margin: calc(10px * 2); }
 
 
 
@@ -5775,7 +5775,7 @@ exports[`ConfigTestCases css css-modules exported tests should allow to create c
 
 
 
-.class-a { margin: calc(base * 2); }
+.class-a { margin: calc(10px * 2); }
 
 
 
@@ -8516,7 +8516,7 @@ exports[`ConfigTestCases css css-modules exported tests should allow to create c
 
 
 
-.bP5vQs { margin: calc(base * 2); }
+.bP5vQs { margin: calc(10px * 2); }
 
 
 
@@ -11540,7 +11540,7 @@ exports[`ConfigTestCases css css-modules exported tests should allow to disable 
 
 
 
-.my-app-at-rule-value_module_css-class-a { margin: calc(base * 2); }
+.my-app-at-rule-value_module_css-class-a { margin: calc(10px * 2); }
 
 
 
