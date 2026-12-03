@@ -292,8 +292,7 @@ const applyDefaults = (options, index, testDirectory, outputDirectory) => {
 	}
 	if (!options.optimization) options.optimization = {};
 	// `optimization.minimizer` is deliberately left alone: webpack's default is
-	// not `new TerserPlugin()` but two compress passes plus the native CSS and
-	// HTML minifiers, so overriding it would report unminified CSS/HTML.
+	// two compress passes plus the native CSS and HTML minifiers, so overriding it would report unminified CSS/HTML.
 	if (!options.snapshot) options.snapshot = {};
 	if (!options.snapshot.managedPaths) {
 		options.snapshot.managedPaths = [path.resolve(rootPath, "node_modules")];

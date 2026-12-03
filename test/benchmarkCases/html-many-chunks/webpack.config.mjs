@@ -7,7 +7,7 @@ export default {
 	experiments: {
 		html: true
 	},
-	// Leave minify off so HtmlModulesPlugin's jsHooks.render isn't drowned by terser.
+	// Leave minify off so HtmlModulesPlugin's jsHooks.render isn't drowned by minification.
 	optimization: {
 		minimize: false
 	}
