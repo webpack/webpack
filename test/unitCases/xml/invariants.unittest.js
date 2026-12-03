@@ -9,6 +9,7 @@ const {
 	printOptions,
 	readPrint,
 	readRun,
+	snapshotEntries,
 	snapshotOf,
 	snapshotText,
 	tokenText,
@@ -73,9 +74,13 @@ const ENTRIES = {
 					errors.push(tokenText(severity, [start, end], `:${code}`));
 				}
 			});
-			const values = [materializedJson(A.children(document)), errors.join(" ")];
+			/** @type {[string, string][]} */
+			const values = [
+				["tree", materializedJson(A.children(document))],
+				["errors", errors.join(" ")]
+			];
 			if (fields !== undefined) {
-				values.push(treeLines(parser, [document], fields));
+				values.push(["fields", treeLines(parser, [document], fields)]);
 			}
 			return values;
 		}
@@ -83,18 +88,23 @@ const ENTRIES = {
 	tokenizeXml: {
 		records: true,
 		positions: true,
-		read: (source, options, log, { pos }) => [tokenLine(source, pos, log)]
+		read: (source, options, log, { pos }) => [
+			["tokens", tokenLine(source, pos, log)]
+		]
 	},
 	SourceProcessor: {
 		walks: true,
 		read: (source, options, log, { visit }) => [
-			walkLine(
-				SourceProcessor,
-				parser,
-				source,
-				{ ...options, xml: true },
-				visit
-			)
+			[
+				"visits",
+				walkLine(
+					SourceProcessor,
+					parser,
+					source,
+					{ ...options, xml: true },
+					visit
+				)
+			]
 		]
 	}
 };
@@ -132,7 +142,7 @@ describe("XML syntax — invariants", () => {
 	} of all) {
 		describe(name, () => {
 			it("tokenizes", () => {
-				expect(snapshotOf(source, tokenLine(source))).toMatchSnapshot();
+				expect(snapshotOf(source, tokenLine(source))).toMatchSnapshot("tokens");
 			});
 
 			it("parses", () => {
@@ -144,38 +154,36 @@ describe("XML syntax — invariants", () => {
 						errors.push(tokenText(severity, [start, end], `:${code}`));
 					}
 				});
-				expect(
-					snapshotOf(source, materializedJson(A.children(document)))
-				).toMatchSnapshot();
-				// The second entry, so the tree's stays as it was.
-				expect(snapshotOf(source, errors.join(" "))).toMatchSnapshot();
+				snapshotEntries([
+					["tree", snapshotOf(source, materializedJson(A.children(document)))],
+					["errors", snapshotOf(source, errors.join(" "))]
+				]);
 			});
 
 			it.each(options.map((one) => [JSON.stringify(one), one]))(
 				"prints %s",
 				async (_title, one) => {
 					if (declaresPrint(one)) {
-						for (const value of await readPrint(PRINTERS, dir, source, one)) {
-							expect(value).toMatchSnapshot();
-						}
+						snapshotEntries(await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
 					const { options: given, log } = printOptions(one);
 					const { code } = /** @type {{ code: string }} */ (
 						new SourceProcessor().process(source, given)
 					);
-					expect(snapshotOf(source, snapshotText(code))).toMatchSnapshot();
-					if (log !== undefined) {
-						expect(snapshotOf(source, log.join(" "))).toMatchSnapshot();
-					}
+					snapshotEntries([
+						["code", snapshotOf(source, snapshotText(code))],
+						[
+							"offers",
+							log === undefined ? "" : snapshotOf(source, log.join(" "))
+						]
+					]);
 				}
 			);
 
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
-					for (const value of readRun(ENTRIES, source, run)) {
-						expect(value).toMatchSnapshot();
-					}
+					snapshotEntries(readRun(ENTRIES, source, run));
 				});
 			}
 

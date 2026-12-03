@@ -10,6 +10,7 @@ const {
 	printOptions,
 	readPrint,
 	readRun,
+	snapshotEntries,
 	snapshotOf,
 	snapshotText,
 	tokenText,
@@ -210,22 +211,27 @@ const ENTRIES = {
 	parse: {
 		records: true,
 		read: (source, options, log) => [
-			answerOf(() =>
-				treeText(
-					plain(
-						parse(
-							source,
-							/** @type {import("./javascriptParse").EstreeParseOptions} */ (
-								recording(
-									source,
-									log === undefined ? options : { ...options, comments: false },
-									log
+			[
+				"tree",
+				answerOf(() =>
+					treeText(
+						plain(
+							parse(
+								source,
+								/** @type {import("./javascriptParse").EstreeParseOptions} */ (
+									recording(
+										source,
+										log === undefined
+											? options
+											: { ...options, comments: false },
+										log
+									)
 								)
-							)
-						).ast
+							).ast
+						)
 					)
 				)
-			)
+			]
 		]
 	},
 	// `fields` reads the program's node, from a second parse.
@@ -246,25 +252,32 @@ const ENTRIES = {
 					? "undefined"
 					: treeText(plain(parser.toEstreeObject(program)));
 			});
-			const values = [tree, errors.join(" ")];
+			/** @type {[string, string][]} */
+			const values = [
+				["tree", tree],
+				["errors", errors.join(" ")]
+			];
 			if (fields !== undefined) {
-				values.push(
+				values.push([
+					"fields",
 					answerOf(() => {
 						const program = parser.parseProgram(source, pos, options);
 						return program === undefined
 							? "undefined"
 							: treeLines(parser, [/** @type {number} */ (program)], fields);
 					})
-				);
+				]);
 			}
 			return values;
 		}
 	},
-	tokenizer: { read: (source, options) => [tokenLine(source, options)] },
+	tokenizer: {
+		read: (source, options) => [["tokens", tokenLine(source, options)]]
+	},
 	SourceProcessor: {
 		walks: true,
 		read: (source, options, log, { visit }) => [
-			walkLine(SourceProcessor, parser, source, options, visit)
+			["visits", walkLine(SourceProcessor, parser, source, options, visit)]
 		]
 	}
 };
@@ -333,7 +346,7 @@ const describeFixtures = (shard) => {
 							source,
 							tokenLine(source, { sourceType: sourceTypeOf(source) })
 						)
-					).toMatchSnapshot();
+					).toMatchSnapshot("tokens");
 				});
 
 				it("parses", () => {
@@ -341,7 +354,6 @@ const describeFixtures = (shard) => {
 					const tree = answerOf(() =>
 						treeText(plain(parse(source, { sourceType }).ast))
 					);
-					expect(snapshotOf(source, tree)).toMatchSnapshot();
 					/** @type {string[]} */
 					const errors = [];
 					parser.parseProgram(source, 0, {
@@ -350,11 +362,14 @@ const describeFixtures = (shard) => {
 							errors.push(errorText(severity, start, end, code));
 						}
 					});
-					// The second entry, so the tree's stays as it was.
-					expect(snapshotOf(source, errors.join(" "))).toMatchSnapshot();
+					/** @type {[string, string][]} */
+					const entries = [
+						["tree", snapshotOf(source, tree)],
+						["errors", snapshotOf(source, errors.join(" "))]
+					];
 					if (sourceType === "module") {
-						// Read as a script too, as most tests read one: a third entry,
-						// which says so alone where only `sourceType` differs.
+						// Read as a script too, as most tests read one, which says so
+						// alone where only `sourceType` differs.
 						const script = answerOf(() => {
 							const ast = /** @type {Record<string, unknown>} */ (
 								plain(parse(source, { sourceType: "script" }).ast)
@@ -363,17 +378,16 @@ const describeFixtures = (shard) => {
 								? "as the module"
 								: treeText(ast);
 						});
-						expect(snapshotOf(source, script)).toMatchSnapshot();
+						entries.push(["script", snapshotOf(source, script)]);
 					}
+					snapshotEntries(entries);
 				});
 
 				it.each(options.map((one) => [JSON.stringify(one), one]))(
 					"prints %s",
 					async (_title, one) => {
 						if (declaresPrint(one)) {
-							for (const value of await readPrint(PRINTERS, dir, source, one)) {
-								expect(value).toMatchSnapshot();
-							}
+							snapshotEntries(await readPrint(PRINTERS, dir, source, one));
 							return;
 						}
 						const { options: given, log } = printOptions(one);
@@ -383,18 +397,19 @@ const describeFixtures = (shard) => {
 									new SourceProcessor().process(source, given)
 								).code
 						);
-						expect(snapshotOf(source, snapshotText(code))).toMatchSnapshot();
-						if (log !== undefined) {
-							expect(snapshotOf(source, log.join(" "))).toMatchSnapshot();
-						}
+						snapshotEntries([
+							["code", snapshotOf(source, snapshotText(code))],
+							[
+								"offers",
+								log === undefined ? "" : snapshotOf(source, log.join(" "))
+							]
+						]);
 					}
 				);
 
 				for (const run of parses) {
 					it(`parses ${JSON.stringify(run)}`, () => {
-						for (const value of readRun(ENTRIES, source, run)) {
-							expect(value).toMatchSnapshot();
-						}
+						snapshotEntries(readRun(ENTRIES, source, run));
 					});
 				}
 

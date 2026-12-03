@@ -16,6 +16,7 @@ const {
 	printOptions,
 	readPrint,
 	readRun,
+	snapshotEntries,
 	snapshotOf,
 	snapshotOfPieces,
 	snapshotText,
@@ -80,7 +81,7 @@ const tokenLine = (source, options, pos = 0) =>
  * @returns {ParseEntry} the entry, which reads the whole fixture as the value
  */
 const valueEntry = (read) => ({
-	read: (source) => [answerOf(() => JSON.stringify(read(source)))]
+	read: (source) => [["answer", answerOf(() => JSON.stringify(read(source)))]]
 });
 
 /**
@@ -101,9 +102,13 @@ const ENTRIES = {
 					errors.push(tokenText(severity, [start, end], `:${code}`));
 				}
 			});
-			const values = [serializeHtmlTree(document), errors.join(" ")];
+			/** @type {[string, string][]} */
+			const values = [
+				["tree", serializeHtmlTree(document)],
+				["errors", errors.join(" ")]
+			];
 			if (fields !== undefined) {
-				values.push(treeLines(parser, [document], fields));
+				values.push(["fields", treeLines(parser, [document], fields)]);
 			}
 			return values;
 		}
@@ -132,7 +137,7 @@ const ENTRIES = {
 					return answer;
 				};
 			}
-			return [tokenLine(source, given, pos)];
+			return [["tokens", tokenLine(source, given, pos)]];
 		}
 	},
 	parseSrcset: valueEntry(parseSrcset),
@@ -142,7 +147,7 @@ const ENTRIES = {
 	SourceProcessor: {
 		walks: true,
 		read: (source, options, log, { visit }) => [
-			walkLine(SourceProcessor, parser, source, options, visit)
+			["visits", walkLine(SourceProcessor, parser, source, options, visit)]
 		]
 	}
 };
@@ -180,7 +185,7 @@ describe("HTML syntax — invariants", () => {
 	} of all) {
 		describe(name, () => {
 			it("tokenizes", () => {
-				expect(snapshotOf(source, tokenLine(source))).toMatchSnapshot();
+				expect(snapshotOf(source, tokenLine(source))).toMatchSnapshot("tokens");
 			});
 
 			it("parses", () => {
@@ -191,46 +196,47 @@ describe("HTML syntax — invariants", () => {
 						errors.push(tokenText(severity, [start, end], `:${code}`));
 					}
 				});
-				expect(
-					snapshotOfPieces(source, (write) => {
-						let first = true;
-						writeHtmlTree(document, (depth, text) => {
-							write(first ? "| " : "\n| ");
-							first = false;
-							write(indentOf(depth));
-							write(text);
-						});
-					})
-				).toMatchSnapshot();
-				// The second entry, so the tree's stays as it was.
-				expect(snapshotOf(source, errors.join(" "))).toMatchSnapshot();
+				snapshotEntries([
+					[
+						"tree",
+						snapshotOfPieces(source, (write) => {
+							let first = true;
+							writeHtmlTree(document, (depth, text) => {
+								write(first ? "| " : "\n| ");
+								first = false;
+								write(indentOf(depth));
+								write(text);
+							});
+						})
+					],
+					["errors", snapshotOf(source, errors.join(" "))]
+				]);
 			});
 
 			it.each(options.map((one) => [JSON.stringify(one), one]))(
 				"prints %s",
 				async (_title, one) => {
 					if (declaresPrint(one)) {
-						for (const value of await readPrint(PRINTERS, dir, source, one)) {
-							expect(value).toMatchSnapshot();
-						}
+						snapshotEntries(await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
 					const { options: given, log } = printOptions(one);
 					const { code } = /** @type {{ code: string }} */ (
 						new SourceProcessor().process(source, given)
 					);
-					expect(snapshotOf(source, snapshotText(code))).toMatchSnapshot();
-					if (log !== undefined) {
-						expect(snapshotOf(source, log.join(" "))).toMatchSnapshot();
-					}
+					snapshotEntries([
+						["code", snapshotOf(source, snapshotText(code))],
+						[
+							"offers",
+							log === undefined ? "" : snapshotOf(source, log.join(" "))
+						]
+					]);
 				}
 			);
 
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
-					for (const value of readRun(ENTRIES, source, run)) {
-						expect(value).toMatchSnapshot();
-					}
+					snapshotEntries(readRun(ENTRIES, source, run));
 				});
 			}
 

@@ -292,8 +292,13 @@ const snapshotOfPieces = (source, writeAll) => {
  */
 
 /**
+ * A labeled snapshot value: `snapshotEntries` writes it under its label.
+ * @typedef {[string, string]} SnapshotEntry
+ */
+
+/**
  * @typedef {object} ParseEntry
- * @property {(source: string, options: Record<string, EXPECTED_ANY>, log: string[] | undefined, context: ParseContext) => string[]} read what to snapshot, in order, writing each callback it makes to `log` where it is given one
+ * @property {(source: string, options: Record<string, EXPECTED_ANY>, log: string[] | undefined, context: ParseContext) => SnapshotEntry[]} read what to snapshot, in order, writing each callback it makes to `log` where it is given one
  * @property {boolean=} records whether it takes callbacks `visit: true` records
  * @property {boolean=} walks whether it fires the visitors a `visit` object asks for
  * @property {boolean=} positions whether it takes `pos`
@@ -1075,12 +1080,13 @@ const RUN_KEYS = new Set([
 
 /**
  * What one `parse.json` run snapshots: what its entry answers, then the
- * callbacks it made where `visit` is `true`, then what its `check` returns
- * for those values. A name or key the entry does not take throws.
+ * callbacks it made where `visit` is `true` (`callbacks`), then what its
+ * `check` returns for those values (`check`). A name or key the entry does not
+ * take throws.
  * @param {Record<string, ParseEntry>} entries the language's entry points, its document parse first
  * @param {string} source the fixture's input
  * @param {ParseRun} run the run
- * @returns {string[]} the values to snapshot, in order
+ * @returns {SnapshotEntry[]} the values to snapshot, in order
  */
 const readRun = (entries, source, run) => {
 	checkKeys(run, RUN_KEYS, "parse.json");
@@ -1121,15 +1127,18 @@ const readRun = (entries, source, run) => {
 		fields,
 		visit: typeof visit === "object" ? visit : undefined
 	});
-	if (log !== undefined) values.push(log.join(" "));
+	if (log !== undefined) values.push(["callbacks", log.join(" ")]);
 	if (check !== undefined) {
-		values.push(
-			summaryText(checkOf(check)([...values], { source, spec: run }))
-		);
+		const answers = values.map(([, value]) => value);
+		values.push([
+			"check",
+			summaryText(checkOf(check)(answers, { source, spec: run }))
+		]);
 	}
-	return values.map((value) =>
+	return values.map(([label, value]) => [
+		label,
 		generated.has(source) ? snapshotOf(source, value) : snapshotText(value)
-	);
+	]);
 };
 
 /**
@@ -1260,15 +1269,15 @@ const errorText = (key, value) =>
 
 /**
  * What a print set with `print`, `visit`, `minimizer` or `check` snapshots:
- * the code, or what the print throws, then what the minimizer returned beside
- * it (all of it under `minimizer`, else only non-empty reports), then what
- * `check` returns for the printer's result, then the `visit` log, then a
- * recording renderer's offers.
+ * the code, or what the print throws (`code`), then what the minimizer returned
+ * beside it (`minimizer`, all of it, else `reports`, only non-empty ones), then
+ * what `check` returns for the printer's result (`check`), then the `visit` log
+ * (`visits`), then a recording renderer's offers (`offers`).
  * @param {Printers} printers the language's printers
  * @param {string} dir the fixture's directory, which `minimizer.sourceMap` is read from
  * @param {string} source the fixture's input
  * @param {PrintOptionSet & { print?: string, visit?: VisitSpec | FixtureRef, minimizer?: MinimizerCall, check?: FixtureRef }} set the print set
- * @returns {Promise<string[]>} the values to snapshot, in order
+ * @returns {Promise<SnapshotEntry[]>} the values to snapshot, in order
  */
 const readPrint = async (printers, dir, source, set) => {
 	const { print = "process", visit, minimizer, check, ...rest } = set;
@@ -1309,8 +1318,10 @@ const readPrint = async (printers, dir, source, set) => {
 						).options
 					)
 				).extractComments;
-	/** @type {string[]} */
+	/** @type {SnapshotEntry[]} */
 	const values = [];
+	// The entry a throw stands in for: the code's until the check runs.
+	let step = "code";
 	try {
 		/** @type {{ code: string, [key: string]: EXPECTED_ANY }} */
 		let result;
@@ -1330,10 +1341,10 @@ const readPrint = async (printers, dir, source, set) => {
 					? processor.process(source, options)
 					: await processor.processAsync(source, options);
 		}
-		values.push(result.code);
+		values.push(["code", result.code]);
 		if (minimizer !== undefined) {
 			const { code, ...returned } = result;
-			values.push(JSON.stringify(returned, errorText));
+			values.push(["minimizer", JSON.stringify(returned, errorText)]);
 		} else {
 			/** @type {string[]} */
 			const reported = [];
@@ -1343,23 +1354,48 @@ const readPrint = async (printers, dir, source, set) => {
 					reported.push(`${key}: ${list.map(reportText).join(" | ")}`);
 				}
 			}
-			if (reported.length > 0) values.push(reported.join("\n"));
+			values.push(["reports", reported.join("\n")]);
 		}
 		if (checks !== undefined) {
-			values.push(summaryText(checks(result, { source, spec: set })));
+			step = "check";
+			values.push([
+				"check",
+				summaryText(checks(result, { source, spec: set }))
+			]);
 		}
 	} catch (err) {
-		values.push(
+		values.push([
+			step,
 			isStackOverflow(err)
 				? OVERFLOW
 				: `throws: ${/** @type {Error} */ (err).message}`
-		);
+		]);
 	}
-	if (visitors !== undefined) values.push(visits.join("\n"));
-	if (log !== undefined) values.push(log.join(" "));
-	return values.map((value) =>
+	if (visitors !== undefined) values.push(["visits", visits.join("\n")]);
+	if (log !== undefined) values.push(["offers", log.join(" ")]);
+	return values.map(([label, value]) => [
+		label,
 		generated.has(source) ? snapshotOf(source, value) : snapshotText(value)
-	);
+	]);
+};
+
+/**
+ * Snapshots each of a test's values under its label, leaving an empty one
+ * out: an entry's key names what it holds, and a missing one reads as empty.
+ * @see TESTING_DOCS.md#snapshot-entries for what each label holds
+ * @param {SnapshotEntry[]} entries the labeled values, in order
+ * @returns {void}
+ */
+const snapshotEntries = (entries) => {
+	// Read off the global Jest sets, as the tooling loads this file outside it.
+	const { expect } =
+		/** @type {{ expect: typeof import("@jest/globals").expect }} */ (
+			/** @type {unknown} */ (globalThis)
+		);
+
+	for (const [label, value] of entries) {
+		if (value !== "") expect(value).toMatchSnapshot(label);
+	}
 };
 
 module.exports = {
@@ -1377,6 +1413,7 @@ module.exports = {
 	printOptions,
 	readPrint,
 	readRun,
+	snapshotEntries,
 	snapshotOf,
 	snapshotOfPieces,
 	snapshotText,
