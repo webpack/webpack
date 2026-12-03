@@ -19571,23 +19571,23 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}} 1`] = `"var o={o:1,l:3,4:\\"four\\",p:{t:5}};o.D=o.o+1,o.i=6,console.log(o.o,o.l,o[4],o.p.t,o.D,o.i,\\"D\\"in o,\\"m\\"in o);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}} 1`] = `"var o={o:1,D:3,4:\\"four\\",i:{m:5}};o.A=o.o+1,o.G=6,console.log(o.o,o.D,o[4],o.i.m,o.A,o.G,\\"A\\"in o,\\"N\\"in o);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{"props":{}}}}} 1`] = `"var o={_$zAlpha$S_:1,_$zGamma$S_:3,4:\\"four\\",_$zNested$S_:{_$zDeep$S_:5}};o._$zDelta$S_=o._$zAlpha$S_+1,o._$zEpsilon$S_=6,console.log(o._$zAlpha$S_,o._$zGamma$S_,o[4],o._$zNested$S_._$zDeep$S_,o._$zDelta$S_,o._$zEpsilon$S_,\\"_$zDelta$S_\\"in o,\\"_$zZeta$S_\\"in o);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{"props":{}}}}} 1`] = `"var o={_$zAlpha$_:1,_$zGamma$_:3,4:\\"four\\",_$zNested$_:{_$zDeep$_:5}};o._$zDelta$_=o._$zAlpha$_+1,o._$zEpsilon$_=6,console.log(o._$zAlpha$_,o._$zGamma$_,o[4],o._$zNested$_._$zDeep$_,o._$zDelta$_,o._$zEpsilon$_,\\"_$zDelta$_\\"in o,\\"_$zZeta$_\\"in o);"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}} 1`] = `"var o={o:1,zGamma:3,4:\\"four\\",l:{p:5}};o.t=o.o+1,o.zEpsilon=6,console.log(o.o,o.D,o[4],o.l.p,o.t,o.i,\\"t\\"in o,\\"m\\"in o);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}} 1`] = `"var o={o:1,zGamma:3,4:\\"four\\",D:{i:5}};o.m=o.o+1,o.zEpsilon=6,console.log(o.o,o.A,o[4],o.D.i,o.m,o.G,\\"m\\"in o,\\"N\\"in o);"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{"props":{}}}}} 1`] = `"var o={o:1,zGamma:3,4:\\"four\\",l:{p:5}};o.t=o.o+1,o.zEpsilon=6,console.log(o.o,o.zGamma,o[4],o.l.p,o.t,o.zEpsilon,\\"t\\"in o,\\"D\\"in o);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{"props":{}}}}} 1`] = `"var o={o:1,zGamma:3,4:\\"four\\",D:{i:5}};o.m=o.o+1,o.zEpsilon=6,console.log(o.o,o.zGamma,o[4],o.D.i,o.m,o.zEpsilon,\\"m\\"in o,\\"A\\"in o);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"only_annotated":true,"cache":{"props":{}}}}} 1`] = `"var o={zAlpha:1,zGamma:3,4:\\"four\\",zNested:{zDeep:5}};o.zDelta=o.zAlpha+1,o.zEpsilon=6,console.log(o.zAlpha,o.zGamma,o[4],o.zNested.zDeep,o.zDelta,o.zEpsilon,\\"zDelta\\"in o,\\"zZeta\\"in o);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{"props":{}}}}} 1`] = `"var o={o:1,zGamma:3,4:\\"four\\",zNested:{zDeep:5}};o.zDelta=o.o+1,o.zEpsilon=6,console.log(o.o,o.zGamma,o[4],o.zNested.zDeep,o.zDelta,o.zEpsilon,\\"zDelta\\"in o,\\"zZeta\\"in o);"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}} 1`] = `"var o={zAlpha:1,o:3,4:\\"four\\",l:{p:5}};o.t=o.zAlpha+1,o.D=6,console.log(o.zAlpha,o.o,o[4],o.l.p,o.t,o.D,\\"t\\"in o,\\"i\\"in o);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}} 1`] = `"var o={zAlpha:1,o:3,4:\\"four\\",D:{i:5}};o.m=o.zAlpha+1,o.A=6,console.log(o.zAlpha,o.o,o[4],o.D.i,o.m,o.A,\\"m\\"in o,\\"G\\"in o);"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}} 1`] = `"var o={o:1,l:3,4:\\"four\\",p:{t:5}};o.D=o.o+1,o.i=6,console.log(o.o,o.l,o[4],o.p.t,o.D,o.i,\\"D\\"in o,\\"m\\"in o);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}} 1`] = `"var o={o:1,D:3,4:\\"four\\",i:{m:5}};o.A=o.o+1,o.G=6,console.log(o.o,o.D,o[4],o.i.m,o.A,o.G,\\"A\\"in o,\\"N\\"in o);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass prints {"mode":"minify"} 1`] = `"var o={zAlpha:1,zGamma:3,4:\\"four\\",zNested:{zDeep:5}};o.zDelta=o.zAlpha+1;o[\\"zEpsilon\\"]=6;console.log(o.zAlpha,o.zGamma,o[4],o.zNested.zDeep,o.zDelta,o.zEpsilon,\\"zDelta\\"in o,\\"zZeta\\"in o);"`;
 
@@ -19599,7 +19599,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}} 1`] = `"var conf={o:1,l:2};conf.o+=1,conf.l+=conf.o,console.log(conf.o,conf.l);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}} 1`] = `"var conf={o:1,u:2};conf.o+=1,conf.u+=conf.o,console.log(conf.o,conf.u);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{"props":{}}}}} 1`] = `"var conf={_$zQuoted$S_:1,_$zPlain$S_:2};conf._$zQuoted$S_+=1,conf._$zPlain$S_+=conf._$zQuoted$S_,console.log(conf._$zQuoted$S_,conf._$zPlain$S_);"`;
 
@@ -19613,9 +19613,9 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{"props":{}}}}} 1`] = `"var conf={zQuoted:1,zPlain:2};conf.zQuoted+=1,conf.zPlain+=conf.zQuoted,console.log(conf.zQuoted,conf.zPlain);"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}} 1`] = `"var conf={o:1,l:2};conf.o+=1,conf.l+=conf.o,console.log(conf.o,conf.l);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}} 1`] = `"var conf={o:1,u:2};conf.o+=1,conf.u+=conf.o,console.log(conf.o,conf.u);"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}} 1`] = `"var conf={o:1,l:2};conf.o+=1,conf.l+=conf.o,console.log(conf.o,conf.l);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}} 1`] = `"var conf={o:1,u:2};conf.o+=1,conf.u+=conf.o,console.log(conf.o,conf.u);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-5 prints {"mode":"minify"} 1`] = `"var conf={zQuoted:1,zPlain:2};conf[\\"zQuoted\\"]+=1;conf.zPlain+=conf[\\"zQuoted\\"];console.log(conf[\\"zQuoted\\"],conf.zPlain);"`;
 
@@ -19627,13 +19627,13 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"o\\",{value:1}),Object.defineProperty(o,\\"t\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"i\\",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.t,o.i,o.t,o?.t,o.t);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"o\\",{value:1}),Object.defineProperty(o,\\"i\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"u\\",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.i,o.u,o.i,o?.i,o.i);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"_$zDef$S_\\",{value:1}),Object.defineProperty(o,\\"_$zIdx$S_\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"_$zOpt$S_\\",{value:3}),async function(){return(await o)._$zDef$S_}(),console.log(o._$zDef$S_,o._$zIdx$S_,o._$zOpt$S_,o._$zIdx$S_,o?._$zIdx$S_,o._$zIdx$S_);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"_$zDef$_\\",{value:1}),Object.defineProperty(o,\\"_$zIdx$_\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"_$zOpt$_\\",{value:3}),async function(){return(await o)._$zDef$_}(),console.log(o._$zDef$_,o._$zIdx$_,o._$zOpt$_,o._$zIdx$_,o?._$zIdx$_,o._$zIdx$_);"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"o\\",{value:1}),Object.defineProperty(o,\\"t\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"i\\",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.t,o.i,o.zIdx,o?.t,o.t);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"o\\",{value:1}),Object.defineProperty(o,\\"i\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"u\\",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.i,o.u,o.zIdx,o?.i,o.i);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"zDef\\",{value:1}),Object.defineProperty(o,\\"zIdx\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"o\\",{value:3}),async function(){return(await o).zDef}(),console.log(o.zDef,o.zIdx,o.o,o.zIdx,o?.zIdx,o.zIdx);"`;
 
@@ -19641,9 +19641,9 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"zDef\\",{value:1}),Object.defineProperty(o,\\"zIdx\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"zOpt\\",{value:3}),async function(){return(await o).zDef}(),console.log(o.zDef,o.zIdx,o.zOpt,o.zIdx,o?.zIdx,o.zIdx);"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"o\\",{value:1}),Object.defineProperty(o,\\"t\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"i\\",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.t,o.i,o.t,o?.t,o.t);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"o\\",{value:1}),Object.defineProperty(o,\\"i\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"u\\",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.i,o.u,o.i,o?.i,o.i);"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"o\\",{value:1}),Object.defineProperty(o,\\"t\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"i\\",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.t,o.i,o.t,o?.t,o.t);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}} 1`] = `"var o={};Object.defineProperty(o,\\"o\\",{value:1}),Object.defineProperty(o,\\"i\\",{value:2}),console.defineProperty=function(){},console.defineProperty(o,\\"zNot\\"),Object?.defineProperty(o,\\"u\\",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.i,o.u,o.i,o?.i,o.i);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-9 prints {"mode":"minify"} 1`] = `"var o={};Object.defineProperty(o,\\"zDef\\",{value:1});Object[\\"defineProperty\\"](o,\\"zIdx\\",{value:2});console.defineProperty=function(){};console.defineProperty(o,\\"zNot\\");Object?.defineProperty(o,\\"zOpt\\",{value:3});(async function(){return(await o).zDef})();console.log(o.zDef,o.zIdx,o.zOpt,o[\\"zIdx\\"],o?.zIdx,o[0?\\"zDef\\":\\"zIdx\\"]);"`;
 
@@ -19655,7 +19655,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-12 parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-12 prints {"mode":"minify","compress":{},"mangle":{"properties":{}}} 1`] = `"var zKey=read(),{K:zOther}=zKey;sink({h:zKey,K:zOther});"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-12 prints {"mode":"minify","compress":{},"mangle":{"properties":{}}} 1`] = `"var zKey=read(),{K:zOther}=zKey;sink({v:zKey,K:zOther});"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-12 prints {"mode":"minify"} 1`] = `"var zKey=read();var{zOther:zOther}=zKey;sink({zKey:zKey,zOther:zOther});"`;
 
@@ -19667,7 +19667,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-16 parses 3`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-16 prints {"mode":"minify","nameCache":{"props":{"props":{"$zFooBar":"x","$zBazQux":"o","$zOther":"p"}}},"compress":{},"mangle":{"cache":null,"properties":{"cache":{"props":{}}}}} 1`] = `"var p={o:3,p:4};console.log(p.o,p.p);"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-16 prints {"mode":"minify","nameCache":{"props":{"props":{"$zFooBar":"x","$zBazQux":"o","$zOther":"p"}}},"compress":{},"mangle":{"cache":null,"properties":{"cache":{"props":{}}}}} 1`] = `"var p={o:3,u:4};console.log(p.o,p.u);"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-mangling-properties-in-one-pass-16 prints {"mode":"minify"} 1`] = `"var p={zBazQux:3,zOther:4};console.log(p.zBazQux,p.zOther);"`;
 

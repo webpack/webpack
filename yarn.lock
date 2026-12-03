@@ -2779,6 +2779,11 @@
   resolved "https://registry.yarnpkg.com/@types/unist/-/unist-3.0.3.tgz#acaab0f919ce69cce629c2d4ed2eb4adc1b6c20c"
   integrity sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==
 
+"@types/webidl2@^24.4.4":
+  version "24.4.4"
+  resolved "https://registry.yarnpkg.com/@types/webidl2/-/webidl2-24.4.4.tgz#8823d05a06b274fd12cd83864e4a7d81a085e1b6"
+  integrity sha512-V1MjhR7JkQNzvsvaBVOzkKwR29YCQZgTPUtJaMQH6IP7wrvJWB7ZjmtVVNnFQyp2AdvNY+CTptMA9uHVLDOksA==
+
 "@types/ws@^8.18.1":
   version "8.18.1"
   resolved "https://registry.yarnpkg.com/@types/ws/-/ws-8.18.1.tgz#48464e4bf2ddfd17db13d845467f6070ffea4aa9"
@@ -9757,6 +9762,11 @@ webassembly-feature@1.3.0:
   version "1.3.0"
   resolved "https://registry.yarnpkg.com/webassembly-feature/-/webassembly-feature-1.3.0.tgz#2966668bfb6be7abf9821ea0b71f87623f49a54f"
   integrity sha512-tvszvOBbV/X6gj0Nh3hxmrLUSZzXIxEwL6EzDrqU4OPLRuUVMne/bg8kFFRxwDMJVM+1R+c+O2ajrxa8HIkRwA==
+
+webidl2@^24.5.0:
+  version "24.5.0"
+  resolved "https://registry.yarnpkg.com/webidl2/-/webidl2-24.5.0.tgz#9aae1610d06b7c2d549d86d4894755bfda6da403"
+  integrity sha512-fxOigKkIem1iAgQ9t4cFOP+kWEA8y6Be/uh50FpJh0FijoeeT/VMrOyJzNLUgjy0rGMEcHeReKDCqj0g9dIe9A==
 
 webpack-cli@^7.3.1:
   version "7.3.1"

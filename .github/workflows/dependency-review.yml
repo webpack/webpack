@@ -26,6 +26,8 @@ jobs:
           # and declares Unlicense — which this list allows. GitHub reports it
           # as `LicenseRef-scancode-public-domain AND Unlicense`, and the half
           # scancode names is no SPDX identifier, so the pair can never match.
+          # webidl2, the Web IDL parser tooling/generate-js-data.js reads
+          # @webref/idl with, is a devDependency under the W3C license.
           allow-dependencies-licenses: |
             pkg:npm/@cspell/dict-django,
             pkg:npm/@cspell/dict-en-common-misspellings,
@@ -41,7 +43,8 @@ jobs:
             pkg:npm/strtok3,
             pkg:npm/@sinclair/typebox,
             pkg:npm/fs-monkey,
-            pkg:npm/robust-predicates
+            pkg:npm/robust-predicates,
+            pkg:npm/webidl2
           allow-licenses: |
             0BSD,
             AFL-1.1,

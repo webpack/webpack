@@ -13,11 +13,12 @@ const acorn = require("acorn");
 
 /** @import { SupportStatement as BcdSupport, CompatStatement as BcdCompat, MetaBlock } from "@mdn/browser-compat-data" */
 /** @typedef {{ [name: string]: { __compat: BcdCompat } }} BcdMembers */
+/** @typedef {{ [name: string]: BcdTree }} BcdTree */
 
 // `require()` returns the package's `data.json` itself, while its `require.d.ts`
 // declares that table as a default export, so it is read as the JSON it is —
 // the parts read here, where every built-in and member carries its own row.
-/** @type {{ javascript: { builtins: { [name: string]: { __compat: BcdCompat } & BcdMembers } }, api: { Window: BcdMembers }, __meta: MetaBlock }} */
+/** @type {{ javascript: { builtins: { [name: string]: { __compat: BcdCompat } & BcdMembers } }, api: { [name: string]: { __compat?: BcdCompat } & BcdMembers }, css: { properties: { [name: string]: { __compat?: BcdCompat } } }, webextensions: { api: BcdTree }, __meta: MetaBlock }} */
 const bcd = JSON.parse(
 	fs.readFileSync(require.resolve("@mdn/browser-compat-data"), "utf8")
 );
@@ -176,305 +177,376 @@ const collectUnicodeProperties = () => {
 	return tables;
 };
 
-// terser's `native-objects.js` tables: what each is called there, and the
-// constant it becomes here. `object_methods` is only ever expanded in place.
-const NATIVE_OBJECT_TABLES = new Map([
-	["pure_access_globals", "NATIVE_PURE_ACCESS_GLOBALS"],
-	["pure_prop_access_globals", "NATIVE_PURE_PROP_ACCESS_GLOBALS"],
-	["is_pure_native_fn", "NATIVE_PURE_FUNCTIONS"],
-	["is_pure_native_method", "NATIVE_PURE_METHODS"],
-	["is_pure_native_static_fn", "NATIVE_PURE_STATIC_FUNCTIONS"],
-	["is_pure_native_static_property", "NATIVE_PURE_STATIC_PROPERTIES"],
-	["arg1_is_iterable", "NATIVE_ARG1_IS_ITERABLE"],
-	["arg1_is_range_or_iterable", "NATIVE_ARG1_IS_RANGE_OR_ITERABLE"],
-	["lone_arg_is_range", "NATIVE_LONE_ARG_IS_RANGE"]
-]);
-
-// Statics terser's tables leave out that a call of runs nothing observable,
-// by why, added to `NATIVE_PURE_STATIC_FUNCTIONS`, each with the editions it needs.
-/** @type {Record<string, (string | { name: string, when: number[] })[]>} */
-const NATIVE_PURE_STATIC_SUPPLEMENT = {
-	"no program can seed or read the generator, so a call nothing reads is unobservable":
-		["Math.random"],
-	"only the symbol it answers reads its registry entry, so one nothing reads is unobservable":
-		[{ name: "Symbol.for", when: [2015] }]
-};
-
 /** @typedef {"sloppy" | number} NativeCondition */
 /** @typedef {string | { name: string, when: NativeCondition[] }} NativeName */
 /** @typedef {{ when?: NativeCondition[], names: NativeName[] }} NativeGroup */
-/** @typedef {NativeName[] | Record<string, NativeGroup>} NativeTable */
-/** @import { AnyNode as AcornNode } from "acorn" */
 
-/**
- * @param {AcornNode} node the node terser's source holds there
- * @param {string} expected what the generator expected to find
- * @returns {Error} the failure naming where terser's source moved
- */
-const unexpectedNativeSyntax = (node, expected) =>
-	new Error(
-		`terser's native-objects.js holds a ${node.type} at offset ${node.start} where this generator expects ${expected}`
+// The globals whose read runs nothing and never throws. Each is gated on the
+// edition TypeScript's lib files declare it in; the host's timers and
+// `console`, which no edition declares, are gated on nothing.
+const PURE_ACCESS_GLOBALS =
+	"Array Boolean clearInterval clearTimeout console Date decodeURI decodeURIComponent encodeURI encodeURIComponent Error escape eval EvalError Function globalThis isFinite isNaN JSON Math Number parseFloat parseInt RangeError ReferenceError RegExp Object setInterval setTimeout String SyntaxError TypeError unescape URIError".split(
+		" "
 	);
+const HOST_PURE_ACCESS_GLOBALS = [
+	"clearInterval",
+	"clearTimeout",
+	"console",
+	"setInterval",
+	"setTimeout"
+];
 
-/**
- * Split an `a && b && c` chain into its conditions and its final value, each
- * condition read as `sloppy` or `es >= N` in the order terser evaluates them.
- * @param {AcornNode} node the element or property value
- * @returns {{ when: NativeCondition[], value: AcornNode }} the parts
- */
-const splitNativeConditions = (node) => {
-	/** @type {AcornNode[]} */
-	const operands = [];
-	/**
-	 * @param {AcornNode} current a node of the chain
-	 * @returns {void}
-	 */
-	const flatten = (current) => {
-		if (current.type === "LogicalExpression" && current.operator === "&&") {
-			flatten(current.left);
-			flatten(current.right);
-		} else {
-			operands.push(current);
-		}
-	};
-	flatten(node);
-	const value = /** @type {AcornNode} */ (operands.pop());
-	/** @type {NativeCondition[]} */
-	const when = operands.map((operand) => {
-		if (operand.type === "Identifier" && operand.name === "sloppy") {
-			return "sloppy";
-		}
-		if (
-			operand.type === "BinaryExpression" &&
-			operand.operator === ">=" &&
-			operand.left.type === "Identifier" &&
-			operand.left.name === "es" &&
-			operand.right.type === "Literal" &&
-			typeof operand.right.value === "number"
-		) {
-			return operand.right.value;
-		}
-		throw unexpectedNativeSyntax(operand, "`sloppy` or `es >= <number>`");
-	});
-	return { when, value };
+// The globals a call or `new` of runs nothing with any argument but one that
+// converts itself, and the further ones the `unsafe` option adds, which throw
+// on some arguments, as `decodeURI("%")` or `new WeakMap([1])`.
+const PURE_FUNCTIONS = {
+	safe: "Array ArrayBuffer BigInt BigInt64Array BigUint64Array Boolean Date Error escape EvalError FinalizationRegistry Float16Array Float32Array Float64Array Int16Array Int32Array Int8Array isFinite isNaN Iterator Map Number parseFloat parseInt Promise Proxy RangeError ReferenceError Set String Symbol SyntaxError TypeError Uint16Array Uint32Array Uint8Array Uint8ClampedArray URIError",
+	unsafe:
+		"AggregateError decodeURI decodeURIComponent encodeURI encodeURIComponent RegExp unescape WeakMap WeakRef WeakSet"
 };
 
-/**
- * @param {AcornNode} node an array literal of names
- * @param {Map<string, NativeName[]>} lists the plain lists declared so far
- * @returns {NativeName[]} its names, each with its conditions
- */
-const readNativeNames = (node, lists) => {
-	if (node.type !== "ArrayExpression") {
-		throw unexpectedNativeSyntax(node, "an array of names");
+// The statics a call of runs nothing, by owner, the same way. An owner listed
+// in `unsafeOwners` gates its whole group on `unsafe`.
+/** @type {{ safe: Record<string, string>, unsafe: Record<string, string>, unsafeOwners: string }} */
+const PURE_STATIC_FUNCTIONS = {
+	safe: {
+		Array: "isArray of",
+		ArrayBuffer: "isView",
+		BigInt64Array: "of",
+		BigUint64Array: "of",
+		Date: "now parse UTC",
+		Error: "isError",
+		Float16Array: "of",
+		Float32Array: "of",
+		Float64Array: "of",
+		Int16Array: "of",
+		Int32Array: "of",
+		Int8Array: "of",
+		Math: "abs acos acosh asin asinh atan atan2 atanh cbrt ceil clz32 cos cosh exp expm1 floor f16round fround hypot imul log log10 log1p log2 max min pow round sign sin sinh sqrt tan tanh trunc random",
+		Number: "isFinite isInteger isSafeInteger isNaN parseFloat parseInt",
+		Object: "is isExtensible isFrozen isSealed",
+		Promise: "withResolvers",
+		String: "fromCharCode",
+		Uint16Array: "of",
+		Uint32Array: "of",
+		Uint8Array: "of",
+		Uint8ClampedArray: "of",
+		Symbol: "for"
+	},
+	unsafe: {
+		BigInt: "asIntN asUintN",
+		Object:
+			"create getOwnPropertyDescriptor getOwnPropertyDescriptors getOwnPropertyNames getOwnPropertySymbols getPrototypeOf hasOwn keys",
+		Proxy: "revocable",
+		Reflect: "has isExtensible ownKeys",
+		RegExp: "escape",
+		String: "fromCodePoint"
+	},
+	unsafeOwners:
+		"BigInt64Array BigUint64Array Float16Array Float32Array Float64Array Int16Array Int32Array Int8Array"
+};
+
+// The constructors whose first argument is iterated, read as a length or an
+// array buffer, or, alone, read as a length: a call of them with another
+// argument than these take may throw.
+const ARGUMENT_KINDS = {
+	NATIVE_ARG1_IS_ITERABLE: "Map Set WeakMap WeakSet",
+	NATIVE_ARG1_IS_RANGE_OR_ITERABLE:
+		"ArrayBuffer Float32Array Float64Array Int16Array Int32Array Int8Array Uint16Array Uint32Array Uint8Array Uint8ClampedArray",
+	NATIVE_LONE_ARG_IS_RANGE: "Array"
+};
+
+// Editions TypeScript's lib files can't give, each with why.
+/** @type {Record<string, { edition: number, reason: string }>} */
+const EDITION_OVERRIDES = {
+	globalThis: {
+		edition: 2020,
+		reason: "TypeScript declares it in no lib file"
+	},
+	"Error.isError": {
+		edition: 2026,
+		reason: "TypeScript lists ES2026's `Error.isError` under esnext"
+	},
+	"Object.keys": {
+		edition: 2015,
+		reason: "ES5's throws on a primitive, which ES2015's converts"
 	}
-	/** @type {NativeName[]} */
-	const names = [];
-	for (const element of node.elements) {
-		if (element === null) {
-			throw unexpectedNativeSyntax(node, "an array without holes");
-		}
-		if (element.type === "SpreadElement") {
-			names.push(...readNativeList(element.argument, lists));
+};
+
+/** @type {{ names: Set<string>, editions: Map<string, number> } | undefined} */
+let typeScriptLibs;
+
+/**
+ * Every name TypeScript's lib files declare, and the ECMAScript edition each
+ * global, static and prototype member first appears in.
+ * @returns {{ names: Set<string>, editions: Map<string, number> }} the names, and the editions by `Owner.name`, `Owner.prototype.name` or global name
+ */
+const collectTypeScriptLibs = () => {
+	if (typeScriptLibs) return typeScriptLibs;
+
+	const ts = require("typescript");
+
+	const directory = path.dirname(require.resolve("typescript/lib/lib.d.ts"));
+	/** @type {Set<string>} */
+	const names = new Set();
+	/** @type {Map<string, number>} */
+	const editions = new Map();
+	// Static-only namespaces TypeScript types as an interface of their own name.
+	const staticInterfaces = new Set(["Atomics", "JSON", "Math"]);
+	for (const file of fs.readdirSync(directory).sort()) {
+		// WSH's globals and the bundles of other files are no page's names.
+		if (
+			!/^lib\..+\.d\.ts$/.test(file) ||
+			/^lib\.(?:decorators|scripthost)\b|\.full\./.test(file)
+		) {
 			continue;
 		}
-		const { when, value } = splitNativeConditions(element);
-		if (value.type !== "Literal" || typeof value.value !== "string") {
-			throw unexpectedNativeSyntax(value, "a string name");
-		}
-		names.push(when.length === 0 ? value.value : { name: value.value, when });
-	}
-	return names;
-};
-
-/**
- * @param {AcornNode} node an array literal, or a list declared earlier
- * @param {Map<string, NativeName[]>} lists the plain lists declared so far
- * @returns {NativeName[]} its names, a declared list expanded in place
- */
-const readNativeList = (node, lists) => {
-	if (node.type === "Identifier") {
-		const list = lists.get(node.name);
-		if (list === undefined) {
-			throw unexpectedNativeSyntax(node, "a list declared above");
-		}
-		return [...list];
-	}
-	return readNativeNames(node, lists);
-};
-
-/**
- * @param {AcornNode} node what a `make_lookup` or `make_nested_lookup` receives
- * @returns {AcornNode} the value its arrow returns for `{ sloppy, es }`
- */
-const readFeatureCallback = (node) => {
-	if (
-		node.type !== "ArrowFunctionExpression" ||
-		node.params.length !== 1 ||
-		node.params[0].type !== "ObjectPattern" ||
-		node.params[0].properties
-			.map((property) =>
-				property.type === "Property" && property.key.type === "Identifier"
-					? property.key.name
-					: ""
-			)
-			.join(",") !== "sloppy,es" ||
-		node.body.type === "BlockStatement"
-	) {
-		throw unexpectedNativeSyntax(node, "`({ sloppy, es }) => <table>`");
-	}
-	return node.body;
-};
-
-/**
- * Read one table's initializer: a `make_lookup` list, a `make_nested_lookup`
- * object of lists, a `new Set` of names or a plain list.
- * @param {AcornNode} init the declarator's initializer
- * @param {Map<string, NativeName[]>} lists the plain lists declared so far
- * @returns {NativeTable} the table
- */
-const readNativeTable = (init, lists) => {
-	/**
-	 * @param {AcornNode} node an array literal outside any `{ sloppy, es }`
-	 * @returns {string[]} its names, none of which can carry a condition
-	 */
-	const readPlainNames = (node) =>
-		readNativeNames(node, lists).map((entry) => {
-			if (typeof entry !== "string") {
-				throw unexpectedNativeSyntax(node, "names without conditions");
-			}
-			return entry;
-		});
-	if (init.type === "ArrayExpression") {
-		return readPlainNames(init);
-	}
-	if (
-		init.type === "NewExpression" &&
-		init.callee.type === "Identifier" &&
-		init.callee.name === "Set" &&
-		init.arguments.length === 1
-	) {
-		return readPlainNames(/** @type {AcornNode} */ (init.arguments[0]));
-	}
-	if (
-		init.type === "CallExpression" &&
-		init.callee.type === "Identifier" &&
-		init.arguments.length === 1
-	) {
-		const body = readFeatureCallback(
-			/** @type {AcornNode} */ (init.arguments[0])
+		const match = /^lib\.es(5|\d{4}|next)\b/.exec(file);
+		const edition =
+			match === null
+				? undefined
+				: match[1] === "next"
+					? Infinity
+					: Number(match[1]);
+		/**
+		 * @param {string} key a global, static or prototype member
+		 * @returns {void}
+		 */
+		const note = (key) => {
+			if (edition === undefined) return;
+			const known = editions.get(key);
+			if (known === undefined || known > edition) editions.set(key, edition);
+		};
+		const source = ts.createSourceFile(
+			file,
+			fs.readFileSync(path.join(directory, file), "utf8"),
+			ts.ScriptTarget.Latest
 		);
-		if (init.callee.name === "make_lookup") {
-			return readNativeNames(body, lists);
-		}
-		if (init.callee.name === "make_nested_lookup") {
-			if (body.type !== "ObjectExpression") {
-				throw unexpectedNativeSyntax(body, "an object of lists");
-			}
-			/** @type {Record<string, NativeGroup>} */
-			const groups = {};
-			for (const property of body.properties) {
-				if (
-					property.type !== "Property" ||
-					property.computed ||
-					property.kind !== "init" ||
-					property.key.type !== "Identifier"
-				) {
-					throw unexpectedNativeSyntax(property, "`Name: <list>`");
+		/**
+		 * @param {import("typescript").Node} node a node of the file
+		 * @param {string} namespace the dotted namespace it is declared in
+		 * @returns {void}
+		 */
+		const visit = (node, namespace) => {
+			if (ts.isModuleDeclaration(node) && ts.isIdentifier(node.name)) {
+				const name = node.name.text;
+				names.add(name);
+				if (name !== "global") note(namespace + name);
+				if (node.body && ts.isModuleBlock(node.body)) {
+					const inner = name === "global" ? namespace : `${namespace}${name}.`;
+					for (const statement of node.body.statements) {
+						visit(statement, inner);
+					}
 				}
-				const { when, value } = splitNativeConditions(property.value);
-				const names = readNativeList(value, lists);
-				groups[property.key.name] =
-					when.length === 0 ? { names } : { when, names };
+				return;
 			}
-			return groups;
-		}
+			if (ts.isInterfaceDeclaration(node)) {
+				const name = node.name.text;
+				names.add(name);
+				// Their keys are tag and event names, not properties.
+				if (/(?:TagNameMap|EventMap)$/.test(name)) return;
+				const isStatic =
+					name.endsWith("Constructor") || staticInterfaces.has(name);
+				const owner = name.replace(/Constructor$/, "");
+				for (const member of node.members) {
+					if (
+						!member.name ||
+						!(ts.isIdentifier(member.name) || ts.isStringLiteral(member.name))
+					) {
+						continue;
+					}
+					names.add(member.name.text);
+					note(
+						`${namespace}${owner}.${isStatic ? "" : "prototype."}${member.name.text}`
+					);
+				}
+				return;
+			}
+			if (
+				(ts.isVariableDeclaration(node) ||
+					ts.isFunctionDeclaration(node) ||
+					ts.isClassDeclaration(node)) &&
+				node.name &&
+				ts.isIdentifier(node.name)
+			) {
+				names.add(node.name.text);
+				note(namespace + node.name.text);
+			}
+			if (
+				(ts.isPropertySignature(node) ||
+					ts.isPropertyDeclaration(node) ||
+					ts.isMethodSignature(node) ||
+					ts.isMethodDeclaration(node) ||
+					ts.isGetAccessorDeclaration(node) ||
+					ts.isSetAccessorDeclaration(node)) &&
+				(ts.isIdentifier(node.name) || ts.isStringLiteral(node.name))
+			) {
+				names.add(node.name.text);
+			}
+			ts.forEachChild(node, (child) => visit(child, namespace));
+		};
+		visit(source, "");
 	}
-	throw unexpectedNativeSyntax(init, "a table");
+	return (typeScriptLibs = { names, editions });
 };
 
 /**
- * The tables terser's compressor reads to decide which globals, calls and
- * properties are pure, parsed out of its `native-objects.js` source.
- * @returns {Record<string, NativeTable>} each table by its constant here
+ * The ECMAScript edition a built-in first appears in.
+ * @param {string} key a global name, or a static as `Owner.name`
+ * @returns {number} the edition, 5 for ES5 or earlier
+ */
+const builtInEdition = (key) => {
+	const declared = collectTypeScriptLibs().editions.get(key);
+	const override = EDITION_OVERRIDES[key];
+	if (override !== undefined) {
+		if (
+			declared !== undefined &&
+			declared !== Infinity &&
+			declared >= override.edition
+		) {
+			throw new Error(
+				`TypeScript now dates ${key} to ES${declared}: remove it from EDITION_OVERRIDES`
+			);
+		}
+		return override.edition;
+	}
+	if (declared === undefined || declared === Infinity) {
+		throw new Error(
+			`TypeScript's lib files date no edition to ${key}: add it to EDITION_OVERRIDES`
+		);
+	}
+	return declared;
+};
+
+/**
+ * @param {string} owner a global
+ * @param {string} name a static of it
+ * @returns {void}
+ */
+const assertStaticInBcd = (owner, name) => {
+	const builtins = bcd.javascript.builtins;
+	// BCD files the statics every typed array inherits under `TypedArray`.
+	const entry =
+		builtins[owner][name] ||
+		(/^(?:Big)?(?:Int|Uint|Float)\d+(?:Clamped)?Array$/.test(owner)
+			? builtins.TypedArray[name]
+			: undefined);
+	const compat = entry && entry.__compat;
+	if (!compat || /\.prototype[.-]|-instances-/i.test(String(compat.spec_url))) {
+		throw new Error(`BCD lists no static ${owner}.${name}`);
+	}
+};
+
+/**
+ * @param {string} name a global
+ * @returns {void}
+ */
+const assertGlobalInBcd = (name) => {
+	const tree = HOST_PURE_ACCESS_GLOBALS.includes(name)
+		? bcd.api
+		: bcd.javascript.builtins;
+	if (!tree[name]) throw new Error(`BCD lists no global ${name}`);
+};
+
+/**
+ * @param {string} names space-separated names
+ * @returns {string[]} the names, none for an empty string
+ */
+const splitNames = (names) => (names === "" ? [] : names.split(" "));
+
+/**
+ * The tables the printer reads to decide which globals and calls of built-ins
+ * run nothing, each name with the edition it needs and whether only the
+ * `unsafe` option allows it.
+ * @returns {Record<string, NativeName[] | string[] | Record<string, NativeGroup>>} each table by its constant
  */
 const collectNativeObjects = () => {
-	const source = fs.readFileSync(
-		path.join(
-			path.dirname(require.resolve("terser/package.json")),
-			"lib/compress/native-objects.js"
+	/**
+	 * @param {string} name a global
+	 * @param {boolean} unsafe whether only `unsafe` allows it
+	 * @returns {NativeName} the name, with its conditions
+	 */
+	const gateGlobal = (name, unsafe) => {
+		assertGlobalInBcd(name);
+		const edition = HOST_PURE_ACCESS_GLOBALS.includes(name)
+			? 5
+			: builtInEdition(name);
+		/** @type {NativeCondition[]} */
+		const when = unsafe ? ["sloppy"] : [];
+		if (edition > 5) when.push(edition);
+		return when.length === 0 ? name : { name, when };
+	};
+	/** @type {(entry: NativeName) => string} */
+	const nameOf = (entry) => (typeof entry === "string" ? entry : entry.name);
+	/**
+	 * @param {NativeName[]} names the names
+	 * @returns {NativeName[]} them, sorted as their names are
+	 */
+	const sortNames = (names) =>
+		names.sort((a, b) => (nameOf(a) < nameOf(b) ? -1 : 1));
+
+	const functions = sortNames([
+		...splitNames(PURE_FUNCTIONS.safe).map((name) => gateGlobal(name, false)),
+		...splitNames(PURE_FUNCTIONS.unsafe).map((name) => gateGlobal(name, true))
+	]);
+	const unsafeOwners = splitNames(PURE_STATIC_FUNCTIONS.unsafeOwners);
+	/** @type {Record<string, NativeGroup>} */
+	const statics = {};
+	const owners = new Set([
+		...Object.keys(PURE_STATIC_FUNCTIONS.safe),
+		...Object.keys(PURE_STATIC_FUNCTIONS.unsafe)
+	]);
+	for (const owner of [...owners].sort()) {
+		assertGlobalInBcd(owner);
+		const ownerEdition = builtInEdition(owner);
+		/** @type {NativeCondition[]} */
+		const when = unsafeOwners.includes(owner) ? ["sloppy"] : [];
+		if (ownerEdition > 5) when.push(ownerEdition);
+		/**
+		 * @param {string} name a static
+		 * @param {boolean} unsafe whether only `unsafe` allows it
+		 * @returns {NativeName} the name, with its conditions
+		 */
+		const gateStatic = (name, unsafe) => {
+			assertStaticInBcd(owner, name);
+			// A member carries its owner's edition too, as the printer's
+			// `readsNativeStatic` reads a member's conditions alone.
+			const edition = Math.max(
+				ownerEdition,
+				builtInEdition(`${owner}.${name}`)
+			);
+			/** @type {NativeCondition[]} */
+			const nameWhen = unsafe ? ["sloppy"] : [];
+			if (edition > 5) nameWhen.push(edition);
+			return nameWhen.length === 0 ? name : { name, when: nameWhen };
+		};
+		const names = sortNames([
+			...splitNames(PURE_STATIC_FUNCTIONS.safe[owner] || "").map((name) =>
+				gateStatic(name, false)
+			),
+			...splitNames(PURE_STATIC_FUNCTIONS.unsafe[owner] || "").map((name) =>
+				gateStatic(name, true)
+			)
+		]);
+		statics[owner] = when.length === 0 ? { names } : { when, names };
+	}
+	/** @type {Record<string, NativeName[] | string[] | Record<string, NativeGroup>>} */
+	const tables = {
+		NATIVE_PURE_ACCESS_GLOBALS: sortNames(
+			PURE_ACCESS_GLOBALS.map((name) => gateGlobal(name, false))
 		),
-		"utf8"
-	);
-	const program = acorn.parse(source, {
-		ecmaVersion: "latest",
-		sourceType: "module"
-	});
-	/** @type {Map<string, NativeName[]>} */
-	const lists = new Map();
-	/** @type {Record<string, NativeTable>} */
-	const tables = {};
-	for (const statement of program.body) {
-		const declaration =
-			statement.type === "ExportNamedDeclaration"
-				? statement.declaration
-				: statement;
-		if (!declaration || declaration.type !== "VariableDeclaration") continue;
-		for (const declarator of declaration.declarations) {
-			if (declarator.id.type !== "Identifier" || !declarator.init) continue;
-			const name = declarator.id.name;
-			const init = declarator.init;
-			const isTable =
-				init.type === "ArrayExpression" ||
-				init.type === "NewExpression" ||
-				(init.type === "CallExpression" &&
-					init.callee.type === "Identifier" &&
-					/^make_(?:nested_)?lookup$/.test(init.callee.name));
-			if (!isTable) continue;
-			const table = readNativeTable(init, lists);
-			if (name === "object_methods" && Array.isArray(table)) {
-				lists.set(name, table);
-				continue;
-			}
-			const constant = NATIVE_OBJECT_TABLES.get(name);
-			if (constant === undefined) {
+		NATIVE_PURE_FUNCTIONS: functions,
+		NATIVE_PURE_STATIC_FUNCTIONS: statics
+	};
+	for (const [constant, names] of Object.entries(ARGUMENT_KINDS)) {
+		for (const name of splitNames(names)) {
+			if (functions.every((entry) => nameOf(entry) !== name)) {
 				throw new Error(
-					`terser's native-objects.js declares a table \`${name}\` this generator does not know`
+					`${constant} lists ${name}, which PURE_FUNCTIONS lacks`
 				);
 			}
-			tables[constant] = table;
 		}
-	}
-	for (const [name, constant] of NATIVE_OBJECT_TABLES) {
-		if (!tables[constant]) {
-			throw new Error(
-				`terser's native-objects.js no longer declares \`${name}\``
-			);
-		}
-	}
-	const statics = /** @type {Record<string, NativeGroup>} */ (
-		tables.NATIVE_PURE_STATIC_FUNCTIONS
-	);
-	for (const names of Object.values(NATIVE_PURE_STATIC_SUPPLEMENT)) {
-		for (const supplement of names) {
-			const qualified =
-				typeof supplement === "string" ? supplement : supplement.name;
-			const [owner, name] = qualified.split(".", 2);
-			if (statics[owner] === undefined) statics[owner] = { names: [] };
-			const listed = statics[owner].names;
-			if (
-				listed.some(
-					(entry) => (typeof entry === "string" ? entry : entry.name) === name
-				)
-			) {
-				throw new Error(
-					`terser's native-objects.js lists ${qualified} now: remove it from NATIVE_PURE_STATIC_SUPPLEMENT`
-				);
-			}
-			listed.push(
-				typeof supplement === "string" ? name : { name, when: supplement.when }
-			);
-		}
+		tables[constant] = splitNames(names);
 	}
 	return tables;
 };
@@ -504,8 +576,8 @@ const renderNativeObjects = () => {
 ${properties}
  */
 
-// terser's native-object tables, each name with what terser gates it on, in its
-// order: "sloppy" is the \`unsafe\` option, a number N reads \`builtins_ecma >= N\`.
+// Which globals and built-in calls run nothing, each name with what it is gated
+// on: "sloppy" is the \`unsafe\` option, a number N reads \`builtinsEcma >= N\`.
 // Built on call, so the parser, which loads this module too, allocates none.
 /**
  * @returns {NativeObjectTables} the tables, fresh on each call
@@ -556,56 +628,168 @@ const PARSER_TABLES = {
 	]
 };
 
+// The properties a custom element's class defines for the browser to read,
+// which the HTML standard names in prose, not in its IDL.
+const CUSTOM_ELEMENT_PROPERTIES = [
+	"adoptedCallback",
+	"attributeChangedCallback",
+	"connectedCallback",
+	"connectedMoveCallback",
+	"disabledFeatures",
+	"disconnectedCallback",
+	"formAssociated",
+	"formAssociatedCallback",
+	"formDisabledCallback",
+	"formResetCallback",
+	"formStateRestoreCallback",
+	"observedAttributes"
+];
+
+// RegExp's legacy statics, which BCD files under their long names.
+const REGEXP_LEGACY_STATICS = "$_ $& $+ $` $' $1 $2 $3 $4 $5 $6 $7 $8 $9";
+
 /**
- * The DOM's property names terser's `tools/domprops.js` lists, which property
- * mangling leaves alone unless told otherwise.
- * @returns {string[]} the names, in terser's order
+ * The name of the member a BCD entry documents: its key, or the code its
+ * description names, as `<code>__proto__</code>` for `proto`.
+ * @param {string} key the entry's key
+ * @param {BcdCompat | undefined} compat its compat data, if it has any
+ * @returns {string | undefined} the name, undefined for an event or a behavior
  */
-const collectDomProperties = () => {
-	const source = fs.readFileSync(
-		path.join(
-			path.dirname(require.resolve("terser/package.json")),
-			"tools/domprops.js"
-		),
-		"utf8"
-	);
-	const program = acorn.parse(source, {
-		ecmaVersion: "latest",
-		sourceType: "module"
-	});
-	for (const statement of program.body) {
-		const declaration =
-			statement.type === "ExportNamedDeclaration"
-				? /** @type {AcornNode | null | undefined} */ (statement.declaration)
-				: statement;
-		if (!declaration || declaration.type !== "VariableDeclaration") continue;
-		for (const declarator of declaration.declarations) {
-			if (
-				declarator.id.type === "Identifier" &&
-				declarator.id.name === "domprops" &&
-				declarator.init &&
-				declarator.init.type === "ArrayExpression"
-			) {
-				return declarator.init.elements.map((element) => {
-					if (
-						!element ||
-						element.type !== "Literal" ||
-						typeof element.value !== "string"
-					) {
-						throw new Error(
-							"terser's tools/domprops.js lists a name that is not a string"
-						);
-					}
-					return element.value;
-				});
-			}
-		}
-	}
-	throw new Error("terser's tools/domprops.js no longer declares `domprops`");
+const bcdMemberName = (key, compat) => {
+	if (key.endsWith("_event")) return;
+	const description = compat && compat.description;
+	if (description === undefined) return key.replace(/_static$/, "");
+	const match =
+		/^<code>(?:[\w$]+\.)*(?:prototype\.)?([\w$]+)(?:\(\))?<\/code>$/.exec(
+			description
+		);
+	return match ? match[1] : undefined;
 };
 
 /**
- * terser's DOM property names, as a section of the data module.
+ * The names of the properties of every API a page or extension reaches, which
+ * property mangling leaves alone unless told otherwise.
+ * @returns {string[]} the names, sorted
+ */
+const collectDomProperties = () => {
+	const webidl = require("webidl2");
+
+	/** @type {Set<string>} */
+	const names = new Set(collectTypeScriptLibs().names);
+	const idlDirectory = path.dirname(
+		require.resolve("@webref/idl/package.json")
+	);
+	for (const file of fs.readdirSync(idlDirectory).sort()) {
+		if (!file.endsWith(".idl")) continue;
+		const definitions = webidl.parse(
+			fs.readFileSync(path.join(idlDirectory, file), "utf8")
+		);
+		for (const definition of definitions) {
+			// A typedef, enum or callback names a type, never a property.
+			if (
+				"name" in definition &&
+				definition.name &&
+				!/^(?:typedef|enum|callback)$/.test(definition.type)
+			) {
+				names.add(definition.name);
+			}
+			if (!("members" in definition)) continue;
+			for (const member of definition.members) {
+				if ("name" in member && member.name) names.add(member.name);
+			}
+		}
+	}
+	/**
+	 * Add a name BCD lists, and the prefixed and renamed forms browsers ship.
+	 * @param {string} name an interface, global or member
+	 * @param {BcdCompat | undefined} compat its compat data, if it has any
+	 * @returns {void}
+	 */
+	const addBcdName = (name, compat) => {
+		names.add(name);
+		if (!compat) return;
+		for (const statements of Object.values(compat.support)) {
+			for (const statement of Array.isArray(statements)
+				? statements
+				: [statements]) {
+				// `webkit` on `requestFullscreen` ships `webkitRequestFullscreen`.
+				if (statement.prefix) {
+					names.add(statement.prefix + name);
+					names.add(statement.prefix + name[0].toUpperCase() + name.slice(1));
+				}
+				if (statement.alternative_name) {
+					names.add(statement.alternative_name);
+				}
+			}
+		}
+	};
+	for (const tree of [bcd.api, bcd.javascript.builtins]) {
+		for (const owner of Object.keys(tree)) {
+			addBcdName(owner, tree[owner].__compat);
+			for (const key of Object.keys(tree[owner])) {
+				if (key === "__compat") continue;
+				const compat = tree[owner][key].__compat;
+				const name = bcdMemberName(key, compat);
+				if (name !== undefined) addBcdName(name, compat);
+			}
+		}
+	}
+	for (const name of REGEXP_LEGACY_STATICS.split(" ")) names.add(name);
+	/**
+	 * @param {BcdTree} tree a node of BCD's extension APIs
+	 * @returns {void}
+	 */
+	const addExtensionNames = (tree) => {
+		for (const key of Object.keys(tree)) {
+			if (key === "__compat") continue;
+			names.add(key.replace(/_static$/, ""));
+			addExtensionNames(tree[key]);
+		}
+	};
+	addExtensionNames(bcd.webextensions.api);
+	/**
+	 * @param {string} property a CSS property, maybe prefixed
+	 * @returns {void}
+	 */
+	const addCssProperty = (property) => {
+		names.add(property);
+		const camel = property.replace(/-([a-z])/g, (_, letter) =>
+			letter.toUpperCase()
+		);
+		names.add(camel);
+		// A style object spells `-webkit-x` as `WebkitX` and as `webkitX`.
+		if (property.startsWith("-")) {
+			names.add(camel[0].toLowerCase() + camel.slice(1));
+			names.add(camel[0].toUpperCase() + camel.slice(1));
+		}
+	};
+	for (const property of Object.keys(bcd.css.properties)) {
+		addCssProperty(property);
+		const compat = bcd.css.properties[property].__compat;
+		if (!compat) continue;
+		for (const statements of Object.values(compat.support)) {
+			for (const statement of Array.isArray(statements)
+				? statements
+				: [statements]) {
+				if (statement.prefix) addCssProperty(statement.prefix + property);
+				if (statement.alternative_name) {
+					addCssProperty(statement.alternative_name);
+				}
+			}
+		}
+	}
+
+	const globals = require("globals");
+
+	for (const environment of [globals.browser, globals.webextensions]) {
+		for (const name of Object.keys(environment)) names.add(name);
+	}
+	for (const name of CUSTOM_ELEMENT_PROPERTIES) names.add(name);
+	return [...names].sort();
+};
+
+/**
+ * The DOM's property names, as a section of the data module.
  * @returns {string} its source
  */
 const renderDomProperties = () => {
@@ -613,12 +797,12 @@ const renderDomProperties = () => {
 	for (const name of names) {
 		if (/\s/.test(name)) {
 			throw new Error(
-				`terser's DOM property name ${JSON.stringify(name)} holds a space`
+				`DOM property name ${JSON.stringify(name)} holds a space`
 			);
 		}
 	}
 	return `
-// The DOM's property names terser's \`tools/domprops.js\` lists, space separated.
+// The property names of every API a page or extension reaches, space separated.
 /**
  * @returns {string[]} the names, fresh on each call
  */
@@ -1357,17 +1541,10 @@ const renderHeader = (sources) => `/*
 */
 
 // GENERATED by tooling/generate-js-data.js — do not edit.
-// Sources: ${sources}.${
-	sources.includes("terser")
-		? ` The tables read from terser are under its
-// license, quoted in full in syntax-printer.js.`
-		: ""
-}
+// Sources: ${sources}.
 
 "use strict";
 `;
-
-const TERSER_SOURCE = `terser ${require("terser/package.json").version}`;
 
 const FUNCTION_FIELDS =
 	"id:node expression:flag generator:flag async:flag params:list body:node";
@@ -2688,7 +2865,12 @@ module.exports.UNICODE_SCRIPT_VALUES = UNICODE_SCRIPT_VALUES;
  * @returns {string} its source
  */
 const renderPrinterData = () => `${renderHeader(
-	`${TERSER_SOURCE}, @mdn/browser-compat-data ${bcd.__meta.version}`
+	[
+		...["typescript", "@webref/idl", "globals"].map(
+			(name) => `${name} ${require(`${name}/package.json`).version}`
+		),
+		`@mdn/browser-compat-data ${bcd.__meta.version}`
+	].join(", ")
 )}${renderNativeObjects()}${renderParserTables()}${renderDomProperties()}${renderFoldedBuiltIns()}${renderPureBuiltIns()}
 module.exports.domProperties = domProperties;
 module.exports.foldedBuiltIns = foldedBuiltIns;
