@@ -1760,6 +1760,42 @@ ${details(snapshot)}`)
 			).toContain(path.join(project, "lib.ts"));
 		});
 
+		it("walks the children of a CommonJS module exporting a namespace", async () => {
+			const project = nodeFs.mkdtempSync(path.join(os.tmpdir(), "webpack-"));
+			const esm = path.join(project, "esm.mjs");
+			const bridge = path.join(project, "bridge.cjs");
+			const child = path.join(project, "child.cjs");
+			nodeFs.writeFileSync(esm, "export const a = 1;\n");
+			/** @type {Record<string, unknown>} */ (globalThis).namespace =
+				await import(esm);
+			nodeFs.writeFileSync(child, "module.exports = 1;\n");
+			nodeFs.writeFileSync(
+				bridge,
+				'require("./child.cjs");\nmodule.exports = globalThis.namespace;\n'
+			);
+			require(bridge);
+			for (const file of [esm, bridge, child]) nodeFs.unlinkSync(file);
+			nodeFs.rmdirSync(project);
+			const fs = createFsFromVolume(new Volume());
+			fs.mkdirSync(project, { recursive: true });
+			fs.writeFileSync(bridge, 'require("./child.cjs");\n');
+			fs.writeFileSync(child, "module.exports = 1;\n");
+			const fsInfo = createProjectFsInfo(fs);
+			const result = await new Promise((resolve, reject) => {
+				fsInfo.resolveBuildDependencies(
+					project,
+					[bridge],
+					undefined,
+					(err, result) => (err ? reject(err) : resolve(result))
+				);
+			});
+			expect(
+				/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+					result
+				).files
+			).toContain(child);
+		});
+
 		it("reports a scan that throws through the callback", (done) => {
 			const fs = createProjectFs();
 			// nested template literal types recurse once per level
