@@ -35,5 +35,11 @@ module.exports = [
 	],
 	[
 		/http:\/\/localhost:9990\/resolve\.js\?changed has changed compared to its lockfile entry/
+	],
+	[
+		/http:\/\/localhost:9990\/resolve\.js\?max-size is larger than the maximum size of 20 bytes/
+	],
+	[
+		/http:\/\/localhost:9990\/resolve\.js\?gzip is larger than the maximum size of 20 bytes/
 	]
 ];

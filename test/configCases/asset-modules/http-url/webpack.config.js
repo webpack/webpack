@@ -205,5 +205,21 @@ module.exports = (env, { testPath }) => [
 				frozen: false
 			})
 		]
+	},
+	{
+		name: "max-size",
+		...base,
+		entry: "./index.max-size.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris,
+				lockfileLocation: path.join(testPath, "max-size.webpack.lock"),
+				cacheLocation: false,
+				upgrade: true,
+				frozen: false,
+				// resolve.js is 40 bytes, index.css 5
+				maxSize: 20
+			})
+		]
 	}
 ];

@@ -2230,6 +2230,11 @@ export interface HttpUriOptions {
 	 */
 	lockfileLocation?: AbsolutePath;
 	/**
+	 * Maximum size in bytes of a fetched resource, after decompression. A larger response is not read further and fails the request. Defaults to 268435456 (256 MiB).
+	 * @minimum 0
+	 */
+	maxSize?: number;
+	/**
 	 * Proxy configuration, which can be used to specify a proxy server to use for HTTP requests.
 	 */
 	proxy?: string;

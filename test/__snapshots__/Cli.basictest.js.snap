@@ -817,6 +817,19 @@ Object {
     "multiple": false,
     "simpleType": "string",
   },
+  "experiments-build-http-max-size": Object {
+    "configs": Array [
+      Object {
+        "description": "Maximum size in bytes of a fetched resource, after decompression. A larger response is not read further and fails the request. Defaults to 268435456 (256 MiB).",
+        "multiple": false,
+        "path": "experiments.buildHttp.maxSize",
+        "type": "number",
+      },
+    ],
+    "description": "Maximum size in bytes of a fetched resource, after decompression. A larger response is not read further and fails the request. Defaults to 268435456 (256 MiB).",
+    "multiple": false,
+    "simpleType": "number",
+  },
   "experiments-build-http-proxy": Object {
     "configs": Array [
       Object {
