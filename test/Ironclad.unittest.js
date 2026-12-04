@@ -104,3 +104,72 @@ describe("ironclad/instrument", () => {
 		expect(wrap("const = ;")).toBe("const = ;");
 	});
 });
+
+// What survives is V8's answer (closures share a context there); Bun and Deno
+// also run unit tests, and neither collects the way these cases pin down.
+const describeOnNode =
+	"Bun" in globalThis || "Deno" in globalThis ? describe.skip : describe;
+
+describeOnNode("ironclad/lifetimes", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const vm = require("vm");
+
+	const FIXTURES = path.join(__dirname, "fixtures/ironclad");
+	// A trailing `// freed` or `// kept` states what the collector must do with
+	// every allocation on that line.
+	const EXPECTATION_REGEXP = /\/\/ (freed|kept)\s*$/;
+
+	/** @typedef {{ run: () => unknown, dispose?: () => void }} Fixture */
+
+	/**
+	 * @param {string} name fixture file
+	 * @returns {Fixture} its exports, with every allocation tracked
+	 */
+	const load = (name) => {
+		const code = fs.readFileSync(path.join(FIXTURES, name), "utf8");
+		const loaded = { exports: /** @type {Fixture} */ ({ run: () => {} }) };
+		vm.compileFunction(instrument.transform(code, name), [
+			"module",
+			"exports",
+			"require",
+			"__ironclad"
+		])(loaded, loaded.exports, require, ironcladRuntime);
+		return loaded.exports;
+	};
+
+	for (const name of fs.readdirSync(FIXTURES).sort()) {
+		it(name.replace(/\.js$/, ""), async () => {
+			const lines = fs
+				.readFileSync(path.join(FIXTURES, name), "utf8")
+				.split("\n");
+			const fixture = load(name);
+			try {
+				await fixture.run();
+				await ironcladRuntime.settle();
+				const sites = ironcladRuntime.sites.filter(
+					(site) => site.file === name
+				);
+				let checked = 0;
+				for (const [index, line] of lines.entries()) {
+					const match = EXPECTATION_REGEXP.exec(line);
+					if (!match) continue;
+					const onLine = sites.filter((site) => site.line === index + 1);
+					expect(onLine.length).toBeGreaterThan(0);
+					for (const site of onLine) {
+						const where = `${name}:${site.line}:${site.column} ${site.kind}`;
+						expect(site.allocated).toBeGreaterThan(0);
+						expect({ where, finalized: site.finalized }).toEqual({
+							where,
+							finalized: match[1] === "freed" ? site.allocated : 0
+						});
+						checked++;
+					}
+				}
+				expect(checked).toBeGreaterThan(0);
+			} finally {
+				if (fixture.dispose) fixture.dispose();
+			}
+		});
+	}
+});
