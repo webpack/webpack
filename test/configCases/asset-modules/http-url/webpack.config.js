@@ -217,8 +217,8 @@ module.exports = (env, { testPath }) => [
 				cacheLocation: false,
 				upgrade: true,
 				frozen: false,
-				// resolve.js is 40 bytes, index.css 5
-				maxSize: 20
+				// repeat.js is 2020 bytes, 54 gzipped; resolve.js is 40
+				maxSize: 1000
 			})
 		]
 	}
