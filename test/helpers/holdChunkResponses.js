@@ -4,6 +4,21 @@ const fs = require("fs");
 const path = require("path");
 
 /** @import { Configuration } from "../../" */
+/** @import FakeDocument from "./FakeDocument.js" */
+/** @typedef {FakeDocument["head"]} FakeElement */
+/** @typedef {NonNullable<FakeElement["onload"]>} EventHandler */
+
+/**
+ * The module namespace a chunk's `import()` resolves to; only handed on to
+ * the runtime here.
+ * @typedef {{ readonly __moduleNamespace?: never }} ModuleNamespace
+ */
+
+/**
+ * @typedef {object} HoldScope
+ * @property {ChunkResponseHold=} HOLD the hold, once exposed
+ * @property {FakeDocument=} document the fake document of a web target
+ */
 
 /**
  * @typedef {object} HeldResponse
@@ -18,14 +33,14 @@ const path = require("path");
  * @property {() => number} count number of responses held so far
  * @property {() => void} release delivers the held responses in request order and stops holding
  * @property {(pattern: RegExp) => void} fail makes the held requests whose URL matches fail
- * @property {((url: string) => Promise<unknown>) | undefined} nativeImport the bundle's own `import()`, set by an ES module case
- * @property {(url: string) => Promise<unknown>} importChunk an `output.importFunctionName` that can hold a chunk
+ * @property {((url: string) => Promise<ModuleNamespace>) | undefined} nativeImport the bundle's own `import()`, set by an ES module case
+ * @property {(url: string) => Promise<ModuleNamespace>} importChunk an `output.importFunctionName` that can hold a chunk
  */
 
 /**
  * Exposes `HOLD` to a hot case: a held chunk request reads its file at once, like a server
  * answering slowly, and the runtime receives that response only on release.
- * @param {Record<string, EXPECTED_ANY>} scope module scope
+ * @param {HoldScope} scope module scope
  * @param {Configuration} options webpack options
  * @returns {void}
  */
@@ -75,12 +90,12 @@ const moduleScope = (scope, options) => {
 	};
 	const { document } = scope;
 	if (document) {
-		/** @type {(src: string) => void} */
-		const load = document.onScript;
+		// The runner sets `onScript` before a test config's `moduleScope` runs.
+		const load = /** @type {(src: string) => void} */ (document.onScript);
 		const outputPath = /** @type {string} */ (
 			/** @type {NonNullable<Configuration["output"]>} */ (options.output).path
 		);
-		document.onScript = (/** @type {string} */ src) => {
+		document.onScript = (src) => {
 			if (!holding || !holding.test(src)) return load(src);
 			// The next build may overwrite the file, so the response is copied now and
 			// the copy is evaluated on release.
@@ -91,9 +106,13 @@ const moduleScope = (scope, options) => {
 				url: src,
 				deliver: () => load(src.slice(0, -name.length) + copy),
 				fail: () => {
-					const script = document
-						.getElementsByTagName("script")
-						.find((/** @type {{ src: string }} */ node) => node.src === src);
+					// The runtime sets `onerror` on the script it inserted.
+					const script =
+						/** @type {FakeElement & { onerror: EventHandler }} */ (
+							document
+								.getElementsByTagName("script")
+								.find((node) => node.src === src)
+						);
 					script.onerror({ type: "error", target: script });
 				}
 			});

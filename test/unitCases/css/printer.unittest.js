@@ -17,6 +17,9 @@ const {
 	Part
 } = require("../../../lib/css/syntax-parser");
 
+/** @import { CssProcessOptions } from "../../../lib/css/syntax-parser" */
+/** @import { SourceMap } from "../../../lib/util/SourceProcessor" */
+
 // cspell:ignore OLOR abcdefghijklmnopqrstuvwxyzabcdefgh acontent arting auop conten displa imptant inear laye ment olor pmportant pxcustom suppo webk widt
 
 /**
@@ -538,9 +541,9 @@ describe("CssSyntax — block streaming", () => {
 	});
 
 	it("reads a streamed rule's body as an empty block, not as no block", () => {
-		/** @type {(src: string) => unknown[]} */
+		/** @type {(src: string) => (number | null)[]} */
 		const body = (src) => {
-			/** @type {unknown[]} */
+			/** @type {(number | null)[]} */
 			const seen = [];
 			new SourceProcessor()
 				.use({
@@ -1140,7 +1143,7 @@ describe("CssSyntax — minify token-boundary safety", () => {
 		// Left open, the value keeps the mappings it has closed.
 		/**
 		 * @param {string} sheet css source
-		 * @returns {{ code: string, map: EXPECTED_ANY }} the printed sheet and its map
+		 * @returns {{ code: string, map: SourceMap }} the printed sheet and its map
 		 */
 		const mapped = (sheet) =>
 			new SourceProcessor().process(sheet, {
@@ -1749,7 +1752,7 @@ describe("SourceProcessor — renderEmbeddedSource over a data: url", () => {
 		);
 		/**
 		 * @param {import("../../../lib/css/syntax-parser").EmbeddedSourceRenderer=} renderEmbeddedSource the renderer
-		 * @returns {{ code: string, map: EXPECTED_ANY }} the printed sheet and its map
+		 * @returns {{ code: string, map: SourceMap }} the printed sheet and its map
 		 */
 		const run = (renderEmbeddedSource) =>
 			new SourceProcessor().process(sheet, {
@@ -2208,7 +2211,7 @@ describe("CssSyntax — the node accessors a print reads", () => {
 	const syntaxParser = require("../../../lib/css/syntax-parser");
 
 	it("reads an at-rule without a block as having no rules and no bracket", () => {
-		/** @type {unknown[]} */
+		/** @type {(ReturnType<typeof syntaxParser._rulesOf> | ReturnType<typeof syntaxParser._blockTokenOf>)[]} */
 		const seen = [];
 		new SourceProcessor()
 			.use({
@@ -2816,7 +2819,7 @@ describe("CssSyntax minify — what a printed rule can still hit", () => {
 		expect(
 			new SourceProcessor()
 				.process(fixture("css", name), {
-					.../** @type {EXPECTED_ANY} */ (options),
+					...options,
 					mode: "minify"
 				})
 				.code.split(BIG)
@@ -2856,7 +2859,7 @@ describe("CssSyntax minify — a gather that once printed a second pass's work",
 });
 
 describe("CssSyntax minify — one processor after another", () => {
-	/** @type {[string, object][]} */
+	/** @type {[string, CssProcessOptions][]} */
 	const runs = [
 		[
 			fixture(
@@ -2923,7 +2926,7 @@ describe("CssSyntax minify — one processor after another", () => {
 		]
 	];
 	/**
-	 * @param {[string, object]} run a stylesheet and its options
+	 * @param {[string, CssProcessOptions]} run a stylesheet and its options
 	 * @returns {string} its minified serialization
 	 */
 	const print = ([css, options]) =>

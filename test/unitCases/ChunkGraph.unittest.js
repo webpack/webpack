@@ -113,7 +113,7 @@ describe("ChunkGraph", () => {
 			);
 
 			expect(visits.map((visit) => visit.count)).toEqual(
-				Array.from({ length: depth }).fill(1)
+				Array.from({ length: depth }, () => 1)
 			);
 		});
 	});
@@ -140,7 +140,8 @@ describe("ChunkGraph", () => {
 		it("refuses to have the shared answer modified", () => {
 			const chunkGraph = new ChunkGraph(new ModuleGraph(), "xxhash64");
 			const module = new RawModule("", "frozen");
-			const chunks = /** @type {EXPECTED_ANY} */ (
+			// the iterable of a module in no chunk is an array
+			const chunks = /** @type {Chunk[]} */ (
 				chunkGraph.getModuleChunksIterable(module)
 			);
 			// Every module in no chunk is answered with this one array, so a caller
@@ -205,8 +206,7 @@ describe("ChunkGraph", () => {
 			// This array is the membership itself, so modifying it would change the
 			// graph without the chunk side hearing of it.
 			expect(() =>
-				/** @type {EXPECTED_ANY} */
-				(chunkGraph.getModuleChunks(module)).push(new Chunk("b", false))
+				chunkGraph.getModuleChunks(module).push(new Chunk("b", false))
 			).toThrow();
 		});
 

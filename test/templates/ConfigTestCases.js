@@ -1,13 +1,15 @@
 "use strict";
 
-/** @import { FileCacheOptions, Configuration, Compiler, Stats, StatsModule } from "../../" */
-/** @import { TestConfig as RunnerTestConfig } from "../harness/runner/index.js" */
+/** @import { FileCacheOptions, Configuration, Compilation, Compiler, Stats, StatsError, StatsModule } from "../../" */
+/** @import { Args } from "../../lib/logging/Logger.js" */
+/** @import { LoggerConsole } from "../../lib/logging/createConsoleLogger.js" */
+/** @import { ModuleExports, ModuleScope, Target, TestConfig as RunnerTestConfig } from "../harness/runner/index.js" */
 /** @import { Subject } from "../helpers/ecmaConformance.js" */
 /** @import { Subject as AnalyzableConformanceSubject } from "../helpers/analyzableConformance.js" */
 
 require("../helpers/warmup-webpack");
 
-/** @typedef {Record<string, EXPECTED_ANY>} Env */
+
 /** @typedef {{ testPath: string }} TestOptions */
 /**
  * @typedef {object} SuiteConfig
@@ -26,7 +28,7 @@ require("../helpers/warmup-webpack");
  * @property {boolean=} restrictEnvironment run the bundle in a realm that really lacks what `output.environment` says the target lacks
  * @property {(() => void)=} beforeExecute
  * @property {((options: Configuration) => void)=} afterExecute
- * @property {((scope: EXPECTED_ANY, options: Configuration, target: EXPECTED_ANY) => void)=} moduleScope
+ * @property {((scope: ModuleScope, options: Configuration, target: Target) => void)=} moduleScope
  * @property {RunnerTestConfig["setupDocument"]=} setupDocument prepare the page once per run, before any bundle executes
  */
 
@@ -34,6 +36,7 @@ const path = require("path");
 const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
+const InternalCompilation = require("../../lib/Compilation");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
 const { registerPerCaseSnapshotHooks } = require("../harness/snapshot");
@@ -68,7 +71,7 @@ const categories = fs.readdirSync(casesPath).map((cat) => ({
 /**
  * @param {string[]} appendTarget log collector
  * @param {string[]} appendErrors warn/error collector
- * @returns {EXPECTED_ANY} logger object
+ * @returns {LoggerConsole} logger object
  */
 const createLogger = (appendTarget, appendErrors) => ({
 	log: (/** @type {string} */ l) => {
@@ -77,8 +80,11 @@ const createLogger = (appendTarget, appendErrors) => ({
 	debug: (/** @type {string} */ l) => {
 		appendTarget.push(l)
 	},
-	trace: (/** @type {string} */ l) => {
-		appendTarget.push(l)
+	/**
+	 * @param {string=} l message, which the logger's `trace()` leaves out
+	 */
+	trace: (l) => {
+		appendTarget.push(/** @type {string} */ (l))
 	},
 	info: (/** @type {string} */ l) => {
 		appendTarget.push(l)
@@ -86,11 +92,11 @@ const createLogger = (appendTarget, appendErrors) => ({
 	// Collect warn/error separately: every infrastructure warning/error must be
 	// declared in the case's infrastructure-log.js or the test fails, so a cache
 	// store/restore failure can't slip through unnoticed.
-	warn: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	warn: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
 		appendErrors.push(l);
 		console.warn(l, ...args);
 	},
-	error: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	error: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
 		appendErrors.push(l);
 		console.error(l, ...args);
 	},
@@ -168,7 +174,7 @@ const describeCases = (config) => {
 						let optionsArr;
 						/** @type {TestConfig} */
 						let testConfig;
-						/** @type {Map<string, Subject>} */
+						/** @type {Map<string, Subject> | undefined} */
 						let generatedCode;
 
 						registerPerCaseSnapshotHooks(testDirectory, config.name);
@@ -275,9 +281,8 @@ const describeCases = (config) => {
 								if (config.cache) {
 									options.infrastructureLogging = {
 										debug: true,
-										console: createLogger(
-											infraStructureLog,
-											infraStructureErrors
+										console: /** @type {Console} */ (
+											createLogger(infraStructureLog, infraStructureErrors)
 										)
 									};
 								}
@@ -296,7 +301,9 @@ const describeCases = (config) => {
 							}
 							testConfig = {
 								findBundle(i, options) {
-									const output = /** @type {EXPECTED_ANY} */ (options.output);
+									const output = /** @type {NonNullable<Configuration["output"]>} */ (
+										options.output
+									);
 									const ext = path.extname(
 										parseResource(/** @type {string} */ (output.filename)).path
 									);
@@ -337,10 +344,17 @@ const describeCases = (config) => {
 
 						afterAll(() => {
 							// cleanup
-							options = /** @type {EXPECTED_ANY} */ (undefined);
-							optionsArr = /** @type {EXPECTED_ANY} */ (undefined);
-							testConfig = /** @type {EXPECTED_ANY} */ (undefined);
-							generatedCode = /** @type {EXPECTED_ANY} */ (undefined);
+							// the suite is over: release what the case held
+							options = /** @type {Configuration} */ (
+								/** @type {Configuration | undefined} */ (undefined)
+							);
+							optionsArr = /** @type {Configuration[]} */ (
+								/** @type {Configuration[] | undefined} */ (undefined)
+							);
+							testConfig = /** @type {TestConfig} */ (
+								/** @type {TestConfig | undefined} */ (undefined)
+							);
+							generatedCode = undefined;
 						});
 
 						/**
@@ -673,11 +687,15 @@ const describeCases = (config) => {
 								/**
 								 * A child compiler emits its own assets, so the walk has to
 								 * reach every compilation below the one the stats name.
-								 * @param {EXPECTED_ANY} compilation a sealed compilation
+								 * @param {Compilation} compilation a sealed compilation
 								 * @param {string=} name what to call it in a report
 								 * @returns {void}
 								 */
 								const addCompilation = (compilation, name) => {
+									// `types.d.ts` leaves out what the check reads of webpack's own class
+									if (!(compilation instanceof InternalCompilation)) {
+										throw new Error("the stats hold a compilation webpack did not make");
+									}
 									subjects.push({ compilation, name });
 									for (const [i, child] of compilation.children.entries()) {
 										addCompilation(
@@ -731,7 +749,7 @@ const describeCases = (config) => {
 								});
 								// give a free pass to compilation that generated an error
 								if (
-									!(/** @type {EXPECTED_ANY[]} */ (jsonStats.errors).length) &&
+									!(/** @type {StatsError[]} */ (jsonStats.errors).length) &&
 									filesCount !== optionsArr.length
 								) {
 									return done(
@@ -740,20 +758,21 @@ const describeCases = (config) => {
 										)
 									);
 								}
-								Promise.all(results)
+								/** @type {Promise<ModuleExports[]>} */
+								const executed = Promise.all(results);
+								executed
 									.then(() => {
 										if (testConfig.afterExecute) {
 											testConfig.afterExecute(options);
 										}
 										for (const key of Object.keys(global)) {
 											if (key.includes("webpack")) {
-												delete (
-													/** @type {Record<string, unknown>} */ (global)[key]
-												);
+												delete (/** @type {ModuleScope} */ (global))[key];
 											}
 										}
 										if (getNumberOfTests() < filesCount) {
-											return done(new Error("No tests exported by test case"));
+											done(new Error("No tests exported by test case"));
+											return;
 										}
 										done();
 									})
@@ -790,9 +809,8 @@ const describeCases = (config) => {
 									handleFatalError(/** @type {Error} */ (err), done);
 								}
 							} else {
-								require("../..")(
-									options,
-									/** @type {EXPECTED_ANY} */ (onCompiled)
+								require("../..")(options, (err, stats) =>
+									onCompiled(err, /** @type {Stats} */ (stats))
 								);
 							}
 						}, compileTime(30000));

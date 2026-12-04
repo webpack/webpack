@@ -10,6 +10,27 @@ const JavascriptParser = require("../../lib/javascript/JavascriptParser");
 const { estree, parseEstree } = require("../helpers/javascriptParse");
 
 /** @typedef {import("../../lib/javascript/syntax-parser").CollectedComment} CollectedComment */
+/** @typedef {import("../../lib/module/Parser").ParserState} ParserState */
+/** @typedef {import("../../lib/module/Parser").PreparsedAst} PreparsedAst */
+/** @typedef {import("estree").Identifier} Identifier */
+/** @typedef {import("estree").Program} Program */
+/** @typedef {import("estree").Expression} Expression */
+/** @typedef {import("estree").ExpressionStatement} ExpressionStatement */
+/** @typedef {import("estree").AssignmentExpression} AssignmentExpression */
+/** @typedef {import("estree").BinaryExpression} BinaryExpression */
+/** @typedef {import("estree").TemplateLiteral} TemplateLiteral */
+/** @typedef {import("estree").TemplateElement} TemplateElement */
+/** @typedef {import("estree").FunctionDeclaration} FunctionDeclaration */
+/** @typedef {import("estree").FunctionExpression} FunctionExpression */
+/** @typedef {import("estree").ObjectExpression} ObjectExpression */
+/** @typedef {import("estree").Property} Property */
+/** @typedef {import("estree").ReturnStatement} ReturnStatement */
+/** @typedef {import("estree").Literal} Literal */
+/** @typedef {import("estree").RegExpLiteral} RegExpLiteral */
+/** @typedef {import("estree").ClassDeclaration} ClassDeclaration */
+/** @typedef {import("../../lib/javascript/JavascriptParser").Comment} Comment */
+/** @typedef {import("../../lib/javascript/JavascriptParser").ScopeInfo} ScopeInfo */
+/** @typedef {ReturnType<JavascriptParser["parseCalculatedString"]>} CalculatedStringResult */
 
 /**
  * Parse into a syntax tree and build its ESTree objects, as a loader hands a
@@ -22,7 +43,8 @@ const parseWithComments = (code, sourceType) =>
 	parseEstree(code, { sourceType, ranges: true, comments: true });
 
 describe("JavascriptParser", () => {
-	const testCases = /** @type {EXPECTED_ANY} */ ({
+	/** @type {Record<string, [string, Record<string, string[]>]>} */
+	const testCases = {
 		"call ident": [
 			fixture("javascript", "javascript-parser-should-parse-call-ident"),
 			{
@@ -190,20 +212,14 @@ describe("JavascriptParser", () => {
 				fgh: ["xyz"]
 			}
 		]
-	});
+	};
 
 	for (const name of Object.keys(testCases)) {
 		it(`should parse ${name}`, () => {
-			const source = /** @type {Record<string, EXPECTED_ANY[]>} */ (testCases)[
-				name
-			][0];
-			const state = /** @type {Record<string, EXPECTED_ANY[]>} */ (testCases)[
-				name
-			][1];
+			const source = testCases[name][0];
+			const state = testCases[name][1];
 
-			const testParser = new JavascriptParser(
-				/** @type {"auto"} */ (/** @type {unknown} */ ({}))
-			);
+			const testParser = new JavascriptParser(/** @type {"auto"} */ ({}));
 			testParser.hooks.canRename
 				.for("abc")
 				.tap("JavascriptParserTest", (_expr) => true);
@@ -284,12 +300,7 @@ describe("JavascriptParser", () => {
 				);
 				return true;
 			});
-			const actual = testParser.parse(
-				source,
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
-			);
+			const actual = testParser.parse(source, /** @type {ParserState} */ ({}));
 			expect(typeof actual).toBe("object");
 			expect(actual).toEqual(state);
 		});
@@ -311,24 +322,19 @@ describe("JavascriptParser", () => {
 			}
 		];
 
-		const testParser = new JavascriptParser(
-			/** @type {"auto"} */ (/** @type {unknown} */ ({}))
-		);
+		const testParser = new JavascriptParser(/** @type {"auto"} */ ({}));
 
 		testParser.hooks.program.tap("JavascriptParserTest", (ast, comments) => {
 			if (!testParser.state.comments) testParser.state.comments = comments;
 			return true;
 		});
 
-		const actual = testParser.parse(
-			source,
-			/** @type {import("../../lib/module/Parser").ParserState} */ (
-				/** @type {unknown} */ ({})
-			)
-		);
+		const actual = testParser.parse(source, /** @type {ParserState} */ ({}));
 		expect(typeof actual).toBe("object");
 		expect(typeof actual.comments).toBe("object");
-		for (const [index, element] of actual.comments.entries()) {
+		for (const [index, element] of /** @type {Comment[]} */ (
+			actual.comments
+		).entries()) {
 			expect(typeof element.type).toBe("string");
 			expect(typeof element.value).toBe("string");
 			expect(element.type).toBe(state[index].type);
@@ -368,12 +374,7 @@ describe("JavascriptParser", () => {
 							)
 						)
 				);
-			return parser.parse(
-				source,
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
-			).result;
+			return parser.parse(source, /** @type {ParserState} */ ({})).result;
 		}
 
 		it("keeps strict equality unknown when an operand is unknown", () => {
@@ -401,6 +402,7 @@ describe("JavascriptParser", () => {
 				if (!evalExpr) {
 					return "null";
 				}
+				/** @type {string[]} */
 				const result = [];
 				if (evalExpr.isString()) result.push(`string=${evalExpr.string}`);
 				if (evalExpr.isNumber()) result.push(`number=${evalExpr.number}`);
@@ -493,18 +495,14 @@ describe("JavascriptParser", () => {
 				const expr = /** @type {Record<string, string>} */ (cases)[name];
 
 				it(name, () => {
-					const actual = parser.parse(
-						expr,
-						/** @type {import("../../lib/module/Parser").ParserState} */ (
-							/** @type {unknown} */ ({})
-						)
-					);
+					const actual = parser.parse(expr, /** @type {ParserState} */ ({}));
 					expect(typeof actual).toBe("object");
 				});
 			}
 		});
 
 		describe("should parse await", () => {
+			/** @type {Record<string, [string, Record<string, string>]>} */
 			const cases = {
 				require: [
 					"async function x() { await require('y'); }",
@@ -533,14 +531,10 @@ describe("JavascriptParser", () => {
 			for (const name of Object.keys(cases)) {
 				it(name, () => {
 					const actual = parser.parse(
-						/** @type {Record<string, EXPECTED_ANY[]>} */ (cases)[name][0],
-						/** @type {import("../../lib/module/Parser").ParserState} */ (
-							/** @type {unknown} */ ({})
-						)
+						cases[name][0],
+						/** @type {ParserState} */ ({})
 					);
-					expect(actual).toEqual(
-						/** @type {Record<string, EXPECTED_ANY[]>} */ (cases)[name][1]
-					);
+					expect(actual).toEqual(cases[name][1]);
 				});
 			}
 		});
@@ -563,7 +557,7 @@ describe("JavascriptParser", () => {
 		});
 
 		it("should collect definitions from identifiers introduced in object patterns", () => {
-			/** @type {EXPECTED_ANY} */
+			/** @type {ScopeInfo["definitions"] | undefined} */
 			let definitions;
 
 			const parser = new JavascriptParser();
@@ -578,13 +572,12 @@ describe("JavascriptParser", () => {
 					"javascript",
 					"javascript-parser-object-rest-spread-support-should-collect-definitions-from"
 				),
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
+				/** @type {ParserState} */ ({})
 			);
 
-			expect(definitions.has("a")).toBe(true);
-			expect(definitions.has("rest")).toBe(true);
+			const collected = /** @type {ScopeInfo["definitions"]} */ (definitions);
+			expect(collected.has("a")).toBe(true);
+			expect(collected.has("rest")).toBe(true);
 		});
 	});
 
@@ -621,15 +614,14 @@ describe("JavascriptParser", () => {
 					"javascript",
 					"javascript-parser-in-block-scope-should-isolate-definitions-and-propagate"
 				),
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
+				/** @type {ParserState} */ ({})
 			);
 		});
 	});
 
 	describe("parse calculated string", () => {
 		describe("should work", () => {
+			/** @type {Record<string, { code: string, result: CalculatedStringResult }>} */
 			const cases = {
 				123: {
 					code: "123",
@@ -734,7 +726,7 @@ describe("JavascriptParser", () => {
 				}
 			};
 			for (const name of Object.keys(cases)) {
-				const expr = /** @type {Record<string, EXPECTED_ANY>} */ (cases)[name];
+				const expr = cases[name];
 
 				it(name, () => {
 					const parser = new JavascriptParser();
@@ -745,9 +737,8 @@ describe("JavascriptParser", () => {
 					expect(typeof ast).toBe("object");
 					expect(
 						parser.parseCalculatedString(
-							/** @type {import("estree").Expression} */ (
-								/** @type {EXPECTED_ANY} */ (ast.body[0]).expression
-							)
+							/** @type {import("estree").ExpressionStatement} */ (ast.body[0])
+								.expression
 						)
 					).toEqual(expr.result);
 				});
@@ -785,7 +776,7 @@ describe("JavascriptParser", () => {
 
 	describe("defined-identifier evaluation fast path", () => {
 		/** @type {import("../../lib/module/Parser").ParserState} */
-		const state = /** @type {EXPECTED_ANY} */ ({});
+		const state = /** @type {ParserState} */ ({});
 
 		it("still walks callee and arguments of defined-callee calls", () => {
 			const parser = new JavascriptParser();
@@ -874,9 +865,7 @@ describe("JavascriptParser", () => {
 			try {
 				new JavascriptParser("auto", { importPhases: true }).parse(
 					source,
-					/** @type {import("../../lib/module/Parser").ParserState} */ (
-						/** @type {unknown} */ ({ source })
-					)
+					/** @type {ParserState} */ ({ source })
 				);
 				return null;
 			} catch (err) {
@@ -1029,7 +1018,7 @@ describe("JavascriptParser", () => {
 		);
 
 		/**
-		 * @param {string | object} source what to parse
+		 * @param {string | Program} source what to parse
 		 * @param {("auto" | "module" | "script")=} sourceType the source type to parse it as
 		 * @param {boolean=} legacy whether to tap the hook that walks every statement
 		 * @returns {string[]} the names the hoisting pass declared, in order
@@ -1040,18 +1029,19 @@ describe("JavascriptParser", () => {
 			const names = [];
 			if (legacy) parser.hooks.preStatement.tap("test", () => {});
 			parser.hooks.preDeclarator.tap("test", (declarator) => {
-				names.push(/** @type {EXPECTED_ANY} */ (declarator.id).name);
+				names.push(/** @type {Identifier} */ (declarator.id).name);
 			});
 			parser.hooks.preStatementByType
 				.for("FunctionDeclaration")
 				.tap("test", (statement) => {
-					names.push(/** @type {EXPECTED_ANY} */ (statement).id.name);
+					names.push(
+						/** @type {FunctionDeclaration | ClassDeclaration} */ (statement).id
+							.name
+					);
 				});
 			parser.parse(
-				/** @type {EXPECTED_ANY} */ (source),
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
+				/** @type {string | PreparsedAst} */ (source),
+				/** @type {ParserState} */ ({})
 			);
 			return names;
 		};
@@ -1088,8 +1078,7 @@ describe("JavascriptParser", () => {
 
 		it("collects its own from an AST another parser built", () => {
 			const { ast, comments } = parseWithComments(EVERY_POSITION, "script");
-			/** @type {EXPECTED_ANY} */
-			(ast).comments = comments;
+			ast.comments = comments;
 			expect(hoistedNames(ast)).toEqual(hoistedNames(EVERY_POSITION));
 		});
 
@@ -1099,7 +1088,7 @@ describe("JavascriptParser", () => {
 				"javascript-parser-hoisted-declarations-walks-every-statement-again-for-a-tap"
 			);
 			/**
-			 * @param {(parser: EXPECTED_ANY) => void} tap what to tap with
+			 * @param {(parser: JavascriptParser) => void} tap what to tap with
 			 * @returns {string[]} the statement types the pre-walk reported
 			 */
 			const seen = (tap) => {
@@ -1110,12 +1099,7 @@ describe("JavascriptParser", () => {
 					types.push(statement.type);
 				});
 				tap(parser);
-				parser.parse(
-					source,
-					/** @type {import("../../lib/module/Parser").ParserState} */ (
-						/** @type {unknown} */ ({})
-					)
-				);
+				parser.parse(source, /** @type {ParserState} */ ({}));
 				return types;
 			};
 			// a broadcast tap reaches the statements the record leaves out
@@ -1129,12 +1113,7 @@ describe("JavascriptParser", () => {
 				.tap("test", (statement) => {
 					typed.push(statement.type);
 				});
-			parser.parse(
-				source,
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
-			);
+			parser.parse(source, /** @type {ParserState} */ ({}));
 			expect(typed).toEqual(["DebuggerStatement", "DebuggerStatement"]);
 		});
 
@@ -1173,12 +1152,7 @@ describe("JavascriptParser", () => {
 			};
 			parser.hooks.exportImport.tap("test", record);
 			parser.hooks.import.tap("test", record);
-			parser.parse(
-				source,
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
-			);
+			parser.parse(source, /** @type {ParserState} */ ({}));
 			expect(before).toEqual(["VariableDeclaration", "ExportNamedDeclaration"]);
 		});
 
@@ -1201,12 +1175,7 @@ describe("JavascriptParser", () => {
 				parser.modulePreWalkStatements(ast.body);
 				return true;
 			});
-			parser.parse(
-				source,
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
-			);
+			parser.parse(source, /** @type {ParserState} */ ({}));
 			expect(reported).toEqual(["import ./a", "exportImport ./b"]);
 		});
 
@@ -1216,7 +1185,7 @@ describe("JavascriptParser", () => {
 				"javascript-parser-hoisted-declarations-scans-its-own-module-declarations-from"
 			);
 			/**
-			 * @param {string | object} parsed what to parse
+			 * @param {string | Program} parsed what to parse
 			 * @returns {string[]} the sources reported, in order
 			 */
 			const reported = (parsed) => {
@@ -1233,16 +1202,13 @@ describe("JavascriptParser", () => {
 					sources.push("export");
 				});
 				parser.parse(
-					/** @type {EXPECTED_ANY} */ (parsed),
-					/** @type {import("../../lib/module/Parser").ParserState} */ (
-						/** @type {unknown} */ ({})
-					)
+					/** @type {string | PreparsedAst} */ (parsed),
+					/** @type {ParserState} */ ({})
 				);
 				return sources;
 			};
 			const { ast, comments } = parseWithComments(source, "module");
-			/** @type {EXPECTED_ANY} */
-			(ast).comments = comments;
+			ast.comments = comments;
 			expect(reported(ast)).toEqual(reported(source));
 			expect(reported(source)).toContain("import ./a");
 		});
@@ -1252,10 +1218,8 @@ describe("JavascriptParser", () => {
 			const { ast: spliced } = parseWithComments("var second = 2;", "script");
 			// a loader may hand back a tree it changed after it was read, so the
 			// record the parse left on it no longer says what the tree declares
-			/** @type {EXPECTED_ANY} */
-			(ast).body.push(/** @type {EXPECTED_ANY} */ (spliced).body[0]);
-			/** @type {EXPECTED_ANY} */
-			(ast).comments = comments;
+			ast.body.push(spliced.body[0]);
+			ast.comments = comments;
 			expect(hoistedNames(ast)).toEqual(["first", "second"]);
 		});
 
@@ -1281,7 +1245,7 @@ describe("JavascriptParser", () => {
 		);
 
 		/**
-		 * @param {string | object} source what to parse
+		 * @param {string | Program} source what to parse
 		 * @param {boolean=} legacy whether to tap the hook that walks every statement
 		 * @returns {string[]} the names the block pass declared, in order
 		 */
@@ -1292,18 +1256,19 @@ describe("JavascriptParser", () => {
 			if (legacy) parser.hooks.blockPreStatement.tap("test", () => {});
 			parser.hooks.preDeclarator.tap("test", (declarator, statement) => {
 				if (statement.kind === "var") return;
-				names.push(/** @type {EXPECTED_ANY} */ (declarator.id).name);
+				names.push(/** @type {Identifier} */ (declarator.id).name);
 			});
 			parser.hooks.blockPreStatementByType
 				.for("ClassDeclaration")
 				.tap("test", (statement) => {
-					names.push(/** @type {EXPECTED_ANY} */ (statement).id.name);
+					names.push(
+						/** @type {FunctionDeclaration | ClassDeclaration} */ (statement).id
+							.name
+					);
 				});
 			parser.parse(
-				/** @type {EXPECTED_ANY} */ (source),
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
+				/** @type {string | PreparsedAst} */ (source),
+				/** @type {ParserState} */ ({})
 			);
 			return names;
 		};
@@ -1351,8 +1316,7 @@ describe("JavascriptParser", () => {
 
 		it("collects its own from an AST another parser built", () => {
 			const { ast, comments } = parseWithComments(EVERY_POSITION, "module");
-			/** @type {EXPECTED_ANY} */
-			(ast).comments = comments;
+			ast.comments = comments;
 			expect(blockNames(ast)).toEqual(blockNames(EVERY_POSITION));
 		});
 
@@ -1374,12 +1338,7 @@ describe("JavascriptParser", () => {
 				);
 				return true;
 			});
-			parser.parse(
-				source,
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
-			);
+			parser.parse(source, /** @type {ParserState} */ ({}));
 			// the statement before the export, not the declaration the list records
 			// before it: the two differ by every statement the record leaves out
 			expect(before).toEqual(["DebuggerStatement"]);
@@ -1405,12 +1364,7 @@ describe("JavascriptParser", () => {
 						return true;
 					}
 				);
-				parser.parse(
-					source,
-					/** @type {import("../../lib/module/Parser").ParserState} */ (
-						/** @type {unknown} */ ({})
-					)
-				);
+				parser.parse(source, /** @type {ParserState} */ ({}));
 				return asked;
 			};
 			expect(collected(false)).toBe(1);
@@ -1448,12 +1402,7 @@ describe("JavascriptParser", () => {
 				.tap("test", (statement) => {
 					typed.push(statement.type);
 				});
-			parser.parse(
-				source,
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
-			);
+			parser.parse(source, /** @type {ParserState} */ ({}));
 			expect(typed).toEqual(["DebuggerStatement"]);
 		});
 	});
@@ -1559,27 +1508,59 @@ describe("JavascriptParser", () => {
 	describe("WebpackParser fast paths", () => {
 		/**
 		 * @param {string} source source code
-		 * @returns {EXPECTED_ANY} program AST (loosely typed for node access)
+		 * @returns {Program} program AST
 		 */
-		const parse = (source) =>
-			/** @type {EXPECTED_ANY} */ (estree(source, { ecmaVersion: 2022 }));
+		const parse = (source) => estree(source, { ecmaVersion: 2022 });
+
+		/**
+		 * @param {Program} program a parsed program
+		 * @param {number=} index which statement, an expression statement
+		 * @returns {Expression} its expression
+		 */
+		const expressionAt = (program, index = 0) =>
+			/** @type {ExpressionStatement} */ (program.body[index]).expression;
+
+		/**
+		 * @param {Program} program a parsed program
+		 * @param {number=} index which statement, an assignment
+		 * @returns {Expression} the assigned value
+		 */
+		const assignedAt = (program, index = 0) =>
+			/** @type {AssignmentExpression} */ (expressionAt(program, index)).right;
+
+		/**
+		 * @param {string} source a template literal statement
+		 * @returns {TemplateElement["value"]} the first quasi's value
+		 */
+		const firstQuasi = (source) =>
+			/** @type {TemplateLiteral} */ (expressionAt(parse(source))).quasis[0]
+				.value;
+
+		/**
+		 * @param {Program["body"][number]} node a function declaration
+		 * @returns {Program["body"]} the statements of its body
+		 */
+		const functionBody = (node) =>
+			/** @type {FunctionDeclaration} */ (node).body.body;
 
 		it("shares one string between an escape-free quasi's raw and cooked", () => {
 			// eslint-disable-next-line no-template-curly-in-string
-			const tl = parse("`plain ${1} tail`").body[0].expression;
+			const tl = /** @type {TemplateLiteral} */ (
+				expressionAt(parse("`plain ${1} tail`"))
+			);
 			expect(tl.quasis[0].value.raw).toBe("plain ");
 			expect(tl.quasis[0].value.raw).toBe(tl.quasis[0].value.cooked);
 			expect(tl.quasis[1].value.raw).toBe(tl.quasis[1].value.cooked);
 		});
 
 		it("keeps raw and cooked distinct for quasis with escapes or CRLF", () => {
-			const esc = parse("`a\\nb`").body[0].expression.quasis[0].value;
+			const esc = firstQuasi("`a\\nb`");
 			expect(esc.raw).toBe("a\\nb");
 			expect(esc.cooked).toBe("a\nb");
-			const crlf = parse("`a\r\nb`").body[0].expression.quasis[0].value;
+			const crlf = firstQuasi("`a\r\nb`");
 			expect(crlf.raw).toBe("a\nb");
 			expect(crlf.cooked).toBe("a\nb");
-			const cr = parse("`a\rb`").body[0].expression.quasis[0].value;
+			const cr = firstQuasi("`a\rb`");
 			expect(cr.raw).toBe("a\nb");
 			expect(cr.cooked).toBe("a\nb");
 		});
@@ -1625,13 +1606,22 @@ describe("JavascriptParser", () => {
 				const method = read(
 					"function* g() { ({ m() { return yield / 2 / 1; } }); }"
 				);
+				const object = /** @type {ObjectExpression} */ (
+					/** @type {ExpressionStatement} */ (functionBody(method.body[0])[0])
+						.expression
+				);
+				const methodValue = /** @type {FunctionExpression} */ (
+					/** @type {Property} */ (object.properties[0]).value
+				);
 				expect(
-					method.body[0].body.body[0].expression.properties[0].value.body
-						.body[0].argument
+					/** @type {ReturnStatement} */ (methodValue.body.body[0]).argument
 				).toMatchObject({ type: "BinaryExpression", operator: "/" });
 				// After a nested generator, a sloppy function's `yield` is a name.
 				const nested = read("function f() { function* g() {} yield / 2 / 1; }");
-				expect(nested.body[0].body.body[1].expression).toMatchObject({
+				expect(
+					/** @type {ExpressionStatement} */ (functionBody(nested.body[0])[1])
+						.expression
+				).toMatchObject({
 					type: "BinaryExpression",
 					operator: "/"
 				});
@@ -1639,7 +1629,10 @@ describe("JavascriptParser", () => {
 		});
 
 		it("validates regexp flags from the precomputed whitelist", () => {
-			expect(parse("/a/gimsy;").body[0].expression.regex.flags).toBe("gimsy");
+			expect(
+				/** @type {RegExpLiteral} */ (expressionAt(parse("/a/gimsy;"))).regex
+					.flags
+			).toBe("gimsy");
 			expect(() => parse("/a/q;")).toThrow(/Invalid regular expression flag/);
 			expect(() => parse("/a/gg;")).toThrow(
 				/Duplicate regular expression flag/
@@ -1658,16 +1651,25 @@ describe("JavascriptParser", () => {
 				/Invalid property value/
 			);
 			expect(
-				parse("/\\p{Script=Greek}/u;").body[0].expression.regex.flags
+				/** @type {RegExpLiteral} */ (
+					expressionAt(parse("/\\p{Script=Greek}/u;"))
+				).regex.flags
 			).toBe("u");
 		});
 
 		it("answers repeated ASI probes across a comment-holding gap", () => {
 			// the newline scan memoizes into the tokenizer's flag; both outcomes
 			const asi = parse("function f() { return /*\n*/ 1 }");
-			expect(asi.body[0].body.body[0].argument).toBeNull();
+			expect(
+				/** @type {ReturnStatement} */ (functionBody(asi.body[0])[0]).argument
+			).toBeNull();
 			const noAsi = parse("function f() { return /* x */ 1 }");
-			expect(noAsi.body[0].body.body[0].argument.value).toBe(1);
+			expect(
+				/** @type {Literal} */ (
+					/** @type {ReturnStatement} */ (functionBody(noAsi.body[0])[0])
+						.argument
+				).value
+			).toBe(1);
 		});
 
 		it("classifies keywords from the per-slot memo on repeated parses", () => {
@@ -1678,7 +1680,7 @@ describe("JavascriptParser", () => {
 			const second = parse(src);
 			expect(first.body[0].type).toBe("FunctionDeclaration");
 			expect(second.body[0].type).toBe("FunctionDeclaration");
-			expect(second.body[0].body.body[0].type).toBe("IfStatement");
+			expect(functionBody(second.body[0])[0].type).toBe("IfStatement");
 		});
 
 		it("re-classifies a cache-hit word under a different keyword set", () => {
@@ -1686,11 +1688,13 @@ describe("JavascriptParser", () => {
 			// but misses the other option set's memo and must re-classify
 			const src = "value1 = value2 instanceof Gate;";
 			const modern = parse(src);
-			const legacy = /** @type {EXPECTED_ANY} */ (
-				estree(src, { ecmaVersion: 5 })
-			);
-			expect(modern.body[0].expression.right.operator).toBe("instanceof");
-			expect(legacy.body[0].expression.right.operator).toBe("instanceof");
+			const legacy = estree(src, { ecmaVersion: 5 });
+			expect(
+				/** @type {BinaryExpression} */ (assignedAt(modern)).operator
+			).toBe("instanceof");
+			expect(
+				/** @type {BinaryExpression} */ (assignedAt(legacy)).operator
+			).toBe("instanceof");
 		});
 
 		it("classifies escaped keywords via the cold word path", () => {
@@ -1700,25 +1704,32 @@ describe("JavascriptParser", () => {
 		});
 
 		it("classifies one-char and over-long words off the word cache", () => {
-			const short = parse("a + b;").body[0].expression;
-			expect(short.left.name).toBe("a");
-			expect(short.right.name).toBe("b");
-			const long = parse("extraordinarilyLongIdentifier = 1;").body[0]
-				.expression;
-			expect(long.left.name).toBe("extraordinarilyLongIdentifier");
+			const short = /** @type {BinaryExpression} */ (
+				expressionAt(parse("a + b;"))
+			);
+			expect(/** @type {Identifier} */ (short.left).name).toBe("a");
+			expect(/** @type {Identifier} */ (short.right).name).toBe("b");
+			const long = /** @type {AssignmentExpression} */ (
+				expressionAt(parse("extraordinarilyLongIdentifier = 1;"))
+			);
+			expect(/** @type {Identifier} */ (long.left).name).toBe(
+				"extraordinarilyLongIdentifier"
+			);
 		});
 
 		it("rejects a conditional whose test is a bare arrow (identity probe)", () => {
 			expect(() => parse("() => {} ? a : b")).toThrow(/Unexpected token/);
 			// the probe must not leak across expressions: a later conditional works
 			const ok = parse("f = (x) => x + 1; y = c ? a : b;");
-			expect(ok.body[0].expression.right.type).toBe("ArrowFunctionExpression");
-			expect(ok.body[1].expression.right.type).toBe("ConditionalExpression");
+			expect(assignedAt(ok).type).toBe("ArrowFunctionExpression");
+			expect(assignedAt(ok, 1).type).toBe("ConditionalExpression");
 		});
 
 		it("rejects `**` with a bare arrow left operand like acorn 8.18", () => {
 			expect(() => parse("x = () => {} ** 2")).toThrow(/Unexpected token/);
-			const ok = parse("x = (() => {}) ** 2").body[0].expression.right;
+			const ok = /** @type {BinaryExpression} */ (
+				assignedAt(parse("x = (() => {}) ** 2"))
+			);
 			expect(ok.type).toBe("BinaryExpression");
 			expect(ok.operator).toBe("**");
 			expect(() => parse("x = -2 ** 2")).toThrow(/Unexpected token/);
@@ -1726,23 +1737,28 @@ describe("JavascriptParser", () => {
 
 		it("preserves LS/PS in cooked template chunks read by the cold reader", () => {
 			// the escape forces the cold reader; LS must survive while CR/LF cook
-			const value = parse("`a\\tb\u2028c\rd\ne`").body[0].expression.quasis[0]
-				.value;
+			const value = firstQuasi("`a\\tb\u2028c\rd\ne`");
 			expect(value.cooked).toBe("a\tb\u2028c\nd\ne");
 			expect(value.raw).toBe("a\\tb\u2028c\nd\ne");
 		});
 
 		it("serves repeated short literal raws from one cached string", () => {
-			const [first, second] = parse("x = 123456; y = 123456;").body;
-			expect(first.expression.right.raw).toBe("123456");
+			const program = parse("x = 123456; y = 123456;");
+			const first = /** @type {Literal} */ (assignedAt(program));
+			const second = /** @type {Literal} */ (assignedAt(program, 1));
+			expect(first.raw).toBe("123456");
 			// identity: strings compare by value, so sharing is unobservable
 			// beyond the allocation it saves — pinned here to keep the cache wired
-			expect(second.expression.right.raw).toBe(first.expression.right.raw);
-			const long = parse("z = 'quite a long string literal';").body[0];
-			expect(long.expression.right.value).toBe("quite a long string literal");
-			const fraction = parse("w = 123456789.0123456;").body[0];
-			expect(fraction.expression.right.value).toBe(123456789.0123456);
-			expect(fraction.expression.right.raw).toBe("123456789.0123456");
+			expect(second.raw).toBe(first.raw);
+			const long = /** @type {Literal} */ (
+				assignedAt(parse("z = 'quite a long string literal';"))
+			);
+			expect(long.value).toBe("quite a long string literal");
+			const fraction = /** @type {Literal} */ (
+				assignedAt(parse("w = 123456789.0123456;"))
+			);
+			expect(fraction.value).toBe(123456789.0123456);
+			expect(fraction.raw).toBe("123456789.0123456");
 		});
 
 		it("still detects parameter clashes without the per-body clash record", () => {
@@ -1838,12 +1854,7 @@ describe("JavascriptParser", () => {
 					reads.push("x");
 					return true;
 				});
-			parser.parse(
-				source,
-				/** @type {import("../../lib/module/Parser").ParserState} */ (
-					/** @type {unknown} */ ({})
-				)
-			);
+			parser.parse(source, /** @type {ParserState} */ ({}));
 			return reads;
 		};
 

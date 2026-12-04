@@ -24,8 +24,8 @@ const statsWith = (tap) =>
 			entry: "./index.js"
 		});
 		compiler.outputFileSystem =
-			/** @type {import("../../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+			/** @type {import("../../../").OutputFileSystem & import("memfs").IFs} */ (
+				createFsFromVolume(new Volume())
 			);
 		compiler.hooks.compilation.tap(PLUGIN, (compilation) => {
 			compilation.hooks.statsFactory.tap(PLUGIN, tap);

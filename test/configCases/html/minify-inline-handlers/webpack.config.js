@@ -33,7 +33,7 @@ module.exports = {
 						test: /\.(?:[cm]?js|html)(\?.*)?$/i,
 						minify: [jsMinify, htmlMinify],
 						minimizerOptions: [{ compress: { passes: 2 } }, {}]
-					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+					}).apply(compiler);
 				}
 			}
 		]

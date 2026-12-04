@@ -133,8 +133,12 @@ const runProgram = (source) => {
 	const lines = [];
 	const context = vm.createContext({
 		console: {
-			log: (/** @type {unknown[]} */ ...values) =>
-				lines.push(values.map(String).join(" "))
+			/**
+			 * @template T
+			 * @param {...T} values what the program logs
+			 * @returns {number} the lines logged so far
+			 */
+			log: (...values) => lines.push(values.map(String).join(" "))
 		}
 	});
 	// Model the global-object names of the supported hosts, including Node 10.

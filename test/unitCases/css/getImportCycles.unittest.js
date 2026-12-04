@@ -1,14 +1,13 @@
 "use strict";
 
 const getImportCycles = require("../../../lib/css/getImportCycles");
-
-/** @typedef {import("../../../lib/module/Module")} Module */
+const Module = require("../../../lib/module/Module");
 
 /**
- * @param {string} name the module name
+ * @param {string} name the module name, kept as its context
  * @returns {Module} a stand-in module
  */
-const mod = (name) => /** @type {Module} */ (/** @type {unknown} */ ({ name }));
+const mod = (name) => new Module("css", name);
 
 /**
  * A map of bases that counts its reads.
@@ -55,6 +54,7 @@ describe("getImportCycles", () => {
 		const names = ["r", "a", "b", "y", "x"];
 		/** @type {Record<string, Module>} */
 		const m = {};
+		/** @type {Map<Module, string>} */
 		const bases = new Map();
 		for (const name of names) {
 			m[name] = mod(name);

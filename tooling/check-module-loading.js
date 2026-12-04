@@ -82,31 +82,33 @@ const build = (mode, watch) => async () => {
 	});
 
 	try {
-		await new Promise((resolve, reject) => {
-			let builds = 0;
-			/**
-			 * @param {Error | null} err a fatal error
-			 * @param {Stats | undefined} stats the build's stats
-			 * @returns {void}
-			 */
-			const done = (err, stats) => {
-				if (err) return reject(err);
-				if (stats && stats.hasErrors()) {
-					return reject(new Error(stats.toString("errors-only")));
-				}
-				// The edit lands after the first build, so the rebuild is a hot update.
-				if (watch && ++builds === 1) {
-					return fs.writeFileSync(
-						path.join(context, "index.js"),
-						"console.log(2 + 2);"
-					);
-				}
-				compiler.close(() => resolve(undefined));
-			};
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				let builds = 0;
+				/**
+				 * @param {Error | null} err a fatal error
+				 * @param {Stats | undefined} stats the build's stats
+				 * @returns {void}
+				 */
+				const done = (err, stats) => {
+					if (err) return reject(err);
+					if (stats && stats.hasErrors()) {
+						return reject(new Error(stats.toString("errors-only")));
+					}
+					// The edit lands after the first build, so the rebuild is a hot update.
+					if (watch && ++builds === 1) {
+						return fs.writeFileSync(
+							path.join(context, "index.js"),
+							"console.log(2 + 2);"
+						);
+					}
+					compiler.close(() => resolve(undefined));
+				};
 
-			if (watch) compiler.watch({ aggregateTimeout: 50 }, done);
-			else compiler.run(done);
-		});
+				if (watch) compiler.watch({ aggregateTimeout: 50 }, done);
+				else compiler.run(done);
+			})
+		);
 	} finally {
 		fs.rmSync(context, { recursive: true, force: true });
 	}

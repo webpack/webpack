@@ -8,6 +8,7 @@ describe("Template", () => {
 	});
 
 	it("should generate valid number identifiers", () => {
+		/** @type {string[]} */
 		const items = [];
 		let item;
 		for (let i = 0; i < 80; i += 1) {

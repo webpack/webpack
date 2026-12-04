@@ -79,9 +79,11 @@ const programPathTaps = (compiler) => {
 					expect(buildInfo.strict).toBe(true);
 				}
 				if (resource.endsWith("using.js")) {
-					expect(buildInfo.moduleConcatenationBailout).toBe(
-						"a top-level using declaration"
-					);
+					expect(
+						/** @type {string | undefined} */ (
+							buildInfo.moduleConcatenationBailout
+						)
+					).toBe("a top-level using declaration");
 					let usesTopLevelUsingDeclaration = false;
 					for (const dependency of /** @type {NonNullable<typeof module.presentationalDependencies>} */ (
 						module.presentationalDependencies

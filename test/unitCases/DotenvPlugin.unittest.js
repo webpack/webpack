@@ -2,6 +2,8 @@
 
 const DotenvPlugin = require("../../lib/define/DotenvPlugin");
 
+/** @import { InputFileSystem } from "../../lib/fs/fs" */
+
 /** @typedef {Record<string, string>} Env */
 
 const PREFIX = "WEBPACK_DOTENV_TEST_";
@@ -22,6 +24,7 @@ const referenceExpandValue = (value, processEnv, runningParsed, maxSteps) => {
 	let result = value;
 	/** @type {RegExpExecArray | null} */
 	let match;
+	/** @type {Set<string>} */
 	const seen = new Set();
 	let steps = 0;
 	while ((match = regex.exec(result)) !== null) {
@@ -94,9 +97,9 @@ const referenceExpand = (parsed, processEnv, maxSteps) => {
  * @returns {Env} the values webpack defines for them
  */
 const expandWithPlugin = (parsed) => {
-	const plugin = /** @type {EXPECTED_ANY} */ (new DotenvPlugin());
-	/** @type {Env} */
-	const env = plugin._getEnv([PREFIX], { ...parsed });
+	const plugin = new DotenvPlugin();
+	// element access reaches the private method
+	const env = plugin["_getEnv"]([PREFIX], { ...parsed });
 	/** @type {Env} */
 	const result = {};
 	for (const key of Object.keys(parsed)) result[key] = env[key];
@@ -237,17 +240,21 @@ describe("DotenvPlugin parsing", () => {
 	 * @returns {Promise<Env>} the parsed values
 	 */
 	const parseWithPlugin = async (content) => {
-		const plugin = /** @type {EXPECTED_ANY} */ (
-			new DotenvPlugin({ template: [".env"] })
-		);
-		const fs = {
+		const plugin = new DotenvPlugin({ template: [".env"] });
+		// only readFile is used to load the files
+		const fs = /** @type {InputFileSystem} */ ({
 			/**
 			 * @param {string} _file file path
 			 * @param {(err: Error | null, content?: Buffer) => void} callback callback
 			 */
 			readFile: (_file, callback) => callback(null, Buffer.from(content))
-		};
-		const { parsed } = await plugin._getParsed(fs, "/project", "development");
+		});
+		// element access reaches the private method
+		const { parsed } = await plugin["_getParsed"](
+			fs,
+			"/project",
+			"development"
+		);
 		return { ...parsed };
 	};
 

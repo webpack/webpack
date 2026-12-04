@@ -8,6 +8,7 @@ const acorn = require("acorn");
  * 	ParseResult
  * } from "../../../../lib/javascript/JavascriptParser.js"
  */
+/** @import { Comment as AcornComment } from "acorn" */
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration} */
@@ -22,7 +23,7 @@ module.exports = {
 				 * @returns {ParseResult} parse result
 				 */
 				parse: (code, options) => {
-					/** @type {ParseResult["comments"]} */
+					/** @type {AcornComment[]} */
 					const comments = [];
 					const ast = acorn.parse(code, {
 						sourceType: options.sourceType,
@@ -31,11 +32,11 @@ module.exports = {
 						ranges: true,
 						allowHashBang: true,
 						allowReturnOutsideFunction: options.allowReturnOutsideFunction,
-						onComment: /** @type {EXPECTED_ANY} */ (comments)
+						onComment: comments
 					});
 					return {
 						ast: /** @type {ParseResult["ast"]} */ (ast),
-						comments
+						comments: /** @type {ParseResult["comments"]} */ (comments)
 					};
 				}
 			}

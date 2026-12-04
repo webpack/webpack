@@ -6,6 +6,7 @@ const path = require("path");
 /** @import { Configuration } from "../../../../" */
 
 /** @typedef {{ calls: number }} CallCounter */
+/** @typedef {Extract<(typeof fs)[keyof typeof fs], (...args: never[]) => void>} FsFunction */
 
 /**
  * Counts every call the resolver makes, so `done` can tell whether webpack
@@ -20,7 +21,9 @@ const countingFileSystem = (counter) =>
 
 			if (typeof value !== "function") return value;
 
-			return function countingCall(/** @type {EXPECTED_ANY[]} */ ...args) {
+			return function countingCall(
+				/** @type {Parameters<FsFunction>} */ ...args
+			) {
 				counter.calls += 1;
 				return value.apply(target, args);
 			};

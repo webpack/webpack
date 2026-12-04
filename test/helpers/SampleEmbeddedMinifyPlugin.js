@@ -12,6 +12,13 @@ const {
 /** @import Module from "../../lib/module/Module.js" */
 /** @import { Source } from "webpack-sources" */
 /** @import { EmbeddedSourceRenderer } from "../../lib/html/syntax-parser.js" */
+/** @import { CssProcessOptions } from "../../lib/css/syntax-parser.js" */
+/** @import { HtmlProcessOptions } from "../../lib/html/syntax-printer.js" */
+
+/**
+ * Options both the CSS and the HTML serializer take, as they reach either.
+ * @typedef {Partial<Omit<CssProcessOptions, "mode"> & Omit<HtmlProcessOptions, "mode">>} MinimizerOptions
+ */
 
 const PLUGIN_NAME = "SampleEmbeddedMinifyPlugin";
 
@@ -23,7 +30,7 @@ const PLUGIN_NAME = "SampleEmbeddedMinifyPlugin";
  * @typedef {object} SampleEmbeddedMinifyPluginOptions
  * @property {boolean=} css tap the CSS hook
  * @property {boolean=} html tap the HTML hook
- * @property {EXPECTED_OBJECT=} minimizerOptions options handed to the serializer
+ * @property {MinimizerOptions=} minimizerOptions options handed to the serializer
  * @property {EmbeddedSourceRenderer=} renderEmbeddedSource renderer for what the HTML itself embeds — an inline `<style>` / `<script>`
  */
 
@@ -117,7 +124,7 @@ class SampleEmbeddedMinifyPlugin {
 /**
  * @param {Source} source the stylesheet about to become a JS string literal
  * @param {Module} module the module it belongs to
- * @param {EXPECTED_OBJECT} options serializer options
+ * @param {MinimizerOptions} options serializer options
  * @returns {Source} the minified source, or the original when nothing changed
  */
 const minifyCss = (source, module, options) => {

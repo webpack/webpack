@@ -1593,7 +1593,7 @@ describe("JavaScript node path edits", () => {
 					),
 					[NodeType.Literal],
 					(path) => {
-						path.setValue(/** @type {EXPECTED_ANY} */ (value));
+						path.setValue(value);
 						expect(path.value()).toEqual(value);
 					}
 				)
@@ -1670,7 +1670,8 @@ describe("JavaScript node path edits", () => {
 						"java-script-node-path-edits-set-value-should-refuse-a-value-no-literal-holds-4"
 					),
 					[NodeType.Literal],
-					(path) => path.setValue(/** @type {EXPECTED_ANY} */ (undefined))
+					// @ts-expect-error `undefined` on purpose, which no Literal holds
+					(path) => path.setValue(undefined)
 				)
 			).toThrow("a Literal holds no undefined");
 			expect(() =>
@@ -2400,7 +2401,8 @@ describe("JavaScript node path edits", () => {
 						"java-script-node-path-edits-set-text-should-refuse-text-that-is-no-string"
 					),
 					[NodeType.BinaryExpression],
-					(path) => path.setText(Part.operator, /** @type {EXPECTED_ANY} */ (1))
+					// @ts-expect-error a number on purpose, which the edit refuses
+					(path) => path.setText(Part.operator, 1)
 				)
 			).toThrow("a operator is text");
 		});

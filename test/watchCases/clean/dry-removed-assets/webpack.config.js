@@ -5,6 +5,9 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
 
 /** @import { Configuration, OutputFileSystem } from "../../../../" */
 
+/** @typedef {NonNullable<OutputFileSystem["lstat"]>} LStat */
+/** @typedef {Parameters<LStat>[2]} LStatCallback */
+
 /** @type {Configuration} */
 module.exports = {
 	output: {
@@ -13,7 +16,9 @@ module.exports = {
 	plugins: [
 		{
 			apply(compiler) {
-				const fs = /** @type {OutputFileSystem} */ (compiler.outputFileSystem);
+				const fs = /** @type {OutputFileSystem & { lstat: LStat }} */ (
+					compiler.outputFileSystem
+				);
 				/** @type {string[]} */
 				const checked = [];
 				// the emit that follows the clean step checks its own files with lstat
@@ -23,10 +28,10 @@ module.exports = {
 					lstat: {
 						value: (
 							/** @type {string} */ file,
-							/** @type {EXPECTED_ANY} */ callback
+							/** @type {LStatCallback} */ callback
 						) => {
 							if (cleaning) checked.push(path.basename(file));
-							/** @type {EXPECTED_ANY} */ (fs).lstat(file, callback);
+							fs.lstat(file, callback);
 						}
 					}
 				});

@@ -3,7 +3,11 @@
 const { RawSource } = require("webpack-sources");
 const webpack = require("../../../../");
 
-/** @import { Compiler } from "../../../../" */
+/** @import { MakeDirectoryOptions } from "fs" */
+/** @import { Compiler, OutputFileSystem } from "../../../../" */
+
+/** @typedef {(err: null | NodeJS.ErrnoException, result?: string) => void} MkdirCallback */
+/** @typedef {undefined | null | string | number | MakeDirectoryOptions} MkdirOptions */
 
 const ASSET = "nested/deep/asset.txt";
 const CONTENT = "emitted while mkdir reported EISDIR\n";
@@ -27,19 +31,21 @@ class EisdirMkdirPlugin {
 	 * @returns {void}
 	 */
 	apply(compiler) {
-		const real = /** @type {EXPECTED_ANY} */ (compiler.outputFileSystem);
-		const fs = /** @type {EXPECTED_ANY} */ (Object.create(real));
+		const real = /** @type {OutputFileSystem} */ (compiler.outputFileSystem);
+		/** @type {OutputFileSystem} */
+		const fs = Object.create(real);
 		/**
-		 * @param {string} dir directory
-		 * @param {EXPECTED_ANY} optionsOrCallback options or callback
-		 * @param {(err?: Error) => void=} maybeCallback callback
+		 * @param {Parameters<OutputFileSystem["mkdir"]>[0]} dir directory
+		 * @param {MkdirOptions | MkdirCallback} optionsOrCallback options or callback
+		 * @param {MkdirCallback=} maybeCallback callback
 		 * @returns {void}
 		 */
 		fs.mkdir = (dir, optionsOrCallback, maybeCallback) => {
-			const callback =
+			const callback = /** @type {MkdirCallback} */ (
 				typeof optionsOrCallback === "function"
 					? optionsOrCallback
-					: maybeCallback;
+					: maybeCallback
+			);
 			real.mkdir(dir, (/** @type {NodeJS.ErrnoException | null} */ err) => {
 				// real ENOENT drives mkdirp's recursion; otherwise pretend the dir
 				// already exists by reporting EISDIR

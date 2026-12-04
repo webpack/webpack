@@ -3,7 +3,26 @@
 const ConcatenatedModule = require("../../../../lib/optimize/ConcatenatedModule");
 const createHash = require("../../../../lib/util/createHash");
 
-/** @import { Compilation, Configuration } from "../../../../types.d.ts" */
+/** @import { ChunkGraph, Compilation, Configuration, Module, ModuleGraph } from "../../../../types.d.ts" */
+/** @import { RuntimeSpec } from "../../../../lib/util/runtime.js" */
+
+/** @typedef {{ type: "concatenated" | "external", module: Module, runtimeCondition: RuntimeSpec | boolean }} ConcatenationEntry */
+/**
+ * The internals of `ConcatenatedModule` the case reaches into.
+ * @typedef {{
+ * rootModule: Module,
+ * _modules: Set<Module>,
+ * _runtime: RuntimeSpec,
+ * _concatenationLists: { chunkGraph: ChunkGraph, lists: Map<string, ConcatenationEntry[]> } | undefined,
+ * _createConcatenationList: (rootModule: Module, modulesSet: Set<Module>, runtime: RuntimeSpec, moduleGraph: ModuleGraph) => ConcatenationEntry[],
+ * }} ConcatenatedModuleInternals
+ */
+
+/**
+ * @param {Module} candidate a module of the compilation
+ * @returns {candidate is Module & ConcatenatedModuleInternals} true when it is a concatenated module
+ */
+const isConcatenated = (candidate) => candidate instanceof ConcatenatedModule;
 
 /**
  * UMD externals can't be concatenated (see
@@ -31,12 +50,8 @@ module.exports = {
 			const handler = (compilation) => {
 				compilation.hooks.afterSeal.tap("testcase", () => {
 					const concatenated =
-						/** @type {EXPECTED_ANY} */
-						(
-							[...compilation.modules].find(
-								(m) => m instanceof ConcatenatedModule
-							)
-						);
+						/** @type {Module & ConcatenatedModuleInternals} */
+						([...compilation.modules].find(isConcatenated));
 					expect(concatenated).toBeDefined();
 
 					const baseList = [

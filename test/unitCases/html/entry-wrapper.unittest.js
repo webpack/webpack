@@ -21,9 +21,10 @@ describe("output.html with a JavaScript entry", () => {
 				html: { title: "Title" }
 			}
 		});
-		compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
-			/** @type {unknown} */ (createFsFromVolume(new Volume()))
-		);
+		compiler.outputFileSystem =
+			/** @type {OutputFileSystem & import("memfs").IFs} */ (
+				createFsFromVolume(new Volume())
+			);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
 			const { errors } = /** @type {import("../../../lib/stats/Stats")} */ (

@@ -6,13 +6,38 @@ const RawSource = require("webpack-sources").RawSource;
 const webpack = require("webpack");
 const NormalModule = require("../../lib/module/NormalModule");
 const ESMImportSideEffectDependency = require("../../lib/dependencies/esm/ESMImportSideEffectDependency");
+const { ImportPhase } = require("../../lib/dependencies/core/ImportPhase");
+const Generator = require("../../lib/module/Generator");
+const Parser = require("../../lib/module/Parser");
 
 /** @import { LoaderItem } from "../../lib/module/NormalModule" */
-/** @import Parser from "../../lib/module/Parser" */
-/** @import Generator from "../../lib/module/Generator" */
 /** @import ModuleGraph from "../../lib/graph/ModuleGraph" */
 /** @import { BuildMeta, ExportsType } from "../../lib/module/Module" */
-/** @import { ImportPhaseType } from "../../lib/dependencies/core/ImportPhase" */
+/** @import { NormalModuleCreateData } from "../../lib/module/NormalModule" */
+/** @import NormalModuleFactory from "../../lib/module/NormalModuleFactory" */
+/** @import RequestShortener from "../../lib/util/RequestShortener" */
+/** @import Dependency from "../../lib/graph/Dependency" */
+/** @import Module from "../../lib/module/Module" */
+/** @import { OptimizationBailouts } from "../../lib/graph/ModuleGraph" */
+
+/**
+ * The fields the tests set: no context or source map setting, and a generator that may be `null`.
+ * @typedef {Omit<NormalModuleCreateData, "context" | "extractSourceMap" | "generator"> & Partial<Pick<NormalModuleCreateData, "context" | "extractSourceMap">> & { generator?: NormalModuleCreateData["generator"] | null }} TestCreateData
+ */
+
+/**
+ * The module graph methods the side effects walk calls.
+ * @typedef {object} FakeModuleGraph
+ * @property {(dep: Dependency) => Module | null | undefined} getModule the module of a dependency
+ * @property {(module: Module) => OptimizationBailouts} getOptimizationBailout the bailouts of a module
+ */
+
+/**
+ * @param {TestCreateData} data create data
+ * @returns {NormalModule} the module
+ */
+const createModule = (data) =>
+	new NormalModule(/** @type {NormalModuleCreateData} */ (data));
 
 describe("NormalModule", () => {
 	/** @type {InstanceType<typeof NormalModule>} */
@@ -37,26 +62,18 @@ describe("NormalModule", () => {
 		/** @type {LoaderItem[]} */
 		loaders = [];
 		resource = "/some/resource";
-		parser = /** @type {Parser} */ (
-			/** @type {unknown} */ ({
-				parse() {}
-			})
-		);
-		normalModule = new NormalModule(
-			/** @type {import("../../lib/module/NormalModule").NormalModuleCreateData} */ (
-				/** @type {unknown} */ ({
-					type: "javascript/auto",
-					request,
-					userRequest,
-					rawRequest,
-					loaders,
-					resource,
-					parser,
-					generator: null,
-					resolveOptions: {}
-				})
-			)
-		);
+		parser = new Parser();
+		normalModule = createModule({
+			type: "javascript/auto",
+			request,
+			userRequest,
+			rawRequest,
+			loaders,
+			resource,
+			parser,
+			generator: null,
+			resolveOptions: {}
+		});
 		normalModule.buildInfo = {
 			cacheable: true
 		};
@@ -76,19 +93,16 @@ describe("NormalModule", () => {
 
 	describe("#_cleanupParserForCache and #_restoreParserAndGenerator", () => {
 		it("releases the parser and re-acquires parser and generator from the factory", () => {
-			const factoryParser = /** @type {Parser} */ (
-				/** @type {unknown} */ ({ parse() {} })
+			const factoryParser = new Parser();
+			const factoryGenerator = new Generator();
+			/** @type {Pick<NormalModuleFactory, "getParser" | "getGenerator">} */
+			const factoryMethods = {
+				getParser: () => factoryParser,
+				getGenerator: () => factoryGenerator
+			};
+			const normalModuleFactory = /** @type {NormalModuleFactory} */ (
+				factoryMethods
 			);
-			const factoryGenerator = /** @type {Generator} */ (
-				/** @type {unknown} */ ({ generate() {} })
-			);
-			const normalModuleFactory =
-				/** @type {import("../../lib/module/NormalModuleFactory")} */ (
-					/** @type {unknown} */ ({
-						getParser: () => factoryParser,
-						getGenerator: () => factoryGenerator
-					})
-				);
 
 			normalModule._cleanupParserForCache();
 			expect(normalModule.parser).toBeUndefined();
@@ -101,13 +115,12 @@ describe("NormalModule", () => {
 
 	describe("#readableIdentifier", () => {
 		it("calls the given requestShortener with the user request", () => {
+			/** @type {jest.Mock<string | undefined | null, [string | undefined | null]>} */
 			const spy = jest.fn();
+			/** @type {Pick<RequestShortener, "shorten">} */
+			const shortener = { shorten: spy };
 			normalModule.readableIdentifier(
-				/** @type {import("../../lib/util/RequestShortener")} */ (
-					/** @type {unknown} */ ({
-						shorten: spy
-					})
-				)
+				/** @type {RequestShortener} */ (shortener)
 			);
 			expect(spy).toHaveBeenCalledTimes(1);
 			expect(spy.mock.calls[0][0]).toBe(userRequest);
@@ -127,19 +140,15 @@ describe("NormalModule", () => {
 			beforeEach(() => {
 				userRequest =
 					"/some/userRequest!/some/other/userRequest!/some/thing/is/off/here";
-				normalModule = new NormalModule(
-					/** @type {import("../../lib/module/NormalModule").NormalModuleCreateData} */ (
-						/** @type {unknown} */ ({
-							type: "javascript/auto",
-							request,
-							userRequest,
-							rawRequest,
-							loaders,
-							resource,
-							parser
-						})
-					)
-				);
+				normalModule = createModule({
+					type: "javascript/auto",
+					request,
+					userRequest,
+					rawRequest,
+					loaders,
+					resource,
+					parser
+				});
 			});
 
 			it("contextifies every path in the userRequest", () => {
@@ -156,19 +165,15 @@ describe("NormalModule", () => {
 				// cspell:word testpath
 				userRequest =
 					"F:\\some\\context\\loader?query=foo\\bar&otherPath=testpath/other";
-				normalModule = new NormalModule(
-					/** @type {import("../../lib/module/NormalModule").NormalModuleCreateData} */ (
-						/** @type {unknown} */ ({
-							type: "javascript/auto",
-							request,
-							userRequest,
-							rawRequest,
-							loaders,
-							resource,
-							parser
-						})
-					)
-				);
+				normalModule = createModule({
+					type: "javascript/auto",
+					request,
+					userRequest,
+					rawRequest,
+					loaders,
+					resource,
+					parser
+				});
 				expect(
 					normalModule.libIdent({
 						context: "F:\\some\\context"
@@ -188,19 +193,15 @@ describe("NormalModule", () => {
 
 			beforeEach(() => {
 				resource = `${baseResource}?some=query`;
-				normalModule = new NormalModule(
-					/** @type {import("../../lib/module/NormalModule").NormalModuleCreateData} */ (
-						/** @type {unknown} */ ({
-							type: "javascript/auto",
-							request,
-							userRequest,
-							rawRequest,
-							loaders,
-							resource,
-							parser
-						})
-					)
-				);
+				normalModule = createModule({
+					type: "javascript/auto",
+					request,
+					userRequest,
+					rawRequest,
+					loaders,
+					resource,
+					parser
+				});
 			});
 
 			it("return only the part before the ?-sign", () => {
@@ -256,7 +257,8 @@ describe("NormalModule", () => {
 						"/",
 						name,
 						content,
-						/** @type {string} */ (/** @type {unknown} */ (sourceMap))
+						// @ts-expect-error a function, not a source map, on purpose
+						sourceMap
 					)
 				).toBeInstanceOf(RawSource);
 			});
@@ -273,7 +275,8 @@ describe("NormalModule", () => {
 						"/",
 						name,
 						content,
-						/** @type {string} */ (/** @type {unknown} */ (sourceMap))
+						// @ts-expect-error a function, not a source map, on purpose
+						sourceMap
 					)
 				).toBeInstanceOf(RawSource);
 			});
@@ -291,7 +294,8 @@ describe("NormalModule", () => {
 						"/",
 						name,
 						content,
-						/** @type {string} */ (/** @type {unknown} */ (sourceMap))
+						// @ts-expect-error a function, not a source map, on purpose
+						sourceMap
 					)
 				).toBeInstanceOf(SourceMapSource);
 			});
@@ -302,15 +306,11 @@ describe("NormalModule", () => {
 		const expectedSource = "some source";
 
 		beforeEach(() => {
-			/** @type {EXPECTED_ANY} */ (normalModule)._source = new RawSource(
-				expectedSource
-			);
+			normalModule["_source"] = new RawSource(expectedSource);
 		});
 
 		it("returns an original Source", () => {
-			expect(normalModule.originalSource()).toBe(
-				/** @type {EXPECTED_ANY} */ (normalModule)._source
-			);
+			expect(normalModule.originalSource()).toBe(normalModule["_source"]);
 		});
 	});
 
@@ -367,47 +367,41 @@ describe("NormalModule", () => {
 		 * @returns {{ modules: InstanceType<typeof NormalModule>[], moduleGraph: ModuleGraph }} chain
 		 */
 		const buildChain = (count) => {
+			/** @type {InstanceType<typeof NormalModule>[]} */
 			const modules = [];
 			for (let i = 0; i < count; i++) {
-				const mod = new NormalModule(
-					/** @type {import("../../lib/module/NormalModule").NormalModuleCreateData} */ (
-						/** @type {unknown} */ ({
-							type: "javascript/auto",
-							request: `/m${i}`,
-							userRequest: `/m${i}`,
-							rawRequest: `m${i}`,
-							loaders: [],
-							resource: `/m${i}`,
-							parser: { parse() {} },
-							generator: null,
-							resolveOptions: {}
-						})
-					)
-				);
+				const mod = createModule({
+					type: "javascript/auto",
+					request: `/m${i}`,
+					userRequest: `/m${i}`,
+					rawRequest: `m${i}`,
+					loaders: [],
+					resource: `/m${i}`,
+					parser: new Parser(),
+					generator: null,
+					resolveOptions: {}
+				});
 				mod.buildMeta = { sideEffectFree: true };
 				modules.push(mod);
 			}
+			/** @type {Map<Dependency, Module>} */
 			const depToModule = new Map();
 			for (let i = 0; i < count - 1; i++) {
 				const dep = new ESMImportSideEffectDependency(
 					`m${i + 1}`,
 					0,
-					/** @type {ImportPhaseType} */ (/** @type {unknown} */ ("evaluation"))
+					ImportPhase.Evaluation
 				);
 				modules[i].dependencies = [dep];
 				depToModule.set(dep, modules[i + 1]);
 			}
 			modules[count - 1].dependencies = [];
-			const moduleGraph = /** @type {ModuleGraph} */ (
-				/** @type {unknown} */ ({
-					/**
-					 * @param {import("../../lib/graph/Dependency")} dep dependency
-					 * @returns {import("../../lib/module/Module") | null} module
-					 */
-					getModule: (dep) => depToModule.get(dep),
-					getOptimizationBailout: () => []
-				})
-			);
+			/** @type {FakeModuleGraph} */
+			const fakeModuleGraph = {
+				getModule: (dep) => depToModule.get(dep),
+				getOptimizationBailout: () => []
+			};
+			const moduleGraph = /** @type {ModuleGraph} */ (fakeModuleGraph);
 			return { modules, moduleGraph };
 		};
 
@@ -433,7 +427,7 @@ describe("NormalModule", () => {
 			const lastDep = new ESMImportSideEffectDependency(
 				"m0",
 				0,
-				/** @type {ImportPhaseType} */ (/** @type {unknown} */ ("evaluation"))
+				ImportPhase.Evaluation
 			);
 			modules[49].dependencies = [lastDep];
 			const originalGetModule = moduleGraph.getModule;
@@ -455,23 +449,21 @@ describe("NormalModule", () => {
 			const { modules, moduleGraph } = buildChain(10);
 			// Make module 5 have side effects.
 			modules[5].buildMeta = { sideEffectFree: false };
+			/** @type {Map<Module, OptimizationBailouts>} */
 			const bailouts = new Map();
-			/** @type {EXPECTED_ANY} */ (moduleGraph).getOptimizationBailout =
-				/**
-				 * @param {import("../../lib/module/NormalModule")} mod module
-				 * @returns {unknown[]} bailout list
-				 */
-				(mod) => {
-					if (!bailouts.has(mod)) bailouts.set(mod, []);
-					return bailouts.get(mod);
-				};
+			moduleGraph.getOptimizationBailout = (mod) => {
+				if (!bailouts.has(mod)) bailouts.set(mod, []);
+				return /** @type {OptimizationBailouts} */ (bailouts.get(mod));
+			};
 			expect(modules[0].getSideEffectsConnectionState(moduleGraph)).toBe(true);
 			// Each ancestor in the chain (modules 0..4) records the bailout once
 			// for the dep that triggered descent, matching the recursive baseline.
 			for (let i = 0; i < 5; i++) {
-				const list = bailouts.get(modules[i]);
+				const list = /** @type {OptimizationBailouts} */ (
+					bailouts.get(modules[i])
+				);
 				expect(list).toHaveLength(1);
-				expect(list[0]()).toMatch(
+				expect(/** @type {() => string} */ (list[0])()).toMatch(
 					/Dependency \(harmony side effect evaluation\)/
 				);
 			}
@@ -484,21 +476,17 @@ describe("NormalModule", () => {
 			 * @returns {InstanceType<typeof NormalModule>} module
 			 */
 			const make = (id) => {
-				const mod = new NormalModule(
-					/** @type {import("../../lib/module/NormalModule").NormalModuleCreateData} */ (
-						/** @type {unknown} */ ({
-							type: "javascript/auto",
-							request: `/${id}`,
-							userRequest: `/${id}`,
-							rawRequest: id,
-							loaders: [],
-							resource: `/${id}`,
-							parser: { parse() {} },
-							generator: null,
-							resolveOptions: {}
-						})
-					)
-				);
+				const mod = createModule({
+					type: "javascript/auto",
+					request: `/${id}`,
+					userRequest: `/${id}`,
+					rawRequest: id,
+					loaders: [],
+					resource: `/${id}`,
+					parser: new Parser(),
+					generator: null,
+					resolveOptions: {}
+				});
 				mod.buildMeta = { sideEffectFree: true };
 				mod.dependencies = [];
 				return mod;
@@ -509,24 +497,20 @@ describe("NormalModule", () => {
 			const depA = new ESMImportSideEffectDependency(
 				"a",
 				0,
-				/** @type {ImportPhaseType} */ (/** @type {unknown} */ ("evaluation"))
+				ImportPhase.Evaluation
 			);
 			const depB = new ESMImportSideEffectDependency(
 				"b",
 				1,
-				/** @type {ImportPhaseType} */ (/** @type {unknown} */ ("evaluation"))
+				ImportPhase.Evaluation
 			);
 			root.dependencies = [depA, depB];
-			const moduleGraph = /** @type {ModuleGraph} */ (
-				/** @type {unknown} */ ({
-					/**
-					 * @param {import("../../lib/graph/Dependency")} dep dependency
-					 * @returns {import("../../lib/module/Module") | null} module
-					 */
-					getModule: (dep) => (dep === depA ? a : dep === depB ? b : null),
-					getOptimizationBailout: () => []
-				})
-			);
+			/** @type {FakeModuleGraph} */
+			const fakeModuleGraph = {
+				getModule: (dep) => (dep === depA ? a : dep === depB ? b : null),
+				getOptimizationBailout: () => []
+			};
+			const moduleGraph = /** @type {ModuleGraph} */ (fakeModuleGraph);
 			expect(root.getSideEffectsConnectionState(moduleGraph)).toBe(false);
 			expect(root._isEvaluatingSideEffects).toBe(false);
 			expect(a._isEvaluatingSideEffects).toBe(false);
@@ -540,32 +524,30 @@ describe("NormalModule", () => {
 			const ConstDependency = require("../../lib/dependencies/core/ConstDependency");
 
 			const N = 5000;
+			/** @type {InstanceType<typeof NormalModule>[]} */
 			const modules = [];
 			for (let i = 0; i < N; i++) {
-				const mod = new NormalModule(
-					/** @type {import("../../lib/module/NormalModule").NormalModuleCreateData} */ (
-						/** @type {unknown} */ ({
-							type: "javascript/auto",
-							request: `/m${i}`,
-							userRequest: `/m${i}`,
-							rawRequest: `m${i}`,
-							loaders: [],
-							resource: `/m${i}`,
-							parser: { parse() {} },
-							generator: null,
-							resolveOptions: {}
-						})
-					)
-				);
+				const mod = createModule({
+					type: "javascript/auto",
+					request: `/m${i}`,
+					userRequest: `/m${i}`,
+					rawRequest: `m${i}`,
+					loaders: [],
+					resource: `/m${i}`,
+					parser: new Parser(),
+					generator: null,
+					resolveOptions: {}
+				});
 				mod.buildMeta = { sideEffectFree: true };
 				modules.push(mod);
 			}
+			/** @type {Map<Dependency, Module>} */
 			const depToModule = new Map();
 			for (let i = 0; i < N; i++) {
 				const sideDep = new ESMImportSideEffectDependency(
 					`m${(i + 1) % N}`,
 					0,
-					/** @type {ImportPhaseType} */ (/** @type {unknown} */ ("evaluation"))
+					ImportPhase.Evaluation
 				);
 				modules[i].dependencies = [
 					sideDep,
@@ -574,16 +556,12 @@ describe("NormalModule", () => {
 				];
 				depToModule.set(sideDep, modules[(i + 1) % N]);
 			}
-			const moduleGraph = /** @type {ModuleGraph} */ (
-				/** @type {unknown} */ ({
-					/**
-					 * @param {import("../../lib/graph/Dependency")} dep dependency
-					 * @returns {import("../../lib/module/Module") | null} module
-					 */
-					getModule: (dep) => depToModule.get(dep),
-					getOptimizationBailout: () => []
-				})
-			);
+			/** @type {FakeModuleGraph} */
+			const fakeModuleGraph = {
+				getModule: (dep) => depToModule.get(dep),
+				getOptimizationBailout: () => []
+			};
+			const moduleGraph = /** @type {ModuleGraph} */ (fakeModuleGraph);
 			expect(modules[0].getSideEffectsConnectionState(moduleGraph)).toBe(false);
 		});
 
@@ -597,55 +575,49 @@ describe("NormalModule", () => {
 			 * @returns {InstanceType<typeof NormalModule>} module
 			 */
 			const make = (id) => {
-				const mod = new NormalModule(
-					/** @type {import("../../lib/module/NormalModule").NormalModuleCreateData} */ (
-						/** @type {unknown} */ ({
-							type: "javascript/auto",
-							request: `/${id}`,
-							userRequest: `/${id}`,
-							rawRequest: id,
-							loaders: [],
-							resource: `/${id}`,
-							parser: { parse() {} },
-							generator: null,
-							resolveOptions: {}
-						})
-					)
-				);
+				const mod = createModule({
+					type: "javascript/auto",
+					request: `/${id}`,
+					userRequest: `/${id}`,
+					rawRequest: id,
+					loaders: [],
+					resource: `/${id}`,
+					parser: new Parser(),
+					generator: null,
+					resolveOptions: {}
+				});
 				mod.buildMeta = { sideEffectFree: true };
 				return mod;
 			};
 			const leaf = make("leaf");
 			leaf.dependencies = [];
+			/** @type {InstanceType<typeof NormalModule>[]} */
 			const modules = [];
 			for (let i = 0; i < N; i++) modules.push(make(`m${i}`));
+			/** @type {Map<Dependency, Module>} */
 			const depToModule = new Map();
 			for (let i = 0; i < N - 1; i++) {
 				const next = new ESMImportSideEffectDependency(
 					`m${i + 1}`,
 					0,
-					/** @type {ImportPhaseType} */ (/** @type {unknown} */ ("evaluation"))
+					ImportPhase.Evaluation
 				);
 				const aside = new ESMImportSideEffectDependency(
 					"leaf",
 					1,
-					/** @type {ImportPhaseType} */ (/** @type {unknown} */ ("evaluation"))
+					ImportPhase.Evaluation
 				);
 				modules[i].dependencies = [next, aside];
 				depToModule.set(next, modules[i + 1]);
 				depToModule.set(aside, leaf);
 			}
 			modules[N - 1].dependencies = [];
-			const moduleGraph = /** @type {ModuleGraph} */ (
-				/** @type {unknown} */ ({
-					/**
-					 * @param {import("../../lib/graph/Dependency")} dep dependency
-					 * @returns {import("../../lib/module/Module") | null} module
-					 */
-					getModule: (dep) => depToModule.get(dep),
-					getOptimizationBailout: () => []
-				})
-			);
+			/** @type {FakeModuleGraph} */
+			const fakeModuleGraph = {
+				getModule: (dep) => depToModule.get(dep),
+				getOptimizationBailout: () => []
+			};
+			const moduleGraph = /** @type {ModuleGraph} */ (fakeModuleGraph);
 			expect(modules[0].getSideEffectsConnectionState(moduleGraph)).toBe(false);
 			for (let i = 0; i < N; i++) {
 				expect(modules[i]._isEvaluatingSideEffects).toBe(false);

@@ -5,8 +5,12 @@
 
 const WeakTupleMap = require("../../lib/util/WeakTupleMap");
 
+/** @typedef {import("../../lib/util/WeakTupleMap").TupleElement} TupleElement */
+/** @typedef {WeakTupleMap<TupleElement[], string | number>} TestMap */
+
 describe("WeakTupleMap", () => {
 	it("should store and read values keyed by primitive tuples", () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		map.set("a", "b", 1);
 		expect(map.get("a", "b")).toBe(1);
@@ -17,6 +21,7 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("should store and read values keyed by object (weak) tuples", () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		const keyA = {};
 		const keyB = { id: "b" };
@@ -27,6 +32,7 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("should hold function elements weakly", async () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		/** @type {WeakRef<() => void>[]} */
 		const refs = [];
@@ -40,9 +46,11 @@ describe("WeakTupleMap", () => {
 			}
 		})();
 		// a WeakRef target stays alive until the current job ends
-		await new Promise((resolve) => {
-			setImmediate(resolve);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setImmediate(resolve);
+			})
+		);
 		/** @type {() => void} */ (globalThis.gc)();
 		// Bun's conservative stack scan may keep any one function alive, while a
 		// map holding them strongly keeps every one.
@@ -50,6 +58,7 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("should mix weak and strong key elements in one tuple", () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		const obj = {};
 		map.set(obj, "x", 42);
@@ -59,6 +68,7 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("should store a value at the empty tuple", () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		map.set(7);
 		expect(map.has()).toBe(true);
@@ -66,6 +76,7 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("should overwrite an existing value", () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		map.set("k", 1);
 		map.set("k", 2);
@@ -73,6 +84,7 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("should report misses without creating trie nodes", () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		expect(map.has("missing")).toBe(false);
 		expect(map.get("missing")).toBeUndefined();
@@ -82,8 +94,12 @@ describe("WeakTupleMap", () => {
 
 	describe("provide", () => {
 		it("should compute and cache a value on a miss", () => {
+			/** @type {WeakTupleMap<number[], number>} */
 			const map = new WeakTupleMap();
-			const factory = jest.fn((a, b) => a + b);
+			/** @type {jest.Mock<number, [number, number], void>} */
+			const factory = jest.fn(
+				(/** @type {number} */ a, /** @type {number} */ b) => a + b
+			);
 			expect(map.provide(2, 3, factory)).toBe(5);
 			expect(map.provide(2, 3, factory)).toBe(5);
 			// second call is served from the cache
@@ -92,6 +108,7 @@ describe("WeakTupleMap", () => {
 		});
 
 		it("should provide a value at the empty tuple", () => {
+			/** @type {TestMap} */
 			const map = new WeakTupleMap();
 			expect(map.provide(() => "only")).toBe("only");
 		});
@@ -99,8 +116,16 @@ describe("WeakTupleMap", () => {
 
 	describe("cachedProvide", () => {
 		it("should call compute with thisArg and the key args on a miss", () => {
+			/** @type {TestMap} */
 			const map = new WeakTupleMap();
-			const compute = jest.fn((thisArg, a, b) => `${thisArg}:${a}:${b}`);
+			/** @type {jest.Mock<string, [string, string, string], void>} */
+			const compute = jest.fn(
+				(
+					/** @type {string} */ thisArg,
+					/** @type {string} */ a,
+					/** @type {string} */ b
+				) => `${thisArg}:${a}:${b}`
+			);
 			const args = ["a", "b"];
 			expect(map.cachedProvide(compute, "T", args)).toBe("T:a:b");
 			expect(map.cachedProvide(compute, "T", args)).toBe("T:a:b");
@@ -109,6 +134,7 @@ describe("WeakTupleMap", () => {
 		});
 
 		it("should key on the compute function so different computers do not collide", () => {
+			/** @type {TestMap} */
 			const map = new WeakTupleMap();
 			const first = () => 1;
 			const second = () => 2;
@@ -119,6 +145,7 @@ describe("WeakTupleMap", () => {
 
 	describe("delete", () => {
 		it("should remove a stored value while leaving deeper keys intact", () => {
+			/** @type {TestMap} */
 			const map = new WeakTupleMap();
 			map.set("a", "b", 1);
 			map.set("a", "b", "c", 2);
@@ -129,6 +156,7 @@ describe("WeakTupleMap", () => {
 		});
 
 		it("should be a no-op when the tuple path does not exist", () => {
+			/** @type {TestMap} */
 			const map = new WeakTupleMap();
 			map.set("a", 1);
 			expect(() => map.delete("a", "missing", "deeper")).not.toThrow();
@@ -137,6 +165,7 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("should drop every entry on clear", () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		const obj = {};
 		map.set("a", 1);
@@ -152,6 +181,7 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("should reuse existing child nodes for repeated key prefixes", () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		const shared = {};
 		map.set(shared, "one", 1);
@@ -165,6 +195,7 @@ describe("WeakTupleMap", () => {
 	});
 
 	it("should add distinct object keys into an existing weak child map", () => {
+		/** @type {TestMap} */
 		const map = new WeakTupleMap();
 		const objA = {};
 		const objB = {};

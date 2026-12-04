@@ -12,9 +12,12 @@ const PLUGIN_NAME = "custom-parser-original-nodes";
 /** @type {WeakSet<EstreeNode>} */
 const built = new WeakSet();
 
+/** @typedef {import("acorn").Node | import("acorn").SourceLocation | import("acorn").Position} AstObject */
+/** @typedef {AstObject | AstObject[] | string | number | boolean | bigint | RegExp | null | undefined} AstValue */
+
 /**
  * Tags every node of an ESTree subtree and remembers it as the parser's own.
- * @param {unknown} value a node, a list or a value
+ * @param {AstValue} value a node, a list or a value
  * @returns {void}
  */
 const tag = (value) => {
@@ -23,7 +26,7 @@ const tag = (value) => {
 		return;
 	}
 	if (value === null || typeof value !== "object") return;
-	const node = /** @type {Record<string, unknown>} */ (value);
+	const node = /** @type {AstObject & Record<string, AstValue>} */ (value);
 	if (typeof node.type !== "string") return;
 	node.webpackTag = "tagged";
 	built.add(/** @type {EstreeNode} */ (value));
@@ -61,8 +64,8 @@ const originalNodes = (compiler) => {
 							argument
 						);
 						expect(
-							/** @type {{ _appendedNodes?: WeakMap<EstreeNode, number> }} */ (
-								/** @type {unknown} */ (parser)
+							/** @type {JavascriptParser & { _appendedNodes?: WeakMap<EstreeNode, number> }} */ (
+								parser
 							)._appendedNodes
 						).toBeUndefined();
 						return false;

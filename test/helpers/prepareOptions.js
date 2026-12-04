@@ -2,18 +2,20 @@
 
 /** @import { Configuration, MultiConfiguration } from "../../" */
 /** @typedef {Configuration | Configuration[]} Config */
-/** @typedef {{ testPath?: string, srcPath?: string, env?: Record<string, unknown> }} Argv */
-/** @typedef {(env: Record<string, unknown> | undefined, argv: Argv) => Config | Promise<Config>} ConfigFn */
+/** @typedef {{ testPath?: string, srcPath?: string, env?: CliEnv }} Argv */
+/** @typedef {Record<string, string | boolean>} CliEnv the `--env` values webpack-cli passes, strings or `true` */
+/** @typedef {(env: CliEnv | undefined, argv: Argv) => Config | Promise<Config>} ConfigFn */
 /** @typedef {Config | ConfigFn | ConfigFn[]} ConfigOrFn */
 /** @typedef {ConfigOrFn | Promise<ConfigOrFn> | { default: ConfigOrFn | Promise<ConfigOrFn> }} ConfigModule */
 
 /**
- * @param {unknown} value value
- * @returns {value is Promise<EXPECTED_ANY>} true when thenable
+ * @template T
+ * @param {T | Promise<T>} value value
+ * @returns {value is Promise<T>} true when thenable
  */
 const isPromise = (value) =>
 	Boolean(value) &&
-	typeof (/** @type {Promise<EXPECTED_ANY>} */ (value).then) === "function";
+	typeof (/** @type {Promise<T>} */ (value).then) === "function";
 
 /**
  * @param {ConfigModule} options exported config value

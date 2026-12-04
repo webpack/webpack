@@ -649,6 +649,7 @@ const createProgramGenerator = (seed) => {
 			strict: true
 		});
 		const field = fresh("f");
+		/** @type {string[]} */
 		const members = [];
 		// A field's initializer may not read `arguments`.
 		const fields = { ...body, hasArguments: false };
@@ -717,6 +718,7 @@ const createProgramGenerator = (seed) => {
 		if (form === 1) return `+function () { ${statements} }()`;
 		if (form === 2) return `!function () { ${statements} }()`;
 		if (form === 3) return `void function () { ${statements} }()`;
+		/** @type {string[]} */
 		const fields = [];
 		for (let i = below(3); i >= 0; i--) {
 			fields.push(
@@ -734,6 +736,7 @@ const createProgramGenerator = (seed) => {
 	 * @returns {string} an array literal of literals
 	 */
 	const literalArray = () => {
+		/** @type {string[]} */
 		const elements = [];
 		for (let i = below(4); i >= 0; i--) {
 			elements.push(chance(0.1) ? "" : literal());
@@ -1486,6 +1489,7 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 			}
 			case 30: {
 				const body = inner(context, { inSwitch: true });
+				/** @type {string[]} */
 				const cases = [];
 				for (let i = below(4); i >= 0; i--) {
 					cases.push(
@@ -1562,6 +1566,7 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 			}
 			case 12: {
 				const body = inner(context, { inSwitch: true });
+				/** @type {string[]} */
 				const cases = [];
 				for (let i = below(3); i >= 0; i--) {
 					cases.push(`case ${literal()}: ${block(inner(body, {}), 2)}`);
@@ -1668,7 +1673,9 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 	 * @returns {string} the declarations
 	 */
 	const imports = (context) => {
+		/** @type {string[]} */
 		const declarations = [];
+		/** @type {string[]} */
 		const named = [];
 		for (const [name, kind] of /** @type {[string, Binding["kind"]][]} */ ([
 			["counter", "const"],
@@ -1706,12 +1713,14 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 	 * @returns {string[]} the declarations
 	 */
 	const exports = (context) => {
+		/** @type {string[]} */
 		const declarations = [];
 		const local = context.bindings.filter(
 			(b) =>
 				b.kind !== "namespace" &&
 				!/^(?:counter|bump|list|alias|object)$/.test(b.name)
 		);
+		/** @type {string[]} */
 		const specifiers = [];
 		for (let i = below(3); i > 0 && local.length > 0; i--) {
 			specifiers.push(`${pick(local).name} as ${fresh("x")}`);
@@ -2115,6 +2124,7 @@ const createRequireSourceGenerator = (seed) => {
 			() => (depth > 0 ? `if (x) { ${statement(depth - 1)} }` : ";")
 		]);
 	return () => {
+		/** @type {string[]} */
 		const statements = [];
 		for (let i = 1 + Math.floor(random() * 6); i > 0; i--) {
 			statements.push(statement(2));

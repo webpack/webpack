@@ -221,7 +221,8 @@ describe("NodeWatchFileSystem", () => {
 		expect(() =>
 			watch({
 				aggregateTimeout: 20,
-				ignored: /** @type {EXPECTED_ANY} */ (42)
+				// @ts-expect-error a number is no `ignored` option, which watchpack rejects
+				ignored: 42
 			})
 		).toThrow("Invalid option for 'ignored'");
 	});

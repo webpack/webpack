@@ -73,9 +73,11 @@ describe("util/SortableSet", () => {
 			sortableSet.getFromUnorderedCache(size);
 			// The point of the pair of slots: a set asked by one function, which is
 			// the common case, must not pay for a Map.
-			const asAny = /** @type {EXPECTED_ANY} */ (sortableSet);
-			expect(asAny._cacheOrderIndependentFn).toBe(size);
-			expect(asAny._cacheOrderIndependentValue).toBe(3);
+			// read by element access, as the slots are private to the set
+			const FN = "_cacheOrderIndependentFn";
+			const VALUE = "_cacheOrderIndependentValue";
+			expect(sortableSet[FN]).toBe(size);
+			expect(sortableSet[VALUE]).toBe(3);
 		});
 
 		it("keeps every answer once a second function asks", () => {

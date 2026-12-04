@@ -4,11 +4,11 @@ const WebpackError = require("../../../lib/errors/WebpackError");
 
 /** @import { Configuration } from "../../../" */
 
-/** @typedef {Error & { cause?: unknown }} ErrorWithCause */
+/** @typedef {Error & { cause?: ThrownValue }} ErrorWithCause */
 
 /**
  * @param {string} message message
- * @param {{ cause: unknown }} options options
+ * @param {{ cause: ThrownValue }} options options
  * @returns {ErrorWithCause} error with cause
  */
 function createErrorWithCause(message, options) {
@@ -22,11 +22,11 @@ function createErrorWithCause(message, options) {
 	return error;
 }
 
-/** @typedef {WebpackError & { cause?: unknown }} WebpackErrorWithCause */
+/** @typedef {WebpackError & { cause?: ThrownValue }} WebpackErrorWithCause */
 
 /**
  * @param {string} message message
- * @param {{ cause: unknown }} options options
+ * @param {{ cause: ThrownValue }} options options
  * @returns {WebpackErrorWithCause} error with cause
  */
 function createWebpackErrorWithCause(message, options) {
@@ -40,12 +40,12 @@ function createWebpackErrorWithCause(message, options) {
 	return error;
 }
 
-/** @typedef {Error & { cause?: unknown, errors: EXPECTED_ANY[] }} AggregateError */
+/** @typedef {Error & { cause?: ThrownValue, errors: ThrownValue[] }} AggregateError */
 
 /**
- * @param {EXPECTED_ANY[]} errors errors
+ * @param {ThrownValue[]} errors errors
  * @param {string} message message
- * @param {{ cause?: unknown }=} options options
+ * @param {{ cause?: ThrownValue }=} options options
  * @returns {AggregateError} error with errors and cause
  */
 function createAggregateError(errors, message, options = {}) {

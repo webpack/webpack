@@ -9,12 +9,16 @@ const webpack = require("../../../../");
  * 	ParseResult
  * } from "../../../../lib/javascript/JavascriptParser.js"
  */
+/** @import { Comment as AcornComment, Node as AcornNode, SourceLocation, Position } from "acorn" */
+
+/** @typedef {AcornNode | SourceLocation | Position} AstObject */
+/** @typedef {AstObject | AstObject[] | string | number | boolean | bigint | RegExp | null | undefined} AstValue */
 /** @import { Configuration } from "../../../../" */
 
 /**
  * Drops the optional directive metadata, as a parser that reports a directive
  * as a plain expression statement does.
- * @param {EXPECTED_ANY} node node to strip
+ * @param {AstValue} node node to strip
  * @returns {void}
  */
 const stripDirectives = (node) => {
@@ -23,8 +27,9 @@ const stripDirectives = (node) => {
 		return;
 	}
 	if (node === null || typeof node !== "object") return;
-	if (node.type === "ExpressionStatement") node.directive = undefined;
-	for (const key of Object.keys(node)) stripDirectives(node[key]);
+	const object = /** @type {AstObject & Record<string, AstValue>} */ (node);
+	if (object.type === "ExpressionStatement") object.directive = undefined;
+	for (const key of Object.keys(object)) stripDirectives(object[key]);
 };
 
 /** @type {Configuration} */
@@ -45,7 +50,7 @@ module.exports = {
 				 * @returns {ParseResult} parse result
 				 */
 				parse: (code, options) => {
-					/** @type {ParseResult["comments"]} */
+					/** @type {AcornComment[]} */
 					const comments = [];
 					const ast = acorn.parse(code, {
 						sourceType: options.sourceType,
@@ -54,12 +59,12 @@ module.exports = {
 						ranges: true,
 						allowHashBang: true,
 						allowReturnOutsideFunction: options.allowReturnOutsideFunction,
-						onComment: /** @type {EXPECTED_ANY} */ (comments)
+						onComment: comments
 					});
 					stripDirectives(ast);
 					return {
 						ast: /** @type {ParseResult["ast"]} */ (ast),
-						comments
+						comments: /** @type {ParseResult["comments"]} */ (comments)
 					};
 				}
 			}

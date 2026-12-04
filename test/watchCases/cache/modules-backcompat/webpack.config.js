@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, Module } from "../../../../" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -9,7 +9,8 @@ module.exports = {
 		{
 			apply(compiler) {
 				compiler.hooks.done.tap("BackCompatCheck", (stats) => {
-					const modules = /** @type {EXPECTED_ANY} */ (
+					// the set still answers the deprecated array `length`
+					const modules = /** @type {Set<Module> & { length: number }} */ (
 						stats.compilation.modules
 					);
 					if (modules.length !== modules.size) {

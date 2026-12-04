@@ -3,6 +3,11 @@
 const acorn = require("acorn");
 
 /**
+ * What a field of an acorn node holds: a node, a list of them, or plain data.
+ * @typedef {acorn.AnyNode | (acorn.AnyNode | null)[] | [number, number] | acorn.SourceLocation | RegExp | string | number | bigint | boolean | null | undefined} NodeValue
+ */
+
+/**
  * Replace every `import.meta` meta-property in ESM source with a reference to a
  * prepended `__vm_import_meta` object. Only real syntax is touched (parsed via
  * acorn), so string/comment text containing "import.meta" is left intact. Used
@@ -26,8 +31,15 @@ module.exports = (content, makeMeta) => {
 
 	/** @type {[number, number][]} */
 	const ranges = [];
-	(function walk(/** @type {EXPECTED_ANY} */ node) {
-		if (!node || typeof node.type !== "string") return;
+	(function walk(/** @type {NodeValue} */ node) {
+		if (
+			!node ||
+			typeof node !== "object" ||
+			!("type" in node) ||
+			typeof node.type !== "string"
+		) {
+			return;
+		}
 		if (
 			node.type === "MetaProperty" &&
 			node.meta &&
@@ -36,11 +48,10 @@ module.exports = (content, makeMeta) => {
 		) {
 			ranges.push([node.start, node.end]);
 		}
-		for (const key of Object.keys(node)) {
-			const value = node[key];
+		for (const value of /** @type {NodeValue[]} */ (Object.values(node))) {
 			if (Array.isArray(value)) {
 				for (const child of value) walk(child);
-			} else if (value && typeof value.type === "string") {
+			} else {
 				walk(value);
 			}
 		}

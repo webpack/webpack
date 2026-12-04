@@ -1,4 +1,4 @@
-/** @type {import("../../../../").LoaderDefinition<{ f(): any }>} */
+/** @type {import("../../../../").LoaderDefinition} */
 module.exports = function (source) {
 	return `${source}, World!`;
 };

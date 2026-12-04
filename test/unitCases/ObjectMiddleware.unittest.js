@@ -6,6 +6,12 @@ const { Logger } = require("../../lib/logging/Logger");
 const ObjectMiddleware = require("../../lib/serialization/ObjectMiddleware");
 const SerializerMiddleware = require("../../lib/serialization/SerializerMiddleware");
 
+/** @typedef {import("../../lib/serialization/types").ComplexSerializableType} ComplexSerializableType */
+/** @typedef {import("../../lib/serialization/types").PrimitiveSerializableType} PrimitiveSerializableType */
+/** @typedef {import("../../lib/serialization/SerializerMiddleware").LazyTarget} LazyTarget */
+/** @typedef {typeof globalThis & { __serializationFixtureLoaded?: boolean }} FixtureGlobal */
+/** @typedef {{ self?: Circular }} Circular */
+
 const middleware = new ObjectMiddleware(() => {}, "xxhash64");
 // Only the error paths log, so a sink is enough
 /** @type {Logger} */
@@ -134,17 +140,21 @@ class NotSerializable {}
 ObjectMiddleware.registerNotSerializable(NotSerializable);
 
 /**
- * @param {EXPECTED_ANY} value the value to round-trip
- * @returns {EXPECTED_ANY} what came back
+ * @template {ComplexSerializableType} T
+ * @param {T} value the value to round-trip
+ * @returns {T} what came back
  */
 const roundTrip = (value) => {
 	const serialized = middleware.serialize([value], context);
 	expect(serialized).not.toBeNull();
+	// every value here serializes synchronously
 	const deserialized = middleware.deserialize(
-		/** @type {EXPECTED_ANY} */ (serialized),
+		/** @type {PrimitiveSerializableType[]} */ (serialized),
 		context
 	);
-	return /** @type {EXPECTED_ANY[]} */ (deserialized)[0];
+	return /** @type {T} */ (
+		/** @type {ComplexSerializableType[]} */ (deserialized)[0]
+	);
 };
 
 describe("ObjectMiddleware", () => {
@@ -175,7 +185,10 @@ describe("ObjectMiddleware", () => {
 		"a Set": new Set([1, "two", false]),
 		"a Date": new Date(1600000000000),
 		"a RegExp": /ab+c/gi,
-		"a null prototype object": Object.assign(Object.create(null), { a: 1 }),
+		"a null prototype object": Object.assign(
+			/** @type {Record<string, number>} */ (Object.create(null)),
+			{ a: 1 }
+		),
 		"a buffer": Buffer.from("hello webpack"),
 		"an empty buffer": Buffer.alloc(0)
 	};
@@ -214,9 +227,10 @@ describe("ObjectMiddleware", () => {
 
 	it("round-trips a lazy value", () => {
 		// Targets another middleware, as a real lazy targets the binary one
+		/** @type {import("../../lib/serialization/SerializerMiddleware").LazyFunction<{ inside: string }[], PrimitiveSerializableType[], LazyTarget, undefined>} */
 		const lazy = SerializerMiddleware.createLazy(
 			() => [{ inside: "the lazy" }],
-			/** @type {EXPECTED_ANY} */ ({ other: true })
+			/** @type {LazyTarget} */ (new SerializerMiddleware())
 		);
 		const result = roundTrip(lazy);
 		expect(SerializerMiddleware.isLazy(result)).toBe(true);
@@ -224,13 +238,13 @@ describe("ObjectMiddleware", () => {
 	});
 
 	it("rejects a function that is not lazy", () => {
-		expect(() =>
-			middleware.serialize([/** @type {EXPECTED_ANY} */ (() => {})], context)
-		).toThrow(/Unexpected function/);
+		expect(() => middleware.serialize([() => {}], context)).toThrow(
+			/Unexpected function/
+		);
 	});
 
 	it("rejects a circular reference", () => {
-		/** @type {EXPECTED_ANY} */
+		/** @type {Circular} */
 		const circular = {};
 		circular.self = circular;
 		expect(() => middleware.serialize([circular], context)).toThrow(
@@ -245,16 +259,14 @@ describe("ObjectMiddleware", () => {
 		second.next = first;
 		const result = roundTrip(first);
 		expect(result.name).toBe("first");
-		expect(result.next.name).toBe("second");
-		expect(result.next.next).toBe(result);
+		const next = /** @type {Cycle} */ (result.next);
+		expect(next.name).toBe("second");
+		expect(next.next).toBe(result);
 	});
 
 	it("names the path to the value it could not serialize", () => {
 		expect(() =>
-			middleware.serialize(
-				[{ outer: { inner: /** @type {EXPECTED_ANY} */ (() => {}) } }],
-				context
-			)
+			middleware.serialize([{ outer: { inner: () => {} } }], context)
 		).toThrow(/while serializing Object \{ outer \} -> Object \{ inner \}/);
 	});
 
@@ -278,10 +290,11 @@ describe("ObjectMiddleware", () => {
 describe("ObjectMiddleware.registerLegacyRequest", () => {
 	it("restores what was written before the class moved", () => {
 		const written = middleware.serialize([new Moved(42)], context);
-		const oldPack = /** @type {EXPECTED_ANY[]} */ (written).map((token) =>
-			token === "test/ObjectMiddleware.unittest/new"
-				? "test/ObjectMiddleware.unittest/old"
-				: token
+		const oldPack = /** @type {PrimitiveSerializableType[]} */ (written).map(
+			(token) =>
+				token === "test/ObjectMiddleware.unittest/new"
+					? "test/ObjectMiddleware.unittest/old"
+					: token
 		);
 
 		const [restored] = /** @type {Moved[]} */ (
@@ -322,16 +335,16 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 
 	afterEach(() => {
 		delete (
-			/** @type {EXPECTED_ANY} */ (globalThis).__serializationFixtureLoaded
+			/** @type {FixtureGlobal} */ (globalThis).__serializationFixtureLoaded
 		);
 	});
 
 	/**
 	 * @param {string} request request to write in place of the registered one
-	 * @returns {EXPECTED_ANY[]} serialized data naming that request
+	 * @returns {PrimitiveSerializableType[]} serialized data naming that request
 	 */
 	const naming = (request) =>
-		/** @type {EXPECTED_ANY[]} */ (
+		/** @type {PrimitiveSerializableType[]} */ (
 			middleware.serialize([new Moved(1)], context)
 		).map((token) =>
 			token === "test/ObjectMiddleware.unittest/new" ? request : token
@@ -346,7 +359,7 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 			"DEP_WEBPACK_SERIALIZATION_REQUIRE_FROM_CACHE"
 		]);
 		expect(
-			/** @type {EXPECTED_ANY} */ (globalThis).__serializationFixtureLoaded
+			/** @type {FixtureGlobal} */ (globalThis).__serializationFixtureLoaded
 		).toBe(true);
 	});
 
@@ -361,12 +374,13 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 			require(request);
 			return true;
 		});
-		const written = /** @type {EXPECTED_ANY[]} */ (naming(lateClass)).map(
-			(token) => (token === "Moved" ? null : token)
+		const written = naming(lateClass).map((token) =>
+			token === "Moved" ? null : token
 		);
 
 		const tracker = deprecationTracking.start();
-		const [restored] = /** @type {EXPECTED_ANY[]} */ (
+		// an instance of the fixture's class
+		const [restored] = /** @type {{ value: number }[]} */ (
 			middleware.deserialize(written, context)
 		);
 

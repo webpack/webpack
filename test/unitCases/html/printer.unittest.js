@@ -55,11 +55,11 @@ describe("builtinEmbeddedRenderer — what it loads", () => {
 			state(render("color : #ff0000", { type: "css", hostType: "html", as: "block-contents" }));
 			process.stdout.write(JSON.stringify(states));
 		`;
-		expect(
-			JSON.parse(
-				execFileSync(process.execPath, ["-e", script], { encoding: "utf8" })
-			)
-		).toEqual([
+		/** @type {{ code: string, css: boolean, html: boolean, picked: number }[]} */
+		const states = JSON.parse(
+			execFileSync(process.execPath, ["-e", script], { encoding: "utf8" })
+		);
+		expect(states).toEqual([
 			{ code: '{"a":1}', css: false, html: false, picked: 0 },
 			{ code: "a{color:#ff0000}", css: true, html: false, picked: 1 },
 			{ code: "color:#ff0000", css: true, html: false, picked: 1 }
@@ -84,11 +84,11 @@ describe("builtinEmbeddedRenderer — what it loads", () => {
 				process.stdout.write(JSON.stringify(states));
 			})();
 		`;
-		expect(
-			JSON.parse(
-				execFileSync(process.execPath, ["-e", script], { encoding: "utf8" })
-			)
-		).toEqual([
+		/** @type {{ code: string, css: boolean }[]} */
+		const states = JSON.parse(
+			execFileSync(process.execPath, ["-e", script], { encoding: "utf8" })
+		);
+		expect(states).toEqual([
 			{
 				code: '<svg xmlns="http://www.w3.org/2000/svg"><rect/></svg>',
 				css: false
@@ -726,9 +726,9 @@ describe("SourceProcessor — renderEmbeddedSource", () => {
 		);
 		const untouched = minify(doc);
 		for (const answer of [undefined, null, 42, {}]) {
-			expect(minify(doc, () => /** @type {EXPECTED_ANY} */ (answer))).toBe(
-				untouched
-			);
+			const renderer = () => answer;
+			// @ts-expect-error an answer other than text, on purpose
+			expect(minify(doc, renderer)).toBe(untouched);
 		}
 	});
 });
@@ -1502,7 +1502,7 @@ describe("htmlMinify — what a second reader sees", () => {
 
 	/**
 	 * @param {string} name the fixture's name past the shared prefix
-	 * @param {EXPECTED_OBJECT=} options the minifier's options
+	 * @param {Parameters<typeof htmlMinify>[2]=} options the minifier's options
 	 * @returns {Promise<string>} the minified document
 	 */
 	const minify = async (name, options) =>
@@ -1664,9 +1664,8 @@ describe("SourceProcessor — node path edits", () => {
 	 * @returns {string} what it prints as
 	 */
 	const edited = (source, visitors, mode = "beautify", options = {}) =>
-		new SourceProcessor()
-			.use(/** @type {EXPECTED_ANY} */ (visitors))
-			.process(source, { mode, ...options }).code;
+		new SourceProcessor().use(visitors).process(source, { mode, ...options })
+			.code;
 
 	/**
 	 * @param {HtmlPath} path the path
@@ -1973,7 +1972,7 @@ describe("SourceProcessor — node path edits", () => {
 	});
 
 	it("reads an edited tag's source and place", () => {
-		/** @type {unknown[]} */
+		/** @type {([number, number, number, number] | string)[]} */
 		const seen = [];
 		edited(
 			fixture(
@@ -2529,7 +2528,8 @@ describe("SourceProcessor — node path edits", () => {
 				doctype,
 				{
 					[NodeType.Doctype]: (path) =>
-						path.setText(Part.publicId, /** @type {EXPECTED_ANY} */ (1))
+						// @ts-expect-error a number on purpose, which the edit refuses
+						path.setText(Part.publicId, 1)
 				},
 				"an identifier is text"
 			],
@@ -2542,7 +2542,8 @@ describe("SourceProcessor — node path edits", () => {
 				paragraph,
 				{
 					[NodeType.Element]: (path) =>
-						path.setName(/** @type {EXPECTED_ANY} */ (1))
+						// @ts-expect-error a number on purpose, which the edit refuses
+						path.setName(1)
 				},
 				"a name is text"
 			],
@@ -2550,7 +2551,8 @@ describe("SourceProcessor — node path edits", () => {
 				paragraph,
 				{
 					[NodeType.Text]: (path) =>
-						path.setValue(/** @type {EXPECTED_ANY} */ (1))
+						// @ts-expect-error a number on purpose, which the edit refuses
+						path.setValue(1)
 				},
 				"a value is text"
 			],

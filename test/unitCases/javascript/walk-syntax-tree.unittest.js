@@ -9,7 +9,11 @@ const JavascriptParser = require("../../../lib/javascript/JavascriptParser");
 
 /** @typedef {import("estree").Node} Node */
 /** @typedef {import("../../../lib/javascript/JavascriptParser").JavascriptNodeReader} JavascriptNodeReader */
-/** @typedef {{ tap: (options: { name: string, path?: true }, fn: (...args: EXPECTED_ANY[]) => EXPECTED_ANY) => void, constructor: { name: string } }} AnyHook */
+/** @typedef {import("tapable").SyncBailHook<T, R>} SyncBailHook @template T @template R */
+/** @typedef {import("../../../lib/javascript/JavascriptParser").PathTaps<T, R>} PathTaps @template T @template R */
+/** @typedef {JavascriptParser["hooks"]} ParserHooks */
+/** @typedef {{ [K in keyof ParserHooks]: ParserHooks[K] extends HookMap<infer H> ? H : ParserHooks[K] }[keyof ParserHooks]} ParserHook each hook of the parser, a HookMap's by its hooks */
+/** @typedef {SyncBailHook<Parameters<ParserHook["call"]>[number][], ReturnType<ParserHook["call"]>>} TracedHook any of them, taking any of their arguments */
 
 const ROOT = path.resolve(__dirname, "../../..");
 
@@ -57,12 +61,15 @@ const KEYS = [
 
 /**
  * Describes a hook argument the same way for both inputs.
- * @param {unknown} value the argument
+ * @template T
+ * @param {T} value the argument
  * @returns {string} its description
  */
 const describeValue = (value) => {
 	if (value !== null && typeof value === "object") {
-		const node = /** @type {Node} */ (value);
+		const node = /** @type {{ type?: string, range?: [number, number] }} */ (
+			value
+		);
 		if (typeof node.type === "string" && Array.isArray(node.range)) {
 			return `${node.type}@${node.range[0]}-${node.range[1]}`;
 		}
@@ -73,8 +80,9 @@ const describeValue = (value) => {
 
 /**
  * Describes a path tap's argument, a node where the object tap got one.
+ * @template T
  * @param {JavascriptNodeReader} reader the path tap's reader
- * @param {unknown} value the argument
+ * @param {T} value the argument
  * @param {boolean} isNode whether the object tap got a node here
  * @returns {string} its description
  */
@@ -104,7 +112,7 @@ const preparsedAst = (source) => {
 			comments
 		});
 		return /** @type {import("../../../lib/module/Parser").PreparsedAst} */ (
-			Object.assign(/** @type {object} */ (toEstreeObject(program)), {
+			Object.assign(/** @type {Node} */ (toEstreeObject(program)), {
 				comments
 			})
 		);
@@ -127,8 +135,10 @@ const trace = (source, preparsed) => {
 	/** @type {string[]} */
 	const calls = [];
 	/**
+	 * @template T
+	 * @template R
 	 * @param {string} name the hook's name
-	 * @param {AnyHook} hook the hook
+	 * @param {SyncBailHook<T, R>} hook the hook
 	 */
 	const tapHook = (name, hook) => {
 		const waterfall = hook.constructor.name.includes("Waterfall");
@@ -138,33 +148,32 @@ const trace = (source, preparsed) => {
 		hook.tap({ name: "trace" }, (...args) => {
 			nodes = args.map((a) => describeValue(a).includes("@"));
 			calls.push(`${name}(${args.map(describeValue)})`);
-			return waterfall ? args[0] : undefined;
+			return /** @type {R} */ (waterfall ? args[0] : undefined);
 		});
 		if (waterfall) return;
-		hook.tap(
+		/** @type {SyncBailHook<T, R> & PathTaps<T, R>} */ (hook).tap(
 			{ name: "trace-path", path: true },
 			(/** @type {JavascriptNodeReader} */ reader, ...args) => {
 				const described = args.map((a, i) =>
 					describePathValue(reader, a, nodes[i])
 				);
 				calls.push(`${name}#(${described})`);
+				return /** @type {R} */ (undefined);
 			}
 		);
 	};
 	for (const [name, hook] of Object.entries(parser.hooks)) {
 		if (hook instanceof HookMap) {
 			for (const key of KEYS) {
-				tapHook(`${name}.${key}`, /** @type {AnyHook} */ (hook.for(key)));
+				tapHook(`${name}.${key}`, /** @type {TracedHook} */ (hook.for(key)));
 			}
 		} else if (!name.startsWith("evaluate")) {
-			tapHook(name, /** @type {AnyHook} */ (/** @type {unknown} */ (hook)));
+			tapHook(name, /** @type {TracedHook} */ (hook));
 		}
 	}
 	parser.parse(
 		preparsed ? preparsedAst(source) : source,
-		/** @type {import("../../../lib/module/Parser").ParserState} */ (
-			/** @type {unknown} */ ({ source })
-		)
+		/** @type {import("../../../lib/module/Parser").ParserState} */ ({ source })
 	);
 	return calls;
 };
@@ -301,9 +310,7 @@ const evaluations = (source, preparsed, strictOutput) => {
 		: { source };
 	parser.parse(
 		preparsed ? preparsedAst(source) : source,
-		/** @type {import("../../../lib/module/Parser").ParserState} */ (
-			/** @type {unknown} */ (state)
-		)
+		/** @type {import("../../../lib/module/Parser").ParserState} */ (state)
 	);
 	return results;
 };
@@ -431,14 +438,12 @@ describe("a syntax tree written from ESTree objects", () => {
 
 	it("serves each node's object until the tree is released", () => {
 		const program = /** @type {import("estree").Program} */ (
-			/** @type {unknown} */ (
-				acorn.parse(
-					fixture(
-						"javascript",
-						"a-syntax-tree-written-from-es-tree-objects-serves-each-node-s-object-until-the"
-					),
-					{ ecmaVersion: "latest", ranges: true }
-				)
+			acorn.parse(
+				fixture(
+					"javascript",
+					"a-syntax-tree-written-from-es-tree-objects-serves-each-node-s-object-until-the"
+				),
+				{ ecmaVersion: "latest", ranges: true }
 			)
 		);
 		const call = /** @type {import("estree").CallExpression} */ (
@@ -501,12 +506,11 @@ describe("a syntax tree written from ESTree objects", () => {
 		const depth = 1500;
 		/** @type {import("estree").Expression & { range: [number, number] }} */
 		let expression =
-			/** @type {import("estree").Expression & { range: [number, number] }} */ (
-				/** @type {unknown} */ ({
-					type: "JSXElement",
-					range: [depth, depth + 1]
-				})
-			);
+			// @ts-expect-error a node type on purpose that the tree has no layout for
+			/** @type {import("estree").Expression & { range: [number, number] }} */ ({
+				type: "JSXElement",
+				range: [depth, depth + 1]
+			});
 		for (let level = depth - 1; level >= 0; level--) {
 			expression = {
 				type: "UnaryExpression",

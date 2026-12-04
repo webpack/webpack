@@ -5,7 +5,8 @@ const path = require("path");
 const rimraf = require("rimraf");
 const { RawSource } = require("webpack-sources");
 
-/** @import { Configuration, Compiler } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv, Compiler, OutputFileSystem } from "../../../../" */
+/** @typedef {NonNullable<OutputFileSystem["symlink"]>} Symlink */
 
 const PLUGIN_NAME = "SymlinkedDirectoryOutsidePlugin";
 
@@ -24,7 +25,7 @@ const MODES = [
 	"nested-link"
 ];
 
-/** @type {(env: unknown, options: { testPath: string }) => Configuration[]} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration[]} */
 module.exports = (env, { testPath }) =>
 	MODES.map((mode) => {
 		const outputPath = path.join(testPath, mode, "dist");
@@ -76,14 +77,15 @@ module.exports = (env, { testPath }) =>
 					if (mode === "emitted-link" || mode === "nested-link") {
 						// a slow link: a file below it must still wait for it
 						compiler.hooks.emit.tap(PLUGIN_NAME, () => {
-							const fs = /** @type {EXPECTED_ANY} */ (
-								compiler.outputFileSystem
-							);
+							const fs =
+								/** @type {OutputFileSystem & { slowSymlink?: boolean }} */ (
+									compiler.outputFileSystem
+								);
 							if (fs.slowSymlink) return;
-							const { symlink } = fs;
+							const symlink = /** @type {Symlink} */ (fs.symlink);
 							fs.slowSymlink = true;
 							/**
-							 * @param {...EXPECTED_ANY} args arguments of fs.symlink
+							 * @param {Parameters<Symlink>} args arguments of fs.symlink
 							 */
 							fs.symlink = (...args) => {
 								setTimeout(() => symlink.apply(fs, args), 50);

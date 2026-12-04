@@ -18,6 +18,18 @@ const writeFile = util.promisify(fs.writeFile);
 const utimes = util.promisify(fs.utimes);
 const mkdir = util.promisify(fs.mkdir);
 
+/** @import { Configuration, FileCacheOptions, Stats } from "../../" */
+/** @import { UnreferencedFile } from "../../lib/cache/PackFileCacheStrategy" */
+
+/** @typedef {Omit<Configuration, "cache"> & { cache?: Partial<FileCacheOptions> }} ConfigAdditions */
+
+/**
+ * What a bundle file assigns to `module.exports`; the tests only compare it.
+ * @typedef {{ readonly __moduleExports?: never }} ModuleExports
+ */
+/** @typedef {{ exports: ModuleExports }} BundleModule */
+/** @typedef {(require: (name: string) => ModuleExports, module: BundleModule, exports: ModuleExports) => void} BundleFunction */
+
 describe("Persistent Caching", () => {
 	expectNoDeprecations();
 
@@ -26,6 +38,7 @@ describe("Persistent Caching", () => {
 	const cachePath = path.resolve(tempPath, "cache");
 	const srcPath = path.resolve(tempPath, "src");
 
+	/** @type {Omit<Configuration, "cache"> & { cache: FileCacheOptions }} */
 	const config = {
 		mode: "none",
 		context: tempPath,
@@ -75,21 +88,23 @@ describe("Persistent Caching", () => {
 		}
 	};
 
-	const compile = async (/** @type {EXPECTED_ANY} */ configAdditions = {}) =>
+	/**
+	 * @param {ConfigAdditions} configAdditions options to merge into the base config
+	 * @returns {Promise<Stats>} stats of the build
+	 */
+	const compile = async (configAdditions = {}) =>
 		new Promise((resolve, reject) => {
 			const webpack = require("../../");
 
 			webpack(
-				/** @type {import("../../").Configuration} */ (
-					/** @type {unknown} */ ({
-						...config,
-						...configAdditions,
-						cache: {
-							...config.cache,
-							.../** @type {EXPECTED_ANY} */ (configAdditions).cache
-						}
-					})
-				),
+				{
+					...config,
+					...configAdditions,
+					cache: {
+						...config.cache,
+						...configAdditions.cache
+					}
+				},
 				(
 					/** @type {Error | null} */ err,
 					/** @type {import("../../").Stats | undefined} */ _stats
@@ -115,25 +130,21 @@ describe("Persistent Caching", () => {
 	};
 
 	const execute = () => {
-		/** @type {Record<string, { exports: unknown }>} */
+		/** @type {Record<string, BundleModule>} */
 		const cache = {};
 		const require = (/** @type {string} */ name) => {
 			if (cache[name]) return cache[name].exports;
 			if (!name.endsWith(".js")) name += ".js";
 			const p = path.resolve(outputPath, name);
 			const source = fs.readFileSync(p, "utf8");
-			const context = {};
-			const fn =
-				/** @type {(require: (name: string) => EXPECTED_ANY, module: { exports: unknown }, exports: unknown) => void} */ (
-					/** @type {EXPECTED_ANY} */ (vm.runInThisContext)(
-						`(function(require, module, exports) { ${source} })`,
-						context,
-						{
-							filename: p
-						}
-					)
-				);
-			const m = { exports: /** @type {unknown} */ ({}) };
+			const fn = /** @type {BundleFunction} */ (
+				vm.runInThisContext(
+					`(function(require, module, exports) { ${source} })`,
+					{ filename: p }
+				)
+			);
+			/** @type {BundleModule} */
+			const m = { exports: {} };
 			cache[name] = m;
 			fn(require, m, m.exports);
 			return m.exports;
@@ -180,7 +191,7 @@ export default 40 + file;
 	}, 100000);
 
 	it("should merge multiple small files", async () => {
-		const files = Array.from({ length: 30 }).map((_, i) => `file${i}.js`);
+		const files = Array.from({ length: 30 }, (_, i) => `file${i}.js`);
 		const data = {
 			"index.js": `
 import * as style from "./style.modules.css";
@@ -253,6 +264,7 @@ export { style };
 
 		const webpack = require("../../");
 
+		/** @type {ConfigAdditions} */
 		const configAdditions = {
 			plugins: [
 				new webpack.container.ModuleFederationPlugin({
@@ -317,7 +329,9 @@ import 'lodash';
 	const ageUnreferenced = async () => {
 		const file = path.join(cachePath, "unreferenced.json");
 		if (!fs.existsSync(file)) return;
-		const data = JSON.parse(await readFile(file, "utf8"));
+		const data = /** @type {Record<string, UnreferencedFile>} */ (
+			JSON.parse(await readFile(file, "utf8"))
+		);
 		const firstSeen = Date.now() - 2 * 60 * 60 * 1000;
 		const restored = new Date(Date.now() - 5 * 60 * 1000);
 		for (const [name, entry] of Object.entries(data)) {
@@ -375,9 +389,11 @@ export default 40 + file;
 		);
 		expect(packsBefore.length).toBeGreaterThan(2);
 		// let every cached item pass maxAge, then store once
-		await new Promise((resolve) => {
-			setTimeout(resolve, 1000);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setTimeout(resolve, 1000);
+			})
+		);
 		await updateSrc({ "fresh.js": "export default 1;" });
 		await c(["fresh"]);
 		await ageUnreferenced();
@@ -421,9 +437,11 @@ export default 40 + file;
 		await expect(readdir(cachePath)).resolves.toHaveLength(4);
 		// item expiry needs real elapsed time; the index backup ages via utimes
 		await backdateCache();
-		await new Promise((resolve) => {
-			setTimeout(resolve, 6000);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setTimeout(resolve, 6000);
+			})
+		);
 		await c("cde");
 		// the stale index backup is gone once it is older than the grace period
 		expect(await readdir(cachePath)).not.toContain("index.pack.old");
@@ -453,6 +471,7 @@ export default 40 + file;
 	}, 60000);
 
 	it("should not invalidate cache files if timestamps changed with dynamic import()", async () => {
+		/** @type {ConfigAdditions} */
 		const configAdditions = {
 			entry: "./src/main.js",
 			snapshot: {
@@ -478,6 +497,7 @@ export default 40 + file;
 	it("should load every chunk of a group after a build with HMR filled the cache", async () => {
 		const webpack = require("../../");
 
+		/** @type {ConfigAdditions} */
 		const configAdditions = {
 			entry: "./src/main.js",
 			optimization: {
@@ -510,6 +530,7 @@ export default 40 + file;
 		await expect(execute()).resolves.toBe(42);
 	}, 20000);
 
+	/** @type {ConfigAdditions} */
 	const inlineConfig = {
 		mode: "production",
 		optimization: { minimize: false },
@@ -522,6 +543,7 @@ export default 40 + file;
 	// Without concatenation the literal comes from RuntimeTemplate instead of
 	// ConcatenatedModule, which is a separate renderer with its own cache path.
 	it("should refresh an inlined literal without module concatenation", async () => {
+		/** @type {ConfigAdditions} */
 		const configAdditions = {
 			...inlineConfig,
 			optimization: { minimize: false, concatenateModules: false }

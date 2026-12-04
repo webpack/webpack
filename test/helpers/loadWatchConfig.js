@@ -7,7 +7,13 @@ const path = require("path");
 
 const casesDirectory = `${path.join(__dirname, "../watchCases")}${path.sep}`;
 
-/** @typedef {(require: NodeRequire, module: { exports: unknown }, exports: unknown, filename: string, directory: string) => void} ModuleFunction */
+/**
+ * A module's exports. The loader only caches and hands them on, so they stay
+ * opaque here.
+ * @typedef {{ readonly __moduleExports?: never }} ModuleExports
+ */
+/** @typedef {{ exports: ModuleExports }} FixtureModule */
+/** @typedef {(require: NodeRequire, module: FixtureModule, exports: ModuleExports, filename: string, directory: string) => void} ModuleFunction */
 
 /**
  * Re-evaluates fixture modules while sharing webpack and the watch-step helper.
@@ -15,17 +21,18 @@ const casesDirectory = `${path.join(__dirname, "../watchCases")}${path.sep}`;
  * @returns {ConfigModule} independent configuration
  */
 const loadWatchConfig = (filename) => {
-	/** @type {Map<string, { exports: unknown }>} */
+	/** @type {Map<string, FixtureModule>} */
 	const modules = new Map();
 	/**
 	 * @param {string} filename resolved module path
-	 * @returns {unknown} module exports
+	 * @returns {ModuleExports} module exports
 	 */
 	const load = (filename) => {
 		if (!filename.startsWith(casesDirectory)) return require(filename);
 		const cached = modules.get(filename);
 		if (cached) return cached.exports;
-		const module = { exports: /** @type {unknown} */ ({}) };
+		/** @type {FixtureModule} */
+		const module = { exports: {} };
 		modules.set(filename, module);
 		const source = fs.readFileSync(filename, "utf8");
 		if (filename.endsWith(".json")) {

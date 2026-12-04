@@ -44,10 +44,17 @@ const ROOT = path.resolve(__dirname, "..");
 const STAGES = ["parse", "beautify", "minify"];
 
 /**
+ * What a tool hands back: a tree, printed code or a promise of either. The
+ * harness only holds it and prints it with `String`, so any value that prints
+ * is one.
+ * @typedef {{ toString(): string } | undefined} ToolOutput
+ */
+
+/**
  * @typedef {object} Tool
  * @property {string} name how the row is labelled
  * @property {string} stage which table it belongs to
- * @property {() => ((source: string) => EXPECTED_ANY)} create builds the callable, loading only what it needs
+ * @property {() => ((source: string) => ToolOutput)} create builds the callable, loading only what it needs
  * @property {boolean=} external whether it works in a service process of its own
  */
 
@@ -71,7 +78,7 @@ const exists = (file) =>
 /**
  * @param {string} command executable
  * @param {string[]} args its arguments
- * @param {object=} options spawn options
+ * @param {import("child_process").SpawnOptions=} options spawn options
  * @returns {Promise<void>} resolves when it exits cleanly
  */
 const run = (command, args, options) =>
@@ -148,11 +155,20 @@ const installPackages = async (name) => {
 };
 
 /**
+ * Loads a comparison package by name, typed by `P`, what each package a
+ * comparison names exports.
+ * @template P
+ * @typedef {<K extends keyof P & string>(name: K) => P[K]} PackageLoader
+ */
+
+/**
  * Load one comparison package by name, resolved from the cache as a bare
  * specifier: `require` of a joined path skips the `exports` map, so a package
  * that ships one and no `main` would read as missing.
+ * The caller names the packages it loads and what each exports, as `P`.
+ * @template P
  * @param {string} cache the comparison cache directory
- * @returns {(name: string) => EXPECTED_ANY} loads one comparison package
+ * @returns {PackageLoader<P>} loads one comparison package
  */
 const loaderFor = (cache) => (name) => {
 	try {
@@ -354,21 +370,28 @@ const profiled = async (run) => {
 	const session = new Session();
 	session.connect();
 	/**
-	 * @param {string} method an inspector method
-	 * @returns {Promise<EXPECTED_ANY>} what it answered
+	 * @param {"Profiler.enable" | "Profiler.start"} method an inspector method that answers nothing
+	 * @returns {Promise<void>} once it ran
 	 */
 	const post = (method) =>
 		new Promise((resolve, reject) => {
-			session.post(method, (error, result) =>
+			session.post(method, (error) => (error ? reject(error) : resolve()));
+		});
+	/**
+	 * @returns {Promise<import("inspector").Profiler.StopReturnType>} the profile sampled
+	 */
+	const stopProfiler = () =>
+		new Promise((resolve, reject) => {
+			session.post("Profiler.stop", (error, result) =>
 				error ? reject(error) : resolve(result)
 			);
 		});
 	await post("Profiler.enable");
 	await post("Profiler.start");
-	/** @type {CpuProfile | undefined} */
+	/** @type {import("inspector").Profiler.Profile | undefined} */
 	let profile;
 	let failed = false;
-	/** @type {unknown} */
+	/** @type {ThrownValue} */
 	let runError;
 	try {
 		await run();
@@ -377,7 +400,7 @@ const profiled = async (run) => {
 		runError = error;
 	}
 	try {
-		({ profile } = await post("Profiler.stop"));
+		({ profile } = await stopProfiler());
 	} catch (error) {
 		// A failing run's own error is the one worth reporting.
 		if (!failed) throw error;
@@ -405,7 +428,7 @@ const formatProfile = (result) =>
 
 // Held across the timing loop so a parse whose tree is never read cannot be
 // taken for dead code.
-/** @type {EXPECTED_ANY} */
+/** @type {ToolOutput} */
 let sink;
 
 /**
@@ -428,7 +451,7 @@ const peakResidentKilobytes = () => {
 /**
  * What a printer makes of its own output. A printer that is done printing
  * writes it back unchanged, so anything else is work a build repeats forever.
- * @param {(source: string) => EXPECTED_ANY} call the tool
+ * @param {(source: string) => ToolOutput} call the tool
  * @param {string} code what it printed
  * @returns {Promise<SecondPass>} what the second pass made of it
  */
@@ -454,6 +477,7 @@ const measure = async (tools) => {
 		(entry) => entry.name === name && entry.stage === stage
 	);
 	if (tool === undefined) throw new Error(`unknown ${stage} tool ${name}`);
+	/** @type {Buffer[]} */
 	const chunks = [];
 	for await (const chunk of process.stdin) chunks.push(chunk);
 	const source = Buffer.concat(chunks).toString("utf8");

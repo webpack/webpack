@@ -4,14 +4,17 @@
 // No build reaches this fallback: the taps are copied into child compilers too.
 const ResourceHintPlugin = require("../../lib/prefetch/ResourceHintPlugin");
 
+/** @import Compilation from "../../lib/Compilation" */
+/** @import Module from "../../lib/module/Module" */
+
 describe("ResourceHintPlugin.getCompilationResolver", () => {
 	it("returns an empty resolver when no plugin instance ran on this compilation", () => {
 		const resolver = ResourceHintPlugin.getCompilationResolver(
-			/** @type {EXPECTED_ANY} */ ({})
+			/** @type {Compilation} */ ({})
 		);
 		expect(resolver.hints).toBeUndefined();
 		expect(resolver.getHtmlHinted("any")).toEqual([]);
-		expect(resolver.isHtmlHinted(/** @type {EXPECTED_ANY} */ ({}))).toBe(false);
+		expect(resolver.isHtmlHinted(/** @type {Module} */ ({}))).toBe(false);
 		expect(resolver.getEntrypointHints("any")).toEqual([]);
 	});
 });

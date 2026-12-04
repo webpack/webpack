@@ -8,6 +8,7 @@ const htmlMinify = require("../../../../lib/html/htmlMinify");
 const xmlMinify = require("../../../../lib/html/xmlMinify");
 
 /** @import { WebpackPluginInstance, Configuration } from "../../../../" */
+/** @import { DefinedDefaultMinimizerAndOptions } from "minimizer-webpack-plugin" */
 
 /** @type {WebpackPluginInstance} */
 const copyTest = {
@@ -42,20 +43,19 @@ failingCssMinify.getTypes = () => ["css"];
 failingCssMinify.filter = (/** @type {string} */ name) => name.endsWith(".css");
 
 /**
- * @param {((...args: EXPECTED_ANY[]) => EXPECTED_ANY)[]} minify the minify functions
- * @param {EXPECTED_OBJECT[]} minimizerOptions their options
+ * @template T
+ * @param {DefinedDefaultMinimizerAndOptions<T>} options the minify functions and their options
  * @returns {WebpackPluginInstance} the minimizer
  */
-const inProcess = (minify, minimizerOptions) => ({
+const inProcess = (options) => ({
 	apply: (compiler) => {
 		// In-process, so the coverage instrument sees the minify run: the worker
 		// pool is another process and reports nothing.
 		new MinimizerPlugin({
 			test: /\.(?:html|svg)$/,
 			parallel: false,
-			minify,
-			minimizerOptions
-		}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+			...options
+		}).apply(compiler);
 	}
 });
 
@@ -85,14 +85,24 @@ const config = (suffix, minimizer) => ({
 /** @type {Configuration[]} */
 module.exports = [
 	// The caller's CSS minifier fails, so webpack's own does not get a try.
-	config("-caller", inProcess([htmlMinify, failingCssMinify], [{}, {}])),
+	config(
+		"-caller",
+		inProcess({
+			minify: [htmlMinify, failingCssMinify],
+			minimizerOptions: [{}, {}]
+		})
+	),
 	// Webpack's own CSS minifier fails: `unusedSymbols` that is no list stands in
 	// for anything that makes it throw.
 	config(
 		"-builtin",
-		inProcess(
-			[htmlMinify, xmlMinify],
-			[{ css: { unusedSymbols: 42 } }, { css: { unusedSymbols: 42 } }]
-		)
+		inProcess({
+			// @ts-expect-error `unusedSymbols` is no list on purpose, to make the minifier throw
+			minify: [htmlMinify, xmlMinify],
+			minimizerOptions: [
+				{ css: { unusedSymbols: 42 } },
+				{ css: { unusedSymbols: 42 } }
+			]
+		})
 	)
 ];

@@ -11,6 +11,8 @@
  * @typedef {Omit<JavascriptParseOptions, "onComment" | "onToken" | "comments" | "onInsertedSemicolon" | "onTrailingComma"> & { ranges?: boolean, locations?: boolean, sourceFile?: string, comments?: boolean, onComment?: AcornComment[] | AcornOnComment, onToken?: Token[] | ((token: Token) => void), onInsertedSemicolon?: AcornOnPunctuation, onTrailingComma?: AcornOnPunctuation }} EstreeParseOptions
  */
 /** @typedef {{ ast: Program, comments: CollectedComment[] }} ParseResult */
+/** @typedef {string | number | boolean | null | PlainArray | { [key: string]: PlainData }} PlainData */
+/** @typedef {PlainData[]} PlainArray */
 
 const {
 	ParserSourceLocation,
@@ -202,8 +204,9 @@ const estree = (code, options) => parseEstree(code, options).ast;
 
 /**
  * A tree, token, comment or error as plain data, so acorn's and ours compare by value.
- * @param {unknown} value what to convert
- * @returns {unknown} the plain data
+ * @template T
+ * @param {T} value what to convert
+ * @returns {PlainData} the plain data
  */
 const plain = (value) =>
 	JSON.parse(

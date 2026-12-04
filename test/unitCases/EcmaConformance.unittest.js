@@ -14,12 +14,16 @@ const {
 	reportEcmaConformance
 } = require("../helpers/ecmaConformance");
 
+/** @typedef {import("../helpers/ecmaConformance").Environment} Environment */
+
 /**
  * @param {string} target a webpack target
- * @returns {EXPECTED_ANY} the environment that target implies
+ * @returns {Environment} the environment that target implies, its `null` flags read as off
  */
 const environmentOf = (target) =>
-	getTargetProperties(target, path.resolve(__dirname, ".."));
+	/** @type {Environment} */ (
+		getTargetProperties(target, path.resolve(__dirname, ".."))
+	);
 
 /**
  * @param {string} code generated JavaScript

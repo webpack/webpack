@@ -3,6 +3,8 @@
 const { fixture } = require("../../helpers/fixture");
 const jsonMinify = require("../../../lib/json/jsonMinify");
 
+/** @import { JsonValue } from "../../../lib/fs/fs" */
+
 const SOURCE = fixture(
 	"json",
 	"json-minify-should-drop-whitespace-between-tokens-and-keep-every-token-as-written"
@@ -12,7 +14,9 @@ describe("jsonMinify", () => {
 	it("should drop whitespace between tokens and keep every token as written", async () => {
 		const { code } = await jsonMinify({ "data.json": SOURCE });
 		expect(code).toMatchSnapshot();
-		expect(JSON.parse(code)).toEqual(JSON.parse(SOURCE));
+		/** @type {JsonValue} */
+		const parsed = JSON.parse(code);
+		expect(parsed).toEqual(JSON.parse(SOURCE));
 	});
 
 	it("should read a Buffer as UTF-8", async () => {

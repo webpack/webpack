@@ -6,12 +6,14 @@ const path = require("path");
 const testDirectory = path.resolve(__dirname, "..");
 const { Volume, createFsFromVolume } = require("memfs");
 
-/** @typedef {import("../../").Compilation} Compilation */
-/** @typedef {import("../../").Compiler} Compiler */
-/** @typedef {import("../../").Module} Module */
-/** @typedef {import("../../").NormalModule} NormalModule */
-/** @typedef {import("../../").Stats} Stats */
-/** @typedef {import("../../").WebpackPluginInstance} WebpackPluginInstance */
+/** @typedef {import("../../lib/Compilation")} Compilation */
+/** @typedef {import("../../lib/Compiler")} Compiler */
+/** @typedef {import("../../lib/module/Module")} Module */
+/** @typedef {import("../../lib/module/NormalModule")} NormalModule */
+/** @typedef {import("../../lib/stats/Stats")} Stats */
+/** @typedef {import("../../lib/fs/fs").OutputFileSystem & import("memfs").IFs} MemoryOutputFileSystem */
+/** @typedef {import("../../declarations/WebpackOptions").WebpackOptions} WebpackOptions */
+/** @typedef {import("../../declarations/WebpackOptions").WebpackPluginInstance} WebpackPluginInstance */
 
 const CONTEXT = path.join(testDirectory, "fixtures");
 
@@ -27,7 +29,7 @@ const LEVEL_ENTRIES = ["./a.js", "./b.js", "./main1.js", "./main2.js"];
  */
 const nestedChildPlugin = (depth) => ({
 	apply(compiler) {
-		const webpack = require("../..");
+		const EntryPlugin = require("../../lib/entry/EntryPlugin");
 
 		compiler.hooks.make.tapAsync(
 			"NestedChildPlugin",
@@ -45,7 +47,7 @@ const nestedChildPlugin = (depth) => ({
 					child.hooks.make.tapAsync(
 						"NestedChildPlugin",
 						(childCompilation, cb) => {
-							const dep = webpack.EntryPlugin.createDependency(
+							const dep = EntryPlugin.createDependency(
 								LEVEL_ENTRIES[level + 1],
 								{ name: `child-${level}` }
 							);
@@ -106,12 +108,12 @@ const collectLevels = (compilation, level, out) => {
 /**
  * Runs one compilation and hands the compiler and stats to the caller before
  * closing it.
- * @param {import("../../").Configuration} options webpack options
+ * @param {WebpackOptions} options webpack options
  * @returns {Promise<{ compiler: Compiler, stats: Stats, close: () => Promise<void> }>} the finished build
  */
 const build = (options) =>
 	new Promise((resolve, reject) => {
-		const webpack = require("../..");
+		const webpack = require("../../lib/webpack");
 
 		const compiler = webpack({
 			mode: "production",
@@ -119,9 +121,9 @@ const build = (options) =>
 			optimization: { minimize: false },
 			...options
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */
-			(/** @type {unknown} */ (createFsFromVolume(new Volume())));
+		compiler.outputFileSystem = /** @type {MemoryOutputFileSystem} */ (
+			createFsFromVolume(new Volume())
+		);
 		compiler.run((err, stats) => {
 			if (err) return reject(err);
 			if (!stats) return reject(new Error("no stats"));
@@ -141,12 +143,12 @@ const build = (options) =>
 
 /**
  * Runs one watch build and resolves once the compiler has gone idle.
- * @param {import("../../").Configuration} options webpack options
+ * @param {WebpackOptions} options webpack options
  * @returns {Promise<{ compiler: Compiler, stats: Stats, close: () => Promise<void> }>} the finished build
  */
 const watchOnce = (options) =>
 	new Promise((resolve, reject) => {
-		const webpack = require("../..");
+		const webpack = require("../../lib/webpack");
 
 		const compiler = webpack({
 			mode: "production",
@@ -154,11 +156,11 @@ const watchOnce = (options) =>
 			optimization: { minimize: false },
 			...options
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */
-			(/** @type {unknown} */ (createFsFromVolume(new Volume())));
+		compiler.outputFileSystem = /** @type {MemoryOutputFileSystem} */ (
+			createFsFromVolume(new Volume())
+		);
 		let settled = false;
-		const watching = /** @type {import("../../").Watching} */ (
+		const watching = /** @type {import("../../lib/watch/Watching")} */ (
 			compiler.watch({ aggregateTimeout: 10 }, (err, stats) => {
 				if (settled) return;
 				settled = true;
@@ -193,11 +195,7 @@ describe("Compilation release", () => {
 		expect(levels).toHaveLength(4);
 
 		// what the next build does before it starts
-		const internalCompiler =
-			/** @type {import("../../lib/Compiler")} */
-			(/** @type {unknown} */ (compiler));
-
-		internalCompiler._cleanupLastCompilation();
+		compiler._cleanupLastCompilation();
 
 		const retained = levels.map(({ level, modules }) => ({
 			level,
@@ -217,12 +215,8 @@ describe("Compilation release", () => {
 			entry: "./c.js",
 			output: { path: "/" }
 		});
-		const internalCompiler =
-			/** @type {import("../../lib/Compiler")} */
-			(/** @type {unknown} */ (compiler));
-
 		expect(stats.compilation.modules.size).toBeGreaterThan(0);
-		expect(internalCompiler._lastCompilation).toBe(stats.compilation);
+		expect(compiler._lastCompilation).toBe(stats.compilation);
 		const { codeGenerationResults } = stats.compilation;
 		expect(codeGenerationResults && codeGenerationResults.map.size).toBe(0);
 		// the stats a watch handler was handed must still render

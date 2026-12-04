@@ -60,7 +60,6 @@ const run = async (args) => {
 	process.env.WEBPACK_CLI_TEST_CAPTURE = capture;
 	jest.resetModules();
 
-	/** @type {EXPECTED_ANY} */
 	const WebpackCLI = require("webpack-cli").default;
 
 	const exitSpy = jest.spyOn(process, "exit").mockImplementation((code) => {
@@ -210,8 +209,11 @@ describe("WebpackCLI integration", () => {
 	 * @returns {Promise<CapturedConfig[]>} the resolved multi-compiler config
 	 */
 	const loadMultiConfig = async (file, args) =>
+		// a multi config's capture holds the array of its configs
 		/** @type {CapturedConfig[]} */ (
-			/** @type {unknown} */ (await loadConfig(file, args))
+			/** @type {CapturedConfig | CapturedConfig[]} */ (
+				await loadConfig(file, args)
+			)
 		);
 
 	it("loads a defineConfig object configuration", async () => {

@@ -12,9 +12,7 @@ describe("stats/smartGrouping", () => {
 					 * @returns {string[] | undefined} keys
 					 */
 					getKeys(item) {
-						return /** @type {string[] | undefined} */ (
-							/** @type {unknown} */ (item.match(/\d+/g))
-						);
+						return item.match(/\d+/g) || undefined;
 					},
 					/**
 					 * @param {string} key group key
@@ -34,9 +32,7 @@ describe("stats/smartGrouping", () => {
 					 * @returns {string[] | undefined} keys
 					 */
 					getKeys(item) {
-						return /** @type {string[] | undefined} */ (
-							/** @type {unknown} */ (item.match(/\w+/g))
-						);
+						return item.match(/\w+/g) || undefined;
 					},
 					/**
 					 * @param {string} key group key

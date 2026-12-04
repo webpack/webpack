@@ -38,7 +38,11 @@ module.exports = {
 					compiler.options,
 					"devtool"
 				);
-				if (desc) expect(desc.value).toBe("eval");
+				if (desc) {
+					expect(/** @type {Configuration["devtool"]} */ (desc.value)).toBe(
+						"eval"
+					);
+				}
 
 				compiler.options.devtool = [
 					{

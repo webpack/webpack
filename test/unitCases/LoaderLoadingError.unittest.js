@@ -21,7 +21,7 @@ const compileWith = (loader) =>
 		});
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 		compiler.run((err, stats) => {
 			if (err) return reject(err);

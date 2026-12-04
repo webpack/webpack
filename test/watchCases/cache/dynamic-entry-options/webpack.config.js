@@ -3,10 +3,10 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv } from "../../../../" */
 
 /**
- * @param {Record<string, unknown> | undefined} env env
+ * @param {ConfigurationEnv | undefined} env env
  * @param {{ srcPath: string }} argv argv
  * @returns {Configuration} configuration
  */

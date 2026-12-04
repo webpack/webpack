@@ -3,6 +3,8 @@
 const path = require("path");
 const { SnapshotState } = require("jest-snapshot");
 
+/** @import { Context } from "jest-snapshot" */
+
 /**
  * Gets the per-case snapshot path
  * @param {string} caseDir Absolute path to the test case directory
@@ -30,13 +32,13 @@ const createPerCaseSnapshotState = function (
 	suiteName,
 	originalState = expect.getState().snapshotState
 ) {
-	const s = /** @type {EXPECTED_ANY} */ (originalState);
 	return new SnapshotState(getSnapshotPath(caseDir, suiteName), {
-		updateSnapshot: s._updateSnapshot,
+		// the options live in private fields, which only bracket access reads
+		updateSnapshot: originalState["_updateSnapshot"],
 		snapshotFormat: originalState.snapshotFormat,
 		expand: originalState.expand,
-		prettierPath: s._prettierPath,
-		rootDir: s._rootDir || process.cwd()
+		prettierPath: originalState["_prettierPath"],
+		rootDir: originalState["_rootDir"] || process.cwd()
 	});
 };
 
@@ -114,7 +116,7 @@ const registerPerCaseSnapshotHooks = function (caseDir, suiteName) {
 		try {
 			finalizePerCaseSnapshotState(snapshotContext);
 		} finally {
-			deactivateSnapshotState(/** @type {EXPECTED_ANY} */ (snapshotContext));
+			deactivateSnapshotState(snapshotContext);
 			snapshotContext = undefined;
 		}
 	});
@@ -127,27 +129,27 @@ const registerPerCaseSnapshotHooks = function (caseDir, suiteName) {
  * sharing the same test case match one snapshot entry.
  * @param {string} caseDir Absolute path to the test case directory
  * @param {string} kind Snapshot kind, used as filename (e.g. "errors")
- * @param {EXPECTED_ANY} received The value to match against the snapshot
+ * @template T
+ * @param {T} received The value to match against the snapshot
  */
 const matchKindSnapshot = function (caseDir, kind, received) {
 	const snapshotPath = path.join(caseDir, "__snapshots__", `${kind}.snap`);
 	const parentState =
 		getActiveSnapshotState() || expect.getState().snapshotState;
-	const ps = /** @type {EXPECTED_ANY} */ (parentState);
 
 	const kindState = new SnapshotState(snapshotPath, {
-		updateSnapshot: ps._updateSnapshot === "all" ? "all" : "none",
+		updateSnapshot: parentState["_updateSnapshot"] === "all" ? "all" : "none",
 		snapshotFormat: parentState.snapshotFormat,
 		expand: parentState.expand,
-		prettierPath: ps._prettierPath,
-		rootDir: ps._rootDir || process.cwd()
+		prettierPath: parentState["_prettierPath"],
+		rootDir: parentState["_rootDir"] || process.cwd()
 	});
 
 	// Call jest-snapshot's toMatchSnapshot directly with a controlled
 	// matcher context. Using `kind` as currentTestName produces the
 	// stable key "<kind> 1" (e.g. "errors 1"), independent of suite.
 	const { toMatchSnapshot } = require("jest-snapshot");
-	const context = /** @type {EXPECTED_ANY} */ ({
+	const context = /** @type {Context} */ ({
 		snapshotState: kindState,
 		currentTestName: kind,
 		isNot: false,

@@ -30,18 +30,19 @@ const { behaviorDifference } = syntax;
 
 /** @import { Report } from "./syntaxInvariants/relations.js" */
 /** @import { ParseEntry, Printers } from "./fixture.js" */
-/** @import { ParserOptions } from "../../lib/javascript/syntax-parser.js" */
+/** @import { ParserOptions, Token } from "../../lib/javascript/syntax-parser.js" */
+/** @import { PlainData } from "./javascriptParse.js" */
 
 /**
  * A tree as one line: each node's type and range, then its scalar fields and
  * its children by key, so a snapshot shows the shape without ESTree's bulk.
- * @param {unknown} value a plain node, a list of them or a scalar
+ * @param {PlainData} value a plain node, a list of them or a scalar
  * @returns {string} its text
  */
 const treeText = (value) => {
 	if (Array.isArray(value)) return `[${value.map(treeText).join(",")}]`;
 	if (value === null || typeof value !== "object") return JSON.stringify(value);
-	const node = /** @type {Record<string, unknown>} */ (value);
+	const node = value;
 	if (typeof node.type !== "string") return JSON.stringify(node);
 	/** @type {string[]} */
 	const fields = [];
@@ -55,7 +56,7 @@ const treeText = (value) => {
 };
 
 /**
- * @param {unknown} value a token's value
+ * @param {Token["value"]} value a token's value
  * @returns {string} it as the token line holds it
  */
 const valueText = (value) => {
@@ -102,7 +103,7 @@ const jsCommentText = (source, block, text, start, end) =>
  * part of it: a string's text between its quotes, a regular expression's
  * pattern, then its flags', and a private name's name after `#`.
  * @param {import("../../lib/javascript/syntax-tokenizer").TokenType} type its type
- * @param {unknown} value its value
+ * @param {Token["value"]} value its value
  * @param {number} start where it starts
  * @param {number} end where it ends
  * @returns {number[]} the value's offset pairs, or none

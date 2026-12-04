@@ -3,7 +3,10 @@
 const acorn = require("acorn");
 const webpack = require("../../../../");
 
-/** @import { Options, Program, Comment as AcornComment } from "acorn" */
+/** @import { Options, Program, Comment as AcornComment, AnyNode, SourceLocation, Position } from "acorn" */
+
+/** @typedef {AnyNode | SourceLocation | Position} AstObject */
+/** @typedef {AstObject | AstObject[] | string | number | boolean | bigint | RegExp | null | undefined} AstValue */
 /** @import { Configuration } from "../../../../" */
 
 /**
@@ -16,9 +19,10 @@ const parseWithoutDirectives = (dropRaw) => (code, options) => {
 	const comments = [];
 	const ast = acorn.parse(code, { ...options, onComment: comments });
 	/**
-	 * @param {EXPECTED_ANY} node a node of the tree
+	 * @param {AstValue} item a node of the tree
 	 */
-	const strip = (node) => {
+	const strip = (item) => {
+		const node = /** @type {AnyNode & Record<string, AstValue>} */ (item);
 		if (!node || typeof node.type !== "string") return;
 		if (node.type === "ExpressionStatement") {
 			node.directive = undefined;
@@ -30,7 +34,10 @@ const parseWithoutDirectives = (dropRaw) => (code, options) => {
 			const value = node[key];
 			if (Array.isArray(value)) {
 				for (const child of value) strip(child);
-			} else if (value && typeof value.type === "string") {
+			} else if (
+				value &&
+				typeof (/** @type {AnyNode} */ (value).type) === "string"
+			) {
 				strip(value);
 			}
 		}

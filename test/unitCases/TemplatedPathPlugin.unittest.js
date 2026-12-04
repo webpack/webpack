@@ -4,6 +4,20 @@ const {
 	getPresentKinds,
 	interpolate
 } = require("../../lib/template/TemplatedPathPlugin");
+const SortableSet = require("../../lib/util/SortableSet");
+
+/** @import { AssetInfo, ChunkPathData } from "../../lib/Compilation" */
+/** @import Chunk from "../../lib/graph/Chunk" */
+
+/** @typedef {ChunkPathData & Pick<Chunk, "contentHashFull">} ChunkPathDataWithFullHash */
+/** @typedef {Pick<ChunkPathDataWithFullHash, "id" | "contentHash" | "contentHashFull" | "contentHashWithDigest">} PartialChunkPathData */
+
+/**
+ * @param {PartialChunkPathData} chunk chunk data without a hash, which `[contenthash]` does not read
+ * @returns {ChunkPathDataWithFullHash} the chunk data
+ */
+const chunkWithoutHash = (chunk) =>
+	/** @type {ChunkPathDataWithFullHash} */ (chunk);
 
 describe("TemplatedPathPlugin.getPresentKinds", () => {
 	it("reports the placeholder kinds a template references, ignoring args", () => {
@@ -170,7 +184,8 @@ describe("TemplatedPathPlugin.interpolate", () => {
 		const expected = Buffer.from("0123456789abcdef", "hex")
 			.toString("base64")
 			.slice(0, 8);
-		const assetInfo = /** @type {EXPECTED_ANY} */ ({});
+		/** @type {AssetInfo} */
+		const assetInfo = {};
 		expect(
 			interpolate(
 				"[contenthash:base64:8]",
@@ -181,7 +196,8 @@ describe("TemplatedPathPlugin.interpolate", () => {
 		// digest recorded so RealContentHashPlugin re-encodes the recomputed hash
 		expect(assetInfo.contenthashDigest).toEqual({ [expected]: "base64" });
 		// nothing recorded when realContentHash is off
-		const assetInfo2 = /** @type {EXPECTED_ANY} */ ({});
+		/** @type {AssetInfo} */
+		const assetInfo2 = {};
 		expect(interpolate("[contenthash:base64]", data, assetInfo2)).toBe(
 			Buffer.from("0123456789abcdef", "hex").toString("base64")
 		);
@@ -215,7 +231,8 @@ describe("TemplatedPathPlugin.interpolate", () => {
 		expect(
 			interpolate(
 				"[name]",
-				/** @type {EXPECTED_ANY} */ ({ chunk: { id: "9" } })
+				// partial chunk without a hash
+				{ chunk: /** @type {ChunkPathData} */ ({ id: "9" }) }
 			)
 		).toBe("9");
 	});
@@ -223,14 +240,14 @@ describe("TemplatedPathPlugin.interpolate", () => {
 	/* cSpell:disable */
 	it("re-encodes [contenthash:<digest>] from the full content digest", () => {
 		// stored hash is truncated; contentHashFull carries the full digest
-		const data = /** @type {EXPECTED_ANY} */ ({
-			chunk: {
+		const data = {
+			chunk: chunkWithoutHash({
 				id: "7",
 				contentHash: { javascript: "0123" },
 				contentHashFull: { javascript: "0123456789abcdef" }
-			},
+			}),
 			contentHashType: "javascript"
-		});
+		};
 		// digest re-encodes the FULL value, not the truncated "0123"
 		expect(interpolate("[contenthash:base64]", data)).toBe(
 			Buffer.from("0123456789abcdef", "hex").toString("base64")
@@ -241,8 +258,8 @@ describe("TemplatedPathPlugin.interpolate", () => {
 	/* cSpell:enable */
 
 	it("uses the per-chunk digest handler for [contenthash:<digest>] (runtime map)", () => {
-		const data = /** @type {EXPECTED_ANY} */ ({
-			chunk: {
+		const data = {
+			chunk: chunkWithoutHash({
 				id: "7",
 				contentHash: { javascript: "0123" },
 				contentHashFull: { javascript: "0123456789abcdef" },
@@ -250,12 +267,12 @@ describe("TemplatedPathPlugin.interpolate", () => {
 				contentHashWithDigest: {
 					javascript: (
 						/** @type {string} */ digest,
-						/** @type {number} */ length
+						/** @type {number | undefined} */ length
 					) => `MAP(${digest},${length})`
 				}
-			},
+			}),
 			contentHashType: "javascript"
-		});
+		};
 		expect(interpolate("[contenthash:base64url:8]", data)).toBe(
 			"MAP(base64url,8)"
 		);
@@ -316,10 +333,7 @@ describe("TemplatedPathPlugin.interpolate", () => {
 		expect(interpolate("[runtime]", { runtime: "main" })).toBe("main");
 		// non-string runtime collapses to "_"
 		expect(
-			interpolate(
-				"[runtime]",
-				/** @type {EXPECTED_ANY} */ ({ runtime: ["a", "b"] })
-			)
+			interpolate("[runtime]", { runtime: new SortableSet(["a", "b"]) })
 		).toBe("_");
 	});
 

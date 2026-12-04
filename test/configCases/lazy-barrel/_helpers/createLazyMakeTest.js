@@ -1,12 +1,12 @@
 "use strict";
 
 const path = require("path");
+const InternalDependency = require("../../../../lib/graph/Dependency");
+const InternalModuleGraph = require("../../../../lib/graph/ModuleGraph");
 const LazyMake = require("../../../../lib/optimize/LazyMake");
 const checkBuildOrder = require("./checkBuildOrder");
 
 /** @import { AsyncDependenciesBlock, Compilation, Compiler, Configuration, Dependency, Module, NormalModule } from "../../../../types" */
-/** @import LibDependency from "../../../../lib/graph/Dependency" */
-/** @import LibModuleGraph from "../../../../lib/graph/ModuleGraph" */
 
 /**
  * Returns whether lazy barrel left the dependency unbuilt in the compilation.
@@ -14,13 +14,17 @@ const checkBuildOrder = require("./checkBuildOrder");
  * @param {Dependency} dependency the dependency
  * @returns {boolean} true while deferred
  */
-const isLazy = (compilation, dependency) =>
-	LazyMake.isLazy(
-		/** @type {LibModuleGraph} */ (
-			/** @type {unknown} */ (compilation.moduleGraph)
-		),
-		/** @type {LibDependency} */ (/** @type {unknown} */ (dependency))
-	);
+const isLazy = (compilation, dependency) => {
+	const { moduleGraph } = compilation;
+	// `types.d.ts` leaves out the members `LazyMake` reads of webpack's own classes
+	if (
+		!(moduleGraph instanceof InternalModuleGraph) ||
+		!(dependency instanceof InternalDependency)
+	) {
+		throw new Error("the compilation holds objects webpack did not make");
+	}
+	return LazyMake.isLazy(moduleGraph, dependency);
+};
 
 /**
  * Collects the dependencies of a block and its nested blocks.
