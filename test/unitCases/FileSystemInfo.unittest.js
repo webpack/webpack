@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { Snapshot, SnapshotOptions } from "../../lib/fs/FileSystemInfo" */
+/** @import { ResolveBuildDependenciesResult, Snapshot, SnapshotOptions } from "../../lib/fs/FileSystemInfo" */
 /** @import WebpackError from "../../lib/errors/WebpackError" */
 /** @import { IFs } from "memfs" */
 /** @import { InputFileSystem } from "../../lib/fs/fs" */
@@ -1696,8 +1696,7 @@ ${details(snapshot)}`)
 			const required = path.join(project, "required.ts");
 			nodeFs.writeFileSync(esm, "export const a = 1;\n");
 			// `require()` of an ES module caches its namespace as the exports
-			/** @type {Record<string, unknown>} */ (globalThis).namespace =
-				await import(esm);
+			Reflect.set(globalThis, "namespace", await import(esm));
 			nodeFs.writeFileSync(
 				required,
 				"module.exports = globalThis.namespace;\n"
@@ -1711,19 +1710,20 @@ ${details(snapshot)}`)
 			fs.writeFileSync(required, 'import { a } from "./lib.ts";\n');
 			fs.writeFileSync(path.join(project, "lib.ts"), "export const a = 1;\n");
 			const fsInfo = createProjectFsInfo(fs);
+			/** @type {ResolveBuildDependenciesResult} */
 			const result = await new Promise((resolve, reject) => {
 				fsInfo.resolveBuildDependencies(
 					project,
 					[required],
 					undefined,
-					(err, result) => (err ? reject(err) : resolve(result))
+					(err, result) =>
+						err
+							? reject(err)
+							: // without an error the resolve hands its result
+								resolve(/** @type {ResolveBuildDependenciesResult} */ (result))
 				);
 			});
-			expect(
-				/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
-					result
-				).files
-			).toContain(path.join(project, "lib.ts"));
+			expect(result.files).toContain(path.join(project, "lib.ts"));
 		});
 
 		it("walks the children of a CommonJS module exporting a namespace", async () => {
@@ -1732,8 +1732,7 @@ ${details(snapshot)}`)
 			const bridge = path.join(project, "bridge.cjs");
 			const child = path.join(project, "child.cjs");
 			nodeFs.writeFileSync(esm, "export const a = 1;\n");
-			/** @type {Record<string, unknown>} */ (globalThis).namespace =
-				await import(esm);
+			Reflect.set(globalThis, "namespace", await import(esm));
 			nodeFs.writeFileSync(child, "module.exports = 1;\n");
 			nodeFs.writeFileSync(
 				bridge,
@@ -1747,19 +1746,20 @@ ${details(snapshot)}`)
 			fs.writeFileSync(bridge, 'require("./child.cjs");\n');
 			fs.writeFileSync(child, "module.exports = 1;\n");
 			const fsInfo = createProjectFsInfo(fs);
+			/** @type {ResolveBuildDependenciesResult} */
 			const result = await new Promise((resolve, reject) => {
 				fsInfo.resolveBuildDependencies(
 					project,
 					[bridge],
 					undefined,
-					(err, result) => (err ? reject(err) : resolve(result))
+					(err, result) =>
+						err
+							? reject(err)
+							: // without an error the resolve hands its result
+								resolve(/** @type {ResolveBuildDependenciesResult} */ (result))
 				);
 			});
-			expect(
-				/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
-					result
-				).files
-			).toContain(child);
+			expect(result.files).toContain(child);
 		});
 
 		it("reports a scan that throws through the callback", (done) => {

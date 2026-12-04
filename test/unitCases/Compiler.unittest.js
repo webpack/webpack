@@ -12,6 +12,7 @@ const deprecationTracking = require("../helpers/deprecationTracking");
 /** @import { Compiler, InputFileSystem, OutputFileSystem } from "../../" */
 
 /** @typedef {OutputFileSystem & IFs} MemoryOutputFileSystem */
+/** @typedef {(file: string, data: string | Buffer, callback: (err: NodeJS.ErrnoException | null) => void) => void} WriteFileCallback */
 
 /**
  * @param {IFs=} fs a memfs file system, a new empty one when omitted
@@ -302,21 +303,17 @@ describe("Compiler", () => {
 		const outputFileSystem = createFsFromVolume(new Volume());
 		/** @type {string[]} */
 		const written = [];
-		const writeFile =
-			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-				/** @type {unknown} */ (outputFileSystem.writeFile)
-			);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...outputFileSystem,
-					/** @type {typeof writeFile} */
-					writeFile: (file, data, callback) => {
-						written.push(String(file));
-						writeFile(file, data, callback);
-					}
-				})
-			);
+		/** @type {OutputFileSystem} */
+		const memory = asOutputFileSystem(outputFileSystem);
+		// the form with no options, which the stand-ins below call
+		const writeFile = /** @type {WriteFileCallback} */ (memory.writeFile);
+		compiler.outputFileSystem = Object.assign({}, memory, {
+			/** @type {typeof writeFile} */
+			writeFile: (file, data, callback) => {
+				written.push(String(file));
+				writeFile(file, data, callback);
+			}
+		});
 		compiler.run((err) => {
 			if (err) return done(err);
 			expect(written).not.toContain("/directory/stamped.txt");
@@ -344,10 +341,7 @@ describe("Compiler", () => {
 			"/elsewhere/stamped.txt",
 			"/directory/stamped.txt"
 		);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (outputFileSystem)
-			);
+		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
 		compiler.run((err) => {
 			if (err) return done(err);
 			expect(
@@ -373,12 +367,11 @@ describe("Compiler", () => {
 		const outputFileSystem = createFsFromVolume(new Volume());
 		/** @type {string[]} */
 		const written = [];
-		const writeFile =
-			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-				/** @type {unknown} */ (outputFileSystem.writeFile)
-			);
-		const fileSystem = {
-			...outputFileSystem,
+		/** @type {OutputFileSystem} */
+		const memory = asOutputFileSystem(outputFileSystem);
+		// the form with no options, which the stand-ins below call
+		const writeFile = /** @type {WriteFileCallback} */ (memory.writeFile);
+		const fileSystem = Object.assign({}, memory, {
 			/** @type {typeof writeFile} */
 			writeFile: (file, data, callback) => {
 				written.push(String(file));
@@ -395,11 +388,8 @@ describe("Compiler", () => {
 				if (this !== fileSystem) return callback(new Error("no receiver"));
 				outputFileSystem.rename(from, to, callback);
 			}
-		};
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (fileSystem)
-			);
+		});
+		compiler.outputFileSystem = fileSystem;
 		compiler.run((err) => {
 			if (err) return done(err);
 			// a file the build may keep unread is never cut short under its name,
@@ -434,10 +424,10 @@ describe("Compiler", () => {
 		 */
 		const build = (next) => {
 			const outputFileSystem = createFsFromVolume(new Volume());
-			const writeFile =
-				/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-					/** @type {unknown} */ (outputFileSystem.writeFile)
-				);
+			/** @type {OutputFileSystem} */
+			const memory = asOutputFileSystem(outputFileSystem);
+			// the form with no options, which the stand-ins below call
+			const writeFile = /** @type {WriteFileCallback} */ (memory.writeFile);
 			const built = webpack({
 				context: path.join(testDirectory, "fixtures"),
 				mode: "production",
@@ -445,19 +435,15 @@ describe("Compiler", () => {
 				output: { path: "/directory", filename: "bundle.js" },
 				plugins: [emitAssetWithFileAttributes({ immutable: true })]
 			});
-			built.outputFileSystem =
-				/** @type {import("../../").OutputFileSystem} */ (
-					/** @type {unknown} */ ({
-						...outputFileSystem,
-						/** @type {typeof writeFile} */
-						writeFile: (file, data, callback) => {
-							if (String(file).startsWith("/directory/.webpack-")) {
-								names.push(String(file));
-							}
-							writeFile(file, data, callback);
-						}
-					})
-				);
+			built.outputFileSystem = Object.assign({}, memory, {
+				/** @type {typeof writeFile} */
+				writeFile: (file, data, callback) => {
+					if (String(file).startsWith("/directory/.webpack-")) {
+						names.push(String(file));
+					}
+					writeFile(file, data, callback);
+				}
+			});
 			built.run((err) => {
 				if (err) return done(err);
 				built.close(next);
@@ -488,12 +474,11 @@ describe("Compiler", () => {
 			plugins: [emitAssetWithFileAttributes({ immutable: true })]
 		});
 		const outputFileSystem = createFsFromVolume(new Volume());
-		const writeFile =
-			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-				/** @type {unknown} */ (outputFileSystem.writeFile)
-			);
-		const fileSystem = {
-			...outputFileSystem,
+		/** @type {OutputFileSystem} */
+		const memory = asOutputFileSystem(outputFileSystem);
+		// the form with no options, which the stand-ins below call
+		const writeFile = /** @type {WriteFileCallback} */ (memory.writeFile);
+		const fileSystem = Object.assign({}, memory, {
 			/** @type {typeof writeFile} */
 			writeFile: (file, data, callback) => {
 				if (!String(file).startsWith("/directory/.webpack-")) {
@@ -514,11 +499,8 @@ describe("Compiler", () => {
 				if (this !== fileSystem) return callback(new Error("no receiver"));
 				outputFileSystem.unlink(file, callback);
 			}
-		};
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (fileSystem)
-			);
+		});
+		compiler.outputFileSystem = fileSystem;
 		compiler.run((err) => {
 			expect(/** @type {Error} */ (err).message).toBe(
 				"no space left on device"
@@ -543,22 +525,22 @@ describe("Compiler", () => {
 			plugins: [emitAssetWithFileAttributes({ immutable: true })]
 		});
 		const outputFileSystem = createFsFromVolume(new Volume());
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...outputFileSystem,
-					/**
-					 * @param {string} from what to move
-					 * @param {string} to where to move it
-					 * @param {(err?: Error | null) => void} callback when moved
-					 * @returns {void}
-					 */
-					rename(from, to, callback) {
-						// as Windows does when a file there is held open
-						callback(new Error("EPERM: operation not permitted, rename"));
-					}
-				})
-			);
+		compiler.outputFileSystem = Object.assign(
+			{},
+			asOutputFileSystem(outputFileSystem),
+			{
+				/**
+				 * @param {string} from what to move
+				 * @param {string} to where to move it
+				 * @param {(err?: Error | null) => void} callback when moved
+				 * @returns {void}
+				 */
+				rename(from, to, callback) {
+					// as Windows does when a file there is held open
+					callback(new Error("EPERM: operation not permitted, rename"));
+				}
+			}
+		);
 		compiler.run((err) => {
 			if (err) return done(err);
 			expect(outputFileSystem.readdirSync("/directory").sort()).toEqual([
@@ -585,10 +567,7 @@ describe("Compiler", () => {
 		const volume = new Volume();
 		const outputFileSystem = createFsFromVolume(volume);
 		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (outputFileSystem)
-			);
+		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
 			const { compilation } = /** @type {import("../../").Stats} */ (stats);

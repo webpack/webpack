@@ -775,9 +775,7 @@ const installHelpers = (generics) => {
 		const read = /** @type {ReflectingElement} */ (
 			/** @type {Element} */ (probe)
 		)[property];
-		const unset = /** @type {ReflectingElement} */ (
-			/** @type {Element} */ (fresh)
-		)[property];
+		const unset = /** @type {ReflectingElement} */ (fresh)[property];
 		// A boolean's empty value is its presence, whatever list a reflection names.
 		if (
 			raw === "" &&
