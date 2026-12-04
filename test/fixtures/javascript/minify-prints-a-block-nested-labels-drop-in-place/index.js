@@ -61,6 +61,24 @@ function branches(value) {
 	if (check(value)) looped: for (;;) break looped;
 	else log.push("not looped");
 }
+function guardedVar(value) {
+	labeled: {
+		log.push("start");
+		if (check(value)) break labeled;
+		log.push("rest");
+		var inside = log.push("inside");
+	}
+	var after = log.push("after");
+	log.push(String(inside), String(after));
+}
+function guardedVarOnly(value) {
+	labeled: {
+		if (check(value)) break labeled;
+		var inside = log.push("inside");
+	}
+	var after = log.push("after");
+	log.push(String(inside), String(after));
+}
 inner(1);
 inner(0);
 three(1);
@@ -74,4 +92,8 @@ joinedAfter(0);
 loopAfter();
 branches(1);
 branches(0);
+guardedVar(1);
+guardedVar(0);
+guardedVarOnly(1);
+guardedVarOnly(0);
 console.log(log.join());
