@@ -15,6 +15,6 @@ function       parameter  kind     calls  passed  unchecked  mutated  conflicts 
 11:16 adopt    child      @move    3      3       0          -        3          3                0                    conflicting borrow
 19:18 inspect  child      @borrow  3      3       0          0        0          3                0                    kept borrow
 
-site   kind              marker  allocated  mutated  alive after run  alive after dispose  verdict
-25:11  ObjectExpression  -       3          -        3                0                    freed"
+site   kind              marker  allocated  alive after run  alive after dispose  verdict
+25:11  ObjectExpression  -       3          3                0                    freed"
 `;

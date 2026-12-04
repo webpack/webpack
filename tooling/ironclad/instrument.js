@@ -18,7 +18,13 @@
 
 const fs = require("fs");
 const path = require("path");
-const { NodeType, SourceProcessor } = require("../../lib/javascript/syntax");
+const eslintScope = require("eslint-scope");
+const {
+	NodeType,
+	SourceProcessor,
+	buildLineStarts,
+	positionAt
+} = require("../../lib/javascript/syntax");
 const {
 	LIFETIME_REGEXP,
 	MARKER_REGEXP,
@@ -33,7 +39,7 @@ const runtime = require("./runtime");
 /** @typedef {InstanceType<typeof import("../../lib/javascript/syntax").SourceProcessor>} JavascriptSourceProcessor */
 /** @typedef {Parameters<JavascriptSourceProcessor["use"]>[0]} VisitorMap */
 /** @typedef {Parameters<Extract<VisitorMap[number], Function>>[0]} JavascriptPath */
-/** @typedef {{ position: number, text: string, depth: number }} Insertion */
+/** @typedef {{ position: number, text: string, depth: number, open: boolean }} Insertion */
 /** @typedef {import("../../lib/javascript/syntax").SourceNode} SourceNode */
 /** @typedef {import("estree").Function & { start: number, end: number }} FunctionNode */
 /** @typedef {{ _compile(code: string, filename: string): void }} Compilable */
@@ -60,8 +66,6 @@ const isMethodBody = (site) => {
 
 // Every marker in a comment, where `@move @mut` writes two.
 const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
-// What a declaration may hold immutably: a literal that makes a container.
-const IMMUTABLE_LITERALS = new Set(["ObjectExpression", "ArrayExpression"]);
 
 /**
  * @param {string} code source
@@ -231,6 +235,119 @@ const arrowEnd = (code, node) => {
 };
 
 /**
+ * @param {SourceNode} node an expression
+ * @returns {SourceNode} the identifier a chain of member accesses starts from, else the node
+ */
+const baseOf = (node) => {
+	let current = node;
+	while (current.type === "MemberExpression") {
+		current = /** @type {SourceNode} */ (current.object);
+	}
+	return current;
+};
+
+/**
+ * @param {SourceNode} node a member or call
+ * @returns {boolean} true when some link of the chain is `?.`, whose short circuit a wrapper would break
+ */
+const isOptionalChain = (node) => {
+	let current = node;
+	for (;;) {
+		if (current.type === "MemberExpression") {
+			if (current.optional) return true;
+			current = /** @type {SourceNode} */ (current.object);
+		} else if (current.type === "CallExpression") {
+			if (current.optional) return true;
+			current = /** @type {SourceNode} */ (current.callee);
+		} else {
+			return false;
+		}
+	}
+};
+
+/**
+ * Every `const`, `let` and `var` without `@mut`, as `eslint-scope` resolves
+ * them, keyed by the offset of each identifier that refers to one.
+ * @param {string} code source
+ * @param {Comment[]} comments all of its comments
+ * @param {SourceNode} ast its program, parsed with ranges
+ * @param {Map<number, SourceNode>} loopUpdates each `for` loop's update clause, by where its declaration starts
+ * @param {string} file name to report bindings under
+ * @returns {Map<number, number>} reference offset to binding id
+ */
+const resolveBindings = (code, comments, ast, loopUpdates, file) => {
+	/** @type {Map<number, number>} */
+	const byReference = new Map();
+	const scopeManager = eslintScope.analyze(
+		/** @type {import("estree").Program} */ (/** @type {unknown} */ (ast)),
+		{
+			ecmaVersion: 2022,
+			sourceType: /** @type {import("estree").Program} */ (
+				/** @type {unknown} */ (ast)
+			).sourceType,
+			// Node types this `eslint-scope` predates are walked by their keys.
+			fallback: "iteration",
+			ignoreEval: true,
+			optimistic: true
+		}
+	);
+	const lineStarts = buildLineStarts(code);
+	for (const scope of scopeManager.scopes) {
+		for (const variable of scope.variables) {
+			const definition = variable.defs[0];
+			if (!definition || definition.type !== "Variable") continue;
+			const declarator = /** @type {import("estree").VariableDeclarator} */ (
+				definition.node
+			);
+			// A destructured name is one of several; only a plain one is checked.
+			if (declarator.id !== definition.name) continue;
+			const declaration = /** @type {SourceNode} */ (
+				/** @type {unknown} */ (definition.parent)
+			);
+			const init = /** @type {SourceNode | null} */ (
+				/** @type {unknown} */ (declarator.init)
+			);
+			const annotation =
+				(init && annotationAt(code, comments, init.start)) ||
+				annotationAt(code, comments, declaration.start);
+			if (annotation && annotation.mutable) continue;
+			const name = /** @type {SourceNode} */ (
+				/** @type {unknown} */ (definition.name)
+			);
+			const location = positionAt(lineStarts, name.start);
+			const id = runtime.defineBinding({
+				column: /** @type {number} */ (location.column) + 1,
+				file,
+				kind: /** @type {"const" | "let" | "var"} */ (
+					/** @type {import("estree").VariableDeclaration} */ (
+						/** @type {unknown} */ (declaration)
+					).kind
+				),
+				line: location.line,
+				name: definition.name.name
+			});
+			// `for (let i = 0; …; i++)` is Rust's `for i in 0..n`: the loop steps it.
+			const update = loopUpdates.get(declaration.start);
+			for (const reference of variable.references) {
+				if (reference.init) continue;
+				const identifier = /** @type {SourceNode} */ (
+					/** @type {unknown} */ (reference.identifier)
+				);
+				if (
+					update &&
+					identifier.start >= update.start &&
+					identifier.end <= update.end
+				) {
+					continue;
+				}
+				byReference.set(identifier.start, id);
+			}
+		}
+	}
+	return byReference;
+};
+
+/**
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
  * @returns {string} the same program, with each allocation registered
@@ -238,53 +355,102 @@ const arrowEnd = (code, node) => {
 const transform = (code, file) => {
 	/** @type {Comment[]} */
 	const comments = [];
+	/** @type {SourceNode | undefined} */
+	let program;
+	/** @type {Map<number, SourceNode>} */
+	const loopUpdates = new Map();
+	try {
+		// First every comment, so a binding's `@mut` is known before its first use.
+		new SourceProcessor()
+			.use({
+				[NodeType.Comment]: (site) => {
+					comments.push(/** @type {Comment} */ (site.node));
+				},
+				[NodeType.Program]: (site) => {
+					program = /** @type {SourceNode} */ (site.node);
+				},
+				[NodeType.ForStatement]: (site) => {
+					const loop = /** @type {import("estree").ForStatement} */ (
+						/** @type {unknown} */ (site.node)
+					);
+					if (loop.init && loop.update) {
+						loopUpdates.set(
+							/** @type {SourceNode} */ (loop.init).start,
+							/** @type {SourceNode} */ (loop.update)
+						);
+					}
+				}
+			})
+			.process(code, { ranges: true });
+	} catch (_err) {
+		return code;
+	}
+	/** @type {Map<number, number>} */
+	let bindingOf;
+	try {
+		bindingOf = resolveBindings(
+			code,
+			comments,
+			/** @type {SourceNode} */ (program),
+			loopUpdates,
+			file
+		);
+	} catch (_err) {
+		// What scope analysis cannot read is still instrumented, without bindings.
+		bindingOf = new Map();
+	}
+	/**
+	 * @param {SourceNode} node an expression
+	 * @returns {number | undefined} the immutable binding its member chain starts from
+	 */
+	const immutableBase = (node) => {
+		const base = baseOf(node);
+		return base.type === "Identifier" ? bindingOf.get(base.start) : undefined;
+	};
+
 	/** @type {Insertion[]} */
 	const insertions = [];
 	let depth = 0;
+	/**
+	 * Surrounds `node` with `before` and `after`, nested inside whatever
+	 * surrounds it already.
+	 * @param {SourceNode} node what to surround
+	 * @param {string} before text in front of it
+	 * @param {string} after text behind it
+	 */
+	const surround = (node, before, after) => {
+		depth++;
+		insertions.push({ depth, open: true, position: node.start, text: before });
+		insertions.push({ depth, open: false, position: node.end, text: after });
+	};
 
 	/**
 	 * @param {JavascriptPath} site path at a provable object
 	 */
 	const record = (site) => {
-		const node = site.node;
-		const start = node.start;
+		const node = /** @type {SourceNode} */ (site.node);
 		const location = site.loc();
-		const annotation = annotationAt(code, comments, start) ||
+		const annotation = annotationAt(code, comments, node.start) ||
 			annotationAt(code, comments, statementStart(site)) || {
 				declared: null,
 				lifetime: null,
 				mutable: false
 			};
-		const declaration = site.ancestor(2);
-		// As in Rust, a binding is immutable unless it says `@mut`.
-		const isImmutable =
-			!annotation.mutable &&
-			IMMUTABLE_LITERALS.has(node.type) &&
-			site.key === "init" &&
-			declaration !== null &&
-			declaration.type === "VariableDeclaration";
 		const id = runtime.defineSite({
 			// `positionAt` always sets `column`; `SourcePosition` just types it optional.
 			column: /** @type {number} */ (location.column) + 1,
 			declared: annotation.declared,
 			file,
-			immutable: isImmutable,
 			kind: node.type,
 			lifetime: annotation.lifetime,
 			line: location.line
 		});
-		depth++;
-		insertions.push({
-			depth,
-			position: start,
-			text: `${RUNTIME_GLOBAL}.${isImmutable ? "immutable" : "track"}(`
-		});
-		insertions.push({ depth, position: node.end, text: `, ${id})` });
+		surround(node, `${RUNTIME_GLOBAL}.track(`, `, ${id})`);
 	};
 
 	/**
-	 * Rebinds every parameter the function's JSDoc borrows to a lent proxy, first
-	 * thing in its body.
+	 * Rebinds every parameter to what its JSDoc says it is — borrowed, or taken
+	 * by value — first thing in its body.
 	 * @param {JavascriptPath} site path at a function
 	 * @param {number} ownDepth depth of the function's own `track(` call, if any
 	 */
@@ -356,6 +522,8 @@ const transform = (code, file) => {
 		const epilogue = borrows
 			? `} finally { ${RUNTIME_GLOBAL}.leave(${CALL_FRAME}); }`
 			: "";
+		// Inside the function's own `track(`, around everything its body holds.
+		const innerDepth = ownDepth + 0.5;
 		const body = /** @type {SourceNode} */ (node.body);
 		if (body.type === "BlockStatement") {
 			// After any directive, or `"use strict"` would stop being one.
@@ -367,38 +535,59 @@ const transform = (code, file) => {
 				).end;
 			}
 			insertions.push({
-				depth: Number.MAX_SAFE_INTEGER,
+				depth: innerDepth,
+				open: true,
 				position,
 				text: ` ${prologue}`
 			});
 			if (borrows) {
 				insertions.push({
-					depth: ownDepth + 0.5,
+					depth: innerDepth,
+					open: false,
 					position: body.end - 1,
 					text: ` ${epilogue} `
 				});
 			}
 			return;
 		}
-		// `x => expr` becomes `x => { … try { return (expr); } finally { … } }`, inside its own `track(`.
-		const arrow = arrowEnd(code, node);
+		// `x => expr` becomes `x => { … try { return (expr); } finally { … } }`.
 		insertions.push({
-			depth: Number.MAX_SAFE_INTEGER,
-			position: arrow,
+			depth: innerDepth,
+			open: true,
+			position: arrowEnd(code, node),
 			text: ` { ${prologue} return (`
 		});
 		insertions.push({
-			depth: ownDepth + 0.5,
+			depth: innerDepth,
+			open: false,
 			position: node.end,
 			text: borrows ? `); ${epilogue} }` : "); }"
 		});
 	};
 
+	/**
+	 * A write through an immutable binding: an assignment, update or `delete`
+	 * whose target is reached from it.
+	 * @param {SourceNode} node the writing expression
+	 * @param {SourceNode} target what it writes
+	 */
+	const checkWrite = (node, target) => {
+		if (target.type === "Identifier") {
+			const id = bindingOf.get(target.start);
+			if (id !== undefined) {
+				surround(node, `(${RUNTIME_GLOBAL}.rebound(${id}), `, ")");
+			}
+			return;
+		}
+		if (target.type !== "MemberExpression") return;
+		const id = immutableBase(target);
+		if (id !== undefined) {
+			surround(node, `(${RUNTIME_GLOBAL}.wrote(${id}), `, ")");
+		}
+	};
+
 	/** @type {VisitorMap} */
 	const visitors = {
-		[NodeType.Comment]: (site) => {
-			comments.push(/** @type {Comment} */ (site.node));
-		},
 		[NodeType.Literal]: (site) => {
 			if ("regex" in site.node) record(site);
 		},
@@ -412,6 +601,82 @@ const transform = (code, file) => {
 		},
 		[NodeType.FunctionDeclaration]: (site) => {
 			lendParameters(site, ++depth);
+		},
+		[NodeType.AssignmentExpression]: (site) => {
+			const node = /** @type {import("estree").AssignmentExpression} */ (
+				/** @type {unknown} */ (site.node)
+			);
+			checkWrite(
+				/** @type {SourceNode} */ (site.node),
+				/** @type {SourceNode} */ (node.left)
+			);
+		},
+		[NodeType.UpdateExpression]: (site) => {
+			const node = /** @type {import("estree").UpdateExpression} */ (
+				/** @type {unknown} */ (site.node)
+			);
+			checkWrite(
+				/** @type {SourceNode} */ (site.node),
+				/** @type {SourceNode} */ (node.argument)
+			);
+		},
+		[NodeType.UnaryExpression]: (site) => {
+			const node = /** @type {import("estree").UnaryExpression} */ (
+				/** @type {unknown} */ (site.node)
+			);
+			if (node.operator !== "delete") return;
+			checkWrite(
+				/** @type {SourceNode} */ (site.node),
+				/** @type {SourceNode} */ (node.argument)
+			);
+		},
+		[NodeType.CallExpression]: (site) => {
+			const call = /** @type {SourceNode} */ (site.node);
+			const node = /** @type {import("estree").CallExpression} */ (
+				/** @type {unknown} */ (call)
+			);
+			// An optional chain's short circuit would not survive a wrapper.
+			if (
+				isOptionalChain(call) ||
+				(site.parent !== null && site.parent.type === "ChainExpression")
+			) {
+				return;
+			}
+			/** @type {[SourceNode, number][]} */
+			const tagged = [];
+			for (const argument of node.arguments) {
+				if (argument.type !== "Identifier") continue;
+				const id = bindingOf.get(/** @type {SourceNode} */ (argument).start);
+				if (id !== undefined)
+					tagged.push([/** @type {SourceNode} */ (argument), id]);
+			}
+			if (tagged.length > 0) {
+				surround(
+					call,
+					`${RUNTIME_GLOBAL}.called(${RUNTIME_GLOBAL}.mark(), `,
+					")"
+				);
+				for (const [argument, id] of tagged) {
+					surround(argument, `${RUNTIME_GLOBAL}.lent(`, `, ${id})`);
+				}
+			}
+			const callee = node.callee;
+			if (
+				callee.type !== "MemberExpression" ||
+				callee.computed ||
+				callee.property.type !== "Identifier"
+			) {
+				return;
+			}
+			const receiver = /** @type {SourceNode} */ (callee.object);
+			const id = immutableBase(receiver);
+			if (id !== undefined) {
+				surround(
+					receiver,
+					`${RUNTIME_GLOBAL}.via(`,
+					`, ${id}, ${JSON.stringify(callee.property.name)})`
+				);
+			}
 		}
 	};
 	for (const type of OBJECT_SITE_TYPES) {
@@ -421,16 +686,20 @@ const transform = (code, file) => {
 		visitors[NodeType[/** @type {keyof typeof NodeType} */ (type)]] = record;
 	}
 
-	try {
-		new SourceProcessor().use(visitors).process(code);
-	} catch (_err) {
-		return code;
-	}
+	new SourceProcessor().use(visitors).process(code);
 	if (insertions.length === 0) return code;
 
 	// Every position is an offset into the original source, so applying them
-	// from the end backwards keeps all the earlier ones valid, nesting included.
-	insertions.sort((a, b) => b.position - a.position || a.depth - b.depth);
+	// from the end backwards keeps all the earlier ones valid. Text applied
+	// later at one position lands in front of what is there, so at a shared
+	// position openings go innermost first and closings outermost first, and
+	// closings — which end what came before — land in front of openings.
+	insertions.sort(
+		(a, b) =>
+			b.position - a.position ||
+			Number(b.open) - Number(a.open) ||
+			(a.open ? b.depth - a.depth : a.depth - b.depth)
+	);
 	let output = code;
 	for (const insertion of insertions) {
 		output =

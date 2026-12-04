@@ -10,7 +10,7 @@
  * @returns {number} the sum of their ids
  */
 const sum = (items) => {
-	let total = 0;
+	let total = /** @mut */ 0;
 	items.forEach((item) => {
 		total += item.id;
 	});

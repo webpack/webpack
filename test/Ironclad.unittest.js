@@ -16,7 +16,7 @@ describe("ironclad/instrument", () => {
 	 * @returns {number} how many allocations were wrapped
 	 */
 	const count = (code) =>
-		(wrap(code).match(/__ironclad\.(?:track|immutable)\(/g) || []).length;
+		(wrap(code).match(/__ironclad\.track\(/g) || []).length;
 
 	it("wraps every expression that is always an object", () => {
 		expect(count("const a = {};")).toBe(1);
@@ -261,6 +261,45 @@ describe("ironclad/instrument", () => {
 			["pick", "other", false],
 			["pick", "kept", true]
 		]);
+	});
+
+	it("checks writes through an immutable binding, and none through a @mut one", () => {
+		const code = wrap(
+			[
+				"const a = {};",
+				"a.x = 1;",
+				"delete a.x;",
+				"a.list.push(1);",
+				"let n = 0;",
+				"n++;",
+				"/** @mut */ const b = a;",
+				"b.x = 1;",
+				"b.push(1);"
+			].join("\n")
+		);
+		expect(code).toMatch(/\(__ironclad\.wrote\(\d+\), a\.x = 1\);/);
+		expect(code).toMatch(/\(__ironclad\.wrote\(\d+\), delete a\.x\);/);
+		expect(code).toMatch(/__ironclad\.via\(a\.list, \d+, "push"\)\.push\(1\);/);
+		expect(code).toMatch(/\(__ironclad\.rebound\(\d+\), n\+\+\);/);
+		expect(code).toMatch(/\nb\.x = 1;\nb\.push\(1\);$/);
+	});
+
+	it("lets a for loop step its own variable, but not its body", () => {
+		const code = wrap("for (let i = 0; i < 3; i++) { i += 1; }");
+		expect(code).toMatch(/i < 3; i\+\+\)/);
+		expect(code).toMatch(/\(__ironclad\.rebound\(\d+\), i \+= 1\)/);
+	});
+
+	it("nests wrappers that start where a tracked literal does", () => {
+		const code = wrap("const x = {};\n[].concat(x).length;");
+		expect(code).toMatch(
+			/__ironclad\.called\(__ironclad\.mark\(\), __ironclad\.track\(\[\], \d+\)\.concat\(__ironclad\.lent\(x, \d+\)\)\)\.length;/
+		);
+	});
+
+	it("leaves an optional chain's calls unwrapped", () => {
+		const code = wrap("const a = [];\na?.b.push(a);");
+		expect(code).toMatch(/\na\?\.b\.push\(a\);$/);
 	});
 
 	it("leaves a file it cannot parse untouched", () => {
