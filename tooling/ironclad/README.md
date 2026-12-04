@@ -38,22 +38,22 @@ survives reads as a contract the code does not honour.
 
 ## Lifetime cases
 
-`test/fixtures/ironclad/` holds one scenario per file; `test/Ironclad.unittest.js`
-runs each and checks the trailing tag on every allocation line:
+`test/ironcladCases/<case>/index.js` exports `run()` and, when it owns
+something, `dispose()`. `test/Ironclad.unittest.js` runs each case and
+snapshots what it left behind into `<case>/__snapshots__/ironclad.snap`: per rule
+how many objects break it, then per allocation site its marker, how many it
+allocated and how many are still alive after `run()` and after `dispose()`.
 
-| tag            | means                                                          |
-| -------------- | -------------------------------------------------------------- |
-| `// freed`     | every object made there is collected after `run()`             |
-| `// kept`      | none is, and that is intended — so it is no leak               |
-| `// violation` | `runtime.violations()` must report it, and nothing else may be |
+Only what `run()` allocated is judged; what the module made while loading is not.
 
-`violations()` judges only what was allocated after a `checkpoint()`:
+| rule   | broken when                                                    |
+| ------ | -------------------------------------------------------------- |
+| leak   | an unmarked object outlives the case (its `dispose()`, if any) |
+| borrow | a `@borrow` object is still alive right after `run()`          |
+| move   | a `@move` object is still alive after `dispose()`              |
 
-- **leak** — survives `run()` with no marker;
-- **borrow** — marked `@borrow`, yet survives `run()`;
-- **move** — marked `@move`, yet survives the fixture's `dispose()`.
-
-They pin V8's behaviour, so they run on Node only.
+The cases pin V8's behaviour, so they run on Node only. Update a snapshot with
+`yarn test:base --testPathPatterns=Ironclad -u`.
 
 ## Files
 
