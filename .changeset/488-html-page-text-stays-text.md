@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep HTML pages, minified markup and ESM output, strings spelling `@@webpack` included, reading as their source does.
+Preserve HTML, minified markup and ESM semantics, including `@@webpack` text and export names.
