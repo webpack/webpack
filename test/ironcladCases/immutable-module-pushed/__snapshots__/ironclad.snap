@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "immutable-module-pushed/index.js
-  4:14  error  1 object of 1 allocated here was written to, but a \`const\` or \`let\` literal is immutable unless declared \`@mut\`  mutated-immutable
+  4:14  error  1 object of 1 allocated here was written to, but a declared literal is immutable unless it says \`@mut\`  mutated-immutable
 
 ✖ 1 problem (1 error, 0 warnings)
 

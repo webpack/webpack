@@ -3,7 +3,7 @@
 exports[`ironclad 1`] = `
 "immutable-borrowed-mutably/index.js
   9:15   error  \`bump\` borrowed \`stats\` mutably 3 times, but the value was declared without \`@mut\`; declare it \`@mut\`, or borrow it with \`@borrow\`  mutable-borrow-of-immutable
-  15:17  error  3 objects of 3 allocated here were written to, but a \`const\` or \`let\` literal is immutable unless declared \`@mut\`                   mutated-immutable
+  15:17  error  3 objects of 3 allocated here were written to, but a declared literal is immutable unless it says \`@mut\`                            mutated-immutable
 
 ✖ 2 problems (2 errors, 0 warnings)
 
