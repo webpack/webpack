@@ -219,6 +219,21 @@ describe("ironclad/instrument", () => {
 		);
 	});
 
+	it("finds a concise arrow's => past a comment that also holds one", () => {
+		const code = wrap(
+			"use((template) =>\n\t/** @type {{ get: () => number }} */ (template).get());"
+		);
+		expect(code).toMatch(
+			/\(template\) => \{ template = __ironclad\.take\(template, \d+\); return \(\n/
+		);
+		expect(() => {
+			WebpackParser.parse(code, {
+				ecmaVersion: "latest",
+				sourceType: "script"
+			});
+		}).not.toThrow();
+	});
+
 	it("lets a lifetime named on @returns or 'static outlive the call", () => {
 		wrap(
 			[

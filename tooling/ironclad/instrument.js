@@ -195,6 +195,30 @@ const functionName = (site) => {
 };
 
 /**
+ * The `=>` of a concise arrow, found by scanning from its last parameter so a
+ * comment before the body — a JSDoc cast, say — cannot hold a false match.
+ * @param {string} code source
+ * @param {FunctionNode} node an arrow function
+ * @returns {number} the offset just past its `=>`
+ */
+const arrowEnd = (code, node) => {
+	const last = node.params[node.params.length - 1];
+	let index = last ? /** @type {SourceNode} */ (last).end : node.start;
+	while (index < code.length) {
+		if (code.startsWith("/*", index)) {
+			index = code.indexOf("*/", index + 2) + 2;
+		} else if (code.startsWith("//", index)) {
+			index = code.indexOf("\n", index + 2);
+		} else if (code.startsWith("=>", index)) {
+			return index + 2;
+		} else {
+			index++;
+		}
+	}
+	return index;
+};
+
+/**
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
  * @returns {string} the same program, with each allocation registered
@@ -335,7 +359,7 @@ const transform = (code, file) => {
 			return;
 		}
 		// `x => expr` becomes `x => { … try { return (expr); } finally { … } }`, inside its own `track(`.
-		const arrow = code.lastIndexOf("=>", body.start) + 2;
+		const arrow = arrowEnd(code, node);
 		insertions.push({
 			depth: Number.MAX_SAFE_INTEGER,
 			position: arrow,
