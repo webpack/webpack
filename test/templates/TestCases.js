@@ -1,6 +1,9 @@
 "use strict";
 
-/** @import { Configuration, Compiler, Stats } from "../../" */
+/** @import { Configuration, Compiler, FileCacheOptions, Stats } from "../../" */
+/** @import { Args } from "../../lib/logging/Logger.js" */
+/** @import { LoggerConsole } from "../../lib/logging/createConsoleLogger.js" */
+/** @import { ModuleScope } from "../harness/runner/index.js" */
 
 require("../helpers/warmup-webpack");
 
@@ -13,24 +16,24 @@ require("../helpers/warmup-webpack");
  * @property {boolean=} module module
  * @property {boolean=} minimize minimize
  * @property {string | false=} devtool devtool
- * @property {EXPECTED_ANY=} cache cache
- * @property {EXPECTED_ANY=} snapshot snapshot
- * @property {EXPECTED_ANY=} optimization optimization
+ * @property {FileCacheOptions=} cache cache
+ * @property {Configuration["snapshot"]=} snapshot snapshot
+ * @property {Configuration["optimization"]=} optimization optimization
  * @property {string[]=} deprecations expected deprecations
- * @property {EXPECTED_ANY[]=} plugins plugins
+ * @property {Configuration["plugins"]=} plugins plugins
  */
 /**
  * @typedef {object} TestConfig
- * @property {((i: EXPECTED_ANY, options: EXPECTED_ANY) => string)=} findBundle
+ * @property {((i: number, options: Configuration) => string)=} findBundle
  * @property {number=} timeout
  * @property {number=} cachedTimeout
  * @property {boolean=} noTests
- * @property {((scope: EXPECTED_ANY, options: EXPECTED_ANY) => void)=} moduleScope
+ * @property {((scope: ModuleScope, options: Configuration) => void)=} moduleScope
  */
 
 const path = require("path");
 const fs = require("graceful-fs");
-/** @type {{ sync: (p: string) => void, (p: string, cb: (err: EXPECTED_ANY) => void): void }} */
+/** @type {{ sync: (p: string) => void, (p: string, cb: (err: Error | null | undefined) => void): void }} */
 const rimraf = require("rimraf");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
@@ -57,7 +60,7 @@ const categories = fs.readdirSync(casesPath).map((cat) => ({
 /**
  * @param {string[]} appendTarget log collector
  * @param {string[]} appendErrors warn/error collector
- * @returns {EXPECTED_ANY} logger object
+ * @returns {LoggerConsole} logger object
  */
 const createLogger = (appendTarget, appendErrors) => ({
 	log: (/** @type {string} */ l) => {
@@ -66,8 +69,11 @@ const createLogger = (appendTarget, appendErrors) => ({
 	debug: (/** @type {string} */ l) => {
 		appendTarget.push(l)
 	},
-	trace: (/** @type {string} */ l) => {
-		appendTarget.push(l)
+	/**
+	 * @param {string=} l message, which the logger's `trace()` leaves out
+	 */
+	trace: (l) => {
+		appendTarget.push(/** @type {string} */ (l))
 	},
 	info: (/** @type {string} */ l) => {
 		appendTarget.push(l)
@@ -75,11 +81,11 @@ const createLogger = (appendTarget, appendErrors) => ({
 	// Collect warn/error separately: every infrastructure warning/error must be
 	// declared in the case's infrastructure-log.js or the test fails, so a cache
 	// store/restore failure can't slip through unnoticed.
-	warn: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	warn: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
 		appendErrors.push(l);
 		console.warn(l, ...args);
 	},
-	error: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	error: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
 		appendErrors.push(l);
 		console.error(l, ...args);
 	},
@@ -155,7 +161,13 @@ const describeCases = (config) => {
 						let testConfig = {
 							findBundle(_, options) {
 								const ext = path.extname(
-									parseResource(options.output.filename).path
+									parseResource(
+										/** @type {string} */ (
+											/** @type {NonNullable<Configuration["output"]>} */ (
+												options.output
+											).filename
+										)
+									).path
 								);
 								return `./bundle${ext}`;
 							}
@@ -276,15 +288,14 @@ const describeCases = (config) => {
 								/** @this {Compiler} */
 								function testCasesTest() {
 									this.hooks.compilation.tap(
-										"TestCasesTest",
-										(/** @type {EXPECTED_ANY} */ compilation) => {
-											for (const hook of [
+										"TestCasesTest", (compilation) => {
+											for (const hook of /** @type {const} */ ([
 												"optimize",
 												"optimizeModules",
 												"optimizeChunks",
 												"afterOptimizeTree",
 												"afterOptimizeAssets"
-											]) {
+											])) {
 												compilation.hooks[hook].tap("TestCasesTest", () =>
 													compilation.checkConstraints()
 												);
@@ -307,7 +318,9 @@ const describeCases = (config) => {
 							},
 							infrastructureLogging: config.cache && {
 								debug: true,
-								console: createLogger(infraStructureLog, infraStructureErrors)
+								console: /** @type {Console} */ (
+									createLogger(infraStructureLog, infraStructureErrors)
+								)
 							}
 						});
 
@@ -319,8 +332,13 @@ const describeCases = (config) => {
 						const cleanups = [];
 
 						afterAll(() => {
-							options = /** @type {EXPECTED_ANY} */ (undefined);
-							testConfig = /** @type {EXPECTED_ANY} */ (undefined);
+							// the suite is over: release what the case held
+							options = /** @type {Configuration} */ (
+								/** @type {Configuration | undefined} */ (undefined)
+							);
+							testConfig = /** @type {TestConfig} */ (
+								/** @type {TestConfig | undefined} */ (undefined)
+							);
 							for (const fn of cleanups) fn();
 						});
 
@@ -328,7 +346,9 @@ const describeCases = (config) => {
 							it(
 								`${testName} should pre-compile to fill disk cache (1st)`,
 								(done) => {
-									const output = /** @type {EXPECTED_ANY} */ (options.output);
+									const output = /** @type {NonNullable<Configuration["output"]>} */ (
+										options.output
+									);
 									const oldPath = output.path;
 									output.path = path.join(
 										/** @type {string} */ (output.path),
@@ -374,7 +394,9 @@ const describeCases = (config) => {
 							it(
 								`${testName} should pre-compile to fill disk cache (2nd)`,
 								(done) => {
-									const output2 = /** @type {EXPECTED_ANY} */ (options.output);
+									const output2 = /** @type {NonNullable<Configuration["output"]>} */ (
+										options.output
+									);
 									const oldPath = output2.path;
 									output2.path = path.join(
 										/** @type {string} */ (output2.path),
@@ -554,9 +576,10 @@ const describeCases = (config) => {
 									if (testConfig.moduleScope) {
 										testConfig.moduleScope(runner._moduleScope, options);
 									}
-									const runnerRequire = /** @type {EXPECTED_ANY} */ (
-										runner.require
-									);
+									const runnerRequire =
+										/** @type {TestRunner["require"] & { webpackTestSuiteRequire?: boolean }} */ (
+											runner.require
+										);
 									runnerRequire.webpackTestSuiteRequire = true;
 								},
 								getBundlePaths: (i, options) =>

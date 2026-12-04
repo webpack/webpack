@@ -1,7 +1,7 @@
 "use strict";
 
-/** @import { Configuration, Compiler, Stats } from "../../" */
-/** @import { TestConfig } from "../harness/runner/index.js" */
+/** @import { Configuration, Compiler, Stats, StatsChunkGroup, StatsCompilation } from "../../" */
+/** @import { ModuleExports, ModuleScope, TestConfig } from "../harness/runner/index.js" */
 
 require("../helpers/warmup-webpack");
 
@@ -13,9 +13,10 @@ require("../helpers/warmup-webpack");
  */
 /**
  * @typedef {object} HotTestConfig
- * @property {((scope: EXPECTED_ANY, options: Configuration) => void)=} moduleScope
+ * @property {((scope: ModuleScope, options: Configuration) => void)=} moduleScope
  * @property {TestConfig["setupDocument"]=} setupDocument prepare the page once per run, before any bundle executes
  */
+/** @typedef {(err: Error | null, stats?: StatsCompilation) => void} RunCallback */
 
 const path = require("path");
 const fs = require("graceful-fs");
@@ -78,9 +79,12 @@ const describeCases = (config) => {
 						/** @type {Compiler} */
 						let compiler;
 
-						afterAll((/** @type {EXPECTED_ANY} */ callback) => {
+						afterAll((callback) => {
 							compiler.close(callback);
-							compiler = /** @type {EXPECTED_ANY} */ (undefined);
+							// release the compiler once the suite is over
+							compiler = /** @type {Compiler} */ (
+								/** @type {Compiler | undefined} */ (undefined)
+							);
 						});
 
 						it(`${testName} should compile`, (done) => {
@@ -103,14 +107,14 @@ const describeCases = (config) => {
 							/** @type {number | undefined} */
 							let lastActivation;
 							const configPath = path.join(testDirectory, "webpack.config.js");
+							/** @type {Configuration | ((env: { config: SuiteConfig }) => Configuration)} */
+							let loadedOptions = /** @type {Configuration} */ ({});
+							if (fs.existsSync(configPath)) loadedOptions = require(configPath);
 							/** @type {Configuration} */
-							let options = /** @type {Configuration} */ ({});
-							if (fs.existsSync(configPath)) options = require(configPath);
-							if (
-								typeof (/** @type {EXPECTED_ANY} */ (options)) === "function"
-							) {
-								options = /** @type {EXPECTED_ANY} */ (options)({ config });
-							}
+							const options =
+								typeof loadedOptions === "function"
+									? loadedOptions({ config })
+									: loadedOptions;
 							if (!options.mode) options.mode = "development";
 							if (!options.devtool) options.devtool = false;
 							if (!options.context) options.context = testDirectory;
@@ -241,9 +245,11 @@ const describeCases = (config) => {
 									return;
 								}
 
-								function runCompiler(
-									/** @type {(err: EXPECTED_ANY, stats?: EXPECTED_ANY) => void} */ callback
-								) {
+								/**
+								 * Rebuilds for the next update and checks its errors and warnings.
+								 * @param {RunCallback} callback receives the stats of the rebuild
+								 */
+								function runCompiler(callback) {
 									fakeUpdateLoaderOptions.updateIndex++;
 									lastActivation = undefined;
 									const deprecationTracker = deprecationTracking.start();
@@ -317,7 +323,7 @@ const describeCases = (config) => {
 											afterEach: _afterEach,
 											STATE: jsonStats,
 											NEXT: runCompiler,
-											NEXT_DEFERRED: (/** @type {EXPECTED_ANY} */ cb) => {
+											NEXT_DEFERRED: (/** @type {RunCallback} */ cb) => {
 												// Under lazyCompilation, re-run only once a dynamic import's request reached the
 												// backend — otherwise NEXT recompiles while the module is still a proxy, raising
 												// "No update available" (actions run 22039709807). Wait 100ms past the last one.
@@ -339,17 +345,18 @@ const describeCases = (config) => {
 											// Re-run the same compilation version (without advancing the
 											// fake-update index): lets a test wait out the lazy-compilation
 											// activation race instead of relying on a single fixed delay.
-											NEXT_RETRY: (/** @type {EXPECTED_ANY} */ cb) => {
+											NEXT_RETRY: (/** @type {RunCallback} */ cb) => {
 												fakeUpdateLoaderOptions.updateIndex--;
 												runCompiler(cb);
 											}
 										});
 									},
 									getBundlePaths: (_i, _options, runner) => {
-										const bundles = /** @type {EXPECTED_ANY[]} */ (
-											/** @type {EXPECTED_ANY} */ (_stats.entrypoints).main
-												.assets
-										).map((/** @type {EXPECTED_ANY} */ i) => i.name);
+										const bundles = /** @type {NonNullable<StatsChunkGroup["assets"]>} */ (
+											/** @type {Record<string, StatsChunkGroup>} */ (
+												_stats.entrypoints
+											).main.assets
+										).map((i) => i.name);
 										// universal expands to one runner per target; pick by its target
 										const isWeb = isUniversal
 											? runner.hasWebTarget()
@@ -366,7 +373,9 @@ const describeCases = (config) => {
 										return [nodeBundles[nodeBundles.length - 1]];
 									}
 								});
-								Promise.all(results).then(
+								/** @type {Promise<ModuleExports[]>} */
+								const executed = Promise.all(results);
+								executed.then(
 									() => {
 										if (getNumberOfTests() < 1) {
 											return done(new Error("No tests exported by test case"));
@@ -393,7 +402,9 @@ const describeCases = (config) => {
 									}
 								}
 							);
-							compiler.run(/** @type {EXPECTED_ANY} */ (onCompiled));
+							compiler.run((err, stats) =>
+								onCompiled(err, /** @type {Stats} */ (stats))
+							);
 						}, testTimeout(20000));
 
 						const {

@@ -28,6 +28,11 @@ const launchBrowser = require("../helpers/launchBrowser");
 /** @typedef {TextCheck | StyleCheck} Check */
 
 /**
+ * The page's window, holding the step index set before an edit until a reload drops it.
+ * @typedef {Window & { __devServerCaseMarker?: number }} MarkedWindow
+ */
+
+/**
  * @typedef {object} Step
  * @property {Record<string, string | null>=} edit files to write, relative to the case, `null` deletes one
  * @property {"hot" | "reload"=} update how the page takes the edit: in place, or by loading again
@@ -85,16 +90,18 @@ const sleep = (ms) =>
  * Stop the dev server, bounded by a timeout. Under jest-on-Bun `server.stop()`
  * can hang on a lingering client socket; the run force-exits regardless.
  * @param {webpackDevServer} server server
- * @returns {Promise<unknown>} promise
+ * @returns {Promise<void>} promise
  */
 const stopServer = (server) => {
 	/** @type {NodeJS.Timeout | undefined} */
 	let timer;
 	return Promise.race([
 		server.stop().catch(() => {}),
-		new Promise((resolve) => {
-			timer = setTimeout(resolve, 8000);
-		})
+		/** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				timer = setTimeout(resolve, 8000);
+			})
+		)
 	]).finally(() => clearTimeout(timer));
 };
 
@@ -140,7 +147,7 @@ const waitForPort = (port) =>
 
 /**
  * Whether an evaluation failed because a reload tore its document down.
- * @param {unknown} err the error
+ * @param {ThrownValue} err the error
  * @returns {boolean} true when the page was navigating
  */
 const isNavigationError = (err) =>
@@ -151,7 +158,7 @@ const isNavigationError = (err) =>
  * `page.evaluate` rather than `waitForFunction`, which hangs under jest-on-Bun.
  * @param {Page} page page
  * @param {Check[]} checks checks
- * @returns {Promise<{ values: (string | null)[], overlay: boolean, marker: unknown }>} the page's state
+ * @returns {Promise<{ values: (string | null)[], overlay: boolean, marker: number | undefined }>} the page's state
  */
 const readPage = (page, checks) =>
 	page.evaluate((list) => {
@@ -168,7 +175,7 @@ const readPage = (page, checks) =>
 			overlay: Boolean(
 				document.getElementById("webpack-dev-server-client-overlay")
 			),
-			marker: /** @type {EXPECTED_ANY} */ (window).__devServerCaseMarker
+			marker: /** @type {MarkedWindow} */ (window).__devServerCaseMarker
 		};
 	}, checks);
 
@@ -178,7 +185,7 @@ const readPage = (page, checks) =>
  * @param {Step} step step
  * @param {number} timeout ms
  * @param {string[]} logs what the page logged so far, quoted on a timeout
- * @returns {Promise<unknown>} the marker the page holds once it matches
+ * @returns {Promise<number | undefined>} the marker the page holds once it matches
  */
 const waitForStep = async (page, step, timeout, logs) => {
 	const checks = step.expect || [];
@@ -187,7 +194,7 @@ const waitForStep = async (page, step, timeout, logs) => {
 		"style" in check ? check.value : check.text
 	);
 	const deadline = Date.now() + timeout;
-	/** @type {{ values: (string | null)[], overlay: boolean, marker: unknown } | undefined} */
+	/** @type {{ values: (string | null)[], overlay: boolean, marker: number | undefined } | undefined} */
 	let state;
 	for (;;) {
 		try {
@@ -359,7 +366,7 @@ const runCase = async (browser, caseDir) => {
 			const step = edits[index];
 			// A marker on window survives an in-place update but not a reload.
 			await page.evaluate((marker) => {
-				/** @type {EXPECTED_ANY} */ (window).__devServerCaseMarker = marker;
+				/** @type {MarkedWindow} */ (window).__devServerCaseMarker = marker;
 			}, index);
 			// A step the page already shows would pass before its edit lands.
 			const before = await readPage(page, step.expect || []);
@@ -388,10 +395,10 @@ const runCase = async (browser, caseDir) => {
 		expect(pageErrors).toEqual([]);
 	} finally {
 		// Every step runs even when one before it fails, so nothing is left open.
-		/** @type {unknown[]} */
+		/** @type {ThrownValue[]} */
 		const cleanupErrors = [];
 		/**
-		 * @param {() => Promise<unknown> | void} cleanup one cleanup step
+		 * @param {() => Promise<void> | void} cleanup one cleanup step
 		 * @returns {Promise<void>} resolves once it ran, whether or not it threw
 		 */
 		const attempt = async (cleanup) => {

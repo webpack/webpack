@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const rimraf = require("rimraf");
 
-/** @import { ChildProcess, ExecFileOptions } from "child_process" */
+/** @import { ChildProcess, ExecFileOptionsWithStringEncoding } from "child_process" */
 /** @import { Readable } from "stream" */
 
 const cacheDirectory = path.resolve(__dirname, "js/buildDepsCache");
@@ -14,10 +14,24 @@ const inputDirectory = path.resolve(__dirname, "js/buildDepsInput");
 
 /** @typedef {{ warnings?: RegExp[] | false | undefined, ignoreErrors?: boolean, invalidBuildDependencies?: boolean, definedValue?: string, buildTwice?: boolean }} ExecOptions */
 
-const exec = (
-	/** @type {string} */ n,
-	/** @type {ExecOptions} */ options = {}
-) =>
+/**
+ * What a build's bundle exports: when each of its inputs was built or read.
+ * @typedef {object} BuildResult
+ * @property {number} loader the loader's output
+ * @property {number} config a value the config defines
+ * @property {number=} esmConfig a value an ECMAScript module config defines
+ * @property {number=} esmAsyncConfig a value an async ECMAScript module config defines
+ * @property {number} uncached a value no cache keeps
+ * @property {string} definedValue a value `DefinePlugin` sets
+ */
+
+/**
+ * Runs one build of the fixture in a child process.
+ * @param {string} n the build's name
+ * @param {ExecOptions=} options what the build expects
+ * @returns {Promise<string>} the build's output, without the warnings it expects
+ */
+const exec = (n, options = {}) =>
 	new Promise((resolve, reject) => {
 		const webpack = require("../");
 
@@ -39,10 +53,10 @@ const exec = (
 			JSON.stringify(options)
 		]);
 		const p = /** @type {ChildProcess} */ (
-			/** @type {EXPECTED_ANY} */ (childProcess.execFile)(
+			childProcess.execFile(
 				process.execPath,
 				execArgs,
-				/** @type {ExecFileOptions} */ ({
+				/** @type {ExecFileOptionsWithStringEncoding} */ ({
 					stdio: ["ignore", "pipe", "pipe"]
 				})
 			)
@@ -267,6 +281,7 @@ export default 0;`
 				]
 			});
 		}
+		/** @type {BuildResult[]} */
 		const results = Array.from({ length: supportsEsm ? 10 : 8 }, (_, i) =>
 			require(`./js/buildDeps/${i}/main.js`)
 		);
@@ -276,7 +291,7 @@ export default 0;`
 			expect(typeof r.uncached).toBe("number");
 			expect(typeof r.definedValue).toBe("string");
 		}
-		let result = results.shift();
+		let result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBe(0);
 		expect(result.config).toBe(0);
 		if (supportsEsm) {
@@ -284,58 +299,58 @@ export default 0;`
 		}
 		expect(result.uncached).toBe(0);
 		// 0 -> 1 should not cache at all because of invalid buildDeps
-		result = results.shift();
+		result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBe(1);
 		expect(result.config).toBe(1);
 		expect(result.esmConfig).toBe(1);
 		expect(result.uncached).toBe(1);
 		// 1 -> 2 should be invalidated
-		result = results.shift();
+		result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBeGreaterThan(now1);
 		expect(result.config).toBe(1);
 		expect(result.esmConfig).toBe(1);
 		expect(result.uncached).toBe(1);
 		// 2 -> 3 should stay cached
 		let prevResult = result;
-		result = results.shift();
+		result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBe(prevResult.loader);
 		expect(result.config).toBe(1);
 		expect(result.esmConfig).toBe(1);
 		expect(result.uncached).toBe(1);
 		// 3 -> 4 should stay cached
 		prevResult = result;
-		result = results.shift();
+		result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBe(prevResult.loader);
 		expect(result.config).toBe(1);
 		expect(result.esmConfig).toBe(1);
 		expect(result.uncached).toBe(1);
 		// 4 -> 5 should be invalidated
-		result = results.shift();
+		result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBeGreaterThan(now2);
 		expect(result.config).toBeGreaterThan(now2);
 		expect(result.esmConfig).toBe(1);
 		expect(result.uncached).toBe(result.config);
 		// 5 -> 6 should stay cached, but uncacheable module still rebuilds
 		prevResult = result;
-		result = results.shift();
+		result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBe(prevResult.loader);
 		expect(result.config).toBe(prevResult.config);
 		expect(result.uncached).toBeGreaterThan(now3);
 		// 6 -> 7 should stay cached, except the updated defined value
 		prevResult = result;
-		result = results.shift();
+		result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBe(prevResult.loader);
 		expect(result.config).toBe(prevResult.config);
 		expect(result.definedValue).toBe("other");
 		if (!supportsEsm) return;
 		// 7 -> 8 should be invalidated
-		result = results.shift();
+		result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBeGreaterThan(now4);
 		expect(result.config).toBeGreaterThan(now4);
 		expect(result.esmConfig).toBeGreaterThan(now4);
 		expect(result.uncached).toBeGreaterThan(now4);
 		// 8 -> 9 should be invalidated
-		result = results.shift();
+		result = /** @type {BuildResult} */ (results.shift());
 		expect(result.loader).toBeGreaterThan(now5);
 		expect(result.config).toBeGreaterThan(now5);
 		expect(result.esmConfig).toBeGreaterThan(now5);

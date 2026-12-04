@@ -1,6 +1,10 @@
 "use strict";
 
-/** @import { Configuration, Stats, StatsOptions } from "../" */
+/** @import { Configuration, MultiStats, Stats, StatsOptions } from "../" */
+/** @import { Args } from "../lib/logging/Logger.js" */
+/** @import { LoggerConsole } from "../lib/logging/createConsoleLogger.js" */
+
+/** @typedef {Configuration | Configuration[]} ExampleOptions */
 
 require("./helpers/warmup-webpack");
 
@@ -15,7 +19,7 @@ jest.setTimeout(60000);
 
 /**
  * @param {string[]} appendErrors warn/error collector
- * @returns {EXPECTED_ANY} logger object
+ * @returns {LoggerConsole} logger object
  */
 const createLogger = (appendErrors) => ({
 	log: () => {},
@@ -25,11 +29,11 @@ const createLogger = (appendErrors) => ({
 	// Every infrastructure warning/error must be declared in the example's
 	// infrastructure-log.js or the build fails, so a filesystem-cache
 	// store/restore failure can't slip through unnoticed.
-	warn: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	warn: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
 		appendErrors.push(l);
 		console.warn(l, ...args);
 	},
-	error: (/** @type {string} */ l, /** @type {EXPECTED_ANY[]} */ ...args) => {
+	error: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
 		appendErrors.push(l);
 		console.error(l, ...args);
 	},
@@ -52,7 +56,7 @@ const dynamicImport = new Function("specifier", "return import(specifier)");
 
 /**
  * @param {string} projectDir a project directory
- * @returns {Promise<EXPECTED_ANY | undefined>} webpack options
+ * @returns {Promise<ExampleOptions | (() => ExampleOptions) | undefined>} webpack options
  */
 async function loadConfiguration(projectDir) {
 	const paths = [
@@ -119,14 +123,15 @@ describe("Examples", () => {
 			it(`should compile ${relativePath}`, async () => {
 				/** @type {string[]} */
 				const infraStructureErrors = [];
-				let options = await loadConfiguration(examplePath);
+				const loadedOptions = await loadConfiguration(examplePath);
 
-				if (!options) {
+				if (!loadedOptions) {
 					// Skip ECMA modules examples
 					return;
 				}
 
-				if (typeof options === "function") options = options();
+				const options =
+					typeof loadedOptions === "function" ? loadedOptions() : loadedOptions;
 
 				let usesFilesystemCache = false;
 
@@ -161,7 +166,9 @@ describe("Examples", () => {
 						options.infrastructureLogging = {
 							...options.infrastructureLogging,
 							debug: true,
-							console: createLogger(infraStructureErrors)
+							console: /** @type {Console} */ (
+								createLogger(infraStructureErrors)
+							)
 						};
 					}
 				}
@@ -170,15 +177,19 @@ describe("Examples", () => {
 
 				await /** @type {Promise<void>} */ (
 					new Promise((resolve, reject) => {
-						const compiler = webpack(options, (err, stats) => {
+						/**
+						 * @param {Error | null} err build error
+						 * @param {(Stats | MultiStats)=} stats build stats
+						 */
+						const onBuilt = (err, stats) => {
 							if (err) {
 								reject(err);
 								return;
 							}
-							if (/** @type {Stats} */ (stats).hasErrors()) {
+							if (/** @type {Stats | MultiStats} */ (stats).hasErrors()) {
 								reject(
 									new Error(
-										/** @type {Stats} */ (stats).toString(
+										/** @type {Stats | MultiStats} */ (stats).toString(
 											/** @type {StatsOptions} */ ({
 												all: false,
 												errors: true,
@@ -228,7 +239,10 @@ describe("Examples", () => {
 								}
 								resolve();
 							});
-						});
+						};
+						const compiler = Array.isArray(options)
+							? webpack(options, onBuilt)
+							: webpack(options, onBuilt);
 					})
 				);
 			}, 90000);

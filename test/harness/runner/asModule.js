@@ -1,18 +1,27 @@
 "use strict";
 
+/** @import { ImportAttributes } from "module" */
+/** @import { ModuleExports } from "./index.js" */
+
 const vm = require("vm");
 const { ESModuleStatus, getNodeVersion } = require("./RunnerHelpers");
 
 const [major] = getNodeVersion();
 
 const SYNTHETIC_MODULES_STORE = "__SYNTHETIC_MODULES_STORE";
-const LINKER = () => {};
+/**
+ * Links a module that imports nothing, so it is never called.
+ * @type {vm.ModuleLinker}
+ */
+const LINKER = () => {
+	throw new Error("A synthetic module has no imports to link");
+};
 
 /**
- * @param {vm.SourceTextModule | vm.Module | EXPECTED_ANY} something module or object
- * @param {EXPECTED_ANY} context context
+ * @param {vm.Module | ModuleExports} something module or object
+ * @param {vm.Context} context context
  * @param {{ esmReturnStatus?: string }=} options options
- * @param {Record<string, string>=} importAttributes import attributes
+ * @param {ImportAttributes=} importAttributes import attributes
  * @returns {Promise<vm.SourceTextModule | vm.SyntheticModule>} module
  */
 module.exports = async (
@@ -36,7 +45,7 @@ module.exports = async (
 			{ context }
 		);
 
-		await byteModule.link(/** @type {EXPECTED_ANY} */ (() => {}));
+		await byteModule.link(LINKER);
 		await byteModule.evaluate();
 
 		return byteModule;
@@ -62,19 +71,17 @@ module.exports = async (
 	if (options.esmReturnStatus === ESModuleStatus.Unlinked) return esm;
 
 	if (major === 10) {
-		if (
-			/** @type {EXPECTED_ANY} */ (esm).linkingStatus ===
-			ESModuleStatus.Unlinked
-		) {
-			await esm.link(/** @type {EXPECTED_ANY} */ (() => {}));
+		// Node.js 10 reports the link state as `linkingStatus`
+		const legacyEsm =
+			/** @type {vm.SourceTextModule & { linkingStatus?: string }} */ (esm);
+		if (legacyEsm.linkingStatus === ESModuleStatus.Unlinked) {
+			await esm.link(LINKER);
 		}
-		if (
-			/** @type {EXPECTED_ANY} */ (esm).linkingStatus === ESModuleStatus.Linked
-		) {
+		if (legacyEsm.linkingStatus === ESModuleStatus.Linked) {
 			esm.instantiate();
 		}
 	} else if (esm.status === ESModuleStatus.Unlinked) {
-		await esm.link(/** @type {EXPECTED_ANY} */ (() => {}));
+		await esm.link(LINKER);
 	}
 
 	await esm.evaluate();

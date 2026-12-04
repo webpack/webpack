@@ -4,17 +4,17 @@
 
 require("../helpers/warmup-webpack");
 
-/** @typedef {Record<string, EXPECTED_ANY>} Env */
+
 /** @typedef {{ testPath: string, srcPath: string }} TestOptions */
 /**
  * @typedef {object} SuiteConfig
  * @property {string} name suite name
- * @property {EXPECTED_ANY=} experiments experiments overrides
- * @property {EXPECTED_ANY=} optimization optimization overrides
+ * @property {Configuration["experiments"]=} experiments experiments overrides
+ * @property {Configuration["optimization"]=} optimization optimization overrides
  */
 /**
  * @typedef {object} WatchTestConfig
- * @property {((i: EXPECTED_ANY, options: EXPECTED_ANY) => string)=} findBundle
+ * @property {((i: number, options: Configuration) => string)=} findBundle
  * @property {boolean=} noTests
  * @property {boolean=} restartCompiler close the compiler after each step and start a new one
  * @property {boolean=} strictWatchDependencies require identical dependency sets for history-independent fixtures
@@ -26,7 +26,7 @@ require("../helpers/warmup-webpack");
 
 const path = require("path");
 const fs = require("graceful-fs");
-/** @type {{ sync: (p: string) => void, (p: string, cb: (err: EXPECTED_ANY) => void): void }} */
+/** @type {{ sync: (p: string) => void, (p: string, cb: (err: Error | null | undefined) => void): void }} */
 const rimraf = require("rimraf");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
@@ -38,6 +38,24 @@ const deprecationTracking = require("../helpers/deprecationTracking");
 const loadWatchConfig = require("../helpers/loadWatchConfig");
 const prepareOptions = require("../helpers/prepareOptions");
 const { remove } = require("../helpers/remove");
+
+/** @typedef {ReturnType<typeof createLazyTestEnv>} LazyTestEnv */
+
+/**
+ * Copies each option the suite sets that the case leaves unset.
+ * @template {object} T
+ * @param {T} options the case's options
+ * @param {T} overrides the suite's options
+ * @returns {void}
+ */
+const fillUnset = (options, overrides) => {
+	for (const key of /** @type {(keyof T)[]} */ (Object.keys(overrides))) {
+		if (options[key] === undefined) {
+			options[key] = overrides[key];
+		}
+	}
+};
+
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 const testTimeout = require("../helpers/testTimeout");
@@ -213,7 +231,7 @@ const describeCases = (config) => {
 							}
 							return closing;
 						};
-						/** @type {{ name: string, done?: boolean, comparing?: boolean, lateHash?: string, stats?: Stats | MultiStats, it?: EXPECTED_ANY, getNumberOfTests?: () => number }[]} */
+						/** @type {{ name: string, done?: boolean, comparing?: boolean, lateHash?: string, stats?: Stats | MultiStats, it?: LazyTestEnv["it"], getNumberOfTests?: () => number }[]} */
 						const runs = fs
 							.readdirSync(testDirectory)
 							.sort()
@@ -319,28 +337,11 @@ const describeCases = (config) => {
 								}
 								if (config.experiments) {
 									if (!options.experiments) options.experiments = {};
-									for (const key of Object.keys(config.experiments)) {
-										if (
-											/** @type {EXPECTED_ANY} */ (options.experiments)[key] ===
-											undefined
-										) {
-											/** @type {EXPECTED_ANY} */ (options.experiments)[key] =
-												config.experiments[key];
-										}
-									}
+									fillUnset(options.experiments, config.experiments);
 								}
 								if (config.optimization) {
 									if (!options.optimization) options.optimization = {};
-									for (const key of Object.keys(config.optimization)) {
-										if (
-											/** @type {EXPECTED_ANY} */ (options.optimization)[
-												key
-											] === undefined
-										) {
-											/** @type {EXPECTED_ANY} */ (options.optimization)[key] =
-												config.optimization[key];
-										}
-									}
+									fillUnset(options.optimization, config.optimization);
 								}
 							};
 							if (Array.isArray(options)) {
@@ -469,7 +470,13 @@ const describeCases = (config) => {
 							let testConfig = {
 								findBundle(_, options) {
 									const ext = path.extname(
-										parseResource(options.output.filename).path
+										parseResource(
+											/** @type {string} */ (
+												/** @type {NonNullable<Configuration["output"]>} */ (
+													options.output
+												).filename
+											)
+										).path
 									);
 									return `./bundle${ext}`;
 								}
@@ -999,7 +1006,7 @@ const describeCases = (config) => {
 													throw new Error("No tests exported by test case");
 												}
 
-												/** @type {EXPECTED_ANY} */ (run.it)(
+												/** @type {LazyTestEnv["it"]} */ (run.it)(
 													"should compile the next step",
 													(
 														/** @type {(err?: Error | null) => void} */ done
