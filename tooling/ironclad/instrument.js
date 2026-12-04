@@ -39,6 +39,8 @@ const runtime = require("./runtime");
 /** @typedef {{ _compile(code: string, filename: string): void }} Compilable */
 
 const RUNTIME_GLOBAL = "__ironclad";
+// Holds the borrows one call takes, so they end when it returns or settles.
+const CALL_FRAME = "__ironcladCall";
 
 /**
  * A method's body cannot be wrapped: `class C { m() {} }` has no place to put a
@@ -281,11 +283,12 @@ const transform = (code, file) => {
 				parameter
 			});
 			statements.push(
-				`${parameter} = ${RUNTIME_GLOBAL}.borrow(${parameter}, ${id});`
+				`${parameter} = ${RUNTIME_GLOBAL}.borrow(${parameter}, ${id}, ${CALL_FRAME});`
 			);
 		}
 		if (statements.length === 0) return;
-		const prologue = statements.join(" ");
+		const prologue = `const ${CALL_FRAME} = ${RUNTIME_GLOBAL}.enter(); ${statements.join(" ")} try {`;
+		const epilogue = `} finally { ${RUNTIME_GLOBAL}.leave(${CALL_FRAME}); }`;
 		const body = /** @type {SourceNode} */ (node.body);
 		if (body.type === "BlockStatement") {
 			// After any directive, or `"use strict"` would stop being one.
@@ -301,9 +304,14 @@ const transform = (code, file) => {
 				position,
 				text: ` ${prologue}`
 			});
+			insertions.push({
+				depth: ownDepth + 0.5,
+				position: body.end - 1,
+				text: ` ${epilogue} `
+			});
 			return;
 		}
-		// `x => expr` becomes `x => { …; return (expr); }`, inside its own `track(`.
+		// `x => expr` becomes `x => { … try { return (expr); } finally { … } }`, inside its own `track(`.
 		const arrow = code.lastIndexOf("=>", body.start) + 2;
 		insertions.push({
 			depth: Number.MAX_SAFE_INTEGER,
@@ -313,7 +321,7 @@ const transform = (code, file) => {
 		insertions.push({
 			depth: ownDepth + 0.5,
 			position: node.end,
-			text: "); }"
+			text: `); ${epilogue} }`
 		});
 	};
 
