@@ -52,7 +52,9 @@ module.exports = (env, { testPath }) =>
 					});
 					compiler.hooks.done.tap("CheckLockfile", () => {
 						expect(
-							JSON.parse(fs.readFileSync(lockfileLocation, "utf8"))
+							/** @type {typeof lockfile} */ (
+								JSON.parse(fs.readFileSync(lockfileLocation, "utf8"))
+							)
 						).toEqual(
 							canUpgrade
 								? { version: 1, [urls[0]]: "no-cache", [urls[1]]: "no-cache" }
