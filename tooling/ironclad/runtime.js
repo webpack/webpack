@@ -40,8 +40,8 @@
  * `&mut T`, or `T` by value.
  * @typedef {object} Loan
  * @property {string} file file the function is written in
- * @property {number} line 1-based line of the function
- * @property {number} column 1-based column of the function
+ * @property {number} line 1-based line of the parameter
+ * @property {number} column 1-based column of the parameter
  * @property {string} callee the function's name
  * @property {string} parameter the borrowed parameter
  * @property {"borrow" | "borrowMut" | "move"} kind shared borrow, mutable borrow, or ownership
@@ -58,8 +58,8 @@
 /**
  * @typedef {object} LoanDescriptor
  * @property {string} file file the function is written in
- * @property {number} line 1-based line of the function
- * @property {number} column 1-based column of the function
+ * @property {number} line 1-based line of the parameter
+ * @property {number} column 1-based column of the parameter
  * @property {string} callee the function's name
  * @property {string} parameter the borrowed parameter
  * @property {"borrow" | "borrowMut" | "move"} kind shared borrow, mutable borrow, or ownership
@@ -811,6 +811,97 @@ const formatAudit = (result) => {
 	return lines.join("\n");
 };
 
+/**
+ * @param {number} count how many
+ * @param {string} noun what, singular
+ * @returns {string} `1 object`, `3 objects`
+ */
+const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
+
+/**
+ * @param {Violation} violation what broke
+ * @returns {string} what happened and how to fix it
+ */
+const describeViolation = ({ site, loan, rule, objects }) => {
+	if (loan) {
+		const callee = `\`${loan.callee}\``;
+		const parameter = `\`${loan.parameter}\``;
+		switch (rule) {
+			case "mutated borrow":
+				return `${callee} wrote through ${parameter} in ${plural(objects, "call")}, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing`;
+			case "kept borrow":
+			case "kept mutable borrow":
+				return `${callee} kept ${plural(objects, "object")} it only borrowed as ${parameter}; a borrow ends with the call — take it with \`@move\` or let go of it`;
+			case "conflicting borrow":
+				return loan.kind === "move"
+					? `${callee} took ownership of ${parameter} ${plural(objects, "time")} while it was borrowed; a borrowed value cannot be moved`
+					: `${callee} borrowed ${parameter} ${plural(objects, "time")} while a conflicting borrow was live; \`@borrowMut\` must be the only borrow`;
+			case "unreleased move":
+				return `${plural(objects, "object")} moved into ${callee} as ${parameter} ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}, and the caller must not keep ${objects === 1 ? "it" : "them"}`;
+		}
+	}
+	const where = site ? `of ${site.allocated} allocated here` : "";
+	switch (rule) {
+		case "leak":
+			return `${plural(objects, "object")} ${where} outlived the run with no owner; release ${objects === 1 ? "it" : "them"}, or mark the value \`@move\` or \`'static\``;
+		case "unreleased move":
+			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} moved but ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}`;
+		case "freed static":
+			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} freed, but \`'static\` must live for the whole program`;
+		default:
+			return rule;
+	}
+};
+
+/**
+ * ESLint's stylish layout: problems grouped by file, one line each.
+ * @param {AuditResult & { file: string | null }} result what to print; `file` limits it to one file
+ * @returns {string} the problems, or an empty string when there are none
+ */
+const formatProblems = (result) => {
+	/** @type {Map<string, { line: number, column: number, message: string, rule: string }[]>} */
+	const byFile = new Map();
+	for (const violation of result.violations) {
+		const entry = violation.site || violation.loan;
+		if (!entry || (result.file !== null && entry.file !== result.file))
+			continue;
+		const problems = byFile.get(entry.file) || [];
+		problems.push({
+			line: entry.line,
+			column: entry.column,
+			message: describeViolation(violation),
+			rule: violation.rule.replace(/ /g, "-")
+		});
+		byFile.set(entry.file, problems);
+	}
+	if (byFile.size === 0) return "";
+	/** @type {string[]} */
+	const lines = [];
+	let total = 0;
+	for (const file of [...byFile.keys()].sort()) {
+		const problems =
+			/** @type {{ line: number, column: number, message: string, rule: string }[]} */ (
+				byFile.get(file)
+			).sort((a, b) => a.line - b.line || a.column - b.column);
+		total += problems.length;
+		lines.push(file);
+		const rows = problems.map((problem) => [
+			`  ${problem.line}:${problem.column}`,
+			"error",
+			problem.message,
+			problem.rule
+		]);
+		for (const row of alignColumns([["", "", "", ""], ...rows]).slice(1)) {
+			lines.push(row);
+		}
+		lines.push("");
+	}
+	lines.push(
+		`✖ ${plural(total, "problem")} (${plural(total, "error")}, 0 warnings)`
+	);
+	return lines.join("\n");
+};
+
 module.exports = {
 	STATIC_LIFETIME,
 	alive,
@@ -821,6 +912,7 @@ module.exports = {
 	defineSite,
 	enter,
 	formatAudit,
+	formatProblems,
 	leave,
 	loans,
 	settle,
