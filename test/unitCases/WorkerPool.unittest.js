@@ -1367,10 +1367,22 @@ describe("WorkerPool", () => {
 					expect(call).rejects.toThrow("The worker pool is ending")
 				)
 			);
-			expect(pool.stats.queued).toBe(3);
-			Atomics.store(flags, 1, 1);
-			await Promise.all([pool.end(), rejected, first]);
-			expect(pool.stats).toMatchObject({ workers: 0, queued: 0, running: 0 });
+			try {
+				await waitFor(() => Atomics.load(flags, 0) === 1);
+				expect(pool.stats.queued).toBe(3);
+				const ending = pool.end();
+				await rejected;
+				Atomics.store(flags, 1, 1);
+				await Promise.all([ending, first]);
+				expect(pool.stats).toMatchObject({ workers: 0, queued: 0, running: 0 });
+			} finally {
+				Atomics.store(flags, 1, 1);
+				const settled = Promise.all(
+					[first, rejected].map((call) => call.catch(() => {}))
+				);
+				await pool.end();
+				await settled;
+			}
 		});
 
 		it("rejects shared and bound queues together when ending", async () => {
@@ -1388,6 +1400,7 @@ describe("WorkerPool", () => {
 				)
 			);
 			try {
+				await waitFor(() => Atomics.load(flags, 0) === 1);
 				expect(pool._workerQueues.size).toBe(1);
 				expect(pool._pending).toBeDefined();
 				expect(pool._queue.length).toBe(1);
