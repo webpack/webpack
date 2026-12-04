@@ -73,7 +73,9 @@ every `const`, `let` and `var`, and through one without `@mut`:
 So `/** @mut */ const b = a;` may write what `a` cannot, as `let mut b = a;`
 does. Each name a pattern binds is a binding of its own —
 `const { list, /** @mut */ cache } = …` is Rust's `let (list, mut cache)`. Markers combine, in one comment or several: `/** @mut 'static */`,
-`/** @move */ /** @mut */`. Parameters are not bindings here yet.
+`/** @move */ /** @mut */`. A parameter is a binding too — Rust's `fn f(p: T)` — so writing it
+needs `@mut p` (or `@borrowMut p`) in the function's JSDoc, or `/** @mut */`
+before its name; a `@borrow` one is left to its proxy.
 
 **Parameters.** Named in the function's JSDoc — Rust moves on `let b = a` and
 when passing by value, so `@move` fits both places:
