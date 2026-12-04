@@ -173,6 +173,13 @@ const functionName = (site) => {
 	if (parent.type === "VariableDeclarator" && parent.id.type === "Identifier") {
 		return parent.id.name;
 	}
+	if (
+		(parent.type === "CallExpression" || parent.type === "NewExpression") &&
+		site.key === "arguments"
+	) {
+		const callee = site.text(/** @type {SourceNode} */ (parent.callee));
+		return `${parent.type === "NewExpression" ? "new " : ""}${callee} callback`;
+	}
 	if (parent.type === "AssignmentExpression") {
 		return site.text(/** @type {SourceNode} */ (parent.left));
 	}
@@ -256,7 +263,6 @@ const transform = (code, file) => {
 				}
 			}
 		}
-		const isInlineCallback = site.key === "arguments";
 		/** @type {string[]} */
 		const statements = [];
 		let borrows = false;
@@ -266,10 +272,8 @@ const transform = (code, file) => {
 			if (identifier.type !== "Identifier") continue;
 			const name = identifier.name;
 			const explicit = declared.get(name);
-			// As in Rust, a parameter that says nothing is taken by value — unless
-			// the function is a callback written inline, whose parameters Rust
-			// would infer from the call it is passed to.
-			if (!explicit && isInlineCallback) continue;
+			// As in Rust, a parameter that says nothing is taken by value — a
+			// callback's included.
 			const contract = explicit || { kind: "move", lifetime: null };
 			// Reported where the parameter is declared, next to what its JSDoc says.
 			const location = site.loc(
