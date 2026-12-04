@@ -6,7 +6,7 @@
 	registers it with a FinalizationRegistry, so a run says which allocation
 	sites produce objects the collector never reclaims.
 
-	  node --expose-gc tooling/ironclad/instrument.js --run <entry>
+	  node tooling/ironclad/instrument.js --run <entry>
 	  node tooling/ironclad/instrument.js --emit <file>
 
 	Instrumented code allocates differently from the real program — wrapping an
@@ -217,11 +217,6 @@ const main = async () => {
 		process.stdout.write(
 			"usage: instrument.js --run <entry> [--include <dir>] | --emit <file>\n"
 		);
-		process.exitCode = 1;
-		return;
-	}
-	if (typeof globalThis.gc !== "function") {
-		process.stdout.write("run node with --expose-gc\n");
 		process.exitCode = 1;
 		return;
 	}
