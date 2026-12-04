@@ -4,6 +4,7 @@
 // though nothing keeps it.
 
 /**
+ * @borrow input
  * @param {{ size: number }} input lent for the call
  * @returns {number} its new size
  */
@@ -11,6 +12,6 @@ const grow = (input) => ++input.size;
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		grow(/** @borrow */ { size: i });
+		grow({ size: i });
 	}
 };
