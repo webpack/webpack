@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"mutated borrow: 6 objects in 2 parameters
+
+borrow           parameter  kind     calls  lent  unchecked  mutated  kept  verdict
+10:19 fillCache  cache      @borrow  3      3     0          3        0     mutated borrow
+18:18 markSeen   seen       @borrow  3      3     0          3        0     mutated borrow
+
+site   kind           marker  allocated  alive after run  alive after dispose  verdict
+24:13  NewExpression  -       3          0                -                    freed
+25:12  NewExpression  -       3          0                -                    freed"
+`;

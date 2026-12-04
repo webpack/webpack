@@ -180,15 +180,45 @@ const track = (value, id) => {
 	return value;
 };
 
+// Brand checks, unlike `instanceof`, hold for objects made in another realm.
+const { types } = require("util");
+
+/** @typedef {"plain" | "map" | "set" | "weakMap" | "weakSet" | "date" | "typedArray"} LendKind */
+
+// What writes to each built-in's internal slots, per the spec; writes to a plain
+// object or array are caught by the traps instead.
+/** @type {Record<Exclude<LendKind, "plain">, Set<string | symbol>>} */
+const MUTATING_METHODS = {
+	map: new Set(["set", "delete", "clear"]),
+	set: new Set(["add", "delete", "clear"]),
+	weakMap: new Set(["set", "delete"]),
+	weakSet: new Set(["add", "delete"]),
+	date: new Set(
+		Object.getOwnPropertyNames(Date.prototype).filter((name) =>
+			name.startsWith("set")
+		)
+	),
+	typedArray: new Set(["copyWithin", "fill", "reverse", "set", "sort"])
+};
+
 /**
  * @param {unknown} value candidate
- * @returns {value is object} true for plain objects and arrays, whose behaviour a `Proxy` keeps
+ * @returns {LendKind | null} how a `Proxy` can stand in for it, or null when it cannot
  */
-const isPlainData = (value) => {
-	if (value === null || typeof value !== "object") return false;
-	if (Array.isArray(value)) return true;
+const lendKind = (value) => {
+	if (value === null || typeof value !== "object") return null;
+	if (Array.isArray(value)) return "plain";
 	const prototype = Object.getPrototypeOf(value);
-	return prototype === Object.prototype || prototype === null;
+	if (prototype === null || Object.getPrototypeOf(prototype) === null) {
+		return "plain";
+	}
+	if (types.isMap(value)) return "map";
+	if (types.isSet(value)) return "set";
+	if (types.isWeakMap(value)) return "weakMap";
+	if (types.isWeakSet(value)) return "weakSet";
+	if (types.isDate(value)) return "date";
+	if (types.isTypedArray(value)) return "typedArray";
+	return null;
 };
 
 /**
@@ -199,48 +229,133 @@ const isPlainData = (value) => {
  */
 const createLoanHandler = (id) => {
 	const loan = loans[id];
+	const readOnly = loan.kind === "borrow";
 	/** @type {WeakMap<object, object>} */
 	const lentChildren = new WeakMap();
+	/** @type {WeakMap<object, Map<string | symbol, unknown>>} */
+	const boundMethods = new WeakMap();
 	let wrote = false;
+	const recordWrite = () => {
+		if (!readOnly || wrote) return;
+		wrote = true;
+		loan.mutated++;
+	};
+
+	/**
+	 * @template T
+	 * @param {T} value something reached through the borrow
+	 * @returns {T} it, lent under the same borrow when a proxy can stand in for it
+	 */
+	const lendChild = (value) => {
+		if (lendKind(value) === null) return value;
+		const object = /** @type {object} */ (/** @type {unknown} */ (value));
+		let child = lentChildren.get(object);
+		if (child === undefined) {
+			child = new Proxy(object, handler);
+			lentChildren.set(object, child);
+			loan.lent++;
+			loanRegistry.register(child, id);
+		}
+		return /** @type {T} */ (child);
+	};
+
+	/**
+	 * A built-in's methods need the real object as `this`, so they are bound to
+	 * it; mutating ones record the write, and a `Map`'s values come back lent.
+	 * @param {object} target the collection
+	 * @param {Exclude<LendKind, "plain">} kind which built-in it is
+	 * @param {string | symbol} key method name
+	 * @param {(...args: unknown[]) => unknown} method the method
+	 * @param {object} receiver the proxy
+	 * @returns {(...args: unknown[]) => unknown} what the borrower calls instead
+	 */
+	const bindMethod = (target, kind, key, method, receiver) => {
+		const map = /** @type {Map<unknown, unknown>} */ (target);
+		if (MUTATING_METHODS[kind].has(key)) {
+			return (...args) => {
+				recordWrite();
+				return method.apply(target, args);
+			};
+		}
+		if (kind === "map" || kind === "weakMap") {
+			if (key === "get") return (mapKey) => lendChild(map.get(mapKey));
+		}
+		if (kind === "map") {
+			if (key === "forEach") {
+				return (callback, thisArg) => {
+					const visit =
+						/** @type {(value: unknown, key: unknown, map: object) => void} */ (
+							callback
+						);
+					for (const [entryKey, value] of map) {
+						visit.call(thisArg, lendChild(value), entryKey, receiver);
+					}
+				};
+			}
+			if (key === "values") {
+				return function* values() {
+					for (const value of map.values()) yield lendChild(value);
+				};
+			}
+			if (key === "entries" || key === Symbol.iterator) {
+				return function* entries() {
+					for (const [entryKey, value] of map) {
+						yield [entryKey, lendChild(value)];
+					}
+				};
+			}
+		}
+		return (...args) => method.apply(target, args);
+	};
+
 	/** @type {ProxyHandler<object>} */
 	const handler = {
 		get(target, key, receiver) {
+			const kind = lendKind(target);
+			if (kind !== null && kind !== "plain") {
+				// Accessors such as `size` need the real object as `this` too.
+				const value = Reflect.get(target, key, target);
+				if (typeof value !== "function") return value;
+				let methods = boundMethods.get(target);
+				if (methods === undefined) {
+					methods = new Map();
+					boundMethods.set(target, methods);
+				}
+				let bound = methods.get(key);
+				if (bound === undefined) {
+					bound = bindMethod(
+						target,
+						kind,
+						key,
+						/** @type {(...args: unknown[]) => unknown} */ (value),
+						receiver
+					);
+					methods.set(key, bound);
+				}
+				return bound;
+			}
 			const value = Reflect.get(target, key, receiver);
-			if (!isPlainData(value)) return value;
+			if (lendKind(value) === null) return value;
 			// A proxy may not change what a frozen data property reads as.
 			const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
 			if (descriptor && !descriptor.configurable && !descriptor.writable) {
 				return value;
 			}
-			let child = lentChildren.get(value);
-			if (child === undefined) {
-				child = new Proxy(value, handler);
-				lentChildren.set(value, child);
-				loan.lent++;
-				loanRegistry.register(child, id);
-			}
-			return child;
-		}
-	};
-	if (loan.kind === "borrow") {
-		const recordWrite = () => {
-			if (wrote) return;
-			wrote = true;
-			loan.mutated++;
-		};
-		handler.defineProperty = (target, key, descriptor) => {
+			return lendChild(value);
+		},
+		defineProperty(target, key, descriptor) {
 			recordWrite();
 			return Reflect.defineProperty(target, key, descriptor);
-		};
-		handler.deleteProperty = (target, key) => {
+		},
+		deleteProperty(target, key) {
 			recordWrite();
 			return Reflect.deleteProperty(target, key);
-		};
-		handler.setPrototypeOf = (target, prototype) => {
+		},
+		setPrototypeOf(target, prototype) {
 			recordWrite();
 			return Reflect.setPrototypeOf(target, prototype);
-		};
-	}
+		}
+	};
 	return handler;
 };
 
@@ -257,19 +372,16 @@ const borrow = (value, id) => {
 	const loan = loans[id];
 	loan.calls++;
 	if (value === null) return value;
-	if (typeof value === "function") {
-		// Calling through a proxy needs no internal slot, so callbacks can be lent.
-		const lent = new Proxy(value, createLoanHandler(id));
-		loan.lent++;
-		loanRegistry.register(lent, id);
-		return /** @type {T} */ (lent);
-	}
-	if (typeof value !== "object") return value;
-	if (!isPlainData(value)) {
+	if (typeof value !== "object" && typeof value !== "function") return value;
+	// Calling through a proxy needs no internal slot, so callbacks can be lent.
+	if (typeof value !== "function" && lendKind(value) === null) {
 		loan.unchecked++;
 		return value;
 	}
-	const lent = new Proxy(value, createLoanHandler(id));
+	const lent = new Proxy(
+		/** @type {object} */ (/** @type {unknown} */ (value)),
+		createLoanHandler(id)
+	);
 	loan.lent++;
 	loanRegistry.register(lent, id);
 	return /** @type {T} */ (lent);
