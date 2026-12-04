@@ -44,6 +44,7 @@
  * @property {number} column 1-based column of its name
  * @property {string} name the binding
  * @property {"const" | "let" | "var"} kind how it is declared
+ * @property {boolean} destructured bound by a pattern, among other names
  * @property {number} writes writes made through it
  * @property {number} rebinds times it was reassigned
  */
@@ -55,6 +56,7 @@
  * @property {number} column 1-based column of its name
  * @property {string} name the binding
  * @property {"const" | "let" | "var"} kind how it is declared
+ * @property {boolean} destructured bound by a pattern, among other names
  */
 
 /**
@@ -437,6 +439,7 @@ const defineBinding = (descriptor) => {
 		column: descriptor.column,
 		name: descriptor.name,
 		kind: descriptor.kind,
+		destructured: descriptor.destructured,
 		writes: 0,
 		rebinds: 0
 	});
@@ -1092,7 +1095,7 @@ const describeBinding = (binding, rule, count) => {
 	const name = `\`${binding.name}\``;
 	switch (rule) {
 		case "mutated immutable":
-			return `${name} was written through ${plural(count, "time")}, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ ${binding.kind} ${binding.name}\``;
+			return `${name} was written through ${plural(count, "time")}, but a binding is immutable unless it says \`@mut\`; ${binding.destructured ? `mark it \`/** @mut */ ${binding.name}\` in its pattern` : `declare \`/** @mut */ ${binding.kind} ${binding.name}\``}`;
 		case "reassigned immutable":
 			return `${name} was reassigned ${plural(count, "time")}, but a binding is immutable unless it says \`@mut\``;
 		default:
