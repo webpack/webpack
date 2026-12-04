@@ -24,6 +24,15 @@ function pick(flag, log) {
 		return log.length;
 	}
 }
+function declared(flag) {
+	if (flag) {
+		var value = flag + 1;
+		return value;
+	} else {
+		var value = 0;
+		return value;
+	}
+}
 function scoped(flag, log) {
 	if (flag) {
 		let item = "x";
@@ -36,4 +45,5 @@ function scoped(flag, log) {
 var log = [];
 scoped(true, log);
 scoped(false, log);
+console.log(declared(1), declared(0));
 console.log(typeOf(1), target.helper.__esModule, pick(1, log), pick(0, log), log);

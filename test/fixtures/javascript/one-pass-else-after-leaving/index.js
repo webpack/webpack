@@ -40,6 +40,13 @@ function declared(a) {
 	}
 	return later;
 }
+function emptied(a) {
+	if (a) {
+		log.push("a");
+		return;
+	} else;
+	log.push("not a");
+}
 var caught;
 try {
 	thrown(true);
@@ -59,5 +66,7 @@ console.log(
 	looped([5, 6]),
 	scoped(0),
 	declared(0),
+	emptied(1),
+	emptied(0),
 	log
 );

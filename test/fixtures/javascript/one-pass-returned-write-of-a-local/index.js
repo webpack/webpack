@@ -27,6 +27,12 @@ function captured(value) {
 	log.push(read());
 	return value;
 }
+function lazy(value) {
+	return value || (value = String(log.length));
+}
+function summed(value, other) {
+	return value || (value = other + 1);
+}
 function local() {
 	var kept = log.length;
 	log.push(kept);
@@ -41,5 +47,7 @@ console.log(
 	finalized(5),
 	captured(7),
 	local(),
+	lazy(""),
+	summed(0, 2),
 	log
 );
