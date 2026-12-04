@@ -60,7 +60,7 @@ const isMethodBody = (site) => {
 
 // Every marker in a comment, where `@move @mut` writes two.
 const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
-// What a `const` or `let` may hold immutably: a literal that makes a container.
+// What a declaration may hold immutably: a literal that makes a container.
 const IMMUTABLE_LITERALS = new Set(["ObjectExpression", "ArrayExpression"]);
 
 /**
@@ -262,8 +262,7 @@ const transform = (code, file) => {
 			IMMUTABLE_LITERALS.has(node.type) &&
 			site.key === "init" &&
 			declaration !== null &&
-			declaration.type === "VariableDeclaration" &&
-			declaration.kind !== "var";
+			declaration.type === "VariableDeclaration";
 		const id = runtime.defineSite({
 			// `positionAt` always sets `column`; `SourcePosition` just types it optional.
 			column: /** @type {number} */ (location.column) + 1,
