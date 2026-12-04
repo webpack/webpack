@@ -17,6 +17,24 @@ function createServer() {
 			/** @type {import("net").Socket} */ (res.socket).destroy();
 			return;
 		}
+		const truncated = /^truncated(?:-(gzip|br|deflate))?$/.exec(query);
+		if (truncated) {
+			const encoding = truncated[1];
+			const content = Buffer.from("export const value = 42;");
+			const buffer =
+				encoding === "gzip"
+					? zlib.gzipSync(content)
+					: encoding === "br"
+						? zlib.brotliCompressSync(content)
+						: encoding === "deflate"
+							? zlib.deflateSync(content)
+							: content;
+			res.setHeader("Content-Length", buffer.length);
+			res.setHeader("Connection", "close");
+			if (encoding) res.setHeader("Content-Encoding", encoding);
+			res.end(buffer.slice(0, -1));
+			return;
+		}
 		// must-revalidate redirect with a stable etag, to exercise the unchanged-redirect path
 		if (query === "redirect") {
 			res.statusCode = 301;
