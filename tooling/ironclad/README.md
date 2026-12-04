@@ -38,9 +38,21 @@ survives reads as a contract the code does not honour.
 
 ## Lifetime cases
 
-`test/fixtures/ironclad/` holds one scenario per file. A trailing `// freed` or
-`// kept` on a line says what the collector must do with every allocation on
-it, and `test/Ironclad.unittest.js` runs each file and checks exactly that.
+`test/fixtures/ironclad/` holds one scenario per file; `test/Ironclad.unittest.js`
+runs each and checks the trailing tag on every allocation line:
+
+| tag            | means                                                          |
+| -------------- | -------------------------------------------------------------- |
+| `// freed`     | every object made there is collected after `run()`             |
+| `// kept`      | none is, and that is intended — so it is no leak               |
+| `// violation` | `runtime.violations()` must report it, and nothing else may be |
+
+`violations()` judges only what was allocated after a `checkpoint()`:
+
+- **leak** — survives `run()` with no marker;
+- **borrow** — marked `@borrow`, yet survives `run()`;
+- **move** — marked `@move`, yet survives the fixture's `dispose()`.
+
 They pin V8's behaviour, so they run on Node only.
 
 ## Files
