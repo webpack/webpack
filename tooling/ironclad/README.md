@@ -38,6 +38,13 @@ how many objects it made and how many are alive after `run()` and `dispose()`.
 
 Rust puts ownership on values and borrows in signatures, and so does ironclad.
 
+**Defaults**, when nothing is written, are Rust's:
+
+- a value is owned by whoever made it, so it must be freed by the end;
+- a parameter is taken by value — an implicit `@move`, reported as `move (default)`;
+- except a callback written inline as an argument, whose parameters Rust would
+  infer from the call, so it has no contract of its own.
+
 Each marker also has a short spelling: `@m` (`@move`), `@b` (`@borrow`),
 `@bm` (`@borrowMut`), `@o` (`@once`).
 
