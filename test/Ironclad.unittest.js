@@ -135,7 +135,10 @@ describe("ironclad/instrument", () => {
 			].join("\n")
 		);
 		expect(code).toMatch(
-			/"use strict"; input = __ironclad\.borrow\(input, \d+\); output = __ironclad\.borrow\(output, \d+\);/
+			/"use strict"; const __ironcladCall = __ironclad\.enter\(\); input = __ironclad\.borrow\(input, \d+, __ironcladCall\); output = __ironclad\.borrow\(output, \d+, __ironcladCall\); try \{/
+		);
+		expect(code).toMatch(
+			/\} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}$/
 		);
 		expect(code).not.toMatch(/other = /);
 		const [input, output] = ironcladRuntime.loans.slice(-2);
@@ -147,10 +150,10 @@ describe("ironclad/instrument", () => {
 		expect([output.parameter, output.kind]).toEqual(["output", "borrowMut"]);
 	});
 
-	it("turns a concise arrow into a block to lend its parameter", () => {
+	it("turns a concise arrow into a block that ends its borrows", () => {
 		const code = wrap("/** @borrow item */\nconst first = (item) => [item];");
 		expect(code).toMatch(
-			/\(item\) => \{ item = __ironclad\.borrow\(item, \d+\); return \( __ironclad\.track\(\[item\], \d+\)\); \}, \d+\)/
+			/\(item\) => \{ const __ironcladCall = __ironclad\.enter\(\); item = __ironclad\.borrow\(item, \d+, __ironcladCall\); try \{ return \( __ironclad\.track\(\[item\], \d+\)\); \} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}, \d+\)/
 		);
 		expect(() => {
 			WebpackParser.parse(code, {
