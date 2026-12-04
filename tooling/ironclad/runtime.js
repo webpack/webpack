@@ -23,7 +23,7 @@
  * @property {string | null} lifetime lifetime written on it (`'static`), when there is one
  * @property {number} allocated times it ran
  * @property {number} finalized times the collector reclaimed what it produced
- * @property {boolean} immutable a `const` or `let` literal without `@mut`, handed out behind a proxy
+ * @property {boolean} immutable a declared literal without `@mut`, handed out behind a proxy
  * @property {number} mutated its objects written to, when immutable
  */
 
@@ -35,7 +35,7 @@
  * @property {string} kind the expression that allocates
  * @property {string | null} declared marker written on it
  * @property {string | null} lifetime lifetime written on it
- * @property {boolean} immutable a `const` or `let` literal without `@mut`
+ * @property {boolean} immutable a declared literal without `@mut`
  */
 
 /**
@@ -410,13 +410,13 @@ const immutableHandlers = [];
 const immutableValues = new WeakSet();
 
 /**
- * \`track\` for a \`const\` or \`let\` literal without \`@mut\`: as in Rust, a binding is
+ * `track` for a declared literal without `@mut`: as in Rust, a binding is
  * immutable unless it says otherwise, so the value is handed out behind a proxy
  * that counts each object written to. Only the proxy ever escapes.
  * @template T
  * @param {T} value the freshly allocated literal
  * @param {number} id its site
- * @returns {T} a write-recording stand-in for \`value\`
+ * @returns {T} a write-recording stand-in for `value`
  */
 const immutable = (value, id) => {
 	let handler = immutableHandlers[id];
@@ -948,7 +948,7 @@ const describeViolation = ({ site, loan, rule, objects }) => {
 		case "unreleased move":
 			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} moved but ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}`;
 		case "mutated immutable":
-			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} written to, but a \`const\` or \`let\` literal is immutable unless declared \`@mut\``;
+			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} written to, but a declared literal is immutable unless it says \`@mut\``;
 		case "freed static":
 			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} freed, but \`'static\` must live for the whole program`;
 		default:
