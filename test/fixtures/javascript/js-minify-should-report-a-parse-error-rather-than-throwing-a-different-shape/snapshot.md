@@ -21,9 +21,3 @@ error[9,10]:unexpected-token
 ```
 throws: Unexpected token (1:9)
 ```
-
-## prints {"print":"jsMinify"}: code
-
-```
-throws: Unexpected token
-```

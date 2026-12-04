@@ -51,9 +51,3 @@ html/srcdoc:"<p>a"
 ```
 html/srcdoc:"<p>a"
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"decline","async":true}}: code
-
-```
-<p><iframe srcdoc=&lt;p&gt;a></iframe>
-```

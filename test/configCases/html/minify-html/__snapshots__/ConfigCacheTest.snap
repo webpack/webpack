@@ -531,6 +531,100 @@ exports[`ConfigCacheTestCases html minify-html minify-html should compile: head-
 "
 `;
 
+exports[`ConfigCacheTestCases html minify-html minify-html should compile: html-minify-extract-comments 1`] = `
+Object {
+  "cc-on.html": "<!--@cc_on--><p>a",
+  "kinds.all.html": "<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x --><!-- For license information please see kinds.all.html.LICENSE.txt -->",
+  "kinds.all.html.LICENSE.txt": "<!-- @license two -->
+
+<!-- plain -->
+
+<!--! one -->
+",
+  "kinds.function.html": "<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x --><!-- For license information please see kinds.function.html.LICENSE.txt -->",
+  "kinds.function.html.LICENSE.txt": "<!--! one -->
+",
+  "kinds.none.html": "<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->",
+  "kinds.plugin-condition.html": "<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x --><!-- For license information please see kinds.plugin-condition.html.LICENSE.txt -->",
+  "kinds.plugin-condition.html.LICENSE.txt": "<!-- @license two -->
+",
+  "kinds.plugin-overridden.html": "<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->",
+  "kinds.plugin-plain-comments.html": "<p>a</p><!-- plain --><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x --><!-- For license information please see kinds.plugin-plain-comments.html.LICENSE.txt -->",
+  "kinds.plugin-plain-comments.html.LICENSE.txt": "<!-- @license two -->
+
+<!--! one -->
+",
+  "kinds.regexp.html": "<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x --><!-- For license information please see kinds.regexp.html.LICENSE.txt -->",
+  "kinds.regexp.html.LICENSE.txt": "<!-- @license two -->
+",
+  "kinds.some.html": "<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x --><!-- For license information please see kinds.some.html.LICENSE.txt -->",
+  "kinds.some.html.LICENSE.txt": "<!-- @license two -->
+
+<!--! one -->
+",
+  "kinds.string.html": "<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x --><!-- For license information please see kinds.string.html.LICENSE.txt -->",
+  "kinds.string.html.LICENSE.txt": "<!--! one -->
+",
+  "kinds.true.html": "<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x --><!-- For license information please see kinds.true.html.LICENSE.txt -->",
+  "kinds.true.html.LICENSE.txt": "<!-- @license two -->
+
+<!--! one -->
+",
+  "nested-document.html": "<iframe srcdoc=\\"<!--! inner --><p>x\\"></iframe><!-- For license information please see nested-document.html.LICENSE.txt -->",
+  "nested-document.html.LICENSE.txt": "<!--! top -->
+",
+  "predicate.html": "<p>a</p>
+	<p>b</p> 
+",
+  "some-and-named.html": "<p>a<!-- For license information please see some-and-named.html.LICENSE.txt -->",
+  "some-and-named.html.LICENSE.txt": "<!-- foo -->
+",
+}
+`;
+
+exports[`ConfigCacheTestCases html minify-html minify-html should compile: html-minify-no-renderer 1`] = `
+Object {
+  "conditional-after-body.html": "<body><p>a<p><!--[if IE]><i class=y>2</i><![endif]--><p title=x>kept</body><!--[if IE]><b class=x>1</b><![endif]-->",
+  "conditional-before-text.html": "<!--[if IE]><p class=a>a</p><![endif]--><span>b</span>",
+  "conditional-head.html": "<!--[if lt IE 9]><script src=h.js></script><link rel=stylesheet href=a.css><![endif]-->",
+  "conditional-in-select.html": "<select><button><selectedcontent></selectedcontent></button><option selected><!--[if IE]><b class=x>1</b><![endif]--></select><p title=x>kept",
+  "conditional-in-table.html": "<div><!--[if IE]><i class=y>2</i><![endif]--></div><table><!--[if IE]><b class=x>1</b><![endif]--><tr><td title=t>c</table><p title=x>kept",
+  "data-url-iframe.html": "<iframe src=\\"data:text/html,<p>a\\"></iframe>",
+  "every-embedded-site.html": "<!doctype html><html lang=en><head><title>   every embedded body   </title><style>.a{color:red;margin:10px}.svg{background:url(\\"data:image/svg+xml,<svg>   <rect  fill='red' />   </svg>\\")}.css{background:url(\\"data:text/css,.i {  color : #ff0000  }\\")}.html{background:url(\\"data:text/html,<div>  <!-- x -->  <p>hi</p>  </div>\\")}.json{background:url('data:application/json,{ \\"a\\" :  1 }')}.js{background:url(\\"data:text/javascript,var  a  =  1 ;\\")}.b64{background:url(data:text/css;base64,LmlubmVyIHsgIGNvbG9yIDogI2ZmMDAwMCAgfQ==)}.png{background:url(data:image/png;base64,AAAA)}</style><script type=application/json>{\\"a\\":1,\\"b\\":[1,2]}</script><script>  var  a  =  1 ;  function  f ( ) { return  a }  </script></head><body>
+<p style=color:red;margin:10px onclick=\\"  f( 1 )  ;  g( 2 )  ;  h( 3 )  \\">styled</p>
+<svg viewBox=\\"0 0 2 2\\">   <rect fill=red />   </svg>
+<iframe srcdoc=\\"<style>.s{color:red}</style><p>   deep   \\"></iframe>
+<iframe srcdoc=\\"<p>bare\\"></iframe>
+
+</body></html>",
+  "srcdoc-comment.html": "<p><iframe srcdoc=\\"<p>a\\"></iframe>",
+  "srcdoc-table-in-paragraph.html": "<iframe srcdoc=\\"<p><table></table><p>\\"></iframe>",
+  "srcdoc-unquoted.html": "<p><iframe srcdoc=\\"<p>a\\"></iframe>",
+}
+`;
+
+exports[`ConfigCacheTestCases html minify-html minify-html should compile: html-minify-render-embedded-source 1`] = `
+Object {
+  "handler-top-level.answers.html": "<form onsubmit=return!1><input></form>",
+  "handler-top-level.offers.html": "<form onsubmit=\\"return  false\\"><input></form>",
+  "srcdoc-after-slash.declines.html": "<iframe srcdoc=\\"<p>a\\"></iframe>",
+  "srcdoc-after-slash.offers.html": "<iframe srcdoc=\\"<p>a\\"></iframe>",
+  "srcdoc-bare.declines-later.html": "<p><iframe srcdoc=&lt;p&gt;a></iframe>",
+  "srcdoc-name-opening.offers.html": "<iframe srcdoc=\\"<p>a\\" /=x></iframe>",
+  "srcdoc-quoted-entities.declines-later.html": "<p><iframe srcdoc=\\"&lt;p&gt;a\\"></iframe>",
+  "style-after-slash.offers.html": "<div style=color:red>x</div>",
+  "style-data-url.offers.html": "<p style='background:url(\\"data:text/css,  .q  {  color : red  }  \\")'>x",
+  "style-inner-space.offers.html": "<p style=\\"margin:0 auto\\">x",
+  "style-name-opening.offers.html": "<p style=color:red /=x>x",
+  "style-spaced.offers.html": "<p style=color:red>x",
+  "style-then-slash.offers.html": "<p style=color:red data-x=MARK>x",
+  "svg-style-bare.answers.html": "<svg><rect style=color:red /></svg>",
+  "svg-style-bare.offers.html": "<svg><rect style=color:red /></svg>",
+  "svg-style-quoted.answers.html": "<svg><rect style=\\"margin:0 auto\\"/></svg>",
+  "svg-style-quoted.offers.html": "<svg><rect style=\\"color: red\\"/></svg>",
+}
+`;
+
 exports[`ConfigCacheTestCases html minify-html minify-html should compile: kept-comment.html 1`] = `
 "<title>K</title><body><!--#include file=\\"a.html\\"--><p>ssi</p>
 "

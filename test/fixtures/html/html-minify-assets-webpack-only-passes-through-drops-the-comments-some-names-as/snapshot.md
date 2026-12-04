@@ -28,11 +28,3 @@ warning[13,16]:expected-doctype-but-got-start-tag
 ```
 <p>a
 ```
-
-## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"extractComments":{"regexp":"foo"},"comments":"some"}: code
-
-```
-<p>a
-── extractedComments
-<!-- foo -->
-```

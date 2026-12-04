@@ -27,9 +27,3 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p><iframe srcdoc="<!-- x --><p>a</p>"></iframe>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<p><iframe srcdoc="<p>a"></iframe>
-```

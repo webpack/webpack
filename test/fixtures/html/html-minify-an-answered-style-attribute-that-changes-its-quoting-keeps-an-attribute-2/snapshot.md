@@ -26,21 +26,3 @@ warning[8,9]:unexpected-solidus-in-tag warning[0,26]:expected-doctype-but-got-st
 ```
 <iframe/srcdoc="<p>a</p>"></iframe>
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"decline"}: code
-
-```
-<iframe srcdoc="<p>a"></iframe>
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<iframe srcdoc="<p>a"></iframe>
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
-
-```
-html/srcdoc:"<p>a</p>"
-```

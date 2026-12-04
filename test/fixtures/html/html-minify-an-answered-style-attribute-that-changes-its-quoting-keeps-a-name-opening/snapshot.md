@@ -34,15 +34,3 @@ warning[22,23]:unexpected-equals-sign-before-attribute-name warning[0,25]:expect
 ```
 <p style=color:red /=x>x
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style=color:red /=x>x
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/block-contents:"color: red"
-```

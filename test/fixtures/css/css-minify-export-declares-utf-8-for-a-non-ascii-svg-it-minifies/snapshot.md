@@ -23,11 +23,3 @@ Stylesheet[0,69]
 ```
 a{background:url(data:image/svg+xml,<svg>é</svg>)}
 ```
-
-## prints {"print":"cssMinify","svg":true}: code
-
-```
-@charset "UTF-8";a{background:url(data:image/svg+xml,<svg>é</svg>)}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["@charset \"utf-8\";a{background:url(\"data:image/svg+xml,<svg>é</svg>\")}"],"names":[],"mappings":"iBAAiB"}
-```

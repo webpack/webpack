@@ -435,6 +435,27 @@ Array [
 ]
 `;
 
+exports[`ConfigCacheTestCases css minify-css minify-css should compile: embedded-sources 1`] = `
+Object {
+  "answers.css": ".a{background:url(data:image/svg+xml,<svg\\\\ id=x/>)}.b{background:url(data:text/css,a{color:red})}
+/*# sourceMappingURL=answers.css.map*/",
+  "ascii-answers-ascii.css": "a{background:url(data:image/svg+xml,<svg>y</svg>)}
+/*# sourceMappingURL=ascii-answers-ascii.css.map*/",
+  "ascii-answers-non-ascii.css": "@charset \\"UTF-8\\";a{background:url(data:image/svg+xml,<svg>é</svg>)}
+/*# sourceMappingURL=ascii-answers-non-ascii.css.map*/",
+  "ascii-declined.css": "a{background:url(data:image/svg+xml,<svg>x</svg>)}
+/*# sourceMappingURL=ascii-declined.css.map*/",
+  "offers.css": ".a{background:url(data:image/svg+xml,<svg></svg>)}.b{background:url(data:text/css,a{color:red})}
+/*# sourceMappingURL=offers.css.map*/",
+  "svg-declined.css": ".a{background:url(data:image/svg+xml,<svg/>)}.b{background:url(data:text/css,a{color:red})}
+/*# sourceMappingURL=svg-declined.css.map*/",
+  "svg-non-ascii.css": "@charset \\"UTF-8\\";a{background:url(data:image/svg+xml,<svg>é</svg>)}
+/*# sourceMappingURL=svg-non-ascii.css.map*/",
+  "svg-space.css": ".a{background:red url(data:image/svg+xml,<svg/>)}.b{background:no-repeat url(data:image/svg+xml,<svg/>)}
+/*# sourceMappingURL=svg-space.css.map*/",
+}
+`;
+
 exports[`ConfigCacheTestCases css minify-css minify-css should compile: escaped-property-names 1`] = `
 Array [
   "/*! the value rules a property name selects */.t01{font-weight:700}",
@@ -450,6 +471,191 @@ Array [
   "/*! a family list is read as one, not folded into a keyword */.t11{font-family:A B}",
   "/*! the same family list, spelled with an escape */.t12{font-family:A B}",
 ]
+`;
+
+exports[`ConfigCacheTestCases css minify-css minify-css should compile: extract-comments 1`] = `
+Object {
+  "comments-all": Object {
+    "code": "a{color:red}/* plain */b{color:blue}c{margin:0}/*# sourceMappingURL=a.map *//*! For license information please see comments-all.css.LICENSE.txt */
+/*# sourceMappingURL=comments-all.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+  "comments-false": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see comments-false.css.LICENSE.txt */
+/*# sourceMappingURL=comments-false.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+  "comments-function": Object {
+    "code": "a{color:red}/* plain */b{color:blue}c{margin:0}/*! For license information please see comments-function.css.LICENSE.txt */
+/*# sourceMappingURL=comments-function.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+  "comments-regexp": Object {
+    "code": "a{color:red}/* plain */b{color:blue}c{margin:0}/*! For license information please see comments-regexp.css.LICENSE.txt */
+/*# sourceMappingURL=comments-regexp.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+  "comments-string": Object {
+    "code": "a{color:red}/* plain */b{color:blue}c{margin:0}/*! For license information please see comments-string.css.LICENSE.txt */
+/*# sourceMappingURL=comments-string.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+  "comments-true": Object {
+    "code": "a{color:red}/* plain */b{color:blue}c{margin:0}/*# sourceMappingURL=a.map *//*! For license information please see comments-true.css.LICENSE.txt */
+/*# sourceMappingURL=comments-true.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+  "condition-all": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see condition-all.css.LICENSE.txt */
+/*# sourceMappingURL=condition-all.css.map*/",
+    "comments": "/* @license two */
+
+/* plain */
+
+/*! one */
+
+/*# sourceMappingURL=a.map */
+",
+  },
+  "condition-false": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}
+/*# sourceMappingURL=condition-false.css.map*/",
+    "comments": undefined,
+  },
+  "condition-function": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see condition-function.css.LICENSE.txt */
+/*# sourceMappingURL=condition-function.css.map*/",
+    "comments": "/* @license two */
+",
+  },
+  "empty-object": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see empty-object.css.LICENSE.txt */
+/*# sourceMappingURL=empty-object.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+  "false": Object {
+    "code": "/*! one */a{color:red}b{color:blue}/*! one *//* @license two */c{margin:0}
+/*# sourceMappingURL=false.css.map*/",
+    "comments": undefined,
+  },
+  "keep-some": Object {
+    "code": "/*! keep */a{b:c}d{e:f}/*! For license information please see keep-some.css.LICENSE.txt */
+/*# sourceMappingURL=keep-some.css.map*/",
+    "comments": "/* foo */
+",
+  },
+  "minimize-all": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see minimize-all.css.LICENSE.txt */
+/*# sourceMappingURL=minimize-all.css.map*/",
+    "comments": "/* @license two */
+
+/* plain */
+
+/*! one */
+
+/*# sourceMappingURL=a.map */
+",
+  },
+  "minimize-false": Object {
+    "code": "/*! one */a{color:red}b{color:blue}/*! one *//* @license two */c{margin:0}
+/*# sourceMappingURL=minimize-false.css.map*/",
+    "comments": undefined,
+  },
+  "minimize-function": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see minimize-function.css.LICENSE.txt */
+/*# sourceMappingURL=minimize-function.css.map*/",
+    "comments": "/*! one */
+",
+  },
+  "minimize-regexp": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see minimize-regexp.css.LICENSE.txt */
+/*# sourceMappingURL=minimize-regexp.css.map*/",
+    "comments": "/* @license two */
+",
+  },
+  "minimize-true": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see minimize-true.css.LICENSE.txt */
+/*# sourceMappingURL=minimize-true.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+  "open-block": Object {
+    "code": ".b{--x:{foo}}/*! For license information please see open-block.css.LICENSE.txt */
+/*# sourceMappingURL=open-block.css.map*/",
+    "comments": "/*! keep */
+",
+  },
+  "open-string": Object {
+    "code": ".b{--x:\\"foo\\"}/*! For license information please see open-string.css.LICENSE.txt */
+/*# sourceMappingURL=open-string.css.map*/",
+    "comments": "/*! keep */
+",
+  },
+  "positions": Object {
+    "code": "
+/*# sourceMappingURL=positions.css.map*/",
+    "comments": undefined,
+  },
+  "regexp": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see regexp.css.LICENSE.txt */
+/*# sourceMappingURL=regexp.css.map*/",
+    "comments": "/* @license two */
+",
+  },
+  "some": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see some.css.LICENSE.txt */
+/*# sourceMappingURL=some.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+  "string": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see string.css.LICENSE.txt */
+/*# sourceMappingURL=string.css.map*/",
+    "comments": "/*! one */
+",
+  },
+  "terser-some": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see terser-some.css.LICENSE.txt */
+/*# sourceMappingURL=terser-some.css.map*/",
+    "comments": "/* @licence four */
+
+/**! three */
+",
+  },
+  "true": Object {
+    "code": "a{color:red}b{color:blue}c{margin:0}/*! For license information please see true.css.LICENSE.txt */
+/*# sourceMappingURL=true.css.map*/",
+    "comments": "/* @license two */
+
+/*! one */
+",
+  },
+}
 `;
 
 exports[`ConfigCacheTestCases css minify-css minify-css should compile: minify-at-rule-seam-order 1`] = `"@media print{.a,.b{color:red}}@supports(color:red){.c,.d{top:0}}@layer named{.e,.f{left:0}}@starting-style{.g,.h{opacity:0}}@container(width>0px){.s1,.s2,.s3,.s4{right:0}}@media screen{.keep-first{color:red}.keep-second{color:blue}}"`;

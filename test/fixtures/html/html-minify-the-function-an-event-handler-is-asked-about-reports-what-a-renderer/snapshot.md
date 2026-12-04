@@ -27,17 +27,3 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ```
 <p onclick="var = broken(">x
 ```
-
-## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"renderEmbeddedSource":"throws"}: code
-
-```
-<p onclick="var = broken(">x
-── errors
-Error: renderer throws
-```
-
-## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"renderEmbeddedSource":"offers"}: offers
-
-```
-javascript/event-handler:"var = broken("
-```

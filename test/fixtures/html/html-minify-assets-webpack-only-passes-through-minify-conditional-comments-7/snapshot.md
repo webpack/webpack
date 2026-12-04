@@ -32,9 +32,3 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[64,67]:unexpected-start-
 ```
 <body><p>a<p><!--[if IE]><i  class="y">2</i><![endif]--><p title=x>kept</body><!--[if IE]><b  class="x">1</b><![endif]-->
 ```
-
-## prints {"print":"htmlMinify","minifyConditionalComments":true}: code
-
-```
-<body><p>a<p><!--[if IE]><i class=y>2</i><![endif]--><p title=x>kept</body><!--[if IE]><b class=x>1</b><![endif]-->
-```

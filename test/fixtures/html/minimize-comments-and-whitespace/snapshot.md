@@ -56,12 +56,6 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","collapseWhitespace":"smart","extractComments":false,"comments":"@license","minifyConditionalComments":true}: code
-
-```
-<!doctype html><head><title>Comments and whitespace</title></head><body><div>a b</div><div>c</div> <span> d </span><span> e </span> <!-- @license MIT: kept by pattern -->  <!--[if IE 8]><p class=a>ie</p><![endif]--><pre>  verbatim   here  </pre></body></html>
-```
-
 ## prints {"mode":"minify","collapseWhitespace":"smart"}: code
 
 ```

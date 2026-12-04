@@ -39,12 +39,5 @@
 				"html/srcdoc": "<p>b"
 			}
 		}
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": {
-			"name": "decline",
-			"async": true
-		}
 	}
 ]
