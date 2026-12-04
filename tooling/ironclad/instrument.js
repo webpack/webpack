@@ -2,7 +2,7 @@
 	MIT License http://www.opensource.org/licenses/mit-license.php
 	Author Alexander Akait @alexander-akait
 
-	Wraps every allocation the ownership rule can reason about in a call that
+	Wraps every allocation that is provably an object in a call that
 	registers it with a FinalizationRegistry, so a run says which allocation
 	sites produce objects the collector never reclaims.
 
