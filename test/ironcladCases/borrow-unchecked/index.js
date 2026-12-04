@@ -1,22 +1,25 @@
 "use strict";
 
-// A `Proxy` cannot stand in for a `Map`, so the borrow is only counted.
-const kept = [];
+// A class instance may hold private fields, which a `Proxy` breaks, so the
+// borrow is only counted.
+class Counter {
+	#count = 0;
+
+	increment() {
+		this.#count++;
+	}
+}
 
 /**
- * @borrow lookup
- * @param {Map<string, number>} lookup lent for the call
+ * @borrow counter
+ * @param {Counter} counter lent for the call
  */
-const remember = (lookup) => {
-	kept.push(lookup);
+const bump = (counter) => {
+	counter.increment();
 };
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		remember(new Map([["i", i]]));
+		bump(new Counter());
 	}
-};
-
-module.exports.dispose = () => {
-	kept.length = 0;
 };

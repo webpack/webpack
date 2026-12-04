@@ -62,9 +62,20 @@ declaration that introduces it:
 
 Each call hands the function a fresh `Proxy` of the argument while the caller
 keeps the original, so a proxy still alive after the run was kept by the
-borrower — whoever else holds the value. Plain objects, arrays and callbacks
-are lent; anything a `Proxy` cannot stand in for (`Map`, class instances) is
-counted as `unchecked`. The function sees a different identity than its caller.
+borrower — whoever else holds the value. The function sees a different identity
+than its caller.
+
+What can be lent, and how a write is seen:
+
+- plain objects, arrays and callbacks — any assignment, `delete` or prototype change;
+- `Map`, `Set`, `WeakMap`, `WeakSet`, `Date` and typed arrays — their methods run
+  bound to the real object, and the spec's writers (`set`, `add`, `delete`,
+  `clear`, every `Date` setter, `fill`, `sort`, …) count as writes. A `Map`'s
+  values come back lent too; its keys and a `Set`'s members do not, as lookups
+  depend on their identity.
+
+Anything else — a class instance may hold private fields a `Proxy` breaks — is
+counted as `unchecked`.
 
 Only what `run()` did is judged; what a module did while loading is not.
 `--run` audits the entry's export — a function, or `{ run, dispose }` — prints
