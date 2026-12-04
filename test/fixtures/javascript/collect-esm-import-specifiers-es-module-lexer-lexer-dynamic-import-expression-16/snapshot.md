@@ -1,0 +1,28 @@
+## tokenizes: tokens
+
+```
+import[0,6] ([6,7] ([7,8] name[8,9] ,[9,10] name[11,12] )[12,13] )[13,14] end=14
+```
+
+## parses: tree
+
+```
+Program[0,14] sourceType="module"
+  body: ExpressionStatement[0,14]
+    expression: ImportExpression[0,14]
+      source: SequenceExpression[8,12]
+        expressions[0]: Identifier[8,9] name="a"
+        expressions[1]: Identifier[11,12] name="b"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+import((a,b));
+```

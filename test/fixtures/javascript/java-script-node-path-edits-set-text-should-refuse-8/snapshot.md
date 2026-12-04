@@ -1,0 +1,30 @@
+## tokenizes: tokens
+
+```
+([0,1] {[1,2] name[2,3] ([3,4] name[4,5] )[5,6] {[6,7] }[7,8] }[8,9] )[9,10] ;[10,11] end=11
+```
+
+## parses: tree
+
+```
+Program[0,11] sourceType="module"
+  body: ExpressionStatement[0,11]
+    expression: ObjectExpression[1,9]
+      properties: Property[2,8] method kind="init"
+        key: Identifier[2,3] name="a"
+        value: FunctionExpression[3,8]
+          params: Identifier[4,5] name="b"
+          body: BlockStatement[6,8]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+({a(b){}});
+```

@@ -1,0 +1,33 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,3] colon[3,4] error[7,7]:eof-in-string string[4,7|5,7] end=7
+```
+
+## parses: tree
+
+```
+Stylesheet[0,7]
+  rules: QualifiedRule[0,7] block[1,7]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,7] name="b" name[2,3] value[4,7]
+      value: String[4,7] value="xy" value[5,7]
+```
+
+## parses: errors
+
+```
+error[7,7]:eof-in-string
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{b:"xy"}
+```
+
+## parses {"entry":"SourceProcessor","visit":{"types":["String"],"fields":["value"],"exit":false}}: visits
+
+```
+String[4,7] value="xy"
+```

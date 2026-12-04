@@ -1,0 +1,32 @@
+## tokenizes: tokens
+
+```
+name[0,5] function[6,14] name[15,16] ([16,17] )[17,18] {[19,20] for[21,24] ([25,26] name[26,31] name[32,37] name[38,39] name[40,42] name[43,44] )[44,45] {[46,47] }[47,48] }[49,50] end=50
+```
+
+## parses: tree
+
+```
+Program[0,50] sourceType="module"
+  body: FunctionDeclaration[0,50] async
+    id: Identifier[15,16] name="f"
+    body: BlockStatement[19,50]
+      body: ForOfStatement[21,48]
+        left: VariableDeclaration[26,39] kind="await using"
+          declarations: VariableDeclarator[38,39]
+            id: Identifier[38,39] name="x"
+        right: Identifier[43,44] name="y"
+        body: BlockStatement[46,48]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+async function f(){for(await using x of y){}}
+```

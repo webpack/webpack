@@ -1,0 +1,47 @@
+## tokenizes: tokens
+
+```
+attr[3,8|10,24|9,10|24,25]" open[0,26|1,2] text[26,27] close[27,31|29,30] end=31
+```
+
+## parses: tree
+
+```
+Document[0,0]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+      childNodes: Element[0,31] name="p" name[1,2] content[26,27] startTag[0,26] endTag[27,31]
+        attributes: Attribute[3,25] name="style" value="margin: 0 auto" name[3,8] value[10,24]
+        childNodes: Text[26,27] value="x"
+```
+
+## parses: errors
+
+```
+warning[0,26]:expected-doctype-but-got-start-tag
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<p style="margin: 0 auto">x
+```
+
+## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"color:red"}}}: code
+
+```
+<p style=color:red>x
+```
+
+## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="margin:0 auto">x
+```
+
+## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/block-contents:"margin: 0 auto"
+```

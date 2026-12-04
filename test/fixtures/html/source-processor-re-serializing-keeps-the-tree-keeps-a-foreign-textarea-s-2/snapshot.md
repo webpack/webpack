@@ -1,0 +1,30 @@
+## tokenizes: tokens
+
+```
+open[0,6|1,5] open[6,16|7,15] text[16,18] close[18,29|20,28] close[29,36|31,35] end=36
+```
+
+## parses: tree
+
+```
+Document[0,0]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+      childNodes: Element[0,36] name="math" mathml name[1,5] content[6,29] startTag[0,6] endTag[29,36]
+        childNodes: Element[6,29] name="textarea" mathml name[7,15] content[16,18] startTag[6,16] endTag[18,29]
+          childNodes: Text[16,18] value="\ny"
+```
+
+## parses: errors
+
+```
+warning[0,6]:expected-doctype-but-got-start-tag
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<math><textarea>
+y</textarea></math>
+```

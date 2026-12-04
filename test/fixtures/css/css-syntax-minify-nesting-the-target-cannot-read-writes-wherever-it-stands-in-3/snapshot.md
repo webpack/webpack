@@ -1,0 +1,31 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] delim[2,3] delim[3,4] ident[4,5] left-curly-bracket[5,6] ident[6,11] colon[11,12] ident[12,15] right-curly-bracket[15,16] right-curly-bracket[16,17] end=17
+```
+
+## parses: tree
+
+```
+Stylesheet[0,17]
+  rules: QualifiedRule[0,17] block[1,17]
+    prelude: Ident[0,1] value="a"
+    rules: QualifiedRule[2,16] block[5,16]
+      prelude[0]: Delim[2,3] value="&"
+      prelude[1]: Delim[3,4] value="."
+      prelude[2]: Ident[4,5] value="x"
+      declarations: Declaration[6,15] name="color" name[6,11] value[12,15]
+        value: Ident[12,15] value="red"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{&.x{color:red}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+a.x{color:red}
+```

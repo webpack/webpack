@@ -1,0 +1,22 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,4] ident[4,14] colon[14,15] whitespace[15,16] url[16,38|20,37] right-curly-bracket[38,39] end=39
+```
+
+## parses: tree
+
+```
+Stylesheet[0,39]
+  rules: QualifiedRule[0,39] block[2,39]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    declarations: Declaration[4,38] name="background" name[4,14] value[16,38]
+      value: Url[16,38] value="somefile.swvg#abc" value[20,37]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{background:url(somefile.swvg#abc)}
+```

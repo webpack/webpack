@@ -1,0 +1,29 @@
+## tokenizes: tokens
+
+```
+class[0,5] name[6,7] {[8,9] name[10,16] {[17,18] name[19,20] ;[20,21] }[22,23] }[24,25] end=25
+```
+
+## parses: tree
+
+```
+Program[0,25] sourceType="module"
+  body: ClassDeclaration[0,25]
+    id: Identifier[6,7] name="C"
+    body: ClassBody[8,25]
+      body: StaticBlock[10,23]
+        body: ExpressionStatement[19,21]
+          expression: Identifier[19,20] name="a"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+class C{static{a}}
+```

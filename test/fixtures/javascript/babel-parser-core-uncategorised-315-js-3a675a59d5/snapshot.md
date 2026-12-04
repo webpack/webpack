@@ -1,0 +1,28 @@
+## tokenizes: tokens
+
+```
+{[0,1] throw[2,7] name[8,13] comment[13,36|15,34|13,15]/* name[36,41] ;[41,42] }[43,44] end=44
+```
+
+## parses: tree
+
+```
+Program[0,44] sourceType="module"
+  body: BlockStatement[0,44]
+    body[0]: ThrowStatement[2,13]
+      argument: Identifier[8,13] name="error"
+    body[1]: ExpressionStatement[36,42]
+      expression: Identifier[36,41] name="error"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+{throw error;error}
+```

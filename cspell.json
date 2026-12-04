@@ -685,6 +685,7 @@
     "tooling/comparison/css-tool-comparison/stylesheets.json",
     "types.d.ts",
     "**/**/*.snap",
+    "test/fixtures/*/*/snapshot.md",
     "test/cases/json/weird-properties/globals.json",
     "test/unitCases/JavascriptParser.unittest.js",
     "lib/javascript/data.js",

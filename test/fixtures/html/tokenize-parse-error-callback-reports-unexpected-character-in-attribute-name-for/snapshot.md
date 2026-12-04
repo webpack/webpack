@@ -1,0 +1,28 @@
+## tokenizes: tokens
+
+```
+warning[6,7]:unexpected-character-in-attribute-name attr[3,10|-1,-1] open[0,11|1,2] end=11
+```
+
+## parses: tree
+
+```
+Document[0,0]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+      childNodes: Element[0,11] name="a" name[1,2] content[11,11] startTag[0,11]
+        attributes: Attribute[3,10] name="foo\"bar" name[3,10]
+```
+
+## parses: errors
+
+```
+warning[6,7]:unexpected-character-in-attribute-name warning[0,11]:expected-doctype-but-got-start-tag warning[11,11]:expected-closing-tag-but-got-eof
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<a foo"bar></a>
+```

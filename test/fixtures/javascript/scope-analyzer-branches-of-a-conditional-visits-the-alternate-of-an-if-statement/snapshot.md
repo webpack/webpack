@@ -1,0 +1,31 @@
+## tokenizes: tokens
+
+```
+if[0,2] ([3,4] name[4,5] )[5,6] {[7,8] name[9,10] }[11,12] else[13,17] {[18,19] name[20,21] }[22,23] end=23
+```
+
+## parses: tree
+
+```
+Program[0,23] sourceType="module"
+  body: IfStatement[0,23]
+    test: Identifier[4,5] name="a"
+    consequent: BlockStatement[7,12]
+      body: ExpressionStatement[9,10]
+        expression: Identifier[9,10] name="b"
+    alternate: BlockStatement[18,23]
+      body: ExpressionStatement[20,21]
+        expression: Identifier[20,21] name="c"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+if(a){b}else{c}
+```

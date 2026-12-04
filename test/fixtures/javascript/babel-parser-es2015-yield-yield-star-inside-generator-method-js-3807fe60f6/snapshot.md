@@ -1,0 +1,34 @@
+## tokenizes: tokens
+
+```
+var[0,3] name[4,5] =[6,7] {[8,9] *[10,11] name[11,15] ([16,17] )[17,18] {[19,20] name[21,26] *[27,28] name[28,29] }[30,31] }[32,33] ;[33,34] end=34
+```
+
+## parses: tree
+
+```
+Program[0,34] sourceType="module"
+  body: VariableDeclaration[0,34] kind="var"
+    declarations: VariableDeclarator[4,33]
+      id: Identifier[4,5] name="x"
+      init: ObjectExpression[8,33]
+        properties: Property[10,31] method kind="init"
+          key: Identifier[11,15] name="test"
+          value: FunctionExpression[16,31] generator
+            body: BlockStatement[19,31]
+              body: ExpressionStatement[21,29]
+                expression: YieldExpression[21,29] delegate
+                  argument: Identifier[28,29] name="v"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+var x={*test(){yield*v}};
+```

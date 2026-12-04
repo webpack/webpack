@@ -1,0 +1,34 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,3] colon[3,4] ident[4,5] right-curly-bracket[5,6] ident[6,7] left-curly-bracket[7,8] ident[8,9] colon[9,10] left-curly-bracket[10,11] ident[11,12] colon[12,13] ident[13,14] right-curly-bracket[14,15] end=15
+```
+
+## parses: tree
+
+```
+Stylesheet[0,15]
+  rules[0]: QualifiedRule[0,6] block[1,6]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,5] name="b" name[2,3] value[4,5]
+      value: Ident[4,5] value="c"
+  rules[1]: QualifiedRule[6,15] block[7,15]
+    prelude: Ident[6,7] value="a"
+    declarations: Declaration[8,15] name="b" name[8,9] value[10,15]
+      value: SimpleBlock[10,15] value="{"
+        value[0]: Ident[11,12] value="b"
+        value[1]: Colon[12,13] value=":"
+        value[2]: Ident[13,14] value="c"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{b:c;b:{b:c}}
+```
+
+## prints {"mode":"minify","as":"block-contents"}: code
+
+```
+a{b:c;b:{b:c}}
+```

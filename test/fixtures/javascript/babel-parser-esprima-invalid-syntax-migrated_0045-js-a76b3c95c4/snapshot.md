@@ -1,0 +1,29 @@
+## tokenizes: tokens
+
+```
+num[0,1] =[2,3] num[4,5] end=6
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[0,1]:invalid-lhs
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+throws: Assigning to rvalue (1:0)
+```

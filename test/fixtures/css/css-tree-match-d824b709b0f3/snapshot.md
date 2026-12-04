@@ -1,0 +1,20 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,3] colon[3,4] right-curly-bracket[4,5] right-curly-bracket[5,6] end=6
+```
+
+## parses: tree
+
+```
+Stylesheet[0,6]
+  rules: QualifiedRule[0,5] block[1,5]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,4] name="p" name[2,3]
+```
+
+## parses: errors
+
+```
+warning[5,6]:unexpected-right-curly-bracket error[6,6]:eof-in-qualified-rule
+```

@@ -23,6 +23,7 @@ const {
 	printOptions,
 	readPrint,
 	readRun,
+	saveFixtureSnapshots,
 	snapshotEntries,
 	snapshotOf,
 	snapshotText,
@@ -367,6 +368,7 @@ const PRINTERS = {
 // Every input the CSS tests read is a fixture, and each one is read, printed and
 // held to the parser's and printer's own relations; a new fixture needs no code.
 describe("CSS syntax — invariants", () => {
+	afterAll(saveFixtureSnapshots);
 	const all = fixtures("css");
 	// Launched by the first marked set only, so a run marking none opens none.
 	const renders = renderBehavior("css");
@@ -400,12 +402,15 @@ describe("CSS syntax — invariants", () => {
 			}
 
 			it("tokenizes", () => {
-				expect(
-					snapshotOf(
-						source,
-						unlessOverflow(() => tokenLine(source))
-					)
-				).toMatchSnapshot("tokens");
+				snapshotEntries(dir, [
+					[
+						"tokens",
+						snapshotOf(
+							source,
+							unlessOverflow(() => tokenLine(source))
+						)
+					]
+				]);
 			});
 
 			it("parses", () => {
@@ -419,7 +424,7 @@ describe("CSS syntax — invariants", () => {
 					});
 					return syntaxTreeText(parser, [stylesheet]);
 				});
-				snapshotEntries([
+				snapshotEntries(dir, [
 					["tree", snapshotOf(source, tree)],
 					["errors", snapshotOf(source, errors.join(" "))]
 				]);
@@ -429,7 +434,7 @@ describe("CSS syntax — invariants", () => {
 				"prints %s",
 				async (_title, one) => {
 					if (declaresPrint(one)) {
-						snapshotEntries(await readPrint(PRINTERS, dir, source, one));
+						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
 					const { options: given, log } = printOptions(one);
@@ -439,7 +444,7 @@ describe("CSS syntax — invariants", () => {
 								new SourceProcessor().process(source, given)
 							).code
 					);
-					snapshotEntries([
+					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
 						[
 							"offers",
@@ -451,7 +456,7 @@ describe("CSS syntax — invariants", () => {
 
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
-					snapshotEntries(readRun(ENTRIES, source, run));
+					snapshotEntries(dir, readRun(ENTRIES, source, run));
 				});
 			}
 

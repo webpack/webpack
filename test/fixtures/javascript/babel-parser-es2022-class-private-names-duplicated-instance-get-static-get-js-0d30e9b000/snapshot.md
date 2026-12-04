@@ -1,0 +1,40 @@
+## tokenizes: tokens
+
+```
+class[0,5] name[6,7] {[8,9] name[12,15] privateId[16,18|17,18]="x" ([18,19] )[19,20] {[21,22] }[22,23] name[26,32] name[33,36] privateId[37,39|38,39]="x" ([39,40] )[40,41] {[42,43] }[43,44] }[45,46] end=46
+```
+
+## parses: tree
+
+```
+Program[0,46] sourceType="module"
+  body: ClassDeclaration[0,46]
+    id: Identifier[6,7] name="A"
+    body: ClassBody[8,46]
+      body[0]: MethodDefinition[12,23] kind="get"
+        key: PrivateIdentifier[16,18] name="x"
+        value: FunctionExpression[18,23]
+          body: BlockStatement[21,23]
+      body[1]: MethodDefinition[26,44] static kind="get"
+        key: PrivateIdentifier[37,39] name="x"
+        value: FunctionExpression[39,44]
+          body: BlockStatement[42,44]
+```
+
+## parses: errors
+
+```
+warning[37,39]:private-name-redeclaration
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+throws: Identifier '#x' has already been declared (3:13)
+```

@@ -1,0 +1,28 @@
+## tokenizes: tokens
+
+```
+([0,1] class[1,6] extends[7,14] function[15,23] ([24,25] )[25,26] {[27,28] }[28,29] {[30,31] }[31,32] )[32,33] end=33
+```
+
+## parses: tree
+
+```
+Program[0,33] sourceType="module"
+  body: ExpressionStatement[0,33]
+    expression: ClassExpression[1,32]
+      superClass: FunctionExpression[15,29]
+        body: BlockStatement[27,29]
+      body: ClassBody[30,32]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+(class extends function(){}{});
+```

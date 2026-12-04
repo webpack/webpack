@@ -1,0 +1,30 @@
+## tokenizes: tokens
+
+```
+length 1223765, sha256 0c016ed2d86b3f2b
+at-keyword[0,6|1,6] whitespace[6,7] ident[7,8] left-curly-bracket[8,9] delim[9,10] ident[10,12] left-curly-bracket[12,13] right-curly-bracket[13,14] delim[14,15] ident[15,17] left-curly-bracket[17,18]
+…
+-bracket[93789,93790] delim[93790,93791] ident[93791,93796] left-curly-bracket[93796,93797] right-curly-bracket[93797,93798] right-curly-bracket[93798,93799] right-curly-bracket[93799,93800] end=93800
+```
+
+## parses: tree
+
+```
+length 1951411, sha256 d90f3f27ed9ea0a0
+Stylesheet[0,93800]
+  rules: AtRule[0,93800] name="media" name[1,6] block[8,93800]
+    prelude[0]: Whitespace[6,7] value=" "
+    prelude[1]: Ident[7,8] value="a"
+    rules[0]: QualifiedRule[9,14] bloc
+…
+ Ident[93783,93788] value="e5998"
+      rules[5999]: QualifiedRule[93790,93798] block[93796,93798]
+        prelude[0]: Delim[93790,93791] value="."
+        prelude[1]: Ident[93791,93796] value="e5999"
+```
+
+## prints {"mode":"minify","check":{"fixture":"short"}}: check
+
+```
+{"code":""}
+```

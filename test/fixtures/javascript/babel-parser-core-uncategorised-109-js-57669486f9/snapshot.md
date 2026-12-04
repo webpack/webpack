@@ -1,0 +1,26 @@
+## tokenizes: tokens
+
+```
+new[0,3] name[4,10] end=10
+```
+
+## parses: tree
+
+```
+Program[0,10] sourceType="module"
+  body: ExpressionStatement[0,10]
+    expression: NewExpression[0,10]
+      callee: Identifier[4,10] name="Button"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+new Button;
+```

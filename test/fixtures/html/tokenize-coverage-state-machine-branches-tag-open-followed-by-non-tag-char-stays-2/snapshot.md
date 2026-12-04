@@ -1,0 +1,27 @@
+## tokenizes: tokens
+
+```
+warning[2,3]:invalid-first-character-of-tag-name text[0,3] end=3
+```
+
+## parses: tree
+
+```
+Document[0,0]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+      childNodes: Text[0,3] value="1<2"
+```
+
+## parses: errors
+
+```
+warning[2,3]:invalid-first-character-of-tag-name warning[0,3]:expected-doctype-but-got-chars
+```
+
+## prints {"mode":"minify"}: code
+
+```
+1<2
+```

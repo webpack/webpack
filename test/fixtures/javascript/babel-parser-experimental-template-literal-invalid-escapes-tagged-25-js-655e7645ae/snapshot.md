@@ -1,0 +1,28 @@
+## tokenizes: tokens
+
+```
+name[0,9] `[9,10] invalidTemplate[10,15] `[15,16] end=16
+```
+
+## parses: tree
+
+```
+Program[0,16] sourceType="module"
+  body: ExpressionStatement[0,16]
+    expression: TaggedTemplateExpression[0,16]
+      tag: Identifier[0,9] name="sampleTag"
+      quasi: TemplateLiteral[9,16]
+        quasis: TemplateElement[10,15] value={"raw":"\\u00g","cooked":null} tail
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+sampleTag`\u00g`;
+```

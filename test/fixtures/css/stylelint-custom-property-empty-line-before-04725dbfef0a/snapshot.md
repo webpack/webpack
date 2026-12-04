@@ -1,0 +1,22 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,6] comment[6,26|8,24|6,8]/* whitespace[26,29] ident[29,43] colon[43,44] whitespace[44,45] ident[45,50] semicolon[50,51] right-curly-bracket[51,52] end=52
+```
+
+## parses: tree
+
+```
+Stylesheet[0,52]
+  rules: QualifiedRule[0,52] block[2,52]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    declarations: Declaration[29,50] name="--custom-prop2" name[29,43] value[45,50]
+      value: Ident[45,50] value="value"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{--custom-prop2:value}
+```

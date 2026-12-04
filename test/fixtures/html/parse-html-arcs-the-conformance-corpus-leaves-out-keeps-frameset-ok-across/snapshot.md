@@ -1,0 +1,26 @@
+## tokenizes: tokens
+
+```
+open[0,5|1,4] text[5,6] close[6,12|8,11] open[12,22|13,21] end=22
+```
+
+## parses: tree
+
+```
+Document[0,0]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[12,22] name="frameset" name[13,21] content[22,22] startTag[12,22]
+```
+
+## parses: errors
+
+```
+warning[0,5]:expected-doctype-but-got-start-tag warning[12,22]:unexpected-start-tag warning[22,22]:eof-in-frameset
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<frameset></frameset>
+```

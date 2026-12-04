@@ -1,0 +1,27 @@
+## tokenizes: tokens
+
+```
+while[0,5] ([6,7] true[7,11] )[11,12] {[13,14] break[15,20] }[21,22] end=22
+```
+
+## parses: tree
+
+```
+Program[0,22] sourceType="module"
+  body: WhileStatement[0,22]
+    test: Literal[7,11] value=true raw="true"
+    body: BlockStatement[13,22]
+      body: BreakStatement[15,20]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+while(true){break}
+```

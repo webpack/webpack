@@ -1,0 +1,29 @@
+## tokenizes: tokens
+
+```
+name[0,1] =[2,3] error[7,7]:number-identifier end=7
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[7,8]:number-identifier
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+throws: Identifier directly after number (1:7)
+```

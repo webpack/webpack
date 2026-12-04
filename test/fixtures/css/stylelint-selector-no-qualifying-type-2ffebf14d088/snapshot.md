@@ -1,0 +1,18 @@
+## tokenizes: tokens
+
+```
+ident[0,2] delim[2,3] ident[3,7] colon[7,8] ident[8,13] whitespace[13,14] left-curly-bracket[14,15] whitespace[15,16] right-curly-bracket[16,17] end=17
+```
+
+## parses: tree
+
+```
+Stylesheet[0,17]
+  rules: QualifiedRule[0,17] block[14,17]
+    prelude[0]: Ident[0,2] value="ul"
+    prelude[1]: Delim[2,3] value="."
+    prelude[2]: Ident[3,7] value="list"
+    prelude[3]: Colon[7,8] value=":"
+    prelude[4]: Ident[8,13] value="hover"
+    prelude[5]: Whitespace[13,14] value=" "
+```
