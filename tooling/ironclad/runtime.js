@@ -25,8 +25,8 @@
  */
 
 /**
- * `FinalizationRegistry` is declared in the `es2021.weakref` lib, which this
- * repository's `tsconfig` does not include, so it is read off the global.
+ * `FinalizationRegistry` is declared in an ES2021 lib this repository's
+ * `tsconfig` does not include, so it is read off the global.
  * @typedef {object} Registry
  * @property {(target: object, held: number) => void} register
  */
