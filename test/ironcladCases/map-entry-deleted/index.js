@@ -1,6 +1,6 @@
 "use strict";
 
-const registry = new Map();
+const registry = /** @mut */ new Map();
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {

@@ -14,9 +14,9 @@ function        parameter  kind     calls  passed  unchecked  mutated  conflicts
 9:20 zeroFirst  bytes      @borrow  3      3       0          3        0          0                -                    mutated borrow
 17:16 clear     bytes      @borrow  3      3       0          3        0          0                -                    mutated borrow
 
-site   kind             marker  allocated  mutated  alive after run  alive after dispose  verdict
-23:13  NewExpression    -       3          -        0                -                    freed
-23:28  ArrayExpression  -       3          -        0                -                    freed
-24:9   NewExpression    -       3          -        0                -                    freed
-24:24  ArrayExpression  -       3          -        0                -                    freed"
+site   kind             marker  allocated  alive after run  alive after dispose  verdict
+23:13  NewExpression    -       3          0                -                    freed
+23:28  ArrayExpression  -       3          0                -                    freed
+24:9   NewExpression    -       3          0                -                    freed
+24:24  ArrayExpression  -       3          0                -                    freed"
 `;
