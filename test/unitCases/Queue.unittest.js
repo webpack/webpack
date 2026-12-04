@@ -4,6 +4,7 @@ const Queue = require("../../lib/optimize/Queue");
 
 describe("Queue", () => {
 	it("constructor", () => {
+		/** @type {Queue<string>} */
 		const q = new Queue();
 
 		q.enqueue("item1");
@@ -24,6 +25,7 @@ describe("Queue", () => {
 	});
 
 	it("enqueue and dequeue", () => {
+		/** @type {Queue<string>} */
 		const q = new Queue();
 
 		q.enqueue("item1");
@@ -40,6 +42,7 @@ describe("Queue", () => {
 	});
 
 	it("length", () => {
+		/** @type {Queue<string>} */
 		const q = new Queue();
 
 		q.enqueue("item1");

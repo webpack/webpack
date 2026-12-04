@@ -24,6 +24,7 @@ const THEN = path.resolve(__dirname, "../fixtures/worker-pool/then.js");
 /** @typedef {import("../../lib/worker/WorkerPool").WorkerPoolOptions} WorkerPoolOptions */
 /** @typedef {import("../../lib/worker/protocol").CloneableValue} CloneableValue */
 /** @typedef {{ infoAfter: (ms: number) => { threadId: number } }} WorkerFixture */
+/** @typedef {typeof globalThis & { MessageGetterError?: new () => Error }} GlobalWithError */
 
 /**
  * @param {Partial<WorkerPoolOptions>=} options overrides
@@ -45,7 +46,9 @@ const createPool = (options) =>
 const waitFor = async (condition) => {
 	for (let i = 0; i < 300; i++) {
 		if (condition()) return;
-		await new Promise((resolve) => setTimeout(resolve, 10));
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => setTimeout(resolve, 10))
+		);
 	}
 	throw new Error("condition not met");
 };
@@ -198,28 +201,27 @@ describe("WorkerPool", () => {
 				TypeError
 			);
 			await expect(
-				worker.run(/** @type {EXPECTED_ANY} */ (null))
+				// @ts-expect-error null instead of a task, on purpose
+				worker.run(null)
 			).rejects.toThrow(TypeError);
 			await expect(
+				// @ts-expect-error not an array, on purpose
 				worker.run({
 					method: "add",
-					args: /** @type {EXPECTED_ANY} */ ("not an array")
+					args: "not an array"
 				})
 			).rejects.toThrow(TypeError);
 			await expect(
-				worker.run(/** @type {EXPECTED_ANY} */ ({ method: "info" }))
+				// @ts-expect-error a task without args, on purpose
+				worker.run({ method: "info" })
 			).rejects.toThrow(/'task.args' must be an array/);
 			await expect(
-				worker.run(
-					{ method: "add", args: [1, 2] },
-					/** @type {EXPECTED_ANY} */ (null)
-				)
+				// @ts-expect-error null instead of options, on purpose
+				worker.run({ method: "add", args: [1, 2] }, null)
 			).rejects.toThrow(/'options' must be an object/);
 			await expect(
-				worker.run(
-					{ method: "add", args: [1, 2] },
-					/** @type {EXPECTED_ANY} */ ({ maxRetries: 0 })
-				)
+				// @ts-expect-error an unsupported option, on purpose
+				worker.run({ method: "add", args: [1, 2] }, { maxRetries: 0 })
 			).rejects.toThrow(/no supported fields/);
 			await expect(
 				// @ts-expect-error task mode takes at most one options argument
@@ -325,9 +327,11 @@ describe("WorkerPool", () => {
 				threadId
 			);
 			expect((await worker.run({ method: "echo", args: [fn] }))[0]).toBe(fn);
-			await new Promise((resolve, reject) => {
-				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 			expect(compiler.worker(TARGET)).toBe(worker);
 		});
 
@@ -335,9 +339,11 @@ describe("WorkerPool", () => {
 			const webpack = require("../../lib/webpack");
 			const compiler = webpack({ entry: "data:text/javascript,1" });
 
-			await new Promise((resolve, reject) => {
-				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 			expect(() => compiler.worker(TARGET)).toThrow(/after compiler\.close/);
 		});
 
@@ -419,7 +425,7 @@ describe("WorkerPool", () => {
 			const typedAsync = /** @type {import("../../lib/worker/Worker")<{
 					version: string,
 					addAsync: (a: number, b: number) => Promise<number>
-				}>} */ (/** @type {unknown} */ (worker));
+				}> & typeof worker} */ (worker);
 			expect(await typedAsync.run({ method: "addAsync", args: [1, 2] })).toBe(
 				3
 			);
@@ -470,9 +476,11 @@ describe("WorkerPool", () => {
 					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
 				})
 			]);
-			await new Promise((resolve, reject) => {
-				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 			expect(shutdowns).toBe(1);
 		});
 
@@ -499,9 +507,11 @@ describe("WorkerPool", () => {
 				experiments: { threads: true }
 			});
 
-			await new Promise((resolve, reject) => {
-				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 
 			expect(() => compiler.worker(TARGET)).toThrow(/after compiler\.close/);
 			expect(compiler._getWorkerPool()).toBeUndefined();
@@ -533,9 +543,11 @@ describe("WorkerPool", () => {
 					._keepAlive
 			).toBe(true);
 			farm.setKeepAlive(false);
-			await new Promise((resolve, reject) => {
-				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 			await expect(
 				/** @type {import("../../lib/worker/Worker")} */ (early).run({
 					method: "add",
@@ -562,14 +574,18 @@ describe("WorkerPool", () => {
 				[]
 			);
 
-			await new Promise((resolve, reject) => {
-				child.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					child.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 			expect(child.worker(TARGET)).toBe(worker);
 			expect(await worker.run({ method: "add", args: [1, 2] })).toBe(3);
-			await new Promise((resolve, reject) => {
-				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 		});
 
 		it("keeps the factory after close and refuses new work", async () => {
@@ -580,9 +596,11 @@ describe("WorkerPool", () => {
 			});
 			const worker = compiler.worker(TARGET);
 
-			await new Promise((resolve, reject) => {
-				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 
 			expect(compiler.worker(TARGET)).toBe(worker);
 			await expect(worker.run({ method: "add", args: [1, 2] })).rejects.toThrow(
@@ -606,16 +624,21 @@ describe("WorkerPool", () => {
 				const worker = compiler.worker(TARGET);
 				expect(worker._pool.options.max).toBe(0);
 				expect(await worker.run({ method: "add", args: [1, 2] })).toBe(3);
-				const stats = await new Promise((resolve, reject) => {
-					compiler.run((err, stats) => {
-						if (err) return reject(err);
-						if (stats === undefined) return reject(new Error("no stats"));
-						resolve(stats);
-					});
-				});
-				await new Promise((resolve, reject) => {
-					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-				});
+				const stats =
+					await /** @type {Promise<import("../../lib/stats/Stats")>} */ (
+						new Promise((resolve, reject) => {
+							compiler.run((err, stats) => {
+								if (err) return reject(err);
+								if (stats === undefined) return reject(new Error("no stats"));
+								resolve(stats);
+							});
+						})
+					);
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+					})
+				);
 				expect(
 					stats.compilation.warnings.some((/** @type {Error} */ warning) =>
 						/worker_threads is unavailable/.test(warning.message)
@@ -694,7 +717,7 @@ describe("WorkerPool", () => {
 
 		it("uses call id zero for no-wait RPC and reports RPC errors", async () => {
 			const pool = createThreadPool({ max: 1 });
-			/** @type {[string, unknown[]][]} */
+			/** @type {[string, CloneableValue[]][]} */
 			const calls = [];
 
 			expect(
@@ -731,7 +754,7 @@ describe("WorkerPool", () => {
 					return "original";
 				}
 			}
-			/** @type {EXPECTED_ANY} */ (global).MessageGetterError =
+			/** @type {GlobalWithError} */ (global).MessageGetterError =
 				MessageGetterError;
 			try {
 				const error = decodeError([
@@ -743,7 +766,7 @@ describe("WorkerPool", () => {
 				expect(error).toBeInstanceOf(MessageGetterError);
 				expect(error.message).toBe("original");
 			} finally {
-				delete (/** @type {EXPECTED_ANY} */ (global).MessageGetterError);
+				delete (/** @type {GlobalWithError} */ (global).MessageGetterError);
 			}
 		});
 
@@ -816,8 +839,10 @@ describe("WorkerPool", () => {
 				rpc: async (method) => {
 					// both are in flight before "fast" settles; "nested" then
 					// calls back into the full pool
-					await new Promise((resolve) =>
-						setTimeout(resolve, method === "fast" ? 10 : 50)
+					await /** @type {Promise<void>} */ (
+						new Promise((resolve) =>
+							setTimeout(resolve, method === "fast" ? 10 : 50)
+						)
 					);
 					if (method === "fast") return 1;
 					return pool.run(TARGET, "add", [1, 2]);
@@ -825,9 +850,11 @@ describe("WorkerPool", () => {
 			});
 			/** @type {NodeJS.Timeout | undefined} */
 			let timer;
-			const stalled = new Promise((_resolve, reject) => {
-				timer = setTimeout(() => reject(new Error("stalled")), 2000);
-			});
+			const stalled = /** @type {Promise<never>} */ (
+				new Promise((_resolve, reject) => {
+					timer = setTimeout(() => reject(new Error("stalled")), 2000);
+				})
+			);
 			try {
 				await expect(Promise.race([result, stalled])).resolves.toEqual([1, 3]);
 			} finally {
@@ -1096,7 +1123,7 @@ describe("WorkerPool", () => {
 					throw new Error("no key");
 				}
 			});
-			/** @type {Promise<unknown> | undefined} */
+			/** @type {Promise<CloneableValue> | undefined} */
 			let result;
 			expect(() => {
 				result = worker.run("add", 1, 2);
@@ -1138,6 +1165,7 @@ describe("WorkerPool", () => {
 
 		it("spreads concurrent loader jobs over the pool", async () => {
 			const pool = createThreadPool({ max: 4 });
+			/** @type {Promise<CloneableValue>[]} */
 			const jobs = [];
 			for (let i = 0; i < 12; i++) {
 				jobs.push(pool.runJob(TARGET, "info", [], { rpc: () => undefined }));
@@ -1355,10 +1383,12 @@ describe("WorkerPool", () => {
 			const { child, port2 } = createChild();
 
 			await expect(
-				child.receive(/** @type {EXPECTED_ANY} */ (null))
+				// @ts-expect-error null instead of a message, on purpose
+				child.receive(null)
 			).rejects.toThrow("Unexpected request");
 			await expect(
-				child.receive(/** @type {EXPECTED_ANY} */ ([999]))
+				// @ts-expect-error an unknown message type, on purpose
+				child.receive([999])
 			).rejects.toThrow(/Unexpected request/);
 			child.close();
 			port2.close();
@@ -1438,10 +1468,9 @@ describe("WorkerPool", () => {
 
 		it("releases a port that cannot close, so its thread can exit", () => {
 			const unref = jest.fn();
-			const port = /** @type {MessagePort} */ (
-				/** @type {unknown} */ ({ on: () => {}, unref })
-			);
+			const port = { on: () => {}, unref };
 			const WorkerChild = require("../../lib/worker/WorkerChild");
+			// @ts-expect-error a port without close, on purpose
 			new WorkerChild(port, 1).close();
 			expect(unref).toHaveBeenCalledTimes(1);
 		});
@@ -1501,8 +1530,8 @@ describe("WorkerPool", () => {
 				]
 			});
 			compiler.outputFileSystem =
-				/** @type {import("../../").OutputFileSystem} */ (
-					/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				/** @type {import("../../").OutputFileSystem & import("memfs").IFs} */ (
+					createFsFromVolume(new Volume())
 				);
 			return compiler;
 		};
@@ -1629,6 +1658,7 @@ describe("WorkerPool", () => {
 				const keyed = compiler.worker(TARGET, { computeWorkerKey });
 				facades.push(keyed, compiler.worker(TARGET, { computeWorkerKey }));
 				facades.push(compiler.worker(TARGET), compiler.worker(TARGET));
+				/** @type {Promise<{ threadId: number }>[]} */
 				const calls = [];
 				for (let i = 0; i < 4; i++) calls.push(keyed.run("infoAfter", 20));
 				infos.push(...(await Promise.all(calls)));
@@ -1645,7 +1675,7 @@ describe("WorkerPool", () => {
 		});
 
 		it("logs a crashed call that ran on the main thread and finishes the build", async () => {
-			/** @type {unknown} */
+			/** @type {CloneableValue} */
 			let result;
 			const compiler = createCompiler(async (compiler) => {
 				result = await compiler
@@ -1750,16 +1780,20 @@ describe("WorkerPool", () => {
 			try {
 				/** @type {import("../../lib/watch/Watching") | undefined} */
 				let watching;
-				await new Promise((resolve, reject) => {
-					watching = compiler.watch({}, (err) =>
-						err ? reject(err) : resolve(undefined)
-					);
-				});
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						watching = compiler.watch({}, (err) =>
+							err ? reject(err) : resolve(undefined)
+						);
+					})
+				);
 				// still watching: kept alive for the next rebuild
 				expect(farm._keepAlive).toBe(true);
-				await new Promise((resolve) =>
-					/** @type {import("../../lib/watch/Watching")} */ (watching).close(
-						() => resolve(undefined)
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve) =>
+						/** @type {import("../../lib/watch/Watching")} */ (watching).close(
+							() => resolve(undefined)
+						)
 					)
 				);
 				expect(farm._keepAlive).toBe(false);
@@ -1916,22 +1950,26 @@ describe("WorkerPool", () => {
 			const multi = webpack([config("a"), config("b"), config("c")]);
 			for (const compiler of multi.compilers) {
 				compiler.outputFileSystem =
-					/** @type {import("../../").OutputFileSystem} */ (
-						/** @type {unknown} */ (createFsFromVolume(new Volume()))
+					/** @type {import("../../").OutputFileSystem & import("memfs").IFs} */ (
+						createFsFromVolume(new Volume())
 					);
 			}
 			const pool = multi.compilers[0].worker(TARGET)._pool;
-			await new Promise((resolve, reject) => {
-				multi.run((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					multi.run((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 
 			for (const compiler of multi.compilers) {
 				expect(compiler.worker(TARGET)._pool).toBe(pool);
 			}
 			expect(pool.stats.spawned).toBeLessThanOrEqual(pool.options.max);
-			await new Promise((resolve, reject) => {
-				multi.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					multi.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 			expect(pool.ending).toBe(true);
 		});
 	});
@@ -1991,8 +2029,8 @@ describe("WorkerPool", () => {
 				})
 			);
 			compiler.outputFileSystem =
-				/** @type {import("../../").OutputFileSystem} */ (
-					/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				/** @type {import("../../").OutputFileSystem & import("memfs").IFs} */ (
+					createFsFromVolume(new Volume())
 				);
 			return compiler;
 		};
@@ -2080,9 +2118,11 @@ describe("WorkerPool", () => {
 					);
 				});
 				try {
-					await new Promise((resolve, reject) => {
-						compiler.run((err) => (err ? reject(err) : resolve(undefined)));
-					});
+					await /** @type {Promise<void>} */ (
+						new Promise((resolve, reject) => {
+							compiler.run((err) => (err ? reject(err) : resolve(undefined)));
+						})
+					);
 					const pool = compiler.worker(TARGET, { numWorkers: 1 })._pool;
 
 					expect(new Set(threadIds).size).toBe(1);
@@ -2103,17 +2143,21 @@ describe("WorkerPool", () => {
 			try {
 				/** @type {import("../../lib/watch/Watching") | undefined} */
 				let watching;
-				await new Promise((resolve, reject) => {
-					watching = compiler.watch({}, (err) =>
-						err ? reject(err) : resolve(undefined)
-					);
-				});
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						watching = compiler.watch({}, (err) =>
+							err ? reject(err) : resolve(undefined)
+						);
+					})
+				);
 				const pool = compiler.worker(TARGET, { numWorkers: 1 })._pool;
 
 				expect(pool._keepAlive).toBe(true);
-				await new Promise((resolve) =>
-					/** @type {import("../../lib/watch/Watching")} */ (watching).close(
-						() => resolve(undefined)
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve) =>
+						/** @type {import("../../lib/watch/Watching")} */ (watching).close(
+							() => resolve(undefined)
+						)
 					)
 				);
 				expect(pool._keepAlive).toBe(false);
@@ -2127,7 +2171,8 @@ describe("WorkerPool", () => {
 			try {
 				expect(() =>
 					compiler.worker(TARGET, {
-						numWorkers: /** @type {number} */ (/** @type {unknown} */ ("2"))
+						// @ts-expect-error a string instead of a number, on purpose
+						numWorkers: "2"
 					})
 				).toThrow(/numWorkers/);
 				expect(() => compiler.worker(TARGET, { numWorkers: -1 })).toThrow(

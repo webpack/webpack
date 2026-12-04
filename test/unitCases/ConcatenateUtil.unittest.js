@@ -39,8 +39,7 @@ const binding = (scope, name) =>
  */
 const at = (references) =>
 	references.map(
-		(reference) =>
-			`${reference.identifier.name}@${/** @type {EXPECTED_ANY} */ (reference.identifier).start}`
+		(reference) => `${reference.identifier.name}@${reference.identifier.start}`
 	);
 
 describe("getAllReferences", () => {

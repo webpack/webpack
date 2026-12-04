@@ -12,36 +12,41 @@ const {
 	versionLtRuntimeCode
 } = require("../../lib/sharing/semver");
 
+/** @import RuntimeTemplate from "../../lib/template/RuntimeTemplate" */
+
 describe("SemVer", () => {
-	const createRuntimeFunction = (
-		/** @type {(helpers: unknown) => string} */ runtimeCodeFunction
-	) => {
-		const runtimeFunction = runtimeCodeFunction({
+	/**
+	 * @template {(...args: never[]) => void} F
+	 * @param {(runtimeTemplate: RuntimeTemplate) => string} runtimeCodeFunction generates the runtime code
+	 * @returns {F} the evaluated runtime code, typed like the function it mirrors
+	 */
+	const createRuntimeFunction = (runtimeCodeFunction) => {
+		/** @type {Pick<RuntimeTemplate, "basicFunction" | "supportsArrowFunction">} */
+		const runtimeTemplate = {
 			basicFunction: (
 				/** @type {string} */ args,
 				/** @type {string[]} */ body
 			) => `(${args}) => {\n${body.join("\n")}\n}`,
 			supportsArrowFunction: () => true
-		});
+		};
+		// the runtime code only uses these helpers
+		const runtimeFunction = runtimeCodeFunction(
+			/** @type {RuntimeTemplate} */ (runtimeTemplate)
+		);
 		const functionName = /** @type {RegExpMatchArray} */ (
 			runtimeFunction.match(/^var (\w+)/)
 		)[1];
-		return eval(
-			`(function (...args) { ${runtimeFunction}; return ${functionName}(...args); })`
+		return /** @type {F} */ (
+			eval(
+				`(function (...args) { ${runtimeFunction}; return ${functionName}(...args); })`
+			)
 		);
 	};
 
-	for (const [name, fn] of [
+	for (const [name, fn] of /** @type {[string, typeof parseVersion][]} */ ([
 		["normal", parseVersion],
-		[
-			"runtime",
-			createRuntimeFunction(
-				/** @type {(helpers: unknown) => string} */ (
-					/** @type {unknown} */ (parseVersionRuntimeCode)
-				)
-			)
-		]
-	]) {
+		["runtime", createRuntimeFunction(parseVersionRuntimeCode)]
+	])) {
 		it(`should parseVersion correctly (${name})`, () => {
 			expect(fn("1")).toEqual([1]);
 			expect(fn("1.2.3")).toEqual([1, 2, 3]);
@@ -127,17 +132,10 @@ describe("SemVer", () => {
 			const a = parts[0];
 			const b = parts[1];
 
-			for (const [name, fn] of [
+			for (const [name, fn] of /** @type {[string, typeof versionLt][]} */ ([
 				["normal", versionLt],
-				[
-					"runtime",
-					createRuntimeFunction(
-						/** @type {(helpers: unknown) => string} */ (
-							/** @type {unknown} */ (versionLtRuntimeCode)
-						)
-					)
-				]
-			]) {
+				["runtime", createRuntimeFunction(versionLtRuntimeCode)]
+			])) {
 				it(`${c} (${name})`, () => {
 					expect(fn(a, a)).toBe(false);
 					expect(fn(b, b)).toBe(false);
@@ -236,17 +234,13 @@ describe("SemVer", () => {
 		for (const key of Object.keys(cases)) {
 			const expected = cases[key];
 
-			for (const [name, fn] of [
+			for (const [
+				name,
+				fn
+			] of /** @type {[string, typeof rangeToString][]} */ ([
 				["normal", rangeToString],
-				[
-					"runtime",
-					createRuntimeFunction(
-						/** @type {(helpers: unknown) => string} */ (
-							/** @type {unknown} */ (rangeToStringRuntimeCode)
-						)
-					)
-				]
-			]) {
+				["runtime", createRuntimeFunction(rangeToStringRuntimeCode)]
+			])) {
 				it(`should ${key} stringify to ${expected} (${name})`, () => {
 					expect(fn(parseRange(key))).toEqual(expected);
 				});
@@ -623,17 +617,10 @@ describe("SemVer", () => {
 				});
 
 				for (const item of cases[range]) {
-					for (const [name, fn] of [
+					for (const [name, fn] of /** @type {[string, typeof satisfy][]} */ ([
 						["normal", satisfy],
-						[
-							"runtime",
-							createRuntimeFunction(
-								/** @type {(helpers: unknown) => string} */ (
-									/** @type {unknown} */ (satisfyRuntimeCode)
-								)
-							)
-						]
-					]) {
+						["runtime", createRuntimeFunction(satisfyRuntimeCode)]
+					])) {
 						if (item.startsWith("!")) {
 							it(`should not be satisfied by ${item.slice(
 								1

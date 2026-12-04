@@ -1,83 +1,99 @@
 "use strict";
 
-const SyncHook = require("tapable").SyncHook;
+const {
+	AsyncSeriesBailHook,
+	AsyncSeriesWaterfallHook,
+	SyncHook
+} = require("tapable");
 const NormalModuleReplacementPlugin = require("../../lib/resolve/NormalModuleReplacementPlugin");
 const ContextReplacementPlugin = require("../../lib/context/ContextReplacementPlugin");
+
+/** @import Compiler from "../../lib/Compiler" */
+/** @import NormalModuleFactory, { ResolveData } from "../../lib/module/NormalModuleFactory" */
+/**
+ * @import ContextModuleFactory, {
+ * 	AfterContextResolveData
+ * } from "../../lib/context/ContextModuleFactory"
+ */
 
 const UNC_FILE = "\\\\server\\share\\replacement.js";
 const UNC_DIRECTORY = "\\\\server\\share\\replacement";
 
 describe("replacement plugins", () => {
 	it("keeps an absolute UNC normal-module replacement", () => {
-		const normalModuleFactory = {
+		// only the hooks the plugin taps
+		const normalModuleFactory = /** @type {NormalModuleFactory} */ ({
 			hooks: {
-				beforeResolve: new SyncHook(["result"]),
-				afterResolve: new SyncHook(["result"])
+				beforeResolve: new AsyncSeriesBailHook(["resolveData"]),
+				afterResolve: new AsyncSeriesBailHook(["resolveData"])
 			}
-		};
-		const compiler = {
+		});
+		const compiler = /** @type {Compiler} */ ({
 			hooks: { normalModuleFactory: new SyncHook(["normalModuleFactory"]) },
 			inputFileSystem: {}
-		};
+		});
 		new NormalModuleReplacementPlugin(/original\.js$/, UNC_FILE).apply(
-			/** @type {import("../../lib/Compiler")} */ (
-				/** @type {unknown} */ (compiler)
-			)
+			compiler
 		);
 		compiler.hooks.normalModuleFactory.call(normalModuleFactory);
-		const result = { createData: { resource: "/source/original.js" } };
+		const result = /** @type {ResolveData} */ ({
+			createData: { resource: "/source/original.js" }
+		});
 
-		normalModuleFactory.hooks.afterResolve.call(result);
+		// the plugin taps synchronously, so the hook runs to completion here
+		normalModuleFactory.hooks.afterResolve.callAsync(result, () => {});
 
 		expect(result.createData.resource).toBe(UNC_FILE);
 	});
 
 	it("keeps an absolute UNC context replacement", () => {
-		const contextModuleFactory = {
+		// only the hooks the plugin taps
+		const contextModuleFactory = /** @type {ContextModuleFactory} */ ({
 			hooks: {
-				beforeResolve: new SyncHook(["result"]),
-				afterResolve: new SyncHook(["result"])
+				beforeResolve: new AsyncSeriesWaterfallHook(["data"]),
+				afterResolve: new AsyncSeriesWaterfallHook(["data"])
 			}
-		};
-		const compiler = {
+		});
+		const compiler = /** @type {Compiler} */ ({
 			hooks: { contextModuleFactory: new SyncHook(["contextModuleFactory"]) },
 			inputFileSystem: {}
-		};
-		new ContextReplacementPlugin(/original$/, UNC_DIRECTORY).apply(
-			/** @type {import("../../lib/Compiler")} */ (
-				/** @type {unknown} */ (compiler)
-			)
-		);
+		});
+		new ContextReplacementPlugin(/original$/, UNC_DIRECTORY).apply(compiler);
 		compiler.hooks.contextModuleFactory.call(contextModuleFactory);
-		const result = { resource: "/source/original", dependencies: [] };
+		/** @type {Pick<AfterContextResolveData, "resource" | "dependencies">} */
+		const resolved = { resource: "/source/original", dependencies: [] };
+		// only what the plugin reads
+		const result = /** @type {AfterContextResolveData} */ (resolved);
 
-		contextModuleFactory.hooks.afterResolve.call(result);
+		// the plugin taps synchronously, so the hook runs to completion here
+		contextModuleFactory.hooks.afterResolve.callAsync(result, () => {});
 
 		expect(result.resource).toBe(UNC_DIRECTORY);
 	});
 
 	it("keeps an absolute UNC context replacement from a callback", () => {
-		const contextModuleFactory = {
+		// only the hooks the plugin taps
+		const contextModuleFactory = /** @type {ContextModuleFactory} */ ({
 			hooks: {
-				beforeResolve: new SyncHook(["result"]),
-				afterResolve: new SyncHook(["result"])
+				beforeResolve: new AsyncSeriesWaterfallHook(["data"]),
+				afterResolve: new AsyncSeriesWaterfallHook(["data"])
 			}
-		};
-		const compiler = {
+		});
+		const compiler = /** @type {Compiler} */ ({
 			hooks: { contextModuleFactory: new SyncHook(["contextModuleFactory"]) },
 			inputFileSystem: {}
-		};
+		});
 		new ContextReplacementPlugin(/original$/, (result) => {
 			if ("resource" in result) result.resource = UNC_DIRECTORY;
-		}).apply(
-			/** @type {import("../../lib/Compiler")} */ (
-				/** @type {unknown} */ (compiler)
-			)
-		);
+		}).apply(compiler);
 		compiler.hooks.contextModuleFactory.call(contextModuleFactory);
-		const result = { resource: "/source/original", dependencies: [] };
+		/** @type {Pick<AfterContextResolveData, "resource" | "dependencies">} */
+		const resolved = { resource: "/source/original", dependencies: [] };
+		// only what the plugin reads
+		const result = /** @type {AfterContextResolveData} */ (resolved);
 
-		contextModuleFactory.hooks.afterResolve.call(result);
+		// the plugin taps synchronously, so the hook runs to completion here
+		contextModuleFactory.hooks.afterResolve.callAsync(result, () => {});
 
 		expect(result.resource).toEqual([UNC_DIRECTORY]);
 	});

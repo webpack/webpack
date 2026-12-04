@@ -7,6 +7,9 @@ const testDirectory = path.resolve(__dirname, "..");
 const fs = require("graceful-fs");
 const rimraf = require("rimraf");
 
+/** @import { Profiler as InspectorProfiler } from "inspector" */
+/** @import { TraceEventFields } from "../../lib/debug/ProfilingPlugin" */
+
 // Bun's Node `inspector` CPU profiler never resolves, hanging this test until timeout.
 const itSkipBun = process.versions.bun ? it.skip : it;
 
@@ -66,23 +69,22 @@ describe("Profiling Plugin", () => {
 					return done(new Error("Folder should be created."));
 				}
 
-				const data = require(finalPath);
+				const data = /** @type {TraceEventFields[]} */ (require(finalPath));
 
 				const maxTs = data.reduce(
-					(/** @type {number} */ max, /** @type {EXPECTED_ANY} */ entry) =>
-						Math.max(max, entry.ts),
+					(max, entry) => Math.max(max, /** @type {number} */ (entry.ts)),
 					0
 				);
-				const minTs = data[0].ts;
+				const minTs = /** @type {number} */ (data[0].ts);
 				const duration = maxTs - minTs;
 				expect(duration).toBeLessThan(
 					testDuration[0] * 1000000 + testDuration[1] / 1000
 				);
-				const cpuProfile = data.find(
-					(/** @type {EXPECTED_ANY} */ entry) => entry.name === "CpuProfile"
-				);
+				const cpuProfile = data.find((entry) => entry.name === "CpuProfile");
 				expect(cpuProfile).toBeTypeOf("object");
-				const profile = cpuProfile.args.data.cpuProfile;
+				const profile = /** @type {InspectorProfiler.Profile} */ (
+					cpuProfile?.args?.data?.cpuProfile
+				);
 				expect(profile.startTime).toBeGreaterThanOrEqual(minTs);
 				expect(profile.endTime).toBeLessThanOrEqual(maxTs);
 				done();
@@ -118,11 +120,11 @@ describe("Profiling Plugin", () => {
 			compiler.run((err) => {
 				if (err) return done(err);
 				// the trace is the first run's, written once
-				const data = JSON.parse(fs.readFileSync(finalPath, "utf8"));
+				const data = /** @type {TraceEventFields[]} */ (
+					JSON.parse(fs.readFileSync(finalPath, "utf8"))
+				);
 				expect(
-					data.filter(
-						(/** @type {EXPECTED_ANY} */ entry) => entry.name === "CpuProfile"
-					)
+					data.filter((entry) => entry.name === "CpuProfile")
 				).toHaveLength(1);
 				expect(runs).toBe(2);
 				compiler.close(done);

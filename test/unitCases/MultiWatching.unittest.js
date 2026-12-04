@@ -9,15 +9,17 @@ const MultiWatching = require("../../lib/watch/MultiWatching");
 /**
  * @returns {Watching} watching
  */
-const createWatching = () =>
-	/** @type {Watching} */ (
-		/** @type {unknown} */ ({
-			invalidate: jest.fn(),
-			suspend: jest.fn(),
-			resume: jest.fn(),
-			close: jest.fn()
-		})
-	);
+const createWatching = () => {
+	/** @type {Pick<Watching, "invalidate" | "suspend" | "resume" | "close">} */
+	const watching = {
+		invalidate: jest.fn(),
+		suspend: jest.fn(),
+		resume: jest.fn(),
+		close: jest.fn()
+	};
+	// MultiWatching only calls these
+	return /** @type {Watching} */ (watching);
+};
 
 /**
  * @returns {MultiCompiler} compiler

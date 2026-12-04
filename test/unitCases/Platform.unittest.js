@@ -3,16 +3,18 @@
 const { applyWebpackOptionsDefaults, getNormalizedWebpackOptions } =
 	require("../..").config;
 
+/** @import { Configuration } from "../../lib/index" */
+/** @import { PlatformTargetProperties } from "../../lib/config/target" */
+
 /**
- * @param {EXPECTED_ANY} target target option
- * @returns {EXPECTED_ANY} resolved platform target properties
+ * @param {Configuration["target"]} target target option
+ * @returns {PlatformTargetProperties} resolved platform target properties
  */
 const getPlatform = (target) => {
-	const normalized = getNormalizedWebpackOptions(
-		/** @type {EXPECTED_ANY} */ ({ target })
+	const normalized = getNormalizedWebpackOptions({ target });
+	return /** @type {PlatformTargetProperties} */ (
+		applyWebpackOptionsDefaults(normalized).platform
 	);
-	return applyWebpackOptionsDefaults(/** @type {EXPECTED_ANY} */ (normalized))
-		.platform;
 };
 
 describe("platform", () => {

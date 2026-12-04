@@ -97,7 +97,7 @@ describe("WatchDetection", () => {
 				});
 				const memfs = (compiler.outputFileSystem =
 					/** @type {import("../../").OutputFileSystem & import("memfs").IFs} */ (
-						/** @type {unknown} */ (createFsFromVolume(new Volume()))
+						createFsFromVolume(new Volume())
 					));
 				/** @type {(() => void) | null | undefined} */
 				let onChange;
@@ -204,7 +204,7 @@ describe("WatchDetection", () => {
 				}
 
 				/**
-				 * @param {unknown} err err
+				 * @param {NodeJS.ErrnoException | null} err err
 				 */
 				function handleError(err) {
 					if (err) done(err);
