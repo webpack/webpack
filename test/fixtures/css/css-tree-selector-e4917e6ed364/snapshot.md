@@ -1,0 +1,25 @@
+## tokenizes: tokens
+
+```
+colon[0,1] function[1,6|1,5] delim[6,7] ident[7,8] comma[8,9] right-parenthesis[9,10] left-curly-bracket[10,11] ident[11,16] colon[16,17] ident[17,20] right-curly-bracket[20,21] end=21
+```
+
+## parses: tree
+
+```
+Stylesheet[0,21]
+  rules: QualifiedRule[0,21] block[10,21]
+    prelude[0]: Colon[0,1] value=":"
+    prelude[1]: Function[1,10] name="host" name[1,5]
+      value[0]: Delim[6,7] value="."
+      value[1]: Ident[7,8] value="a"
+      value[2]: Comma[8,9] value=","
+    declarations: Declaration[11,20] name="color" name[11,16] value[17,20]
+      value: Ident[17,20] value="red"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+:host(.a,){color:red}
+```

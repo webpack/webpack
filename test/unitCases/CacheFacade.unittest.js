@@ -6,6 +6,7 @@ const CacheFacade = require("../../lib/cache/CacheFacade");
 const { ItemCacheFacade } = CacheFacade;
 
 /** @typedef {import("../../lib/cache/Cache").Data} Data */
+/** @typedef {import("../../lib/cache/CacheFacade").CallbackNormalErrorCache<string>} StringCallback */
 
 /**
  * @typedef {object} TestCacheOptions
@@ -60,6 +61,7 @@ describe("CacheFacade", () => {
 			const { cache, data } = createCache();
 			data.set("facade|id", "cached");
 			const facade = new CacheFacade(cache, "facade", "xxhash64");
+			/** @type {(callback: StringCallback) => void} */
 			const computer = jest.fn();
 			facade.provide("id", null, computer, (err, result) => {
 				expect(err).toBeNull();
@@ -75,7 +77,7 @@ describe("CacheFacade", () => {
 			facade.provide(
 				"id",
 				null,
-				(callback) => callback(null, "computed"),
+				(/** @type {StringCallback} */ callback) => callback(null, "computed"),
 				(err, result) => {
 					expect(err).toBeNull();
 					expect(result).toBe("computed");
@@ -91,7 +93,7 @@ describe("CacheFacade", () => {
 			facade.provide(
 				"id",
 				null,
-				(callback) => callback(null, "computed"),
+				(/** @type {StringCallback} */ callback) => callback(null, "computed"),
 				(err) => {
 					expect(/** @type {Error} */ (err).message).toBe("get failed");
 					done();
@@ -122,7 +124,7 @@ describe("CacheFacade", () => {
 			facade.provide(
 				"id",
 				null,
-				(callback) => callback(null, "computed"),
+				(/** @type {StringCallback} */ callback) => callback(null, "computed"),
 				(err) => {
 					expect(/** @type {Error} */ (err).message).toBe("store failed");
 					done();
@@ -136,6 +138,7 @@ describe("CacheFacade", () => {
 			const { cache, data } = createCache();
 			data.set("facade|id", "cached");
 			const facade = new CacheFacade(cache, "facade", "xxhash64");
+			/** @type {jest.Mock<string, [], void>} */
 			const computer = jest.fn(() => "computed");
 			await expect(facade.providePromise("id", null, computer)).resolves.toBe(
 				"cached"
@@ -165,6 +168,7 @@ describe("ItemCacheFacade", () => {
 		const { cache, data } = createCache();
 		data.set("item", "cached");
 		const item = new ItemCacheFacade(cache, "item", null);
+		/** @type {(callback: StringCallback) => void} */
 		const computer = jest.fn();
 		item.provide(computer, (err, result) => {
 			expect(err).toBeNull();
@@ -178,7 +182,7 @@ describe("ItemCacheFacade", () => {
 		const { cache, data } = createCache();
 		const item = new ItemCacheFacade(cache, "item", null);
 		item.provide(
-			(callback) => callback(null, "computed"),
+			(/** @type {StringCallback} */ callback) => callback(null, "computed"),
 			(err, result) => {
 				expect(err).toBeNull();
 				expect(result).toBe("computed");
@@ -192,6 +196,7 @@ describe("ItemCacheFacade", () => {
 		const { cache, data } = createCache();
 		data.set("item", "cached");
 		const item = new ItemCacheFacade(cache, "item", null);
+		/** @type {jest.Mock<string, [], void>} */
 		const computer = jest.fn(() => "computed");
 		await expect(item.providePromise(computer)).resolves.toBe("cached");
 		expect(computer).not.toHaveBeenCalled();

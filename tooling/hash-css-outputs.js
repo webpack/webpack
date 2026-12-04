@@ -98,6 +98,11 @@ const digest = (text) =>
 const diagnostics = (list) => (list || []).map(String);
 
 /**
+ * Node's own resolver, which `require` calls with the requiring module.
+ * @typedef {(this: Module, request: string, parent?: Module | null, isMain?: boolean, options?: { paths?: string[] }) => string} ResolveFilename
+ */
+
+/**
  * Hashes every stylesheet under every preset, and prints the map as JSON with
  * one entry per line, so `diff` names each output that moved.
  * @param {string} repo the checkout whose `lib/` prints
@@ -107,12 +112,15 @@ const main = async (repo) => {
 	const entry = path.join(repo, "lib/index.js");
 	// WHY: `cssMinify` reads the parser through `require("webpack")`, which must
 	// land in the checkout under test, linked or not.
-	const resolve = /** @type {EXPECTED_ANY} */ (Module)._resolveFilename;
-	/** @type {EXPECTED_ANY} */ (Module)._resolveFilename =
-		function _resolveFilename(
-			/** @type {string} */ request,
-			/** @type {EXPECTED_ANY[]} */ ...rest
-		) {
+	// `_resolveFilename` is Node's own, so its published types leave it out.
+	const NodeModule =
+		/** @type {typeof Module & { _resolveFilename: ResolveFilename }} */ (
+			Module
+		);
+	const resolve = NodeModule._resolveFilename;
+	NodeModule._resolveFilename =
+		/** @type {ResolveFilename} */
+		function _resolveFilename(request, ...rest) {
 			return request === "webpack"
 				? entry
 				: resolve.call(this, request, ...rest);

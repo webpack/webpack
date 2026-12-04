@@ -1,0 +1,32 @@
+## tokenizes: tokens
+
+```
+name[0,3] name[4,5] ,[5,6] name[6,7] ;[7,8] name[9,10] =[11,12] name[13,14] ;[14,15] end=15
+```
+
+## parses: tree
+
+```
+Program[0,15] sourceType="module"
+  body[0]: VariableDeclaration[0,8] kind="let"
+    declarations[0]: VariableDeclarator[4,5]
+      id: Identifier[4,5] name="a"
+    declarations[1]: VariableDeclarator[6,7]
+      id: Identifier[6,7] name="b"
+  body[1]: ExpressionStatement[9,15]
+    expression: AssignmentExpression[9,14] operator="="
+      left: Identifier[9,10] name="b"
+      right: Identifier[13,14] name="a"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+let a,b;b=a;
+```

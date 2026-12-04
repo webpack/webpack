@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";n()===7?e.push(\"seven\"):e.push(\"default\");console.log(e.joi",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

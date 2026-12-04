@@ -1,0 +1,30 @@
+## tokenizes: tokens
+
+```
+var[0,3] {[4,5] name[5,6] :[6,7] name[8,9] }[9,10] =[11,12] {[13,14] }[14,15] ;[15,16] end=16
+```
+
+## parses: tree
+
+```
+Program[0,16] sourceType="module"
+  body: VariableDeclaration[0,16] kind="var"
+    declarations: VariableDeclarator[4,15]
+      id: ObjectPattern[4,10]
+        properties: Property[5,9] kind="init"
+          key: Identifier[5,6] name="b"
+          value: Identifier[8,9] name="a"
+      init: ObjectExpression[13,15]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+var{b:a}={};
+```

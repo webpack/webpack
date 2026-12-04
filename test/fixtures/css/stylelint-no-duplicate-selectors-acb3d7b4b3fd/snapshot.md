@@ -1,0 +1,17 @@
+## tokenizes: tokens
+
+```
+ident[0,1] comma[1,2] whitespace[2,3] ident[3,4] whitespace[4,5] left-curly-bracket[5,6] right-curly-bracket[6,7] end=7
+```
+
+## parses: tree
+
+```
+Stylesheet[0,7]
+  rules: QualifiedRule[0,7] block[5,7]
+    prelude[0]: Ident[0,1] value="b"
+    prelude[1]: Comma[1,2] value=","
+    prelude[2]: Whitespace[2,3] value=" "
+    prelude[3]: Ident[3,4] value="b"
+    prelude[4]: Whitespace[4,5] value=" "
+```

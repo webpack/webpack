@@ -6,6 +6,13 @@ const { fixture } = require("../../helpers/fixture");
 
 /** @typedef {typeof import("../../../lib/javascript/syntax-parser")} ParserExports */
 /** @typedef {Partial<import("../../../lib/javascript/syntax-parser").Options>} PortOptions */
+/** @typedef {import("../../../lib/javascript/syntax-parser").CollectedComment} CollectedComment */
+/** @typedef {import("../../../lib/javascript/syntax-parser").Token} Token */
+/** @typedef {import("../../../lib/javascript/syntax-tokenizer").Tokenizer} Tokenizer */
+/** @typedef {(parser: Tokenizer) => void} ContextReader how a plugin's context reads its next token */
+/** @typedef {import("../../helpers/javascriptParse").PlainData} PlainData */
+/** @typedef {{ error: string, pos: number | undefined, loc: PlainData, raisedAt: number | undefined }} ErrorOutcome a thrown error as plain data */
+/** @typedef {{ type: string, value: string, start: number, end: number }} CommentFields the fields acorn's and the lazy comments share */
 
 const acorn = require("acorn");
 const { parse, parseEstree, plain } = require("../../helpers/javascriptParse");
@@ -19,8 +26,11 @@ const {
 	tokTypes
 } = require("../../../lib/javascript/syntax-parser");
 
-// acorn's exports have the shape of ours, which is what the port promises
-const acornPort = /** @type {ParserExports} */ (/** @type {unknown} */ (acorn));
+/**
+ * acorn's exports, whose classes have the shape of ours, which is what the port promises.
+ * @typedef {typeof acorn & Pick<ParserExports, "Parser" | "TokContext" | "Position">} AcornExports
+ */
+const acornPort = /** @type {AcornExports} */ (acorn);
 
 describe("WebpackParser", () => {
 	describe("token context (finishToken exprAllowed)", () => {
@@ -98,7 +108,7 @@ describe("WebpackParser", () => {
 	describe("tokenizer cold paths (ported from acorn)", () => {
 		/**
 		 * @param {string} code source
-		 * @param {object=} options extra parse options
+		 * @param {import("../../helpers/javascriptParse").EstreeParseOptions=} options extra parse options
 		 * @returns {import("estree").Literal} the sole declarator's literal init
 		 */
 		const literal = (code, options) => {
@@ -156,12 +166,12 @@ describe("WebpackParser", () => {
 });
 
 /**
- * @param {unknown} err what a tokenizer threw
- * @returns {unknown} its message and where it was raised, as plain data
+ * @param {ThrownValue} err what a tokenizer threw
+ * @returns {ErrorOutcome} its message and where it was raised, as plain data
  */
 const errorOutcome = (err) => {
 	const error =
-		/** @type {Error & { pos?: number, loc?: unknown, raisedAt?: number }} */ (
+		/** @type {Error & { pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} */ (
 			err
 		);
 	return {
@@ -178,17 +188,17 @@ const errorOutcome = (err) => {
  * @param {typeof Parser} parser the parser class whose tokenizer to run
  * @param {string} source the program text
  * @param {PortOptions} options tokenizer options
- * @returns {unknown} the outcome as plain data
+ * @returns {PlainData | ErrorOutcome} the outcome as plain data
  */
 const tokenized = (parser, source, options) => {
-	/** @type {unknown[]} */
+	/** @type {CollectedComment[]} */
 	const comments = [];
-	/** @type {unknown[]} */
+	/** @type {Token[]} */
 	const tokens = [];
 	try {
 		for (const token of parser.tokenizer(source, {
 			...options,
-			onComment: /** @type {EXPECTED_ANY} */ (comments)
+			onComment: comments
 		})) {
 			tokens.push(token);
 		}
@@ -203,7 +213,7 @@ const tokenized = (parser, source, options) => {
  * than the tokenizer's guess decides some contexts, or the error it threw.
  * @param {string} source the program text
  * @param {PortOptions} options parse options
- * @returns {unknown} the outcome as plain data
+ * @returns {PlainData | ErrorOutcome} the outcome as plain data
  */
 const parsedTokens = (source, options) => {
 	/** @type {import("../../../lib/javascript/syntax-parser").Token[]} */
@@ -226,10 +236,10 @@ const parsedTokens = (source, options) => {
  * The tokens acorn's full parse reports through `onToken`, or the error it threw.
  * @param {string} source the program text
  * @param {PortOptions} options parse options
- * @returns {unknown} the outcome as plain data
+ * @returns {PlainData | ErrorOutcome} the outcome as plain data
  */
 const acornTokens = (source, options) => {
-	/** @type {unknown[]} */
+	/** @type {acorn.Token[]} */
 	const tokens = [];
 	try {
 		acorn.parse(
@@ -246,15 +256,12 @@ const acornTokens = (source, options) => {
 };
 
 /**
- * @param {unknown[]} comments collected comments
- * @returns {unknown[]} the fields acorn's and the lazy comments share
+ * @param {CommentFields[]} comments collected comments
+ * @returns {CommentFields[]} the fields acorn's and the lazy comments share
  */
 const commentFields = (comments) =>
 	comments.map((comment) => {
-		const { type, value, start, end } =
-			/** @type {{ type: string, value: string, start: number, end: number }} */ (
-				comment
-			);
+		const { type, value, start, end } = comment;
 		return { type, value, start, end };
 	});
 
@@ -265,12 +272,12 @@ const commentFields = (comments) =>
  * @param {string} source the program text
  * @param {PortOptions} options tokenizer options
  * @param {boolean} collect whether to collect comments lazily
- * @returns {unknown} the outcome as plain data
+ * @returns {PlainData | ErrorOutcome} the outcome as plain data
  */
 const tokenizedByWebpack = (source, options, collect) => {
-	/** @type {unknown[]} */
+	/** @type {CollectedComment[]} */
 	const comments = [];
-	/** @type {unknown[]} */
+	/** @type {Token[]} */
 	const tokens = [];
 	try {
 		for (const token of WebpackParser.tokenizer(
@@ -1016,6 +1023,7 @@ describe("Parser.tokenizer", () => {
 	describe("tokenizes like acorn", () => {
 		for (const [group, sources] of Object.entries(TOKENIZER_SOURCES)) {
 			it(`for ${group} under every option set`, () => {
+				/** @type {{ parser: string, source: string, options: string, ours: PlainData | ErrorOutcome, theirs: PlainData | ErrorOutcome }[]} */
 				const differences = [];
 				for (const source of sources) {
 					for (const [name, options] of TOKENIZER_OPTION_SETS) {
@@ -1034,7 +1042,7 @@ describe("Parser.tokenizer", () => {
 						// without ranges and locations can compare
 						if (options.locations || options.ranges) continue;
 						const expected =
-							/** @type {{ tokens?: unknown[], comments: unknown[] }} */ (
+							/** @type {{ tokens?: PlainData[], comments: CommentFields[] }} */ (
 								theirs
 							);
 						for (const [
@@ -1080,6 +1088,7 @@ describe("Parser.tokenizer", () => {
 					"parser-tokenizer-parser-decided-contexts-should-report-the-same-tokens-as-acorn-4"
 				)
 			];
+			/** @type {{ source: string, options: PortOptions, ours: PlainData | ErrorOutcome, theirs: PlainData | ErrorOutcome }[]} */
 			const differences = [];
 			for (const source of sources) {
 				for (const options of /** @type {PortOptions[]} */ ([
@@ -1250,31 +1259,27 @@ describe("Parser.tokenizer", () => {
 				"javascript",
 				"parser-tokenizer-token-stream-should-hand-comments-and-tokens-to-callbacks-like"
 			);
+			/** @typedef {{ line: number, column: number }} Place */
+			/** @typedef {{ ecmaVersion: "latest", locations: boolean, onComment: (block: boolean, text: string, start: number, end: number, startLoc?: Place | null, endLoc?: Place | null) => void, onToken: (token: Token | acorn.Token) => void }} CallbackOptions */
 			/**
-			 * @param {(source: string, options: EXPECTED_ANY) => unknown} parse what parses it, ours or acorn's
-			 * @returns {unknown[]} each callback's arguments, in call order
+			 * @template T
+			 * @param {(source: string, options: CallbackOptions) => T} parse what parses it, ours or acorn's
+			 * @returns {PlainData[]} each callback's arguments, in call order
 			 */
 			const calls = (parse) => {
-				/** @type {unknown[]} */
+				/** @type {(string | boolean | number | Token | acorn.Token | Place | null | undefined)[][]} */
 				const seen = [];
 				parse(source, {
 					ecmaVersion: "latest",
 					locations: true,
-					onComment: (
-						/** @type {boolean} */ block,
-						/** @type {string} */ text,
-						/** @type {number} */ start,
-						/** @type {number} */ end,
-						/** @type {unknown} */ startLoc,
-						/** @type {unknown} */ endLoc
-					) => {
+					onComment: (block, text, start, end, startLoc, endLoc) => {
 						seen.push(["comment", block, text, start, end, startLoc, endLoc]);
 					},
-					onToken: (/** @type {unknown} */ token) => {
+					onToken: (token) => {
 						seen.push(["token", token]);
 					}
 				});
-				return /** @type {unknown[]} */ (plain(seen));
+				return /** @type {PlainData[]} */ (plain(seen));
 			};
 			expect(calls(parseEstree)).toEqual(calls(acorn.parse));
 			expect(calls(parseEstree).slice(0, 2)).toEqual([
@@ -1295,7 +1300,7 @@ describe("Parser.tokenizer", () => {
 		});
 
 		it("should show onTokenRead the parser at each token", () => {
-			/** @type {[string, unknown][]} */
+			/** @type {[string, Tokenizer["value"]][]} */
 			const seen = [];
 			parseEstree(
 				fixture(
@@ -1358,7 +1363,7 @@ describe("Parser.tokenizer", () => {
 		 * @param {typeof Parser} parser the parser class to extend
 		 * @param {typeof TokContext} Context that parser's context class
 		 * @param {boolean} preserveSpace whether the context keeps whitespace
-		 * @param {((parser: EXPECTED_ANY) => void)=} override its own reader
+		 * @param {ContextReader=} override its own reader
 		 * @returns {typeof Parser} the subclass
 		 */
 		const inContext = (parser, Context, preserveSpace, override) =>
@@ -1372,7 +1377,7 @@ describe("Parser.tokenizer", () => {
 			};
 
 		it("should leave a plugin's own contexts to acorn's nextToken", () => {
-			/** @type {[string, boolean, ((parser: EXPECTED_ANY) => void) | undefined][]} */
+			/** @type {[string, boolean, ContextReader | undefined][]} */
 			const contexts = [
 				// whitespace kept: no skip runs before readToken
 				[
@@ -1443,9 +1448,9 @@ describe("Parser.tokenizer", () => {
 		});
 
 		it("should report tokens into an array as acorn does", () => {
-			/** @type {unknown[]} */
+			/** @type {Token[]} */
 			const ours = [];
-			/** @type {unknown[]} */
+			/** @type {acorn.Token[]} */
 			const theirs = [];
 			[
 				...Parser.tokenizer(
@@ -1455,7 +1460,7 @@ describe("Parser.tokenizer", () => {
 					),
 					{
 						ecmaVersion: "latest",
-						onToken: /** @type {EXPECTED_ANY} */ (ours)
+						onToken: ours
 					}
 				)
 			];
@@ -1467,7 +1472,7 @@ describe("Parser.tokenizer", () => {
 					),
 					{
 						ecmaVersion: "latest",
-						onToken: /** @type {EXPECTED_ANY} */ (theirs)
+						onToken: theirs
 					}
 				)
 			];

@@ -19,7 +19,14 @@ const {
 } = require("../../lib/loaders/validatedLoaderOptions");
 
 /** @typedef {import("../../lib/Compilation")} Compilation */
-/** @typedef {import("../../lib/Compiler")} Compiler */
+/** @typedef {import("../../lib/loaders/validatedLoaderOptions").Schema} Schema */
+/** @typedef {jest.Mock<void, Parameters<Parameters<typeof validateLoaderOptions>[3]>, void>} ValidateMock */
+
+const Compiler = require("../../lib/Compiler");
+const { applyWebpackOptionsDefaults } = require("../../lib/config/defaults");
+const {
+	getNormalizedWebpackOptions
+} = require("../../lib/config/normalization");
 
 const root = path.resolve(
 	__dirname,
@@ -42,25 +49,25 @@ const countValidations = () =>
 
 /**
  * @param {Compiler} compiler compiler
- * @returns {Compilation} a stand-in compilation of the compiler
+ * @returns {Compilation} a compilation of the compiler
  */
 const fakeCompilation = (compiler) =>
-	/** @type {Compilation} */ (
-		/** @type {unknown} */ ({ compiler, outputOptions: { hashFunction: HASH } })
-	);
+	compiler.createCompilation(compiler.newCompilationParams());
 
 /**
- * @returns {Compiler} a stand-in compiler
+ * @returns {Compiler} a compiler hashing with `HASH`
  */
 const fakeCompiler = () => {
-	/** @type {{ root?: unknown }} */
-	const compiler = {};
-	compiler.root = compiler;
-	return /** @type {Compiler} */ (/** @type {unknown} */ (compiler));
+	const options = getNormalizedWebpackOptions({
+		output: { hashFunction: HASH }
+	});
+	applyWebpackOptionsDefaults(options);
+	return new Compiler(root, options);
 };
 
 describe("loader options validation", () => {
 	describe("getValidationKey", () => {
+		/** @type {Schema} */
 		const schema = { type: "object" };
 
 		it("gives the same key for the same content", () => {
@@ -97,7 +104,8 @@ describe("loader options validation", () => {
 		});
 
 		it("gives no key for what is not plain data", () => {
-			/** @type {Record<string, unknown>} */
+			/** @typedef {{ self?: Cyclic }} Cyclic */
+			/** @type {Cyclic} */
 			const cyclic = {};
 			cyclic.self = cyclic;
 
@@ -146,10 +154,12 @@ describe("loader options validation", () => {
 	});
 
 	describe("validateLoaderOptions", () => {
+		/** @type {Schema} */
 		const schema = { type: "object" };
 
 		it("validates the same options once per compilation and compiler", () => {
 			const compiler = fakeCompiler();
+			/** @type {ValidateMock} */
 			const validate = jest.fn();
 			const options = { a: 1 };
 
@@ -172,6 +182,7 @@ describe("loader options validation", () => {
 
 		it("validates options that are not plain data on every call", () => {
 			const compilation = fakeCompilation(fakeCompiler());
+			/** @type {ValidateMock} */
 			const validate = jest.fn();
 			const options = { test: /a/ };
 
@@ -184,6 +195,7 @@ describe("loader options validation", () => {
 
 		it("validates an options object again after a loader changes it", () => {
 			const compilation = fakeCompilation(fakeCompiler());
+			/** @type {ValidateMock} */
 			const validate = jest.fn();
 			/** @type {{ name: string | number }} */
 			const options = { name: "a" };
@@ -197,7 +209,8 @@ describe("loader options validation", () => {
 
 		it("validates invalid options every time", () => {
 			const compilation = fakeCompilation(fakeCompiler());
-			const validate = jest.fn(() => {
+			/** @type {ValidateMock} */
+			const validate = jest.fn().mockImplementation(() => {
 				throw new Error("invalid");
 			});
 

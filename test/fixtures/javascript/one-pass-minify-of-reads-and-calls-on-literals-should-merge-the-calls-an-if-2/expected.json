@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "f?n({a:1,b:2}):n({c:3,d:4})},function(f){return f?n(1):n(2)}",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

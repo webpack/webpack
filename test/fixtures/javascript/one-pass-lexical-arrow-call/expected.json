@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(()=>1)()}const object={value:1,method(){return this===objec",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

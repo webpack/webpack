@@ -94,7 +94,7 @@ const invariantFindings = (syntax, sources) => {
 	 */
 	const print = (label, source, presets = Infinity) =>
 		syntax.printers(source).slice(0, presets).map((printer) => {
-			/** @type {unknown} */
+			/** @type {ThrownValue} */
 			let overflow;
 			/**
 			 * @param {(text: string) => string} read a print

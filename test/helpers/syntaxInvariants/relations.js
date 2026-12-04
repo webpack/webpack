@@ -16,7 +16,7 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 
 /**
- * @param {EXPECTED_ANY} error what a tool threw, which can be any value
+ * @param {ThrownValue} error what a tool threw, which can be any value
  * @returns {string} the first line of what it says
  */
 const thrownText = (error) => {

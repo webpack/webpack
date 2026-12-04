@@ -52,12 +52,14 @@ module.exports = class EventSource {
 	}
 
 	// eslint-disable-next-line accessor-pairs
-	set onopen(/** @type {unknown} */ value) {
+	set onopen(/** @type {(() => void) | null} */ value) {
 		throw new Error("not implemented");
 	}
 
 	// eslint-disable-next-line accessor-pairs
-	set onmessage(/** @type {unknown} */ value) {
+	set onmessage(
+		/** @type {((event: { data: string }) => void) | null} */ value
+	) {
 		throw new Error("not implemented");
 	}
 };

@@ -31,6 +31,8 @@ const {
 } = require("../../../tooling/generate-css-data");
 
 /** @import { SyntaxNode } from "../../../tooling/generate-css-data" */
+/** @import { CompatStatement as BcdCompat, Identifier as BcdNode } from "@mdn/browser-compat-data" */
+/** @typedef {{ initial: string | string[], syntax: string }} MdnProperty an `mdn-data` property, as far as generation reads it */
 
 /**
  * A one-line spelling of a parsed tree, so a case states the shape it expects
@@ -948,20 +950,28 @@ describe("CssValueSyntax", () => {
 		});
 
 		it("takes a property's keyword only where its own grammar names one, past bcd's own `__compat`", () => {
-			// Cast because bcd's tree is recursive where `BcdNode` names only its
-			// own `__compat`, so a stub holding sub-features is not one literally.
-			const tree = /** @type {EXPECTED_ANY} */ ({
-				__compat: { support: {}, source_file: "css/types/color.json" },
-				display: {
-					__compat: { support: {} },
-					flex: {
-						__compat: { support: {}, source_file: "css/types/color.json" }
-					},
-					is_transitionable: {
-						__compat: { support: {}, source_file: "css/types/color.json" }
-					}
+			/**
+			 * @param {BcdCompat} compat the node's own row
+			 * @param {Record<string, BcdNode>=} children its sub-features
+			 * @returns {BcdNode} a bcd node holding both
+			 */
+			const node = (compat, children = {}) =>
+				Object.assign({ __compat: compat }, children);
+			const tree = node(
+				{ support: {}, source_file: "css/types/color.json" },
+				{
+					display: node(
+						{ support: {}, source_file: "css/properties/display.json" },
+						{
+							flex: node({ support: {}, source_file: "css/types/color.json" }),
+							is_transitionable: node({
+								support: {},
+								source_file: "css/types/color.json"
+							})
+						}
+					)
 				}
-			});
+			);
 			expect(
 				collectValueSupport([], tree).map(([spelling]) => spelling)
 			).toEqual(["display flex"]);
@@ -1002,7 +1012,7 @@ describe("CssValueSyntax", () => {
 			[
 				"a supplemented initial the dataset now states itself",
 				"text-align",
-				(/** @type {EXPECTED_ANY} */ entry) => {
+				(/** @type {MdnProperty} */ entry) => {
 					entry.initial = "start";
 				},
 				/drop it from SUPPLEMENT\.initialValueKeywords/
@@ -1010,7 +1020,7 @@ describe("CssValueSyntax", () => {
 			[
 				"a slot keyword the dataset no longer accepts",
 				"flex-wrap",
-				(/** @type {EXPECTED_ANY} */ entry) => {
+				(/** @type {MdnProperty} */ entry) => {
 					entry.syntax = "nowrap | [ wrap | wrap-reverse ]";
 				},
 				/unmergeableSlotKeywords: flex-wrap does not accept balance/
@@ -1018,10 +1028,9 @@ describe("CssValueSyntax", () => {
 		])("fails generation on %s", async (_why, name, stale, message) => {
 			// A `SUPPLEMENT` entry states what no dataset does; once one does, the
 			// entry is stale and generation has to say so rather than emit it twice.
-			const properties =
-				/** @type {Record<string, { initial: string | string[], syntax: string }>} */ (
-					/** @type {unknown} */ (require("mdn-data/css/properties.json"))
-				);
+			const properties = /** @type {Record<string, MdnProperty>} */ (
+				require("mdn-data/css/properties.json")
+			);
 
 			const entry = properties[name];
 			const before = { ...entry };

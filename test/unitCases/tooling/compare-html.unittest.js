@@ -2,6 +2,15 @@
 
 const CACHE_NAME = "html-tool-comparison";
 
+/** @import { HtmlPackages } from "../../../tooling/compare-html-tools" */
+/** @import { PackageLoader } from "../../../tooling/compare-tools-harness" */
+
+/**
+ * A node of the parse5 stand-in, with what is read off it.
+ * @typedef {{ nodeName: string, tagName?: string, namespaceURI?: string, attrs?: { name: string, value: string, prefix?: string }[], childNodes?: Parse5Node[], content?: Parse5Node, name?: string, publicId?: string, systemId?: string, value?: string, data?: string, sourceCodeLocation?: { startOffset: number, endOffset: number } }} Parse5Node
+ */
+
+/** @type {jest.Mock<Promise<string>, [], void>} */
 const installed = jest.fn(() => Promise.resolve(CACHE_NAME));
 
 // A real install would `npm ci` the corpus into a contributor's cache, and
@@ -10,12 +19,19 @@ const installed = jest.fn(() => Promise.resolve(CACHE_NAME));
 const mockParse5 = { parse: jest.fn() };
 
 jest.mock("../../../tooling/compare-tools-harness", () => {
+	/** @type {typeof import("../../../tooling/compare-tools-harness")} */
 	const actual = jest.requireActual("../../../tooling/compare-tools-harness");
 	return {
 		...actual,
 		installPackages: installed,
-		loaderFor: (/** @type {string} */ cache) => (/** @type {string} */ name) =>
-			name === "parse5" ? mockParse5 : actual.loaderFor(cache)(name)
+		loaderFor:
+			(/** @type {string} */ cache) =>
+			(/** @type {keyof HtmlPackages} */ name) =>
+				name === "parse5"
+					? mockParse5
+					: /** @type {(cache: string) => PackageLoader<HtmlPackages>} */ (
+							actual.loaderFor
+						)(cache)(name)
 	};
 });
 
@@ -275,9 +291,9 @@ describe("compare-html-tools — agreeing with parse5", () => {
 	/**
 	 * @param {string} name a tag name
 	 * @param {string} namespaceURI its namespace
-	 * @param {EXPECTED_ANY[]} childNodes its children
+	 * @param {Parse5Node[]} childNodes its children
 	 * @param {{ name: string, value: string, prefix?: string }[]} attrs its attributes
-	 * @returns {EXPECTED_ANY} a parse5 element
+	 * @returns {Parse5Node} a parse5 element
 	 */
 	const element = (name, namespaceURI, childNodes, attrs = []) => ({
 		nodeName: name,
@@ -290,7 +306,7 @@ describe("compare-html-tools — agreeing with parse5", () => {
 	/**
 	 * What parse5 builds for the document below, its `<p>` holding `id`.
 	 * @param {string} id the paragraph's `id`
-	 * @returns {EXPECTED_ANY} the parse5 document
+	 * @returns {Parse5Node} the parse5 document
 	 */
 	const parsed = (id) => ({
 		nodeName: "#document",

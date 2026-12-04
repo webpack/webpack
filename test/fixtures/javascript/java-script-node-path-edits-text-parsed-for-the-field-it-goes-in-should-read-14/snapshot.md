@@ -1,0 +1,27 @@
+## tokenizes: tokens
+
+```
+switch[0,6] ([6,7] name[7,8] )[8,9] {[9,10] case[10,14] num[15,16] :[16,17] }[17,18] end=18
+```
+
+## parses: tree
+
+```
+Program[0,18] sourceType="module"
+  body: SwitchStatement[0,18]
+    discriminant: Identifier[7,8] name="a"
+    cases: SwitchCase[10,17]
+      test: Literal[15,16] value=1 raw="1"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+switch(a){case 1:}
+```

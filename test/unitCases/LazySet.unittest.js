@@ -6,6 +6,7 @@ const LazySet = require("../../lib/util/LazySet");
 describe("LazySet", () => {
 	it("should not allocate a backing set for empty reads or queued inputs", () => {
 		/** @type {LazySet<string>} */
+		/** @type {LazySet<string>} */
 		const sut = new LazySet();
 		expect(sut.size).toBe(0);
 		expect(sut.has("a")).toBe(false);
@@ -18,6 +19,7 @@ describe("LazySet", () => {
 	});
 
 	it("should keep an iterator opened on an empty set live", () => {
+		/** @type {LazySet<string>} */
 		/** @type {LazySet<string>} */
 		const sut = new LazySet();
 		const entries = sut.entries();
@@ -37,6 +39,7 @@ describe("LazySet", () => {
 
 	it("should round-trip empty and queued sets", async () => {
 		const { buffersSerializer } = webpack.util.serialization;
+		/** @type {LazySet<string>} */
 		/** @type {LazySet<string>} */
 		const sut = new LazySet();
 		const empty = await buffersSerializer.serialize(sut, {});
@@ -100,12 +103,14 @@ describe("LazySet", () => {
 	});
 
 	it("should merge a set that only ever queued plain iterables", () => {
+		/** @type {LazySet<string>} */
 		const sut = new LazySet();
 		sut.addAll(new Set(["a", "b"]));
 		expect(sut.size).toBe(2);
 	});
 
 	it("should merge a set that only ever queued lazy sets", () => {
+		/** @type {LazySet<string>} */
 		const sut = new LazySet();
 		sut.addAll(new LazySet(["a", "b"]));
 		expect(sut.size).toBe(2);
@@ -118,6 +123,7 @@ describe("LazySet", () => {
 		first.addAll(shared);
 		const second = new LazySet(["b"]);
 		second.addAll(shared);
+		/** @type {LazySet<string>} */
 		const sut = new LazySet();
 		sut.addAll(first);
 		sut.addAll(second);
@@ -132,6 +138,7 @@ describe("LazySet", () => {
 
 	it("should see an item added to a queued lazy set before the merge", () => {
 		const inner = new LazySet(["a"]);
+		/** @type {LazySet<string>} */
 		const sut = new LazySet();
 		sut.addAll(inner);
 		inner.add("b");
@@ -140,6 +147,7 @@ describe("LazySet", () => {
 
 	it("should queue the iterables of a lazy set that holds no item of its own", () => {
 		const queued = new Set(["a"]);
+		/** @type {LazySet<string>} */
 		const inner = new LazySet();
 		inner.addAll(queued);
 		const sut = new LazySet(["b"]);
@@ -150,9 +158,11 @@ describe("LazySet", () => {
 	});
 
 	it("should queue a lazy set that was merged before it was added", () => {
+		/** @type {LazySet<string>} */
 		const inner = new LazySet();
 		inner.addAll(new Set(["a"]));
 		expect(inner.size).toBe(1);
+		/** @type {LazySet<string>} */
 		const sut = new LazySet();
 		sut.addAll(inner);
 		expect(sut._toMerge).toContain(inner._set);
@@ -174,17 +184,22 @@ describe("LazySet", () => {
 		middle.addAll(leaf);
 		const top = new LazySet(["c"]);
 		top.addAll(middle);
+		/** @type {LazySet<string>} */
 		const sut = new LazySet();
 		sut.addAll(top);
 		expect([...sut].sort()).toStrictEqual(["a", "b", "c"]);
 	});
 
 	it("should report emptiness once something is queued", () => {
-		expect(new LazySet()._isEmpty()).toBe(true);
+		/** @type {LazySet<string>} */
+		const empty = new LazySet();
+		expect(empty._isEmpty()).toBe(true);
 		expect(new LazySet(["a"])._isEmpty()).toBe(false);
+		/** @type {LazySet<string>} */
 		const queued = new LazySet();
 		queued.addAll(new Set(["a"]));
 		expect(queued._isEmpty()).toBe(false);
+		/** @type {LazySet<string>} */
 		const nested = new LazySet();
 		nested.addAll(new LazySet(["a"]));
 		expect(nested._isEmpty()).toBe(false);

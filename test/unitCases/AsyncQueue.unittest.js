@@ -168,6 +168,7 @@ describe("AsyncQueue", () => {
 		let maxActive = 0;
 		/** @type {string[]} */
 		const order = [];
+		/** @type {AsyncQueue<number, number, number>} */
 		const parent = new AsyncQueue({
 			name: "parent",
 			parallelism: 1,
@@ -177,6 +178,7 @@ describe("AsyncQueue", () => {
 				callback(null, item);
 			}
 		});
+		/** @type {AsyncQueue<string, string, string>} */
 		const child = new AsyncQueue({
 			name: "child",
 			parent,

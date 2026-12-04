@@ -1,0 +1,43 @@
+## tokenizes: tokens
+
+```
+function[0,8] name[9,10] ([10,11] name[11,12] )[12,13] {[13,14] var[14,17] name[18,19] =[19,20] ([20,21] name[21,22] ,[22,23] num[23,24] )[24,25] ;[25,26] return[26,32] name[33,34] ,[34,35] num[35,36] }[36,37] end=37
+```
+
+## parses: tree
+
+```
+Program[0,37] sourceType="module"
+  body: FunctionDeclaration[0,37]
+    id: Identifier[9,10] name="f"
+    params: Identifier[11,12] name="a"
+    body: BlockStatement[13,37]
+      body[0]: VariableDeclaration[14,26] kind="var"
+        declarations: VariableDeclarator[18,25]
+          id: Identifier[18,19] name="b"
+          init: SequenceExpression[21,24]
+            expressions[0]: Identifier[21,22] name="a"
+            expressions[1]: Literal[23,24] value=1 raw="1"
+      body[1]: ReturnStatement[26,36]
+        argument: SequenceExpression[33,36]
+          expressions[0]: Identifier[33,34] name="b"
+          expressions[1]: Literal[35,36] value=2 raw="2"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function f(a){var b=(a,1);return b,2}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
+
+```
+function f(a){return 2}
+```

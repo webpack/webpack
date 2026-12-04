@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv } from "../../../../" */
 
 const PLUGIN_NAME = "BuildTreePlugin";
 
@@ -48,7 +48,7 @@ const buildTree = (source) => {
 	fs.symlinkSync("dog.png", path.join(source, "links/*.png"), "file");
 };
 
-/** @type {(env: unknown, argv: { testPath: string }) => Configuration} */
+/** @type {(env: ConfigurationEnv | undefined, argv: { testPath: string }) => Configuration} */
 module.exports = (env, { testPath }) => {
 	const source = `${testPath}-source`;
 	return {

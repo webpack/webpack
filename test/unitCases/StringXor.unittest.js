@@ -1,8 +1,7 @@
 "use strict";
 
+const Hash = require("../../lib/util/Hash");
 const StringXor = require("../../lib/util/StringXor");
-
-/** @import Hash from "../../lib/util/Hash" */
 
 /**
  * @param {StringXor} xor xor accumulator
@@ -56,17 +55,23 @@ describe("StringXor", () => {
 		it("should feed the buffered value into the hash", () => {
 			const xor = new StringXor();
 			xor.add("hello");
-			const update = jest.fn();
-			const hash = /** @type {Hash} */ (/** @type {unknown} */ ({ update }));
+			const hash = new Hash();
+			/** @type {jest.Mock<Hash, [string | Buffer], Hash>} */
+			const update = jest.fn((_data) => hash);
+			hash.update = update;
 			xor.updateHash(hash);
 			expect(update).toHaveBeenCalledTimes(1);
-			expect(update.mock.calls[0][0].toString("latin1")).toBe("hello");
+			expect(
+				/** @type {Buffer} */ (update.mock.calls[0][0]).toString("latin1")
+			).toBe("hello");
 		});
 
 		it("should do nothing when no string was added", () => {
 			const xor = new StringXor();
-			const update = jest.fn();
-			const hash = /** @type {Hash} */ (/** @type {unknown} */ ({ update }));
+			const hash = new Hash();
+			/** @type {jest.Mock<Hash, [string | Buffer], Hash>} */
+			const update = jest.fn((_data) => hash);
+			hash.update = update;
 			xor.updateHash(hash);
 			expect(update).not.toHaveBeenCalled();
 		});

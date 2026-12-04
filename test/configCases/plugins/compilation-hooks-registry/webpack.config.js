@@ -17,21 +17,17 @@ module.exports = {
 
 						// a compilation from another webpack copy fails instanceof but is accepted by class name
 						const ForeignCompilation = class Compilation {};
-						const foreign =
-							/** @type {Compilation} */
-							(/** @type {unknown} */ (new ForeignCompilation()));
+						const foreign = new ForeignCompilation();
 						expect(foreign).not.toBeInstanceOf(Compilation);
 						expect(() =>
+							// @ts-expect-error a `Compilation` of another webpack copy, on purpose
 							DefinePlugin.getCompilationHooks(foreign)
 						).not.toThrow();
 
-						for (const value of /** @type {Compilation[]} */ (
-							/** @type {unknown[]} */ ([
-								null,
-								{ hooks: {} },
-								Object.create(null)
-							])
-						)) {
+						/** @type {(null | { hooks: Record<string, never> })[]} */
+						const notCompilations = [null, { hooks: {} }, Object.create(null)];
+						for (const value of notCompilations) {
+							// @ts-expect-error no compilation, on purpose
 							expect(() => DefinePlugin.getCompilationHooks(value)).toThrow(
 								"The 'compilation' argument must be an instance of Compilation"
 							);

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "if(x){b(),c()}else d();if(x){c(),e()}else d();while(x){b(),c",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

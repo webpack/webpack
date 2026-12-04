@@ -8,6 +8,18 @@ const testDirectory = path.resolve(__dirname, "..");
 
 /** @typedef {import("../../lib/cache/PackFileCacheStrategy")} PackFileCacheStrategy */
 /** @typedef {import("../../lib/serialization/ObjectMiddleware").ObjectDeserializerContext} ObjectDeserializerContext */
+/** @typedef {import("../../lib/serialization/types").ComplexSerializableType} ComplexSerializableType */
+/** @typedef {import("../../lib/serialization/types").PrimitiveSerializableType} PrimitiveSerializableType */
+/** @typedef {import("../../lib/serialization/SerializerMiddleware").LazyTarget} LazyTarget */
+/** @typedef {import("../../lib/logging/Logger").Logger} Logger */
+/** @typedef {import("../../lib/errors/WebpackError")} WebpackError */
+// The classes the strategy keeps to itself, reached through what it exposes.
+/** @typedef {Awaited<NonNullable<PackFileCacheStrategy["packPromise"]>>} Pack */
+/** @typedef {NonNullable<Pack["content"][number]>} PackContent */
+/** @typedef {NonNullable<PackContent["lazy"]>} PackContentLazy */
+/** @typedef {Awaited<ReturnType<PackContentLazy>>} PackContentItems */
+/** @typedef {Awaited<ReturnType<PackFileCacheStrategy["fileSerializer"]["deserialize"]>>} PackContainer */
+/** @typedef {PackFileCacheStrategy["fileSystemInfo"]} FileSystemInfo */
 
 /**
  * @param {string} name class name registered by makeSerializable
@@ -24,33 +36,32 @@ const getSerializer = (name) => {
 };
 
 /**
- * @param {unknown[]} values values `read` returns, in order
- * @param {Record<string, unknown>=} extra additional context properties
+ * @param {ComplexSerializableType[]} values values `read` returns, in order
+ * @param {{ logger?: Logger, profile?: boolean }=} extra additional context properties
  * @returns {ObjectDeserializerContext} a context reading the values
  */
 const createContext = (values, extra) => {
 	let index = 0;
-	const context = /** @type {ObjectDeserializerContext} */ (
-		/** @type {unknown} */ ({
-			read: () => values[index++],
-			// like `ObjectMiddleware`, `rest` is the same context
-			get rest() {
-				return context;
-			},
-			...extra
-		})
-	);
+	/** @type {ObjectDeserializerContext} */
+	const context = /** @type {ObjectDeserializerContext} */ ({
+		read: () => values[index++],
+		// like `ObjectMiddleware`, `rest` is the same context
+		get rest() {
+			return context;
+		},
+		...extra
+	});
 	return context;
 };
 
 /**
  * @param {string[]} messages collects every logged message
- * @returns {import("../../lib/logging/Logger").Logger} a logger
+ * @returns {Logger} a logger
  */
 const createLogger = (messages) => {
 	const { Logger } = require("../../lib/logging/Logger");
 
-	/** @type {import("../../lib/logging/Logger").Logger} */
+	/** @type {Logger} */
 	const logger = new Logger(
 		(type, args) => {
 			if (args) messages.push(`${type}: ${args[0]}`);
@@ -63,11 +74,13 @@ const createLogger = (messages) => {
 describe("PackFileCacheStrategy", () => {
 	describe("Pack deserialize", () => {
 		it("restores item infos and lazy content slots", async () => {
-			const contentItems = getSerializer("PackContentItems").deserialize(
-				createContext([true, new Map([["a", "value-a"]])])
+			const contentItems = /** @type {PackContentItems} */ (
+				getSerializer("PackContentItems").deserialize(
+					createContext([true, new Map([["a", "value-a"]])])
+				)
 			);
 			const lazy = () => Promise.resolve(contentItems);
-			const pack = /** @type {EXPECTED_ANY} */ (
+			const pack = /** @type {Pack} */ (
 				getSerializer("Pack").deserialize(
 					createContext(
 						// identifiers, etags, last accesses, then content slots
@@ -89,8 +102,8 @@ describe("PackFileCacheStrategy", () => {
 				)
 			);
 			expect([...pack.itemInfo.keys()]).toEqual(["a", "b"]);
-			expect(pack.itemInfo.get("a").location).toBe(0);
-			expect(pack.itemInfo.get("b").location).toBe(-1);
+			expect(pack.itemInfo.get("a")).toHaveProperty("location", 0);
+			expect(pack.itemInfo.get("b")).toHaveProperty("location", -1);
 			expect(pack.content).toHaveLength(2);
 			expect(pack.content[1]).toBeUndefined();
 			await expect(pack.get("a", "etag-a")).resolves.toBe("value-a");
@@ -98,12 +111,12 @@ describe("PackFileCacheStrategy", () => {
 	});
 
 	/**
-	 * @param {() => EXPECTED_ANY} lazy the content's lazy value
+	 * @param {PackContentLazy} lazy the content's lazy value
 	 * @param {string[]} messages collects every logged message
-	 * @returns {EXPECTED_ANY} the pack's content holding items a and b
+	 * @returns {PackContent} the pack's content holding items a and b
 	 */
 	const createContent = (lazy, messages) => {
-		const pack = /** @type {EXPECTED_ANY} */ (
+		const pack = /** @type {Pack} */ (
 			getSerializer("Pack").deserialize(
 				createContext(
 					[
@@ -122,7 +135,7 @@ describe("PackFileCacheStrategy", () => {
 				)
 			)
 		);
-		return pack.content[0];
+		return /** @type {PackContent} */ (pack.content[0]);
 	};
 
 	describe("PackContent writeLazy", () => {
@@ -134,10 +147,10 @@ describe("PackFileCacheStrategy", () => {
 			// the build replaced a, so the content keeps only b, which it cannot read
 			content.delete("a");
 
-			/** @type {EXPECTED_ANY} */
+			/** @type {PackContentLazy | undefined} */
 			let lazy;
-			content.writeLazy((/** @type {EXPECTED_ANY} */ fn) => (lazy = fn));
-			const items = await lazy();
+			content.writeLazy((fn) => (lazy = fn));
+			const items = await /** @type {PackContentLazy} */ (lazy)();
 
 			expect([...items.map]).toEqual([]);
 			expect([...content.items]).toEqual([]);
@@ -154,31 +167,38 @@ describe("PackFileCacheStrategy", () => {
 			}, messages);
 			content.delete("a");
 
-			/** @type {EXPECTED_ANY} */
+			/** @type {PackContentLazy | undefined} */
 			let lazy;
-			content.writeLazy((/** @type {EXPECTED_ANY} */ fn) => (lazy = fn));
+			content.writeLazy((fn) => (lazy = fn));
 
-			expect([...lazy().map]).toEqual([]);
+			// restoring throws synchronously, so the lazy answers at once
+			expect([
+				.../** @type {PackContentItems} */ (
+					/** @type {PackContentLazy} */ (lazy)()
+				).map
+			]).toEqual([]);
 			expect([...content.items]).toEqual([]);
 		});
 
 		it("keeps the items it can restore", async () => {
-			const contentItems = getSerializer("PackContentItems").deserialize(
-				createContext([
-					true,
-					new Map([
-						["a", "value-a"],
-						["b", "value-b"]
+			const contentItems = /** @type {PackContentItems} */ (
+				getSerializer("PackContentItems").deserialize(
+					createContext([
+						true,
+						new Map([
+							["a", "value-a"],
+							["b", "value-b"]
+						])
 					])
-				])
+				)
 			);
 			const content = createContent(() => Promise.resolve(contentItems), []);
 			content.delete("a");
 
-			/** @type {EXPECTED_ANY} */
+			/** @type {PackContentLazy | undefined} */
 			let lazy;
-			content.writeLazy((/** @type {EXPECTED_ANY} */ fn) => (lazy = fn));
-			const items = await lazy();
+			content.writeLazy((fn) => (lazy = fn));
+			const items = await /** @type {PackContentLazy} */ (lazy)();
 
 			expect([...items.map]).toEqual([["b", "value-b"]]);
 		});
@@ -187,22 +207,25 @@ describe("PackFileCacheStrategy", () => {
 	describe("PackContent unpack", () => {
 		/**
 		 * @param {boolean} async whether the lazy value resolves later
-		 * @returns {EXPECTED_ANY} the content, restored from a memoized lazy
+		 * @returns {PackContent} the content, restored from a memoized lazy
 		 */
 		const createRestoredContent = (async) => {
 			const SerializerMiddleware = require("../../lib/serialization/SerializerMiddleware");
-			const contentItems = getSerializer("PackContentItems").deserialize(
-				createContext([
-					true,
-					new Map([
-						["a", "value-a"],
-						["b", "value-b"]
+			const contentItems = /** @type {PackContentItems} */ (
+				getSerializer("PackContentItems").deserialize(
+					createContext([
+						true,
+						new Map([
+							["a", "value-a"],
+							["b", "value-b"]
+						])
 					])
-				])
+				)
 			);
+			/** @type {import("../../lib/serialization/SerializerMiddleware").LazyFunction<PackContentItems, PrimitiveSerializableType[], LazyTarget, { size: number }>} */
 			const lazy = SerializerMiddleware.createLazy(
 				() => (async ? Promise.resolve(contentItems) : contentItems),
-				/** @type {EXPECTED_ANY} */ ({}),
+				/** @type {LazyTarget} */ (new SerializerMiddleware()),
 				{ size: 42 }
 			);
 			return createContent(lazy, []);
@@ -215,11 +238,15 @@ describe("PackFileCacheStrategy", () => {
 
 				await content.unpack("a test needs it");
 
-				expect([...content.content]).toEqual([
+				expect([
+					.../** @type {NonNullable<PackContent["content"]>} */ (
+						content.content
+					)
+				]).toEqual([
 					["a", "value-a"],
 					["b", "value-b"]
 				]);
-				expect(() => content.lazy()).toThrow(
+				expect(() => /** @type {PackContentLazy} */ (content.lazy)()).toThrow(
 					"A lazy value that has been unmemorized can't be called again"
 				);
 				expect(content.getSize()).toBe(42);
@@ -230,7 +257,7 @@ describe("PackFileCacheStrategy", () => {
 	describe("PackContentItems deserialize", () => {
 		it("reads the map at once", () => {
 			const map = new Map([["a", 1]]);
-			const items = /** @type {EXPECTED_ANY} */ (
+			const items = /** @type {PackContentItems} */ (
 				getSerializer("PackContentItems").deserialize(
 					createContext([true, map])
 				)
@@ -239,7 +266,7 @@ describe("PackFileCacheStrategy", () => {
 		});
 
 		it("reads item by item", () => {
-			const items = /** @type {EXPECTED_ANY} */ (
+			const items = /** @type {PackContentItems} */ (
 				getSerializer("PackContentItems").deserialize(
 					createContext([false, "a", 1, "b", 2, null])
 				)
@@ -251,7 +278,7 @@ describe("PackFileCacheStrategy", () => {
 		});
 
 		it("reads item by item while profiling", () => {
-			const items = /** @type {EXPECTED_ANY} */ (
+			const items = /** @type {PackContentItems} */ (
 				getSerializer("PackContentItems").deserialize(
 					createContext([false, "a", 1, "b", 2, null], {
 						logger: createLogger([]),
@@ -271,25 +298,24 @@ describe("PackFileCacheStrategy", () => {
 
 		/**
 		 * @typedef {object} SnapshotResults
-		 * @property {[Error | null, boolean?]} build result of checking the build snapshot
-		 * @property {[Error | null, boolean?]} resolve result of checking the resolve snapshot
+		 * @property {[WebpackError | null, boolean?]} build result of checking the build snapshot
+		 * @property {[WebpackError | null, boolean?]} resolve result of checking the resolve snapshot
 		 * @property {[Error | null, boolean?]=} resolveResults result of re-resolving
 		 */
 
 		/**
 		 * @param {SnapshotResults} results what the file system info answers
 		 * @param {string[]} messages collects every logged message
-		 * @returns {{ strategy: PackFileCacheStrategy, pack: object }} a strategy whose index restores `pack`
+		 * @returns {{ strategy: PackFileCacheStrategy, pack: Pack }} a strategy whose index restores `pack`
 		 */
 		const createStrategy = (results, messages) => {
 			const PackFileCacheStrategy = require("../../lib/cache/PackFileCacheStrategy");
 
 			const strategy = new PackFileCacheStrategy({
-				compiler: /** @type {import("../../lib/Compiler")} */ (
-					/** @type {unknown} */ ({
-						options: { output: { hashFunction: "md4" } }
-					})
-				),
+				// the strategy reads only the hash function off the compiler
+				compiler: /** @type {import("../../lib/Compiler")} */ ({
+					options: { output: { hashFunction: "md4" } }
+				}),
 				fs: require("graceful-fs"),
 				context: tempPath,
 				cacheLocation: tempPath,
@@ -298,36 +324,40 @@ describe("PackFileCacheStrategy", () => {
 				snapshot: { managedPaths: [], immutablePaths: [] },
 				maxAge: 1000 * 60
 			});
-			const pack = {};
-			const container = getSerializer("PackContainer").deserialize(
-				createContext([
-					"test",
-					"build-snapshot",
-					new Set(["build-dependency"]),
-					new Map([["build-dependency", "resolved"]]),
-					"resolve-snapshot",
-					() => pack
-				])
+			// a stand-in, compared by identity only
+			const pack = /** @type {Pack} */ ({});
+			const container = /** @type {PackContainer} */ (
+				getSerializer("PackContainer").deserialize(
+					createContext([
+						"test",
+						"build-snapshot",
+						new Set(["build-dependency"]),
+						new Map([["build-dependency", "resolved"]]),
+						"resolve-snapshot",
+						() => pack
+					])
+				)
 			);
-			strategy.fileSerializer = /** @type {EXPECTED_ANY} */ ({
+			/** @type {Pick<PackFileCacheStrategy["fileSerializer"], "deserialize">} */
+			const fileSerializer = {
 				deserialize: () => Promise.resolve(container)
-			});
-			strategy.fileSystemInfo = /** @type {EXPECTED_ANY} */ ({
-				checkSnapshotValid: (
-					/** @type {string} */ snapshot,
-					/** @type {(err: Error | null, valid?: boolean) => void} */ callback
-				) =>
+			};
+			strategy.fileSerializer =
+				/** @type {PackFileCacheStrategy["fileSerializer"]} */ (fileSerializer);
+			/** @type {Pick<FileSystemInfo, "checkSnapshotValid" | "checkResolveResultsValid">} */
+			const fileSystemInfo = {
+				checkSnapshotValid: (snapshot, callback) =>
 					callback(
-						...(snapshot === "build-snapshot" ? results.build : results.resolve)
+						...(snapshot === container.buildSnapshot
+							? results.build
+							: results.resolve)
 					),
-				checkResolveResultsValid: (
-					/** @type {unknown} */ _resolveResults,
-					/** @type {(err: Error | null, valid?: boolean) => void} */ callback
-				) =>
+				checkResolveResultsValid: (_resolveResults, callback) =>
 					callback(
 						.../** @type {[Error | null, boolean?]} */ (results.resolveResults)
 					)
-			});
+			};
+			strategy.fileSystemInfo = /** @type {FileSystemInfo} */ (fileSystemInfo);
 			return { strategy, pack };
 		};
 
@@ -368,7 +398,11 @@ describe("PackFileCacheStrategy", () => {
 			/** @type {string[]} */
 			const messages = [];
 			const { strategy, pack } = createStrategy(
-				{ build: [new Error("build")], resolve: [new Error("resolve")] },
+				// plain errors stand in for the WebpackErrors the snapshot check reports
+				{
+					build: [/** @type {WebpackError} */ (new Error("build"))],
+					resolve: [/** @type {WebpackError} */ (new Error("resolve"))]
+				},
 				messages
 			);
 			const result = await strategy._openPack();

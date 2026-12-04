@@ -1,4 +1,4 @@
-/** @type {import("../../../../").LoaderDefinition<{ f(): any }>} */
+/** @type {import("../../../../").LoaderDefinition<{ f(): string }>} */
 module.exports = function (source) {
 	if (typeof this.query === "string")
 		throw new Error("query must be an object");

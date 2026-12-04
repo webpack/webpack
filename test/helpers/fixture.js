@@ -3,7 +3,10 @@
 const { createHash } = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const { diff } = require("jest-diff");
 const { namedRenderer } = require("./embeddedRenderers");
+
+/** @typedef {Parameters<typeof namedRenderer>[0]} RendererName */
 
 const FIXTURES = path.join(__dirname, "..", "fixtures");
 
@@ -35,8 +38,35 @@ const indexFile = (lang) =>
  * `source()` makes the input, `source(n)` where it declares the parameter the
  * input at size `n`, and any other export is a value the fixture's JSON names
  * as `{ "fixture": "<export>" }`.
- * @typedef {{ source?: (n?: number) => string, [name: string]: unknown }} FixtureCode
+ * @typedef {{ source?: (n?: number) => string, [name: string]: FixtureExport | undefined }} FixtureCode
  */
+
+/**
+ * A function a `fixture.js` exports, which the runner calls with what its
+ * role hands it (see `fixtures`); each call site casts it to that role.
+ * @typedef {(...args: never[]) => void} FixtureFunction
+ */
+
+/**
+ * What a `fixture.js` export, or a print set once its JSON is revived, holds.
+ * @typedef {FixtureFunction | RegExp | Buffer | string | number | bigint | boolean | null | undefined | FixtureArray | { [key: string]: FixtureExport }} FixtureExport
+ */
+
+/** @typedef {FixtureExport[]} FixtureArray */
+
+/**
+ * A value of a fixture's JSON.
+ * @typedef {string | number | boolean | null | JsonArray | { [key: string]: JsonValue }} JsonValue
+ */
+
+/** @typedef {JsonValue[]} JsonArray */
+
+/**
+ * A value of a fixture's JSON, each `{ "fixture" }` in it a `FixtureRef`.
+ * @typedef {string | number | boolean | null | undefined | FixtureRef | SpecArray | { [key: string]: SpecValue }} SpecValue
+ */
+
+/** @typedef {SpecValue[]} SpecArray */
 
 /**
  * @param {string} dir a fixture directory
@@ -82,7 +112,7 @@ const fixture = (lang, name) => {
 class FixtureRef {
 	/**
 	 * @param {string} name the export's name
-	 * @param {unknown} value the export
+	 * @param {FixtureExport} value the export
 	 */
 	constructor(name, value) {
 		this.name = name;
@@ -98,17 +128,17 @@ class FixtureRef {
 }
 
 /**
- * @param {unknown} value a JSON value of a fixture's
+ * @param {JsonValue} value a JSON value of a fixture's
  * @param {FixtureCode} code what its `fixture.js` exports
  * @param {string} what the fixture, for the error
- * @returns {EXPECTED_ANY} it with each `{ "fixture" }` a `FixtureRef`; an unknown name throws
+ * @returns {SpecValue} it with each `{ "fixture" }` a `FixtureRef`; an unknown name throws
  */
 const withRefs = (value, code, what) => {
 	if (Array.isArray(value)) {
 		return value.map((one) => withRefs(one, code, what));
 	}
 	if (value === null || typeof value !== "object") return value;
-	const object = /** @type {Record<string, unknown>} */ (value);
+	const object = value;
 	const keys = Object.keys(object);
 	if (keys.length === 1 && typeof object.fixture === "string") {
 		const name = object.fixture;
@@ -120,47 +150,57 @@ const withRefs = (value, code, what) => {
 		}
 		return new FixtureRef(name, code[name]);
 	}
-	/** @type {Record<string, unknown>} */
+	/** @type {Record<string, SpecValue>} */
 	const out = {};
 	for (const key of keys) out[key] = withRefs(object[key], code, what);
 	return out;
 };
 
 /**
- * @param {unknown} value a fixture's JSON value, `FixtureRef`s in it
- * @returns {EXPECTED_ANY} it with each `FixtureRef` the export it holds
+ * @param {SpecValue} value a fixture's JSON value, `FixtureRef`s in it
+ * @returns {FixtureExport} it with each `FixtureRef` the export it holds
  */
 const resolveRefs = (value) => {
 	if (value instanceof FixtureRef) return value.value;
 	if (Array.isArray(value)) return value.map(resolveRefs);
 	if (value === null || typeof value !== "object") return value;
-	/** @type {Record<string, unknown>} */
+	/** @type {Record<string, FixtureExport>} */
 	const out = {};
 	for (const [key, one] of Object.entries(value)) out[key] = resolveRefs(one);
 	return out;
 };
 
 /**
- * @param {unknown} ref what a `check` key holds
- * @returns {(result: EXPECTED_ANY, context: CheckContext) => unknown} the function it names
+ * @param {SpecValue} ref what a `check` key holds
+ * @returns {Check} the function it names
  */
 const checkOf = (ref) => {
 	if (!(ref instanceof FixtureRef) || typeof ref.value !== "function") {
 		throw new Error('"check" names a function of fixture.js');
 	}
-	return /** @type {(result: EXPECTED_ANY, context: CheckContext) => unknown} */ (
-		ref.value
-	);
+	return /** @type {Check} */ (ref.value);
 };
 
 /**
  * @typedef {object} CheckContext
  * @property {string} source the fixture's input
- * @property {Record<string, unknown>} spec the print set or `parse.json` run it checks
+ * @property {ParseRun | PrintSet} spec the print set or `parse.json` run it checks
  */
 
 /**
- * @param {unknown} summary what a `check` returned
+ * What a `check` returns, snapshotted as JSON with each Error as its text.
+ * @typedef {string | number | boolean | null | undefined | Error | SummaryArray | { [key: string]: Summary }} Summary
+ */
+
+/** @typedef {Summary[]} SummaryArray */
+
+/**
+ * A `fixture.js` `check`: given the printer's result, or a run's values.
+ * @typedef {(result: MinimizerResult | string[], context: CheckContext) => Summary} Check
+ */
+
+/**
+ * @param {Summary} summary what a `check` returned
  * @returns {string} it as JSON, an Error as its text
  */
 const summaryText = (summary) => {
@@ -252,11 +292,16 @@ const snapshotOfPieces = (source, writeAll) => {
 /** @typedef {{ mode: "minify" | "beautify", xml?: boolean }} PrintOptionSet */
 
 /**
+ * A print set with what `readPrint` reads off it.
+ * @typedef {PrintOptionSet & { print?: string, visit?: VisitSpec | FixtureRef, minimizer?: MinimizerCall, check?: FixtureRef }} PrintSet
+ */
+
+/**
  * One call a fixture's `parse.json` asks the runner to make and snapshot, on
  * top of the tokens and parse every fixture gets.
  * @typedef {object} ParseRun
  * @property {string=} entry the public entry point, by the name the language's runner lists it under; its document parse where absent
- * @property {Record<string, EXPECTED_ANY>=} options the JSON options the entry is called with
+ * @property {Record<string, SpecValue>=} options the JSON options the entry is called with
  * @property {(boolean | VisitSpec | FixtureRef)=} visit `true`: the callbacks the entry makes are logged as one more entry of one line; on `SourceProcessor`, what its walk visits, logs and does
  * @property {number=} pos the offset the entry starts reading at, where it takes one
  * @property {string[]=} fields reads (see `fieldRead`) made through `A` on every node the entry returns, logged as one more entry
@@ -298,7 +343,7 @@ const snapshotOfPieces = (source, writeAll) => {
 
 /**
  * @typedef {object} ParseEntry
- * @property {(source: string, options: Record<string, EXPECTED_ANY>, log: string[] | undefined, context: ParseContext) => SnapshotEntry[]} read what to snapshot, in order, writing each callback it makes to `log` where it is given one
+ * @property {(source: string, options: FixtureOptions, log: string[] | undefined, context: ParseContext) => SnapshotEntry[]} read what to snapshot, in order, writing each callback it makes to `log` where it is given one
  * @property {boolean=} records whether it takes callbacks `visit: true` records
  * @property {boolean=} walks whether it fires the visitors a `visit` object asks for
  * @property {boolean=} positions whether it takes `pos`
@@ -313,13 +358,103 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {Record<string, number>} Flag node flags
  * @property {Record<string, number>} Field node fields
  * @property {Record<string, number>} Part node parts
- * @property {EXPECTED_ANY} A the accessors, each taking the node last
+ * @property {NodeReader} A the accessors, each taking the node last
  */
+
+/**
+ * Options a fixture's JSON wrote, each `{ "fixture" }` the export it names.
+ * @typedef {{ [key: string]: FixtureExport }} FixtureOptions
+ */
+
+/**
+ * A value a `fields` read answers.
+ * @typedef {TreeValue | number[] | undefined} ReadValue
+ */
+
+/**
+ * The reads every language's `A` and visitor path share, each taking the node
+ * last; on a path, a node left out is the one visited.
+ * @typedef {{
+ *   readonly node: number,
+ *   readonly parent: number | null,
+ *   readonly index: number,
+ *   skipChildren(): void,
+ *   stop(): void,
+ *   remove(n?: number): void,
+ *   replaceWith(replacement: string, n?: number): number[],
+ *   type(n?: number): number,
+ *   range(n?: number): [number, number],
+ *   start(n?: number): number,
+ *   end(n?: number): number,
+ *   loc(n?: number): [number, number, number, number],
+ *   source(n?: number, end?: number): string,
+ *   name(n?: number): string,
+ *   value(n?: number): TreeValue | undefined,
+ *   childCount(n?: number): number,
+ *   children(n?: number): number[],
+ *   fieldCount(field: number, n?: number): number,
+ *   field(i: number, field: number, n?: number): number,
+ *   flag(flag: number, n?: number): boolean,
+ *   rangeOf(part: number, n?: number): [number, number] | null,
+ *   startOf(part: number, n?: number): number,
+ *   endOf(part: number, n?: number): number,
+ *   textOf(part: number, n?: number): string | null
+ * }} NodeReader
+ */
+
+/** @typedef {(reader: NodeReader, node: number | undefined) => ReadValue} FieldRead */
+
+/**
+ * A visitor map `visitorsOf` builds, each language's path a `NodeReader`.
+ * @typedef {Record<number, { enter: (path: NodeReader) => void, exit?: (path: NodeReader) => void }>} Visitors
+ */
+
+/**
+ * A `fixture.js` `visit`, which builds the visitor map itself.
+ * @typedef {(log: string[], enums: SyntaxEnums) => Visitors} VisitorsExport
+ */
+
+/**
+ * What a print returns.
+ * @typedef {{ code: string, map?: SourceMap, warnings?: (Error | string)[], errors?: (Error | string)[], extractedComments?: string[] }} ProcessResult
+ */
+
+/**
+ * What a minimizer returns: XML's hands back a Buffer input it cannot read.
+ * @typedef {Omit<ProcessResult, "code"> & { code: string | Buffer }} MinimizerResult
+ */
+
+/**
+ * What `readPrint` and `walkLine` ask of a language's `SourceProcessor`; its
+ * options are the fixture's, which the language reads.
+ * @template [O=FixtureOptions]
+ * @typedef {{
+ * use(visitors: Visitors): Processing<O>,
+ * process(source: string, options: O): ProcessResult | undefined,
+ * processAsync(source: string, options: O & PrintOptionSet): Promise<ProcessResult>,
+ * }} Processing
+ */
+
+/**
+ * A print set as the printer takes it, its JSON revived.
+ * @typedef {PrintOptionSet & FixtureOptions} PrintOptions
+ */
+
+/**
+ * A language's minimizer, given the asset, its input map, the print set's
+ * options and the `extractComments` argument.
+ * @typedef {(input: Record<string, string | Buffer>, sourceMap: RawSourceMap | undefined, options: FixtureOptions, extractComments: ExtractComments | undefined) => Promise<MinimizerResult>} Minimizer
+ */
+
+/** @import { RawSourceMap } from "webpack-sources" */
+/** @import { TreeValue } from "../../lib/javascript/syntax-parser.js" */
+/** @import { ExtractCommentsOption as ExtractComments } from "../../lib/javascript/jsMinify.js" */
+/** @import { SourceMap } from "../../lib/util/SourceProcessor.js" */
 
 /**
  * What a print set's `minimizer` hands the minimizer beside the source.
  * @typedef {object} MinimizerCall
- * @property {EXPECTED_ANY=} extractComments its `extractComments` argument, a RegExp written as `{ "regexp" }`
+ * @property {SpecValue=} extractComments its `extractComments` argument, a RegExp written as `{ "regexp" }`
  * @property {string=} sourceMap a file in the fixture's directory holding the input source map
  * @property {boolean=} buffer whether the asset is a Buffer rather than a string
  * @property {string=} asset the asset's name, `index.<ext>` where absent
@@ -329,10 +464,10 @@ const snapshotOfPieces = (source, writeAll) => {
  * The printers a print set's `print` names: `process` (the default),
  * `processAsync` and the language's minimizer.
  * @typedef {object} Printers
- * @property {new () => EXPECTED_ANY} Processor the language's `SourceProcessor`
+ * @property {new () => Processing} Processor the language's `SourceProcessor`
  * @property {SyntaxEnums} enums its parser's enums
  * @property {string} minimizer the minimizer's name
- * @property {() => (...args: EXPECTED_ANY[]) => Promise<EXPECTED_ANY>} load loads the minimizer, whose arguments and result differ by language
+ * @property {() => Minimizer} load loads the minimizer, whose arguments and result differ by language
  * @property {string} asset the asset name it is given the source under
  */
 
@@ -363,7 +498,7 @@ const BROWSER_RELATIONS = new Set([
 
 /**
  * @param {string} file a JSON file
- * @returns {EXPECTED_ANY[]} its array, or none where the file is absent
+ * @returns {JsonValue[]} its array, or none where the file is absent
  */
 const readList = (file) =>
 	fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
@@ -413,10 +548,11 @@ const fixtures = (lang) => {
 		const options = new Map([[JSON.stringify(first), first]]);
 		/** @type {Set<PrintOptionSet>} */
 		const behavior = new Set();
-		for (const { behavior: runs, ...one } of withRefs(
-			readList(path.join(dir, name, "options.json")),
-			code,
-			name
+		for (const {
+			behavior: runs,
+			...one
+		} of /** @type {(PrintOptionSet & { behavior?: boolean })[]} */ (
+			withRefs(readList(path.join(dir, name, "options.json")), code, name)
 		)) {
 			const key = JSON.stringify(one);
 			// JavaScript runs in Node.js, CSS, HTML and SVG render in a browser: a
@@ -437,18 +573,17 @@ const fixtures = (lang) => {
 				behavior.add(/** @type {PrintOptionSet} */ (options.get(key)));
 			}
 		}
-		/** @type {KnownDifference[]} */
-		const known = readList(path.join(dir, name, "expected.json"));
+		const known = /** @type {KnownDifference[]} */ (
+			readList(path.join(dir, name, "expected.json"))
+		);
 		entries.push({
 			name,
 			dir: path.join(dir, name),
 			source: fixture(lang, name),
 			options: [...options.values()],
 			behavior: [...behavior],
-			parses: withRefs(
-				readList(path.join(dir, name, "parse.json")),
-				code,
-				name
+			parses: /** @type {ParseRun[]} */ (
+				withRefs(readList(path.join(dir, name, "parse.json")), code, name)
 			),
 			expected: known.filter(
 				({ relation }) =>
@@ -744,7 +879,7 @@ const markupTokenLine = (
 };
 
 /**
- * @param {unknown} err what a read threw
+ * @param {ThrownValue} err what a read threw
  * @returns {boolean} whether it ran out of stack, as the engine or a parser's own refusal says
  */
 const isStackOverflow = (err) =>
@@ -781,7 +916,7 @@ const answerOf = (read) => {
 };
 
 /**
- * @param {Record<string, unknown>} object a JSON object a fixture wrote
+ * @param {{ [key: string]: SpecValue }} object a JSON object a fixture wrote
  * @param {Set<string>} keys the keys it may hold
  * @param {string} what what it is, for the error
  * @returns {void}
@@ -816,7 +951,7 @@ const typeName = (enums, type) =>
 	);
 
 /**
- * @param {unknown} value a read off a node
+ * @param {ReadValue} value a read off a node
  * @returns {string} it as a log line holds it
  */
 const valueText = (value) => {
@@ -824,6 +959,9 @@ const valueText = (value) => {
 	if (value === undefined) return "undefined";
 	return JSON.stringify(value);
 };
+
+/** @typedef {"name" | "value" | "source" | "range" | "loc" | "childCount"} PlainField */
+/** @typedef {"rangeOf" | "startOf" | "endOf" | "textOf" | "sourceOf"} PartField */
 
 /** @type {Set<string>} */
 const PLAIN_FIELDS = new Set([
@@ -852,12 +990,15 @@ const PART_FIELDS = new Set([
  * @param {string} field the read's name
  * @param {SyntaxEnums} enums the language's enums
  * @param {boolean} onPath whether it reads a visitor's path rather than `A`
- * @returns {(reader: EXPECTED_ANY, node: unknown) => unknown} the read
+ * @returns {FieldRead} the read
  */
 const fieldRead = (field, enums, onPath) => {
 	const colon = field.indexOf(":");
 	if (colon === -1) {
-		if (PLAIN_FIELDS.has(field)) return (reader, node) => reader[field](node);
+		if (PLAIN_FIELDS.has(field)) {
+			const plain = /** @type {PlainField} */ (field);
+			return (reader, node) => reader[plain](node);
+		}
 		if (onPath && field === "index") return (reader) => reader.index;
 		if (onPath && field === "parent") {
 			return (reader) =>
@@ -880,7 +1021,8 @@ const fieldRead = (field, enums, onPath) => {
 	if (!PART_FIELDS.has(method)) throw new Error(`unknown field "${field}"`);
 	const part = enumValue(enums.Part, member, "Part");
 	if (method !== "sourceOf") {
-		return (reader, node) => reader[method](part, node);
+		const read = /** @type {Exclude<PartField, "sourceOf">} */ (method);
+		return (reader, node) => reader[read](part, node);
 	}
 	return (reader, node) => {
 		const range = reader.rangeOf(part, node);
@@ -889,10 +1031,10 @@ const fieldRead = (field, enums, onPath) => {
 };
 
 /**
- * @param {EXPECTED_ANY} reader a path, or `A`
- * @param {unknown} node the node `A` reads, undefined on a path
+ * @param {NodeReader} reader a path, or `A`
+ * @param {number | undefined} node the node `A` reads, undefined on a path
  * @param {string} name the node's type name
- * @param {[string, (reader: EXPECTED_ANY, node: unknown) => unknown][]} reads the `fields` reads
+ * @param {[string, FieldRead][]} reads the `fields` reads
  * @returns {string} the node as a log line holds it
  */
 const nodeLine = (reader, node, name, reads) => {
@@ -920,7 +1062,7 @@ const ACTIONS = new Set(["skipChildren", "stop", "remove", "replace"]);
 
 /**
  * @param {VisitAction} action a visit action
- * @returns {string} the path member it calls: `replace` writes text through `replaceWith`
+ * @returns {"skipChildren" | "stop" | "remove" | "replaceWith"} the path member it calls: `replace` writes text through `replaceWith`
  */
 const methodOf = (action) =>
 	action.do === "replace" ? "replaceWith" : action.do;
@@ -933,14 +1075,14 @@ const methodOf = (action) =>
  * @param {VisitSpec | FixtureRef} spec what to visit, log and do
  * @param {SyntaxEnums} enums the language's enums
  * @param {string[]} log where each call is written
- * @returns {Record<number, { enter: (path: EXPECTED_ANY) => void, exit?: (path: EXPECTED_ANY) => void }>} the visitor map
+ * @returns {Visitors} the visitor map
  */
 const visitorsOf = (spec, enums, log) => {
 	if (spec instanceof FixtureRef) {
 		if (typeof spec.value !== "function") {
 			throw new Error('"visit" names a function of fixture.js');
 		}
-		return spec.value(log, enums);
+		return /** @type {VisitorsExport} */ (spec.value)(log, enums);
 	}
 	checkKeys(spec, VISIT_KEYS, "visit");
 	const {
@@ -949,7 +1091,7 @@ const visitorsOf = (spec, enums, log) => {
 		exit = true,
 		at = []
 	} = spec;
-	/** @type {[string, (reader: EXPECTED_ANY, node: unknown) => unknown][]} */
+	/** @type {[string, FieldRead][]} */
 	const reads = fields.map((field) => [field, fieldRead(field, enums, true)]);
 	for (const action of at) {
 		checkKeys(action, ACTION_KEYS, "visit action");
@@ -968,21 +1110,21 @@ const visitorsOf = (spec, enums, log) => {
 	}
 	/**
 	 * @param {VisitAction} action an action of `at`
-	 * @param {EXPECTED_ANY} path the path it is offered
+	 * @param {NodeReader} path the path it is offered
 	 * @returns {boolean} whether the node is the one it names
 	 */
 	const matches = (action, path) =>
 		(action.name === undefined || path.name() === action.name) &&
 		(action.source === undefined || path.source().startsWith(action.source)) &&
 		(action.index === undefined || path.index === action.index);
-	/** @type {Record<number, { enter: (path: EXPECTED_ANY) => void, exit?: (path: EXPECTED_ANY) => void }>} */
+	/** @type {Visitors} */
 	const visitors = {};
 	// The nodes a replacement put in, by id and start, as a recycled id starts
 	// elsewhere: the walk visits them, and an action matching one again loops.
 	/** @type {Set<string>} */
 	const added = new Set();
 	/**
-	 * @param {EXPECTED_ANY} path the path
+	 * @param {NodeReader} path the path
 	 * @param {number} node a node a replacement put in
 	 * @returns {void}
 	 */
@@ -994,7 +1136,7 @@ const visitorsOf = (spec, enums, log) => {
 		const mine = at.filter((action) => action.type === name);
 		/**
 		 * @param {"enter" | "exit"} on which call this is
-		 * @param {EXPECTED_ANY} path its path
+		 * @param {NodeReader} path its path
 		 * @param {string} line what it logs before its actions
 		 * @param {boolean} logs whether it logs at all
 		 * @returns {void}
@@ -1008,7 +1150,8 @@ const visitorsOf = (spec, enums, log) => {
 					continue;
 				}
 				if (action.do === "replace") {
-					for (const node of path.replaceWith(action.with)) addTree(path, node);
+					const text = /** @type {string} */ (action.with);
+					for (const node of path.replaceWith(text)) addTree(path, node);
 				} else {
 					path[action.do]();
 				}
@@ -1038,7 +1181,7 @@ const visitorsOf = (spec, enums, log) => {
  */
 const treeLines = (enums, roots, fields) => {
 	const { A } = enums;
-	/** @type {[string, (reader: EXPECTED_ANY, node: unknown) => unknown][]} */
+	/** @type {[string, FieldRead][]} */
 	const reads = fields.map((field) => [field, fieldRead(field, enums, false)]);
 	const fieldIds = Object.values(enums.Field);
 	/** @type {Set<number>} */
@@ -1238,11 +1381,16 @@ const readRun = (entries, source, run) => {
 	}
 	/** @type {string[] | undefined} */
 	const log = visit === true ? [] : undefined;
-	const values = read(source, resolveRefs(options), log, {
-		pos,
-		fields,
-		visit: typeof visit === "object" ? visit : undefined
-	});
+	const values = read(
+		source,
+		/** @type {FixtureOptions} */ (resolveRefs(options)),
+		log,
+		{
+			pos,
+			fields,
+			visit: typeof visit === "object" ? visit : undefined
+		}
+	);
 	if (log !== undefined) values.push(["callbacks", log.join(" ")]);
 	if (check !== undefined) {
 		const answers = values.map(([, value]) => value);
@@ -1261,10 +1409,11 @@ const readRun = (entries, source, run) => {
  * Every visitor call a language's `SourceProcessor` makes. Without `spec`, one
  * line: each node entered as its type, name and range, and each one left as
  * `/` its type; with it, what `visitorsOf` logs, a line per call.
- * @param {new () => { use: (visitors: EXPECTED_ANY) => { process: (source: string, options: EXPECTED_ANY) => unknown } }} Processor the language's `SourceProcessor`
+ * @template O
+ * @param {new () => Processing<O>} Processor the language's `SourceProcessor`
  * @param {SyntaxEnums} enums its enums
  * @param {string} source what to walk
- * @param {Record<string, EXPECTED_ANY>} options the process options, which print nothing
+ * @param {O} options the process options, which print nothing
  * @param {(VisitSpec | FixtureRef)=} spec what to visit, log and do
  * @returns {string} the visit log
  */
@@ -1275,7 +1424,7 @@ const walkLine = (Processor, enums, source, options, spec) => {
 		new Processor().use(visitorsOf(spec, enums, out)).process(source, options);
 		return out.join("\n");
 	}
-	/** @type {Record<number, { enter: (path: EXPECTED_ANY) => void, exit: (path: EXPECTED_ANY) => void }>} */
+	/** @type {Visitors} */
 	const visitors = {};
 	for (const [name, type] of Object.entries(enums.NodeType)) {
 		visitors[type] = {
@@ -1302,36 +1451,42 @@ const walkLine = (Processor, enums, source, options, spec) => {
  * `{ "regexp": source, "flags"?: flags }` anywhere becomes a RegExp, and
  * `{ "fixture": "<export>" }` anywhere that export of `fixture.js`.
  * @param {PrintOptionSet} given the set as its `options.json` holds it
- * @returns {{ options: PrintOptionSet, log: string[] | undefined }} the options, and what a recording renderer is offered, to snapshot after the print
+ * @returns {{ options: PrintOptions, log: string[] | undefined }} the options, and what a recording renderer is offered, to snapshot after the print
  */
 const printOptions = (given) => {
 	/** @type {string[]} */
 	const log = [];
 	let records = false;
 	/**
-	 * @param {unknown} value a JSON value
-	 * @returns {unknown} it with every RegExp and renderer in place
+	 * @param {SpecValue} value a JSON value
+	 * @returns {FixtureExport} it with every RegExp and renderer in place
 	 */
 	const revive = (value) => {
 		if (value instanceof FixtureRef) return value.value;
 		if (Array.isArray(value)) return value.map(revive);
 		if (value === null || typeof value !== "object") return value;
-		const object = /** @type {Record<string, EXPECTED_ANY>} */ (value);
+		const object = value;
 		const keys = Object.keys(object);
 		if (
 			typeof object.regexp === "string" &&
 			keys.every((key) => key === "regexp" || key === "flags")
 		) {
-			return new RegExp(object.regexp, object.flags);
+			return new RegExp(
+				object.regexp,
+				/** @type {string | undefined} */ (object.flags)
+			);
 		}
-		/** @type {Record<string, unknown>} */
+		/** @type {Record<string, FixtureExport>} */
 		const out = {};
 		for (const key of keys) {
 			if (
 				key === "renderEmbeddedSource" &&
 				!(object[key] instanceof FixtureRef)
 			) {
-				const renderer = namedRenderer(object[key], log);
+				const renderer = namedRenderer(
+					/** @type {RendererName} */ (object[key]),
+					log
+				);
 				records = records || renderer.records;
 				out[key] = renderer.render;
 			} else {
@@ -1340,7 +1495,7 @@ const printOptions = (given) => {
 		}
 		return out;
 	};
-	const options = /** @type {PrintOptionSet} */ (revive(given));
+	const options = /** @type {PrintOptions} */ (revive(given));
 	return { options, log: records ? log : undefined };
 };
 
@@ -1365,7 +1520,7 @@ const declaresPrint = (set) =>
 /**
  * A reported error as its text, or only its name where the engine throws it,
  * as V8 and JavaScriptCore word those messages differently.
- * @param {unknown} value what a minimizer reported
+ * @param {Error | string} value what a minimizer reported
  * @returns {string} its text
  */
 const reportText = (value) =>
@@ -1377,8 +1532,9 @@ const reportText = (value) =>
 
 /**
  * @param {string} key a key
- * @param {unknown} value its value
- * @returns {unknown} an Error as its text, everything else as it is
+ * @template T
+ * @param {T} value its value
+ * @returns {T | string} an Error as its text, everything else as it is
  */
 const errorText = (key, value) =>
 	value instanceof Error ? reportText(value) : value;
@@ -1392,7 +1548,7 @@ const errorText = (key, value) =>
  * @param {Printers} printers the language's printers
  * @param {string} dir the fixture's directory, which `minimizer.sourceMap` is read from
  * @param {string} source the fixture's input
- * @param {PrintOptionSet & { print?: string, visit?: VisitSpec | FixtureRef, minimizer?: MinimizerCall, check?: FixtureRef }} set the print set
+ * @param {PrintSet} set the print set
  * @returns {Promise<SnapshotEntry[]>} the values to snapshot, in order
  */
 const readPrint = async (printers, dir, source, set) => {
@@ -1423,23 +1579,19 @@ const readPrint = async (printers, dir, source, set) => {
 	const extractComments =
 		call.extractComments === undefined
 			? undefined
-			: /** @type {{ extractComments: unknown }} */ (
-					/** @type {unknown} */ (
-						printOptions(
-							/** @type {PrintOptionSet} */ (
-								/** @type {unknown} */ ({
-									extractComments: call.extractComments
-								})
-							)
-						).options
-					)
+			: /** @type {PrintOptionSet & { extractComments: ExtractComments }} */ (
+					printOptions(
+						/** @type {PrintOptionSet & { extractComments: SpecValue }} */ ({
+							extractComments: call.extractComments
+						})
+					).options
 				).extractComments;
 	/** @type {SnapshotEntry[]} */
 	const values = [];
 	// The entry a throw stands in for: the code's until the check runs.
 	let step = "code";
 	try {
-		/** @type {{ code: string, [key: string]: EXPECTED_ANY }} */
+		/** @type {MinimizerResult} */
 		let result;
 		if (minimizes) {
 			const asset = call.asset || printers.asset;
@@ -1454,10 +1606,11 @@ const readPrint = async (printers, dir, source, set) => {
 			if (visitors !== undefined) processor.use(visitors);
 			result =
 				print === "process"
-					? processor.process(source, options)
+					? /** @type {ProcessResult} */ (processor.process(source, options))
 					: await processor.processAsync(source, options);
 		}
-		values.push(["code", result.code]);
+		// Only an unreadable Buffer input comes back a Buffer, which none is.
+		values.push(["code", /** @type {string} */ (result.code)]);
 		if (minimizer !== undefined) {
 			const { code, ...returned } = result;
 			values.push(["minimizer", JSON.stringify(returned, errorText)]);
@@ -1495,22 +1648,245 @@ const readPrint = async (printers, dir, source, set) => {
 	]);
 };
 
+/** The file in a fixture's directory that holds its snapshot entries. */
+const SNAPSHOT_FILE = "snapshot.md";
+
 /**
- * Snapshots each of a test's values under its label, leaving an empty one
- * out: an entry's key names what it holds, and a missing one reads as empty.
+ * A fixture's snapshot file: the entries read from it, those this run wrote,
+ * and the tests that wrote them.
+ * @typedef {object} FixtureSnapshot
+ * @property {string} file its path
+ * @property {Map<string, string>} saved the entries the file holds, by key
+ * @property {Map<string, string>} written the entries this run wrote, by key
+ * @property {Set<string>} tests the tests that ran, by their name inside the fixture
+ * @property {boolean} dirty whether the file must be written again
+ */
+
+/**
+ * What a test reaches of Jest's snapshot state for its own file.
+ * @typedef {object} JestSnapshotCounters
+ * @property {"all" | "new" | "none"} _updateSnapshot what `-u`, `--ci` or neither asks for
+ * @property {number} added entries written for the first time
+ * @property {number} matched entries matching their snapshot
+ * @property {number} unmatched entries differing from their snapshot
+ * @property {number} updated entries written again
+ */
+
+/** @type {Map<string, FixtureSnapshot>} */
+const fixtureSnapshots = new Map();
+
+/**
+ * @param {string} value an entry's value
+ * @returns {string} a code fence longer than any backtick run in it
+ */
+const fenceOf = (value) => {
+	let longest = 2;
+	const runs = value.match(/`+/g);
+	if (runs !== null) {
+		for (const run of runs) longest = Math.max(longest, run.length);
+	}
+	return "`".repeat(longest + 1);
+};
+
+/**
+ * Reads a fixture's snapshot file: `## <key>`, a blank line and the value in a
+ * code fence, per entry.
+ * @param {string} text the file's text
+ * @param {string} file its path, named by a parse failure
+ * @returns {Map<string, string>} the entries, by key
+ */
+const parseSnapshotFile = (text, file) => {
+	/** @type {Map<string, string>} */
+	const entries = new Map();
+	let at = 0;
+	while (at < text.length) {
+		const header = /^## (.*)\n\n(`{3,})\n/.exec(text.slice(at, at + 4096));
+		if (header === null) {
+			throw new Error(`${file}: no "## <key>" entry at offset ${at}`);
+		}
+		const start = at + header[0].length;
+		const end = text.indexOf(`\n${header[2]}\n`, start - 1);
+		if (end === -1) throw new Error(`${file}: "${header[1]}" is not closed`);
+		entries.set(header[1], text.slice(start, end));
+		at = end + header[2].length + 2;
+		if (text[at] === "\n") at++;
+	}
+	return entries;
+};
+
+/**
+ * @param {Map<string, string>} entries the entries, by key, in order
+ * @returns {string} the snapshot file holding them
+ */
+const snapshotFileText = (entries) => {
+	/** @type {string[]} */
+	const sections = [];
+	for (const [key, value] of entries) {
+		const fence = fenceOf(value);
+		sections.push(`## ${key}\n\n${fence}\n${value}\n${fence}\n`);
+	}
+	return sections.join("\n");
+};
+
+/**
+ * @param {string} dir a fixture's directory
+ * @returns {FixtureSnapshot} its snapshot file, read on first use
+ */
+const fixtureSnapshotOf = (dir) => {
+	let snapshot = fixtureSnapshots.get(dir);
+	if (snapshot === undefined) {
+		const file = path.join(dir, SNAPSHOT_FILE);
+		snapshot = {
+			file,
+			saved: fs.existsSync(file)
+				? parseSnapshotFile(fs.readFileSync(file, "utf8"), file)
+				: new Map(),
+			written: new Map(),
+			tests: new Set(),
+			dirty: false
+		};
+		fixtureSnapshots.set(dir, snapshot);
+	}
+	return snapshot;
+};
+
+/**
+ * Jest's state for the running test: its name, its file's snapshot counters
+ * and whether `-t` filters the tests.
+ * @returns {{ testName: string, counters: JestSnapshotCounters, filtered: boolean }} that state
+ */
+const jestState = () => {
+	// Read off the global Jest sets, as the tooling loads this file outside it.
+	const { expect } =
+		/** @type {typeof globalThis & { expect: typeof import("@jest/globals").expect }} */ (
+			globalThis
+		);
+	// `snapshotState` is Jest's own; `@jest/globals` leaves it out of the type.
+	const state =
+		/** @type {{ currentTestName?: string, snapshotState: unknown }} */ (
+			/** @type {unknown} */ (expect.getState())
+		);
+	// WHY: jest-circus keeps `-t` on a state under a private symbol; a filtered
+	// run must keep the entries of the tests it skipped.
+	const circus = Object.getOwnPropertySymbols(globalThis).find(
+		(symbol) => String(symbol) === "Symbol(JEST_STATE_SYMBOL)"
+	);
+	const circusState =
+		circus === undefined
+			? undefined
+			: /** @type {{ testNamePattern?: RegExp | null, hasFocusedTests?: boolean }} */ (
+					/** @type {Record<symbol, unknown>} */ (
+						/** @type {unknown} */ (globalThis)
+					)[circus]
+				);
+	return {
+		testName: /** @type {string} */ (state.currentTestName),
+		counters: /** @type {JestSnapshotCounters} */ (state.snapshotState),
+		filtered:
+			circusState !== undefined &&
+			(Boolean(circusState.testNamePattern) ||
+				circusState.hasFocusedTests === true)
+	};
+};
+
+/**
+ * Snapshots each of a test's values under its label in the fixture's
+ * `snapshot.md`, leaving an empty one out: a missing entry reads as empty.
  * @see TESTING_DOCS.md#snapshot-entries for what each label holds
+ * @param {string} dir the fixture's directory
  * @param {SnapshotEntry[]} entries the labeled values, in order
  * @returns {void}
  */
-const snapshotEntries = (entries) => {
-	// Read off the global Jest sets, as the tooling loads this file outside it.
-	const { expect } =
-		/** @type {{ expect: typeof import("@jest/globals").expect }} */ (
-			/** @type {unknown} */ (globalThis)
-		);
-
+const snapshotEntries = (dir, entries) => {
+	const { testName, counters } = jestState();
+	const name = path.basename(dir);
+	const at = testName.indexOf(` ${name} `);
+	if (at === -1) throw new Error(`"${testName}" runs no test of ${name}`);
+	const test = testName.slice(at + name.length + 2);
+	const snapshot = fixtureSnapshotOf(dir);
+	snapshot.tests.add(test);
+	const update = counters._updateSnapshot;
+	/** @type {string[]} */
+	const failures = [];
 	for (const [label, value] of entries) {
-		if (value !== "") expect(value).toMatchSnapshot(label);
+		if (value === "") continue;
+		const key = `${test}: ${label}`;
+		if (snapshot.written.has(key)) {
+			throw new Error(`${name}: "${key}" is written twice`);
+		}
+		snapshot.written.set(key, value);
+		const saved = snapshot.saved.get(key);
+		if (saved === value) {
+			counters.matched++;
+		} else if (saved === undefined && update !== "none") {
+			counters.added++;
+			snapshot.dirty = true;
+		} else if (saved !== undefined && update === "all") {
+			counters.updated++;
+			snapshot.dirty = true;
+		} else {
+			counters.unmatched++;
+			failures.push(
+				saved === undefined
+					? `"${key}" is new, and a --ci run writes no snapshot:\n${value}`
+					: `"${key}" differs from its snapshot:\n${diff(saved, value)}`
+			);
+		}
+	}
+	if (failures.length > 0) {
+		throw new Error(`${snapshot.file}\n\n${failures.join("\n\n")}`);
+	}
+};
+
+/**
+ * Writes the snapshot files this test file's runs changed, run after all its
+ * tests. An entry its test no longer writes is stale: `-u` removes it, and a
+ * `--ci` run fails on it, unless `-t` skipped its test.
+ * @returns {void}
+ */
+const saveFixtureSnapshots = () => {
+	const { counters, filtered } = jestState();
+	const update = counters._updateSnapshot;
+	/** @type {string[]} */
+	const stale = [];
+	for (const snapshot of fixtureSnapshots.values()) {
+		/** @type {Map<string, string>} */
+		const kept = new Map();
+		for (const [key, value] of snapshot.saved) {
+			if (snapshot.written.has(key)) continue;
+			const test = key.slice(0, key.lastIndexOf(": "));
+			if (filtered && !snapshot.tests.has(test)) {
+				kept.set(key, value);
+			} else if (update === "all") {
+				snapshot.dirty = true;
+			} else {
+				stale.push(`${snapshot.file}: ${key}`);
+				kept.set(key, value);
+			}
+		}
+		if (!snapshot.dirty) continue;
+		// A full update writes the run's order; any other keeps the file's.
+		/** @type {Map<string, string>} */
+		const entries = new Map();
+		if (update !== "all" || filtered) {
+			for (const key of snapshot.saved.keys()) {
+				const value = snapshot.written.get(key) || kept.get(key);
+				if (value !== undefined) entries.set(key, value);
+			}
+		}
+		for (const [key, value] of snapshot.written) entries.set(key, value);
+		for (const [key, value] of kept) entries.set(key, value);
+		if (entries.size === 0) {
+			if (fs.existsSync(snapshot.file)) fs.unlinkSync(snapshot.file);
+		} else {
+			fs.writeFileSync(snapshot.file, snapshotFileText(entries));
+		}
+	}
+	fixtureSnapshots.clear();
+	if (stale.length > 0 && update === "none") {
+		throw new Error(
+			`${stale.length} snapshot entries no test writes; run with -u to remove them:\n${stale.join("\n")}`
+		);
 	}
 };
 
@@ -1526,10 +1902,13 @@ module.exports = {
 	fixtures,
 	isStackOverflow,
 	markupTokenLine,
+	parseSnapshotFile,
 	printOptions,
 	readPrint,
 	readRun,
+	saveFixtureSnapshots,
 	snapshotEntries,
+	snapshotFileText,
 	snapshotOf,
 	snapshotOfPieces,
 	snapshotText,

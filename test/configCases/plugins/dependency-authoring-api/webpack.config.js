@@ -2,12 +2,20 @@
 
 const PLUGIN_NAME = "DependencyAuthoringApiPlugin";
 
-/** @import { Compiler, javascript, Configuration } from "../../../../" */
+/** @import { Compiler, Dependency, javascript, template, ObjectSerializerContext, ObjectDeserializerContext, Configuration } from "../../../../" */
 /** @typedef {javascript.JavascriptParser} JavascriptParser */
 /** @typedef {Compiler["webpack"]} WebpackApi */
 /** @import { ReplaceSource } from "webpack-sources" */
 
-/** @type {undefined | EXPECTED_ANY} */
+/** @typedef {Dependency & { range: [number, number] }} MarkerDependency */
+/**
+ * @typedef {{
+ * MarkerDependency: new (range: [number, number]) => MarkerDependency,
+ * MarkerDependencyTemplate: new () => template.DependencyTemplate,
+ * }} Marker
+ */
+
+/** @type {undefined | Marker} */
 let cached;
 
 // `makeSerializable` registers globally, so the classes are built once and
@@ -15,7 +23,7 @@ let cached;
 /**
  * Builds the dependency and its template from webpack's public surface.
  * @param {WebpackApi} webpack the `compiler.webpack` object
- * @returns {EXPECTED_ANY} the dependency class and its template
+ * @returns {Marker} the dependency class and its template
  */
 const getMarker = (webpack) => {
 	if (cached !== undefined) return cached;
@@ -49,7 +57,7 @@ const getMarker = (webpack) => {
 
 		/**
 		 * Serializes this instance into the provided serializer context.
-		 * @param {EXPECTED_ANY} context context
+		 * @param {ObjectSerializerContext<[[number, number]]>} context context
 		 */
 		serialize(context) {
 			context.write(this.range);
@@ -58,7 +66,7 @@ const getMarker = (webpack) => {
 
 		/**
 		 * Restores this instance from the provided deserializer context.
-		 * @param {EXPECTED_ANY} context context
+		 * @param {ObjectDeserializerContext<[[number, number]]>} context context
 		 */
 		deserialize(context) {
 			this.range = context.read();
@@ -73,7 +81,7 @@ const getMarker = (webpack) => {
 
 	class MarkerDependencyTemplate extends DependencyTemplate {
 		/**
-		 * @param {EXPECTED_ANY} dependency the dependency
+		 * @param {MarkerDependency} dependency the dependency
 		 * @param {ReplaceSource} source the current replace source
 		 * @returns {void}
 		 */
@@ -124,7 +132,9 @@ class DependencyAuthoringApiPlugin {
 					parser.hooks.expression
 						.for("__MARKER__")
 						.tap(PLUGIN_NAME, (expression) => {
-							const dependency = new MarkerDependency(expression.range);
+							const dependency = new MarkerDependency(
+								/** @type {[number, number]} */ (expression.range)
+							);
 							dependency.loc = parser.getLocation(expression);
 							parser.state.module.addDependency(dependency);
 							return true;

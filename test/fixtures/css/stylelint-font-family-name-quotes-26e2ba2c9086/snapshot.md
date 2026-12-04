@@ -1,0 +1,31 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,4] ident[4,15] colon[15,16] whitespace[16,17] ident[17,23] whitespace[23,24] number[24,25]integer number[25,27]integer comma[27,28] whitespace[28,29] ident[29,34] comma[34,35] whitespace[35,36] ident[36,46] semicolon[46,47] whitespace[47,48] right-curly-bracket[48,49] end=49
+```
+
+## parses: tree
+
+```
+Stylesheet[0,49]
+  rules: QualifiedRule[0,49] block[2,49]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    declarations: Declaration[4,46] name="font-family" name[4,15] value[17,46]
+      value[0]: Ident[17,23] value="Hawaii"
+      value[1]: Whitespace[23,24] value=" "
+      value[2]: Number[24,25] value=5 integer value[24,25]
+      value[3]: Number[25,27] value=0 integer value[25,27]
+      value[4]: Comma[27,28] value=","
+      value[5]: Whitespace[28,29] value=" "
+      value[6]: Ident[29,34] value="Arial"
+      value[7]: Comma[34,35] value=","
+      value[8]: Whitespace[35,36] value=" "
+      value[9]: Ident[36,46] value="sans-serif"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{font-family:Hawaii 5 0,Arial,sans-serif}
+```

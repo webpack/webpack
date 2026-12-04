@@ -30,7 +30,10 @@ const noEstreeObjects = (compiler) => {
 			"expression"
 		)
 	);
-	const get = /** @type {() => unknown} */ (expression.get);
+	const get =
+		/** @type {(this: BasicEvaluatedExpression) => BasicEvaluatedExpression["expression"]} */ (
+			expression.get
+		);
 	/**
 	 * Records where the module being parsed asked for an object.
 	 * @param {string} entry the method asked

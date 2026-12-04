@@ -35,15 +35,13 @@ module.exports = class TestChildCompilationFailurePlugin {
 					(compiler.options.context),
 					/** @type {string[]} */
 					(
-						/** @type {Exclude<EntryNormalized, EXPECTED_FUNCTION>} */
+						/** @type {Extract<EntryNormalized, Record<string, { import?: string[] }>>} */
 						(compiler.options.entry).main.import
 					)[0],
 					"child"
 				).apply(child);
-				child.runAsChild(
-					/** @type {EXPECTED_ANY} */
-					(cb)
-				);
+				// `make` reads only the error, not the entries passed after it
+				child.runAsChild(/** @type {(err: Error | null) => void} */ (cb));
 			}
 		);
 	}

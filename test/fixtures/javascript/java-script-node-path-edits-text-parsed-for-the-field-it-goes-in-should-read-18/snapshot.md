@@ -1,0 +1,26 @@
+## tokenizes: tokens
+
+```
+try[0,3] {[3,4] }[4,5] finally[5,12] {[12,13] }[13,14] end=14
+```
+
+## parses: tree
+
+```
+Program[0,14] sourceType="module"
+  body: TryStatement[0,14]
+    block: BlockStatement[3,5]
+    finalizer: BlockStatement[12,14]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+try{}finally{}
+```

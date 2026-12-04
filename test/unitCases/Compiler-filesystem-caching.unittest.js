@@ -105,6 +105,7 @@ describe("Compiler (filesystem caching, css devtool)", () => {
 			/sourceMappingURL=data:application\/json;charset=utf-8;base64,([\w+/=]+)/.exec(
 				bundle
 			);
+		/** @type {import("webpack-sources").RawSourceMap} */
 		const map = JSON.parse(
 			Buffer.from(/** @type {RegExpExecArray} */ (match)[1], "base64").toString(
 				"utf8"
@@ -122,6 +123,7 @@ describe("Compiler (filesystem caching, css devtool)", () => {
 			/sourceMappingURL=data:application\/json;charset=utf-8;base64,([\w+/=]+)/.exec(
 				bundle
 			);
+		/** @type {import("webpack-sources").RawSourceMap} */
 		const map = JSON.parse(
 			Buffer.from(/** @type {RegExpExecArray} */ (match)[1], "base64").toString(
 				"utf8"

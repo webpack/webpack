@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { Stats, Configuration, Compiler } from "../" */
+/** @import { Stats, Configuration, Compiler, MultiCompiler } from "../" */
 
 require("./helpers/warmup-webpack");
 
@@ -103,10 +103,9 @@ describe("MemoryLimitTestCases", () => {
 			}
 			const heapSizeStart = process.memoryUsage().heapUsed;
 			const c = webpack(options);
-			const cAny = /** @type {EXPECTED_ANY} */ (c);
-			const compilers = /** @type {Compiler[]} */ (
-				cAny.compilers ? cAny.compilers : [c]
-			);
+			// a config exporting an array builds a multi compiler
+			const cMulti = /** @type {Compiler | MultiCompiler} */ (c);
+			const compilers = "compilers" in cMulti ? cMulti.compilers : [c];
 			for (const c of compilers) {
 				const ifs = /** @type {NonNullable<typeof c.inputFileSystem>} */ (
 					c.inputFileSystem
@@ -118,10 +117,8 @@ describe("MemoryLimitTestCases", () => {
 					// eslint-disable-next-line prefer-rest-params
 					const args = Array.prototype.slice.call(arguments);
 					const callback = args.pop();
-					// eslint-disable-next-line no-useless-call
-					/** @type {EXPECTED_ANY} */ (
-						/** @type {NonNullable<typeof ifs>} */ (ifs).readFile
-					).apply(ifs, [
+					// forwards whichever arguments the caller passed
+					Reflect.apply(ifs.readFile, ifs, [
 						...args,
 						(
 							/** @type {Error | null} */ err,

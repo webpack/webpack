@@ -90,9 +90,7 @@ module.exports = [
 		},
 		plugins: [
 			new ReplaceLstatPlugin(
-				/** @type {InputFileSystem["lstat"]} */ (
-					/** @type {unknown} */ (failingLstat)
-				)
+				/** @type {InputFileSystem["lstat"]} */ (failingLstat)
 			)
 		]
 	}

@@ -1,8 +1,11 @@
 "use strict";
 
-/** @import { Snapshot, SnapshotOptions } from "../../lib/fs/FileSystemInfo" */
+/** @import { ResolveBuildDependenciesResult, Snapshot, SnapshotOptions } from "../../lib/fs/FileSystemInfo" */
 /** @import WebpackError from "../../lib/errors/WebpackError" */
 /** @import { IFs } from "memfs" */
+/** @import { InputFileSystem } from "../../lib/fs/fs" */
+/** @import { Logger } from "../../lib/logging/Logger" */
+/** @import { ComplexSerializableType } from "../../lib/serialization/types" */
 
 const nodeFs = require("fs");
 const os = require("os");
@@ -12,6 +15,29 @@ const { Volume, createFsFromVolume } = require("memfs");
 const FileSystemInfo = require("../../lib/fs/FileSystemInfo");
 const { fixture } = require("../helpers/fixture");
 const { buffersSerializer } = require("../../lib/util/serialization");
+
+/** @typedef {"warn" | "info" | "log" | "debug"} LogMethod */
+/** @typedef {FileSystemInfo & { logs: string[] } & Record<LogMethod, string[]>} TestFsInfo */
+/** @typedef {InstanceType<Snapshot> & { name?: string }} NamedSnapshot */
+/** @typedef {NonNullable<InstanceType<Snapshot>["contextTimestamps"]>} ContextTimestamps */
+/** @typedef {Parameters<IFs["readlink"]>[2]} ReadlinkCallback */
+/** @typedef {Parameters<IFs["lstat"]>[2]} LstatCallback */
+
+/** @type {LogMethod[]} */
+const logMethods = ["warn", "info", "log", "debug"];
+
+/**
+ * @returns {Logger} a logger that throws on errors, tests set its other methods
+ */
+const createThrowingLogger = () => {
+	/** @type {Pick<Logger, "error">} */
+	const logger = {
+		error: (...args) => {
+			throw new Error(util.format(...args));
+		}
+	};
+	return /** @type {Logger} */ (logger);
+};
 
 describe("FileSystemInfo", () => {
 	afterEach(() => {
@@ -141,35 +167,20 @@ describe("FileSystemInfo", () => {
 	};
 
 	const createFsInfo = (/** @type {IFs} */ fs) => {
-		/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */
-		const logger =
-			/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */ (
-				/** @type {unknown} */ ({
-					error: (/** @type {unknown[]} */ ...args) => {
-						throw new Error(util.format(...args));
-					}
-				})
-			);
-		/** @type {import("../../lib/fs/FileSystemInfo") & Record<string, unknown>} */
-		const fsInfo =
-			/** @type {import("../../lib/fs/FileSystemInfo") & Record<string, unknown>} */ (
-				new FileSystemInfo(
-					/** @type {import("../../lib/fs/fs").InputFileSystem} */ (
-						/** @type {unknown} */ (fs)
-					),
-					{
-						logger,
-						unmanagedPaths,
-						managedPaths,
-						immutablePaths,
-						hashFunction: "sha256"
-					}
-				)
-			);
-		for (const method of ["warn", "info", "log", "debug"]) {
+		const logger = createThrowingLogger();
+		const fsInfo = /** @type {TestFsInfo} */ (
+			new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+				logger,
+				unmanagedPaths,
+				managedPaths,
+				immutablePaths,
+				hashFunction: "sha256"
+			})
+		);
+		for (const method of logMethods) {
 			fsInfo.logs = [];
 			fsInfo[method] = [];
-			logger[method] = (/** @type {unknown[]} */ ...args) => {
+			logger[method] = (...args) => {
 				const msg = util.format(...args);
 				/** @type {string[]} */ (fsInfo[method]).push(msg);
 				/** @type {string[]} */ (fsInfo.logs).push(`[${method}] ${msg}`);
@@ -193,9 +204,7 @@ describe("FileSystemInfo", () => {
 			options,
 			(err, snapshot) => {
 				if (err) return callback(err);
-				/** @type {InstanceType<Snapshot> & Record<string, unknown>} */ (
-					snapshot
-				).name = "initial snapshot";
+				/** @type {NamedSnapshot} */ (snapshot).name = "initial snapshot";
 				// create another one to test the caching
 				fsInfo.createSnapshot(
 					Date.now() + 10000,
@@ -205,9 +214,7 @@ describe("FileSystemInfo", () => {
 					options,
 					(err, snapshot2) => {
 						if (err) return callback(err);
-						/** @type {InstanceType<Snapshot> & Record<string, unknown>} */ (
-							snapshot2
-						).name = "cached snapshot";
+						/** @type {NamedSnapshot} */ (snapshot2).name = "cached snapshot";
 						callback(null, snapshot, snapshot2);
 					}
 				);
@@ -215,9 +222,16 @@ describe("FileSystemInfo", () => {
 		);
 	};
 
-	const clone = (/** @type {Record<string, unknown>} */ object) => {
+	/**
+	 * @param {ComplexSerializableType} object what to copy
+	 * @returns {ComplexSerializableType} the copy, as the buffers serializer reads it back
+	 */
+	const clone = (object) => {
 		const serialized = buffersSerializer.serialize(object, {});
-		return buffersSerializer.deserialize(serialized, {});
+		// typed async, but its middlewares all run synchronously
+		return /** @type {ComplexSerializableType} */ (
+			buffersSerializer.deserialize(serialized, {})
+		);
 	};
 
 	const expectSnapshotsState = (
@@ -241,11 +255,9 @@ describe("FileSystemInfo", () => {
 		/** @type {(err?: Error | null) => void} */ callback
 	) => {
 		const fsInfo = createFsInfo(fs);
-		const details = (/** @type {unknown} */ snapshot) => `${
-			/** @type {string[]} */ (
-				/** @type {Record<string, unknown>} */ (fsInfo).logs
-			).join("\n")
-		}
+		const details = (
+			/** @type {InstanceType<Snapshot> | null | undefined} */ snapshot
+		) => `${fsInfo.logs.join("\n")}
 ${util.inspect(snapshot, false, Infinity, true)}`;
 		fsInfo.checkSnapshotValid(
 			/** @type {InstanceType<Snapshot>} */ (snapshot),
@@ -272,15 +284,7 @@ ${details(snapshot)}`)
 						}
 						// Another try to check if indirect caching works
 						fsInfo.checkSnapshotValid(
-							/** @type {InstanceType<Snapshot>} */ (
-								/** @type {unknown} */ (
-									clone(
-										/** @type {Record<string, unknown>} */ (
-											/** @type {unknown} */ (snapshot)
-										)
-									)
-								)
-							),
+							/** @type {InstanceType<Snapshot>} */ (clone(snapshot)),
 							(err, valid) => {
 								if (err) return callback(err);
 								if (valid !== expected) {
@@ -303,7 +307,7 @@ ${details(snapshot)}`)
 		/** @type {string} */ filename
 	) => {
 		const oldContent = /** @type {string} */ (
-			/** @type {unknown} */ (fs.readFileSync(filename, "utf8"))
+			fs.readFileSync(filename, "utf8")
 		);
 		const before = fs.statSync(filename);
 		if (filename.endsWith(".json")) {
@@ -659,37 +663,29 @@ ${details(snapshot)}`)
 	describe("path classification cache", () => {
 		const options = { timestamp: true };
 
-		const noopLogger =
-			/** @type {import("../../lib/logging/Logger").Logger} */ (
-				/** @type {unknown} */ ({
-					error: () => {},
-					warn: () => {},
-					info: () => {},
-					log: () => {},
-					debug: () => {}
-				})
-			);
+		/** @type {Pick<Logger, "error" | LogMethod>} */
+		const noopLoggerMethods = {
+			error: () => {},
+			warn: () => {},
+			info: () => {},
+			log: () => {},
+			debug: () => {}
+		};
+		const noopLogger = /** @type {Logger} */ (noopLoggerMethods);
 
 		const createRegExpFsInfo = (/** @type {IFs} */ fs) =>
-			/** @type {import("../../lib/fs/FileSystemInfo") & Record<string, unknown>} */ (
-				/** @type {unknown} */ (
-					new FileSystemInfo(
-						/** @type {import("../../lib/fs/fs").InputFileSystem} */ (
-							/** @type {unknown} */ (fs)
-						),
-						{
-							logger: noopLogger,
-							unmanagedPaths: [
-								/^\/path\/node_modules\/@foo\/package1\//,
-								/^\/path\/node_modules\/@foo\/package2\//,
-								/^\/path\/node_modules\/bar-package3\//
-							],
-							managedPaths: [/^(\/path\/node_modules\/)/],
-							immutablePaths: [/^\/path\/cache\//],
-							hashFunction: "sha256"
-						}
-					)
-				)
+			/** @type {TestFsInfo} */ (
+				new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+					logger: noopLogger,
+					unmanagedPaths: [
+						/^\/path\/node_modules\/@foo\/package1\//,
+						/^\/path\/node_modules\/@foo\/package2\//,
+						/^\/path\/node_modules\/bar-package3\//
+					],
+					managedPaths: [/^(\/path\/node_modules\/)/],
+					immutablePaths: [/^\/path\/cache\//],
+					hashFunction: "sha256"
+				})
 			);
 
 		it("should memoize RegExp path classification across snapshots", (done) => {
@@ -807,26 +803,17 @@ ${details(snapshot)}`)
 			jest.spyOn(fs, "readlink").mockImplementation((path, callback) => {
 				if (path === "/path/context/sub/symlink-error" && i < 2) {
 					i += 1;
-					/** @type {(err: Error) => void} */ (callback)(new Error("test"));
+					/** @type {ReadlinkCallback} */ (callback)(new Error("test"));
 					return;
 				}
 
-				/** @type {(path: string, cb: unknown) => void} */ (originalReadlink)(
-					/** @type {string} */ (path),
-					callback
-				);
+				originalReadlink(path, /** @type {ReadlinkCallback} */ (callback));
 			});
 
-			createSnapshot(
-				fs,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
-				(err, snapshot, snapshot2) => {
-					if (err) return done(err);
-					expectSnapshotsState(fs, snapshot, snapshot2, true, done);
-				}
-			);
+			createSnapshot(fs, { timestamp: true }, (err, snapshot, snapshot2) => {
+				if (err) return done(err);
+				expectSnapshotsState(fs, snapshot, snapshot2, true, done);
+			});
 		});
 
 		it("should work with symlinks with errors #1", (done) => {
@@ -848,9 +835,7 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					expect(snapshot).toBeNull();
 					done();
@@ -962,7 +947,7 @@ ${details(snapshot)}`)
 						stats.isFile = () => false;
 						stats.isDirectory = () => false;
 					}
-					/** @type {EXPECTED_ANY} */ (callback)(err, stats);
+					/** @type {LstatCallback} */ (callback)(err, stats);
 				});
 			});
 			return fs;
@@ -997,9 +982,7 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return callback(err);
 					callback(null, fs, snapshot);
@@ -1074,9 +1057,7 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
 					const fsInfo2 = createFsInfo(fs);
@@ -1132,9 +1113,7 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
 					const fsInfo2 = createFsInfo(fs);
@@ -1165,9 +1144,7 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
 					// Create the missing file and re-check.
@@ -1212,12 +1189,10 @@ ${details(snapshot)}`)
 				files,
 				directories,
 				missing,
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
-					const stored = /** @type {Map<string, EXPECTED_ANY>} */ (
+					const stored = /** @type {ContextTimestamps} */ (
 						/** @type {InstanceType<Snapshot>} */ (snapshot).contextTimestamps
 					).get("/path/context+files");
 					expect(stored).toBeTruthy();
@@ -1247,14 +1222,16 @@ ${details(snapshot)}`)
 				[],
 				contextDirs,
 				[],
-				/** @type {SnapshotOptions} */ (
-					/** @type {unknown} */ (["timestamp", { timestamp: true }])
-				),
+				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
-					const ctxSnap = /** @type {Map<string, EXPECTED_ANY>} */ (
-						/** @type {InstanceType<Snapshot>} */ (snapshot).contextTimestamps
-					).get(ctxDir);
+					const ctxSnap =
+						/** @type {NonNullable<ReturnType<ContextTimestamps["get"]>>} */ (
+							/** @type {ContextTimestamps} */ (
+								/** @type {InstanceType<Snapshot>} */ (snapshot)
+									.contextTimestamps
+							).get(ctxDir)
+						);
 					const fsInfo2 = createFsInfo(fs);
 					// Rebuild: watchpack supplies `{ safeTime, timestamp }` for
 					// context dirs but never `timestampHash`.
@@ -1350,9 +1327,8 @@ ${details(snapshot)}`)
 				{ timestamp: true },
 				(err, snapshot) => {
 					if (err) return done(err);
-					const ts = /** @type {Map<string, EXPECTED_ANY> | undefined} */ (
-						/** @type {InstanceType<Snapshot>} */ (snapshot).contextTimestamps
-					);
+					const ts = /** @type {InstanceType<Snapshot>} */ (snapshot)
+						.contextTimestamps;
 					expect(ts === undefined || !ts.has(ignoredDir)).toBe(true);
 					done();
 				}
@@ -1362,7 +1338,7 @@ ${details(snapshot)}`)
 
 	describe("cache maintenance", () => {
 		/**
-		 * @typedef {import("../../lib/fs/FileSystemInfo") & Record<string, unknown>} FsInfoExt
+		 * @typedef {TestFsInfo} FsInfoExt
 		 * @param {(err: Error | null | undefined, fsInfo?: FsInfoExt) => void} callback result callback
 		 */
 		const buildWithStats = (
@@ -1634,24 +1610,14 @@ ${details(snapshot)}`)
 		};
 
 		const createProjectFsInfo = (/** @type {IFs} */ fs) => {
-			/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */
-			const logger =
-				/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */ (
-					/** @type {unknown} */ ({
-						error: (/** @type {unknown[]} */ ...args) => {
-							throw new Error(util.format(...args));
-						}
-					})
-				);
-			for (const method of ["warn", "info", "log", "debug"]) {
+			const logger = createThrowingLogger();
+			for (const method of logMethods) {
 				logger[method] = () => {};
 			}
-			return new FileSystemInfo(
-				/** @type {import("../../lib/fs/fs").InputFileSystem} */ (
-					/** @type {unknown} */ (fs)
-				),
-				{ logger, hashFunction: "sha256" }
-			);
+			return new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+				logger,
+				hashFunction: "sha256"
+			});
 		};
 
 		it("scans TypeScript files missing from the require cache as ES modules", (done) => {
@@ -1730,8 +1696,7 @@ ${details(snapshot)}`)
 			const required = path.join(project, "required.ts");
 			nodeFs.writeFileSync(esm, "export const a = 1;\n");
 			// `require()` of an ES module caches its namespace as the exports
-			/** @type {Record<string, unknown>} */ (globalThis).namespace =
-				await import(esm);
+			Reflect.set(globalThis, "namespace", await import(esm));
 			nodeFs.writeFileSync(
 				required,
 				"module.exports = globalThis.namespace;\n"
@@ -1745,19 +1710,20 @@ ${details(snapshot)}`)
 			fs.writeFileSync(required, 'import { a } from "./lib.ts";\n');
 			fs.writeFileSync(path.join(project, "lib.ts"), "export const a = 1;\n");
 			const fsInfo = createProjectFsInfo(fs);
+			/** @type {ResolveBuildDependenciesResult} */
 			const result = await new Promise((resolve, reject) => {
 				fsInfo.resolveBuildDependencies(
 					project,
 					[required],
 					undefined,
-					(err, result) => (err ? reject(err) : resolve(result))
+					(err, result) =>
+						err
+							? reject(err)
+							: // without an error the resolve hands its result
+								resolve(/** @type {ResolveBuildDependenciesResult} */ (result))
 				);
 			});
-			expect(
-				/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
-					result
-				).files
-			).toContain(path.join(project, "lib.ts"));
+			expect(result.files).toContain(path.join(project, "lib.ts"));
 		});
 
 		it("walks the children of a CommonJS module exporting a namespace", async () => {
@@ -1766,8 +1732,7 @@ ${details(snapshot)}`)
 			const bridge = path.join(project, "bridge.cjs");
 			const child = path.join(project, "child.cjs");
 			nodeFs.writeFileSync(esm, "export const a = 1;\n");
-			/** @type {Record<string, unknown>} */ (globalThis).namespace =
-				await import(esm);
+			Reflect.set(globalThis, "namespace", await import(esm));
 			nodeFs.writeFileSync(child, "module.exports = 1;\n");
 			nodeFs.writeFileSync(
 				bridge,
@@ -1781,19 +1746,20 @@ ${details(snapshot)}`)
 			fs.writeFileSync(bridge, 'require("./child.cjs");\n');
 			fs.writeFileSync(child, "module.exports = 1;\n");
 			const fsInfo = createProjectFsInfo(fs);
+			/** @type {ResolveBuildDependenciesResult} */
 			const result = await new Promise((resolve, reject) => {
 				fsInfo.resolveBuildDependencies(
 					project,
 					[bridge],
 					undefined,
-					(err, result) => (err ? reject(err) : resolve(result))
+					(err, result) =>
+						err
+							? reject(err)
+							: // without an error the resolve hands its result
+								resolve(/** @type {ResolveBuildDependenciesResult} */ (result))
 				);
 			});
-			expect(
-				/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
-					result
-				).files
-			).toContain(child);
+			expect(result.files).toContain(child);
 		});
 
 		it("reports a scan that throws through the callback", (done) => {
@@ -2105,27 +2071,17 @@ ${details(snapshot)}`)
 				"/root/node_modules/normal/package.json",
 				JSON.stringify({ name: "normal", version: "1.0.0" })
 			);
-			extra(/** @type {IFs} */ (/** @type {unknown} */ (fs)));
-			/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */
-			const logger =
-				/** @type {import("../../lib/logging/Logger").Logger & Record<string, (...args: unknown[]) => unknown>} */ (
-					/** @type {unknown} */ ({
-						error: (/** @type {unknown[]} */ ...args) => {
-							throw new Error(util.format(...args));
-						}
-					})
-				);
+			extra(fs);
+			const logger = createThrowingLogger();
 			/** @type {string[]} */
 			const warnings = [];
-			for (const method of ["warn", "info", "log", "debug"]) {
-				logger[method] = (/** @type {unknown[]} */ ...args) => {
+			for (const method of logMethods) {
+				logger[method] = (...args) => {
 					if (method === "warn") warnings.push(util.format(...args));
 				};
 			}
 			const fsInfo = new FileSystemInfo(
-				/** @type {import("../../lib/fs/fs").InputFileSystem} */ (
-					/** @type {unknown} */ (fs)
-				),
+				/** @type {InputFileSystem & IFs} */ (fs),
 				{
 					logger,
 					managedPaths: ["/root/node_modules"],
@@ -2356,17 +2312,10 @@ ${details(snapshot)}`)
 									base.setManagedMissing(new Set(["/mm"]));
 									// Two children → the iterator's multi-child queue path.
 									base.setChildren(new Set([cA, cB]));
-									const restored =
-										/** @type {InstanceType<Snapshot> & Record<string, (...args: unknown[]) => unknown>} */ (
-											/** @type {unknown} */ (
-												clone(
-													/** @type {Record<string, unknown>} */ (
-														/** @type {unknown} */ (base)
-													)
-												)
-											)
-										);
-									for (const has of [
+									const restored = /** @type {InstanceType<Snapshot>} */ (
+										clone(base)
+									);
+									for (const has of /** @type {const} */ ([
 										"hasStartTime",
 										"hasFileTimestamps",
 										"hasFileHashes",
@@ -2380,7 +2329,7 @@ ${details(snapshot)}`)
 										"hasManagedContexts",
 										"hasManagedMissing",
 										"hasChildren"
-									]) {
+									])) {
 										expect(restored[has]()).toBe(true);
 									}
 									const fileEntries = [...restored.getFileIterable()];

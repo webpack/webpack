@@ -21,13 +21,11 @@ const customParse = (source, options) => {
 	/** @type {(Comment & { start: number, end: number, loc: SourceLocation })[]} */
 	const comments = [];
 	const ast = /** @type {import("estree").Program} */ (
-		/** @type {unknown} */ (
-			parse(source.replace("PARSE_INPUT", "PARSE_VALUE"), {
-				...options,
-				ecmaVersion: "latest",
-				onComment: comments
-			})
-		)
+		parse(source.replace("PARSE_INPUT", "PARSE_VALUE"), {
+			...options,
+			ecmaVersion: "latest",
+			onComment: comments
+		})
 	);
 
 	return { ast, comments };

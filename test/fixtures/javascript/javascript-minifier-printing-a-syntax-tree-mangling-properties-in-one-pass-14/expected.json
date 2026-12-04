@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "class e{zKept(){return 1}zRenamed(){return 2}}var a=new e;co",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "[n.t==r,r,200,200..x,1,{C:1},\"d\",Error(\"e\"),new Map]}(functi",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

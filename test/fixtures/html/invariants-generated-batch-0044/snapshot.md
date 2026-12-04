@@ -1,0 +1,37 @@
+## tokenizes: tokens
+
+```
+doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] open[22,28|23,27] attr[34,41|43,48|42,43|48,49]" open[28,50|29,33] open[50,57|51,56] text[57,60] close[60,68|62,67] close[68,75|70,74] open[75,81|76,80] attr[87,89|91,94|90,91|94,95]" open[81,96|82,86] attr[99,105|107,109|106,107|109,110]" open[96,111|97,98] text[111,121] close[121,125|123,124] open[125,129|126,128] open[129,133|130,132] text[133,134] close[134,139|136,138] open[139,143|140,142] text[143,145] close[145,150|147,149] close[150,155|152,154] close[155,162|157,161] close[162,169|164,168] close[169,176|171,175] text[176,177] end=177
+```
+
+## parses: tree
+
+```
+Document[0,0]
+  childNodes[0]: Doctype[0,15] name="html"
+  childNodes[1]: Element[16,177] name="html" name[17,21] content[22,177] startTag[16,22]
+    childNodes[0]: Element[22,68] name="head" name[23,27] content[28,68] startTag[22,28]
+      childNodes[0]: Element[28,50] name="meta" selfClosing name[29,33] content[50,50] startTag[28,50]
+        attributes: Attribute[34,49] name="charset" value="utf-8" name[34,41] value[43,48]
+      childNodes[1]: Element[50,68] name="title" name[51,56] content[57,60] startTag[50,57] endTag[60,68]
+        childNodes: Text[57,60] value="g44"
+    childNodes[1]: Element[75,177] name="body" name[76,80] content[81,177] startTag[75,81]
+      childNodes[0]: Element[81,162] name="main" name[82,86] content[96,155] startTag[81,96] endTag[155,162]
+        attributes: Attribute[87,95] name="id" value="m44" name[87,89] value[91,94]
+        childNodes[0]: Element[96,125] name="p" name[97,98] content[111,121] startTag[96,111] endTag[121,125]
+          attributes: Attribute[99,110] name="data-i" value="44" name[99,105] value[107,109]
+          childNodes: Text[111,121] value="A&B 10"
+        childNodes[1]: Element[125,155] name="ul" name[126,128] content[129,150] startTag[125,129] endTag[150,155]
+          childNodes[0]: Element[129,139] name="li" name[130,132] content[133,134] startTag[129,133] endTag[134,139]
+            childNodes: Text[133,134] value="6"
+          childNodes[1]: Element[139,150] name="li" name[140,142] content[143,145] startTag[139,143] endTag[145,150]
+            childNodes: Text[143,145] value="21"
+      childNodes[1]: Text[176,177] value="\n"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><head><meta charset=utf-8><title>g44</title></head><body><main id=m44><p data-i=44>A&B 10<ul><li>6<li>21</ul></main>
+</body></html>
+```

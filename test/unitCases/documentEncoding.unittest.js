@@ -90,13 +90,15 @@ const supportsPrivateFields = (() => {
 	}
 })();
 
+/** @typedef {string | number | (string | undefined)[]} ScriptResult what the scripts below leave in `result` */
+
 describeIf("scriptToDocument", () => {
 	/**
 	 * @param {string} code a script
-	 * @returns {unknown} what it leaves in `result`
+	 * @returns {ScriptResult | undefined} what it leaves in `result`
 	 */
 	const run = (code) => {
-		/** @type {{ result?: unknown }} */
+		/** @type {{ result?: ScriptResult }} */
 		const context = {};
 		vm.runInNewContext(code, context);
 		return context.result;

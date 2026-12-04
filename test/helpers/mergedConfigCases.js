@@ -10,6 +10,18 @@ const fs = require("fs");
 const path = require("path");
 
 /** @import { Configuration } from "../../" */
+/** @import { CliEnv } from "./prepareOptions.js" */
+
+/** @typedef {(title: string, fn?: jest.ProvidesCallback, timeout?: number) => void} ItFn */
+// The module scope a bundle runs in, as the runner hands it to `moduleScope`.
+/** @import { Context as ModuleScope } from "vm" */
+
+/**
+ * @typedef {object} PartHooks
+ * @property {((index: number, options: Configuration) => string | string[] | undefined)=} findBundle the bundles of one configuration
+ * @property {((scope: ModuleScope, options: Configuration, target: string) => void)=} moduleScope prepares a bundle's module scope
+ * @property {((options: Configuration | Configuration[]) => void)=} afterExecute runs once the bundles ran
+ */
 
 /**
  * The `test.config.js` hooks a part may keep; any other throws, so no hook is
@@ -26,7 +38,7 @@ const UNREAD = ["errors.js", "warnings.js", "infrastructure-log.js"];
  * @typedef {object} Part
  * @property {string} name the part's directory name
  * @property {string} dir the part's directory
- * @property {Record<string, EXPECTED_FUNCTION>} hooks its `test.config.js` hooks
+ * @property {PartHooks} hooks its `test.config.js` hooks
  */
 
 /**
@@ -71,7 +83,7 @@ const owners = new WeakMap();
  * each with its part's directory as `context`, a `bundle<n>` named by its
  * index within the part and an output directory named after the part.
  * @param {string} caseDir the merged case's directory
- * @returns {(env: unknown, argv: { testPath: string }) => Promise<Configuration[]>} the configurations
+ * @returns {(env: CliEnv | undefined, argv: { testPath: string }) => Promise<Configuration[]>} the configurations
  */
 const webpackConfigOf = (caseDir) => async (env, argv) => {
 	/** @type {Configuration[]} */
@@ -123,7 +135,7 @@ const ownerOf = (options) => {
 /**
  * The merged case's `test.config.js`, handing each part's hooks its own
  * configuration and index.
- * @returns {Record<string, EXPECTED_FUNCTION>} the hooks
+ * @returns {PartHooks} the hooks
  */
 const testConfigOf = () => ({
 	/**
@@ -153,17 +165,16 @@ const testConfigOf = () => ({
 		return Array.isArray(found) ? found.map(within) : within(found);
 	},
 	/**
-	 * @param {Record<string, EXPECTED_ANY>} scope the bundle's module scope
+	 * @param {ModuleScope} scope the bundle's module scope
 	 * @param {Configuration} options the configuration it was built with
 	 * @param {string} target the target it runs as
 	 */
 	moduleScope(scope, options, target) {
 		const { part } = ownerOf(options);
-		const it = scope.it;
-		scope.it = (
-			/** @type {string} */ title,
-			/** @type {EXPECTED_ANY[]} */ ...rest
-		) => it(`${part.name}: ${title}`, ...rest);
+		const it = /** @type {ItFn} */ (scope.it);
+		/** @type {ItFn} */
+		const prefixed = (title, ...rest) => it(`${part.name}: ${title}`, ...rest);
+		scope.it = prefixed;
 		if (part.hooks.moduleScope) part.hooks.moduleScope(scope, options, target);
 	},
 	/**

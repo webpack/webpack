@@ -6,7 +6,8 @@ const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 
 /** @import { MutableToken } from "../../lib/css/syntax-tokenizer.js" */
 /** @import syntax from "../../lib/html/syntax.js" */
-/** @typedef {Record<string, unknown> & { getPropertyValue: (property: string) => unknown }} StyleDeclaration */
+/** @typedef {(property: string) => string | undefined} GetPropertyValue */
+/** @typedef {{ [property: string]: string | GetPropertyValue | undefined, getPropertyValue: GetPropertyValue }} StyleDeclaration */
 /** @typedef {{ selectorText: string | undefined, style: StyleDeclaration, cssText: string }} CssRule */
 /** @typedef {{ type: string, target?: FakeElement }} FakeEvent */
 /** @typedef {(event: FakeEvent) => void} EventHandler */
@@ -14,10 +15,11 @@ const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 /**
  * @this {StyleDeclaration}
  * @param {string} property property
- * @returns {unknown} value
+ * @returns {string | undefined} value
  */
 function getPropertyValue(property) {
-	return this[property];
+	// Declarations hold strings; only `getPropertyValue` itself is a function.
+	return /** @type {string | undefined} */ (this[property]);
 }
 
 /** @type {typeof syntax | undefined} */
@@ -109,7 +111,7 @@ class FakeDocument {
 			["body", [this.body]]
 		]);
 		this._basePath = basePath;
-		/** @type {undefined | ((src: string | undefined) => void)} */
+		/** @type {undefined | ((src: string) => void)} */
 		this.onScript = undefined;
 	}
 
@@ -253,7 +255,7 @@ class FakeElement {
 		this._type = type;
 		/** @type {FakeElement[]} */
 		this._children = [];
-		/** @type {Record<string, unknown>} */
+		/** @type {Record<string, string>} */
 		this._attributes = Object.create(null);
 		/** @type {string | undefined} */
 		this._src = undefined;
@@ -360,8 +362,8 @@ class FakeElement {
 			this._document.onScript
 		) {
 			Promise.resolve().then(() => {
-				/** @type {(src: string | undefined) => void} */
-				(this._document.onScript)(node.src);
+				/** @type {(src: string) => void} */
+				(this._document.onScript)(/** @type {string} */ (node.src));
 			});
 		}
 	}
@@ -444,7 +446,7 @@ class FakeElement {
 
 	/**
 	 * @param {string} name attribute name
-	 * @returns {unknown} attribute value
+	 * @returns {string | undefined} attribute value
 	 */
 	getAttribute(name) {
 		if (this._type === "link" && name === "href") {

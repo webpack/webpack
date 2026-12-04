@@ -40,6 +40,18 @@ const {
 	wantedRespelling
 } = require("../../../tooling/compare-tools-harness");
 
+/** @typedef {typeof import("../../../tooling/compare-tools-harness")} Harness */
+/** @typedef {import("../../../tooling/compare-tools-harness").Measurement} Measurement */
+/**
+ * A row as the measuring tests read it: what a run reports, and the error a
+ * failed one reports instead.
+ * @typedef {Extract<Measurement, { wall: number }> & Partial<Extract<Measurement, { error: string }>>} MeasuredRow
+ */
+/**
+ * @template P
+ * @typedef {import("../../../tooling/compare-tools-harness").PackageLoader<P>} PackageLoader
+ */
+
 /** @type {string} */
 let directory;
 
@@ -194,7 +206,7 @@ describe("compare-tools-harness", () => {
 		 * @param {string} stage which table the row belongs to
 		 * @param {string} name the tool to run
 		 * @param {string} source what to hand it on stdin
-		 * @returns {Promise<EXPECTED_ANY>} the report it wrote
+		 * @returns {Promise<MeasuredRow>} the report it wrote
 		 */
 		const measureHere = async (stage, name, source) => {
 			const argv = process.argv;
@@ -270,14 +282,17 @@ describe("compare-tools-harness", () => {
 				const result = await measureHere("minify", "trims", "  a{}  ");
 				expect(result.code).toBe("a{}");
 				expect(Array.isArray(result.profile)).toBe(true);
+				const profile = /** @type {NonNullable<MeasuredRow["profile"]>} */ (
+					result.profile
+				);
 				let total = 0;
-				for (const [bucket, share] of result.profile) {
+				for (const [bucket, share] of profile) {
 					expect(typeof bucket).toBe("string");
 					total += share;
 				}
 				expect(total).toBeLessThanOrEqual(1.0001);
 				expect(formatProfile(result)).toBe(
-					result.profile
+					profile
 						.map(
 							(/** @type {[string, number]} */ [bucket, share]) =>
 								`${`${(share * 100).toFixed(1)}%`.padStart(12)}  ${bucket}\n`
@@ -296,7 +311,7 @@ describe("compare-tools-harness", () => {
 				const { Session } = require("inspector");
 				const post = Session.prototype.post;
 				const stop = jest.spyOn(Session.prototype, "post").mockImplementation(
-					/** @type {EXPECTED_ANY} */ (
+					/** @type {import("inspector").Session["post"]} */ (
 						function post_(
 							/** @type {string} */ method,
 							/** @type {(error: Error | null) => void} */ callback
@@ -331,19 +346,20 @@ describe("compare-tools-harness", () => {
 		});
 
 		/**
+		 * @template T
 		 * @param {() => string} answer what `/proc/self/status` reads as
-		 * @param {() => Promise<EXPECTED_ANY>} what to run meanwhile
-		 * @returns {Promise<EXPECTED_ANY>} whatever it answered
+		 * @param {() => Promise<T>} what to run meanwhile
+		 * @returns {Promise<T>} whatever it answered
 		 */
 		const withStatusFile = async (answer, what) => {
 			const real = fs.readFileSync;
 			const read = jest
 				.spyOn(fs, "readFileSync")
 				.mockImplementation(
-					/** @type {EXPECTED_ANY} */ (
+					/** @type {typeof fs.readFileSync} */ (
 						(
 							/** @type {string} */ file,
-							/** @type {EXPECTED_ANY} */ options
+							/** @type {Parameters<typeof fs.readFileSync>[1]} */ options
 						) =>
 							file === "/proc/self/status"
 								? answer()
@@ -399,7 +415,7 @@ describe("compare-tools-harness", () => {
 		});
 
 		it("weighs no zstd size where zlib has no zstd", async () => {
-			/** @type {EXPECTED_ANY} */
+			/** @type {Harness | undefined} */
 			let isolated;
 			jest.isolateModules(() => {
 				jest.doMock("zlib", () => ({
@@ -409,7 +425,10 @@ describe("compare-tools-harness", () => {
 				isolated = require("../../../tooling/compare-tools-harness");
 			});
 			jest.unmock("zlib");
-			expect((await isolated.compress(Buffer.from("a"))).zstd).toBeUndefined();
+			expect(
+				(await /** @type {Harness} */ (isolated).compress(Buffer.from("a")))
+					.zstd
+			).toBeUndefined();
 		});
 
 		it("prints a count in KB, and a dash for one it cannot have", () => {
@@ -468,18 +487,24 @@ describe("compare-tools-harness", () => {
 			);
 		});
 
+		/** @typedef {{ "plain-package": { named: string }, "mapped-package": { named: string }, "mapped-package/package.json": { name: string } }} FixturePackages */
+		/** @type {(cache: string) => PackageLoader<FixturePackages>} */
+		const fixtureLoader = loaderFor;
+
 		it("loads a package that names a main", () => {
-			expect(loaderFor(cache)("plain-package")).toEqual({ named: "plain" });
+			expect(fixtureLoader(cache)("plain-package")).toEqual({ named: "plain" });
 		});
 
 		it("loads one that ships only an exports map", () => {
-			expect(loaderFor(cache)("mapped-package")).toEqual({ named: "mapped" });
+			expect(fixtureLoader(cache)("mapped-package")).toEqual({
+				named: "mapped"
+			});
 		});
 
 		// The map does not list `./package.json`, so resolving it as a specifier
 		// throws and the joined path is what answers.
 		it("falls back to the joined path for a subpath the map withholds", () => {
-			expect(loaderFor(cache)("mapped-package/package.json").name).toBe(
+			expect(fixtureLoader(cache)("mapped-package/package.json").name).toBe(
 				"mapped-package"
 			);
 		});
@@ -549,8 +574,9 @@ describe("compare-tools-harness", () => {
 		/**
 		 * Run with an `npm` of our own first on `PATH`, so nothing is fetched.
 		 * @param {number} code what that npm exits with
-		 * @param {() => Promise<EXPECTED_ANY>} what to run meanwhile
-		 * @returns {Promise<EXPECTED_ANY>} whatever it answered
+		 * @template T
+		 * @param {() => Promise<T>} what to run meanwhile
+		 * @returns {Promise<T>} whatever it answered
 		 */
 		const withStandInNpm = async (code, what) => {
 			const bin = fs.mkdtempSync(path.join(os.tmpdir(), "stand-in-npm-"));
@@ -1136,6 +1162,7 @@ describe("compare-tools-harness", () => {
 			const moved = source.replace("margin : 0  auto ;", "margin : 1px auto ;");
 			const large = source + " ".repeat(INVARIANT_BUDGET);
 			const unprinted = `${source}\n`;
+			/** @type {jest.Mock<string | null, [string], void>} */
 			const print = jest.fn((/** @type {string} */ text) =>
 				text === unprinted ? null : text === moved ? source : text
 			);
@@ -1340,13 +1367,13 @@ describe("parser agreement", () => {
 			treeDifferences(paragraphs(["a", "b"]), paragraphs(["a", "c"]), "ref")
 		).toEqual(['/body[1]/p[2]: ref text "b", tool text "c"']);
 		// A run of closes alone, as an unbalanced reader leaves, names its first.
-		const balanced = /** @type {EXPECTED_ANY} */ ({
+		const balanced = /** @type {TreeEvents} */ ({
 			list: [
 				["/a[1]", "open", "a"],
 				["/a[1]", "close", "}"]
 			]
 		});
-		const closedTwice = /** @type {EXPECTED_ANY} */ ({
+		const closedTwice = /** @type {TreeEvents} */ ({
 			list: [...balanced.list, ["/a[1]", "close", "}"]]
 		});
 		expect(treeDifferences(balanced, closedTwice, "ref")).toEqual([
@@ -1420,6 +1447,7 @@ describe("parser agreement", () => {
 	});
 
 	it("answers each parser's cell, reading the reference once", async () => {
+		/** @type {jest.Mock<TreeEvents, [string], void>} */
 		const reference = jest.fn((/** @type {string} */ source) =>
 			paragraphs(source.split(" "))
 		);
@@ -1559,6 +1587,7 @@ describe("agreementInvariant", () => {
 	});
 
 	it("reads nothing where the run does not ask for the relation", () => {
+		/** @type {jest.Mock<(source: string) => TreeEvents, [], void>} */
 		const reference = jest.fn(() => paragraph);
 		const { missing, held, reports } = sweep(false, reference);
 		expect(reference).not.toHaveBeenCalled();

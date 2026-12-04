@@ -4,6 +4,7 @@ const StackedCacheMap = require("../../lib/fs/StackedCacheMap");
 
 describe("StackedCacheMap", () => {
 	it("should read values from immutable layers and the mutable fallback", () => {
+		/** @type {StackedCacheMap<string, number>} */
 		const map = new StackedCacheMap();
 		map.addAll(
 			new Map([
@@ -21,6 +22,7 @@ describe("StackedCacheMap", () => {
 	});
 
 	it("should order immutable layers largest-first", () => {
+		/** @type {StackedCacheMap<string, number>} */
 		const map = new StackedCacheMap();
 		map.addAll(
 			new Map([
@@ -41,6 +43,7 @@ describe("StackedCacheMap", () => {
 	});
 
 	it("should keep a smaller layer added after a larger one at the end", () => {
+		/** @type {StackedCacheMap<string, number>} */
 		const map = new StackedCacheMap();
 		map.addAll(
 			new Map([
@@ -55,6 +58,7 @@ describe("StackedCacheMap", () => {
 	});
 
 	it("should report the total size across fallback and layers", () => {
+		/** @type {StackedCacheMap<string, number>} */
 		const map = new StackedCacheMap();
 		map.addAll(
 			new Map([
@@ -68,6 +72,7 @@ describe("StackedCacheMap", () => {
 	});
 
 	it("should iterate the fallback map first, then each layer", () => {
+		/** @type {StackedCacheMap<string, number>} */
 		const map = new StackedCacheMap();
 		map.addAll(
 			new Map([
@@ -85,6 +90,7 @@ describe("StackedCacheMap", () => {
 	});
 
 	it("should clear every layer and the fallback", () => {
+		/** @type {StackedCacheMap<string, number>} */
 		const map = new StackedCacheMap();
 		map.addAll(new Map([["a", 1]]), true);
 		map.set("b", 2);
@@ -94,6 +100,7 @@ describe("StackedCacheMap", () => {
 	});
 
 	it("should refuse has and delete", () => {
+		/** @type {StackedCacheMap<string, number>} */
 		const map = new StackedCacheMap();
 		expect(() => map.has("a")).toThrow(/inefficient/);
 		expect(() => map.delete("a")).toThrow(/can't be deleted/);

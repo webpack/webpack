@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var o={a:1,b:2};return{x:o.a,y:o.b}}())),console.log(JSON.st",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

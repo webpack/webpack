@@ -3,6 +3,11 @@
 const { RawSource, ReplaceSource } = require("webpack-sources");
 const HtmlInlineStyleDependency = require("../../lib/dependencies/html/HtmlInlineStyleDependency");
 
+/** @import { DependencyTemplateContext } from "../../lib/template/DependencyTemplate" */
+/** @import Module, { CodeGenerationResult } from "../../lib/module/Module" */
+/** @import ModuleGraph from "../../lib/graph/ModuleGraph" */
+/** @import CodeGenerationResults from "../../lib/module/CodeGenerationResults" */
+
 describe("HtmlInlineStyleDependency", () => {
 	/**
 	 * @param {string} css the processed CSS the style module generates
@@ -15,20 +20,28 @@ describe("HtmlInlineStyleDependency", () => {
 			[12, 13],
 			true
 		);
-		const module = {};
-		const templateContext =
-			/** @type {import("../../lib/template/DependencyTemplate").DependencyTemplateContext} */ (
-				/** @type {unknown} */ ({
-					module: { buildInfo: {} },
-					moduleGraph: { getModule: () => module },
-					runtime: undefined,
-					codeGenerationResults: {
-						get: () => ({
-							sources: new Map([["css-text", new RawSource(css)]])
-						})
-					}
-				})
-			);
+		const module = /** @type {Module} */ ({});
+		/** @type {Pick<ModuleGraph, "getModule">} */
+		const moduleGraph = { getModule: () => module };
+		/** @type {Pick<CodeGenerationResult, "sources">} */
+		const result = { sources: new Map([["css-text", new RawSource(css)]]) };
+		/** @type {Pick<CodeGenerationResults, "get">} */
+		const codeGenerationResults = {
+			get: () => /** @type {CodeGenerationResult} */ (result)
+		};
+		// only what the template reads
+		/** @type {Pick<DependencyTemplateContext, "module" | "moduleGraph" | "runtime" | "codeGenerationResults">} */
+		const partialContext = {
+			module: /** @type {Module} */ ({ buildInfo: {} }),
+			moduleGraph: /** @type {ModuleGraph} */ (moduleGraph),
+			runtime: undefined,
+			codeGenerationResults: /** @type {CodeGenerationResults} */ (
+				codeGenerationResults
+			)
+		};
+		const templateContext = /** @type {DependencyTemplateContext} */ (
+			partialContext
+		);
 		const source = new ReplaceSource(new RawSource(page));
 		const start = process.hrtime.bigint();
 		new HtmlInlineStyleDependency.Template().apply(

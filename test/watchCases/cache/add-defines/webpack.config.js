@@ -3,7 +3,7 @@
 const { DefinePlugin } = require("../../../../");
 const currentWatchStep = require("../../../helpers/currentWatchStep");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -50,18 +50,17 @@ module.exports = {
 				const plugin = new DefinePlugin(
 					defines[Number(currentWatchStep.step || 0)]
 				);
+				/** @type {Compiler["hooks"]["compilation"]["tap"]} */
+				const tap = (name, fn) => {
+					fn(...args);
+				};
+				// a compiler whose `compilation` hook runs the tap with this compilation
 				plugin.apply(
-					/** @type {EXPECTED_ANY} */
+					/** @type {Compiler} */
 					({
 						hooks: {
 							compilation: {
-								/**
-								 * @param {string} name name
-								 * @param {EXPECTED_FUNCTION} fn fn
-								 */
-								tap: (name, fn) => {
-									fn(...args);
-								}
+								tap
 							}
 						}
 					})

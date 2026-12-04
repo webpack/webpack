@@ -2,8 +2,11 @@
 
 const StackedMap = require("../../lib/javascript/StackedMap");
 
+/** @typedef {StackedMap<string, string | number | undefined>} TestMap */
+
 describe("StackedMap", () => {
 	it("should behave like a map in a single layer", () => {
+		/** @type {TestMap} */
 		const map = new StackedMap();
 		map.set("a", 1);
 		map.set("b", 2);
@@ -18,6 +21,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should preserve explicit undefined values", () => {
+		/** @type {TestMap} */
 		const map = new StackedMap();
 		map.set("u", undefined);
 		expect(map.get("u")).toBeUndefined();
@@ -28,6 +32,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should see parent values from child layers", () => {
+		/** @type {TestMap} */
 		const parent = new StackedMap();
 		parent.set("a", 1);
 		const child = parent.createChild();
@@ -39,6 +44,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should shadow deletions in child layers only", () => {
+		/** @type {TestMap} */
 		const parent = new StackedMap();
 		parent.set("a", 1);
 		const child = parent.createChild();
@@ -50,6 +56,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should answer repeated lookups after memoization consistently", () => {
+		/** @type {TestMap} */
 		const parent = new StackedMap();
 		parent.set("a", 1);
 		const child = parent.createChild();
@@ -61,6 +68,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should support grandchildren with intermediate shadowing", () => {
+		/** @type {TestMap} */
 		const root = new StackedMap();
 		root.set("x", "root");
 		root.set("y", "root");
@@ -78,6 +86,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should enumerate visible entries via asArray/asSet/asPairArray/asMap", () => {
+		/** @type {TestMap} */
 		const root = new StackedMap();
 		root.set("a", 1);
 		root.set("b", 2);
@@ -98,6 +107,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should keep answering correctly after size/compression", () => {
+		/** @type {TestMap} */
 		const root = new StackedMap();
 		root.set("a", 1);
 		const child = root.createChild();
@@ -112,6 +122,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should answer has() through the parent chain and memoize misses", () => {
+		/** @type {TestMap} */
 		const root = new StackedMap();
 		root.set("a", 1);
 		root.set("u", undefined);
@@ -128,6 +139,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should enumerate an untouched root layer as empty", () => {
+		/** @type {TestMap} */
 		const root = new StackedMap();
 		expect(root.asArray()).toEqual([]);
 		expect(root.size).toBe(0);
@@ -136,6 +148,7 @@ describe("StackedMap", () => {
 	});
 
 	it("should memoize parent hits into a writing child layer", () => {
+		/** @type {TestMap} */
 		const root = new StackedMap();
 		root.set("a", 1);
 		root.set("c", 3);
@@ -152,6 +165,7 @@ describe("StackedMap", () => {
 	it("should let children observe later parent writes of new keys", () => {
 		// both the historical array design (shared Map objects) and a linked
 		// design expose parent writes made after child creation
+		/** @type {TestMap} */
 		const parent = new StackedMap();
 		const child = parent.createChild();
 		parent.set("late", 42);
@@ -160,6 +174,7 @@ describe("StackedMap", () => {
 
 	describe("stale views (parent used again while child references live on)", () => {
 		it("should keep answering own and inherited keys from a stale child", () => {
+			/** @type {TestMap} */
 			const root = new StackedMap();
 			root.set("r", 9);
 			const a = root.createChild();
@@ -173,6 +188,7 @@ describe("StackedMap", () => {
 		});
 
 		it("should expose later live-chain writes to stale views", () => {
+			/** @type {TestMap} */
 			const root = new StackedMap();
 			const a = root.createChild();
 			a.set("k", 1);
@@ -182,6 +198,7 @@ describe("StackedMap", () => {
 		});
 
 		it("should keep sibling branch writes invisible to stale views", () => {
+			/** @type {TestMap} */
 			const root = new StackedMap();
 			root.set("r", 9);
 			const a = root.createChild();
@@ -205,6 +222,7 @@ describe("StackedMap", () => {
 		});
 
 		it("should answer through a deep stale chain", () => {
+			/** @type {TestMap} */
 			const root = new StackedMap();
 			root.set("x", "root");
 			const a = root.createChild();
@@ -226,6 +244,7 @@ describe("StackedMap", () => {
 		});
 
 		it("should accept writes and deletes on stale views", () => {
+			/** @type {TestMap} */
 			const root = new StackedMap();
 			root.set("r", 9);
 			const a = root.createChild();
@@ -242,6 +261,7 @@ describe("StackedMap", () => {
 		});
 
 		it("should preserve explicit undefined in stale views", () => {
+			/** @type {TestMap} */
 			const root = new StackedMap();
 			const a = root.createChild();
 			a.set("u", undefined);
@@ -251,6 +271,7 @@ describe("StackedMap", () => {
 		});
 
 		it("should enumerate stale views", () => {
+			/** @type {TestMap} */
 			const root = new StackedMap();
 			root.set("r", 9);
 			const a = root.createChild();
@@ -267,6 +288,7 @@ describe("StackedMap", () => {
 		});
 
 		it("should support children of stale views", () => {
+			/** @type {TestMap} */
 			const root = new StackedMap();
 			root.set("r", 9);
 			const a = root.createChild();

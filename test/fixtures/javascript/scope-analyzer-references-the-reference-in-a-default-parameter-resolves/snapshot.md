@@ -1,0 +1,33 @@
+## tokenizes: tokens
+
+```
+name[5,8] name[9,10] =[11,12] num[13,14] ;[14,15] function[20,28] name[29,32] ([32,33] name[33,34] =[35,36] name[37,38] )[38,39] {[40,41] }[46,47] end=51
+```
+
+## parses: tree
+
+```
+Program[0,51] sourceType="module"
+  body[0]: VariableDeclaration[5,15] kind="let"
+    declarations: VariableDeclarator[9,14]
+      id: Identifier[9,10] name="a"
+      init: Literal[13,14] value=0 raw="0"
+  body[1]: FunctionDeclaration[20,47]
+    id: Identifier[29,32] name="foo"
+    params: AssignmentPattern[33,38]
+      left: Identifier[33,34] name="b"
+      right: Identifier[37,38] name="a"
+    body: BlockStatement[40,47]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+let a=0;function foo(b=a){}
+```

@@ -1,0 +1,41 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,18] colon[18,19] function[19,35|19,34] ident[35,38] comma[38,39] ident[39,43] right-parenthesis[43,44] semicolon[44,45] ident[45,61] colon[61,62] function[62,78|62,77] dimension[78,82|78,80|80,82]integer comma[82,83] dimension[83,87|83,85|85,87]integer right-parenthesis[87,88] right-curly-bracket[88,89] end=89
+```
+
+## parses: tree
+
+```
+Stylesheet[0,89]
+  rules: QualifiedRule[0,89] block[1,89]
+    prelude: Ident[0,1] value="a"
+    declarations[0]: Declaration[2,44] name="background-image" name[2,18] value[19,44]
+      value: Function[19,44] name="linear-gradient" name[19,34]
+        value[0]: Ident[35,38] value="red"
+        value[1]: Comma[38,39] value=","
+        value[2]: Ident[39,43] value="blue"
+    declarations[1]: Declaration[45,88] name="background-image" name[45,61] value[62,88]
+      value: Function[62,88] name="linear-gradient" name[62,77]
+        value[0]: Dimension[78,82] name="px" value=10 integer name[80,82] value[78,80]
+        value[1]: Comma[82,83] value=","
+        value[2]: Dimension[83,87] name="px" value=20 integer name[85,87] value[83,85]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(10px,20px)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(10px,20px)}
+```
+
+## prints {"mode":"minify","dropOverriddenDeclarations":true}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(10px,20px)}
+```

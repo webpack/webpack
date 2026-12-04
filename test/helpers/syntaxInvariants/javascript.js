@@ -8,10 +8,11 @@
 const vm = require("vm");
 const { parse: acornParse } = require("acorn");
 const { isStackOverflow } = require("../fixture");
-const { estree: webpackParse } = require("../javascriptParse");
+const { estree } = require("../javascriptParse");
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
 const {
 	cutsAt,
+	firstDifference,
 	hasher,
 	meaningRelation,
 	noticeRelation,
@@ -24,27 +25,83 @@ const {
 	thrownText
 } = require("./relations");
 
+/** @import { AnyNode as AstNode, BlockStatement, Program, Token } from "acorn" */
+/** @import { EstreeParseOptions } from "../javascriptParse.js" */
+/** @import { TokenValue } from "../../../lib/javascript/syntax-parser.js" */
+/** @import { MinifyOptions } from "../../../lib/javascript/syntax-printer.js" */
+
+/**
+ * @template N
+ * @typedef {N extends AstNode ? N[keyof N] : never} FieldOf
+ */
+/**
+ * What a node's field holds: a child node, a list of them, or a leaf such as
+ * a name, a flag, a regexp's `{ pattern, flags }` or a template's text.
+ * @typedef {FieldOf<AstNode>} AstField
+ */
+/**
+ * @template F
+ * @typedef {F extends (infer I)[] ? I : never} ItemOf
+ */
+/** @typedef {ItemOf<AstField>} AstItem an item of a field holding a list */
+/** @typedef {{ sourceType: "module" | "script", ecmaVersion: "latest", ranges: true, allowHashBang: true }} Goal the options a build parses a source with */
+/**
+ * A value a program run in a context hands out: a primitive, a function or an
+ * object holding more of them.
+ * @typedef {string | number | bigint | boolean | symbol | null | undefined | ((...args: never[]) => void) | { readonly [key: PropertyKey]: ProgramValue }} ProgramValue
+ */
+
+/**
+ * webpack's parser builds the tree acorn builds, so acorn's types, which state
+ * each node's `start` and `end`, describe it.
+ * @param {string} source a script or a module
+ * @param {EstreeParseOptions=} options what to parse it as
+ * @returns {Program} the program
+ */
+const webpackParse = (source, options) =>
+	/** @type {Program} */ (estree(source, options));
+
 // Neither a child nor a range: `start` and `end` are the range itself, `range`
 // and `loc` restate it, and `type` is a string.
 const NOT_CHILD_KEYS = new Set(["type", "start", "end", "range", "loc"]);
 
 /**
+ * @param {AstField | AstItem} value what a node's field or an item of it holds
+ * @returns {value is AstNode} whether it is a node
+ */
+const isNode = (value) =>
+	value !== null &&
+	typeof value === "object" &&
+	"type" in value &&
+	typeof value.type === "string";
+
+/**
+ * Every field of a node with its key, in the order its keys are in.
+ * @param {AstNode} node an ESTree node
+ * @returns {[string, AstField][]} its fields
+ */
+const fieldsOf = (node) =>
+	Object.keys(node).map((key) => [
+		key,
+		/** @type {AstField} */ (node[/** @type {keyof AstNode} */ (key)])
+	]);
+
+/**
  * The nodes one ESTree node holds, in whatever order its keys are in.
- * @param {EXPECTED_ANY} node an ESTree node
- * @returns {EXPECTED_ANY[]} the nodes it holds
+ * @param {AstNode} node an ESTree node
+ * @returns {AstNode[]} the nodes it holds
  */
 const childNodesOf = (node) => {
-	/** @type {EXPECTED_ANY[]} */
+	/** @type {AstNode[]} */
 	const children = [];
-	for (const key of Object.keys(node)) {
+	for (const [key, value] of fieldsOf(node)) {
 		if (NOT_CHILD_KEYS.has(key)) continue;
-		const value = node[key];
 		if (value === null || typeof value !== "object") continue;
 		if (Array.isArray(value)) {
 			for (const item of value) {
-				if (item !== null && typeof item.type === "string") children.push(item);
+				if (item !== null && isNode(item)) children.push(item);
 			}
-		} else if (typeof value.type === "string") {
+		} else if (isNode(value)) {
 			children.push(value);
 		}
 	}
@@ -60,7 +117,7 @@ const childNodesOf = (node) => {
  * key's range inside the value's `AssignmentPattern`. Asking for it reports
  * 6136 of those over the fixtures and not one defect.
  * @param {string} source a script or a module
- * @param {EXPECTED_ANY} options what to parse it as
+ * @param {EstreeParseOptions} options what to parse it as
  * @returns {import("./relations").Report[]} what the ranges broke
  */
 const jsSpans = (source, options) =>
@@ -75,7 +132,7 @@ const jsSpans = (source, options) =>
 				// WHY: an explicit stack, not recursion — the acorn corpus carries a
 				// case nesting hundreds of arrays, which overflows a recursive walk
 				// well before the parser that built it minds.
-				/** @type {{ node: EXPECTED_ANY, children: EXPECTED_ANY[], index: number }[]} */
+				/** @type {{ node: AstNode, children: AstNode[], index: number }[]} */
 				const stack = [{ node: root, children: childNodesOf(root), index: 0 }];
 				enter(root);
 				while (stack.length > 0) {
@@ -119,13 +176,13 @@ const GOALS = /** @type {("module" | "script")[]} */ (["module", "script"]);
  * The options one source parses under, as a build would read it: a module where
  * that works and a script otherwise.
  * @param {string} source a script or a module
- * @returns {EXPECTED_ANY} those options, or null where the parser refuses it either way
+ * @returns {Goal | null} those options, or null where the parser refuses it either way
  */
 const goalFor = (source) => {
 	for (const sourceType of GOALS) {
 		// The options a build parses with, so what is held is what ships:
 		// `ranges` is on there, and a range is what this reads.
-		/** @type {import("../javascriptParse").EstreeParseOptions} */
+		/** @type {Goal} */
 		const options = {
 			sourceType,
 			ecmaVersion: "latest",
@@ -149,13 +206,13 @@ const goalFor = (source) => {
 /**
  * Every node in one source, in post-order with the size of its subtree — which
  * is what lets a subtree be read as a run rather than walked again.
- * @param {EXPECTED_ANY} root the tree
+ * @param {AstNode} root the tree
  * @returns {NodeRun[]} each node, children before parents
  */
 const nodeRuns = (root) => {
 	/** @type {NodeRun[]} */
 	const runs = [];
-	/** @type {{ node: EXPECTED_ANY, children: EXPECTED_ANY[], index: number, held: number }[]} */
+	/** @type {{ node: AstNode, children: AstNode[], index: number, held: number }[]} */
 	const stack = [
 		{ node: root, children: sortedChildren(root), index: 0, held: 0 }
 	];
@@ -185,8 +242,8 @@ const nodeRuns = (root) => {
 };
 
 /**
- * @param {EXPECTED_ANY} node an ESTree node
- * @returns {EXPECTED_ANY[]} the nodes it holds, in source order
+ * @param {AstNode} node an ESTree node
+ * @returns {AstNode[]} the nodes it holds, in source order
  */
 const sortedChildren = (node) =>
 	childNodesOf(node).sort((a, b) => a.start - b.start || a.end - b.end);
@@ -248,11 +305,11 @@ const SLICE_BUDGET_FACTOR = 4;
  * offsets, wrapped in the least context that lets them parse, give that node
  * back.
  * @param {string} source a script or a module
- * @param {EXPECTED_ANY} options what to parse it as
+ * @param {EstreeParseOptions} options what to parse it as
  * @returns {{ reports: import("./relations").Report[], read: number, skipped: number, capped: number, repeats: number } | null} what broke, how many answered and how many the budget cut, or null where the parser refuses the source
  */
 const jsSlices = (source, options) => {
-	/** @type {EXPECTED_ANY} */
+	/** @type {Program} */
 	let root;
 	try {
 		root = webpackParse(source, options);
@@ -339,13 +396,13 @@ const STACK_REFUSAL = "Not enough stack space to parse input";
  * keys rather than a list of types, so a production added later is covered
  * without this being edited.
  * @param {string} source a script or a module
- * @param {EXPECTED_ANY} options what to parse it as
+ * @param {EstreeParseOptions} options what to parse it as
  * @param {(code: string) => string} print the printer, printing alone
  * @returns {string} the digest
  */
 const jsPurityDigest = (source, options, print) => {
 	const digest = hasher();
-	/** @type {EXPECTED_ANY} */
+	/** @type {Program} */
 	let root;
 	try {
 		root = webpackParse(source, options);
@@ -360,33 +417,36 @@ const jsPurityDigest = (source, options, print) => {
 			? `refused: ${STACK_REFUSAL}`
 			: `refused: ${message}`;
 	}
-	/** @type {EXPECTED_ANY[]} */
+	/** @type {AstNode[]} */
 	const stack = [root];
 	while (stack.length > 0) {
-		const node = /** @type {EXPECTED_ANY} */ (stack.pop());
+		const node = /** @type {AstNode} */ (stack.pop());
 		digest.update(`${node.type}[${node.start},${node.end})`);
-		/** @type {EXPECTED_ANY[]} */
+		/** @type {AstNode[]} */
 		const children = [];
-		for (const key of Object.keys(node)) {
+		for (const [key, value] of fieldsOf(node)) {
 			if (NOT_CHILD_KEYS.has(key)) continue;
-			const value = node[key];
 			if (value === null || typeof value !== "object") {
 				digest.update(`|${key}=${String(value)}`);
 				continue;
 			}
 			if (Array.isArray(value)) {
 				for (const item of value) {
-					if (item !== null && typeof item.type === "string") {
+					if (item !== null && isNode(item)) {
 						children.push(item);
 					}
 				}
-			} else if (typeof value.type === "string") {
+			} else if (isNode(value)) {
 				children.push(value);
 			} else {
-				// A regexp literal's `regex`, an import attribute's `with`: a plain
-				// object the parser filled in rather than a node.
-				for (const inner of Object.keys(value)) {
-					digest.update(`|${key}.${inner}=${String(value[inner])}`);
+				// A regexp literal's `regex`, a template's `{ raw, cooked }`, a
+				// regexp literal's value: an object the parser filled in rather than
+				// a node, whose own fields are strings.
+				const plain = /** @type {Record<string, string | null | undefined>} */ (
+					value
+				);
+				for (const inner of Object.keys(plain)) {
+					digest.update(`|${key}.${inner}=${String(plain[inner])}`);
 				}
 			}
 		}
@@ -428,7 +488,7 @@ const JS_CUTS = [
 
 // The option sets the printer is held over: what a production build minifies
 // with, the printer alone, and the printer laying out.
-/** @type {[string, EXPECTED_ANY][]} */
+/** @type {[string, MinifyOptions][]} */
 const PRESETS = [
 	["default", {}],
 	["format", { compress: false, mangle: false }],
@@ -439,7 +499,7 @@ const PRESETS = [
  * webpack's one-pass minify: one JavaScript `SourceProcessor` run, given its
  * options as `jsMinify` gives them, `compress` and `mangle` on where unnamed.
  * @param {string} code the source
- * @param {EXPECTED_ANY} options the minify options
+ * @param {MinifyOptions} options the minify options
  * @returns {{ code: string }} the output
  */
 const minifyOnePass = (code, options) => {
@@ -458,15 +518,15 @@ const minifyOnePass = (code, options) => {
  * The printer under one preset, and the same printer reading its output back:
  * minified twice, an output shrinks again, which is the compressor's business
  * rather than a printer moving, so the second pass prints and nothing else.
- * @param {EXPECTED_ANY} minifySync the printer's synchronous minify
- * @param {EXPECTED_ANY} options one preset's options
+ * @param {(code: string, options: MinifyOptions) => { code: string }} minifySync the printer's synchronous minify
+ * @param {MinifyOptions} options one preset's options
  * @param {boolean} module whether the source is a module
  * @returns {{ minify: (code: string) => string, reprint: (code: string) => string }} the two passes
  */
 const printerFor = (minifySync, options, module) => {
 	// Fresh options each call: the minifier writes its defaults into them.
 	/**
-	 * @param {EXPECTED_ANY} given options
+	 * @param {MinifyOptions} given options
 	 * @returns {(code: string) => string} a pass under them
 	 */
 	const pass = (given) => (code) =>
@@ -498,7 +558,7 @@ const tokensOf = (code, module) => {
 			label: token.type.label,
 			// acorn's types leave out the `value` every token carries.
 			value: String(
-				/** @type {import("acorn").Token & { value: unknown }} */ (token).value
+				/** @type {Token & { value: TokenValue }} */ (token).value
 			),
 			start: token.start,
 			end: token.end
@@ -641,7 +701,7 @@ const directiveStarts = (code, module) => {
 	/** @type {Set<number>} */
 	const starts = new Set();
 	if (!/["']/.test(code)) return starts;
-	/** @type {EXPECTED_ANY[]} */
+	/** @type {AstNode[]} */
 	const stack = [
 		acornParse(code, {
 			ecmaVersion: "latest",
@@ -650,8 +710,11 @@ const directiveStarts = (code, module) => {
 		})
 	];
 	while (stack.length > 0) {
-		const node = stack.pop();
-		if (node.directive !== undefined) starts.add(node.expression.start);
+		const node = /** @type {AstNode} */ (stack.pop());
+		// Only an expression statement is a directive.
+		if (node.type === "ExpressionStatement" && node.directive !== undefined) {
+			starts.add(node.expression.start);
+		}
 		// One at a time: a program's statements can outnumber what a call takes.
 		for (const child of childNodesOf(node)) stack.push(child);
 	}
@@ -871,7 +934,7 @@ const BODY_KEYS = new Map([
 const STATEMENT_LISTS = new Set(["body", "consequent"]);
 
 /**
- * @param {EXPECTED_ANY} statement a statement
+ * @param {AstNode} statement a statement
  * @returns {boolean} whether a block around it scopes what it declares
  */
 const declaresInBlock = (statement) =>
@@ -880,7 +943,7 @@ const declaresInBlock = (statement) =>
 	(statement.type === "VariableDeclaration" && statement.kind !== "var");
 
 /**
- * @param {EXPECTED_ANY} node a node
+ * @param {AstNode} node a node
  * @returns {boolean} whether it is `1/0`, the printer's spelling of Infinity
  */
 const isOneOverZero = (node) =>
@@ -894,7 +957,7 @@ const isOneOverZero = (node) =>
 /**
  * The name a key or member stands for, where it is a plain name however it is
  * written: `a`, `"a"` and `["a"]` name the same property.
- * @param {EXPECTED_ANY} key a key, a member's property or a specifier's name
+ * @param {AstNode} key a key, a member's property or a specifier's name
  * @returns {string | null} the name, or null where an expression computes it
  */
 const nameOf = (key) => {
@@ -914,10 +977,10 @@ const nameOf = (key) => {
  * does: a quoted or computed key as a name, `1e500` as `1/0`, `(a,(b,c))` as
  * `a,b,c`, `() => { return a }` as `() => a`, a lone statement's block as the
  * statement, a regexp's flags sorted. Each is read here as the form it means.
- * @param {EXPECTED_ANY} node an ESTree node
- * @param {EXPECTED_ANY} parent the node holding it, null for the program
+ * @param {AstNode | null} node an ESTree node, null for an absent one
+ * @param {AstNode | null} parent the node holding it, null for the program
  * @param {string} key the key it sits under
- * @param {WeakSet<object>} tagged the template literals a tag reads raw
+ * @param {WeakSet<AstNode>} tagged the template literals a tag reads raw
  * @returns {string} what it means
  */
 const nodeMeaning = (node, parent, key, tagged) => {
@@ -932,9 +995,7 @@ const nodeMeaning = (node, parent, key, tagged) => {
 		bodyKeys !== undefined &&
 		bodyKeys.has(key)
 	) {
-		const kept = node.body.filter(
-			(/** @type {EXPECTED_ANY} */ one) => one.type !== "EmptyStatement"
-		);
+		const kept = node.body.filter((one) => one.type !== "EmptyStatement");
 		if (kept.length === 0) return "(EmptyStatement)";
 		if (kept.length === 1 && !declaresInBlock(kept[0])) {
 			return nodeMeaning(kept[0], parent, key, tagged);
@@ -948,9 +1009,19 @@ const nodeMeaning = (node, parent, key, tagged) => {
 		node.left.operator === "-" &&
 		isOneOverZero({ ...node, left: node.left.argument })
 	) {
-		const infinity = { type: "Literal", value: Infinity };
+		// Offsets are spelling, which a meaning leaves out.
+		const { start, end } = node;
+		/** @type {AstNode} */
+		const infinity = { type: "Literal", value: Infinity, start, end };
 		return nodeMeaning(
-			{ type: "UnaryExpression", operator: "-", prefix: true, argument: infinity },
+			{
+				type: "UnaryExpression",
+				operator: "-",
+				prefix: true,
+				argument: infinity,
+				start,
+				end
+			},
 			parent,
 			key,
 			tagged
@@ -986,10 +1057,10 @@ const nodeMeaning = (node, parent, key, tagged) => {
 		return `(Literal regex=${JSON.stringify(pattern)} flags=${flags})`;
 	}
 	if (node.type === "SequenceExpression") {
-		/** @type {EXPECTED_ANY[]} */
+		/** @type {AstNode[]} */
 		const flat = [];
 		/**
-		 * @param {EXPECTED_ANY} one an expression of the sequence
+		 * @param {AstNode} one an expression of the sequence
 		 * @returns {void}
 		 */
 		const add = (one) => {
@@ -1001,30 +1072,42 @@ const nodeMeaning = (node, parent, key, tagged) => {
 			.map((one) => nodeMeaning(one, node, "expressions", tagged))
 			.join(" ")})`;
 	}
-	if (
-		node.type === "ArrowFunctionExpression" &&
-		!node.expression &&
-		node.body.body.length === 1 &&
-		node.body.body[0].type === "ReturnStatement" &&
-		node.body.body[0].argument !== null
-	) {
-		return nodeMeaning(
-			{ ...node, expression: true, body: node.body.body[0].argument },
-			parent,
-			key,
-			tagged
-		);
+	// Without `expression`, a function's body is a block.
+	const block =
+		(node.type === "ArrowFunctionExpression" ||
+			node.type === "FunctionDeclaration" ||
+			node.type === "FunctionExpression") &&
+		!node.expression
+			? /** @type {BlockStatement} */ (node.body)
+			: undefined;
+	if (node.type === "ArrowFunctionExpression" && block !== undefined) {
+		const [only] = block.body;
+		if (
+			block.body.length === 1 &&
+			only.type === "ReturnStatement" &&
+			only.argument !== null &&
+			only.argument !== undefined
+		) {
+			return nodeMeaning(
+				{ ...node, expression: true, body: only.argument },
+				parent,
+				key,
+				tagged
+			);
+		}
 	}
 	if (
-		/^(?:Arrow)?Function(?:Declaration|Expression)$/.test(node.type) &&
-		!node.expression
+		(node.type === "ArrowFunctionExpression" ||
+			node.type === "FunctionDeclaration" ||
+			node.type === "FunctionExpression") &&
+		block !== undefined
 	) {
-		const list = node.body.body;
+		const list = block.body;
 		const last = list[list.length - 1];
 		// A bare `return` ending a function returns what its end would.
 		if (last && last.type === "ReturnStatement" && last.argument === null) {
 			return nodeMeaning(
-				{ ...node, body: { ...node.body, body: list.slice(0, -1) } },
+				{ ...node, body: { ...block, body: list.slice(0, -1) } },
 				parent,
 				key,
 				tagged
@@ -1039,7 +1122,10 @@ const nodeMeaning = (node, parent, key, tagged) => {
 		node.declaration.id === null
 	) {
 		return nodeMeaning(
-			{ ...node, declaration: { ...node.declaration, type: "ClassDeclaration" } },
+			{
+				...node,
+				declaration: { ...node.declaration, type: "ClassDeclaration", id: null }
+			},
 			parent,
 			key,
 			tagged
@@ -1050,10 +1136,10 @@ const nodeMeaning = (node, parent, key, tagged) => {
 		/^(?:Property|MethodDefinition|PropertyDefinition|ImportAttribute)$/.test(
 			node.type
 		);
+	const computed = "computed" in node && node.computed;
 	let out = `(${node.type}`;
-	for (const field of Object.keys(node)) {
+	for (const [field, value] of fieldsOf(node)) {
 		if (SPELLING_KEYS.has(field)) continue;
-		const value = node[field];
 		if (field === "directive") {
 			// Of every directive, only `use strict` does anything.
 			if (value === "use strict") out += " use-strict";
@@ -1062,12 +1148,13 @@ const nodeMeaning = (node, parent, key, tagged) => {
 		if (keyed && (field === "shorthand" || field === "computed")) continue;
 		if (node.type === "MemberExpression" && field === "computed") continue;
 		if (
-			(keyed && field === "key") ||
-			(node.type === "MemberExpression" && field === "property") ||
-			(/Specifier$/.test(node.type) && value !== null)
+			isNode(value) &&
+			((keyed && field === "key") ||
+				(node.type === "MemberExpression" && field === "property") ||
+				/Specifier$/.test(node.type))
 		) {
 			const name =
-				node.computed && value.type !== "Literal" && !isOneOverZero(value)
+				computed && value.type !== "Literal" && !isOneOverZero(value)
 					? null
 					: nameOf(value);
 			if (name !== null) {
@@ -1082,24 +1169,29 @@ const nodeMeaning = (node, parent, key, tagged) => {
 					: `${String(value)}${typeof value === "bigint" ? "n" : ""}`
 			}`;
 		} else if (Array.isArray(value)) {
+			// A list field holds nodes or holes, and `range` two offsets, a
+			// spelling key read past above.
+			const nodes = /** @type {(AstNode | null)[]} */ (value);
 			const items = STATEMENT_LISTS.has(field)
-				? value.filter(
-						(/** @type {EXPECTED_ANY} */ one) =>
-							one === null || one.type !== "EmptyStatement"
-					)
-				: value;
+				? nodes.filter((one) => one === null || one.type !== "EmptyStatement")
+				: nodes;
 			out += ` ${field}[${items
-				.map((/** @type {EXPECTED_ANY} */ one) =>
-					nodeMeaning(one, node, field, tagged)
-				)
+				.map((one) => nodeMeaning(one, node, field, tagged))
 				.join(" ")}]`;
-		} else if (typeof value.type === "string") {
+		} else if (isNode(value)) {
 			out += ` ${field}:${nodeMeaning(value, node, field, tagged)}`;
 		} else {
-			for (const inner of Object.keys(value)) {
+			// A template's `{ raw, cooked }`: a regexp literal returned above.
+			const plain = /** @type {Record<string, string | null | undefined>} */ (
+				value
+			);
+			for (const inner of Object.keys(plain)) {
 				// An untagged template's raw text is spelling: only a tag reads it.
-				if (inner === "raw" && !tagged.has(parent)) continue;
-				out += ` ${field}.${inner}=${JSON.stringify(String(value[inner]))}`;
+				// A template element always has the template literal as its parent.
+				if (inner === "raw" && !tagged.has(/** @type {AstNode} */ (parent))) {
+					continue;
+				}
+				out += ` ${field}.${inner}=${JSON.stringify(String(plain[inner]))}`;
 			}
 		}
 	}
@@ -1110,14 +1202,15 @@ const nodeMeaning = (node, parent, key, tagged) => {
  * What a plain key means beyond its name: in an object literal `__proto__: v`
  * sets the prototype where every other spelling defines a property, and in a
  * class a computed `constructor` or `prototype` is a member like any other.
- * @param {EXPECTED_ANY} node the property, method or field
- * @param {EXPECTED_ANY} parent what holds it
+ * @param {AstNode} node the property, method or field
+ * @param {AstNode | null} parent what holds it
  * @param {string} name the name its key stands for
  * @returns {string} the marker, empty where the name says it all
  */
 const keyMarker = (node, parent, name) => {
 	if (
 		node.type === "Property" &&
+		parent !== null &&
 		parent.type === "ObjectExpression" &&
 		name === "__proto__" &&
 		!node.computed &&
@@ -1129,6 +1222,7 @@ const keyMarker = (node, parent, name) => {
 	}
 	if (
 		node.type !== "Property" &&
+		"computed" in node &&
 		node.computed &&
 		(name === "constructor" || name === "prototype")
 	) {
@@ -1140,11 +1234,13 @@ const keyMarker = (node, parent, name) => {
 /**
  * What a program means, as webpack's parser reads it under one goal.
  * @param {string} code a program
- * @param {EXPECTED_ANY} options what to parse it as
+ * @param {EstreeParseOptions | null} options what to parse it as, null where no goal parses the source
  * @returns {string | null} its meaning, or null where it does not parse
  */
 const jsMeaning = (code, options) => {
-	/** @type {EXPECTED_ANY} */
+	// The parser refuses `null` for options as it refuses the source.
+	if (options === null) return null;
+	/** @type {Program} */
 	let root;
 	try {
 		root = webpackParse(code, options);
@@ -1158,7 +1254,7 @@ const jsMeaning = (code, options) => {
 // means: two presets ask it.
 /** @type {string | undefined} */
 let lastMeaningSource;
-/** @type {EXPECTED_ANY} */
+/** @type {EstreeParseOptions | null | undefined} */
 let lastMeaningOptions;
 /** @type {string | null} */
 let lastMeaning = null;
@@ -1169,7 +1265,7 @@ let lastMeaning = null;
  * `notices` hold it.
  * @param {string} source the program
  * @param {string} printed what the preset printed of it
- * @param {EXPECTED_ANY} options what both are parsed as
+ * @param {EstreeParseOptions | null} options what both are parsed as, null where no goal parses the source
  * @returns {import("./relations").Report[]} what it means otherwise
  */
 const meaningReports = (source, printed, options) => {
@@ -1288,15 +1384,16 @@ const importNothing = () => new Promise(() => {});
 
 // The `Promise.prototype` of each context a run made, so a rejection one leaves
 // unhandled is told from the process's own.
-/** @type {WeakSet<EXPECTED_OBJECT>} */
+/** @type {WeakSet<typeof Promise.prototype>} */
 const runPromises = new WeakSet();
 let rejectionsHeard = false;
 
 /**
  * A rejection a run leaves unhandled, reported after the run has returned: one
  * of the run's is the program's own business, any other the process's.
- * @param {unknown} reason why it was rejected
- * @param {Promise<unknown>} promise the promise
+ * @template T
+ * @param {ThrownValue} reason why it was rejected
+ * @param {Promise<T>} promise the promise
  * @returns {void}
  */
 const onRejection = (reason, promise) => {
@@ -1351,7 +1448,8 @@ const runBehavior = (code, timeout, module, watch) => {
 	/** @type {string[]} */
 	const lines = [];
 	/**
-	 * @param {unknown} value a logged value
+	 * @template T
+	 * @param {T} value a logged or thrown value
 	 * @returns {string} it, as the transcript holds it
 	 */
 	const show = (value) =>
@@ -1362,7 +1460,7 @@ const runBehavior = (code, timeout, module, watch) => {
 		{
 			console: {
 				// Answers the line count, as the fixtures' recorded runs read it.
-				log: (/** @type {unknown[]} */ ...values) => {
+				log: (/** @type {ProgramValue[]} */ ...values) => {
 					if (lines.length < BEHAVIOR_MAX_LINES) {
 						return lines.push(values.map(show).join(" "));
 					}
@@ -1400,7 +1498,7 @@ const runBehavior = (code, timeout, module, watch) => {
 			? { transcript: null, patched: false }
 			: { transcript, patched: typeof transcript === "string" && patched() };
 	/**
-	 * @param {unknown} error what a step threw
+	 * @param {ThrownValue} error what a step threw
 	 * @param {string=} verb how the transcript notes it
 	 * @returns {boolean} false where it timed out, after noting anything else in the transcript
 	 */
@@ -1411,7 +1509,7 @@ const runBehavior = (code, timeout, module, watch) => {
 				code: reason,
 				name,
 				message
-			} = /** @type {{ code?: unknown, name?: unknown, message?: unknown }} */ (
+			} = /** @type {{ code?: ProgramValue, name?: ProgramValue, message?: ProgramValue }} */ (
 				isObject ? error : {}
 			);
 			if (reason === "ERR_SCRIPT_EXECUTION_TIMEOUT") return false;
@@ -1911,7 +2009,7 @@ const behaviorDifference = (source, printed, run = {}) => {
 /**
  * Whether an expression does nothing where its value goes unread: a literal, a
  * function or an arrow, and a collection, `void`, `!` or sign of only those.
- * @param {EXPECTED_ANY} node an ESTree expression
+ * @param {AstNode} node an ESTree expression
  * @returns {boolean} whether dropping it changes nothing
  */
 const doesNothing = (node) => {
@@ -1923,12 +2021,10 @@ const doesNothing = (node) => {
 		case "TemplateLiteral":
 			return node.expressions.length === 0;
 		case "ArrayExpression":
-			return node.elements.every(
-				(/** @type {EXPECTED_ANY} */ one) => one === null || doesNothing(one)
-			);
+			return node.elements.every((one) => one === null || doesNothing(one));
 		case "ObjectExpression":
 			return node.properties.every(
-				(/** @type {EXPECTED_ANY} */ one) =>
+				(one) =>
 					one.type === "Property" &&
 					!one.computed &&
 					(one.kind !== "init" || one.method || doesNothing(one.value))
@@ -1954,8 +2050,8 @@ const doesNothing = (node) => {
  * Whether a sequence is spelled for what reading it does rather than its value:
  * `(0, a.b)()` calls without a receiver, `(0, eval)(x)` evaluates globally, and
  * `typeof (0, a)` and `delete (0, a.b)` read and drop as the bare operand would not.
- * @param {EXPECTED_ANY} parent what holds the sequence
- * @param {EXPECTED_ANY} node the sequence
+ * @param {AstNode} parent what holds the sequence
+ * @param {AstNode} node the sequence
  * @returns {boolean} whether its items before the last are part of what it does
  */
 const readsAsOperand = (parent, node) =>
@@ -1971,10 +2067,10 @@ const readsAsOperand = (parent, node) =>
  * a directive and `"use strict"` aside.
  * @param {string} code a program
  * @param {boolean} module whether it is a module
- * @returns {EXPECTED_ANY[]} each such expression, empty where it does not parse
+ * @returns {AstNode[]} each such expression, empty where it does not parse
  */
 const residues = (code, module) => {
-	/** @type {EXPECTED_ANY} */
+	/** @type {Program} */
 	let root;
 	try {
 		root = webpackParse(code, {
@@ -1986,23 +2082,28 @@ const residues = (code, module) => {
 	} catch (_error) {
 		return [];
 	}
-	/** @type {EXPECTED_ANY[]} */
+	/** @type {AstNode[]} */
 	const found = [];
-	/** @type {[EXPECTED_ANY, EXPECTED_ANY][]} */
+	/** @type {[AstNode, AstNode | null][]} */
 	const stack = [[root, null]];
 	while (stack.length > 0) {
-		const [node, parent] = /** @type {[EXPECTED_ANY, EXPECTED_ANY]} */ (
+		const [node, maybeParent] = /** @type {[AstNode, AstNode | null]} */ (
 			stack.pop()
 		);
 		if (
 			node.type === "ExpressionStatement" &&
 			node.directive === undefined &&
-			node.expression.value !== "use strict" &&
+			!(
+				node.expression.type === "Literal" &&
+				node.expression.value === "use strict"
+			) &&
 			doesNothing(node.expression)
 		) {
 			found.push(node.expression);
 			continue;
 		}
+		// Only the program has no parent, and it is no sequence.
+		const parent = /** @type {AstNode} */ (maybeParent);
 		if (node.type === "SequenceExpression" && !readsAsOperand(parent, node)) {
 			// The last item is the value, unread only as a statement.
 			const unread =
@@ -2068,14 +2169,16 @@ const renameReport = (printed, again, module) => {
 
 /**
  * What a compressing preset's output owes a second pass of it: the same names
- * under mangling, and no item that does nothing the preset itself drops.
+ * under mangling, the same code compressed again, and no item that does nothing
+ * the preset itself drops.
  * @param {(code: string) => string} minify the preset
  * @param {(code: string) => string} mangle the preset's mangling alone
+ * @param {(code: string) => string} compress the preset's compressing alone
  * @param {string} printed its output
  * @param {boolean} module whether it is a module
  * @returns {import("./relations").Report[]} what a second pass moves
  */
-const secondPassReports = (minify, mangle, printed, module) => {
+const secondPassReports = (minify, mangle, compress, printed, module) => {
 	/** @type {import("./relations").Report[]} */
 	const reports = [];
 	/**
@@ -2099,6 +2202,17 @@ const secondPassReports = (minify, mangle, printed, module) => {
 	if (renamed !== null && renamed !== printed) {
 		reports.push(renameReport(printed, renamed, module));
 	}
+	// The one pass owes all it compresses: a second one finds nothing more.
+	const compressed = again(compress);
+	if (compressed !== null && compressed !== printed) {
+		const at = firstDifference(printed, compressed);
+		const delta = compressed.length - printed.length;
+		reports.push({
+			relation: "second pass",
+			what: `${delta < 0 ? "shrinks" : delta > 0 ? "grows" : "changes"}, ${signed(delta)}`,
+			repro: `    ${oneLine(printed.slice(at, at + 70), 70)}\n      -> ${oneLine(compressed.slice(at, at + 70), 70)}`
+		});
+	}
 	const left = residues(printed, module);
 	if (left.length === 0) return reports;
 	const shrunk = again(minify);
@@ -2120,7 +2234,7 @@ const secondPassReports = (minify, mangle, printed, module) => {
 /**
  * {@link secondPassReports} under one preset: what its output owes a second
  * pass of it, nothing where the preset prints alone.
- * @param {EXPECTED_ANY} options one preset's options
+ * @param {MinifyOptions} options one preset's options
  * @param {boolean} module whether the source is a module
  * @returns {(printed: string) => import("./relations").Report[]} what a second pass moves in an output
  */
@@ -2137,7 +2251,14 @@ const secondPassRelation = (options, module) => {
 		},
 		module
 	).minify;
-	return (printed) => secondPassReports(minify, mangle, printed, module);
+	// Renamed apart already, a second pass's compressing alone renames nothing.
+	const compress = printerFor(
+		minifyOnePass,
+		{ ...options, mangle: false },
+		module
+	).minify;
+	return (printed) =>
+		secondPassReports(minify, mangle, compress, printed, module);
 };
 
 /** @type {import("./index").SyntaxInvariants} */
@@ -2181,7 +2302,7 @@ const invariants = {
 	digest: (source) => {
 		const goal = goalFor(source);
 		if (goal === null) return "";
-		const format = /** @type {[string, EXPECTED_ANY]} */ (
+		const format = /** @type {[string, MinifyOptions]} */ (
 			PRESETS.find(([name]) => name === "format")
 		);
 		const { minify } = printerFor(

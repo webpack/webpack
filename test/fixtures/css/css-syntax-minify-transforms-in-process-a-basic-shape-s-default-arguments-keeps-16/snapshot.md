@@ -1,0 +1,32 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,11] colon[11,12] function[12,17|12,16] number[17,18]integer whitespace[18,19] number[19,20]integer whitespace[20,21] dimension[21,24|21,22|22,24]integer whitespace[24,25] dimension[25,28|25,26|26,28]integer whitespace[28,29] ident[29,34] whitespace[34,35] dimension[35,37|35,36|36,37]integer right-parenthesis[37,38] right-curly-bracket[38,39] end=39
+```
+
+## parses: tree
+
+```
+Stylesheet[0,39]
+  rules: QualifiedRule[0,39] block[1,39]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,38] name="clip-path" name[2,11] value[12,38]
+      value: Function[12,38] name="xywh" name[12,16]
+        value[0]: Number[17,18] value=0 integer value[17,18]
+        value[1]: Whitespace[18,19] value=" "
+        value[2]: Number[19,20] value=0 integer value[19,20]
+        value[3]: Whitespace[20,21] value=" "
+        value[4]: Dimension[21,24] name="px" value=1 integer name[22,24] value[21,22]
+        value[5]: Whitespace[24,25] value=" "
+        value[6]: Dimension[25,28] name="px" value=2 integer name[26,28] value[25,26]
+        value[7]: Whitespace[28,29] value=" "
+        value[8]: Ident[29,34] value="round"
+        value[9]: Whitespace[34,35] value=" "
+        value[10]: Dimension[35,37] name="s" value=0 integer name[36,37] value[35,36]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{clip-path:xywh(0 0 1px 2px round 0s)}
+```

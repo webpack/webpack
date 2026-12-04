@@ -1,0 +1,17 @@
+## tokenizes: tokens
+
+```
+at-keyword[0,6|1,6] whitespace[6,7] left-parenthesis[7,8] dimension[8,11|8,9|9,11]integer delim[11,12] ident[12,15] right-parenthesis[15,16] left-curly-bracket[16,17] right-curly-bracket[17,18] end=18
+```
+
+## parses: tree
+
+```
+Stylesheet[0,18]
+  rules: AtRule[0,18] name="media" name[1,6] block[16,18]
+    prelude[0]: Whitespace[6,7] value=" "
+    prelude[1]: SimpleBlock[7,16] value="("
+      value[0]: Dimension[8,11] name="px" value=1 integer name[9,11] value[8,9]
+      value[1]: Delim[11,12] value="<"
+      value[2]: Ident[12,15] value="foo"
+```

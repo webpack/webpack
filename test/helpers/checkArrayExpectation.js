@@ -4,6 +4,26 @@ const path = require("path");
 const fs = require("graceful-fs");
 const { matchKindSnapshot } = require("../harness/snapshot");
 
+/** @import { Configuration } from "../../" */
+/** @import { StatsJsonValue } from "../../lib/stats/DefaultStatsFactoryPlugin.js" */
+
+/**
+ * A stats error or warning, a deprecation or an infrastructure log entry.
+ * @typedef {Record<string, StatsJsonValue>} Item
+ */
+/** @typedef {{ [key: string]: RegExp }} ExpectedFields */
+/**
+ * What an expectation file lists per item: a RegExp for the message, a
+ * RegExp per field, or several of these that all have to match.
+ * @typedef {RegExp | ExpectedFields | ExpectedArray} Expected
+ */
+/** @typedef {Expected[]} ExpectedArray */
+/** @typedef {Configuration | Configuration[]} Options */
+/** @typedef {Expected[] | ((options: Options) => Expected[])} ExpectationModule */
+/** @typedef {(error: Error) => void} Done */
+/** @typedef {"error" | "warning" | "deprecation" | "infrastructureLog"} Kind */
+/** @typedef {{ errors?: Item[], warnings?: Item[], deprecations?: Item[], infrastructureLogs?: Item[] }} Items */
+
 /**
  * @param {string} str string to escape for use in a RegExp
  * @returns {string} escaped string
@@ -83,16 +103,19 @@ const normalizeString = (str, testDirectory) => {
  * Serializes an array of error/warning objects into a normalized form
  * suitable for Jest snapshot matching. Absolute paths are replaced with
  * placeholders so snapshots stay stable across environments.
- * @param {EXPECTED_ANY[]} items stats errors or warnings from stats.toJson()
+ * @param {Item[]} items stats errors or warnings from stats.toJson()
  * @param {string} testDirectory absolute path to the test case directory
- * @returns {EXPECTED_ANY[]} normalized items for snapshot comparison
+ * @returns {string[]} normalized items for snapshot comparison
  */
 const normalizeForSnapshot = (items, testDirectory) =>
-	items.map((item) => normalizeString(item.message, testDirectory) || "");
+	items.map(
+		(item) =>
+			normalizeString(/** @type {string} */ (item.message), testDirectory) || ""
+	);
 
 /**
- * @param {EXPECTED_ANY} expected expected value or RegExp or array
- * @param {EXPECTED_ANY} actual actual value
+ * @param {Expected} expected expected value or RegExp or array
+ * @param {Item} actual actual value
  * @returns {boolean} whether actual matches expected
  */
 const check = (expected, actual) => {
@@ -102,26 +125,32 @@ const check = (expected, actual) => {
 	if (Array.isArray(expected)) {
 		return expected.every((e) => check(e, actual));
 	}
-	return Object.keys(expected).every((key) => {
+	const fields = expected;
+	return Object.keys(fields).every((key) => {
 		let value = actual[key];
 		if (typeof value === "object") {
 			value = JSON.stringify(value);
 		}
-		return expected[key].test(value);
+		// `test` reads its argument as a string, as `String(value)` does
+		return fields[key].test(/** @type {string} */ (value));
 	});
 };
 
 /**
- * @param {EXPECTED_ANY} object stats item or RegExp
+ * @param {Item | Expected} object stats item or RegExp
  * @returns {string} explanation string
  */
 const explain = (object) => {
-	if (object instanceof RegExp) {
-		object = { message: object };
-	}
-	return Object.keys(object)
-		.map((key) => {
-			let value = object[key];
+	/** @type {[string, StatsJsonValue | Expected][]} */
+	const entries =
+		object instanceof RegExp
+			? [["message", object]]
+			: Array.isArray(object)
+				? object.map((item, index) => [String(index), item])
+				: Object.keys(object).map((key) => [key, object[key]]);
+	return entries
+		.map(([key, field]) => {
+			let value = field;
 			if (typeof value === "object" && !(value instanceof RegExp)) {
 				value = JSON.stringify(value);
 			}
@@ -135,8 +164,8 @@ const explain = (object) => {
 };
 
 /**
- * @param {EXPECTED_ANY[]} actual actual items
- * @param {EXPECTED_ANY[]} expected expected items
+ * @param {Item[]} actual actual items
+ * @param {Expected[]} expected expected items
  * @param {string} kind error/warning/etc
  * @returns {string} diff string
  */
@@ -154,6 +183,7 @@ const diffItems = (actual, expected, kind) => {
 			}
 		}
 	}
+	/** @type {string[]} */
 	const diff = [];
 	if (missing.length > 0) {
 		diff.push(`The following expected ${kind}s are missing:
@@ -167,13 +197,34 @@ ${tooMuch.map((item) => explain(item)).join("\n\n")}`);
 };
 
 /**
+ * @overload
  * @param {string} testDirectory test directory
- * @param {EXPECTED_ANY} object stats object
- * @param {string} kind error/warning/etc
+ * @param {Items} object stats object
+ * @param {Kind} kind error/warning/etc
+ * @param {string} upperCaseKind kind as written in a message
+ * @param {Options} options options
+ * @param {Done} done done callback
+ * @returns {boolean | undefined} true if expectation failed
+ */
+/**
+ * @overload
+ * @param {string} testDirectory test directory
+ * @param {Items} object stats object
+ * @param {Kind} kind error/warning/etc
+ * @param {string} filename name of the expectation file, without `.js`
+ * @param {string} upperCaseKind kind as written in a message
+ * @param {Options} options options
+ * @param {Done} done done callback
+ * @returns {boolean | undefined} true if expectation failed
+ */
+/**
+ * @param {string} testDirectory test directory
+ * @param {Items} object stats object
+ * @param {Kind} kind error/warning/etc
  * @param {string} filename filename or upperCaseKind when 6-arg form
- * @param {string | EXPECTED_ANY} upperCaseKind upperCaseKind or options when 6-arg form
- * @param {EXPECTED_ANY} options options or done when 6-arg form
- * @param {EXPECTED_ANY=} done done callback
+ * @param {string | Options} upperCaseKind upperCaseKind or options when 6-arg form
+ * @param {Options | Done} options options or done when 6-arg form
+ * @param {Done=} done done callback
  * @returns {boolean | undefined} true if expectation failed
  */
 module.exports = function checkArrayExpectation(
@@ -185,27 +236,27 @@ module.exports = function checkArrayExpectation(
 	options,
 	done
 ) {
-	if (!done) {
-		done = options;
-		options = upperCaseKind;
-		upperCaseKind = filename;
-		filename = `${kind}s`;
-	}
-	const array = object[`${kind}s`];
-	if (fs.existsSync(path.join(testDirectory, `${filename}.js`))) {
-		const expectedFilename = path.join(testDirectory, `${filename}.js`);
+	// Without `filename` every later argument comes one place earlier.
+	const shifted = !done;
+	const file = shifted ? `${kind}s` : filename;
+	const upper = shifted ? filename : /** @type {string} */ (upperCaseKind);
+	const opts = /** @type {Options} */ (shifted ? upperCaseKind : options);
+	const fail = /** @type {Done} */ (shifted ? options : done);
+	const array = /** @type {Item[]} */ (object[`${kind}s`]);
+	if (fs.existsSync(path.join(testDirectory, `${file}.js`))) {
+		const expectedFilename = path.join(testDirectory, `${file}.js`);
 
-		let expected = require(expectedFilename);
+		/** @type {ExpectationModule} */
+		const expectation = require(expectedFilename);
 
-		if (typeof expected === "function") {
-			expected = expected(options);
-		}
+		const expected =
+			typeof expectation === "function" ? expectation(opts) : expectation;
 		const diff = diffItems(array, expected, kind);
 		if (diff) {
 			return (
-				done(
+				fail(
 					new Error(
-						`${upperCaseKind}s mismatch (${array.length} actual, ${expected.length} expected):\n\n${diff}\n\nCheck expected ${kind}s: ${expectedFilename}`
+						`${upper}s mismatch (${array.length} actual, ${expected.length} expected):\n\n${diff}\n\nCheck expected ${kind}s: ${expectedFilename}`
 					)
 				),
 				true
@@ -218,17 +269,15 @@ module.exports = function checkArrayExpectation(
 			// with a stable key shared across all test suites.
 			try {
 				const normalized = normalizeForSnapshot(array, testDirectory);
-				matchKindSnapshot(testDirectory, filename, normalized);
+				matchKindSnapshot(testDirectory, file, normalized);
 			} catch (err) {
-				return (done(err), true);
+				return (fail(/** @type {Error} */ (err)), true);
 			}
 		} else {
 			return (
-				done(
+				fail(
 					new Error(
-						`${upperCaseKind}s while compiling:\n\n${array
-							.map(explain)
-							.join("\n\n")}`
+						`${upper}s while compiling:\n\n${array.map(explain).join("\n\n")}`
 					)
 				),
 				true

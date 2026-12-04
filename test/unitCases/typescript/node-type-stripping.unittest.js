@@ -7,6 +7,8 @@ const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
 const { fixture } = require("../../helpers/fixture");
 const { plain } = require("../../helpers/javascriptParse");
 
+/** @import { JsonObject, JsonValue } from "../../../lib/fs/fs" */
+
 const DIR = path.join(__dirname, "../../fixtures/typescript");
 const NAMES = fs
 	.readdirSync(DIR)
@@ -32,7 +34,7 @@ const stripTypeScriptTypes =
 
 /**
  * @typedef {object} Read
- * @property {Record<string, unknown>=} tree the program as plain ESTree data
+ * @property {JsonObject=} tree the program as plain ESTree data
  * @property {string=} code the first parse error's code, where the parse refuses
  */
 
@@ -54,22 +56,20 @@ const read = (source, typescript, typeRanges) => {
 	});
 	if (program === undefined || code !== undefined) return { code };
 	return {
-		tree: /** @type {Record<string, unknown>} */ (
-			plain(parser.toEstreeObject(program))
-		)
+		tree: /** @type {JsonObject} */ (plain(parser.toEstreeObject(program)))
 	};
 };
 
 /**
  * A tree as one line: each node's type and start, then its scalar fields
  * and its children by key.
- * @param {unknown} value a plain node, a list of them or a scalar
+ * @param {JsonValue | undefined} value a plain node, a list of them or a scalar
  * @returns {string} its text
  */
 const treeText = (value) => {
 	if (Array.isArray(value)) return `[${value.map(treeText).join(",")}]`;
 	if (value === null || typeof value !== "object") return JSON.stringify(value);
-	const node = /** @type {Record<string, unknown>} */ (value);
+	const node = value;
 	if (typeof node.type !== "string") return JSON.stringify(node);
 	/** @type {string[]} */
 	const fields = [];
@@ -81,15 +81,15 @@ const treeText = (value) => {
 };
 
 /**
- * @param {unknown} value a plain tree
- * @param {(node: Record<string, unknown>) => void} visit called on each node
+ * @param {JsonValue | undefined} value a plain tree
+ * @param {(node: JsonObject) => void} visit called on each node
  * @returns {void}
  */
 const eachNode = (value, visit) => {
 	if (Array.isArray(value)) {
 		for (const item of value) eachNode(item, visit);
 	} else if (value !== null && typeof value === "object") {
-		const node = /** @type {Record<string, unknown>} */ (value);
+		const node = value;
 		if (typeof node.type === "string") visit(node);
 		for (const key of Object.keys(node)) eachNode(node[key], visit);
 	}
@@ -103,12 +103,12 @@ const eachNode = (value, visit) => {
  * compared.
  * @param {string} source the TypeScript source
  * @param {string} stripped Node.js's output
- * @param {Record<string, unknown>} expected the tree of Node.js's output
- * @param {Record<string, unknown>} actual our tree
- * @returns {[unknown, unknown]} the two trees to compare
+ * @param {JsonObject} expected the tree of Node.js's output
+ * @param {JsonObject} actual our tree
+ * @returns {[JsonValue, JsonValue]} the two trees to compare
  */
 const comparable = (source, stripped, expected, actual) => {
-	/** @type {Set<unknown>} */
+	/** @type {Set<JsonValue | undefined>} */
 	const ours = new Set();
 	eachNode(actual, (node) => {
 		if (node.type === "EmptyStatement") ours.add(node.start);
@@ -119,8 +119,8 @@ const comparable = (source, stripped, expected, actual) => {
 	}
 	/**
 	 * @param {string} key a field
-	 * @param {unknown} value its value
-	 * @returns {unknown} the value compared
+	 * @param {JsonValue} value its value
+	 * @returns {JsonValue | undefined} the value compared
 	 */
 	const replacer = (key, value) => {
 		if (written && key === "end") return undefined;
@@ -130,9 +130,9 @@ const comparable = (source, stripped, expected, actual) => {
 				!(
 					item !== null &&
 					typeof item === "object" &&
-					/** @type {Record<string, unknown>} */ (item).type ===
-						"EmptyStatement" &&
-					!ours.has(/** @type {Record<string, unknown>} */ (item).start)
+					!Array.isArray(item) &&
+					item.type === "EmptyStatement" &&
+					!ours.has(item.start)
 				)
 		);
 	};
@@ -177,7 +177,7 @@ describe("TypeScript fixtures", () => {
 				const [left, right] = comparable(
 					source,
 					blanked,
-					/** @type {Record<string, unknown>} */ (expected.tree),
+					/** @type {JsonObject} */ (expected.tree),
 					actual.tree
 				);
 				expect(treeText(right)).toBe(treeText(left));

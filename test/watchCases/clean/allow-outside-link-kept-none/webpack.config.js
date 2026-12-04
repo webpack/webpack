@@ -20,19 +20,19 @@ module.exports = {
 		 */
 		(compiler) => {
 			// links cannot be told, so no file outside is removed
-			const base =
-				/** @type {Record<string, EXPECTED_ANY>} */
-				(/** @type {unknown} */ (compiler.outputFileSystem));
-			/** @type {Record<string, EXPECTED_ANY>} */
+			const base = /** @type {OutputFileSystem} */ (compiler.outputFileSystem);
+			/** @type {Partial<OutputFileSystem>} */
 			const outputFileSystem = {};
-			for (const key of Object.keys(base)) {
+			for (const key of /** @type {(keyof OutputFileSystem)[]} */ (
+				Object.keys(base)
+			)) {
 				if (!["lstat", "readlink"].includes(key)) {
-					outputFileSystem[key] = base[key];
+					Object.assign(outputFileSystem, { [key]: base[key] });
 				}
 			}
-			compiler.outputFileSystem =
-				/** @type {OutputFileSystem} */
-				(/** @type {unknown} */ (outputFileSystem));
+			compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
+				outputFileSystem
+			);
 			/** @type {string} */
 			let outside;
 			// output.path is known once the options are applied

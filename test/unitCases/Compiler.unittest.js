@@ -8,23 +8,34 @@ const { Volume, createFsFromVolume } = require("memfs");
 const Stats = require("../../lib/stats/Stats");
 const deprecationTracking = require("../helpers/deprecationTracking");
 
+/** @import { IFs } from "memfs" */
+/** @import { Compiler, InputFileSystem, OutputFileSystem } from "../../" */
+
+/** @typedef {OutputFileSystem & IFs} MemoryOutputFileSystem */
+/** @typedef {(file: string, data: string | Buffer, callback: (err: NodeJS.ErrnoException | null) => void) => void} WriteFileCallback */
+
+/**
+ * @param {IFs=} fs a memfs file system, a new empty one when omitted
+ * @returns {MemoryOutputFileSystem} the file system, as the compiler's output file system
+ */
+const asOutputFileSystem = (fs = createFsFromVolume(new Volume())) =>
+	/** @type {MemoryOutputFileSystem} */ (fs);
+
 describe("Compiler", () => {
-	/** @type {import("../../").Compiler} */
+	/** @type {Compiler | undefined} */
 	let compiler;
 
 	afterEach((callback) => {
 		if (compiler) {
 			compiler.close(callback);
-			compiler = /** @type {import("../../").Compiler} */ (
-				/** @type {unknown} */ (undefined)
-			);
+			compiler = undefined;
 		} else {
 			callback();
 		}
 	});
 
 	describe("methods", () => {
-		/** @type {import("../../").Compiler} */
+		/** @type {Compiler | undefined} */
 		let compiler;
 
 		beforeEach(() => {
@@ -43,16 +54,17 @@ describe("Compiler", () => {
 		afterEach((callback) => {
 			if (compiler) {
 				compiler.close(callback);
-				compiler = /** @type {import("../../").Compiler} */ (
-					/** @type {unknown} */ (undefined)
-				);
+				compiler = undefined;
 			} else {
 				callback();
 			}
 		});
 
+		/** @returns {Compiler} the compiler beforeEach created */
+		const created = () => /** @type {Compiler} */ (compiler);
+
 		it("default platform info", (done) => {
-			const platform = compiler.platform;
+			const platform = created().platform;
 			expect(platform.web).toBe(true);
 			expect(platform.node).toBe(false);
 			done();
@@ -61,19 +73,21 @@ describe("Compiler", () => {
 		describe("purgeInputFileSystem", () => {
 			it("invokes purge() if inputFileSystem.purge", (done) => {
 				const mockPurge = jest.fn();
-				compiler.inputFileSystem =
-					/** @type {import("../../").InputFileSystem} */ (
-						/** @type {unknown} */ ({ purge: mockPurge })
-					);
-				compiler.purgeInputFileSystem();
+				/** @type {Pick<InputFileSystem, "purge">} */
+				const inputFileSystem = { purge: mockPurge };
+				// purgeInputFileSystem only calls purge
+				created().inputFileSystem = /** @type {InputFileSystem} */ (
+					inputFileSystem
+				);
+				created().purgeInputFileSystem();
 				expect(mockPurge).toHaveBeenCalledTimes(1);
 				done();
 			});
 
 			it("does NOT invoke purge() if !inputFileSystem.purge", (done) => {
 				const mockPurge = jest.fn();
-				compiler.inputFileSystem = null;
-				compiler.purgeInputFileSystem();
+				created().inputFileSystem = null;
+				created().purgeInputFileSystem();
 				expect(mockPurge).not.toHaveBeenCalled();
 				done();
 			});
@@ -81,46 +95,48 @@ describe("Compiler", () => {
 
 		describe("isChild", () => {
 			it("returns booleanized this.parentCompilation", (done) => {
+				/** @typedef {string | number | boolean | null | { what: string } | (string | number | boolean | null | never[] | (() => void))[]} ParentCompilationValue */
+				// values of any type, to check how isChild turns them into a boolean
 				const c =
-					/** @type {Omit<import("../../").Compiler, "parentCompilation"> & { parentCompilation: unknown }} */ (
-						/** @type {unknown} */ (compiler)
+					/** @type {Omit<Compiler, "parentCompilation"> & { parentCompilation: Compiler["parentCompilation"] | ParentCompilationValue }} */ (
+						created()
 					);
 				c.parentCompilation = "stringyStringString";
-				const response1 = compiler.isChild();
+				const response1 = created().isChild();
 				expect(response1).toBe(true);
 
 				c.parentCompilation = 123456789;
-				const response2 = compiler.isChild();
+				const response2 = created().isChild();
 				expect(response2).toBe(true);
 
 				c.parentCompilation = {
 					what: "I belong to an object"
 				};
-				const response3 = compiler.isChild();
+				const response3 = created().isChild();
 				expect(response3).toBe(true);
 
 				c.parentCompilation = ["Array", 123, true, null, [], () => {}];
-				const response4 = compiler.isChild();
+				const response4 = created().isChild();
 				expect(response4).toBe(true);
 
 				c.parentCompilation = false;
-				const response5 = compiler.isChild();
+				const response5 = created().isChild();
 				expect(response5).toBe(false);
 
 				c.parentCompilation = 0;
-				const response6 = compiler.isChild();
+				const response6 = created().isChild();
 				expect(response6).toBe(false);
 
 				c.parentCompilation = null;
-				const response7 = compiler.isChild();
+				const response7 = created().isChild();
 				expect(response7).toBe(false);
 
 				c.parentCompilation = "";
-				const response8 = compiler.isChild();
+				const response8 = created().isChild();
 				expect(response8).toBe(false);
 
 				c.parentCompilation = Number.NaN;
-				const response9 = compiler.isChild();
+				const response9 = created().isChild();
 				expect(response9).toBe(false);
 				done();
 			});
@@ -164,10 +180,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		/** @type {number} */
 		let sizeSeenByAfterDone;
 		compiler.hooks.afterDone.tap("Test", (stats) => {
@@ -262,10 +275,7 @@ describe("Compiler", () => {
 			new Date(0),
 			new Date(0)
 		);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (outputFileSystem)
-			);
+		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
 			expect(
@@ -293,21 +303,17 @@ describe("Compiler", () => {
 		const outputFileSystem = createFsFromVolume(new Volume());
 		/** @type {string[]} */
 		const written = [];
-		const writeFile =
-			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-				/** @type {unknown} */ (outputFileSystem.writeFile)
-			);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...outputFileSystem,
-					/** @type {typeof writeFile} */
-					writeFile: (file, data, callback) => {
-						written.push(String(file));
-						writeFile(file, data, callback);
-					}
-				})
-			);
+		/** @type {OutputFileSystem} */
+		const memory = asOutputFileSystem(outputFileSystem);
+		// the form with no options, which the stand-ins below call
+		const writeFile = /** @type {WriteFileCallback} */ (memory.writeFile);
+		compiler.outputFileSystem = Object.assign({}, memory, {
+			/** @type {typeof writeFile} */
+			writeFile: (file, data, callback) => {
+				written.push(String(file));
+				writeFile(file, data, callback);
+			}
+		});
 		compiler.run((err) => {
 			if (err) return done(err);
 			expect(written).not.toContain("/directory/stamped.txt");
@@ -335,10 +341,7 @@ describe("Compiler", () => {
 			"/elsewhere/stamped.txt",
 			"/directory/stamped.txt"
 		);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (outputFileSystem)
-			);
+		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
 		compiler.run((err) => {
 			if (err) return done(err);
 			expect(
@@ -364,12 +367,11 @@ describe("Compiler", () => {
 		const outputFileSystem = createFsFromVolume(new Volume());
 		/** @type {string[]} */
 		const written = [];
-		const writeFile =
-			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-				/** @type {unknown} */ (outputFileSystem.writeFile)
-			);
-		const fileSystem = {
-			...outputFileSystem,
+		/** @type {OutputFileSystem} */
+		const memory = asOutputFileSystem(outputFileSystem);
+		// the form with no options, which the stand-ins below call
+		const writeFile = /** @type {WriteFileCallback} */ (memory.writeFile);
+		const fileSystem = Object.assign({}, memory, {
 			/** @type {typeof writeFile} */
 			writeFile: (file, data, callback) => {
 				written.push(String(file));
@@ -386,11 +388,8 @@ describe("Compiler", () => {
 				if (this !== fileSystem) return callback(new Error("no receiver"));
 				outputFileSystem.rename(from, to, callback);
 			}
-		};
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (fileSystem)
-			);
+		});
+		compiler.outputFileSystem = fileSystem;
 		compiler.run((err) => {
 			if (err) return done(err);
 			// a file the build may keep unread is never cut short under its name,
@@ -425,10 +424,10 @@ describe("Compiler", () => {
 		 */
 		const build = (next) => {
 			const outputFileSystem = createFsFromVolume(new Volume());
-			const writeFile =
-				/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-					/** @type {unknown} */ (outputFileSystem.writeFile)
-				);
+			/** @type {OutputFileSystem} */
+			const memory = asOutputFileSystem(outputFileSystem);
+			// the form with no options, which the stand-ins below call
+			const writeFile = /** @type {WriteFileCallback} */ (memory.writeFile);
 			const built = webpack({
 				context: path.join(testDirectory, "fixtures"),
 				mode: "production",
@@ -436,19 +435,15 @@ describe("Compiler", () => {
 				output: { path: "/directory", filename: "bundle.js" },
 				plugins: [emitAssetWithFileAttributes({ immutable: true })]
 			});
-			built.outputFileSystem =
-				/** @type {import("../../").OutputFileSystem} */ (
-					/** @type {unknown} */ ({
-						...outputFileSystem,
-						/** @type {typeof writeFile} */
-						writeFile: (file, data, callback) => {
-							if (String(file).startsWith("/directory/.webpack-")) {
-								names.push(String(file));
-							}
-							writeFile(file, data, callback);
-						}
-					})
-				);
+			built.outputFileSystem = Object.assign({}, memory, {
+				/** @type {typeof writeFile} */
+				writeFile: (file, data, callback) => {
+					if (String(file).startsWith("/directory/.webpack-")) {
+						names.push(String(file));
+					}
+					writeFile(file, data, callback);
+				}
+			});
 			built.run((err) => {
 				if (err) return done(err);
 				built.close(next);
@@ -479,12 +474,11 @@ describe("Compiler", () => {
 			plugins: [emitAssetWithFileAttributes({ immutable: true })]
 		});
 		const outputFileSystem = createFsFromVolume(new Volume());
-		const writeFile =
-			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-				/** @type {unknown} */ (outputFileSystem.writeFile)
-			);
-		const fileSystem = {
-			...outputFileSystem,
+		/** @type {OutputFileSystem} */
+		const memory = asOutputFileSystem(outputFileSystem);
+		// the form with no options, which the stand-ins below call
+		const writeFile = /** @type {WriteFileCallback} */ (memory.writeFile);
+		const fileSystem = Object.assign({}, memory, {
 			/** @type {typeof writeFile} */
 			writeFile: (file, data, callback) => {
 				if (!String(file).startsWith("/directory/.webpack-")) {
@@ -505,11 +499,8 @@ describe("Compiler", () => {
 				if (this !== fileSystem) return callback(new Error("no receiver"));
 				outputFileSystem.unlink(file, callback);
 			}
-		};
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (fileSystem)
-			);
+		});
+		compiler.outputFileSystem = fileSystem;
 		compiler.run((err) => {
 			expect(/** @type {Error} */ (err).message).toBe(
 				"no space left on device"
@@ -534,22 +525,22 @@ describe("Compiler", () => {
 			plugins: [emitAssetWithFileAttributes({ immutable: true })]
 		});
 		const outputFileSystem = createFsFromVolume(new Volume());
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...outputFileSystem,
-					/**
-					 * @param {string} from what to move
-					 * @param {string} to where to move it
-					 * @param {(err?: Error | null) => void} callback when moved
-					 * @returns {void}
-					 */
-					rename(from, to, callback) {
-						// as Windows does when a file there is held open
-						callback(new Error("EPERM: operation not permitted, rename"));
-					}
-				})
-			);
+		compiler.outputFileSystem = Object.assign(
+			{},
+			asOutputFileSystem(outputFileSystem),
+			{
+				/**
+				 * @param {string} from what to move
+				 * @param {string} to where to move it
+				 * @param {(err?: Error | null) => void} callback when moved
+				 * @returns {void}
+				 */
+				rename(from, to, callback) {
+					// as Windows does when a file there is held open
+					callback(new Error("EPERM: operation not permitted, rename"));
+				}
+			}
+		);
 		compiler.run((err) => {
 			if (err) return done(err);
 			expect(outputFileSystem.readdirSync("/directory").sort()).toEqual([
@@ -576,10 +567,7 @@ describe("Compiler", () => {
 		const volume = new Volume();
 		const outputFileSystem = createFsFromVolume(volume);
 		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (outputFileSystem)
-			);
+		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
 			const { compilation } = /** @type {import("../../").Stats} */ (stats);
@@ -604,13 +592,11 @@ describe("Compiler", () => {
 				})
 			]
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...createFsFromVolume(new Volume()),
-					utimes: undefined
-				})
-			);
+		compiler.outputFileSystem = {
+			...asOutputFileSystem(),
+			// no utimes, as on a file system without it
+			utimes: undefined
+		};
 		compiler.run((err) => {
 			expect(/** @type {Error} */ (err).message).toMatch(
 				/Unable to set the times of '.*stamped\.txt': the output file system cannot set them/
@@ -633,10 +619,7 @@ describe("Compiler", () => {
 		const outputFileSystem = createFsFromVolume(volume);
 		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
 		outputFileSystem.chmodSync("/directory/stamped.txt", 0o644);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (outputFileSystem)
-			);
+		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
 			expect(
@@ -661,13 +644,11 @@ describe("Compiler", () => {
 			output: { path: "/directory", filename: "bundle.js" },
 			plugins: [emitAssetWithFileAttributes({ mode: 0o755 })]
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...createFsFromVolume(new Volume()),
-					chmod: undefined
-				})
-			);
+		compiler.outputFileSystem = {
+			...asOutputFileSystem(),
+			// no chmod, as on a file system without it
+			chmod: undefined
+		};
 		compiler.run((err) => {
 			expect(/** @type {Error} */ (err).message).toMatch(
 				/Unable to set the permissions of '.*stamped\.txt': the output file system cannot set them/
@@ -677,16 +658,16 @@ describe("Compiler", () => {
 	});
 
 	it("should not emit compilation errors in async (watch)", async () => {
-		const createStats = (
-			/** @type {import("../../").Configuration} */ options
-		) =>
+		/**
+		 * @param {import("../../").Configuration} options options
+		 * @returns {Promise<import("../../").Stats | undefined>} stats of the first watch run
+		 */
+		const createStats = (options) =>
 			new Promise((resolve, reject) => {
 				const webpack = require("../..");
 
 				const c = webpack(options);
-				c.outputFileSystem = /** @type {import("../../").OutputFileSystem} */ (
-					/** @type {unknown} */ (createFsFromVolume(new Volume()))
-				);
+				c.outputFileSystem = asOutputFileSystem();
 				const watching = /** @type {import("../../").Watching} */ (
 					c.watch({}, (err, stats) => {
 						/** @type {import("../../").Watching} */ (watching).close(() => {
@@ -720,10 +701,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		compiler.run((err, _stats) => {
 			if (err) return done(err);
 		});
@@ -744,10 +722,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		compiler.watch({}, (err, _stats) => {
 			if (err) return done(err);
 		});
@@ -768,10 +743,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		compiler.run((err, _stats) => {
 			if (err) return done(err);
 		});
@@ -792,10 +764,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		compiler.watch({}, (err, _stats) => {
 			if (err) return done(err);
 		});
@@ -816,10 +785,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		let doneCalls = 0;
 		let inDone = false;
 		let compileDuringDone = false;
@@ -829,11 +795,13 @@ describe("Compiler", () => {
 		compiler.hooks.done.tapPromise("test", async () => {
 			if (++doneCalls > 1) return;
 			inDone = true;
-			/** @type {NonNullable<import("../../").Compiler["watching"]>} */
-			(compiler.watching).invalidate();
-			await new Promise((resolve) => {
-				setTimeout(resolve, 50);
-			});
+			/** @type {NonNullable<Compiler["watching"]>} */
+			(/** @type {Compiler} */ (compiler).watching).invalidate();
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					setTimeout(resolve, 50);
+				})
+			);
 			inDone = false;
 		});
 		let callbacks = 0;
@@ -863,10 +831,7 @@ describe("Compiler", () => {
 				() => {}
 			)
 		);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		compiler.run((err, _stats) => {
 			if (err) return done();
 		});
@@ -884,14 +849,11 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		compiler.run((err, stats1) => {
 			if (err) return done(err);
 
-			compiler.run((err, _stats2) => {
+			/** @type {Compiler} */ (compiler).run((err, _stats2) => {
 				if (err) return done(err);
 				expect(
 					/** @type {import("../../").Stats} */ (stats1).toString({ all: true })
@@ -913,10 +875,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		let idle = compiler.idle;
 		let idleWriteCount = 0;
 		Object.defineProperty(compiler, "idle", {
@@ -949,15 +908,12 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		compiler.run((err, _stats) => {
 			if (err) return done(err);
 
 			const watching = /** @type {import("../../").Watching} */ (
-				compiler.watch({}, (err, _stats) => {
+				/** @type {Compiler} */ (compiler).watch({}, (err, _stats) => {
 					if (err) return done(err);
 					watching.close(done);
 				})
@@ -977,17 +933,14 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		const watching = /** @type {import("../../").Watching} */ (
 			compiler.watch({}, (err, _stats) => {
 				if (err) return done(err);
 			})
 		);
 		watching.close(() => {
-			compiler.run((err, _stats) => {
+			/** @type {Compiler} */ (compiler).run((err, _stats) => {
 				if (err) return done(err);
 				done();
 			});
@@ -1006,10 +959,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		const watching = /** @type {import("../../").Watching} */ (
 			compiler.watch({}, (err, _stats) => {
 				if (err) return done(err);
@@ -1031,17 +981,14 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		const watching = /** @type {import("../../").Watching} */ (
 			compiler.watch({}, (err, _stats) => {
 				if (err) return done(err);
 			})
 		);
 		watching.close(() => {
-			compiler.watch({}, (err, _stats) => {
+			/** @type {Compiler} */ (compiler).watch({}, (err, _stats) => {
 				if (err) return done(err);
 				done();
 			});
@@ -1060,15 +1007,12 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		let once = true;
 		compiler.hooks.afterDone.tap("RunAgainTest", () => {
 			if (!once) return;
 			once = false;
-			compiler.run((err, _stats) => {
+			/** @type {Compiler} */ (compiler).run((err, _stats) => {
 				if (err) return done(err);
 				done();
 			});
@@ -1090,10 +1034,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		const runCb = jest.fn();
 		const doneHookCb = jest.fn();
 		compiler.hooks.done.tap("afterDoneRunTest", doneHookCb);
@@ -1130,10 +1071,7 @@ describe("Compiler", () => {
 				}
 			)
 		);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		const doneHookCb = jest.fn();
 		compiler.hooks.done.tap("afterDoneRunTest", doneHookCb);
 		compiler.hooks.afterDone.tap("afterDoneRunTest", () => {
@@ -1155,10 +1093,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		const invalidHookCb = jest.fn();
 		const doneHookCb = jest.fn();
 		const watchCb = jest.fn();
@@ -1195,10 +1130,7 @@ describe("Compiler", () => {
 				filename: "bundle.js"
 			}
 		});
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		const invalidHookCb = jest.fn();
 		const watchCloseCb = jest.fn();
 		const watchCloseHookCb = jest.fn();
@@ -1236,17 +1168,14 @@ describe("Compiler", () => {
 			}
 		});
 
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 
 		const watch = /** @type {import("../../").Watching} */ (
 			compiler.watch({}, (err) => {
 				if (err) return done(err);
-				expect(compiler.watchMode).toBeTruthy();
+				expect(/** @type {Compiler} */ (compiler).watchMode).toBeTruthy();
 				watch.close(() => {
-					expect(compiler.watchMode).toBeFalsy();
+					expect(/** @type {Compiler} */ (compiler).watchMode).toBeFalsy();
 					done();
 				});
 			})
@@ -1269,10 +1198,7 @@ describe("Compiler", () => {
 			}
 		});
 		compiler.hooks.failed.tap("CompilerTest", failedSpy);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
-			);
+		compiler.outputFileSystem = asOutputFileSystem();
 		compiler.run((err, _stats) => {
 			expect(err).toBeTruthy();
 			expect(failedSpy).toHaveBeenCalledTimes(1);

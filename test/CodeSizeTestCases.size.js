@@ -29,12 +29,12 @@ const prepareOptions = require("./helpers/prepareOptions");
  * 	Compiler,
  * 	Configuration,
  * 	MultiCompiler,
+ * 	Module,
  * 	MultiStats,
  * 	Stats
  * } from ".."
  */
 
-/** @import LibCompilation from "../lib/Compilation.js" */
 /** @import LibModule from "../lib/module/Module.js" */
 
 /** @typedef {"raw" | "gzip" | "brotli" | "zstd"} Metric */
@@ -257,15 +257,21 @@ const measureAsset = (content) => ({
  * most read a bundle this harness deliberately minifies. The global is stubbed
  * rather than evaluated, so every access and call returns the stub again and
  * swallows `expect(x).not.toBe(y)` and friends alike.
- * @type {EXPECTED_ANY}
+ * @typedef {{ (...args: never[]): ExpectStub, [property: string]: ExpectStub | undefined }} ExpectStub
  */
-const expectStub = new Proxy(() => {}, {
-	get: (target, property) => (property === "then" ? undefined : expectStub),
-	apply: () => expectStub
-});
 
-if (typeof (/** @type {EXPECTED_ANY} */ (globalThis).expect) === "undefined") {
-	/** @type {EXPECTED_ANY} */ (globalThis).expect = expectStub;
+// the stub is a function only so it can be called; the proxy answers the rest
+const expectStub = /** @type {ExpectStub} */ (
+	new Proxy(() => {}, {
+		get: (target, property) => (property === "then" ? undefined : expectStub),
+		apply: () => expectStub
+	})
+);
+
+const globalWithExpect =
+	/** @type {typeof globalThis & { expect?: ExpectStub }} */ (globalThis);
+if (typeof globalWithExpect.expect === "undefined") {
+	globalWithExpect.expect = expectStub;
 }
 
 /**
@@ -387,18 +393,17 @@ const collectRuntimes = (compilations, prefix) => {
  * pull request edited feeds the build more bytes, which is why its bundle grew
  * — the report needs that apart from webpack generating more code for the same
  * input.
- * @param {LibCompilation} compilation compilation that emitted, typed against
- * `lib/` because concatenation is recognized by its class
+ * @param {Compilation} compilation compilation that emitted
  * @param {Input} input accumulator, mutated
  * @param {string[]} digests one digest per module, appended to
  * @returns {void}
  */
 const collectInput = (compilation, input, digests) => {
 	const { chunkGraph } = compilation;
-	/** @type {Set<LibModule>} */
+	/** @type {Set<Module | LibModule>} */
 	const seen = new Set();
 	/**
-	 * @param {LibModule} module module reachable from a chunk
+	 * @param {Module | LibModule} module module reachable from a chunk
 	 * @returns {void}
 	 */
 	const visit = (module) => {
@@ -505,13 +510,14 @@ const measureCase = async ({ category, name, directory: testDirectory }) => {
 	/** @type {Map<Compilation, string>} */
 	const emitted = new Map();
 	try {
-		const activeCompiler = /** @type {Compiler | MultiCompiler} */ (
-			webpack(
-				/** @type {EXPECTED_ANY} */ (
-					optionsArr.length === 1 ? optionsArr[0] : optionsArr
-				)
-			)
-		);
+		/** @type {Compiler | MultiCompiler} */
+		let activeCompiler;
+		// one config builds a compiler, several a multi compiler
+		if (optionsArr.length === 1) {
+			activeCompiler = webpack(optionsArr[0]);
+		} else {
+			activeCompiler = webpack(optionsArr);
+		}
 		compiler = activeCompiler;
 		const compilers =
 			"compilers" in activeCompiler
@@ -574,12 +580,7 @@ const measureCase = async ({ category, name, directory: testDirectory }) => {
 		const digests = [];
 		for (const [compilation, prefix] of emitted) {
 			Object.assign(result.runtimes, collectRuntimes([compilation], prefix));
-			collectInput(
-				/** @type {LibCompilation} */
-				(/** @type {unknown} */ (compilation)),
-				result.input,
-				digests
-			);
+			collectInput(compilation, result.input, digests);
 		}
 		result.input.digest = combineDigests(digests);
 		if (emitted.size === 0) {
@@ -1157,6 +1158,7 @@ const appRows = (report) => {
  */
 const formatApps = (report, baseline) => {
 	const current = appRows(report);
+	/** @type {Map<string, Metrics | null>} */
 	const previous = baseline ? appRows(baseline) : new Map();
 	if (current.size === 0 && previous.size === 0) return [];
 

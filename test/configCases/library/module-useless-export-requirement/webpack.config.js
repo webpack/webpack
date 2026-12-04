@@ -39,7 +39,7 @@ const configs = [
 ];
 
 module.exports = configs.reduce(
-	/** @type {(result: EXPECTED_ANY, config: EXPECTED_ANY) => Configuration[]} */ (
+	/** @type {(result: Configuration[], config: (typeof configs)[number]) => Configuration[]} */ (
 		result,
 		{ name, entry, optimization, css }
 	) => {

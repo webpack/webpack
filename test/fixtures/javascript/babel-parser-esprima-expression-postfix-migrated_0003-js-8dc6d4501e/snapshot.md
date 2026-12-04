@@ -1,0 +1,20 @@
+## tokenizes: tokens
+
+```
+name[0,4] ++/--[4,6] end=7
+```
+
+## parses: tree
+
+```
+Program[0,7] sourceType="script"
+  body: ExpressionStatement[0,6]
+    expression: UpdateExpression[0,6] operator="--"
+      argument: Identifier[0,4] name="eval"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+throws: Assigning to eval in strict mode (1:0)
+```

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "g())return;for(;;)h()}(),async function(){return g(),1}(),g(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

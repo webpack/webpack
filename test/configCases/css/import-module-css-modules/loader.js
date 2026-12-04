@@ -6,10 +6,13 @@ module.exports = async function () {
 		"./style.css?module",
 		"./style.css?module&exportsOnly"
 	];
-	/** @type {Record<string, EXPECTED_ANY>} */
+	/** @typedef {{ button: string, title: string }} ClassNames */
+	/** @type {Record<string, ClassNames>} */
 	const result = {};
 	for (const request of requests) {
-		const exports = await this.importModule(request);
+		const exports = /** @type {ClassNames} */ (
+			await this.importModule(request)
+		);
 		result[request] = { button: exports.button, title: exports.title };
 	}
 	return `module.exports = ${JSON.stringify(result)};`;

@@ -1,0 +1,30 @@
+## tokenizes: tokens
+
+```
+const[0,5] name[6,7] =[8,9] class[10,15] name[16,17] extends[18,25] name[26,27] {[28,29] }[29,30] ;[30,31] end=31
+```
+
+## parses: tree
+
+```
+Program[0,31] sourceType="module"
+  body: VariableDeclaration[0,31] kind="const"
+    declarations: VariableDeclarator[6,30]
+      id: Identifier[6,7] name="A"
+      init: ClassExpression[10,30]
+        id: Identifier[16,17] name="A"
+        superClass: Identifier[26,27] name="A"
+        body: ClassBody[28,30]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const A=class A extends A{};
+```

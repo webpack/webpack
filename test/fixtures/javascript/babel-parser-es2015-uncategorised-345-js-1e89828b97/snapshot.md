@@ -1,0 +1,37 @@
+## tokenizes: tokens
+
+```
+class[0,5] name[6,7] {[8,9] name[10,13] name[14,18] ([18,19] name[19,20] )[20,21] {[22,23] }[23,24] }[25,26] end=26
+```
+
+## parses: tree
+
+```
+Program[0,26] sourceType="module"
+  body: ClassDeclaration[0,26]
+    id: Identifier[6,7] name="A"
+    body: ClassBody[8,26]
+      body: MethodDefinition[10,24] kind="get"
+        key: Identifier[14,18] name="prop"
+        value: FunctionExpression[18,24]
+          params: Identifier[19,20] name="x"
+          body: BlockStatement[22,24]
+```
+
+## parses: errors
+
+```
+warning[18,19]:bad-getter-arity
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+throws: getter should have no params (1:18)
+```

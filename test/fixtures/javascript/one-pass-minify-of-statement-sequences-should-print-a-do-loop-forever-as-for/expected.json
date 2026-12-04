@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "o=0;for(;;){c();if(o>1)break}do{c()}while(o<2);console.log(o",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

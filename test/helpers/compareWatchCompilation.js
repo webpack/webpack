@@ -169,50 +169,52 @@ const compareWatchCompilation = (
 				assertModuleGraph
 			);
 			const freshAssets = captureAssets(freshCompiler);
-			await new Promise((resolve, reject) => {
-				freshCompiler.run((error, freshStats) => {
-					freshCompiler.close((closeError) => {
-						if (error || closeError) return reject(error || closeError);
-						try {
-							assert(freshStats, "Fresh compiler did not return stats");
-							const actualDependencies = getWatchDependencies(
-								result.compilation,
-								compilers[index].outputPath
-							);
-							const expectedDependencies = getWatchDependencies(
-								freshStats.compilation,
-								compilers[index].outputPath
-							);
-							assertWatchDependencies(
-								actualDependencies,
-								expectedDependencies,
-								comparison.strictWatchDependencies
-							);
-							const actualDiagnostics = getDiagnostics(result);
-							const expectedDiagnostics = getDiagnostics(freshStats);
-							expect(actualDiagnostics.errors).toEqual(
-								expectedDiagnostics.errors
-							);
-							if (!comparison.skipFreshWarnings) {
-								expect(actualDiagnostics.warnings).toEqual(
-									expectedDiagnostics.warnings
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					freshCompiler.run((error, freshStats) => {
+						freshCompiler.close((closeError) => {
+							if (error || closeError) return reject(error || closeError);
+							try {
+								assert(freshStats, "Fresh compiler did not return stats");
+								const actualDependencies = getWatchDependencies(
+									result.compilation,
+									compilers[index].outputPath
 								);
+								const expectedDependencies = getWatchDependencies(
+									freshStats.compilation,
+									compilers[index].outputPath
+								);
+								assertWatchDependencies(
+									actualDependencies,
+									expectedDependencies,
+									comparison.strictWatchDependencies
+								);
+								const actualDiagnostics = getDiagnostics(result);
+								const expectedDiagnostics = getDiagnostics(freshStats);
+								expect(actualDiagnostics.errors).toEqual(
+									expectedDiagnostics.errors
+								);
+								if (!comparison.skipFreshWarnings) {
+									expect(actualDiagnostics.warnings).toEqual(
+										expectedDiagnostics.warnings
+									);
+								}
+								const actualAssets = watchedAssets[index](result.compilation);
+								const expectedAssets = freshAssets(freshStats.compilation);
+								expect(actualAssets.map(({ name }) => name)).toEqual(
+									expectedAssets.map(({ name }) => name)
+								);
+								if (!comparison.skipFreshAssetContent) {
+									expect(actualAssets).toEqual(expectedAssets);
+								}
+								resolve(undefined);
+							} catch (error) {
+								reject(error);
 							}
-							const actualAssets = watchedAssets[index](result.compilation);
-							const expectedAssets = freshAssets(freshStats.compilation);
-							expect(actualAssets.map(({ name }) => name)).toEqual(
-								expectedAssets.map(({ name }) => name)
-							);
-							if (!comparison.skipFreshAssetContent) {
-								expect(actualAssets).toEqual(expectedAssets);
-							}
-							resolve(undefined);
-						} catch (error) {
-							reject(error);
-						}
+						});
 					});
-				});
-			});
+				})
+			);
 		}
 	};
 };

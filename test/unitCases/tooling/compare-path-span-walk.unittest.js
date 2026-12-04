@@ -2,6 +2,9 @@
 
 const { pathSpanWalk } = require("../../../tooling/compare-tools-harness");
 
+/** @import { SpanNode, SpanParent } from "../../helpers/syntaxInvariants/relations.js" */
+/** @typedef {(path: string) => void} Step enters or leaves the node of that name */
+
 /**
  * A parser whose walk is scripted rather than parsed: each step is the node to
  * enter, or `null` to leave the one it is standing on. A node's range is read
@@ -10,25 +13,25 @@ const { pathSpanWalk } = require("../../../tooling/compare-tools-harness");
  * @param {(string | null)[]} steps what the walk does
  * @param {Record<string, [number, number]>} ranges each node's settled range
  * @param {Record<string, [string, number, number][]>=} inner each node's sub-ranges
- * @returns {EXPECTED_ANY[]} the span nodes it hands over
+ * @returns {SpanNode[]} the span nodes it hands over
  */
 const walked = (length, steps, ranges, inner = {}) => {
 	/** @type {string[]} */
 	const standing = [];
-	/** @type {EXPECTED_ANY[]} */
+	/** @type {SpanNode[]} */
 	const out = [];
 	pathSpanWalk({
 		length,
-		run: (enter, exit) => {
+		run: (/** @type {Step} */ enter, /** @type {Step} */ exit) => {
 			for (const step of steps) {
 				if (step === null) {
 					// The accessor answers for the node being left, which is the one
 					// the walk is standing on.
-					exit(/** @type {EXPECTED_ANY} */ (standing.pop()));
+					exit(/** @type {string} */ (standing.pop()));
 					continue;
 				}
 				standing.push(step);
-				enter(/** @type {EXPECTED_ANY} */ (step));
+				enter(step);
 			}
 		},
 		name: (node) => String(node),
@@ -47,7 +50,12 @@ describe("the span walk over an accessor-based parser", () => {
 				Rule: [0, 10],
 				Ident: [0, 1],
 				Block: [2, 10]
-			}).map((node) => [node.what, node.parent.what, node.start, node.end])
+			}).map((node) => [
+				node.what,
+				/** @type {SpanParent} */ (node.parent).what,
+				node.start,
+				node.end
+			])
 		).toEqual([
 			["Ident", "Rule", 0, 1],
 			["Block", "Rule", 2, 10],
@@ -99,13 +107,13 @@ describe("the span walk over an accessor-based parser", () => {
 	});
 
 	it("should place every node when no parser says otherwise", () => {
-		/** @type {EXPECTED_ANY[]} */
+		/** @type {SpanNode[]} */
 		const out = [];
 		pathSpanWalk({
 			length: 4,
-			run: (enter, exit) => {
-				enter(/** @type {EXPECTED_ANY} */ ("Comment"));
-				exit(/** @type {EXPECTED_ANY} */ ("Comment"));
+			run: (/** @type {Step} */ enter, /** @type {Step} */ exit) => {
+				enter("Comment");
+				exit("Comment");
 			},
 			name: (node) => String(node),
 			start: () => 0,
@@ -132,7 +140,7 @@ describe("the span walk over an accessor-based parser", () => {
 		// The guard is what stops every later node being read against nothing.
 		expect(
 			walked(10, ["A", null, null, "B", null], { A: [0, 4], B: [5, 9] }).map(
-				(node) => [node.what, node.parent.what]
+				(node) => [node.what, /** @type {SpanParent} */ (node.parent).what]
 			)
 		).toEqual([
 			["A", "source"],

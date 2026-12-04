@@ -1,0 +1,29 @@
+## tokenizes: tokens
+
+```
+const[0,5] name[6,7] =[8,9] string[10,29|11,28]="\"import './nope'" ;[29,30] import[31,37] string[38,43|39,42]="./a" ;[43,44] end=44
+```
+
+## parses: tree
+
+```
+Program[0,44] sourceType="module"
+  body[0]: VariableDeclaration[0,30] kind="const"
+    declarations: VariableDeclarator[6,29]
+      id: Identifier[6,7] name="s"
+      init: Literal[10,29] value="\"import './nope'" raw="\"\\\"import './nope'\""
+  body[1]: ImportDeclaration[31,44]
+    source: Literal[38,43] value="./a" raw="\"./a\""
+```
+
+## parses: script
+
+```
+undefined
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const s="\"import './nope'";import"./a";
+```

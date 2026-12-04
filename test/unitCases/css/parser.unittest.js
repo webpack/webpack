@@ -2,6 +2,9 @@
 
 const { fixture } = require("../../helpers/fixture");
 
+/** @import { CssProcessOptions } from "../../../lib/css/syntax-parser" */
+/** @import { SourceMap } from "../../../lib/util/SourceProcessor" */
+
 // Each fixture's tree and parse errors are in `invariants.unittest.js`'s
 // snapshot; these hold the other entry points, accessors, skips and visitors.
 
@@ -622,7 +625,7 @@ describe("CssSyntax — SourceProcessor", () => {
 	});
 
 	it("exposes range / unescaped / type flags / setEnd / setBlockEnd on the path", () => {
-		/** @type {Record<string, unknown>} */
+		/** @type {{ idFlag?: boolean, hashValue?: string | number, integerFlag?: boolean, unescaped?: string | number, range?: [number, number] }} */
 		const seen = {};
 		new SourceProcessor()
 			.use(
@@ -874,7 +877,7 @@ describe("CssSyntax — nesting and error recovery", () => {
 	});
 
 	it("rethrows what else fails a parse as it is", () => {
-		const unreadable = /** @type {string[]} */ (/** @type {unknown} */ (42));
+		const unreadable = 42;
 		expect(() =>
 			new SourceProcessor().process(
 				fixture(
@@ -883,6 +886,7 @@ describe("CssSyntax — nesting and error recovery", () => {
 				),
 				{
 					mode: "minify",
+					// @ts-expect-error a number on purpose, which the print fails to read
 					unusedSymbols: unreadable
 				}
 			)
@@ -1145,7 +1149,7 @@ describe("CssSyntax — skip set (CssProcessOptions.skip)", () => {
 	});
 
 	it('maps an as: "block-contents" print to where the list starts', () => {
-		const { code, map } = /** @type {{ code: string, map: EXPECTED_ANY }} */ (
+		const { code, map } = /** @type {{ code: string, map: SourceMap }} */ (
 			new SourceProcessor().process(
 				fixture(
 					"css",
@@ -1445,7 +1449,7 @@ describe("CssSyntax — block streaming reads the same tree", () => {
 describe("CssSyntax — what a minifying print reads off the parse", () => {
 	/**
 	 * @param {string} css source
-	 * @param {object=} options more process options
+	 * @param {CssProcessOptions=} options more process options
 	 * @returns {string} minified
 	 */
 	const minify = (css, options) =>

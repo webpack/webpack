@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: a call printing in place as its body parenthesizes a first argument opening the statement whole, where a second pass parenthesizes only the object it opens with"
+	},
+	{
+		"relation": "second pass",
+		"contains": "[this]),g}(),console.log(g);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

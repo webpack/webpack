@@ -1,9 +1,14 @@
 "use strict";
 
-/** @typedef {(value: unknown) => void} Setter */
+/**
+ * A module's exports, or the namespace of its dependency a setter receives.
+ * This loader only stores and hands them on, so they stay opaque here.
+ * @typedef {{ readonly __moduleExports?: never }} ModuleExports
+ */
+/** @typedef {(value: ModuleExports) => void} Setter */
 /** @typedef {{ setters: Setter[], execute: () => void }} ModuleInstance */
 /** @typedef {{ meta: { url: string }, import: () => Promise<void> }} SystemContext */
-/** @typedef {(dynamicExport: (result: unknown) => void, context: SystemContext) => ModuleInstance} RegisterFn */
+/** @typedef {(dynamicExport: (result: ModuleExports) => void, context: SystemContext) => ModuleInstance} RegisterFn */
 
 /**
  * @typedef {object} ModuleEntry
@@ -12,7 +17,7 @@
  * @property {RegisterFn=} fn register function
  * @property {ModuleInstance=} mod module instance returned by `fn`
  * @property {boolean} executed whether the module body has run
- * @property {unknown=} exports module exports
+ * @property {ModuleExports=} exports module exports
  */
 
 const System = {
@@ -36,13 +41,18 @@ const System = {
 			deps = [];
 		}
 		const moduleName = name;
-		const dynamicExport = (/** @type {unknown} */ result) => {
-			if (System.registry[moduleName] !== entry) {
+		const { registry } = System;
+		const dynamicExport = (/** @type {ModuleExports} */ result) => {
+			// read when called: `init` replaces the registry, and a late call must throw
+			const registry = /** @type {Record<string, ModuleEntry>} */ (
+				System.registry
+			);
+			if (registry[moduleName] !== entry) {
 				throw new Error(`Module ${moduleName} calls dynamicExport too late`);
 			}
 			entry.exports = result;
-			for (const mod of Object.keys(System.registry)) {
-				const m = System.registry[mod];
+			for (const mod of Object.keys(registry)) {
+				const m = registry[mod];
 				if (!m.deps) continue;
 				for (let i = 0; i < m.deps.length; i++) {
 					const dep = m.deps[i];
@@ -60,7 +70,7 @@ const System = {
 				return Promise.resolve();
 			}
 		};
-		if (name in System.registry) {
+		if (name in registry) {
 			throw new Error(`Module ${name} is already registered`);
 		}
 		const mod = /** @type {RegisterFn} */ (fn)(dynamicExport, systemContext);
@@ -85,24 +95,22 @@ const System = {
 			executed: false,
 			exports: undefined
 		};
-		System.registry[name] = entry;
+		registry[name] = entry;
 	},
 	/**
 	 * @param {string} name module name
-	 * @param {unknown} exports module exports
+	 * @param {ModuleExports} exports module exports
 	 * @returns {void}
 	 */
 	set: (name, exports) => {
-		System.registry[name] = {
+		/** @type {Record<string, ModuleEntry>} */ (System.registry)[name] = {
 			name,
 			executed: true,
 			exports
 		};
 	},
 	// Starts uninitialized; `register` guards on `!System.registry` until `init`.
-	registry:
-		/** @type {Record<string, ModuleEntry>} */
-		(/** @type {unknown} */ (undefined)),
+	registry: /** @type {Record<string, ModuleEntry> | undefined} */ (undefined),
 	/** @type {((name: string) => void) | undefined} */
 	_require: undefined,
 	_nextName: "(anonym)",
@@ -114,14 +122,16 @@ const System = {
 		System._require = req;
 	},
 	/**
-	 * @param {Record<string, unknown>=} modules preset modules
+	 * @param {Record<string, ModuleExports>=} modules preset modules
 	 * @returns {void}
 	 */
 	init: (modules) => {
-		System.registry = {};
+		/** @type {Record<string, ModuleEntry>} */
+		const registry = {};
+		System.registry = registry;
 		const initialModules = modules || {};
 		for (const name of Object.keys(initialModules)) {
-			System.registry[name] = {
+			registry[name] = {
 				executed: true,
 				exports: initialModules[name]
 			};
@@ -129,26 +139,31 @@ const System = {
 	},
 	/**
 	 * @param {string} name module name
-	 * @returns {unknown} module exports
+	 * @returns {ModuleExports | undefined} module exports
 	 */
 	execute: (name) => {
-		const m = System.registry[name];
+		const m = /** @type {Record<string, ModuleEntry>} */ (System.registry)[
+			name
+		];
 		if (!m) throw new Error(`Module ${name} not registered`);
 		if (m.executed) throw new Error(`Module ${name} was already executed`);
 		return System.ensureExecuted(name);
 	},
 	/**
 	 * @param {string} name module name
-	 * @returns {unknown} module exports
+	 * @returns {ModuleExports | undefined} module exports
 	 */
 	ensureExecuted: (name) => {
-		let m = System.registry[name];
+		const registry = /** @type {Record<string, ModuleEntry>} */ (
+			System.registry
+		);
+		let m = registry[name];
 		if (!m && System._require) {
 			const oldName = System._nextName;
 			System._nextName = name;
 			System._require(name);
 			System._nextName = oldName;
-			m = System.registry[name];
+			m = /** @type {Record<string, ModuleEntry>} */ (System.registry)[name];
 		}
 		if (!m) {
 			throw new Error(`Module ${name} not registered`);
@@ -161,7 +176,7 @@ const System = {
 				const dep = deps[i];
 				const setters = mod.setters[i];
 				System.ensureExecuted(dep);
-				const { exports } = System.registry[dep];
+				const { exports } = registry[dep];
 				if (exports !== undefined) setters(exports);
 			}
 			mod.execute();

@@ -3,7 +3,7 @@
 const path = require("path");
 const webpack = require("../../../../");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, util } from "../../../../" */
 
 /** @type {Configuration} */
 module.exports = {
@@ -19,9 +19,13 @@ module.exports = {
 		(compiler) => {
 			compiler.hooks.compilation.tap("Test", (compilation) => {
 				compilation.hooks.succeedModule.tap("Test", (module) => {
+					/** @type {util.LazySet<string>} */
 					const fileDeps = new webpack.util.LazySet();
+					/** @type {util.LazySet<string>} */
 					const contextDeps = new webpack.util.LazySet();
+					/** @type {util.LazySet<string>} */
 					const missingDeps = new webpack.util.LazySet();
+					/** @type {util.LazySet<string>} */
 					const buildDeps = new webpack.util.LazySet();
 					module.addCacheDependencies(
 						fileDeps,

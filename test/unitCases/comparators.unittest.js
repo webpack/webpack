@@ -10,6 +10,11 @@ const {
 	keepOriginalOrder
 } = require("../../lib/util/comparators");
 
+/** @import Compiler from "../../lib/Compiler" */
+/** @import Module from "../../lib/module/Module" */
+
+/** @typedef {Module & { calls: number }} CountingModule */
+
 describe("comparators", () => {
 	describe("compareIds", () => {
 		it("should order values of the same type", () => {
@@ -34,9 +39,8 @@ describe("comparators", () => {
 		});
 
 		it("should order by type name when the types differ", () => {
-			expect(compareNumbers(1, /** @type {EXPECTED_ANY} */ (undefined))).toBe(
-				-1
-			);
+			// @ts-expect-error undefined is no number, so the type names decide
+			expect(compareNumbers(1, undefined)).toBe(-1);
 		});
 	});
 
@@ -114,7 +118,7 @@ describe("comparators", () => {
 	describe("compareModulesByFullName", () => {
 		/**
 		 * @param {string} identifier module identifier
-		 * @returns {{ calls: number, identifier: () => string }} module that counts its identifier calls
+		 * @returns {CountingModule} module that counts its identifier calls
 		 */
 		const createModule = (identifier) => {
 			const module = {
@@ -124,17 +128,17 @@ describe("comparators", () => {
 					return identifier;
 				}
 			};
-			return module;
+			return /** @type {CountingModule} */ (module);
 		};
 
 		it("should order modules by their name relative to the context", () => {
 			const compare = compareModulesByFullName(
-				/** @type {EXPECTED_ANY} */ ({ context: "/app", root: {} })
+				/** @type {Compiler} */ ({ context: "/app", root: {} })
 			);
 			const modules = ["/app/src/b.js", "/lib/a.js", "/app/src/a.js"].map(
 				createModule
 			);
-			modules.sort(/** @type {EXPECTED_ANY} */ (compare));
+			modules.sort(compare);
 			// "../lib/a.js" sorts before "./src/a.js"
 			expect(modules.map((m) => m.identifier())).toEqual([
 				"/lib/a.js",
@@ -145,30 +149,27 @@ describe("comparators", () => {
 
 		it("should resolve the name of each module only once per compiler", () => {
 			const compare = compareModulesByFullName(
-				/** @type {EXPECTED_ANY} */ ({ context: "/app", root: {} })
+				/** @type {Compiler} */ ({ context: "/app", root: {} })
 			);
+			/** @type {CountingModule[]} */
 			const modules = [];
 			for (let i = 0; i < 50; i++) {
 				modules.push(createModule(`/app/src/${(i * 7) % 50}.js`));
 			}
-			modules.sort(/** @type {EXPECTED_ANY} */ (compare));
-			modules.sort(/** @type {EXPECTED_ANY} */ (compare));
+			modules.sort(compare);
+			modules.sort(compare);
 			for (const module of modules) expect(module.calls).toBe(1);
 		});
 	});
 
 	describe("createCachedParameterizedComparator", () => {
 		it("should cache the produced comparator per argument", () => {
-			const arg = {};
-			const comparator = compareModulesByFullName(
-				/** @type {EXPECTED_ANY} */ (arg)
-			);
-			expect(compareModulesByFullName(/** @type {EXPECTED_ANY} */ (arg))).toBe(
+			const arg = /** @type {Compiler} */ ({});
+			const comparator = compareModulesByFullName(arg);
+			expect(compareModulesByFullName(arg)).toBe(comparator);
+			expect(compareModulesByFullName(/** @type {Compiler} */ ({}))).not.toBe(
 				comparator
 			);
-			expect(
-				compareModulesByFullName(/** @type {EXPECTED_ANY} */ ({}))
-			).not.toBe(comparator);
 		});
 	});
 });

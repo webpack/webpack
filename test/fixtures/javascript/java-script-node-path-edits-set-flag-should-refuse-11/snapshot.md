@@ -1,0 +1,26 @@
+## tokenizes: tokens
+
+```
+([0,1] ([1,2] )[2,3] =>[3,5] num[5,6] )[6,7] ;[7,8] end=8
+```
+
+## parses: tree
+
+```
+Program[0,8] sourceType="module"
+  body: ExpressionStatement[0,8]
+    expression: ArrowFunctionExpression[1,6] expression
+      body: Literal[5,6] value=1 raw="1"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+()=>1;
+```

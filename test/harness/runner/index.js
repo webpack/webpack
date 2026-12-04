@@ -1,5 +1,9 @@
 "use strict";
 
+/** @import { Configuration, EntryObject, LibraryOptions } from "../../../" */
+/** @import { ImportAttributes } from "module" */
+/** @import { TargetProperties } from "../../../lib/config/target.js" */
+
 const fs = require("fs");
 const { Module } = require("module");
 const path = require("path");
@@ -25,9 +29,10 @@ const [major] = getNodeVersion();
 
 /**
  * `setTimeout` for a page, whose timers never keep the process alive.
- * @param {(...args: EXPECTED_ANY[]) => void} fn callback
+ * @template {unknown[]} TArgs
+ * @param {(...args: TArgs) => void} fn callback
  * @param {number=} ms delay
- * @param {...EXPECTED_ANY} args callback arguments
+ * @param {TArgs} args callback arguments
  * @returns {ReturnType<typeof setTimeout>} the timer
  */
 const unrefTimeout = (fn, ms, ...args) => {
@@ -48,15 +53,16 @@ const isModuleLibraryType = (type) =>
 /**
  * Every library type a config states, wherever it was declared — the runner reads
  * the config as written, so it has to look everywhere the defaults look.
- * @param {EXPECTED_ANY} webpackOptions webpack options
+ * @param {Configuration} webpackOptions webpack options
  * @returns {string[]} the declared library types
  */
 const declaredLibraryTypes = (webpackOptions) => {
 	const output = webpackOptions.output || {};
+	const library = /** @type {LibraryOptions | undefined} */ (output.library);
 	/** @type {string[]} */
 	const types = [];
 	if (output.libraryTarget) types.push(output.libraryTarget);
-	if (output.library && output.library.type) types.push(output.library.type);
+	if (library && library.type) types.push(library.type);
 	// `"..."` is the extend placeholder the defaults resolve, never a type of its own.
 	if (output.enabledLibraryTypes) {
 		for (const type of output.enabledLibraryTypes) {
@@ -66,7 +72,10 @@ const declaredLibraryTypes = (webpackOptions) => {
 	const { entry } = webpackOptions;
 	if (entry && typeof entry === "object" && !Array.isArray(entry)) {
 		for (const name of Object.keys(entry)) {
-			const description = entry[name];
+			const description =
+				/** @type {Exclude<EntryObject[string], string | string[]>} */ (
+					entry[name]
+				);
 			if (description && description.library && description.library.type) {
 				types.push(description.library.type);
 			}
@@ -78,8 +87,8 @@ const declaredLibraryTypes = (webpackOptions) => {
 /**
  * Resolves the target properties of a config as written, so the runner can read
  * the same answer `lib/config/defaults.js` reads when a default consults them.
- * @param {EXPECTED_ANY} webpackOptions webpack options
- * @returns {import("../../../lib/config/target").TargetProperties | false} target properties, or false without a target
+ * @param {Configuration} webpackOptions webpack options
+ * @returns {TargetProperties | false} target properties, or false without a target
  */
 const resolveTargetProperties = (webpackOptions) => {
 	const { context, target } = webpackOptions;
@@ -92,6 +101,18 @@ const resolveTargetProperties = (webpackOptions) => {
 			);
 };
 
+/** @typedef {NonNullable<Configuration["target"]>} Target */
+
+/**
+ * The exports of a module the runner loads, typed as Node.js types `module.exports`.
+ * @typedef {NodeJS.Module["exports"]} ModuleExports
+ */
+
+/**
+ * The globals a bundle runs with, by name: a `vm` context.
+ * @typedef {import("vm").Context} ModuleScope
+ */
+
 /**
  * @typedef {object} TestMeta
  * @property {string} category
@@ -101,10 +122,11 @@ const resolveTargetProperties = (webpackOptions) => {
 
 /**
  * @typedef {object} TestConfig
- * @property {EXPECTED_FUNCTION=} resolveModule
- * @property {EXPECTED_FUNCTION=} moduleScope
- * @property {((document: import("../../helpers/FakeDocument"), context: { options: EXPECTED_ANY, index: number, target: string }) => void)=} setupDocument prepare the page once per run, before any bundle executes (e.g. server-rendered `<link>` tags)
- * @property {EXPECTED_FUNCTION=} nonEsmThis
+ * @property {((module: string | string[], round: number, options: Configuration) => string | string[])=} resolveModule
+ * @property {((scope: ModuleScope, options: Configuration, target: Target) => void)=} moduleScope
+ * @property {((document: import("../../helpers/FakeDocument"), context: { options: Configuration, index: number, target: Target }) => void)=} setupDocument prepare the page once per run, before any bundle executes (e.g. server-rendered `<link>` tags)
+ * @property {((module: { exports: ModuleExports }) => ModuleScope)=} nonEsmThis
+ * @property {Record<string, ModuleExports>=} modules modules the bundle requires by name, in place of loading them
  * @property {boolean=} evaluateScriptOnAttached
  * @property {"jsdom"=} env
  * @property {string=} currentScriptNonce nonce reflected on the fake `document.currentScript` (for CSP prefetch/preload tests)
@@ -113,16 +135,16 @@ const resolveTargetProperties = (webpackOptions) => {
 
 /**
  * @typedef {object} TestRunnerOptions
- * @property {string | string[]} target
+ * @property {Target} target
  * @property {string} outputDirectory
  * @property {TestMeta} testMeta
  * @property {TestConfig} testConfig
- * @property {EXPECTED_ANY} webpackOptions
+ * @property {Configuration} webpackOptions
  */
 
 /**
  * @typedef {object} ModuleInfo
- * @property {string} origin
+ * @property {string | string[]} origin
  * @property {string} subPath
  * @property {string} modulePath
  * @property {string} content
@@ -135,12 +157,12 @@ const resolveTargetProperties = (webpackOptions) => {
 
 /**
  * @typedef {object} ModuleRunner
- * @property {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} cjs
- * @property {(moduleInfo: ModuleInfo, context: RequireContext) => Promise<EXPECTED_ANY>} esm
- * @property {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} json
- * @property {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} raw
- * @property {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} bytes
- * @property {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} css
+ * @property {(moduleInfo: ModuleInfo, context: RequireContext) => ModuleExports} cjs
+ * @property {(moduleInfo: ModuleInfo, context: RequireContext) => Promise<ModuleExports>} esm
+ * @property {(moduleInfo: ModuleInfo, context: RequireContext) => ModuleExports} json
+ * @property {(moduleInfo: ModuleInfo, context: RequireContext) => string} raw
+ * @property {(moduleInfo: ModuleInfo, context: RequireContext) => Uint8Array} bytes
+ * @property {(moduleInfo: ModuleInfo, context: RequireContext) => string} css
  */
 
 class TestRunner {
@@ -154,7 +176,7 @@ class TestRunner {
 		testConfig,
 		webpackOptions
 	}) {
-		/** @type {string | string[]} */
+		/** @type {Target} */
 		this.target = target;
 		/** @type {string} */
 		this.outputDirectory = outputDirectory;
@@ -162,17 +184,17 @@ class TestRunner {
 		this.testConfig = testConfig || {};
 		/** @type {TestMeta} */
 		this.testMeta = testMeta || {};
-		/** @type {EXPECTED_ANY} */
+		/** @type {Configuration} */
 		this.webpackOptions = webpackOptions || {};
-		/** @type {import("../../../lib/config/target").TargetProperties | false} */
+		/** @type {TargetProperties | false} */
 		this._targetProperties = this._resolveTargetProperties();
 		/** @type {boolean} */
 		this._runInNewContext = this.hasWebTarget();
-		/** @type {EXPECTED_ANY} */
+		/** @type {ModuleScope} */
 		this._globalContext = this.createBaseGlobalContext();
-		/** @type {EXPECTED_ANY} */
+		/** @type {ModuleScope} */
 		this._esmContext = this.createBaseEsmContext();
-		/** @type {EXPECTED_ANY} */
+		/** @type {ModuleScope} */
 		this._moduleScope = this.createBaseModuleScope();
 		/** @type {string} */
 		this._environmentRemovals = "";
@@ -185,7 +207,7 @@ class TestRunner {
 	/**
 	 * Whether the bundle is an ECMAScript module. The runner reads the config as
 	 * written, so it has to read the library types `output.module` defaults from.
-	 * @param {EXPECTED_ANY} webpackOptions webpack options
+	 * @param {Configuration} webpackOptions webpack options
 	 * @returns {boolean} whether the output is an ECMAScript module
 	 */
 	static isModuleOutput(webpackOptions) {
@@ -212,12 +234,12 @@ class TestRunner {
 	 * node- nor web-specific (the `"universal"` preset, or arrays like
 	 * `["web", "node"]`, `["web", "electron-main"]`, `["web", "node", "webworker"]`),
 	 * so the same bundle runs once per env.
-	 * @param {EXPECTED_ANY} webpackOptions webpack options
+	 * @param {Configuration} webpackOptions webpack options
 	 * @returns {boolean} whether target is universal
 	 */
 	static isUniversalTarget(webpackOptions) {
 		const props =
-			/** @type {import("../../../lib/config/target").TargetProperties} */
+			/** @type {TargetProperties} */
 			(resolveTargetProperties(webpackOptions));
 		return Boolean(
 			TestRunner.isModuleOutput(webpackOptions) &&
@@ -229,14 +251,14 @@ class TestRunner {
 
 	/**
 	 * @param {object} options run options
-	 * @param {EXPECTED_ANY[]} options.optionsArr webpack options array
+	 * @param {Configuration[]} options.optionsArr webpack options array
 	 * @param {string} options.outputDirectory output directory
-	 * @param {EXPECTED_ANY} options.testConfig test config
+	 * @param {TestConfig} options.testConfig test config
 	 * @param {{ name: string }} options.category test category
 	 * @param {string} options.testName test name
-	 * @param {(options: { runner: TestRunner, index: number, target: string }) => void} options.setupRunner configure runner
-	 * @param {(i: number, options: EXPECTED_ANY, runner: TestRunner) => string | string[] | null | undefined} options.getBundlePaths resolve bundle paths
-	 * @returns {{ filesCount: number, results: EXPECTED_ANY[] }} files count and results
+	 * @param {(options: { runner: TestRunner, index: number, target: Target }) => void} options.setupRunner configure runner
+	 * @param {(i: number, options: Configuration, runner: TestRunner) => string | string[] | null | undefined} options.getBundlePaths resolve bundle paths
+	 * @returns {{ filesCount: number, results: ModuleExports[] }} files count and results
 	 */
 	static runBundles({
 		optionsArr,
@@ -248,13 +270,15 @@ class TestRunner {
 		getBundlePaths
 	}) {
 		let filesCount = 0;
+		/** @type {ModuleExports[]} */
 		const results = [];
 		for (let i = 0; i < optionsArr.length; i++) {
 			const options = optionsArr[i];
 			let found = false;
 			// universal targets run the same bundle once per concrete environment;
 			// the `"universal"` preset expands to web + node.
-			let targets = [options.target];
+			/** @type {Target[]} */
+			let targets = [/** @type {Target} */ (options.target)];
 			if (TestRunner.isUniversalTarget(options)) {
 				targets = Array.isArray(options.target)
 					? options.target
@@ -322,12 +346,13 @@ class TestRunner {
 			...(this._targetProperties || undefined),
 			...output.environment
 		};
-		const removed = [
-			["globalThis", "delete this.globalThis;", "typeof globalThis"],
-			["symbol", "delete this.Symbol;", "typeof Symbol"],
-			["bigIntLiteral", "delete this.BigInt;", "typeof BigInt"],
-			["hasOwn", "delete Object.hasOwn;", "typeof Object.hasOwn"]
-		].filter(([flag]) => environment[flag] === false);
+		const removed =
+			/** @type {[keyof typeof environment, string, string][]} */ ([
+				["globalThis", "delete this.globalThis;", "typeof globalThis"],
+				["symbol", "delete this.Symbol;", "typeof Symbol"],
+				["bigIntLiteral", "delete this.BigInt;", "typeof BigInt"],
+				["hasOwn", "delete Object.hasOwn;", "typeof Object.hasOwn"]
+			]).filter(([flag]) => environment[flag] === false);
 		this._environmentRemovals = removed
 			.map(([, statement]) => statement)
 			.join("");
@@ -362,9 +387,10 @@ class TestRunner {
 	}
 
 	/**
-	 * @returns {EXPECTED_ANY} globalContext
+	 * @returns {ModuleScope} globalContext
 	 */
 	createBaseGlobalContext() {
+		/** @type {ModuleScope} */
 		const base = {
 			console,
 			expect,
@@ -378,21 +404,21 @@ class TestRunner {
 	}
 
 	/**
-	 * @param {EXPECTED_ANY} esmContext esm context
-	 * @returns {EXPECTED_ANY} esm context
+	 * @param {ModuleScope} esmContext esm context
+	 * @returns {ModuleScope} esm context
 	 */
 	mergeEsmContext(esmContext) {
 		return Object.assign(this._esmContext, esmContext);
 	}
 
 	/**
-	 * @returns {import("../../../lib/config/target").TargetProperties | false} target properties
+	 * @returns {TargetProperties | false} target properties
 	 */
 	_resolveTargetProperties() {
 		const target = this.target;
 		const context = /** @type {string} */ (this.webpackOptions.context);
 
-		if (/** @type {EXPECTED_ANY} */ (target) === false) return false;
+		if (target === false) return false;
 
 		return typeof target === "string"
 			? getTargetProperties(target, context)
@@ -427,32 +453,36 @@ class TestRunner {
 	}
 
 	/**
-	 * @returns {EXPECTED_ANY} moduleScope
+	 * @returns {ModuleScope} moduleScope
 	 */
 	createBaseModuleScope() {
+		/** @type {ModuleScope} */
 		const base = {
 			console,
 			expect,
 			jest,
-			nsObj: (/** @type {EXPECTED_ANY} */ m) => {
-				Object.defineProperty(m, Symbol.toStringTag, {
-					value: "Module"
-				});
-				return m;
-			}
+			nsObj: /** @type {<T extends object>(m: T) => T} */ (
+				(m) => {
+					Object.defineProperty(m, Symbol.toStringTag, {
+						value: "Module"
+					});
+					return m;
+				}
+			)
 		};
 		Object.assign(base, this._globalContext);
 		if (this.jsDom()) {
-			/** @type {EXPECTED_ANY} */ (base).window = this._globalContext;
-			/** @type {EXPECTED_ANY} */ (base).self = this._globalContext;
+			base.window = this._globalContext;
+			base.self = this._globalContext;
 		}
 		return base;
 	}
 
 	/**
-	 * @returns {EXPECTED_ANY} esm context
+	 * @returns {ModuleScope} esm context
 	 */
 	createBaseEsmContext() {
+		/** @type {ModuleScope} */
 		const base = {
 			global,
 			process,
@@ -466,23 +496,23 @@ class TestRunner {
 			TextDecoder: typeof TextDecoder !== "undefined" ? TextDecoder : undefined,
 			// expose the Deno/Bun runtime globals to bundles when running under
 			// them; `global` (not `globalThis`) keeps this working on Node.js 10
-			Deno: /** @type {EXPECTED_ANY} */ (global).Deno,
-			Bun: /** @type {EXPECTED_ANY} */ (global).Bun
+			Deno: /** @type {ModuleScope} */ (global).Deno,
+			Bun: /** @type {ModuleScope} */ (global).Bun
 		};
 		return base;
 	}
 
 	/**
-	 * @param {EXPECTED_ANY} globalContext global context
-	 * @returns {EXPECTED_ANY} global context
+	 * @param {ModuleScope} globalContext global context
+	 * @returns {ModuleScope} global context
 	 */
 	mergeGlobalContext(globalContext) {
 		return Object.assign(this._globalContext, globalContext);
 	}
 
 	/**
-	 * @param {EXPECTED_ANY} moduleScope module scope
-	 * @returns {EXPECTED_ANY} module scope
+	 * @param {ModuleScope} moduleScope module scope
+	 * @returns {ModuleScope} module scope
 	 */
 	mergeModuleScope(moduleScope) {
 		return Object.assign(this._moduleScope, moduleScope);
@@ -496,7 +526,7 @@ class TestRunner {
 	_resolveModule(currentDirectory, module) {
 		if (Array.isArray(module)) {
 			return {
-				origin: /** @type {string} */ (/** @type {EXPECTED_ANY} */ (module)),
+				origin: module,
 				subPath: "",
 				modulePath: path.join(currentDirectory, ".array-require.js"),
 				content: `module.exports = (${module
@@ -535,8 +565,8 @@ class TestRunner {
 	 * @param {string} currentDirectory current directory
 	 * @param {string | string[]} module module
 	 * @param {RequireContext=} context context
-	 * @param {Record<string, string>=} importAttributes import attributes
-	 * @returns {EXPECTED_ANY} require result
+	 * @param {ImportAttributes=} importAttributes import attributes
+	 * @returns {ModuleExports} require result
 	 */
 	require(
 		currentDirectory,
@@ -545,13 +575,10 @@ class TestRunner {
 		importAttributes = {}
 	) {
 		if (
-			/** @type {EXPECTED_ANY} */ (this.testConfig).modules &&
-			/** @type {string} */ (module) in
-				/** @type {EXPECTED_ANY} */ (this.testConfig).modules
+			this.testConfig.modules &&
+			/** @type {string} */ (module) in this.testConfig.modules
 		) {
-			return /** @type {EXPECTED_ANY} */ (this.testConfig).modules[
-				/** @type {string} */ (module)
-			];
+			return this.testConfig.modules[/** @type {string} */ (module)];
 		}
 		if (this.testConfig.resolveModule) {
 			module = this.testConfig.resolveModule(
@@ -589,9 +616,10 @@ class TestRunner {
 	}
 
 	/**
-	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} cjs runner
+	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => ModuleExports} cjs runner
 	 */
 	createCjsRunner() {
+		/** @type {Record<string, { exports: ModuleExports, webpackTestSuiteModule: boolean }>} */
 		const requireCache = Object.create(null);
 		return (moduleInfo, _context) => {
 			const { modulePath, subPath, content } = moduleInfo;
@@ -604,6 +632,7 @@ class TestRunner {
 				webpackTestSuiteModule: true
 			};
 			requireCache[modulePath] = mod;
+			/** @type {ModuleScope} */
 			const moduleScope = {
 				...this._moduleScope,
 				require: Object.assign(
@@ -630,6 +659,7 @@ class TestRunner {
 			}
 
 			const args = Object.keys(moduleScope);
+			/** @type {ModuleScope[string][]} */
 			const argValues = args.map((arg) => moduleScope[arg]);
 
 			if (!this._runInNewContext) {
@@ -685,7 +715,7 @@ class TestRunner {
 	}
 
 	/**
-	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => Promise<EXPECTED_ANY>} esm runner
+	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => Promise<ModuleExports>} esm runner
 	 */
 	createEsmRunner() {
 		const asModule = require("./asModule");
@@ -739,62 +769,53 @@ class TestRunner {
 						return meta;
 					});
 				}
-				instance = new vm.SourceTextModule(
-					moduleSource,
-					/** @type {EXPECTED_ANY} */ ({
-						identifier: appendTestMeta(identifier),
-						url: appendTestMeta(pathToFileURL(identifier).href),
-						context: esmContext,
-						initializeImportMeta: (
-							/** @type {EXPECTED_ANY} */ meta,
-							/** @type {EXPECTED_ANY} */ _module
-						) => {
-							meta.url = pathToFileURL(identifier).href;
+				/** @type {vm.SourceTextModuleOptions & { url: string }} */
+				const options = {
+					identifier: appendTestMeta(identifier),
+					// what Node.js 10 names the module by
+					url: appendTestMeta(pathToFileURL(identifier).href),
+					context: /** @type {vm.Context} */ (esmContext),
+					initializeImportMeta: (meta, _module) => {
+						meta.url = pathToFileURL(identifier).href;
 
-							if (this.hasNodeTarget()) {
-								meta.filename = identifier;
-								meta.dirname = path.dirname(identifier);
-							}
-						},
-						importModuleDynamically: async (
-							/** @type {string} */ specifier,
-							/** @type {vm.Module} */ module,
-							/** @type {EXPECTED_ANY} */ importAttributes
-						) => {
-							const normalizedSpecifier = specifier.startsWith("file:")
-								? `./${path.relative(
-										path.dirname(identifier),
-										fileURLToPath(specifier)
-									)}`
-								: decodeUrlPath(
-										specifier.replace(
-											/https:\/\/example.com\/public\/path\//,
-											"./"
-										)
-									);
-
-							const res = await this.require(
-								path.dirname(identifier),
-								normalizedSpecifier,
-								{
-									esmReturnStatus: ESModuleStatus.Evaluated
-								},
-								/** @type {Record<string, string>} */ (
-									/** @type {EXPECTED_ANY} */ (importAttributes)
-								)
-							);
-
-							return await asModule(
-								res,
-								module.context,
-								undefined,
-								/** @type {Record<string, string>} */ (
-									/** @type {EXPECTED_ANY} */ (importAttributes)
-								)
-							);
+						if (this.hasNodeTarget()) {
+							meta.filename = identifier;
+							meta.dirname = path.dirname(identifier);
 						}
-					})
-				);
+					},
+					importModuleDynamically: async (
+						specifier,
+						module,
+						importAttributes
+					) => {
+						const normalizedSpecifier = specifier.startsWith("file:")
+							? `./${path.relative(
+									path.dirname(identifier),
+									fileURLToPath(specifier)
+								)}`
+							: decodeUrlPath(
+									specifier.replace(
+										/https:\/\/example.com\/public\/path\//,
+										"./"
+									)
+								);
+
+						const res = await this.require(
+							path.dirname(identifier),
+							normalizedSpecifier,
+							{ esmReturnStatus: ESModuleStatus.Evaluated },
+							importAttributes
+						);
+
+						return await asModule(
+							res,
+							module.context,
+							undefined,
+							importAttributes
+						);
+					}
+				};
+				instance = new vm.SourceTextModule(moduleSource, options);
 				esmCache.set(identifier, instance);
 			}
 
@@ -830,7 +851,9 @@ class TestRunner {
 									referencingModule.identifier ||
 										fileURLToPath(
 											/** @type {string} */ (
-												/** @type {EXPECTED_ANY} */ (referencingModule).url
+												/** @type {vm.Module & { url?: string }} */ (
+													referencingModule
+												).url
 											)
 										)
 								),
@@ -851,17 +874,16 @@ class TestRunner {
 			const run = async () => {
 				// Link module dependencies
 				if (major === 10) {
-					if (
-						/** @type {EXPECTED_ANY} */ (esm).linkingStatus ===
-						ESModuleStatus.Unlinked
-					) {
+					// Node.js 10 reports the link state as `linkingStatus`
+					const legacyEsm =
+						/** @type {vm.SourceTextModule & { linkingStatus?: string }} */ (
+							esm
+						);
+					if (legacyEsm.linkingStatus === ESModuleStatus.Unlinked) {
 						await link();
 					}
-					if (
-						/** @type {EXPECTED_ANY} */ (esm).linkingStatus ===
-						ESModuleStatus.Linked
-					) {
-						/** @type {EXPECTED_ANY} */ (esm).instantiate();
+					if (legacyEsm.linkingStatus === ESModuleStatus.Linked) {
+						legacyEsm.instantiate();
 					}
 				} else if (esm.status === ESModuleStatus.Unlinked) {
 					await link();
@@ -884,7 +906,7 @@ class TestRunner {
 				await esm.evaluate();
 				if (esmReturnStatus === ESModuleStatus.Evaluated) return esm;
 
-				const ns = /** @type {EXPECTED_ANY} */ (esm.namespace);
+				const ns = /** @type {Record<string, ModuleExports>} */ (esm.namespace);
 				return ns.default && ns.default instanceof Promise ? ns.default : ns;
 			};
 
@@ -893,28 +915,28 @@ class TestRunner {
 	}
 
 	/**
-	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} json runner
+	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => ModuleExports} json runner
 	 */
 	createJSONRunner() {
 		return (moduleInfo) => JSON.parse(moduleInfo.content);
 	}
 
 	/**
-	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} raw runner
+	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => string} raw runner
 	 */
 	createRawRunner() {
 		return (moduleInfo) => moduleInfo.content;
 	}
 
 	/**
-	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} bytes runner
+	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => Uint8Array} bytes runner
 	 */
 	createBytesRunner() {
 		return (moduleInfo) => new Uint8Array(Buffer.from(moduleInfo.content));
 	}
 
 	/**
-	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => EXPECTED_ANY} css runner
+	 * @returns {(moduleInfo: ModuleInfo, context: RequireContext) => string} css runner
 	 */
 	createCssRunner() {
 		return (moduleInfo) => {
@@ -929,7 +951,7 @@ class TestRunner {
 	}
 
 	/**
-	 * @returns {EXPECTED_ANY} env
+	 * @returns {ModuleScope} env
 	 */
 	setupEnv() {
 		if (this.jsDom()) {
@@ -955,9 +977,13 @@ class TestRunner {
 						url instanceof URL || String(url).startsWith("file:")
 							? fileURLToPath(url)
 							: urlToPath(String(url), this.outputDirectory);
-					const buffer = await new Promise((resolve, reject) => {
-						fs.readFile(filePath, (err, b) => (err ? reject(err) : resolve(b)));
-					});
+					const buffer = await /** @type {Promise<Buffer<ArrayBuffer>>} */ (
+						new Promise((resolve, reject) => {
+							fs.readFile(filePath, (err, b) =>
+								err ? reject(err) : resolve(b)
+							);
+						})
+					);
 					// `instantiateStreaming` needs a real Response with a wasm mime type
 					if (typeof Response !== "undefined") {
 						const contentType = filePath.endsWith(".wasm")
@@ -978,8 +1004,8 @@ class TestRunner {
 						text: async () => buffer.toString("utf8"),
 						json: async () => JSON.parse(buffer.toString("utf8"))
 					};
-				} catch (/** @type {EXPECTED_ANY} */ err) {
-					if (err.code === "ENOENT") {
+				} catch (err) {
+					if (/** @type {NodeJS.ErrnoException} */ (err).code === "ENOENT") {
 						return typeof Response !== "undefined"
 							? new Response(null, { status: 404 })
 							: {
@@ -990,6 +1016,7 @@ class TestRunner {
 					throw err;
 				}
 			};
+			/** @type {ModuleScope} */
 			const env = {
 				// the runtime's chunk-load timeout waits 120s on a script never loaded
 				setTimeout: unrefTimeout,
@@ -1023,7 +1050,7 @@ class TestRunner {
 			};
 			if (typeof Blob !== "undefined") {
 				// node.js >= 18
-				/** @type {EXPECTED_ANY} */ (env).Blob = Blob;
+				env.Blob = Blob;
 			}
 			return env;
 		}

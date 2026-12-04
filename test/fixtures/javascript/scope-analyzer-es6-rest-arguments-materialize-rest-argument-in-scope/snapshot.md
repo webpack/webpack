@@ -1,0 +1,30 @@
+## tokenizes: tokens
+
+```
+function[5,13] name[14,17] ([17,18] ...[18,21] name[21,24] )[24,25] {[26,27] return[33,39] name[40,43] ;[43,44] }[49,50] end=54
+```
+
+## parses: tree
+
+```
+Program[0,54] sourceType="module"
+  body: FunctionDeclaration[5,50]
+    id: Identifier[14,17] name="foo"
+    params: RestElement[18,24]
+      argument: Identifier[21,24] name="bar"
+    body: BlockStatement[26,50]
+      body: ReturnStatement[33,44]
+        argument: Identifier[40,43] name="bar"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function foo(...bar){return bar}
+```

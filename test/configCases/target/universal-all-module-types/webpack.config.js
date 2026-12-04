@@ -2,7 +2,7 @@
 
 const path = require("path");
 
-/** @import { ModuleOptions, Configuration } from "../../../../" */
+/** @import { ModuleOptions, Configuration, ConfigurationEnv } from "../../../../" */
 
 const nodeMajor = process.versions.node.split(".", 1)[0];
 
@@ -69,7 +69,7 @@ const config = (name, target, testPath) => ({
 	externals
 });
 
-/** @type {(env: EXPECTED_ANY, options: { testPath: string }) => Configuration[]} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration[]} */
 module.exports = (env, { testPath }) => [
 	config("node", `node${nodeMajor}`, testPath),
 	config("web", ["web", "es2020"], testPath),

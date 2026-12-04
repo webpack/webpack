@@ -1,0 +1,22 @@
+## tokenizes: tokens
+
+```
+delim[0,1] ident[1,4] colon[4,5] function[5,15|5,14] dimension[15,17|15,16|16,17]integer whitespace[17,18] delim[18,19] whitespace[19,20] number[20,21]integer right-parenthesis[21,22] whitespace[22,23] left-curly-bracket[23,24] right-curly-bracket[24,25] end=25
+```
+
+## parses: tree
+
+```
+Stylesheet[0,25]
+  rules: QualifiedRule[0,25] block[23,25]
+    prelude[0]: Delim[0,1] value="."
+    prelude[1]: Ident[1,4] value="foo"
+    prelude[2]: Colon[4,5] value=":"
+    prelude[3]: Function[5,22] name="nth-child" name[5,14]
+      value[0]: Dimension[15,17] name="n" value=3 integer name[16,17] value[15,16]
+      value[1]: Whitespace[17,18] value=" "
+      value[2]: Delim[18,19] value="+"
+      value[3]: Whitespace[19,20] value=" "
+      value[4]: Number[20,21] value=1 integer value[20,21]
+    prelude[4]: Whitespace[22,23] value=" "
+```

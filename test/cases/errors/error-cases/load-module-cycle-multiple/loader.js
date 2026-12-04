@@ -1,5 +1,7 @@
 const { promisify } = require("util");
 
+/** @typedef {[string, string | LoadedRef[]]} LoadedRef a reference and what it exports, or the error loading it */
+
 /** @type {import("../../../../../").LoaderDefinitionFunction} */
 exports.default = function (source) {
 	const content = JSON.parse(source);
@@ -12,6 +14,7 @@ exports.default = function (source) {
 		// Modules are loaded sequentially as the false-positive circular reference
 		// bug from https://github.com/webpack/webpack/issues/14379 doesn't occur if
 		// they are loaded in parallel.
+		/** @type {LoadedRef[]} */
 		const loadedRefs = []
 		for(const ref of refs) {
 			try {

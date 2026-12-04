@@ -37,8 +37,8 @@ const build = (names) =>
 			]
 		});
 		compiler.outputFileSystem =
-			/** @type {import("../../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+			/** @type {import("../../../").OutputFileSystem & import("memfs").IFs} */ (
+				createFsFromVolume(new Volume())
 			);
 		compiler.run((err, stats) => {
 			if (err) return reject(err);
@@ -74,9 +74,7 @@ describe("groupAssetsByPath", () => {
 			groupAssetsByPath: true,
 			groupAssetsByExtension: true
 		});
-		const names = groupNames(
-			/** @type {StatsAsset[]} */ (/** @type {unknown} */ (assets))
-		);
+		const names = groupNames(/** @type {StatsAsset[]} */ (assets));
 		expect(names).toContain("img/*.svg");
 		expect(names.some((name) => name.includes("?"))).toBe(false);
 	});
@@ -93,8 +91,8 @@ describe("groupAssetsByPath", () => {
 			groupAssetsByPath: true,
 			groupAssetsByExtension: true
 		});
-		expect(
-			groupNames(/** @type {StatsAsset[]} */ (/** @type {unknown} */ (assets)))
-		).toContain("img/*.svg");
+		expect(groupNames(/** @type {StatsAsset[]} */ (assets))).toContain(
+			"img/*.svg"
+		);
 	});
 });

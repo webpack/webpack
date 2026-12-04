@@ -1,0 +1,27 @@
+## tokenizes: tokens
+
+```
+import[0,6] name[7,10] name[11,15] string[16,21|17,20]="foo" ;[21,22] end=23
+```
+
+## parses: tree
+
+```
+Program[0,23] sourceType="module"
+  body: ImportDeclaration[0,22]
+    specifiers: ImportDefaultSpecifier[7,10]
+      local: Identifier[7,10] name="foo"
+    source: Literal[16,21] value="foo" raw="\"foo\""
+```
+
+## parses: script
+
+```
+undefined
+```
+
+## prints {"mode":"minify"}: code
+
+```
+import foo from"foo";
+```

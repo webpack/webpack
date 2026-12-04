@@ -21,10 +21,14 @@ describe("WatchClose", () => {
 			compiler.watch({}, () => {})
 		);
 
-		await new Promise((resolve, reject) => {
-			watching.close((err) => (err ? reject(err) : resolve(undefined)));
-		});
-		await new Promise((resolve) => setImmediate(resolve));
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				watching.close((err) => (err ? reject(err) : resolve(undefined)));
+			})
+		);
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => setImmediate(resolve))
+		);
 
 		expect(builds).toBe(0);
 	});
@@ -59,9 +63,7 @@ describe("WatchClose", () => {
 		});
 
 		afterEach(() => {
-			/** @type {{ close: () => void }} */ (
-				/** @type {unknown} */ (watcher)
-			).close();
+			watcher.close(() => {});
 			compiler = null;
 		});
 

@@ -31,11 +31,12 @@ describe("optimization.splitChunks.dedupDepth", () => {
 		it(`should refuse ${String(dedupDepth)} by the schema`, () => {
 			let error;
 			try {
+				// @ts-expect-error a string or null is no depth, which the schema refuses
 				webpack({
 					entry: "./entry",
 					optimization: {
 						splitChunks: {
-							dedupDepth: /** @type {EXPECTED_ANY} */ (dedupDepth)
+							dedupDepth
 						}
 					}
 				});

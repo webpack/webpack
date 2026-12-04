@@ -3,9 +3,11 @@
 const path = require("path");
 const RuleSetCompiler = require("../../lib/rules/RuleSetCompiler");
 
+/** @import { RuleSetConditionOrConditions, RuleSetRules } from "../../declarations/WebpackOptions" */
+
 describe("RuleSetCompiler.hasRuleForResource", () => {
 	/**
-	 * @param {EXPECTED_ANY} rules module rules (may be intentionally malformed)
+	 * @param {RuleSetRules | undefined} rules module rules
 	 * @param {string=} resource sample resource path
 	 * @returns {boolean} whether a rule handles the resource
 	 */
@@ -220,6 +222,7 @@ describe("RuleSetCompiler.hasRuleForResource", () => {
 
 	it("returns false for a condition that fails to compile", () => {
 		expect(has([{ test: {}, use: ["x"] }])).toBe(false);
+		// @ts-expect-error a number is no condition
 		expect(has([{ test: 123, use: ["x"] }])).toBe(false);
 	});
 
@@ -238,7 +241,7 @@ describe("RuleSetCompiler glob conditions", () => {
 	const compiler = new RuleSetCompiler([]);
 
 	/**
-	 * @param {EXPECTED_ANY} condition condition (may be intentionally malformed)
+	 * @param {RuleSetConditionOrConditions} condition condition
 	 * @returns {(value: string) => boolean} matcher
 	 */
 	const compile = (condition) => {
@@ -318,6 +321,7 @@ describe("RuleSetCompiler glob conditions", () => {
 		expect(() => compile({ glob: "**/[z-a].js" })).toThrow(
 			"Invalid glob pattern"
 		);
+		// @ts-expect-error a regexp is no glob pattern
 		expect(() => compile({ glob: [/\.js$/] })).toThrow(
 			"Unexpected object when glob pattern was expected"
 		);
@@ -415,6 +419,6 @@ describe("RuleSetCompiler regexp conditions", () => {
 		const { fn } = new RuleSetCompiler([]).compileCondition("test", /a/g);
 		expect(fn("a")).toBe(true);
 		expect(fn("a")).toBe(true);
-		expect(fn(/** @type {EXPECTED_ANY} */ (undefined))).toBe(false);
+		expect(fn(undefined)).toBe(false);
 	});
 });

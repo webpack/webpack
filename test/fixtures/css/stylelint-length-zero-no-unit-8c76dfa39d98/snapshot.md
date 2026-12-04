@@ -1,0 +1,22 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,4] ident[4,7] colon[7,8] whitespace[8,9] dimension[9,12|9,10|10,12]integer semicolon[12,13] whitespace[13,14] right-curly-bracket[14,15] end=15
+```
+
+## parses: tree
+
+```
+Stylesheet[0,15]
+  rules: QualifiedRule[0,15] block[2,15]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    declarations: Declaration[4,12] name="top" name[4,7] value[9,12]
+      value: Dimension[9,12] name="pX" value=0 integer name[10,12] value[9,10]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{top:0}
+```

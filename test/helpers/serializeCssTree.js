@@ -13,6 +13,13 @@ const {
 	parseAListOfComponentValues
 } = require("../../lib/css/syntax-parser");
 
+/**
+ * A value in upstream's JSON form: a token's text, number or flag, or a
+ * tagged list of more of them.
+ * @typedef {string | number | boolean | null | undefined | UpstreamList} UpstreamValue
+ */
+/** @typedef {UpstreamValue[]} UpstreamList */
+
 /** The bracket a simple block opened with, as upstream names it. */
 const BLOCK_NAMES = new Map([
 	["{", "{}"],
@@ -64,7 +71,7 @@ const typeFlag = (node) => (A.flag(Flag.integer, node) ? "integer" : "number");
  * One component value in upstream's JSON form. A preserved token is a bare
  * string and everything else a tagged array.
  * @param {number} node a node from webpack's CSS parser
- * @returns {EXPECTED_ANY} the value upstream states for it
+ * @returns {UpstreamValue} the value upstream states for it
  */
 const serializeComponentValue = (node) => {
 	const type = A.type(node);
@@ -127,9 +134,10 @@ const serializeComponentValue = (node) => {
 
 /**
  * @param {number[]} nodes component values, comments included
- * @returns {EXPECTED_ANY[]} the list upstream states, comments dropped
+ * @returns {UpstreamList} the list upstream states, comments dropped
  */
 const serializeComponentValues = (nodes) => {
+	/** @type {UpstreamList} */
 	const out = [];
 	for (const node of nodes) {
 		if (A.type(node) === NodeType.Comment) continue;
@@ -140,7 +148,7 @@ const serializeComponentValues = (nodes) => {
 
 /**
  * @param {number} node a declaration
- * @returns {EXPECTED_ANY} upstream's `["declaration", name, value, important]`
+ * @returns {UpstreamList} upstream's `["declaration", name, value, important]`
  */
 const serializeDeclaration = (node) => [
 	"declaration",
@@ -155,7 +163,7 @@ const serializeDeclaration = (node) => [
  * is parsed again from its source once every rule is read, a parse ending refs.
  * @param {number[]} nodes at-rules and qualified rules
  * @param {string} source the stylesheet the nodes were parsed from
- * @returns {EXPECTED_ANY[]} the value upstream states for each
+ * @returns {UpstreamList[]} the value upstream states for each
  */
 const serializeRules = (nodes, source) => {
 	const read = nodes.map((node) => ({
@@ -186,7 +194,7 @@ const serializeRules = (nodes, source) => {
 /**
  * @param {number} stylesheet a stylesheet
  * @param {string} source what it was parsed from
- * @returns {EXPECTED_ANY[]} its rules in upstream's form
+ * @returns {UpstreamList[]} its rules in upstream's form
  */
 const serializeStylesheet = (stylesheet, source) => {
 	/** @type {number[]} */

@@ -44,10 +44,7 @@ const evaluateArguments = (source, parser = new JavascriptParser("auto")) => {
 			}
 			return true;
 		});
-	parser.parse(
-		source,
-		/** @type {ParserState} */ (/** @type {unknown} */ ({}))
-	);
+	parser.parse(source, /** @type {ParserState} */ ({}));
 	return { evaluated, nodes };
 };
 
@@ -124,7 +121,7 @@ describe("BasicEvaluatedExpression after its parse", () => {
 				"javascript",
 				"basic-evaluated-expression-after-its-parse-should-read-an-expression-read"
 			),
-			/** @type {ParserState} */ (/** @type {unknown} */ ({}))
+			/** @type {ParserState} */ ({})
 		);
 		evaluateArguments(
 			fixture(
@@ -178,15 +175,13 @@ describe("BasicEvaluatedExpression after its parse", () => {
 		 */
 		const parse = () => {
 			const program = /** @type {number} */ (
-				/** @type {unknown} */ (
-					parseProgram(
-						fixture(
-							"javascript",
-							"basic-evaluated-expression-after-its-parse-should-pin-a-node-a-tree-adds-after"
-						),
-						0,
-						{ sourceType: "module" }
-					)
+				parseProgram(
+					fixture(
+						"javascript",
+						"basic-evaluated-expression-after-its-parse-should-pin-a-node-a-tree-adds-after"
+					),
+					0,
+					{ sourceType: "module" }
 				)
 			);
 			const tree = /** @type {SyntaxTree} */ (takeParsedTree());

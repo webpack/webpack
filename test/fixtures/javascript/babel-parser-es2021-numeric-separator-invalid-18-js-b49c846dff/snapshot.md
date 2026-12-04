@@ -1,0 +1,31 @@
+## tokenizes: tokens
+
+```
+error[2,2]:unexpected-numeric-separator end=2
+```
+
+## parses: tree
+
+```
+Program[0,9] sourceType="module"
+  body: ExpressionStatement[0,8]
+    expression: Literal[0,8] value=9 raw="0o_01_1_"
+```
+
+## parses: errors
+
+```
+warning[2,8]:unexpected-numeric-separator warning[7,8]:unexpected-numeric-separator
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+throws: Numeric separator is not allowed at the first of digits (1:2)
+```

@@ -40,6 +40,7 @@ describe("TupleSet", () => {
 	});
 
 	it("should store and index tuples longer than two elements", () => {
+		/** @type {TupleSet<[string, string], number>} */
 		const set = new TupleSet();
 		set.add("x", "y", 1);
 		set.add("x", "y", 2);
@@ -51,12 +52,14 @@ describe("TupleSet", () => {
 	});
 
 	it("should return false from has when a prefix map is missing", () => {
+		/** @type {TupleSet<[string, string], number>} */
 		const set = new TupleSet();
 		set.add("x", "y", 1);
 		expect(set.has("missing", "y", 1)).toBe(false);
 	});
 
 	it("should be a no-op when deleting through a missing prefix", () => {
+		/** @type {TupleSet<[string, string], number>} */
 		const set = new TupleSet();
 		set.add("x", "y", 1);
 		set.delete("missing", "y", 1);
@@ -64,6 +67,7 @@ describe("TupleSet", () => {
 	});
 
 	it("should delete a nested tuple through existing prefix maps", () => {
+		/** @type {TupleSet<[string, string], number>} */
 		const set = new TupleSet();
 		set.add("x", "y", 1);
 		set.add("x", "y", 2);
@@ -87,6 +91,7 @@ describe("TupleSet", () => {
 	});
 
 	it("should iterate nested tuples by descending into prefix maps", () => {
+		/** @type {TupleSet<[string, string], number>} */
 		const set = new TupleSet();
 		set.add("x", "y", 1);
 		set.add("x", "y", 2);
@@ -99,6 +104,8 @@ describe("TupleSet", () => {
 	});
 
 	it("should iterate an empty set as no tuples", () => {
-		expect([...new TupleSet()]).toEqual([]);
+		/** @type {TupleSet<[string], number>} */
+		const set = new TupleSet();
+		expect([...set]).toEqual([]);
 	});
 });

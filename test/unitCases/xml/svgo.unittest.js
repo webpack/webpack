@@ -21,6 +21,7 @@ const COMPACT = /** @type {const} */ ({
 
 describe("xmlMinify against svgo's plugin tests", () => {
 	it("should write no more than svgo where svgo keeps the rendering", async () => {
+		/** @type {string[]} */
 		const rows = [];
 		let webpackTotal = 0;
 		let svgoTotal = 0;

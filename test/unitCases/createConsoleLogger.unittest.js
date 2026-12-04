@@ -64,7 +64,8 @@ describe("createConsoleLogger", () => {
 		const value = { modules: 3 };
 		logger("webpack.Compiler", LogType.log, [value, "after"]);
 		expect(calls).toEqual([["log", ["[webpack.Compiler]", value, "after"]]]);
-		expect(calls[0][1][1]).toBe(value);
+		// the very object, not a copy
+		expect(calls[0][1].indexOf(value)).toBe(1);
 	});
 
 	it("labels an entry without arguments by the name alone", () => {

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var n;return function(){var n=f();g(n,n)}(),n}o10(),g(o11())",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

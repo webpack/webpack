@@ -33,9 +33,26 @@ const HTML = fixture(
 	"source-processor-mode-html-walks-without-printing-when-none-is-asked-for"
 );
 
-/** @typedef {{ mode?: "minify" | "beautify", source?: string, content?: string }} PrintAsk */
+/** @typedef {import("../../lib/util/SourceProcessor").PrintOptions["mode"]} Mode */
+/** @typedef {import("../../lib/util/SourceProcessor").SourceMap} SourceMap */
+/** @typedef {{ mode?: Mode, source?: string, content?: string }} PrintAsk */
+/** @typedef {import("../../lib/util/SourceProcessor").NodePath<number, string>} TestPath */
+/** @typedef {GenericSourceProcessor<TestPath, number, string>} TestProcessor */
+/** @typedef {import("../../lib/util/SourceProcessor").PrintContext<TestPath, number>} TestWriter */
+/** @typedef {import("../../lib/util/SourceProcessor").PrintContext<null, number, PrintAsk>} NullPathContext */
 
-/** @type {[string, EXPECTED_ANY, string][]} name, processor, source */
+/**
+ * What the CSS and HTML processors answer alike: `process` walks the source,
+ * printing it when `mode` asks.
+ * @typedef {{
+ * process(input: string, options: { mode: Mode, source: string, content?: string }): { code: string, map: SourceMap },
+ * process(input: string, options: { mode: Mode }): { code: string, map: undefined },
+ * process(input: string, options?: Record<string, never>): undefined,
+ * process(input: string, options: { mode: Mode } | Record<string, never>): { code: string, map: SourceMap | undefined } | undefined,
+ * }} LanguageProcessor
+ */
+
+/** @type {[string, new () => LanguageProcessor, string][]} name, processor, source */
 const LANGUAGES = [
 	["css", CssSourceProcessor, CSS],
 	["html", HtmlSourceProcessor, HTML]
@@ -43,12 +60,15 @@ const LANGUAGES = [
 
 describe("SourceProcessor", () => {
 	it("reuses the caller's print options", () => {
+		// The printer below never reads its path, so the grammar hands it none.
+		const NO_PATH = /** @type {TestPath | null} */ (null);
 		const options = { mode: /** @type {const} */ ("minify") };
 		let received;
+		/** @type {TestProcessor} */
 		const processor = new GenericSourceProcessor(
 			(input, visitors, writer) =>
-				/** @type {InstanceType<typeof PrintContext>} */ (writer).printPiece(
-					null
+				/** @type {TestWriter} */ (writer).printPiece(
+					/** @type {TestPath} */ (NO_PATH)
 				),
 			(path, writer) => {
 				received = writer.options;
@@ -64,8 +84,11 @@ describe("SourceProcessor", () => {
 	});
 
 	it("shares the empty mapping column when source maps are not requested", () => {
+		/** @type {NullPathContext} */
 		const first = new PrintContext({ mode: "minify" }, () => "");
+		/** @type {NullPathContext} */
 		const second = new PrintContext({ mode: "minify" }, () => "");
+		/** @type {NullPathContext} */
 		const mapped = new PrintContext(
 			{ mode: "minify", source: "input.css" },
 			() => ""
@@ -79,10 +102,11 @@ describe("SourceProcessor", () => {
 	// instead of the printer, so a walk that never prints never loads it.
 	describe("deferred printer", () => {
 		/**
-		 * @returns {{ processor: EXPECTED_ANY, loads: () => number }} a processor that counts what it was asked for
+		 * @returns {{ processor: TestProcessor, loads: () => number }} a processor that counts what it was asked for
 		 */
 		const counting = () => {
 			let loads = 0;
+			/** @type {TestProcessor} */
 			const processor = new GenericSourceProcessor(
 				() => {},
 				undefined,
@@ -149,6 +173,7 @@ describe("SourceProcessor", () => {
 		it("stays out of a processor that was handed its printer", () => {
 			const printer = () => "";
 			let loads = 0;
+			/** @type {TestProcessor} */
 			const processor = new GenericSourceProcessor(
 				() => {},
 				printer,
@@ -173,7 +198,7 @@ describe("SourceProcessor", () => {
 	// it: a stylesheet prints ~300k nodes, which is the output over again.
 	describe("printed-text store", () => {
 		/**
-		 * @param {InstanceType<typeof PrintContext>} context print context
+		 * @param {NullPathContext} context print context
 		 * @returns {number} characters the store still holds
 		 */
 		const held = (context) => {
@@ -186,6 +211,7 @@ describe("SourceProcessor", () => {
 		};
 
 		it("lets go of the text when the epoch moves", () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext({ mode: "minify" }, () =>
 				"x".repeat(64)
 			);
@@ -196,6 +222,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("holds only what was printed since the last drop", () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext({ mode: "minify" }, () => "y".repeat(8));
 			for (let node = 0; node < 300; node++) {
 				context.printNode(node, null);
@@ -207,6 +234,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("lets go of the text when a node is taken", () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext({ mode: "minify" }, () =>
 				"t".repeat(16)
 			);
@@ -217,6 +245,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("lets go of the text when a retractable node is taken", () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext({ mode: "minify" }, () =>
 				"r".repeat(16)
 			);
@@ -228,6 +257,7 @@ describe("SourceProcessor", () => {
 
 		it("prints a replaced node as its replacement, once, after running its printer", () => {
 			let printed = 0;
+			/** @type {NullPathContext} */
 			const context = new PrintContext({ mode: "minify" }, () => {
 				printed++;
 				return "printed";
@@ -242,6 +272,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("answers for a node printed since the drop, and no earlier one", () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext({ mode: "minify" }, () => "z");
 			context.printNode(1, null);
 			expect(context.get(1)).toBe("z");
@@ -254,6 +285,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("reads a node printed as its source once, and only when asked", () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext({ mode: "minify" }, () => "");
 			let reads = 0;
 			/**
@@ -277,9 +309,10 @@ describe("SourceProcessor", () => {
 
 	describe("deferred retractable pieces", () => {
 		/**
-		 * @returns {InstanceType<typeof PrintContext>} a context holding pieces `a`, `b` and `c`
+		 * @returns {NullPathContext} a context holding pieces `a`, `b` and `c`
 		 */
 		const pieces = () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext({ mode: "minify" }, () => "");
 			for (const text of ["a", "b", "c"]) context.emitRetractable(text);
 			return context;
@@ -323,13 +356,14 @@ describe("SourceProcessor", () => {
 					// `minimize` used to be a second way to ask; `mode` is the only one.
 					expect(
 						new Processor().process(source, {
+							// @ts-expect-error `minimize` is no option any more, so the walk ignores it
 							minimize: true
 						})
 					).toBeUndefined();
 				});
 
 				it("prints for each mode it names", () => {
-					for (const mode of ["minify", "beautify"]) {
+					for (const mode of /** @type {Mode[]} */ (["minify", "beautify"])) {
 						expect(typeof new Processor().process(source, { mode }).code).toBe(
 							"string"
 						);
@@ -348,7 +382,7 @@ describe("SourceProcessor", () => {
 				});
 
 				it("prints what it already printed unchanged, in either mode", () => {
-					for (const mode of ["minify", "beautify"]) {
+					for (const mode of /** @type {Mode[]} */ (["minify", "beautify"])) {
 						const once = new Processor().process(source, { mode }).code;
 						const twice = new Processor().process(once, { mode }).code;
 						expect(twice).toBe(once);
@@ -374,7 +408,7 @@ describe("SourceProcessor", () => {
 		}
 
 		it("answers alike in every language", () => {
-			/** @type {PrintAsk[]} */
+			/** @type {({ mode: Mode } | Record<string, never>)[]} */
 			const asks = [{}, { mode: "minify" }, { mode: "beautify" }];
 			for (const ask of asks) {
 				const printed = LANGUAGES.map(
@@ -390,6 +424,7 @@ describe("SourceProcessor", () => {
 	// walks the whole output — an inline `style=""` asks for none.
 	describe("source map", () => {
 		it("preserves mappings while growing past skipped generated lines", () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext(
 				{ mode: "minify", source: "in.js" },
 				() => ""
@@ -403,6 +438,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("encodes seven-byte positive and negative source deltas", () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext(
 				{ mode: "minify", source: "in.js" },
 				() => ""
@@ -420,6 +456,7 @@ describe("SourceProcessor", () => {
 
 		it("keeps name and line deltas across large encoded maps", () => {
 			const count = 10000;
+			/** @type {NullPathContext} */
 			const context = new PrintContext(
 				{ mode: "minify", source: "in.js" },
 				() => ""
@@ -442,6 +479,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("keeps names and unnamed mappings across multiple anchored ranges", () => {
+			/** @type {NullPathContext} */
 			const context = new PrintContext(
 				{ mode: "minify", source: "in.js" },
 				() => ""
@@ -577,15 +615,30 @@ describe("SourceProcessor", () => {
 		};
 
 		/**
+		 * @template TNode
+		 * @typedef {object} DescribedNode what a shared visitor reads off a node
+		 * @property {[number, number, number, number]} loc start line and column, end line and column
+		 * @property {number[]} expectedLoc the same, counted off the input
+		 * @property {string} source its source text
+		 * @property {string} slice the input between its offsets
+		 * @property {number} index its index among its siblings
+		 * @property {boolean | null} atIndex whether its parent's child at that index is it, null at a root
+		 * @property {number} childCount number of children
+		 * @property {TNode[]} children every child
+		 */
+
+		/**
 		 * Reads a node through `NodePath` members only, as a language-agnostic visitor would.
-		 * @param {import("../../lib/util/SourceProcessor").NodePath<EXPECTED_ANY, EXPECTED_ANY>} path path
+		 * @template TNode
+		 * @template TValue
+		 * @param {import("../../lib/util/SourceProcessor").NodePath<TNode, TValue>} path path
 		 * @param {string} input the parsed source
-		 * @returns {Record<string, unknown>} what a shared visitor sees
+		 * @returns {DescribedNode<TNode>} what a shared visitor sees
 		 */
 		const describeNode = (path, input) => {
 			const [start, end] = path.range();
 			const parent = path.parent;
-			/** @type {unknown[]} */
+			/** @type {TNode[]} */
 			const children = [];
 			for (let i = 0, c = path.child(0); c !== 0; c = path.child(++i)) {
 				children.push(c);
@@ -680,7 +733,7 @@ describe("SourceProcessor", () => {
 				"html",
 				"source-processor-node-path-reads-html-nodes-through-the-shared-members"
 			);
-			/** @type {Record<string, unknown>[]} */
+			/** @type {DescribedNode<number>[]} */
 			const seen = [];
 			/** @type {[number, string][]} each child of the list, and its own first child's type */
 			const listChildren = [];
@@ -802,7 +855,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("reads css numbers as numbers and leaves source exactly as written", () => {
-			/** @type {[string, unknown, string, string][]} */
+			/** @type {[string, string | number, string, string][]} */
 			const seen = [];
 			const input = fixture(
 				"css",
@@ -844,7 +897,7 @@ describe("SourceProcessor", () => {
 				"css",
 				"source-processor-node-path-reads-every-part-of-a-node-as-a-start-end-range"
 			);
-			/** @type {Record<string, unknown>[]} */
+			/** @type {{ source: string, name: string | null, value: string | null, block: string | null, rules: number }[]} */
 			const cssSeen = [];
 			new CssSourceProcessor()
 				.use([CssNodeType.AtRule, CssNodeType.Url], (path) => {
@@ -884,7 +937,7 @@ describe("SourceProcessor", () => {
 				"html",
 				"source-processor-node-path-reads-every-part-of-a-node-as-a-start-end-range"
 			);
-			/** @type {Record<string, unknown>[]} */
+			/** @type {{ source: string, name: string, content: string }[]} */
 			const htmlSeen = [];
 			new HtmlSourceProcessor()
 				.use([HtmlNodeType.Element], (path) => {
@@ -915,6 +968,7 @@ describe("SourceProcessor", () => {
 			for (const type of Object.values(CssNodeType)) {
 				css[type] = (path) => {
 					const range = path.range();
+					/** @type {number[]} */
 					const children = [];
 					for (let i = 0; i < path.childCount(); i++)
 						children.push(path.child(i));
@@ -952,6 +1006,7 @@ describe("SourceProcessor", () => {
 			for (const type of Object.values(HtmlNodeType)) {
 				html[type] = (path) => {
 					const range = path.range();
+					/** @type {number[]} */
 					const children = [];
 					for (let i = 0; i < path.childCount(); i++)
 						children.push(path.child(i));
@@ -1127,7 +1182,7 @@ describe("SourceProcessor", () => {
 				"css",
 				"source-processor-node-path-reads-css-structure-through-fields-and-flags"
 			);
-			/** @type {unknown[]} */
+			/** @type {[number, string, string, string, string[], number, string | null, number, boolean][]} */
 			const seen = [];
 			new CssSourceProcessor()
 				.use(
@@ -1158,7 +1213,7 @@ describe("SourceProcessor", () => {
 							items(CssField.value).join(""),
 							items(CssField.declarations),
 							items(CssField.rules).length,
-							/** @type {unknown} */ (width) === 0 ? null : path.source(width),
+							width === 0 ? null : path.source(width),
 							path.fieldNamed(CssField.declarations, "margin"),
 							path.flag(CssFlag.important)
 						]);
@@ -1202,7 +1257,7 @@ describe("SourceProcessor", () => {
 				"html",
 				"source-processor-node-path-reads-html-structure-through-fields-and-flags"
 			);
-			/** @type {unknown[]} */
+			/** @type {[string, number, string, number, string | null, number, boolean, number, number][]} */
 			const seen = [];
 			new HtmlSourceProcessor()
 				.use([HtmlNodeType.Element], (path) => {
@@ -1269,7 +1324,7 @@ describe("SourceProcessor", () => {
 					)
 				);
 			expect(flagged).toEqual([]);
-			/** @type {unknown[]} */
+			/** @type {number[]} */
 			const css = [];
 			new CssSourceProcessor()
 				.use([CssNodeType.QualifiedRule], (path) => {
@@ -1292,7 +1347,7 @@ describe("SourceProcessor", () => {
 					"source-processor-node-path-answers-fields-and-flags-only-for-the-node-that-owns"
 				)
 			);
-			/** @type {unknown[]} */
+			/** @type {number[]} */
 			const html = [];
 			new HtmlSourceProcessor()
 				.use([HtmlNodeType.Text], (path) => {
@@ -1319,7 +1374,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("types each visitor's path by the node types it visits", () => {
-			/** @type {unknown[]} */
+			/** @type {(boolean | number | [number, number] | null)[]} */
 			const css = [];
 			new CssSourceProcessor()
 				.use([CssNodeType.QualifiedRule], (path) => {
@@ -1350,7 +1405,7 @@ describe("SourceProcessor", () => {
 				);
 			expect(css).toEqual([true, false, 0, 0, null, 0, 0]);
 
-			/** @type {unknown[]} */
+			/** @type {(string | number | boolean | [number, number] | null)[]} */
 			const html = [];
 			new HtmlSourceProcessor()
 				.use([HtmlNodeType.Element], (path) => {
@@ -1386,7 +1441,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("reads what one grammar has through the generic members", () => {
-			/** @type {unknown[]} */
+			/** @type {(string | null | (string | number | boolean | null)[])[]} */
 			const css = [];
 			new CssSourceProcessor()
 				.use([CssNodeType.Dimension, CssNodeType.Number], (path) => {
@@ -1435,7 +1490,7 @@ describe("SourceProcessor", () => {
 				["#123", false, true]
 			]);
 
-			/** @type {unknown[]} */
+			/** @type {(string | [number, number] | null | (string | boolean | null)[])[]} */
 			const html = [];
 			const page = fixture(
 				"html",
@@ -1490,7 +1545,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("answers null for a part a node does not have", () => {
-			/** @type {unknown[]} */
+			/** @type {(string | number | [number, number] | null)[]} */
 			const html = [];
 			new HtmlSourceProcessor()
 				.use([HtmlNodeType.Doctype], (path) => {
@@ -1519,7 +1574,7 @@ describe("SourceProcessor", () => {
 				);
 			expect(html).toEqual(["a", null, [26, 29], null, 0, null, null, 0]);
 
-			/** @type {unknown[]} */
+			/** @type {string[]} */
 			const css = [];
 			new CssSourceProcessor()
 				.use([CssNodeType.Dimension], (path) => {
@@ -1575,7 +1630,7 @@ describe("SourceProcessor", () => {
 
 			/** @type {import("../../lib/html/syntax").SourceProcessor<{ paragraphs: number }>} */
 			const html = new HtmlSourceProcessor();
-			/** @type {unknown[]} */
+			/** @type {(boolean | number)[]} */
 			const seen = [];
 			html.use([HtmlNodeType.Element], (path) => {
 				if (path.name() !== "p") return;
@@ -1633,32 +1688,58 @@ describe("SourceProcessor", () => {
 				"source-processor-node-path-hands-every-printer-the-path-its-visitors-get"
 			);
 
-			/** @type {[EXPECTED_ANY, string, number | undefined][]} processor, source, visited node type */
+			/** @typedef {{ run: number }} RunState */
+			/** @typedef {{ state: RunState }} StatePath */
+			/** @typedef {import("../../lib/util/SourceProcessor").NodePrinter<StatePath, number>} StatePrinter */
+			/**
+			 * @typedef {object} StatefulProcessor the members this test reads and swaps on each language's processor
+			 * @property {StatePrinter | undefined} _printer the printer, once it has one
+			 * @property {(() => StatePrinter) | undefined} _loadPrinter asked for the printer
+			 * @property {(types: number[], visitor: (path: StatePath) => void) => StatefulProcessor} use registers a visitor
+			 * @property {(input: string, options: { mode: Mode, state: RunState }) => { code: string }} process prints the input
+			 */
+
+			/** @type {[StatefulProcessor, string, number | undefined][]} processor, source, visited node type */
 			const runs = [
-				[new CssSourceProcessor(), CSS, CssNodeType.Ident],
-				[new HtmlSourceProcessor(), HTML, HtmlNodeType.Element],
-				[new JavascriptSourceProcessor(), JS, JavascriptNodeType.Identifier],
+				[
+					/** @type {StatefulProcessor} */ (new CssSourceProcessor()),
+					CSS,
+					CssNodeType.Ident
+				],
+				[
+					/** @type {StatefulProcessor} */ (new HtmlSourceProcessor()),
+					HTML,
+					HtmlNodeType.Element
+				],
+				[
+					/** @type {StatefulProcessor} */ (new JavascriptSourceProcessor()),
+					JS,
+					JavascriptNodeType.Identifier
+				],
 				// No visitors: the JavaScript walk takes its print-only branch.
-				[new JavascriptSourceProcessor(), JS, undefined]
+				[
+					/** @type {StatefulProcessor} */ (new JavascriptSourceProcessor()),
+					JS,
+					undefined
+				]
 			];
 			for (const [processor, source, type] of runs) {
-				/** @type {Set<unknown>} */
+				/** @type {Set<StatePath>} */
 				const visitorPaths = new Set();
-				/** @type {Set<unknown>} */
+				/** @type {Set<StatePath>} */
 				const printerPaths = new Set();
-				/** @type {unknown[]} */
+				/** @type {RunState[]} */
 				const printerStates = [];
-				const printer = processor._printer || processor._loadPrinter();
-				processor._printer = (
-					/** @type {{ state: unknown }} */ path,
-					/** @type {unknown} */ writer
-				) => {
+				const printer =
+					processor._printer ||
+					/** @type {() => StatePrinter} */ (processor._loadPrinter)();
+				processor._printer = (path, writer) => {
 					printerPaths.add(path);
 					printerStates.push(path.state);
 					return printer(path, writer);
 				};
 				if (type !== undefined) {
-					processor.use([type], (/** @type {unknown} */ path) => {
+					processor.use([type], (path) => {
 						visitorPaths.add(path);
 					});
 				}
@@ -1765,6 +1846,7 @@ describe("SourceProcessor", () => {
 			new HtmlSourceProcessor()
 				.use([HtmlNodeType.Element], (path) => {
 					if (path.name() !== "b") return;
+					/** @type {string[]} */
 					const chain = [];
 					for (let level = 0; path.ancestor(level) !== 0; level++) {
 						chain.push(path.name(path.ancestor(level)));
@@ -1878,7 +1960,7 @@ describe("SourceProcessor", () => {
 				"html",
 				"source-processor-node-path-reads-html-attributes-as-nodes-through-the-shared"
 			);
-			/** @type {Record<string, unknown>[]} */
+			/** @type {{ type: number, name: string, value: string, source: string, written: string | null, nameSource: string, loc: number[] }[]} */
 			const seen = [];
 			new HtmlSourceProcessor()
 				.use([HtmlNodeType.Element], (path) => {
@@ -1979,7 +2061,7 @@ describe("SourceProcessor", () => {
 					"source-processor-node-path-reads-css-nodes-through-the-shared-members"
 				)
 			);
-			/** @type {Record<string, unknown>[]} */
+			/** @type {DescribedNode<number>[]} */
 			const seen = [];
 			/** @type {string[]} */
 			const args = [];
@@ -2181,7 +2263,8 @@ describe("SourceProcessor", () => {
 			expect(() =>
 				new CssSourceProcessor().use(
 					[CssNodeType.Number],
-					/** @type {EXPECTED_ANY} */ (undefined)
+					// @ts-expect-error no visitor, which `use` rejects
+					undefined
 				)
 			).toThrow(TypeError);
 		});

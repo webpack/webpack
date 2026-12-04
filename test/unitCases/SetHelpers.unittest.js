@@ -11,7 +11,9 @@ const {
 describe("SetHelpers", () => {
 	describe("intersect", () => {
 		it("should return an empty set for no inputs", () => {
-			expect([...intersect([])]).toEqual([]);
+			/** @type {Set<number>[]} */
+			const none = [];
+			expect([...intersect(none)]).toEqual([]);
 		});
 
 		it("should copy the single input set", () => {
@@ -62,7 +64,9 @@ describe("SetHelpers", () => {
 		});
 
 		it("should return undefined for an empty set", () => {
-			expect(first(new Set())).toBeUndefined();
+			/** @type {Set<number>} */
+			const empty = new Set();
+			expect(first(empty)).toBeUndefined();
 		});
 	});
 

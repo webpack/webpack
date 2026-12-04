@@ -37,6 +37,7 @@ const {
 const { canonicalCss } = require("./xml");
 
 /** @typedef {import("../../../lib/html/syntax-printer").HtmlPrintOptions} HtmlPrintOptions */
+/** @typedef {import("../../../lib/html/syntax-parser").HtmlPath} HtmlPath */
 /** @typedef {import("../../../lib/html/syntax-printer").HtmlTransformOptions} HtmlTransformOptions */
 
 /** @type {HtmlPrintOptions} */
@@ -567,7 +568,7 @@ const FORMATTING_ELEMENTS = new Set(
 /**
  * The fragment context a node's children are read back in: its tag, prefixed
  * with the namespace a foreign one lives in.
- * @param {EXPECTED_ANY} nodePath the node
+ * @param {HtmlPath} nodePath the node
  * @returns {string} the context, or `""` for a node that is not an element
  */
 const fragmentContextOf = (nodePath) => {
@@ -596,7 +597,8 @@ const SLICE_BUDGET_FACTOR = 4;
 const htmlNodeRuns = (html, fragmentContext) => {
 	/** @type {NodeRun[]} */
 	const runs = [];
-	/** @type {{ held: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean }[]} */
+	/** @typedef {{ held: number, lo: number, hi: number, context: string, rebuilt: boolean, cloned: boolean }} Frame */
+	/** @type {Frame[]} */
 	const stack = [
 		{
 			held: 0,
@@ -607,7 +609,7 @@ const htmlNodeRuns = (html, fragmentContext) => {
 			cloned: false
 		}
 	];
-	/** @type {Record<number, { enter: (nodePath: EXPECTED_ANY) => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: (nodePath: HtmlPath) => void, exit: (nodePath: HtmlPath) => void }>} */
 	const visitors = {};
 	for (const type of Object.values(NodeType)) {
 		visitors[type] = {
@@ -629,7 +631,7 @@ const htmlNodeRuns = (html, fragmentContext) => {
 				});
 			},
 			exit: (nodePath) => {
-				const frame = /** @type {EXPECTED_ANY} */ (stack.pop());
+				const frame = /** @type {Frame} */ (stack.pop());
 				const type = nodePath.type();
 				const tag = type === NodeType.Element ? nodePath.name() : "";
 				const start = nodePath.range()[0];
@@ -865,9 +867,9 @@ const htmlSlices = (html) => {
  */
 const htmlPurityDigest = (html, print) => {
 	const digest = hasher();
-	/** @type {Record<number, { enter: () => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: () => void, exit: (nodePath: HtmlPath) => void }>} */
 	const visitors = {};
-	const read = (/** @type {EXPECTED_ANY} */ nodePath) => {
+	const read = (/** @type {HtmlPath} */ nodePath) => {
 		const type = nodePath.type();
 		digest.update(`${NODE_TYPE_NAMES[type]}[${nodePath.range().join(",")})`);
 		if (type === NodeType.Element) {
@@ -988,7 +990,7 @@ const htmlMeaning = (html, tree, cssOptions, edgesDrop, sheetsDrop) => {
 		if (pending) flush();
 		pending = false;
 	};
-	/** @type {Record<number, { enter: (nodePath: EXPECTED_ANY) => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: (nodePath: HtmlPath) => void, exit: (nodePath: HtmlPath) => void }>} */
 	const visitors = {
 		[NodeType.Element]: {
 			enter: (nodePath) => {

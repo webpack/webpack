@@ -29,7 +29,7 @@ module.exports = [
 								implementation: cssMinify,
 								filter: (/** @type {string} */ name) => /\.style$/.test(name)
 							}
-						}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+						}).apply(compiler);
 					}
 				}
 			]
@@ -54,7 +54,7 @@ module.exports = [
 							test: /\.css$/,
 							minify: [cssMinify, htmlMinify, xmlStyleMinify],
 							minimizerOptions: [{}, {}, {}]
-						}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+						}).apply(compiler);
 					}
 				}
 			]

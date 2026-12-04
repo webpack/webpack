@@ -1,0 +1,35 @@
+## tokenizes: tokens
+
+```
+open[0,3|1,2] open[3,10|4,9] open[10,14|11,13] end=14
+```
+
+## parses: tree
+
+```
+Document[0,0]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+      childNodes: Element[0,14] name="p" name[1,2] content[3,14] startTag[0,3]
+        childNodes[0]: Element[10,14] name="ol" name[11,13] content[14,14] startTag[10,14]
+        childNodes[1]: Element[3,14] name="table" name[4,9] content[10,14] startTag[3,10]
+```
+
+## parses: errors
+
+```
+warning[0,3]:expected-doctype-but-got-start-tag warning[10,14]:unexpected-start-tag-implies-table-voodoo warning[14,14]:expected-closing-tag-but-got-eof
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<p><table><ol></ol></table>
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<p><table><ol></ol></table></p>
+```

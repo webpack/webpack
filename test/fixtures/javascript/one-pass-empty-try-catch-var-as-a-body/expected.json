@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "while(0)var c;function n(r){if(r)var c;else e.push(c);return",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -1,0 +1,24 @@
+## tokenizes: tokens
+
+```
+delim[0,1] ident[1,4] comma[4,5] whitespace[5,6] delim[6,7] ident[7,10] comma[10,11] whitespace[11,12] ident[12,15] delim[15,16] ident[16,19] whitespace[19,20] left-curly-bracket[20,21] right-curly-bracket[21,22] end=22
+```
+
+## parses: tree
+
+```
+Stylesheet[0,22]
+  rules: QualifiedRule[0,22] block[20,22]
+    prelude[0]: Delim[0,1] value="."
+    prelude[1]: Ident[1,4] value="foo"
+    prelude[2]: Comma[4,5] value=","
+    prelude[3]: Whitespace[5,6] value=" "
+    prelude[4]: Delim[6,7] value="."
+    prelude[5]: Ident[7,10] value="bar"
+    prelude[6]: Comma[10,11] value=","
+    prelude[7]: Whitespace[11,12] value=" "
+    prelude[8]: Ident[12,15] value="foo"
+    prelude[9]: Delim[15,16] value="."
+    prelude[10]: Ident[16,19] value="baz"
+    prelude[11]: Whitespace[19,20] value=" "
+```

@@ -1,0 +1,22 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,4] ident[4,7] colon[7,8] whitespace[8,9] percentage[9,11|9,10]integer semicolon[11,12] whitespace[12,13] right-curly-bracket[13,14] end=14
+```
+
+## parses: tree
+
+```
+Stylesheet[0,14]
+  rules: QualifiedRule[0,14] block[2,14]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    declarations: Declaration[4,11] name="top" name[4,7] value[9,11]
+      value: Percentage[9,11] value=3 integer value[9,10]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{top:3%}
+```
