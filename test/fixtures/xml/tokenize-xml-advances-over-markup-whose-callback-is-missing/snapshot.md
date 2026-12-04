@@ -17,9 +17,8 @@ Document[0,76]
     attributes: Attribute[51,56] name="l" value="m" name[51,52] value[54,55]
   childNodes[6]: Element[64,76] name="q" name[65,66] content[67,76] startTag[64,67]
     childNodes[0]: Text[67,68] value="r"
-    childNodes[1]: Element[68,76] name="s" name[69,70] content[70,76] startTag[68,70]
-      childNodes: Element[70,76] name="t" name[71,72] content[73,76] startTag[70,73]
-        childNodes: Text[73,74] value="u"
+    childNodes[1]: Element[70,76] name="t" name[71,72] content[73,76] startTag[70,73]
+      childNodes: Text[73,74] value="u"
 ```
 
 ## parses: errors
@@ -31,5 +30,5 @@ error[76,76]:eof-in-tag
 ## prints {"xml":true,"mode":"minify"}: code
 
 ```
-<?g?><!DOCTYPE i><k l="m"/><q>r<s><t>u</t></s></q>
+<?g?><!DOCTYPE i><k l="m"/><q>r<t>u</t></q>
 ```
