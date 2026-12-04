@@ -15447,6 +15447,7 @@ declare interface HttpUriOptions {
 
 	/**
 	 * Maximum size in bytes of a fetched resource, after decompression. A larger response is not read further and fails the request. Defaults to 268435456 (256 MiB).
+	 * @since 5.114.0
 	 */
 	maxSize?: number;
 
