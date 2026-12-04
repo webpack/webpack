@@ -1315,14 +1315,16 @@ const outcome = async (minifier, code, options) => {
  * @param {Minify} minifier the minifier
  * @param {string} code the source
  * @param {MinifyOptions} options its options
- * @returns {Promise<Outcome>} the last output, or the first error
+ * @returns {Promise<Outcome>} the last output, or the first error, naming a later pass it came from
  */
 const outcomeOfPasses = async (minifier, code, options) => {
 	const result = await outcome(minifier, code, options);
 	const passes = Number(process.env.JS_PASSES || 1);
 	for (let pass = 1; pass < passes && result.code !== undefined; pass++) {
 		const again = await outcome(minifier, result.code, options);
-		if (again.code === undefined) break;
+		if (again.code === undefined) {
+			return { error: `pass ${pass + 1} of ${passes}: ${again.error}` };
+		}
 		result.code = again.code;
 	}
 	return result;
