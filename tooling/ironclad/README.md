@@ -21,36 +21,42 @@ files are instrumented; it defaults to the entry's directory.
 On a fixture that leaks on purpose:
 
 ```
-allocated 605  finalized 400  survived 205
+leak: 200 objects at 2 sites
 
-survived  alloc  site
---------  -----  ----
-     100    100  app.js:18:13 ObjectExpression     <- pushed into a module-level cache
-     100    100  app.js:18:28 ArrayExpression
-       1      1  app.js:4:15  ArrayExpression      <- the cache itself, correctly alive
-       0    100  app.js:22:18 ObjectExpression     <- a transient, collected
-       0    100  app.js:23:18 ObjectExpression @borrow
+site          kind              marker  allocated  mutated  alive after run  alive after dispose  verdict
+app.js:18:13  ObjectExpression  -       100        -        100              -                    leak
+app.js:18:28  ArrayExpression   -       100        -        100              -                    leak
+app.js:22:18  ObjectExpression  -       100        -        0                -                    freed
 ```
 
-A marker written on a site — `/** @move */ {}`, or on the declaration that
-introduces it — is carried into the table, so a site declared `@borrow` that
-survives reads as a contract the code does not honour.
+## Rules
+
+A marker on an allocation — `/** @borrow */ {}`, or on the declaration that
+introduces it — is a Rust ownership claim, and `runtime.audit()` checks it:
+
+| marker / lifetime | Rust      | broken when                                                     |
+| ----------------- | --------- | --------------------------------------------------------------- |
+| none              | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
+| `@borrow`         | `&T`      | kept past `run()`, or written to (counted through a `Proxy`)    |
+| `@borrowMut`      | `&mut T`  | kept past `run()`                                               |
+| `@move`           | by value  | still alive after the new owner's `dispose()`                   |
+| `'static`         | `'static` | freed; such a value is never a leak, and its borrow may be kept |
+
+Only what `run()` allocated is judged; what a module made while loading is not.
+Writes are only seen on `@borrow` object and array literals — a `Proxy` cannot
+stand in for a `Map` or a class instance.
+
+`--run` audits the entry's export — a function, or `{ run, dispose }` — prints
+the same table the tests snapshot, and exits with `1` when a rule is broken.
 
 ## Lifetime cases
 
 `test/ironcladCases/<case>/index.js` exports `run()` and, when it owns
-something, `dispose()`. `test/Ironclad.unittest.js` runs each case and
-snapshots what it left behind into `<case>/__snapshots__/ironclad.snap`: per rule
-how many objects break it, then per allocation site its marker, how many it
-allocated and how many are still alive after `run()` and after `dispose()`.
-
-Only what `run()` allocated is judged; what the module made while loading is not.
-
-| rule   | broken when                                                    |
-| ------ | -------------------------------------------------------------- |
-| leak   | an unmarked object outlives the case (its `dispose()`, if any) |
-| borrow | a `@borrow` object is still alive right after `run()`          |
-| move   | a `@move` object is still alive after `dispose()`              |
+something, `dispose()`. `test/Ironclad.unittest.js` audits each case and
+snapshots the result into `<case>/__snapshots__/ironclad.snap`: the broken rules
+with how many objects break them, then per site its marker, how many objects it
+allocated, how many were written through a shared borrow, and how many are
+alive after `run()` and after `dispose()`.
 
 The cases pin V8's behaviour, so they run on Node only. Update a snapshot with
 `yarn test:base --testPathPatterns=Ironclad -u`.
