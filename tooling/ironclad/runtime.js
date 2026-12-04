@@ -36,18 +36,19 @@
  */
 
 /**
- * A parameter a function's JSDoc declares borrowed: Rust's `&T` or `&mut T`.
+ * A parameter a function's JSDoc declares borrowed or moved: Rust's `&T`,
+ * `&mut T`, or `T` by value.
  * @typedef {object} Loan
  * @property {string} file file the function is written in
  * @property {number} line 1-based line of the function
  * @property {number} column 1-based column of the function
  * @property {string} callee the function's name
  * @property {string} parameter the borrowed parameter
- * @property {"borrow" | "borrowMut"} kind shared or mutable
+ * @property {"borrow" | "borrowMut" | "move"} kind shared borrow, mutable borrow, or ownership
  * @property {string | null} lifetime lifetime written on the parameter
  * @property {boolean} outlivesCall the lifetime lets it outlive the call (`'static`, or one `@returns` names)
  * @property {number} calls times the function was entered
- * @property {number} lent objects handed to it behind a proxy, nested ones included
+ * @property {number} lent objects handed to it — behind a proxy, nested ones included, when borrowed
  * @property {number} released lent objects the collector reclaimed
  * @property {number} unchecked arguments a proxy cannot stand in for (`Map`, class instances)
  * @property {number} mutated calls that wrote through a shared borrow
@@ -61,7 +62,7 @@
  * @property {number} column 1-based column of the function
  * @property {string} callee the function's name
  * @property {string} parameter the borrowed parameter
- * @property {"borrow" | "borrowMut"} kind shared or mutable
+ * @property {"borrow" | "borrowMut" | "move"} kind shared borrow, mutable borrow, or ownership
  * @property {string | null} lifetime lifetime written on the parameter
  * @property {boolean} outlivesCall the lifetime lets it outlive the call
  */
@@ -104,7 +105,8 @@
  * @typedef {object} AuditResult
  * @property {Checkpoint} baseline `checkpoint()` before the run
  * @property {number[]} afterRun `alive()` once the run settled
- * @property {number[]} keptAfterRun lent objects per loan the borrower still held once the run settled
+ * @property {number[]} keptAfterRun objects per loan still alive once the run settled
+ * @property {number[] | null} keptAfterDispose objects per loan still alive once the owner was disposed, if it was
  * @property {number[] | null} afterDispose `alive()` once the owner was disposed, if it was
  * @property {Violation[]} violations everything that broke a rule, at either stage
  */
@@ -448,6 +450,33 @@ const borrow = (value, id, frame) => {
 };
 
 /**
+ * Called on entry to a function whose JSDoc moves `value`'s parameter into it:
+ * the function now owns the original, so it must be gone once that owner is
+ * disposed. Moving what someone is borrowing is a conflict, as in Rust.
+ * @template T
+ * @param {T} value the argument
+ * @param {number} id the loan
+ * @returns {T} `value`, untouched
+ */
+const take = (value, id) => {
+	const loan = loans[id];
+	loan.calls++;
+	if (value === null) return value;
+	if (typeof value !== "object" && typeof value !== "function") return value;
+	const object = /** @type {object} */ (/** @type {unknown} */ (value));
+	const live = liveBorrows.get(object);
+	if (
+		lentBy.has(object) ||
+		(live !== undefined && live.shared + live.mutable > 0)
+	) {
+		loan.conflicts++;
+	}
+	loan.lent++;
+	loanRegistry.register(object, id);
+	return value;
+};
+
+/**
  * A finalization callback is queued, not run, by a collection — so a bare
  * `gc()` reads zero every time.
  * @param {number=} rounds how many collect-and-yield passes
@@ -518,7 +547,7 @@ const violations = (baseline, stage) => {
 				});
 			}
 			const kept = loan.lent - loan.released;
-			if (kept > 0 && !loan.outlivesCall) {
+			if (loan.kind !== "move" && kept > 0 && !loan.outlivesCall) {
 				found.push({
 					site: null,
 					loan,
@@ -528,6 +557,21 @@ const violations = (baseline, stage) => {
 			}
 		}
 		return found;
+	}
+	if (stage === "disposed") {
+		for (const [id, loan] of loans.entries()) {
+			if (loan.kind !== "move" || loan.outlivesCall) continue;
+			if (baseline.loans[id] > 0 || loan.calls === 0) continue;
+			const kept = loan.lent - loan.released;
+			if (kept > 0) {
+				found.push({
+					site: null,
+					loan,
+					rule: "unreleased move",
+					objects: kept
+				});
+			}
+		}
 	}
 	for (const [id, site] of sites.entries()) {
 		if (baseline.sites[id] > 0 || site.allocated === 0) continue;
@@ -570,15 +614,25 @@ const audit = async (owner) => {
 	const found = violations(baseline, "run");
 	/** @type {number[] | null} */
 	let afterDispose = null;
+	/** @type {number[] | null} */
+	let keptAfterDispose = null;
 	if (owner.dispose) {
 		owner.dispose();
 		await settle();
 		afterDispose = alive();
+		keptAfterDispose = loans.map((loan) => loan.lent - loan.released);
 		found.push(...violations(baseline, "disposed"));
 	} else {
 		found.push(...violations(baseline, "end"));
 	}
-	return { baseline, afterRun, keptAfterRun, afterDispose, violations: found };
+	return {
+		baseline,
+		afterRun,
+		keptAfterRun,
+		afterDispose,
+		keptAfterDispose,
+		violations: found
+	};
 };
 
 /**
@@ -673,20 +727,32 @@ const formatAudit = (result) => {
 		lines.push(
 			...alignColumns([
 				[
-					"borrow",
+					"function",
 					"parameter",
 					"kind",
 					"calls",
-					"lent",
+					"passed",
 					"unchecked",
 					"mutated",
 					"conflicts",
-					"kept",
+					"alive after run",
+					"alive after dispose",
 					"verdict"
 				],
 				...shownLoans.map((loan) => {
-					const kept = result.keptAfterRun[loans.indexOf(loan)];
+					const id = loans.indexOf(loan);
+					const kept = result.keptAfterRun[id];
+					const keptAtEnd =
+						result.keptAfterDispose === null
+							? kept
+							: result.keptAfterDispose[id];
 					const rules = rulesByEntry.get(loan);
+					/** @type {string} */
+					let verdict;
+					if (rules) verdict = rules.join(", ");
+					else if (loan.kind === "move")
+						verdict = keptAtEnd > 0 ? "owned" : "released";
+					else verdict = kept > 0 ? "outlives call" : "ended";
 					return [
 						`${where(loan)} ${loan.callee}`,
 						loan.parameter,
@@ -697,7 +763,8 @@ const formatAudit = (result) => {
 						loan.kind === "borrow" ? String(loan.mutated) : "-",
 						String(loan.conflicts),
 						String(kept),
-						rules ? rules.join(", ") : kept > 0 ? "outlives call" : "ended"
+						result.keptAfterDispose === null ? "-" : String(keptAtEnd),
+						verdict
 					];
 				})
 			])
@@ -758,6 +825,7 @@ module.exports = {
 	loans,
 	settle,
 	sites,
+	take,
 	track,
 	violations
 };

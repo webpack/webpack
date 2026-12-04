@@ -266,7 +266,8 @@ const transform = (code, file) => {
 		const location = site.loc();
 		for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
 			const kind = marker(match[1]);
-			if (kind !== "borrow" && kind !== "borrowMut") continue;
+			if (kind !== "borrow" && kind !== "borrowMut" && kind !== "move")
+				continue;
 			const parameter = match[2];
 			if (!hasParameter(node, parameter)) continue;
 			const lifetime = match[3] || null;
@@ -283,7 +284,9 @@ const transform = (code, file) => {
 				parameter
 			});
 			statements.push(
-				`${parameter} = ${RUNTIME_GLOBAL}.borrow(${parameter}, ${id}, ${CALL_FRAME});`
+				kind === "move"
+					? `${parameter} = ${RUNTIME_GLOBAL}.take(${parameter}, ${id});`
+					: `${parameter} = ${RUNTIME_GLOBAL}.borrow(${parameter}, ${id}, ${CALL_FRAME});`
 			);
 		}
 		if (statements.length === 0) return;

@@ -163,6 +163,17 @@ describe("ironclad/instrument", () => {
 		}).not.toThrow();
 	});
 
+	it("hands a moved parameter over untouched", () => {
+		const code = wrap("/** @m child */\nfunction adopt(child) {}");
+		expect(code).toMatch(/child = __ironclad\.take\(child, \d+\);/);
+		const loan = ironcladRuntime.loans[ironcladRuntime.loans.length - 1];
+		expect([loan.callee, loan.parameter, loan.kind]).toEqual([
+			"adopt",
+			"child",
+			"move"
+		]);
+	});
+
 	it("reads the one-letter spellings of borrow markers", () => {
 		wrap(
 			[
