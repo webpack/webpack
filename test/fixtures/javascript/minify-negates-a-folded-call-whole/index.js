@@ -71,4 +71,23 @@ var holder = {
 	log.push("array");
 	for (; log.length < 17; ) log.push("loop");
 })();
+(function () {
+	if (
+		(function () {
+			for (var i = 0; i < 2; i++) log.push("scan");
+			return /{/.test("a");
+		})()
+	)
+		return;
+	log.push("kept");
+	for (; log.length < 22; ) log.push("loop");
+})();
+function either(a, b, c) {
+	return !!(a && b) || c ? "yes" : "no";
+}
+log.push(
+	either(log[0], log[1], 0),
+	either(log[0], log[99], 0),
+	either(log[99], 0, log[1])
+);
 console.log(log.join());
