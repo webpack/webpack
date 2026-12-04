@@ -280,6 +280,316 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should write an immutable asset aside where output may lead outside", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js", allowOutside: true },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		/** @type {string[]} */
+		const written = [];
+		const writeFile =
+			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+				/** @type {unknown} */ (outputFileSystem.writeFile)
+			);
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ ({
+					...outputFileSystem,
+					/** @type {typeof writeFile} */
+					writeFile: (file, data, callback) => {
+						written.push(String(file));
+						writeFile(file, data, callback);
+					}
+				})
+			);
+		compiler.run((err) => {
+			if (err) return done(err);
+			expect(written).not.toContain("/directory/stamped.txt");
+			expect(
+				outputFileSystem.readFileSync("/directory/stamped.txt", "utf8")
+			).toBe("stamped");
+			done();
+		});
+	});
+
+	it("should write an immutable asset through a link leading nowhere where output may lead outside", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js", allowOutside: true },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		outputFileSystem.mkdirSync("/directory");
+		outputFileSystem.mkdirSync("/elsewhere");
+		outputFileSystem.symlinkSync(
+			"/elsewhere/stamped.txt",
+			"/directory/stamped.txt"
+		);
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ (outputFileSystem)
+			);
+		compiler.run((err) => {
+			if (err) return done(err);
+			expect(
+				outputFileSystem.lstatSync("/directory/stamped.txt").isSymbolicLink()
+			).toBe(true);
+			expect(
+				outputFileSystem.readFileSync("/elsewhere/stamped.txt", "utf8")
+			).toBe("stamped");
+			done();
+		});
+	});
+
+	it("should write an immutable asset aside and move it into place", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		/** @type {string[]} */
+		const written = [];
+		const writeFile =
+			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+				/** @type {unknown} */ (outputFileSystem.writeFile)
+			);
+		const fileSystem = {
+			...outputFileSystem,
+			/** @type {typeof writeFile} */
+			writeFile: (file, data, callback) => {
+				written.push(String(file));
+				writeFile(file, data, callback);
+			},
+			/**
+			 * @param {string} from what to move
+			 * @param {string} to where to move it
+			 * @param {(err?: Error | null) => void} callback when moved
+			 * @returns {void}
+			 */
+			rename(from, to, callback) {
+				// a file system whose methods read `this`
+				if (this !== fileSystem) return callback(new Error("no receiver"));
+				outputFileSystem.rename(from, to, callback);
+			}
+		};
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ (fileSystem)
+			);
+		compiler.run((err) => {
+			if (err) return done(err);
+			// a file the build may keep unread is never cut short under its name,
+			// and is written aside under a short name of its own
+			expect(written).not.toContain("/directory/stamped.txt");
+			expect(
+				written.filter((file) => file.startsWith("/directory/.webpack-"))
+			).toEqual([
+				expect.stringMatching(/^\/directory\/\.webpack-[\da-f]{16}\.tmp$/)
+			]);
+			// one that is not is written in place
+			expect(written).toContain("/directory/bundle.js");
+			expect(outputFileSystem.readdirSync("/directory").sort()).toEqual([
+				"bundle.js",
+				"stamped.txt"
+			]);
+			expect(
+				outputFileSystem.readFileSync("/directory/stamped.txt", "utf8")
+			).toBe("stamped");
+			done();
+		});
+	});
+
+	it("should write immutable assets aside under names nothing can guess", (done) => {
+		const webpack = require("../..");
+
+		/** @type {string[]} */
+		const names = [];
+		/**
+		 * @param {() => void} next called once built
+		 * @returns {void}
+		 */
+		const build = (next) => {
+			const outputFileSystem = createFsFromVolume(new Volume());
+			const writeFile =
+				/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+					/** @type {unknown} */ (outputFileSystem.writeFile)
+				);
+			const built = webpack({
+				context: path.join(testDirectory, "fixtures"),
+				mode: "production",
+				entry: "./a",
+				output: { path: "/directory", filename: "bundle.js" },
+				plugins: [emitAssetWithFileAttributes({ immutable: true })]
+			});
+			built.outputFileSystem =
+				/** @type {import("../../").OutputFileSystem} */ (
+					/** @type {unknown} */ ({
+						...outputFileSystem,
+						/** @type {typeof writeFile} */
+						writeFile: (file, data, callback) => {
+							if (String(file).startsWith("/directory/.webpack-")) {
+								names.push(String(file));
+							}
+							writeFile(file, data, callback);
+						}
+					})
+				);
+			built.run((err) => {
+				if (err) return done(err);
+				built.close(next);
+			});
+		};
+		// a link put at the name a build of the same process would pick is
+		// not where the next one writes
+		build(() =>
+			build(() => {
+				expect(names).toHaveLength(2);
+				expect(names[0]).not.toBe(names[1]);
+				for (const name of names) {
+					expect(name).toMatch(/^\/directory\/\.webpack-[\da-f]{16}\.tmp$/);
+				}
+				done();
+			})
+		);
+	});
+
+	it("should leave no immutable asset cut short when writing it fails", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		const writeFile =
+			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+				/** @type {unknown} */ (outputFileSystem.writeFile)
+			);
+		const fileSystem = {
+			...outputFileSystem,
+			/** @type {typeof writeFile} */
+			writeFile: (file, data, callback) => {
+				if (!String(file).startsWith("/directory/.webpack-")) {
+					return writeFile(file, data, callback);
+				}
+				// as a full disk does: part of it is written, then it fails
+				writeFile(file, "stamp", () => {
+					callback(new Error("no space left on device"));
+				});
+			},
+			/**
+			 * @param {string} file what to remove
+			 * @param {(err?: Error | null) => void} callback when removed
+			 * @returns {void}
+			 */
+			unlink(file, callback) {
+				// a file system whose methods read `this`
+				if (this !== fileSystem) return callback(new Error("no receiver"));
+				outputFileSystem.unlink(file, callback);
+			}
+		};
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ (fileSystem)
+			);
+		compiler.run((err) => {
+			expect(/** @type {Error} */ (err).message).toBe(
+				"no space left on device"
+			);
+			expect(
+				outputFileSystem
+					.readdirSync("/directory")
+					.filter((file) => String(file) !== "bundle.js")
+			).toEqual([]);
+			done();
+		});
+	});
+
+	it("should write an immutable asset in place when it can't be moved there", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ ({
+					...outputFileSystem,
+					/**
+					 * @param {string} from what to move
+					 * @param {string} to where to move it
+					 * @param {(err?: Error | null) => void} callback when moved
+					 * @returns {void}
+					 */
+					rename(from, to, callback) {
+						// as Windows does when a file there is held open
+						callback(new Error("EPERM: operation not permitted, rename"));
+					}
+				})
+			);
+		compiler.run((err) => {
+			if (err) return done(err);
+			expect(outputFileSystem.readdirSync("/directory").sort()).toEqual([
+				"bundle.js",
+				"stamped.txt"
+			]);
+			expect(
+				outputFileSystem.readFileSync("/directory/stamped.txt", "utf8")
+			).toBe("stamped");
+			done();
+		});
+	});
+
+	it("should keep an immutable asset whose file is on disk", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const volume = new Volume();
+		const outputFileSystem = createFsFromVolume(volume);
+		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ (outputFileSystem)
+			);
+		compiler.run((err, stats) => {
+			if (err) return done(err);
+			const { compilation } = /** @type {import("../../").Stats} */ (stats);
+			// accepted without reading it back
+			expect(compilation.emittedAssets.has("stamped.txt")).toBe(false);
+			expect(compilation.comparedForEmitAssets.has("stamped.txt")).toBe(false);
+			done();
+		});
+	});
+
 	it("should fail when the output file system cannot set the times", (done) => {
 		const webpack = require("../..");
 
