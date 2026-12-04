@@ -6,7 +6,7 @@
 	registers it with a FinalizationRegistry, so a run says which allocation
 	sites produce objects the collector never reclaims.
 
-	  node tooling/ironclad/instrument.js --run <entry>
+	  node tooling/ironclad/instrument.js --run <entry> [--details]
 	  node tooling/ironclad/instrument.js --emit <file>
 
 	Instrumented code allocates differently from the real program — wrapping an
@@ -190,17 +190,18 @@ const functionName = (site) => {
 /**
  * @param {FunctionNode} node function
  * @param {string} name parameter name
- * @returns {boolean} true when `name` is a plain parameter, defaulted or not
+ * @returns {SourceNode | undefined} the parameter's identifier, when `name` is a plain parameter, defaulted or not
  */
-const hasParameter = (node, name) =>
-	node.params.some(
-		(parameter) =>
-			(parameter.type === "Identifier" && parameter.name === name) ||
-			(parameter.type === "AssignmentPattern" &&
-				parameter.left.type === "Identifier" &&
-				parameter.left.name === name)
-	);
-
+const findParameter = (node, name) => {
+	for (const parameter of node.params) {
+		const identifier =
+			parameter.type === "AssignmentPattern" ? parameter.left : parameter;
+		if (identifier.type === "Identifier" && identifier.name === name) {
+			return /** @type {SourceNode} */ (/** @type {unknown} */ (identifier));
+		}
+	}
+	return undefined;
+};
 /**
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
@@ -263,13 +264,15 @@ const transform = (code, file) => {
 		}
 		/** @type {string[]} */
 		const statements = [];
-		const location = site.loc();
 		for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
 			const kind = marker(match[1]);
 			if (kind !== "borrow" && kind !== "borrowMut" && kind !== "move")
 				continue;
 			const parameter = match[2];
-			if (!hasParameter(node, parameter)) continue;
+			const declaration = findParameter(node, parameter);
+			if (!declaration) continue;
+			// Reported where the parameter is declared, next to what its JSDoc says.
+			const location = site.loc(declaration);
 			const lifetime = match[3] || null;
 			const id = runtime.defineLoan({
 				callee: functionName(site),
@@ -423,7 +426,7 @@ const main = async () => {
 	const entry = valueOf("--run");
 	if (!entry) {
 		process.stdout.write(
-			"usage: instrument.js --run <entry> [--include <dir>] | --emit <file>\n"
+			"usage: instrument.js --run <entry> [--include <dir>] [--details] | --emit <file>\n"
 		);
 		process.exitCode = 1;
 		return;
@@ -443,7 +446,13 @@ const main = async () => {
 					dispose: exported.dispose
 				};
 	const result = await runtime.audit(owner);
-	process.stdout.write(`${runtime.formatAudit({ ...result, file: null })}\n`);
+	const problems = runtime.formatProblems({ ...result, file: null });
+	if (problems) process.stdout.write(`${problems}\n`);
+	if (args.includes("--details")) {
+		process.stdout.write(
+			`${problems ? "\n" : ""}${runtime.formatAudit({ ...result, file: null })}\n`
+		);
+	}
 	if (result.violations.length > 0) process.exitCode = 1;
 };
 

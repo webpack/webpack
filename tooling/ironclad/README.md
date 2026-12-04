@@ -8,7 +8,7 @@ produce objects the collector never reclaims.
 **Status: experimental.** Not run by CI; covered by `test/Ironclad.unittest.js`.
 
 ```sh
-node tooling/ironclad/instrument.js --run <entry>      # `--expose-gc` optional
+node tooling/ironclad/instrument.js --run <entry> [--details]   # `--expose-gc` optional
 node tooling/ironclad/instrument.js --emit <file>     # just show the transform
 ```
 
@@ -18,16 +18,21 @@ files are instrumented; it defaults to the entry's directory.
 
 ## What it reports
 
-On a fixture that leaks on purpose:
+Problems, one per line, the way ESLint prints them — exit code `1` when there
+is any:
 
 ```
-leak: 200 objects at 2 sites
+compiler.js
+  13:27  error  `normalizeOptions` wrote through `options` in 3 calls, but `@borrow` is read-only; declare it `@borrowMut` or stop writing  mutated-borrow
+  24:18  error  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it with `@move` or let go of it   kept-borrow
+  65:18  error  3 objects of 3 allocated here outlived the run with no owner; release them, or mark the value `@move` or `'static`          leak
 
-site          kind              marker  allocated  alive after run  alive after dispose  verdict
-app.js:18:13  ObjectExpression  -       100        100              -                    leak
-app.js:18:28  ArrayExpression   -       100        100              -                    leak
-app.js:22:18  ObjectExpression  -       100        0                -                    freed
+✖ 3 problems (3 errors, 0 warnings)
 ```
+
+`--details` adds the counts behind them: per annotated parameter how often it
+was passed, written through, in conflict and still alive, and per allocation site
+how many objects it made and how many are alive after `run()` and `dispose()`.
 
 ## Rules
 
@@ -90,7 +95,7 @@ counted as `unchecked`.
 
 Only what `run()` did is judged; what a module did while loading is not.
 `--run` audits the entry's export — a function, or `{ run, dispose }` — prints
-the same tables the tests snapshot, and exits with `1` when a rule is broken.
+its problems, and exits with `1` when a rule is broken.
 
 ## Lifetime cases
 
