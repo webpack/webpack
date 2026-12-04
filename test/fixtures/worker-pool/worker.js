@@ -20,6 +20,26 @@ module.exports.infoAfter = async (ms) => {
 	return module.exports.info();
 };
 
+/**
+ * @param {Int32Array} flags shared started and release flags
+ * @returns {Promise<{ threadId: number, isMainThread: boolean }>} the thread
+ */
+module.exports.waitForSignal = async (flags) => {
+	Atomics.store(flags, 0, 1);
+	while (Atomics.load(flags, 1) === 0) {
+		await new Promise((resolve) => setTimeout(resolve, 5));
+	}
+	return module.exports.info();
+};
+
+/**
+ * @param {import("../../../lib/worker/protocol").RpcContext} context RPC context
+ * @param {Int32Array} flags shared started and release flags
+ * @returns {Promise<{ threadId: number, isMainThread: boolean }>} the thread
+ */
+module.exports.loaderWaitForSignal = (context, flags) =>
+	module.exports.waitForSignal(flags);
+
 module.exports.fail = () => {
 	const error = new Error("boom");
 	error.code = "E_BOOM";
@@ -90,6 +110,18 @@ const onPoolThread = () => {
 	} catch (_err) {
 		return false;
 	}
+};
+
+/**
+ * @param {Int32Array} flags shared started, release and crash flags
+ * @returns {Promise<{ threadId: number, isMainThread: boolean }>} the retry's thread
+ */
+module.exports.crashAfterSignal = async (flags) => {
+	await module.exports.waitForSignal(flags);
+	if (Atomics.compareExchange(flags, 2, 0, 1) === 0 && onPoolThread()) {
+		process.exit(3);
+	}
+	return module.exports.info();
 };
 
 // Exits only on a pool thread: the main-thread fallback must not end the test process.
