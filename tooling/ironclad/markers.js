@@ -6,9 +6,8 @@
 "use strict";
 
 /**
- * The marker vocabulary, shared by the `ownership` rule and `instrument.js`,
- * so a contract cannot mean two different things depending on which of them
- * read it.
+ * The marker vocabulary, kept apart from `instrument.js` so every tool that
+ * reads markers shares one definition of what each spelling means.
  */
 
 // Every spelling of a marker, mapped to the one the tools use. `ref` and `mut`
