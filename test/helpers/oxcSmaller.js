@@ -229,7 +229,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: collapse_vars/collapse_vars_while",
 			"terser compress: collapse_vars/cond_branch_2",
 			"terser compress: drop-unused/issue_1838",
-			"terser compress: export/name_cache_do_not_mangle_export_let_name",
 			"terser compress: issue-1656/f7",
 			"terser compress: loops/keep_collapse_const_in_own_block_scope_2",
 			"terser compress: reduce_vars/variables_collision_in_immediately_invoked_func",
@@ -1077,10 +1076,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `issue-368` tests cover",
 		["terser compress: issue-368/collapse"]
-	],
-	[
-		"oxc goes further than webpack on what terser's `issue-611` tests cover",
-		["terser compress: issue-611/issue_611"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `parameters` tests cover",
