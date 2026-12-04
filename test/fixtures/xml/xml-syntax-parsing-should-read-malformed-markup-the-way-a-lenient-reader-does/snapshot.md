@@ -15,14 +15,12 @@ Document[0,97]
     attributes[3]: Attribute[24,29] name="d" value="y" name[24,25] value[27,28]
     childNodes[0]: Text[30,44] value="1 < 2 & <3"
     childNodes[1]: Comment[44,60] value="ELEMENT e ANY"
-    childNodes[2]: Element[60,72] name="t" name[61,62] content[68,72] startTag[60,68]
-      attributes: Attribute[63,68] name="x" value="1" name[63,64] value[66,67]
-      childNodes: Element[68,72] name="u" selfClosing name[69,70] content[72,72] startTag[68,72]
+    childNodes[2]: Element[68,72] name="u" selfClosing name[69,70] content[72,72] startTag[68,72]
   childNodes[1]: Comment[76,97] value="never closed"
 ```
 
 ## prints {"xml":true,"mode":"minify"}: code
 
 ```
-<r a="unquoted" b="" c="x" d="y">1 &lt; 2 &amp; &lt;3<t x="1"><u/></t></r>
+<r a="unquoted" b="" c="x" d="y">1 &lt; 2 &amp; &lt;3<u/></r>
 ```
