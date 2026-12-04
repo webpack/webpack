@@ -1345,6 +1345,9 @@ describe("Parser.tokenizer", () => {
 				"unterminated-string"
 			);
 			expect(parseErrorCode(`${message} (1:0)`)).toBe("unterminated-string");
+			expect(parseErrorCode(`${message} (1:0) in a\nb.js`)).toBe(
+				"unterminated-string"
+			);
 		});
 	});
 

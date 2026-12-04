@@ -60510,7 +60510,63 @@ exports[`JavaScript syntax — invariants minify-oxc-syntax-gaps tokenizes: toke
 
 exports[`JavaScript syntax — invariants minify-pair-if-past-alias parses: script 1`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants minify-pair-if-past-alias parses: tree 1`] = `"Program[0,315](body=[FunctionDeclaration[0,128](id=Identifier[9,21](name=\\"useAsService\\") expression=false generator=false async=false params=[Identifier[22,25](name=\\"app\\"),Identifier[27,31](name=\\"name\\")] body=BlockStatement[33,128](body=[IfStatement[36,82](test=BinaryExpression[40,61](left=Identifier[40,44](name=\\"name\\") operator=\\"===\\" right=Literal[49,61](value=\\"serverAuth\\" raw=\\"\\\\\\"serverAuth\\\\\\"\\")) consequent=BlockStatement[63,82](body=[ReturnStatement[67,79](argument=Literal[74,78](value=null raw=\\"null\\"))]) alternate=null),VariableDeclaration[84,106](declarations=[VariableDeclarator[88,105](id=Identifier[88,98](name=\\"useService\\") init=Identifier[101,105](name=\\"name\\"))] kind=\\"var\\"),ReturnStatement[108,126](argument=Identifier[115,125](name=\\"useService\\"))])),FunctionDeclaration[129,235](id=Identifier[138,143](name=\\"check\\") expression=false generator=false async=false params=[Identifier[144,149](name=\\"value\\")] body=BlockStatement[151,235](body=[IfStatement[154,194](test=BinaryExpression[158,169](left=Identifier[158,163](name=\\"value\\") operator=\\"===\\" right=Literal[168,169](value=1 raw=\\"1\\")) consequent=ThrowStatement[171,194](argument=NewExpression[177,193](callee=Identifier[181,186](name=\\"Error\\") arguments=[Literal[187,192](value=\\"one\\" raw=\\"\\\\\\"one\\\\\\"\\")])) alternate=null),VariableDeclaration[196,214](declarations=[VariableDeclarator[200,213](id=Identifier[200,205](name=\\"alias\\") init=Identifier[208,213](name=\\"value\\"))] kind=\\"let\\"),ReturnStatement[216,233](argument=BinaryExpression[223,232](left=Identifier[223,228](name=\\"alias\\") operator=\\"+\\" right=Literal[231,232](value=1 raw=\\"1\\")))])),ExpressionStatement[236,314](expression=CallExpression[236,313](callee=MemberExpression[236,247](object=Identifier[236,243](name=\\"console\\") property=Identifier[244,247](name=\\"log\\") computed=false optional=false) arguments=[CallExpression[248,271](callee=Identifier[248,260](name=\\"useAsService\\") arguments=[Literal[261,262](value=0 raw=\\"0\\"),Literal[264,270](value=\\"auth\\" raw=\\"\\\\\\"auth\\\\\\"\\")] optional=false),CallExpression[273,302](callee=Identifier[273,285](name=\\"useAsService\\") arguments=[Literal[286,287](value=0 raw=\\"0\\"),Literal[289,301](value=\\"serverAuth\\" raw=\\"\\\\\\"serverAuth\\\\\\"\\")] optional=false),CallExpression[304,312](callee=Identifier[304,309](name=\\"check\\") arguments=[Literal[310,311](value=2 raw=\\"2\\")] optional=false)] optional=false))] sourceType=\\"module\\")"`;
+exports[`JavaScript syntax — invariants minify-pair-if-past-alias parses: tree 1`] = `
+"Program[0,315] sourceType=\\"module\\"
+  body[0]: FunctionDeclaration[0,128]
+    id: Identifier[9,21] name=\\"useAsService\\"
+    params[0]: Identifier[22,25] name=\\"app\\"
+    params[1]: Identifier[27,31] name=\\"name\\"
+    body: BlockStatement[33,128]
+      body[0]: IfStatement[36,82]
+        test: BinaryExpression[40,61] operator=\\"===\\"
+          left: Identifier[40,44] name=\\"name\\"
+          right: Literal[49,61] value=\\"serverAuth\\" raw=\\"\\\\\\"serverAuth\\\\\\"\\"
+        consequent: BlockStatement[63,82]
+          body: ReturnStatement[67,79]
+            argument: Literal[74,78] raw=\\"null\\"
+      body[1]: VariableDeclaration[84,106] kind=\\"var\\"
+        declarations: VariableDeclarator[88,105]
+          id: Identifier[88,98] name=\\"useService\\"
+          init: Identifier[101,105] name=\\"name\\"
+      body[2]: ReturnStatement[108,126]
+        argument: Identifier[115,125] name=\\"useService\\"
+  body[1]: FunctionDeclaration[129,235]
+    id: Identifier[138,143] name=\\"check\\"
+    params: Identifier[144,149] name=\\"value\\"
+    body: BlockStatement[151,235]
+      body[0]: IfStatement[154,194]
+        test: BinaryExpression[158,169] operator=\\"===\\"
+          left: Identifier[158,163] name=\\"value\\"
+          right: Literal[168,169] value=1 raw=\\"1\\"
+        consequent: ThrowStatement[171,194]
+          argument: NewExpression[177,193]
+            callee: Identifier[181,186] name=\\"Error\\"
+            arguments: Literal[187,192] value=\\"one\\" raw=\\"\\\\\\"one\\\\\\"\\"
+      body[1]: VariableDeclaration[196,214] kind=\\"let\\"
+        declarations: VariableDeclarator[200,213]
+          id: Identifier[200,205] name=\\"alias\\"
+          init: Identifier[208,213] name=\\"value\\"
+      body[2]: ReturnStatement[216,233]
+        argument: BinaryExpression[223,232] operator=\\"+\\"
+          left: Identifier[223,228] name=\\"alias\\"
+          right: Literal[231,232] value=1 raw=\\"1\\"
+  body[2]: ExpressionStatement[236,314]
+    expression: CallExpression[236,313]
+      callee: MemberExpression[236,247]
+        object: Identifier[236,243] name=\\"console\\"
+        property: Identifier[244,247] name=\\"log\\"
+      arguments[0]: CallExpression[248,271]
+        callee: Identifier[248,260] name=\\"useAsService\\"
+        arguments[0]: Literal[261,262] value=0 raw=\\"0\\"
+        arguments[1]: Literal[264,270] value=\\"auth\\" raw=\\"\\\\\\"auth\\\\\\"\\"
+      arguments[1]: CallExpression[273,302]
+        callee: Identifier[273,285] name=\\"useAsService\\"
+        arguments[0]: Literal[286,287] value=0 raw=\\"0\\"
+        arguments[1]: Literal[289,301] value=\\"serverAuth\\" raw=\\"\\\\\\"serverAuth\\\\\\"\\"
+      arguments[2]: CallExpression[304,312]
+        callee: Identifier[304,309] name=\\"check\\"
+        arguments: Literal[310,311] value=2 raw=\\"2\\""
+`;
 
 exports[`JavaScript syntax — invariants minify-pair-if-past-alias prints {"mode":"minify","compress":{},"mangle":false}: code 1`] = `"function useAsService(app,name){return name===\\"serverAuth\\"?null:name}function check(value){if(value===1)throw Error(\\"one\\");return value+1}console.log(useAsService(0,\\"auth\\"),useAsService(0,\\"serverAuth\\"),check(2));"`;
 

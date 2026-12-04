@@ -40625,7 +40625,19 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped-2 parses: script 1`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped-2 parses: tree 1`] = `"Program[0,36](body=[ExpressionStatement[0,4](expression=CallExpression[0,3](callee=Identifier[0,1](name=\\"a\\") arguments=[] optional=false)),LabeledStatement[5,35](body=LabeledStatement[24,35](body=ExpressionStatement[31,35](expression=CallExpression[31,34](callee=Identifier[31,32](name=\\"b\\") arguments=[] optional=false)) label=Identifier[24,29](name=\\"inner\\")) label=Identifier[5,10](name=\\"outer\\"))] sourceType=\\"module\\")"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped-2 parses: tree 1`] = `
+"Program[0,36] sourceType=\\"module\\"
+  body[0]: ExpressionStatement[0,4]
+    expression: CallExpression[0,3]
+      callee: Identifier[0,1] name=\\"a\\"
+  body[1]: LabeledStatement[5,35]
+    label: Identifier[5,10] name=\\"outer\\"
+    body: LabeledStatement[24,35]
+      label: Identifier[24,29] name=\\"inner\\"
+      body: ExpressionStatement[31,35]
+        expression: CallExpression[31,34]
+          callee: Identifier[31,32] name=\\"b\\""
+`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped-2 prints {"mode":"minify"}: code 1`] = `"a();outer:inner:b();"`;
 

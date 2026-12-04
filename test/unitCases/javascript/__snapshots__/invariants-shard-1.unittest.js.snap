@@ -63498,7 +63498,92 @@ exports[`JavaScript syntax — invariants minify-join-past-unused-label tokenize
 
 exports[`JavaScript syntax — invariants minify-joins-a-dropped-label-body-into-a-sequence parses: script 1`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants minify-joins-a-dropped-label-body-into-a-sequence parses: tree 1`] = `"Program[0,392](body=[LabeledStatement[0,36](body=ExpressionStatement[11,36](expression=CallExpression[11,35](callee=MemberExpression[11,22](object=Identifier[11,18](name=\\"console\\") property=Identifier[19,22](name=\\"log\\") computed=false optional=false) arguments=[Literal[23,34](value=\\"statement\\" raw=\\"\\\\\\"statement\\\\\\"\\")] optional=false)) label=Identifier[0,9](name=\\"statement\\")),ExpressionStatement[37,70](expression=CallExpression[37,69](callee=MemberExpression[37,48](object=Identifier[37,44](name=\\"console\\") property=Identifier[45,48](name=\\"log\\") computed=false optional=false) arguments=[Literal[49,68](value=\\"after a statement\\" raw=\\"\\\\\\"after a statement\\\\\\"\\")] optional=false)),LabeledStatement[71,104](body=BlockStatement[78,104](body=[ExpressionStatement[81,102](expression=CallExpression[81,101](callee=MemberExpression[81,92](object=Identifier[81,88](name=\\"console\\") property=Identifier[89,92](name=\\"log\\") computed=false optional=false) arguments=[Literal[93,100](value=\\"block\\" raw=\\"\\\\\\"block\\\\\\"\\")] optional=false))]) label=Identifier[71,76](name=\\"block\\")),ExpressionStatement[105,134](expression=CallExpression[105,133](callee=MemberExpression[105,116](object=Identifier[105,112](name=\\"console\\") property=Identifier[113,116](name=\\"log\\") computed=false optional=false) arguments=[Literal[117,132](value=\\"after a block\\" raw=\\"\\\\\\"after a block\\\\\\"\\")] optional=false)),LabeledStatement[135,193](body=BlockStatement[143,193](body=[ExpressionStatement[146,168](expression=CallExpression[146,167](callee=MemberExpression[146,157](object=Identifier[146,153](name=\\"console\\") property=Identifier[154,157](name=\\"log\\") computed=false optional=false) arguments=[Literal[158,166](value=\\"joined\\" raw=\\"\\\\\\"joined\\\\\\"\\")] optional=false)),ExpressionStatement[170,191](expression=CallExpression[170,190](callee=MemberExpression[170,181](object=Identifier[170,177](name=\\"console\\") property=Identifier[178,181](name=\\"log\\") computed=false optional=false) arguments=[Literal[182,189](value=\\"block\\" raw=\\"\\\\\\"block\\\\\\"\\")] optional=false))]) label=Identifier[135,141](name=\\"joined\\")),ExpressionStatement[194,230](expression=CallExpression[194,229](callee=MemberExpression[194,205](object=Identifier[194,201](name=\\"console\\") property=Identifier[202,205](name=\\"log\\") computed=false optional=false) arguments=[Literal[206,228](value=\\"after a joined block\\" raw=\\"\\\\\\"after a joined block\\\\\\"\\")] optional=false)),LabeledStatement[231,281](body=BlockStatement[239,281](body=[ExpressionStatement[242,264](expression=CallExpression[242,263](callee=MemberExpression[242,253](object=Identifier[242,249](name=\\"console\\") property=Identifier[250,253](name=\\"log\\") computed=false optional=false) arguments=[Literal[254,262](value=\\"broken\\" raw=\\"\\\\\\"broken\\\\\\"\\")] optional=false)),BreakStatement[266,279](label=Identifier[272,278](name=\\"broken\\"))]) label=Identifier[231,237](name=\\"broken\\")),ExpressionStatement[282,318](expression=CallExpression[282,317](callee=MemberExpression[282,293](object=Identifier[282,289](name=\\"console\\") property=Identifier[290,293](name=\\"log\\") computed=false optional=false) arguments=[Literal[294,316](value=\\"after a broken block\\" raw=\\"\\\\\\"after a broken block\\\\\\"\\")] optional=false)),LabeledStatement[319,355](body=LabeledStatement[326,355](body=ExpressionStatement[333,355](expression=CallExpression[333,354](callee=MemberExpression[333,344](object=Identifier[333,340](name=\\"console\\") property=Identifier[341,344](name=\\"log\\") computed=false optional=false) arguments=[Literal[345,353](value=\\"nested\\" raw=\\"\\\\\\"nested\\\\\\"\\")] optional=false)) label=Identifier[326,331](name=\\"inner\\")) label=Identifier[319,324](name=\\"outer\\")),ExpressionStatement[356,391](expression=CallExpression[356,390](callee=MemberExpression[356,367](object=Identifier[356,363](name=\\"console\\") property=Identifier[364,367](name=\\"log\\") computed=false optional=false) arguments=[Literal[368,389](value=\\"after nested labels\\" raw=\\"\\\\\\"after nested labels\\\\\\"\\")] optional=false))] sourceType=\\"module\\")"`;
+exports[`JavaScript syntax — invariants minify-joins-a-dropped-label-body-into-a-sequence parses: tree 1`] = `
+"Program[0,392] sourceType=\\"module\\"
+  body[0]: LabeledStatement[0,36]
+    label: Identifier[0,9] name=\\"statement\\"
+    body: ExpressionStatement[11,36]
+      expression: CallExpression[11,35]
+        callee: MemberExpression[11,22]
+          object: Identifier[11,18] name=\\"console\\"
+          property: Identifier[19,22] name=\\"log\\"
+        arguments: Literal[23,34] value=\\"statement\\" raw=\\"\\\\\\"statement\\\\\\"\\"
+  body[1]: ExpressionStatement[37,70]
+    expression: CallExpression[37,69]
+      callee: MemberExpression[37,48]
+        object: Identifier[37,44] name=\\"console\\"
+        property: Identifier[45,48] name=\\"log\\"
+      arguments: Literal[49,68] value=\\"after a statement\\" raw=\\"\\\\\\"after a statement\\\\\\"\\"
+  body[2]: LabeledStatement[71,104]
+    label: Identifier[71,76] name=\\"block\\"
+    body: BlockStatement[78,104]
+      body: ExpressionStatement[81,102]
+        expression: CallExpression[81,101]
+          callee: MemberExpression[81,92]
+            object: Identifier[81,88] name=\\"console\\"
+            property: Identifier[89,92] name=\\"log\\"
+          arguments: Literal[93,100] value=\\"block\\" raw=\\"\\\\\\"block\\\\\\"\\"
+  body[3]: ExpressionStatement[105,134]
+    expression: CallExpression[105,133]
+      callee: MemberExpression[105,116]
+        object: Identifier[105,112] name=\\"console\\"
+        property: Identifier[113,116] name=\\"log\\"
+      arguments: Literal[117,132] value=\\"after a block\\" raw=\\"\\\\\\"after a block\\\\\\"\\"
+  body[4]: LabeledStatement[135,193]
+    label: Identifier[135,141] name=\\"joined\\"
+    body: BlockStatement[143,193]
+      body[0]: ExpressionStatement[146,168]
+        expression: CallExpression[146,167]
+          callee: MemberExpression[146,157]
+            object: Identifier[146,153] name=\\"console\\"
+            property: Identifier[154,157] name=\\"log\\"
+          arguments: Literal[158,166] value=\\"joined\\" raw=\\"\\\\\\"joined\\\\\\"\\"
+      body[1]: ExpressionStatement[170,191]
+        expression: CallExpression[170,190]
+          callee: MemberExpression[170,181]
+            object: Identifier[170,177] name=\\"console\\"
+            property: Identifier[178,181] name=\\"log\\"
+          arguments: Literal[182,189] value=\\"block\\" raw=\\"\\\\\\"block\\\\\\"\\"
+  body[5]: ExpressionStatement[194,230]
+    expression: CallExpression[194,229]
+      callee: MemberExpression[194,205]
+        object: Identifier[194,201] name=\\"console\\"
+        property: Identifier[202,205] name=\\"log\\"
+      arguments: Literal[206,228] value=\\"after a joined block\\" raw=\\"\\\\\\"after a joined block\\\\\\"\\"
+  body[6]: LabeledStatement[231,281]
+    label: Identifier[231,237] name=\\"broken\\"
+    body: BlockStatement[239,281]
+      body[0]: ExpressionStatement[242,264]
+        expression: CallExpression[242,263]
+          callee: MemberExpression[242,253]
+            object: Identifier[242,249] name=\\"console\\"
+            property: Identifier[250,253] name=\\"log\\"
+          arguments: Literal[254,262] value=\\"broken\\" raw=\\"\\\\\\"broken\\\\\\"\\"
+      body[1]: BreakStatement[266,279]
+        label: Identifier[272,278] name=\\"broken\\"
+  body[7]: ExpressionStatement[282,318]
+    expression: CallExpression[282,317]
+      callee: MemberExpression[282,293]
+        object: Identifier[282,289] name=\\"console\\"
+        property: Identifier[290,293] name=\\"log\\"
+      arguments: Literal[294,316] value=\\"after a broken block\\" raw=\\"\\\\\\"after a broken block\\\\\\"\\"
+  body[8]: LabeledStatement[319,355]
+    label: Identifier[319,324] name=\\"outer\\"
+    body: LabeledStatement[326,355]
+      label: Identifier[326,331] name=\\"inner\\"
+      body: ExpressionStatement[333,355]
+        expression: CallExpression[333,354]
+          callee: MemberExpression[333,344]
+            object: Identifier[333,340] name=\\"console\\"
+            property: Identifier[341,344] name=\\"log\\"
+          arguments: Literal[345,353] value=\\"nested\\" raw=\\"\\\\\\"nested\\\\\\"\\"
+  body[9]: ExpressionStatement[356,391]
+    expression: CallExpression[356,390]
+      callee: MemberExpression[356,367]
+        object: Identifier[356,363] name=\\"console\\"
+        property: Identifier[364,367] name=\\"log\\"
+      arguments: Literal[368,389] value=\\"after nested labels\\" raw=\\"\\\\\\"after nested labels\\\\\\"\\""
+`;
 
 exports[`JavaScript syntax — invariants minify-joins-a-dropped-label-body-into-a-sequence prints {"mode":"minify","compress":{},"mangle":false}: code 1`] = `"console.log(\\"statement\\"),console.log(\\"after a statement\\"),console.log(\\"block\\"),console.log(\\"after a block\\"),console.log(\\"joined\\"),console.log(\\"block\\"),console.log(\\"after a joined block\\"),console.log(\\"broken\\"),console.log(\\"after a broken block\\"),console.log(\\"nested\\"),console.log(\\"after nested labels\\");"`;
 

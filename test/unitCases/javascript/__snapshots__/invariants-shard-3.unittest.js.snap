@@ -44915,7 +44915,19 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped parses: script 1`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped parses: tree 1`] = `"Program[0,24](body=[ExpressionStatement[0,4](expression=CallExpression[0,3](callee=Identifier[0,1](name=\\"a\\") arguments=[] optional=false)),LabeledStatement[5,23](body=LabeledStatement[12,23](body=ExpressionStatement[19,23](expression=CallExpression[19,22](callee=Identifier[19,20](name=\\"b\\") arguments=[] optional=false)) label=Identifier[12,17](name=\\"inner\\")) label=Identifier[5,10](name=\\"outer\\"))] sourceType=\\"module\\")"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped parses: tree 1`] = `
+"Program[0,24] sourceType=\\"module\\"
+  body[0]: ExpressionStatement[0,4]
+    expression: CallExpression[0,3]
+      callee: Identifier[0,1] name=\\"a\\"
+  body[1]: LabeledStatement[5,23]
+    label: Identifier[5,10] name=\\"outer\\"
+    body: LabeledStatement[12,23]
+      label: Identifier[12,17] name=\\"inner\\"
+      body: ExpressionStatement[19,23]
+        expression: CallExpression[19,22]
+          callee: Identifier[19,20] name=\\"b\\""
+`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped prints {"mode":"minify"}: code 1`] = `"a();outer:inner:b();"`;
 
@@ -53626,7 +53638,35 @@ exports[`JavaScript syntax — invariants minify-dead-update-second tokenizes: t
 
 exports[`JavaScript syntax — invariants minify-empty-call-member parses: script 1`] = `"as the module"`;
 
-exports[`JavaScript syntax — invariants minify-empty-call-member parses: tree 1`] = `"Program[0,133](body=[FunctionDeclaration[0,111](id=Identifier[9,13](name=\\"rect\\") expression=false generator=false async=false params=[] body=BlockStatement[16,111](body=[TryStatement[19,109](block=BlockStatement[23,69](body=[ReturnStatement[27,66](argument=MemberExpression[34,65](object=CallExpression[34,59](callee=FunctionExpression[35,56](id=null expression=false generator=false async=false params=[Identifier[45,52](name=\\"element\\")] body=BlockStatement[54,56](body=[])) arguments=[] optional=false) property=Identifier[60,65](name=\\"width\\") computed=false optional=false))]) handler=CatchClause[70,109](param=Identifier[77,82](name=\\"error\\") body=BlockStatement[84,109](body=[ReturnStatement[88,106](argument=MemberExpression[95,105](object=Identifier[95,100](name=\\"error\\") property=Identifier[101,105](name=\\"name\\") computed=false optional=false))])) finalizer=null)])),ExpressionStatement[112,132](expression=CallExpression[112,131](callee=MemberExpression[112,123](object=Identifier[112,119](name=\\"console\\") property=Identifier[120,123](name=\\"log\\") computed=false optional=false) arguments=[CallExpression[124,130](callee=Identifier[124,128](name=\\"rect\\") arguments=[] optional=false)] optional=false))] sourceType=\\"module\\")"`;
+exports[`JavaScript syntax — invariants minify-empty-call-member parses: tree 1`] = `
+"Program[0,133] sourceType=\\"module\\"
+  body[0]: FunctionDeclaration[0,111]
+    id: Identifier[9,13] name=\\"rect\\"
+    body: BlockStatement[16,111]
+      body: TryStatement[19,109]
+        block: BlockStatement[23,69]
+          body: ReturnStatement[27,66]
+            argument: MemberExpression[34,65]
+              object: CallExpression[34,59]
+                callee: FunctionExpression[35,56]
+                  params: Identifier[45,52] name=\\"element\\"
+                  body: BlockStatement[54,56]
+              property: Identifier[60,65] name=\\"width\\"
+        handler: CatchClause[70,109]
+          param: Identifier[77,82] name=\\"error\\"
+          body: BlockStatement[84,109]
+            body: ReturnStatement[88,106]
+              argument: MemberExpression[95,105]
+                object: Identifier[95,100] name=\\"error\\"
+                property: Identifier[101,105] name=\\"name\\"
+  body[1]: ExpressionStatement[112,132]
+    expression: CallExpression[112,131]
+      callee: MemberExpression[112,123]
+        object: Identifier[112,119] name=\\"console\\"
+        property: Identifier[120,123] name=\\"log\\"
+      arguments: CallExpression[124,130]
+        callee: Identifier[124,128] name=\\"rect\\""
+`;
 
 exports[`JavaScript syntax — invariants minify-empty-call-member prints {"mode":"minify","compress":{},"mangle":false}: code 1`] = `"function rect(){try{return(void 0).width}catch(error){return error.name}}console.log(rect());"`;
 
