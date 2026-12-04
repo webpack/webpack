@@ -1106,6 +1106,379 @@ describe("WorkerPool", () => {
 			await pool.end();
 		});
 
+		it.each([
+			{ warmup: false, key: "b" },
+			{ warmup: true, key: "b" },
+			{ warmup: false, key: undefined },
+			{ warmup: true, key: undefined }
+		])(
+			"dispatches key $key past a busy keyed thread with warmup $warmup",
+			async ({ warmup, key }) => {
+				const pool = createThreadPool({ max: 2 });
+				const buffer = new SharedArrayBuffer(8);
+				const flags = new Int32Array(buffer);
+				/** @type {Promise<CloneableValue>[]} */
+				const calls = [];
+				try {
+					if (warmup) await pool.warmup([TARGET], 2);
+					const first = pool.runJob(TARGET, "waitForSignal", [flags], {
+						key: "a"
+					});
+					calls.push(first);
+					await waitFor(() => Atomics.load(flags, 0) === 1);
+					const second = pool.runJob(TARGET, "info", [], { key: "a" });
+					const other = pool.runJob(TARGET, "info", [], { key });
+					calls.push(second, other);
+					expect(pool.stats).toMatchObject({
+						workers: 2,
+						running: 2,
+						queued: 1
+					});
+					const otherInfo = await other;
+					Atomics.store(flags, 1, 1);
+					const firstInfo = await first;
+					expect(await second).toEqual(firstInfo);
+					expect(otherInfo).not.toEqual(firstInfo);
+				} finally {
+					Atomics.store(flags, 1, 1);
+					const settled = Promise.all(
+						calls.map((call) => call.catch(() => {}))
+					);
+					await pool.end();
+					await settled;
+				}
+			}
+		);
+
+		it.each([false, true])(
+			"keeps shared and bound calls in order with shared first %s",
+			async (sharedFirst) => {
+				const pool = createThreadPool({ max: 1 });
+				const flags = new Int32Array(new SharedArrayBuffer(8));
+				const first = pool.runJob(TARGET, "waitForSignal", [flags], {
+					key: "a"
+				});
+				/** @type {string[]} */
+				const events = [];
+				const order = sharedFirst ? ["shared", "bound"] : ["bound", "shared"];
+				const calls = order.map((name) =>
+					pool
+						.runJob(TARGET, "info", [], {
+							key: name === "bound" ? "a" : undefined
+						})
+						.then(() => events.push(name))
+				);
+				Atomics.store(flags, 1, 1);
+				await Promise.all([first, ...calls]);
+				expect(events).toEqual(order);
+			}
+		);
+
+		it.each([
+			{ crash: false, shared: false },
+			{ crash: false, shared: true },
+			{ crash: true, shared: false },
+			{ crash: true, shared: true }
+		])(
+			"restores bound calls after exit with crash $crash and shared calls $shared",
+			async ({ crash, shared }) => {
+				const pool = createThreadPool({ max: 1 });
+				const flags = new Int32Array(new SharedArrayBuffer(12));
+				/** @type {string[]} */
+				const events = [];
+				const first = pool
+					.runJob(
+						TARGET,
+						crash ? "crashAfterSignal" : "waitForSignal",
+						[flags],
+						{ key: "a" }
+					)
+					.then(() => events.push("first"));
+				const order = shared
+					? ["bound-1", "bound-2", "shared-1", "shared-2"]
+					: ["bound-1", "bound-2"];
+				const calls = order.map((name) =>
+					pool
+						.runJob(TARGET, "info", [], {
+							key: name.startsWith("bound") ? "a" : undefined
+						})
+						.then(() => events.push(name))
+				);
+				expect(pool.stats.queued).toBe(order.length);
+				const released = crash ? Promise.resolve() : pool.release();
+				Atomics.store(flags, 1, 1);
+				await Promise.all([first, ...calls, released]);
+				expect(events).toEqual(
+					crash ? [...order, "first"] : ["first", ...order]
+				);
+				expect(pool.stats).toMatchObject({
+					queued: 0,
+					spawned: 2,
+					crashed: crash ? 1 : 0
+				});
+			}
+		);
+
+		it("does not pack a later loader ahead of an older bound call", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const flags = new Int32Array(new SharedArrayBuffer(8));
+			/** @type {string[]} */
+			const events = [];
+			const first = pool
+				.runJob(TARGET, "loaderWaitForSignal", [flags], {
+					key: "a",
+					rpc: () => undefined
+				})
+				.then(() => events.push("first"));
+			const bound = pool
+				.runJob(TARGET, "info", [], { key: "a" })
+				.then(() => events.push("bound"));
+			const loader = pool
+				.runJob(TARGET, "rpcAdd", [1, 2], { rpc: () => 3 })
+				.then(() => events.push("loader"));
+			try {
+				expect(pool.stats).toMatchObject({ running: 1, queued: 2 });
+			} finally {
+				Atomics.store(flags, 1, 1);
+				await Promise.all([first, bound, loader]);
+			}
+			expect(events).toEqual(["first", "bound", "loader"]);
+		});
+
+		it("runs an earlier queued loader before a later bound call", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const firstFlags = new Int32Array(new SharedArrayBuffer(8));
+			const loaderFlags = new Int32Array(new SharedArrayBuffer(8));
+			const boundFlags = new Int32Array(new SharedArrayBuffer(8));
+			const first = pool.runJob(TARGET, "loaderWaitForSignal", [firstFlags], {
+				key: "a",
+				parallelJobs: 1,
+				rpc: () => undefined
+			});
+			const loader = pool.runJob(TARGET, "loaderWaitForSignal", [loaderFlags], {
+				parallelJobs: 1,
+				rpc: () => undefined
+			});
+			const bound = pool.runJob(TARGET, "waitForSignal", [boundFlags], {
+				key: "a"
+			});
+			try {
+				expect(pool.stats).toMatchObject({ running: 1, queued: 2 });
+				Atomics.store(firstFlags, 1, 1);
+				const firstInfo = await first;
+				await waitFor(() => Atomics.load(loaderFlags, 0) === 1);
+				expect(Atomics.load(boundFlags, 0)).toBe(0);
+				expect(pool.stats).toMatchObject({ running: 1, queued: 1 });
+				Atomics.store(loaderFlags, 1, 1);
+				expect(await loader).toEqual(firstInfo);
+				Atomics.store(boundFlags, 1, 1);
+				expect(await bound).toEqual(firstInfo);
+			} finally {
+				for (const flags of [firstFlags, loaderFlags, boundFlags])
+					Atomics.store(flags, 1, 1);
+				const settled = Promise.all(
+					[first, loader, bound].map((call) => call.catch(() => {}))
+				);
+				await pool.end();
+				await settled;
+			}
+		});
+
+		it.each([false, true])(
+			"keeps different bound keys on one worker in order with crash %s",
+			async (crash) => {
+				const pool = createThreadPool({ max: 1 });
+				const original = await pool.runJob(TARGET, "info", [], { key: "a" });
+				for (const key of ["b", "c"]) {
+					expect(await pool.runJob(TARGET, "info", [], { key })).toEqual(
+						original
+					);
+				}
+				const flags = new Int32Array(new SharedArrayBuffer(12));
+				/** @type {string[]} */
+				const events = [];
+				const first = pool
+					.runJob(
+						TARGET,
+						crash ? "crashAfterSignal" : "waitForSignal",
+						[flags],
+						{ key: "a" }
+					)
+					.then((info) => {
+						events.push("a");
+						return info;
+					});
+				const calls = [
+					first,
+					...["b", "c"].map((key) =>
+						pool.runJob(TARGET, "info", [], { key }).then((info) => {
+							events.push(key);
+							return info;
+						})
+					)
+				];
+				try {
+					expect(pool._workerQueues.size).toBe(1);
+					expect(pool._keys.size).toBe(3);
+					for (const [worker, queue] of pool._workerQueues) {
+						expect(worker.keys.size).toBe(3);
+						expect(queue.queue.length).toBe(1);
+					}
+					expect(pool.stats).toMatchObject({ running: 1, queued: 2 });
+					Atomics.store(flags, 1, 1);
+					const [firstInfo, infoB, infoC] = await Promise.all(calls);
+					expect(infoB).toEqual(infoC);
+					expect(firstInfo).toEqual(infoB);
+					if (crash) expect(infoB).not.toEqual(original);
+					else expect(infoB).toEqual(original);
+					expect(events).toEqual(crash ? ["b", "c", "a"] : ["a", "b", "c"]);
+					expect(pool._keys.size).toBe(3);
+					expect(pool._workerQueues.size).toBe(0);
+					expect(pool.stats).toMatchObject({
+						queued: 0,
+						spawned: crash ? 2 : 1,
+						crashed: crash ? 1 : 0
+					});
+				} finally {
+					Atomics.store(flags, 1, 1);
+					const settled = Promise.all(
+						calls.map((call) => call.catch(() => {}))
+					);
+					await pool.end();
+					await settled;
+				}
+			}
+		);
+
+		it("dispatches the ready bound head while another bound queue still waits", async () => {
+			const pool = createThreadPool({ max: 2 });
+			const flagsA = new Int32Array(new SharedArrayBuffer(8));
+			const flagsB = new Int32Array(new SharedArrayBuffer(8));
+			const firstA = pool.runJob(TARGET, "waitForSignal", [flagsA], {
+				key: "a"
+			});
+			const firstB = pool.runJob(TARGET, "waitForSignal", [flagsB], {
+				key: "b"
+			});
+			const secondA = pool.runJob(TARGET, "info", [], { key: "a" });
+			const secondB = pool.runJob(TARGET, "info", [], { key: "b" });
+			try {
+				expect(pool.stats.queued).toBe(2);
+				Atomics.store(flagsA, 1, 1);
+				expect(await secondA).toEqual(await firstA);
+				expect(pool.stats).toMatchObject({ running: 1, queued: 1 });
+				Atomics.store(flagsB, 1, 1);
+				expect(await secondB).toEqual(await firstB);
+			} finally {
+				Atomics.store(flagsA, 1, 1);
+				Atomics.store(flagsB, 1, 1);
+				const settled = Promise.all(
+					[firstA, firstB, secondA, secondB].map((call) => call.catch(() => {}))
+				);
+				await pool.end();
+				await settled;
+			}
+		});
+
+		it("rejects every bound queue entry when ending", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const flags = new Int32Array(new SharedArrayBuffer(8));
+			const first = pool.runJob(TARGET, "waitForSignal", [flags], {
+				key: "a"
+			});
+			const calls = [1, 2, 3].map(() =>
+				pool.runJob(TARGET, "info", [], { key: "a" })
+			);
+			const rejected = Promise.all(
+				calls.map((call) =>
+					expect(call).rejects.toThrow("The worker pool is ending")
+				)
+			);
+			try {
+				await waitFor(() => Atomics.load(flags, 0) === 1);
+				expect(pool.stats.queued).toBe(3);
+				const ending = pool.end();
+				await rejected;
+				Atomics.store(flags, 1, 1);
+				await Promise.all([ending, first]);
+				expect(pool.stats).toMatchObject({ workers: 0, queued: 0, running: 0 });
+			} finally {
+				Atomics.store(flags, 1, 1);
+				const settled = Promise.all(
+					[first, rejected].map((call) => call.catch(() => {}))
+				);
+				await pool.end();
+				await settled;
+			}
+		});
+
+		it("rejects shared and bound queues together when ending", async () => {
+			const pool = createThreadPool({ max: 1 });
+			const flags = new Int32Array(new SharedArrayBuffer(8));
+			const first = pool.runJob(TARGET, "waitForSignal", [flags], { key: "a" });
+			const calls = [
+				pool.runJob(TARGET, "info", [], { key: "a" }),
+				pool.run(TARGET, "info", []),
+				pool.run(TARGET, "info", [])
+			];
+			const rejected = Promise.all(
+				calls.map((call) =>
+					expect(call).rejects.toThrow("The worker pool is ending")
+				)
+			);
+			try {
+				await waitFor(() => Atomics.load(flags, 0) === 1);
+				expect(pool._workerQueues.size).toBe(1);
+				expect(pool._pending).toBeDefined();
+				expect(pool._queue.length).toBe(1);
+				expect(pool.stats).toMatchObject({ running: 1, queued: 3 });
+				const ending = pool.end();
+				await rejected;
+				expect(pool.stats.queued).toBe(0);
+				expect(pool._workerQueues.size).toBe(0);
+				Atomics.store(flags, 1, 1);
+				await first;
+				await ending;
+				expect(pool.stats).toMatchObject({ workers: 0, running: 0, queued: 0 });
+			} finally {
+				Atomics.store(flags, 1, 1);
+				const settled = Promise.all(
+					[first, rejected].map((call) => call.catch(() => {}))
+				);
+				await pool.end();
+				await settled;
+			}
+		});
+
+		it("binds calls queued before their key first runs to the same thread", async () => {
+			const pool = createThreadPool({ max: 2 });
+			const occupied = new Int32Array(new SharedArrayBuffer(8));
+			const keyed = new Int32Array(new SharedArrayBuffer(8));
+			const busy = [
+				pool.run(TARGET, "waitForSignal", [occupied]),
+				pool.run(TARGET, "waitForSignal", [occupied])
+			];
+			const first = pool.runJob(TARGET, "waitForSignal", [keyed], {
+				key: "a"
+			});
+			const second = pool.runJob(TARGET, "info", [], { key: "a" });
+			try {
+				Atomics.store(occupied, 1, 1);
+				await Promise.all(busy);
+				await waitFor(() => Atomics.load(keyed, 0) === 1);
+				expect(pool.stats).toMatchObject({ running: 1, queued: 1 });
+				Atomics.store(keyed, 1, 1);
+				expect(await second).toEqual(await first);
+			} finally {
+				Atomics.store(keyed, 1, 1);
+				const settled = Promise.all(
+					[first, second].map((call) => call.catch(() => {}))
+				);
+				await pool.end();
+				await settled;
+			}
+		});
+
 		it("runs a keyed call from the main-thread handler of a job with its key", async () => {
 			const pool = createThreadPool({ max: 2 });
 			const value = await pool.runJob(TARGET, "rpcAdd", [2, 3], {
@@ -1671,6 +2044,44 @@ describe("WorkerPool", () => {
 				expect(facades[2]).toBe(facades[3]);
 			} finally {
 				await close(compiler);
+			}
+		});
+
+		it("runs another project's task while a keyed task waits during a build", async () => {
+			const flags = new Int32Array(new SharedArrayBuffer(8));
+			/** @type {Promise<CloneableValue>[]} */
+			const calls = [];
+			const compiler = createCompiler(async (compiler) => {
+				const projectA = compiler.worker(TARGET, {
+					computeWorkerKey: () => "a"
+				});
+				const projectB = compiler.worker(TARGET, {
+					computeWorkerKey: () => "b"
+				});
+				// Exercise two-thread scheduling even on runners with only one CPU.
+				projectA._pool.options.max = 2;
+				const first = projectA.run("waitForSignal", flags);
+				const second = projectA.run("info");
+				const other = projectB.run("info");
+				calls.push(first, second, other);
+				expect(projectA._pool.stats).toMatchObject({
+					workers: 2,
+					running: 2,
+					queued: 1
+				});
+				const otherInfo = await other;
+				Atomics.store(flags, 1, 1);
+				const firstInfo = await first;
+				expect(await second).toEqual(firstInfo);
+				expect(otherInfo).not.toEqual(firstInfo);
+			});
+			try {
+				await run(compiler);
+			} finally {
+				Atomics.store(flags, 1, 1);
+				const settled = Promise.all(calls.map((call) => call.catch(() => {})));
+				await close(compiler);
+				await settled;
 			}
 		});
 
