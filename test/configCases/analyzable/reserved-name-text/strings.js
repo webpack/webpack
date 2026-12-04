@@ -12,3 +12,5 @@ export const shortHash = 'x@@webpackFullHash-8@@y';
 export const inTemplate = `@@webpackFullHash@@`;
 export const inRegExp = /^@@webpackFullHash@@$/;
 export const chunk = "./@@webpackAnalyzableChunk:W1sibGl0ZXJhbCIsIngiXV0@@";
+// Not a name the fill pass replaces, so even raw template text keeps it.
+export const rawOther = String.raw`@@webpackOther`;

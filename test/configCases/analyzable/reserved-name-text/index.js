@@ -67,6 +67,7 @@ it("should keep text in source that spells a stand-in as written", () => {
 	expect(strings.inTemplate).toBe(`${FULL_HASH}@@`);
 	expect(strings.inRegExp.test(`${FULL_HASH}@@`)).toBe(true);
 	expect(strings.chunk).toBe(CHUNK);
+	expect(strings.rawOther).toBe(`${AT}webpackOther`);
 });
 
 it("should still fill the stand-ins webpack writes", async () => {
