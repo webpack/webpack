@@ -187,5 +187,23 @@ module.exports = (env, { testPath }) => [
 				frozen: false
 			})
 		]
+	},
+	{
+		name: "locked-content-changed",
+		...base,
+		entry: "./index.locked-content-changed.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris,
+				// locks content other than the server sends now
+				lockfileLocation: path.join(
+					__dirname,
+					"locked-content-changed.webpack.lock"
+				),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
 	}
 ];
