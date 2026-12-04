@@ -45,12 +45,14 @@ declaration that introduces it:
 | `@move`   | by value  | still alive after the new owner's `dispose()`                   |
 | `'static` | `'static` | freed; such a value is never a leak                             |
 
-**Borrows.** Named on a parameter in the function's JSDoc:
+**Parameters.** Named in the function's JSDoc — Rust moves on `let b = a` and
+when passing by value, so `@move` fits both places:
 
 ```js
 /**
  * @borrow input
  * @borrowMut output
+ * @move child
  * @borrow items 'a
  * @returns {Item} 'a
  */
@@ -60,6 +62,7 @@ declaration that introduces it:
 | ------------ | -------- | ----------------------------------------------------------------------- |
 | `@borrow`    | `&T`     | the function keeps it, writes to it at any depth, or it is mutably lent |
 | `@borrowMut` | `&mut T` | the function keeps it, or anyone else borrows it while it is lent       |
+| `@move`      | `T`      | still alive after the owner's `dispose()`, or moved while borrowed      |
 | `… 'static`  |          | may be kept                                                             |
 | `… 'a`       |          | may be kept when `@returns` names `'a`: it was handed back              |
 
