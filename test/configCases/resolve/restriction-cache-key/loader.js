@@ -26,7 +26,7 @@ module.exports = async function () {
 			extensions: [".js", ".json"],
 			...options
 		});
-		const resolved = await resolve(this.context, "./module").catch(error => {
+		const resolved = await resolve(this.context, "./module").catch((/** @type {Error} */ error) => {
 			expect(error.message).toContain("Can't resolve './module'");
 			return false;
 		});

@@ -729,6 +729,7 @@ const parserNamed = (name) => {
  */
 const compare = async () => {
 	const [, , , name] = process.argv;
+	/** @type {Buffer[]} */
 	const chunks = [];
 	for await (const chunk of process.stdin) chunks.push(chunk);
 	const source = Buffer.concat(chunks).toString("utf8");
@@ -759,6 +760,7 @@ const compare = async () => {
  * @returns {Set<string>} the property names it names
  */
 const propertyNames = (acorn, code, goal, comments) => {
+	/** @type {Set<string>} */
 	const names = new Set();
 	/**
 	 * @param {AstValue} node any node

@@ -4,8 +4,9 @@ const CssModule = require("../../../../lib/css/CssModule");
 const HtmlModule = require("../../../../lib/html/HtmlModule");
 
 /** @import { Configuration } from "../../../../" */
+/** @import NormalModule from "../../../../lib/module/NormalModule.js" */
 
-/** @type {Map<string, { new (...args: EXPECTED_ANY[]): EXPECTED_ANY }>} */
+/** @type {Map<string, abstract new (...args: never[]) => NormalModule>} */
 const expectedClasses = new Map([
 	["css", CssModule],
 	["css/auto", CssModule],

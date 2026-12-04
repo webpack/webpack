@@ -36,7 +36,7 @@ module.exports = {
 							{},
 							{ removeRedundantAttributes: /** @type {"all"} */ ("all") }
 						]
-					}).apply(/** @type {EXPECTED_ANY} */ (compiler));
+					}).apply(compiler);
 				}
 			}
 		]

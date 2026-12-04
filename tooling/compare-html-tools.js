@@ -1193,6 +1193,7 @@ const TREE_READERS = new Map([
  * @returns {string[]} the entries the output has fewer of
  */
 const missing = (before, after, empty) => {
+	/** @type {string[]} */
 	const out = [];
 	for (const [key, count] of before) {
 		const left = after.get(key) || 0;

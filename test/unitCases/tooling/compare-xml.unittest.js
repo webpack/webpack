@@ -1,8 +1,26 @@
 "use strict";
 
-const mockOptimize = jest.fn((/** @type {string} */ xml) => ({ data: xml }));
-const mockLoad = jest.fn(() => ({ optimize: mockOptimize }));
+/**
+ * A node of the `@xmldom/xmldom` stand-in, linked to its first child and next sibling.
+ * @typedef {{ nodeType: number, nodeName?: string, name?: string, target?: string, data?: string, publicId?: string, systemId?: string, attributes?: { name: string, value: string }[], firstChild?: DomNode | null, nextSibling?: DomNode | null }} DomNode
+ */
+/**
+ * A node of the htmlparser2 stand-in.
+ * @typedef {{ type: string, name?: string, data?: string, attribs?: Record<string, string>, children?: HandledNode[] }} HandledNode
+ */
+/**
+ * What the stand-in `loaderFor` loads: svgo, a manifest, or a parser.
+ * @typedef {{ optimize: typeof mockOptimize } | { main: string } | { DOMParser: new () => { parseFromString: () => { firstChild: DomNode | null } } } | { parseDocument: () => { children: HandledNode[] } } | undefined} LoadedPackage
+ */
 
+/** @type {jest.Mock<{ data: string }, [string], void>} */
+const mockOptimize = jest.fn((/** @type {string} */ xml) => ({ data: xml }));
+/** @type {jest.Mock<LoadedPackage, [string], void>} */
+const mockLoad = jest.fn((/** @type {string} */ _name) => ({
+	optimize: mockOptimize
+}));
+
+/** @type {jest.Mock<Promise<string>, [], void>} */
 const installed = jest.fn(() => Promise.resolve("xml-tool-comparison"));
 
 // A real install would `npm ci` the corpus into a contributor's cache, and
@@ -218,8 +236,8 @@ describe("the XML tool comparison — agreeing with @rgrove/parse-xml", () => {
 	};
 
 	/**
-	 * @param {EXPECTED_ANY[]} children DOM nodes
-	 * @returns {EXPECTED_ANY} a node holding them as siblings
+	 * @param {DomNode[]} children DOM nodes
+	 * @returns {{ firstChild: DomNode | null }} a node holding them as siblings
 	 */
 	const dom = (children) => {
 		children.forEach((child, i) => {
@@ -250,6 +268,7 @@ describe("the XML tool comparison — agreeing with @rgrove/parse-xml", () => {
 	]);
 
 	// What htmlparser2 builds for it in `xmlMode`, a doctype kept as a directive.
+	/** @type {{ children: HandledNode[] }} */
 	const handled = {
 		children: [
 			{ type: "directive", name: "?xml", data: '?xml version="1.0"?' },
@@ -290,9 +309,9 @@ describe("the XML tool comparison — agreeing with @rgrove/parse-xml", () => {
 			entry
 		);
 		mockLoad.mockImplementation(
-			/** @type {EXPECTED_ANY} */ (
-				(/** @type {string} */ name) =>
-					({
+			/** @type {(name: string) => LoadedPackage} */ (
+				(name) =>
+					/** @type {Record<string, LoadedPackage>} */ ({
 						"@rgrove/parse-xml/package.json": { main },
 						"@xmldom/xmldom": {
 							DOMParser: class {
@@ -361,11 +380,8 @@ describe("the XML tool comparison — the entities a DTD declares", () => {
 			path.join(CACHE, "node_modules", "@rgrove/parse-xml"),
 			entry
 		);
-		mockLoad.mockImplementation(
-			/** @type {EXPECTED_ANY} */ (
-				(/** @type {string} */ name) =>
-					name === "@rgrove/parse-xml/package.json" ? { main } : undefined
-			)
+		mockLoad.mockImplementation((name) =>
+			name === "@rgrove/parse-xml/package.json" ? { main } : undefined
 		);
 	});
 

@@ -19,7 +19,8 @@ class RejectWithString {
 						if (!/rejected/.test(resolveData.request)) return callback();
 
 						// The literal is the point: a tap may fail with anything.
-						callback(/** @type {EXPECTED_ANY} */ ("the tap gave up"));
+						// @ts-expect-error a string, not an `Error`, on purpose
+						callback("the tap gave up");
 					}
 				);
 			}

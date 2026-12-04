@@ -712,6 +712,7 @@ const fingerprint = (parseXml, xml) => {
  * @returns {string[]} the entries the output has fewer of
  */
 const missing = (before, after) => {
+	/** @type {string[]} */
 	const out = [];
 	for (const [key, count] of before) {
 		const left = after.get(key) || 0;

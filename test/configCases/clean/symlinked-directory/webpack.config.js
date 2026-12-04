@@ -5,7 +5,7 @@ const path = require("path");
 const rimraf = require("rimraf");
 const { RawSource } = require("webpack-sources");
 
-/** @import { Configuration, Compiler, OutputFileSystem } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv, Compiler, OutputFileSystem } from "../../../../" */
 
 const PLUGIN_NAME = "CleanSymlinkedDirectoryPlugin";
 
@@ -24,7 +24,7 @@ const VARIANTS = [
 	{ name: "none", without: ["lstat", "readlink"] }
 ];
 
-/** @type {(env: unknown, options: { testPath: string }) => Configuration[]} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration[]} */
 module.exports = (env, { testPath }) =>
 	VARIANTS.map(({ name, without }) => {
 		const outputPath = path.join(testPath, name, "dist");
@@ -48,17 +48,21 @@ module.exports = (env, { testPath }) =>
 				 */
 				(compiler) => {
 					let firstBuild = true;
-					const base =
-						/** @type {Record<string, EXPECTED_ANY>} */
-						(/** @type {unknown} */ (compiler.outputFileSystem));
-					/** @type {Record<string, EXPECTED_ANY>} */
+					const base = /** @type {OutputFileSystem} */ (
+						compiler.outputFileSystem
+					);
+					/** @type {Partial<OutputFileSystem>} */
 					const outputFileSystem = {};
-					for (const key of Object.keys(base)) {
-						if (!without.includes(key)) outputFileSystem[key] = base[key];
+					for (const key of /** @type {(keyof OutputFileSystem)[]} */ (
+						Object.keys(base)
+					)) {
+						if (!without.includes(key)) {
+							Object.assign(outputFileSystem, { [key]: base[key] });
+						}
 					}
-					compiler.outputFileSystem =
-						/** @type {OutputFileSystem} */
-						(/** @type {unknown} */ (outputFileSystem));
+					compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
+						outputFileSystem
+					);
 					compiler.hooks.environment.tap(PLUGIN_NAME, () => {
 						rimraf.sync(path.join(testPath, name));
 						for (const directory of ["used", "unused"]) {

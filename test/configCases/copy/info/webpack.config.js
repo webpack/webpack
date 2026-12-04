@@ -2,7 +2,7 @@
 
 const { CopyPlugin } = require("../../../../");
 
-/** @import { Compiler, Configuration } from "../../../../" */
+/** @import { Compiler, Configuration, KnownAssetInfo } from "../../../../" */
 
 const PLUGIN_NAME = "AssertCopyInfo";
 
@@ -24,17 +24,16 @@ class AssertCopyInfo {
 				},
 				() => {
 					/**
+					 * @template {keyof KnownAssetInfo} K
 					 * @param {string} name name of the asset
-					 * @param {string} key key of the asset info
-					 * @param {unknown} value expected value
+					 * @param {K} key key of the asset info
+					 * @param {KnownAssetInfo[K]} value expected value
 					 * @returns {void}
 					 */
 					const expectInfo = (name, key, value) => {
 						const asset = compilation.getAsset(name);
 						if (!asset) throw new Error(`'${name}' was not copied`);
-						const actual = /** @type {Record<string, unknown>} */ (asset.info)[
-							key
-						];
+						const actual = /** @type {KnownAssetInfo} */ (asset.info)[key];
 						if (actual !== value) {
 							throw new Error(
 								`'${name}' has '${key}' of '${String(actual)}', not '${String(

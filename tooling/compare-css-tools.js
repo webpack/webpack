@@ -872,6 +872,7 @@ const TOOLS = [
  * @returns {Set<string>} the classes it matches on
  */
 const classSelectors = (postcss, selectorParser, css) => {
+	/** @type {Set<string>} */
 	const set = new Set();
 	const collect = selectorParser((root) => {
 		root.walkClasses((node) => {

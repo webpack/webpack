@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @import { Configuration, Compiler } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv, Compiler } from "../../../../" */
 
 const PLUGIN_NAME = "WriteGlobFilesPlugin";
 const WRITTEN_AT = new Date("2020-01-01T00:00:00Z");
@@ -11,7 +11,7 @@ const WRITTEN_AT = new Date("2020-01-01T00:00:00Z");
 // Windows names cannot hold "*" or "?", so the files are written before the build.
 const FILE_NAMES = ["a.js", "b?c.js"];
 
-/** @type {(env: unknown, options: { testPath: string }) => Configuration} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration} */
 module.exports = (env, { testPath }) => {
 	const root = path.join(testPath, "files");
 	const directory = path.join(root, "x*");

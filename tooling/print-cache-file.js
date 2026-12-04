@@ -8,17 +8,20 @@ const Serializer = require("../lib/serialization/Serializer");
 const SerializerMiddleware = require("../lib/serialization/SerializerMiddleware");
 
 /** @import { PrimitiveSerializableType } from "../lib/serialization/types.js" */
+/** @import { Context } from "../lib/serialization/FileMiddleware.js" */
 
 /** @typedef {{ size: number, lazySize: number }} SizeInfo */
 
 const binaryMiddleware = new BinaryMiddleware();
 
 // reading a cache hashes nothing, so the hash function is never used
+/** @type {Serializer<PrimitiveSerializableType[], null, Context>} */
 const serializer = new Serializer([
 	binaryMiddleware,
 	new FileMiddleware(fs, "xxhash64")
 ]);
 
+/** @type {Serializer<(Buffer | (() => Promise<Buffer[]>))[], null, Context>} */
 const rawSerializer = new Serializer([new FileMiddleware(fs, "xxhash64")]);
 
 /** @type {(SizeInfo | undefined)[]} */
@@ -75,8 +78,11 @@ const printData = async (data, indent) => {
 		}
 		return;
 	}
+	/** @type {Map<number, string>} */
 	const referencedValues = new Map();
+	/** @type {Map<number, number>} */
 	const referencedValuesCounters = new Map();
+	/** @type {Map<number, string>} */
 	const referencedTypes = new Map();
 	let currentReference = 0;
 	let currentTypeReference = 0;

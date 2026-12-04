@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv } from "../../../../" */
 
 /**
  * Writes a module into a directory whose name ends in `*` and a marker, so
@@ -31,7 +31,7 @@ const writeModule = (root, marker, name) => {
 
 // A chunk holding an html module resolves the html markers; a module header
 // comment naming a marker directory has to stay closed.
-/** @type {(env: unknown, options: { testPath: string }) => Configuration} */
+/** @type {(env: ConfigurationEnv | undefined, options: { testPath: string }) => Configuration} */
 module.exports = (env, { testPath }) => {
 	// The output directory is emptied before the build, so the modules sit beside it.
 	const root = `${testPath}-src`;

@@ -78,7 +78,7 @@ const exists = (file) =>
 /**
  * @param {string} command executable
  * @param {string[]} args its arguments
- * @param {object=} options spawn options
+ * @param {import("child_process").SpawnOptions=} options spawn options
  * @returns {Promise<void>} resolves when it exits cleanly
  */
 const run = (command, args, options) =>
@@ -477,6 +477,7 @@ const measure = async (tools) => {
 		(entry) => entry.name === name && entry.stage === stage
 	);
 	if (tool === undefined) throw new Error(`unknown ${stage} tool ${name}`);
+	/** @type {Buffer[]} */
 	const chunks = [];
 	for await (const chunk of process.stdin) chunks.push(chunk);
 	const source = Buffer.concat(chunks).toString("utf8");

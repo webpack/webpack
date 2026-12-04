@@ -2,6 +2,17 @@
 
 const CACHE_NAME = "css-tool-comparison";
 
+/** @typedef {{ start: { offset: number }, end: { offset: number } }} StandInLocation */
+/** @typedef {{ loc: StandInLocation }} StandInLocated */
+/**
+ * A css-tree node as the stand-in hands it over, with what is read off it.
+ * @typedef {{ type: "Rule", prelude: StandInLocated, block: { children: StandInNode[] }, loc?: StandInLocation }
+ * | { type: "Atrule", name: string, prelude: StandInLocated | null, block: { children: StandInNode[] } | StandInLocated | null }
+ * | { type: "Declaration", property: string, important: boolean | string, value: StandInLocated, loc?: StandInLocation }
+ * | { type: "Raw", loc: StandInLocation }} StandInNode
+ */
+
+/** @type {jest.Mock<Promise<string>, [], void>} */
 const installed = jest.fn(() => Promise.resolve(CACHE_NAME));
 
 // A real install would `npm ci` the corpus into a contributor's cache, and every
@@ -303,8 +314,8 @@ describe("compare-css-tools — agreeing with css-tree", () => {
 
 	/**
 	 * @param {string} prelude a rule's prelude
-	 * @param {EXPECTED_ANY[]} children what its block holds
-	 * @returns {EXPECTED_ANY} a css-tree rule
+	 * @param {StandInNode[]} children what its block holds
+	 * @returns {StandInNode} a css-tree rule
 	 */
 	const rule = (prelude, children) => ({
 		type: "Rule",
@@ -314,8 +325,8 @@ describe("compare-css-tools — agreeing with css-tree", () => {
 
 	/**
 	 * What css-tree builds for the stylesheet, where it read `.b{x:y}`.
-	 * @param {EXPECTED_ANY} nested the node standing for `.b{x:y}`
-	 * @returns {EXPECTED_ANY} the css-tree stylesheet
+	 * @param {StandInNode} nested the node standing for `.b{x:y}`
+	 * @returns {{ children: StandInNode[] }} the css-tree stylesheet
 	 */
 	const parsed = (nested) => ({
 		children: [
@@ -433,7 +444,7 @@ describe("compare-css-tools — agreeing with css-tree", () => {
 	/**
 	 * A css-tree that answers each parse from a table, keyed by the context
 	 * it is asked for and the offset it starts at.
-	 * @param {Record<string, EXPECTED_ANY[]>} answers the nodes each parse returns
+	 * @param {Record<string, StandInNode[]>} answers the nodes each parse returns
 	 */
 	const answering = (answers) => {
 		mockCssTree.parse.mockImplementation(
@@ -657,7 +668,7 @@ describe("compare-css-tools — agreeing with css-tree", () => {
 		/**
 		 * @param {string} property a declaration's name, as written
 		 * @param {string} value its value, written once in the source
-		 * @returns {EXPECTED_ANY} the css-tree declaration
+		 * @returns {StandInNode} the css-tree declaration
 		 */
 		const declared = (property, value) => ({
 			type: "Declaration",

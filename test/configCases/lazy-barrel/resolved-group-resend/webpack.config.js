@@ -2,7 +2,7 @@
 
 const createLazyMakeTest = require("../_helpers/createLazyMakeTest");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Configuration, Dependency } from "../../../../" */
 
 /** @type {(concatenateModules: boolean) => Configuration} */
 const config = (concatenateModules) => ({
@@ -21,6 +21,7 @@ const config = (concatenateModules) => ({
 				compilation.hooks.finishModules.tap("Test", (modules) => {
 					const { moduleGraph } = compilation;
 					for (const module of modules) {
+						/** @type {Set<Dependency>} */
 						const seen = new Set();
 						for (const connection of moduleGraph.getOutgoingConnections(
 							module

@@ -6,7 +6,7 @@ const path = require("path");
 const rimraf = require("rimraf");
 const webpack = require("../../../../");
 
-/** @import { Configuration, Compiler, Compilation } from "../../../../" */
+/** @import { Configuration, ConfigurationEnv, Compiler, Compilation } from "../../../../" */
 
 const PLUGIN_NAME = "OutputInsideFromTest";
 
@@ -60,7 +60,7 @@ const ignoreHook = (ignore) => (compiler) => {
 	});
 };
 
-/** @type {(env: unknown, argv: { testPath: string }) => Configuration[]} */
+/** @type {(env: ConfigurationEnv | undefined, argv: { testPath: string }) => Configuration[]} */
 module.exports = (env, { testPath }) => {
 	// laid out outside the repository, as the builds write into them
 	const ignored = createProject(`${testPath}-ignored`);

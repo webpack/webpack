@@ -2,7 +2,24 @@
 
 const ConcatenatedModule = require("../../../../lib/optimize/ConcatenatedModule");
 
-/** @import { Compilation, Module, ModuleGraph, Configuration } from "../../../../types.d.ts" */
+/** @import { Compilation, Module, ModuleGraph, ModuleGraphConnection, Configuration } from "../../../../types.d.ts" */
+/** @import { RuntimeSpec } from "../../../../lib/util/runtime.js" */
+
+/**
+ * The internals of `ConcatenatedModule` the case reaches into.
+ * @typedef {{
+ * rootModule: Module,
+ * _modules: Set<Module>,
+ * _runtime: RuntimeSpec,
+ * _createConcatenationList: (rootModule: Module, modulesSet: Set<Module>, runtime: RuntimeSpec, moduleGraph: ModuleGraph) => { module: Module }[],
+ * }} ConcatenatedModuleInternals
+ */
+
+/**
+ * @param {Module} candidate a module of the compilation
+ * @returns {candidate is Module & ConcatenatedModuleInternals} true when it is a concatenated module
+ */
+const isConcatenated = (candidate) => candidate instanceof ConcatenatedModule;
 
 /** @type {Configuration} */
 module.exports = {
@@ -19,12 +36,8 @@ module.exports = {
 			const handler = (compilation) => {
 				compilation.hooks.afterSeal.tap("testcase", () => {
 					const concatenated =
-						/** @type {EXPECTED_ANY} */
-						(
-							[...compilation.modules].find(
-								(m) => m instanceof ConcatenatedModule
-							)
-						);
+						/** @type {Module & ConcatenatedModuleInternals} */
+						([...compilation.modules].find(isConcatenated));
 					expect(concatenated).toBeDefined();
 					const moduleGraph = compilation.moduleGraph;
 
@@ -36,7 +49,7 @@ module.exports = {
 						const graph = Object.create(moduleGraph);
 						/**
 						 * @param {Module} module module
-						 * @returns {EXPECTED_ANY[]} outgoing connections
+						 * @returns {ModuleGraphConnection[]} outgoing connections
 						 */
 						graph.getOutgoingConnections = (module) => {
 							const connections = [

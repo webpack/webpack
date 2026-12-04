@@ -5,7 +5,7 @@ const path = require("path");
 const createWatchMutation = require("../../../helpers/createWatchMutation");
 const currentWatchStep = require("../../../helpers/currentWatchStep");
 
-/** @import { Configuration } from "webpack" */
+/** @import { Configuration, ConfigurationEnv } from "webpack" */
 
 /** @typedef {{ testPath: string }} TestOptions */
 
@@ -13,7 +13,7 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
  * Step 1's stale build is followed by one more watch build, which rebuilds
  * `value.js`; the fresh compilation comparing the stale one waits for it, so
  * it always ends while that comparison is pending.
- * @param {unknown} env environment
+ * @param {ConfigurationEnv | undefined} env environment
  * @param {TestOptions} options test paths
  * @returns {Configuration} watch configuration
  */
@@ -47,9 +47,11 @@ module.exports = (env, { testPath }) => {
 					});
 					compiler.hooks.run.tapPromise("LateBuild", async () => {
 						while (currentWatchStep.step === "1" && !fs.existsSync(marker)) {
-							await new Promise((resolve) => {
-								setTimeout(resolve, 10);
-							});
+							await /** @type {Promise<void>} */ (
+								new Promise((resolve) => {
+									setTimeout(resolve, 10);
+								})
+							);
 						}
 					});
 				}

@@ -31,6 +31,7 @@ const {
 } = require("../../../tooling/generate-css-data");
 
 /** @import { SyntaxNode } from "../../../tooling/generate-css-data" */
+/** @typedef {{ initial: string | string[], syntax: string }} MdnProperty an `mdn-data` property, as far as generation reads it */
 
 /**
  * A one-line spelling of a parsed tree, so a case states the shape it expects
@@ -1002,7 +1003,7 @@ describe("CssValueSyntax", () => {
 			[
 				"a supplemented initial the dataset now states itself",
 				"text-align",
-				(/** @type {EXPECTED_ANY} */ entry) => {
+				(/** @type {MdnProperty} */ entry) => {
 					entry.initial = "start";
 				},
 				/drop it from SUPPLEMENT\.initialValueKeywords/
@@ -1010,7 +1011,7 @@ describe("CssValueSyntax", () => {
 			[
 				"a slot keyword the dataset no longer accepts",
 				"flex-wrap",
-				(/** @type {EXPECTED_ANY} */ entry) => {
+				(/** @type {MdnProperty} */ entry) => {
 					entry.syntax = "nowrap | [ wrap | wrap-reverse ]";
 				},
 				/unmergeableSlotKeywords: flex-wrap does not accept balance/
@@ -1018,10 +1019,9 @@ describe("CssValueSyntax", () => {
 		])("fails generation on %s", async (_why, name, stale, message) => {
 			// A `SUPPLEMENT` entry states what no dataset does; once one does, the
 			// entry is stale and generation has to say so rather than emit it twice.
-			const properties =
-				/** @type {Record<string, { initial: string | string[], syntax: string }>} */ (
-					/** @type {unknown} */ (require("mdn-data/css/properties.json"))
-				);
+			const properties = /** @type {Record<string, MdnProperty>} */ (
+				require("mdn-data/css/properties.json")
+			);
 
 			const entry = properties[name];
 			const before = { ...entry };

@@ -3,7 +3,11 @@
 const path = require("path");
 const { Volume, createFsFromVolume } = require("memfs");
 
-/** @import { Compiler, Configuration, Compilation, InputFileSystem } from "../../../../" */
+/** @import { Compiler, Configuration, Compilation, InputFileSystem, OutputFileSystem } from "../../../../" */
+
+/** @typedef {undefined | null | BufferEncoding | { encoding?: BufferEncoding | null, flag?: string }} ReadFileOptions */
+/** @typedef {(err: null | NodeJS.ErrnoException, result?: string | Buffer) => void} ReadFileCallback */
+/** @typedef {(file: string, ...args: (ReadFileOptions | ReadFileCallback)[]) => void} ReadFile `readFile` with its options and callback passed through */
 
 // long enough for every other read of a small case to finish first
 const DELAY = 20;
@@ -25,25 +29,29 @@ const build = (compiler, options, delayed) =>
 			plugins: []
 		});
 		const volume = new Volume();
-		child.outputFileSystem = /** @type {EXPECTED_ANY} */ (
+		child.outputFileSystem = /** @type {OutputFileSystem} */ (
 			createFsFromVolume(volume)
 		);
 		const inputFileSystem = /** @type {InputFileSystem} */ (
 			child.inputFileSystem
 		);
-		const readFile = inputFileSystem.readFile;
+		const readFile = /** @type {ReadFile} */ (inputFileSystem.readFile);
 		inputFileSystem.readFile = /** @type {InputFileSystem["readFile"]} */ (
 			/**
 			 * @param {string} file file to read
-			 * @param {...EXPECTED_ANY} args options and callback
+			 * @param {...(ReadFileOptions | ReadFileCallback)} args options and callback
 			 */
 			(file, ...args) => {
 				if (file === delayed) {
-					const callback = args[args.length - 1];
-					args[args.length - 1] = (/** @type {EXPECTED_ANY[]} */ ...result) =>
+					const callback = /** @type {ReadFileCallback} */ (
+						args[args.length - 1]
+					);
+					/** @type {(...result: Parameters<ReadFileCallback>) => NodeJS.Timeout} */
+					const delayedCallback = (...result) =>
 						setTimeout(() => callback(...result), DELAY);
+					args[args.length - 1] = delayedCallback;
 				}
-				/** @type {EXPECTED_FUNCTION} */ (readFile).call(
+				readFile.call(
 					inputFileSystem,
 					file,
 					...args

@@ -37,6 +37,7 @@ class VerifyAdditionalAssetsPlugin {
 		compiler.hooks.compilation.tap(
 			"VerifyAdditionalAssetsPlugin",
 			(compilation) => {
+				/** @type {Set<string>} */
 				const alreadySeenAssets = new Set();
 				compilation.hooks.processAssets.tap(
 					{
@@ -76,6 +77,7 @@ class HtmlPlugin {
 				},
 				() => {
 					const publicPath = compilation.outputOptions.publicPath;
+					/** @type {string[]} */
 					const files = [];
 					for (const name of this.entrypoints) {
 						for (const file of /** @type {Entrypoint} */ (

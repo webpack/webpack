@@ -2,6 +2,9 @@
 
 const CACHE_NAME = "js-tool-comparison";
 
+/** @typedef {typeof import("../../../tooling/compare-js-tools")} CompareJsTools */
+
+/** @type {jest.Mock<Promise<string>, [], void>} */
 const installed = jest.fn(() => Promise.resolve(CACHE_NAME));
 
 // The corpus install is the one thing the dispatch must reach without the
@@ -57,11 +60,11 @@ describe("the JavaScript tool comparison — a program cut short", () => {
 
 	describe("with a parser reading a cut program differently", () => {
 		/**
-		 * @param {(source: string) => EXPECTED_ANY} parse the stand-in parser
+		 * @param {(source: string) => Pick<import("estree").Program, "type" | "body">} parse the stand-in parser
 		 * @returns {typeof cutDifference} the relation reading with it
 		 */
 		const withParser = (parse) => {
-			/** @type {EXPECTED_ANY} */
+			/** @type {CompareJsTools | undefined} */
 			let isolated;
 			jest.isolateModules(() => {
 				jest.doMock("../../helpers/javascriptParse", () => ({
@@ -71,7 +74,7 @@ describe("the JavaScript tool comparison — a program cut short", () => {
 				isolated = require("../../../tooling/compare-js-tools");
 			});
 			jest.unmock("../../helpers/javascriptParse");
-			return isolated.cutDifference;
+			return /** @type {CompareJsTools} */ (isolated).cutDifference;
 		};
 
 		it("should report a tree where acorn refuses the program", () => {

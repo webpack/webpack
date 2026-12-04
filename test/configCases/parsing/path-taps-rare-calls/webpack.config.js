@@ -8,6 +8,7 @@ const acorn = require("acorn");
  * 	ParseResult
  * } from "../../../../lib/javascript/JavascriptParser.js"
  */
+/** @import { Comment as AcornComment } from "acorn" */
 /** @import { Configuration } from "../../../../" */
 
 /**
@@ -17,16 +18,19 @@ const acorn = require("acorn");
  * @returns {ParseResult} parse result
  */
 const parse = (code, options) => {
-	/** @type {ParseResult["comments"]} */
+	/** @type {AcornComment[]} */
 	const comments = [];
 	const ast = acorn.parse(code, {
 		sourceType: options.sourceType,
 		ecmaVersion: "latest",
 		ranges: true,
 		allowHashBang: true,
-		onComment: /** @type {EXPECTED_ANY} */ (comments)
+		onComment: comments
 	});
-	return { ast: /** @type {ParseResult["ast"]} */ (ast), comments };
+	return {
+		ast: /** @type {ParseResult["ast"]} */ (ast),
+		comments: /** @type {ParseResult["comments"]} */ (comments)
+	};
 };
 
 /**
