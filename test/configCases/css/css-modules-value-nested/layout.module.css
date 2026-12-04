@@ -1,0 +1,22 @@
+@value md as tablet, gap, mdUp as tabletUp, missing from "./breakpoints.module.css";
+@value lg: 1000px;
+@value between: (min-width: tablet) and (max-width: lg);
+@value spacing: calc(gap * 2) gap;
+@value reexported: tabletUp;
+@value unresolved: calc(missing + gap);
+@value spacingAlias: spacing;
+@value urlUntouched: url(gap) url(between);
+
+@media between {
+	.betweenRule {
+		color: red;
+	}
+}
+
+.spacingRule {
+	margin: spacing;
+}
+
+:export {
+	exportedSpacing: spacing;
+}
