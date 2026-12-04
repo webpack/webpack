@@ -7,7 +7,7 @@ module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		const state = { i }; // kept
 		timers.push(
-			setInterval(() => {
+			setInterval(() => { // kept
 				state.i++;
 			}, 60000)
 		);

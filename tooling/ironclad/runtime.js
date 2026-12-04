@@ -120,6 +120,47 @@ const report = () => {
 };
 
 /**
+ * @returns {number[]} allocations per site so far, to tell a run's apart from the load's
+ */
+const checkpoint = () => sites.map((site) => site.allocated);
+
+/**
+ * @typedef {object} Violation
+ * @property {Site} site where the surviving objects were allocated
+ * @property {"leak" | "borrow" | "move"} rule the contract they break
+ * @property {number} survived how many are still alive
+ */
+
+/**
+ * Contracts over sites allocated only after `baseline`: once a run is over, an
+ * unmarked survivor leaked and a `@borrow` one was kept by its borrower; once the
+ * owner is disposed, a `@move` survivor was never released.
+ * @param {number[]} baseline `checkpoint()` taken before the run
+ * @param {"run" | "dispose"} stage which point of the owner's life this is
+ * @returns {Violation[]} every site that breaks its contract
+ */
+const violations = (baseline, stage) => {
+	/** @type {Violation[]} */
+	const found = [];
+	for (const [id, site] of sites.entries()) {
+		// The module itself keeps what it made while loading.
+		if (baseline[id] > 0) continue;
+		const survived = site.allocated - site.finalized;
+		if (survived === 0) continue;
+		/** @type {Violation["rule"] | null} */
+		let rule = null;
+		if (stage === "run") {
+			if (site.declared === null) rule = "leak";
+			else if (site.declared === "borrow") rule = "borrow";
+		} else if (site.declared === "move") {
+			rule = "move";
+		}
+		if (rule !== null) found.push({ site, rule, survived });
+	}
+	return found;
+};
+
+/**
  * @param {number=} limit how many sites to list
  * @returns {string} the survival table, worst first
  */
@@ -145,4 +186,13 @@ const format = (limit = 25) => {
 	return lines.join("\n");
 };
 
-module.exports = { defineSite, format, report, settle, sites, track };
+module.exports = {
+	checkpoint,
+	defineSite,
+	format,
+	report,
+	settle,
+	sites,
+	track,
+	violations
+};
