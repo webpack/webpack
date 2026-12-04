@@ -43,6 +43,10 @@ const System = {
 		const moduleName = name;
 		const { registry } = System;
 		const dynamicExport = (/** @type {ModuleExports} */ result) => {
+			// read when called: `init` replaces the registry, and a late call must throw
+			const registry = /** @type {Record<string, ModuleEntry>} */ (
+				System.registry
+			);
 			if (registry[moduleName] !== entry) {
 				throw new Error(`Module ${moduleName} calls dynamicExport too late`);
 			}

@@ -20,7 +20,7 @@ const UNC_FILE = "\\\\server\\share\\replacement.js";
 const UNC_DIRECTORY = "\\\\server\\share\\replacement";
 
 describe("replacement plugins", () => {
-	it("keeps an absolute UNC normal-module replacement", () => {
+	it("keeps an absolute UNC normal-module replacement", async () => {
 		// only the hooks the plugin taps
 		const normalModuleFactory = /** @type {NormalModuleFactory} */ ({
 			hooks: {
@@ -40,13 +40,12 @@ describe("replacement plugins", () => {
 			createData: { resource: "/source/original.js" }
 		});
 
-		// the plugin taps synchronously, so the hook runs to completion here
-		normalModuleFactory.hooks.afterResolve.callAsync(result, () => {});
+		await normalModuleFactory.hooks.afterResolve.promise(result);
 
 		expect(result.createData.resource).toBe(UNC_FILE);
 	});
 
-	it("keeps an absolute UNC context replacement", () => {
+	it("keeps an absolute UNC context replacement", async () => {
 		// only the hooks the plugin taps
 		const contextModuleFactory = /** @type {ContextModuleFactory} */ ({
 			hooks: {
@@ -65,13 +64,12 @@ describe("replacement plugins", () => {
 		// only what the plugin reads
 		const result = /** @type {AfterContextResolveData} */ (resolved);
 
-		// the plugin taps synchronously, so the hook runs to completion here
-		contextModuleFactory.hooks.afterResolve.callAsync(result, () => {});
+		await contextModuleFactory.hooks.afterResolve.promise(result);
 
 		expect(result.resource).toBe(UNC_DIRECTORY);
 	});
 
-	it("keeps an absolute UNC context replacement from a callback", () => {
+	it("keeps an absolute UNC context replacement from a callback", async () => {
 		// only the hooks the plugin taps
 		const contextModuleFactory = /** @type {ContextModuleFactory} */ ({
 			hooks: {
@@ -92,8 +90,7 @@ describe("replacement plugins", () => {
 		// only what the plugin reads
 		const result = /** @type {AfterContextResolveData} */ (resolved);
 
-		// the plugin taps synchronously, so the hook runs to completion here
-		contextModuleFactory.hooks.afterResolve.callAsync(result, () => {});
+		await contextModuleFactory.hooks.afterResolve.promise(result);
 
 		expect(result.resource).toEqual([UNC_DIRECTORY]);
 	});
