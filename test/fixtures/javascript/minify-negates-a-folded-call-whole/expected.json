@@ -7,7 +7,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(o){return o.size/2}(e()))for",
+		"contains": "function(o){return o.size/2}(n()))for",
 		"presets": ["default"],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}

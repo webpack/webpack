@@ -150,6 +150,12 @@ function shortSharedTail(value, other, f) {
 	} else f();
 	return seen;
 }
+var arrowSequenceEnd = (value, other) => {
+	if (other) value = side("a");
+	else value = check("b");
+	value = value + "!";
+	return value;
+};
 function varAfterLabelBreak(value) {
 	label: {
 		if (check(value)) break label;
@@ -241,6 +247,7 @@ log.push(
 		side("end");
 	})
 );
+log.push(arrowSequenceEnd("x", true), arrowSequenceEnd("x", false));
 log.push(varAfterLabelBreak(true), varAfterLabelBreak(false));
 nestedBlockVarCollapses(true);
 nestedBlockVarCollapses(false);

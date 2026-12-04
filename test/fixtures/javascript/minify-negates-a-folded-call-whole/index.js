@@ -66,4 +66,9 @@ var holder = {
 	log.push("brace");
 	for (; log.length < 15; ) log.push("loop");
 })();
+(function () {
+	if (["a", "b"].includes(log[0])) return;
+	log.push("array");
+	for (; log.length < 17; ) log.push("loop");
+})();
 console.log(log.join());
