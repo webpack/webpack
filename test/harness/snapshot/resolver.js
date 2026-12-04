@@ -26,6 +26,7 @@ const SNAPSHOT_EXTENSION = ".snap";
 const PER_KIND_NAMES = new Set(["errors", "warnings"]);
 
 const casesDir = path.resolve(__dirname, "../../cases");
+const ironcladCasesDir = path.resolve(__dirname, "../../ironcladCases");
 const configCasesDir = path.resolve(__dirname, "../../configCases");
 
 module.exports = {
@@ -73,6 +74,13 @@ module.exports = {
 			if (snapshotPath.startsWith(configCasesDir + path.sep)) {
 				return path.resolve(__dirname, "../../ConfigTestCases.basictest.js");
 			}
+		}
+
+		if (
+			basename === "ironclad" &&
+			snapshotPath.startsWith(ironcladCasesDir + path.sep)
+		) {
+			return path.resolve(__dirname, "../../Ironclad.unittest.js");
 		}
 
 		// Default behavior: remove __snapshots__ dir and .snap extension

@@ -132,11 +132,12 @@ const checkpoint = () => sites.map((site) => site.allocated);
  */
 
 /**
- * Contracts over sites allocated only after `baseline`: once a run is over, an
- * unmarked survivor leaked and a `@borrow` one was kept by its borrower; once the
- * owner is disposed, a `@move` survivor was never released.
+ * Contracts over sites allocated only after `baseline`. Right after the run a
+ * `@borrow` survivor was kept by its borrower; at the end — after the owner's
+ * dispose, when it has one — an unmarked survivor leaked and a `@move` one was
+ * never released.
  * @param {number[]} baseline `checkpoint()` taken before the run
- * @param {"run" | "dispose"} stage which point of the owner's life this is
+ * @param {"run" | "end" | "disposed"} stage right after the run, at the end with no dispose, or after dispose
  * @returns {Violation[]} every site that breaks its contract
  */
 const violations = (baseline, stage) => {
@@ -150,14 +151,103 @@ const violations = (baseline, stage) => {
 		/** @type {Violation["rule"] | null} */
 		let rule = null;
 		if (stage === "run") {
-			if (site.declared === null) rule = "leak";
-			else if (site.declared === "borrow") rule = "borrow";
-		} else if (site.declared === "move") {
+			if (site.declared === "borrow") rule = "borrow";
+		} else if (site.declared === null) {
+			rule = "leak";
+		} else if (site.declared === "move" && stage === "disposed") {
 			rule = "move";
 		}
 		if (rule !== null) found.push({ site, rule, survived });
 	}
 	return found;
+};
+
+/**
+ * @returns {number[]} objects per site the collector has not reclaimed yet
+ */
+const alive = () => sites.map((site) => site.allocated - site.finalized);
+
+/**
+ * @typedef {object} Audit
+ * @property {string} file only sites written in this file are listed
+ * @property {number[]} baseline `checkpoint()` before the run
+ * @property {number[]} afterRun `alive()` once the run settled
+ * @property {number[] | null} afterDispose `alive()` once the owner was disposed, if it was
+ * @property {Violation[]} violations what `violations()` reported at both stages
+ */
+
+/**
+ * @param {Audit} audit what to print
+ * @returns {string} per rule how much breaks it, then a row per site
+ */
+const formatAudit = (audit) => {
+	const ids = [];
+	for (const [id, site] of sites.entries()) {
+		if (site.file !== audit.file || site.allocated === 0) continue;
+		if (audit.baseline[id] > 0) continue;
+		ids.push(id);
+	}
+	ids.sort(
+		(a, b) => sites[a].line - sites[b].line || sites[a].column - sites[b].column
+	);
+	/** @type {Map<number, Violation>} */
+	const byId = new Map();
+	for (const violation of audit.violations) {
+		byId.set(sites.indexOf(violation.site), violation);
+	}
+	/** @type {string[]} */
+	const lines = [];
+	for (const rule of ["leak", "borrow", "move"]) {
+		let objects = 0;
+		let count = 0;
+		for (const violation of audit.violations) {
+			if (violation.rule !== rule) continue;
+			objects += violation.survived;
+			count++;
+		}
+		lines.push(
+			count === 0
+				? `${rule}: none`
+				: `${rule}: ${objects} ${objects === 1 ? "object" : "objects"} at ${count} ${count === 1 ? "site" : "sites"}`
+		);
+	}
+	const header = [
+		"site",
+		"kind",
+		"marker",
+		"allocated",
+		"alive after run",
+		"alive after dispose",
+		"verdict"
+	];
+	const rows = ids.map((id) => {
+		const site = sites[id];
+		const violation = byId.get(id);
+		const left =
+			audit.afterDispose === null ? audit.afterRun[id] : audit.afterDispose[id];
+		return [
+			`${site.line}:${site.column}`,
+			site.kind,
+			site.declared ? `@${site.declared}` : "-",
+			String(site.allocated),
+			String(audit.afterRun[id]),
+			audit.afterDispose === null ? "-" : String(audit.afterDispose[id]),
+			violation ? violation.rule : left === 0 ? "freed" : "alive"
+		];
+	});
+	const widths = header.map((title, column) =>
+		Math.max(title.length, ...rows.map((row) => row[column].length))
+	);
+	lines.push("");
+	for (const row of [header, ...rows]) {
+		lines.push(
+			row
+				.map((cell, column) => cell.padEnd(widths[column]))
+				.join("  ")
+				.trimEnd()
+		);
+	}
+	return lines.join("\n");
 };
 
 /**
@@ -187,9 +277,11 @@ const format = (limit = 25) => {
 };
 
 module.exports = {
+	alive,
 	checkpoint,
 	defineSite,
 	format,
+	formatAudit,
 	report,
 	settle,
 	sites,
