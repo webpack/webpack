@@ -607,6 +607,62 @@ methods, `super`, default and rest parameters, destructuring parameters, ESM
 
 Two gaps the matrix found, both recorded below rather than papered over.
 
+## The runtime half
+
+Every marker above is a **claim**, and the rule only checks that callers respect
+it — never that the callee tells the truth. `instrument.js` is the witness: it
+wraps each allocation the rule can reason about in a call that registers it with
+a `FinalizationRegistry`, so a run reports which allocation sites produce
+objects the collector never reclaims.
+
+```sh
+node --expose-gc tooling/ironclad/instrument.js --run <entry>
+node tooling/ironclad/instrument.js --emit <file>     # just show the transform
+```
+
+On a fixture that leaks on purpose:
+
+```
+allocated 605  finalized 400  survived 205
+
+survived  alloc  site
+--------  -----  ----
+     100    100  app.js:18:13 ObjectExpression     <- pushed into a module-level cache
+     100    100  app.js:18:28 ArrayExpression
+       1      1  app.js:4:15  ArrayExpression      <- the cache itself, correctly alive
+       0    100  app.js:22:18 ObjectExpression     <- a transient, collected
+       0    100  app.js:23:18 ObjectExpression @borrow
+```
+
+The marker written on a site is carried into the table, which is what makes the
+two halves one tool: a site declared `@borrow` that survives is a contract the
+code does not honour, and a site declared `'static` that is finalized is the
+same mistake the other way round.
+
+`markers.js` holds the vocabulary and the "is this always an object?" predicate
+for both the rule and `instrument.js`, so a marker cannot mean two things
+depending on which one read it.
+
+### What it cannot do
+
+- **Primitives are not tracked** — `register()` throws a `TypeError` on a
+  number, a string, `null` or `undefined`, so only expressions that are
+  provably objects are wrapped: object, array and regex literals, `new`,
+  function, arrow and class expressions. A retained string is still a leak;
+  it is just not one this can see.
+- **Instrumented code allocates differently.** Wrapping an object makes it
+  escape, so V8 can no longer scalar-replace it and allocations that the real
+  program elides entirely now happen. Read the survival counts; never read
+  timings off an instrumented run.
+- **Surviving is not the same as leaking.** A finalization callback says
+  "collected"; its absence says "still reachable", which for a module-level
+  value is correct behaviour. The number means something only when measured
+  after the scope that owned the value has gone — which is what
+  `Symbol.dispose` would pin down exactly.
+- **A finalization callback is queued, not run, by a collection.** `settle()`
+  collects and yields several times; a bare `gc()` reads zero every time.
+- CommonJS only — the hook is `require.extensions`, so ESM needs a loader.
+
 ## Known limits
 
 - Values are tracked within a single file. Contracts cross module boundaries
