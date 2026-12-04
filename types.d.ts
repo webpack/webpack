@@ -34849,6 +34849,17 @@ declare abstract class StackEntry {
 	 * there is no extra work on the hot path.
 	 */
 	preSeeded?: Set<string>;
+	depth: number;
+
+	/**
+	 * First entry of the resolve, which keys its per-resolve state
+	 */
+	root: StackEntry;
+
+	/**
+	 * Bits of the hook names on the stack up to this entry
+	 */
+	hookBits: number;
 
 	/**
 	 * Walk the linked list looking for an entry with the same request shape.
