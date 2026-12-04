@@ -202,7 +202,10 @@ describe("the printing table's last column", () => {
 
 describe("the meaning relation", () => {
 	it("should read a named class exported as the default otherwise than one in parentheses", () => {
-		const module = { sourceType: "module", ecmaVersion: "latest" };
+		const module = /** @type {const} */ ({
+			sourceType: "module",
+			ecmaVersion: "latest"
+		});
 		expect(
 			meaningReports(
 				"export default class C {}",

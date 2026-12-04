@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { FileCacheOptions, Configuration, Compiler, Stats, StatsError, StatsModule } from "../../" */
+/** @import { FileCacheOptions, Configuration, Compilation, Compiler, Stats, StatsError, StatsModule } from "../../" */
 /** @import { Args } from "../../lib/logging/Logger.js" */
 /** @import { LoggerConsole } from "../../lib/logging/createConsoleLogger.js" */
 /** @import { ModuleExports, ModuleScope, Target, TestConfig as RunnerTestConfig } from "../harness/runner/index.js" */
@@ -36,6 +36,7 @@ const path = require("path");
 const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
+const InternalCompilation = require("../../lib/Compilation");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
 const { registerPerCaseSnapshotHooks } = require("../harness/snapshot");
@@ -686,11 +687,15 @@ const describeCases = (config) => {
 								/**
 								 * A child compiler emits its own assets, so the walk has to
 								 * reach every compilation below the one the stats name.
-								 * @param {EXPECTED_ANY} compilation a sealed compilation
+								 * @param {Compilation} compilation a sealed compilation
 								 * @param {string=} name what to call it in a report
 								 * @returns {void}
 								 */
 								const addCompilation = (compilation, name) => {
+									// `types.d.ts` leaves out what the check reads of webpack's own class
+									if (!(compilation instanceof InternalCompilation)) {
+										throw new Error("the stats hold a compilation webpack did not make");
+									}
 									subjects.push({ compilation, name });
 									for (const [i, child] of compilation.children.entries()) {
 										addCompilation(
