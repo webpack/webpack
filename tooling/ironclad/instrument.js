@@ -299,24 +299,29 @@ const resolveBindings = (code, comments, ast, loopUpdates, file) => {
 			const declarator = /** @type {import("estree").VariableDeclarator} */ (
 				definition.node
 			);
-			// A destructured name is one of several; only a plain one is checked.
-			if (declarator.id !== definition.name) continue;
 			const declaration = /** @type {SourceNode} */ (
 				/** @type {unknown} */ (definition.parent)
 			);
 			const init = /** @type {SourceNode | null} */ (
 				/** @type {unknown} */ (declarator.init)
 			);
-			const annotation =
-				(init && annotationAt(code, comments, init.start)) ||
-				annotationAt(code, comments, declaration.start);
-			if (annotation && annotation.mutable) continue;
 			const name = /** @type {SourceNode} */ (
 				/** @type {unknown} */ (definition.name)
 			);
+			// `@mut` on the declaration covers every name in it; one in front of a
+			// destructured name covers that name, as `let (a, mut b)` does.
+			const annotation =
+				(init && annotationAt(code, comments, init.start)) ||
+				annotationAt(code, comments, declaration.start);
+			const own =
+				declarator.id === definition.name
+					? null
+					: annotationAt(code, comments, name.start);
+			if ((annotation && annotation.mutable) || (own && own.mutable)) continue;
 			const location = positionAt(lineStarts, name.start);
 			const id = runtime.defineBinding({
 				column: /** @type {number} */ (location.column) + 1,
+				destructured: declarator.id !== definition.name,
 				file,
 				kind: /** @type {"const" | "let" | "var"} */ (
 					/** @type {import("estree").VariableDeclaration} */ (
