@@ -29,9 +29,10 @@ const {
  * The reference the scan stands in for: webpack's own parser, reading each
  * import, re-export and dynamic import from the tree.
  * @param {string} source source code
+ * @param {boolean=} typescript whether to read it as TypeScript
  * @returns {Map<string, boolean>} each specifier, mapped to whether only `import()` names it
  */
-const withParser = (source) => {
+const withParser = (source, typescript = false) => {
 	/** @type {Map<string, boolean>} */
 	const specifiers = new Map();
 	/**
@@ -43,7 +44,10 @@ const withParser = (source) => {
 			specifiers.set(specifier, dynamic);
 		}
 	};
-	const program = parseProgram(source, 0, { sourceType: "module" });
+	const program = parseProgram(source, 0, {
+		sourceType: "module",
+		typescript
+	});
 	A.findNode(program, (node) => {
 		const type = A.type(node);
 		if (
@@ -311,6 +315,13 @@ describe("collectEsmImportSpecifiers", () => {
 			fixture(
 				"javascript",
 				"collect-esm-import-specifiers-cases-class-method-named-import"
+			)
+		],
+		[
+			"dynamic import before a block",
+			fixture(
+				"javascript",
+				"collect-esm-import-specifiers-cases-dynamic-import-before-a-block"
 			)
 		],
 		[
@@ -3156,5 +3167,53 @@ describe("collectEsmImportSpecifiers", () => {
 		}
 		expect(read).toBeGreaterThan(1000);
 		expect(withImports).toBeGreaterThan(50);
+	});
+
+	it("should read TypeScript as the ast of its type stripping", () => {
+		let read = 0;
+		let withImports = 0;
+		// every JavaScript source TypeScript reads too, to the same tree
+		for (const [lang, file] of [
+			["typescript", "index.ts"],
+			["javascript", "index.js"]
+		]) {
+			const dir = path.resolve(__dirname, "../fixtures", lang);
+			for (const name of fs.readdirSync(dir)) {
+				const fixtureFile = path.join(dir, name, file);
+				if (!fs.existsSync(fixtureFile)) continue;
+				const source = fs.readFileSync(fixtureFile, "utf8");
+				/** @type {Map<string, boolean>} */
+				let expected;
+				try {
+					expected = withParser(source, true);
+				} catch (_error) {
+					collectEsmImportSpecifiers(source, { typescript: true });
+					continue;
+				}
+				read++;
+				if (expected.size > 0) withImports++;
+				expect([
+					name,
+					[...collectEsmImportSpecifiers(source, { typescript: true })].sort()
+				]).toEqual([name, [...expected].sort()]);
+			}
+		}
+		expect(read).toBeGreaterThan(5000);
+		expect(withImports).toBeGreaterThan(50);
+	});
+
+	it("should terminate on every cut of the TypeScript fixtures", () => {
+		const dir = path.resolve(__dirname, "../fixtures/typescript");
+		let cuts = 0;
+		for (const name of fs.readdirSync(dir)) {
+			const fixtureFile = path.join(dir, name, "index.ts");
+			if (!fs.existsSync(fixtureFile)) continue;
+			const source = fs.readFileSync(fixtureFile, "utf8");
+			for (let end = 0; end < source.length; end++) {
+				collectEsmImportSpecifiers(source.slice(0, end), { typescript: true });
+				cuts++;
+			}
+		}
+		expect(cuts).toBeGreaterThan(10000);
 	});
 });

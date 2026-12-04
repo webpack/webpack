@@ -363,6 +363,20 @@ describe("collectCjsRequireSpecifiers", () => {
 		});
 	}
 
+	it("should skip TypeScript's type-only import equals", () => {
+		const source = fixture("typescript", "build-dependency-import-equals");
+		expect([...collectCjsRequireSpecifiers(source)]).toEqual([
+			"./r1.cjs",
+			"./r2.cjs",
+			"./r3.cjs",
+			"./r4.cjs"
+		]);
+		// Node.js's type stripping erases `import type A = require()` whole
+		expect([
+			...collectCjsRequireSpecifiers(source, { typescript: true })
+		]).toEqual(["./r2.cjs", "./r3.cjs", "./r4.cjs"]);
+	});
+
 	// The scanner reads whatever is on disk, so it must terminate on source the
 	// ast reference cannot parse at all — asserted directly, not differentially.
 	describe("malformed source", () => {

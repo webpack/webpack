@@ -4,9 +4,13 @@
 /** @import WebpackError from "../../lib/errors/WebpackError" */
 /** @import { IFs } from "memfs" */
 
+const nodeFs = require("fs");
+const os = require("os");
+const path = require("path");
 const util = require("util");
 const { Volume, createFsFromVolume } = require("memfs");
 const FileSystemInfo = require("../../lib/fs/FileSystemInfo");
+const { fixture } = require("../helpers/fixture");
 const { buffersSerializer } = require("../../lib/util/serialization");
 
 describe("FileSystemInfo", () => {
@@ -1649,6 +1653,233 @@ ${details(snapshot)}`)
 				{ logger, hashFunction: "sha256" }
 			);
 		};
+
+		it("scans TypeScript files missing from the require cache as ES modules", (done) => {
+			const fs = createProjectFs();
+			fs.writeFileSync(
+				"/proj/config.mts",
+				'import type { T } from "./types";\nimport { a } from "./lib.ts";\n'
+			);
+			// no types, then a parse error: both scanned as they are
+			fs.writeFileSync(
+				"/proj/lib.ts",
+				'import "./enum.ts";\nexport const a = 1;\n'
+			);
+			fs.writeFileSync("/proj/enum.ts", 'import "./after.ts";\nenum E { A }\n');
+			fs.writeFileSync("/proj/after.ts", "export {};\n");
+			const fsInfo = createProjectFsInfo(fs);
+			fsInfo.resolveBuildDependencies(
+				"/proj",
+				["/proj/config.mts"],
+				undefined,
+				(err, result_) => {
+					if (err) return done(err);
+					const result =
+						/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+							result_
+						);
+					try {
+						expect(result.files).toContain("/proj/config.mts");
+						expect(result.files).toContain("/proj/lib.ts");
+						expect(result.files).toContain("/proj/enum.ts");
+						expect(result.files).toContain("/proj/after.ts");
+					} catch (error) {
+						return done(error);
+					}
+					done();
+				}
+			);
+		});
+
+		it("scans a required .mts file as an ES module", (done) => {
+			// `require()` of an ES module caches it with no children
+			const project = nodeFs.mkdtempSync(path.join(os.tmpdir(), "webpack-"));
+			const required = path.join(project, "required.mts");
+			nodeFs.writeFileSync(required, "module.exports = {};\n");
+			require(required);
+			nodeFs.unlinkSync(required);
+			nodeFs.rmdirSync(project);
+			const fs = createFsFromVolume(new Volume());
+			fs.mkdirSync(project, { recursive: true });
+			fs.writeFileSync(required, 'import { a } from "./lib.ts";\n');
+			fs.writeFileSync(path.join(project, "lib.ts"), "export const a = 1;\n");
+			const fsInfo = createProjectFsInfo(fs);
+			fsInfo.resolveBuildDependencies(
+				project,
+				[required],
+				undefined,
+				(err, result_) => {
+					if (err) return done(err);
+					try {
+						expect(
+							/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+								result_
+							).files
+						).toContain(path.join(project, "lib.ts"));
+					} catch (error) {
+						return done(error);
+					}
+					done();
+				}
+			);
+		});
+
+		it("scans a required ES module .ts file as an ES module", async () => {
+			const project = nodeFs.mkdtempSync(path.join(os.tmpdir(), "webpack-"));
+			const esm = path.join(project, "esm.mjs");
+			const required = path.join(project, "required.ts");
+			nodeFs.writeFileSync(esm, "export const a = 1;\n");
+			// `require()` of an ES module caches its namespace as the exports
+			/** @type {Record<string, unknown>} */ (globalThis).namespace =
+				await import(esm);
+			nodeFs.writeFileSync(
+				required,
+				"module.exports = globalThis.namespace;\n"
+			);
+			require(required);
+			nodeFs.unlinkSync(esm);
+			nodeFs.unlinkSync(required);
+			nodeFs.rmdirSync(project);
+			const fs = createFsFromVolume(new Volume());
+			fs.mkdirSync(project, { recursive: true });
+			fs.writeFileSync(required, 'import { a } from "./lib.ts";\n');
+			fs.writeFileSync(path.join(project, "lib.ts"), "export const a = 1;\n");
+			const fsInfo = createProjectFsInfo(fs);
+			const result = await new Promise((resolve, reject) => {
+				fsInfo.resolveBuildDependencies(
+					project,
+					[required],
+					undefined,
+					(err, result) => (err ? reject(err) : resolve(result))
+				);
+			});
+			expect(
+				/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+					result
+				).files
+			).toContain(path.join(project, "lib.ts"));
+		});
+
+		it("walks the children of a CommonJS module exporting a namespace", async () => {
+			const project = nodeFs.mkdtempSync(path.join(os.tmpdir(), "webpack-"));
+			const esm = path.join(project, "esm.mjs");
+			const bridge = path.join(project, "bridge.cjs");
+			const child = path.join(project, "child.cjs");
+			nodeFs.writeFileSync(esm, "export const a = 1;\n");
+			/** @type {Record<string, unknown>} */ (globalThis).namespace =
+				await import(esm);
+			nodeFs.writeFileSync(child, "module.exports = 1;\n");
+			nodeFs.writeFileSync(
+				bridge,
+				'require("./child.cjs");\nmodule.exports = globalThis.namespace;\n'
+			);
+			require(bridge);
+			for (const file of [esm, bridge, child]) nodeFs.unlinkSync(file);
+			nodeFs.rmdirSync(project);
+			const fs = createFsFromVolume(new Volume());
+			fs.mkdirSync(project, { recursive: true });
+			fs.writeFileSync(bridge, 'require("./child.cjs");\n');
+			fs.writeFileSync(child, "module.exports = 1;\n");
+			const fsInfo = createProjectFsInfo(fs);
+			const result = await new Promise((resolve, reject) => {
+				fsInfo.resolveBuildDependencies(
+					project,
+					[bridge],
+					undefined,
+					(err, result) => (err ? reject(err) : resolve(result))
+				);
+			});
+			expect(
+				/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+					result
+				).files
+			).toContain(child);
+		});
+
+		it("reports a scan that throws through the callback", (done) => {
+			const fs = createProjectFs();
+			// nested template literal types recurse once per level
+			fs.writeFileSync("/proj/deep.mts", `type T = ${"`${".repeat(100000)}`);
+			const fsInfo = createProjectFsInfo(fs);
+			fsInfo.resolveBuildDependencies(
+				"/proj",
+				["/proj/deep.mts"],
+				undefined,
+				(err) => {
+					try {
+						expect(err).toBeInstanceOf(RangeError);
+					} catch (error) {
+						return done(error);
+					}
+					done();
+				}
+			);
+		});
+
+		// what Node.js's type stripping loads of each fixture, every file it names written
+		for (const [name, loaded] of /** @type {[string, string[]][]} */ ([
+			["build-dependency-type-only-imports", ["type-default", "inline-type"]],
+			["build-dependency-optional-methods", ["v1", "v2", "v3"]],
+			[
+				"build-dependency-expression-edges",
+				Array.from({ length: 14 }, (_, index) => `v${index + 1}`)
+			],
+			[
+				"build-dependency-import-types",
+				[
+					"v1",
+					"v2",
+					"v3",
+					"v4",
+					"v5",
+					"v6",
+					"v7",
+					"v8",
+					"v9",
+					"v10",
+					"v11",
+					"v12",
+					"v13",
+					"v14",
+					"v15",
+					"v16",
+					"v17"
+				]
+			]
+		])) {
+			it(`tracks what Node.js loads of ${name}`, (done) => {
+				const fs = createProjectFs();
+				const source = fixture("typescript", name);
+				/** @type {string[]} */
+				const named = [];
+				for (const [, file] of source.matchAll(/"\.\/([\w-]+)\.ts"/g)) {
+					named.push(file);
+					fs.writeFileSync(`/proj/${file}.ts`, "export {};\n");
+				}
+				fs.writeFileSync("/proj/entry.mts", source);
+				const fsInfo = createProjectFsInfo(fs);
+				fsInfo.resolveBuildDependencies(
+					"/proj",
+					["/proj/entry.mts"],
+					undefined,
+					(err, result_) => {
+						if (err) return done(err);
+						const { files } =
+							/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+								result_
+							);
+						try {
+							expect(
+								named.filter((file) => files.has(`/proj/${file}.ts`))
+							).toEqual(loaded);
+						} catch (error) {
+							return done(error);
+						}
+						done();
+					}
+				);
+			});
+		}
 
 		it("collects files, directories and resolve results across cjs/esm", (done) => {
 			const fs = createProjectFs();

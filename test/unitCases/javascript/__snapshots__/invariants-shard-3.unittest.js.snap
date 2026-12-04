@@ -15201,6 +15201,14 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-dy
 
 exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-dynamic-import tokenizes: tokens 1`] = `"import[0,6] ([6,7] string[7,12|8,11]=\\"./a\\" )[12,13] ;[13,14] end=14"`;
 
+exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-dynamic-import-before-a-block parses: script 1`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-dynamic-import-before-a-block parses: tree 1`] = `"Program[0,17](body=[ExpressionStatement[0,13](expression=ImportExpression[0,13](source=Literal[7,12](value=\\"./a\\" raw=\\"\\\\\\"./a\\\\\\"\\") options=null)),BlockStatement[14,16](body=[])] sourceType=\\"module\\")"`;
+
+exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-dynamic-import-before-a-block prints {"mode":"minify"}: code 1`] = `"import(\\"./a\\");{}"`;
+
+exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-dynamic-import-before-a-block tokenizes: tokens 1`] = `"import[0,6] ([6,7] string[7,12|8,11]=\\"./a\\" )[12,13] {[14,15] }[15,16] end=17"`;
+
 exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-dynamic-import-of-a-name parses: script 1`] = `"as the module"`;
 
 exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-dynamic-import-of-a-name parses: tree 1`] = `"Program[0,13](body=[ExpressionStatement[0,13](expression=ImportExpression[0,12](source=Identifier[7,11](name=\\"name\\") options=null))] sourceType=\\"module\\")"`;

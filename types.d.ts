@@ -41322,9 +41322,13 @@ declare namespace exports {
 				}>;
 				export let STATEMENT_TYPES_WITHOUT_BINDINGS: Set<string>;
 				export let codePointToString: (code: number) => string;
-				export let collectCjsRequireSpecifiers: (source: string) => Set<string>;
+				export let collectCjsRequireSpecifiers: (
+					source: string,
+					options?: { typescript?: boolean }
+				) => Set<string>;
 				export let collectEsmImportSpecifiers: (
-					source: string
+					source: string,
+					options?: { typescript?: boolean }
 				) => Map<string, boolean>;
 				export namespace defaultOptions {
 					export let ecmaVersion: null;
