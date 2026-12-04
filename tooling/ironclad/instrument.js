@@ -18,47 +18,41 @@
 
 const fs = require("fs");
 const path = require("path");
-const {
-	WebpackParser,
-	buildLineStarts,
-	positionAt
-} = require("../../lib/javascript/syntax");
-const { MARKER_REGEXP, isObjectSite, marker } = require("./markers");
+const { NodeType, SourceProcessor } = require("../../lib/javascript/syntax");
+const { MARKER_REGEXP, OBJECT_SITE_TYPES, marker } = require("./markers");
 const runtime = require("./runtime");
 
 /** @typedef {import("acorn").Node} Node */
 /** @typedef {import("acorn").Comment} Comment */
+/** @typedef {import("../../lib/javascript/syntax").VisitedNode} VisitedNode */
+/** @typedef {InstanceType<typeof import("../../lib/javascript/syntax").SourceProcessor>} JavascriptSourceProcessor */
+/** @typedef {Parameters<JavascriptSourceProcessor["use"]>[0]} VisitorMap */
+/** @typedef {Parameters<Extract<VisitorMap[number], Function>>[0]} JavascriptPath */
 /** @typedef {{ position: number, text: string, depth: number }} Insertion */
 /** @typedef {{ _compile(code: string, filename: string): void }} Compilable */
 
 const RUNTIME_GLOBAL = "__ironclad";
 
-// A function that is a method's body cannot be wrapped: `class C { m() {} }`
-// has no place to put a call around `m() {}`.
-const METHOD_HOLDERS = new Set(["MethodDefinition", "Property"]);
-
 /**
- * @param {Node} node candidate site
- * @param {Node | undefined} parent its parent
+ * A method's body cannot be wrapped: `class C { m() {} }` has no place to put a
+ * call around `m() {}`.
+ * @param {JavascriptPath} site path at a function expression
  * @returns {boolean} true when wrapping it would not parse
  */
-const isMethodBody = (node, parent) => {
-	if (!parent || !METHOD_HOLDERS.has(parent.type)) return false;
-	const holder =
-		/** @type {{ type: string, value?: unknown, method?: boolean, kind?: string }} */ (
-			/** @type {unknown} */ (parent)
-		);
-	if (holder.value !== /** @type {unknown} */ (node)) return false;
-	return (
-		holder.type === "MethodDefinition" ||
-		Boolean(holder.method) ||
-		holder.kind !== "init"
+const isMethodBody = (site) => {
+	const parent = site.parent;
+	if (!parent || site.key !== "value") return false;
+	if (parent.type === "MethodDefinition") return true;
+	if (parent.type !== "Property") return false;
+	const property = /** @type {import("estree").Property} */ (
+		/** @type {unknown} */ (parent)
 	);
+	return property.method || property.kind !== "init";
 };
 
 /**
  * @param {string} code source
- * @param {Comment[]} comments its comments
+ * @param {Comment[]} comments its comments so far, in source order
  * @param {number} position offset the site starts at
  * @returns {string | null} marker written immediately before it
  */
@@ -77,57 +71,19 @@ const declaredAt = (code, comments, position) => {
 /**
  * `/** @move *\/ const a = {}` marks the statement, not the expression, so the
  * declaration is where the marker has to be looked for as well.
- * @param {Node} node allocation site
- * @param {Node[]} ancestors its ancestors, outermost first
+ * @param {JavascriptPath} site path at an allocation
  * @returns {number} offset of the declaration that introduces it, else its own
  */
-const statementStart = (node, ancestors) => {
-	const declarator = ancestors[ancestors.length - 1];
-	const declaration = ancestors[ancestors.length - 2];
+const statementStart = (site) => {
+	const declaration = site.ancestor(2);
 	if (
-		!declarator ||
-		declarator.type !== "VariableDeclarator" ||
-		/** @type {import("estree").VariableDeclarator} */ (
-			/** @type {unknown} */ (declarator)
-		).init !== /** @type {unknown} */ (node) ||
+		site.key !== "init" ||
 		!declaration ||
 		declaration.type !== "VariableDeclaration"
 	) {
-		return node.start;
+		return site.node.start;
 	}
 	return declaration.start;
-};
-
-/**
- * @param {Node} root tree to walk
- * @param {(node: Node, ancestors: Node[]) => void} visit called per node
- * @returns {void}
- */
-const walk = (root, visit) => {
-	/** @type {Node[]} */
-	const ancestors = [];
-	/**
-	 * @param {Node} node current node
-	 * @returns {void}
-	 */
-	const step = (node) => {
-		visit(node, ancestors);
-		ancestors.push(node);
-		for (const key of Object.keys(node)) {
-			if (key === "type" || key === "loc" || key === "range") continue;
-			const value = /** @type {Record<string, unknown>} */ (
-				/** @type {unknown} */ (node)
-			)[key];
-			for (const child of Array.isArray(value) ? value : [value]) {
-				if (!child || typeof (/** @type {Node} */ (child).type) !== "string") {
-					continue;
-				}
-				step(/** @type {Node} */ (child));
-			}
-		}
-		ancestors.pop();
-	};
-	step(root);
 };
 
 /**
@@ -138,61 +94,64 @@ const walk = (root, visit) => {
 const transform = (code, file) => {
 	/** @type {Comment[]} */
 	const comments = [];
-	let ast;
-	// webpack's own parse: module first, downgrading in place on script-only
-	// syntax, and a full script parse only when that still throws.
-	for (const sourceType of ["module", "script"]) {
-		try {
-			comments.length = 0;
-			ast = WebpackParser.parse(
-				code,
-				/** @type {import("acorn").Options} */ ({
-					allowHashBang: true,
-					allowReturnOutsideFunction: true,
-					ecmaVersion: "latest",
-					moduleFallback: sourceType === "module",
-					onComment: comments,
-					sourceType
-				})
-			);
-			break;
-		} catch (_err) {
-			ast = undefined;
-		}
-	}
-	if (!ast) return code;
-	// webpack parses without `locations`; lines come from offsets, as it does.
-	const lineStarts = buildLineStarts(code);
-
 	/** @type {Insertion[]} */
 	const insertions = [];
 	let depth = 0;
-	walk(
-		/** @type {Node} */ (/** @type {unknown} */ (ast)),
-		(node, ancestors) => {
-			depth++;
-			const parent = ancestors[ancestors.length - 1];
-			if (!isObjectSite(node) || isMethodBody(node, parent)) return;
-			const start = node.start;
-			const location = positionAt(lineStarts, start);
-			const id = runtime.defineSite({
-				// `positionAt` always sets `column`; `SourcePosition` just types it optional.
-				column: /** @type {number} */ (location.column) + 1,
-				declared:
-					declaredAt(code, comments, start) ||
-					declaredAt(code, comments, statementStart(node, ancestors)),
-				file,
-				kind: node.type,
-				line: location.line
-			});
-			insertions.push({
-				depth,
-				position: start,
-				text: `${RUNTIME_GLOBAL}.track(`
-			});
-			insertions.push({ depth, position: node.end, text: `, ${id})` });
+
+	/**
+	 * @param {JavascriptPath} site path at a provable object
+	 */
+	const record = (site) => {
+		const node = site.node;
+		const start = node.start;
+		const location = site.loc();
+		const id = runtime.defineSite({
+			// `positionAt` always sets `column`; `SourcePosition` just types it optional.
+			column: /** @type {number} */ (location.column) + 1,
+			declared:
+				declaredAt(code, comments, start) ||
+				declaredAt(code, comments, statementStart(site)),
+			file,
+			kind: node.type,
+			line: location.line
+		});
+		depth++;
+		insertions.push({
+			depth,
+			position: start,
+			text: `${RUNTIME_GLOBAL}.track(`
+		});
+		insertions.push({ depth, position: node.end, text: `, ${id})` });
+	};
+
+	/** @type {VisitorMap} */
+	const visitors = {
+		[NodeType.Comment]: (site) => {
+			comments.push(/** @type {Comment} */ (site.node));
+		},
+		[NodeType.Literal]: (site) => {
+			if (
+				/** @type {import("acorn").Literal} */ (
+					/** @type {unknown} */ (site.node)
+				).regex
+			) {
+				record(site);
+			}
+		},
+		[NodeType.FunctionExpression]: (site) => {
+			if (!isMethodBody(site)) record(site);
 		}
-	);
+	};
+	for (const type of OBJECT_SITE_TYPES) {
+		if (type === "FunctionExpression") continue;
+		visitors[NodeType[/** @type {keyof typeof NodeType} */ (type)]] = record;
+	}
+
+	try {
+		new SourceProcessor().use(visitors).process(code);
+	} catch (_err) {
+		return code;
+	}
 	if (insertions.length === 0) return code;
 
 	// Every position is an offset into the original source, so applying them
