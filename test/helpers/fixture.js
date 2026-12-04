@@ -1218,7 +1218,7 @@ const checkReads = (enums, node, lineStarts) => {
 	const { A } = enums;
 	const start = A.start(node);
 	const end = A.end(node);
-	/** @type {[string, unknown, unknown][]} */
+	/** @type {[string, string | number | number[], string | number | number[]][]} */
 	const pairs = [
 		["range", A.range(node), [start, end]],
 		[
@@ -1566,17 +1566,9 @@ const errorText = (key, value) =>
 	value instanceof Error ? reportText(value) : value;
 
 /**
- * @param {unknown} item an item of a list a print returned
- * @returns {string} an error or text as `reportText` writes it, else as JSON
- */
-const itemText = (item) =>
-	typeof item === "string" || item instanceof Error
-		? reportText(item)
-		: JSON.stringify(item, errorText);
-
-/**
  * A print's code, then each non-empty value it returned beside it under a
- * `── <key>` line: a list one item per line, anything else as JSON.
+ * `── <key>` line: a list one item per line as `reportText` writes it, anything
+ * else as JSON.
  * @param {MinimizerResult} result what the print returned
  * @param {boolean} minimizes whether a minimizer returned it, whose every key is read
  * @returns {string} the `code` entry
@@ -1584,14 +1576,15 @@ const itemText = (item) =>
 const codeText = (result, minimizes) => {
 	// Only an unreadable Buffer input comes back a Buffer, which none is.
 	let text = /** @type {string} */ (result.code);
-	/** @type {Record<string, unknown>} */
-	const returned = result;
-	for (const key of minimizes ? Object.keys(result) : REPORTED) {
-		const value = returned[key];
+	const keys = /** @type {(keyof MinimizerResult)[]} */ (
+		minimizes ? Object.keys(result) : REPORTED
+	);
+	for (const key of keys) {
+		const value = result[key];
 		if (key === "code" || value === undefined || value === null) continue;
 		if (Array.isArray(value)) {
 			if (value.length === 0) continue;
-			text += `\n── ${key}\n${value.map(itemText).join("\n")}`;
+			text += `\n── ${key}\n${value.map(reportText).join("\n")}`;
 		} else {
 			text += `\n── ${key}\n${JSON.stringify(value, errorText)}`;
 		}
