@@ -51,6 +51,7 @@
  * @property {number} released lent objects the collector reclaimed
  * @property {number} unchecked arguments a proxy cannot stand in for (`Map`, class instances)
  * @property {number} mutated calls that wrote through a shared borrow
+ * @property {number} conflicts borrows taken while a conflicting one was live
  */
 
 /**
@@ -72,7 +73,12 @@
  * @property {(target: object, held: number) => void} register
  */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "unreleased move" | "freed static"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "unreleased move" | "freed static"} Rule */
+
+/**
+ * The borrows one call of an instrumented function holds, released on return.
+ * @typedef {{ target: object, mutable: boolean }[]} CallFrame
+ */
 
 /**
  * @typedef {object} Violation
@@ -125,6 +131,14 @@ const loanRegistry = new Registry((id) => {
 	loans[id].released++;
 });
 
+const SHARED = "shared";
+const MUTABLE = "mutable";
+/** @typedef {{ shared: number, mutable: number }} LiveBorrows */
+/** @type {WeakMap<object, LiveBorrows>} live borrows per original object */
+const liveBorrows = new WeakMap();
+/** @type {WeakMap<object, typeof SHARED | typeof MUTABLE>} which kind of borrow handed out each proxy */
+const lentBy = new WeakMap();
+
 /**
  * @param {SiteDescriptor} descriptor where and what
  * @returns {number} the id the instrumented code passes back
@@ -161,7 +175,8 @@ const defineLoan = (descriptor) => {
 		lent: 0,
 		released: 0,
 		unchecked: 0,
-		mutated: 0
+		mutated: 0,
+		conflicts: 0
 	});
 	return loans.length - 1;
 };
@@ -253,6 +268,7 @@ const createLoanHandler = (id) => {
 		if (child === undefined) {
 			child = new Proxy(object, handler);
 			lentChildren.set(object, child);
+			lentBy.set(child, readOnly ? SHARED : MUTABLE);
 			loan.lent++;
 			loanRegistry.register(child, id);
 		}
@@ -360,28 +376,72 @@ const createLoanHandler = (id) => {
 };
 
 /**
+ * @returns {CallFrame} the borrows a call is about to take
+ */
+const enter = () => [];
+
+/**
+ * Ends every borrow the call took; runs on return, throw, or a settled promise.
+ * @param {CallFrame} frame what `enter` returned
+ */
+const leave = (frame) => {
+	for (const { target, mutable } of frame) {
+		const live = /** @type {LiveBorrows} */ (liveBorrows.get(target));
+		if (mutable) live.mutable--;
+		else live.shared--;
+	}
+};
+
+/**
+ * Rust's aliasing rule: an object borrowed mutably is borrowed by no one else,
+ * and one borrowed shared is borrowed mutably by no one. Passing on a proxy one
+ * already holds is a reborrow, which only a mutable holder may make mutable.
+ * @param {object} value the argument
+ * @param {Loan} loan the borrow being taken
+ * @param {CallFrame} frame the call taking it
+ */
+const checkAliasing = (value, loan, frame) => {
+	const mutable = loan.kind === "borrowMut";
+	const origin = lentBy.get(value);
+	if (origin !== undefined) {
+		if (mutable && origin === SHARED) loan.conflicts++;
+		return;
+	}
+	let live = liveBorrows.get(value);
+	if (live === undefined) {
+		live = { shared: 0, mutable: 0 };
+		liveBorrows.set(value, live);
+	}
+	if (live.mutable > 0 || (mutable && live.shared > 0)) loan.conflicts++;
+	if (mutable) live.mutable++;
+	else live.shared++;
+	frame.push({ target: value, mutable });
+};
+
+/**
  * Called on entry to a function whose JSDoc borrows `value`'s parameter: the
  * function gets a fresh proxy while the caller keeps the original, so a proxy
  * that outlives the call was kept by the borrower.
  * @template T
  * @param {T} value the argument
  * @param {number} id the loan
+ * @param {CallFrame} frame the call borrowing it, from `enter`
  * @returns {T} a stand-in that records what the borrower does with it
  */
-const borrow = (value, id) => {
+const borrow = (value, id, frame) => {
 	const loan = loans[id];
 	loan.calls++;
 	if (value === null) return value;
 	if (typeof value !== "object" && typeof value !== "function") return value;
+	const object = /** @type {object} */ (/** @type {unknown} */ (value));
+	checkAliasing(object, loan, frame);
 	// Calling through a proxy needs no internal slot, so callbacks can be lent.
 	if (typeof value !== "function" && lendKind(value) === null) {
 		loan.unchecked++;
 		return value;
 	}
-	const lent = new Proxy(
-		/** @type {object} */ (/** @type {unknown} */ (value)),
-		createLoanHandler(id)
-	);
+	const lent = new Proxy(object, createLoanHandler(id));
+	lentBy.set(lent, loan.kind === "borrow" ? SHARED : MUTABLE);
 	loan.lent++;
 	loanRegistry.register(lent, id);
 	return /** @type {T} */ (lent);
@@ -447,6 +507,14 @@ const violations = (baseline, stage) => {
 					loan,
 					rule: "mutated borrow",
 					objects: loan.mutated
+				});
+			}
+			if (loan.conflicts > 0) {
+				found.push({
+					site: null,
+					loan,
+					rule: "conflicting borrow",
+					objects: loan.conflicts
 				});
 			}
 			const kept = loan.lent - loan.released;
@@ -612,6 +680,7 @@ const formatAudit = (result) => {
 					"lent",
 					"unchecked",
 					"mutated",
+					"conflicts",
 					"kept",
 					"verdict"
 				],
@@ -626,6 +695,7 @@ const formatAudit = (result) => {
 						String(loan.lent),
 						String(loan.unchecked),
 						loan.kind === "borrow" ? String(loan.mutated) : "-",
+						String(loan.conflicts),
 						String(kept),
 						rules ? rules.join(", ") : kept > 0 ? "outlives call" : "ended"
 					];
@@ -682,7 +752,9 @@ module.exports = {
 	checkpoint,
 	defineLoan,
 	defineSite,
+	enter,
 	formatAudit,
+	leave,
 	loans,
 	settle,
 	sites,
