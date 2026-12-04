@@ -390,7 +390,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:2d581bea",
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:0c0ecc1b",
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:7229043b",
-			"oxc minifier: peephole/dead_code_elimination.rs:fold_coalesce_on_tracked_non_nullish_binding:0015b511",
 			"oxc minifier: peephole/dead_code_elimination.rs:block_unwrap_needs_no_extra_pass:199cfb09",
 			"oxc minifier: peephole/dead_code_elimination.rs:block_unwrap_needs_no_extra_pass:067258dd"
 		]
