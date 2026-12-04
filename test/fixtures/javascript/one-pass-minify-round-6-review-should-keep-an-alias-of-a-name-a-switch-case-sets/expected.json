@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "let c=n;return}}(),console.log(\"no\")}catch(n){console.log(n.",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

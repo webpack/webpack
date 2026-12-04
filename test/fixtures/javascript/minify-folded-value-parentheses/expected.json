@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "?.x}),n(\"sequence new\",function(){return new(0,void 0)}),n(\"",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

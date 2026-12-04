@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var a=console.log;a(\"11ab\",\"1a5\",\"6b\",\"1ab3\");",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

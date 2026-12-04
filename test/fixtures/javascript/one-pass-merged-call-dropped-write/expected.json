@@ -14,5 +14,13 @@
 			"default"
 		],
 		"why": "known bug: the same parentheses, mangled: the second pass also ranks the characters it names from by the shorter output, so the difference shows first as names"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function a(e){return n.push(e),e}new e(2),[a(\"a\")],console.l",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

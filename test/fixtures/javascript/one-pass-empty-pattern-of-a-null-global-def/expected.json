@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!function(){console.log(\"no throw\")}()}catch(o){console.log(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

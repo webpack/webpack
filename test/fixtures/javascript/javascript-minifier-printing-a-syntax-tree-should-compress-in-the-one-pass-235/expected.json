@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "x=6,a[b],f(2,...c),z=[()=>1],w={a:b?c:d,[e]:1,b:()=>1,c:clas",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

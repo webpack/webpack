@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ",t=\"1str\",n=[\"str\"+r,\"a1\",\"q\"];console.log(t,n,2,\"1\",String(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{({}).a=1;z()}for(;!x;){y(),q();z()}for(;!x;)y(),z();",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

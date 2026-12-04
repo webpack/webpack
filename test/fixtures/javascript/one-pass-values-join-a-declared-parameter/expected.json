@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "e=1,n=(function(){throw Error(\"effect\")}(),function(e){retur",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

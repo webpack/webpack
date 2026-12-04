@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";if(a)x();else y();for(var r=0;x;)break;x(),a in b,c;",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

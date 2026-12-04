@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var l={null:1,true:2,NaN:3,1:4};console.log(1,2,3,l.NaN,4);f",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

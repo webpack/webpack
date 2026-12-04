@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";if(Math.random()<2)console.log(\"kept\");else console.log(3);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

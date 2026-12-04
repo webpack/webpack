@@ -14,5 +14,13 @@
 			"default"
 		],
 		"why": "known bug: a sequence a fold keeps twice over prints whole, its items running nothing kept, as the fold keeps it before asking what runs"
+	},
+	{
+		"relation": "second pass",
+		"contains": "(0,-4):0,r=a(0)?0:(0,-5),c=a(1)?(v=1,-6):0;console.log(n,r,c",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

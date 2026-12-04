@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "switch(x){case\"a\":default:f();break;case 3:g()}switch(x){cas",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

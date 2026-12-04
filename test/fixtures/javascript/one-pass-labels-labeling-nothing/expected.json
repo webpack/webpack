@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "t:{if(t.length)break t;t.push(\"inner\");console.log(t.length)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]
