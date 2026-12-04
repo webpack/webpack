@@ -442,7 +442,7 @@ exports[`one-pass minify, family X round 9 should print an \`if\` setting one me
 
 exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 4`] = `"function f(t,o){t?o.a=x+y+z:o.a=1}"`;
 
-exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 5`] = `"function f(t,o){if(t)o.a=1,g();else o.a=2}"`;
+exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 5`] = `"function f(t,o){t?(o.a=1,g()):o.a=2}"`;
 
 exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 6`] = `"function f(t,o){if(t)o.a=1;g()}"`;
 

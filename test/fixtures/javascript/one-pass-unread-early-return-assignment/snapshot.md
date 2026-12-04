@@ -69,5 +69,5 @@ var target,n=0;function check(){return n++>0}function arg(){return 0}arg(),check
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var target,n=0;!function(){if(n++>0)return;target=1}(),console.log(target);
+var target,n=0;!function(){if(!(n++>0))target=1}(),console.log(target);
 ```
