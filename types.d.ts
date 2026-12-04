@@ -21702,14 +21702,7 @@ declare interface LoaderContextUtils {
 	 */
 	createHash: (algorithm?: string | typeof Hash) => Hash;
 }
-
-/**
- * What a loader keeps between its pitch and normal phase. Open by default: a
- * loader stores whatever it likes, and reads it back without narrowing.
- */
-declare interface LoaderData {
-	[index: string]: unknown;
-}
+type LoaderData = exports.KnownLoaderData & { [index: string]: unknown };
 type LoaderDefinition<
 	OptionsType = {},
 	ContextAdditions = {}
@@ -40014,6 +40007,13 @@ declare namespace exports {
 	export interface KnownJsonModuleBuildInfo {
 		jsonData?: JsonData;
 	}
+
+	/**
+	 * What a loader keeps between its pitch and normal phase, by key. webpack keeps
+	 * none of its own, so it starts empty, which only an interface can be.
+	 * A loader types its own keys by declaration merging: `declare module "webpack" { interface KnownLoaderData { myKey?: MyType } }`.
+	 */
+	export interface KnownLoaderData {}
 
 	/**
 	 * Defines the known meta type used by this module.

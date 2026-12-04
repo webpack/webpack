@@ -673,12 +673,11 @@ const isInternalAlias = (symbol) => {
  */
 const isAugmentable = (symbol) => {
 	const decl = getDeclaration(symbol);
-	const block = decl && ts.findAncestor(decl, ts.isJSDoc);
-	return Boolean(
-		block &&
-		block.tags &&
-		block.tags.some((tag) => tag.tagName.text === "augmentable")
-	);
+	if (!decl) return false;
+	// a typedef's tag is in its JSDoc block, an interface's on the interface
+	const block = ts.findAncestor(decl, ts.isJSDoc);
+	const tags = block ? block.tags || [] : ts.getJSDocTags(decl);
+	return tags.some((tag) => tag.tagName.text === "augmentable");
 };
 
 /**

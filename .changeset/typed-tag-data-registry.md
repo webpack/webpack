@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Type variable tag data with an augmentable `KnownTagDataTypes` registry, and keep merged entries of `KnownTagDataTypes` and `KnownPreparsedAsts` in the published types.
+Type variable tag data and loader data with augmentable `KnownTagDataTypes` and `KnownLoaderData` registries, and keep merged entries of `KnownTagDataTypes` and `KnownPreparsedAsts` in the published types.

@@ -5,6 +5,14 @@ type EXPECTED_OBJECT = object;
 // `unknown` is its real type and the coverage report leaves it out.
 type ThrownValue = unknown;
 
+/**
+ * What a loader keeps between its pitch and normal phase, by key. webpack keeps
+ * none of its own, so it starts empty, which only an interface can be.
+ * A loader types its own keys by declaration merging: `declare module "webpack" { interface KnownLoaderData { myKey?: MyType } }`.
+ * @augmentable
+ */
+interface KnownLoaderData {}
+
 // Set only when webpack itself runs bundled by webpack.
 declare const __webpack_require__:
 	undefined | ((moduleId: string | number) => unknown);
