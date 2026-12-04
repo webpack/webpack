@@ -19,6 +19,7 @@ const {
 } = require("../../lib/loaders/validatedLoaderOptions");
 
 /** @typedef {import("../../lib/Compilation")} Compilation */
+/** @typedef {import("../../lib/loaders/validatedLoaderOptions").Schema} Schema */
 /** @typedef {jest.Mock<void, Parameters<Parameters<typeof validateLoaderOptions>[3]>, void>} ValidateMock */
 
 const Compiler = require("../../lib/Compiler");
@@ -66,6 +67,7 @@ const fakeCompiler = () => {
 
 describe("loader options validation", () => {
 	describe("getValidationKey", () => {
+		/** @type {Schema} */
 		const schema = { type: "object" };
 
 		it("gives the same key for the same content", () => {
@@ -152,6 +154,7 @@ describe("loader options validation", () => {
 	});
 
 	describe("validateLoaderOptions", () => {
+		/** @type {Schema} */
 		const schema = { type: "object" };
 
 		it("validates the same options once per compilation and compiler", () => {
