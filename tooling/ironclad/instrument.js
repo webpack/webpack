@@ -188,21 +188,6 @@ const functionName = (site) => {
 };
 
 /**
- * @param {FunctionNode} node function
- * @param {string} name parameter name
- * @returns {SourceNode | undefined} the parameter's identifier, when `name` is a plain parameter, defaulted or not
- */
-const findParameter = (node, name) => {
-	for (const parameter of node.params) {
-		const identifier =
-			parameter.type === "AssignmentPattern" ? parameter.left : parameter;
-		if (identifier.type === "Identifier" && identifier.name === name) {
-			return /** @type {SourceNode} */ (/** @type {unknown} */ (identifier));
-		}
-	}
-	return undefined;
-};
-/**
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
  * @returns {string} the same program, with each allocation registered
@@ -252,49 +237,75 @@ const transform = (code, file) => {
 	 */
 	const lendParameters = (site, ownDepth) => {
 		const doc = docOf(code, comments, site);
-		if (!doc) return;
 		const node = /** @type {FunctionNode} */ (site.node);
 		/** @type {Set<string>} */
 		const returnLifetimes = new Set();
-		for (const returns of allMatches(RETURNS_REGEXP, doc.value)) {
-			const text = returns[1].replace(/\{[^}]*\}/g, "");
-			for (const lifetime of allMatches(RETURN_LIFETIME_REGEXP, text)) {
-				returnLifetimes.add(lifetime[0]);
+		/** @type {Map<string, { kind: string, lifetime: string | null }>} */
+		const declared = new Map();
+		if (doc) {
+			for (const returns of allMatches(RETURNS_REGEXP, doc.value)) {
+				const text = returns[1].replace(/\{[^}]*\}/g, "");
+				for (const lifetime of allMatches(RETURN_LIFETIME_REGEXP, text)) {
+					returnLifetimes.add(lifetime[0]);
+				}
+			}
+			for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
+				const kind = marker(match[1]);
+				if (kind === "borrow" || kind === "borrowMut" || kind === "move") {
+					declared.set(match[2], { kind, lifetime: match[3] || null });
+				}
 			}
 		}
+		const isInlineCallback = site.key === "arguments";
 		/** @type {string[]} */
 		const statements = [];
-		for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
-			const kind = marker(match[1]);
-			if (kind !== "borrow" && kind !== "borrowMut" && kind !== "move")
-				continue;
-			const parameter = match[2];
-			const declaration = findParameter(node, parameter);
-			if (!declaration) continue;
+		let borrows = false;
+		for (const parameter of node.params) {
+			const identifier =
+				parameter.type === "AssignmentPattern" ? parameter.left : parameter;
+			if (identifier.type !== "Identifier") continue;
+			const name = identifier.name;
+			const explicit = declared.get(name);
+			// As in Rust, a parameter that says nothing is taken by value — unless
+			// the function is a callback written inline, whose parameters Rust
+			// would infer from the call it is passed to.
+			if (!explicit && isInlineCallback) continue;
+			const contract = explicit || { kind: "move", lifetime: null };
 			// Reported where the parameter is declared, next to what its JSDoc says.
-			const location = site.loc(declaration);
-			const lifetime = match[3] || null;
+			const location = site.loc(
+				/** @type {SourceNode} */ (/** @type {unknown} */ (identifier))
+			);
+			const lifetime = contract.lifetime;
 			const id = runtime.defineLoan({
 				callee: functionName(site),
 				column: /** @type {number} */ (location.column) + 1,
 				file,
-				kind,
+				implicit: !explicit,
+				kind: /** @type {"borrow" | "borrowMut" | "move"} */ (contract.kind),
 				lifetime,
 				line: location.line,
 				outlivesCall:
 					lifetime !== null &&
 					(lifetime === STATIC_LIFETIME || returnLifetimes.has(lifetime)),
-				parameter
+				parameter: name
 			});
-			statements.push(
-				kind === "move"
-					? `${parameter} = ${RUNTIME_GLOBAL}.take(${parameter}, ${id});`
-					: `${parameter} = ${RUNTIME_GLOBAL}.borrow(${parameter}, ${id}, ${CALL_FRAME});`
-			);
+			if (contract.kind === "move") {
+				statements.push(`${name} = ${RUNTIME_GLOBAL}.take(${name}, ${id});`);
+			} else {
+				borrows = true;
+				statements.push(
+					`${name} = ${RUNTIME_GLOBAL}.borrow(${name}, ${id}, ${CALL_FRAME});`
+				);
+			}
 		}
 		if (statements.length === 0) return;
-		const prologue = `const ${CALL_FRAME} = ${RUNTIME_GLOBAL}.enter(); ${statements.join(" ")} try {`;
-		const epilogue = `} finally { ${RUNTIME_GLOBAL}.leave(${CALL_FRAME}); }`;
+		// Only a borrow has an end, so only then is the body wrapped to mark it.
+		const prologue = borrows
+			? `const ${CALL_FRAME} = ${RUNTIME_GLOBAL}.enter(); ${statements.join(" ")} try {`
+			: statements.join(" ");
+		const epilogue = borrows
+			? `} finally { ${RUNTIME_GLOBAL}.leave(${CALL_FRAME}); }`
+			: "";
 		const body = /** @type {SourceNode} */ (node.body);
 		if (body.type === "BlockStatement") {
 			// After any directive, or `"use strict"` would stop being one.
@@ -310,11 +321,13 @@ const transform = (code, file) => {
 				position,
 				text: ` ${prologue}`
 			});
-			insertions.push({
-				depth: ownDepth + 0.5,
-				position: body.end - 1,
-				text: ` ${epilogue} `
-			});
+			if (borrows) {
+				insertions.push({
+					depth: ownDepth + 0.5,
+					position: body.end - 1,
+					text: ` ${epilogue} `
+				});
+			}
 			return;
 		}
 		// `x => expr` becomes `x => { … try { return (expr); } finally { … } }`, inside its own `track(`.
@@ -327,7 +340,7 @@ const transform = (code, file) => {
 		insertions.push({
 			depth: ownDepth + 0.5,
 			position: node.end,
-			text: `); ${epilogue} }`
+			text: borrows ? `); ${epilogue} }` : "); }"
 		});
 	};
 
