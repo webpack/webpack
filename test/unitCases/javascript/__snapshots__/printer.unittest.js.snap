@@ -411,7 +411,7 @@ exports[`one-pass minify, family W round 8 should print the expressions opening 
 
 exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 1`] = `"var join=function(){},first=1,second=[first];function counted(list){var total=0,seen=list.length;total+=seen;var last=list[seen-1];return[total,last]}function gather(list){var out=list.slice(0,0),limit=list.length-1;list.forEach(function(item,index){if(index<limit)out.push(item)}),console.log(out)}console.log(join(),first,second,counted([1,2])),gather([3,4,5]);"`;
 
-exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 2`] = `"function f(){g();var a=1,b=g(a);return[a,b]}"`;
+exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 2`] = `"function f(){g();return[1,g(1)]}"`;
 
 exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 3`] = `"function f(){var a=g(),b=a;h(b);return[a,b,k()]}"`;
 
@@ -422,9 +422,7 @@ exports[`one-pass minify, family X round 9 should join the \`var\` a block print
 exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 6`] = `
 "function f() {
 var a = g();
-
-var b = h(a);
-return [ a, b ];
+return [ a, h(a) ];
 }"
 `;
 

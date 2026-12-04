@@ -7,6 +7,9 @@ function bitwise(value, scale) {
 function unsigned(value) {
 	return +(value >>> 0) + 1;
 }
+function returned(value) {
+	return +(value | 0);
+}
 function big(value) {
 	try {
 		return + +value;
@@ -19,6 +22,7 @@ console.log(
 	twice(null),
 	bitwise(2.5, 3),
 	unsigned(-1),
+	returned(7.5),
 	big(1n),
 	`${+ +"8"}`
 );
