@@ -805,7 +805,7 @@ exports[`JavaScript syntax — invariants babel-parser-core-categorized-05-regex
     id: Identifier[17,20] name=\\"foo\\"
     body: BlockStatement[23,25]
   body[2]: ExpressionStatement[26,31]
-    expression: Literal[26,31] value=/42/i raw=\\"/42/i\\""
+    expression: Literal[26,31] raw=\\"/42/i\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-core-categorized-05-regex-js-e8df3b8a66 prints {"mode":"minify"}: code 1`] = `"test();function foo(){}/42/i;"`;
@@ -1130,7 +1130,7 @@ exports[`JavaScript syntax — invariants babel-parser-core-categorized-regex-af
     test: Literal[4,8] value=true raw=\\"true\\"
     consequent: BlockStatement[10,13]
   body[1]: ExpressionStatement[15,20]
-    expression: Literal[15,20] value=/foo/ raw=\\"/foo/\\""
+    expression: Literal[15,20] raw=\\"/foo/\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-core-categorized-regex-after-block-js-3eb7ed361d prints {"mode":"minify"}: code 1`] = `"if(true){}/foo/;"`;
@@ -1937,7 +1937,7 @@ exports[`JavaScript syntax — invariants babel-parser-core-uncategorised-106-js
   body: VariableDeclaration[0,18] kind=\\"var\\"
     declarations: VariableDeclarator[4,18]
       id: Identifier[4,5] name=\\"x\\"
-      init: Literal[8,18] value=/foo\\\\/bar/ raw=\\"/foo\\\\\\\\/bar/\\""
+      init: Literal[8,18] raw=\\"/foo\\\\\\\\/bar/\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-core-uncategorised-106-js-7d906a4ec6 prints {"mode":"minify"}: code 1`] = `"var x=/foo\\\\/bar/;"`;
@@ -2909,7 +2909,7 @@ exports[`JavaScript syntax — invariants babel-parser-core-uncategorised-331-js
       argument: Identifier[0,1] name=\\"x\\"
   body[1]: BlockStatement[4,6]
   body[2]: ExpressionStatement[7,12]
-    expression: Literal[7,12] value=/foo/ raw=\\"/foo/\\""
+    expression: Literal[7,12] raw=\\"/foo/\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-core-uncategorised-331-js-b7dccf33e7 prints {"mode":"minify"}: code 1`] = `"x++;{}/foo/;"`;
@@ -2923,7 +2923,7 @@ exports[`JavaScript syntax — invariants babel-parser-core-uncategorised-333-js
   body: WhileStatement[0,15]
     test: Literal[7,8] value=1 raw=\\"1\\"
     body: ExpressionStatement[10,15]
-      expression: Literal[10,15] value=/foo/ raw=\\"/foo/\\""
+      expression: Literal[10,15] raw=\\"/foo/\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-core-uncategorised-333-js-01a73c877d prints {"mode":"minify"}: code 1`] = `"while(1)/foo/;"`;
@@ -4232,7 +4232,7 @@ exports[`JavaScript syntax — invariants babel-parser-es2015-for-of-brackets-va
           properties: Property[10,11] shorthand kind=\\"init\\"
             key: Identifier[10,11] name=\\"a\\"
             value: Identifier[10,11] name=\\"a\\"
-    right: Literal[16,19] value=/b/ raw=\\"/b/\\"
+    right: Literal[16,19] raw=\\"/b/\\"
     body: BlockStatement[21,23]"
 `;
 
@@ -6011,7 +6011,7 @@ exports[`JavaScript syntax — invariants babel-parser-es2015-uncategorised-196-
 exports[`JavaScript syntax — invariants babel-parser-es2015-uncategorised-196-js-5a59216d86 parses: tree 1`] = `
 "Program[0,33] sourceType=\\"module\\"
   body: ExpressionStatement[0,33]
-    expression: Literal[0,33] value=/[\\\\uD834\\\\uDF06-\\\\uD834\\\\uDF08a-z]/u raw=\\"/[\\\\\\\\uD834\\\\\\\\uDF06-\\\\\\\\uD834\\\\\\\\uDF08a-z]/u\\""
+    expression: Literal[0,33] raw=\\"/[\\\\\\\\uD834\\\\\\\\uDF06-\\\\\\\\uD834\\\\\\\\uDF08a-z]/u\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-es2015-uncategorised-196-js-5a59216d86 prints {"mode":"minify"}: code 1`] = `"/[\\\\uD834\\\\uDF06-\\\\uD834\\\\uDF08a-z]/u;"`;
@@ -10326,7 +10326,7 @@ exports[`JavaScript syntax — invariants babel-parser-es2022-regexp-match-indic
 exports[`JavaScript syntax — invariants babel-parser-es2022-regexp-match-indices-d-flag-js-efb3d84c2e parses: tree 1`] = `
 "Program[0,6] sourceType=\\"module\\"
   body: ExpressionStatement[0,5]
-    expression: Literal[0,4] value=/./d raw=\\"/./d\\""
+    expression: Literal[0,4] raw=\\"/./d\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-es2022-regexp-match-indices-d-flag-js-efb3d84c2e prints {"mode":"minify"}: code 1`] = `"/./d;"`;
@@ -10371,7 +10371,7 @@ exports[`JavaScript syntax — invariants babel-parser-es2022-top-level-await-un
         elements: Literal[49,50] value=0 raw=\\"0\\"
   body[5]: ExpressionStatement[53,65]
     expression: AwaitExpression[53,65]
-      argument: Literal[59,65] value=/ 0 /u raw=\\"/ 0 /u\\""
+      argument: Literal[59,65] raw=\\"/ 0 /u\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-es2022-top-level-await-unambiguous-module-js-e98d3d5676 prints {"mode":"minify"}: code 1`] = `"await 0;await+0;await-0;await 0;await([0]);await/ 0 /u;"`;
@@ -10383,7 +10383,7 @@ exports[`JavaScript syntax — invariants babel-parser-es2024-regexp-unicode-set
 exports[`JavaScript syntax — invariants babel-parser-es2024-regexp-unicode-sets-basic-js-f5359011a4 parses: tree 1`] = `
 "Program[0,6] sourceType=\\"module\\"
   body: ExpressionStatement[0,5]
-    expression: Literal[0,4] value=/a/v raw=\\"/a/v\\""
+    expression: Literal[0,4] raw=\\"/a/v\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-es2024-regexp-unicode-sets-basic-js-f5359011a4 prints {"mode":"minify"}: code 1`] = `"/a/v;"`;
@@ -13603,7 +13603,7 @@ exports[`JavaScript syntax — invariants babel-parser-esprima-expression-primar
 "Program[0,5] sourceType=\\"module\\"
   body: ExpressionStatement[0,5]
     expression: ArrayExpression[0,5]
-      elements: Literal[1,4] value=/q/ raw=\\"/q/\\""
+      elements: Literal[1,4] raw=\\"/q/\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-esprima-expression-primary-literal-regular-expression-migrated_0001-js-2e0847ba0b prints {"mode":"minify"}: code 1`] = `"[/q/];"`;
@@ -13617,7 +13617,7 @@ exports[`JavaScript syntax — invariants babel-parser-esprima-expression-primar
   body: VariableDeclaration[0,17] kind=\\"var\\"
     declarations: VariableDeclarator[4,17]
       id: Identifier[4,5] name=\\"x\\"
-      init: Literal[8,17] value=/[P QR]/i raw=\\"/[P QR]/i\\""
+      init: Literal[8,17] raw=\\"/[P QR]/i\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-esprima-expression-primary-literal-regular-expression-migrated_0009-js-b2ac900376 prints {"mode":"minify"}: code 1`] = `"var x=/[P QR]/i;"`;
@@ -13631,7 +13631,7 @@ exports[`JavaScript syntax — invariants babel-parser-esprima-expression-primar
   body: VariableDeclaration[0,15] kind=\\"var\\"
     declarations: VariableDeclarator[4,15]
       id: Identifier[4,5] name=\\"x\\"
-      init: Literal[8,15] value=/[\\\\]/]/ raw=\\"/[\\\\\\\\]/]/\\""
+      init: Literal[8,15] raw=\\"/[\\\\\\\\]/]/\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-esprima-expression-primary-literal-regular-expression-migrated_0010-js-1f92678a4a prints {"mode":"minify"}: code 1`] = `"var x=/[\\\\]/]/;"`;
@@ -13645,7 +13645,7 @@ exports[`JavaScript syntax — invariants babel-parser-esprima-expression-primar
   body: VariableDeclaration[0,18] kind=\\"var\\"
     declarations: VariableDeclarator[4,18]
       id: Identifier[4,5] name=\\"x\\"
-      init: Literal[8,18] value=/foo\\\\/bar/ raw=\\"/foo\\\\\\\\/bar/\\""
+      init: Literal[8,18] raw=\\"/foo\\\\\\\\/bar/\\""
 `;
 
 exports[`JavaScript syntax — invariants babel-parser-esprima-expression-primary-literal-regular-expression-migrated_0011-js-73e33becfc prints {"mode":"minify"}: code 1`] = `"var x=/foo\\\\/bar/;"`;
@@ -23658,7 +23658,7 @@ exports[`JavaScript syntax — invariants collect-cjs-require-specifiers-cases-r
     id: Identifier[9,10] name=\\"f\\"
     body: BlockStatement[13,28]
       body: ReturnStatement[15,26]
-        argument: Literal[22,25] value=/a/ raw=\\"/a/\\"
+        argument: Literal[22,25] raw=\\"/a/\\"
   body[1]: ExpressionStatement[29,44]
     expression: CallExpression[29,43]
       callee: Identifier[29,36] name=\\"require\\"
@@ -24332,7 +24332,7 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-no
   body[0]: VariableDeclaration[0,14] kind=\\"const\\"
     declarations: VariableDeclarator[6,13]
       id: Identifier[6,7] name=\\"r\\"
-      init: Literal[10,13] value=/\\"/ raw=\\"/\\\\\\"/\\"
+      init: Literal[10,13] raw=\\"/\\\\\\"/\\"
   body[1]: ImportDeclaration[15,28]
     source: Literal[22,27] value=\\"./a\\" raw=\\"\\\\\\"./a\\\\\\"\\""
 `;
@@ -24392,7 +24392,7 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-re
         right: UnaryExpression[12,30] prefix operator=\\"+\\"
           argument: MemberExpression[13,30]
             object: MemberExpression[13,23]
-              object: Literal[13,16] value=/\\"/ raw=\\"/\\\\\\"/\\"
+              object: Literal[13,16] raw=\\"/\\\\\\"/\\"
               property: Identifier[17,23] name=\\"source\\"
             property: Identifier[24,30] name=\\"length\\"
   body[1]: ImportDeclaration[32,45]
@@ -24414,7 +24414,7 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-cases-re
         quasis[0]: TemplateElement[11,11] value={\\"raw\\":\\"\\",\\"cooked\\":\\"\\"}
         quasis[1]: TemplateElement[24,24] value={\\"raw\\":\\"\\",\\"cooked\\":\\"\\"} tail
         expressions: MemberExpression[13,23]
-          object: Literal[13,16] value=/\\"/ raw=\\"/\\\\\\"/\\"
+          object: Literal[13,16] raw=\\"/\\\\\\"/\\"
           property: Identifier[17,23] name=\\"source\\"
   body[1]: ImportDeclaration[27,40]
     source: Literal[34,39] value=\\"./a\\" raw=\\"\\\\\\"./a\\\\\\"\\""
@@ -24641,30 +24641,30 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-es-modul
   body[4]: WhileStatement[48,76]
     test: Literal[55,59] value=true raw=\\"true\\"
     body: ExpressionStatement[69,76]
-      expression: Literal[69,76] value=/test'/ raw=\\"/test'/\\"
+      expression: Literal[69,76] raw=\\"/test'/\\"
   body[5]: ExpressionStatement[83,90]
     expression: BinaryExpression[83,90] operator=\\"-\\"
       left: Identifier[83,84] name=\\"x\\"
-      right: Literal[85,90] value=/a'/g raw=\\"/a'/g\\"
+      right: Literal[85,90] raw=\\"/a'/g\\"
   body[6]: TryStatement[97,119]
     block: BlockStatement[101,103]
     finalizer: BlockStatement[117,119]
   body[7]: ExpressionStatement[119,135]
     expression: CallExpression[119,134]
-      callee: Literal[119,124] value=/a'/g raw=\\"/a'/g\\"
+      callee: Literal[119,124] raw=\\"/a'/g\\"
       arguments: Identifier[132,133] name=\\"x\\"
   body[8]: BlockStatement[135,140]
     body: ExpressionStatement[136,139]
       expression: CallExpression[136,139]
         callee: Identifier[136,137] name=\\"f\\"
   body[9]: ExpressionStatement[140,165]
-    expression: Literal[140,157] value=/d'export { b }/g raw=\\"/d'export { b }/g\\"
+    expression: Literal[140,157] raw=\\"/d'export { b }/g\\"
   body[10]: BlockStatement[165,167]
   body[11]: ExpressionStatement[167,173]
-    expression: Literal[167,172] value=/e'/g raw=\\"/e'/g\\"
+    expression: Literal[167,172] raw=\\"/e'/g\\"
   body[12]: BlockStatement[180,182]
   body[13]: ExpressionStatement[182,187]
-    expression: Literal[182,187] value=/f'/g raw=\\"/f'/g\\"
+    expression: Literal[182,187] raw=\\"/f'/g\\"
   body[14]: ExpressionStatement[194,206]
     expression: BinaryExpression[194,205] operator=\\"/\\"
       left: BinaryExpression[194,201] operator=\\"/\\"
@@ -24673,8 +24673,8 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-es-modul
       right: Identifier[204,205] name=\\"c\\"
   body[15]: ExpressionStatement[213,225]
     expression: BinaryExpression[213,224] operator=\\"-\\"
-      left: Literal[213,217] value=/a'/ raw=\\"/a'/\\"
-      right: Literal[220,224] value=/b'/ raw=\\"/b'/\\"
+      left: Literal[213,217] raw=\\"/a'/\\"
+      right: Literal[220,224] raw=\\"/b'/\\"
   body[16]: ExpressionStatement[232,264]
     expression: BinaryExpression[232,264] operator=\\"-\\"
       left: BinaryExpression[232,258] operator=\\"-\\"
@@ -24691,11 +24691,11 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-es-modul
   body[17]: IfStatement[271,295]
     test: Literal[285,288] value=\\"a\\" raw=\\"'a'\\"
     consequent: ExpressionStatement[289,295]
-      expression: Literal[289,294] value=/i'/g raw=\\"/i'/g\\"
+      expression: Literal[289,294] raw=\\"/i'/g\\"
   body[18]: ExpressionStatement[302,319]
     expression: BinaryExpression[302,318] operator=\\"/\\"
-      left: Literal[302,308] value=/asdf/ raw=\\"/asdf/\\"
-      right: Literal[311,318] value=/as'df/ raw=\\"/as'df/\\"
+      left: Literal[302,308] raw=\\"/asdf/\\"
+      right: Literal[311,318] raw=\\"/as'df/\\"
   body[19]: ExpressionStatement[331,351]
     expression: AssignmentExpression[331,350] operator=\\"=\\"
       left: Identifier[331,332] name=\\"p\\"
@@ -24703,17 +24703,17 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-es-modul
         quasis[0]: TemplateElement[336,336] value={\\"raw\\":\\"\\",\\"cooked\\":\\"\\"}
         quasis[1]: TemplateElement[349,349] value={\\"raw\\":\\"\\",\\"cooked\\":\\"\\"} tail
         expressions: BinaryExpression[338,348] operator=\\"+\\"
-          left: Literal[338,344] value=/test/ raw=\\"/test/\\"
+          left: Literal[338,344] raw=\\"/test/\\"
           right: Literal[347,348] value=5 raw=\\"5\\"
   body[20]: ExpressionStatement[358,370]
     expression: BinaryExpression[358,369] operator=\\"/\\"
-      left: Literal[358,365] value=/regex/ raw=\\"/regex/\\"
+      left: Literal[358,365] raw=\\"/regex/\\"
       right: Identifier[368,369] name=\\"x\\"
   body[21]: FunctionDeclaration[377,429]
     id: Identifier[386,387] name=\\"m\\"
     body: BlockStatement[390,429]
       body: ReturnStatement[400,421]
-        argument: Literal[416,420] value=/ 5/ raw=\\"/ 5/\\"
+        argument: Literal[416,420] raw=\\"/ 5/\\"
   body[22]: ExportNamedDeclaration[436,449]
     specifiers: ExportSpecifier[445,446]
       local: Identifier[445,446] name=\\"a\\"
@@ -24895,7 +24895,7 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-es-modul
       source: TemplateLiteral[7,22]
         quasis[0]: TemplateElement[8,9] value={\\"raw\\":\\"a\\",\\"cooked\\":\\"a\\"}
         quasis[1]: TemplateElement[20,21] value={\\"raw\\":\\"b\\",\\"cooked\\":\\"b\\"} tail
-        expressions: Literal[12,18] value=/x}y/g raw=\\"/x}y/g\\""
+        expressions: Literal[12,18] raw=\\"/x}y/g\\""
 `;
 
 exports[`JavaScript syntax — invariants collect-esm-import-specifiers-es-module-lexer-lexer-dynamic-import-interpolated-10 prints {"mode":"minify"}: code 1`] = `"import(\`a\${/x}y/g}b\`);"`;
@@ -25743,7 +25743,7 @@ exports[`JavaScript syntax — invariants collect-esm-import-specifiers-es-modul
             object: MemberExpression[17,31] computed
               object: CallExpression[17,28]
                 callee: MemberExpression[17,25]
-                  object: Literal[17,20] value=/'/ raw=\\"/'/\\"
+                  object: Literal[17,20] raw=\\"/'/\\"
                   property: Identifier[21,25] name=\\"exec\\"
                 arguments: Identifier[26,27] name=\\"l\\"
               property: Literal[29,30] value=0 raw=\\"0\\"
@@ -27219,12 +27219,12 @@ exports[`JavaScript syntax — invariants h-pure-builtins-1 parses: tree 1`] = `
   body[8]: ExpressionStatement[162,183]
     expression: NewExpression[162,182]
       callee: Identifier[166,172] name=\\"RegExp\\"
-      arguments[0]: Literal[173,176] value=/a/ raw=\\"/a/\\"
+      arguments[0]: Literal[173,176] raw=\\"/a/\\"
       arguments[1]: Literal[178,181] value=\\"i\\" raw=\\"\\\\\\"i\\\\\\"\\"
   body[9]: ExpressionStatement[184,207]
     expression: CallExpression[184,206]
       callee: Identifier[184,190] name=\\"RegExp\\"
-      arguments: Literal[191,205] value=/(?<b>.)\\\\k<b>/ raw=\\"/(?<b>.)\\\\\\\\k<b>/\\"
+      arguments: Literal[191,205] raw=\\"/(?<b>.)\\\\\\\\k<b>/\\"
   body[10]: ExpressionStatement[208,212]
     expression: CallExpression[208,211]
       callee: Identifier[208,209] name=\\"x\\""
@@ -31541,7 +31541,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-drops-a-do-while-f
 "Program[0,64] sourceType=\\"module\\"
   body[0]: DoWhileStatement[0,22]
     body: ExpressionStatement[3,7]
-      expression: Literal[3,6] value=/x/ raw=\\"/x/\\"
+      expression: Literal[3,6] raw=\\"/x/\\"
     test: Literal[15,20] value=false raw=\\"false\\"
   body[1]: DoWhileStatement[23,39]
     body: ExpressionStatement[26,28]
@@ -31552,7 +31552,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-drops-a-do-while-f
       callee: Identifier[40,41] name=\\"g\\"
   body[3]: DoWhileStatement[45,63]
     body: ExpressionStatement[48,52]
-      expression: Literal[48,51] value=/x/ raw=\\"/x/\\"
+      expression: Literal[48,51] raw=\\"/x/\\"
     test: Identifier[60,61] name=\\"a\\""
 `;
 
@@ -35224,7 +35224,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
         declarations[10]: VariableDeclarator[155,167]
           id: Identifier[155,156] name=\\"z\\"
           init: BinaryExpression[159,167] operator=\\"+\\"
-            left: Literal[159,162] value=/r/ raw=\\"/r/\\"
+            left: Literal[159,162] raw=\\"/r/\\"
             right: Literal[165,167] raw=\\"\\\\\\"\\\\\\"\\"
         declarations[11]: VariableDeclarator[169,182]
           id: Identifier[169,170] name=\\"k\\"
@@ -37564,7 +37564,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
                 callee: Identifier[51,52] name=\\"g\\"
             property: Identifier[56,62] name=\\"length\\"
           elements[3]: MemberExpression[63,76]
-            object: Literal[63,69] value=/a\\\\/b/ raw=\\"/a\\\\\\\\/b/\\"
+            object: Literal[63,69] raw=\\"/a\\\\\\\\/b/\\"
             property: Identifier[70,76] name=\\"source\\"
           elements[4]: MemberExpression[77,90]
             object: MemberExpression[77,88]
@@ -39401,7 +39401,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
     expression: CallExpression[9,18]
       callee: Identifier[9,10] name=\\"x\\"
       arguments: LogicalExpression[11,17] operator=\\"??\\"
-        left: Literal[11,14] value=/./ raw=\\"/./\\"
+        left: Literal[11,14] raw=\\"/./\\"
         right: Literal[16,17] value=1 raw=\\"1\\"
   body[2]: ExpressionStatement[19,28]
     expression: CallExpression[19,27]
@@ -41073,7 +41073,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
     expression: AssignmentExpression[9,17] operator=\\"=\\"
       left: Identifier[9,10] name=\\"x\\"
       right: UnaryExpression[11,17] prefix operator=\\"!\\"
-        argument: Literal[12,17] value=/foo/ raw=\\"/foo/\\"
+        argument: Literal[12,17] raw=\\"/foo/\\"
   body[2]: ExpressionStatement[18,23]
     expression: AssignmentExpression[18,22] operator=\\"=\\"
       left: Identifier[18,19] name=\\"x\\"
@@ -43429,7 +43429,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
             declarations[0]: VariableDeclarator[16,30]
               id: Identifier[16,17] name=\\"x\\"
               init: LogicalExpression[20,30] operator=\\"||\\"
-                left: Literal[20,23] value=/a/ raw=\\"/a/\\"
+                left: Literal[20,23] raw=\\"/a/\\"
                 right: CallExpression[27,30]
                   callee: Identifier[27,28] name=\\"h\\"
             declarations[1]: VariableDeclarator[32,47]
@@ -43748,7 +43748,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
       right: ArrayExpression[2,106]
         elements[0]: CallExpression[3,21]
           callee: MemberExpression[3,19]
-            object: Literal[3,10] value=/a\\\\b/gi raw=\\"/a\\\\\\\\b/ig\\"
+            object: Literal[3,10] raw=\\"/a\\\\\\\\b/ig\\"
             property: Identifier[11,19] name=\\"toString\\"
         elements[1]: CallExpression[22,35]
           callee: MemberExpression[22,33]
@@ -43938,7 +43938,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
           callee: MemberExpression[3,23]
             object: Literal[3,15] value=\\"abcdef/b./\\" raw=\\"\\\\\\"abcdef/b./\\\\\\"\\"
             property: Identifier[16,23] name=\\"indexOf\\"
-          arguments: Literal[24,28] value=/b./ raw=\\"/b./\\"
+          arguments: Literal[24,28] raw=\\"/b./\\"
         elements[1]: CallExpression[30,56]
           callee: MemberExpression[30,49]
             object: Literal[30,41] value=\\"abcdef1,2\\" raw=\\"\\\\\\"abcdef1,2\\\\\\"\\"
@@ -43950,7 +43950,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
           callee: MemberExpression[57,70]
             object: Literal[57,61] value=\\"ab\\" raw=\\"\\\\\\"ab\\\\\\"\\"
             property: Identifier[62,70] name=\\"includes\\"
-          arguments: Literal[71,74] value=/b/ raw=\\"/b/\\"
+          arguments: Literal[71,74] raw=\\"/b/\\"
         elements[3]: CallExpression[76,96]
           callee: MemberExpression[76,91]
             object: Literal[76,80] value=\\"ab\\" raw=\\"\\\\\\"ab\\\\\\"\\"
@@ -43964,7 +43964,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
           arguments[0]: ArrayExpression[108,113]
             elements[0]: Literal[109,110] value=1 raw=\\"1\\"
             elements[1]: Literal[111,112] value=2 raw=\\"2\\"
-          arguments[1]: Literal[114,117] value=/x/ raw=\\"/x/\\"
+          arguments[1]: Literal[114,117] raw=\\"/x/\\"
         elements[5]: CallExpression[119,137]
           callee: MemberExpression[119,130]
             object: Literal[119,122] value=\\"a\\" raw=\\"\\\\\\"a\\\\\\"\\"
@@ -43993,8 +43993,8 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
           quasis[1]: TemplateElement[16,16] value={\\"raw\\":\\"\\",\\"cooked\\":\\"\\"} tail
           expressions: ConditionalExpression[6,15]
             test: Literal[6,7] value=0 raw=\\"0\\"
-            consequent: Literal[8,11] value=/c/ raw=\\"/c/\\"
-            alternate: Literal[12,15] value=/d/ raw=\\"/d/\\"
+            consequent: Literal[8,11] raw=\\"/c/\\"
+            alternate: Literal[12,15] raw=\\"/d/\\"
         elements[1]: UnaryExpression[18,33] prefix operator=\\"typeof\\"
           argument: BinaryExpression[25,32] operator=\\"===\\"
             left: Identifier[25,26] name=\\"a\\"
@@ -44437,7 +44437,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
         argument: ArrayExpression[22,30]
           elements: BinaryExpression[23,29] operator=\\"+\\"
             left: Literal[23,25] raw=\\"\\\\\\"\\\\\\"\\"
-            right: Literal[26,29] value=/x/ raw=\\"/x/\\""
+            right: Literal[26,29] raw=\\"/x/\\""
 `;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-fold-what-adds-to-a-string-32 prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code 1`] = `"function f(b,c){return[\\"/x/\\"]}"`;
@@ -47038,7 +47038,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
   body[1]: ExpressionStatement[24,32]
     expression: AssignmentExpression[24,31] operator=\\"=\\"
       left: Identifier[24,25] name=\\"y\\"
-      right: Literal[28,31] value=/é/ raw=\\"/é/\\"
+      right: Literal[28,31] raw=\\"/é/\\"
   body[2]: VariableDeclaration[33,43] kind=\\"var\\"
     declarations: VariableDeclarator[37,42]
       id: Identifier[37,38] name=\\"é\\"
@@ -47119,8 +47119,8 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
     expression: AssignmentExpression[0,22] operator=\\"=\\"
       left: Identifier[0,1] name=\\"x\\"
       right: ArrayExpression[4,22]
-        elements[0]: Literal[5,10] value=/a/gi raw=\\"/a/ig\\"
-        elements[1]: Literal[12,21] value=/b/dgimsy raw=\\"/b/ymgsid\\""
+        elements[0]: Literal[5,10] raw=\\"/a/ig\\"
+        elements[1]: Literal[12,21] raw=\\"/b/ymgsid\\""
 `;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-print-as-the-format-options-25 prints {"mode":"minify"}: code 1`] = `"x=[/a/gi,/b/dgimsy];"`;
@@ -47223,7 +47223,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
             argument: Literal[117,118] value=0 raw=\\"0\\"
         elements[9]: CallExpression[120,130]
           callee: Identifier[120,125] name=\\"Array\\"
-          arguments: Literal[126,129] value=/a/ raw=\\"/a/\\""
+          arguments: Literal[126,129] raw=\\"/a/\\""
 `;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-print-built-in-constructions-5 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code 1`] = `"x=[[\`a\${b}\`],[{}],[[]],[function(){}],[()=>1],[class{}],[null],[!0],Array(!0),[/a/]];"`;
@@ -49269,18 +49269,18 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
       left: Identifier[0,1] name=\\"a\\"
       right: CallExpression[4,20]
         callee: MemberExpression[4,17]
-          object: Literal[4,12] value=/script/ raw=\\"/script/\\"
+          object: Literal[4,12] raw=\\"/script/\\"
           property: Identifier[13,17] name=\\"test\\"
         arguments: Identifier[18,19] name=\\"b\\"
   body[1]: ExpressionStatement[22,30]
     expression: BinaryExpression[22,29] operator=\\"<\\"
       left: Identifier[22,23] name=\\"a\\"
-      right: Literal[26,29] value=/x/ raw=\\"/x/\\"
+      right: Literal[26,29] raw=\\"/x/\\"
   body[2]: ExpressionStatement[31,48]
     expression: CallExpression[31,47]
       callee: Identifier[31,32] name=\\"f\\"
-      arguments[0]: Literal[33,36] value=/a/ raw=\\"/a/\\"
-      arguments[1]: Literal[38,46] value=/script/ raw=\\"/script/\\""
+      arguments[0]: Literal[33,36] raw=\\"/a/\\"
+      arguments[1]: Literal[38,46] raw=\\"/script/\\""
 `;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-print-each-source-with-names-63 prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code 1`] = `"a< /script/.test(b),a</x/,f(/a/,/script/);"`;
@@ -60483,7 +60483,7 @@ exports[`JavaScript syntax — invariants minify-dead-update-index parses: tree 
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -60491,7 +60491,7 @@ exports[`JavaScript syntax — invariants minify-dead-update-index parses: tree 
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -61408,7 +61408,7 @@ exports[`JavaScript syntax — invariants minify-enum-guard parses: tree 1`] = `
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -61416,7 +61416,7 @@ exports[`JavaScript syntax — invariants minify-enum-guard parses: tree 1`] = `
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -62017,7 +62017,7 @@ exports[`JavaScript syntax — invariants minify-enum-guard-modern parses: tree 
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -62025,7 +62025,7 @@ exports[`JavaScript syntax — invariants minify-enum-guard-modern parses: tree 
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -62333,7 +62333,7 @@ exports[`JavaScript syntax — invariants minify-enum-guard-script parses: tree 
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -62341,7 +62341,7 @@ exports[`JavaScript syntax — invariants minify-enum-guard-script parses: tree 
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -63029,7 +63029,7 @@ exports[`JavaScript syntax — invariants minify-if-merges parses: tree 1`] = `
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -63037,7 +63037,7 @@ exports[`JavaScript syntax — invariants minify-if-merges parses: tree 1`] = `
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -63873,7 +63873,7 @@ exports[`JavaScript syntax — invariants minify-literal-call-inlining parses: t
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -63881,7 +63881,7 @@ exports[`JavaScript syntax — invariants minify-literal-call-inlining parses: t
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -64253,7 +64253,7 @@ exports[`JavaScript syntax — invariants minify-literal-reads parses: tree 1`] 
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -64261,7 +64261,7 @@ exports[`JavaScript syntax — invariants minify-literal-reads parses: tree 1`] 
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -64684,7 +64684,7 @@ exports[`JavaScript syntax — invariants minify-literal-spread parses: tree 1`]
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -64692,7 +64692,7 @@ exports[`JavaScript syntax — invariants minify-literal-spread parses: tree 1`]
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -65533,7 +65533,7 @@ exports[`JavaScript syntax — invariants minify-no-side-effects-pinned parses: 
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -65541,7 +65541,7 @@ exports[`JavaScript syntax — invariants minify-no-side-effects-pinned parses: 
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -65946,7 +65946,7 @@ exports[`JavaScript syntax — invariants minify-optional-call-semantics-object 
                               body[0]: IfStatement[1002,1037]
                                 test: CallExpression[1006,1028]
                                   callee: MemberExpression[1006,1022]
-                                    object: Literal[1006,1017] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[1006,1017] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1018,1022] name=\\"test\\"
                                   arguments: Identifier[1023,1027] name=\\"name\\"
                                 consequent: ReturnStatement[1030,1037]
@@ -65954,7 +65954,7 @@ exports[`JavaScript syntax — invariants minify-optional-call-semantics-object 
                                 test: LogicalExpression[1046,1098] operator=\\"&&\\"
                                   left: CallExpression[1046,1067]
                                     callee: MemberExpression[1046,1061]
-                                      object: Literal[1046,1056] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1046,1056] raw=\\"/^toThrow/\\"
                                       property: Identifier[1057,1061] name=\\"test\\"
                                     arguments: Identifier[1062,1066] name=\\"name\\"
                                   right: BinaryExpression[1071,1098] operator=\\"===\\"
@@ -66726,7 +66726,7 @@ exports[`JavaScript syntax — invariants minify-read-before-declaration parses:
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -66734,7 +66734,7 @@ exports[`JavaScript syntax — invariants minify-read-before-declaration parses:
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -67241,7 +67241,7 @@ exports[`JavaScript syntax — invariants minify-string-conversions-conversions 
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -67249,7 +67249,7 @@ exports[`JavaScript syntax — invariants minify-string-conversions-conversions 
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -67813,7 +67813,7 @@ exports[`JavaScript syntax — invariants minimize-bigint-errors-unary parses: t
                               body[0]: IfStatement[987,1022]
                                 test: CallExpression[991,1013]
                                   callee: MemberExpression[991,1007]
-                                    object: Literal[991,1002] value=/Snapshot$/ raw=\\"/Snapshot$/\\"
+                                    object: Literal[991,1002] raw=\\"/Snapshot$/\\"
                                     property: Identifier[1003,1007] name=\\"test\\"
                                   arguments: Identifier[1008,1012] name=\\"name\\"
                                 consequent: ReturnStatement[1015,1022]
@@ -67821,7 +67821,7 @@ exports[`JavaScript syntax — invariants minimize-bigint-errors-unary parses: t
                                 test: LogicalExpression[1031,1083] operator=\\"&&\\"
                                   left: CallExpression[1031,1052]
                                     callee: MemberExpression[1031,1046]
-                                      object: Literal[1031,1041] value=/^toThrow/ raw=\\"/^toThrow/\\"
+                                      object: Literal[1031,1041] raw=\\"/^toThrow/\\"
                                       property: Identifier[1042,1046] name=\\"test\\"
                                     arguments: Identifier[1047,1051] name=\\"name\\"
                                   right: BinaryExpression[1056,1083] operator=\\"===\\"
@@ -75607,7 +75607,7 @@ exports[`JavaScript syntax — invariants one-pass-in-object-literal parses: tre
             arguments: Literal[206,212] value=\\"runs\\" raw=\\"\\\\\\"runs\\\\\\"\\"
   body[8]: ExpressionStatement[217,233]
     expression: BinaryExpression[217,232] operator=\\"in\\"
-      left: Literal[217,220] value=/x/ raw=\\"/x/\\"
+      left: Literal[217,220] raw=\\"/x/\\"
       right: ObjectExpression[224,232]
         properties: Property[226,230] kind=\\"init\\"
           key: Identifier[226,227] name=\\"a\\"
@@ -75955,7 +75955,7 @@ exports[`JavaScript syntax — invariants one-pass-join-of-split-literal parses:
                 callee: MemberExpression[296,307]
                   object: Literal[296,301] value=\\"abc\\" raw=\\"\\\\\\"abc\\\\\\"\\"
                   property: Identifier[302,307] name=\\"split\\"
-                arguments: Literal[308,311] value=/b/ raw=\\"/b/\\"
+                arguments: Literal[308,311] raw=\\"/b/\\"
               property: Identifier[313,317] name=\\"join\\"
             arguments: Literal[318,321] value=\\"-\\" raw=\\"\\\\\\"-\\\\\\"\\"
           elements[1]: CallExpression[324,364]
@@ -82224,7 +82224,7 @@ exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences
         right: CallExpression[62,65]
           callee: Identifier[62,63] name=\\"x\\"
       arguments[2]: LogicalExpression[66,74] operator=\\"||\\"
-        left: Literal[66,69] value=/a/ raw=\\"/a/\\"
+        left: Literal[66,69] raw=\\"/a/\\"
         right: CallExpression[71,74]
           callee: Identifier[71,72] name=\\"x\\"
       arguments[3]: LogicalExpression[75,83] operator=\\"&&\\"
@@ -82293,21 +82293,21 @@ exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences
           expressions[0]: Literal[23,24] value=1 raw=\\"1\\"
           expressions[1]: Literal[25,26] value=2 raw=\\"2\\"
         expressions[1]: SequenceExpression[30,37]
-          expressions[0]: Literal[30,33] value=/a/ raw=\\"/a/\\"
-          expressions[1]: Literal[34,37] value=/b/ raw=\\"/b/\\"
+          expressions[0]: Literal[30,33] raw=\\"/a/\\"
+          expressions[1]: Literal[34,37] raw=\\"/b/\\"
       arguments[1]: TemplateLiteral[40,54]
         quasis[0]: TemplateElement[41,42] value={\\"raw\\":\\"a\\",\\"cooked\\":\\"a\\"}
         quasis[1]: TemplateElement[53,53] value={\\"raw\\":\\"\\",\\"cooked\\":\\"\\"} tail
         expressions: SequenceExpression[45,51]
           expressions[0]: Literal[45,46] value=0 raw=\\"0\\"
-          expressions[1]: Literal[47,51] value=/c/g raw=\\"/c/g\\"
+          expressions[1]: Literal[47,51] raw=\\"/c/g\\"
       arguments[2]: TemplateLiteral[55,70]
         quasis[0]: TemplateElement[56,57] value={\\"raw\\":\\"a\\",\\"cooked\\":\\"a\\"}
         quasis[1]: TemplateElement[69,69] value={\\"raw\\":\\"\\",\\"cooked\\":\\"\\"} tail
         expressions: SequenceExpression[60,67]
           expressions[0]: UpdateExpression[60,63] operator=\\"++\\"
             argument: Identifier[60,61] name=\\"n\\"
-          expressions[1]: Literal[64,67] value=/d/ raw=\\"/d/\\"
+          expressions[1]: Literal[64,67] raw=\\"/d/\\"
       arguments[3]: Identifier[71,72] name=\\"n\\""
 `;
 
@@ -82403,7 +82403,7 @@ exports[`JavaScript syntax — invariants one-pass-minify-of-unread-values-shoul
     expression: ClassExpression[1,19]
       body: ClassBody[6,19]
         body: PropertyDefinition[7,18] computed static
-          key: Literal[14,17] value=/a/ raw=\\"/a/\\""
+          key: Literal[14,17] raw=\\"/a/\\""
 `;
 
 exports[`JavaScript syntax — invariants one-pass-minify-of-unread-values-should-drop-a-class-whose-static-blocks-run-5 prints {"mode":"minify","compress":{},"mangle":false}: code 1`] = `"(class{static[/a/]});"`;
@@ -86195,16 +86195,16 @@ exports[`JavaScript syntax — invariants one-pass-regexp-flag-read parses: tree
         object: Identifier[72,79] name=\\"console\\"
         property: Identifier[80,83] name=\\"log\\"
       arguments[0]: MemberExpression[84,95]
-        object: Literal[84,88] value=/a/g raw=\\"/a/g\\"
+        object: Literal[84,88] raw=\\"/a/g\\"
         property: Identifier[89,95] name=\\"global\\"
       arguments[1]: MemberExpression[97,112]
-        object: Literal[97,101] value=/a/i raw=\\"/a/i\\"
+        object: Literal[97,101] raw=\\"/a/i\\"
         property: Identifier[102,112] name=\\"ignoreCase\\"
       arguments[2]: MemberExpression[114,128]
-        object: Literal[114,118] value=/a/m raw=\\"/a/m\\"
+        object: Literal[114,118] raw=\\"/a/m\\"
         property: Identifier[119,128] name=\\"multiline\\"
       arguments[3]: MemberExpression[130,140]
-        object: Literal[130,133] value=/a/ raw=\\"/a/\\"
+        object: Literal[130,133] raw=\\"/a/\\"
         property: Identifier[134,140] name=\\"global\\"
   body[1]: ExpressionStatement[143,205]
     expression: CallExpression[143,204]
@@ -86212,15 +86212,15 @@ exports[`JavaScript syntax — invariants one-pass-regexp-flag-read parses: tree
         object: Identifier[143,150] name=\\"console\\"
         property: Identifier[151,154] name=\\"log\\"
       arguments[0]: MemberExpression[155,169] computed
-        object: Literal[155,159] value=/a/g raw=\\"/a/g\\"
+        object: Literal[155,159] raw=\\"/a/g\\"
         property: Literal[160,168] value=\\"global\\" raw=\\"\\\\\\"global\\\\\\"\\"
       arguments[1]: UnaryExpression[171,182] prefix operator=\\"!\\"
         argument: MemberExpression[172,182]
-          object: Literal[172,175] value=/a/ raw=\\"/a/\\"
+          object: Literal[172,175] raw=\\"/a/\\"
           property: Identifier[176,182] name=\\"global\\"
       arguments[2]: ConditionalExpression[184,203]
         test: MemberExpression[184,195]
-          object: Literal[184,188] value=/a/g raw=\\"/a/g\\"
+          object: Literal[184,188] raw=\\"/a/g\\"
           property: Identifier[189,195] name=\\"global\\"
         consequent: Literal[198,199] value=1 raw=\\"1\\"
         alternate: Literal[202,203] value=2 raw=\\"2\\"
@@ -86232,12 +86232,12 @@ exports[`JavaScript syntax — invariants one-pass-regexp-flag-read parses: tree
       arguments[0]: CallExpression[218,240]
         callee: MemberExpression[218,238]
           object: MemberExpression[218,229]
-            object: Literal[218,222] value=/a/g raw=\\"/a/g\\"
+            object: Literal[218,222] raw=\\"/a/g\\"
             property: Identifier[223,229] name=\\"global\\"
           property: Identifier[230,238] name=\\"toString\\"
       arguments[1]: UnaryExpression[242,264] prefix operator=\\"typeof\\"
         argument: MemberExpression[249,264]
-          object: Literal[249,253] value=/a/i raw=\\"/a/i\\"
+          object: Literal[249,253] raw=\\"/a/i\\"
           property: Identifier[254,264] name=\\"ignoreCase\\"
   body[3]: ExpressionStatement[321,358]
     expression: CallExpression[321,357]
@@ -86245,15 +86245,15 @@ exports[`JavaScript syntax — invariants one-pass-regexp-flag-read parses: tree
         object: Identifier[321,328] name=\\"console\\"
         property: Identifier[329,332] name=\\"log\\"
       arguments[0]: MemberExpression[333,344]
-        object: Literal[333,337] value=/a/y raw=\\"/a/y\\"
+        object: Literal[333,337] raw=\\"/a/y\\"
         property: Identifier[338,344] name=\\"sticky\\"
       arguments[1]: MemberExpression[346,356]
-        object: Literal[346,350] value=/a/g raw=\\"/a/g\\"
+        object: Literal[346,350] raw=\\"/a/g\\"
         property: Identifier[351,356] name=\\"flags\\"
   body[4]: VariableDeclaration[359,373] kind=\\"var\\"
     declarations: VariableDeclarator[363,372]
       id: Identifier[363,365] name=\\"re\\"
-      init: Literal[368,372] value=/a/g raw=\\"/a/g\\"
+      init: Literal[368,372] raw=\\"/a/g\\"
   body[5]: ExpressionStatement[374,397]
     expression: CallExpression[374,396]
       callee: MemberExpression[374,385]
@@ -86285,13 +86285,13 @@ exports[`JavaScript syntax — invariants one-pass-regexp-flags-after-a-flag-acc
         callee: MemberExpression[13,57]
           object: ArrayExpression[13,52]
             elements[0]: MemberExpression[14,25]
-              object: Literal[14,19] value=/x/gi raw=\\"/x/gi\\"
+              object: Literal[14,19] raw=\\"/x/gi\\"
               property: Identifier[20,25] name=\\"flags\\"
             elements[1]: BinaryExpression[27,38] operator=\\"+\\"
               left: Literal[27,29] raw=\\"\\\\\\"\\\\\\"\\"
-              right: Literal[32,38] value=/x/gim raw=\\"/x/gim\\"
+              right: Literal[32,38] raw=\\"/x/gim\\"
             elements[2]: MemberExpression[40,51]
-              object: Literal[40,44] value=/x/g raw=\\"/x/g\\"
+              object: Literal[40,44] raw=\\"/x/g\\"
               property: Identifier[45,51] name=\\"global\\"
           property: Identifier[53,57] name=\\"join\\"
         arguments: Literal[58,61] value=\\" \\" raw=\\"\\\\\\" \\\\\\"\\"
@@ -86338,13 +86338,13 @@ exports[`JavaScript syntax — invariants one-pass-regexp-flags-after-a-flag-acc
           object: Identifier[250,254] name=\\"JSON\\"
           property: Identifier[255,264] name=\\"stringify\\"
         arguments: MemberExpression[265,275]
-          object: Literal[265,269] value=/x/g raw=\\"/x/g\\"
+          object: Literal[265,269] raw=\\"/x/g\\"
           property: Identifier[270,275] name=\\"flags\\"
       arguments[1]: MemberExpression[278,289]
-        object: Literal[278,283] value=/x/gu raw=\\"/x/gu\\"
+        object: Literal[278,283] raw=\\"/x/gu\\"
         property: Identifier[284,289] name=\\"flags\\"
       arguments[2]: MemberExpression[291,303]
-        object: Literal[291,297] value=/x/gim raw=\\"/x/gim\\"
+        object: Literal[291,297] raw=\\"/x/gim\\"
         property: Identifier[298,303] name=\\"flags\\"
   body[7]: ExpressionStatement[306,374]
     expression: CallExpression[306,373]
@@ -86353,16 +86353,16 @@ exports[`JavaScript syntax — invariants one-pass-regexp-flags-after-a-flag-acc
         property: Identifier[314,317] name=\\"log\\"
       arguments[0]: CallExpression[318,330]
         callee: Identifier[318,324] name=\\"String\\"
-        arguments: Literal[325,329] value=/x/g raw=\\"/x/g\\"
+        arguments: Literal[325,329] raw=\\"/x/g\\"
       arguments[1]: BinaryExpression[332,342] operator=\\"+\\"
         left: Literal[332,334] raw=\\"\\\\\\"\\\\\\"\\"
-        right: Literal[337,342] value=/x/gi raw=\\"/x/gi\\"
+        right: Literal[337,342] raw=\\"/x/gi\\"
       arguments[2]: BinaryExpression[344,354] operator=\\"+\\"
-        left: Literal[344,349] value=/x/gm raw=\\"/x/gm\\"
+        left: Literal[344,349] raw=\\"/x/gm\\"
         right: Literal[352,354] raw=\\"\\\\\\"\\\\\\"\\"
       arguments[3]: CallExpression[356,372]
         callee: MemberExpression[356,370]
-          object: Literal[356,361] value=/x/gu raw=\\"/x/gu\\"
+          object: Literal[356,361] raw=\\"/x/gu\\"
           property: Identifier[362,370] name=\\"toString\\"
   body[8]: ExpressionStatement[375,445]
     expression: CallExpression[375,444]
@@ -86370,16 +86370,16 @@ exports[`JavaScript syntax — invariants one-pass-regexp-flags-after-a-flag-acc
         object: Identifier[375,382] name=\\"console\\"
         property: Identifier[383,386] name=\\"log\\"
       arguments[0]: MemberExpression[387,398]
-        object: Literal[387,391] value=/x/g raw=\\"/x/g\\"
+        object: Literal[387,391] raw=\\"/x/g\\"
         property: Identifier[392,398] name=\\"global\\"
       arguments[1]: MemberExpression[400,415]
-        object: Literal[400,404] value=/x/i raw=\\"/x/i\\"
+        object: Literal[400,404] raw=\\"/x/i\\"
         property: Identifier[405,415] name=\\"ignoreCase\\"
       arguments[2]: MemberExpression[417,431]
-        object: Literal[417,421] value=/x/m raw=\\"/x/m\\"
+        object: Literal[417,421] raw=\\"/x/m\\"
         property: Identifier[422,431] name=\\"multiline\\"
       arguments[3]: MemberExpression[433,443]
-        object: Literal[433,436] value=/x/ raw=\\"/x/\\"
+        object: Literal[433,436] raw=\\"/x/\\"
         property: Identifier[437,443] name=\\"source\\""
 `;
 
@@ -87975,7 +87975,7 @@ exports[`JavaScript syntax — invariants one-pass-straight-values parses: tree 
   body[13]: ExpressionStatement[1021,1035]
     expression: CallExpression[1021,1034]
       callee: Identifier[1021,1028] name=\\"matches\\"
-      arguments: Literal[1029,1033] value=/b/g raw=\\"/b/g\\"
+      arguments: Literal[1029,1033] raw=\\"/b/g\\"
   body[14]: FunctionDeclaration[1036,1101]
     id: Identifier[1045,1053] name=\\"suffixed\\"
     body: BlockStatement[1056,1101]
@@ -90533,7 +90533,7 @@ exports[`JavaScript syntax — invariants one-pass-typeof-known-object parses: t
   body[17]: VariableDeclaration[699,716] kind=\\"const\\"
     declarations: VariableDeclarator[705,715]
       id: Identifier[705,709] name=\\"dead\\"
-      init: Literal[712,715] value=/x/ raw=\\"/x/\\"
+      init: Literal[712,715] raw=\\"/x/\\"
   body[18]: ExpressionStatement[717,751]
     expression: CallExpression[717,750]
       callee: MemberExpression[717,728]
@@ -90616,7 +90616,7 @@ exports[`JavaScript syntax — invariants one-pass-typeof-moved-value parses: tr
         arguments: ObjectExpression[269,271]
       arguments[3]: CallExpression[274,280]
         callee: Identifier[274,275] name=\\"k\\"
-        arguments: Literal[276,279] value=/x/ raw=\\"/x/\\"
+        arguments: Literal[276,279] raw=\\"/x/\\"
   body[5]: FunctionDeclaration[283,323]
     id: Identifier[292,298] name=\\"impure\\"
     params: Identifier[299,300] name=\\"a\\"
@@ -96335,11 +96335,11 @@ exports[`JavaScript syntax — invariants parser-division-after-an-operand-an-id
     left: VariableDeclaration[70,75] kind=\\"var\\"
       declarations: VariableDeclarator[74,75]
         id: Identifier[74,75] name=\\"i\\"
-    right: Literal[79,83] value=/x/g raw=\\"/x/g\\"
+    right: Literal[79,83] raw=\\"/x/g\\"
     body: EmptyStatement[84,85]
   body[6]: ForOfStatement[86,103]
     left: Identifier[91,93] name=\\"of\\"
-    right: Literal[97,101] value=/x/g raw=\\"/x/g\\"
+    right: Literal[97,101] raw=\\"/x/g\\"
     body: EmptyStatement[102,103]"
 `;
 
@@ -98954,7 +98954,7 @@ exports[`JavaScript syntax — invariants parser-parses-like-acorn-for-every-pro
       right: ObjectExpression[4,14]
         properties: Property[6,12] kind=\\"init\\"
           key: Identifier[6,7] name=\\"a\\"
-          value: Literal[9,12] value=/b/ raw=\\"/b/\\""
+          value: Literal[9,12] raw=\\"/b/\\""
 `;
 
 exports[`JavaScript syntax — invariants parser-parses-like-acorn-for-every-program-as-script-latest-643 prints {"mode":"minify"}: code 1`] = `"x={a:/b/};"`;
@@ -98971,7 +98971,7 @@ exports[`JavaScript syntax — invariants parser-parses-like-acorn-for-every-pro
       right: TemplateLiteral[4,12]
         quasis[0]: TemplateElement[5,5] value={\\"raw\\":\\"\\",\\"cooked\\":\\"\\"}
         quasis[1]: TemplateElement[11,11] value={\\"raw\\":\\"\\",\\"cooked\\":\\"\\"} tail
-        expressions: Literal[7,10] value=/a/ raw=\\"/a/\\""
+        expressions: Literal[7,10] raw=\\"/a/\\""
 `;
 
 exports[`JavaScript syntax — invariants parser-parses-like-acorn-for-every-program-as-script-latest-647 prints {"mode":"minify"}: code 1`] = `"x=\`\${/a/}\`;"`;
@@ -99339,7 +99339,7 @@ exports[`JavaScript syntax — invariants parser-parses-like-acorn-for-every-pro
     consequent: ExpressionStatement[7,19]
       expression: CallExpression[7,18]
         callee: MemberExpression[7,15]
-          object: Literal[7,10] value=/=/ raw=\\"/=/\\"
+          object: Literal[7,10] raw=\\"/=/\\"
           property: Identifier[11,15] name=\\"test\\"
         arguments: Identifier[16,17] name=\\"b\\"
   body[1]: IfStatement[20,39]
@@ -99347,7 +99347,7 @@ exports[`JavaScript syntax — invariants parser-parses-like-acorn-for-every-pro
     consequent: ExpressionStatement[27,39]
       expression: CallExpression[27,38]
         callee: MemberExpression[27,35]
-          object: Literal[27,30] value=/x/ raw=\\"/x/\\"
+          object: Literal[27,30] raw=\\"/x/\\"
           property: Identifier[31,35] name=\\"test\\"
         arguments: Identifier[36,37] name=\\"b\\""
 `;
@@ -99599,7 +99599,7 @@ exports[`JavaScript syntax — invariants parser-reads-a-regexp-after-await-that
     body: BlockStatement[19,34]
       body: ExpressionStatement[21,32]
         expression: AwaitExpression[21,31]
-          argument: Literal[27,31] value=/=/g raw=\\"/=/g\\""
+          argument: Literal[27,31] raw=\\"/=/g\\""
 `;
 
 exports[`JavaScript syntax — invariants parser-reads-a-regexp-after-await-that-the-tokenizer-took-for-unlike-acorn prints {"mode":"minify"}: code 1`] = `"async function f(){await/=/g}"`;
@@ -99790,7 +99790,7 @@ exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-
     id: Identifier[33,34] name=\\"f\\"
     body: BlockStatement[37,39]
   body[2]: ExpressionStatement[40,44]
-    expression: Literal[40,44] value=/re/ raw=\\"/re/\\""
+    expression: Literal[40,44] raw=\\"/re/\\""
 `;
 
 exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-4 prints {"mode":"minify"}: code 1`] = `"x=function(){}/2;function f(){}/re/;"`;
@@ -99814,7 +99814,7 @@ exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-
         id: Identifier[58,59] name=\\"g\\"
         body: BlockStatement[62,64]
       body[3]: ExpressionStatement[65,69]
-        expression: Literal[65,69] value=/re/ raw=\\"/re/\\""
+        expression: Literal[65,69] raw=\\"/re/\\""
 `;
 
 exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-8 prints {"mode":"minify"}: code 1`] = `"function f(){return function(){}/2;return;function g(){}/re/}"`;
@@ -99836,7 +99836,7 @@ exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-
     id: Identifier[35,36] name=\\"g\\"
     body: BlockStatement[39,41]
   body[2]: ExpressionStatement[42,46]
-    expression: Literal[42,46] value=/re/ raw=\\"/re/\\""
+    expression: Literal[42,46] raw=\\"/re/\\""
 `;
 
 exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-11 prints {"mode":"minify"}: code 1`] = `"x=function*(){}/2;function*g(){}/re/;"`;
@@ -99864,7 +99864,7 @@ exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-
         test: Identifier[4,5] name=\\"y\\"
         consequent: FunctionExpression[8,22]
           body: BlockStatement[20,22]
-        alternate: Literal[25,29] value=/re/ raw=\\"/re/\\""
+        alternate: Literal[25,29] raw=\\"/re/\\""
 `;
 
 exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-19 prints {"mode":"minify"}: code 1`] = `"x=y?function(){}:/re/;"`;
@@ -99880,7 +99880,7 @@ exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-
         body: BlockStatement[17,31]
           body: ExpressionStatement[19,29]
             expression: YieldExpression[19,29]
-              argument: Literal[25,29] value=/re/ raw=\\"/re/\\"
+              argument: Literal[25,29] raw=\\"/re/\\"
   body[1]: FunctionDeclaration[33,88] generator
     id: Identifier[43,44] name=\\"g\\"
     body: BlockStatement[47,88]
@@ -99893,7 +99893,7 @@ exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-
               right: Literal[72,73] value=2 raw=\\"2\\"
       body[1]: ExpressionStatement[76,86]
         expression: YieldExpression[76,86]
-          argument: Literal[82,86] value=/re/ raw=\\"/re/\\""
+          argument: Literal[82,86] raw=\\"/re/\\""
 `;
 
 exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-for-contexts-under-every-option-set-22 prints {"mode":"minify"}: code 1`] = `"throws: The keyword 'yield' is reserved (1:64)"`;
@@ -100116,7 +100116,7 @@ exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-
   body[5]: ExpressionStatement[44,54]
     expression: AssignmentExpression[44,53] operator=\\"=\\"
       left: Identifier[44,45] name=\\"x\\"
-      right: Literal[48,53] value=/re/g raw=\\"/re/g\\""
+      right: Literal[48,53] raw=\\"/re/g\\""
 `;
 
 exports[`JavaScript syntax — invariants parser-tokenizer-tokenizes-like-acorn-for-punctuators-under-every-option-set-8 prints {"mode":"minify"}: code 1`] = `"f(...a);[a,b];({a:1});x/y;x/=y;x=/re/g;"`;
@@ -101070,7 +101070,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern parses: scri
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern parses: tree 1`] = `
 "Program[0,8] sourceType=\\"module\\"
   body: ExpressionStatement[0,8]
-    expression: Literal[0,7] value=/^abc$/ raw=\\"/^abc$/\\""
+    expression: Literal[0,7] raw=\\"/^abc$/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern prints {"mode":"minify"}: code 1`] = `"/^abc$/;"`;
@@ -101082,7 +101082,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-5 parses: sc
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-5 parses: tree 1`] = `
 "Program[0,9] sourceType=\\"module\\"
   body: ExpressionStatement[0,9]
-    expression: Literal[0,8] value=/(?=a)*/ raw=\\"/(?=a)*/\\""
+    expression: Literal[0,8] raw=\\"/(?=a)*/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-5 prints {"mode":"minify"}: code 1`] = `"/(?=a)*/;"`;
@@ -101108,7 +101108,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-10 parses: s
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-10 parses: tree 1`] = `
 "Program[0,24] sourceType=\\"module\\"
   body: ExpressionStatement[0,24]
-    expression: Literal[0,23] value=/a*b+c?d{2}e{2,}f{2,3}/ raw=\\"/a*b+c?d{2}e{2,}f{2,3}/\\""
+    expression: Literal[0,23] raw=\\"/a*b+c?d{2}e{2,}f{2,3}/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-10 prints {"mode":"minify"}: code 1`] = `"/a*b+c?d{2}e{2,}f{2,3}/;"`;
@@ -101214,7 +101214,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-43 parses: s
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-43 parses: tree 1`] = `
 "Program[0,8] sourceType=\\"module\\"
   body: ExpressionStatement[0,8]
-    expression: Literal[0,7] value=/\\\\k<n>/ raw=\\"/\\\\\\\\k<n>/\\""
+    expression: Literal[0,7] raw=\\"/\\\\\\\\k<n>/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-43 prints {"mode":"minify"}: code 1`] = `"/\\\\k<n>/;"`;
@@ -101240,7 +101240,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-50 parses: s
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-50 parses: tree 1`] = `
 "Program[0,18] sourceType=\\"module\\"
   body: ExpressionStatement[0,18]
-    expression: Literal[0,17] value=/(?<\\\\u{1d4d1}>a)/ raw=\\"/(?<\\\\\\\\u{1d4d1}>a)/\\""
+    expression: Literal[0,17] raw=\\"/(?<\\\\\\\\u{1d4d1}>a)/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-50 prints {"mode":"minify"}: code 1`] = `"/(?<\\\\u{1d4d1}>a)/;"`;
@@ -101266,7 +101266,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-58 parses: s
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-58 parses: tree 1`] = `
 "Program[0,17] sourceType=\\"module\\"
   body: ExpressionStatement[0,17]
-    expression: Literal[0,16] value=/(?<_\\\\u200c>a)/u raw=\\"/(?<_\\\\\\\\u200c>a)/u\\""
+    expression: Literal[0,16] raw=\\"/(?<_\\\\\\\\u200c>a)/u\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-58 prints {"mode":"minify"}: code 1`] = `"/(?<_\\\\u200c>a)/u;"`;
@@ -101278,7 +101278,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-61 parses: s
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-61 parses: tree 1`] = `
 "Program[0,5] sourceType=\\"module\\"
   body: ExpressionStatement[0,5]
-    expression: Literal[0,4] value=/\\\\1/ raw=\\"/\\\\\\\\1/\\""
+    expression: Literal[0,4] raw=\\"/\\\\\\\\1/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-61 prints {"mode":"minify"}: code 1`] = `"/\\\\1/;"`;
@@ -101372,7 +101372,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-90 parses: s
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-90 parses: tree 1`] = `
 "Program[0,7] sourceType=\\"module\\"
   body: ExpressionStatement[0,7]
-    expression: Literal[0,6] value=/\\\\8\\\\9/ raw=\\"/\\\\\\\\8\\\\\\\\9/\\""
+    expression: Literal[0,6] raw=\\"/\\\\\\\\8\\\\\\\\9/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-90 prints {"mode":"minify"}: code 1`] = `"/\\\\8\\\\9/;"`;
@@ -101384,7 +101384,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-94 parses: s
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-94 parses: tree 1`] = `
 "Program[0,14] sourceType=\\"module\\"
   body: ExpressionStatement[0,14]
-    expression: Literal[0,13] value=/\\\\u0041\\\\u004/ raw=\\"/\\\\\\\\u0041\\\\\\\\u004/\\""
+    expression: Literal[0,13] raw=\\"/\\\\\\\\u0041\\\\\\\\u004/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-94 prints {"mode":"minify"}: code 1`] = `"/\\\\u0041\\\\u004/;"`;
@@ -101424,7 +101424,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-104 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-104 parses: tree 1`] = `
 "Program[0,11] sourceType=\\"module\\"
   body: ExpressionStatement[0,11]
-    expression: Literal[0,10] value=/\\\\/\\\\-\\\\a\\\\q/ raw=\\"/\\\\\\\\/\\\\\\\\-\\\\\\\\a\\\\\\\\q/\\""
+    expression: Literal[0,10] raw=\\"/\\\\\\\\/\\\\\\\\-\\\\\\\\a\\\\\\\\q/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-104 prints {"mode":"minify"}: code 1`] = `"/\\\\/\\\\-\\\\a\\\\q/;"`;
@@ -101446,7 +101446,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-111 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-111 parses: tree 1`] = `
 "Program[0,6] sourceType=\\"module\\"
   body: ExpressionStatement[0,6]
-    expression: Literal[0,5] value=/a.b/ raw=\\"/a.b/\\""
+    expression: Literal[0,5] raw=\\"/a.b/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-111 prints {"mode":"minify"}: code 1`] = `"/a.b/;"`;
@@ -101472,7 +101472,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-119 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-119 parses: tree 1`] = `
 "Program[0,6] sourceType=\\"module\\"
   body: ExpressionStatement[0,6]
-    expression: Literal[0,5] value=/(|)/ raw=\\"/(|)/\\""
+    expression: Literal[0,5] raw=\\"/(|)/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-119 prints {"mode":"minify"}: code 1`] = `"/(|)/;"`;
@@ -101498,7 +101498,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-126 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-126 parses: tree 1`] = `
 "Program[0,9] sourceType=\\"module\\"
   body: ExpressionStatement[0,9]
-    expression: Literal[0,8] value=/[a-\\\\d]/ raw=\\"/[a-\\\\\\\\d]/\\""
+    expression: Literal[0,8] raw=\\"/[a-\\\\\\\\d]/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-126 prints {"mode":"minify"}: code 1`] = `"/[a-\\\\d]/;"`;
@@ -101510,7 +101510,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-133 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-133 parses: tree 1`] = `
 "Program[0,8] sourceType=\\"module\\"
   body: ExpressionStatement[0,8]
-    expression: Literal[0,7] value=/[\\\\c1]/ raw=\\"/[\\\\\\\\c1]/\\""
+    expression: Literal[0,7] raw=\\"/[\\\\\\\\c1]/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-133 prints {"mode":"minify"}: code 1`] = `"/[\\\\c1]/;"`;
@@ -101536,7 +101536,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-140 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-140 parses: tree 1`] = `
 "Program[0,31] sourceType=\\"module\\"
   body: ExpressionStatement[0,31]
-    expression: Literal[0,30] value=/[\\\\ud83d\\\\ude00-\\\\ud83d\\\\ude4f]/u raw=\\"/[\\\\\\\\ud83d\\\\\\\\ude00-\\\\\\\\ud83d\\\\\\\\ude4f]/u\\""
+    expression: Literal[0,30] raw=\\"/[\\\\\\\\ud83d\\\\\\\\ude00-\\\\\\\\ud83d\\\\\\\\ude4f]/u\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-140 prints {"mode":"minify"}: code 1`] = `"/[\\\\ud83d\\\\ude00-\\\\ud83d\\\\ude4f]/u;"`;
@@ -101548,7 +101548,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-144 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-144 parses: tree 1`] = `
 "Program[0,9] sourceType=\\"module\\"
   body: ExpressionStatement[0,9]
-    expression: Literal[0,8] value=/[\\\\w-a]/ raw=\\"/[\\\\\\\\w-a]/\\""
+    expression: Literal[0,8] raw=\\"/[\\\\\\\\w-a]/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-144 prints {"mode":"minify"}: code 1`] = `"/[\\\\w-a]/;"`;
@@ -101560,7 +101560,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-148 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-148 parses: tree 1`] = `
 "Program[0,14] sourceType=\\"module\\"
   body: ExpressionStatement[0,14]
-    expression: Literal[0,13] value=/\\\\p{L}\\\\P{L}/u raw=\\"/\\\\\\\\p{L}\\\\\\\\P{L}/u\\""
+    expression: Literal[0,13] raw=\\"/\\\\\\\\p{L}\\\\\\\\P{L}/u\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-148 prints {"mode":"minify"}: code 1`] = `"/\\\\p{L}\\\\P{L}/u;"`;
@@ -101572,7 +101572,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-151 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-151 parses: tree 1`] = `
 "Program[0,27] sourceType=\\"module\\"
   body: ExpressionStatement[0,27]
-    expression: Literal[0,26] value=/\\\\p{General_Category=Lu}/u raw=\\"/\\\\\\\\p{General_Category=Lu}/u\\""
+    expression: Literal[0,26] raw=\\"/\\\\\\\\p{General_Category=Lu}/u\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-151 prints {"mode":"minify"}: code 1`] = `"/\\\\p{General_Category=Lu}/u;"`;
@@ -101584,7 +101584,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-155 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-155 parses: tree 1`] = `
 "Program[0,31] sourceType=\\"module\\"
   body: ExpressionStatement[0,31]
-    expression: Literal[0,30] value=/\\\\p{Script_Extensions=Latin}/u raw=\\"/\\\\\\\\p{Script_Extensions=Latin}/u\\""
+    expression: Literal[0,30] raw=\\"/\\\\\\\\p{Script_Extensions=Latin}/u\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-155 prints {"mode":"minify"}: code 1`] = `"/\\\\p{Script_Extensions=Latin}/u;"`;
@@ -101596,7 +101596,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-159 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-159 parses: tree 1`] = `
 "Program[0,20] sourceType=\\"module\\"
   body: ExpressionStatement[0,20]
-    expression: Literal[0,19] value=/\\\\p{Script=Garay}/u raw=\\"/\\\\\\\\p{Script=Garay}/u\\""
+    expression: Literal[0,19] raw=\\"/\\\\\\\\p{Script=Garay}/u\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-159 prints {"mode":"minify"}: code 1`] = `"/\\\\p{Script=Garay}/u;"`;
@@ -101608,7 +101608,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-162 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-162 parses: tree 1`] = `
 "Program[0,26] sourceType=\\"module\\"
   body: ExpressionStatement[0,26]
-    expression: Literal[0,25] value=/\\\\p{Emoji_Presentation}/u raw=\\"/\\\\\\\\p{Emoji_Presentation}/u\\""
+    expression: Literal[0,25] raw=\\"/\\\\\\\\p{Emoji_Presentation}/u\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-162 prints {"mode":"minify"}: code 1`] = `"/\\\\p{Emoji_Presentation}/u;"`;
@@ -101676,7 +101676,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-184 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-184 parses: tree 1`] = `
 "Program[0,11] sourceType=\\"module\\"
   body: ExpressionStatement[0,11]
-    expression: Literal[0,10] value=/[\\\\p{L}]/u raw=\\"/[\\\\\\\\p{L}]/u\\""
+    expression: Literal[0,10] raw=\\"/[\\\\\\\\p{L}]/u\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-184 prints {"mode":"minify"}: code 1`] = `"/[\\\\p{L}]/u;"`;
@@ -101700,7 +101700,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-191 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-191 parses: tree 1`] = `
 "Program[0,20] sourceType=\\"module\\"
   body: ExpressionStatement[0,20]
-    expression: Literal[0,19] value=/[[a-z]--[aeiou]]/v raw=\\"/[[a-z]--[aeiou]]/v\\""
+    expression: Literal[0,19] raw=\\"/[[a-z]--[aeiou]]/v\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-191 prints {"mode":"minify"}: code 1`] = `"/[[a-z]--[aeiou]]/v;"`;
@@ -101754,7 +101754,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-207 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-207 parses: tree 1`] = `
 "Program[0,20] sourceType=\\"module\\"
   body: ExpressionStatement[0,20]
-    expression: Literal[0,19] value=/[\\\\q{a\\\\u{1F600}}]/v raw=\\"/[\\\\\\\\q{a\\\\\\\\u{1F600}}]/v\\""
+    expression: Literal[0,19] raw=\\"/[\\\\\\\\q{a\\\\\\\\u{1F600}}]/v\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-207 prints {"mode":"minify"}: code 1`] = `"/[\\\\q{a\\\\u{1F600}}]/v;"`;
@@ -101850,7 +101850,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-232 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-232 parses: tree 1`] = `
 "Program[0,20] sourceType=\\"module\\"
   body: ExpressionStatement[0,20]
-    expression: Literal[0,19] value=/[\\\\p{L}&&\\\\q{abc}]/v raw=\\"/[\\\\\\\\p{L}&&\\\\\\\\q{abc}]/v\\""
+    expression: Literal[0,19] raw=\\"/[\\\\\\\\p{L}&&\\\\\\\\q{abc}]/v\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-232 prints {"mode":"minify"}: code 1`] = `"/[\\\\p{L}&&\\\\q{abc}]/v;"`;
@@ -101876,7 +101876,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-243 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-243 parses: tree 1`] = `
 "Program[0,7] sourceType=\\"module\\"
   body: ExpressionStatement[0,7]
-    expression: Literal[0,6] value=/[\\\\c]/ raw=\\"/[\\\\\\\\c]/\\""
+    expression: Literal[0,6] raw=\\"/[\\\\\\\\c]/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-243 prints {"mode":"minify"}: code 1`] = `"/[\\\\c]/;"`;
@@ -101888,7 +101888,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-247 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-247 parses: tree 1`] = `
 "Program[0,11] sourceType=\\"module\\"
   body: ExpressionStatement[0,11]
-    expression: Literal[0,10] value=/(?=a){2}/ raw=\\"/(?=a){2}/\\""
+    expression: Literal[0,10] raw=\\"/(?=a){2}/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-247 prints {"mode":"minify"}: code 1`] = `"/(?=a){2}/;"`;
@@ -101900,7 +101900,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-250 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-250 parses: tree 1`] = `
 "Program[0,6] sourceType=\\"module\\"
   body: ExpressionStatement[0,6]
-    expression: Literal[0,5] value=/\\\\10/ raw=\\"/\\\\\\\\10/\\""
+    expression: Literal[0,5] raw=\\"/\\\\\\\\10/\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-250 prints {"mode":"minify"}: code 1`] = `"/\\\\10/;"`;
@@ -101926,7 +101926,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-258 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-258 parses: tree 1`] = `
 "Program[0,10] sourceType=\\"module\\"
   body: ExpressionStatement[0,10]
-    expression: Literal[0,9] value=/a/gimsuy raw=\\"/a/gimsuy\\""
+    expression: Literal[0,9] raw=\\"/a/gimsuy\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-258 prints {"mode":"minify"}: code 1`] = `"/a/gimsuy;"`;
@@ -101948,7 +101948,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-265 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-265 parses: tree 1`] = `
 "Program[0,5] sourceType=\\"module\\"
   body: ExpressionStatement[0,5]
-    expression: Literal[0,4] value=/a/d raw=\\"/a/d\\""
+    expression: Literal[0,4] raw=\\"/a/d\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-265 prints {"mode":"minify"}: code 1`] = `"/a/d;"`;
@@ -101960,7 +101960,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-pattern-269 parses: 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-269 parses: tree 1`] = `
 "Program[0,5] sourceType=\\"module\\"
   body: ExpressionStatement[0,5]
-    expression: Literal[0,4] value=/a/u raw=\\"/a/u\\""
+    expression: Literal[0,4] raw=\\"/a/u\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-pattern-269 prints {"mode":"minify"}: code 1`] = `"/a/u;"`;
@@ -101972,7 +101972,7 @@ exports[`JavaScript syntax — invariants reg-exp-validator-rejects-and-accepts-
 exports[`JavaScript syntax — invariants reg-exp-validator-rejects-and-accepts-the-same-patterns-as-acorn-at-ecma-version parses: tree 1`] = `
 "Program[0,5] sourceType=\\"module\\"
   body: ExpressionStatement[0,5]
-    expression: Literal[0,4] value=/a/g raw=\\"/a/g\\""
+    expression: Literal[0,4] raw=\\"/a/g\\""
 `;
 
 exports[`JavaScript syntax — invariants reg-exp-validator-rejects-and-accepts-the-same-patterns-as-acorn-at-ecma-version prints {"mode":"minify"}: code 1`] = `"/a/g;"`;
@@ -103876,7 +103876,7 @@ exports[`JavaScript syntax — invariants syntax-tree-reads-a-node-as-the-css-an
         object: Identifier[0,1] name=\\"a\\"
         property: Identifier[2,3] name=\\"b\\"
       arguments[0]: Literal[5,6] value=1 raw=\\"1\\"
-      arguments[1]: Literal[8,12] value=/x/g raw=\\"/x/g\\"
+      arguments[1]: Literal[8,12] raw=\\"/x/g\\"
       arguments[2]: SpreadElement[14,18]
         argument: Identifier[17,18] name=\\"c\\""
 `;
@@ -104240,7 +104240,7 @@ exports[`JavaScript syntax — invariants walk-syntax-tree-snippets-24 parses: t
       arguments[2]: UnaryExpression[28,39] prefix operator=\\"typeof\\"
         argument: Literal[35,39] raw=\\"null\\"
       arguments[3]: UnaryExpression[41,51] prefix operator=\\"typeof\\"
-        argument: Literal[48,51] value=/r/ raw=\\"/r/\\"
+        argument: Literal[48,51] raw=\\"/r/\\"
       arguments[4]: UnaryExpression[53,63] prefix operator=\\"typeof\\"
         argument: ArrayExpression[60,63]
           elements: Identifier[61,62] name=\\"x\\"
@@ -104491,7 +104491,7 @@ exports[`JavaScript syntax — invariants webpack-parser-acorn-override-fast-pat
             left: ArrayPattern[580,594]
               elements: AssignmentPattern[581,593]
                 left: Identifier[581,582] name=\\"r\\"
-                right: Literal[585,593] value=/re?g/gu raw=\\"/re?g/gu\\"
+                right: Literal[585,593] raw=\\"/re?g/gu\\"
             right: ArrayExpression[597,599]
       init: Identifier[604,606] name=\\"ns\\"
     declarations[1]: VariableDeclarator[608,626]
@@ -105472,7 +105472,7 @@ exports[`JavaScript syntax — invariants webpack-parser-regexp-fast-path-should
   body: ExpressionStatement[0,8]
     expression: AssignmentExpression[0,8] operator=\\"=\\"
       left: Identifier[0,1] name=\\"x\\"
-      right: Literal[4,8] value=/a/s raw=\\"/a/s\\""
+      right: Literal[4,8] raw=\\"/a/s\\""
 `;
 
 exports[`JavaScript syntax — invariants webpack-parser-regexp-fast-path-should-respect-the-ecma-version-for-allowed prints {"mode":"minify"}: code 1`] = `"x=/a/s;"`;
@@ -105811,7 +105811,7 @@ exports[`JavaScript syntax — invariants webpack-parser-token-context-finish-to
 "Program[0,17] sourceType=\\"module\\"
   body: ForOfStatement[0,17]
     left: Identifier[5,6] name=\\"x\\"
-    right: Literal[10,15] value=/re/g raw=\\"/re/g\\"
+    right: Literal[10,15] raw=\\"/re/g\\"
     body: EmptyStatement[16,17]"
 `;
 
@@ -105884,7 +105884,7 @@ exports[`JavaScript syntax — invariants webpack-parser-token-context-finish-to
     consequent: ExpressionStatement[7,20]
       expression: CallExpression[7,19]
         callee: MemberExpression[7,16]
-          object: Literal[7,11] value=/re/ raw=\\"/re/\\"
+          object: Literal[7,11] raw=\\"/re/\\"
           property: Identifier[12,16] name=\\"test\\"
         arguments: Identifier[17,18] name=\\"b\\""
 `;
@@ -106114,7 +106114,7 @@ exports[`JavaScript syntax — invariants webpack-parser-writing-a-syntax-tree-b
     expression: AssignmentExpression[0,15] operator=\\"=\\"
       left: Identifier[0,1] name=\\"x\\"
       right: BinaryExpression[4,15] operator=\\"+\\"
-        left: Literal[4,9] value=/re/g raw=\\"/re/g\\"
+        left: Literal[4,9] raw=\\"/re/g\\"
         right: Literal[12,15] value=10n raw=\\"10n\\"
   body[1]: IfStatement[17,49]
     test: Identifier[21,22] name=\\"y\\"

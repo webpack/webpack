@@ -1069,13 +1069,6 @@ const treeLines = (enums, roots, fields) => {
 };
 
 /**
- * @param {unknown} value what `A.value` answers for a node
- * @returns {string} it as a tree line holds it: a RegExp as its literal, else as `valueText` writes it
- */
-const treeValueText = (value) =>
-	value instanceof RegExp ? String(value) : valueText(value);
-
-/**
  * Writes a parse's nodes and every node under them, one line each, indented by
  * depth: `field[i]: Type[start,end]`, then `name=`, `value=`, each set flag and
  * each part, read through `A` for every member of the language's enums.
@@ -1119,8 +1112,14 @@ const writeSyntaxTree = (enums, roots, write) => {
 			line += ` name=${valueText(name)}`;
 		}
 		const value = A.value(node);
-		if (value !== undefined && value !== null && value !== "") {
-			line += ` value=${treeValueText(value)}`;
+		// A RegExp is null where this Node.js can't build it; `raw` spells it.
+		if (
+			value !== undefined &&
+			value !== null &&
+			value !== "" &&
+			!(value instanceof RegExp)
+		) {
+			line += ` value=${valueText(value)}`;
 		}
 		for (const flag of flags) {
 			if (A.flag(enums.Flag[flag], node)) line += ` ${flag}`;

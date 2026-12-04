@@ -149,12 +149,12 @@ Program[0,10] sourceType="module"
   body: VariableDeclaration[0,10] kind="let"
     declarations: VariableDeclarator[4,10]
       id: Identifier[4,5] name="a"
-      init: Literal[6,10] value=/r/g raw="/r/g"
+      init: Literal[6,10] raw="/r/g"
 ```
 
 - `field[i]: ` (or `field: ` for a field holding one node) says which field of the parent holds the node; the fields go in the order their first nodes start, each keeping its own order (an HTML tree's is the DOM's). Children no field holds follow, unlabeled. `null` is a hole, such as an array pattern's.
 - `Type[start,end]`: the `NodeType` name and its range, UTF-16 offsets, end exclusive.
-- `name=` and `value=`: what `A.name` and `A.value` answer, as JSON, a RegExp as its literal and a bigint with `n`; absent where empty.
+- `name=` and `value=`: what `A.name` and `A.value` answer, as JSON and a bigint with `n`; absent where empty, and for a RegExp, which `raw` spells, as its value depends on what the running Node.js can build.
 - A bare word is a set `Flag`.
 - `part[start,end]` is a `Part`'s range; `part="text"` a `Part` with text but no range, such as JavaScript's `kind`, `operator` or `sourceType`.
 
