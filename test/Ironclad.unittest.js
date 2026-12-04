@@ -258,10 +258,11 @@ describeOnNode("ironclad/lifetimes", () => {
 		it(name, async () => {
 			const file = `${name}/index.js`;
 			const result = await ironcladRuntime.audit(load(file));
+			const scoped = { ...result, file };
 			matchKindSnapshot(
 				path.join(CASES, name),
 				"ironclad",
-				ironcladRuntime.formatAudit({ ...result, file })
+				`${ironcladRuntime.formatProblems(scoped) || "no problems"}\n\n--details\n${ironcladRuntime.formatAudit(scoped)}`
 			);
 		});
 	}
