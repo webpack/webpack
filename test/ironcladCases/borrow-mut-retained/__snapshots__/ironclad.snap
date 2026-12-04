@@ -3,8 +3,8 @@
 exports[`ironclad 1`] = `
 "kept mutable borrow: 3 objects in 1 parameter
 
-borrow      parameter  kind        calls  lent  unchecked  mutated  kept  verdict
-10:14 fill  output     @borrowMut  3      3     0          -        3     kept mutable borrow
+borrow      parameter  kind        calls  lent  unchecked  mutated  conflicts  kept  verdict
+10:14 fill  output     @borrowMut  3      3     0          -        0          3     kept mutable borrow
 
 site  kind             marker  allocated  alive after run  alive after dispose  verdict
 17:8  ArrayExpression  -       3          3                0                    freed"
