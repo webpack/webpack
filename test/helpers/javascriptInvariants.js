@@ -13,6 +13,7 @@ const {
 	snapshotEntries,
 	snapshotOf,
 	snapshotText,
+	syntaxTreeText,
 	tokenText,
 	treeLines,
 	unexplained,
@@ -212,7 +213,7 @@ const ENTRIES = {
 		records: true,
 		read: (source, options, log) => [
 			[
-				"tree",
+				"estree",
 				answerOf(() =>
 					treeText(
 						plain(
@@ -250,7 +251,7 @@ const ENTRIES = {
 				});
 				return program === undefined
 					? "undefined"
-					: treeText(plain(parser.toEstreeObject(program)));
+					: syntaxTreeText(parser, [program]);
 			});
 			/** @type {[string, string][]} */
 			const values = [
@@ -351,17 +352,26 @@ const describeFixtures = (shard) => {
 
 				it("parses", () => {
 					const sourceType = sourceTypeOf(source);
-					const tree = answerOf(() =>
-						treeText(plain(parse(source, { sourceType }).ast))
-					);
+					/**
+					 * @param {"script" | "module"} goal the goal to parse under
+					 * @param {string[]} errors takes each parse error
+					 * @returns {string} the program's tree
+					 */
+					const treeAs = (goal, errors) =>
+						answerOf(() => {
+							const program = parser.parseProgram(source, 0, {
+								sourceType: goal,
+								parseError: (input, code, start, end, severity) => {
+									errors.push(errorText(severity, start, end, code));
+								}
+							});
+							return program === undefined
+								? "undefined"
+								: syntaxTreeText(parser, [program]);
+						});
 					/** @type {string[]} */
 					const errors = [];
-					parser.parseProgram(source, 0, {
-						sourceType,
-						parseError: (input, code, start, end, severity) => {
-							errors.push(errorText(severity, start, end, code));
-						}
-					});
+					const tree = treeAs(sourceType, errors);
 					/** @type {[string, string][]} */
 					const entries = [
 						["tree", snapshotOf(source, tree)],
@@ -370,15 +380,17 @@ const describeFixtures = (shard) => {
 					if (sourceType === "module") {
 						// Read as a script too, as most tests read one, which says so
 						// alone where only `sourceType` differs.
-						const script = answerOf(() => {
-							const ast = /** @type {Record<string, unknown>} */ (
-								plain(parse(source, { sourceType: "script" }).ast)
-							);
-							return treeText({ ...ast, sourceType: "module" }) === tree
-								? "as the module"
-								: treeText(ast);
-						});
-						entries.push(["script", snapshotOf(source, script)]);
+						const script = treeAs("script", []);
+						entries.push([
+							"script",
+							snapshotOf(
+								source,
+								script.replace('sourceType="script"', 'sourceType="module"') ===
+									tree
+									? "as the module"
+									: script
+							)
+						]);
 					}
 					snapshotEntries(entries);
 				});

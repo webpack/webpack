@@ -12,15 +12,18 @@ const source = () => {
 };
 
 /**
- * @param {string[]} values the parse's tree, as JSON, and its errors
+ * @param {string[]} values the parse's tree lines, and its errors
  * @returns {{ children: number[], bounded: boolean }} how many children each top-level node has, and whether every count stays under 2 ** 20
  */
 const childCounts = (values) => {
-	/** @type {{ children?: unknown[] }[]} */
-	const nodes = JSON.parse(values[0]);
-	const children = nodes.map((node) =>
-		node.children === undefined ? 0 : node.children.length
-	);
+	/** @type {number[]} */
+	const children = [];
+	// Depth 1 is a top-level node, depth 2 one of its children.
+	for (const line of values[0].split("\n")) {
+		const depth = /^ */.exec(line)[0].length / 2;
+		if (depth === 1) children.push(0);
+		else if (depth === 2) children[children.length - 1]++;
+	}
 	return {
 		children,
 		bounded: children.every((count) => count < 1 << 20)
