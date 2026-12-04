@@ -4,7 +4,7 @@ exports[`ironclad 1`] = `
 "immutable-destructured/index.js
   7:11   error  \`list\` was written through 3 times, but a binding is immutable unless it says \`@mut\`; mark it \`/** @mut */ list\` in its pattern    mutated-immutable
   10:8   error  \`first\` was written through 3 times, but a binding is immutable unless it says \`@mut\`; mark it \`/** @mut */ first\` in its pattern  mutated-immutable
-  10:8   error  \`first\` was reassigned 3 times, but a binding is immutable unless it says \`@mut\`                                                   reassigned-immutable
+  10:8   error  \`first\` was reassigned 3 times, but a binding is immutable unless it says \`@mut\`; mark it \`/** @mut */ first\` in its pattern       reassigned-immutable
   14:16  error  \`items\` was written through 3 times, but a binding is immutable unless it says \`@mut\`; mark it \`/** @mut */ items\` in its pattern  mutated-immutable
 
 ✖ 4 problems (4 errors, 0 warnings)
