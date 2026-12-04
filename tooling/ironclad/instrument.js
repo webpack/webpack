@@ -63,6 +63,7 @@ const isMethodBody = (site) => {
 };
 
 /** @typedef {{ declared: string | null, lifetime: string | null, mutable: boolean }} Annotation */
+/** @typedef {{ name: string, mutable: Set<string>, borrowed: Set<string> }} FunctionContract what a function's JSDoc says about its parameters */
 
 // Every marker in a comment, where `@move @mut` writes two.
 const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
@@ -266,16 +267,64 @@ const isOptionalChain = (node) => {
 };
 
 /**
+ * A parameter as a binding: Rust's `fn f(p: T)` may not write `p` unless it is
+ * `mut p`. A `@borrow` one is left to its proxy, which sees writes at any depth.
+ * @param {string} code source
+ * @param {Comment[]} comments all of its comments
+ * @param {number[]} lineStarts its line starts
+ * @param {Map<number, FunctionContract>} contracts each function's JSDoc contract
+ * @param {import("eslint").Scope.Definition} definition the parameter's definition
+ * @param {string} file name to report it under
+ * @returns {number | undefined} its binding id, or undefined when it may be written
+ */
+const defineParameter = (
+	code,
+	comments,
+	lineStarts,
+	contracts,
+	definition,
+	file
+) => {
+	const fn = /** @type {SourceNode} */ (
+		/** @type {unknown} */ (definition.node)
+	);
+	const name = /** @type {SourceNode} */ (
+		/** @type {unknown} */ (definition.name)
+	);
+	const parameter = definition.name.name;
+	const contract = contracts.get(fn.start);
+	if (
+		contract &&
+		(contract.mutable.has(parameter) || contract.borrowed.has(parameter))
+	) {
+		return undefined;
+	}
+	const own = annotationAt(code, comments, name.start);
+	if (own && own.mutable) return undefined;
+	const location = positionAt(lineStarts, name.start);
+	return runtime.defineBinding({
+		column: /** @type {number} */ (location.column) + 1,
+		destructured: false,
+		file,
+		kind: "parameter",
+		line: location.line,
+		name: parameter,
+		owner: contract ? contract.name : "<anonymous>"
+	});
+};
+
+/**
  * Every `const`, `let` and `var` without `@mut`, as `eslint-scope` resolves
  * them, keyed by the offset of each identifier that refers to one.
  * @param {string} code source
  * @param {Comment[]} comments all of its comments
  * @param {SourceNode} ast its program, parsed with ranges
  * @param {Map<number, SourceNode>} loopUpdates each `for` loop's update clause, by where its declaration starts
+ * @param {Map<number, FunctionContract>} contracts each function's JSDoc contract, by where the function starts
  * @param {string} file name to report bindings under
  * @returns {Map<number, number>} reference offset to binding id
  */
-const resolveBindings = (code, comments, ast, loopUpdates, file) => {
+const resolveBindings = (code, comments, ast, loopUpdates, contracts, file) => {
 	/** @type {Map<number, number>} */
 	const byReference = new Map();
 	const scopeManager = eslintScope.analyze(
@@ -295,7 +344,31 @@ const resolveBindings = (code, comments, ast, loopUpdates, file) => {
 	for (const scope of scopeManager.scopes) {
 		for (const variable of scope.variables) {
 			const definition = variable.defs[0];
-			if (!definition || definition.type !== "Variable") continue;
+			if (!definition) continue;
+			if (definition.type === "Parameter") {
+				const id = defineParameter(
+					code,
+					comments,
+					lineStarts,
+					contracts,
+					definition,
+					file
+				);
+				if (id === undefined) continue;
+				const declared = /** @type {SourceNode} */ (
+					/** @type {unknown} */ (definition.name)
+				);
+				for (const reference of variable.references) {
+					const identifier = /** @type {SourceNode} */ (
+						/** @type {unknown} */ (reference.identifier)
+					);
+					// A default value's own write is the declaration, not a write.
+					if (identifier.start === declared.start) continue;
+					byReference.set(identifier.start, id);
+				}
+				continue;
+			}
+			if (definition.type !== "Variable") continue;
 			const declarator = /** @type {import("estree").VariableDeclarator} */ (
 				definition.node
 			);
@@ -323,6 +396,7 @@ const resolveBindings = (code, comments, ast, loopUpdates, file) => {
 				column: /** @type {number} */ (location.column) + 1,
 				destructured: declarator.id !== definition.name,
 				file,
+				owner: null,
 				kind: /** @type {"const" | "let" | "var"} */ (
 					/** @type {import("estree").VariableDeclaration} */ (
 						/** @type {unknown} */ (declaration)
@@ -364,6 +438,29 @@ const transform = (code, file) => {
 	let program;
 	/** @type {Map<number, SourceNode>} */
 	const loopUpdates = new Map();
+	/** @type {Map<number, FunctionContract>} */
+	const contracts = new Map();
+	/**
+	 * @param {JavascriptPath} site path at a function
+	 */
+	const readContract = (site) => {
+		const doc = docOf(code, comments, site);
+		/** @type {FunctionContract} */
+		const contract = {
+			name: functionName(site),
+			mutable: new Set(),
+			borrowed: new Set()
+		};
+		if (doc) {
+			for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
+				const kind = marker(match[1]);
+				if (kind === "mut" || kind === "borrowMut")
+					contract.mutable.add(match[2]);
+				else if (kind === "borrow") contract.borrowed.add(match[2]);
+			}
+		}
+		contracts.set(site.node.start, contract);
+	};
 	try {
 		// First every comment, so a binding's `@mut` is known before its first use.
 		new SourceProcessor()
@@ -374,6 +471,9 @@ const transform = (code, file) => {
 				[NodeType.Program]: (site) => {
 					program = /** @type {SourceNode} */ (site.node);
 				},
+				[NodeType.FunctionDeclaration]: readContract,
+				[NodeType.FunctionExpression]: readContract,
+				[NodeType.ArrowFunctionExpression]: readContract,
 				[NodeType.ForStatement]: (site) => {
 					const loop = /** @type {import("estree").ForStatement} */ (
 						/** @type {unknown} */ (site.node)
@@ -398,6 +498,7 @@ const transform = (code, file) => {
 			comments,
 			/** @type {SourceNode} */ (program),
 			loopUpdates,
+			contracts,
 			file
 		);
 	} catch (_err) {
