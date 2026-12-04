@@ -933,6 +933,10 @@ const EXPECTED = [
 	},
 	...[
 		[
+			'import*as c from"./counter3"',
+			"test/cases/parsing/harmony-destructuring-assignment/index.js"
+		],
+		[
 			'ba:t}=await import("container/a")',
 			"test/configCases/container/circular/index.js"
 		],
