@@ -1,12 +1,10 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`ironclad 1`] = `
-"leak: none
-borrow: none
-move: none
+"no violations
 
-site  kind              marker  allocated  alive after run  alive after dispose  verdict
-7:18  ObjectExpression  -       3          0                -                    freed
-7:30  ArrayExpression   -       3          0                -                    freed
-8:17  ObjectExpression  -       3          0                -                    freed"
+site  kind              marker  allocated  mutated  alive after run  alive after dispose  verdict
+7:18  ObjectExpression  -       3          -        0                -                    freed
+7:30  ArrayExpression   -       3          -        0                -                    freed
+8:17  ObjectExpression  -       3          -        0                -                    freed"
 `;

@@ -19,7 +19,12 @@
 const fs = require("fs");
 const path = require("path");
 const { NodeType, SourceProcessor } = require("../../lib/javascript/syntax");
-const { MARKER_REGEXP, OBJECT_SITE_TYPES, marker } = require("./markers");
+const {
+	LIFETIME_REGEXP,
+	MARKER_REGEXP,
+	OBJECT_SITE_TYPES,
+	marker
+} = require("./markers");
 const runtime = require("./runtime");
 
 /** @typedef {import("../../lib/javascript/syntax").CollectedComment} Comment */
@@ -45,20 +50,27 @@ const isMethodBody = (site) => {
 	return parent.method || parent.kind !== "init";
 };
 
+/** @typedef {{ declared: string | null, lifetime: string | null }} Annotation */
+
 /**
  * @param {string} code source
  * @param {Comment[]} comments its comments so far, in source order
  * @param {number} position offset the site starts at
- * @returns {string | null} marker written immediately before it
+ * @returns {Annotation | null} marker and lifetime written immediately before it
  */
-const declaredAt = (code, comments, position) => {
+const annotationAt = (code, comments, position) => {
 	for (let index = comments.length - 1; index >= 0; index--) {
 		const comment = comments[index];
 		if (comment.end > position) continue;
 		// Only whitespace and grouping parens may sit between the two.
 		if (!/^[\s(]*$/.test(code.slice(comment.end, position))) return null;
-		const match = MARKER_REGEXP.exec(comment.value);
-		return match ? marker(match[1]) : null;
+		const declared = MARKER_REGEXP.exec(comment.value);
+		const lifetime = LIFETIME_REGEXP.exec(comment.value);
+		if (!declared && !lifetime) return null;
+		return {
+			declared: declared ? marker(declared[1]) : null,
+			lifetime: lifetime ? lifetime[1] : null
+		};
 	}
 	return null;
 };
@@ -100,21 +112,27 @@ const transform = (code, file) => {
 		const node = site.node;
 		const start = node.start;
 		const location = site.loc();
+		const annotation = annotationAt(code, comments, start) ||
+			annotationAt(code, comments, statementStart(site)) || {
+				declared: null,
+				lifetime: null
+			};
 		const id = runtime.defineSite({
 			// `positionAt` always sets `column`; `SourcePosition` just types it optional.
 			column: /** @type {number} */ (location.column) + 1,
-			declared:
-				declaredAt(code, comments, start) ||
-				declaredAt(code, comments, statementStart(site)),
+			declared: annotation.declared,
 			file,
 			kind: node.type,
+			lifetime: annotation.lifetime,
 			line: location.line
 		});
 		depth++;
+		// A shared borrow is lent behind a write-recording proxy.
+		const wrapper = annotation.declared === "borrow" ? "lend" : "track";
 		insertions.push({
 			depth,
 			position: start,
-			text: `${RUNTIME_GLOBAL}.track(`
+			text: `${RUNTIME_GLOBAL}.${wrapper}(`
 		});
 		insertions.push({ depth, position: node.end, text: `, ${id})` });
 	};
@@ -215,9 +233,17 @@ const main = async () => {
 		RUNTIME_GLOBAL
 	] = runtime;
 	const exported = require(resolved);
-	if (typeof exported === "function") await exported();
-	await runtime.settle();
-	process.stdout.write(`${runtime.format()}\n`);
+	/** @type {import("./runtime").Owner} */
+	const owner =
+		typeof exported === "function"
+			? { run: exported }
+			: {
+					run: exported.run || (() => {}),
+					dispose: exported.dispose
+				};
+	const result = await runtime.audit(owner);
+	process.stdout.write(`${runtime.formatAudit({ ...result, file: null })}\n`);
+	if (result.violations.length > 0) process.exitCode = 1;
 };
 
 module.exports = { install, transform };
