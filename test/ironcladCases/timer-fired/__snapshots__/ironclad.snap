@@ -3,9 +3,9 @@
 exports[`ironclad 1`] = `
 "no violations
 
-site  kind                     marker  allocated  mutated  alive after run  alive after dispose  verdict
-5:2   NewExpression            -       1          -        0                -                    freed
-5:14  ArrowFunctionExpression  -       1          -        0                -                    freed
-8:18  ObjectExpression         -       3          -        0                -                    freed
-9:15  ArrowFunctionExpression  -       3          -        0                -                    freed"
+site  kind                     marker  allocated  alive after run  alive after dispose  verdict
+5:2   NewExpression            -       1          0                -                    freed
+5:14  ArrowFunctionExpression  -       1          0                -                    freed
+8:18  ObjectExpression         -       3          0                -                    freed
+9:15  ArrowFunctionExpression  -       3          0                -                    freed"
 `;

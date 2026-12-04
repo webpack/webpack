@@ -22,7 +22,9 @@ const { NodeType, SourceProcessor } = require("../../lib/javascript/syntax");
 const {
 	LIFETIME_REGEXP,
 	MARKER_REGEXP,
+	NAMED_MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
+	STATIC_LIFETIME,
 	marker
 } = require("./markers");
 const runtime = require("./runtime");
@@ -32,6 +34,8 @@ const runtime = require("./runtime");
 /** @typedef {Parameters<JavascriptSourceProcessor["use"]>[0]} VisitorMap */
 /** @typedef {Parameters<Extract<VisitorMap[number], Function>>[0]} JavascriptPath */
 /** @typedef {{ position: number, text: string, depth: number }} Insertion */
+/** @typedef {import("../../lib/javascript/syntax").SourceNode} SourceNode */
+/** @typedef {import("estree").Function & { start: number, end: number }} FunctionNode */
 /** @typedef {{ _compile(code: string, filename: string): void }} Compilable */
 
 const RUNTIME_GLOBAL = "__ironclad";
@@ -93,6 +97,108 @@ const statementStart = (site) => {
 	return declaration.start;
 };
 
+// Nodes a function's JSDoc may sit in front of instead of the function itself.
+const FUNCTION_HOLDERS = new Set([
+	"AssignmentExpression",
+	"ExportDefaultDeclaration",
+	"ExportNamedDeclaration",
+	"ExpressionStatement",
+	"MethodDefinition",
+	"Property",
+	"PropertyDefinition",
+	"VariableDeclaration",
+	"VariableDeclarator"
+]);
+// Lifetimes named on `@returns`, with its `{type}` dropped so `{'a' | 'b'}` reads as types.
+const RETURNS_REGEXP = /@returns?\b([^\n]*)/g;
+const RETURN_LIFETIME_REGEXP = /'[A-Za-z_$][\w$]*/g;
+
+/**
+ * @param {RegExp} regexp a global regexp
+ * @param {string} text text to search
+ * @returns {RegExpExecArray[]} every match
+ */
+const allMatches = (regexp, text) => {
+	/** @type {RegExpExecArray[]} */
+	const matches = [];
+	regexp.lastIndex = 0;
+	let match = regexp.exec(text);
+	while (match !== null) {
+		matches.push(match);
+		match = regexp.exec(text);
+	}
+	return matches;
+};
+
+/**
+ * @param {string} code source
+ * @param {Comment[]} comments its comments so far, in source order
+ * @param {JavascriptPath} site path at a function
+ * @returns {Comment | null} the block comment documenting it
+ */
+const docOf = (code, comments, site) => {
+	const positions = [site.node.start];
+	for (let level = 1; level <= 4; level++) {
+		const holder = site.ancestor(level);
+		if (!holder || !FUNCTION_HOLDERS.has(holder.type)) break;
+		positions.push(holder.start);
+	}
+	for (const position of positions) {
+		for (let index = comments.length - 1; index >= 0; index--) {
+			const comment = comments[index];
+			if (comment.end > position) continue;
+			if (
+				comment.type === "Block" &&
+				/^[\s(]*$/.test(code.slice(comment.end, position))
+			) {
+				return comment;
+			}
+			break;
+		}
+	}
+	return null;
+};
+
+/**
+ * @param {JavascriptPath} site path at a function
+ * @returns {string} the name a report can call it by
+ */
+const functionName = (site) => {
+	const node = /** @type {FunctionNode} */ (site.node);
+	if ("id" in node && node.id) return node.id.name;
+	const parent = site.parent;
+	if (!parent) return "<anonymous>";
+	if (parent.type === "VariableDeclarator" && parent.id.type === "Identifier") {
+		return parent.id.name;
+	}
+	if (parent.type === "AssignmentExpression") {
+		return site.text(/** @type {SourceNode} */ (parent.left));
+	}
+	if (
+		(parent.type === "Property" ||
+			parent.type === "MethodDefinition" ||
+			parent.type === "PropertyDefinition") &&
+		!parent.computed
+	) {
+		return site.text(/** @type {SourceNode} */ (parent.key));
+	}
+	return "<anonymous>";
+};
+
+/**
+ * @param {FunctionNode} node function
+ * @param {string} name parameter name
+ * @returns {boolean} true when `name` is a plain parameter, defaulted or not
+ */
+const hasParameter = (node, name) =>
+	node.params.some(
+		(parameter) =>
+			(parameter.type === "Identifier" && parameter.name === name) ||
+			(parameter.type === "AssignmentPattern" &&
+				parameter.left.type === "Identifier" &&
+				parameter.left.name === name)
+	);
+
 /**
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
@@ -127,14 +233,88 @@ const transform = (code, file) => {
 			line: location.line
 		});
 		depth++;
-		// A shared borrow is lent behind a write-recording proxy.
-		const wrapper = annotation.declared === "borrow" ? "lend" : "track";
 		insertions.push({
 			depth,
 			position: start,
-			text: `${RUNTIME_GLOBAL}.${wrapper}(`
+			text: `${RUNTIME_GLOBAL}.track(`
 		});
 		insertions.push({ depth, position: node.end, text: `, ${id})` });
+	};
+
+	/**
+	 * Rebinds every parameter the function's JSDoc borrows to a lent proxy, first
+	 * thing in its body.
+	 * @param {JavascriptPath} site path at a function
+	 * @param {number} ownDepth depth of the function's own `track(` call, if any
+	 */
+	const lendParameters = (site, ownDepth) => {
+		const doc = docOf(code, comments, site);
+		if (!doc) return;
+		const node = /** @type {FunctionNode} */ (site.node);
+		/** @type {Set<string>} */
+		const returnLifetimes = new Set();
+		for (const returns of allMatches(RETURNS_REGEXP, doc.value)) {
+			const text = returns[1].replace(/\{[^}]*\}/g, "");
+			for (const lifetime of allMatches(RETURN_LIFETIME_REGEXP, text)) {
+				returnLifetimes.add(lifetime[0]);
+			}
+		}
+		/** @type {string[]} */
+		const statements = [];
+		const location = site.loc();
+		for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
+			const kind = marker(match[1]);
+			if (kind !== "borrow" && kind !== "borrowMut") continue;
+			const parameter = match[2];
+			if (!hasParameter(node, parameter)) continue;
+			const lifetime = match[3] || null;
+			const id = runtime.defineLoan({
+				callee: functionName(site),
+				column: /** @type {number} */ (location.column) + 1,
+				file,
+				kind,
+				lifetime,
+				line: location.line,
+				outlivesCall:
+					lifetime !== null &&
+					(lifetime === STATIC_LIFETIME || returnLifetimes.has(lifetime)),
+				parameter
+			});
+			statements.push(
+				`${parameter} = ${RUNTIME_GLOBAL}.borrow(${parameter}, ${id});`
+			);
+		}
+		if (statements.length === 0) return;
+		const prologue = statements.join(" ");
+		const body = /** @type {SourceNode} */ (node.body);
+		if (body.type === "BlockStatement") {
+			// After any directive, or `"use strict"` would stop being one.
+			let position = body.start + 1;
+			for (const statement of body.body) {
+				if (!("directive" in statement)) break;
+				position = /** @type {SourceNode} */ (
+					/** @type {unknown} */ (statement)
+				).end;
+			}
+			insertions.push({
+				depth: Number.MAX_SAFE_INTEGER,
+				position,
+				text: ` ${prologue}`
+			});
+			return;
+		}
+		// `x => expr` becomes `x => { …; return (expr); }`, inside its own `track(`.
+		const arrow = code.lastIndexOf("=>", body.start) + 2;
+		insertions.push({
+			depth: Number.MAX_SAFE_INTEGER,
+			position: arrow,
+			text: ` { ${prologue} return (`
+		});
+		insertions.push({
+			depth: ownDepth + 0.5,
+			position: node.end,
+			text: "); }"
+		});
 	};
 
 	/** @type {VisitorMap} */
@@ -147,10 +327,20 @@ const transform = (code, file) => {
 		},
 		[NodeType.FunctionExpression]: (site) => {
 			if (!isMethodBody(site)) record(site);
+			lendParameters(site, depth);
+		},
+		[NodeType.ArrowFunctionExpression]: (site) => {
+			record(site);
+			lendParameters(site, depth);
+		},
+		[NodeType.FunctionDeclaration]: (site) => {
+			lendParameters(site, ++depth);
 		}
 	};
 	for (const type of OBJECT_SITE_TYPES) {
-		if (type === "FunctionExpression") continue;
+		if (type === "FunctionExpression" || type === "ArrowFunctionExpression") {
+			continue;
+		}
 		visitors[NodeType[/** @type {keyof typeof NodeType} */ (type)]] = record;
 	}
 

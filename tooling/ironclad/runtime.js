@@ -9,8 +9,8 @@
  * The runtime half of ironclad: every instrumented allocation registers here,
  * and what the garbage collector never reclaims is what survived.
  *
- * `register` is given the site id and nothing else. A held value that reaches
- * the tracked object pins it forever, so every object would read as surviving.
+ * `register` is given an id and nothing else. A held value that reaches the
+ * tracked object pins it forever, so every object would read as surviving.
  */
 
 /**
@@ -23,7 +23,6 @@
  * @property {string | null} lifetime lifetime written on it (`'static`), when there is one
  * @property {number} allocated times it ran
  * @property {number} finalized times the collector reclaimed what it produced
- * @property {number} mutated objects written to while lent as `@borrow`
  */
 
 /**
@@ -37,6 +36,36 @@
  */
 
 /**
+ * A parameter a function's JSDoc declares borrowed: Rust's `&T` or `&mut T`.
+ * @typedef {object} Loan
+ * @property {string} file file the function is written in
+ * @property {number} line 1-based line of the function
+ * @property {number} column 1-based column of the function
+ * @property {string} callee the function's name
+ * @property {string} parameter the borrowed parameter
+ * @property {"borrow" | "borrowMut"} kind shared or mutable
+ * @property {string | null} lifetime lifetime written on the parameter
+ * @property {boolean} outlivesCall the lifetime lets it outlive the call (`'static`, or one `@returns` names)
+ * @property {number} calls times the function was entered
+ * @property {number} lent objects handed to it behind a proxy, nested ones included
+ * @property {number} released lent objects the collector reclaimed
+ * @property {number} unchecked arguments a proxy cannot stand in for (`Map`, class instances)
+ * @property {number} mutated calls that wrote through a shared borrow
+ */
+
+/**
+ * @typedef {object} LoanDescriptor
+ * @property {string} file file the function is written in
+ * @property {number} line 1-based line of the function
+ * @property {number} column 1-based column of the function
+ * @property {string} callee the function's name
+ * @property {string} parameter the borrowed parameter
+ * @property {"borrow" | "borrowMut"} kind shared or mutable
+ * @property {string | null} lifetime lifetime written on the parameter
+ * @property {boolean} outlivesCall the lifetime lets it outlive the call
+ */
+
+/**
  * `FinalizationRegistry` is declared in an ES2021 lib this repository's
  * `tsconfig` does not include, so it is read off the global.
  * @typedef {object} Registry
@@ -47,9 +76,10 @@
 
 /**
  * @typedef {object} Violation
- * @property {Site} site where the offending objects were allocated
- * @property {Rule} rule the Rust rule they break
- * @property {number} objects how many break it
+ * @property {Site | null} site allocation site that breaks the rule
+ * @property {Loan | null} loan borrowed parameter that breaks the rule
+ * @property {Rule} rule the Rust rule broken
+ * @property {number} objects how many objects break it
  */
 
 /**
@@ -59,19 +89,26 @@
  */
 
 /**
+ * @typedef {object} Checkpoint
+ * @property {number[]} sites allocations per site
+ * @property {number[]} loans calls per loan
+ */
+
+/**
  * @typedef {object} AuditResult
- * @property {number[]} baseline `checkpoint()` before the run
+ * @property {Checkpoint} baseline `checkpoint()` before the run
  * @property {number[]} afterRun `alive()` once the run settled
+ * @property {number[]} keptAfterRun lent objects per loan the borrower still held once the run settled
  * @property {number[] | null} afterDispose `alive()` once the owner was disposed, if it was
  * @property {Violation[]} violations everything that broke a rule, at either stage
  */
 
 const STATIC_LIFETIME = "'static";
-// Kinds a `Proxy` can stand in for without breaking internal slots (`Map`, …).
-const PROXY_SAFE_KINDS = new Set(["ObjectExpression", "ArrayExpression"]);
 
 /** @type {Site[]} */
 const sites = [];
+/** @type {Loan[]} */
+const loans = [];
 
 const Registry =
 	/**
@@ -84,11 +121,9 @@ const Registry =
 const registry = new Registry((id) => {
 	sites[id].finalized++;
 });
-
-/** @type {WeakSet<object>} */
-const mutatedObjects = new WeakSet();
-/** @type {ProxyHandler<object>[]} */
-const lendHandlers = [];
+const loanRegistry = new Registry((id) => {
+	loans[id].released++;
+});
 
 /**
  * @param {SiteDescriptor} descriptor where and what
@@ -103,10 +138,32 @@ const defineSite = (descriptor) => {
 		declared: descriptor.declared,
 		lifetime: descriptor.lifetime,
 		allocated: 0,
-		finalized: 0,
-		mutated: 0
+		finalized: 0
 	});
 	return sites.length - 1;
+};
+
+/**
+ * @param {LoanDescriptor} descriptor which parameter of which function
+ * @returns {number} the id the instrumented function passes to `borrow`
+ */
+const defineLoan = (descriptor) => {
+	loans.push({
+		file: descriptor.file,
+		line: descriptor.line,
+		column: descriptor.column,
+		callee: descriptor.callee,
+		parameter: descriptor.parameter,
+		kind: descriptor.kind,
+		lifetime: descriptor.lifetime,
+		outlivesCall: descriptor.outlivesCall,
+		calls: 0,
+		lent: 0,
+		released: 0,
+		unchecked: 0,
+		mutated: 0
+	});
+	return loans.length - 1;
 };
 
 /**
@@ -124,54 +181,98 @@ const track = (value, id) => {
 };
 
 /**
- * @param {number} id site whose objects the handler guards
- * @returns {ProxyHandler<object>} counts each object written to once
+ * @param {unknown} value candidate
+ * @returns {value is object} true for plain objects and arrays, whose behaviour a `Proxy` keeps
  */
-const createLendHandler = (id) => {
-	/**
-	 * @param {object} target the lent object
-	 */
-	const record = (target) => {
-		if (mutatedObjects.has(target)) return;
-		mutatedObjects.add(target);
-		sites[id].mutated++;
-	};
-	return {
-		defineProperty(target, key, descriptor) {
-			record(target);
-			return Reflect.defineProperty(target, key, descriptor);
-		},
-		deleteProperty(target, key) {
-			record(target);
-			return Reflect.deleteProperty(target, key);
-		},
-		setPrototypeOf(target, prototype) {
-			record(target);
-			return Reflect.setPrototypeOf(target, prototype);
-		}
-	};
+const isPlainData = (value) => {
+	if (value === null || typeof value !== "object") return false;
+	if (Array.isArray(value)) return true;
+	const prototype = Object.getPrototypeOf(value);
+	return prototype === Object.prototype || prototype === null;
 };
 
 /**
- * `track` for a `@borrow` site: a shared borrow may not be written to, so the
- * literal is handed out behind a `Proxy` that counts writes. Only the proxy ever
- * escapes, so identity stays consistent.
- * @template T
- * @param {T} value the freshly allocated object
- * @param {number} id its site
- * @returns {T} a write-recording stand-in for `value`
+ * One handler per call, shared by the argument and everything reached through
+ * it, so a borrow is as deep as Rust's.
+ * @param {number} id the loan
+ * @returns {ProxyHandler<object>} handler lending `target` for one call
  */
-const lend = (value, id) => {
-	if (!PROXY_SAFE_KINDS.has(sites[id].kind)) return track(value, id);
-	let handler = lendHandlers[id];
-	if (handler === undefined) {
-		handler = createLendHandler(id);
-		lendHandlers[id] = handler;
+const createLoanHandler = (id) => {
+	const loan = loans[id];
+	/** @type {WeakMap<object, object>} */
+	const lentChildren = new WeakMap();
+	let wrote = false;
+	/** @type {ProxyHandler<object>} */
+	const handler = {
+		get(target, key, receiver) {
+			const value = Reflect.get(target, key, receiver);
+			if (!isPlainData(value)) return value;
+			// A proxy may not change what a frozen data property reads as.
+			const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
+			if (descriptor && !descriptor.configurable && !descriptor.writable) {
+				return value;
+			}
+			let child = lentChildren.get(value);
+			if (child === undefined) {
+				child = new Proxy(value, handler);
+				lentChildren.set(value, child);
+				loan.lent++;
+				loanRegistry.register(child, id);
+			}
+			return child;
+		}
+	};
+	if (loan.kind === "borrow") {
+		const recordWrite = () => {
+			if (wrote) return;
+			wrote = true;
+			loan.mutated++;
+		};
+		handler.defineProperty = (target, key, descriptor) => {
+			recordWrite();
+			return Reflect.defineProperty(target, key, descriptor);
+		};
+		handler.deleteProperty = (target, key) => {
+			recordWrite();
+			return Reflect.deleteProperty(target, key);
+		};
+		handler.setPrototypeOf = (target, prototype) => {
+			recordWrite();
+			return Reflect.setPrototypeOf(target, prototype);
+		};
 	}
-	return track(
-		/** @type {T} */ (new Proxy(/** @type {object} */ (value), handler)),
-		id
-	);
+	return handler;
+};
+
+/**
+ * Called on entry to a function whose JSDoc borrows `value`'s parameter: the
+ * function gets a fresh proxy while the caller keeps the original, so a proxy
+ * that outlives the call was kept by the borrower.
+ * @template T
+ * @param {T} value the argument
+ * @param {number} id the loan
+ * @returns {T} a stand-in that records what the borrower does with it
+ */
+const borrow = (value, id) => {
+	const loan = loans[id];
+	loan.calls++;
+	if (value === null) return value;
+	if (typeof value === "function") {
+		// Calling through a proxy needs no internal slot, so callbacks can be lent.
+		const lent = new Proxy(value, createLoanHandler(id));
+		loan.lent++;
+		loanRegistry.register(lent, id);
+		return /** @type {T} */ (lent);
+	}
+	if (typeof value !== "object") return value;
+	if (!isPlainData(value)) {
+		loan.unchecked++;
+		return value;
+	}
+	const lent = new Proxy(value, createLoanHandler(id));
+	loan.lent++;
+	loanRegistry.register(lent, id);
+	return /** @type {T} */ (lent);
 };
 
 /**
@@ -199,9 +300,12 @@ const settle = async (rounds = 4) => {
 };
 
 /**
- * @returns {number[]} allocations per site so far, to tell a run's apart from the load's
+ * @returns {Checkpoint} counts so far, to tell a run's work apart from the load's
  */
-const checkpoint = () => sites.map((site) => site.allocated);
+const checkpoint = () => ({
+	sites: sites.map((site) => site.allocated),
+	loans: loans.map((loan) => loan.calls)
+});
 
 /**
  * @returns {number[]} objects per site the collector has not reclaimed yet
@@ -209,53 +313,66 @@ const checkpoint = () => sites.map((site) => site.allocated);
 const alive = () => sites.map((site) => site.allocated - site.finalized);
 
 /**
- * Rust's rules over sites allocated only after `baseline`. Right after the run
- * a borrow must be gone, and a shared one untouched; at the end — after the
+ * Rust's rules over what ran after `baseline`. Right after the run every
+ * borrow has ended: no lent proxy may survive, unless its lifetime says so, and
+ * a shared one must not have been written through. At the end — after the
  * owner's dispose, when it has one — nothing unmarked may survive, `'static`
  * must, and a moved value must have been released.
- * @param {number[]} baseline `checkpoint()` taken before the run
+ * @param {Checkpoint} baseline `checkpoint()` taken before the run
  * @param {"run" | "end" | "disposed"} stage right after the run, at the end with no dispose, or after dispose
- * @returns {Violation[]} every site that breaks a rule
+ * @returns {Violation[]} everything that breaks a rule
  */
 const violations = (baseline, stage) => {
 	/** @type {Violation[]} */
 	const found = [];
-	/**
-	 * @param {Site} site offending site
-	 * @param {Rule} rule broken rule
-	 * @param {number} objects how many
-	 */
-	const report = (site, rule, objects) => {
-		if (objects > 0) found.push({ site, rule, objects });
-	};
-	for (const [id, site] of sites.entries()) {
-		// The module itself keeps what it made while loading.
-		if (baseline[id] > 0 || site.allocated === 0) continue;
-		const survived = site.allocated - site.finalized;
-		const isStatic = site.lifetime === STATIC_LIFETIME;
-		if (stage === "run") {
-			if (site.declared === "borrow") {
-				report(site, "mutated borrow", site.mutated);
-				if (!isStatic) report(site, "kept borrow", survived);
-			} else if (site.declared === "borrowMut" && !isStatic) {
-				report(site, "kept mutable borrow", survived);
+	if (stage === "run") {
+		for (const [id, loan] of loans.entries()) {
+			// The module itself keeps what it lent while loading.
+			if (baseline.loans[id] > 0 || loan.calls === 0) continue;
+			if (loan.kind === "borrow" && loan.mutated > 0) {
+				found.push({
+					site: null,
+					loan,
+					rule: "mutated borrow",
+					objects: loan.mutated
+				});
 			}
-			continue;
+			const kept = loan.lent - loan.released;
+			if (kept > 0 && !loan.outlivesCall) {
+				found.push({
+					site: null,
+					loan,
+					rule: loan.kind === "borrow" ? "kept borrow" : "kept mutable borrow",
+					objects: kept
+				});
+			}
 		}
-		if (isStatic) {
-			report(site, "freed static", site.finalized);
-		} else if (site.declared === null) {
-			report(site, "leak", survived);
-		} else if (site.declared === "move" && stage === "disposed") {
-			report(site, "unreleased move", survived);
+		return found;
+	}
+	for (const [id, site] of sites.entries()) {
+		if (baseline.sites[id] > 0 || site.allocated === 0) continue;
+		const survived = site.allocated - site.finalized;
+		/** @type {Rule | null} */
+		let rule = null;
+		let objects = survived;
+		if (site.lifetime === STATIC_LIFETIME) {
+			rule = "freed static";
+			objects = site.finalized;
+		} else if (site.declared === "move") {
+			if (stage === "disposed") rule = "unreleased move";
+		} else {
+			rule = "leak";
+		}
+		if (rule !== null && objects > 0) {
+			found.push({ site, loan: null, rule, objects });
 		}
 	}
 	return found;
 };
 
 /**
- * Runs `owner` and judges what it allocated: `run`, collect, the borrow rules,
- * then `dispose` when there is one, collect, and the end-of-life rules.
+ * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
+ * `dispose` when there is one, collect, and the end-of-life rules.
  * @param {Owner} owner what to audit
  * @returns {Promise<AuditResult>} counts at each stage and the violations
  */
@@ -269,6 +386,7 @@ const audit = async (owner) => {
 	}
 	await settle();
 	const afterRun = alive();
+	const keptAfterRun = loans.map((loan) => loan.lent - loan.released);
 	const found = violations(baseline, "run");
 	/** @type {number[] | null} */
 	let afterDispose = null;
@@ -280,91 +398,165 @@ const audit = async (owner) => {
 	} else {
 		found.push(...violations(baseline, "end"));
 	}
-	return { baseline, afterRun, afterDispose, violations: found };
+	return { baseline, afterRun, keptAfterRun, afterDispose, violations: found };
 };
 
 /**
+ * @param {string[][]} rows header first
+ * @returns {string[]} the rows as aligned columns
+ */
+const alignColumns = (rows) => {
+	const widths = rows[0].map((title, column) =>
+		Math.max(...rows.map((row) => row[column].length))
+	);
+	return rows.map((row) =>
+		row
+			.map((cell, column) => cell.padEnd(widths[column]))
+			.join("  ")
+			.trimEnd()
+	);
+};
+
+/**
+ * @param {Site | Loan} entry what to compare
+ * @param {Site | Loan} other what to compare with
+ * @returns {number} source order
+ */
+const bySource = (entry, other) =>
+	entry.file.localeCompare(other.file) ||
+	entry.line - other.line ||
+	entry.column - other.column;
+
+/**
  * @param {AuditResult & { file: string | null }} result what to print; `file` limits it to one file
- * @returns {string} the broken rules with their counts, then a row per site
+ * @returns {string} the broken rules with their counts, then the borrows and the allocation sites
  */
 const formatAudit = (result) => {
-	const ids = [];
-	for (const [id, site] of sites.entries()) {
-		if (result.file !== null && site.file !== result.file) continue;
-		if (site.allocated === 0 || result.baseline[id] > 0) continue;
-		ids.push(id);
-	}
-	ids.sort(
-		(a, b) =>
-			sites[a].file.localeCompare(sites[b].file) ||
-			sites[a].line - sites[b].line ||
-			sites[a].column - sites[b].column
-	);
-	const shown = new Set(ids);
-	/** @type {Map<Rule, { objects: number, sites: number }>} */
+	const showFile = result.file === null;
+	/**
+	 * @param {Site | Loan} entry site or loan
+	 * @returns {boolean} whether it is in scope and ran during the audit
+	 */
+	const inScope = (entry) => result.file === null || entry.file === result.file;
+	/**
+	 * @param {Site | Loan} entry site or loan
+	 * @returns {string} where it is written
+	 */
+	const where = (entry) =>
+		`${showFile ? `${entry.file}:` : ""}${entry.line}:${entry.column}`;
+
+	const shownLoans = loans
+		.filter(
+			(loan, id) =>
+				inScope(loan) && loan.calls > 0 && !(result.baseline.loans[id] > 0)
+		)
+		.sort(bySource);
+	const shownSites = sites
+		.filter(
+			(site, id) =>
+				inScope(site) && site.allocated > 0 && !(result.baseline.sites[id] > 0)
+		)
+		.sort(bySource);
+
+	/** @type {Map<Rule, { objects: number, entries: number, noun: string }>} */
 	const totals = new Map();
-	/** @type {Map<number, Rule[]>} */
-	const rulesById = new Map();
+	/** @type {Map<Site | Loan, Rule[]>} */
+	const rulesByEntry = new Map();
 	for (const violation of result.violations) {
-		const id = sites.indexOf(violation.site);
-		if (!shown.has(id)) continue;
-		const total = totals.get(violation.rule) || { objects: 0, sites: 0 };
+		const entry = violation.site || violation.loan;
+		if (!entry || !inScope(entry)) continue;
+		const total = totals.get(violation.rule) || {
+			objects: 0,
+			entries: 0,
+			noun: violation.loan ? "parameter" : "site"
+		};
 		total.objects += violation.objects;
-		total.sites++;
+		total.entries++;
 		totals.set(violation.rule, total);
-		const rules = rulesById.get(id) || [];
+		const rules = rulesByEntry.get(entry) || [];
 		rules.push(violation.rule);
-		rulesById.set(id, rules);
+		rulesByEntry.set(entry, rules);
 	}
+
 	/** @type {string[]} */
 	const lines = [];
 	if (totals.size === 0) lines.push("no violations");
 	for (const [rule, total] of totals) {
 		const objects = `${total.objects} ${total.objects === 1 ? "object" : "objects"}`;
-		const where = `${total.sites} ${total.sites === 1 ? "site" : "sites"}`;
-		lines.push(`${rule}: ${objects} at ${where}`);
+		const preposition = total.noun === "parameter" ? "in" : "at";
+		const entries = `${total.entries} ${total.noun}${total.entries === 1 ? "" : "s"}`;
+		lines.push(`${rule}: ${objects} ${preposition} ${entries}`);
 	}
-	const header = [
-		"site",
-		"kind",
-		"marker",
-		"allocated",
-		"mutated",
-		"alive after run",
-		"alive after dispose",
-		"verdict"
-	];
-	const rows = ids.map((id) => {
-		const site = sites[id];
-		const left =
-			result.afterDispose === null
-				? result.afterRun[id]
-				: result.afterDispose[id];
-		const marker = [site.declared && `@${site.declared}`, site.lifetime]
-			.filter(Boolean)
-			.join(" ");
-		const rules = rulesById.get(id);
-		return [
-			`${result.file === null ? `${site.file}:` : ""}${site.line}:${site.column}`,
-			site.kind,
-			marker || "-",
-			String(site.allocated),
-			site.declared === "borrow" ? String(site.mutated) : "-",
-			String(result.afterRun[id]),
-			result.afterDispose === null ? "-" : String(result.afterDispose[id]),
-			rules ? rules.join(", ") : left === 0 ? "freed" : "alive"
-		];
-	});
-	const widths = header.map((title, column) =>
-		Math.max(title.length, ...rows.map((row) => row[column].length))
-	);
-	lines.push("");
-	for (const row of [header, ...rows]) {
+
+	if (shownLoans.length > 0) {
+		lines.push("");
 		lines.push(
-			row
-				.map((cell, column) => cell.padEnd(widths[column]))
-				.join("  ")
-				.trimEnd()
+			...alignColumns([
+				[
+					"borrow",
+					"parameter",
+					"kind",
+					"calls",
+					"lent",
+					"unchecked",
+					"mutated",
+					"kept",
+					"verdict"
+				],
+				...shownLoans.map((loan) => {
+					const kept = result.keptAfterRun[loans.indexOf(loan)];
+					const rules = rulesByEntry.get(loan);
+					return [
+						`${where(loan)} ${loan.callee}`,
+						loan.parameter,
+						[`@${loan.kind}`, loan.lifetime].filter(Boolean).join(" "),
+						String(loan.calls),
+						String(loan.lent),
+						String(loan.unchecked),
+						loan.kind === "borrow" ? String(loan.mutated) : "-",
+						String(kept),
+						rules ? rules.join(", ") : kept > 0 ? "outlives call" : "ended"
+					];
+				})
+			])
+		);
+	}
+
+	if (shownSites.length > 0) {
+		lines.push("");
+		lines.push(
+			...alignColumns([
+				[
+					"site",
+					"kind",
+					"marker",
+					"allocated",
+					"alive after run",
+					"alive after dispose",
+					"verdict"
+				],
+				...shownSites.map((site) => {
+					const id = sites.indexOf(site);
+					const left =
+						result.afterDispose === null
+							? result.afterRun[id]
+							: result.afterDispose[id];
+					const rules = rulesByEntry.get(site);
+					return [
+						where(site),
+						site.kind,
+						[site.declared && `@${site.declared}`, site.lifetime]
+							.filter(Boolean)
+							.join(" ") || "-",
+						String(site.allocated),
+						String(result.afterRun[id]),
+						result.afterDispose === null
+							? "-"
+							: String(result.afterDispose[id]),
+						rules ? rules.join(", ") : left === 0 ? "freed" : "alive"
+					];
+				})
+			])
 		);
 	}
 	return lines.join("\n");
@@ -374,10 +566,12 @@ module.exports = {
 	STATIC_LIFETIME,
 	alive,
 	audit,
+	borrow,
 	checkpoint,
+	defineLoan,
 	defineSite,
 	formatAudit,
-	lend,
+	loans,
 	settle,
 	sites,
 	track,
