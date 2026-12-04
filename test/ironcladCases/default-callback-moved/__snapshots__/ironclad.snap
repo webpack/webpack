@@ -13,9 +13,9 @@ function                      parameter  kind            calls  passed  unchecke
 12:14 sum                     items      @borrow         3      9       0          0        0          0                -                    ended
 14:17 items.forEach callback  item       move (default)  6      6       0          -        6          0                -                    conflicting borrow
 
-site   kind                     marker  allocated  mutated  alive after run  alive after dispose  verdict
-14:16  ArrowFunctionExpression  -       3          -        0                -                    freed
-22:7   ArrayExpression          -       3          -        0                -                    freed
-22:8   ObjectExpression         -       3          -        0                -                    freed
-22:19  ObjectExpression         -       3          -        0                -                    freed"
+site   kind                     marker  allocated  alive after run  alive after dispose  verdict
+14:16  ArrowFunctionExpression  -       3          0                -                    freed
+22:7   ArrayExpression          -       3          0                -                    freed
+22:8   ObjectExpression         -       3          0                -                    freed
+22:19  ObjectExpression         -       3          0                -                    freed"
 `;

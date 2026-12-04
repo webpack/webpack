@@ -23,8 +23,6 @@
  * @property {string | null} lifetime lifetime written on it (`'static`), when there is one
  * @property {number} allocated times it ran
  * @property {number} finalized times the collector reclaimed what it produced
- * @property {boolean} immutable a declared literal without `@mut`, handed out behind a proxy
- * @property {number} mutated its objects written to, when immutable
  */
 
 /**
@@ -35,7 +33,28 @@
  * @property {string} kind the expression that allocates
  * @property {string | null} declared marker written on it
  * @property {string | null} lifetime lifetime written on it
- * @property {boolean} immutable a declared literal without `@mut`
+ */
+
+/**
+ * A `const`, `let` or `var` binding without `@mut`: Rust's `let`, which may be
+ * neither written through nor reassigned.
+ * @typedef {object} Binding
+ * @property {string} file file it is declared in
+ * @property {number} line 1-based line of its name
+ * @property {number} column 1-based column of its name
+ * @property {string} name the binding
+ * @property {"const" | "let" | "var"} kind how it is declared
+ * @property {number} writes writes made through it
+ * @property {number} rebinds times it was reassigned
+ */
+
+/**
+ * @typedef {object} BindingDescriptor
+ * @property {string} file file it is declared in
+ * @property {number} line 1-based line of its name
+ * @property {number} column 1-based column of its name
+ * @property {string} name the binding
+ * @property {"const" | "let" | "var"} kind how it is declared
  */
 
 /**
@@ -80,7 +99,7 @@
  * @property {(target: object, held: number) => void} register
  */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "unreleased move" | "freed static"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "unreleased move" | "freed static"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -91,6 +110,7 @@
  * @typedef {object} Violation
  * @property {Site | null} site allocation site that breaks the rule
  * @property {Loan | null} loan borrowed parameter that breaks the rule
+ * @property {Binding | null} binding immutable binding that breaks the rule
  * @property {Rule} rule the Rust rule broken
  * @property {number} objects how many objects break it
  */
@@ -105,7 +125,8 @@
  * @typedef {object} Checkpoint
  * @property {number[]} sites allocations per site
  * @property {number[]} loans calls per loan
- * @property {number[]} mutated objects written to per immutable site
+ * @property {number[]} writes writes per immutable binding
+ * @property {number[]} rebinds reassignments per immutable binding
  */
 
 /**
@@ -161,9 +182,7 @@ const defineSite = (descriptor) => {
 		declared: descriptor.declared,
 		lifetime: descriptor.lifetime,
 		allocated: 0,
-		finalized: 0,
-		immutable: descriptor.immutable,
-		mutated: 0
+		finalized: 0
 	});
 	return sites.length - 1;
 };
@@ -404,43 +423,110 @@ const createLoanHandler = (id) => {
 	);
 };
 
-/** @type {ProxyHandler<object>[]} */
-const immutableHandlers = [];
-/** @type {WeakSet<object>} values handed out immutable, nested ones included */
-const immutableValues = new WeakSet();
+/** @type {Binding[]} */
+const bindings = [];
 
 /**
- * `track` for a declared literal without `@mut`: as in Rust, a binding is
- * immutable unless it says otherwise, so the value is handed out behind a proxy
- * that counts each object written to. Only the proxy ever escapes.
- * @template T
- * @param {T} value the freshly allocated literal
- * @param {number} id its site
- * @returns {T} a write-recording stand-in for `value`
+ * @param {BindingDescriptor} descriptor which binding
+ * @returns {number} the id the instrumented code passes back
  */
-const immutable = (value, id) => {
-	let handler = immutableHandlers[id];
-	if (handler === undefined) {
-		/** @type {WeakSet<object>} */
-		const written = new WeakSet();
-		handler = createRecordingHandler(
-			(target) => {
-				if (written.has(target)) return;
-				written.add(target);
-				sites[id].mutated++;
-			},
-			(child) => {
-				immutableValues.add(child);
-			}
-		);
-		immutableHandlers[id] = handler;
+const defineBinding = (descriptor) => {
+	bindings.push({
+		file: descriptor.file,
+		line: descriptor.line,
+		column: descriptor.column,
+		name: descriptor.name,
+		kind: descriptor.kind,
+		writes: 0,
+		rebinds: 0
+	});
+	return bindings.length - 1;
+};
+
+/**
+ * Called before an assignment, update or `delete` through an immutable binding.
+ * @param {number} id the binding
+ */
+const wrote = (id) => {
+	bindings[id].writes++;
+};
+
+/**
+ * Called before an immutable `let` or `var` is reassigned.
+ * @param {number} id the binding
+ */
+const rebound = (id) => {
+	bindings[id].rebinds++;
+};
+
+// The array methods that write to their receiver, per the spec.
+const ARRAY_MUTATORS = new Set([
+	"copyWithin",
+	"fill",
+	"pop",
+	"push",
+	"reverse",
+	"shift",
+	"sort",
+	"splice",
+	"unshift"
+]);
+
+/**
+ * Wraps the receiver of a method call made through an immutable binding:
+ * whether `method` writes is the receiver's to say, so it is asked here.
+ * Whatever no list covers — a class instance's methods — is not counted.
+ * @template T
+ * @param {T} object the receiver
+ * @param {number} id the binding it was reached through
+ * @param {string} method the method about to be called
+ * @returns {T} `object` itself
+ */
+const via = (object, id, method) => {
+	if (Array.isArray(object)) {
+		if (ARRAY_MUTATORS.has(method)) bindings[id].writes++;
+		return object;
 	}
-	const proxy = new Proxy(
-		/** @type {object} */ (/** @type {unknown} */ (value)),
-		handler
-	);
-	immutableValues.add(proxy);
-	return track(/** @type {T} */ (/** @type {unknown} */ (proxy)), id);
+	const kind = lendKind(object);
+	if (kind !== null && kind !== "plain" && MUTATING_METHODS[kind].has(method)) {
+		bindings[id].writes++;
+	}
+	return object;
+};
+
+/** @type {{ value: unknown, id: number }[]} arguments passed by an immutable binding, until their call returns */
+const immutableArguments = [];
+
+/**
+ * @returns {number} where the arguments of the call about to run start
+ */
+const mark = () => immutableArguments.length;
+
+/**
+ * Tags an argument passed by an immutable binding, so a `@borrowMut` parameter
+ * receiving it is Rust's "cannot borrow as mutable".
+ * @template T
+ * @param {T} value the argument
+ * @param {number} id the binding it is passed by
+ * @returns {T} `value` itself
+ */
+const lent = (value, id) => {
+	if (value !== null && typeof value === "object") {
+		immutableArguments.push({ value, id });
+	}
+	return value;
+};
+
+/**
+ * Drops the tags of a call's arguments once it returns.
+ * @template T
+ * @param {number} start what `mark` returned before the arguments were tagged
+ * @param {T} result the call's result
+ * @returns {T} `result` itself
+ */
+const called = (start, result) => {
+	immutableArguments.length = start;
+	return result;
 };
 
 /**
@@ -471,7 +557,12 @@ const leave = (frame) => {
 const checkAliasing = (value, loan, frame) => {
 	const mutable = loan.kind === "borrowMut";
 	// Rust's "cannot borrow as mutable": the value was never declared `@mut`.
-	if (mutable && immutableValues.has(value)) loan.mutableOfImmutable++;
+	if (
+		mutable &&
+		immutableArguments.some((argument) => argument.value === value)
+	) {
+		loan.mutableOfImmutable++;
+	}
 	const origin = lentBy.get(value);
 	if (origin !== undefined) {
 		if (mutable && origin === SHARED) loan.conflicts++;
@@ -574,7 +665,8 @@ const settle = async (rounds = 4) => {
 const checkpoint = () => ({
 	sites: sites.map((site) => site.allocated),
 	loans: loans.map((loan) => loan.calls),
-	mutated: sites.map((site) => site.mutated)
+	writes: bindings.map((binding) => binding.writes),
+	rebinds: bindings.map((binding) => binding.rebinds)
 });
 
 /**
@@ -602,6 +694,7 @@ const violations = (baseline, stage) => {
 			if (loan.kind === "borrow" && loan.mutated > 0) {
 				found.push({
 					site: null,
+					binding: null,
 					loan,
 					rule: "mutated borrow",
 					objects: loan.mutated
@@ -610,6 +703,7 @@ const violations = (baseline, stage) => {
 			if (loan.mutableOfImmutable > 0) {
 				found.push({
 					site: null,
+					binding: null,
 					loan,
 					rule: "mutable borrow of immutable",
 					objects: loan.mutableOfImmutable
@@ -618,6 +712,7 @@ const violations = (baseline, stage) => {
 			if (loan.conflicts > 0) {
 				found.push({
 					site: null,
+					binding: null,
 					loan,
 					rule: "conflicting borrow",
 					objects: loan.conflicts
@@ -627,21 +722,33 @@ const violations = (baseline, stage) => {
 			if (loan.kind !== "move" && kept > 0 && !loan.outlivesCall) {
 				found.push({
 					site: null,
+					binding: null,
 					loan,
 					rule: loan.kind === "borrow" ? "kept borrow" : "kept mutable borrow",
 					objects: kept
 				});
 			}
 		}
-		// Writes count even to what a module made while loading.
-		for (const [id, site] of sites.entries()) {
-			const mutated = site.mutated - (baseline.mutated[id] || 0);
-			if (mutated > 0) {
+		// Writes count even through a binding a module made while loading.
+		for (const [id, binding] of bindings.entries()) {
+			const writes = binding.writes - (baseline.writes[id] || 0);
+			if (writes > 0) {
 				found.push({
-					site,
+					site: null,
+					binding,
 					loan: null,
 					rule: "mutated immutable",
-					objects: mutated
+					objects: writes
+				});
+			}
+			const rebinds = binding.rebinds - (baseline.rebinds[id] || 0);
+			if (rebinds > 0) {
+				found.push({
+					site: null,
+					binding,
+					loan: null,
+					rule: "reassigned immutable",
+					objects: rebinds
 				});
 			}
 		}
@@ -655,6 +762,7 @@ const violations = (baseline, stage) => {
 			if (kept > 0) {
 				found.push({
 					site: null,
+					binding: null,
 					loan,
 					rule: "unreleased move",
 					objects: kept
@@ -677,7 +785,7 @@ const violations = (baseline, stage) => {
 			rule = "leak";
 		}
 		if (rule !== null && objects > 0) {
-			found.push({ site, loan: null, rule, objects });
+			found.push({ site, binding: null, loan: null, rule, objects });
 		}
 	}
 	return found;
@@ -757,12 +865,12 @@ const bySource = (entry, other) =>
 const formatAudit = (result) => {
 	const showFile = result.file === null;
 	/**
-	 * @param {Site | Loan} entry site or loan
+	 * @param {Site | Loan | Binding} entry site, loan or binding
 	 * @returns {boolean} whether it is in scope and ran during the audit
 	 */
 	const inScope = (entry) => result.file === null || entry.file === result.file;
 	/**
-	 * @param {Site | Loan} entry site or loan
+	 * @param {Site | Loan | Binding} entry site, loan or binding
 	 * @returns {string} where it is written
 	 */
 	const where = (entry) =>
@@ -777,24 +885,25 @@ const formatAudit = (result) => {
 	const shownSites = sites
 		.filter(
 			(site, id) =>
-				inScope(site) &&
-				site.allocated > 0 &&
-				(!(result.baseline.sites[id] > 0) ||
-					site.mutated > (result.baseline.mutated[id] || 0))
+				inScope(site) && site.allocated > 0 && !(result.baseline.sites[id] > 0)
 		)
 		.sort(bySource);
 
 	/** @type {Map<Rule, { objects: number, entries: number, noun: string }>} */
 	const totals = new Map();
-	/** @type {Map<Site | Loan, Rule[]>} */
+	/** @type {Map<Site | Loan | Binding, Rule[]>} */
 	const rulesByEntry = new Map();
 	for (const violation of result.violations) {
-		const entry = violation.site || violation.loan;
+		const entry = violation.site || violation.loan || violation.binding;
 		if (!entry || !inScope(entry)) continue;
 		const total = totals.get(violation.rule) || {
 			objects: 0,
 			entries: 0,
-			noun: violation.loan ? "parameter" : "site"
+			noun: violation.loan
+				? "parameter"
+				: violation.binding
+					? "binding"
+					: "site"
 		};
 		total.objects += violation.objects;
 		total.entries++;
@@ -865,6 +974,26 @@ const formatAudit = (result) => {
 		);
 	}
 
+	const shownBindings = bindings.filter((binding) => rulesByEntry.has(binding));
+	if (shownBindings.length > 0) {
+		lines.push("");
+		lines.push(
+			...alignColumns([
+				["binding", "kind", "writes", "reassigned", "verdict"],
+				...shownBindings.map((binding) => {
+					const id = bindings.indexOf(binding);
+					return [
+						`${where(binding)} ${binding.name}`,
+						binding.kind,
+						String(binding.writes - (result.baseline.writes[id] || 0)),
+						String(binding.rebinds - (result.baseline.rebinds[id] || 0)),
+						/** @type {Rule[]} */ (rulesByEntry.get(binding)).join(", ")
+					];
+				})
+			])
+		);
+	}
+
 	if (shownSites.length > 0) {
 		lines.push("");
 		lines.push(
@@ -874,7 +1003,6 @@ const formatAudit = (result) => {
 					"kind",
 					"marker",
 					"allocated",
-					"mutated",
 					"alive after run",
 					"alive after dispose",
 					"verdict"
@@ -893,7 +1021,6 @@ const formatAudit = (result) => {
 							.filter(Boolean)
 							.join(" ") || "-",
 						String(site.allocated),
-						site.immutable ? String(site.mutated) : "-",
 						String(result.afterRun[id]),
 						result.afterDispose === null
 							? "-"
@@ -918,7 +1045,8 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @param {Violation} violation what broke
  * @returns {string} what happened and how to fix it
  */
-const describeViolation = ({ site, loan, rule, objects }) => {
+const describeViolation = ({ site, binding, loan, rule, objects }) => {
+	if (binding) return describeBinding(binding, rule, objects);
 	if (loan) {
 		const callee = `\`${loan.callee}\``;
 		const parameter = `\`${loan.parameter}\``;
@@ -947,10 +1075,26 @@ const describeViolation = ({ site, loan, rule, objects }) => {
 			return `${plural(objects, "object")} ${where} outlived the run with no owner; release ${objects === 1 ? "it" : "them"}, or mark the value \`@move\` or \`'static\``;
 		case "unreleased move":
 			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} moved but ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}`;
-		case "mutated immutable":
-			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} written to, but a declared literal is immutable unless it says \`@mut\``;
 		case "freed static":
 			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} freed, but \`'static\` must live for the whole program`;
+		default:
+			return rule;
+	}
+};
+
+/**
+ * @param {Binding} binding the binding
+ * @param {Rule} rule what broke
+ * @param {number} count how often
+ * @returns {string} what happened and how to fix it
+ */
+const describeBinding = (binding, rule, count) => {
+	const name = `\`${binding.name}\``;
+	switch (rule) {
+		case "mutated immutable":
+			return `${name} was written through ${plural(count, "time")}, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ ${binding.kind} ${binding.name}\``;
+		case "reassigned immutable":
+			return `${name} was reassigned ${plural(count, "time")}, but a binding is immutable unless it says \`@mut\``;
 		default:
 			return rule;
 	}
@@ -965,7 +1109,7 @@ const formatProblems = (result) => {
 	/** @type {Map<string, { line: number, column: number, message: string, rule: string }[]>} */
 	const byFile = new Map();
 	for (const violation of result.violations) {
-		const entry = violation.site || violation.loan;
+		const entry = violation.site || violation.loan || violation.binding;
 		if (!entry || (result.file !== null && entry.file !== result.file))
 			continue;
 		const problems = byFile.get(entry.file) || [];
@@ -1006,6 +1150,14 @@ const formatProblems = (result) => {
 };
 
 module.exports = {
+	bindings,
+	called,
+	defineBinding,
+	lent,
+	mark,
+	rebound,
+	via,
+	wrote,
 	STATIC_LIFETIME,
 	alive,
 	audit,
@@ -1016,7 +1168,6 @@ module.exports = {
 	enter,
 	formatAudit,
 	formatProblems,
-	immutable,
 	leave,
 	loans,
 	settle,
