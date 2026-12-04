@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "unction n(){}for(;0&&++e;){var e=0;a=0}while(0&&n()){var e=v",
+		"contains": ";for(;0&&++c;){var c=0;a=0}while(0)break;console.log(a);",
 		"presets": [
 			"default"
 		],

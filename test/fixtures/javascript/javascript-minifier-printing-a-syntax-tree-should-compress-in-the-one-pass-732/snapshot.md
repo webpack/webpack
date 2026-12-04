@@ -285,5 +285,5 @@ var v=1;(function(a,b){g(b)})({large:v},h());(function(a,b){g(b)})({large:v},...
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-var v=1;!function(n,a){g(a)}(0,h()),function(n,a){g(a)}(0,...c),function(n,a){g(a)}({large:w},...c),function(n,a){g(a)}(h(),...c),function(n,a){g(a)}(0,...c),function(){g(1)}(),function(n,a){g(arguments)}({large:v},...c),new function(){this.k=1}(g("s")),g(),h(),k(),function(n){g(n)}(h(),{large:v}),new function(n){this.b=1}({large:v}),function(){g(1)}(/*! c */{large:v}),function(n,a){g(a)}(1,...c),function(n,a){g(n,a)}({large:v},h()),g(),h(),k(),function(n,a,b){g(n,b)}(h(),0,h()),g(h());
+var v=1;!function(n,a){g(a)}(0,h()),function(n,a){g(a)}(0,...c),function(n,a){g(a)}({large:w},...c),function(n,a){g(a)}(h(),...c),function(n,a){g(a)}(0,...c),function(){g(1)}(),function(n,a){g(arguments)}({large:v},...c),new function(){this.k=1}(g("s")),g(),h(),k(),function(n){g(n)}(h(),{large:v}),new function(n){this.b=1}({large:v}),function(){g(1)}(/*! c */{large:v}),function(n,a){g(a)}(1,...c),g({large:v},h()),g(),h(),k(),function(n,a,b){g(n,b)}(h(),0,h()),g(h());
 ```

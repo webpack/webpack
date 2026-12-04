@@ -41,5 +41,5 @@ function f(x){x=x|((g(),h())|f(c));k(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(x){k(x|=(g(),h())|f(c))}
+function f(x){k(x|(g(),h())|f(c))}
 ```

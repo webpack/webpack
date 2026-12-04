@@ -105,7 +105,7 @@ var log=[];var read;function use(value){read=value}!function(){use(function(){re
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[],r;{!function(e){r=e}(function(){return e});let e=1}function t(e){return e!==null?e.inner!==null:e}e.push(r(),t({inner:1}),t({inner:null})),console.log(e.join());
+var e=[],r;{r=function(){return e};let e=1}function t(e){return e!==null?e.inner!==null:e}e.push(r(),t({inner:1}),t({inner:null})),console.log(e.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

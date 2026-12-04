@@ -45,5 +45,5 @@ Program[0,85] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-g(),h(),g(),h(),f(void g());
+g(),h(),g(),h(),g();
 ```

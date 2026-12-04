@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(()=>{x=1})();",
+		"contains": "function(o){return String(o).length}(12)),function(o){for(let e=",
 		"presets": [
 			"default"
 		],

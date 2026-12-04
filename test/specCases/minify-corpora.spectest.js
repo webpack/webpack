@@ -14,7 +14,9 @@
 // 3. where swc records its own output, webpack's must be no bigger (gzip, then
 //    raw), unless SWC_SMALLER lists why, nor than oxc's unless OXC_SMALLER does
 //    (`rivalSmallerByDesign.js` adds to both what no minifier change closes);
-//    JS_MINIFY_REPORT names a file to tally where it is worse, the same and better.
+//    JS_MINIFY_REPORT names a file to tally where it is worse, the same and better;
+//    JS_PASSES=<n> minifies webpack's output again n-1 times, measuring what more
+//    passes would close, which the one pass is still to.
 
 const { spawnSync } = require("child_process");
 const { createHash } = require("crypto");
@@ -1307,6 +1309,28 @@ const outcome = async (minifier, code, options) => {
 	}
 };
 
+/**
+ * `outcome` of webpack's minifier, its output minified again as many times as
+ * `JS_PASSES` asks past the first.
+ * @param {Minify} minifier the minifier
+ * @param {string} code the source
+ * @param {MinifyOptions} options its options
+ * @returns {Promise<Outcome>} the last output, or the first pass's error; a later pass's error throws
+ */
+const outcomeOfPasses = async (minifier, code, options) => {
+	const result = await outcome(minifier, code, options);
+	const passes = Number(process.env.JS_PASSES || 1);
+	for (let pass = 1; pass < passes && result.code !== undefined; pass++) {
+		const again = await outcome(minifier, result.code, options);
+		// webpack refusing its own output is a bug, never a source refusal.
+		if (again.code === undefined) {
+			throw new Error(`pass ${pass + 1} of ${passes}: ${again.error}`);
+		}
+		result.code = again.code;
+	}
+	return result;
+};
+
 /** @typedef {{ filename: string, input: string, options: EXPECTED_OBJECT }} OxcJob */
 
 /**
@@ -1894,7 +1918,7 @@ describe("JavaScript minifier", () => {
 										source.input,
 										withoutLayout(options)
 									);
-									const ours = await outcome(
+									const ours = await outcomeOfPasses(
 										minify,
 										source.input,
 										optionsFor(source)
@@ -2065,7 +2089,7 @@ describe("JavaScript minifier", () => {
 											optionsFor(source)
 										);
 										// As webpack's minimizer passes it, to the compressor too.
-										const modern = await outcome(minify, source.input, {
+										const modern = await outcomeOfPasses(minify, source.input, {
 											...plain,
 											ecma: oxcEcma,
 											compress: plain.compress && {

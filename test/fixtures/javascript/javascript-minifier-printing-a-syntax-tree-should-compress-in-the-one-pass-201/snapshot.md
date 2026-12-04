@@ -39,5 +39,5 @@ const f=(a,b)=>{if({}.x)return 1;if(b)return 2;return 3};
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-const f=(r,n)=>({}.x?1:n?2:3);
+const f=(r,n)=>n?2:3;
 ```

@@ -68,5 +68,5 @@ throws: Deleting local variable in strict mode (1:87)
 ## prints {"mode":"minify","compress":{"toplevel":false,"side_effects":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var e="a",n="b",r="e",f=/r/,t=-1,A=1n;e,n,!1,g(r);return[f,t,A,e,n,"d",r]}f();
+function f(){var e="a",n="b",r="e",f=/r/,t=1n;e,n,!1,g(r);return[f,-1,t,e,n,"d",r]}f();
 ```

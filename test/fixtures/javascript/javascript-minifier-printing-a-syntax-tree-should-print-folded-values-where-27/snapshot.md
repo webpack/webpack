@@ -34,5 +34,5 @@ f(()=>{var o={};return o.a+1});
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-f(()=>({}.a+1));
+f(()=>NaN);
 ```

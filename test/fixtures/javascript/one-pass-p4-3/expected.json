@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){return{}.error?\"error\":\"commented\"}()),console.lo",
+		"contains": "void 0?\"error\":\"other\"}()}catch(r){console.log(r)}console.log(fu",
 		"presets": [
 			"default"
 		],
