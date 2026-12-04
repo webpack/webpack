@@ -56,15 +56,23 @@ declaration that introduces it:
 | none      | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
 | `@move`   | by value  | still alive after the new owner's `dispose()`                   |
 | `'static` | `'static` | freed; such a value is never a leak                             |
-| `@mut`    | `let mut` | — without it, a declared literal written to at any depth        |
+| `@mut`    | `let mut` | — without it, a binding written through or reassigned           |
 
-As in Rust, a binding is **immutable unless it says `@mut`**: an object or
-array literal declared with `const`, `let` or `var` is handed out behind a proxy, and
-any write to it — or to what is reached through it, `push` and `Map#set`
-included — is reported at the declaration, as is borrowing it `@borrowMut`.
-Markers combine, in one comment or several:
-`/** @mut 'static */`, `/** @move */ /** @mut */`. Reassigning a binding is
-Rust's `cannot assign twice`, which only a static check can see.
+As in Rust, a binding is **immutable unless it says `@mut`** — whatever its
+value, and whatever other bindings of that value may do. Scope analysis finds
+every `const`, `let` and `var`, and through one without `@mut`:
+
+- an assignment, update or `delete` of anything reached from it is a write;
+- a method call is a write when the receiver says so — an array's mutators,
+  `Map#set`, `Set#add`, a `Date` setter, … — while a class instance's methods,
+  which nothing lists, are not counted;
+- reassigning it is Rust's `cannot assign twice` — except a `for` loop stepping
+  its own variable, which is Rust's `for i in 0..n`;
+- passing it to a `@borrowMut` parameter is Rust's "cannot borrow as mutable".
+
+So `/** @mut */ const b = a;` may write what `a` cannot, as `let mut b = a;`
+does. Markers combine, in one comment or several: `/** @mut 'static */`,
+`/** @move */ /** @mut */`. Parameters are not bindings here yet.
 
 **Parameters.** Named in the function's JSDoc — Rust moves on `let b = a` and
 when passing by value, so `@move` fits both places:

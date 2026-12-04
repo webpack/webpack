@@ -14,7 +14,7 @@ function         parameter  kind     calls  passed  unchecked  mutated  conflict
 10:20 fillCache  cache      @borrow  3      3       0          3        0          0                -                    mutated borrow
 18:19 markSeen   seen       @borrow  3      3       0          3        0          0                -                    mutated borrow
 
-site   kind           marker  allocated  mutated  alive after run  alive after dispose  verdict
-24:13  NewExpression  -       3          -        0                -                    freed
-25:12  NewExpression  -       3          -        0                -                    freed"
+site   kind           marker  allocated  alive after run  alive after dispose  verdict
+24:13  NewExpression  -       3          0                -                    freed
+25:12  NewExpression  -       3          0                -                    freed"
 `;

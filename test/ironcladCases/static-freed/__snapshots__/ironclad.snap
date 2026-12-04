@@ -9,6 +9,6 @@ exports[`ironclad 1`] = `
 --details
 freed static: 3 objects at 1 site
 
-site  kind              marker   allocated  mutated  alive after run  alive after dispose  verdict
-6:45  ObjectExpression  'static  3          -        0                -                    freed static"
+site  kind              marker   allocated  alive after run  alive after dispose  verdict
+6:45  ObjectExpression  'static  3          0                -                    freed static"
 `;
