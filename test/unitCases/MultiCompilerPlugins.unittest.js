@@ -65,9 +65,7 @@ class DevServerLikePlugin {
 				// Asynchronous like dev-server's setup(), which swaps the output fs.
 				setupPromise = delay(10).then(() => {
 					this.setupCalls++;
-					compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
-						/** @type {unknown} */ (this.fs)
-					);
+					compiler.outputFileSystem = /** @type {OutputFileSystem} */ (this.fs);
 				});
 			}
 			return setupPromise;
@@ -173,9 +171,7 @@ describe("plugin applied like webpack-dev-server", () => {
 			plugin = new DevServerLikePlugin();
 			compiler = mode.create(plugin);
 			originalFs = createFs();
-			compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
-				/** @type {unknown} */ (originalFs)
-			);
+			compiler.outputFileSystem = /** @type {OutputFileSystem} */ (originalFs);
 		});
 
 		it("is applied once with a logger", async () => {
@@ -187,9 +183,11 @@ describe("plugin applied like webpack-dev-server", () => {
 		it("sets up on watchRun before emitting, listens once, and rebuilds on invalidate", async () => {
 			/** @type {() => void} */
 			let onFirstBuild = () => {};
-			const firstBuild = new Promise((resolve) => {
-				onFirstBuild = () => resolve(undefined);
-			});
+			const firstBuild = /** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					onFirstBuild = () => resolve(undefined);
+				})
+			);
 			let handled = 0;
 			compiler.watch({}, (err) => {
 				if (err) throw err;
@@ -211,9 +209,11 @@ describe("plugin applied like webpack-dev-server", () => {
 			const watching = /** @type {NonNullable<Compiler["watching"]>} */ (
 				compiler.watching
 			);
-			await new Promise((resolve) => {
-				watching.invalidate(() => resolve(undefined));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve) => {
+					watching.invalidate(() => resolve(undefined));
+				})
+			);
 
 			expect(plugin.invalidCalls).toBe(mode.invalidCallsPerInvalidate);
 			expect(plugin.doneCalls).toBe(2);
@@ -226,9 +226,11 @@ describe("plugin applied like webpack-dev-server", () => {
 		});
 
 		it("stays passive for a one-shot run", async () => {
-			await new Promise((resolve, reject) => {
-				compiler.run((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.run((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 
 			expect(plugin.doneCalls).toBe(1);
 			expect(plugin.setupCalls).toBe(0);

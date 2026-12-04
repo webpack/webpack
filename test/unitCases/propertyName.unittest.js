@@ -59,11 +59,13 @@ describe("renderObjectWithOwnProto", () => {
 	it("defines __proto__ on the object without computed keys", () => {
 		const code = renderObjectWithOwnProto(entries, render, false);
 		expect(code).toBe(defineOwnProtoProperty('{ "a": 1 }', "2"));
-		const object = new Function(`return ${code}`)();
+		const object = /** @type {() => Record<string, number>} */ (
+			new Function(`return ${code}`)
+		)();
 		expect(Object.prototype.hasOwnProperty.call(object, "__proto__")).toBe(
 			true
 		);
-		expect(Object.getPrototypeOf(object)).toBe(Object.prototype);
+		expect(Reflect.getPrototypeOf(object)).toBe(Object.prototype);
 		expect(Object.keys(object)).toEqual(["a", "__proto__"]);
 		expect(object.__proto__).toBe(2);
 	});
@@ -79,8 +81,10 @@ describe("renderObjectWithOwnProto", () => {
 			false
 		);
 		expect(code).not.toContain("[");
-		const object = new Function(`return ${code}`)();
-		expect(Object.getPrototypeOf(object)).toBe(Object.prototype);
+		const object = /** @type {() => Record<string, number>} */ (
+			new Function(`return ${code}`)
+		)();
+		expect(Reflect.getPrototypeOf(object)).toBe(Object.prototype);
 		expect(Object.keys(object)).toEqual(["a", "b", "__proto__"]);
 		// The last entry wins, as with repeated keys in a literal
 		expect(object.__proto__).toBe(4);

@@ -28,14 +28,10 @@ describe("WatchSuspend", () => {
 		const file3Path = path.join(fixturePath, "file3.js");
 		const outputPath = path.join(testDirectory, "js/WatchSuspend");
 		const outputFile = path.join(outputPath, "bundle.js");
-		/** @type {import("../../").Compiler} */
-		let compiler = /** @type {import("../../").Compiler} */ (
-			/** @type {unknown} */ (null)
-		);
+		/** @type {import("../../").Compiler | null} */
+		let compiler = null;
 		/** @type {import("../../").Watching} */
-		let watching = /** @type {import("../../").Watching} */ (
-			/** @type {unknown} */ (null)
-		);
+		let watching;
 		/** @type {(() => void) | null} */
 		let onChange = null;
 
@@ -73,12 +69,8 @@ describe("WatchSuspend", () => {
 		});
 
 		afterAll(() => {
-			/** @type {{ close: () => void }} */ (
-				/** @type {unknown} */ (watching)
-			).close();
-			compiler = /** @type {import("../../").Compiler} */ (
-				/** @type {unknown} */ (null)
-			);
+			watching.close(() => {});
+			compiler = null;
 			try {
 				fs.unlinkSync(filePath);
 			} catch (_err) {
@@ -125,15 +117,20 @@ describe("WatchSuspend", () => {
 				it(`should not ignore changes during resumed compilation (changeBefore: ${changeBefore}, delay: ${delay}ms)`, async () => {
 					// aggregateTimeout must be long enough for this test
 					//  So set-up new watcher and wait when initial compilation is done
-					await new Promise((resolve) => {
-						watching.close(() => {
-							watching = /** @type {import("../../").Watching} */ (
-								compiler.watch({ aggregateTimeout: 1000 }, () => {
-									resolve(undefined);
-								})
-							);
-						});
-					});
+					await /** @type {Promise<void>} */ (
+						new Promise((resolve) => {
+							watching.close(() => {
+								watching = /** @type {import("../../").Watching} */ (
+									/** @type {import("../../").Compiler} */ (compiler).watch(
+										{ aggregateTimeout: 1000 },
+										() => {
+											resolve(undefined);
+										}
+									)
+								);
+							});
+						})
+					);
 					return /** @type {Promise<void>} */ (
 						new Promise((resolve) => {
 							if (changeBefore) fs.writeFileSync(filePath, "'bar'", "utf8");
@@ -141,21 +138,19 @@ describe("WatchSuspend", () => {
 								watching.suspend();
 								fs.writeFileSync(filePath, "'baz'", "utf8");
 
-								onChange = /** @type {null} */ (
-									/** @type {unknown} */ ("throw")
-								);
+								// @ts-expect-error a string, so a build while suspended throws calling it
+								onChange = "throw";
 								setTimeout(() => {
 									onChange = () => {
 										expect(fs.readFileSync(outputFile, "utf8")).toContain(
 											"'baz'"
 										);
-										expect(
-											compiler.modifiedFiles &&
-												[...compiler.modifiedFiles].sort()
-										).toEqual([filePath]);
-										expect(
-											compiler.removedFiles && [...compiler.removedFiles]
-										).toEqual([]);
+										const { modifiedFiles, removedFiles } =
+											/** @type {import("../../").Compiler} */ (compiler);
+										expect(modifiedFiles && [...modifiedFiles].sort()).toEqual([
+											filePath
+										]);
+										expect(removedFiles && [...removedFiles]).toEqual([]);
 										onChange = null;
 										resolve();
 									};

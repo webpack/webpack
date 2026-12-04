@@ -44,7 +44,7 @@ describe("each", () => {
 				seen.push(item);
 				setImmediate(callback);
 			},
-			(err) => {
+			(/** @type {Error | null | undefined} */ err) => {
 				expect(err).toBeNull();
 				expect(seen).toEqual(["a", "b"]);
 				done();
@@ -97,8 +97,8 @@ describe("each", () => {
 			(item, callback) => {
 				setImmediate(() => callback(new Error(`fail ${item}`)));
 			},
-			(err) => {
-				expect(err.message).toBe("fail 1");
+			(/** @type {Error | null | undefined} */ err) => {
+				expect(/** @type {Error} */ (err).message).toBe("fail 1");
 				done();
 			}
 		);
@@ -127,7 +127,7 @@ describe("each", () => {
 				count++;
 				callback();
 			},
-			(err) => {
+			(/** @type {Error | null | undefined} */ err) => {
 				expect(err).toBeNull();
 				expect(count).toBe(items.length);
 				done();
@@ -155,7 +155,7 @@ describe("eachLimit", () => {
 					callback();
 				});
 			},
-			(err) => {
+			(/** @type {Error | null | undefined} */ err) => {
 				expect(err).toBeNull();
 				expect(peak).toBe(3);
 				expect(seen).toEqual(items);
@@ -169,7 +169,7 @@ describe("eachLimit", () => {
 			[1, 2],
 			10,
 			(item, callback) => setImmediate(callback),
-			(err) => {
+			(/** @type {Error | null | undefined} */ err) => {
 				expect(err).toBeNull();
 				done();
 			}
@@ -189,7 +189,7 @@ describe("eachLimit", () => {
 				seen.push(`${key}${value}`);
 				setImmediate(callback);
 			},
-			(err) => {
+			(/** @type {Error | null | undefined} */ err) => {
 				expect(err).toBeNull();
 				expect(seen).toEqual(["a1", "b2"]);
 				done();
@@ -229,8 +229,8 @@ describe("eachLimit", () => {
 				started.push(item);
 				setImmediate(() => callback(item === 2 ? new Error("stop") : null));
 			},
-			(err) => {
-				expect(err.message).toBe("stop");
+			(/** @type {Error | null | undefined} */ err) => {
+				expect(/** @type {Error} */ (err).message).toBe("stop");
 				expect(started).toEqual([1, 2]);
 				done();
 			}
@@ -244,8 +244,8 @@ describe("eachLimit", () => {
 			(item, callback) => {
 				callback(item === 2 ? new Error("second") : null);
 			},
-			(err) => {
-				expect(err.message).toBe("second");
+			(/** @type {Error | null | undefined} */ err) => {
+				expect(/** @type {Error} */ (err).message).toBe("second");
 				done();
 			}
 		);
@@ -260,9 +260,9 @@ describe("eachLimit", () => {
 				if (item === 2) return callback(new Error("early"));
 				setImmediate(callback);
 			},
-			(err) => {
+			(/** @type {Error | null | undefined} */ err) => {
 				calls++;
-				expect(err.message).toBe("early");
+				expect(/** @type {Error} */ (err).message).toBe("early");
 			}
 		);
 		setImmediate(() => {
@@ -309,7 +309,7 @@ describe("eachLimit", () => {
 				count++;
 				callback();
 			},
-			(err) => {
+			(/** @type {Error | null | undefined} */ err) => {
 				expect(err).toBeNull();
 				expect(count).toBe(items.length);
 				done();
@@ -327,7 +327,7 @@ describe("eachLimit", () => {
 				count++;
 				callback();
 			},
-			(err) => {
+			(/** @type {Error | null | undefined} */ err) => {
 				expect(err).toBeNull();
 				expect(count).toBe(items.size);
 				done();
@@ -343,7 +343,7 @@ describe("map", () => {
 			(item, callback) => {
 				setTimeout(() => callback(null, item * 2), item);
 			},
-			(err, results) => {
+			(/** @type {Error | null | undefined} */ err, results) => {
 				expect(err).toBeNull();
 				expect(results).toEqual([60, 20, 40]);
 				done();
@@ -357,7 +357,7 @@ describe("map", () => {
 			(item, callback) => {
 				setTimeout(() => callback(null, `#${item}`), item * 5);
 			},
-			(err, results) => {
+			(/** @type {Error | null | undefined} */ err, results) => {
 				expect(err).toBeNull();
 				expect(results).toEqual(["#3", "#1", "#2"]);
 				done();
@@ -366,21 +366,27 @@ describe("map", () => {
 	});
 
 	it("completes an empty array and an empty iterable", () => {
-		/** @type {[Error | null | undefined, unknown[] | undefined][]} */
+		/** @type {[Error | null | undefined, number[] | undefined][]} */
 		const calls = [];
 		map(
 			[],
 			() => {
 				throw new Error("should not be called");
 			},
-			(err, results) => calls.push([err, results])
+			(
+				/** @type {Error | null | undefined} */ err,
+				/** @type {number[] | undefined} */ results
+			) => calls.push([err, results])
 		);
 		map(
 			new Set(),
 			() => {
 				throw new Error("should not be called");
 			},
-			(err, results) => calls.push([err, results])
+			(
+				/** @type {Error | null | undefined} */ err,
+				/** @type {number[] | undefined} */ results
+			) => calls.push([err, results])
 		);
 		expect(calls).toEqual([
 			[null, []],
@@ -396,8 +402,8 @@ describe("map", () => {
 					callback(item === 1 ? new Error("bad") : null, item)
 				);
 			},
-			(err) => {
-				expect(err.message).toBe("bad");
+			(/** @type {Error | null | undefined} */ err) => {
+				expect(/** @type {Error} */ (err).message).toBe("bad");
 				done();
 			}
 		);
@@ -417,7 +423,7 @@ describe("map", () => {
 	});
 
 	it("keeps a result that arrives after the error out of the results", (done) => {
-		/** @type {(unknown[] | undefined)[]} */
+		/** @type {(string[] | undefined)[]} */
 		const calls = [];
 		map(
 			[1, 2],
@@ -425,8 +431,8 @@ describe("map", () => {
 				if (item === 1) return callback(new Error("bad"));
 				setImmediate(() => callback(null, "late"));
 			},
-			(err, results) => {
-				expect(err.message).toBe("bad");
+			(/** @type {Error | null | undefined} */ err, results) => {
+				expect(/** @type {Error} */ (err).message).toBe("bad");
 				calls.push(results);
 			}
 		);
@@ -454,7 +460,7 @@ describe("map", () => {
 		map(
 			[1, 2, 3],
 			(item, callback) => callback(null, item + 1),
-			(err, results) => {
+			(/** @type {Error | null | undefined} */ err, results) => {
 				expect(err).toBeNull();
 				expect(results).toEqual([2, 3, 4]);
 				done();
@@ -478,7 +484,7 @@ describe("mapLimit", () => {
 					callback(null, item * 2);
 				}, item);
 			},
-			(err, results) => {
+			(/** @type {Error | null | undefined} */ err, results) => {
 				expect(err).toBeNull();
 				expect(peak).toBe(2);
 				expect(results).toEqual([60, 20, 40, 80]);
@@ -494,7 +500,7 @@ describe("mapLimit", () => {
 			(item, callback) => {
 				setTimeout(() => callback(null, `#${item}`), item * 5);
 			},
-			(err, results) => {
+			(/** @type {Error | null | undefined} */ err, results) => {
 				expect(err).toBeNull();
 				expect(results).toEqual(["#3", "#1", "#2"]);
 				done();
@@ -507,7 +513,7 @@ describe("mapLimit", () => {
 			[],
 			2,
 			(item, callback) => callback(new Error("should not run")),
-			(err, results) => {
+			(/** @type {Error | null | undefined} */ err, results) => {
 				expect(err).toBeNull();
 				expect(results).toEqual([]);
 				done();
@@ -538,7 +544,7 @@ describe("mapLimit", () => {
 			[1, 2],
 			0,
 			(item, callback) => callback(new Error("should not run")),
-			(err, results) => {
+			(/** @type {Error | null | undefined} */ err, results) => {
 				expect(err).toBeNull();
 				expect(results).toEqual([]);
 				done();
@@ -555,7 +561,7 @@ describe("parallel", () => {
 				(callback) => callback(null, "fast"),
 				(callback) => callback()
 			],
-			(err, results) => {
+			(/** @type {Error | null | undefined} */ err, results) => {
 				expect(err).toBeNull();
 				expect(results).toEqual(["slow", "fast", undefined]);
 				done();
@@ -564,12 +570,18 @@ describe("parallel", () => {
 	});
 
 	it("completes without tasks", () => {
-		/** @type {(unknown[] | undefined)[]} */
+		/** @type {(string[] | undefined)[]} */
 		const calls = [];
-		parallel([], (err, results) => {
-			expect(err).toBeNull();
-			calls.push(results);
-		});
+		parallel(
+			[],
+			(
+				/** @type {Error | null | undefined} */ err,
+				/** @type {string[] | undefined} */ results
+			) => {
+				expect(err).toBeNull();
+				calls.push(results);
+			}
+		);
 		expect(calls).toEqual([[]]);
 	});
 
@@ -579,8 +591,8 @@ describe("parallel", () => {
 				(callback) => setImmediate(() => callback(new Error("task failed"))),
 				(callback) => setImmediate(() => callback(null, 1))
 			],
-			(err) => {
-				expect(err.message).toBe("task failed");
+			(/** @type {Error | null | undefined} */ err) => {
+				expect(/** @type {Error} */ (err).message).toBe("task failed");
 				done();
 			}
 		);

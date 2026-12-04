@@ -11,6 +11,10 @@ const {
 const fixtures = path.resolve(__dirname, "../fixtures", "loader-runner");
 
 /** @typedef {import("../../lib/loaders/LoaderRunner").RunLoaderResult} RunLoaderResult */
+/** @typedef {import("../../lib/loaders/LoaderRunner").LoaderModule} LoaderModule */
+/** @typedef {import("../../lib/loaders/LoaderRunner").LoaderContext<Record<string, never>>} LoaderContext */
+/** @typedef {import("../../lib/fs/fs").JsonObject} JsonObject */
+/** @typedef {typeof globalThis & { System?: { import: (moduleId: string) => Promise<LoaderModule> } }} GlobalWithSystem */
 
 /**
  * Reads the content the loader pipeline ended with.
@@ -23,10 +27,17 @@ const contentOf = (result) =>
 	);
 
 /**
+ * Parses the JSON content the loader pipeline ended with.
+ * @param {RunLoaderResult} result the pipeline's result
+ * @returns {JsonObject} the parsed content
+ */
+const jsonOf = (result) => JSON.parse(String(contentOf(result)));
+
+/**
  * Asserts `err` is an Error. `instanceof Error` is unreliable across the jest
  * vm-module realm boundary (`--experimental-vm-modules`), so check the
  * realm-independent internal class tag instead.
- * @param {unknown} err thrown value
+ * @param {ThrownValue} err thrown value
  * @returns {asserts err is NodeJS.ErrnoException} err is an Error
  */
 function expectError(err) {
@@ -239,7 +250,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					expect(JSON.parse(String(contentOf(result)))).toEqual({
+					expect(jsonOf(result)).toEqual({
 						context: fixtures,
 						resource: `${path.resolve(fixtures, "resource.bin")}?query#frag`,
 						resourcePath: path.resolve(fixtures, "resource.bin"),
@@ -307,7 +318,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					const parsed = JSON.parse(String(contentOf(result)));
+					const parsed = jsonOf(result);
 					// the caller's own property survives...
 					expect(parsed.custom).toBe("kept");
 					// ...on the same object the loader-runner augmented in place
@@ -321,6 +332,7 @@ describe("runLoaders", () => {
 	});
 
 	it("should reuse a context prepared by createLoaderContext", (done) => {
+		/** @type {LoaderContext} */
 		const loaderContext = createLoaderContext();
 		// a dependency added before running must survive (same state object)
 		loaderContext.addDependency("/pre/existing/dep");
@@ -348,6 +360,7 @@ describe("runLoaders", () => {
 	});
 
 	it("should allow re-running on the same context", (done) => {
+		/** @type {LoaderContext} */
 		const loaderContext = createLoaderContext();
 		const run = (/** @type {(err: Error | null) => void} */ cb) =>
 			runLoaders(
@@ -372,6 +385,7 @@ describe("runLoaders", () => {
 
 	it("should collect dependencies when methods are passed as detached callbacks", () => {
 		// loaders call these without a receiver, e.g. `deps.forEach(this.addDependency)`
+		/** @type {LoaderContext} */
 		const loaderContext = createLoaderContext();
 		/* eslint-disable unicorn/no-array-for-each -- intentionally exercising the detached forEach-callback pattern */
 		["/a", "/b"].forEach(loaderContext.addDependency);
@@ -402,7 +416,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					expect(JSON.parse(String(contentOf(result)))).toEqual({
+					expect(jsonOf(result)).toEqual({
 						context: fixtures,
 						resource: `${path.resolve(fixtures, "resource.bin")}?query`,
 						resourcePath: path.resolve(fixtures, "resource.bin"),
@@ -549,7 +563,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					expect(JSON.parse(String(contentOf(result)))).toEqual({
+					expect(jsonOf(result)).toEqual({
 						context: null,
 						resource: "",
 						resourcePath: "",
@@ -613,7 +627,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					expect(JSON.parse(String(contentOf(result)))).toEqual({
+					expect(jsonOf(result)).toEqual({
 						context: null,
 						resource: "?query",
 						resourcePath: "",
@@ -671,7 +685,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					expect(JSON.parse(String(contentOf(result)))).toEqual({
+					expect(jsonOf(result)).toEqual({
 						context: null,
 						resource: "#fragment",
 						resourcePath: "",
@@ -890,10 +904,10 @@ describe("runLoaders", () => {
 	});
 
 	it("should load a loader using System.import and process", (done) => {
-		/** @type {EXPECTED_ANY} */
+		/** @type {GlobalWithSystem} */
 		(global).System = {
-			import(/** @type {string} */ moduleId) {
-				return Promise.resolve(require(moduleId));
+			import(moduleId) {
+				return Promise.resolve(/** @type {LoaderModule} */ (require(moduleId)));
 			}
 		};
 		runLoaders(
@@ -912,7 +926,7 @@ describe("runLoaders", () => {
 				done();
 			}
 		);
-		delete (/** @type {EXPECTED_ANY} */ (global).System);
+		delete (/** @type {GlobalWithSystem} */ (global).System);
 	});
 
 	if (Number(process.versions.modules) >= 83) {
@@ -1132,7 +1146,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					expect(JSON.parse(String(contentOf(result)))).toEqual({
+					expect(jsonOf(result)).toEqual({
 						context: fixtures,
 						resource: `${path.resolve(fixtures, "res\0#ource.bin")}?query\0#frag`,
 						resourcePath: path.resolve(fixtures, "res#ource.bin"),
@@ -1189,7 +1203,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					expect(JSON.parse(String(contentOf(result)))).toEqual({
+					expect(jsonOf(result)).toEqual({
 						context: null,
 						resource: "",
 						resourcePath: "",
@@ -1249,7 +1263,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					expect(JSON.parse(String(contentOf(result)))).toEqual({
+					expect(jsonOf(result)).toEqual({
 						context: null,
 						resource: `${path.resolve(fixtures, "resource.bin")}?foo=bar#hash`,
 						resourcePath: path.resolve(fixtures, "resource.bin"),
@@ -1309,7 +1323,7 @@ describe("runLoaders", () => {
 			(err, result) => {
 				if (err) return done(err);
 				try {
-					expect(JSON.parse(String(contentOf(result)))).toEqual({
+					expect(jsonOf(result)).toEqual({
 						context: fixtures,
 						resource: "",
 						resourcePath: "",

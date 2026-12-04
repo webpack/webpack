@@ -2,20 +2,29 @@
 
 require("../helpers/warmup-webpack");
 
+/** @typedef {import("../../").Configuration} Configuration */
+/** @typedef {{ apply: (compiler: import("../../").Compiler) => void }} PluginInput */
+/**
+ * What a user may hand webpack as its configuration, valid or not: checking it
+ * is what these tests are about.
+ * @typedef {string | number | boolean | null | undefined | RegExp | ((...args: never[]) => void) | PluginInput | ConfigArray | ConfigObject} ConfigInput
+ */
+/** @typedef {ConfigInput[]} ConfigArray */
+/** @typedef {{ [key: string]: ConfigInput }} ConfigObject */
+
 describe("Validation", () => {
 	const createTestCase = (
 		/** @type {string} */ name,
-		/** @type {EXPECTED_ANY} */ config,
-		/** @type {(msg: string) => void} */ fn,
-		/** @type {unknown} */ only = undefined
+		/** @type {ConfigInput} */ config,
+		/** @type {(msg: string) => void} */ fn
 	) => {
 		it(`should fail validation for ${name}`, () => {
 			try {
 				const webpack = require("../..");
 
-				webpack(config);
+				webpack(/** @type {Configuration} */ (config));
 			} catch (err) {
-				if (/** @type {EXPECTED_ANY} */ (err).name !== "ValidationError") {
+				if (/** @type {Error} */ (err).name !== "ValidationError") {
 					throw err;
 				}
 				fn(/** @type {Error} */ (err).message);
@@ -29,16 +38,16 @@ describe("Validation", () => {
 
 	const createTestCaseOnlyValidate = (
 		/** @type {string} */ name,
-		/** @type {EXPECTED_ANY} */ config,
+		/** @type {ConfigInput} */ config,
 		/** @type {(msg: string) => void} */ fn
 	) => {
 		it(`should fail validation for ${name}`, () => {
 			try {
 				const webpack = require("../..");
 
-				webpack.validate(config);
+				webpack.validate(/** @type {Configuration} */ (config));
 			} catch (err) {
-				if (/** @type {EXPECTED_ANY} */ (err).name !== "ValidationError") {
+				if (/** @type {Error} */ (err).name !== "ValidationError") {
 					throw err;
 				}
 				fn(/** @type {Error} */ (err).message);
@@ -52,7 +61,7 @@ describe("Validation", () => {
 
 	const createTestCaseWithoutError = (
 		/** @type {string} */ name,
-		/** @type {EXPECTED_ANY} */ config
+		/** @type {ConfigInput} */ config
 	) => {
 		it(`should success validation for ${name}`, () => {
 			let errored;
@@ -60,9 +69,9 @@ describe("Validation", () => {
 			try {
 				const webpack = require("../..");
 
-				webpack(config);
+				webpack(/** @type {Configuration} */ (config));
 			} catch (err) {
-				if (/** @type {EXPECTED_ANY} */ (err).name === "ValidationError") {
+				if (/** @type {Error} */ (err).name === "ValidationError") {
 					throw new Error("Validation didn't success", {
 						cause: /** @type {Error} */ (err)
 					});
@@ -799,8 +808,8 @@ describe("Validation", () => {
 		{
 			plugins: [
 				new (require("../..").SSRManifestPlugin)(
-					// deliberately the wrong type, which is what the schema has to reject
-					/** @type {EXPECTED_ANY} */ ({ filename: 42 })
+					// @ts-expect-error a number is no filename, which the schema has to reject
+					{ filename: 42 }
 				)
 			]
 		},

@@ -5,10 +5,18 @@ const webpack = require("webpack");
 
 const { LazyCompilationPlugin } = webpack.hmr;
 
-/** @typedef {import("../../lib/hmr/LazyCompilationPlugin").LazyCompilationBackendOptions} BackendOptions */
+// The types of the `webpack` package this test requires, read off what it exports.
+/** @typedef {import("webpack").Compiler} Compiler */
+/** @typedef {ReturnType<Compiler["newCompilationParams"]>} CompilationParams */
+/** @typedef {Parameters<ReturnType<typeof LazyCompilationPlugin.getCompilerHooks>["transport"]["promise"]>[0]} Transport */
+/** @typedef {Transport} BackendOptions */
+/** @typedef {NonNullable<Transport["backend"]>} BackEnd */
+/** @typedef {NonNullable<Parameters<NonNullable<Parameters<BackEnd>[1]>>[1]>} BackendApi */
+/** @typedef {Extract<BackEnd, (...args: never[]) => Promise<BackendApi>>} PromiseBackendHandler */
+/** @typedef {import("http").Server} Server */
 /**
- * @param {(transport: BackendOptions) => Promise<EXPECTED_ANY>} transport what the tap returns for the built-in backend's options
- * @returns {{ compiler: import("webpack").Compiler, started: Promise<void> }} the compiler, and a promise settling once the backend started or failed
+ * @param {(transport: BackendOptions) => Promise<Transport>} transport what the tap returns for the built-in backend's options
+ * @returns {{ compiler: Compiler, started: Promise<void> }} the compiler, and a promise settling once the backend started or failed
  */
 const startBackend = (transport) => {
 	const compiler = webpack({
@@ -20,12 +28,13 @@ const startBackend = (transport) => {
 	});
 	LazyCompilationPlugin.getCompilerHooks(compiler).transport.tapPromise(
 		"test",
-		(value) => transport(/** @type {BackendOptions} */ (value))
+		(value) => transport(value)
 	);
 	/** @type {Promise<void>} */
 	const started = new Promise((resolve, reject) => {
 		compiler.hooks.beforeCompile.callAsync(
-			/** @type {EXPECTED_ANY} */ ({}),
+			// the backend's tap reads no compilation params
+			/** @type {CompilationParams} */ ({}),
 			(err) => (err ? reject(err) : resolve())
 		);
 	});
@@ -41,20 +50,20 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 	});
 
 	it("starts the built-in backend with the options its taps return", async () => {
-		const server = new EventEmitter();
+		// a stand-in with only the events and `address` the backend uses
+		const server = /** @type {Server} */ (new EventEmitter());
 		Object.assign(server, {
 			address: () => ({ address: "127.0.0.1", family: "IPv4", port: 1234 })
 		});
-		const listen = jest.fn((/** @type {EventEmitter} */ s) =>
-			s.emit("listening")
-		);
-		/** @type {import("../../lib/hmr/LazyCompilationPlugin").LazyCompilationBackendOptions | undefined} */
+		/** @type {jest.Mock<boolean, [Server], void>} */
+		const listen = jest.fn((s) => s.emit("listening"));
+		/** @type {BackendOptions | undefined} */
 		let received;
 		await startBackend(async (options) => {
 			received = options;
 			return {
 				...options,
-				server: () => /** @type {EXPECTED_ANY} */ (server),
+				server: () => server,
 				listen
 			};
 		}).started;
@@ -69,9 +78,11 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 			throw new Error("no server");
 		});
 		await expect(started).rejects.toThrow("no server");
-		await new Promise((resolve, reject) => {
-			compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+			})
+		);
 	});
 
 	it("fails the compile when the backend throws after a tap", async () => {
@@ -85,14 +96,17 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 	});
 
 	it("starts the backend a tap sets, with the options the taps settled on", async () => {
+		/** @type {jest.Mock<void, [() => void], void>} */
+		const dispose = jest.fn((callback) => callback());
 		const api = {
-			dispose: jest.fn((/** @type {() => void} */ callback) => callback()),
+			dispose,
 			module: () => ({
 				client: "./ws-client.js?ws://localhost:1",
 				data: "",
 				active: false
 			})
 		};
+		/** @type {jest.Mock<Promise<BackendApi>, [], void>} */
 		const ws = jest.fn(async () => api);
 		const { compiler, started } = startBackend(async (transport) => ({
 			...transport,
@@ -105,17 +119,20 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 			expect.any(Function),
 			expect.objectContaining({ backend: ws, listen: { port: 8081 } })
 		);
-		await new Promise((resolve, reject) => {
-			compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-		});
-		expect(api.dispose).toHaveBeenCalledTimes(1);
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+			})
+		);
+		expect(dispose).toHaveBeenCalledTimes(1);
 	});
 
 	it("hands a custom backend to the taps and their options to it", async () => {
-		/** @type {unknown[][]} */
+		/** @type {Parameters<PromiseBackendHandler>[]} */
 		const calls = [];
 		// A plain function: the schema checks for a `Function` of this realm.
-		const custom = async (/** @type {unknown[]} */ ...args) => {
+		/** @type {PromiseBackendHandler} */
+		const custom = async (...args) => {
 			calls.push(args);
 			return {
 				dispose: (/** @type {() => void} */ callback) => callback(),
@@ -127,11 +144,11 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 			context: __dirname,
 			entry: "./entry-is-never-built",
 			experiments: {
-				lazyCompilation: { backend: /** @type {EXPECTED_ANY} */ (custom) }
+				lazyCompilation: { backend: custom }
 			},
 			infrastructureLogging: { level: "none" }
 		});
-		/** @type {unknown} */
+		/** @type {Transport | undefined} */
 		let received;
 		LazyCompilationPlugin.getCompilerHooks(compiler).transport.tap(
 			"test",
@@ -140,12 +157,14 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 				return { ...transport, urlBase: "https://localhost:8080" };
 			}
 		);
-		await new Promise((resolve, reject) => {
-			compiler.hooks.beforeCompile.callAsync(
-				/** @type {EXPECTED_ANY} */ ({}),
-				(err) => (err ? reject(err) : resolve(undefined))
-			);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				compiler.hooks.beforeCompile.callAsync(
+					/** @type {CompilationParams} */ ({}),
+					(err) => (err ? reject(err) : resolve(undefined))
+				);
+			})
+		);
 		expect(received).toEqual({
 			client: expect.stringMatching(/lazy-compilation-web\.js$/),
 			backend: custom
@@ -160,10 +179,10 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 	});
 
 	it("starts the backend through the hook again once watching closed", async () => {
-		const disposed = jest.fn((/** @type {() => void} */ callback) =>
-			callback()
-		);
-		const transport = jest.fn(async (/** @type {BackendOptions} */ value) => ({
+		/** @type {jest.Mock<void, [() => void], void>} */
+		const disposed = jest.fn((callback) => callback());
+		/** @type {jest.Mock<Promise<Transport>, [BackendOptions], void>} */
+		const transport = jest.fn(async (value) => ({
 			...value,
 			backend: async () => ({
 				dispose: disposed,
@@ -174,12 +193,14 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 		await started;
 		compiler.hooks.watchClose.call();
 		expect(disposed).toHaveBeenCalledTimes(1);
-		await new Promise((resolve, reject) => {
-			compiler.hooks.beforeCompile.callAsync(
-				/** @type {EXPECTED_ANY} */ ({}),
-				(err) => (err ? reject(err) : resolve(undefined))
-			);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				compiler.hooks.beforeCompile.callAsync(
+					/** @type {CompilationParams} */ ({}),
+					(err) => (err ? reject(err) : resolve(undefined))
+				);
+			})
+		);
 		expect(transport).toHaveBeenCalledTimes(2);
 	});
 
@@ -188,7 +209,8 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 		async (error) => {
 			/** @type {((error?: Error) => void) | undefined} */
 			let finishDispose;
-			const dispose = jest.fn((/** @type {(error?: Error) => void} */ done) => {
+			/** @type {jest.Mock<void, [(error?: Error) => void], void>} */
+			const dispose = jest.fn((done) => {
 				finishDispose = done;
 			});
 			const { compiler, started } = startBackend(async (transport) => ({
@@ -208,7 +230,9 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 					resolve(result);
 				});
 			});
-			await new Promise((resolve) => setImmediate(resolve));
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve) => setImmediate(resolve))
+			);
 			try {
 				expect(closed).toBe(false);
 				expect(dispose).toHaveBeenCalledTimes(1);
@@ -242,17 +266,16 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 		async (error) => {
 			/** @type {((error?: Error) => void) | undefined} */
 			let finishDispose;
-			const transport = jest.fn(
-				async (/** @type {BackendOptions} */ options) => ({
-					...options,
-					backend: async () => ({
-						dispose: (/** @type {(error?: Error) => void} */ done) => {
-							finishDispose = done;
-						},
-						module: () => ({ client: "", data: "", active: false })
-					})
+			/** @type {jest.Mock<Promise<Transport>, [BackendOptions], void>} */
+			const transport = jest.fn(async (options) => ({
+				...options,
+				backend: async () => ({
+					dispose: (/** @type {(error?: Error) => void} */ done) => {
+						finishDispose = done;
+					},
+					module: () => ({ client: "", data: "", active: false })
 				})
-			);
+			}));
 			const { compiler, started } = startBackend(transport);
 			await started;
 			compiler.hooks.watchClose.call();
@@ -263,7 +286,9 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 					resolve
 				);
 			});
-			await new Promise((resolve) => setImmediate(resolve));
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve) => setImmediate(resolve))
+			);
 			try {
 				expect(transport).toHaveBeenCalledTimes(1);
 			} finally {
