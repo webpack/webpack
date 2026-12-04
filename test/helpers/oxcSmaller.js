@@ -662,10 +662,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc goes further than webpack on what oxc's `peephole/merge_imports.rs` tests cover",
-		["oxc minifier: peephole/merge_imports.rs:merge_imports:d84079f6"]
-	],
-	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
 		[
 			"terser compress: conditionals/ifs_1",
