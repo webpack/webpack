@@ -1,8 +1,9 @@
 # ironclad — allocation lifetime tooling
 
-`instrument.js` wraps each allocation in a call that registers it with a
-`FinalizationRegistry`, so a run reports which allocation sites produce objects
-the collector never reclaims.
+`instrument.js` parses with webpack's own `WebpackParser`
+(`lib/javascript/syntax.js`) and wraps each allocation in a call that registers
+it with a `FinalizationRegistry`, so a run reports which allocation sites
+produce objects the collector never reclaims.
 
 **Status: experimental.** Not run by CI; covered by `test/Ironclad.unittest.js`.
 
@@ -37,11 +38,11 @@ survives reads as a contract the code does not honour.
 
 ## Files
 
-| file            | what it holds                                                |
-| --------------- | ------------------------------------------------------------ |
-| `instrument.js` | acorn parse, insertion splicing, `require` hook, CLI         |
-| `runtime.js`    | site table, `track()`, the registry, settle loop, report     |
-| `markers.js`    | the marker vocabulary and the "is this an object?" predicate |
+| file            | what it holds                                                  |
+| --------------- | -------------------------------------------------------------- |
+| `instrument.js` | `WebpackParser` parse, insertion splicing, `require` hook, CLI |
+| `runtime.js`    | site table, `track()`, the registry, settle loop, report       |
+| `markers.js`    | the marker vocabulary and the "is this an object?" predicate   |
 
 ## What it cannot do
 
