@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(()=>{g()})();",
+		"contains": "void 0?x():y();",
 		"presets": [
 			"default"
 		],

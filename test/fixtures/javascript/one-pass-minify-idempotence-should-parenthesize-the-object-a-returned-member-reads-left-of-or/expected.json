@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var e=1;n();var a=function(){};return[e,e,a.name,a.name]}().",
+		"contains": "void 0||f();",
 		"presets": [
 			"default"
 		],

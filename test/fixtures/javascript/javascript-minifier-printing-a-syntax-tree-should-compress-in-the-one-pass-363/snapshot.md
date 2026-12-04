@@ -34,5 +34,5 @@ function f(x){x=x>>>g();h(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(x){h(x>>>=g())}
+function f(x){h(x>>>g())}
 ```

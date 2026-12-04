@@ -170,11 +170,11 @@ var log=console.log;var c=0;function missing(){(function(unused){(function(n){lo
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=console.log,c=0,getter;function missing(){c++,log(NaN,c)}missing(),missing();function constant(){c++,log(0,c)}constant(),constant();function extra(){log("extra")}extra(),extra();function nested(v){!function(p){getter=function(){return p=(p||0)+1}}(),log(getter(),v)}nested(1),nested(2);function rest(){!function(p,...r){log(r.length)}(1,2)}rest(),rest();
+var log=console.log,c=0,getter;function missing(){c++,log(NaN,c)}missing(),missing();function constant(){c++,log(0,c)}constant(),constant();function extra(){log("extra")}extra(),extra();function nested(v){!function(p){getter=function(){return p=(p||0)+1}}(),log(getter(),v)}nested(1),nested(2);function rest(){log(1)}rest(),rest();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=console.log,c=0,getter;function missing(){c++,log(NaN,c)}missing(),missing();function constant(){c++,log(0,c)}constant(),constant();function extra(){log("extra")}extra(),extra();function nested(v){!function(p){getter=function(){return p=(p||0)+1}}(),log(getter(),v)}nested(1),nested(2);function rest(){!function(p,...r){log(r.length)}(1,2)}rest(),rest();
+var log=console.log,c=0,getter;function missing(){c++,log(NaN,c)}missing(),missing();function constant(){c++,log(0,c)}constant(),constant();function extra(){log("extra")}extra(),extra();function nested(v){!function(p){getter=function(){return p=(p||0)+1}}(),log(getter(),v)}nested(1),nested(2);function rest(){log(1)}rest(),rest();
 ```

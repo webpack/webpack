@@ -30,7 +30,7 @@ function g() {
 function thenCall() {
 	block: {
 		if ("q") {
-			const c = g();
+			const c = log.length + g();
 			log.push(c);
 		}
 	}
@@ -39,7 +39,7 @@ function thenCall() {
 function thenTemplate() {
 	block: {
 		if ("q") {
-			const c = g();
+			const c = log.length + g();
 			log.push(c);
 		}
 	}

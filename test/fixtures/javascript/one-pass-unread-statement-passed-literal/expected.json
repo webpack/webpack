@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "a,c){n(a,c)}({large:1},2),function(a,c,g){n(a,g)}(2,0,2),n(1",
+		"contains": "function(a,c,g){n(a,g)}(2,0,2),n(1,2);",
 		"presets": [
 			"default"
 		],

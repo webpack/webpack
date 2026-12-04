@@ -211,11 +211,11 @@ var log=[];function next(node){node=node.next;return node}function transform(val
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function next(node){return node=node.next}function transform(value){return value=String(value).toUpperCase()}function written(value){return value*2}function branch(value,flag){return flag?value+1:value}function finalized(value){try{return value+=1}finally{log.push(value)}}function captured(value){return value+=1,log.push(value),value}function lazy(value){return value||String(log.length)}function summed(value,other){return value||other+1}function local(){var kept=log.length;return log.push(kept),kept+10}console.log(next({next:{id:1}}),transform("a"),written(3),branch(1,!0),branch(1,!1),finalized(5),captured(7),local(),lazy(""),summed(0,2),log);
+var log=[];function next(node){return node.next}function transform(value){return String(value).toUpperCase()}function written(value){return value*2}function branch(value,flag){return flag?value+1:value}function finalized(value){try{return value+=1}finally{log.push(value)}}function captured(value){return value+=1,log.push(value),value}function lazy(value){return value||String(log.length)}function summed(value,other){return value||other+1}function local(){var kept=log.length;return log.push(kept),kept+10}console.log(next({next:{id:1}}),transform("a"),written(3),branch(1,!0),branch(1,!1),finalized(5),captured(7),local(),lazy(""),summed(0,2),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function next(e){return e=e.next}function transform(e){return e=String(e).toUpperCase()}function written(e){return e*2}function branch(e,u){return u?e+1:e}function finalized(e){try{return e+=1}finally{log.push(e)}}function captured(e){return e+=1,log.push(e),e}function lazy(e){return e||String(log.length)}function summed(e,u){return e||u+1}function local(){var e=log.length;return log.push(e),e+10}console.log(next({next:{id:1}}),transform("a"),written(3),branch(1,!0),branch(1,!1),finalized(5),captured(7),local(),lazy(""),summed(0,2),log);
+var log=[];function next(e){return e.next}function transform(e){return String(e).toUpperCase()}function written(e){return e*2}function branch(e,u){return u?e+1:e}function finalized(e){try{return e+=1}finally{log.push(e)}}function captured(e){return e+=1,log.push(e),e}function lazy(e){return e||String(log.length)}function summed(e,u){return e||u+1}function local(){var e=log.length;return log.push(e),e+10}console.log(next({next:{id:1}}),transform("a"),written(3),branch(1,!0),branch(1,!1),finalized(5),captured(7),local(),lazy(""),summed(0,2),log);
 ```

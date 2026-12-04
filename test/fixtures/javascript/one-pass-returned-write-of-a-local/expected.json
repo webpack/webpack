@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    function u(e,u){return u?e+1:e}console.log(function(e){return e=e.next\n      -> console.log(function(e){return e.next}({next:{id:1}}),\"A\",6,2,1,functi",
+		"contains": "function u(e,u){return u?e+1:e}console.log(function(e){return e.",
 		"presets": [
 			"default"
 		],

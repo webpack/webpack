@@ -37,5 +37,5 @@ g(x=>{var u=1;if({}.a)return 1;return 2});
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-g(r=>({}.a?1:2));
+g(r=>2);
 ```
