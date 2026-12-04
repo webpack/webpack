@@ -9,7 +9,7 @@
  */
 const measure = (input) => input.size;
 
-const owned = [];
+const owned = /** @mut */ [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {

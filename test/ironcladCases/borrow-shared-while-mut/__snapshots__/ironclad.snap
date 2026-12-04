@@ -14,7 +14,7 @@ function        parameter  kind            calls  passed  unchecked  mutated  co
 19:17 update    state      @borrowMut      3      3       0          -        0          0                -                    ended
 19:24 update    report     move (default)  3      3       0          -        0          0                -                    released
 
-site   kind                     marker  allocated  alive after run  alive after dispose  verdict
-26:17  ObjectExpression         -       3          0                -                    freed
-27:17  ArrowFunctionExpression  -       3          0                -                    freed"
+site   kind                     marker  allocated  mutated  alive after run  alive after dispose  verdict
+26:29  ObjectExpression         -       3          -        0                -                    freed
+27:17  ArrowFunctionExpression  -       3          -        0                -                    freed"
 `;

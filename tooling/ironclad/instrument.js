@@ -56,7 +56,12 @@ const isMethodBody = (site) => {
 	return parent.method || parent.kind !== "init";
 };
 
-/** @typedef {{ declared: string | null, lifetime: string | null }} Annotation */
+/** @typedef {{ declared: string | null, lifetime: string | null, mutable: boolean }} Annotation */
+
+// Every marker in a comment, where `@move @mut` writes two.
+const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
+// What a `const` or `let` may hold immutably: a literal that makes a container.
+const IMMUTABLE_LITERALS = new Set(["ObjectExpression", "ArrayExpression"]);
 
 /**
  * @param {string} code source
@@ -65,20 +70,27 @@ const isMethodBody = (site) => {
  * @returns {Annotation | null} marker and lifetime written immediately before it
  */
 const annotationAt = (code, comments, position) => {
+	// Every comment run up against the site counts: `/** 'static */ /** @mut */`.
+	let text = "";
+	let edge = position;
 	for (let index = comments.length - 1; index >= 0; index--) {
 		const comment = comments[index];
-		if (comment.end > position) continue;
+		if (comment.end > edge) continue;
 		// Only whitespace and grouping parens may sit between the two.
-		if (!/^[\s(]*$/.test(code.slice(comment.end, position))) return null;
-		const declared = MARKER_REGEXP.exec(comment.value);
-		const lifetime = LIFETIME_REGEXP.exec(comment.value);
-		if (!declared && !lifetime) return null;
-		return {
-			declared: declared ? marker(declared[1]) : null,
-			lifetime: lifetime ? lifetime[1] : null
-		};
+		if (!/^[\s(]*$/.test(code.slice(comment.end, edge))) break;
+		text = `${comment.value} ${text}`;
+		edge = comment.start;
 	}
-	return null;
+	const markers = allMatches(ALL_MARKERS_REGEXP, text).map((match) =>
+		marker(match[1])
+	);
+	const lifetime = LIFETIME_REGEXP.exec(text);
+	if (markers.length === 0 && !lifetime) return null;
+	return {
+		declared: markers.find((name) => name !== "mut") || null,
+		lifetime: lifetime ? lifetime[1] : null,
+		mutable: markers.includes("mut")
+	};
 };
 
 /**
@@ -240,13 +252,24 @@ const transform = (code, file) => {
 		const annotation = annotationAt(code, comments, start) ||
 			annotationAt(code, comments, statementStart(site)) || {
 				declared: null,
-				lifetime: null
+				lifetime: null,
+				mutable: false
 			};
+		const declaration = site.ancestor(2);
+		// As in Rust, a binding is immutable unless it says `@mut`.
+		const isImmutable =
+			!annotation.mutable &&
+			IMMUTABLE_LITERALS.has(node.type) &&
+			site.key === "init" &&
+			declaration !== null &&
+			declaration.type === "VariableDeclaration" &&
+			declaration.kind !== "var";
 		const id = runtime.defineSite({
 			// `positionAt` always sets `column`; `SourcePosition` just types it optional.
 			column: /** @type {number} */ (location.column) + 1,
 			declared: annotation.declared,
 			file,
+			immutable: isImmutable,
 			kind: node.type,
 			lifetime: annotation.lifetime,
 			line: location.line
@@ -255,7 +278,7 @@ const transform = (code, file) => {
 		insertions.push({
 			depth,
 			position: start,
-			text: `${RUNTIME_GLOBAL}.track(`
+			text: `${RUNTIME_GLOBAL}.${isImmutable ? "immutable" : "track"}(`
 		});
 		insertions.push({ depth, position: node.end, text: `, ${id})` });
 	};
