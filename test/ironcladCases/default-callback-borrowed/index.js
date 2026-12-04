@@ -1,7 +1,6 @@
 "use strict";
 
-// A callback written inline has no contract of its own, as Rust infers a
-// closure's parameter types from the call it is passed to.
+// The fix: the callback says it only borrows what it is handed.
 
 /**
  * @borrow items
@@ -10,7 +9,7 @@
  */
 const sum = (items) => {
 	let total = 0;
-	items.forEach((item) => {
+	items.forEach(/** @b item */ (item) => {
 		total += item.id;
 	});
 	return total;

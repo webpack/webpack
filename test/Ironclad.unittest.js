@@ -197,17 +197,25 @@ describe("ironclad/instrument", () => {
 		]);
 	});
 
-	it("takes a parameter that says nothing by value, unless an inline callback's", () => {
+	it("takes a parameter that says nothing by value, a callback's included", () => {
 		const named = wrap("function remember(item) {}");
 		expect(named).toMatch(/item = __ironclad\.take\(item, \d+\);/);
 		expect(named).not.toMatch(/__ironclad\.enter/);
-		const callback = wrap("items.forEach((item) => use(item));");
-		expect(callback).not.toMatch(/__ironclad\.take|__ironclad\.borrow/);
+		expect(wrap("items.forEach((item) => use(item));")).toMatch(
+			/item = __ironclad\.take\(item, \d+\);/
+		);
+		expect(ironcladRuntime.loans[ironcladRuntime.loans.length - 1].callee).toBe(
+			"items.forEach callback"
+		);
 		const annotated = wrap(
 			"items.forEach(/** @bm item */ function (item) { item.seen = true; });"
 		);
 		expect(annotated).toMatch(
 			/item = __ironclad\.borrow\(item, \d+, __ironcladCall\);/
+		);
+		wrap("new Promise((resolve) => resolve());");
+		expect(ironcladRuntime.loans[ironcladRuntime.loans.length - 1].callee).toBe(
+			"new Promise callback"
 		);
 	});
 
