@@ -1,6 +1,6 @@
 "use strict";
 
-const acorn = require("acorn");
+const { WebpackParser } = require("../lib/javascript/syntax");
 const instrument = require("../tooling/ironclad/instrument");
 const ironcladRuntime = require("../tooling/ironclad/runtime");
 
@@ -78,7 +78,10 @@ describe("ironclad/instrument", () => {
 			"module.exports = { C, run };"
 		].join("\n");
 		expect(() => {
-			acorn.parse(wrap(code), { ecmaVersion: "latest", sourceType: "script" });
+			WebpackParser.parse(wrap(code), {
+				ecmaVersion: "latest",
+				sourceType: "script"
+			});
 		}).not.toThrow();
 	});
 

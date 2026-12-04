@@ -70,8 +70,7 @@ const marker = (alias) => /** @type {string} */ (MARKER_ALIASES.get(alias));
 /**
  * A regex literal is an object too, but it arrives as a `Literal` carrying a
  * `regex` field rather than as a node type of its own.
- * Takes the shape both estree and acorn nodes have, so both tools can ask
- * the same question of their own trees.
+ * Takes the shape both ESLint's and `WebpackParser`'s nodes have.
  * @param {{ type: string, regex?: unknown }} node node to test
  * @returns {boolean} true when the expression always evaluates to an object
  */
