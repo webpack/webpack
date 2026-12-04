@@ -4,6 +4,7 @@
 const buffers = [];
 
 /**
+ * @borrowMut output
  * @param {number[]} output lent mutably for the call
  */
 const fill = (output) => {
@@ -13,6 +14,10 @@ const fill = (output) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		fill(/** @borrowMut */ []);
+		fill([]);
 	}
+};
+
+module.exports.dispose = () => {
+	buffers.length = 0;
 };

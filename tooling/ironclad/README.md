@@ -23,40 +23,61 @@ On a fixture that leaks on purpose:
 ```
 leak: 200 objects at 2 sites
 
-site          kind              marker  allocated  mutated  alive after run  alive after dispose  verdict
-app.js:18:13  ObjectExpression  -       100        -        100              -                    leak
-app.js:18:28  ArrayExpression   -       100        -        100              -                    leak
-app.js:22:18  ObjectExpression  -       100        -        0                -                    freed
+site          kind              marker  allocated  alive after run  alive after dispose  verdict
+app.js:18:13  ObjectExpression  -       100        100              -                    leak
+app.js:18:28  ArrayExpression   -       100        100              -                    leak
+app.js:22:18  ObjectExpression  -       100        0                -                    freed
 ```
 
 ## Rules
 
-A marker on an allocation — `/** @borrow */ {}`, or on the declaration that
-introduces it — is a Rust ownership claim, and `runtime.audit()` checks it:
+Rust puts ownership on values and borrows in signatures, and so does ironclad.
 
-| marker / lifetime | Rust      | broken when                                                     |
-| ----------------- | --------- | --------------------------------------------------------------- |
-| none              | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
-| `@borrow`         | `&T`      | kept past `run()`, or written to (counted through a `Proxy`)    |
-| `@borrowMut`      | `&mut T`  | kept past `run()`                                               |
-| `@move`           | by value  | still alive after the new owner's `dispose()`                   |
-| `'static`         | `'static` | freed; such a value is never a leak, and its borrow may be kept |
+**Values.** A marker on an allocation — `/** @move */ {}`, or on the
+declaration that introduces it:
 
-Only what `run()` allocated is judged; what a module made while loading is not.
-Writes are only seen on `@borrow` object and array literals — a `Proxy` cannot
-stand in for a `Map` or a class instance.
+| marker    | Rust      | broken when                                                     |
+| --------- | --------- | --------------------------------------------------------------- |
+| none      | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
+| `@move`   | by value  | still alive after the new owner's `dispose()`                   |
+| `'static` | `'static` | freed; such a value is never a leak                             |
 
+**Borrows.** Named on a parameter in the function's JSDoc:
+
+```js
+/**
+ * @borrow input
+ * @borrowMut output
+ * @borrow items 'a
+ * @returns {Item} 'a
+ */
+```
+
+| parameter    | Rust     | broken when                                                |
+| ------------ | -------- | ---------------------------------------------------------- |
+| `@borrow`    | `&T`     | the function keeps it, or writes to it — at any depth      |
+| `@borrowMut` | `&mut T` | the function keeps it                                      |
+| `… 'static`  |          | may be kept                                                |
+| `… 'a`       |          | may be kept when `@returns` names `'a`: it was handed back |
+
+Each call hands the function a fresh `Proxy` of the argument while the caller
+keeps the original, so a proxy still alive after the run was kept by the
+borrower — whoever else holds the value. Plain objects, arrays and callbacks
+are lent; anything a `Proxy` cannot stand in for (`Map`, class instances) is
+counted as `unchecked`. The function sees a different identity than its caller.
+
+Only what `run()` did is judged; what a module did while loading is not.
 `--run` audits the entry's export — a function, or `{ run, dispose }` — prints
-the same table the tests snapshot, and exits with `1` when a rule is broken.
+the same tables the tests snapshot, and exits with `1` when a rule is broken.
 
 ## Lifetime cases
 
 `test/ironcladCases/<case>/index.js` exports `run()` and, when it owns
 something, `dispose()`. `test/Ironclad.unittest.js` audits each case and
 snapshots the result into `<case>/__snapshots__/ironclad.snap`: the broken rules
-with how many objects break them, then per site its marker, how many objects it
-allocated, how many were written through a shared borrow, and how many are
-alive after `run()` and after `dispose()`.
+with how many objects break them, then per borrowed parameter how often it was
+lent, written through and kept, then per allocation site how many objects it
+made and how many are alive after `run()` and after `dispose()`.
 
 The cases pin V8's behaviour, so they run on Node only. Update a snapshot with
 `yarn test:base --testPathPatterns=Ironclad -u`.

@@ -49,7 +49,7 @@ const NAMED_MARKER_REGEXP = new RegExp(
 // satisfy it.
 const STATIC_LIFETIME = "'static";
 
-// A lifetime written beside, or instead of, a marker: `/** @borrow 'static */`.
+// A lifetime written beside, or instead of, a marker: `/** @move 'static */`.
 const LIFETIME_REGEXP = /(?:^|[\s*])('static)(?![\w$])/;
 
 // Expressions whose value is always an object, so a `FinalizationRegistry` can

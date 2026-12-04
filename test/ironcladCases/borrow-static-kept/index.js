@@ -1,9 +1,10 @@
 "use strict";
 
-// A `'static` borrow outlives the call by contract, so keeping it is allowed.
+// A `'static` borrow of a `'static` value may outlive the call.
 const registry = [];
 
 /**
+ * @borrow plugin 'static
  * @param {{ name: string }} plugin lent for the life of the program
  */
 const register = (plugin) => {
@@ -12,6 +13,6 @@ const register = (plugin) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		register(/** @borrow 'static */ { name: `plugin-${i}` });
+		register(/** 'static */ { name: `plugin-${i}` });
 	}
 };
