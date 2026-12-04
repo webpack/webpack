@@ -9,6 +9,6 @@ no violations
 function       parameter  kind           calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 10:18 install  plugin     @move 'static  3      3       0          -        0          3                -                    owned
 
-site   kind              marker   allocated  alive after run  alive after dispose  verdict
-16:26  ObjectExpression  'static  3          3                -                    alive"
+site   kind              marker   allocated  mutated  alive after run  alive after dispose  verdict
+16:26  ObjectExpression  'static  3          -        3                -                    alive"
 `;

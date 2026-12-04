@@ -13,6 +13,6 @@ function     parameter  kind        calls  passed  unchecked  mutated  conflicts
 11:16 merge  target     @borrowMut  3      3       0          -        0          0                -                    ended
 11:24 merge  source     @borrow     3      3       0          0        3          0                -                    conflicting borrow
 
-site   kind              marker  allocated  alive after run  alive after dispose  verdict
-17:19  ObjectExpression  -       3          0                -                    freed"
+site   kind              marker  allocated  mutated  alive after run  alive after dispose  verdict
+17:31  ObjectExpression  -       3          -        0                -                    freed"
 `;
