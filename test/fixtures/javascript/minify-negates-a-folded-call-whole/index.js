@@ -1,5 +1,5 @@
 var log = [];
-var count = 0;
+var count = -1;
 function counted() {
 	return count++ > 0;
 }
