@@ -43,7 +43,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: loops/keep_collapse_const_in_own_block_scope_2",
 			"swc minifier: fixture/issues/12565/while_body/input.js",
 			"swc minifier: fixture/issues/8228/input.js",
-			"swc minifier: fixture/issues/8923/input.js",
 			"swc minifier: fixture/issues/drop-console-value-refs/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
 			"swc minifier: pass-1/issue-6123/1/input.js",

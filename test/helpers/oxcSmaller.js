@@ -1015,7 +1015,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/underscore/23/input.js",
 			"swc minifier: fixture/projects/underscore/8/input.js",
 			"swc minifier: fixture/projects/underscore/9/input.js",
-			"swc minifier: fixture/projects/yui/10/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js",
 			"oxc minifier: peephole/inline_single_use_variable.rs:integration:f6a7c302",
 			"swc minifier: full/size/bfb48fed563e5fb468b88b6a6670972c3ca7ee38/input.js"
