@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(){a.push(\"two\")}(),function(){switch(1){case e:func",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

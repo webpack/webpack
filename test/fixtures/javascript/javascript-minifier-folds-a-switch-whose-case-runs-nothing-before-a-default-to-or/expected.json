@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";x===\"a\"||b();if(x!==1)y=b();if(x!==1)b(),c();if({}.a!==1)b(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

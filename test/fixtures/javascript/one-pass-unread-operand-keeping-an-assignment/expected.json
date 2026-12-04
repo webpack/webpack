@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var b=0;b=1,b=2,b=3,console.log(b);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

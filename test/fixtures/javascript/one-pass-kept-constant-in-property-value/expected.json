@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "a={name:1},n={a:!0};var o;({a:o}=n),console.log(a.name,n.a,o",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

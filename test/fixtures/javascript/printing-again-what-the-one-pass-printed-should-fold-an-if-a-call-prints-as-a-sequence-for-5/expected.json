@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: a call printing what its function runs, then its value, opens the statement with an object its function printed bare, so parentheses go around the whole call, which a second pass, reading the sequence as written, moves around the object"
+	},
+	{
+		"relation": "second pass",
+		"contains": ".b.c()),x();",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

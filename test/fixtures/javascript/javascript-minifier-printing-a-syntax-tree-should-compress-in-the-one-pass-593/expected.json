@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";if(a){d(),e()}else f();if(a===1)b();!function(){for(k in o)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

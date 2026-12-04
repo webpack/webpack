@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "+c,1/+c),console.log(y+ +a,(+a).toFixed(1),+-a,+a*y,y*+a),co",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -14,5 +14,13 @@
 			"default"
 		],
 		"why": "known bug: a call of a function whose body folds to one return only once its own tests fold, through a constant only a second pass reads, an unread statement before it or a single test, prints as that return only in a second pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "{if(t===\"a\")return\"1\";return\"3\"})()}console.log(\"1\",\"d\",\"aft",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

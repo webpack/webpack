@@ -14,5 +14,13 @@
 			"default"
 		],
 		"why": "known bug: a value collapsing into its one read keeps the `0` its sequence began with, as the collapse keeps what the write printed"
+	},
+	{
+		"relation": "second pass",
+		"contains": "(0,e&&(n.push(1),4))}console.log(e(1),e(0),[].concat((n.push",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

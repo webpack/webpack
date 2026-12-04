@@ -12,6 +12,7 @@ const { estree: webpackParse } = require("../javascriptParse");
 const { wantedRespelling } = require("../../../tooling/compare-tools-harness");
 const {
 	cutsAt,
+	firstDifference,
 	hasher,
 	meaningRelation,
 	noticeRelation,
@@ -2068,14 +2069,16 @@ const renameReport = (printed, again, module) => {
 
 /**
  * What a compressing preset's output owes a second pass of it: the same names
- * under mangling, and no item that does nothing the preset itself drops.
+ * under mangling, the same code compressed again, and no item that does nothing
+ * the preset itself drops.
  * @param {(code: string) => string} minify the preset
  * @param {(code: string) => string} mangle the preset's mangling alone
+ * @param {(code: string) => string} compress the preset's compressing alone
  * @param {string} printed its output
  * @param {boolean} module whether it is a module
  * @returns {import("./relations").Report[]} what a second pass moves
  */
-const secondPassReports = (minify, mangle, printed, module) => {
+const secondPassReports = (minify, mangle, compress, printed, module) => {
 	/** @type {import("./relations").Report[]} */
 	const reports = [];
 	/**
@@ -2098,6 +2101,17 @@ const secondPassReports = (minify, mangle, printed, module) => {
 	const renamed = again(mangle);
 	if (renamed !== null && renamed !== printed) {
 		reports.push(renameReport(printed, renamed, module));
+	}
+	// The one pass owes all it compresses: a second one finds nothing more.
+	const compressed = again(compress);
+	if (compressed !== null && compressed !== printed) {
+		const at = firstDifference(printed, compressed);
+		const delta = compressed.length - printed.length;
+		reports.push({
+			relation: "second pass",
+			what: `${delta < 0 ? "shrinks" : delta > 0 ? "grows" : "changes"}, ${signed(delta)}`,
+			repro: `    ${oneLine(printed.slice(at, at + 70), 70)}\n      -> ${oneLine(compressed.slice(at, at + 70), 70)}`
+		});
 	}
 	const left = residues(printed, module);
 	if (left.length === 0) return reports;
@@ -2137,7 +2151,14 @@ const secondPassRelation = (options, module) => {
 		},
 		module
 	).minify;
-	return (printed) => secondPassReports(minify, mangle, printed, module);
+	// Renamed apart already, a second pass's compressing alone renames nothing.
+	const compress = printerFor(
+		minifyOnePass,
+		{ ...options, mangle: false },
+		module
+	).minify;
+	return (printed) =>
+		secondPassReports(minify, mangle, compress, printed, module);
 };
 
 /** @type {import("./index").SyntaxInvariants} */

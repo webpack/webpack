@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function o(o,n){return+(o*n)+1}if(\"function\"==typeof BigInt)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

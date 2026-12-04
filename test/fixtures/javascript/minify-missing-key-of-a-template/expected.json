@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "\"aq\"[9],void 0,void 0,`ab`.p);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

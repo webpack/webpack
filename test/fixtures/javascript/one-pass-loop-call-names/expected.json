@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var o={v:5},n={v:6};for(var f=0;f<2;f++)console.log(o.v+n.v)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

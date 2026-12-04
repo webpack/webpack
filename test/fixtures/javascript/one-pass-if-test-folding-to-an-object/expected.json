@@ -2,7 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "[o]?",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "a fold opening its statement with an object takes parentheses around what it opens; printed again, the object is written there and takes them alone, as long"
+	},
+	{
+		"relation": "second pass",
+		"contains": "[o])?e():n()}o(\"guest\",()=>console.log(\"grant\"),()=>console.",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]
