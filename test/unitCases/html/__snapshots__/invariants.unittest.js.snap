@@ -28585,7 +28585,7 @@ exports[`HTML syntax — invariants parse-html-path-accessor-completeness-names-
 exports[`HTML syntax — invariants parse-html-path-accessor-completeness-names-a-processing-instruction-by-its-2 parses {"options":{"xml":true}}: tree 1`] = `
 "Document[0,10]
   childNodes[0]: ProcessingInstruction[0,6] value=\\"y\\"
-  childNodes[1]: Element[6,10] name=\\"r\\" mathml svg selfClosing name[7,8] content[10,10] startTag[6,10]"
+  childNodes[1]: Element[6,10] name=\\"r\\" selfClosing name[7,8] content[10,10] startTag[6,10]"
 `;
 
 exports[`HTML syntax — invariants parse-html-path-accessor-completeness-names-a-processing-instruction-by-its-2 parses: errors 1`] = `"warning[2,3]:invalid-first-character-of-processing-instruction-target warning[6,10]:expected-doctype-but-got-start-tag warning[6,10]:non-void-html-element-start-tag-with-trailing-solidus warning[10,10]:expected-closing-tag-but-got-eof"`;
