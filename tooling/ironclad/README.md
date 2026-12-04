@@ -56,6 +56,15 @@ declaration that introduces it:
 | none      | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
 | `@move`   | by value  | still alive after the new owner's `dispose()`                   |
 | `'static` | `'static` | freed; such a value is never a leak                             |
+| `@mut`    | `let mut` | — without it, a `const`/`let` literal written to at any depth   |
+
+As in Rust, a binding is **immutable unless it says `@mut`**: an object or
+array literal declared with `const` or `let` is handed out behind a proxy, and
+any write to it — or to what is reached through it, `push` and `Map#set`
+included — is reported at the declaration, as is borrowing it `@borrowMut`.
+`var` keeps JavaScript's rules. Markers combine, in one comment or several:
+`/** @mut 'static */`, `/** @move */ /** @mut */`. Reassigning a `let` is
+Rust's `cannot assign twice`, which only a static check can see.
 
 **Parameters.** Named in the function's JSDoc — Rust moves on `let b = a` and
 when passing by value, so `@move` fits both places:

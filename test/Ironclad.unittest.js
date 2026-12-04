@@ -16,7 +16,7 @@ describe("ironclad/instrument", () => {
 	 * @returns {number} how many allocations were wrapped
 	 */
 	const count = (code) =>
-		(wrap(code).match(/__ironclad\.track\(/g) || []).length;
+		(wrap(code).match(/__ironclad\.(?:track|immutable)\(/g) || []).length;
 
 	it("wraps every expression that is always an object", () => {
 		expect(count("const a = {};")).toBe(1);
@@ -119,6 +119,10 @@ describe("ironclad/instrument", () => {
 			"'static"
 		]);
 		expect(annotation("const c = /** 'staticky */ {};")).toEqual([null, null]);
+		expect(annotation("const d = /** 'static */ /** @move */ {};")).toEqual([
+			"move",
+			"'static"
+		]);
 	});
 
 	it("lends each parameter a function's JSDoc borrows", () => {

@@ -15,6 +15,6 @@ function           parameter  kind        calls  passed  unchecked  mutated  con
 10:22 sortInPlace  list       @borrowMut  3      3       0          -        3          0                -                    conflicting borrow
 19:19 smallest     list       @borrow     3      3       0          3        0          0                -                    mutated borrow
 
-site   kind             marker  allocated  alive after run  alive after dispose  verdict
-26:12  ArrayExpression  -       3          0                -                    freed"
+site   kind             marker  allocated  mutated  alive after run  alive after dispose  verdict
+26:12  ArrayExpression  -       3          -        0                -                    freed"
 `;

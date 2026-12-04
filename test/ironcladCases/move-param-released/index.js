@@ -2,7 +2,7 @@
 
 // Rust's `fn adopt(child: T)`: the owner takes the child and lets go of it when
 // it is disposed.
-const owner = { children: /** @type {{ id: number }[]} */ ([]) };
+const owner = /** @mut */ { children: /** @type {{ id: number }[]} */ ([]) };
 
 /**
  * @move child
