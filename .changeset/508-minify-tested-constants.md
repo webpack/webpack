@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Minify null checks and `if` tests of a constant object, a `-1` read past a call, a function called with a `catch` parameter, a write only its own value reads and an unread literal holding a called function in one pass.
+Minify more in one pass: null checks and `if` tests of a constant object, a `-1` read past a call, writes only their own value reads, calls of functions moved to their one call or passed a `catch` parameter, and declarators set to constant calls.
