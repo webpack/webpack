@@ -49,6 +49,9 @@ const NAMED_MARKER_REGEXP = new RegExp(
 // satisfy it.
 const STATIC_LIFETIME = "'static";
 
+// A lifetime written beside, or instead of, a marker: `/** @borrow 'static */`.
+const LIFETIME_REGEXP = /(?:^|[\s*])('static)(?![\w$])/;
+
 // Expressions whose value is always an object, so a `FinalizationRegistry` can
 // hold them. Everything else is either a primitive — `register` throws on one —
 // or not knowable without running the program.
@@ -81,6 +84,7 @@ const isObjectSite = (node) =>
 module.exports = {
 	MARKER_ALIASES,
 	MARKER_ALTERNATION,
+	LIFETIME_REGEXP,
 	MARKER_REGEXP,
 	NAMED_MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
