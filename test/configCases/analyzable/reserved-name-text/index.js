@@ -61,6 +61,14 @@ it("should keep text that only spells a reserved name in source as written", () 
 	expect(strings.leadingZero).toBe(`${FULL_HASH}-08@@`);
 });
 
+it("should keep text in source that spells a stand-in as written", () => {
+	expect(strings.fullHash).toBe(`${FULL_HASH}@@`);
+	expect(strings.shortHash).toBe(`x${FULL_HASH}-8@@y`);
+	expect(strings.inTemplate).toBe(`${FULL_HASH}@@`);
+	expect(strings.inRegExp.test(`${FULL_HASH}@@`)).toBe(true);
+	expect(strings.chunk).toBe(CHUNK);
+});
+
 it("should still fill the stand-ins webpack writes", async () => {
 	const { value } = await load();
 	expect(value).toBe("lazy");
