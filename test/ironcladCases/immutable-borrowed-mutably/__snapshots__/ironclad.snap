@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "immutable-borrowed-mutably/index.js
-  9:15  error  \`bump\` borrowed \`stats\` mutably 3 times, but the value was declared without \`@mut\`; declare it \`@mut\`, or borrow it with \`@borrow\`  mutable-borrow-of-immutable
+  9:15  error  \`bump\` borrowed \`stats\` mutably 3 times, but the caller passes \`stats\` (immutable-borrowed-mutably/index.js:15), declared without \`@mut\`; declare it \`@mut\`, or borrow with \`@borrow\`  mutable-borrow-of-immutable
 
 ✖ 1 problem (1 error, 0 warnings)
 
