@@ -1,7 +1,7 @@
 "use strict";
 
 // The borrower keeps what it was only lent.
-const remembered = [];
+const remembered = /** @mut */ [];
 
 /**
  * @borrow input

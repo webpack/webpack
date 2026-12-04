@@ -14,7 +14,7 @@ const merge = (target, source) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		const options = { depth: i };
+		const options = /** @mut */ { depth: i };
 		merge(options, options);
 	}
 };

@@ -2,7 +2,7 @@
 
 // No annotation, so `remember` takes `item` by value, as Rust would — and its
 // owner never lets go.
-const remembered = [];
+const remembered = /** @mut */ [];
 
 /**
  * @param {{ id: number }} item what to remember

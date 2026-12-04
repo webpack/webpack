@@ -1,7 +1,7 @@
 "use strict";
 
 // An interval holds its callback, and everything it closes over, until cleared.
-const timers = [];
+const timers = /** @mut */ [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {

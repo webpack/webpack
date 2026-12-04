@@ -9,7 +9,7 @@ exports[`ironclad 1`] = `
 --details
 leak: 3 objects at 1 site
 
-site  kind              marker  allocated  alive after run  alive after dispose  verdict
-8:18  ObjectExpression  -       3          0                -                    freed
-9:13  NewExpression     -       3          3                -                    leak"
+site  kind              marker  allocated  mutated  alive after run  alive after dispose  verdict
+8:18  ObjectExpression  -       3          0        0                -                    freed
+9:13  NewExpression     -       3          -        3                -                    leak"
 `;

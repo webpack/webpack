@@ -14,6 +14,6 @@ leak: 3 objects at 1 site
 function     parameter  kind   calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 13:16 adopt  child      @move  3      3       0          -        0          3                3                    unreleased move
 
-site  kind              marker  allocated  alive after run  alive after dispose  verdict
-19:9  ObjectExpression  -       3          3                3                    leak"
+site  kind              marker  allocated  mutated  alive after run  alive after dispose  verdict
+19:9  ObjectExpression  -       3          -        3                3                    leak"
 `;

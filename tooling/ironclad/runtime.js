@@ -23,6 +23,8 @@
  * @property {string | null} lifetime lifetime written on it (`'static`), when there is one
  * @property {number} allocated times it ran
  * @property {number} finalized times the collector reclaimed what it produced
+ * @property {boolean} immutable a `const` or `let` literal without `@mut`, handed out behind a proxy
+ * @property {number} mutated its objects written to, when immutable
  */
 
 /**
@@ -33,6 +35,7 @@
  * @property {string} kind the expression that allocates
  * @property {string | null} declared marker written on it
  * @property {string | null} lifetime lifetime written on it
+ * @property {boolean} immutable a `const` or `let` literal without `@mut`
  */
 
 /**
@@ -54,6 +57,7 @@
  * @property {number} unchecked arguments a proxy cannot stand in for (`Map`, class instances)
  * @property {number} mutated calls that wrote through a shared borrow
  * @property {number} conflicts borrows taken while a conflicting one was live
+ * @property {number} mutableOfImmutable mutable borrows of an immutable value
  */
 
 /**
@@ -76,7 +80,7 @@
  * @property {(target: object, held: number) => void} register
  */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "unreleased move" | "freed static"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "unreleased move" | "freed static"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -101,6 +105,7 @@
  * @typedef {object} Checkpoint
  * @property {number[]} sites allocations per site
  * @property {number[]} loans calls per loan
+ * @property {number[]} mutated objects written to per immutable site
  */
 
 /**
@@ -156,7 +161,9 @@ const defineSite = (descriptor) => {
 		declared: descriptor.declared,
 		lifetime: descriptor.lifetime,
 		allocated: 0,
-		finalized: 0
+		finalized: 0,
+		immutable: descriptor.immutable,
+		mutated: 0
 	});
 	return sites.length - 1;
 };
@@ -181,7 +188,8 @@ const defineLoan = (descriptor) => {
 		released: 0,
 		unchecked: 0,
 		mutated: 0,
-		conflicts: 0
+		conflicts: 0,
+		mutableOfImmutable: 0
 	});
 	return loans.length - 1;
 };
@@ -242,24 +250,18 @@ const lendKind = (value) => {
 };
 
 /**
- * One handler per call, shared by the argument and everything reached through
- * it, so a borrow is as deep as Rust's.
- * @param {number} id the loan
- * @returns {ProxyHandler<object>} handler lending `target` for one call
+ * A proxy handler that sees every write — assignment, `delete`, prototype
+ * change, or a built-in's writing method — at any depth: what is reached
+ * through the proxy comes back behind a proxy of the same handler.
+ * @param {(target: object) => void} recordWrite called with the object written to
+ * @param {(child: object) => void} adoptChild called once for each nested proxy handed out
+ * @returns {ProxyHandler<object>} the handler
  */
-const createLoanHandler = (id) => {
-	const loan = loans[id];
-	const readOnly = loan.kind === "borrow";
+const createRecordingHandler = (recordWrite, adoptChild) => {
 	/** @type {WeakMap<object, object>} */
 	const lentChildren = new WeakMap();
 	/** @type {WeakMap<object, Map<string | symbol, unknown>>} */
 	const boundMethods = new WeakMap();
-	let wrote = false;
-	const recordWrite = () => {
-		if (!readOnly || wrote) return;
-		wrote = true;
-		loan.mutated++;
-	};
 
 	/**
 	 * @template T
@@ -273,9 +275,7 @@ const createLoanHandler = (id) => {
 		if (child === undefined) {
 			child = new Proxy(object, handler);
 			lentChildren.set(object, child);
-			lentBy.set(child, readOnly ? SHARED : MUTABLE);
-			loan.lent++;
-			loanRegistry.register(child, id);
+			adoptChild(child);
 		}
 		return /** @type {T} */ (child);
 	};
@@ -294,7 +294,7 @@ const createLoanHandler = (id) => {
 		const map = /** @type {Map<unknown, unknown>} */ (target);
 		if (MUTATING_METHODS[kind].has(key)) {
 			return (...args) => {
-				recordWrite();
+				recordWrite(target);
 				return method.apply(target, args);
 			};
 		}
@@ -365,19 +365,82 @@ const createLoanHandler = (id) => {
 			return lendChild(value);
 		},
 		defineProperty(target, key, descriptor) {
-			recordWrite();
+			recordWrite(target);
 			return Reflect.defineProperty(target, key, descriptor);
 		},
 		deleteProperty(target, key) {
-			recordWrite();
+			recordWrite(target);
 			return Reflect.deleteProperty(target, key);
 		},
 		setPrototypeOf(target, prototype) {
-			recordWrite();
+			recordWrite(target);
 			return Reflect.setPrototypeOf(target, prototype);
 		}
 	};
 	return handler;
+};
+
+/**
+ * One handler per call, shared by the argument and everything reached through
+ * it, so a borrow is as deep as Rust's.
+ * @param {number} id the loan
+ * @returns {ProxyHandler<object>} handler lending `target` for one call
+ */
+const createLoanHandler = (id) => {
+	const loan = loans[id];
+	const readOnly = loan.kind === "borrow";
+	let wrote = false;
+	return createRecordingHandler(
+		() => {
+			if (!readOnly || wrote) return;
+			wrote = true;
+			loan.mutated++;
+		},
+		(child) => {
+			lentBy.set(child, readOnly ? SHARED : MUTABLE);
+			loan.lent++;
+			loanRegistry.register(child, id);
+		}
+	);
+};
+
+/** @type {ProxyHandler<object>[]} */
+const immutableHandlers = [];
+/** @type {WeakSet<object>} values handed out immutable, nested ones included */
+const immutableValues = new WeakSet();
+
+/**
+ * \`track\` for a \`const\` or \`let\` literal without \`@mut\`: as in Rust, a binding is
+ * immutable unless it says otherwise, so the value is handed out behind a proxy
+ * that counts each object written to. Only the proxy ever escapes.
+ * @template T
+ * @param {T} value the freshly allocated literal
+ * @param {number} id its site
+ * @returns {T} a write-recording stand-in for \`value\`
+ */
+const immutable = (value, id) => {
+	let handler = immutableHandlers[id];
+	if (handler === undefined) {
+		/** @type {WeakSet<object>} */
+		const written = new WeakSet();
+		handler = createRecordingHandler(
+			(target) => {
+				if (written.has(target)) return;
+				written.add(target);
+				sites[id].mutated++;
+			},
+			(child) => {
+				immutableValues.add(child);
+			}
+		);
+		immutableHandlers[id] = handler;
+	}
+	const proxy = new Proxy(
+		/** @type {object} */ (/** @type {unknown} */ (value)),
+		handler
+	);
+	immutableValues.add(proxy);
+	return track(/** @type {T} */ (/** @type {unknown} */ (proxy)), id);
 };
 
 /**
@@ -407,6 +470,8 @@ const leave = (frame) => {
  */
 const checkAliasing = (value, loan, frame) => {
 	const mutable = loan.kind === "borrowMut";
+	// Rust's "cannot borrow as mutable": the value was never declared `@mut`.
+	if (mutable && immutableValues.has(value)) loan.mutableOfImmutable++;
 	const origin = lentBy.get(value);
 	if (origin !== undefined) {
 		if (mutable && origin === SHARED) loan.conflicts++;
@@ -508,7 +573,8 @@ const settle = async (rounds = 4) => {
  */
 const checkpoint = () => ({
 	sites: sites.map((site) => site.allocated),
-	loans: loans.map((loan) => loan.calls)
+	loans: loans.map((loan) => loan.calls),
+	mutated: sites.map((site) => site.mutated)
 });
 
 /**
@@ -541,6 +607,14 @@ const violations = (baseline, stage) => {
 					objects: loan.mutated
 				});
 			}
+			if (loan.mutableOfImmutable > 0) {
+				found.push({
+					site: null,
+					loan,
+					rule: "mutable borrow of immutable",
+					objects: loan.mutableOfImmutable
+				});
+			}
 			if (loan.conflicts > 0) {
 				found.push({
 					site: null,
@@ -556,6 +630,18 @@ const violations = (baseline, stage) => {
 					loan,
 					rule: loan.kind === "borrow" ? "kept borrow" : "kept mutable borrow",
 					objects: kept
+				});
+			}
+		}
+		// Writes count even to what a module made while loading.
+		for (const [id, site] of sites.entries()) {
+			const mutated = site.mutated - (baseline.mutated[id] || 0);
+			if (mutated > 0) {
+				found.push({
+					site,
+					loan: null,
+					rule: "mutated immutable",
+					objects: mutated
 				});
 			}
 		}
@@ -691,7 +777,10 @@ const formatAudit = (result) => {
 	const shownSites = sites
 		.filter(
 			(site, id) =>
-				inScope(site) && site.allocated > 0 && !(result.baseline.sites[id] > 0)
+				inScope(site) &&
+				site.allocated > 0 &&
+				(!(result.baseline.sites[id] > 0) ||
+					site.mutated > (result.baseline.mutated[id] || 0))
 		)
 		.sort(bySource);
 
@@ -785,6 +874,7 @@ const formatAudit = (result) => {
 					"kind",
 					"marker",
 					"allocated",
+					"mutated",
 					"alive after run",
 					"alive after dispose",
 					"verdict"
@@ -803,6 +893,7 @@ const formatAudit = (result) => {
 							.filter(Boolean)
 							.join(" ") || "-",
 						String(site.allocated),
+						site.immutable ? String(site.mutated) : "-",
 						String(result.afterRun[id]),
 						result.afterDispose === null
 							? "-"
@@ -837,6 +928,8 @@ const describeViolation = ({ site, loan, rule, objects }) => {
 			case "kept borrow":
 			case "kept mutable borrow":
 				return `${callee} kept ${plural(objects, "object")} it only borrowed as ${parameter}; a borrow ends with the call — take it with \`@move\` or let go of it`;
+			case "mutable borrow of immutable":
+				return `${callee} borrowed ${parameter} mutably ${plural(objects, "time")}, but the value was declared without \`@mut\`; declare it \`@mut\`, or borrow it with \`@borrow\``;
 			case "conflicting borrow":
 				return loan.kind === "move"
 					? `${callee} took ownership of ${parameter} ${plural(objects, "time")} while it was borrowed; a borrowed value cannot be moved`
@@ -854,6 +947,8 @@ const describeViolation = ({ site, loan, rule, objects }) => {
 			return `${plural(objects, "object")} ${where} outlived the run with no owner; release ${objects === 1 ? "it" : "them"}, or mark the value \`@move\` or \`'static\``;
 		case "unreleased move":
 			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} moved but ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}`;
+		case "mutated immutable":
+			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} written to, but a \`const\` or \`let\` literal is immutable unless declared \`@mut\``;
 		case "freed static":
 			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} freed, but \`'static\` must live for the whole program`;
 		default:
@@ -921,6 +1016,7 @@ module.exports = {
 	enter,
 	formatAudit,
 	formatProblems,
+	immutable,
 	leave,
 	loans,
 	settle,

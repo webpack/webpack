@@ -1,7 +1,7 @@
 "use strict";
 
 // Moved into a store that lives as long as the program does.
-const plugins = [];
+const plugins = /** @mut */ [];
 
 /**
  * @move plugin 'static

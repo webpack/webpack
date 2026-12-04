@@ -12,6 +12,7 @@
 
 // Every spelling of a marker, mapped to the one the tools use: the full name,
 // or one letter (`bm` for `borrowMut`, which `b` already stands beside).
+// `mut` is Rust's own word, and already short.
 const MARKER_ALIASES = new Map([
 	["b", "borrow"],
 	["bm", "borrowMut"],
@@ -19,6 +20,7 @@ const MARKER_ALIASES = new Map([
 	["borrowMut", "borrowMut"],
 	["m", "move"],
 	["move", "move"],
+	["mut", "mut"],
 	["o", "once"],
 	["once", "once"]
 ]);
