@@ -24010,9 +24010,9 @@ exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences
 
 exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-join-expression-statements-and-the-14 parses: tree 1`] = `"Program[0,47](body=[FunctionDeclaration[0,47](id=Identifier[9,10](name=\\"f\\") expression=false generator=false async=false params=[] body=BlockStatement[12,47](body=[ExpressionStatement[13,17](expression=CallExpression[13,16](callee=Identifier[13,14](name=\\"a\\") arguments=[] optional=false)),ExpressionStatement[17,38](expression=CallExpression[17,37](callee=MemberExpression[17,35](object=CallExpression[17,33](callee=FunctionExpression[18,30](id=null expression=false generator=false async=false params=[] body=BlockStatement[28,30](body=[])) arguments=[] optional=false) property=Identifier[34,35](name=\\"x\\") computed=false optional=false) arguments=[] optional=false)),ReturnStatement[38,46](argument=Identifier[45,46](name=\\"b\\"))]))] sourceType=\\"module\\")"`;
 
-exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-join-expression-statements-and-the-14 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code 1`] = `"function f(){return a(),function(){}().x(),b}"`;
+exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-join-expression-statements-and-the-14 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code 1`] = `"function f(){a();(void 0).x();return b}"`;
 
-exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-join-expression-statements-and-the-14 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code 1`] = `"function f(){return a(),function(){}().x(),b}"`;
+exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-join-expression-statements-and-the-14 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code 1`] = `"function f(){a();(void 0).x();return b}"`;
 
 exports[`JavaScript syntax — invariants one-pass-minify-of-statement-sequences-should-join-expression-statements-and-the-14 prints {"mode":"minify"}: code 1`] = `"function f(){a();(function(){})().x();return b}"`;
 
