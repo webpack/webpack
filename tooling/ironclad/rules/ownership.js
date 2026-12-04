@@ -78,44 +78,13 @@
  * @property {(node: Node) => import("typescript").Symbol | undefined} [getSymbolAtLocation] symbol of a node
  */
 
-// Every spelling of a marker, mapped to the one the rest of the rule uses.
-// `ref` and `mut` are Rust's own keywords for the same two ideas, and the
-// single letters are there for inline markers, where a signature otherwise
-// turns into more comment than code.
-const MARKER_ALIASES = new Map([
-	["b", "borrow"],
-	["bm", "borrowMut"],
-	["borrow", "borrow"],
-	["borrowMut", "borrowMut"],
-	["br", "borrow"],
-	["brm", "borrowMut"],
-	["m", "move"],
-	["move", "move"],
-	["mut", "borrowMut"],
-	["mv", "move"],
-	["o", "once"],
-	["once", "once"],
-	["ref", "borrow"],
-	["refMut", "borrowMut"]
-]);
-
-// Longest first, so `borrowMut` is never read as `borrow` followed by `Mut`.
-const MARKER_ALTERNATION = [...MARKER_ALIASES.keys()]
-	.sort((a, b) => b.length - a.length)
-	.join("|");
-
-// A JSDoc tag, so `@move` counts and `docs@move` does not.
-const MARKER_REGEXP = new RegExp(`(?:^|[\\s*])@(${MARKER_ALTERNATION})\\b`);
-
-// `@move config` in a function's JSDoc, naming the parameter it applies to.
-const NAMED_MARKER_REGEXP = new RegExp(
-	`(?:^|[\\s*])@(${MARKER_ALTERNATION})[ \\t]+([A-Za-z_$][\\w$]*)(?:[ \\t]+('?[A-Za-z_$][\\w$]*))?`,
-	"g"
-);
-
-// Rust's `'static`: a borrow that outlives the program, so nothing local may
-// satisfy it.
-const STATIC_LIFETIME = "'static";
+const {
+	MARKER_ALIASES,
+	MARKER_REGEXP,
+	NAMED_MARKER_REGEXP,
+	STATIC_LIFETIME,
+	marker
+} = require("../markers");
 
 // The lifetime of a returned borrow comes from the receiver rather than from a
 // parameter position.
@@ -227,12 +196,6 @@ const collectReferences = (scope, result) => {
 	for (const child of scope.childScopes) collectReferences(child, result);
 	return result;
 };
-
-/**
- * @param {string} alias marker as it was written
- * @returns {string} the spelling the rest of the rule uses
- */
-const marker = (alias) => /** @type {string} */ (MARKER_ALIASES.get(alias));
 
 /**
  * @param {Node} node node to locate
