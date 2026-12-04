@@ -10,25 +10,17 @@
  * reads markers shares one definition of what each spelling means.
  */
 
-// Every spelling of a marker, mapped to the one the tools use. `ref` and `mut`
-// are Rust's own keywords for the same two ideas, and the single letters are
-// there for inline markers, where a signature otherwise turns into more
-// comment than code.
+// Every spelling of a marker, mapped to the one the tools use: the full name,
+// or one letter (`bm` for `borrowMut`, which `b` already stands beside).
 const MARKER_ALIASES = new Map([
 	["b", "borrow"],
 	["bm", "borrowMut"],
 	["borrow", "borrow"],
 	["borrowMut", "borrowMut"],
-	["br", "borrow"],
-	["brm", "borrowMut"],
 	["m", "move"],
 	["move", "move"],
-	["mut", "borrowMut"],
-	["mv", "move"],
 	["o", "once"],
-	["once", "once"],
-	["ref", "borrow"],
-	["refMut", "borrowMut"]
+	["once", "once"]
 ]);
 
 // Longest first, so `borrowMut` is never read as `borrow` followed by `Mut`.
