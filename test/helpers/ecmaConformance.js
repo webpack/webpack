@@ -9,7 +9,18 @@
 const acorn = require("acorn");
 const { getTargetProperties } = require("../../lib/config/target");
 
-/** @import { ecmaVersion as acornEcmaVersion } from "acorn" */
+/** @import { AnyNode as AstNode, Program, SourceLocation, ecmaVersion as acornEcmaVersion } from "acorn" */
+/** @import { Compilation, Compiler, Configuration } from "../../" */
+
+/**
+ * @template N
+ * @typedef {N extends AstNode ? N[keyof N] : never} FieldOf
+ */
+/**
+ * A node or what one of its fields holds: a child node, a list of them, or
+ * a leaf such as a name, a flag or a location.
+ * @typedef {AstNode | FieldOf<AstNode>} AstValue
+ */
 
 /** @typedef {Record<string, boolean | undefined>} Environment */
 /**
@@ -44,14 +55,14 @@ const ES_VERSIONS = (() => {
  * Syntax `output.environment` states the availability of, by the shape the
  * parser gives it. A flag missing from here and from `NON_SYNTAX` below is a
  * flag nobody has classified, which `assertEveryFlagClassified` rejects.
- * @type {[string, (node: EXPECTED_ANY, inFunction: boolean) => boolean][]}
+ * @type {[string, (node: AstNode, inFunction: boolean) => boolean][]}
  */
 const SYNTAX = [
 	["arrowFunction", (node) => node.type === "ArrowFunctionExpression"],
 	[
 		"asyncFunction",
 		(node) =>
-			node.async === true ||
+			("async" in node && node.async === true) ||
 			node.type === "AwaitExpression" ||
 			(node.type === "ForOfStatement" && node.await === true)
 	],
@@ -75,7 +86,9 @@ const SYNTAX = [
 	["forOf", (node) => node.type === "ForOfStatement"],
 	[
 		"generator",
-		(node) => node.generator === true || node.type === "YieldExpression"
+		(node) =>
+			("generator" in node && node.generator === true) ||
+			node.type === "YieldExpression"
 	],
 	[
 		"logicalAssignment",
@@ -187,8 +200,8 @@ const FUNCTION_TYPES = new Set([
 ]);
 
 /**
- * @param {EXPECTED_ANY} node any AST node, array of them, or neither
- * @param {(node: EXPECTED_ANY, inFunction: boolean) => void} visit called once per node
+ * @param {AstValue} node any AST node, array of them, or neither
+ * @param {(node: AstNode, inFunction: boolean) => void} visit called once per node
  * @param {boolean=} inFunction the node sits inside a function
  */
 const walk = (node, visit, inFunction = false) => {
@@ -197,13 +210,20 @@ const walk = (node, visit, inFunction = false) => {
 		for (const child of node) walk(child, visit, inFunction);
 		return;
 	}
-	if (typeof node.type === "string") visit(node, inFunction);
+	// What is no node — a regex's `{ pattern, flags }`, a template's
+	// `{ raw, cooked }`, a RegExp — holds no node either.
+	if (!("type" in node) || typeof node.type !== "string") return;
+	visit(node, inFunction);
 	const nested = inFunction || FUNCTION_TYPES.has(node.type);
 	for (const key of Object.keys(node)) {
 		if (key === "type" || key === "loc" || key === "start" || key === "end") {
 			continue;
 		}
-		walk(node[key], visit, nested);
+		walk(
+			/** @type {AstValue} */ (node[/** @type {keyof AstNode} */ (key)]),
+			visit,
+			nested
+		);
 	}
 };
 
@@ -221,7 +241,7 @@ const FragmentParser = acorn.Parser.extend(
  * @param {string} code generated JavaScript
  * @param {"script" | "module"} sourceType how the target loads it
  * @param {number | "latest"} ecmaVersion version to hold it to
- * @returns {EXPECTED_ANY} the program
+ * @returns {Program} the program
  */
 const parse = (code, sourceType, ecmaVersion) =>
 	FragmentParser.parse(code, {
@@ -261,7 +281,7 @@ const checkEcmaConformance = ({ code, environment, sourceType = "script" }) => {
 		for (const [flag, matches] of SYNTAX) {
 			if (environment[flag] === false && matches(node, inFunction)) {
 				violations.push(
-					`${node.loc.start.line}:${node.loc.start.column} ${node.type} needs output.environment.${flag}`
+					`${/** @type {SourceLocation} */ (node.loc).start.line}:${/** @type {SourceLocation} */ (node.loc).start.column} ${node.type} needs output.environment.${flag}`
 				);
 			}
 		}
@@ -289,7 +309,7 @@ const JAVASCRIPT_ASSET = /\.[cm]?js$/;
  * finish, so no case has to opt in. Whole assets only when `assets` is set,
  * because an asset also carries the case's own sources, which are only held to
  * the target's environment where the case says they were written for it.
- * @param {EXPECTED_ANY[]} optionsArr the configs about to be compiled
+ * @param {Configuration[]} optionsArr the configs about to be compiled
  * @param {{ assets?: boolean }=} options what to collect
  * @returns {Map<string, Subject>} filled as each build renders
  */
@@ -302,14 +322,18 @@ const collectGeneratedCode = (optionsArr, options = {}) => {
 	for (const [index, config] of optionsArr.entries()) {
 		if (!config.plugins) config.plugins = [];
 		config.plugins.push({
-			apply(/** @type {EXPECTED_ANY} */ compiler) {
+			apply(/** @type {Compiler} */ compiler) {
 				compiler.hooks.compilation.tap(
 					"EcmaConformance",
-					(/** @type {EXPECTED_ANY} */ compilation) => {
+					(/** @type {Compilation} */ compilation) => {
 						// After processing: the hash is final, so a runtime module that
 						// embeds it has generated its real code by now.
 						compilation.hooks.afterProcessAssets.tap("EcmaConformance", () => {
-							const { environment, module } = compilation.outputOptions;
+							const { module } = compilation.outputOptions;
+							// Read by flag name, as `getTargetProperties` lists them.
+							const environment = /** @type {Environment} */ (
+								compilation.outputOptions.environment
+							);
 							const sourceType = module === true ? "module" : "script";
 							// Read here rather than from the stats: `name` is a property
 							// of the warning object and the stats factory drops it.
@@ -375,6 +399,7 @@ const collectGeneratedCode = (optionsArr, options = {}) => {
 const reportEcmaConformance = (subjects, expected = []) => {
 	/** @type {string[]} */
 	const lines = [];
+	/** @type {Set<RegExp>} */
 	const matched = new Set();
 	for (const subject of subjects) {
 		for (const violation of checkEcmaConformance(subject)) {

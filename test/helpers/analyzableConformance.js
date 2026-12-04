@@ -12,6 +12,17 @@ const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 /** @import Chunk from "../../lib/graph/Chunk.js" */
 /** @import Compilation from "../../lib/Compilation.js" */
 /** @import Module from "../../lib/module/Module.js" */
+/** @import { AnyNode as AstNode } from "acorn" */
+
+/**
+ * @template N
+ * @typedef {N extends AstNode ? N[keyof N] : never} FieldOf
+ */
+/**
+ * A node or what one of its fields holds: a child node, a list of them, or
+ * a leaf such as a name, a flag or a location.
+ * @typedef {AstNode | FieldOf<AstNode>} AstValue
+ */
 
 const JS_ASSET = /\.[cm]?js$/;
 // A specifier naming a place rather than a package: what webpack emitted is
@@ -27,8 +38,8 @@ const HAS_SCHEME = /^(?:[a-z][a-z0-9+\-.]*:|\/\/)/i;
 
 /**
  * Visits every node of an AST, arrays and nested objects included.
- * @param {EXPECTED_ANY} node any AST node, array of them, or neither
- * @param {(node: EXPECTED_ANY) => void} visit called once per node
+ * @param {AstValue} node any AST node, array of them, or neither
+ * @param {(node: AstNode) => void} visit called once per node
  * @returns {void}
  */
 const walk = (node, visit) => {
@@ -37,12 +48,18 @@ const walk = (node, visit) => {
 		for (const child of node) walk(child, visit);
 		return;
 	}
-	if (typeof node.type === "string") visit(node);
+	// What is no node — a regex's `{ pattern, flags }`, a template's
+	// `{ raw, cooked }`, a RegExp — holds no node either.
+	if (!("type" in node) || typeof node.type !== "string") return;
+	visit(node);
 	for (const key of Object.keys(node)) {
 		if (key === "type" || key === "loc" || key === "start" || key === "end") {
 			continue;
 		}
-		walk(node[key], visit);
+		walk(
+			/** @type {AstValue} */ (node[/** @type {keyof AstNode} */ (key)]),
+			visit
+		);
 	}
 };
 
@@ -50,18 +67,20 @@ const walk = (node, visit) => {
  * The string a `new URL(…, import.meta.url)` names, or nothing where it is built
  * rather than written out. Only that base is read: against any other one the
  * name says nothing about where the file this output emitted sits.
- * @param {EXPECTED_ANY} node the node to read
+ * @param {AstNode} node the node to read
  * @returns {string | undefined} the specifier
  */
 const urlSpecifierOf = (node) => {
 	if (node.type !== "NewExpression") return;
-	if (!node.callee || node.callee.name !== "URL") return;
+	const { callee } = node;
+	if (!callee || !("name" in callee) || callee.name !== "URL") return;
 	const [specifier, base] = node.arguments;
 	if (node.arguments.length !== 2) return;
 	if (!specifier || specifier.type !== "Literal") return;
 	if (typeof specifier.value !== "string") return;
 	if (!base || base.type !== "MemberExpression") return;
-	if (base.property.name !== "url") return;
+	const { property } = base;
+	if (!("name" in property) || property.name !== "url") return;
 	// `new.target` is a meta property too, so the two names are what tells the
 	// base a module url apart from one that says nothing about this output.
 	const { object } = base;
@@ -72,7 +91,7 @@ const urlSpecifierOf = (node) => {
 
 /**
  * The specifier an import node names, where it is written out rather than built.
- * @param {EXPECTED_ANY} node the node to read
+ * @param {AstNode} node the node to read
  * @returns {string | undefined} the specifier
  */
 const importSpecifierOf = (node) => {
@@ -95,7 +114,7 @@ const importSpecifierOf = (node) => {
  * @returns {string[] | undefined} every literal specifier it holds
  */
 const literalSpecifiersOf = (code) => {
-	/** @type {EXPECTED_ANY} */
+	/** @type {AstNode} */
 	let ast;
 	try {
 		ast = acorn.parse(code, {
@@ -386,6 +405,7 @@ const checkAnalyzableConformance = (compilation) => {
 const reportAnalyzableConformance = (subjects, expected = []) => {
 	/** @type {string[]} */
 	const lines = [];
+	/** @type {Set<RegExp>} */
 	const matched = new Set();
 	for (const { compilation, name } of subjects) {
 		for (const finding of checkAnalyzableConformance(compilation)) {

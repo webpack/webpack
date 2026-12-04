@@ -5,9 +5,14 @@ const { fileURLToPath, pathToFileURL } = require("url");
 const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 
 /** @typedef {{ terminate(): Promise<number> }} LiveWorker */
+/**
+ * A message the worker thread exchanges; `worker_threads` takes any value
+ * structured clone copies.
+ * @typedef {Parameters<import("worker_threads").Worker["postMessage"]>[0]} MessageData
+ */
 
 const LIVE = Symbol.for("webpack.test.fakeWorkers");
-/** @type {EXPECTED_ANY} */
+/** @type {typeof global & Record<symbol, Set<LiveWorker> | undefined>} */
 const testGlobal = global;
 
 // On the test file's global, so a copy of this module loaded after
@@ -178,12 +183,12 @@ if (${options.type === "module"}) {
 			};
 			this.worker.on("error", this._onerror);
 
-			/** @type {((data: unknown) => void) | undefined} */
+			/** @type {((data: MessageData) => void) | undefined} */
 			this._onmessage = undefined;
 		}
 
 		// eslint-disable-next-line accessor-pairs
-		set onmessage(/** @type {(event: { data: unknown }) => void} */ value) {
+		set onmessage(/** @type {(event: { data: MessageData }) => void} */ value) {
 			if (this._onmessage) this.worker.off("message", this._onmessage);
 			this.worker.on(
 				"message",
@@ -195,7 +200,7 @@ if (${options.type === "module"}) {
 			);
 		}
 
-		postMessage(/** @type {unknown} */ data) {
+		postMessage(/** @type {MessageData} */ data) {
 			this.worker.postMessage(data);
 		}
 

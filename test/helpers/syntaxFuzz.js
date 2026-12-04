@@ -62,7 +62,7 @@ const numberFrom = (value, fallback) => {
 const findingName = ({ preset, report }) => `${report.relation} [${preset}]`;
 
 /**
- * @param {unknown} error what a source threw outside any relation
+ * @param {ThrownValue} error what a source threw outside any relation
  * @returns {string} the first line of its message, which one issue files
  */
 const crashName = (error) => {
@@ -180,7 +180,7 @@ const printedLines = (syntax, source, { label, preset }) => {
 /**
  * @param {SyntaxInvariants} syntax the syntax's answers
  * @param {string} source the shrunk source that broke the invariants
- * @param {unknown} error what the property threw on it
+ * @param {ThrownValue} error what the property threw on it
  * @param {number} seed the seed the run took
  * @returns {string} a Markdown report showing the source and what broke
  */

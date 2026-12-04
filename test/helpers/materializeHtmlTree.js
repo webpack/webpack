@@ -44,6 +44,7 @@ const {
  * @returns {number[]} its children, read one by one through the path
  */
 const childrenOf = (ref) => {
+	/** @type {number[]} */
 	const out = [];
 	for (let i = 0, c = A.child(0, ref); c !== 0; c = A.child(++i, ref)) {
 		out.push(c);

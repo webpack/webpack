@@ -41,6 +41,9 @@ const {
 } = require("./relations");
 
 /** @typedef {import("../../../lib/css/syntax-parser").CssPrintOptions} CssPrintOptions */
+/** @typedef {import("../../../lib/css/syntax-parser").CssPath} CssPath */
+/** @typedef {import("../../../lib/css/syntax-tokenizer").MutableToken} MutableToken */
+/** @typedef {import("../../../tooling/compare-tools-harness").PackageLoader<import("../../../tooling/compare-css-tools").CssPackages>} CssPackageLoader */
 /** @typedef {import("../../../lib/css/syntax-parser").CssTransformOptions} CssTransformOptions */
 
 /** @type {CssPrintOptions} */
@@ -299,7 +302,7 @@ const cssNodeRuns = (css) => {
 	// than a second descent.
 	/** @type {number[]} */
 	const held = [0];
-	/** @type {Record<number, { enter: () => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: () => void, exit: (nodePath: CssPath) => void }>} */
 	const visitors = {};
 	for (const type of Object.values(NodeType)) {
 		visitors[type] = {
@@ -425,7 +428,7 @@ const cssSlices = (css) => {
  */
 const cssPurityDigest = (css, print) => {
 	const digest = hasher();
-	/** @type {Record<number, { enter: () => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: () => void, exit: (nodePath: CssPath) => void }>} */
 	const visitors = {};
 	const read = (
 		/** @type {import("../../../lib/css/syntax-parser").CssPath} */ nodePath
@@ -503,7 +506,7 @@ const preprocess = (text) =>
  * One token's value as the parser resolves it.
  * @param {number} type which token it is
  * @param {string} written the token as the source spelled it
- * @param {EXPECTED_ANY} token the token, for a dimension's unit
+ * @param {MutableToken} token the token, for a dimension's unit
  * @returns {string} its value
  */
 const canonicalToken = (type, written, token) => {
@@ -580,7 +583,7 @@ const opaqueDeclarationRanges = (css) => {
 	// condition nested in it.
 	/** @type {string[]} */
 	const atRules = [];
-	/** @type {Record<number, { enter: (nodePath: EXPECTED_ANY) => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: (nodePath: CssPath) => void, exit: (nodePath: CssPath) => void }>} */
 	const visitors = {
 		[NodeType.AtRule]: {
 			enter: (nodePath) => {
@@ -1057,7 +1060,9 @@ const agreementReports = (css) => {
 		// Lazily: the comparison script reads this file as it loads.
 		const { CACHE, TREE_READERS } = require("../../../tooling/compare-css-tools");
 		try {
-			loaderFor(CACHE)("css-tree");
+			/** @type {CssPackageLoader} */
+			const load = loaderFor(CACHE);
+			load("css-tree");
 			agreementReaders = {
 				reference: /** @type {(css: string) => TreeEvents} */ (
 					TREE_READERS.get("css-tree")
@@ -1138,7 +1143,7 @@ const cssMeaning = (css) => {
 	// Whether each open node reads its whitespace, which a selector does.
 	/** @type {boolean[]} */
 	const spaced = [false];
-	/** @type {Record<number, { enter: (nodePath: EXPECTED_ANY) => void, exit: (nodePath: EXPECTED_ANY) => void }>} */
+	/** @type {Record<number, { enter: (nodePath: CssPath) => void, exit: (nodePath: CssPath) => void }>} */
 	const visitors = {};
 	for (const type of Object.values(NodeType)) {
 		visitors[type] = {
@@ -1174,7 +1179,7 @@ const cssMeaning = (css) => {
 };
 
 /**
- * @param {EXPECTED_ANY} nodePath the node leaving the walk
+ * @param {CssPath} nodePath the node leaving the walk
  * @param {number} kind its type
  * @param {number} children how many parts it holds
  * @returns {string} what it says, its parts aside
