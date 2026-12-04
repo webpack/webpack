@@ -4710,6 +4710,47 @@ describe("printing again what the one pass printed", () => {
 		const once = minifyOnePass(source, options).code;
 		expect(runProgram(`"use strict";${once}`)).toBe("m\nend");
 	});
+	it("should inline a function whose `if` a known test decides, keeping what the test runs", () => {
+		const options = {
+			compress: {},
+			mangle: true,
+			module: true,
+			sourceType: /** @type {const} */ ("module"),
+			toplevel: true
+		};
+		const name =
+			"printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from";
+		/** @type {string[]} */
+		const alone = [];
+		for (const [suffix, expected] of [
+			// A sequence test ending in a constant picks the `return`.
+			["", "k((g(),1));"],
+			// A call printing as such a sequence too.
+			["-2", "k((g(),1));"],
+			// Known false, it picks the `else`; what runs first is items.
+			["-3", "k((g(),f(),y()));"],
+			// Called twice, the function stays, its `?:` folding.
+			["-4", "function n(){return g(),1}k(n()),k(n());"],
+			["-5", "function n(){return g(),f(),a,b}k(n()),k(n());"],
+			// A sequence an arrow runs first is items of the call's.
+			["-6", "k((g(),f(),1));"]
+		]) {
+			const once = minifyOnePass(
+				fixture("javascript", name + suffix),
+				options
+			).code;
+			expect(once).toBe(expected);
+			expect(minifyOnePass(once, options).code).toBe(once);
+			alone.push(once);
+		}
+		// What one run noted reads nothing of the next run's.
+		expect(
+			minifyOnePass(fixture("javascript", `${name}-4`), options).code
+		).toBe(alone[3]);
+		expect(minifyOnePass(fixture("javascript", name), options).code).toBe(
+			alone[0]
+		);
+	});
 });
 
 describe("folding a `var` set after calls", () => {

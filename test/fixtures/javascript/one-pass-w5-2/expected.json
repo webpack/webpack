@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: under `toplevel`, the function moved into its one call prints as an arrow called in place, `(()=>1)()`, which a second pass folds to its value"
-	},
-	{
-		"relation": "second pass",
-		"contains": "(()=>1)());",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]
