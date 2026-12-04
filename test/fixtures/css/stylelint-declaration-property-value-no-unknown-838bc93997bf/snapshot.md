@@ -1,0 +1,27 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,4] ident[4,15] colon[15,16] whitespace[16,17] function[17,22|17,21] number[22,25]number whitespace[25,26] delim[26,27] whitespace[27,28] number[28,31]number right-parenthesis[31,32] semicolon[32,33] whitespace[33,34] right-curly-bracket[34,35] end=35
+```
+
+## parses: tree
+
+```
+Stylesheet[0,35]
+  rules: QualifiedRule[0,35] block[2,35]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    declarations: Declaration[4,32] name="line-height" name[4,15] value[17,32]
+      value: Function[17,32] name="calc" name[17,21]
+        value[0]: Number[22,25] value=1.5 value[22,25]
+        value[1]: Whitespace[25,26] value=" "
+        value[2]: Delim[26,27] value="*"
+        value[3]: Whitespace[27,28] value=" "
+        value[4]: Number[28,31] value=1.2 value[28,31]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{line-height:1.8}
+```

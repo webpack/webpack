@@ -1,0 +1,22 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,3] colon[3,4] dimension[4,6|4,5|5,6]integer number[6,8]integer right-curly-bracket[8,9] end=9
+```
+
+## parses: tree
+
+```
+Stylesheet[0,9]
+  rules: QualifiedRule[0,9] block[1,9]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,8] name="p" name[2,3] value[4,8]
+      value[0]: Dimension[4,6] name="n" value=2 integer name[5,6] value[4,5]
+      value[1]: Number[6,8] value=1 integer value[6,8]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{p:2n 1}
+```

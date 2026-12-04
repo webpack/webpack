@@ -1,0 +1,35 @@
+## tokenizes: tokens
+
+```
+try[0,3] {[4,5] name[6,12] ([12,13] )[13,14] ;[14,15] }[16,17] catch[18,23] ([24,25] name[25,26] )[26,27] {[28,29] name[30,33] ([33,34] name[34,35] )[35,36] }[37,38] end=39
+```
+
+## parses: tree
+
+```
+Program[0,39] sourceType="module"
+  body: TryStatement[0,38]
+    block: BlockStatement[4,17]
+      body: ExpressionStatement[6,15]
+        expression: CallExpression[6,14]
+          callee: Identifier[6,12] name="doThat"
+    handler: CatchClause[18,38]
+      param: Identifier[25,26] name="e"
+      body: BlockStatement[28,38]
+        body: ExpressionStatement[30,36]
+          expression: CallExpression[30,36]
+            callee: Identifier[30,33] name="say"
+            arguments: Identifier[34,35] name="e"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+try{doThat()}catch(e){say(e)}
+```

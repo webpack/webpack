@@ -16,6 +16,7 @@ const {
 	printOptions,
 	readPrint,
 	readRun,
+	saveFixtureSnapshots,
 	snapshotEntries,
 	snapshotOf,
 	snapshotOfPieces,
@@ -155,6 +156,7 @@ const PRINTERS = {
 // and held to the parser's and printer's own relations; a new fixture needs no
 // code.
 describe("HTML syntax — invariants", () => {
+	afterAll(saveFixtureSnapshots);
 	const all = fixtures("html");
 	// Launched by the first marked set only, so a run marking none opens none.
 	const renders = renderBehavior("html");
@@ -172,7 +174,9 @@ describe("HTML syntax — invariants", () => {
 	} of all) {
 		describe(name, () => {
 			it("tokenizes", () => {
-				expect(snapshotOf(source, tokenLine(source))).toMatchSnapshot("tokens");
+				snapshotEntries(dir, [
+					["tokens", snapshotOf(source, tokenLine(source))]
+				]);
 			});
 
 			it("parses", () => {
@@ -183,7 +187,7 @@ describe("HTML syntax — invariants", () => {
 						errors.push(tokenText(severity, [start, end], `:${code}`));
 					}
 				});
-				snapshotEntries([
+				snapshotEntries(dir, [
 					[
 						"tree",
 						snapshotOfPieces(source, (write) => {
@@ -198,14 +202,14 @@ describe("HTML syntax — invariants", () => {
 				"prints %s",
 				async (_title, one) => {
 					if (declaresPrint(one)) {
-						snapshotEntries(await readPrint(PRINTERS, dir, source, one));
+						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
 					const { options: given, log } = printOptions(one);
 					const { code } = /** @type {{ code: string }} */ (
 						new SourceProcessor().process(source, given)
 					);
-					snapshotEntries([
+					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
 						[
 							"offers",
@@ -217,7 +221,7 @@ describe("HTML syntax — invariants", () => {
 
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
-					snapshotEntries(readRun(ENTRIES, source, run));
+					snapshotEntries(dir, readRun(ENTRIES, source, run));
 				});
 			}
 

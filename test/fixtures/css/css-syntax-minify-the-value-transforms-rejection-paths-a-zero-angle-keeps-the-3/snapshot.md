@@ -1,0 +1,28 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,11] colon[11,12] function[12,21|12,20] number[21,22]integer comma[22,23] number[23,24]integer comma[24,25] number[25,26]integer comma[26,27] dimension[27,31|27,28|28,31]integer right-parenthesis[31,32] right-curly-bracket[32,33] end=33
+```
+
+## parses: tree
+
+```
+Stylesheet[0,33]
+  rules: QualifiedRule[0,33] block[1,33]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,32] name="transform" name[2,11] value[12,32]
+      value: Function[12,32] name="rotate3d" name[12,20]
+        value[0]: Number[21,22] value=0 integer value[21,22]
+        value[1]: Comma[22,23] value=","
+        value[2]: Number[23,24] value=0 integer value[23,24]
+        value[3]: Comma[24,25] value=","
+        value[4]: Number[25,26] value=2 integer value[25,26]
+        value[5]: Comma[26,27] value=","
+        value[6]: Dimension[27,31] name="deg" value=0 integer name[28,31] value[27,28]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{transform:rotate3d(0,0,2,0deg)}
+```

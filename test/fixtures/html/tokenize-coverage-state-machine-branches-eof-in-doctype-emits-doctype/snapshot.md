@@ -1,0 +1,27 @@
+## tokenizes: tokens
+
+```
+error[9,9]:eof-in-doctype doctype[0,9|-1,-1|-1,-1|-1,-1]! end=9
+```
+
+## parses: tree
+
+```
+Document[0,0]
+  childNodes[0]: Doctype[0,9]
+  childNodes[1]: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+```
+
+## parses: errors
+
+```
+error[9,9]:eof-in-doctype warning[0,9]:unknown-doctype
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!DOCTYPE
+```

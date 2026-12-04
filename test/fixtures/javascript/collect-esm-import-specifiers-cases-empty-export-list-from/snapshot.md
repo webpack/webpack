@@ -1,0 +1,25 @@
+## tokenizes: tokens
+
+```
+export[0,6] {[7,8] }[8,9] name[10,14] string[15,20|16,19]="./a" ;[20,21] end=21
+```
+
+## parses: tree
+
+```
+Program[0,21] sourceType="module"
+  body: ExportNamedDeclaration[0,21]
+    source: Literal[15,20] value="./a" raw="\"./a\""
+```
+
+## parses: script
+
+```
+undefined
+```
+
+## prints {"mode":"minify"}: code
+
+```
+export{}from"./a";
+```

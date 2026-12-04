@@ -1,0 +1,30 @@
+## tokenizes: tokens
+
+```
+name[0,1] :[1,2] {[2,3] for[3,6] ([6,7] ;[7,8] ;[8,9] )[9,10] {[10,11] name[11,12] ;[12,13] }[13,14] }[14,15] end=15
+```
+
+## parses: tree
+
+```
+Program[0,15] sourceType="module"
+  body: LabeledStatement[0,15]
+    label: Identifier[0,1] name="a"
+    body: BlockStatement[2,15]
+      body: ForStatement[3,14]
+        body: BlockStatement[10,14]
+          body: ExpressionStatement[11,13]
+            expression: Identifier[11,12] name="x"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a:{for(;;){x}}
+```

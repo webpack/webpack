@@ -1,0 +1,22 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,4] ident[4,14] colon[14,15] whitespace[15,16] url[16,22|20,21] semicolon[22,23] whitespace[23,24] right-curly-bracket[24,25] end=25
+```
+
+## parses: tree
+
+```
+Stylesheet[0,25]
+  rules: QualifiedRule[0,25] block[2,25]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    declarations: Declaration[4,22] name="background" name[4,14] value[16,22]
+      value: Url[16,22] value=":" value[20,21]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{background:url(:)}
+```

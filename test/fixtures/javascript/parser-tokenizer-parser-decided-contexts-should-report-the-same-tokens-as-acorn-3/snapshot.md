@@ -1,0 +1,32 @@
+## tokenizes: tokens
+
+```
+function[0,8] *[8,9] name[10,11] ([11,12] )[12,13] {[14,15] name[16,21] regexp[22,27|23,25|26,27]=/re/g ;[27,28] name[29,34] {[35,36] }[36,37] }[38,39] end=39
+```
+
+## parses: tree
+
+```
+Program[0,39] sourceType="module"
+  body: FunctionDeclaration[0,39] generator
+    id: Identifier[10,11] name="g"
+    body: BlockStatement[14,39]
+      body[0]: ExpressionStatement[16,28]
+        expression: YieldExpression[16,27]
+          argument: Literal[22,27] raw="/re/g"
+      body[1]: ExpressionStatement[29,34]
+        expression: YieldExpression[29,34]
+      body[2]: BlockStatement[35,37]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function*g(){yield/re/g;yield;{}}
+```

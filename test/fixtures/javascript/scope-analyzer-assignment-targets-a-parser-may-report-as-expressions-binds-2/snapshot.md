@@ -1,0 +1,31 @@
+## tokenizes: tokens
+
+```
+[[0,1] {[1,2] name[3,4] }[5,6] ][6,7] =[8,9] name[10,11] ;[11,12] end=12
+```
+
+## parses: tree
+
+```
+Program[0,12] sourceType="module"
+  body: ExpressionStatement[0,12]
+    expression: AssignmentExpression[0,11] operator="="
+      left: ArrayPattern[0,7]
+        elements: ObjectPattern[1,6]
+          properties: Property[3,4] shorthand kind="init"
+            key: Identifier[3,4] name="a"
+            value: Identifier[3,4] name="a"
+      right: Identifier[10,11] name="b"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+[{a}]=b;
+```

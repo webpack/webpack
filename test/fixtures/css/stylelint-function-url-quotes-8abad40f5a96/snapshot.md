@@ -1,0 +1,28 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,4] ident[4,20] colon[20,21] whitespace[21,22] url[22,34|26,33] comma[34,35] whitespace[35,36] url[36,48|40,47] comma[48,49] whitespace[49,50] url[50,62|54,61] semicolon[62,63] whitespace[63,64] right-curly-bracket[64,65] end=65
+```
+
+## parses: tree
+
+```
+Stylesheet[0,65]
+  rules: QualifiedRule[0,65] block[2,65]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    declarations: Declaration[4,62] name="background-image" name[4,20] value[22,62]
+      value[0]: Url[22,34] value="foo.css" value[26,33]
+      value[1]: Comma[34,35] value=","
+      value[2]: Whitespace[35,36] value=" "
+      value[3]: Url[36,48] value="bar.css" value[40,47]
+      value[4]: Comma[48,49] value=","
+      value[5]: Whitespace[49,50] value=" "
+      value[6]: Url[50,62] value="baz.css" value[54,61]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{background-image:url(foo.css),url(bar.css),url(baz.css)}
+```

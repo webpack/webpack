@@ -1,0 +1,29 @@
+## tokenizes: tokens
+
+```
+class[0,5] name[6,7] {[8,9] [[10,11] name[11,16] ][16,17] =[18,19] name[20,25] }[26,27] end=27
+```
+
+## parses: tree
+
+```
+Program[0,27] sourceType="module"
+  body: ClassDeclaration[0,27]
+    id: Identifier[6,7] name="C"
+    body: ClassBody[8,27]
+      body: PropertyDefinition[10,25] computed
+        key: Identifier[11,16] name="fname"
+        value: Identifier[20,25] name="value"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+class C{[fname]=value}
+```

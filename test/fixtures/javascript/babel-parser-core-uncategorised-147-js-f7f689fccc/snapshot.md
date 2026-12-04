@@ -1,0 +1,26 @@
+## tokenizes: tokens
+
+```
+!/~[0,1] name[1,2] end=2
+```
+
+## parses: tree
+
+```
+Program[0,2] sourceType="module"
+  body: ExpressionStatement[0,2]
+    expression: UnaryExpression[0,2] prefix operator="!"
+      argument: Identifier[1,2] name="x"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+!x;
+```

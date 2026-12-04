@@ -1,0 +1,27 @@
+## tokenizes: tokens
+
+```
+function[0,8] name[9,10] ([10,11] )[11,12] {[13,14] comment[19,31|21,29|19,21]/* debugger[36,44] ;[44,45] comment[50,61|52,59|50,52]/* }[62,63] end=64
+```
+
+## parses: tree
+
+```
+Program[0,64] sourceType="module"
+  body: FunctionDeclaration[0,63]
+    id: Identifier[9,10] name="a"
+    body: BlockStatement[13,63]
+      body: DebuggerStatement[36,45]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function a(){debugger}
+```

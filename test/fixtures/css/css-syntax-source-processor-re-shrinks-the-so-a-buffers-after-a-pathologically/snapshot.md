@@ -1,0 +1,21 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,3] colon[3,4] number[4,5]integer right-curly-bracket[5,6] end=6
+```
+
+## parses: tree
+
+```
+Stylesheet[0,6]
+  rules: QualifiedRule[0,6] block[1,6]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,5] name="c" name[2,3] value[4,5]
+      value: Number[4,5] value=1 integer value[4,5]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{c:1}
+```

@@ -1,0 +1,59 @@
+## tokenizes: tokens
+
+```
+length 6186947, sha256 69458b05c24aeba8
+open[0,5|1,4] open[5,14|6,13] open[14,17|15,16] open[17,20|18,19] text[20,21] close[21,25|23,24] close[25,29|27,28] open[29,32|30,31] open[32,35|33,34] text[35,36] close[36,40|38,39] close[40,44|42,43
+…
+e[600010,600014|600012,600013] close[600014,600024|600016,600023] close[600024,600030|600026,600029] open[600030,600033|600031,600032] text[600033,600038] close[600038,600042|600040,600041] end=600042
+```
+
+## parses: tree
+
+```
+length 13866596, sha256 c71090a1980825ea
+Document[0,0]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+      childNodes[0]: Element[0,600030] name="div" name[1,4]
+…
+="x"
+      childNodes[1]: Element[600030,600042] name="p" name[600031,600032] content[600033,600038] startTag[600030,600033] endTag[600038,600042]
+        childNodes: Text[600033,600038] value="after"
+```
+
+## parses: errors
+
+```
+warning[0,5]:expected-doctype-but-got-start-tag
+```
+
+## prints {"mode":"minify"}: code
+
+```
+length 440038, sha256 e23e24ee414156fa
+<div><section><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b
+…
+<p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b></section></div><p>after
+```
+
+## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"logged"}}: visits
+
+```
++html
++head
+-head
++body
++div
+-div
++p
+-p
+-body
+-html
+```
+
+## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"logged"}}: check
+
+```
+{"asserted":[["+html","+head","-head","+body","+div","-div","+p","-p","-body","-html"]]}
+```

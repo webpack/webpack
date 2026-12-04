@@ -1,0 +1,28 @@
+## tokenizes: tokens
+
+```
+do[0,2] name[3,7] ([7,8] )[8,9] ;[9,10] while[11,16] ([17,18] true[18,22] )[22,23] end=23
+```
+
+## parses: tree
+
+```
+Program[0,23] sourceType="module"
+  body: DoWhileStatement[0,23]
+    body: ExpressionStatement[3,10]
+      expression: CallExpression[3,9]
+        callee: Identifier[3,7] name="keep"
+    test: Literal[18,22] value=true raw="true"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+do{keep()}while(true);
+```

@@ -1,0 +1,29 @@
+## tokenizes: tokens
+
+```
+([5,6] {[6,7] name[13,24] ([24,25] )[25,26] {[27,28] }[34,35] }[40,41] )[41,42] end=42
+```
+
+## parses: tree
+
+```
+Program[0,42] sourceType="module"
+  body: ExpressionStatement[5,42]
+    expression: ObjectExpression[6,41]
+      properties: Property[13,35] method kind="init"
+        key: Identifier[13,24] name="constructor"
+        value: FunctionExpression[24,35]
+          body: BlockStatement[27,35]
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+({constructor(){}});
+```

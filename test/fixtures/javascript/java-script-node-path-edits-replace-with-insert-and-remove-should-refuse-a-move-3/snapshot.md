@@ -1,0 +1,30 @@
+## tokenizes: tokens
+
+```
+name[0,1] ([1,2] name[2,3] )[3,4] ;[4,5] name[5,6] ([6,7] )[7,8] ;[8,9] end=9
+```
+
+## parses: tree
+
+```
+Program[0,9] sourceType="module"
+  body[0]: ExpressionStatement[0,5]
+    expression: CallExpression[0,4]
+      callee: Identifier[0,1] name="f"
+      arguments: Identifier[2,3] name="a"
+  body[1]: ExpressionStatement[5,9]
+    expression: CallExpression[5,8]
+      callee: Identifier[5,6] name="g"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+f(a);g();
+```

@@ -1,0 +1,26 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-square-bracket[1,2] ident[2,7] delim[7,8] string[8,30|9,29] right-square-bracket[30,31] whitespace[31,32] left-curly-bracket[32,33] whitespace[33,34] ident[34,39] colon[39,40] whitespace[40,41] ident[41,45] semicolon[45,46] whitespace[46,47] right-curly-bracket[47,48] end=48
+```
+
+## parses: tree
+
+```
+Stylesheet[0,48]
+  rules: QualifiedRule[0,48] block[32,48]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: SimpleBlock[1,31] value="["
+      value[0]: Ident[2,7] value="title"
+      value[1]: Delim[7,8] value="="
+      value[2]: String[8,30] value="irregular whitespace" value[9,29]
+    prelude[2]: Whitespace[31,32] value=" "
+    declarations: Declaration[34,45] name="color" name[34,39] value[41,45]
+      value: Ident[41,45] value="pink"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a[title=irregular whitespace]{color:pink}
+```

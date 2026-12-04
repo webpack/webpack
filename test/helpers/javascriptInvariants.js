@@ -10,6 +10,7 @@ const {
 	printOptions,
 	readPrint,
 	readRun,
+	saveFixtureSnapshots,
 	snapshotEntries,
 	snapshotOf,
 	snapshotText,
@@ -324,6 +325,7 @@ const describeFixtures = (shard) => {
 	// printed and held to the parser's and printer's own relations; a new fixture
 	// needs no code.
 	describe("JavaScript syntax — invariants", () => {
+		afterAll(saveFixtureSnapshots);
 		for (const {
 			name,
 			dir,
@@ -342,12 +344,15 @@ const describeFixtures = (shard) => {
 					: describe;
 			register(name, () => {
 				it("tokenizes", () => {
-					expect(
-						snapshotOf(
-							source,
-							tokenLine(source, { sourceType: sourceTypeOf(source) })
-						)
-					).toMatchSnapshot("tokens");
+					snapshotEntries(dir, [
+						[
+							"tokens",
+							snapshotOf(
+								source,
+								tokenLine(source, { sourceType: sourceTypeOf(source) })
+							)
+						]
+					]);
 				});
 
 				it("parses", () => {
@@ -392,14 +397,14 @@ const describeFixtures = (shard) => {
 							)
 						]);
 					}
-					snapshotEntries(entries);
+					snapshotEntries(dir, entries);
 				});
 
 				it.each(options.map((one) => [JSON.stringify(one), one]))(
 					"prints %s",
 					async (_title, one) => {
 						if (declaresPrint(one)) {
-							snapshotEntries(await readPrint(PRINTERS, dir, source, one));
+							snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
 							return;
 						}
 						const { options: given, log } = printOptions(one);
@@ -409,7 +414,7 @@ const describeFixtures = (shard) => {
 									new SourceProcessor().process(source, given)
 								).code
 						);
-						snapshotEntries([
+						snapshotEntries(dir, [
 							["code", snapshotOf(source, snapshotText(code))],
 							[
 								"offers",
@@ -421,7 +426,7 @@ const describeFixtures = (shard) => {
 
 				for (const run of parses) {
 					it(`parses ${JSON.stringify(run)}`, () => {
-						snapshotEntries(readRun(ENTRIES, source, run));
+						snapshotEntries(dir, readRun(ENTRIES, source, run));
 					});
 				}
 

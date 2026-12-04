@@ -3,6 +3,7 @@
 const { createHash } = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const { diff } = require("jest-diff");
 const { namedRenderer } = require("./embeddedRenderers");
 
 const FIXTURES = path.join(__dirname, "..", "fixtures");
@@ -1495,22 +1496,245 @@ const readPrint = async (printers, dir, source, set) => {
 	]);
 };
 
+/** The file in a fixture's directory that holds its snapshot entries. */
+const SNAPSHOT_FILE = "snapshot.md";
+
 /**
- * Snapshots each of a test's values under its label, leaving an empty one
- * out: an entry's key names what it holds, and a missing one reads as empty.
- * @see TESTING_DOCS.md#snapshot-entries for what each label holds
- * @param {SnapshotEntry[]} entries the labeled values, in order
- * @returns {void}
+ * A fixture's snapshot file: the entries read from it, those this run wrote,
+ * and the tests that wrote them.
+ * @typedef {object} FixtureSnapshot
+ * @property {string} file its path
+ * @property {Map<string, string>} saved the entries the file holds, by key
+ * @property {Map<string, string>} written the entries this run wrote, by key
+ * @property {Set<string>} tests the tests that ran, by their name inside the fixture
+ * @property {boolean} dirty whether the file must be written again
  */
-const snapshotEntries = (entries) => {
+
+/**
+ * What a test reaches of Jest's snapshot state for its own file.
+ * @typedef {object} JestSnapshotCounters
+ * @property {"all" | "new" | "none"} _updateSnapshot what `-u`, `--ci` or neither asks for
+ * @property {number} added entries written for the first time
+ * @property {number} matched entries matching their snapshot
+ * @property {number} unmatched entries differing from their snapshot
+ * @property {number} updated entries written again
+ */
+
+/** @type {Map<string, FixtureSnapshot>} */
+const fixtureSnapshots = new Map();
+
+/**
+ * @param {string} value an entry's value
+ * @returns {string} a code fence longer than any backtick run in it
+ */
+const fenceOf = (value) => {
+	let longest = 2;
+	const runs = value.match(/`+/g);
+	if (runs !== null) {
+		for (const run of runs) longest = Math.max(longest, run.length);
+	}
+	return "`".repeat(longest + 1);
+};
+
+/**
+ * Reads a fixture's snapshot file: `## <key>`, a blank line and the value in a
+ * code fence, per entry.
+ * @param {string} text the file's text
+ * @param {string} file its path, named by a parse failure
+ * @returns {Map<string, string>} the entries, by key
+ */
+const parseSnapshotFile = (text, file) => {
+	/** @type {Map<string, string>} */
+	const entries = new Map();
+	let at = 0;
+	while (at < text.length) {
+		const header = /^## (.*)\n\n(`{3,})\n/.exec(text.slice(at, at + 4096));
+		if (header === null) {
+			throw new Error(`${file}: no "## <key>" entry at offset ${at}`);
+		}
+		const start = at + header[0].length;
+		const end = text.indexOf(`\n${header[2]}\n`, start - 1);
+		if (end === -1) throw new Error(`${file}: "${header[1]}" is not closed`);
+		entries.set(header[1], text.slice(start, end));
+		at = end + header[2].length + 2;
+		if (text[at] === "\n") at++;
+	}
+	return entries;
+};
+
+/**
+ * @param {Map<string, string>} entries the entries, by key, in order
+ * @returns {string} the snapshot file holding them
+ */
+const snapshotFileText = (entries) => {
+	/** @type {string[]} */
+	const sections = [];
+	for (const [key, value] of entries) {
+		const fence = fenceOf(value);
+		sections.push(`## ${key}\n\n${fence}\n${value}\n${fence}\n`);
+	}
+	return sections.join("\n");
+};
+
+/**
+ * @param {string} dir a fixture's directory
+ * @returns {FixtureSnapshot} its snapshot file, read on first use
+ */
+const fixtureSnapshotOf = (dir) => {
+	let snapshot = fixtureSnapshots.get(dir);
+	if (snapshot === undefined) {
+		const file = path.join(dir, SNAPSHOT_FILE);
+		snapshot = {
+			file,
+			saved: fs.existsSync(file)
+				? parseSnapshotFile(fs.readFileSync(file, "utf8"), file)
+				: new Map(),
+			written: new Map(),
+			tests: new Set(),
+			dirty: false
+		};
+		fixtureSnapshots.set(dir, snapshot);
+	}
+	return snapshot;
+};
+
+/**
+ * Jest's state for the running test: its name, its file's snapshot counters
+ * and whether `-t` filters the tests.
+ * @returns {{ testName: string, counters: JestSnapshotCounters, filtered: boolean }} that state
+ */
+const jestState = () => {
 	// Read off the global Jest sets, as the tooling loads this file outside it.
 	const { expect } =
 		/** @type {{ expect: typeof import("@jest/globals").expect }} */ (
 			/** @type {unknown} */ (globalThis)
 		);
+	// `snapshotState` is Jest's own; `@jest/globals` leaves it out of the type.
+	const state =
+		/** @type {{ currentTestName?: string, snapshotState: unknown }} */ (
+			/** @type {unknown} */ (expect.getState())
+		);
+	// WHY: jest-circus keeps `-t` on a state under a private symbol; a filtered
+	// run must keep the entries of the tests it skipped.
+	const circus = Object.getOwnPropertySymbols(globalThis).find(
+		(symbol) => String(symbol) === "Symbol(JEST_STATE_SYMBOL)"
+	);
+	const circusState =
+		circus === undefined
+			? undefined
+			: /** @type {{ testNamePattern?: RegExp | null, hasFocusedTests?: boolean }} */ (
+					/** @type {Record<symbol, unknown>} */ (
+						/** @type {unknown} */ (globalThis)
+					)[circus]
+				);
+	return {
+		testName: /** @type {string} */ (state.currentTestName),
+		counters: /** @type {JestSnapshotCounters} */ (state.snapshotState),
+		filtered:
+			circusState !== undefined &&
+			(Boolean(circusState.testNamePattern) ||
+				circusState.hasFocusedTests === true)
+	};
+};
 
+/**
+ * Snapshots each of a test's values under its label in the fixture's
+ * `snapshot.md`, leaving an empty one out: a missing entry reads as empty.
+ * @see TESTING_DOCS.md#snapshot-entries for what each label holds
+ * @param {string} dir the fixture's directory
+ * @param {SnapshotEntry[]} entries the labeled values, in order
+ * @returns {void}
+ */
+const snapshotEntries = (dir, entries) => {
+	const { testName, counters } = jestState();
+	const name = path.basename(dir);
+	const at = testName.indexOf(` ${name} `);
+	if (at === -1) throw new Error(`"${testName}" runs no test of ${name}`);
+	const test = testName.slice(at + name.length + 2);
+	const snapshot = fixtureSnapshotOf(dir);
+	snapshot.tests.add(test);
+	const update = counters._updateSnapshot;
+	/** @type {string[]} */
+	const failures = [];
 	for (const [label, value] of entries) {
-		if (value !== "") expect(value).toMatchSnapshot(label);
+		if (value === "") continue;
+		const key = `${test}: ${label}`;
+		if (snapshot.written.has(key)) {
+			throw new Error(`${name}: "${key}" is written twice`);
+		}
+		snapshot.written.set(key, value);
+		const saved = snapshot.saved.get(key);
+		if (saved === value) {
+			counters.matched++;
+		} else if (saved === undefined && update !== "none") {
+			counters.added++;
+			snapshot.dirty = true;
+		} else if (saved !== undefined && update === "all") {
+			counters.updated++;
+			snapshot.dirty = true;
+		} else {
+			counters.unmatched++;
+			failures.push(
+				saved === undefined
+					? `"${key}" is new, and a --ci run writes no snapshot:\n${value}`
+					: `"${key}" differs from its snapshot:\n${diff(saved, value)}`
+			);
+		}
+	}
+	if (failures.length > 0) {
+		throw new Error(`${snapshot.file}\n\n${failures.join("\n\n")}`);
+	}
+};
+
+/**
+ * Writes the snapshot files this test file's runs changed, run after all its
+ * tests. An entry its test no longer writes is stale: `-u` removes it, and a
+ * `--ci` run fails on it, unless `-t` skipped its test.
+ * @returns {void}
+ */
+const saveFixtureSnapshots = () => {
+	const { counters, filtered } = jestState();
+	const update = counters._updateSnapshot;
+	/** @type {string[]} */
+	const stale = [];
+	for (const snapshot of fixtureSnapshots.values()) {
+		/** @type {Map<string, string>} */
+		const kept = new Map();
+		for (const [key, value] of snapshot.saved) {
+			if (snapshot.written.has(key)) continue;
+			const test = key.slice(0, key.lastIndexOf(": "));
+			if (filtered && !snapshot.tests.has(test)) {
+				kept.set(key, value);
+			} else if (update === "all") {
+				snapshot.dirty = true;
+			} else {
+				stale.push(`${snapshot.file}: ${key}`);
+				kept.set(key, value);
+			}
+		}
+		if (!snapshot.dirty) continue;
+		// A full update writes the run's order; any other keeps the file's.
+		/** @type {Map<string, string>} */
+		const entries = new Map();
+		if (update !== "all" || filtered) {
+			for (const key of snapshot.saved.keys()) {
+				const value = snapshot.written.get(key) || kept.get(key);
+				if (value !== undefined) entries.set(key, value);
+			}
+		}
+		for (const [key, value] of snapshot.written) entries.set(key, value);
+		for (const [key, value] of kept) entries.set(key, value);
+		if (entries.size === 0) {
+			if (fs.existsSync(snapshot.file)) fs.unlinkSync(snapshot.file);
+		} else {
+			fs.writeFileSync(snapshot.file, snapshotFileText(entries));
+		}
+	}
+	fixtureSnapshots.clear();
+	if (stale.length > 0 && update === "none") {
+		throw new Error(
+			`${stale.length} snapshot entries no test writes; run with -u to remove them:\n${stale.join("\n")}`
+		);
 	}
 };
 
@@ -1526,10 +1750,13 @@ module.exports = {
 	fixtures,
 	isStackOverflow,
 	markupTokenLine,
+	parseSnapshotFile,
 	printOptions,
 	readPrint,
 	readRun,
+	saveFixtureSnapshots,
 	snapshotEntries,
+	snapshotFileText,
 	snapshotOf,
 	snapshotOfPieces,
 	snapshotText,

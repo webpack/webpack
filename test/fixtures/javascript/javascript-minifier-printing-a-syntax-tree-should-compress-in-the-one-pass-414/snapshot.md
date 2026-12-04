@@ -1,0 +1,42 @@
+## tokenizes: tokens
+
+```
+function[0,8] name[9,10] ([10,11] )[11,12] {[12,13] {[13,14] `[14,15] template[15,25] `[25,26] ;[26,27] name[27,28] ([28,29] )[29,30] }[30,31] name[31,32] ([32,33] )[33,34] }[34,35] end=35
+```
+
+## parses: tree
+
+```
+Program[0,35] sourceType="module"
+  body: FunctionDeclaration[0,35]
+    id: Identifier[9,10] name="f"
+    body: BlockStatement[12,35]
+      body[0]: BlockStatement[13,31]
+        body[0]: ExpressionStatement[14,27]
+          expression: TemplateLiteral[14,26]
+            quasis: TemplateElement[15,25] value={"raw":"use strict","cooked":"use strict"} tail
+        body[1]: ExpressionStatement[27,30]
+          expression: CallExpression[27,30]
+            callee: Identifier[27,28] name="g"
+      body[1]: ExpressionStatement[31,34]
+        expression: CallExpression[31,34]
+          callee: Identifier[31,32] name="h"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function f(){{`use strict`;g()}h()}
+```
+
+## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{"toplevel":false}}: code
+
+```
+function f(){{`use strict`,g()}h()}
+```

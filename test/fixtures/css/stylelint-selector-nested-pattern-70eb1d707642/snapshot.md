@@ -1,0 +1,20 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,4] ident[4,5] whitespace[5,6] comment[6,21|8,19|6,8]/* whitespace[21,22] ident[22,23] whitespace[23,24] left-curly-bracket[24,25] right-curly-bracket[25,26] whitespace[26,27] right-curly-bracket[27,28] end=28
+```
+
+## parses: tree
+
+```
+Stylesheet[0,28]
+  rules: QualifiedRule[0,28] block[2,28]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    rules: QualifiedRule[4,26] block[24,26]
+      prelude[0]: Ident[4,5] value="b"
+      prelude[1]: Whitespace[5,6] value=" "
+      prelude[2]: Whitespace[21,22] value=" "
+      prelude[3]: Ident[22,23] value="b"
+      prelude[4]: Whitespace[23,24] value=" "
+```

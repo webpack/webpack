@@ -1,0 +1,25 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] whitespace[2,5] at-keyword[5,13|6,13] whitespace[13,14] delim[14,15] ident[15,20] semicolon[20,21] whitespace[21,26] ident[26,39] colon[39,40] whitespace[40,41] ident[41,46] semicolon[46,47] right-curly-bracket[47,48] end=48
+```
+
+## parses: tree
+
+```
+Stylesheet[0,48]
+  rules: QualifiedRule[0,48] block[1,48]
+    prelude: Ident[0,1] value="a"
+    rules: AtRule[5,20] name="extends" name[6,13]
+      prelude[0]: Whitespace[13,14] value=" "
+      prelude[1]: Delim[14,15] value="."
+      prelude[2]: Ident[15,20] value="class"
+    declarations: Declaration[26,46] name="--custom-prop" name[26,39] value[41,46]
+      value: Ident[41,46] value="value"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{@extends .class;--custom-prop:value}
+```

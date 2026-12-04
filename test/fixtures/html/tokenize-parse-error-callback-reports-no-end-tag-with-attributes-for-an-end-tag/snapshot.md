@@ -1,0 +1,20 @@
+## tokenizes: tokens
+
+```
+error[5,5]:eof-in-tag attr[4,5|-1,-1] close[0,5|2,3] end=5
+```
+
+## parses: tree
+
+```
+Document[0,0]
+  childNodes: Element[0,0] name="html"
+    childNodes[0]: Element[0,0] name="head"
+    childNodes[1]: Element[0,0] name="body"
+```
+
+## parses: errors
+
+```
+error[5,5]:eof-in-tag warning[5,5]:expected-doctype-but-got-eof
+```

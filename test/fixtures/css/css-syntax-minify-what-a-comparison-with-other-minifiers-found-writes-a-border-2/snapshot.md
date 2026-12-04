@@ -1,0 +1,21 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,18] colon[18,19] ident[19,23] right-curly-bracket[23,24] end=24
+```
+
+## parses: tree
+
+```
+Stylesheet[0,24]
+  rules: QualifiedRule[0,24] block[1,24]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,23] name="border-block-end" name[2,18] value[19,23]
+      value: Ident[19,23] value="none"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{border-block-end:none}
+```

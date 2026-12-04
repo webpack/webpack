@@ -1,0 +1,29 @@
+## tokenizes: tokens
+
+```
+ident[0,1] whitespace[1,2] left-curly-bracket[2,3] whitespace[3,4] at-keyword[4,9|5,9] whitespace[9,10] ident[10,11] whitespace[11,12] left-curly-bracket[12,13] whitespace[13,14] ident[14,15] whitespace[15,16] left-curly-bracket[16,17] whitespace[17,18] ident[18,21] colon[21,22] whitespace[22,23] number[23,24]integer semicolon[24,25] whitespace[25,26] right-curly-bracket[26,27] right-curly-bracket[27,28] right-curly-bracket[28,29] end=29
+```
+
+## parses: tree
+
+```
+Stylesheet[0,29]
+  rules: QualifiedRule[0,29] block[2,29]
+    prelude[0]: Ident[0,1] value="a"
+    prelude[1]: Whitespace[1,2] value=" "
+    rules: AtRule[4,28] name="nest" name[5,9] block[12,28]
+      prelude[0]: Whitespace[9,10] value=" "
+      prelude[1]: Ident[10,11] value="b"
+      prelude[2]: Whitespace[11,12] value=" "
+      rules: QualifiedRule[14,27] block[16,27]
+        prelude[0]: Ident[14,15] value="c"
+        prelude[1]: Whitespace[15,16] value=" "
+        declarations: Declaration[18,24] name="top" name[18,21] value[23,24]
+          value: Number[23,24] value=0 integer value[23,24]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{@nest b{c{top:0}}}
+```

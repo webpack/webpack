@@ -1,0 +1,29 @@
+## tokenizes: tokens
+
+```
+name[0,1] +/-[2,3] name[4,5] %[6,7] name[8,9] end=9
+```
+
+## parses: tree
+
+```
+Program[0,9] sourceType="module"
+  body: ExpressionStatement[0,9]
+    expression: BinaryExpression[0,9] operator="-"
+      left: Identifier[0,1] name="x"
+      right: BinaryExpression[4,9] operator="%"
+        left: Identifier[4,5] name="y"
+        right: Identifier[8,9] name="z"
+```
+
+## parses: script
+
+```
+as the module
+```
+
+## prints {"mode":"minify"}: code
+
+```
+x-y%z;
+```

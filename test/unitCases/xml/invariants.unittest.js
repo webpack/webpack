@@ -9,6 +9,7 @@ const {
 	printOptions,
 	readPrint,
 	readRun,
+	saveFixtureSnapshots,
 	snapshotEntries,
 	snapshotOf,
 	snapshotText,
@@ -125,6 +126,7 @@ const PRINTERS = {
 // and held to the parser's and printer's own relations; a new fixture needs no
 // code.
 describe("XML syntax — invariants", () => {
+	afterAll(saveFixtureSnapshots);
 	const all = fixtures("xml");
 	// Launched by the first marked set only, so a run marking none opens none.
 	const renders = renderBehavior("xml");
@@ -142,7 +144,9 @@ describe("XML syntax — invariants", () => {
 	} of all) {
 		describe(name, () => {
 			it("tokenizes", () => {
-				expect(snapshotOf(source, tokenLine(source))).toMatchSnapshot("tokens");
+				snapshotEntries(dir, [
+					["tokens", snapshotOf(source, tokenLine(source))]
+				]);
 			});
 
 			it("parses", () => {
@@ -154,7 +158,7 @@ describe("XML syntax — invariants", () => {
 						errors.push(tokenText(severity, [start, end], `:${code}`));
 					}
 				});
-				snapshotEntries([
+				snapshotEntries(dir, [
 					["tree", snapshotOf(source, syntaxTreeText(parser, [document]))],
 					["errors", snapshotOf(source, errors.join(" "))]
 				]);
@@ -164,14 +168,14 @@ describe("XML syntax — invariants", () => {
 				"prints %s",
 				async (_title, one) => {
 					if (declaresPrint(one)) {
-						snapshotEntries(await readPrint(PRINTERS, dir, source, one));
+						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
 						return;
 					}
 					const { options: given, log } = printOptions(one);
 					const { code } = /** @type {{ code: string }} */ (
 						new SourceProcessor().process(source, given)
 					);
-					snapshotEntries([
+					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
 						[
 							"offers",
@@ -183,7 +187,7 @@ describe("XML syntax — invariants", () => {
 
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {
-					snapshotEntries(readRun(ENTRIES, source, run));
+					snapshotEntries(dir, readRun(ENTRIES, source, run));
 				});
 			}
 

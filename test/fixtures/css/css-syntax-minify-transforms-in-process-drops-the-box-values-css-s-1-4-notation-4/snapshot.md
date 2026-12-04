@@ -1,0 +1,25 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,8] colon[8,9] dimension[9,12|9,10|10,12]integer whitespace[12,13] dimension[13,16|13,14|14,16]integer whitespace[16,17] dimension[17,20|17,18|18,20]integer right-curly-bracket[20,21] end=21
+```
+
+## parses: tree
+
+```
+Stylesheet[0,21]
+  rules: QualifiedRule[0,21] block[1,21]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,20] name="margin" name[2,8] value[9,20]
+      value[0]: Dimension[9,12] name="px" value=1 integer name[10,12] value[9,10]
+      value[1]: Whitespace[12,13] value=" "
+      value[2]: Dimension[13,16] name="px" value=2 integer name[14,16] value[13,14]
+      value[3]: Whitespace[16,17] value=" "
+      value[4]: Dimension[17,20] name="px" value=1 integer name[18,20] value[17,18]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{margin:1px 2px}
+```

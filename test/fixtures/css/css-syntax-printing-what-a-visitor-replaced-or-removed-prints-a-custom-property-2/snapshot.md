@@ -1,0 +1,26 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,5] colon[5,6] whitespace[6,7] ident[7,10] whitespace[10,12] hash[12,16|13,16]# whitespace[16,17] function[17,21|17,20] hash[21,25|22,25]# right-parenthesis[25,26] whitespace[26,27] right-curly-bracket[27,28] end=28
+```
+
+## parses: tree
+
+```
+Stylesheet[0,28]
+  rules: QualifiedRule[0,28] block[1,28]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,27] name="--x" name[2,5] value[7,26]
+      value[0]: Ident[7,10] value="foo"
+      value[1]: Whitespace[10,12] value="  "
+      value[2]: Hash[12,16] value="f00" id name[13,16]
+      value[3]: Whitespace[16,17] value=" "
+      value[4]: Function[17,26] name="bar" name[17,20]
+        value: Hash[21,25] value="f00" id name[22,25]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{--x:foo #f00 bar(#f00)}
+```

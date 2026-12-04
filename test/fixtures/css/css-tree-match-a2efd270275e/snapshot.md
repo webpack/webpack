@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+ident[0,1] left-curly-bracket[1,2] ident[2,3] colon[3,4] ident[4,10] colon[10,11] ident[11,14] right-curly-bracket[14,15] end=15
+```
+
+## parses: tree
+
+```
+Stylesheet[0,15]
+  rules: QualifiedRule[0,15] block[1,15]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,14] name="p" name[2,3] value[4,14]
+      value[0]: Ident[4,10] value="progid"
+      value[1]: Colon[10,11] value=":"
+      value[2]: Ident[11,14] value="foo"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{p:progid:foo}
+```
