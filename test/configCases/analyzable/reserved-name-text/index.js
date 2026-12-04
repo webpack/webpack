@@ -66,6 +66,7 @@ it("should keep text in source that spells a stand-in as written", () => {
 	expect(strings.shortHash).toBe(`x${FULL_HASH}-8@@y`);
 	expect(strings.inTemplate).toBe(`${FULL_HASH}@@`);
 	expect(strings.inRegExp.test(`${FULL_HASH}@@`)).toBe(true);
+	expect(strings.chained).toBe(`${FULL_HASH}${FULL_HASH}@@`);
 	expect(strings.chunk).toBe(CHUNK);
 	expect(strings.rawOther).toBe(`${AT}webpackOther`);
 });
