@@ -42,7 +42,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","removeRedundantAttributes":"all"}: code
+## prints {"mode":"minify","removeRedundantAttributes":"all"}: code
 
 ```
 <!doctype html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>a{color:red}</style><script>var a=1</script></head><body>

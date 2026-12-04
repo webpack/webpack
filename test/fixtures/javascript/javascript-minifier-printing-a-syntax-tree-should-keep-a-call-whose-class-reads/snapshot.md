@@ -35,9 +35,3 @@ Program[0,80] sourceType="module"
 ```
 it(function(){g(function(){return class{[new.target](){}}}())});
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
-
-```
-it(function(){g(function(){return class{[new.target](){}}}())});
-```

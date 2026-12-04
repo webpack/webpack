@@ -17,9 +17,3 @@ Program[0,9] sourceType="module"
 ```
 for(;;);
 ```
-
-## prints {"mode":"minify","sourceType":"event-handler"}: code
-
-```
-for(;;);
-```

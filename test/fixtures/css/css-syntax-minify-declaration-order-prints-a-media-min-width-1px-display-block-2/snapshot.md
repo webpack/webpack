@@ -28,9 +28,3 @@ Stylesheet[0,47]
 ```
 a{@media (width>=1px){color:red;display:block}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{@media (width>=1px){color:red;display:block}}
-```

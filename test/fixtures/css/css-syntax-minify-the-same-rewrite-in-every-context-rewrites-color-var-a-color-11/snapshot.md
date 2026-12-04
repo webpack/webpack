@@ -25,9 +25,3 @@ Stylesheet[0,33]
 ```
 @scope(.card){.a{color:var(--b)}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@scope(.card){.a{color:var(--b)}}
-```

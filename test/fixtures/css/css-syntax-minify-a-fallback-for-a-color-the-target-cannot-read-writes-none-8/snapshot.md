@@ -24,9 +24,3 @@ Stylesheet[0,24]
 ```
 a{--x:oklch(0.7 0.1 20)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-a{--x:oklch(0.7 0.1 20)}
-```

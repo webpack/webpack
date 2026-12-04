@@ -23,9 +23,3 @@ Stylesheet[0,31]
 ```
 a{width:var(--a);size:var(--b)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{width:var(--a);size:var(--b)}
-```

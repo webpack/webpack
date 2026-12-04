@@ -34,12 +34,6 @@ warning[0,26]:expected-doctype-but-got-start-tag
 <p style=color:blue>x
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style=color:red>x
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

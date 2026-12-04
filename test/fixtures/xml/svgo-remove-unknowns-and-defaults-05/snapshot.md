@@ -60,7 +60,7 @@ Document[0,386]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g fill="red"><g fill="red"><path d="M18.8 86.9l39.2"/><path d="M118.8 186.9l79.2"/><path d="M118.8 186.9l79.2" fill="red" id="red"/></g></g></svg>

@@ -36,7 +36,7 @@ Document[0,169]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg"><defs><path d="M1 1l2 2" id="人口" stroke="#000"/></defs><use href="#%E4%BA%BA%E5%8F%A3"/></svg>

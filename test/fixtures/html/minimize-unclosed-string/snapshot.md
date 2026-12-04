@@ -44,7 +44,7 @@ Document[0,0]
 
 ```
 
-## prints {"print":"htmlMinify"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <!doctype html><title>t</title><div style='content:"a"'>a string the value leaves open</div>

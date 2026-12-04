@@ -26,9 +26,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a,b{color:red}</style>
 ```
-
-## prints {"mode":"minify","mergeStyles":true,"renderEmbeddedSource":"builtin"}: code
-
-```
-<style>a,b{color:red}</style>
-```

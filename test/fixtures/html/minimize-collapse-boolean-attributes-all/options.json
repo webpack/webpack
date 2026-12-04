@@ -1,6 +1,8 @@
 [
 	{
-		"print": "htmlMinify",
-		"collapseBooleanAttributes": "all"
+		"mode": "minify",
+		"transforms": {
+			"collapseBooleanAttributes": "all"
+		}
 	}
 ]

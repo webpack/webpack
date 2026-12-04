@@ -1,0 +1,13 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Comment"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false
+		}
+	}
+]

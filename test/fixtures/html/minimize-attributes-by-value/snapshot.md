@@ -79,20 +79,3 @@ warning[366,377]:unexpected-start-tag-treated-as
 
 </body></html>
 ```
-
-## prints {"print":"htmlMinify","removeRedundantAttributes":false}: code
-
-```
-<!doctype html><head><title>attributes by value</title></head><body>
-<form method=get action=a><button type=submit formmethod=post>s</button></form>
-<input type=text inputmode=numeric checked disabled>
-<img src=a.png crossorigin=anonymous decoding=async>
-<div contenteditable=true draggable=true spellcheck=true>x</div>
-<input value=&>
-<img c=f>
-<div class>y</div>
-<track kind=subtitles src=t.vtt>
-
-
-</body></html>
-```

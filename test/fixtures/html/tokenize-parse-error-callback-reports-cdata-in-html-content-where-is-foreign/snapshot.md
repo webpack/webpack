@@ -20,12 +20,6 @@ Document[0,0]
 warning[0,9]:cdata-in-html-content warning[13,13]:expected-doctype-but-got-eof
 ```
 
-## parses {"entry":"tokenize","options":{"isForeign":false},"visit":true}: tokens
-
-```
-warning[0,9]:cdata-in-html-content comment[0,13|2,12|0,2]<! end=13
-```
-
 ## parses {"entry":"tokenize","options":{"isForeign":false},"visit":true}: callbacks
 
 ```

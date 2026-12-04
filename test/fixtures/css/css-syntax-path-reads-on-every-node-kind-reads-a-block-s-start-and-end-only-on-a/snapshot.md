@@ -20,7 +20,7 @@ Stylesheet[0,10]
 @x;@y{}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["AtRule","QualifiedRule"],"fields":["startOf:block","endOf:block"],"exit":false}}: visits
+## prints {"visit":{"types":["AtRule","QualifiedRule"],"fields":["startOf:block","endOf:block"],"exit":false}}: visits
 
 ```
 AtRule[0,2] startOf:block=-1 endOf:block=-1

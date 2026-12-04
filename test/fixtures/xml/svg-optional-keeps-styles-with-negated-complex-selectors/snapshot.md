@@ -20,9 +20,3 @@ Document[0,95]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>rect:not(g rect){fill:red}</style><rect/></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>rect:not(g rect){fill:red}</style><rect/></svg>
-```

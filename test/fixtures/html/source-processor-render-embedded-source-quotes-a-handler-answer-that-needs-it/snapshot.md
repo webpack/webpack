@@ -34,12 +34,6 @@ warning[0,37]:expected-doctype-but-got-start-tag
 <button onclick='f("a")'>x</button>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<button onclick='f( "a" )'>x</button>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

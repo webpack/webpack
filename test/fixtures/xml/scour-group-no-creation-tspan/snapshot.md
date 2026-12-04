@@ -49,18 +49,6 @@ Document[0,350]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg height="100" width="100" xmlns="http://www.w3.org/2000/svg">
- <text>
-  <tspan x="10" y="30" style="font-family:sans-serif">text1</tspan>
-  <tspan x="10" y="50" style="font-family:sans-serif">text2</tspan>
-  <tspan x="10" y="70" style="font-family:sans-serif">text3</tspan>
- </text>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

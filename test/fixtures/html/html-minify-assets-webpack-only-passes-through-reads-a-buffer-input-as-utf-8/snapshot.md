@@ -26,9 +26,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <body><p>ça va à Zürich</body></html>
 ```
-
-## prints {"print":"htmlMinify","minimizer":{"buffer":true,"asset":"page.html"}}: code
-
-```
-<body><p>ça va à Zürich</body></html>
-```

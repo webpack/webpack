@@ -19,9 +19,3 @@ Stylesheet[0,16]
 ```
 a{--x:system-ui}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
-
-```
-a{--x:system-ui}
-```

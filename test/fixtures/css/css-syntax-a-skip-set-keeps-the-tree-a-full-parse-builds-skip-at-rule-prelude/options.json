@@ -1,0 +1,37 @@
+[
+	{
+		"visit": {
+			"types": [
+				"AtRule",
+				"QualifiedRule",
+				"Declaration",
+				"Function"
+			],
+			"fields": [
+				"name",
+				"source",
+				"childCount"
+			],
+			"exit": false
+		}
+	},
+	{
+		"skip": {
+			"atRulePrelude": true
+		},
+		"visit": {
+			"types": [
+				"AtRule",
+				"QualifiedRule",
+				"Declaration",
+				"Function"
+			],
+			"fields": [
+				"name",
+				"source",
+				"childCount"
+			],
+			"exit": false
+		}
+	}
+]

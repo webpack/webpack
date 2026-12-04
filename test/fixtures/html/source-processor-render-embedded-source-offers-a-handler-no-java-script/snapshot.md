@@ -28,18 +28,6 @@ warning[0,32]:expected-doctype-but-got-start-tag
 <button onclick="var = broken(">x</button>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<button onclick="var = broken(">x</button>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<button onclick="var = broken(">x</button>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

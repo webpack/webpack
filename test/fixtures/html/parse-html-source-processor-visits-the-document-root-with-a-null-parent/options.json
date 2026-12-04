@@ -1,5 +1,16 @@
 [
 	{
 		"mode": "minify"
+	},
+	{
+		"visit": {
+			"types": [
+				"Document"
+			],
+			"fields": [
+				"parent"
+			],
+			"exit": false
+		}
 	}
 ]

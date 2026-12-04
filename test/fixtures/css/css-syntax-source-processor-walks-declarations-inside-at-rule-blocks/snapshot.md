@@ -21,7 +21,7 @@ Stylesheet[0,36]
 @font-face{font-family:x;src:url(y)}
 ```
 
-## parses {"entry":"SourceProcessor"}: visits
+## prints {"visit":true}: visits
 
 ```
 AtRule(font-face)[0,36] Declaration(font-family)[11,24] Ident[23,24] /Ident /Declaration Declaration(src)[25,35] Url[29,35] /Url /Declaration /AtRule

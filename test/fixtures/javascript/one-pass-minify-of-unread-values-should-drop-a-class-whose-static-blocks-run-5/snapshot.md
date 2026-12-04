@@ -20,9 +20,3 @@ Program[0,20] sourceType="module"
 ```
 (class{static[/a/]});
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-(class{static[/a/]});
-```

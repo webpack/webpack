@@ -26,15 +26,3 @@ warning[0,18]:expected-doctype-but-got-start-tag
 ```
 <iframe srcdoc></iframe>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
-
-```
-<iframe srcdoc></iframe>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<iframe srcdoc></iframe>
-```

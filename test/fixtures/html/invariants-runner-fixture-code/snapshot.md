@@ -46,15 +46,6 @@ length 762, sha256 765c3ffd1460a824
 {"length":762,"offers":{"css/html":31},"elements":0}
 ```
 
-## prints {"mode":"minify","visit":{"fixture":"countElements"},"check":{"fixture":"check"}}: code
-
-```
-length 852, sha256 729c66967239ddf2
-<!doctype html><title>t</title><style>b { color: red }</style><p style="margin: 0px">x0<p style="margin: 1px">x1<p style="margin: 2px">x2<p style="margin: 3px">x3<p style="margin: 4px">x4<p style="mar
-…
-: 22px">x22<p style="margin: 23px">x23<p style="margin: 24px">x24<p style="margin: 25px">x25<p style="margin: 26px">x26<p style="margin: 27px">x27<p style="margin: 28px">x28<p style="margin: 29px">x29
-```
-
 ## prints {"mode":"minify","visit":{"fixture":"countElements"},"check":{"fixture":"check"}}: check
 
 ```
@@ -69,7 +60,7 @@ length 852, sha256 729c66967239ddf2
 #30 p
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"countElements"}}: visits
+## prints {"visit":{"fixture":"countElements"}}: visits
 
 ```
 #10 p

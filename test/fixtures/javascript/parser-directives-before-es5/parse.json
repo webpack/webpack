@@ -1,11 +1,11 @@
 [
 	{
-		"entry": "parseProgram",
 		"options": {
 			"ecmaVersion": 3
 		}
 	},
 	{
+		"entry": "parse",
 		"options": {
 			"ecmaVersion": 3
 		}

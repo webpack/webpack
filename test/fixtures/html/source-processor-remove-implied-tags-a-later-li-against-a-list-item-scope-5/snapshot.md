@@ -32,9 +32,3 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ```
 <ul><li>a<ul><li>b</ul><li>c</ul>
 ```
-
-## prints {"mode":"minify","removeImpliedTags":true}: code
-
-```
-<ul><li>a<ul><li>b</ul><li>c</ul>
-```

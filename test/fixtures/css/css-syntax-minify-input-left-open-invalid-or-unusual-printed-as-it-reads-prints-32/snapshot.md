@@ -36,9 +36,3 @@ warning[22,23]:unexpected-right-curly-bracket
 ```
 @scope(.x){${ne}a{b:c}}
 ```
-
-## prints {"mergeDistantRules":true,"mode":"minify"}: code
-
-```
-@scope(.x){${ne}a{b:c}}
-```

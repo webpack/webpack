@@ -35,9 +35,3 @@ warning[28,29]:missing-qualified-rule-block
 ```
 a{color:var(--a)}b{x:1}a{foo;color:var(--b)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
-
-```
-a{color:var(--a)}b{x:1}a{foo;color:var(--b)}
-```

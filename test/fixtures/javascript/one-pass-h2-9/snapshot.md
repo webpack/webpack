@@ -47,9 +47,3 @@ Program[0,122] sourceType="module"
 ```
 Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].join("")}console.log(f(1));
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].join("")}console.log(f(1));
-```

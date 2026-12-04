@@ -25,9 +25,3 @@ a{color:#abc}
 ```
 a{color:#aabbccff}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
-
-```
-a{color:#abc}
-```

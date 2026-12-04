@@ -27,9 +27,3 @@ Program[0,34] sourceType="module"
 ```
 if(c)switch(d){case 1:x()}else y();
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-if(c)switch(d){case 1:x()}else y();
-```

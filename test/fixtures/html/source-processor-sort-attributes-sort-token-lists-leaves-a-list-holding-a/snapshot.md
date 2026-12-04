@@ -27,9 +27,3 @@ warning[0,54]:expected-doctype-but-got-start-tag
 ```
 <div class="btn{% if active %} btn-active{% endif %}">x</div>
 ```
-
-## prints {"mode":"minify","sortTokenLists":true}: code
-
-```
-<div class="btn{% if active %} btn-active{% endif %}">x</div>
-```

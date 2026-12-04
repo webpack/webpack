@@ -28,9 +28,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><rect zz=1 aa=2 /></svg>
 ```
-
-## prints {"mode":"minify","sortAttributes":true}: code
-
-```
-<svg><rect zz=1 aa=2 /></svg>
-```

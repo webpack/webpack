@@ -29,9 +29,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[20,23]:unexpected-start
 ```
 <template><a><table><a></a></table></a></template>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<template><a><table><a></a></table></a></template>
-```

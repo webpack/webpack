@@ -23,9 +23,3 @@ Stylesheet[0,39]
 ```
 a{overflow:hidden;overflow:hidden auto}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 80"]}}: code
-
-```
-a{overflow:hidden;overflow:hidden auto}
-```

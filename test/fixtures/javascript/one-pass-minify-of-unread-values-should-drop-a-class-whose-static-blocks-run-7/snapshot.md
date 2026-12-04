@@ -22,9 +22,3 @@ Program[0,20] sourceType="module"
 ```
 (class{static{f()}});
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-(class{static{f()}});
-```

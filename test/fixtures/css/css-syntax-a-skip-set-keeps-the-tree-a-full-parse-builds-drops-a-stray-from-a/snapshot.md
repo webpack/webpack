@@ -16,13 +16,13 @@ Stylesheet[0,8]
 warning[5,6]:unexpected-right-curly-bracket error[8,8]:eof-in-qualified-rule
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents"},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
+## prints {"as":"block-contents","visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
 
 ```
 Declaration[0,8] name="p" source="p: a } b" childCount=5
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["RightCurlyBracket"]}},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["RightCurlyBracket"]},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
 
 ```
 Declaration[0,8] name="p" source="p: a } b" childCount=4

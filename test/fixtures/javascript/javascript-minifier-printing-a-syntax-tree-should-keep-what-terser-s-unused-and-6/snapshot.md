@@ -23,9 +23,3 @@ Program[0,27] sourceType="module"
 ```
 h(function(){return 1}());
 ```
-
-## prints {"mode":"minify","compress":{"inline":0},"mangle":false}: code
-
-```
-h(function(){return 1}());
-```

@@ -21,11 +21,3 @@ error[16,16]:eof-in-qualified-rule
 ```
 content:"\1F600"
 ```
-
-## prints {"print":"cssMinify","as":"block-contents"}: code
-
-```
-content:"\1F600"
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["content:\"\\1F600\""],"names":[],"mappings":"AAAA"}
-```

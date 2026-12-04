@@ -42,18 +42,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>  .a { color : red }  </style><script>  var  a  =  1  </script><script type=application/json>  { "a" :  1 }  </script><p style="  color : red  ">x</p><svg viewBox="0 0 2 2">   <rect/>   </svg><iframe srcdoc="<p>   inner   </p>"></iframe>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<style>  .a { color : red }  </style><script>  var  a  =  1  </script><script type=application/json>  { "a" :  1 }  </script><p style="  color : red  ">x</p><svg viewBox="0 0 2 2">   <rect/>   </svg><iframe srcdoc="<p>   inner   </p>"></iframe>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<style>  .a { color : red }  </style><script>  var  a  =  1  </script><script type=application/json>  { "a" :  1 }  </script><p style="  color : red  ">x</p><svg viewBox="0 0 2 2">   <rect/>   </svg><iframe srcdoc="<p>   inner   </p>"></iframe>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

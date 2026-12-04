@@ -20,9 +20,3 @@ Stylesheet[0,12]
 ```
 @scope(.x){}
 ```
-
-## prints {"mergeDistantRules":true,"mode":"minify"}: code
-
-```
-@scope(.x){}
-```

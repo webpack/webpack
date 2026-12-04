@@ -25,9 +25,3 @@ a{outline:none}
 ```
 a{-moz-outline:none;outline:none}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["firefox 40"]}}: code
-
-```
-a{outline:none}
-```

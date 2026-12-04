@@ -28,18 +28,6 @@ warning[0,35]:expected-doctype-but-got-start-tag
 <button onclick="  foo( 1 , 2 )  ">x</button>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<button onclick="  foo( 1 , 2 )  ">x</button>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<button onclick="  foo( 1 , 2 )  ">x</button>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -56,12 +44,6 @@ javascript/event-handler:"  foo( 1 , 2 )  "
 
 ```
 <button onclick=foo(1,2)>x</button>
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<button onclick="  foo( 1 , 2 )  ">x</button>
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers

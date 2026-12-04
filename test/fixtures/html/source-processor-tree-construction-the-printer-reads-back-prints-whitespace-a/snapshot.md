@@ -29,9 +29,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><foreignObject><p>x</p> </foreignObject></svg>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<svg><foreignObject><p>x</p> </foreignObject></svg>
-```

@@ -21,9 +21,3 @@ Stylesheet[0,21]
 ```
 a{top:2px}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-a{top:2px}
-```

@@ -30,12 +30,6 @@ warning[0,4]:expected-doctype-but-got-start-tag
 <ul><li>a<li>b</ul>
 ```
 
-## prints {"mode":"minify","removeImpliedTags":true}: code
-
-```
-<ul><li>a<li>b</ul>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

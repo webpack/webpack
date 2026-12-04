@@ -49,12 +49,6 @@ Program[0,214] sourceType="module"
 "use strict";import d from"./d.json"with{type:"json"};export{d as e}from"./e.js"with{type:"js"};export*from"./f.js";f(1,"s",[d,...g],{p:d},a);
 ```
 
-## prints {"mode":"minify","visit":{"fixture":"reenter"}}: code
-
-```
-"use strict";import d from"./d.json"with{type:"json"};export{d as e}from"./e.js"with{type:"js"};export*from"./f.js";f(1,"s",[d,...g],{p:d},a);
-```
-
 ## prints {"mode":"minify","visit":{"fixture":"reenter"}}: visits
 
 ```
@@ -62,7 +56,7 @@ Program[0,214] sourceType="module"
 no parse while walking
 ```
 
-## parses {"entry":"parseProgram","check":{"fixture":"roundTrip"}}: check
+## parses {"check":{"fixture":"roundTrip"}}: check
 
 ```
 {"sameProgram":true,"ids":[true,true,true,true,true,false],"argumentTypes":[3,3,27,29,1,0],"raw":true,"appended":true,"held":true,"chainedType":25,"legacyAssert":true,"children":6,"evaluated":"Literal","early":1,"deepEnd":37,"noEnd":0,"rebuilt":["Identifier","Identifier"],"readAfterRelease":"Literal","unknownRoot":"throws","unknownDeep":"throws"}

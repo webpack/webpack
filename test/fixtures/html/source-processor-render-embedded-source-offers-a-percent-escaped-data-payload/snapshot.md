@@ -31,18 +31,6 @@ warning[0,60]:expected-doctype-but-got-start-tag
 <a href=data:application/json,%7B%20%22a%22%20:%201%20%7D>a</a><a href='data:application/json,{ "b" : "#" }'>b</a>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<a href=data:application/json,%7B%20%22a%22%20:%201%20%7D>a</a><a href='data:application/json,{ "b" : "#" }'>b</a>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<a href=data:application/json,%7B%20%22a%22%20:%201%20%7D>a</a><a href='data:application/json,{ "b" : "#" }'>b</a>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

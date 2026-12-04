@@ -25,9 +25,3 @@ Stylesheet[0,59]
 ```
 a{flex:1 1 0;flex-line-count:2}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-a{flex:1 1 0;flex-line-count:2}
-```

@@ -32,9 +32,3 @@ Program[0,85] sourceType="module"
 ```
 result=function f(){return class{static value=eval("typeof f")}}().value;
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":{}}: code
-
-```
-result=function f(){return class{static value=eval("typeof f")}}().value;
-```

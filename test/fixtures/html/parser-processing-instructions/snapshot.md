@@ -47,18 +47,3 @@ warning[144,147]:disallowed-processing-instruction-target warning[167,168]:inval
 
 </body></html>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<!doctype html><body>
-	<?instruction?>
-	<?instruction data and more?>
-	<?instruction ? still data?>
-	<?instruction terminated by gt>
-	<?xml version="1.0"?>
-	<?1st-place?>
-
-
-</body></html>
-```

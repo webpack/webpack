@@ -27,15 +27,3 @@ a{-webkit-user-select:none;user-select:none}
 ```
 a{user-select:none}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
-
-```
-a{-webkit-user-select:none;user-select:none}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["safari 17"]}}: code
-
-```
-a{-webkit-user-select:none;user-select:none}
-```

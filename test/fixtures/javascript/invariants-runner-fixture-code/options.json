@@ -1,13 +1,23 @@
 [
 	{
-		"print": "jsMinify",
-		"compress": {},
-		"format": { "comments": { "fixture": "keepLicense" } },
-		"check": { "fixture": "check" }
+		"mode": "minify",
+		"check": {
+			"fixture": "check"
+		},
+		"mangle": true
 	},
 	{
 		"mode": "minify",
-		"visit": { "fixture": "countIdentifiers" },
-		"check": { "fixture": "check" }
+		"visit": {
+			"fixture": "countIdentifiers"
+		},
+		"check": {
+			"fixture": "check"
+		}
+	},
+	{
+		"visit": {
+			"fixture": "countIdentifiers"
+		}
 	}
 ]

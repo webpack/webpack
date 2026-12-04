@@ -36,9 +36,3 @@ Stylesheet[0,66]
 ```
 .a{color:red}@media print{@media screen{.x{width:0}}}.c{color:red}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-.a{color:red}@media print{@media screen{.x{width:0}}}.c{color:red}
-```

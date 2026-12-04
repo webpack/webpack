@@ -28,7 +28,7 @@ warning[10,16]:unexpected-token
 throws: 'import.defer' can only be used in a dynamic import. (1:10)
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: 'import.defer' can only be used in a dynamic import. (1:10)

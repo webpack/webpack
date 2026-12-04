@@ -138,7 +138,7 @@ Document[0,1405]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true}: code
 
 ```
 <svg height="134" version="1.1" viewBox="0 0 379 134" width="379" xmlns="http://www.w3.org/2000/svg"><circle cx="110.5" cy="5.5" id="6" r="5.5">

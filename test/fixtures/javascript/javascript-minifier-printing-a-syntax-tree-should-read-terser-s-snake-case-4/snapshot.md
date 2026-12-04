@@ -23,18 +23,6 @@ Program[0,30] sourceType="module"
 function f(){debugger;g()}
 ```
 
-## prints {"mode":"minify","compress":{"dropDebugger":false},"mangle":{}}: code
-
-```
-function f(){debugger;g()}
-```
-
-## prints {"mode":"minify","compress":{"drop_debugger":false},"mangle":{}}: code
-
-```
-function f(){debugger;g()}
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```

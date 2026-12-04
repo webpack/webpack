@@ -27,9 +27,3 @@ a{display:-ms-flexbox;display:flex}
 ```
 a{display:flex}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["ie 10"]}}: code
-
-```
-a{display:-ms-flexbox;display:flex}
-```

@@ -28,9 +28,3 @@ Stylesheet[0,63]
 ```
 a{background:red;background:linear-gradient(in oklch,red,blue)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{background:red;background:linear-gradient(in oklch,red,blue)}
-```

@@ -91,34 +91,3 @@ Document[0,490]
     <solidColor id="color"/>
 </svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
-
-```
-<svg>
-    <linearGradient id="linear">
-        <stop/>
-        <stop/>
-    </linearGradient>
-    <radialGradient id="radial">
-        <stop/>
-        <stop/>
-    </radialGradient>
-    <pattern id="pattern">
-        <rect/>
-    </pattern>
-    <clipPath id="clip">
-        <path/>
-    </clipPath>
-    <mask id="mask">
-        <rect/>
-    </mask>
-    <marker id="marker">
-        <path/>
-    </marker>
-    <symbol id="symbol">
-        <rect/>
-    </symbol>
-    <solidColor id="color"/>
-</svg>
-```

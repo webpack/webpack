@@ -29,9 +29,3 @@ Document[0,136]
 ```
 <!DOCTYPE root [<!ATTLIST item z CDATA "default" b CDATA "default">]><root><item a="1" z="explicit"/><item/><item/><other a="2"/></root>
 ```
-
-## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
-
-```
-<!DOCTYPE root [<!ATTLIST item z CDATA "default" b CDATA "default">]><root><item a="1" z="explicit"/><item/><item/><other a="2"/></root>
-```

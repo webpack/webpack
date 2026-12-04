@@ -30,18 +30,6 @@ warning[0,8]:expected-doctype-but-got-start-tag
 <script>a()</script><script type=module>import "x"</script>
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"decline","async":true}}: code
-
-```
-<script>a()</script><script type=module>import "x"</script>
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<script>a()</script><script type=module>import "x"</script>
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

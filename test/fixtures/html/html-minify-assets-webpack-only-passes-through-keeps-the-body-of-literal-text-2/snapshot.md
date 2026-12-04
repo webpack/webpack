@@ -27,7 +27,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>.a[x='<'] { color: red }</style>
 ```
 
-## prints {"print":"htmlMinify"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <style>.a[x="<"]{color:red}</style>

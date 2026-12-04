@@ -29,9 +29,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[10,14]:unexpected-start-
 ```
 <p><table><ol><li>x</ol></table>
 ```
-
-## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
-
-```
-<p><table><ol><li>x</ol></table>
-```

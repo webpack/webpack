@@ -24,9 +24,3 @@ Stylesheet[0,65]
 ```
 @property --x{syntax:"*";inherits:false;initial-value:#FFFFFF}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-@property --x{syntax:"*";inherits:false;initial-value:#FFFFFF}
-```

@@ -28,11 +28,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 keep</pre>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<pre>
-
-keep</pre>
-```

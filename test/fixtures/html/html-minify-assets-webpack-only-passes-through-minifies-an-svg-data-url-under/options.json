@@ -1,9 +1,11 @@
 [
 	{
-		"print": "htmlMinify",
-		"svg": true
-	},
-	{
-		"print": "htmlMinify"
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"name": "builtin",
+			"options": {
+				"svg": true
+			}
+		}
 	}
 ]

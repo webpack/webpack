@@ -54,9 +54,3 @@ Program[0,67] sourceType="module"
 ```
 console.log(a?.b.c,a.b?.c,a?.b?.c,a?.b,x?.y.toFixed(),a.b.c);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
-
-```
-console.log(a?.b.c,a.b?.c,a?.b?.c,a?.b,x?.y.toFixed(),a.b.c);
-```

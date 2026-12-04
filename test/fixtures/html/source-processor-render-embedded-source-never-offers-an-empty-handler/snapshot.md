@@ -29,15 +29,3 @@ warning[0,52]:expected-doctype-but-got-start-tag
 ```
 <button onclick="  " onmouseover onfocus=" ">x</button>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
-
-```
-<button onclick="  " onmouseover onfocus=" ">x</button>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<button onclick="  " onmouseover onfocus=" ">x</button>
-```

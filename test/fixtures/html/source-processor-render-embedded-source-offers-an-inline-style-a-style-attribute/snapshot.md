@@ -32,18 +32,6 @@ warning[0,23]:expected-doctype-but-got-start-tag
 <p style="color : red">x</p><style>.a { color : red }</style><script>var a = 1</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<p style="color : red">x</p><style>.a { color : red }</style><script>var a = 1</script>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style="color : red">x</p><style>.a { color : red }</style><script>var a = 1</script>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

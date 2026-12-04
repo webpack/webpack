@@ -22,9 +22,3 @@ Stylesheet[0,24]
 ```
 @char\73 et "x";a{top:0}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
-
-```
-@char\73 et "x";a{top:0}
-```

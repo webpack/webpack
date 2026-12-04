@@ -46,10 +46,8 @@ Stylesheet[55,407]
 .t01{color:red}/*! a banner the pattern does not name either, so it goes with the rest */.t02{color:red}/* @license which a pattern standing in for the banner rule does not keep */.t03,.t04{color:red}/*! keep: a banner the pattern does name */.t05{color:red}
 ```
 
-## prints {"print":"cssMinify","environment":{"browsers":["and_chr 156","and_ff 159","and_qq 14.9","and_uc 15.5","android 156","chrome 156","chrome 155","chrome 154","chrome 153","chrome 152","chrome 151","chrome 150","chrome 109","edge 155","edge 154","edge 153","edge 152","firefox 159","firefox 158","firefox 156","firefox 155","firefox 153","ios_saf 27.0","ios_saf 26.6","ios_saf 26.5","ios_saf 18.5-18.7","kaios 3.0-3.1","kaios 2.5","op_mini all","op_mob 80","opera 135","opera 134","safari 27","safari 26.6","samsung 30","samsung 29"],"vendorPrefixes":true},"svg":false,"extractComments":false,"comments":{"regexp":"keep:"}}: code
+## prints {"mode":"minify","transforms":{"comments":{"regexp":"keep:"}}}: code
 
 ```
 .t01,.t02,.t03{color:red}/* keep: named by the pattern, so this one survives */.t04{color:red}/*! keep: a banner the pattern does name */.t05{color:red}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* an inert comment, which the pattern does not name */\n.t01 { color: red }\n/*! a banner the pattern does not name either, so it goes with the rest */\n.t02 { color: red }\n/* @license which a pattern standing in for the banner rule does not keep */\n.t03 { color: red }\n/* keep: named by the pattern, so this one survives */\n.t04 { color: red }\n/*! keep: a banner the pattern does name */\n.t05 { color: red }\n"],"names":[],"mappings":"AACA,+EAMA,0DAEA"}
 ```

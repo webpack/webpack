@@ -60,22 +60,6 @@ Document[0,425]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg id="svg1" xmlns="http://www.w3.org/2000/svg" height="100" width="100" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="linearGradient1">
-      <stop offset="0"/>
-      <stop offset="1" stop-color="blue"/>
-    </linearGradient>
-  </defs>
-  <g id="layer1">
-    <rect id="rect1" height="50" width="50" x="10" y="10" fill="url(#linearGradient1)"/>
-  </g>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

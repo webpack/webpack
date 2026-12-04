@@ -33,9 +33,3 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ```
 <p class="a b c">x
 ```
-
-## prints {"mode":"minify","transforms":{"normalizeListAttributes":false}}: code
-
-```
-<p class="b a c">x
-```

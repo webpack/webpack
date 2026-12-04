@@ -28,9 +28,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>@namespace url(http://www.w3.org/2000/svg);</style><style>p{color:red}</style>
 ```
-
-## prints {"mode":"minify","mergeStyles":true}: code
-
-```
-<style>@namespace url(http://www.w3.org/2000/svg);</style><style>p{color:red}</style>
-```

@@ -30,7 +30,7 @@ warning[20,28]:invalid-private-field-resolution
 throws: Private field '#missing' must be declared in an enclosing class (1:20)
 ```
 
-## parses {"options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
 
 ```
 throws: Private field '#missing' must be declared in an enclosing class (1:20)

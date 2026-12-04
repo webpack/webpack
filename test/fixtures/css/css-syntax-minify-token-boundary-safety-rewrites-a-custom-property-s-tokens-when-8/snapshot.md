@@ -22,9 +22,3 @@ Stylesheet[0,23]
 ```
 a{--x:paint(w,#ffffff)}
 ```
-
-## prints {"mode":"minify","rewriteCustomProperties":true}: code
-
-```
-a{--x:paint(w,#ffffff)}
-```

@@ -35,9 +35,3 @@ Stylesheet[0,53]
 ```
 a{color:#00c3ff;color:rgb(from hwb(194 0% 0%) r g b)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
-
-```
-a{color:#00c3ff;color:rgb(from hwb(194 0% 0%) r g b)}
-```

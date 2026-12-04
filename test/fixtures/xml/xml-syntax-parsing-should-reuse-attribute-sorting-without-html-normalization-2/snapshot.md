@@ -24,9 +24,3 @@ Document[0,19]
 ```
 <Root A="2" z="1"/>
 ```
-
-## prints {"xml":true,"mode":"beautify","sortAttributes":true}: code
-
-```
-<Root z="1" A="2"/>
-```

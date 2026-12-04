@@ -33,9 +33,3 @@ Stylesheet[0,38]
 ```
 @layer x{a,e{b:c}}t{u:v}
 ```
-
-## prints {"mergeDistantRules":true,"mode":"minify"}: code
-
-```
-@layer x{a,e{b:c}}t{u:v}
-```

@@ -35,9 +35,3 @@ Stylesheet[0,63]
 ```
 @layer base{.a{color:red;color:if(style(--x:1):red;else:blue)}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@layer base{.a{color:red;color:if(style(--x:1):red;else:blue)}}
-```

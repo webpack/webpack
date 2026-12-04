@@ -16,9 +16,3 @@ Document[0,29]
 ```
 <!DOCTYPE d [<!-- open ]><d/>
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-<!DOCTYPE d [<!-- open ]><d/>
-```

@@ -59,7 +59,7 @@ Document[0,484]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><polyline points="10,10 20"/><path d="M10 80l10-30 30-30 30-10"/><polyline points="20 10 50 40 30.5 -1e-1 20 10"/><path d="M10 10l10 10h-10" stroke="#000"/><polygon points="10,10 20"/><path d="M10 80l10-30 30-30 30-10"/><path d="M20 10l30 30-20-20"/><path d="M10 10l10 10h-10z" stroke="#000"/><path d="M10 10L20 20H10"/></svg>

@@ -25,9 +25,3 @@ Stylesheet[0,35]
 ```
 @supports(position:sticky){a{x:1}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@supports(position:sticky){a{x:1}}
-```

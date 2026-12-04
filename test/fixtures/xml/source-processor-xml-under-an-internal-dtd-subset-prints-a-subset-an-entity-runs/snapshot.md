@@ -16,9 +16,3 @@ Document[0,43]
 ```
 <!DOCTYPE d [<!ENTITY e "unterminated]><d/>
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-<!DOCTYPE d [<!ENTITY e "unterminated]><d/>
-```

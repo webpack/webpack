@@ -36,9 +36,3 @@ Stylesheet[0,65]
 ```
 @layer x{@supports(x:y){.s{color:blue}}.s{color:red;opacity:.8}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@layer x{@supports(x:y){.s{color:blue}}.s{color:red;opacity:.8}}
-```

@@ -27,18 +27,6 @@ warning[0,24]:expected-doctype-but-got-start-tag
 <body onunload="a( 1 )">x</body>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<body onunload="a( 1 )">x</body>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<body onunload="a( 1 )">x</body>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

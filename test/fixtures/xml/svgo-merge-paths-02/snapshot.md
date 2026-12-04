@@ -115,7 +115,7 @@ Document[0,841]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0z" fill="#fff" stroke="#333"/><path d="M10 10z" fill="#fff" stroke="#333"/><path d="M20 20" fill="#fff" stroke="#333"/><path d="M30 30z" fill="#fff" stroke="#333"/><path d="M30 30" fill="red"/><path d="M40 40"/><path d="M50 50"/><path d="M40 40"/><path d="m50 50"/><path d="M40 40z" fill="#fff" stroke="#333"/><path d="m50 50z" fill="#fff" stroke="#333"/><path d="M40 40" fill="#fff" stroke="#333"/><path d="m50 50" fill="#fff" stroke="#333"/><path d="m50 50z" fill="#fff" stroke="#333"/><path d="M0 0v100h100V0" fill="red"/><path d="M200 0v100h100V0" fill="red"/><path d="M0 0v100h100V0" fill="blue"/><path d="M200 0v100h100V0M0 200h100v100H0" fill="blue"/></svg>

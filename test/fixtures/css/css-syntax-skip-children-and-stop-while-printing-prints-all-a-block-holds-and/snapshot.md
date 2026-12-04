@@ -23,12 +23,6 @@ Stylesheet[0,10]
 a{b:[c d]}
 ```
 
-## prints {"mode":"minify","visit":{"types":["SimpleBlock","Ident","Hash","Comment"],"exit":true,"at":[{"type":"SimpleBlock","do":"skipChildren"}]}}: code
-
-```
-a{b:[c d]}
-```
-
 ## prints {"mode":"minify","visit":{"types":["SimpleBlock","Ident","Hash","Comment"],"exit":true,"at":[{"type":"SimpleBlock","do":"skipChildren"}]}}: visits
 
 ```
@@ -38,7 +32,7 @@ SimpleBlock[4,9] !skipChildren
 /SimpleBlock
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["SimpleBlock","Ident","Hash","Comment"],"exit":true,"at":[{"type":"SimpleBlock","do":"skipChildren"}]}}: visits
+## prints {"visit":{"types":["SimpleBlock","Ident","Hash","Comment"],"exit":true,"at":[{"type":"SimpleBlock","do":"skipChildren"}]}}: visits
 
 ```
 Ident[0,1]

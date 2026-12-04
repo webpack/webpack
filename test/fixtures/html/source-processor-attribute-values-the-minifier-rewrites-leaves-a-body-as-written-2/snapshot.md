@@ -29,12 +29,6 @@ warning[0,17]:expected-doctype-but-got-start-tag
 <p style='a : b'>x<svg/>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"noAnswer"},"check":{"fixture":"printed"}}: code
-
-```
-<p style='a : b'>x<svg/>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"noAnswer"},"check":{"fixture":"printed"}}: check
 
 ```

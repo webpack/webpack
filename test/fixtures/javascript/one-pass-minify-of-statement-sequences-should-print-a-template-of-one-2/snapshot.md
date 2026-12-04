@@ -31,9 +31,3 @@ Program[0,31] sourceType="module"
 ```
 var x=1,a=`${x}`;console.log(a);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-var x=1,a=`${x}`;console.log(a);
-```

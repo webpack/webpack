@@ -32,12 +32,6 @@ Stylesheet[0,99]
 a{background-image:linear-gradient(red 10vh,blue);background-image:linear-gradient(red 10dvh,blue)}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
-
-```
-a{background-image:linear-gradient(red 10vh,blue);background-image:linear-gradient(red 10dvh,blue)}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["safari 16"]}}: code
 
 ```

@@ -34,12 +34,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div><b>x</b><template><i>t</i></template></div><p>y
 ```
 
-## prints {"visit":{"types":["Document","Element"],"fields":["name"],"at":[{"type":"Element","name":"div","do":"skipChildren"}]},"mode":"minify"}: code
-
-```
-<div><b>x</b><template><i>t</i></template></div><p>y
-```
-
 ## prints {"visit":{"types":["Document","Element"],"fields":["name"],"at":[{"type":"Element","name":"div","do":"skipChildren"}]},"mode":"minify"}: visits
 
 ```

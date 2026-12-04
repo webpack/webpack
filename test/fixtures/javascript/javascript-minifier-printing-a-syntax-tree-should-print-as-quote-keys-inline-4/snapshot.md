@@ -24,9 +24,3 @@ Program[0,54] sourceType="module"
 ```
 console.log(import.defer("./x"),import.source("./y"));
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
-
-```
-console.log(import.defer("./x"),import.source("./y"));
-```

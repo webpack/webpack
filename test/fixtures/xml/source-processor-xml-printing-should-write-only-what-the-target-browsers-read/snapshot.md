@@ -34,12 +34,6 @@ Document[0,204]
 <svg xmlns="http://www.w3.org/2000/svg"><style>g>.b{fill:rgba(0,0,255,.5)}@media (min-width:0px){.e{fill:red}}.p{-webkit-user-select:none;-ms-user-select:none;user-select:none}</style><rect style="fill:rgba(255,0,0,.5)"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>g > .b { fill: rgba(0,0,255,0.5) } @media (min-width: 0px) { .e { fill: red } } .p { user-select: none }</style><rect style="fill: rgba(255,0,0,0.5)"/></svg>
-```
-
 ## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

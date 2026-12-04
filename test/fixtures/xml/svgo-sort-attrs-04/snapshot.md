@@ -38,7 +38,7 @@ Document[0,267]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
 
 ```
 <svg height="10" width="10" xmlns="http://www.w3.org/2000/svg" baz="quux" foo="bar" hello="world"><rect height="100" width="100" xmlns="http://www.w3.org/2000/svg" fill="red" stroke="orange" stroke-linejoin="round"/>

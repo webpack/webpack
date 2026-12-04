@@ -27,9 +27,3 @@ Program[0,33] sourceType="module"
 ```
 function f(x,y,g){return[!x===y]}
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(x,y,g){return[!x===y]}
-```

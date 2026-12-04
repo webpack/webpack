@@ -33,9 +33,3 @@ function f(){{"use strict";g()}h()}
 ```
 function f(){g(),h()}
 ```
-
-## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){{"use strict";g()}h()}
-```

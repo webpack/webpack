@@ -1,12 +1,12 @@
 [
 	{
-		"entry": "parseProgram",
 		"options": {
 			"ecmaVersion": 15,
 			"sourceType": "module"
 		}
 	},
 	{
+		"entry": "parse",
 		"options": {
 			"ecmaVersion": 15,
 			"sourceType": "module"

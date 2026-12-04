@@ -21,13 +21,13 @@ Stylesheet[0,7]
 @x}y;
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
+## prints {"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
 
 ```
 AtRule[0,6] name="x" source="@x } y" childCount=4
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"atRulePrelude":true}},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
+## prints {"skip":{"atRulePrelude":true},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
 
 ```
 AtRule[0,6] name="x" source="@x } y" childCount=0

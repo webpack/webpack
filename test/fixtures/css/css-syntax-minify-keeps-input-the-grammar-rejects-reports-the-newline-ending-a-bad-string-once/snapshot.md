@@ -29,13 +29,6 @@ x{'
 }y{color:red}
 ```
 
-## prints {"mode":"minify","parseError":{"fixture":"parseError"},"check":{"fixture":"check"}}: code
-
-```
-x{'
-}y{color:red}
-```
-
 ## prints {"mode":"minify","parseError":{"fixture":"parseError"},"check":{"fixture":"check"}}: check
 
 ```

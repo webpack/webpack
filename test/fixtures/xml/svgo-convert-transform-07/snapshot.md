@@ -28,7 +28,7 @@ Document[0,140]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true}: code
 
 ```
 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><text transform="matrix(-1 0 -.3 .9 0 0)" x="-32" y="32">uwu</text></svg>

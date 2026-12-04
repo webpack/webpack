@@ -53,16 +53,3 @@ warning[129,133]:unexpected-html-element-in-foreign-content warning[129,133]:une
 	<svg>unterminated
 </svg></body>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<!doctype html><body>
-	<svg>a]b</svg>
-	<svg>c]</svg>
-	<svg>d]]e</svg>
-	<svg><circle/></svg><p></p>after-p
-	<div><svg><g>after-end-tag</g></svg></div>
-	<svg>unterminated
-</svg></body>
-```

@@ -27,14 +27,8 @@ warning[0,42]:expected-doctype-but-got-start-tag
 <img src="data:image/svg+xml,<svg></svg>">
 ```
 
-## prints {"print":"htmlMinify","svg":true}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"svg":true}}}: code
 
 ```
 <img src="data:image/svg+xml,<svg/>">
-```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<img src="data:image/svg+xml,<svg></svg>">
 ```

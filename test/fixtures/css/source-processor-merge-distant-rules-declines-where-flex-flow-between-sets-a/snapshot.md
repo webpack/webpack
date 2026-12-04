@@ -32,9 +32,3 @@ Stylesheet[0,69]
 ```
 .a{flex-direction:row}.b{flex-flow:column wrap}.c{flex-direction:row}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-.a{flex-direction:row}.b{flex-flow:column wrap}.c{flex-direction:row}
-```

@@ -27,9 +27,3 @@ warning[0,35]:expected-doctype-but-got-start-tag
 ```
 <script charset=utf-8 src=a.js></script>
 ```
-
-## prints {"mode":"minify","removeRedundantAttributes":"smart"}: code
-
-```
-<script charset=utf-8 src=a.js></script>
-```

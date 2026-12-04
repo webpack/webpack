@@ -21,7 +21,7 @@ Program[0,12] sourceType="module"
 x=await 1;
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,12] sourceType="script"

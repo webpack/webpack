@@ -25,9 +25,3 @@ Stylesheet[0,44]
 ```
 :where(.a,:-ms-input-placeholder){color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
-
-```
-:where(.a,:-ms-input-placeholder){color:red}
-```

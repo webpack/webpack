@@ -26,9 +26,3 @@ error[13,14]:eof-in-escape
 ```
 a{b:"x\a{b:"x�}
 ```
-
-## prints {"mergeDistantRules":true,"mode":"minify"}: code
-
-```
-a{b:"x\a{b:"x�}
-```

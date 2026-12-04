@@ -43,15 +43,6 @@ length 1082, sha256 596cafe501fd3e3d
 {"length":1082,"offers":{"css/html":31},"elements":0}
 ```
 
-## prints {"xml":true,"mode":"minify","visit":{"fixture":"countElements"},"check":{"fixture":"check"}}: code
-
-```
-length 1116, sha256 baf8e413fded5819
-<svg xmlns="http://www.w3.org/2000/svg"><style>c { fill: red }</style><circle r="0" style="fill: blue"/><circle r="1" style="fill: blue"/><circle r="2" style="fill: blue"/><circle r="3" style="fill: b
-…
-tyle="fill: blue"/><circle r="25" style="fill: blue"/><circle r="26" style="fill: blue"/><circle r="27" style="fill: blue"/><circle r="28" style="fill: blue"/><circle r="29" style="fill: blue"/></svg>
-```
-
 ## prints {"xml":true,"mode":"minify","visit":{"fixture":"countElements"},"check":{"fixture":"check"}}: check
 
 ```
@@ -66,7 +57,7 @@ tyle="fill: blue"/><circle r="25" style="fill: blue"/><circle r="26" style="fill
 #30 circle
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"countElements"}}: visits
+## prints {"xml":true,"visit":{"fixture":"countElements"}}: visits
 
 ```
 #10 circle

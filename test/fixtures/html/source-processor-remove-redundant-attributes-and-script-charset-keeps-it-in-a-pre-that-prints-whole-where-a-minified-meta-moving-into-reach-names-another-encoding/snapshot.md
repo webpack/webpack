@@ -30,10 +30,3 @@ Document[0,0]
 <!doctype html><title>t</title><pre><script charset=utf-8 src=a.js></script></pre><meta charset=iso-8859-1>
 
 ```
-
-## prints {"mode":"minify","removeRedundantAttributes":"smart"}: code
-
-```
-<!doctype html><title>t</title><pre><script charset=utf-8 src=a.js></script></pre><meta charset=iso-8859-1>
-
-```

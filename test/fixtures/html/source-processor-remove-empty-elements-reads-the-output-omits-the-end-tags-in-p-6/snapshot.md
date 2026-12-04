@@ -27,9 +27,3 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>x<form></form>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<p>x<form></form>
-```

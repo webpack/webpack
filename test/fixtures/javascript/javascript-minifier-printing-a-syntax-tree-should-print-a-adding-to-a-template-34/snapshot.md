@@ -32,9 +32,3 @@ Program[0,42] sourceType="module"
 ```
 function f(x,y,g){return[g`a${`b${x}`}c`]}
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
-
-```
-function f(x,y,g){return[g`a${`b${x}`}c`]}
-```

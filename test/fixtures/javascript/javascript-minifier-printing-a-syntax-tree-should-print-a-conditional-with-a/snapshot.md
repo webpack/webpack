@@ -33,9 +33,3 @@ Program[0,25] sourceType="module"
 ```
 f(x===y?!0:1?(g(),!0):!1);
 ```
-
-## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false}: code
-
-```
-f(x===y?!0:1?(g(),!0):!1);
-```

@@ -36,12 +36,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <svg><style>a&lt;b{}</style></svg><style>a<b{}</style>
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg><style>a { b : c }</style></svg><style>d { e : f }</style>
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

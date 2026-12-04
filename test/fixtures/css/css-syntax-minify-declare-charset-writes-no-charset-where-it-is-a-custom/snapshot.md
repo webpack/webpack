@@ -19,9 +19,3 @@ Stylesheet[0,15]
 ```
 a{--x:"\1F600"}
 ```
-
-## prints {"mode":"minify","declareCharset":true}: code
-
-```
-a{--x:"\1F600"}
-```

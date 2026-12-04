@@ -27,9 +27,3 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[17,18]:invalid-first-cha
 ```
 <span><noscript><&></noscript></span>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<span><noscript><&></noscript></span>
-```

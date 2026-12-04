@@ -22,24 +22,6 @@ Document[0,98]
 <svg xmlns="http://www.w3.org/2000/svg"><style>a { b : c }</style><rect style="fill : red"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"decline"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>a { b : c }</style><rect style="fill : red"/></svg>
-```
-
-## prints {"xml":true,"mode":"minify","print":"processAsync","renderEmbeddedSource":{"name":"decline","async":true}}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>a { b : c }</style><rect style="fill : red"/></svg>
-```
-
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>a { b : c }</style><rect style="fill : red"/></svg>
-```
-
 ## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

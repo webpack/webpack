@@ -22,7 +22,7 @@ warning[1,3]:zero-digit-numeric-separator error[0,3]:invalid-or-missing-exponent
 throws: Numeric separator is not allowed in legacy octal numeric literals (1:1)
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,3] sourceType="script"
@@ -30,7 +30,7 @@ Program[0,3] sourceType="script"
     expression: Literal[0,3] value=8 raw="0_8"
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: errors
+## parses {"options":{"sourceType":"script"}}: errors
 
 ```
 warning[1,3]:zero-digit-numeric-separator

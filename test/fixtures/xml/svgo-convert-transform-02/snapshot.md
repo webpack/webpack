@@ -52,7 +52,7 @@ Document[0,530]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(50) scale(2)"/><g transform="translate(50) scale(2)"/><g transform="rotate(45 10 20)"/><g transform="scale(2) rotate(45 10 20)"/><g transform="rotate(15) scale(2 1)"/><g transform="scale(2 1) rotate(15)"/><g transform="rotate(45 10 20) scale(2)"/><g transform="translate(28 3) rotate(47 39.885486 39.782373)"/></svg>

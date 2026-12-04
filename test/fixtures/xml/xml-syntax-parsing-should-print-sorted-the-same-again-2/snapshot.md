@@ -18,9 +18,3 @@ Document[0,19]
 ```
 <Root A="2" z="1"/>
 ```
-
-## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
-
-```
-<Root A="2" z="1"/>
-```

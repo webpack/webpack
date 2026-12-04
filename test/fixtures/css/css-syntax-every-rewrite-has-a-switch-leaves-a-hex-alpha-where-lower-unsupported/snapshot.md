@@ -20,18 +20,6 @@ Stylesheet[0,18]
 a{color:#7bffff80}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{color:#7bffff80}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 50"]},"transforms":{"lowerUnsupported":false}}: code
-
-```
-a{color:#7bffff80}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
 
 ```
@@ -42,10 +30,4 @@ a{color:rgba(123,255,255,.5)}
 
 ```
 a{color:rgba(123,255,255,.5)}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 62"]}}: code
-
-```
-a{color:#7bffff80}
 ```

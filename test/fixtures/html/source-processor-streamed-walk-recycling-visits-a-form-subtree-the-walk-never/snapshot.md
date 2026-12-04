@@ -36,7 +36,13 @@ length 160063, sha256 3dab8670811552ac
 >x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<form><div><p>y</div></form></body></html>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"fromForm"}}: visits
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"fromForm"}}: check
+
+```
+{"asserted":[["+form","+div","+p","-p","-div","-form","-body","-html"]]}
+```
+
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"fromForm"}}: visits
 
 ```
 length 240063, sha256 19136e64c567e347
@@ -166,10 +172,4 @@ p
 -form
 -body
 -html
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"fromForm"}}: check
-
-```
-{"asserted":[["+form","+div","+p","-p","-div","-form","-body","-html"]]}
 ```

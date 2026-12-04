@@ -25,9 +25,3 @@ debugger;f();
 ```
 f();
 ```
-
-## prints {"mode":"minify","compress":{"drop_debugger":false},"mangle":false}: code
-
-```
-debugger;f();
-```

@@ -20,7 +20,7 @@ Stylesheet[0,7]
 a{b:""}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["String"],"fields":["value"],"exit":false}}: visits
+## prints {"visit":{"types":["String"],"fields":["value"],"exit":false}}: visits
 
 ```
 String[4,6] value=""

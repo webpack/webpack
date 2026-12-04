@@ -32,9 +32,3 @@ Stylesheet[0,65]
 ```
 @supports(-webkit-mask-image:none) and (mask-image:none){a{x:1}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@supports(-webkit-mask-image:none) and (mask-image:none){a{x:1}}
-```

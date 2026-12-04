@@ -26,7 +26,7 @@ Program[0,25] sourceType="module"
 try{f()}catch{g()}
 ```
 
-## parses {"options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
 
 ```
 Program[0,25](body=[TryStatement[0,25](block=BlockStatement[4,11](body=[ExpressionStatement[6,9](expression=CallExpression[6,9](callee=Identifier[6,7](name="f") arguments=[] optional=false))]) handler=CatchClause[12,25](param=null body=BlockStatement[18,25](body=[ExpressionStatement[20,23](expression=CallExpression[20,23](callee=Identifier[20,21](name="g") arguments=[] optional=false))])) finalizer=null)] sourceType="script")

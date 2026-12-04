@@ -21,9 +21,3 @@ Program[0,15] sourceType="module"
 ```
 Object(eval)(x);
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-Object(eval)(x);
-```

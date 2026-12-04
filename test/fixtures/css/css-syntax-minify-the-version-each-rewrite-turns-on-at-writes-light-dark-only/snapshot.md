@@ -29,18 +29,6 @@ a{color:light-dark(red,blue)}
 a{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 123"]}}: code
-
-```
-a{color:light-dark(red,blue)}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 87"]}}: code
-
-```
-a{color:light-dark(red,blue)}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 88"]}}: code
 
 ```

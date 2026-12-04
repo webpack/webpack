@@ -19,9 +19,3 @@ Stylesheet[0,11]
 ```
 a{order:-1}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["android 4.3"]}}: code
-
-```
-a{order:-1}
-```

@@ -28,7 +28,7 @@ warning[0,26]:expected-doctype-but-got-start-tag
 <p style="margin: 0 auto">x
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"color:red"}}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"color:red"}}}: code
 
 ```
 <p style=color:red>x

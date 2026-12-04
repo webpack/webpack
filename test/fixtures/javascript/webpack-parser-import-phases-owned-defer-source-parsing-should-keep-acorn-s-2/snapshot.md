@@ -28,7 +28,7 @@ warning[17,20]:unsupported-meta-property
 throws: The only valid meta property for import is 'import.meta' (1:17)
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: The only valid meta property for import is 'import.meta' (1:17)

@@ -19,9 +19,3 @@ Stylesheet[0,7]
 ```
 A{top:A}
 ```
-
-## prints {"environment":{"browsers":["ie 9"]},"mode":"minify"}: code
-
-```
-A{top:A}
-```

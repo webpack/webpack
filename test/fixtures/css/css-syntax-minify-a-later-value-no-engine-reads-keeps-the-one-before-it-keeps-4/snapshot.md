@@ -31,15 +31,3 @@ Stylesheet[0,98]
 ```
 a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red 10px,blue 2foo)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
-
-```
-a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red 10px,blue 2foo)}
-```
-
-## prints {"mode":"minify","dropOverriddenDeclarations":true}: code
-
-```
-a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red 10px,blue 2foo)}
-```

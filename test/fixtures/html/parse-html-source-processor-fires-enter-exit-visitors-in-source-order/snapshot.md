@@ -29,7 +29,7 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div><span>a</span>b</div>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Element","Text"],"fields":["name","value"]}}: visits
+## prints {"visit":{"types":["Element","Text"],"fields":["name","value"]}}: visits
 
 ```
 Element[0,0] name="html" value=""

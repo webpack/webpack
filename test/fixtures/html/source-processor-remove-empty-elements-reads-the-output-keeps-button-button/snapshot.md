@@ -25,9 +25,3 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <button></button>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<button></button>
-```

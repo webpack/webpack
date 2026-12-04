@@ -27,9 +27,3 @@ warning[0,32]:expected-doctype-but-got-start-tag
 ```
 <script type=application/json>{{ t }}</script>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<script type=application/json>{{ t }}</script>
-```

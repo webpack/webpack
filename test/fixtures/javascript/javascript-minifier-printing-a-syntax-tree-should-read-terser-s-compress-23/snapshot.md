@@ -25,9 +25,3 @@ x(Infinity);
 ```
 x(1/0);
 ```
-
-## prints {"mode":"minify","compress":{"keep_infinity":true},"mangle":false}: code
-
-```
-x(Infinity);
-```

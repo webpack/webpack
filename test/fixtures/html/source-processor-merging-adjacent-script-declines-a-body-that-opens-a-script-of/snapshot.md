@@ -28,9 +28,3 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <script>var a = 1</script><script>"use strict";x = 1</script>
 ```
-
-## prints {"mode":"minify","mergeScripts":true}: code
-
-```
-<script>var a = 1</script><script>"use strict";x = 1</script>
-```

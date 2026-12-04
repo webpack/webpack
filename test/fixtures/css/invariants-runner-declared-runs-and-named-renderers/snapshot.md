@@ -21,12 +21,6 @@ Stylesheet[0,66]
 a{background:url("data:image/svg+xml,<svg ><g ></g></svg>")}
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-a{background:url("data:image/svg+xml,<svg ><g ></g></svg>")}
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -72,14 +66,19 @@ Declaration[2,65] name="background" !replace
 Declaration[66,75] name="color"
 ```
 
-## prints {"print":"cssMinify","minimizer":{"extractComments":{"regexp":"k\\d"},"sourceMap":"index.css.map","buffer":true}}: code
+## prints {"recurseBlocks":false,"visit":true}: visits
 
 ```
-a{background:url("data:image/svg+xml,<svg ><g ></g></svg>")}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg ><g ></g></svg>\")/*k1*/}"],"names":[],"mappings":"AAAA"}
-── extractedComments
-/*k1*/
+Comment[59,65] /Comment QualifiedRule[0,66] Ident[0,1] /Ident /QualifiedRule
+```
+
+## prints {"skip":{"types":["Whitespace"]},"visit":{"types":["QualifiedRule","Declaration","Function"],"fields":["name","value","index","parent","childCount","fieldCount:declarations","flag:important","sourceOf:block"],"at":[{"type":"Declaration","do":"skipChildren"}]}}: visits
+
+```
+QualifiedRule[0,66] name="" value="" index=0 parent=null childCount=1 fieldCount:declarations=1 flag:important=false sourceOf:block="{background:url(\"data:image/svg+xml,<svg ><g ></g></svg>\")/*k1*/}"
+Declaration[2,65] name="background" value="" index=0 parent="QualifiedRule" childCount=1 fieldCount:declarations=0 flag:important=false sourceOf:block=null !skipChildren
+/Declaration
+/QualifiedRule
 ```
 
 ## parses {"entry":"parseARule","visit":true}: tree
@@ -102,21 +101,6 @@ comment[59,65|61,63|59,61]/*
 
 ```
 undefined
-```
-
-## parses {"entry":"SourceProcessor","options":{"recurseBlocks":false}}: visits
-
-```
-Comment[59,65] /Comment QualifiedRule[0,66] Ident[0,1] /Ident /QualifiedRule
-```
-
-## parses {"entry":"SourceProcessor","options":{"skip":{"types":["Whitespace"]}},"visit":{"types":["QualifiedRule","Declaration","Function"],"fields":["name","value","index","parent","childCount","fieldCount:declarations","flag:important","sourceOf:block"],"at":[{"type":"Declaration","do":"skipChildren"}]}}: visits
-
-```
-QualifiedRule[0,66] name="" value="" index=0 parent=null childCount=1 fieldCount:declarations=1 flag:important=false sourceOf:block="{background:url(\"data:image/svg+xml,<svg ><g ></g></svg>\")/*k1*/}"
-Declaration[2,65] name="background" value="" index=0 parent="QualifiedRule" childCount=1 fieldCount:declarations=0 flag:important=false sourceOf:block=null !skipChildren
-/Declaration
-/QualifiedRule
 ```
 
 ## parses {"entry":"parseAListOfComponentValues","pos":2}: tree

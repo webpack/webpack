@@ -28,17 +28,3 @@ Stylesheet[0,46]
 ```
 .a{z-index:1000}.b{z-index:var(--z)}
 ```
-
-## prints {"mode":"minify","transforms":{"rebaseZIndex":true}}: code
-
-```
-.a{z-index:1000}.b{z-index:var(--z)}
-```
-
-## prints {"print":"cssMinify","rebaseZIndex":true}: code
-
-```
-.a{z-index:1000}.b{z-index:var(--z)}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":[".a { z-index: 1000 }\n.b { z-index: var(--z) }\n"],"names":[],"mappings":"AAAA,gBACA"}
-```

@@ -29,9 +29,3 @@ Program[0,37] sourceType="module"
 ```
 function f(b,c){return[""+(b.c="x")]}
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
-
-```
-function f(b,c){return[""+(b.c="x")]}
-```

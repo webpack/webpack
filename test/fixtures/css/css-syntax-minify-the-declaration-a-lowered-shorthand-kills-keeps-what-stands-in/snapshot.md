@@ -23,9 +23,3 @@ Stylesheet[0,22]
 ```
 a{gap:1px;gap:1px 2px}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 80"]}}: code
-
-```
-a{gap:1px;gap:1px 2px}
-```

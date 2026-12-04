@@ -31,9 +31,3 @@ warning[0,77]:expected-doctype-but-got-start-tag
 ```
 <p title="a=b" data-x="a>b" data-y="a`b" data-z='a"b' class="a b">t
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<p title="a=b" data-x="a>b" data-y="a`b" data-z='a"b' class="a b">t
-```

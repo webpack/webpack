@@ -24,7 +24,7 @@ Program[0,15] sourceType="module"
 f(`a${b}c`,d);
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["CallExpression","TemplateLiteral","Identifier","TemplateElement"],"fields":["source","index"]}}: visits
+## prints {"visit":{"types":["CallExpression","TemplateLiteral","Identifier","TemplateElement"],"fields":["source","index"]}}: visits
 
 ```
 CallExpression[0,14] source="f(`a${b}c`, d)" index=0

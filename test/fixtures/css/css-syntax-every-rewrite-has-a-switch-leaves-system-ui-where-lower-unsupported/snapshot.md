@@ -20,18 +20,6 @@ Stylesheet[0,24]
 a{font-family:system-ui}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{font-family:system-ui}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 50"]},"transforms":{"lowerUnsupported":false}}: code
-
-```
-a{font-family:system-ui}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
 
 ```
@@ -42,10 +30,4 @@ a{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sa
 
 ```
 a{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 56"]}}: code
-
-```
-a{font-family:system-ui}
 ```

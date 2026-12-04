@@ -26,21 +26,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><!--[if IE]>a<![endif]--></div>
 ```
-
-## prints {"mode":"minify","transforms":{"comments":false}}: code
-
-```
-<div><!--[if IE]>a<![endif]--></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":"some"}}: code
-
-```
-<div><!--[if IE]>a<![endif]--></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":"nothing-matches"}}: code
-
-```
-<div><!--[if IE]>a<![endif]--></div>
-```

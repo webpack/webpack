@@ -27,18 +27,6 @@ Program[0,49] sourceType="module"
 function f(){"use asm";return 1.50}y=1.5;
 ```
 
-## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
-
-```
-function f(){"use asm";return 1.50}y=1.5;
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
-
-```
-function f(){"use asm";return 1.50}y=1.5;
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
@@ -52,16 +40,4 @@ function f(){'use asm';return 1.50}y=1.50;
 function f(){"use asm"
 return 1.50}y=1.5
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
-
-```
-function f(){"use asm";return 1.50}y=1.5;
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
-
-```
-function f(){"use asm";return 1.50}y=1.5;
 ```

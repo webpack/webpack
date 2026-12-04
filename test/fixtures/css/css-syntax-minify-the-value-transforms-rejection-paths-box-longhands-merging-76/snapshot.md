@@ -22,15 +22,3 @@ Stylesheet[0,31]
 ```
 input::-ms-expand{display:none}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]},"transforms":{"removeDeadRules":false}}: code
-
-```
-input::-ms-expand{display:none}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
-
-```
-input::-ms-expand{display:none}
-```

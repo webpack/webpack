@@ -22,25 +22,25 @@ error[3,9]:illegal-return
 throws: 'return' outside of function (2:0)
 ```
 
-## parses {"options":{"ecmaVersion":3,"sourceType":"auto"}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":3,"sourceType":"auto"}}: estree
 
 ```
 Program[0,13](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name="x")),ReturnStatement[3,12](argument=Literal[10,11](value=1 raw="1"))] sourceType="script")
 ```
 
-## parses {"options":{"ecmaVersion":3,"sourceType":"auto","allowReserved":false}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":3,"sourceType":"auto","allowReserved":false}}: estree
 
 ```
 Program[0,13](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name="x")),ReturnStatement[3,12](argument=Literal[10,11](value=1 raw="1"))] sourceType="script")
 ```
 
-## parses {"options":{"ecmaVersion":5,"sourceType":"auto"}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":5,"sourceType":"auto"}}: estree
 
 ```
 Program[0,13](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name="x")),ReturnStatement[3,12](argument=Literal[10,11](value=1 raw="1"))] sourceType="script")
 ```
 
-## parses {"options":{"ecmaVersion":6,"sourceType":"auto","allowReserved":true}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":6,"sourceType":"auto","allowReserved":true}}: estree
 
 ```
 Program[0,13](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name="x")),ReturnStatement[3,12](argument=Literal[10,11](value=1 raw="1"))] sourceType="script")

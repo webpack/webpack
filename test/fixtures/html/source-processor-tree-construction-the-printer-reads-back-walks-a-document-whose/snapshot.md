@@ -38,7 +38,7 @@ warning[0,3]:expected-doctype-but-got-start-tag
 </textarea>
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"text":true}}}: visits
+## prints {"skip":{"text":true},"visit":true}: visits
 
 ```
 Document[0,0] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,8] /Element Element(pre)[9,22] /Element Element(p)[22,36] /Element Element(textarea)[37,60] /Element /Element /Element /Document

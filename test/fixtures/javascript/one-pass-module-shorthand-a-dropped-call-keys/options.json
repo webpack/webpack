@@ -1,1 +1,25 @@
-[{"mode":"minify","compress":{},"mangle":false,"module":true},{"mode":"minify","compress":{},"mangle":{"toplevel":true},"module":true},{"mode":"minify","compress":{},"mangle":false,"module":true,"format":{"shorthand":false}}]
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"toplevel": true
+		},
+		"module": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": true,
+		"format": {
+			"shorthand": false
+		}
+	}
+]

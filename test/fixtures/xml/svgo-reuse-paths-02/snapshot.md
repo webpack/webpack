@@ -55,7 +55,7 @@ Document[0,421]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50l20 30-10-50" id="test0"/><path d="M10 50l20 30-10-50" id="test1" stroke="red"/><path d="M10 50l20 30-10-50" id="test2" stroke="blue"/><path d="M10 50l20 30-10-50" id="test3"/><path d="M10 50l20 30-10-50" id="test4" stroke="blue"/><path d="M10 50l20 30-10-50" id="test1" stroke="red" fill="green"/></svg>

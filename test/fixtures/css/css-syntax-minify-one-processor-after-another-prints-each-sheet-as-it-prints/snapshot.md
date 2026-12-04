@@ -37,9 +37,3 @@ Stylesheet[0,44]
 ```
 @media q{a{x:1}@media p{a{x:1}}}
 ```
-
-## prints {"environment":{"browsers":["chrome 100"]},"mode":"minify"}: code
-
-```
-@media q{a{x:1}@media p{a{x:1}}}
-```

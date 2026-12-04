@@ -27,9 +27,3 @@ Stylesheet[0,18]
 ```
 a{b:1}a{b:c}
 ```
-
-## prints {"mergeDistantRules":true,"mode":"minify"}: code
-
-```
-a{b:1}a{b:c}
-```

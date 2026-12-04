@@ -32,9 +32,3 @@ Stylesheet[0,36]
 ```
 @layer x{.p{@layer l{}a{b:c}}}
 ```
-
-## prints {"mergeDistantRules":true,"mode":"minify"}: code
-
-```
-@layer x{.p{@layer l{}a{b:c}}}
-```

@@ -19,7 +19,7 @@ Stylesheet[0,19]
 @import url(x.css);
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"atRulePrelude":true}},"visit":{"types":["Url"],"fields":["value"],"exit":false}}: visits
+## prints {"skip":{"atRulePrelude":true},"visit":{"types":["Url"],"fields":["value"],"exit":false}}: visits
 
 ```
 Url[8,18] value="x.css"

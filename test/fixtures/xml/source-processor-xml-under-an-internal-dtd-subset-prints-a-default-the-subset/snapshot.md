@@ -16,9 +16,3 @@ Document[0,52]
 ```
 <!DOCTYPE d [<!ATTLIST d a CDATA "unterminated]><d/>
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-<!DOCTYPE d [<!ATTLIST d a CDATA "unterminated]><d/>
-```

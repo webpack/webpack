@@ -1,5 +1,6 @@
 [
 	{
-		"print": "cssMinify"
+		"mode": "minify",
+		"declareCharset": true
 	}
 ]

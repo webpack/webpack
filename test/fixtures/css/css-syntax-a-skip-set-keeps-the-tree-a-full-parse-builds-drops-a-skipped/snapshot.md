@@ -16,7 +16,7 @@ Stylesheet[0,16]
 error[16,16]:eof-in-qualified-rule
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents"},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
+## prints {"as":"block-contents","visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
 
 ```
 Declaration[0,16] name="p" source="p: f(g(1) (2) 3)" childCount=1
@@ -24,13 +24,13 @@ Function[3,16] name="f" source="f(g(1) (2) 3)" childCount=5
 Function[5,9] name="g" source="g(1)" childCount=1
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Function"]}},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Function"]},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
 
 ```
 Declaration[0,16] name="p" source="p: f(g(1) (2) 3)" childCount=0
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["SimpleBlock"]}},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["SimpleBlock"]},"visit":{"types":["AtRule","QualifiedRule","Declaration","Function"],"fields":["name","source","childCount"],"exit":false}}: visits
 
 ```
 Declaration[0,16] name="p" source="p: f(g(1) (2) 3)" childCount=1

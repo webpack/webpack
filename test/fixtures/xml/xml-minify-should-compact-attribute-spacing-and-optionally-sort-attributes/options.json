@@ -5,14 +5,14 @@
 		"sortAttributes": true
 	},
 	{
-		"print": "xmlMinify"
+		"xml": true,
+		"mode": "minify",
+		"renderEmbeddedSource": "builtin"
 	},
 	{
-		"print": "xmlMinify",
-		"sortAttributes": false
-	},
-	{
-		"print": "xmlMinify",
-		"sortAttributes": true
+		"xml": true,
+		"mode": "minify",
+		"sortAttributes": true,
+		"renderEmbeddedSource": "builtin"
 	}
 ]

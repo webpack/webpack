@@ -25,9 +25,3 @@ warning[2,3]:invalid-first-character-of-processing-instruction-target warning[3,
 ```
 <?#>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<?#>
-```

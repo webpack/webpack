@@ -27,15 +27,3 @@ Program[0,38] sourceType="module"
 ```
 function c(){return 1}console.log(c());
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function c(){return 1}console.log(c());
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true,"top_retain":["c"]},"mangle":{"toplevel":true}}: code
-
-```
-function c(){return 1}console.log(c());
-```

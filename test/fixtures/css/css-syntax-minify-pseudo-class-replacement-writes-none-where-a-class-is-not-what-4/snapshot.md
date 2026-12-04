@@ -25,9 +25,3 @@ Stylesheet[0,35]
 ```
 a:not([data-x=":hover"]){color:red}
 ```
-
-## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
-
-```
-a:not([data-x=":hover"]){color:red}
-```

@@ -36,9 +36,3 @@ Stylesheet[0,81]
 ```
 @media screen{a,b{color:red}}@keyframes s{to{opacity:1}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-@media screen{a,b{color:red}}@keyframes s{to{opacity:1}}
-```

@@ -30,9 +30,3 @@ Stylesheet[0,68]
 ```
 .a{color:red}@font-face{font-family:x;src:url(a.woff2)}.c{color:red}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-.a{color:red}@font-face{font-family:x;src:url(a.woff2)}.c{color:red}
-```

@@ -19,9 +19,3 @@ Program[0,9] sourceType="module"
 ```
 Set(null);
 ```
-
-## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
-
-```
-Set(null);
-```

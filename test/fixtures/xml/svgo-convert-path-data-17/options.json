@@ -1,24 +1,10 @@
 [
 	{
-		"print": "xmlMinify",
-		"minimizer": {
-			"asset": "index.svg"
-		},
+		"xml": true,
+		"mode": "minify",
 		"collapseWhitespace": true,
+		"shortenSvgPathData": true,
 		"sortAttributes": true,
-		"removeMetadata": true,
-		"removeEditorData": true,
-		"removeEmptyAttributes": true,
-		"removeEmptyElements": true,
-		"shortenColors": true,
-		"shortenNumbers": true,
-		"shortenPathData": true,
-		"sortSymbols": true,
-		"convertShapes": true,
-		"cleanupStructure": true,
-		"mergePaths": true,
-		"reusePaths": true,
-		"sortDefinitions": true,
-		"removeUnusedNamespaces": true
+		"removeUnusedSvgNamespaces": true
 	}
 ]

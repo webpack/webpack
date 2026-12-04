@@ -47,9 +47,3 @@ Stylesheet[0,102]
 ```
 @supports(display:grid){@laye x{@layer x{@layer x,{}@laye x{@layer x{@layer x,{}}}}}}
 ```
-
-## prints {"environment":{"browsers":["chrome 40"]},"mode":"minify"}: code
-
-```
-@supports(display:grid){@laye x{@layer x{@layer x,{}@laye x{@layer x{@layer x,{}}}}}}
-```

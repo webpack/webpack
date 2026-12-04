@@ -26,7 +26,7 @@ Stylesheet[0,23]
 a{b:10px 1.5%-2 30em}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Dimension","Percentage","Number"],"fields":["value","name","flag:integer","rangeOf:name"],"exit":false}}: visits
+## prints {"visit":{"types":["Dimension","Percentage","Number"],"fields":["value","name","flag:integer","rangeOf:name"],"exit":false}}: visits
 
 ```
 Dimension[4,8] value=10 name="PX" flag:integer=true rangeOf:name=[6,8]

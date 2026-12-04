@@ -22,15 +22,9 @@ Document[0,0]
 <!doctype html><body><p>a</body></html>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"skipRoot"},"check":{"fixture":"logged"}}: visits
+## prints {"visit":{"fixture":"skipRoot"}}: visits
 
 ```
 +doc
 -doc
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"skipRoot"},"check":{"fixture":"logged"}}: check
-
-```
-{"asserted":[["+doc","-doc"]]}
 ```

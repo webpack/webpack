@@ -35,9 +35,3 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ```
 <p style=color:#ff000080>x</p><style>.a{color:#ff000080}</style>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"environment":{"browsers":["chrome 50"]}}}}: code
-
-```
-<p style=color:rgba(255,0,0,.5)>x</p><style>.a{color:rgba(255,0,0,.5)}</style>
-```

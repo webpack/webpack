@@ -23,9 +23,3 @@ Program[0,25] sourceType="module"
 ```
 function f(){while(x)g()}
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){while(x)g()}
-```

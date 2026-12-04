@@ -30,9 +30,3 @@ Program[0,79] sourceType="module"
 ```
 result=function f(){return function(){return eval("typeof f")}}()();
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":{}}: code
-
-```
-result=function f(){return function(){return eval("typeof f")}}()();
-```

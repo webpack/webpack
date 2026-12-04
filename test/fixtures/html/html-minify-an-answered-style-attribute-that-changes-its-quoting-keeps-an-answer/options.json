@@ -1,6 +1,6 @@
 [
 	{
-		"print": "htmlMinify",
+		"mode": "minify",
 		"renderEmbeddedSource": {
 			"name": "answers",
 			"options": {

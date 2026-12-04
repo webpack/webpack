@@ -28,7 +28,16 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[350000,350010]:unexpecte
 <frameset></frameset>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"detached"}}: visits
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"detached"}}: check
+
+```
+length 200097, sha256 7b233a254325ed65
+{"asserted":[50000,["-body","+frameset","-frameset","-html"],"head","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p",
+…
+p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","body","frameset","html",[]]}
+```
+
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"detached"}}: visits
 
 ```
 length 300055, sha256 a0ffe33f8eee9523
@@ -157,13 +166,4 @@ length 300055, sha256 a0ffe33f8eee9523
 +frameset
 -frameset
 -html
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"detached"}}: check
-
-```
-length 200097, sha256 7b233a254325ed65
-{"asserted":[50000,["-body","+frameset","-frameset","-html"],"head","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p",
-…
-p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","p","body","frameset","html",[]]}
 ```

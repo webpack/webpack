@@ -29,7 +29,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 <template><p>x</template>
 ```
 
-## parses {"entry":"SourceProcessor"}: visits
+## prints {"visit":true}: visits
 
 ```
 Document[0,0] Element(html)[0,0] Element(head)[0,0] Element(template)[0,29] DocumentFragment[0,0] Element(p)[10,18] Text[13,14] /Text /Element /DocumentFragment /Element /Element Element(body)[0,0] /Element /Element /Document

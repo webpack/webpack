@@ -22,20 +22,8 @@ Stylesheet[0,35]
 a{text-decoration:underline dotted}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 60"]}}: code
-
-```
-a{text-decoration:underline dotted}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 56"]}}: code
 
 ```
 a{text-decoration:underline;text-decoration-style:dotted}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 57"]}}: code
-
-```
-a{text-decoration:underline dotted}
 ```

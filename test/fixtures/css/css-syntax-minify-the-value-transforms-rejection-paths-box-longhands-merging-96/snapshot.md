@@ -22,9 +22,3 @@ Stylesheet[0,27]
 ```
 [title="a:-\\b"]{color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
-
-```
-[title="a:-\\b"]{color:red}
-```

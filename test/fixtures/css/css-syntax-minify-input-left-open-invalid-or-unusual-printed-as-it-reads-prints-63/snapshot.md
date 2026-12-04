@@ -27,9 +27,3 @@ Stylesheet[0,23]
 ```
 a{inset:au to 0 0 auto}
 ```
-
-## prints {"environment":{"browsers":["ie 9"]},"mode":"minify"}: code
-
-```
-a{inset:au to 0 0 auto}
-```

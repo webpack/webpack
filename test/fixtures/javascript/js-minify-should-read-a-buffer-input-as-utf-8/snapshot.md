@@ -21,9 +21,3 @@ Program[0,19] sourceType="module"
 ```
 console.log("é");
 ```
-
-## prints {"print":"jsMinify","minimizer":{"buffer":true,"asset":"a.js"}}: code
-
-```
-console.log("é");
-```

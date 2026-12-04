@@ -27,9 +27,3 @@ Stylesheet[0,81]
 ```
 a{margin-top:1px;margin-foo:1;margin-right:1px;margin-bottom:1px;margin-left:1px}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{margin-top:1px;margin-foo:1;margin-right:1px;margin-bottom:1px;margin-left:1px}
-```

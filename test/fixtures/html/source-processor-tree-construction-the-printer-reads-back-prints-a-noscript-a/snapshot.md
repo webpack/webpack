@@ -35,12 +35,6 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[16,19]:unexpected-inhead
 <noscript><p>x</p></noscript></head> y
 ```
 
-## prints {"mode":"beautify"}: code
-
-```
-<head><noscript><p>x</p></noscript></head> <body>y</body>
-```
-
 ## parses {"options":{"scripting":true}}: tree
 
 ```

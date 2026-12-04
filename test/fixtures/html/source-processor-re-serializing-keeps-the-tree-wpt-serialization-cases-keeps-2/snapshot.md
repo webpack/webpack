@@ -27,9 +27,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <span><iframe><&></iframe></span>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<span><iframe><&></iframe></span>
-```

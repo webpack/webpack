@@ -31,9 +31,3 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,10]:unexpected-start-t
 ```
 <a>1</a><p><a>2</a>3</p><table></table>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<a>1</a><p><a>2</a>3</p><table></table>
-```

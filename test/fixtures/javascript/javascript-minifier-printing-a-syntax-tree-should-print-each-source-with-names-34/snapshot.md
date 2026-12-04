@@ -25,20 +25,6 @@ Program[0,48] sourceType="module"
 "use strict";console.log(1);
 ```
 
-## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
-
-```
-#!/usr/bin/env node
-"use strict";console.log(1);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
-
-```
-#!/usr/bin/env node
-"use strict";console.log(1);
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
@@ -54,18 +40,4 @@ Program[0,48] sourceType="module"
 "use strict"
 console.log(1)
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
-
-```
-#!/usr/bin/env node
-"use strict";console.log(1);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
-
-```
-#!/usr/bin/env node
-"use strict";console.log(1);
 ```

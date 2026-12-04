@@ -25,9 +25,3 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[7,34]:expected-eof-but-got
 ```
 <body> leading whitespace in body</body></html>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<body> leading whitespace in body</body></html>
-```

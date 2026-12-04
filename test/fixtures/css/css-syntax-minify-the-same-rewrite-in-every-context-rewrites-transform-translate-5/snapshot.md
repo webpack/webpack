@@ -29,9 +29,3 @@ Stylesheet[0,59]
 ```
 @supports(display:grid){.a{transform:translate(1px,-2vw)}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@supports(display:grid){.a{transform:translate(1px,-2vw)}}
-```

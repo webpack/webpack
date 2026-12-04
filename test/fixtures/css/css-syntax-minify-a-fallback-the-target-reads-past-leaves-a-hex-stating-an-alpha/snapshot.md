@@ -24,9 +24,3 @@ Stylesheet[0,47]
 ```
 a{color:red;color:light-dark(#0000,#000)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{color:red;color:light-dark(#0000,#000)}
-```

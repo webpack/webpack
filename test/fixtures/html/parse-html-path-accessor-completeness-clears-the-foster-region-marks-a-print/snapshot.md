@@ -29,9 +29,3 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[12,18]:unexpected-end-ta
 ```
 <dt><table> </nav>x<p>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<dt><table> </nav>x<p>
-```

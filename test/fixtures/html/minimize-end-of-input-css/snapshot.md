@@ -82,7 +82,7 @@ Document[0,0]
 
 ```
 
-## prints {"print":"htmlMinify"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <!doctype html><title>css</title><div style=--x:lab(50%>a custom property left inside a function</div>

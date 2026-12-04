@@ -29,9 +29,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><script>a()</script><script>b()</script></svg>
 ```
-
-## prints {"mode":"minify","mergeScripts":true}: code
-
-```
-<svg><script>a()</script><script>b()</script></svg>
-```

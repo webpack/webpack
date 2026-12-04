@@ -19,9 +19,3 @@ Stylesheet[0,12]
 ```
 a{flex:10px}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["android 4.3"]}}: code
-
-```
-a{flex:10px}
-```

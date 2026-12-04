@@ -22,9 +22,3 @@ Program[0,32] sourceType="module"
 ```
 (class{static["prototype"](){}});
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-(class{static["prototype"](){}});
-```

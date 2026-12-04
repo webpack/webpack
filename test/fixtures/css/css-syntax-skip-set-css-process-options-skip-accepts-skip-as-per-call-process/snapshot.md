@@ -16,7 +16,7 @@ Stylesheet[0,8]
 error[8,8]:eof-in-qualified-rule
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Number"]}},"visit":{"types":["Number","Ident"],"fields":["value"],"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Number"]},"visit":{"types":["Number","Ident"],"fields":["value"],"exit":false}}: visits
 
 ```
 Ident[5,8] value="foo"

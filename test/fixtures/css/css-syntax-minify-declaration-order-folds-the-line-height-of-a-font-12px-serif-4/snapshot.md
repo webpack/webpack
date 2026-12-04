@@ -22,9 +22,3 @@ Stylesheet[0,22]
 ```
 a{font:12px/120%serif}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{font:12px/120%serif}
-```

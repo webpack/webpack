@@ -29,9 +29,3 @@ Program[0,36] sourceType="module"
 ```
 function f(x,g){return[{f:g}.f()]}
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(x,g){return[{f:g}.f()]}
-```

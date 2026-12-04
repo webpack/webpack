@@ -37,14 +37,6 @@ warning[12,15]:expected-doctype-but-got-start-tag
 
 ```
 
-## prints {"print":"htmlMinify","extractComments":{"fixture":"record"},"minimizer":{"extractComments":false,"asset":"a.html"},"check":{"fixture":"handed"}}: code
-
-```
-<p>a</p>
-	<p>b</p> 
-
-```
-
 ## prints {"print":"htmlMinify","extractComments":{"fixture":"record"},"minimizer":{"extractComments":false,"asset":"a.html"},"check":{"fixture":"handed"}}: check
 
 ```

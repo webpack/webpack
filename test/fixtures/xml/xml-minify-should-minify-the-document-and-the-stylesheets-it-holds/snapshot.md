@@ -37,7 +37,7 @@ Document[0,265]
 </svg>
 ```
 
-## prints {"print":"xmlMinify"}: code
+## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
@@ -46,21 +46,7 @@ Document[0,265]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","css":{"unusedSymbols":42}}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
-	<style>
-		.dot { fill: #ff0000; user-select: none; }
-	</style>
-	<circle class="dot" cx="5" cy="5" r="4" style="stroke: #00ff00"/>
-</svg>
-── errors
-TypeError
-TypeError
-```
-
-## prints {"print":"xmlMinify","environment":{"browsers":["chrome 50"],"vendorPrefixes":true}}: code
+## prints {"xml":true,"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"environment":{"browsers":["chrome 50"]}}}}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">

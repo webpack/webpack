@@ -28,15 +28,3 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[20,20]:expected-closing-
 ```
 <ul><li><plaintext>x
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<ul><li><plaintext>x
-```
-
-## prints {"mode":"minify","removeImpliedTags":"all","collapseWhitespace":"all"}: code
-
-```
-<ul><li><plaintext>x
-```

@@ -27,12 +27,6 @@ Stylesheet[0,36]
 a{color:color(srgb .5 0 .5)}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{color:color(srgb .5 0 .5)}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 80"]},"transforms":{"colorFallbacks":false}}: code
 
 ```

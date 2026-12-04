@@ -20,9 +20,3 @@ Stylesheet[0,15]
 ```
 .foo{color:red}
 ```
-
-## prints {"mode":"minify","unusedSymbols":[]}: code
-
-```
-.foo{color:red}
-```

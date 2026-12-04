@@ -28,18 +28,6 @@ warning[0,48]:expected-doctype-but-got-start-tag
 <p style='content: "x" ; color : red'>y
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<p style='content: "x" ; color : red'>y
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style='content: "x" ; color : red'>y
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

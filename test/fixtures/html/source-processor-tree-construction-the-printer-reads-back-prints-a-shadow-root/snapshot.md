@@ -29,9 +29,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <math><mi><template shadowrootmode=open></template></mi></math>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<math><mi><template shadowrootmode=open></template></mi></math>
-```

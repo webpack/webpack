@@ -24,7 +24,7 @@ Stylesheet[0,20]
 .foo .bar{color:red}
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"selectorPrelude":true}},"visit":{"types":["Ident","Declaration"],"fields":["name","value"],"exit":false}}: visits
+## prints {"skip":{"selectorPrelude":true},"visit":{"types":["Ident","Declaration"],"fields":["name","value"],"exit":false}}: visits
 
 ```
 Declaration[10,19] name="color" value=""

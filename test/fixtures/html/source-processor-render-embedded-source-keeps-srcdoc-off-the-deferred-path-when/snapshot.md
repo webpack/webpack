@@ -33,12 +33,6 @@ warning[0,30]:expected-doctype-but-got-start-tag
 <iframe srcdoc></iframe>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<iframe srcdoc="<p>  a  </p>"></iframe>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -49,12 +43,6 @@ html/srcdoc:"<p>  a  </p>"
 
 ```
 <iframe srcdoc></iframe>
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<iframe srcdoc="<p>  a  </p>"></iframe>
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers

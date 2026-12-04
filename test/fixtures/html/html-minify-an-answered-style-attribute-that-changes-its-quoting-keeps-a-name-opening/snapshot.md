@@ -29,7 +29,7 @@ warning[22,23]:unexpected-equals-sign-before-attribute-name warning[0,25]:expect
 <p style="color: red" =x>x
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"color:red"}}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"color:red"}},"print":"processAsync"}: code
 
 ```
 <p style=color:red /=x>x

@@ -27,9 +27,3 @@ warning[48,48]:expected-named-closing-tag-but-got-eof
 ```
 <!doctype html><body><style>.a{--x:lab(50%</style></body>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<!doctype html><body><style>.a{--x:lab(50%</style></body>
-```

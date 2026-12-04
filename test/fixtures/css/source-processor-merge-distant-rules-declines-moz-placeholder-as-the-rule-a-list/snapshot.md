@@ -31,9 +31,3 @@ Stylesheet[0,54]
 ```
 ::-moz-placeholder{color:red}.b{margin:0}.c{color:red}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-::-moz-placeholder{color:red}.b{margin:0}.c{color:red}
-```

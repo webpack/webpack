@@ -1,0 +1,23 @@
+[
+	{
+		"visit": {
+			"fixture": "walk"
+		},
+		"check": {
+			"fixture": "visitsEachOnce"
+		}
+	},
+	{
+		"visit": {
+			"fixture": "walk"
+		},
+		"check": {
+			"fixture": "keepsParents"
+		}
+	},
+	{
+		"visit": {
+			"fixture": "skipRoot"
+		}
+	}
+]

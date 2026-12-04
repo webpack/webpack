@@ -26,7 +26,7 @@ Stylesheet[0,16]
 a{b:1;c:2}d{e:3}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"}}: visits
+## prints {"visit":{"fixture":"walk"}}: visits
 
 ```
 ["visitors","Declaration"]

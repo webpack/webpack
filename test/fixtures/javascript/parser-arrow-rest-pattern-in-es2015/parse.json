@@ -1,12 +1,10 @@
 [
 	{
-		"entry": "parseProgram",
 		"options": {
 			"ecmaVersion": 6
 		}
 	},
 	{
-		"entry": "parseProgram",
 		"options": {
 			"ecmaVersion": 7
 		}

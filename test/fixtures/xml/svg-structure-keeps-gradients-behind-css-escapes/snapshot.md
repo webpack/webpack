@@ -25,9 +25,3 @@ Document[0,163]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="b"><stop stop-color="blue"/></linearGradient><rect width="1" height="1" style="fill:url(#\62)"/></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="b"><stop stop-color="blue"/></linearGradient><rect width="1" height="1" style="fill:url(#\62)"/></svg>
-```

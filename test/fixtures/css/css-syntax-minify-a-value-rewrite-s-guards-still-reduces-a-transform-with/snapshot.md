@@ -24,9 +24,3 @@ Stylesheet[0,33]
 ```
 a{transform:translate(1px)}
 ```
-
-## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
-
-```
-a{transform:translate(1px)}
-```

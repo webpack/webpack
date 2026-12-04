@@ -22,7 +22,7 @@ error[0,2]:invalid-or-missing-exponent
 throws: Invalid number (1:0)
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,18] sourceType="script"
@@ -32,7 +32,7 @@ Program[0,18] sourceType="script"
     expression: Literal[8,16] value=0.95 raw="09.5e-_1"
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: errors
+## parses {"options":{"sourceType":"script"}}: errors
 
 ```
 warning[4,6]:unexpected-numeric-separator warning[14,16]:unexpected-numeric-separator

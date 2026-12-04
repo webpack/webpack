@@ -26,9 +26,3 @@ warning[20,26]:unexpected-start-tag warning[26,36]:unexpected-start-tag warning[
 ```
 <!doctype html><div></div>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<!doctype html><div></div>
-```

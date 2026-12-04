@@ -24,19 +24,13 @@ Stylesheet[5,33]
 x{y:1}z{w:2}
 ```
 
-## prints {"mode":"minify","visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"stop"}]}}: code
-
-```
-x{y:1}z{w:2}
-```
-
 ## prints {"mode":"minify","visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"stop"}]}}: visits
 
 ```
 Comment[0,5] !stop
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"stop"}]}}: visits
+## prints {"visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"stop"}]}}: visits
 
 ```
 Comment[0,5] !stop

@@ -29,9 +29,3 @@ Stylesheet[0,62]
 ```
 @-webkit-keyframes s{to{opacity:1}}@keyframes s{to{opacity:1}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
-
-```
-@-webkit-keyframes s{to{opacity:1}}@keyframes s{to{opacity:1}}
-```

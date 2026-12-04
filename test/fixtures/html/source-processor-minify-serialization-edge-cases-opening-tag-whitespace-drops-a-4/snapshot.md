@@ -27,9 +27,3 @@ warning[9,10]:unexpected-solidus-in-tag warning[0,11]:expected-doctype-but-got-s
 ```
 <input a/b>
 ```
-
-## prints {"mode":"minify","removeRedundantAttributes":"all"}: code
-
-```
-<input a/b>
-```

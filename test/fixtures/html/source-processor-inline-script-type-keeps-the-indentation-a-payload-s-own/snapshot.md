@@ -30,12 +30,3 @@ warning[0,25]:expected-doctype-but-got-start-tag
     b: 2
   </script>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<script type=text/yaml>
-    a: 1
-    b: 2
-  </script>
-```

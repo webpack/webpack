@@ -23,9 +23,3 @@ Stylesheet[0,22]
 ```
 a::dir(rtl){color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 80"]},"transforms":{"rewriteDirSelector":true}}: code
-
-```
-a::dir(rtl){color:red}
-```

@@ -64,18 +64,3 @@ Document[0,0]
 
 </body></html>
 ```
-
-## prints {"print":"htmlMinify","removeOptionalTags":true}: code
-
-```
-<!doctype html><head><meta name=viewport content="width=device-width,initial-scale=1"><link rel=preload as=image imagesrcset="./a.png 1x,./b.png 2x"></head><body>
-<img src=./a.png alt=x srcset="./a.png 200w,./b.png 400w">
-<input type=text>
-<input type=checkbox checked>
-<option selected>o</option>
-<a href=./a.png>padded url</a>
-<a href=&x&y>padded url that needs no quotes once trimmed</a>
-
-
-</body></html>
-```

@@ -27,18 +27,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>.a{color:red}</style>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"throws"}: code
-
-```
-<style>.a{color:red}</style>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<style>.a{color:red}</style>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

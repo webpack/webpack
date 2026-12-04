@@ -28,12 +28,6 @@ Document[0,108]
 <s:svg xmlns:s="http://www.w3.org/2000/svg"><s:style>a{b:c}</s:style><style>d { e : f }</style></s:svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<s:svg xmlns:s="http://www.w3.org/2000/svg"><s:style>a { b : c }</s:style><style>d { e : f }</style></s:svg>
-```
-
 ## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

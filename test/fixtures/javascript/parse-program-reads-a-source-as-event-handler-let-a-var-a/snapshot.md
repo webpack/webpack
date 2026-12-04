@@ -28,7 +28,7 @@ warning[11,12]:var-redeclaration
 throws: Identifier 'a' has already been declared (1:11)
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: tree
+## parses {"options":{"sourceType":"event-handler"}}: tree
 
 ```
 Program[0,12] sourceType="script"

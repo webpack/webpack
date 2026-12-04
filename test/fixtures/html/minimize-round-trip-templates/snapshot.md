@@ -34,7 +34,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 <template><tr><td>a</template><template><style>a { color : red }</style></template>
 ```
 
-## prints {"print":"htmlMinify"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <template><tr><td>a</template><template><style>a{color:red}</style></template>

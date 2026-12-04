@@ -33,9 +33,3 @@ Stylesheet[0,75]
 ```
 .a{background:url(./img\'img.png);content:';color:red}.b{x:1;y:"';top:0}
 ```
-
-## prints {"mode":"minify","transforms":{"reorderDeclarations":true}}: code
-
-```
-.a{content:';color:red}.b{x:1;y:"';background:url(./img\'img.png);top:0}
-```

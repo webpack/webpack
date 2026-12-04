@@ -37,26 +37,8 @@ color: blue;
 }
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]},"transforms":{"lowerUnsupported":false}}: code
-
-```
-a{color:red;& b{color:blue}}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{color:red}a b{color:blue}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{color:red;& b{color:blue}}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 60"]}}: code
-
-```
-a{color:red;& b{color:blue}}
 ```

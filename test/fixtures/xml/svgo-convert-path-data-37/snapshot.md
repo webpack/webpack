@@ -59,7 +59,7 @@ Document[0,366]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true}: code
 
 ```
 <svg viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg"><marker viewBox="0 0 5 5" id="a" stroke="red"><circle cx="2" cy="2" r="1"/></marker><marker viewBox="0 0 5 5" id="b" stroke="green"><circle cx="2" cy="2" r=".5"/></marker><path d="M5 5h0" marker-start="url(#a)"/><path d="M5 5" marker-start="url(#b)"/></svg>

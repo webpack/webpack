@@ -31,7 +31,7 @@ Program[0,43] sourceType="module"
 do{a()}while(b);var o={d:1,e:2};
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":5,"sourceType":"script"}}: tree
+## parses {"options":{"ecmaVersion":5,"sourceType":"script"}}: tree
 
 ```
 Program[0,43] sourceType="script"

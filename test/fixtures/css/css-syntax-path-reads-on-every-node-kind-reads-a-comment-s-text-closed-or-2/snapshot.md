@@ -16,7 +16,7 @@ Stylesheet[2,2]
 error[2,2]:eof-in-comment
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Comment"],"fields":["value"],"exit":false}}: visits
+## prints {"visit":{"types":["Comment"],"fields":["value"],"exit":false}}: visits
 
 ```
 Comment[0,2] value=""

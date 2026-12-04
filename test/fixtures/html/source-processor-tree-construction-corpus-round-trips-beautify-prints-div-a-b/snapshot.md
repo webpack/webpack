@@ -46,9 +46,3 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[61,65]:adoption-agency-1
 ```
 <div><a><b></b></a><b><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a><div><div></div></div></a></div></div></div></div></div></div></div></div></b></div>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<div><a><b></b></a><b><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a><div><div></div></div></a></div></div></div></div></div></div></div></div></b></div>
-```

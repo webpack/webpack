@@ -27,9 +27,3 @@ warning[27,27]:expected-closing-tag-but-got-eof
 ```
 <!doctype html><math/><foo></foo>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<!doctype html><math/><foo></foo>
-```

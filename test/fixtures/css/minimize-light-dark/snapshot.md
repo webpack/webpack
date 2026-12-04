@@ -50,10 +50,8 @@ Stylesheet[109,460]
 /*! the rule that hands the choice to the user's own preference */html{color-scheme:light dark}/*! ...and the two that answer for themselves */html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}/*! the call, written as the pair the scheme switches */button{background:light-dark(#aaa,#444)}
 ```
 
-## prints {"print":"cssMinify","environment":{"browsers":["chrome 100"],"vendorPrefixes":true},"svg":false,"extractComments":false}: code
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 /*! the rule that hands the choice to the user's own preference */html{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){html{--webpack-light:;--webpack-dark:initial}}/*! ...and the two that answer for themselves */html[data-theme=light]{color-scheme:light;--webpack-light:initial;--webpack-dark:}html[data-theme=dark]{color-scheme:dark;--webpack-light:;--webpack-dark:initial}/*! the call, written as the pair the scheme switches */button{background:var(--webpack-light,#aaa)var(--webpack-dark,#444)}:where(:root){--webpack-light:initial;--webpack-dark:}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* Chrome 100 reads `:where()` and no `light-dark()`, which is the window the\n   pair below is written in. */\n\n/*! the rule that hands the choice to the user's own preference */\nhtml { color-scheme: light dark }\n/*! ...and the two that answer for themselves */\nhtml[data-theme=\"light\"] { color-scheme: light }\nhtml[data-theme=\"dark\"] { color-scheme: dark }\n/*! the call, written as the pair the scheme switches */\nbutton { background: light-dark(#aaa, #444) }\n"],"names":[],"mappings":"kEAIA,sMAEA,kFACA,wIAEA"}
 ```

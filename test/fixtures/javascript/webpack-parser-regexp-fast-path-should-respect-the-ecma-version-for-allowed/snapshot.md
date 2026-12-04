@@ -20,13 +20,13 @@ Program[0,8] sourceType="module"
 x=/a/s;
 ```
 
-## parses {"options":{"ecmaVersion":6}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":6}}: estree
 
 ```
 throws: Invalid regular expression flag (1:5)
 ```
 
-## parses {"options":{"ecmaVersion":2018}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":2018}}: estree
 
 ```
 Program[0,8](body=[ExpressionStatement[0,8](expression=AssignmentExpression[0,8](operator="=" left=Identifier[0,1](name="x") right=Literal[4,8](raw="/a/s" regex={"pattern":"a","flags":"s"})))] sourceType="script")

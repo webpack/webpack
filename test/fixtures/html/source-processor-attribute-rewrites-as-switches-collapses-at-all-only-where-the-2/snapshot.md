@@ -27,9 +27,3 @@ warning[0,19]:expected-doctype-but-got-start-tag
 ```
 <p checked=false>x
 ```
-
-## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":"all"}}: code
-
-```
-<p checked=false>x
-```

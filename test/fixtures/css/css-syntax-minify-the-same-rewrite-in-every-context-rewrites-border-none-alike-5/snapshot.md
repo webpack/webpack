@@ -23,9 +23,3 @@ Stylesheet[0,28]
 ```
 @layer base{.a{border:none}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@layer base{.a{border:none}}
-```

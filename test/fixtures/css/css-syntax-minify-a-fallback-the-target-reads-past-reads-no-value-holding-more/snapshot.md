@@ -25,9 +25,3 @@ Stylesheet[0,41]
 ```
 a{filter:none;filter:blur(1px)invert()}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{filter:none;filter:blur(1px)invert()}
-```

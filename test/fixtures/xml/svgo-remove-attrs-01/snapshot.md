@@ -56,7 +56,7 @@ Document[0,501]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" fill="red" r="50"/><circle cx="60" cy="60" fill="red" r="50" stroke="#000" stroke-dashoffset="5" stroke-opacity="0" stroke-width="6"/><circle cx="60" cy="60" r="50" stroke="#000" stroke-dashoffset="5" stroke-opacity="0" stroke-width="6"/><path fill="red" stroke="red" d="M100 200l200 200h-200v-100c0-200 150-200 150-100s150 100 150 0q0-150 200 100t400 0z"/></svg>

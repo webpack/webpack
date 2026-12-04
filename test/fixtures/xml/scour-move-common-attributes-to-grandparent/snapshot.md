@@ -56,20 +56,6 @@ Document[0,368]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
-<g id="grampa" fill-opacity="0.4">
-  <g stroke-opacity="0.8">
-    <rect fill="#0F0" stroke="#0F0" stroke-width="5" width="100" height="300"/>
-    <rect fill="#0F0" width="200" height="100"/>
-  </g>
-  <circle fill="#0F0" stroke="0F0" cx="50" cy="50" r="20"/>
-</g>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

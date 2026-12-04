@@ -24,9 +24,3 @@ warning[0,6]:expected-doctype-but-got-start-tag error[14,14]:eof-in-processing-i
 ```
 <body></body>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<body></body>
-```

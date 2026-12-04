@@ -83,7 +83,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"fixture":"answerAll"},"check":{"fixture":"answered"}}: code
+## prints {"mode":"minify","check":{"fixture":"answered"},"renderEmbeddedSource":{"fixture":"answerAll"}}: code
 
 ```
 <!doctype html><html lang=en><head><title>   every embedded body   </title><style>ANSWER(css/embedded-stylesheet)</style><script type=application/json>ANSWER(json)</script><script>ANSWER(javascript/script)</script></head><body>
@@ -95,7 +95,7 @@ ANSWER(svg/foreign-element)
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"fixture":"answerAll"},"check":{"fixture":"answered"}}: check
+## prints {"mode":"minify","check":{"fixture":"answered"},"renderEmbeddedSource":{"fixture":"answerAll"}}: check
 
 ```
 {"asserted":[["css/embedded-stylesheet","json","javascript/script","css/block-contents","javascript/event-handler","svg/foreign-element","html/srcdoc","html/srcdoc"],"<!doctype html><html lang=en><head><title>   every embedded body   </title><style>ANSWER(css/embedded-stylesheet)</style><script type=application/json>ANSWER(json)</script><script>ANSWER(javascript/script)</script></head><body>\n<p style=ANSWER(css/block-contents) onclick=ANSWER(javascript/event-handler)>styled</p>\nANSWER(svg/foreign-element)\n<iframe srcdoc=\"ANSWER(html/srcdoc)\"></iframe>\n<iframe srcdoc=\"ANSWER(html/srcdoc)\"></iframe>\n\n</body></html>"]}

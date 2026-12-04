@@ -22,9 +22,3 @@ Program[0,16] sourceType="module"
 ```
 "u">=typeof x||x;
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-"u">=typeof x||x;
-```

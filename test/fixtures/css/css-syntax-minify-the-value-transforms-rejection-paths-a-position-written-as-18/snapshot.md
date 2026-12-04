@@ -22,12 +22,6 @@ Stylesheet[0,28]
 a{transform-origin:bottom}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 140"]}}: code
-
-```
-a{transform-origin:bottom}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["opera 12"]}}: code
 
 ```

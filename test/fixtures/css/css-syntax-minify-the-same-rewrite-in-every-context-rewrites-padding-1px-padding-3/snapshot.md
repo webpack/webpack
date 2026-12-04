@@ -28,9 +28,3 @@ Stylesheet[0,59]
 ```
 @media (width>=600px){.a{padding:env(safe-area-inset-top)}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@media (width>=600px){.a{padding:env(safe-area-inset-top)}}
-```

@@ -52,7 +52,7 @@ Document[0,991]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg id="Logo" style="enable-background:new 0 0 24 24" version="1.1" viewBox="0 0 24 24" x="0" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" y="0"><style type="text/css">.st0{fill:#d1dae5}</style><g><path class="st0" d="M16.9 12.3c0-.1.1-.2.1-.3 0 0 0-.1 0-.1 0-.1 0-.2 0-.2s0 0 0 0c0-.1-.1-.2-.2-.3 0 0 0-.1 0-.1s0 0 0 0 0 0 0 0l-3.5-3.5c-.4-.4-1-.4-1.4 0s-.4 1 0 1.4l1.8 1.8h-6.2c-.6 0-1 .4-1 1s.4 1 1 1h6.1l-1.9 1.9c-.4.4-.4 1 0 1.4.2.2.5.3.7.3.3 0 .5-.1.7-.3l3.6-3.6s0 0 0 0c.1-.1.2-.2.2-.3 0 0 0 0 0 0C16.9 12.3 16.9 12.3 16.9 12.3z"/><path class="st0" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12-5.4-12-12-12zm0 22c-5.5 0-10-4.5-10-10s4.5-10 10-10 10 4.5 10 10-4.5 10-10 10z"/></g></svg>

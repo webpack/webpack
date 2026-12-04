@@ -27,9 +27,3 @@ Stylesheet[0,31]
 ```
 .p{.a{color:red;grid-area:2/1}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-.p{.a{color:red;grid-area:2/1}}
-```

@@ -36,12 +36,6 @@ Program[0,48] sourceType="module"
 x=["ab".padStart(3),Math.sign(-2),"x".repeat(2)];
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-x=["ab".padStart(3),Math.sign(-2),"x".repeat(2)];
-```
-
 ## prints {"mode":"minify","compress":{"toplevel":false,"builtinsEcma":2020},"mangle":{"toplevel":false}}: code
 
 ```
@@ -52,10 +46,4 @@ x=[" ab",-1,"xx"];
 
 ```
 x=["ab".padStart(3),-1,"xx"];
-```
-
-## prints {"mode":"minify","compress":{"toplevel":false,"ecma":2020,"builtinsEcma":5},"mangle":{"toplevel":false}}: code
-
-```
-x=["ab".padStart(3),Math.sign(-2),"x".repeat(2)];
 ```

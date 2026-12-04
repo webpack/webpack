@@ -28,9 +28,3 @@ Stylesheet[0,35]
 ```
 .p{&:hover{width:calc(var(--w)*2)}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-.p{&:hover{width:calc(var(--w)*2)}}
-```

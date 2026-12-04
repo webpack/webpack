@@ -26,7 +26,7 @@ warning[7,12]:defer-import-requires-namespace
 throws: 'import defer' can only be used with namespace imports ('import defer * as identifierName from ...'). (1:7)
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: 'import defer' can only be used with namespace imports ('import defer * as identifierName from ...'). (1:7)

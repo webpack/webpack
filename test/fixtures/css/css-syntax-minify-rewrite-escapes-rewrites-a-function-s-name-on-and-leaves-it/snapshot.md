@@ -26,9 +26,3 @@ a{transform:rotate(1turn)}
 ```
 a{transform:rot\61 te(1turn)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
-
-```
-a{transform:rotate(1turn)}
-```

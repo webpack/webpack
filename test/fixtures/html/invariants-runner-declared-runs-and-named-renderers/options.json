@@ -44,9 +44,29 @@
 		}
 	},
 	{
-		"print": "htmlMinify",
-		"minimizer": {
-			"extractComments": true
+		"skip": {
+			"text": true
+		},
+		"visit": true
+	},
+	{
+		"visit": {
+			"types": [
+				"Element"
+			],
+			"fields": [
+				"name",
+				"index",
+				"parent"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "Element",
+					"name": "style",
+					"do": "stop"
+				}
+			]
 		}
 	}
 ]

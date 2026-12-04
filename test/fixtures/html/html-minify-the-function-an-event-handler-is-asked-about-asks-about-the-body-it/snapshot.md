@@ -28,25 +28,13 @@ warning[0,24]:expected-doctype-but-got-start-tag
 <p onclick="  f( 1 )  ">x
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"decline"}: code
-
-```
-<p onclick="  f( 1 )  ">x
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<p onclick="  f( 1 )  ">x
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 javascript/event-handler:"  f( 1 )  "
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"f(1)"}}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"f(1)"}}}: code
 
 ```
 <p onclick=f(1)>x

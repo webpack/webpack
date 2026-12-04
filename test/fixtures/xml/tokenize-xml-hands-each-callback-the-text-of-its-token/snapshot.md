@@ -25,12 +25,6 @@ Document[0,100]
 <!DOCTYPE a [<!ENTITY e "x">]><a b="1" c="2" d="">&lt;d&gt;fx</a>
 ```
 
-## parses {"entry":"tokenizeXml","visit":true}: tokens
-
-```
-comment[0,21|2,19|0,2]<? doctype[21,51|31,32|-1,-1|-1,-1|34,49] attr[54,55|57,58|56,57|58,59]" attr[60,61|63,64|62,63|64,65]' attr[66,67|-1,-1] open[51,68|52,53] comment[68,83|77,80|68,77]<![CDATA[ comment[83,91|87,88|83,87]<!-- text[91,95] close[95,99|97,98] text[99,100] end=100
-```
-
 ## parses {"entry":"tokenizeXml","visit":true}: callbacks
 
 ```

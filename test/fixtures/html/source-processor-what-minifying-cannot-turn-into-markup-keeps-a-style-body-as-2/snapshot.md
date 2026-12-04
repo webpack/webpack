@@ -29,18 +29,6 @@ warning[0,8]:expected-doctype-but-got-start-tag
 <script>/* </style> */f("<\/script><b>")</script><p>x
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/script":"f(\"</script><b>\")"}}}: code
-
-```
-<script>/* </style> */f("<\/script><b>")</script><p>x
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<script>/* </style> */f("<\/script><b>")</script><p>x
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

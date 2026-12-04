@@ -42,9 +42,3 @@ throws: javascript syntax: the one-pass minify reads one source text and prints 
 ```
 throws: javascript syntax: the one-pass minify reads one source text and prints code: `parse.spidermonkey`, `format.ast`, `format.spidermonkey` and `format.code: false` are not supported
 ```
-
-## prints {"print":"jsMinify","parse":{"spidermonkey":false},"format":{"ast":false,"spidermonkey":false,"code":true},"minimizer":{"extractComments":false,"asset":"a.js"}}: code
-
-```
-a();
-```

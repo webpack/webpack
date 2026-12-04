@@ -21,9 +21,3 @@ Stylesheet[0,55]
 ```
 a{display:flex!important;display:-webkit-box!important}
 ```
-
-## prints {"environment":{"browsers":["chrome 130"]},"mode":"minify"}: code
-
-```
-a{display:flex!important;display:-webkit-box!important}
-```

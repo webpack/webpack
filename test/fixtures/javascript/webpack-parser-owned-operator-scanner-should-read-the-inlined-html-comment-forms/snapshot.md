@@ -24,7 +24,7 @@ Program[0,10] sourceType="module"
 x< !--y;z;
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,10] sourceType="script"

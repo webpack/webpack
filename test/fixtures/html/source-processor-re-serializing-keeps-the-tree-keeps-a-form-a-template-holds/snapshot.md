@@ -28,9 +28,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[22,22]:eof-in-template
 ```
 <template><form><form></form></form></template>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<template><form><form></form></form></template>
-```

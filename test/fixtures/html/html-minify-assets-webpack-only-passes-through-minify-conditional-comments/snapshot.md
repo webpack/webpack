@@ -28,9 +28,3 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>a</p><!--[if IE]> no end -->
 ```
-
-## prints {"print":"htmlMinify","minifyConditionalComments":true}: code
-
-```
-<p>a</p><!--[if IE]> no end -->
-```

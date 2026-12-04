@@ -25,9 +25,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <video></video>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<video></video>
-```

@@ -28,15 +28,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[27,27]:expected-closing-
 ```
 <p><button><plaintext>a</p>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<p><button><plaintext>a</p>
-```
-
-## prints {"mode":"minify","removeImpliedTags":"all","collapseWhitespace":"all"}: code
-
-```
-<p><button><plaintext>a</p>
-```

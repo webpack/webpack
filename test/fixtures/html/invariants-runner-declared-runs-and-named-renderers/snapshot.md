@@ -37,12 +37,6 @@ warning[0,22]:expected-doctype-but-got-start-tag
 <p style=color:red>x</p><style>a{b:c}</style>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style="color: red">x</p><style>a { b: c }</style>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -61,12 +55,6 @@ css/block-contents:"color: red" css/embedded-stylesheet:"a { b: c }"
 <p style=b{c:d}>x</p><style>b{c:d}</style>
 ```
 
-## prints {"mode":"minify","visit":{"types":["Element"],"fields":["name"],"at":[{"type":"Element","name":"p","do":"skipChildren"}]}}: code
-
-```
-<p style="color: red">x</p><style>a { b: c }</style>
-```
-
 ## prints {"mode":"minify","visit":{"types":["Element"],"fields":["name"],"at":[{"type":"Element","name":"p","do":"skipChildren"}]}}: visits
 
 ```
@@ -82,10 +70,20 @@ Element[27,52] name="style"
 /Element
 ```
 
-## prints {"print":"htmlMinify","minimizer":{"extractComments":true}}: code
+## prints {"skip":{"text":true},"visit":true}: visits
 
 ```
-<p style=color:red>x</p><style>a{b:c}</style>
+Document[0,0] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,27] /Element Element(style)[27,52] /Element Comment[52,63] /Comment /Element /Element /Document
+```
+
+## prints {"visit":{"types":["Element"],"fields":["name","index","parent"],"exit":false,"at":[{"type":"Element","name":"style","do":"stop"}]}}: visits
+
+```
+Element[0,0] name="html" index=0 parent="Document"
+Element[0,0] name="head" index=0 parent="Element"
+Element[0,0] name="body" index=1 parent="Element"
+Element[0,27] name="p" index=0 parent="Element"
+Element[27,52] name="style" index=1 parent="Element" !stop
 ```
 
 ## parses {"options":{"fragmentContext":"td","skip":{"comments":true}}}: tree
@@ -112,12 +110,6 @@ text[0,63] end=63
 vetoesContentMode(title)=false
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"text":true}}}: visits
-
-```
-Document[0,0] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,27] /Element Element(style)[27,52] /Element Comment[52,63] /Comment /Element /Element /Document
-```
-
 ## parses {"pos":27}: tree
 
 ```
@@ -134,14 +126,4 @@ Document[0,0]
 
 ```
 warning[27,34]:expected-doctype-but-got-start-tag
-```
-
-## parses {"entry":"SourceProcessor","visit":{"types":["Element"],"fields":["name","index","parent"],"exit":false,"at":[{"type":"Element","name":"style","do":"stop"}]}}: visits
-
-```
-Element[0,0] name="html" index=0 parent="Document"
-Element[0,0] name="head" index=0 parent="Element"
-Element[0,0] name="body" index=1 parent="Element"
-Element[0,27] name="p" index=0 parent="Element"
-Element[27,52] name="style" index=1 parent="Element" !stop
 ```

@@ -48,7 +48,7 @@ Document[0,388]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><style>svg .hidden{display:none}svg .hidden:target{display:inline}</style><circle class="hidden" fill="red" id="circle" cx="60" cy="60" r="50"/><rect class="hidden" fill="blue" id="rect" height="100" width="100" x="10" y="10"/></svg>

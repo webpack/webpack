@@ -101,11 +101,3 @@ Stylesheet[0,302]
 ```
 .a{z-index:3}.b{z-index:2!important}.c{z-index:-1}.d{z-index:auto}.e{z-index:0}.f{z-index:3}@supports(z-index:5){.g{z-index:1}}.h{z-index:4;transition:opacity 1s}@supports(z-index:1){.i{z-index:5}}.j{z-index:6!important}
 ```
-
-## prints {"print":"cssMinify","rebaseZIndex":true}: code
-
-```
-.a{z-index:3}.b{z-index:2!important}.c{z-index:-1}.d{z-index:auto}.e{z-index:0}.f{z-index:3}@supports(z-index:5){.g{z-index:1}}.h{z-index:4;transition:opacity 1s}@supports(z-index:1){.i{z-index:5}}.j{z-index:6!important}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":[".a { z-index: 1000 }\n.b { z-index: 10 !important }\n.c { z-index: -1 }\n.d { z-index: auto }\n.e { z-index: 0 }\n.f { z-index: 1000 }\n@supports (z-index: 5) { .g { z-index: 5 } }\n.h { z-index: 3000; transition: opacity 1s }\n@supports (z-index: 1) { .i { z-index: 4000 } }\n.j { z-index: 5000 !\\69mportant }\n"],"names":[],"mappings":"AAAA,aACA,uBACA,cACA,gBACA,aACA,aACA,mCACA,mCACA,mCACA"}
-```

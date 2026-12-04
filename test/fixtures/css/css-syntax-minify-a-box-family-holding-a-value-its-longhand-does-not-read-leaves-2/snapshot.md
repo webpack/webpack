@@ -21,9 +21,3 @@ Stylesheet[0,18]
 ```
 a{inset:inherit 0}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["edge 18"]}}: code
-
-```
-a{inset:inherit 0}
-```

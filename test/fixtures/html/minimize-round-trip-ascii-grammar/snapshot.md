@@ -95,21 +95,3 @@ warning[0,19]:expected-doctype-but-got-start-tag
 <aİx id=x>only ascii folds in a name</aİx>
 
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<div class="  a b">nbsp is a class token of its own</div>
-<a href= nbsp.html>nbsp is not url whitespace</a>
-<a href=trimmed.html>ascii ends go</a>
-<table><tr><td colspan= 2>unparsable stays<td colspan=+2>plus is not a non-negative integer<td colspan=7>normalizes</table>
-<ol start=5><li>signed accepts plus</ol>
-<ol start=-5><li>signed accepts minus</ol>
-<input type=file accept= .png,.jpg>
-<img srcset="a.png  1x" alt="nbsp descriptor stays">
-<meta name=viewport content=" width=device-width,initial-scale=1">
-<script type= application/json>{ "a" : 1 }</script>
-<style type= text/css>a { color : red ; }</style>
-<aİx id=x>only ascii folds in a name</aİx>
-
-```

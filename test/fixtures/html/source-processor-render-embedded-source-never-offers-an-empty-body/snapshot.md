@@ -29,15 +29,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style> </style><script></script><p style=" ">
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
-
-```
-<style> </style><script></script><p style=" ">
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<style> </style><script></script><p style=" ">
-```

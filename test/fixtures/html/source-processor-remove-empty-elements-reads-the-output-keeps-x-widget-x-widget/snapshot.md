@@ -25,9 +25,3 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <x-widget></x-widget>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<x-widget></x-widget>
-```

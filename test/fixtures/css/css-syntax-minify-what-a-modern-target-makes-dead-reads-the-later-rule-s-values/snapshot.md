@@ -25,9 +25,3 @@ Stylesheet[0,65]
 ```
 a{text-decoration:none;text-decoration:underline overline dotted}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
-
-```
-a{text-decoration:none;text-decoration:underline overline dotted}
-```

@@ -22,9 +22,3 @@ Document[0,108]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style><rect class="a" style="fill:{x}"/></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style><rect class="a" style="fill:{x}"/></svg>
-```

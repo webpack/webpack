@@ -27,9 +27,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><span>x</span></div>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<div><span>x</span></div>
-```

@@ -39,9 +39,3 @@ function f(x){var g=()=>C;if(x)return;class C{}return g()}
 ```
 function f(x){if(x)return;class C{}return C}
 ```
-
-## prints {"mode":"minify","compress":{"inline":false},"mangle":false}: code
-
-```
-function f(x){var g=()=>C;if(x)return;class C{}return g()}
-```

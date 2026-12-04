@@ -40,9 +40,3 @@ Stylesheet[0,46]
 ```
 .k .l,.l .m{left:0}@media print{.k .l{left:0}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-.k .l,.l .m{left:0}@media print{.k .l{left:0}}
-```

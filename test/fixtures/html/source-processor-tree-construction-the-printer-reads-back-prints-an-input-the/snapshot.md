@@ -28,9 +28,3 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,31]:unexpected-start-t
 ```
 <input name=x type=text><table></table>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<input name=x type=text><table></table>
-```

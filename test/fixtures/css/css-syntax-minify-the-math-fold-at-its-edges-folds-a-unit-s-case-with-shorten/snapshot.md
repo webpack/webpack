@@ -21,9 +21,3 @@ Stylesheet[0,22]
 ```
 a{width:1px;height:1Q}
 ```
-
-## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
-
-```
-a{width:1px;height:1Q}
-```

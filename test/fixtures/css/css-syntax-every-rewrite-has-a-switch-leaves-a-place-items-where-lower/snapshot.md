@@ -28,20 +28,8 @@ a{place-items:center start}
 a{align-items:center;justify-items:start}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 50"]},"transforms":{"lowerUnsupported":false}}: code
-
-```
-a{place-items:center start}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 58"]}}: code
 
 ```
 a{align-items:center;justify-items:start}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 59"]}}: code
-
-```
-a{place-items:center start}
 ```

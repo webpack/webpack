@@ -23,9 +23,3 @@ Stylesheet[0,28]
 ```
 p:not(.lead){margin-top:1em}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["firefox 80"]}}: code
-
-```
-p:not(.lead){margin-top:1em}
-```

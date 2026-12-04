@@ -48,7 +48,7 @@ Stylesheet[0,126]
 @media screen{.a{color:red!important;background:url(x.png)var(--v,3)}}.b{grid:[x]1}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"}}: visits
+## prints {"visit":{"fixture":"walk"}}: visits
 
 ```
 ["visitors","/Comment","/Function","AtRule","Comment","Declaration","Function","SimpleBlock","Url"]

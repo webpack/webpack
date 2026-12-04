@@ -28,9 +28,3 @@ Stylesheet[0,27]
 ```
 @MEDIA screen{a{color:red}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
-
-```
-@media screen{a{color:red}}
-```

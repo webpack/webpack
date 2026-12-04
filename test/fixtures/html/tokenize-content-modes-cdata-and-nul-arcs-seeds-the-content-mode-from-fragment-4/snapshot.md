@@ -32,15 +32,3 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 text[0,8] end=8
 ```
-
-## parses {"entry":"tokenize","options":{"fragmentContext":"td"}}: tokens
-
-```
-open[0,3|1,2] text[3,4] close[4,8|6,7] end=8
-```
-
-## parses {"entry":"tokenize","options":{"fragmentContext":"noscript"}}: tokens
-
-```
-open[0,3|1,2] text[3,4] close[4,8|6,7] end=8
-```

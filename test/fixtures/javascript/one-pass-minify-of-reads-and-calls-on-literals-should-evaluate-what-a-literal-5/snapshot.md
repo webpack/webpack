@@ -61,9 +61,3 @@ Program[0,78] sourceType="module"
 ```
 var x=1,a={b:{c:2}};console.log(void 0,-x,!x,a?.b,[a?.b][0].c,[-x][0]**2,x,x);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-var x=1,a={b:{c:2}};console.log(void 0,-x,!x,a?.b,[a?.b][0].c,[-x][0]**2,x,x);
-```

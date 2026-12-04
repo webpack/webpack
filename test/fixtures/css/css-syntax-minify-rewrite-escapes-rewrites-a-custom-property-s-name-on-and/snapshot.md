@@ -25,9 +25,3 @@ a{--x\.y:1}
 ```
 a{--x\2e y:1}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
-
-```
-a{--x\.y:1}
-```

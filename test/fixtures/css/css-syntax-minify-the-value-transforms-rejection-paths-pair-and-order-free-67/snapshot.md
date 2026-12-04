@@ -21,9 +21,3 @@ Stylesheet[0,34]
 ```
 a{overflow:auto}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
-
-```
-a{overflow:auto}
-```

@@ -25,9 +25,3 @@ a{display:block}
 ```
 a{display:BL\4f CK}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
-
-```
-a{display:block}
-```

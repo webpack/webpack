@@ -27,9 +27,3 @@ Stylesheet[0,37]
 ```
 a{color:color-mix(in srgb,#123,red)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-a{color:color-mix(in srgb,#123,red)}
-```

@@ -63,9 +63,3 @@ Program[0,128] sourceType="module"
 ```
 function f(a){return[[`${a}<`,"/script>"].join(""),[`${a}<`,"!--"].join(""),[`${a}-`,"->"].join(""),`${a}-b`]}console.log(f(1));
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(a){return[[`${a}<`,"/script>"].join(""),[`${a}<`,"!--"].join(""),[`${a}-`,"->"].join(""),`${a}-b`]}console.log(f(1));
-```

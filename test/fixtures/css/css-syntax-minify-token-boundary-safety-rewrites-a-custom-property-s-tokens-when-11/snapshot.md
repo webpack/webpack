@@ -20,9 +20,3 @@ Stylesheet[0,19]
 ```
 a{--x:1px/*!k*/2px}
 ```
-
-## prints {"mode":"minify","rewriteCustomProperties":true}: code
-
-```
-a{--x:1px/*!k*/2px}
-```

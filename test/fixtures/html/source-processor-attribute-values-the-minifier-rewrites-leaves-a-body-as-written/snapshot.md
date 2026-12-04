@@ -30,12 +30,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>a { color : red }</style><p style='a : b'>x
 ```
 
-## prints {"mode":"minify","embeddedAnswers":{"fixture":"noAnswer"},"check":{"fixture":"printed"}}: code
-
-```
-<style>a { color : red }</style><p style='a : b'>x
-```
-
 ## prints {"mode":"minify","embeddedAnswers":{"fixture":"noAnswer"},"check":{"fixture":"printed"}}: check
 
 ```

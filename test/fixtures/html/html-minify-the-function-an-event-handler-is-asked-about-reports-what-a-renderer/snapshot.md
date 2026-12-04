@@ -36,12 +36,6 @@ warning[0,27]:expected-doctype-but-got-start-tag
 Error: renderer throws
 ```
 
-## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"renderEmbeddedSource":"offers"}: code
-
-```
-<p onclick="var = broken(">x
-```
-
 ## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"renderEmbeddedSource":"offers"}: offers
 
 ```

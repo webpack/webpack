@@ -30,9 +30,3 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ```
 <ul><li>a<ul><li>b</ul></ul>
 ```
-
-## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
-
-```
-<ul><li>a<ul><li>b</ul></ul>
-```

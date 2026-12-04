@@ -1,0 +1,18 @@
+[
+	{
+		"visit": {
+			"fixture": "walk"
+		},
+		"check": {
+			"fixture": "divOnce"
+		}
+	},
+	{
+		"visit": {
+			"fixture": "walk"
+		},
+		"check": {
+			"fixture": "divBalanced"
+		}
+	}
+]

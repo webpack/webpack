@@ -27,9 +27,3 @@ Stylesheet[0,39]
 ```
 @layer base{.a{width:calc(var(--w)*2)}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@layer base{.a{width:calc(var(--w)*2)}}
-```

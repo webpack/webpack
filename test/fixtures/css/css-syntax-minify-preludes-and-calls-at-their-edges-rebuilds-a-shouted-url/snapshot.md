@@ -21,12 +21,6 @@ Stylesheet[0,64]
 .a{background:url(data:image/svg+xml,<svg>%20%20</svg>)}
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-.a{background:url(data:image/svg+xml,<svg>%20%20</svg>)}
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -37,12 +31,6 @@ svg:"<svg>  </svg>"
 
 ```
 .a{background:url(data:image/svg+xml,<svg/>)}
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-.a{background:url(data:image/svg+xml,<svg>%20%20</svg>)}
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers

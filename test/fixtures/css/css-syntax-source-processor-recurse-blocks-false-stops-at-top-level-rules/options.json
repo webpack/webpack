@@ -1,0 +1,10 @@
+[
+	{
+		"recurseBlocks": false,
+		"visit": true
+	},
+	{
+		"recurseBlocks": true,
+		"visit": true
+	}
+]

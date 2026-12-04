@@ -27,12 +27,6 @@ warning[0,25]:expected-doctype-but-got-start-tag
 <input checked>
 ```
 
-## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":"all"}}: code
-
-```
-<input checked>
-```
-
 ## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":false}}: code
 
 ```

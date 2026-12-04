@@ -24,15 +24,3 @@ Program[0,26] sourceType="module"
 ```
 function f(){a();return!b}
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){a();return!b}
-```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code
-
-```
-function f(){a();return!b}
-```

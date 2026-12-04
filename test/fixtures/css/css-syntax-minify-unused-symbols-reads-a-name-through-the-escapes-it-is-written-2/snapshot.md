@@ -19,9 +19,3 @@ Stylesheet[0,16]
 ```
 \.esc{color:red}
 ```
-
-## prints {"mode":"minify","unusedSymbols":["esc"]}: code
-
-```
-\.esc{color:red}
-```

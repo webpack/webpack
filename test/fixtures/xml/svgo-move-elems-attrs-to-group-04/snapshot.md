@@ -79,7 +79,7 @@ Document[0,519]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><mask id="mask"><path/></mask><g transform="rotate(45) scale(2)" fill="red"><path d="..."/><circle/></g><g clip-path="url(#clipPath)"><g transform="translate(10 10)"/><g transform="translate(10 10)"/></g><g mask="url(#mask)"><g transform="translate(10 10)"/><g transform="translate(10 10)"/></g></svg>

@@ -16,8 +16,7 @@ const {
 	syntaxTreeText,
 	tokenText,
 	unexplained,
-	unlessOverflow,
-	walkLine
+	unlessOverflow
 } = require("../../helpers/fixture");
 const {
 	invariantFindings,
@@ -56,8 +55,8 @@ const tokenLine = (source, pos = 0, log = undefined) =>
 
 /**
  * The public entry points a fixture's `parse.json` may name, the document
- * parse first, each reading XML; `SourceProcessor` logs its walk's visitors,
- * and `tokenizeXml` under `visit` the text each of its callbacks is handed.
+ * parse first, each reading XML; `tokenizeXml` under `visit` logs the text
+ * each of its callbacks is handed.
  * @type {Record<string, ParseEntry>}
  */
 const ENTRIES = {
@@ -84,21 +83,6 @@ const ENTRIES = {
 		positions: true,
 		read: (source, options, log, { pos }) => [
 			["tokens", tokenLine(source, pos, log)]
-		]
-	},
-	SourceProcessor: {
-		walks: true,
-		read: (source, options, log, { visit }) => [
-			[
-				"visits",
-				walkLine(
-					SourceProcessor,
-					parser,
-					source,
-					{ ...options, xml: true },
-					visit
-				)
-			]
 		]
 	}
 };

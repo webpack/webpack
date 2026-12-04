@@ -20,9 +20,3 @@ Program[0,17] sourceType="module"
 ```
 do{x()}while(y);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
-
-```
-do{x()}while(y);
-```

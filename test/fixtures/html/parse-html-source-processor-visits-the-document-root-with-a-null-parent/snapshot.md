@@ -27,7 +27,7 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p>x
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Document"],"fields":["parent"],"exit":false}}: visits
+## prints {"visit":{"types":["Document"],"fields":["parent"],"exit":false}}: visits
 
 ```
 Document[0,0] parent=null

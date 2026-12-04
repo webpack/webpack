@@ -25,9 +25,3 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <q></q>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<q></q>
-```

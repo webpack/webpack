@@ -27,9 +27,3 @@ error[68,68]:eof-in-tag warning[68,68]:expected-closing-tag-but-got-eof
 ```
 <!doctype html><body><div>an end tag the input ends inside</div></body>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<!doctype html><body><div>an end tag the input ends inside</div></body>
-```

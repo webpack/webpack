@@ -57,7 +57,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","environment":{"browsers":["chrome 50"],"vendorPrefixes":true},"css":{"extractComments":false}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"environment":{"browsers":["chrome 50"]}}}}: code
 
 ```
 <!doctype html><html lang=en><head><style>.t01{background-color:transparent}.t02{top:1px;right:2px;bottom:1px;left:2px}@media (min-width:1200px){.t03{color:red}}.t05{align-items:center;justify-items:end}.t04{width:16px;height:33.3333333%}</style></head><body>

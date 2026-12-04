@@ -25,9 +25,3 @@ Program[0,24] sourceType="module"
 ```
 var env={};g(env.DEBUG);
 ```
-
-## prints {"mode":"minify","compress":{"global_defs":{"process.env.NODE_ENV":"production","env.DEBUG":0}},"mangle":false}: code
-
-```
-var env={};g(env.DEBUG);
-```

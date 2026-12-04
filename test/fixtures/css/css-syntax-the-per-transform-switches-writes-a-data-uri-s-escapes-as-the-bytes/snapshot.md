@@ -27,12 +27,6 @@ a{background:url(data:image/svg+xml,<svg></svg>)}
 a{background:url("data:image/svg+xml,<svg></svg>")}
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-a{background:url(data:image/svg+xml,<svg></svg>)}
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

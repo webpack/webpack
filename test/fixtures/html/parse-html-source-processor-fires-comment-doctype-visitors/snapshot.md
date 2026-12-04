@@ -23,7 +23,7 @@ Document[0,0]
 <!doctype html><p>x
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Comment","Doctype"],"fields":["value"],"exit":false}}: visits
+## prints {"visit":{"types":["Comment","Doctype"],"fields":["value"],"exit":false}}: visits
 
 ```
 Doctype[0,15] value=""

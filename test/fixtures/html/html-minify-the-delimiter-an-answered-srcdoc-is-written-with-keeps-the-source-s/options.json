@@ -1,6 +1,6 @@
 [
 	{
-		"print": "htmlMinify",
+		"mode": "minify",
 		"renderEmbeddedSource": {
 			"name": "answers",
 			"options": {
@@ -9,7 +9,8 @@
 		}
 	},
 	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "offers"
+		"mode": "minify",
+		"renderEmbeddedSource": "offers",
+		"print": "processAsync"
 	}
 ]

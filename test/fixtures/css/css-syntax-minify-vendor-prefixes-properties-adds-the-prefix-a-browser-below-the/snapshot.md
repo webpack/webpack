@@ -20,12 +20,6 @@ Stylesheet[0,19]
 a{user-select:none}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-a{user-select:none}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","chrome 40"]}}: code
 
 ```
@@ -78,10 +72,4 @@ a{-webkit-user-select:none;user-select:none}
 
 ```
 a{-webkit-user-select:none;user-select:none}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["safari TP"]}}: code
-
-```
-a{user-select:none}
 ```

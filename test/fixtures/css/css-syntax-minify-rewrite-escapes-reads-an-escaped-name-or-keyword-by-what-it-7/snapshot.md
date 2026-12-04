@@ -23,9 +23,3 @@ Stylesheet[0,19]
 ```
 a:not(.b){top:0}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-a:not(.b){top:0}
-```

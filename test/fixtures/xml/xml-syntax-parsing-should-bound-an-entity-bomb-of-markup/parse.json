@@ -1,5 +1,7 @@
 [
 	{
-		"check": { "fixture": "childCounts" }
+		"check": {
+			"fixture": "childCounts"
+		}
 	}
 ]

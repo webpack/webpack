@@ -31,9 +31,3 @@ a{-webkit-appearance:none;appearance:none}
 ```
 a{-webkit-appearance:none;appearance:none}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["safari 15.4"]}}: code
-
-```
-a{appearance:none}
-```

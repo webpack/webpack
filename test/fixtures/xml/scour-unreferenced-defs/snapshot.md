@@ -87,29 +87,6 @@ Document[0,729]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <defs>
-    <linearGradient id="linearGradient">
-      <stop offset="0"/>
-      <stop offset="1" stop-color="blue"/>
-    </linearGradient>
-    <radialGradient id="radialGradient">
-      <stop offset="0"/>
-      <stop offset="1" stop-color="blue"/>
-    </radialGradient>
-    <pattern id="pattern">
-      <polygon fill="none" points="71.125,-1.896 2.125,-1.896 2.125,-70.896 71.125,-70.896"/>
-    </pattern>
-    <rect id="rect" width="50" height="50"/>
-    <circle id="circle" width="100" height="100"/>
-  </defs>
-  <use x="10" y="10" xlink:href="#rect" fill="url(#linearGradient)"/>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

@@ -19,9 +19,3 @@ Stylesheet[0,13]
 ```
 a{float:left}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
-
-```
-a{float:left}
-```

@@ -3,6 +3,13 @@
 		"xml": true,
 		"mode": "minify",
 		"collapseWhitespace": true,
-		"removeSvgElements": { "id": ["remove"], "class": ["drop"] }
+		"removeSvgElements": {
+			"id": [
+				"remove"
+			],
+			"class": [
+				"drop"
+			]
+		}
 	}
 ]

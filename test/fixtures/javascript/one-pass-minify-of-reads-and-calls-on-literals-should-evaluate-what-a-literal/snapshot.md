@@ -25,9 +25,3 @@ Program[0,40] sourceType="module"
 ```
 console.log("Infinity",NaN,"number",!0);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-console.log("Infinity",NaN,"number",!0);
-```

@@ -31,9 +31,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[8,12]:unexpected-end-tag
 ```
 <p>a<hr><p></p> <div>x</div>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<p>a<hr><p></p> <div>x</div>
-```

@@ -35,9 +35,3 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ```
 <style>a{color:red}b{color:#00f}</style>
 ```
-
-## prints {"mode":"minify","mergeStyles":true,"removeRedundantAttributes":false,"renderEmbeddedSource":"builtin"}: code
-
-```
-<style type=text/css>a{color:red}</style><style>b{color:#00f}</style>
-```

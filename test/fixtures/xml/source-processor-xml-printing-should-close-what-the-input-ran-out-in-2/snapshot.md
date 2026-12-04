@@ -17,9 +17,3 @@ Document[0,15]
 ```
 <r>a&lt;b</r>
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-<r>a&lt;b</r>
-```

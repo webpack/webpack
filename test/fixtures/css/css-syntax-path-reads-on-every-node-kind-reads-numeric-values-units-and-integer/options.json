@@ -1,0 +1,18 @@
+[
+	{
+		"visit": {
+			"types": [
+				"Dimension",
+				"Percentage",
+				"Number"
+			],
+			"fields": [
+				"value",
+				"name",
+				"flag:integer",
+				"rangeOf:name"
+			],
+			"exit": false
+		}
+	}
+]

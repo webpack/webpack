@@ -57,17 +57,6 @@ Document[0,455]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="170" height="210">
-  <text x="10" y="20">Three different formats</text>
-  <image id="png" x="10" y="30" width="150" height="50" xlink:href="raster.png"/>
-  <image id="gif" x="10" y="90" width="150" height="50" xlink:href="raster.gif"/>
-  <image id="jpg" x="10" y="150" width="150" height="50" xlink:href="raster.jpg"/>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

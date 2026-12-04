@@ -40,9 +40,3 @@ Stylesheet[0,56]
 ```
 @supports((a:b) and (c:d)) or (mask-image:none){a{x:1}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@supports((a:b) and (c:d)) or (mask-image:none){a{x:1}}
-```

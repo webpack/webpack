@@ -22,15 +22,3 @@ Document[0,99]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h5"/><path d="M100 0h5" onclick="f()"/></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"mergeDisjointSvgPaths":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h5"/><path d="M100 0h5" onclick="f()"/></svg>
-```
-
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"mergeDisjointSvgPaths":true,"shortenSvgPathData":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h5"/><path d="M100 0h5" onclick="f()"/></svg>
-```

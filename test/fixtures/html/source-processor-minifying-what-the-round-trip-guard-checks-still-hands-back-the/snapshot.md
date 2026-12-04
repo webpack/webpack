@@ -31,9 +31,3 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[13,16]:unexpected-start-
 ```
 <nobr><table><b><colgroup><nobr>  x  
 ```
-
-## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
-
-```
-<nobr><table><b><colgroup><nobr>  x  
-```

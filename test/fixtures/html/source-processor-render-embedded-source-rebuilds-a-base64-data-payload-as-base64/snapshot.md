@@ -34,12 +34,6 @@ warning[0,56]:expected-doctype-but-got-start-tag
 <a href="data:application/json;base64,eyJhIjoxfQ==">x</a>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<a href="data:application/json;base64,eyAiYSIgOiAxIH0=">x</a>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

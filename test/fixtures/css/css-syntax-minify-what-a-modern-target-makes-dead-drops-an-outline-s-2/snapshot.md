@@ -29,9 +29,3 @@ a{outline:2px solid currentcolor}
 ```
 a{outline:2px solid}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["ie 11","chrome 140"]}}: code
-
-```
-a{outline:2px solid currentcolor}
-```

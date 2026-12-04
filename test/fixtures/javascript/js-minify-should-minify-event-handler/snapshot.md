@@ -33,16 +33,8 @@ Program[0,70] sourceType="module"
 if(window.x){console.log("clicked",event)}else{alert("no")}
 ```
 
-## prints {"print":"jsMinify","as":"event-handler","minimizer":{"extractComments":true,"asset":"handler.js"}}: code
+## prints {"mode":"minify","sourceType":"event-handler","mangle":true}: code
 
 ```
 window.x?console.log("clicked",event):alert("no")
-```
-
-## prints {"print":"jsMinify","as":"event-handler","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"handler.js"}}: code
-
-```
-window.x?console.log("clicked",event):alert("no")
-── map
-{"version":3,"file":"handler.js","sources":["handler.js"],"sourcesContent":["if (window.x) { console.log(\"clicked\", event); } else { alert(\"no\"); }"],"names":["window","console","event","alert"],"mappings":"AAAIA,SAAYC,YAAY,UAAWC,OAAiBC,MAAM"}
 ```

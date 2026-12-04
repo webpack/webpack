@@ -31,9 +31,3 @@ Program[0,35] sourceType="module"
 ```
 (()=>{for(;;){var a=g();h(a,a)}})();
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
-
-```
-(()=>{for(;;){var a=g();h(a,a)}})();
-```

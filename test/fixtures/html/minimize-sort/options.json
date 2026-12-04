@@ -1,8 +1,8 @@
 [
 	{
-		"print": "htmlMinify",
+		"mode": "minify",
+		"removeRedundantAttributes": true,
 		"sortAttributes": true,
-		"sortTokenLists": true,
-		"removeRedundantAttributes": true
+		"sortTokenLists": true
 	}
 ]

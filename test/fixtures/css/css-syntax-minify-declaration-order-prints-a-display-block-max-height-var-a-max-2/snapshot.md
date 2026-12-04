@@ -25,9 +25,3 @@ Stylesheet[0,54]
 ```
 a{max-height:var(--a);max-size:var(--b);display:block}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{max-height:var(--a);max-size:var(--b);display:block}
-```

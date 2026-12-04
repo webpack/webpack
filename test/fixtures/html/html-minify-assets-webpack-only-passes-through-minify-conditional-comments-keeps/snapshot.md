@@ -26,9 +26,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <table><!--[if IE]><tr><td>a</td></tr><![endif]--></table>
 ```
-
-## prints {"print":"htmlMinify","minifyConditionalComments":true}: code
-
-```
-<table><!--[if IE]><tr><td>a</td></tr><![endif]--></table>
-```

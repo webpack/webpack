@@ -26,7 +26,7 @@ warning[0,3]:unexpected-new-target
 throws: 'new.target' can only be used in functions and class static block (1:0)
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,10] sourceType="script"

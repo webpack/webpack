@@ -22,19 +22,13 @@ Stylesheet[0,16]
 b{c{color:blue}}
 ```
 
-## prints {"mode":"minify","recurseBlocks":false}: code
-
-```
-b{c{color:blue}}
-```
-
-## parses {"entry":"SourceProcessor","options":{"recurseBlocks":true}}: visits
+## prints {"recurseBlocks":true,"visit":true}: visits
 
 ```
 QualifiedRule[0,16] Ident[0,1] /Ident QualifiedRule[2,15] Ident[2,3] /Ident Declaration(color)[4,14] Ident[10,14] /Ident /Declaration /QualifiedRule /QualifiedRule
 ```
 
-## parses {"entry":"SourceProcessor","options":{"recurseBlocks":false}}: visits
+## prints {"recurseBlocks":false,"visit":true}: visits
 
 ```
 QualifiedRule[0,16] Ident[0,1] /Ident /QualifiedRule

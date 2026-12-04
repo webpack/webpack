@@ -29,9 +29,3 @@ Program[0,36] sourceType="module"
 ```
 function f(x,y,g){return[`a${x}`-1]}
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
-
-```
-function f(x,y,g){return[`a${x}`-1]}
-```

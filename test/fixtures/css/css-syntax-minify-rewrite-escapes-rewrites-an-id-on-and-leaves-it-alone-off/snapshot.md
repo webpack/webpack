@@ -25,9 +25,3 @@ Stylesheet[0,17]
 ```
 #\41 x{color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
-
-```
-#Ax{color:red}
-```

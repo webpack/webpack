@@ -18,9 +18,3 @@ Document[0,54]
 ```
 <!DOCTYPE d [<!ATTLIST d a NMTOKENS " 1 ">]><d a="1"/>
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-<!DOCTYPE d [<!ATTLIST d a NMTOKENS " 1 ">]><d a="1"/>
-```

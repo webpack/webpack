@@ -29,18 +29,6 @@ warning[0,23]:expected-doctype-but-got-start-tag
 <svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

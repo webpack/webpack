@@ -22,20 +22,8 @@ Stylesheet[0,48]
 .a{background:url(data:text/css,a{color:red})}
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-.a{background:url(data:text/css,a{color:red})}
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css:"a{color:red}"
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-.a{background:url(data:text/css,a{color:red})}
 ```

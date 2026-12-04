@@ -25,9 +25,3 @@ warning[2,2]:eof-before-tag-name warning[0,2]:expected-doctype-but-got-chars
 ```
 &lt;/
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-&lt;/
-```

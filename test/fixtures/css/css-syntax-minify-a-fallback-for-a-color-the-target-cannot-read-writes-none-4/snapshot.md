@@ -34,9 +34,3 @@ Stylesheet[0,66]
 ```
 a{background:linear-gradient(oklch(.7 .1 20),color(--my 1 0 0))}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-a{background:linear-gradient(oklch(.7 .1 20),color(--my 1 0 0))}
-```

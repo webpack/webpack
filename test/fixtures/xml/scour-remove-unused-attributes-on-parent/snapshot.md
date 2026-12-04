@@ -50,18 +50,6 @@ Document[0,328]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
- <g fill="#0F0" stroke="#000">
-  <rect stroke="#0F0" stroke-width="5" width="100" height="300"/>
-  <rect fill="#FFF" stroke="#000" width="200" height="100"/>
-  <circle fill="#0F0" stroke="#0F0" cx="50" cy="50" r="20"/>
- </g>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

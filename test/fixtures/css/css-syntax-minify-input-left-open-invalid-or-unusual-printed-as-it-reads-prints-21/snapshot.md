@@ -18,9 +18,3 @@ Stylesheet[0,10]
 ```
 @layer x\{;
 ```
-
-## prints {"environment":{"browsers":["ie 9"]},"mode":"minify"}: code
-
-```
-@layer x\{;
-```

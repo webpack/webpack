@@ -31,15 +31,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[7,11]:unexpected-end-tag
 ```
 <p><b>x</b></p><b>y<plaintext>z
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<p><b>x</b></p><b>y<plaintext>z
-```
-
-## prints {"mode":"minify","removeImpliedTags":"all","collapseWhitespace":"all"}: code
-
-```
-<p><b>x</b></p><b>y<plaintext>z
-```

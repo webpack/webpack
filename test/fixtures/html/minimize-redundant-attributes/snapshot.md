@@ -137,7 +137,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","css":{"extractComments":false},"removeRedundantAttributes":true}: code
+## prints {"mode":"minify","removeRedundantAttributes":true}: code
 
 ```
 <!doctype html><head><title>Redundant</title><style>a{color:red}</style><style type=text/template>a { not css </style><link rel=stylesheet href=x.css><link rel=stylesheet media=screen href=y.css><link rel=preload as=font type=font/woff2 href=f.woff2><style media=all>b{color:blue}</style><script src=a.js></script><script src=b.js></script><script src=c.js></script><script charset=utf-8 src=z.js></script><script charset=iso-8859-1 src=w.js></script><script type=module src=m.js></script><script type src=e.js></script><script type=application/ld+json>{"a":1}</script><style>c{color:red}</style><link rel=stylesheet href=u.css><script charset=utf-8 src=u.js></script></head><body>

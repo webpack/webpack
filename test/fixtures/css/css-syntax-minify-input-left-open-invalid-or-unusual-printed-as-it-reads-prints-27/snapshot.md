@@ -34,9 +34,3 @@ warning[44,45]:unexpected-right-curly-bracket
 ```
 @media print{a{margin:0%1px 0;!x/* c */}}
 ```
-
-## prints {"transforms":{"mergeLonghands":false},"mode":"minify"}: code
-
-```
-@media print{a{margin:0%1px 0;!x/* c */}}
-```

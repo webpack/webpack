@@ -26,9 +26,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[4,5]:invalid-first-chara
 ```
 <p><%=   x   %>
 ```
-
-## prints {"mode":"minify","collapseWhitespace":true}: code
-
-```
-<p><%=   x   %>
-```

@@ -21,7 +21,7 @@ Program[0,28] sourceType="module"
 const y=import.defer("x");
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 Program[0,28](body=[VariableDeclaration[0,28](declarations=[VariableDeclarator[6,27](id=Identifier[6,7](name="y") init=ImportExpression[10,27](source=Literal[23,26](value="x" raw="\"x\"") options=null phase="defer"))] kind="const")] sourceType="module")

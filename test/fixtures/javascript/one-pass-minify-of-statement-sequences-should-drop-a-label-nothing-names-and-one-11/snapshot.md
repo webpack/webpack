@@ -26,9 +26,3 @@ Program[0,26] sourceType="module"
 ```
 L:for(;;){continue L}U:x();
 ```
-
-## prints {"mode":"minify","compress":false,"mangle":false}: code
-
-```
-L:for(;;){continue L}U:x();
-```

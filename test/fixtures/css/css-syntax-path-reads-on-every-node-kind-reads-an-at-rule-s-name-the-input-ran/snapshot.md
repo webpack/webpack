@@ -23,7 +23,7 @@ error[4,5]:eof-in-escape
 @foo�;
 ```
 
-## parses {"entry":"SourceProcessor"}: visits
+## prints {"visit":true}: visits
 
 ```
 AtRule(foo�)[0,5] /AtRule

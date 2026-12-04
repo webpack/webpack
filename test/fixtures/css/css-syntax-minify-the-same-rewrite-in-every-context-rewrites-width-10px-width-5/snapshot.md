@@ -30,9 +30,3 @@ Stylesheet[0,52]
 ```
 @supports(display:grid){.a{width:calc(var(--w)*2)}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@supports(display:grid){.a{width:calc(var(--w)*2)}}
-```

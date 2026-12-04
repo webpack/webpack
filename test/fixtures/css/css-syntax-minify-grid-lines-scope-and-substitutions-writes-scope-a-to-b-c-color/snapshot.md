@@ -31,9 +31,3 @@ Stylesheet[0,34]
 ```
 @scope(.a) to (.b){.c{color:red}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@scope(.a) to (.b){.c{color:red}}
-```

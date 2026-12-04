@@ -32,7 +32,7 @@ warning[130,134]:unsupported-meta-property
 throws: The only valid meta property for import is 'import.meta' (3:7)
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,150] sourceType="script"

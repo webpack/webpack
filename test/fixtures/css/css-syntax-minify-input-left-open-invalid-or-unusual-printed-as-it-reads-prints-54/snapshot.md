@@ -30,9 +30,3 @@ Stylesheet[0,41]
 ```
 a{margin:0em\ -0 .25rem 0;b:c}
 ```
-
-## prints {"environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]},"rewriteCustomProperties":true,"mode":"minify"}: code
-
-```
-a{margin:0em\ -0 .25rem 0;b:c}
-```

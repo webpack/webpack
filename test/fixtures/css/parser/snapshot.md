@@ -16,7 +16,7 @@ Stylesheet[0,59]
 error[59,59]:eof-in-qualified-rule
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents"},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -52,7 +52,7 @@ Whitespace[56,57]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Ident"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Ident"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -86,7 +86,7 @@ Whitespace[56,57]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Number"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Number"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -120,7 +120,7 @@ Whitespace[56,57]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Dimension"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Dimension"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -154,7 +154,7 @@ Whitespace[56,57]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Percentage"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Percentage"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -189,7 +189,7 @@ Whitespace[56,57]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Hash"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Hash"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -223,7 +223,7 @@ Whitespace[56,57]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Delim"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Delim"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -257,7 +257,7 @@ String[53,56]
 Whitespace[56,57]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["String"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["String"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -291,7 +291,7 @@ Whitespace[56,57]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Colon"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Colon"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -326,7 +326,7 @@ Whitespace[56,57]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Comma"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Comma"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -361,7 +361,7 @@ Whitespace[56,57]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Whitespace"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Whitespace"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -383,7 +383,7 @@ String[53,56]
 Delim[57,58]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Function"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Function"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]
@@ -406,7 +406,7 @@ Whitespace[31,32]
 Comma[32,33]
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["Number","Dimension","Ident"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["Number","Dimension","Ident"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,59]

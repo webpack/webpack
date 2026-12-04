@@ -21,12 +21,6 @@ Program[0,31] sourceType="module"
 new(function(){}());
 ```
 
-## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
-
-```
-new(function(){}());
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
@@ -45,16 +39,4 @@ new(/*a*/ /*b*/function(){}());
 /* p */
 new(/*a*/ /*b*/(function(){})())
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
-
-```
-new(function(){}());
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
-
-```
-new(function(){}());
 ```

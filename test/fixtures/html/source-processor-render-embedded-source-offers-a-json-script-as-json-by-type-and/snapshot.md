@@ -31,18 +31,6 @@ warning[0,32]:expected-doctype-but-got-start-tag
 <script type=application/json>{ "a": 1 }</script><script type=application/ld+json>{ "b": 2 }</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<script type=application/json>{ "a": 1 }</script><script type=application/ld+json>{ "b": 2 }</script>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<script type=application/json>{ "a": 1 }</script><script type=application/ld+json>{ "b": 2 }</script>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

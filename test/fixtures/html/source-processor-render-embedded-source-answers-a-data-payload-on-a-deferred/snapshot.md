@@ -33,12 +33,6 @@ warning[0,49]:expected-doctype-but-got-start-tag
 <object data='data:application/json,{"a":1}'></object>
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<object data='data:application/json,{ "a" : 1 }'></object>
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

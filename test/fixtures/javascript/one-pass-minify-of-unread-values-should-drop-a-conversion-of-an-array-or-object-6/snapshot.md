@@ -22,9 +22,3 @@ Program[0,15] sourceType="module"
 ```
 +{toString(){}};
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-+{toString(){}};
-```

@@ -40,9 +40,3 @@ Stylesheet[0,74]
 ```
 @scope(.card){.a{transform:translate3d(1px,0,calc(0% + 2px))}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@scope(.card){.a{transform:translate3d(1px,0,calc(0% + 2px))}}
-```

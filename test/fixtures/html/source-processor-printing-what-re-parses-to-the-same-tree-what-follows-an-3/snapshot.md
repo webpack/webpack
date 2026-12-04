@@ -26,9 +26,3 @@ warning[0,8]:expected-doctype-but-got-start-tag error[32,32]:eof-in-script-html-
 ```
 <script><!--<script>a</scripts>-
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<script><!--<script>a</scripts>-
-```

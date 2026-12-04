@@ -49,13 +49,37 @@
 		}
 	},
 	{
-		"print": "cssMinify",
-		"minimizer": {
-			"extractComments": {
-				"regexp": "k\\d"
-			},
-			"sourceMap": "index.css.map",
-			"buffer": true
+		"recurseBlocks": false,
+		"visit": true
+	},
+	{
+		"skip": {
+			"types": [
+				"Whitespace"
+			]
+		},
+		"visit": {
+			"types": [
+				"QualifiedRule",
+				"Declaration",
+				"Function"
+			],
+			"fields": [
+				"name",
+				"value",
+				"index",
+				"parent",
+				"childCount",
+				"fieldCount:declarations",
+				"flag:important",
+				"sourceOf:block"
+			],
+			"at": [
+				{
+					"type": "Declaration",
+					"do": "skipChildren"
+				}
+			]
 		}
 	}
 ]

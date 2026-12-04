@@ -27,9 +27,3 @@ Program[0,29] sourceType="module"
 ```
 x=function f(){return f=1,f};
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-x=function f(){return f=1,f};
-```

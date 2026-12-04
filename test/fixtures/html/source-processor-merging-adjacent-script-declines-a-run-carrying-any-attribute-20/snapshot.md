@@ -29,9 +29,3 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <script>a()</script><script integrity=sha256-x>b()</script>
 ```
-
-## prints {"mode":"minify","mergeScripts":true}: code
-
-```
-<script>a()</script><script integrity=sha256-x>b()</script>
-```

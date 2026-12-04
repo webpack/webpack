@@ -20,7 +20,7 @@ Program[0,27] sourceType="module"
 import source src from"x";
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 Program[0,27](body=[ImportDeclaration[0,27](specifiers=[ImportDefaultSpecifier[14,17](local=Identifier[14,17](name="src"))] source=Literal[23,26](value="x" raw="\"x\"") attributes=[] phase="source")] sourceType="module")

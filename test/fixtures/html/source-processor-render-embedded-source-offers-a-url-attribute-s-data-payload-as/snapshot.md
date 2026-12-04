@@ -31,18 +31,6 @@ warning[0,44]:expected-doctype-but-got-start-tag
 <img src="data:image/svg+xml,<svg>  </svg>"><iframe src="data:text/html,<p>  a  </p>"></iframe><object data='data:application/json,{ "a" : 1 }'></object>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<img src="data:image/svg+xml,<svg>  </svg>"><iframe src="data:text/html,<p>  a  </p>"></iframe><object data='data:application/json,{ "a" : 1 }'></object>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<img src="data:image/svg+xml,<svg>  </svg>"><iframe src="data:text/html,<p>  a  </p>"></iframe><object data='data:application/json,{ "a" : 1 }'></object>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

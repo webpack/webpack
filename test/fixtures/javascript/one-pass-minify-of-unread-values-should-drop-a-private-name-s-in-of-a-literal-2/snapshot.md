@@ -25,9 +25,3 @@ Program[0,27] sourceType="module"
 ```
 (class{#x;static{#x in a}});
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-(class{#x;static{#x in a}});
-```

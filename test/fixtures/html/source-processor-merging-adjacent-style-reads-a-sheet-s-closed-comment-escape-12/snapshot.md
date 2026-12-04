@@ -28,9 +28,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a{--x:f(</style><style>c{}</style>
 ```
-
-## prints {"mode":"minify","mergeStyles":true}: code
-
-```
-<style>a{--x:f(</style><style>c{}</style>
-```

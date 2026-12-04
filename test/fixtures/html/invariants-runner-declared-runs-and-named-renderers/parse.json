@@ -16,35 +16,6 @@
 		"visit": true
 	},
 	{
-		"entry": "SourceProcessor",
-		"options": {
-			"skip": {
-				"text": true
-			}
-		}
-	},
-	{
 		"pos": 27
-	},
-	{
-		"entry": "SourceProcessor",
-		"visit": {
-			"types": [
-				"Element"
-			],
-			"fields": [
-				"name",
-				"index",
-				"parent"
-			],
-			"exit": false,
-			"at": [
-				{
-					"type": "Element",
-					"name": "style",
-					"do": "stop"
-				}
-			]
-		}
 	}
 ]

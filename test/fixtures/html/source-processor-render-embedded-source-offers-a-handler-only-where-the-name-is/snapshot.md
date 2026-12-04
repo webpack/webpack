@@ -27,15 +27,3 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ```
 <div onunload="a( 1 )">x</div>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
-
-```
-<div onunload="a( 1 )">x</div>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<div onunload="a( 1 )">x</div>
-```

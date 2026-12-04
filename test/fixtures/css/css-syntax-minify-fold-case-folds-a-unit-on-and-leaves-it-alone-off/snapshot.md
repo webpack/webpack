@@ -26,9 +26,3 @@ Stylesheet[0,14]
 ```
 .a{margin:1PX}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
-
-```
-.a{margin:1px}
-```

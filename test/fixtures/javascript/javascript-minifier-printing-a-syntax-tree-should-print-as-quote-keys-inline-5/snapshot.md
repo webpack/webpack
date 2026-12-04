@@ -23,9 +23,3 @@ Program[0,30] sourceType="module"
 ```
 '\x75se strict';console.log(1);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"format":{"inline_script":false}}: code
-
-```
-'\x75se strict';console.log(1);
-```

@@ -13,5 +13,20 @@
 	{
 		"mode": "minify",
 		"recurseBlocks": false
+	},
+	{
+		"visit": {
+			"types": [
+				"QualifiedRule",
+				"Declaration"
+			],
+			"exit": false,
+			"at": [
+				{
+					"type": "QualifiedRule",
+					"do": "skipChildren"
+				}
+			]
+		}
 	}
 ]

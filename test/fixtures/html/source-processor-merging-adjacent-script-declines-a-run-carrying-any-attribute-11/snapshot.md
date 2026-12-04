@@ -29,9 +29,3 @@ warning[0,14]:expected-doctype-but-got-start-tag
 ```
 <script defer>a()</script><script>b()</script>
 ```
-
-## prints {"mode":"minify","mergeScripts":true}: code
-
-```
-<script defer>a()</script><script>b()</script>
-```

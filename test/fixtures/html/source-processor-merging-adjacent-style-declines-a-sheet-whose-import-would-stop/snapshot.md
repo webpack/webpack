@@ -28,9 +28,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a{color:red}</style><style>@import url(x.css);b{color:#00f}</style>
 ```
-
-## prints {"mode":"minify","mergeStyles":true,"renderEmbeddedSource":"builtin"}: code
-
-```
-<style>a{color:red}</style><style>@import url(x.css);b{color:#00f}</style>
-```

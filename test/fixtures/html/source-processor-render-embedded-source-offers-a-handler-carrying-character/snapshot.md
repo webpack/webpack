@@ -28,18 +28,6 @@ warning[0,36]:expected-doctype-but-got-start-tag
 <button onclick="a&&b( 1 )">x</button>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<button onclick="a&&b( 1 )">x</button>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<button onclick="a&&b( 1 )">x</button>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

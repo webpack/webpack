@@ -21,9 +21,3 @@ Stylesheet[0,36]
 ```
 a{-webkit-line-clamp:2;line-clamp:2}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["firefox 130"]}}: code
-
-```
-a{-webkit-line-clamp:2;line-clamp:2}
-```

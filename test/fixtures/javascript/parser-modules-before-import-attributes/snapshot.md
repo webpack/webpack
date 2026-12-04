@@ -27,7 +27,7 @@ Program[0,66] sourceType="module"
 import a from"b";export{a as c}from"d";export*from"e";
 ```
 
-## parses {"options":{"ecmaVersion":15,"sourceType":"module"}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":15,"sourceType":"module"}}: estree
 
 ```
 Program[0,66](body=[ImportDeclaration[0,18](specifiers=[ImportDefaultSpecifier[7,8](local=Identifier[7,8](name="a"))] source=Literal[14,17](value="b" raw="\"b\"")),ExportNamedDeclaration[19,46](declaration=null specifiers=[ExportSpecifier[28,34](local=Identifier[28,29](name="a") exported=Identifier[33,34](name="c"))] source=Literal[42,45](value="d" raw="\"d\"")),ExportAllDeclaration[47,65](exported=null source=Literal[61,64](value="e" raw="\"e\""))] sourceType="module")

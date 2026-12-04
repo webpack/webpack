@@ -29,12 +29,6 @@ value="."
 @media a{.keep{color:red}}
 ```
 
-## prints {"mode":"minify","check":{"fixture":"short"}}: code
-
-```
-@media a{.keep{color:red}}
-```
-
 ## prints {"mode":"minify","check":{"fixture":"short"}}: check
 
 ```

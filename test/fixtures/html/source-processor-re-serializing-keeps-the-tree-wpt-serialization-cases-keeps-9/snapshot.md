@@ -26,9 +26,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[13,14]:invalid-first-ch
 ```
 <noscript>& <></noscript>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<noscript>& <></noscript>
-```

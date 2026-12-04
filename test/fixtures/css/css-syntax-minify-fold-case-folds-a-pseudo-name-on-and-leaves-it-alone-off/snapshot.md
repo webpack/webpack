@@ -27,9 +27,3 @@ Stylesheet[0,25]
 ```
 :NTH-CHILD(2n){color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
-
-```
-:nth-child(2n){color:red}
-```

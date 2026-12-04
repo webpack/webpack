@@ -22,7 +22,7 @@ Stylesheet[0,10]
 a{p:1 2px}
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"types":["Number"]}},"visit":{"types":["Declaration"],"exit":false}}: visits
+## prints {"skip":{"types":["Number"]},"visit":{"types":["Declaration"],"exit":false}}: visits
 
 ```
 Declaration[2,9]

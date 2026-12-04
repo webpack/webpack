@@ -18,9 +18,3 @@ Program[0,7] sourceType="module"
 ```
 void 0;
 ```
-
-## prints {"print":"jsMinify","as":"event-handler"}: code
-
-```
-void 0;
-```

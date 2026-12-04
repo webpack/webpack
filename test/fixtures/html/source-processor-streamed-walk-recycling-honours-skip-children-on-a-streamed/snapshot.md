@@ -30,7 +30,13 @@ length 440046, sha256 ed13112ce23d78a1
 </b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b></div></body></html>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"skipped"}}: visits
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"skipped"}}: check
+
+```
+{"asserted":[["+div"],["-div"],[],"head","div","body","html",[]]}
+```
+
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"skipped"}}: visits
 
 ```
 +html
@@ -41,10 +47,4 @@ length 440046, sha256 ed13112ce23d78a1
 -div
 -body
 -html
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"skipped"}}: check
-
-```
-{"asserted":[["+div"],["-div"],[],"head","div","body","html",[]]}
 ```

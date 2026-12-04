@@ -29,11 +29,3 @@ error[391,391]:eof-in-string
 ```
 /*! webpack: a string the tokenizer closes at EOF keeps its one quote */.t31:after{content:"unterminated"}
 ```
-
-## prints {"print":"cssMinify"}: code
-
-```
-/*! webpack: a string the tokenizer closes at EOF keeps its one quote */.t31:after{content:"unterminated"}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* A string the tokenizer closes at EOF has no matching final quote, so it keeps\n   the one quote it has — rewriting the wrapper would move where the string ends.\n   It gets its own chunk because an unterminated string swallows the rest of the\n   stylesheet it is emitted into. */\n\n/*! webpack: a string the tokenizer closes at EOF keeps its one quote */\n.t31:after { content: \"unterminated\\"],"names":[],"mappings":"wEAMA"}
-```

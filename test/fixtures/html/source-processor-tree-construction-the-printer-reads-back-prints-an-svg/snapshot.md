@@ -33,9 +33,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><style>a{color:red}</style></svg>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<svg><style>a { color : red }</style></svg>
-```

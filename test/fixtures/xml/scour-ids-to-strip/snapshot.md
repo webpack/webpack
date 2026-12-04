@@ -53,21 +53,6 @@ Document[0,348]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg" id="boo">
-<defs>
-  <title id="title1">Fooey</title>
-  <rect id="r1"/>
-  <linearGradient id="Polka_Dot_Pattern">
-    <stop offset="0.5" stop-color="blue" id="stop1234"/>
-  </linearGradient>
-</defs>
-<rect id="r2" fill="url(#Polka_Dot_Pattern)"/>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

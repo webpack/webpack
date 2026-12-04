@@ -20,9 +20,3 @@ Document[0,75]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","removeHiddenSvgElements":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>
-```

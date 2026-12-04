@@ -72,10 +72,8 @@ Stylesheet[161,771]
 .clamp{-webkit-line-clamp:2;-webkit-box-orient:vertical;flex-direction:column;display:-webkit-box;overflow:hidden}.pack{-webkit-box-pack:center;justify-content:center;display:-webkit-box}.important{-webkit-box-align:center;align-items:center;display:-webkit-box!important;display:flex}.flex{-webkit-box-pack:center;justify-content:center;display:-webkit-box;display:flex}.utility{-webkit-box-pack:center;justify-content:center}
 ```
 
-## prints {"print":"cssMinify","environment":{"browsers":["chrome 120"],"vendorPrefixes":true},"svg":false,"extractComments":false}: code
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 .clamp{-webkit-line-clamp:2;-webkit-box-orient:vertical;flex-direction:column;display:-webkit-box;overflow:hidden}.pack{-webkit-box-pack:center;justify-content:center;display:-webkit-box}.important{-webkit-box-align:center;align-items:center;display:-webkit-box!important;display:flex}.flex{justify-content:center;display:flex}.utility{justify-content:center}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* A box laid out by the 2009 flexbox draft reads that draft's properties, not\n   the ones that replaced them, so a target needing no prefix still keeps them. */\n.clamp {\n\tdisplay: -webkit-box;\n\t-webkit-box-orient: vertical;\n\tflex-direction: column;\n\t-webkit-line-clamp: 2;\n\toverflow: hidden;\n}\n.pack { display: -webkit-box; -webkit-box-pack: center; justify-content: center }\n.important { display: -webkit-box !important; display: flex; -webkit-box-align: center; align-items: center }\n\n/* Where a flex box wins, or nothing names the display, the standard one lays\n   the box out and the prefixed one goes. */\n.flex { display: -webkit-box; display: flex; -webkit-box-pack: center; justify-content: center }\n.utility { -webkit-box-pack: center; justify-content: center }\n"],"names":[],"mappings":"AAEA,kHAOA,yEACA,kGAIA,0CACA"}
 ```

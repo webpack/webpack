@@ -32,9 +32,3 @@ Stylesheet[0,47]
 ```
 .z{top:1px}.y{.y{color:olive}--c:1;color:olive}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-.z{top:1px}.y{.y{color:olive}--c:1;color:olive}
-```

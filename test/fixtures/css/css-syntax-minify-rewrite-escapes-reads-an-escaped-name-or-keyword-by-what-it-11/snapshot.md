@@ -22,9 +22,3 @@ Stylesheet[0,26]
 ```
 a{color:var(--x,WHITE)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-a{color:var(--x,WHITE)}
-```

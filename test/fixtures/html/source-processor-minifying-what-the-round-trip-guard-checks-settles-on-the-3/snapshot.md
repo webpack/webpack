@@ -33,9 +33,3 @@ warning[0,11]:expected-doctype-but-got-start-tag
 ```
 <a href=/x>a<b> </b></a><b><a href=/y>b</a></b>
 ```
-
-## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
-
-```
-<a href=/x>a<b> </b></a><b><a href=/y>b</a></b>
-```

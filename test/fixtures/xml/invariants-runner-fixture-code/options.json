@@ -2,13 +2,27 @@
 	{
 		"xml": true,
 		"mode": "minify",
-		"renderEmbeddedSource": { "fixture": "dropSpaces" },
-		"check": { "fixture": "check" }
+		"renderEmbeddedSource": {
+			"fixture": "dropSpaces"
+		},
+		"check": {
+			"fixture": "check"
+		}
 	},
 	{
 		"xml": true,
 		"mode": "minify",
-		"visit": { "fixture": "countElements" },
-		"check": { "fixture": "check" }
+		"visit": {
+			"fixture": "countElements"
+		},
+		"check": {
+			"fixture": "check"
+		}
+	},
+	{
+		"xml": true,
+		"visit": {
+			"fixture": "countElements"
+		}
 	}
 ]

@@ -27,9 +27,3 @@ a{order:1;align-items:center}
 ```
 a{-ms-flex-order:1;order:1;-ms-flex-align:center;align-items:center}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["ie_mob 11"]}}: code
-
-```
-a{order:1;align-items:center}
-```

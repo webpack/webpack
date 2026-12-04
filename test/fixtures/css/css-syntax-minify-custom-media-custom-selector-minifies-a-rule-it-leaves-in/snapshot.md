@@ -24,9 +24,3 @@ Stylesheet[0,38]
 ```
 @custom-media --m (width<=30em);
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-@custom-media --m (width<=30em);
-```

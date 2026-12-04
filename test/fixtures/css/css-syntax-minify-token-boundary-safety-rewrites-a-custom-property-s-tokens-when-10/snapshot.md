@@ -18,9 +18,3 @@ Stylesheet[0,7]
 ```
 a{--x:}
 ```
-
-## prints {"mode":"minify","rewriteCustomProperties":true}: code
-
-```
-a{--x:}
-```

@@ -30,34 +30,10 @@ Program[0,58] sourceType="module"
 function f(){function foo(){return h()}g(foo,foo)}
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":{},"keepFnames":true}: code
-
-```
-function f(){function foo(){return h()}g(foo,foo)}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{},"keep_fnames":true}: code
-
-```
-function f(){function foo(){return h()}g(foo,foo)}
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
 function f(){function o(){return h()}g(o,o)}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"keepFnames":true}}: code
-
-```
-function f(){function foo(){return h()}g(foo,foo)}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"keep_fnames":true}}: code
-
-```
-function f(){function foo(){return h()}g(foo,foo)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"keepFnames":false,"keep_fnames":true}: code

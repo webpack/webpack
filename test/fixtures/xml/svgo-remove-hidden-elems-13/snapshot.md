@@ -40,7 +40,7 @@ Document[0,177]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
 
 ```
 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><path d="M15.852 62.452" id="a"/></defs><use href="#a"/><use href="#a" opacity=".35"/></svg>

@@ -47,7 +47,7 @@ Document[0,333]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><style>rect{cursor:pointer;shape-rendering:crispedges;fill:url(#MyGradient)}</style><rect height="100" width="100" x="10" y="10"/><rect height="100" width="100" x="10" y="10"/></svg>

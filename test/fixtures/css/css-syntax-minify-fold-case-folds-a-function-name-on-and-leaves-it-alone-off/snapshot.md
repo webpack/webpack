@@ -26,9 +26,3 @@ Stylesheet[0,25]
 ```
 .a{background:URL(x.png)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
-
-```
-.a{background:url(x.png)}
-```

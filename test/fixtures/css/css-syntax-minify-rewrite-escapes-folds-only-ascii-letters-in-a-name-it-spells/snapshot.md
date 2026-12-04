@@ -19,9 +19,3 @@ Stylesheet[0,17]
 ```
 a{color:pinK}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-a{color:pinK}
-```

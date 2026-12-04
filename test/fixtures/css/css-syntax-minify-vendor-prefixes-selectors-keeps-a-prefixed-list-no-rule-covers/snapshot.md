@@ -37,9 +37,3 @@ Stylesheet[0,78]
 ```
 .a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder{color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["firefox 120"]}}: code
-
-```
-.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder{color:red}
-```

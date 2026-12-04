@@ -22,9 +22,3 @@ Program[0,28] sourceType="module"
 ```
 console.log(15e-8,2.25e30);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":true}: code
-
-```
-console.log(15e-8,2.25e30);
-```

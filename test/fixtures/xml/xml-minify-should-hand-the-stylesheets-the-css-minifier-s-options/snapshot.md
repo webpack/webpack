@@ -20,7 +20,7 @@ Document[0,74]
 <svg xmlns="http://www.w3.org/2000/svg"><style>a{width:96px}</style></svg>
 ```
 
-## prints {"print":"xmlMinify","css":{"convertLengthUnits":true}}: code
+## prints {"xml":true,"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"convertLengthUnits":true}}}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>a{width:6pc}</style></svg>

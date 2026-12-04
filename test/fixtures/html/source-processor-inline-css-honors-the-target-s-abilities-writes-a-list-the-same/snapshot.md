@@ -27,9 +27,3 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ```
 <p style="content:'\'';color:red">x
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"environment":{"browsers":["chrome 100"]}}}}: code
-
-```
-<p style="content:'\'';color:red">x
-```

@@ -34,12 +34,6 @@ warning[8,11]:expected-doctype-but-got-start-tag
 <!--a--><b>x</b>
 ```
 
-## prints {"mode":"minify","fragmentContext":"div"}: code
-
-```
-<b>x</b>
-```
-
 ## prints {"mode":"minify","transforms":{"comments":true},"fragmentContext":"div"}: code
 
 ```

@@ -26,9 +26,3 @@ Program[0,45] sourceType="module"
 ```
 switch(x()){default:g();break;function q(){}}
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
-
-```
-switch(x()){default:g();break;function q(){}}
-```

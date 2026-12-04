@@ -21,9 +21,3 @@ Stylesheet[0,40]
 ```
 a{-ms-user-select:none;user-select:none}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","ie_mob 11"]}}: code
-
-```
-a{-ms-user-select:none;user-select:none}
-```

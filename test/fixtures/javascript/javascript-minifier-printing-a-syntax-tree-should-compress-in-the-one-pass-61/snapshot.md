@@ -21,9 +21,3 @@ Program[0,18] sourceType="module"
 ```
 {using a=b()}
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-{using a=b()}
-```

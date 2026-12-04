@@ -36,7 +36,7 @@ length 440030, sha256 9213f174b3df738d
 <b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b></section></div>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"logged"}}: visits
+## prints {"visit":{"fixture":"walk"}}: visits
 
 ```
 +html
@@ -47,10 +47,4 @@ length 440030, sha256 9213f174b3df738d
 -div
 -body
 -html
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"logged"}}: check
-
-```
-{"asserted":[["+html","+head","-head","+body","+div","-div","-body","-html"]]}
 ```

@@ -36,9 +36,3 @@ Stylesheet[0,59]
 ```
 @layer L{.a{color:red}.c{color:blue}}.b{margin:0}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-@layer L{.a{color:red}.c{color:blue}}.b{margin:0}
-```

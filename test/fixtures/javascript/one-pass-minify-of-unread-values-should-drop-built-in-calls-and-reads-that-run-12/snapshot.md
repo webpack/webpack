@@ -21,9 +21,3 @@ Program[0,23] sourceType="module"
 ```
 Function.prototype.call;
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-Function.prototype.call;
-```

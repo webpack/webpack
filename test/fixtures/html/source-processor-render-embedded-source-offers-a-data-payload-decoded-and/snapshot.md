@@ -28,18 +28,6 @@ warning[0,71]:expected-doctype-but-got-start-tag
 <a href='data:application/json,{ "a" : "&#39;" }'>x</a>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<a href='data:application/json,{ "a" : "&#39;" }'>x</a>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<a href='data:application/json,{ "a" : "&#39;" }'>x</a>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

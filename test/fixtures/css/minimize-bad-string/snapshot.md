@@ -65,15 +65,3 @@ color:red}.t2:after{content:"x\"
 }.t3{background:url("
 )}.ok{color:green}
 ```
-
-## prints {"print":"cssMinify"}: code
-
-```
-.t1:before{content:"tes
-t";
-color:red}.t2:after{content:"x\"
-}.t3{background:url("
-)}.ok{color:green}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* A newline ends a string as a bad-string token, so each declaration below is\n   invalid and an engine drops it. Collapsing that newline would revive it. */\n\n.t1::before {\n\tcontent: \"tes\nt\";\n\tcolor: red;\n}\n\n.t2::after { content: \"x\\\"\n}\n\n.t3 { background: url(\"\n) }\n\n.ok { color: green; }\n"],"names":[],"mappings":"AAGA;;UAMA;CAGA;EAGA"}
-```

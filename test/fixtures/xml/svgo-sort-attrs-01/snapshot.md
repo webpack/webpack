@@ -28,7 +28,7 @@ Document[0,73]
 <svg r="" b="" x2="" cx="" y1="" a="" y="" y2="" x1="" cy="" x=""/>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
 
 ```
 <svg a="" b="" cx="" cy="" r="" x="" x1="" x2="" y="" y1="" y2=""/>

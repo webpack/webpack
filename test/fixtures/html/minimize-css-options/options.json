@@ -1,12 +1,13 @@
 [
 	{
-		"print": "htmlMinify",
-		"css": {
-			"extractComments": false,
-			"convertLengthUnits": true,
-			"convertApproximateColors": true,
-			"dropOverriddenDeclarations": true,
-			"rewriteCustomProperties": true
+		"mode": "minify",
+		"renderEmbeddedSource": {
+			"name": "builtin",
+			"options": {
+				"convertLengthUnits": true,
+				"convertApproximateColors": true,
+				"rewriteCustomProperties": true
+			}
 		}
 	}
 ]

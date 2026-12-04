@@ -1,1 +1,24 @@
-[{"mode":"minify","compress":{},"mangle":true,"behavior":true},{"mode":"minify","compress":{},"mangle":true,"toplevel":true,"behavior":true},{"mode":"minify","compress":{},"mangle":{"keep_classnames":true},"toplevel":true,"behavior":true}]
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": true,
+		"toplevel": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": {
+			"keep_classnames": true
+		},
+		"toplevel": true,
+		"behavior": true
+	}
+]

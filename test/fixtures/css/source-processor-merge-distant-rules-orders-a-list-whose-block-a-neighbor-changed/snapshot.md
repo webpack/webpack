@@ -29,15 +29,3 @@ Stylesheet[0,39]
 ```
 b,c{color:red}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":false}: code
-
-```
-b,c{color:red}
-```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-b,c{color:red}
-```

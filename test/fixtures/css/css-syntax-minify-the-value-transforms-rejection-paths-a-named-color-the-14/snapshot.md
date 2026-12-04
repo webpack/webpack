@@ -20,19 +20,7 @@ Stylesheet[0,12]
 a{color:red}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
-
-```
-a{color:red}
-```
-
-## prints {"mode":"minify","recurseBlocks":false}: code
-
-```
-a{color:red}
-```
-
-## parses {"entry":"SourceProcessor","visit":{"types":["QualifiedRule","Declaration"],"exit":false,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: visits
+## prints {"visit":{"types":["QualifiedRule","Declaration"],"exit":false,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: visits
 
 ```
 QualifiedRule[0,12] !skipChildren

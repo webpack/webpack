@@ -27,9 +27,3 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,10]:unexpected-start-t
 ```
 <table><p><form></form></p></table>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<table><p><form></form></p></table>
-```

@@ -29,9 +29,3 @@ Stylesheet[0,48]
 ```
 a{font:oblique 10deg 12px/2 serif}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{font:oblique 10deg 12px/2 serif}
-```

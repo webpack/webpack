@@ -20,20 +20,8 @@ Stylesheet[0,25]
 a{text-overflow:ellipsis}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["op_mob 12.1"]}}: code
-
-```
-a{text-overflow:ellipsis}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["op_mob 12"]}}: code
 
 ```
 a{-o-text-overflow:ellipsis;text-overflow:ellipsis}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["opera 11"]}}: code
-
-```
-a{text-overflow:ellipsis}
 ```

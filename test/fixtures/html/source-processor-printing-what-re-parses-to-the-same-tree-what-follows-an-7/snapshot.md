@@ -26,9 +26,3 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[18,18]:expected-named-cl
 ```
 <script><!-- a --></script>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<script><!-- a --></script>
-```

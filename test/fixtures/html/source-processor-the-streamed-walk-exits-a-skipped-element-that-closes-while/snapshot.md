@@ -37,7 +37,7 @@ length 440038, sha256 e23e24ee414156fa
 <p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b></section></div><p>after
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"logged"}}: visits
+## prints {"visit":{"fixture":"walk"}}: visits
 
 ```
 +html
@@ -50,10 +50,4 @@ length 440038, sha256 e23e24ee414156fa
 -p
 -body
 -html
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"logged"}}: check
-
-```
-{"asserted":[["+html","+head","-head","+body","+div","-div","+p","-p","-body","-html"]]}
 ```

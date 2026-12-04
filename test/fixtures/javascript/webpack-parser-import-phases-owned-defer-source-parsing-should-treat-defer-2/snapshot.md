@@ -23,7 +23,7 @@ Program[0,30] sourceType="module"
 import source,{a}from"x";
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 Program[0,30](body=[ImportDeclaration[0,30](specifiers=[ImportDefaultSpecifier[7,13](local=Identifier[7,13](name="source")),ImportSpecifier[17,18](imported=Identifier[17,18](name="a") local=Identifier[17,18](name="a"))] source=Literal[26,29](value="x" raw="\"x\"") attributes=[])] sourceType="module")

@@ -27,9 +27,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <title>L</title>x
 ```
-
-## prints {"mode":"minify","collapseWhitespace":"all","removeImpliedTags":true}: code
-
-```
-<title>L</title>x
-```

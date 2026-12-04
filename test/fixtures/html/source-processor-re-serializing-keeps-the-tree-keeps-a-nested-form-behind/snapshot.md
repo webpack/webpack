@@ -28,9 +28,3 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[14,21]:end-tag-too-early
 ```
 <form><center></form><rt><form>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<form><center></form><rt><form>
-```
