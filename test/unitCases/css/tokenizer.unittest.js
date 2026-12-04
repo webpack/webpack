@@ -63,6 +63,7 @@ describe("readToken", () => {
 
 	for (const [name, code] of tests) {
 		it(`should parse and print "${name}"`, () => {
+			/** @type {[string | number, string, (string | boolean)?][]} */
 			const results = [];
 			// Drive the lexer core directly: a fresh `out` per call collects the
 			// raw token list (comments included); `readToken` returns undefined at EOF.
@@ -147,6 +148,7 @@ describe("CssSyntax — the token the lexer reuses", () => {
 	// The stream writes every token into one instance, so a field added to it is
 	// paid on every parse and a field left out of the constructor splits the
 	// shape. Both are decisions to take deliberately, which is what this pins.
+	/** @type {(keyof import("../../../lib/css/syntax-tokenizer").MutableToken)[]} */
 	const FIELDS = [
 		"contentEnd",
 		"contentStart",
@@ -175,7 +177,7 @@ describe("CssSyntax — the token the lexer reuses", () => {
 			)
 		);
 		for (const field of FIELDS) {
-			expect(/** @type {EXPECTED_ANY} */ (stream.next())[field]).toBeDefined();
+			expect(stream.next()[field]).toBeDefined();
 		}
 		// Reading on does not grow it: the same keys, in the same order, whatever
 		// token type wrote into it.
@@ -186,7 +188,7 @@ describe("CssSyntax — the token the lexer reuses", () => {
 });
 
 /**
- * @param {string} src css source
+ * @param {Parameters<typeof parseAListOfComponentValues>[0]} src css source or a token stream
  * @returns {number[]} component value types
  */
 const cvTypes = (src) => parseAListOfComponentValues(src).map((n) => A.type(n));
@@ -435,7 +437,7 @@ describe("CssSyntax — the token stream", () => {
 			)
 		);
 		stream.consume();
-		expect(cvTypes(/** @type {EXPECTED_ANY} */ (stream))).toEqual([
+		expect(cvTypes(stream)).toEqual([
 			NodeType.Whitespace,
 			NodeType.Ident,
 			NodeType.Whitespace,

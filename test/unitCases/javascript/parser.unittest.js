@@ -4,20 +4,30 @@ const { fixture, fixtures } = require("../../helpers/fixture");
 const supportsOptionalChaining = require("../../helpers/supportsOptionalChaining");
 
 /** @typedef {import("../../../tooling/compare-js-tools").AstValue} AstValue */
+/** @typedef {import("../../../tooling/compare-js-tools").AstNode} AstNode */
+/** @typedef {import("../../../lib/fs/fs").JsonValue} JsonValue */
 /** @typedef {{ type: { label: string }, value: AstValue, start: number, end: number, loc?: import("acorn").SourceLocation, range?: [number, number] }} TokenLike */
-/** @typedef {Record<string, EXPECTED_ANY>} Options */
-/** @typedef {{ file: string, code: string, options: Options, commonjs?: false, error?: string }} Corpus */
+/** @typedef {string | number | boolean | null | undefined | import("acorn").Comment[] | TokenLike[] | ((...args: never[]) => void)} OptionValue an option acorn's suite or a run hands a parser */
+/** @typedef {Record<string, OptionValue>} Options */
+/** @typedef {Options & { ecmaVersion: import("acorn").ecmaVersion }} CaseOptions the options a corpus case parses with, its edition always named */
+/** @typedef {{ file: string, code: string, options: CaseOptions, commonjs?: false, error?: string }} Corpus */
 /** @typedef {{ file: string, code: string, options?: Options, error?: string }} RecordedCase */
 /** @typedef {{ case: string, file: string, at: string, ours: string, acorn: string }} TreeDifference */
 /** @typedef {{ case: string, file: string, webpack: string, acorn: string }} VerdictDifference */
 /** @typedef {typeof import("../../../lib/javascript/syntax-parser")} ParserExports */
 /** @typedef {Partial<import("../../../lib/javascript/syntax-parser").Options>} PortOptions */
 /** @typedef {import("../../../lib/javascript/syntax-parser").EstreeSource} EstreeNode */
+/** @typedef {import("../../../lib/javascript/syntax-parser").TreeValue} TreeValue */
+/** @typedef {import("estree").SimpleCallExpression & { range?: [number, number] }} Call */
+/** @typedef {ArrayBuffer & { transfer?: (length?: number) => ArrayBuffer }} TransferableBuffer an `ArrayBuffer`, whose `transfer` older runtimes lack */
 /** @typedef {import("../../../lib/javascript/syntax-parser").ParserOptions} ParserOptions */
 /** @typedef {import("../../../lib/javascript/syntax-parser").CollectedComment} CollectedComment */
+/** @typedef {import("../../helpers/javascriptParse").EstreeParseOptions} EstreeParseOptions */
+/** @typedef {import("../../helpers/javascriptParse").AcornComment} AcornComment */
+/** @typedef {{ loc?: import("acorn").SourceLocation | import("../../../lib/javascript/syntax-parser").ParserSourceLocation | null }[]} LocatedList tokens or comments, each where it stands */
 /**
  * A parsed node whose children may already stand as the ids they were written as.
- * @typedef {{ type: string, [key: string]: unknown }} WrittenNode
+ * @typedef {EstreeNode} WrittenNode
  */
 
 // cspell:ignore ypeof averyvery ahri aafom Unsyntactic
@@ -54,17 +64,17 @@ describe("WebpackParser", () => {
 			"javascript",
 			"webpack-parser-reports-the-lines-and-columns-of-tokens-and-comments"
 		);
-		/** @type {{ loc?: object }[]} */
+		/** @type {acorn.Token[]} */
 		const acornTokens = [];
-		/** @type {{ loc?: object }[]} */
+		/** @type {acorn.Comment[]} */
 		const acornComments = [];
 		acorn.parse(source, {
 			ecmaVersion: "latest",
 			locations: true,
-			onToken: /** @type {EXPECTED_ANY} */ (acornTokens),
-			onComment: /** @type {EXPECTED_ANY} */ (acornComments)
+			onToken: acornTokens,
+			onComment: acornComments
 		});
-		const locations = (/** @type {{ loc?: object | null }[]} */ list) =>
+		const locations = (/** @type {LocatedList} */ list) =>
 			plain(list.map((item) => item.loc));
 		// a second parse of the same source counts its lines from the start again
 		for (let parse = 0; parse < 2; parse++) {
@@ -92,15 +102,15 @@ describe("WebpackParser", () => {
 			"javascript",
 			"webpack-parser-reports-the-lines-and-columns-of-tokens-on-one-long-line"
 		);
-		/** @type {{ loc?: object }[]} */
+		/** @type {acorn.Token[]} */
 		const acornTokens = [];
-		/** @type {{ loc?: object }[]} */
+		/** @type {acorn.Comment[]} */
 		const acornComments = [];
 		acorn.parse(source, {
 			ecmaVersion: "latest",
 			locations: true,
-			onToken: /** @type {EXPECTED_ANY} */ (acornTokens),
-			onComment: /** @type {EXPECTED_ANY} */ (acornComments)
+			onToken: acornTokens,
+			onComment: acornComments
 		});
 		/** @type {import("../../../lib/javascript/syntax-parser").Token[]} */
 		const tokens = [];
@@ -133,7 +143,7 @@ describe("WebpackParser", () => {
 			String.prototype.charCodeAt = charCodeAt;
 		}
 		expect(reads).toBeLessThan(source.length * 20);
-		const last = (/** @type {{ loc?: object | null }[]} */ list) =>
+		const last = (/** @type {LocatedList} */ list) =>
 			plain(list[list.length - 1].loc);
 		expect(tokens).toHaveLength(acornTokens.length);
 		expect(last(tokens)).toEqual(last(acornTokens));
@@ -145,14 +155,14 @@ describe("WebpackParser", () => {
 			"javascript",
 			"webpack-parser-reports-the-lines-and-columns-of-comments-on-many-lines"
 		);
-		/** @type {{ loc?: object }[]} */
+		/** @type {acorn.Comment[]} */
 		const acornComments = [];
 		acorn.parse(source, {
 			ecmaVersion: "latest",
 			locations: true,
-			onComment: /** @type {EXPECTED_ANY} */ (acornComments)
+			onComment: acornComments
 		});
-		/** @type {{ loc?: object }[]} */
+		/** @type {AcornComment[]} */
 		const comments = [];
 		// counts the characters read, which grows with the square of the source
 		// when each comment's position is counted from its start
@@ -170,7 +180,7 @@ describe("WebpackParser", () => {
 		try {
 			estree(source, {
 				locations: true,
-				onComment: /** @type {EXPECTED_ANY} */ (comments)
+				onComment: comments
 			});
 		} finally {
 			String.prototype.charCodeAt = charCodeAt;
@@ -293,7 +303,7 @@ describe("WebpackParser", () => {
 	describe("number fast path", () => {
 		/**
 		 * @param {string} code source
-		 * @param {object=} options extra parse options
+		 * @param {EstreeParseOptions=} options extra parse options
 		 * @returns {import("estree").Literal} the sole declarator's literal init
 		 */
 		const literal = (code, options) => {
@@ -368,7 +378,7 @@ describe("WebpackParser", () => {
 	describe("string fast path", () => {
 		/**
 		 * @param {string} code source
-		 * @param {object=} options extra parse options
+		 * @param {EstreeParseOptions=} options extra parse options
 		 * @returns {import("estree").Literal} the sole declarator's literal init
 		 */
 		const literal = (code, options) => {
@@ -434,9 +444,9 @@ describe("WebpackParser", () => {
 		const asiParserFor = (code, current, prev) => {
 			const parser = new JavascriptParser("auto");
 			parser._source = code;
-			parser.statementPath = [/** @type {EXPECTED_ANY} */ ({ range: current })];
+			parser.statementPath = [{ type: "EmptyStatement", range: current }];
 			if (prev) {
-				parser.prevStatement = /** @type {EXPECTED_ANY} */ ({ range: prev });
+				parser.prevStatement = { type: "EmptyStatement", range: prev };
 			}
 			return parser;
 		};
@@ -522,7 +532,7 @@ describe("WebpackParser", () => {
 
 		it("should assume ASI when no source text is available", () => {
 			const parser = new JavascriptParser("auto");
-			parser.statementPath = [/** @type {EXPECTED_ANY} */ ({ range: [0, 1] })];
+			parser.statementPath = [{ type: "EmptyStatement", range: [0, 1] }];
 			expect(parser.isAsiPosition(1)).toBe(true);
 		});
 
@@ -536,7 +546,7 @@ describe("WebpackParser", () => {
 	describe("identifier word cache", () => {
 		/**
 		 * @param {string} code source
-		 * @param {object=} options extra parse options
+		 * @param {EstreeParseOptions=} options extra parse options
 		 * @returns {string[]} every Identifier name in program order
 		 */
 		const names = (code, options) => {
@@ -704,9 +714,7 @@ describe("WebpackParser", () => {
 					"webpack-parser-punctuator-fast-path-should-keep-ranges-aligned-across-punctuator"
 				)
 			);
-			const { range } = /** @type {{ range: [number, number] }} */ (
-				/** @type {unknown} */ (ast.body[0])
-			);
+			const { range } = ast.body[0];
 			expect(range).toEqual([0, 7]);
 		});
 	});
@@ -717,9 +725,11 @@ describe("WebpackParser", () => {
 		 * @returns {string} the expression's operator
 		 */
 		const op = (code) =>
-			/** @type {{ expression: { operator: string } }} */ (
-				/** @type {unknown} */ (parse(code).ast.body[0])
-			).expression.operator;
+			/** @type {import("estree").BinaryExpression} */ (
+				/** @type {import("estree").ExpressionStatement} */ (
+					parse(code).ast.body[0]
+				).expression
+			).operator;
 
 		it("should keep single-char tails for direct getTokenFromCode calls", () => {
 			// unreachable from the dispatch fast path (nextToken finishes plain
@@ -733,18 +743,13 @@ describe("WebpackParser", () => {
 				"javascript",
 				"webpack-parser-owned-operator-scanner-should-keep-single-char-tails-for-direct"
 			);
-			const parser = new WebpackParser(
-				/** @type {EXPECTED_ANY} */ ({
-					ecmaVersion: "latest"
-				}),
-				source
-			);
-			/** @type {EXPECTED_ANY} */ (parser).getTokenFromCode(61);
-			expect(/** @type {EXPECTED_ANY} */ (parser).type).toBe(tokTypes.eq);
-			expect(/** @type {EXPECTED_ANY} */ (parser).value).toBe("=");
-			/** @type {EXPECTED_ANY} */ (parser).pos = 2;
-			/** @type {EXPECTED_ANY} */ (parser).getTokenFromCode(46);
-			expect(/** @type {EXPECTED_ANY} */ (parser).type).toBe(tokTypes.dot);
+			const parser = new WebpackParser({ ecmaVersion: "latest" }, source);
+			parser.getTokenFromCode(61);
+			expect(parser.type).toBe(tokTypes.eq);
+			expect(parser.value).toBe("=");
+			parser.pos = 2;
+			parser.getTokenFromCode(46);
+			expect(parser.type).toBe(tokTypes.dot);
 		});
 
 		it("should read the inlined HTML comment forms", () => {
@@ -829,19 +834,20 @@ describe("WebpackParser", () => {
 				false
 			);
 			/**
-			 * @param {unknown} value a lazy node, a list of them or a value
-			 * @returns {unknown} the same as plain own properties, inherited fields included
+			 * @param {AstValue} value a lazy node, a list of them or a value
+			 * @returns {AstValue} the same as plain own properties, inherited fields included
 			 */
 			const copy = (value) => {
 				if (Array.isArray(value)) return value.map(copy);
 				if (value === null || typeof value !== "object") return value;
 				if (value instanceof RegExp) return value;
-				/** @type {Record<string, unknown>} */
+				const node = /** @type {AstNode} */ (value);
+				/** @type {AstNode} */
 				const out = {};
 				// a lazy node's child fields are enumerable getters on its prototype
 				// eslint-disable-next-line guard-for-in
-				for (const key in value) {
-					out[key] = copy(/** @type {Record<string, unknown>} */ (value)[key]);
+				for (const key in node) {
+					out[key] = copy(node[key]);
 				}
 				return out;
 			};
@@ -859,10 +865,7 @@ describe("WebpackParser", () => {
 		 * @returns {{ ast: import("../../../lib/javascript/JavascriptParser").ParseResult["ast"], parses: number }} result and parse count
 		 */
 		const parseAuto = (code) => {
-			const proto =
-				/** @type {{ parse: () => unknown }} */
-				(/** @type {unknown} */ (WebpackParser.prototype));
-			const spy = jest.spyOn(proto, "parse");
+			const spy = jest.spyOn(WebpackParser.prototype, "parse");
 			try {
 				const { ast } = parseThroughJavascriptParser(code);
 				return { ast, parses: spy.mock.calls.length };
@@ -919,7 +922,8 @@ describe("WebpackParser", () => {
 						takeParsedTree()
 					);
 				expect(
-					/** @type {EXPECTED_ANY} */ (tree.estree(program)).sourceType
+					/** @type {import("estree").Program} */ (tree.estree(program))
+						.sourceType
 				).toBe("script");
 				expect(comments.map((item) => item.value)).toEqual([comment]);
 				tree.release();
@@ -935,7 +939,7 @@ describe("WebpackParser", () => {
 				toEstreeObject
 			} = require("../../../lib/javascript/syntax-parser");
 			expect(
-				/** @type {EXPECTED_ANY} */ (
+				/** @type {import("estree").Program} */ (
 					toEstreeObject(
 						/** @type {number} */ (
 							parseProgram(source, 0, { sourceType: "auto" })
@@ -963,9 +967,9 @@ describe("WebpackParser", () => {
 				"javascript",
 				"webpack-parser-auto-source-type-module-script-fallback-should-read-a-script-the-module-parse-fails-4"
 			);
-			/** @type {EXPECTED_ANY[]} */
+			/** @type {CollectedComment[]} */
 			const comments = [];
-			/** @type {EXPECTED_ANY[]} */
+			/** @type {import("../../../lib/javascript/syntax-parser").Token[]} */
 			const tokens = [];
 			parseProgram(source, 0, {
 				sourceType: "auto",
@@ -1029,14 +1033,16 @@ describe("WebpackParser", () => {
 				"javascript",
 				"webpack-parser-auto-source-type-module-script-fallback-should-produce-the-same"
 			);
-			const strip = (/** @type {unknown} */ node) =>
+			const strip = (/** @type {AstValue} */ node) =>
 				JSON.stringify(node, (k, v) =>
 					k === "loc" || k === "start" || k === "end" || k === "range"
 						? undefined
 						: v
 				);
 			// equal by value: the tree's objects list their fields in another order
-			expect(JSON.parse(strip(parseAuto(code).ast))).toEqual(
+			/** @type {JsonValue} */
+			const auto = JSON.parse(strip(parseAuto(code).ast));
+			expect(auto).toEqual(
 				JSON.parse(strip(parse(code, { sourceType: "script" }).ast))
 			);
 		});
@@ -1100,10 +1106,7 @@ describe("WebpackParser", () => {
 		])(
 			"should not downgrade when %s precedes the return (module syntax seen)",
 			(code) => {
-				const proto =
-					/** @type {{ parse: () => unknown }} */
-					(/** @type {unknown} */ (WebpackParser.prototype));
-				const spy = jest.spyOn(proto, "parse");
+				const spy = jest.spyOn(WebpackParser.prototype, "parse");
 				expect(() => parseThroughJavascriptParser(code)).toThrow(
 					/'return' outside of function/
 				);
@@ -1219,13 +1222,10 @@ describe("WebpackParser fast paths", () => {
 	const { WebpackParser } = require("../../../lib/javascript/syntax-parser");
 
 	/** @type {import("../../../lib/javascript/syntax-parser").Options} */
-	const lazyOptions =
-		/** @type {import("../../../lib/javascript/syntax-parser").Options} */ (
-			/** @type {unknown} */ ({
-				ecmaVersion: "latest",
-				sourceType: "script"
-			})
-		);
+	const lazyOptions = {
+		ecmaVersion: "latest",
+		sourceType: "script"
+	};
 
 	it.each([
 		fixture(
@@ -1259,8 +1259,9 @@ describe("WebpackParser fast paths", () => {
 		)
 	])("reads %s as acorn does", (source) => {
 		/**
-		 * @param {() => unknown} parse what reads it
-		 * @returns {unknown} the tree, or the message it was refused with
+		 * @template T
+		 * @param {() => T} parse what reads it
+		 * @returns {ReturnType<typeof plain> | string} the tree, or the message it was refused with
 		 */
 		const outcome = (parse) => {
 			try {
@@ -1469,47 +1470,47 @@ describe("WebpackParser fast paths", () => {
 			parseProgram(source, 0, { sourceType: "module", comments: [] });
 		// warm the construction-shape cache before instrumenting
 		parseSource();
-		const proto = /** @type {EXPECTED_ANY} */ (Parser.prototype);
-		/** @type {string[]} */
-		const hits = [];
-		/** @type {[string, PropertyDescriptor][]} */
-		const originals = [];
+		const proto = Parser.prototype;
+		/** @typedef {InstanceType<typeof Parser>} BaseParser */
+		/** @type {[string, { mock: { calls: { length: number } }, mockRestore: () => void }][]} */
+		const spies = [];
 		for (const name of Object.getOwnPropertyNames(proto)) {
 			if (name === "constructor") continue;
 			const descriptor =
 				/** @type {PropertyDescriptor} */
 				(Object.getOwnPropertyDescriptor(proto, name));
-			originals.push([name, descriptor]);
 			if (typeof descriptor.value === "function") {
-				const original = descriptor.value;
-				Object.defineProperty(proto, name, {
-					...descriptor,
-					/**
-					 * @param {...EXPECTED_ANY} args original arguments
-					 * @returns {EXPECTED_ANY} original result
-					 */
-					value(...args) {
-						hits.push(name);
-						return original.apply(this, args);
-					}
-				});
+				spies.push([
+					name,
+					jest.spyOn(
+						proto,
+						/** @type {jest.FunctionPropertyNames<Required<BaseParser>>} */ (
+							name
+						)
+					)
+				]);
 			} else if (descriptor.get) {
-				const original = descriptor.get;
-				Object.defineProperty(proto, name, {
-					...descriptor,
-					get() {
-						hits.push(`get ${name}`);
-						return original.call(this);
-					}
-				});
+				spies.push([
+					`get ${name}`,
+					jest.spyOn(
+						proto,
+						/** @type {jest.NonFunctionPropertyNames<Required<BaseParser>>} */ (
+							name
+						),
+						"get"
+					)
+				]);
 			}
 		}
+		/** @type {string[]} */
+		let hits;
 		try {
 			parseSource();
 		} finally {
-			for (const [name, descriptor] of originals) {
-				Object.defineProperty(proto, name, descriptor);
-			}
+			hits = spies
+				.filter(([, spy]) => spy.mock.calls.length > 0)
+				.map(([name]) => name);
+			for (const [, spy] of spies) spy.mockRestore();
 		}
 		expect(hits).toEqual([]);
 	});
@@ -1519,32 +1520,24 @@ describe("WebpackParser fast paths", () => {
 		// order and option keys must match a super()-built one
 		const { defaultOptions } = require("../../../lib/javascript/syntax-parser");
 
-		const fast = /** @type {EXPECTED_ANY} */ (
-			new WebpackParser(
-				lazyOptions,
-				fixture(
-					"javascript",
-					"webpack-parser-acorn-override-fast-path-gates-builds-fast-and-slow-constructed"
-				)
+		const fast = new WebpackParser(
+			lazyOptions,
+			fixture(
+				"javascript",
+				"webpack-parser-acorn-override-fast-path-gates-builds-fast-and-slow-constructed"
 			)
 		);
-		const slowOptions =
-			/** @type {import("../../../lib/javascript/syntax-parser").Options} */ (
-				/** @type {unknown} */ (
-					// present-but-undefined checkPrivateFields fails the fast gate
-					{
-						.../** @type {EXPECTED_ANY} */ (lazyOptions),
-						checkPrivateFields: undefined
-					}
-				)
-			);
-		const slow = /** @type {EXPECTED_ANY} */ (
-			new WebpackParser(
-				slowOptions,
-				fixture(
-					"javascript",
-					"webpack-parser-acorn-override-fast-path-gates-builds-fast-and-slow-constructed"
-				)
+		/** @type {import("../../../lib/javascript/syntax-parser").Options} */
+		const slowOptions = {
+			...lazyOptions,
+			// present-but-undefined checkPrivateFields fails the fast gate
+			checkPrivateFields: undefined
+		};
+		const slow = new WebpackParser(
+			slowOptions,
+			fixture(
+				"javascript",
+				"webpack-parser-acorn-override-fast-path-gates-builds-fast-and-slow-constructed"
 			)
 		);
 		expect(Object.keys(fast)).toEqual(Object.keys(slow));
@@ -1558,13 +1551,11 @@ describe("WebpackParser fast paths", () => {
 			"webpack-parser-acorn-override-fast-path-gates-adds-no-field-to-a-parser-while-it"
 		);
 		for (const options of [lazyOptions, { ecmaVersion: "latest" }]) {
-			const parser = /** @type {EXPECTED_ANY} */ (
-				new WebpackParser(
-					/** @type {import("../../../lib/javascript/syntax-parser").Options} */ (
-						options
-					),
-					source
-				)
+			const parser = new WebpackParser(
+				/** @type {import("../../../lib/javascript/syntax-parser").Options} */ (
+					options
+				),
+				source
 			);
 			const fields = Object.keys(parser);
 			parser.parse();
@@ -1584,7 +1575,7 @@ describe("WebpackParser fast paths", () => {
 					getOptions
 				} = require("../../../lib/javascript/syntax-parser");
 
-				const options = /** @type {EXPECTED_ANY} */ (getOptions(undefined));
+				const options = getOptions(undefined);
 				expect(Object.keys(options)).toEqual(Object.keys(defaultOptions));
 				expect(options.sourceType).toBe("script");
 				expect(options).not.toBe(defaultOptions);
@@ -1603,13 +1594,16 @@ describe("WebpackParser fast paths", () => {
 		const defaults = { ...defaultOptions };
 		const onToken = () => {};
 		// an inherited option is not the caller's own, so its default stands
-		const given = Object.assign(Object.create({ sourceType: "module" }), {
-			ecmaVersion: 2020,
+		const inherited = /** @type {{ sourceType?: "module" }} */ (
+			Object.create({ sourceType: "module" })
+		);
+		const given = Object.assign(inherited, {
+			ecmaVersion: /** @type {const} */ (2020),
 			onToken,
 			strict: undefined,
 			unknown: true
 		});
-		const options = /** @type {EXPECTED_ANY} */ (getOptions(given));
+		const options = getOptions(given);
 		expect(Object.keys(options)).toEqual(Object.keys(defaultOptions));
 		expect(options.ecmaVersion).toBe(11);
 		expect(options.onToken).toBe(onToken);
@@ -1618,22 +1612,18 @@ describe("WebpackParser fast paths", () => {
 		expect(options.allowHashBang).toBe(false);
 		expect(defaultOptions).toEqual(defaults);
 		// each fast-built parser has a copy of its own to write to
-		const first = /** @type {EXPECTED_ANY} */ (
-			new WebpackParser(
-				lazyOptions,
-				fixture(
-					"javascript",
-					"webpack-parser-acorn-override-fast-path-gates-fills-in-the-options-a-caller-left"
-				)
+		const first = new WebpackParser(
+			lazyOptions,
+			fixture(
+				"javascript",
+				"webpack-parser-acorn-override-fast-path-gates-fills-in-the-options-a-caller-left"
 			)
 		);
-		const second = /** @type {EXPECTED_ANY} */ (
-			new WebpackParser(
-				lazyOptions,
-				fixture(
-					"javascript",
-					"webpack-parser-acorn-override-fast-path-gates-fills-in-the-options-a-caller-left-2"
-				)
+		const second = new WebpackParser(
+			lazyOptions,
+			fixture(
+				"javascript",
+				"webpack-parser-acorn-override-fast-path-gates-fills-in-the-options-a-caller-left-2"
 			)
 		);
 		first.options.sourceType = "module";
@@ -1644,6 +1634,7 @@ describe("WebpackParser fast paths", () => {
 	it("finds a fast construction's shape by each option it varies with", () => {
 		const { getOptions } = require("../../../lib/javascript/syntax-parser");
 
+		/** @type {Partial<import("../../../lib/javascript/syntax-parser").Options>[]} */
 		const variants = [
 			{},
 			{ sourceType: "module" },
@@ -1663,34 +1654,32 @@ describe("WebpackParser fast paths", () => {
 		for (let round = 0; round < 2; round++) {
 			for (const variant of variants) {
 				const options = {
-					.../** @type {EXPECTED_ANY} */ (lazyOptions),
+					...lazyOptions,
 					...variant
 				};
-				const parser = /** @type {EXPECTED_ANY} */ (
-					new WebpackParser(
-						options,
-						fixture(
-							"javascript",
-							"webpack-parser-acorn-override-fast-path-gates-finds-a-fast-construction-s-shape"
-						)
+				const parser = new WebpackParser(
+					options,
+					fixture(
+						"javascript",
+						"webpack-parser-acorn-override-fast-path-gates-finds-a-fast-construction-s-shape"
 					)
 				);
-				const expected = /** @type {EXPECTED_ANY} */ (getOptions(options));
-				for (const name of [
+				const expected = getOptions(options);
+				for (const name of /** @type {const} */ ([
 					"ecmaVersion",
 					"sourceType",
 					"strict",
 					"allowHashBang"
-				]) {
+				])) {
 					expect(parser.options[name]).toBe(expected[name]);
 				}
 				// the parser reads these by truthiness, and the shape keeps booleans
-				for (const name of [
+				for (const name of /** @type {const} */ ([
 					"allowReturnOutsideFunction",
 					"allowImportExportEverywhere",
 					"allowAwaitOutsideFunction",
 					"allowSuperOutsideMethod"
-				]) {
+				])) {
 					expect(Boolean(parser.options[name])).toBe(Boolean(expected[name]));
 				}
 				expect(parser.strict).toBe(
@@ -1720,21 +1709,14 @@ describe("WebpackParser fast paths", () => {
 		});
 
 		it("is registered on the compiler's done and failed hooks", () => {
-			const { AsyncSeriesHook, SyncHook } = require("tapable");
+			const Compiler = require("../../../lib/Compiler");
 			const JavascriptModulesPlugin = require("../../../lib/javascript/JavascriptModulesPlugin");
 
-			// tap targets mirror lib/Compiler.js hook types
-			const compiler = {
-				hooks: {
-					done: new AsyncSeriesHook(["stats"]),
-					failed: new SyncHook(["error"]),
-					afterEmit: new AsyncSeriesHook(["compilation"]),
-					compilation: new SyncHook(["compilation", "params"])
-				}
-			};
-			new JavascriptModulesPlugin().apply(
-				/** @type {EXPECTED_ANY} */ (compiler)
-			);
+			const {
+				getNormalizedWebpackOptions
+			} = require("../../../lib/config/normalization");
+			const compiler = new Compiler(__dirname, getNormalizedWebpackOptions({}));
+			new JavascriptModulesPlugin().apply(compiler);
 			// the plugin taps the exported function itself, so identity proves
 			// the release really runs on both lifecycle ends
 			expect(compiler.hooks.done.taps.map((tap) => tap.fn)).toContain(
@@ -1838,7 +1820,7 @@ const collectAcornCases = (tests) => {
 	const driver = {
 		/**
 		 * @param {string} code the source
-		 * @param {EXPECTED_ANY} _ast the tree acorn expects, which this file takes from acorn itself instead
+		 * @param {AstValue} _ast the tree acorn expects, which this file takes from acorn itself instead
 		 * @param {Options=} options what the case parses with
 		 * @returns {void}
 		 */
@@ -1856,7 +1838,7 @@ const collectAcornCases = (tests) => {
 		},
 		/**
 		 * @param {string} code the source
-		 * @param {(ast: EXPECTED_ANY) => string | null} _assert what upstream asserts over the tree, which no corpus can carry
+		 * @param {(ast: import("acorn").Program) => string | null} _assert what upstream asserts over the tree, which no corpus can carry
 		 * @param {Options=} options what the case parses with
 		 * @returns {void}
 		 */
@@ -1867,7 +1849,7 @@ const collectAcornCases = (tests) => {
 
 	/**
 	 * @param {string} request what the test file asked for
-	 * @returns {EXPECTED_ANY} the driver, or the acorn it reads token types from
+	 * @returns {typeof driver | typeof acorn} the driver, or the acorn it reads token types from
 	 */
 	const resolve = (request) => (request.endsWith("driver.js") ? driver : acorn);
 
@@ -1900,11 +1882,18 @@ const corpusEntryOf = ({ file, code, options, error }) => {
 		}
 		if (!DRIVER_OPTIONS.has(name)) kept[name] = value;
 	}
-	// acorn's driver parses at ES5 wherever a case named no version.
-	if (!kept.ecmaVersion) kept.ecmaVersion = 5;
-
 	/** @type {Corpus} */
-	const entry = { file, code, options: kept };
+	const entry = {
+		file,
+		code,
+		options: {
+			...kept,
+			// acorn's driver parses at ES5 wherever a case named no version.
+			ecmaVersion: /** @type {import("acorn").ecmaVersion} */ (
+				kept.ecmaVersion || 5
+			)
+		}
+	};
 
 	// `sourceType: "commonjs"` is a second goal symbol acorn runs its script
 	// cases under; a case that opts out says so where the run below reads it.
@@ -1941,7 +1930,7 @@ const CORPUS_TIMEOUT = 300000;
 /**
  * @param {string} code the source
  * @param {Options} options what the case parses with
- * @returns {EXPECTED_ANY} the program
+ * @returns {import("estree").Program} the program
  */
 const parseCase = (code, options) =>
 	estree(
@@ -1984,7 +1973,7 @@ const isStackDepth = (verdict) =>
 /**
  * Whether this host's own `RegExp` built every pattern in a tree, and there was
  * one to build.
- * @param {EXPECTED_ANY} node a node of the tree webpack returned
+ * @param {AstValue} node a node of the tree webpack returned
  * @returns {boolean} whether the engine read them all
  */
 const engineBuiltEveryRegExp = (node) => {
@@ -1992,7 +1981,7 @@ const engineBuiltEveryRegExp = (node) => {
 	let built = 0;
 
 	/**
-	 * @param {EXPECTED_ANY} value anything a node holds
+	 * @param {AstValue} value anything a node holds
 	 * @returns {void}
 	 */
 	const walk = (value) => {
@@ -2001,12 +1990,13 @@ const engineBuiltEveryRegExp = (node) => {
 			for (const item of value) walk(item);
 			return;
 		}
-		if (value.type === "Literal" && value.regex !== undefined) {
+		const node = /** @type {AstNode} */ (value);
+		if (node.type === "Literal" && node.regex !== undefined) {
 			seen++;
-			if (value.value instanceof RegExp) built++;
+			if (node.value instanceof RegExp) built++;
 			return;
 		}
-		for (const key of Object.keys(value)) walk(value[key]);
+		for (const key of Object.keys(node)) walk(node[key]);
 	};
 
 	walk(node);
@@ -2022,7 +2012,7 @@ const engineBuiltEveryRegExp = (node) => {
 /**
  * Whether acorn's stricter answer is the one webpack's engine-backed regexp
  * validation is documented to decline to give.
- * @param {EXPECTED_ANY} ours the tree webpack built, or undefined when it threw
+ * @param {AstValue} ours the tree webpack built, or undefined when it threw
  * @param {string=} theirs acorn's verdict
  * @returns {boolean} whether the disagreement is that contract
  */
@@ -2053,9 +2043,10 @@ const tokenShape = (token) => ({
  * @param {Options} mode what the run asks on top of it
  * @param {import("acorn").Comment[]} comments where comments are collected
  * @param {TokenLike[]} tokens where tokens are collected
- * @returns {Options} the options both parsers are handed
+ * @returns {CaseOptions} the options both parsers are handed
  */
 const optionsFor = (testCase, mode, comments, tokens) => {
+	/** @type {CaseOptions} */
 	const options = { ...testCase.options, ...mode };
 	if (options.onComment) options.onComment = comments;
 	if (options.onToken) options.onToken = tokens;
@@ -2076,7 +2067,7 @@ const runsAsCommonjs = (testCase) =>
 /**
  * Parse one case with both parsers and record how they disagreed.
  * @param {Corpus} testCase the case
- * @param {(code: string, options: Options) => EXPECTED_ANY} parse webpack's entry point
+ * @param {(code: string, options: Options) => import("estree").Program} parse webpack's entry point
  * @param {boolean} engineValidates whether that entry defers a regexp to the host engine
  * @param {Options} mode what the run asks on top of the case's own options
  * @param {TreeDifference[]} trees where tree, comment and token differences are collected
@@ -2102,7 +2093,7 @@ const compareCase = (
 	const { code } = testCase;
 	const name = JSON.stringify(code);
 
-	/** @type {EXPECTED_ANY} */
+	/** @type {import("estree").Program | undefined} */
 	let ours;
 	/** @type {string} */
 	let ourVerdict = "parsed";
@@ -2112,7 +2103,7 @@ const compareCase = (
 		ourVerdict = /** @type {Error} */ (err).message;
 	}
 
-	/** @type {EXPECTED_ANY} */
+	/** @type {import("acorn").Program | undefined} */
 	let theirs;
 	/** @type {string} */
 	let theirVerdict = "parsed";
@@ -2275,7 +2266,7 @@ describe("acorn corpus", () => {
 				/** @type {{ case: string, file: string, expected: string, webpack: string }[]} */
 				const differences = [];
 				for (const testCase of corpus.cases) {
-					/** @type {EXPECTED_ANY} */
+					/** @type {import("estree").Program | undefined} */
 					let ours;
 					/** @type {string} */
 					let verdict = "parsed";
@@ -2420,7 +2411,8 @@ const PATTERNS = fixtures("javascript")
 
 /**
  * What a parser makes of a regexp literal: `parsed`, or the error it threw.
- * @param {(source: string, options: { ecmaVersion: import("acorn").ecmaVersion }) => unknown} parse the parser
+ * @template T
+ * @param {(source: string, options: { ecmaVersion: import("acorn").ecmaVersion }) => T} parse the parser
  * @param {string} source the program text
  * @param {import("acorn").ecmaVersion} ecmaVersion the ecmaVersion to parse at
  * @returns {string} the verdict
@@ -2439,13 +2431,14 @@ const verdictOf = (parse, source, ecmaVersion) => {
  * regexp literal it reads.
  * @param {string} code the source
  * @param {PortOptions} options what to read it as
- * @returns {unknown[]} its tokens
+ * @returns {import("../../../lib/javascript/syntax-parser").Token[]} its tokens
  */
 const tokenizeAll = (code, options) => [...Parser.tokenizer(code, options)];
 
 describe("RegExpValidator", () => {
 	for (const ecmaVersion of ECMA_VERSIONS) {
 		it(`rejects and accepts the same patterns as acorn at ecmaVersion ${ecmaVersion}`, () => {
+			/** @type {{ source: string, ours: string, theirs: string }[]} */
 			const differences = [];
 			let rejected = 0;
 			for (const source of PATTERNS) {
@@ -2548,8 +2541,11 @@ describe("RegExpValidator", () => {
 	});
 });
 
-// acorn's typings omit half its exports, and the port's types are its contract
-const acornPort = /** @type {ParserExports} */ (/** @type {unknown} */ (acorn));
+/**
+ * acorn's exports, with those its typings omit as the port's contract types them.
+ * @typedef {typeof acorn & Pick<ParserExports, "isIdentifierChar" | "isIdentifierStart" | "isNewLine" | "keywordTypes" | "tokContexts">} AcornExports
+ */
+const acornPort = /** @type {AcornExports} */ (acorn);
 const {
 	Position,
 	ParserSourceLocation,
@@ -5728,7 +5724,10 @@ const PROGRAMS = [
 	)
 ];
 
-/** @type {[string, Record<string, unknown>][]} */
+/** @typedef {Omit<EstreeParseOptions & import("acorn").Options, "onComment" | "onToken">} OptionSet options both parsers read alike */
+/** @typedef {{ ast: ReturnType<typeof plain>, comments: ReturnType<typeof plain>, tokens: ReturnType<typeof plain> } | { error: string, pos: number | undefined, loc: ReturnType<typeof plain>, raisedAt: number | undefined }} Outcome what a parser makes of a program, as plain data */
+
+/** @type {[string, OptionSet][]} */
 const OPTION_SETS = [
 	["script, latest", { ecmaVersion: "latest", sourceType: "script" }],
 	["module, latest", { ecmaVersion: "latest", sourceType: "module" }],
@@ -5798,15 +5797,16 @@ const OPTION_SETS = [
 /**
  * What a parser makes of a program: its tree, comments and tokens, or the
  * error it threw with where it was raised.
- * @param {(source: string, options: EXPECTED_ANY) => unknown} parse the parser
+ * @template C, K, T
+ * @param {(source: string, options: OptionSet & { onComment: C[], onToken: K[] }) => T} parse the parser, collecting comments of type `C` and tokens of type `K`
  * @param {string} source the program text
- * @param {Record<string, unknown>} options parse options
- * @returns {unknown} the outcome as plain data
+ * @param {OptionSet} options parse options
+ * @returns {Outcome} the outcome as plain data
  */
 const outcomeOf = (parse, source, options) => {
-	/** @type {unknown[]} */
+	/** @type {C[]} */
 	const comments = [];
-	/** @type {unknown[]} */
+	/** @type {K[]} */
 	const tokens = [];
 	try {
 		const ast = parse(source, {
@@ -5821,7 +5821,7 @@ const outcomeOf = (parse, source, options) => {
 		};
 	} catch (err) {
 		const error =
-			/** @type {Error & { pos?: number, loc?: unknown, raisedAt?: number }} */ (
+			/** @type {Error & { pos?: number, loc?: { line: number, column: number }, raisedAt?: number }} */ (
 				err
 			);
 		return {
@@ -5837,25 +5837,32 @@ describe("Parser", () => {
 	describe("parses like acorn", () => {
 		for (const [name, options] of OPTION_SETS) {
 			it(`for every program as ${name}`, () => {
+				/** @type {{ source: string, ours: Outcome, theirs: Outcome }[]} */
 				const differences = [];
 				let rejected = 0;
 				for (const source of PROGRAMS) {
 					// webpack reads the legacy `assert` clause acorn has dropped
 					if (/ assert \{/.test(source)) continue;
 					const ours = outcomeOf(
-						(code, opts) => estree(code, opts),
+						(
+							code,
+							/** @type {OptionSet & { onComment: AcornComment[], onToken: import("../../../lib/javascript/syntax-parser").Token[] }} */ opts
+						) => estree(code, opts),
 						source,
 						options
 					);
 					const theirs = outcomeOf(
-						(code, opts) => acorn.Parser.parse(code, opts),
+						(
+							code,
+							/** @type {OptionSet & { onComment: acorn.Comment[], onToken: acorn.Token[] }} */ opts
+						) => acorn.Parser.parse(code, opts),
 						source,
 						options
 					);
 					if (JSON.stringify(ours) !== JSON.stringify(theirs)) {
 						differences.push({ source, ours, theirs });
 					}
-					if ("error" in /** @type {{ error?: string }} */ (theirs)) rejected++;
+					if ("error" in theirs) rejected++;
 				}
 				expect(differences).toEqual([]);
 				expect(rejected).toBeGreaterThan(0);
@@ -5866,7 +5873,7 @@ describe("Parser", () => {
 
 	describe("division after an operand", () => {
 		/**
-		 * @param {unknown} node a parsed node or a value inside one
+		 * @param {AstValue} node a parsed node or a value inside one
 		 * @param {{ divisions: number, regexps: number }} counts what was seen so far
 		 * @returns {{ divisions: number, regexps: number }} the counts
 		 */
@@ -5874,7 +5881,7 @@ describe("Parser", () => {
 			if (Array.isArray(node)) {
 				for (const item of node) countSlashes(item, counts);
 			} else if (node && typeof node === "object") {
-				const object = /** @type {Record<string, unknown>} */ (node);
+				const object = /** @type {AstNode} */ (node);
 				if (object.type === "BinaryExpression" && object.operator === "/") {
 					counts.divisions++;
 				}
@@ -5930,8 +5937,16 @@ describe("Parser", () => {
 			/Unexpected token/
 		);
 		const ast = estree(source);
-		const statement = /** @type {EXPECTED_ANY} */ (ast).body[0].body.body[0];
-		expect(statement.expression.argument.regex).toEqual({
+		const statement = /** @type {import("estree").ExpressionStatement} */ (
+			/** @type {import("estree").FunctionDeclaration} */ (ast.body[0]).body
+				.body[0]
+		);
+		expect(
+			/** @type {import("estree").RegExpLiteral} */ (
+				/** @type {import("estree").AwaitExpression} */ (statement.expression)
+					.argument
+			).regex
+		).toEqual({
 			pattern: "=",
 			flags: "g"
 		});
@@ -5943,7 +5958,7 @@ describe("Parser", () => {
 				"javascript",
 				"parser-static-entry-points-tokenizes-like-acorn"
 			);
-			/** @type {PortOptions} */
+			/** @type {PortOptions & import("acorn").Options} */
 			const options = { ecmaVersion: "latest", locations: true, ranges: true };
 			expect(plain([...Parser.tokenizer(source, options)])).toEqual(
 				plain([...acornPort.Parser.tokenizer(source, options)])
@@ -5982,7 +5997,9 @@ describe("Parser", () => {
 					)
 				).not.toHaveLength(0);
 				expect(warn).toHaveBeenCalledTimes(1);
-				expect(warn.mock.calls[0][0]).toMatch(/ecmaVersion is required/);
+				expect(/** @type {string} */ (warn.mock.calls[0][0])).toMatch(
+					/ecmaVersion is required/
+				);
 			} finally {
 				warn.mockRestore();
 			}
@@ -6032,22 +6049,27 @@ describe("Parser", () => {
 				"javascript",
 				"parser-static-entry-points-reports-inserted-semicolons-and-trailing-commas-like"
 			);
-			/** @type {(parse: (code: string, options: EXPECTED_ANY) => unknown, locations?: boolean) => unknown[][]} */
+			/** @typedef {{ line: number, column: number }} Place */
+			/** @typedef {{ ecmaVersion: "latest", locations: boolean, allowReturnOutsideFunction: boolean, onInsertedSemicolon: (end: number, loc?: Place | null) => void, onTrailingComma: (end: number, loc?: Place | null) => void }} PunctuationOptions */
+			/**
+			 * @template T
+			 * @param {(code: string, options: PunctuationOptions) => T} parse the parser
+			 * @param {boolean=} locations whether the events carry where they are
+			 * @returns {[string, number, ReturnType<typeof plain> | null | undefined][]} each semicolon and comma reported
+			 */
 			const eventsOf = (parse, locations = true) => {
-				/** @type {unknown[][]} */
+				/** @type {[string, number, ReturnType<typeof plain> | null | undefined][]} */
 				const events = [];
 				parse(source, {
 					ecmaVersion: "latest",
 					locations,
 					allowReturnOutsideFunction: true,
-					onInsertedSemicolon: (
-						/** @type {number} */ end,
-						/** @type {unknown} */ loc
-					) => events.push(["semicolon", end, loc && plain(loc)]),
-					onTrailingComma: (
-						/** @type {number} */ end,
-						/** @type {unknown} */ loc
-					) => events.push(["comma", end, loc && plain(loc)])
+					onInsertedSemicolon: (end, loc) => {
+						events.push(["semicolon", end, loc && plain(loc)]);
+					},
+					onTrailingComma: (end, loc) => {
+						events.push(["comma", end, loc && plain(loc)]);
+					}
 				});
 				return events;
 			};
@@ -6075,7 +6097,7 @@ describe("Parser", () => {
 			expect(new Position(3, 4).offset(2)).toEqual(new Position(3, 6));
 			expect(
 				new ParserSourceLocation(
-					/** @type {EXPECTED_ANY} */ ({ sourceFile: "f.js" }),
+					{ sourceFile: "f.js" },
 					new Position(1, 0),
 					new Position(1, 1)
 				).source
@@ -6119,7 +6141,7 @@ describe("Parser", () => {
 			);
 			/**
 			 * @param {import("estree").Program} tree a program of expression statements
-			 * @returns {unknown[]} each statement's literal value
+			 * @returns {import("estree").Literal["value"][]} each statement's literal value
 			 */
 			const values = (tree) =>
 				tree.body.map(
@@ -6133,12 +6155,10 @@ describe("Parser", () => {
 			expect(values(program)).toEqual(
 				values(
 					/** @type {import("estree").Program} */ (
-						/** @type {unknown} */ (
-							acorn.parse(source, {
-								ecmaVersion: "latest",
-								sourceType: "script"
-							})
-						)
+						acorn.parse(source, {
+							ecmaVersion: "latest",
+							sourceType: "script"
+						})
 					)
 				)
 			);
@@ -6175,8 +6195,15 @@ const {
  * @param {WrittenNode} node a parsed node, some children written already
  * @returns {EstreeNode} the node as `addEstree` takes it
  */
-const asEstree = (node) =>
-	/** @type {EstreeNode} */ (/** @type {unknown} */ (node));
+const asEstree = (node) => node;
+
+/**
+ * A parsed tree as plain data, whose children a test may replace by the ids
+ * they were written as.
+ * @param {AstValue} node a parsed node
+ * @returns {WrittenNode} the same object
+ */
+const asWritten = (node) => /** @type {WrittenNode} */ (node);
 
 // The options a build parses with, and the ones the minifier does.
 const TREE_OPTION_SETS = [
@@ -6210,7 +6237,7 @@ const SKIPPED = new Set(["type", "start", "end", "range", "regex", "bigint"]);
 /**
  * Writes a parsed tree into a `SyntaxTree` as a parser writing columns would.
  * @param {SyntaxTree} tree the tree
- * @param {Record<string, EXPECTED_ANY>} node the parsed node
+ * @param {WrittenNode} node the parsed node
  * @param {Set<string>} seen the types written so far
  * @returns {number} the node's id
  */
@@ -6218,8 +6245,8 @@ const write = (tree, node, seen) => {
 	seen.add(node.type);
 	const id = tree.add(
 		/** @type {Record<string, number>} */ (NodeType)[node.type],
-		node.start,
-		node.end
+		/** @type {number} */ (node.start),
+		/** @type {number} */ (node.end)
 	);
 	for (const key of Object.keys(node)) {
 		if (SKIPPED.has(key)) continue;
@@ -6228,12 +6255,16 @@ const write = (tree, node, seen) => {
 			tree.set(
 				id,
 				key,
-				value.map((item) => (item === null ? null : write(tree, item, seen)))
+				value.map((item) =>
+					item === null
+						? null
+						: write(tree, /** @type {WrittenNode} */ (item), seen)
+				)
 			);
 		} else if (value && typeof value === "object" && "type" in value) {
-			tree.set(id, key, write(tree, value, seen));
+			tree.set(id, key, write(tree, /** @type {WrittenNode} */ (value), seen));
 		} else {
-			tree.set(id, key, value);
+			tree.set(id, key, /** @type {TreeValue | undefined} */ (value));
 		}
 	}
 	return id;
@@ -6245,10 +6276,13 @@ const write = (tree, node, seen) => {
  */
 const writeExpression = (code) => {
 	const tree = new SyntaxTree();
-	const statement = /** @type {EXPECTED_ANY} */ (
-		estree(code, { ecmaVersion: "latest" })
-	).body[0];
-	return { tree, node: write(tree, statement.expression, new Set()) };
+	const statement = /** @type {import("estree").ExpressionStatement} */ (
+		estree(code, { ecmaVersion: "latest" }).body[0]
+	);
+	return {
+		tree,
+		node: write(tree, asWritten(statement.expression), new Set())
+	};
 };
 
 describe("SyntaxTree", () => {
@@ -6266,7 +6300,7 @@ describe("SyntaxTree", () => {
 					sourceType: /** @type {"script" | "module"} */ (sourceType)
 				});
 				tree.reset();
-				const rebuilt = tree.estree(write(tree, program, seen));
+				const rebuilt = tree.estree(write(tree, asWritten(program), seen));
 				expect(firstDifference(rebuilt, program, "Program")).toBeNull();
 			}
 		}
@@ -6277,9 +6311,7 @@ describe("SyntaxTree", () => {
 	it("writes a parsed tree whose parts were written first", () => {
 		for (const options of TREE_OPTION_SETS) {
 			const tree = new SyntaxTree();
-			const program = /** @type {WrittenNode} */ (
-				/** @type {unknown} */ (estree(SCRIPT, options))
-			);
+			const program = asWritten(estree(SCRIPT, options));
 			/**
 			 * Writes each function body under a node first, innermost first, the
 			 * body standing as its id, as a parser writing as it goes leaves it.
@@ -6324,9 +6356,7 @@ describe("SyntaxTree", () => {
 			sourceType: "module"
 		});
 		const tree = new SyntaxTree();
-		const root = tree.addEstree(
-			asEstree(/** @type {WrittenNode} */ (/** @type {unknown} */ (program)))
-		);
+		const root = tree.addEstree(asEstree(asWritten(program)));
 		for (let i = 0; i < 3; i++) {
 			const statement = tree.field(i, Field.body, root);
 			expect(tree.fieldCount(Field.attributes, statement)).toBe(0);
@@ -6345,7 +6375,7 @@ describe("SyntaxTree", () => {
 				"syntax-tree-builds-only-the-fields-asked-for-then-the-rest-on-the-same-object"
 			)
 		);
-		const call = /** @type {EXPECTED_ANY} */ (tree.estree(node));
+		const call = /** @type {Call} */ (tree.estree(node));
 		// own keys in ESTree's order, each child read on first access
 		expect(Object.keys(call)).toEqual([
 			"type",
@@ -6355,18 +6385,23 @@ describe("SyntaxTree", () => {
 			"arguments",
 			"optional"
 		]);
-		expect(call.callee.name).toBe("f");
+		expect(/** @type {import("estree").Identifier} */ (call.callee).name).toBe(
+			"f"
+		);
 		expect(call.callee).toBe(call.callee);
 		expect(tree.estree(node)).toBe(call);
 		expect(call.arguments).toBe(call.arguments);
 		expect(
-			call.arguments.map((/** @type {EXPECTED_ANY} */ arg) => arg.name)
+			call.arguments.map(
+				(arg) => /** @type {import("estree").Identifier} */ (arg).name
+			)
 		).toEqual(["a", "b"]);
 		expect(call.optional).toBe(false);
 		expect(call.range).toEqual([0, 7]);
 		call.range = [1, 6];
 		expect(call.range).toEqual([1, 6]);
 		// a field set replaces the child it read, and stays enumerable
+		/** @type {import("estree").Identifier} */
 		const callee = { type: "Identifier", name: "g" };
 		call.callee = callee;
 		expect(call.callee).toBe(callee);
@@ -6383,13 +6418,11 @@ describe("SyntaxTree", () => {
 				 * @returns {WrittenNode} the program, parsed afresh
 				 */
 				const parse = () =>
-					/** @type {WrittenNode} */ (
-						/** @type {unknown} */ (
-							estree(code, {
-								...options,
-								sourceType: /** @type {"script" | "module"} */ (sourceType)
-							})
-						)
+					asWritten(
+						estree(code, {
+							...options,
+							sourceType: /** @type {"script" | "module"} */ (sourceType)
+						})
 					);
 				const eagerTree = new SyntaxTree();
 				const eager = eagerTree.estree(write(eagerTree, parse(), new Set()));
@@ -6424,12 +6457,13 @@ describe("SyntaxTree", () => {
 				"syntax-tree-builds-only-the-fields-asked-for-then-the-rest-on-the-same-object"
 			)
 		);
-		const call = /** @type {EXPECTED_ANY} */ (tree.lazyEstree(node));
+		const call = /** @type {Call} */ (tree.lazyEstree(node));
 		// children live on the prototype until read, so they are no own keys
 		expect(Object.keys(call)).not.toContain("callee");
 		expect(call.callee).toBe(call.callee);
 		expect(tree.nodeOf(call.callee)).toBe(tree.field(0, Field.callee, node));
 		expect(tree.nodeOf({ type: "Identifier", name: "f" })).toBe(0);
+		/** @type {import("estree").Identifier} */
 		const callee = { type: "Identifier", name: "g" };
 		call.callee = callee;
 		expect(call.callee).toBe(callee);
@@ -6437,7 +6471,9 @@ describe("SyntaxTree", () => {
 		// resetting the tree leaves a made object reading its own copy
 		tree.reset();
 		expect(
-			call.arguments.map((/** @type {EXPECTED_ANY} */ arg) => arg.name)
+			call.arguments.map(
+				(arg) => /** @type {import("estree").Identifier} */ (arg).name
+			)
 		).toEqual(["a", "b"]);
 		expect(new SyntaxTree().nodeOf(call)).toBe(0);
 		// an object `toEstreeObject` made first is not served
@@ -6448,9 +6484,7 @@ describe("SyntaxTree", () => {
 			)
 		);
 		const eager = other.tree.estree(other.node);
-		const lazy = /** @type {EXPECTED_ANY} */ (
-			other.tree.lazyEstree(other.node)
-		);
+		const lazy = /** @type {Call} */ (other.tree.lazyEstree(other.node));
 		expect(lazy).not.toBe(eager);
 		expect(other.tree.nodeOf(lazy)).toBe(other.node);
 		expect(lazy.arguments).toHaveLength(2);
@@ -6474,7 +6508,7 @@ describe("SyntaxTree", () => {
 			"syntax-tree-reads-children-legacy-assert-and-pinned-nodes-of-a-tree-and-a-view"
 		);
 		const program = /** @type {number} */ (
-			/** @type {unknown} */ (parseProgram(source, 0, { sourceType: "module" }))
+			parseProgram(source, 0, { sourceType: "module" })
 		);
 		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
 		const first = tree.field(0, Field.body, program);
@@ -6488,16 +6522,17 @@ describe("SyntaxTree", () => {
 		tree.pushChildren(program, children);
 		expect(children).toEqual([first, second]);
 		expect(tree.object(first)).toBe(tree.estree(first));
-		expect(
-			/** @type {EXPECTED_ANY} */ (tree.estree(first)).attributes[
-				LEGACY_ASSERT_ATTRIBUTES
-			]
-		).toBe(true);
-		expect(
-			/** @type {EXPECTED_ANY} */ (tree.estree(second)).attributes[
-				LEGACY_ASSERT_ATTRIBUTES
-			]
-		).toBeUndefined();
+		/**
+		 * @param {number} node an import
+		 * @returns {boolean | undefined} whether its attributes are marked as a legacy `assert`
+		 */
+		const legacyMark = (node) =>
+			/** @type {import("estree").ImportAttribute[] & { [key: symbol]: boolean | undefined }} */ (
+				/** @type {import("estree").ImportDeclaration} */ (tree.estree(node))
+					.attributes
+			)[LEGACY_ASSERT_ATTRIBUTES];
+		expect(legacyMark(first)).toBe(true);
+		expect(legacyMark(second)).toBeUndefined();
 		// a pinned source is copied on release, so it reads after the tree is reused
 		const pinned = tree.pinSource();
 		tree.release();
@@ -6521,15 +6556,13 @@ describe("SyntaxTree", () => {
 		const { parseProgram, takeParsedTree } =
 			require("../../../lib/javascript/syntax").parser;
 		const program = /** @type {number} */ (
-			/** @type {unknown} */ (
-				parseProgram(
-					fixture(
-						"javascript",
-						"syntax-tree-marks-legacy-assert-on-an-export-all"
-					),
-					0,
-					{ sourceType: "module" }
-				)
+			parseProgram(
+				fixture(
+					"javascript",
+					"syntax-tree-marks-legacy-assert-on-an-export-all"
+				),
+				0,
+				{ sourceType: "module" }
 			)
 		);
 		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
@@ -6552,7 +6585,7 @@ describe("SyntaxTree", () => {
 			"syntax-tree-marks-legacy-assert-on-a-re-export-and-writes-one-an-edition-before"
 		);
 		const program = /** @type {number} */ (
-			/** @type {unknown} */ (parseProgram(source, 0, { sourceType: "module" }))
+			parseProgram(source, 0, { sourceType: "module" })
 		);
 		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
 		expect(
@@ -6563,18 +6596,16 @@ describe("SyntaxTree", () => {
 		tree.release();
 
 		const before = /** @type {number} */ (
-			/** @type {unknown} */ (
-				parseProgram(
-					fixture(
-						"javascript",
-						"syntax-tree-marks-legacy-assert-on-a-re-export-and-writes-one-an-edition-before-2"
-					),
-					0,
-					{
-						sourceType: "module",
-						ecmaVersion: 2020
-					}
-				)
+			parseProgram(
+				fixture(
+					"javascript",
+					"syntax-tree-marks-legacy-assert-on-a-re-export-and-writes-one-an-edition-before-2"
+				),
+				0,
+				{
+					sourceType: "module",
+					ecmaVersion: 2020
+				}
 			)
 		);
 		const written = /** @type {SyntaxTree} */ (takeParsedTree());
@@ -6635,9 +6666,7 @@ describe("SyntaxTree", () => {
 		 */
 		const types = (code) => {
 			const program = /** @type {number} */ (
-				/** @type {unknown} */ (
-					parseProgram(code, 0, { sourceType: "script", ecmaVersion: 5 })
-				)
+				parseProgram(code, 0, { sourceType: "script", ecmaVersion: 5 })
 			);
 			const tree = /** @type {SyntaxTree} */ (takeParsedTree());
 			const result = [0, 1].map((index) =>
@@ -6694,7 +6723,7 @@ describe("SyntaxTree", () => {
 			"syntax-tree-skips-holes-and-empty-fields-when-pushing-children"
 		);
 		const program = /** @type {number} */ (
-			/** @type {unknown} */ (parseProgram(code, 0, { sourceType: "module" }))
+			parseProgram(code, 0, { sourceType: "module" })
 		);
 		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
 		const array = tree.field(
@@ -6722,12 +6751,16 @@ describe("SyntaxTree", () => {
 			"javascript",
 			"syntax-tree-skips-holes-and-empty-fields-when-pushing-children-2"
 		);
-		const module = /** @type {EXPECTED_ANY} */ (
+		const module = /** @type {import("estree").Program} */ (
 			toEstreeObject(parseProgram(source, 0, { sourceType: "module" }))
 		);
+		const statements =
+			/** @type {{ attributes?: import("estree").ImportAttribute[] }[]} */ (
+				module.body
+			);
 		// an edition before import attributes leaves them off
-		delete module.body[2].attributes;
-		delete module.body[3].attributes;
+		delete statements[2].attributes;
+		delete statements[3].attributes;
 		const root = fromEstreeObject(module, source);
 		const written = /** @type {SyntaxTree} */ (takeParsedTree());
 		written.lazyEstree(root);
@@ -6868,7 +6901,7 @@ describe("SyntaxTree", () => {
 		// the objects read a copy, so the tree's own columns are freed where
 		// `ArrayBuffer#transfer` exists
 		if (
-			typeof (/** @type {EXPECTED_ANY} */ (types.buffer).transfer) ===
+			typeof (/** @type {TransferableBuffer} */ (types.buffer).transfer) ===
 			"function"
 		) {
 			expect(types.byteLength).toBe(0);
@@ -6929,7 +6962,9 @@ describe("SyntaxTree", () => {
 				"reg-exp-validator-rejects-and-accepts-the-same-patterns-as-acorn-at-ecma-version"
 			)
 		);
-		const literal = /** @type {EXPECTED_ANY} */ (regex.tree.estree(regex.node));
+		const literal = /** @type {import("estree").RegExpLiteral} */ (
+			regex.tree.estree(regex.node)
+		);
 		expect(literal.regex).toEqual({ pattern: "a", flags: "g" });
 		const bigint = writeExpression(
 			fixture(
@@ -6949,7 +6984,9 @@ describe("SyntaxTree", () => {
 		const member = tree.add(NodeType.MemberExpression, 0, 4);
 		tree.set(member, "computed", true);
 		tree.set(member, "computed", false);
-		const before = /** @type {EXPECTED_ANY} */ (tree.estree(member));
+		const before = /** @type {import("estree").MemberExpression} */ (
+			tree.estree(member)
+		);
 		expect(before.computed).toBe(false);
 		tree.reset();
 		expect(tree.add(NodeType.ThisExpression, 0, 4)).toBe(member);
@@ -6981,14 +7018,12 @@ describe("SyntaxTree", () => {
 		expect(tree.textOf(Part.directive, statement)).toBeNull();
 		expect(tree.fieldCount(Field.expression, statement)).toBe(0);
 		// an object with a string field of none writes it as never set
-		const copied = tree.addEstree(
-			/** @type {EXPECTED_ANY} */ ({
-				type: "Identifier",
-				start: 0,
-				end: 1,
-				name: null
-			})
-		);
+		const copied = tree.addEstree({
+			type: "Identifier",
+			start: 0,
+			end: 1,
+			name: null
+		});
 		expect(tree.name(copied)).toBe("");
 	});
 
@@ -7120,12 +7155,10 @@ describe("SyntaxTree", () => {
 	 */
 	const parseInto = (tree, source) =>
 		/** @type {number} */ (
-			/** @type {unknown} */ (
-				new WebpackParser(
-					{ ecmaVersion: "latest", syntaxTree: tree },
-					source
-				).parse()
-			)
+			new WebpackParser(
+				{ ecmaVersion: "latest", syntaxTree: tree },
+				source
+			).parse()
 		);
 
 	it("hands a small tree's columns to the next tree, cleared", () => {
@@ -7168,16 +7201,14 @@ describe("SyntaxTree", () => {
 		const parseModule = (source) => {
 			const tree = new SyntaxTree();
 			const program = /** @type {number} */ (
-				/** @type {unknown} */ (
-					new WebpackParser(
-						{
-							ecmaVersion: "latest",
-							sourceType: "module",
-							syntaxTree: tree
-						},
-						source
-					).parse()
-				)
+				new WebpackParser(
+					{
+						ecmaVersion: "latest",
+						sourceType: "module",
+						syntaxTree: tree
+					},
+					source
+				).parse()
 			);
 			return [tree, program];
 		};
@@ -7226,8 +7257,7 @@ describe("SyntaxTree", () => {
 		// A runtime that transfers an ArrayBuffer frees the old one at once.
 		const detached =
 			typeof (
-				/** @type {ArrayBuffer & { transfer?: unknown }} */ (new ArrayBuffer(0))
-					.transfer
+				/** @type {TransferableBuffer} */ (new ArrayBuffer(0)).transfer
 			) === "function";
 		expect(types.byteLength === 0).toBe(detached);
 		const next = new SyntaxTree();
@@ -7241,22 +7271,20 @@ describe("SyntaxTree", () => {
 		const written = new SyntaxTree();
 		try {
 			written._addEstreeInOrder(
-				/** @type {EXPECTED_ANY} */ (
-					/** @type {unknown} */ ({
-						type: "Program",
-						sourceType: "script",
-						start: 0,
-						end: 2,
-						body: [
-							{
-								type: "ExpressionStatement",
-								start: 0,
-								end: 2,
-								expression: { type: "Identifier", start: 0, end: 1, name: "a" }
-							}
-						]
-					})
-				),
+				{
+					type: "Program",
+					sourceType: "script",
+					start: 0,
+					end: 2,
+					body: [
+						{
+							type: "ExpressionStatement",
+							start: 0,
+							end: 2,
+							expression: { type: "Identifier", start: 0, end: 1, name: "a" }
+						}
+					]
+				},
 				"a;",
 				false
 			);
@@ -7281,11 +7309,9 @@ describe("SyntaxTree", () => {
 	it("refuses an unknown type or field", () => {
 		const tree = new SyntaxTree();
 		expect(() => tree.add(0, 0, 1)).toThrow(/Unknown node type/);
-		expect(() =>
-			tree.addEstree(
-				/** @type {EXPECTED_ANY} */ ({ type: "Unknown", start: 0, end: 1 })
-			)
-		).toThrow(/Unknown node type Unknown/);
+		expect(() => tree.addEstree({ type: "Unknown", start: 0, end: 1 })).toThrow(
+			/Unknown node type Unknown/
+		);
 		const node = tree.add(NodeType.Identifier, 0, 1);
 		expect(() => tree.set(node, "value", 1)).toThrow(/has no field value/);
 	});
@@ -7293,7 +7319,7 @@ describe("SyntaxTree", () => {
 	describe("the compiled ESTree writer", () => {
 		/**
 		 * Writes an object both ways and expects the same columns.
-		 * @param {EXPECTED_ANY} object the ESTree object
+		 * @param {EstreeNode} object the ESTree object
 		 * @param {string} input the source its offsets point into
 		 * @param {boolean=} skipUnknown whether unknown children write as no node
 		 * @returns {number} the node the compiled writer wrote
@@ -7307,24 +7333,26 @@ describe("SyntaxTree", () => {
 					node
 				);
 				expect(compiled._nodeCount).toBe(twoPass._nodeCount);
-				for (const column of [
+				for (const column of /** @type {const} */ ([
 					"_types",
 					"_starts",
 					"_ends",
 					"_flags",
 					"_bases"
-				]) {
+				])) {
 					expect(
 						Array.from(
-							/** @type {Int32Array} */ (
-								/** @type {EXPECTED_ANY} */ (compiled)[column]
-							).subarray(0, compiled._nodeCount + 1)
+							/** @type {Int32Array} */ (compiled[column]).subarray(
+								0,
+								compiled._nodeCount + 1
+							)
 						)
 					).toEqual(
 						Array.from(
-							/** @type {Int32Array} */ (
-								/** @type {EXPECTED_ANY} */ (twoPass)[column]
-							).subarray(0, twoPass._nodeCount + 1)
+							/** @type {Int32Array} */ (twoPass[column]).subarray(
+								0,
+								twoPass._nodeCount + 1
+							)
 						)
 					);
 				}
@@ -7356,15 +7384,17 @@ describe("SyntaxTree", () => {
 					"utf8"
 				);
 				expectSameWrite(
-					acorn.parse(input, {
-						ecmaVersion: "latest",
-						sourceType: file.includes("no-estree-objects")
-							? "module"
-							: "script",
-						allowReturnOutsideFunction: true,
-						allowHashBang: true,
-						ranges: true
-					}),
+					asWritten(
+						acorn.parse(input, {
+							ecmaVersion: "latest",
+							sourceType: file.includes("no-estree-objects")
+								? "module"
+								: "script",
+							allowReturnOutsideFunction: true,
+							allowHashBang: true,
+							ranges: true
+						})
+					),
 					input
 				);
 			}
@@ -7373,11 +7403,13 @@ describe("SyntaxTree", () => {
 				"syntax-tree-the-compiled-estree-writer-writes-the-same-tree-as-the-two-pass"
 			);
 			expectSameWrite(
-				acorn.parse(module, {
-					ecmaVersion: "latest",
-					sourceType: "module",
-					ranges: true
-				}),
+				asWritten(
+					acorn.parse(module, {
+						ecmaVersion: "latest",
+						sourceType: "module",
+						ranges: true
+					})
+				),
 				module
 			);
 		});
@@ -7389,12 +7421,13 @@ describe("SyntaxTree", () => {
 		});
 
 		it("hands a chain nested past its recursion to the two-pass write", () => {
-			let expression = /** @type {EXPECTED_ANY} */ ({
+			/** @type {EstreeNode} */
+			let expression = {
 				type: "Identifier",
 				start: 0,
 				end: 1,
 				name: "a"
-			});
+			};
 			for (let i = 0; i < 3000; i++) {
 				expression = {
 					type: "BinaryExpression",
@@ -7447,14 +7480,12 @@ describe("SyntaxTree", () => {
 			const tree = new SyntaxTree();
 			try {
 				const written = tree.add(NodeType.Identifier, 0, 1);
-				const statement = tree.addEstree(
-					/** @type {EXPECTED_ANY} */ ({
-						type: "ExpressionStatement",
-						start: 0,
-						end: 1,
-						expression: written
-					})
-				);
+				const statement = tree.addEstree({
+					type: "ExpressionStatement",
+					start: 0,
+					end: 1,
+					expression: written
+				});
 				const { Field } = require("../../../lib/javascript/syntax-parser");
 				expect(tree.field(0, Field.expression, statement)).toBe(written);
 			} finally {
@@ -7466,8 +7497,9 @@ describe("SyntaxTree", () => {
 			const {
 				LEGACY_ASSERT_ATTRIBUTES
 			} = require("../../../lib/javascript/syntax-parser");
-			const attributes = /** @type {EXPECTED_ANY} */ ([]);
-			attributes[LEGACY_ASSERT_ATTRIBUTES] = true;
+			const attributes = Object.assign([], {
+				[LEGACY_ASSERT_ATTRIBUTES]: true
+			});
 			const node = {
 				type: "ImportDeclaration",
 				start: 0,
@@ -7479,9 +7511,7 @@ describe("SyntaxTree", () => {
 			expectSameWrite(node, "");
 			const tree = new SyntaxTree();
 			try {
-				expect(
-					tree.legacyAssert(tree.addEstree(/** @type {EXPECTED_ANY} */ (node)))
-				).toBe(true);
+				expect(tree.legacyAssert(tree.addEstree(node))).toBe(true);
 			} finally {
 				tree.release();
 			}
@@ -7564,7 +7594,7 @@ describe("JavaScript SourceProcessor", () => {
 			"javascript",
 			"javascript-source-processor-reads-a-node-as-the-css-and-html-paths-read-theirs"
 		);
-		/** @type {Record<string, unknown>} */
+		/** @type {Record<string, TreeValue | import("../../../lib/fs/fs").JsonValue | undefined>} */
 		const read = {};
 		/** @type {import("../../../lib/javascript/syntax").SourceProcessor<string>} */
 		const processor = new SourceProcessor();
@@ -7736,16 +7766,15 @@ describe("WebpackParser writing a SyntaxTree", () => {
 	const parseIntoTree = (source) => {
 		const tree = new SyntaxTree();
 		const program = /** @type {number} */ (
-			/** @type {unknown} */ (
-				new WebpackParser({ ...options, syntaxTree: tree }, source).parse()
-			)
+			new WebpackParser({ ...options, syntaxTree: tree }, source).parse()
 		);
 		return { tree, program };
 	};
 
 	/**
-	 * @param {unknown} node a node and everything under it
-	 * @returns {unknown} the same as JSON, a bigint and a regular expression as text
+	 * @template T
+	 * @param {T} node a node and everything under it
+	 * @returns {import("../../../lib/fs/fs").JsonValue} the same as JSON, a bigint and a regular expression as text
 	 */
 	const plain = (node) =>
 		JSON.parse(
@@ -7874,7 +7903,9 @@ describe("WebpackParser writing a SyntaxTree", () => {
 		for (const [ecmaVersion, sourceType, name] of cases) {
 			const source = fixture("javascript", name);
 			const program = parseProgram(source, 0, { ecmaVersion, sourceType });
-			expect(JSON.parse(JSON.stringify(toEstreeObject(program)))).toEqual(
+			/** @type {JsonValue} */
+			const written = JSON.parse(JSON.stringify(toEstreeObject(program)));
+			expect(written).toEqual(
 				JSON.parse(
 					JSON.stringify(acorn.parse(source, { ecmaVersion, sourceType }))
 				)
@@ -8049,9 +8080,7 @@ describe("WebpackParser writing a SyntaxTree", () => {
 			const everywhere = { ...options, allowImportExportEverywhere: true };
 			const tree = new SyntaxTree();
 			const program = /** @type {number} */ (
-				/** @type {unknown} */ (
-					new WebpackParser({ ...everywhere, syntaxTree: tree }, source).parse()
-				)
+				new WebpackParser({ ...everywhere, syntaxTree: tree }, source).parse()
 			);
 			expect(plain(tree.estree(program))).toEqual(
 				plain(
@@ -8316,7 +8345,8 @@ describe("parseProgram", () => {
 			]
 		];
 		/**
-		 * @param {() => unknown} parse the parse
+		 * @template T
+		 * @param {() => T} parse the parse
 		 * @returns {string} its outcome: `ok`, or the error it throws
 		 */
 		const outcome = (parse) => {
@@ -8363,9 +8393,9 @@ describe("parseProgram", () => {
 			"javascript",
 			"parse-program-reports-tokens-and-the-parse-s-events-into-the-tree-as-acorn-does"
 		);
-		/** @type {unknown[]} */
+		/** @type {[string, number, number][]} */
 		const tokens = [];
-		/** @type {unknown[]} */
+		/** @type {(string | number)[][]} */
 		const events = [];
 		let read = 0;
 		/** @type {import("acorn").Options} */
@@ -8379,7 +8409,7 @@ describe("parseProgram", () => {
 		};
 		parseProgram(code, 0, {
 			.../** @type {import("../../../lib/javascript/syntax-parser").JavascriptParseOptions} */ (
-				/** @type {unknown} */ (callbacks)
+				callbacks
 			),
 			sourceType: "script",
 			onTokenRead: () => read++
@@ -8394,7 +8424,7 @@ describe("parseProgram", () => {
 	it("collects comments and reports them to `onComment` in one parse", () => {
 		/** @type {import("../../../lib/javascript/syntax-parser").CollectedComment[]} */
 		const comments = [];
-		/** @type {unknown[]} */
+		/** @type {[boolean, string, number, number][]} */
 		const reported = [];
 		parseProgram(
 			fixture(
@@ -8785,23 +8815,22 @@ describe("fromEstreeObject", () => {
 	 * @param {string} input the source its offsets point into
 	 * @returns {import("estree").Program} a script of that one statement
 	 */
-	const programOf = (expression, input) =>
-		/** @type {import("estree").Program} */ (
-			/** @type {unknown} */ ({
-				type: "Program",
-				sourceType: "script",
-				start: 0,
-				end: input.length,
-				body: [
-					{
-						type: "ExpressionStatement",
-						start: 0,
-						end: input.length,
-						expression
-					}
-				]
-			})
-		);
+	const programOf = (expression, input) => {
+		const statement = {
+			type: /** @type {const} */ ("ExpressionStatement"),
+			start: 0,
+			end: input.length,
+			expression
+		};
+		const program = {
+			type: /** @type {const} */ ("Program"),
+			sourceType: /** @type {const} */ ("script"),
+			start: 0,
+			end: input.length,
+			body: [statement]
+		};
+		return program;
+	};
 
 	/**
 	 * @param {import("estree").Program} program the program to write into a tree
@@ -8851,42 +8880,36 @@ describe("fromEstreeObject", () => {
 		]
 	])("reads a literal's missing `raw` off %s", (_name, literal, input, raw) => {
 		const program = programOf(
-			/** @type {import("estree").Expression} */ (
-				/** @type {unknown} */ (literal)
-			),
+			/** @type {import("estree").Expression} */ (literal),
 			input
 		);
 		expect(literalBack(program, input).raw).toBe(raw);
 	});
 
 	it("takes an offset `start` and `end` leave off from `range`", () => {
-		const program = /** @type {import("estree").Program} */ (
-			/** @type {unknown} */ ({
-				type: "Program",
-				sourceType: "script",
-				start: 0,
-				range: [0, 2],
-				body: []
-			})
-		);
+		const program = /** @type {import("estree").Program} */ ({
+			type: "Program",
+			sourceType: "script",
+			start: 0,
+			range: [0, 2],
+			body: []
+		});
 		expect(A.range(fromEstreeObject(program, "  "))).toEqual([0, 2]);
 	});
 
 	it("takes both offsets from `range` alone, and 0 without either", () => {
-		const program = /** @type {import("estree").Program} */ (
-			/** @type {unknown} */ ({
-				type: "Program",
-				sourceType: "script",
-				range: [0, 4],
-				body: [
-					{
-						type: "ExpressionStatement",
-						range: [1, 3],
-						expression: { type: "Identifier", name: "a" }
-					}
-				]
-			})
-		);
+		const program = /** @type {import("estree").Program} */ ({
+			type: "Program",
+			sourceType: "script",
+			range: [0, 4],
+			body: [
+				{
+					type: "ExpressionStatement",
+					range: [1, 3],
+					expression: { type: "Identifier", name: "a" }
+				}
+			]
+		});
 		const node = fromEstreeObject(program, " a; ");
 		expect(A.range(node)).toEqual([0, 4]);
 		const statement = A.field(0, Field.body, node);
@@ -8903,16 +8926,17 @@ describe("fromEstreeObject", () => {
 		);
 
 		/**
-		 * @param {EXPECTED_ANY} value an ESTree object or one of its fields
-		 * @returns {EXPECTED_ANY} a copy in plain objects and arrays
+		 * @param {AstValue} value an ESTree object or one of its fields
+		 * @returns {AstValue} a copy in plain objects and arrays
 		 */
 		const plain = (value) => {
 			if (value === null || typeof value !== "object") return value;
 			if (value instanceof RegExp) return value;
 			if (Array.isArray(value)) return value.map(plain);
-			/** @type {Record<string, EXPECTED_ANY>} */
+			const node = /** @type {AstNode} */ (value);
+			/** @type {AstNode} */
 			const copy = {};
-			for (const key in value) copy[key] = plain(value[key]);
+			for (const key in node) copy[key] = plain(node[key]);
 			return copy;
 		};
 
@@ -8926,52 +8950,56 @@ describe("fromEstreeObject", () => {
 			);
 
 		/**
-		 * @param {EXPECTED_ANY} program the program's object
-		 * @returns {EXPECTED_ANY} the function declaration it exports
+		 * @param {WrittenNode} program the program's object
+		 * @returns {WrittenNode} the function declaration it exports
 		 */
-		const functionOf = (program) => program.body[1].declaration;
+		const functionOf = (program) =>
+			/** @type {WrittenNode} */ (
+				/** @type {WrittenNode[]} */ (program.body)[1].declaration
+			);
 
 		it.each([
 			["nothing read", () => {}],
 			[
 				"the function read",
-				(/** @type {EXPECTED_ANY} */ program) => functionOf(program)
+				(/** @type {WrittenNode} */ program) => functionOf(program)
 			],
 			[
 				"a field holding a node assigned",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					const fn = functionOf(program);
-					fn.body = { ...plain(fn.body), body: [] };
+					fn.body = { ...asWritten(plain(fn.body)), body: [] };
 				}
 			],
 			[
 				"a field nothing read assigned",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					functionOf(program).params = [];
 				}
 			],
 			[
 				"a flag changed",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					functionOf(program).async = true;
 				}
 			],
 			[
 				"an offset changed",
-				(/** @type {EXPECTED_ANY} */ program) => {
-					functionOf(program).start += 1;
+				(/** @type {WrittenNode} */ program) => {
+					const fn = functionOf(program);
+					fn.start = /** @type {number} */ (fn.start) + 1;
 				}
 			],
 			[
 				"a value changed",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					program.sourceType = "script";
 				}
 			],
 			[
 				"a list read and grown",
-				(/** @type {EXPECTED_ANY} */ program) => {
-					functionOf(program).params.push({
+				(/** @type {WrittenNode} */ program) => {
+					/** @type {WrittenNode[]} */ (functionOf(program).params).push({
 						type: "Identifier",
 						start: 0,
 						end: 1,
@@ -8981,20 +9009,22 @@ describe("fromEstreeObject", () => {
 			],
 			[
 				"a deep child changed",
-				(/** @type {EXPECTED_ANY} */ program) => {
-					const { body } = functionOf(program).body;
+				(/** @type {WrittenNode} */ program) => {
+					const body = /** @type {WrittenNode[]} */ (
+						/** @type {WrittenNode} */ (functionOf(program).body).body
+					);
 					body[body.length - 1].type = "EmptyStatement";
 				}
 			],
 			[
 				"a field nothing read deleted",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					delete functionOf(program).body;
 				}
 			],
 			[
 				"a field nothing read redefined",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					Object.defineProperty(functionOf(program), "params", {
 						value: [],
 						writable: true,
@@ -9006,7 +9036,7 @@ describe("fromEstreeObject", () => {
 		])("should write the tree its objects hold with %s", (_name, edit) => {
 			for (const options of [undefined, { ranges: true, locations: true }]) {
 				const edited = () => {
-					const program = /** @type {EXPECTED_ANY} */ (
+					const program = /** @type {import("estree").Program} */ (
 						toEstreeObject(
 							/** @type {number} */ (
 								parseProgram(input, 0, { sourceType: "module" })
@@ -9014,13 +9044,18 @@ describe("fromEstreeObject", () => {
 							options
 						)
 					);
-					edit(program);
+					edit(asWritten(program));
 					return program;
 				};
 				// written before anything else reads it, as `plain` reads every field
 				const program = edited();
 				const written = json(fromEstreeObject(program, input));
-				const expected = json(fromEstreeObject(plain(edited()), input));
+				const expected = json(
+					fromEstreeObject(
+						/** @type {import("estree").Program} */ (plain(edited())),
+						input
+					)
+				);
 				expect(written).toBe(expected);
 				// and again once the tree they were read from was let go
 				parseProgram(
@@ -9039,26 +9074,26 @@ describe("fromEstreeObject", () => {
 			["nothing done", () => {}, true],
 			[
 				"its body read",
-				(/** @type {EXPECTED_ANY} */ program) => program.body,
+				(/** @type {WrittenNode} */ program) => program.body,
 				false
 			],
 			[
 				"its body assigned",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					program.body = [];
 				},
 				false
 			],
 			[
 				"its body deleted",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					delete program.body;
 				},
 				false
 			],
 			[
 				"its body redefined",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					Object.defineProperty(program, "body", {
 						get: () => [],
 						enumerable: true,
@@ -9069,7 +9104,7 @@ describe("fromEstreeObject", () => {
 			],
 			[
 				"a value changed",
-				(/** @type {EXPECTED_ANY} */ program) => {
+				(/** @type {WrittenNode} */ program) => {
 					program.sourceType = "script";
 				},
 				false
@@ -9078,7 +9113,7 @@ describe("fromEstreeObject", () => {
 			"should keep the parsed tree for a program with %s only where nothing changed",
 			(_name, edit, kept) => {
 				for (const options of [undefined, { ranges: true, locations: true }]) {
-					const reference = /** @type {EXPECTED_ANY} */ (
+					const reference = /** @type {import("estree").Program} */ (
 						toEstreeObject(
 							/** @type {number} */ (
 								parseProgram(input, 0, { sourceType: "module" })
@@ -9086,16 +9121,21 @@ describe("fromEstreeObject", () => {
 							options
 						)
 					);
-					edit(reference);
-					const expected = json(fromEstreeObject(plain(reference), input));
+					edit(asWritten(reference));
+					const expected = json(
+						fromEstreeObject(
+							/** @type {import("estree").Program} */ (plain(reference)),
+							input
+						)
+					);
 					const program = /** @type {number} */ (
 						parseProgram(input, 0, { sourceType: "module" })
 					);
 					const tree = A._tree;
-					const object = /** @type {EXPECTED_ANY} */ (
+					const object = /** @type {import("estree").Program} */ (
 						toEstreeObject(program, options)
 					);
-					edit(object);
+					edit(asWritten(object));
 					const node = fromEstreeObject(object, input);
 					expect(A._tree === tree).toBe(kept);
 					expect(json(node)).toBe(expected);
@@ -9143,15 +9183,13 @@ describe("fromEstreeObject", () => {
 	it("hands its tree back on the next parse", () => {
 		const { SyntaxTree } = require("../../../lib/javascript/syntax-parser");
 		const { parseProgram } = require("../../../lib/javascript/syntax").parser;
-		const program = /** @type {import("estree").Program} */ (
-			/** @type {unknown} */ ({
-				type: "Program",
-				sourceType: "script",
-				start: 0,
-				end: 0,
-				body: []
-			})
-		);
+		const program = /** @type {import("estree").Program} */ ({
+			type: "Program",
+			sourceType: "script",
+			start: 0,
+			end: 0,
+			body: []
+		});
 		fromEstreeObject(program, "");
 		const release = jest.spyOn(SyntaxTree.prototype, "release");
 		try {
@@ -9175,7 +9213,7 @@ describe("parseProgram and parse beside the fast paths", () => {
 		require("../../../lib/javascript/syntax").parser;
 
 	it("should read ES5's `do`-`while` semicolon and object literals without the pooled key record", () => {
-		const program = /** @type {EXPECTED_ANY} */ (
+		const program = /** @type {import("estree").Program} */ (
 			toEstreeObject(
 				/** @type {number} */ (
 					parseProgram(
@@ -9193,11 +9231,10 @@ describe("parseProgram and parse beside the fast paths", () => {
 			)
 		);
 
-		expect(
-			program.body.map(
-				(/** @type {{ type: string }} */ statement) => statement.type
-			)
-		).toEqual(["DoWhileStatement", "ExpressionStatement"]);
+		expect(program.body.map((statement) => statement.type)).toEqual([
+			"DoWhileStatement",
+			"ExpressionStatement"
+		]);
 		// The tree reads the same.
 		expect(
 			typeof parseProgram(
@@ -9223,7 +9260,7 @@ describe("parseProgram and parse beside the fast paths", () => {
 	});
 
 	it("should read an export of an edition before import attributes", () => {
-		const program = /** @type {EXPECTED_ANY} */ (
+		const program = /** @type {import("estree").Program} */ (
 			toEstreeObject(
 				/** @type {number} */ (
 					parseProgram(
@@ -9241,11 +9278,7 @@ describe("parseProgram and parse beside the fast paths", () => {
 			)
 		);
 
-		expect(
-			program.body.map(
-				(/** @type {{ type: string }} */ statement) => statement.type
-			)
-		).toEqual([
+		expect(program.body.map((statement) => statement.type)).toEqual([
 			"VariableDeclaration",
 			"ExportNamedDeclaration",
 			"ExportNamedDeclaration"

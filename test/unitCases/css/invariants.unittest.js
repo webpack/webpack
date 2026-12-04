@@ -42,6 +42,8 @@ const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
 const syntax = require("../../helpers/syntaxInvariants/css");
 
 /** @typedef {import("../../../lib/css/syntax-parser").CssParseOptions} CssParseOptions */
+/** @typedef {import("../../../lib/css/syntax-parser").CssProcessOptions} CssProcessOptions */
+/** @typedef {import("../../../lib/css/syntax-parser").SkipOptions} SkipOptions */
 /** @typedef {import("../../helpers/fixture").ParseEntry} ParseEntry */
 /** @typedef {import("../../helpers/fixture").Printers} Printers */
 /** @typedef {import("../../helpers/syntaxInvariants/relations").Report} Report */
@@ -202,15 +204,22 @@ const tokenLine = (source) => {
 };
 
 /**
+ * Process options as a fixture writes them, `skip.types` as `NodeType` names.
+ * @typedef {Omit<CssProcessOptions, "skip"> & { skip?: Omit<SkipOptions, "types"> & { types?: string[] } }} FixtureOptions
+ */
+
+/**
  * Process or parse options with `skip.types` written as `NodeType` names, as
  * the skip set `buildSkipSet` builds from them.
- * @param {Record<string, EXPECTED_ANY>} options the run's options
- * @returns {Record<string, EXPECTED_ANY>} them with the set in place
+ * @param {FixtureOptions} options the run's options
+ * @returns {CssProcessOptions} them with the set in place
  */
 const skipOptions = (options) => {
-	const { skip } = options;
-	if (skip === undefined || skip.types === undefined) return options;
-	const types = /** @type {string[]} */ (skip.types).map((name) =>
+	const { skip, ...rest } = options;
+	if (skip === undefined) return rest;
+	const { types: names, ...other } = skip;
+	if (names === undefined) return { ...rest, skip: other };
+	const types = names.map((name) =>
 		enumValue(parser.NodeType, name, "NodeType")
 	);
 	return { ...options, skip: { ...skip, types: buildSkipSet(types) } };

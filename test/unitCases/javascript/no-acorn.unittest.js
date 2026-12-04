@@ -27,9 +27,10 @@ describe("parsing without acorn", () => {
 			entry: "./index.js",
 			output: { path: "/out" }
 		});
-		compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
-			/** @type {unknown} */ (createFsFromVolume(new Volume()))
-		);
+		compiler.outputFileSystem =
+			/** @type {OutputFileSystem & import("memfs").IFs} */ (
+				createFsFromVolume(new Volume())
+			);
 		compiler.run((err, stats) => {
 			if (err) return done(err);
 			const { errors, warnings } =

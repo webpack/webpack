@@ -6,26 +6,35 @@ const { fixture } = require("../../helpers/fixture");
 // config cases; these cover the shapes the config cases don't write.
 const WebManifestParser = require("../../../lib/asset/WebManifestParser");
 
+/** @import { ParserState, PreparsedAst } from "../../../lib/module/Parser" */
+/** @import NormalModule from "../../../lib/module/NormalModule" */
+/** @import HtmlSourceDependency from "../../../lib/dependencies/html/HtmlSourceDependency" */
+
 /**
  * @param {string | Buffer} source the manifest
  * @param {boolean=} buildHttp whether remote URLs are bundled
- * @returns {{ request: string, range: [number, number] }[]} the dependencies the parse adds
+ * @returns {HtmlSourceDependency[]} the dependencies the parse adds
  */
 const parseManifest = (source, buildHttp = false) => {
-	/** @type {{ request: string, range: [number, number] }[]} */
+	/** @type {HtmlSourceDependency[]} */
 	const dependencies = [];
+	/** @type {Pick<NormalModule, "context" | "buildInfo" | "addDependency" | "addCodeGenerationDependency">} */
 	const module = {
 		context: "/project",
 		buildInfo: {},
-		/** @param {{ request: string, range: [number, number] }} dep the dependency */
-		addDependency: (dep) => dependencies.push(dep),
+		addDependency: (dep) => {
+			dependencies.push(/** @type {HtmlSourceDependency} */ (dep));
+		},
 		addCodeGenerationDependency: () => {}
 	};
 	new WebManifestParser().parse(
 		source,
-		/** @type {EXPECTED_ANY} */ ({
+		/** @type {ParserState} */ ({
 			module,
-			options: { experiments: { buildHttp } }
+			options: {
+				// the parse only asks whether it is set
+				experiments: { buildHttp: buildHttp ? { allowedUris: [] } : undefined }
+			}
 		})
 	);
 	return dependencies;
@@ -33,7 +42,7 @@ const parseManifest = (source, buildHttp = false) => {
 
 /**
  * @param {Buffer} buffer the raw manifest
- * @param {{ range: [number, number] }} dep a dependency the parse added
+ * @param {HtmlSourceDependency} dep a dependency the parse added
  * @returns {string} the bytes its range covers
  */
 const covered = (buffer, dep) =>
@@ -43,8 +52,8 @@ describe("WebManifestParser", () => {
 	it("throws on a preparsed AST", () => {
 		expect(() =>
 			new WebManifestParser().parse(
-				/** @type {EXPECTED_ANY} */ ({}),
-				/** @type {EXPECTED_ANY} */ ({})
+				/** @type {PreparsedAst} */ ({}),
+				/** @type {ParserState} */ ({})
 			)
 		).toThrow("webpackAst is unexpected");
 	});

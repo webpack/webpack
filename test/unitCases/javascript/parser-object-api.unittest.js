@@ -20,10 +20,7 @@ const withProgram = (callback) => {
 	parser.hooks.program.tap("test", (ast) => {
 		callback(parser, /** @type {Program} */ (ast).body);
 	});
-	parser.parse(
-		SOURCE,
-		/** @type {ParserState} */ (/** @type {unknown} */ ({ source: SOURCE }))
-	);
+	parser.parse(SOURCE, /** @type {ParserState} */ ({ source: SOURCE }));
 };
 
 /**
@@ -129,17 +126,16 @@ describe("JavascriptParser object API", () => {
 			expect(evaluated && evaluated.asCompileTimeValue()).toBe(1);
 			// an assignment to a target no parser writes still walks its sides
 			parser.walkExpression(
-				/** @type {import("estree").AssignmentExpression} */ (
-					/** @type {unknown} */ ({
-						type: "AssignmentExpression",
-						operator: "=",
-						left: literal,
-						right: literal,
-						range: literal.range,
-						start: literal.range && literal.range[0],
-						end: literal.range && literal.range[1]
-					})
-				)
+				// @ts-expect-error a Literal target on purpose, which no parser writes
+				/** @type {import("estree").AssignmentExpression} */ ({
+					type: "AssignmentExpression",
+					operator: "=",
+					left: literal,
+					right: literal,
+					range: literal.range,
+					start: literal.range && literal.range[0],
+					end: literal.range && literal.range[1]
+				})
 			);
 		});
 		expect(declared).toEqual(["x", "fd"]);
@@ -228,17 +224,15 @@ describe("JavascriptParser object API", () => {
 				names.push(name);
 			});
 			parser.enterPattern(
-				/** @type {import("estree").Pattern} */ (/** @type {unknown} */ (null)),
+				// @ts-expect-error `null` on purpose, which names nothing
+				null,
 				() => {
 					names.push("none");
 				}
 			);
 			expect(names).toEqual(["n", "p", "q"]);
 		});
-		parser.parse(
-			code,
-			/** @type {ParserState} */ (/** @type {unknown} */ ({ source: code }))
-		);
+		parser.parse(code, /** @type {ParserState} */ ({ source: code }));
 		// each expression statement, the directive included: its expression, then the plain object
 		expect(statementLevel).toEqual([
 			true,
@@ -313,10 +307,7 @@ describe("JavascriptParser object API", () => {
 			expect(parser.evaluateExpression(regExp).isRegExp()).toBe(true);
 			expect(parser.evaluateExpression(optional).asNullish()).toBe(true);
 		});
-		parser.parse(
-			code,
-			/** @type {ParserState} */ (/** @type {unknown} */ ({ source: code }))
-		);
+		parser.parse(code, /** @type {ParserState} */ ({ source: code }));
 		expect(elements).toEqual(["MethodDefinition"]);
 		expect(() =>
 			parser.parseString(
@@ -328,8 +319,9 @@ describe("JavascriptParser object API", () => {
 		).toThrow("Identifier is not supported as parameter for require");
 		expect(() =>
 			parser.parse(
-				/** @type {string} */ (/** @type {unknown} */ (null)),
-				/** @type {ParserState} */ (/** @type {unknown} */ ({}))
+				// @ts-expect-error `null` on purpose, which the parse refuses
+				null,
+				/** @type {ParserState} */ ({})
 			)
 		).toThrow("source must not be null");
 	});
@@ -391,24 +383,22 @@ describe("JavascriptParser object API", () => {
 			statements.push(statement);
 		});
 		parser.parse(
-			/** @type {import("../../../lib/module/Parser").PreparsedAst} */ (
-				/** @type {unknown} */ ({
-					type: "Program",
-					sourceType: "module",
-					start: 0,
-					end: 2,
-					body: [
-						{
-							type: "ExpressionStatement",
-							start: 0,
-							end: 2,
-							expression: { type: "JSXElement", start: 0, end: 1 }
-						}
-					],
-					comments: []
-				})
-			),
-			/** @type {ParserState} */ (/** @type {unknown} */ ({ source: code }))
+			/** @type {import("../../../lib/module/Parser").PreparsedAst} */ ({
+				type: "Program",
+				sourceType: "module",
+				start: 0,
+				end: 2,
+				body: [
+					{
+						type: "ExpressionStatement",
+						start: 0,
+						end: 2,
+						expression: { type: "JSXElement", start: 0, end: 1 }
+					}
+				],
+				comments: []
+			}),
+			/** @type {ParserState} */ ({ source: code })
 		);
 		expect(statements).toHaveLength(1);
 	});
@@ -424,9 +414,12 @@ describe("JavascriptParser object API", () => {
 		const parser = new JavascriptParser("module");
 		expect(() =>
 			parser.evaluateExpression(
-				/** @type {import("estree").Expression} */ (
-					/** @type {unknown} */ ({ type: "Bogus", start: 0, end: 1 })
-				)
+				// @ts-expect-error a node type on purpose that no parser knows
+				/** @type {import("estree").Expression} */ ({
+					type: "Bogus",
+					start: 0,
+					end: 1
+				})
 			)
 		).toThrow("Unknown node type Bogus");
 	});

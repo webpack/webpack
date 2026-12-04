@@ -14,6 +14,9 @@ const acorn = require("acorn");
 const { estree } = require("../../helpers/javascriptParse");
 const { createUnicode } = require("../../../lib/javascript/syntax").printer;
 
+/** @typedef {import("../../../lib/javascript/syntax-parser").JavascriptProcessOptions} ProcessOptions */
+/** @typedef {import("../../../lib/javascript/syntax-parser").EstreeInput} EstreeInput */
+
 /**
  * The one-pass minify: one JavaScript `SourceProcessor` run.
  * @param {string} source the source
@@ -37,8 +40,10 @@ const runProgram = (code) => {
 	try {
 		vm.runInNewContext(code, {
 			console: {
-				log: (/** @type {unknown[]} */ ...values) =>
-					lines.push(values.map((value) => String(value)).join(" "))
+				log: /** @type {<T>(...values: T[]) => number} */ (
+					(...values) =>
+						lines.push(values.map((value) => String(value)).join(" "))
+				)
 			}
 		});
 	} catch (err) {
@@ -617,7 +622,8 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript",
 					"webpack-parser-automatic-semicolon-insertion-should-keep-splitting-statements-at-3"
 				),
-				{ mangle: /** @type {EXPECTED_ANY} */ ({ nope: 1 }) }
+				// @ts-expect-error an option on purpose that the minify refuses
+				{ mangle: { nope: 1 } }
 			)
 		).toThrow("`nope` is not a supported option");
 		expect(() =>
@@ -626,7 +632,8 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript",
 					"webpack-parser-automatic-semicolon-insertion-should-keep-splitting-statements-at-3"
 				),
-				{ format: /** @type {EXPECTED_ANY} */ ({ nope: 1 }) }
+				// @ts-expect-error an option on purpose that the minify refuses
+				{ format: { nope: 1 } }
 			)
 		).toThrow("`nope` is not a supported option");
 		// A script reads module syntax anywhere, which the scopes then refuse.
@@ -809,7 +816,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	it("should read terser's compress options that name calls, globals and names", () => {
 		const print = (
 			/** @type {string} */ source,
-			/** @type {Record<string, unknown>} */ compress = {}
+			/** @type {ProcessOptions["compress"]} */ compress = {}
 		) => minifyOnePass(source, { compress, mangle: false }).code;
 		// `drop_debugger` drops them unless turned off, where no list holds one too.
 		expect(
@@ -1120,7 +1127,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 			)
 		];
 		for (const source of sources) {
-			/** @type {{ result?: unknown }} */
+			/** @type {{ result?: string }} */
 			const context = {};
 			vm.runInNewContext(
 				minifyOnePass(source, { compress: {}, mangle: {} }).code,
@@ -1133,14 +1140,12 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	it("should wrap or enclose the source, mapping what it printed of it", () => {
 		const options = { compress: {}, mangle: {} };
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const wrapped = /** @type {{ code: string, map: EXPECTED_ANY }} */ (
-			new SourceProcessor().process(
-				fixture(
-					"javascript",
-					"javascript-minifier-printing-a-syntax-tree-should-wrap-or-enclose-the-source"
-				),
-				{ mode: "minify", ...options, wrap: "lib", source: "a.js" }
-			)
+		const wrapped = new SourceProcessor().process(
+			fixture(
+				"javascript",
+				"javascript-minifier-printing-a-syntax-tree-should-wrap-or-enclose-the-source"
+			),
+			{ mode: "minify", ...options, wrap: "lib", source: "a.js" }
 		);
 		expect(wrapped.code).toMatchSnapshot();
 		// Only the source's own names map, from its second line.
@@ -1206,7 +1211,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		const bare = { compress: false, mangle: false };
 		const print = (
 			/** @type {string} */ source,
-			/** @type {EXPECTED_OBJECT} */ format
+			/** @type {ProcessOptions["format"]} */ format
 		) => minifyOnePass(source, { ...bare, format }).code;
 		expect(
 			print(
@@ -1266,10 +1271,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript-minifier-printing-a-syntax-tree-should-print-alone-the-comments-it-6"
 				),
 				{
-					comments: (
-						/** @type {unknown} */ _node,
-						/** @type {{ value: string }} */ comment
-					) => {
+					comments: (_node, comment) => {
 						asked.push(comment.value);
 						return /keep/.test(comment.value);
 					}
@@ -1322,6 +1324,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript",
 					"javascript-minifier-printing-a-syntax-tree-should-print-alone-the-comments-it-10"
 				),
+				// @ts-expect-error an option on purpose that the print refuses
 				{ nonsense: 1 }
 			)
 		).toThrow("`nonsense` is not a supported option");
@@ -1371,7 +1374,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 			input,
 			output,
 			options
-		] of /** @type {[string, string, EXPECTED_OBJECT?][]} */ ([
+		] of /** @type {[string, string, ProcessOptions?][]} */ ([
 			// Where the items before it go, what opens the statement takes them;
 			// after one left standing, it needs none.
 			[
@@ -1521,7 +1524,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 			name,
 			expected,
 			compress
-		] of /** @type {[string, string, EXPECTED_OBJECT?][]} */ ([
+		] of /** @type {[string, string, ProcessOptions?][]} */ ([
 			["", "export const value=URL===URL;"],
 			["-2", "export const value=-globalThis.a;"],
 			// Left unfolded, a conditional keeps its own parentheses.
@@ -1546,7 +1549,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 			source,
 			options,
 			expected
-		] of /** @type {[string, EXPECTED_OBJECT, string][]} */ ([
+		] of /** @type {[string, ProcessOptions, string][]} */ ([
 			[
 				fixture(
 					"javascript",
@@ -1648,21 +1651,19 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		}
 		// Each name printed so is mapped, as its parent prints it.
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const inlinesNames = /** @type {EXPECTED_OBJECT} */ ({
+		const inlinesNames = {
 			inlinesNames: true
-		});
-		const mapped = /** @type {{ code: string, map: EXPECTED_ANY }} */ (
-			new SourceProcessor().process(
-				fixture(
-					"javascript",
-					"javascript-minifier-printing-a-syntax-tree-should-print-as-quote-keys-inline-9"
-				),
-				{
-					mode: "minify",
-					...inlinesNames,
-					source: "in.js"
-				}
-			)
+		};
+		const mapped = new SourceProcessor().process(
+			fixture(
+				"javascript",
+				"javascript-minifier-printing-a-syntax-tree-should-print-as-quote-keys-inline-9"
+			),
+			{
+				mode: "minify",
+				...inlinesNames,
+				source: "in.js"
+			}
 		);
 		expect(mapped.map).toEqual(expect.objectContaining({ names: ["a", "b"] }));
 	});
@@ -1789,7 +1790,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 			for (const [
 				options,
 				expected
-			] of /** @type {[EXPECTED_OBJECT, string][]} */ ([
+			] of /** @type {[ProcessOptions, string][]} */ ([
 				// The name the cache hands `zFoo` is renamed where the source has it.
 				[
 					{
@@ -2108,10 +2109,10 @@ describe("JavaScript minifier mangling a SyntaxTree", () => {
 		];
 		/**
 		 * @param {string} code a script setting `result`
-		 * @returns {Promise<unknown>} what it sets `result` to, awaited
+		 * @returns {Promise<string | number | undefined>} what it sets `result` to, awaited
 		 */
 		const run = async (code) => {
-			/** @type {{ result: unknown, Promise: PromiseConstructor }} */
+			/** @type {{ result: string | number | Promise<string> | undefined, Promise: PromiseConstructor }} */
 			const context = { result: undefined, Promise };
 			vm.runInNewContext(code, context);
 			return await context.result;
@@ -2157,11 +2158,11 @@ describe("JavaScript minifier mangling a SyntaxTree", () => {
 			)
 		];
 		for (const source of sources) {
-			/** @type {{ result?: unknown }} */
+			/** @type {{ result?: number }} */
 			const expected = {};
 			vm.runInNewContext(source, expected);
 			for (const mangle of [{}, false]) {
-				/** @type {{ result?: unknown }} */
+				/** @type {{ result?: number }} */
 				const context = {};
 				vm.runInNewContext(
 					minifyOnePass(source, { compress: {}, mangle }).code,
@@ -2175,7 +2176,7 @@ describe("JavaScript minifier mangling a SyntaxTree", () => {
 	it("should refuse a node its scope analysis cannot read", () => {
 		const tree = new SyntaxTree();
 		const program = tree.addEstree(
-			/** @type {EXPECTED_ANY} */ (
+			/** @type {EstreeInput} */ (
 				estree(
 					fixture(
 						"javascript",
@@ -2206,9 +2207,7 @@ describe("JavaScript minifier mangling a SyntaxTree", () => {
 			"javascript",
 			"javascript-minifier-mangling-a-syntax-tree-should-read-a-with-a-loop-and-a"
 		);
-		const program = tree.addEstree(
-			/** @type {EXPECTED_ANY} */ (estree(source))
-		);
+		const program = tree.addEstree(/** @type {EstreeInput} */ (estree(source)));
 		readParsedTree(tree, source);
 		const analysis = analyzeMinifierTree(
 			program,
@@ -2297,8 +2296,8 @@ describe("jsMinify", () => {
 	});
 
 	it("should defer invalid comment patterns until a comment is tested", async () => {
-		// Exercise a malformed runtime pattern outside the published type union.
-		const invalidPattern = /** @type {EXPECTED_ANY} */ ("[");
+		// A malformed pattern, as a string the comments option takes.
+		const invalidPattern = "[";
 		const options = { format: { comments: invalidPattern } };
 		const input = {
 			"plain.js": fixture(

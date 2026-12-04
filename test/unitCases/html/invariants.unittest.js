@@ -64,7 +64,8 @@ const tokenLine = (source, options, pos = 0) =>
 	});
 
 /**
- * @param {(input: string) => unknown} read an attribute-value parser
+ * @template T
+ * @param {(input: string) => T} read an attribute-value parser
  * @returns {ParseEntry} the entry, which reads the whole fixture as the value
  */
 const valueEntry = (read) => ({
