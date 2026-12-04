@@ -81,6 +81,7 @@
  * @property {number} mutated calls that wrote through a shared borrow
  * @property {number} conflicts borrows taken while a conflicting one was live
  * @property {number} mutableOfImmutable mutable borrows of an immutable value
+ * @property {Set<number>} immutableSources the immutable bindings those values were passed by
  */
 
 /**
@@ -212,7 +213,8 @@ const defineLoan = (descriptor) => {
 		unchecked: 0,
 		mutated: 0,
 		conflicts: 0,
-		mutableOfImmutable: 0
+		mutableOfImmutable: 0,
+		immutableSources: new Set()
 	});
 	return loans.length - 1;
 };
@@ -563,11 +565,14 @@ const leave = (frame) => {
 const checkAliasing = (value, loan, frame) => {
 	const mutable = loan.kind === "borrowMut";
 	// Rust's "cannot borrow as mutable": the value was never declared `@mut`.
-	if (
-		mutable &&
-		immutableArguments.some((argument) => argument.value === value)
-	) {
-		loan.mutableOfImmutable++;
+	if (mutable) {
+		const argument = immutableArguments.find(
+			(candidate) => candidate.value === value
+		);
+		if (argument !== undefined) {
+			loan.mutableOfImmutable++;
+			loan.immutableSources.add(argument.id);
+		}
 	}
 	const origin = lentBy.get(value);
 	if (origin !== undefined) {
@@ -1062,8 +1067,16 @@ const describeViolation = ({ site, binding, loan, rule, objects }) => {
 			case "kept borrow":
 			case "kept mutable borrow":
 				return `${callee} kept ${plural(objects, "object")} it only borrowed as ${parameter}; a borrow ends with the call — take it with \`@move\` or let go of it`;
-			case "mutable borrow of immutable":
-				return `${callee} borrowed ${parameter} mutably ${plural(objects, "time")}, but the value was declared without \`@mut\`; declare it \`@mut\`, or borrow it with \`@borrow\``;
+			case "mutable borrow of immutable": {
+				// Rust's `&mut x` needs `let mut x` where `x` is declared.
+				const sources = [...loan.immutableSources]
+					.map((id) => {
+						const binding = bindings[id];
+						return `\`${binding.name}\` (${binding.file}:${binding.line})`;
+					})
+					.join(", ");
+				return `${callee} borrowed ${parameter} mutably ${plural(objects, "time")}, but the caller passes ${sources}, declared without \`@mut\`; declare ${loan.immutableSources.size === 1 ? "it" : "them"} \`@mut\`, or borrow with \`@borrow\``;
+			}
 			case "conflicting borrow":
 				return loan.kind === "move"
 					? `${callee} took ownership of ${parameter} ${plural(objects, "time")} while it was borrowed; a borrowed value cannot be moved`
