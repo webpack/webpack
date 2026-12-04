@@ -78,12 +78,6 @@ Program[0,457] sourceType="module"
       arguments[9]: Identifier[450,454] name="more"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

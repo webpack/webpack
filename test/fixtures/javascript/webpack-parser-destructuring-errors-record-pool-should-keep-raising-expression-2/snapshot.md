@@ -16,12 +16,6 @@ undefined
 error[5,6]:invalid-cover-initialized-name
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

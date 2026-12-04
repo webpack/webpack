@@ -97,9 +97,3 @@ Document[0,615]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M30 0 0 40h60"/><path d="M0 10H60L30 50"/><path d="M0 0V50L50 0"/><path d="M0 60l50-50v50"/><path d="M100 0a50 50 0 010 100"/><path d="M25 25H75V75H25"/><path d="M135 85h50v50h-50"/><path d="M10 14H7v1h3"/><path d="M9 21H8v1h1"/><path d="M30 32.705V40h10.42"/><path d="M46.25 34.928V30h-7.04"/><path d="M20 20h40l40 10"/><path d="M20 20l30 10h50"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

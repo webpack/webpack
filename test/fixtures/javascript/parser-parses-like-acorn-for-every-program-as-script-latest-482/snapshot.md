@@ -16,12 +16,6 @@ undefined
 error[13,15]:for-in-using
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

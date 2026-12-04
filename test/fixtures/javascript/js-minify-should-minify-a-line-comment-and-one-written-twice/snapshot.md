@@ -19,12 +19,6 @@ Program[0,49] sourceType="module"
       callee: Identifier[45,46] name="c"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -35,22 +29,18 @@ a();b();c();
 
 ```
 a(),b(),c();
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":true,"asset":"lines.js"}}: minimizer
-
-```
-{"extractedComments":["/*! twice */","//! line"]}
+── extractedComments
+/*! twice */
+//! line
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"lines.js"}}: code
 
 ```
 a(),b(),c();
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"lines.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"lines.js","sources":["lines.js"],"sourcesContent":["/*! twice */ a();\n//! line\nb();\n/*! twice */ c();"],"names":["a","b","c"],"mappings":"AAAaA,IAEbC,IACaC"},"extractedComments":["/*! twice */","//! line"]}
+── map
+{"version":3,"file":"lines.js","sources":["lines.js"],"sourcesContent":["/*! twice */ a();\n//! line\nb();\n/*! twice */ c();"],"names":["a","b","c"],"mappings":"AAAaA,IAEbC,IACaC"}
+── extractedComments
+/*! twice */
+//! line
 ```

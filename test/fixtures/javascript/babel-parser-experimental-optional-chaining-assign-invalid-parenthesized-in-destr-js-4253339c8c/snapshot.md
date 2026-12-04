@@ -24,12 +24,6 @@ Program[0,14] sourceType="module"
 warning[1,2]:invalid-lhs warning[2,3]:invalid-lhs-optional-chaining
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

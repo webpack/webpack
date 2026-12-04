@@ -22,32 +22,8 @@ Program[0,12] sourceType="module"
 warning[11,12]:var-redeclaration
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
 throws: Identifier 'a' has already been declared (1:11)
-```
-
-## parses {"entry":"parseProgram","options":{}}: tree
-
-```
-Program[0,12] sourceType="module"
-  body[0]: VariableDeclaration[0,6] kind="let"
-    declarations: VariableDeclarator[4,5]
-      id: Identifier[4,5] name="a"
-  body[1]: VariableDeclaration[7,12] kind="let"
-    declarations: VariableDeclarator[11,12]
-      id: Identifier[11,12] name="a"
-```
-
-## parses {"entry":"parseProgram","options":{}}: errors
-
-```
-warning[11,12]:var-redeclaration
 ```

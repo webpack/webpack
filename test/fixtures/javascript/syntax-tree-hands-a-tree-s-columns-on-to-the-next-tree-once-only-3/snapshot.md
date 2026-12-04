@@ -24,12 +24,6 @@ ody[299998]: ExpressionStatement[599996,599998]
     expression: Identifier[599998,599999] name="a"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -83,9 +83,3 @@ Document[0,713]
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><style>.test{color:blue}.test2{color:green}#test{color:red}.test3 .test4{color:#000}.test5.test6{color:brown}.test5.test6 #test7{color:#ff0}</style><rect height="100" width="100" x="10" y="10" class="test"/><rect height="100" width="100" x="10" y="10" class="test test2"/><rect height="100" width="100" x="10" y="10" class="test  test2"/><rect height="100" width="100" x="10" y="10" id="test"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

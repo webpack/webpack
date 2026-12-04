@@ -55,12 +55,6 @@ Program[0,160] sourceType="module"
         property: Identifier[149,157] name="Infinity"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

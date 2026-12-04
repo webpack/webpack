@@ -25,19 +25,3 @@ warning[0,7]:expected-doctype-but-got-end-tag
 ```
 </head><?x>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: ProcessingInstruction[7,11] name="x"
-    childNodes[2]: Element[0,0] name="body"
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,7]:expected-doctype-but-got-end-tag
-```

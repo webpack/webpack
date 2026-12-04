@@ -28,12 +28,6 @@ Program[0,40] sourceType="module"
             arguments[1]: Identifier[37,38] name="h"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

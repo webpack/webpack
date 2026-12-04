@@ -54,12 +54,6 @@ Program[0,224] sourceType="module"
       exported: Identifier[217,220] name="tpl"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

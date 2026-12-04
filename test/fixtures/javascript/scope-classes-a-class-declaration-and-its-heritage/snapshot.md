@@ -21,12 +21,6 @@ Program[0,62] sourceType="module"
       callee: Identifier[52,59] name="Derived"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

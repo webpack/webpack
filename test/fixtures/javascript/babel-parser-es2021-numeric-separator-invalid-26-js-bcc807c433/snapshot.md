@@ -16,12 +16,6 @@ undefined
 error[2,5]:invalid-digit
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

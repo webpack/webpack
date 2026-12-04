@@ -20,12 +20,6 @@ Program[0,57] sourceType="module"
       consequent: BreakStatement[49,54]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

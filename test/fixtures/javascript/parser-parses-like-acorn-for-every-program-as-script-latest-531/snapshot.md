@@ -26,12 +26,6 @@ Program[0,37] sourceType="module"
 warning[27,32]:await-binding-identifier warning[27,32]:unexpected-reserved-word
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

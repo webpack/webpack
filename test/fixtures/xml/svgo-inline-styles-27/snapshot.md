@@ -39,9 +39,3 @@ Document[0,178]
 ```
 <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><style>path:not([fill=blue]){stroke:purple}</style><path d="M5 5h5" fill="red"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

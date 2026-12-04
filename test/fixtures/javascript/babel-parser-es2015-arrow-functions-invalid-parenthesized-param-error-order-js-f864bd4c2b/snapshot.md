@@ -16,12 +16,6 @@ undefined
 warning[1,2]:invalid-parenthesized-assignment error[11,15]:strict-with
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

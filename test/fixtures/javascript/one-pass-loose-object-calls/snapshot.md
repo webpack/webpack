@@ -100,12 +100,6 @@ Program[0,633] sourceType="module"
           callee: Identifier[616,628] name="returnsFresh"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

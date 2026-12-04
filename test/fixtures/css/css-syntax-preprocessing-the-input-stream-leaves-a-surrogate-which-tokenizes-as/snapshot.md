@@ -21,15 +21,3 @@ error[6,6]:eof-in-qualified-rule
 ```
 Dimension[0,6] name="�red" value=12 integer name[2,6] value[0,2]
 ```
-
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: tree
-
-```
-Dimension[0,6] name="�red" value=12 integer name[2,6] value[0,2]
-```
-
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: fields
-
-```
-Dimension[0,6] value=12 name="�red"
-```

@@ -13,12 +13,6 @@ Program[0,3] sourceType="module"
       callee: Identifier[0,1] name="a"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -53,10 +47,4 @@ throws: javascript syntax: the one-pass minify reads one source text and prints 
 
 ```
 a();
-```
-
-## prints {"print":"jsMinify","parse":{"spidermonkey":false},"format":{"ast":false,"spidermonkey":false,"code":true},"minimizer":{"extractComments":false,"asset":"a.js"}}: minimizer
-
-```
-{"extractedComments":[]}
 ```

@@ -407,12 +407,6 @@ Program[0,2489] sourceType="module"
               arguments: Literal[2466,2482] value="preservedClass" raw="\"preservedClass\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

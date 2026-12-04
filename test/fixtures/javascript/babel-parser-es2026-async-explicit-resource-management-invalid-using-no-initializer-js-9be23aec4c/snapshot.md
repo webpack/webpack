@@ -16,12 +16,6 @@ undefined
 error[36,37]:declaration-missing-initializer
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

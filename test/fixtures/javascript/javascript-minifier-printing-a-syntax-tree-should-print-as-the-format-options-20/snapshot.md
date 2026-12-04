@@ -18,12 +18,6 @@ Program[0,31] sourceType="module"
         elements[3]: Literal[23,30] value="'\"\"" raw="\"'\\\"\\\"\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,12 +25,6 @@ name="a"
     expression: Identifier[15992,15993] name="a"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

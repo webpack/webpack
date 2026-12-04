@@ -867,12 +867,6 @@ Program[0,5646] sourceType="module"
                 property: Identifier[5623,5638] name="toMatchSnapshot"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -29,12 +29,6 @@ Program[0,26] sourceType="module"
 warning[10,11]:param-dupe
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

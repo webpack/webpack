@@ -32,20 +32,3 @@ warning[0,16]:expected-doctype-but-got-start-tag warning[16,42]:unexpected-start
 ```
 <body foo="bar" yo="mama"></body>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,42] name="body" name[1,5] content[16,42] startTag[0,16]
-      attributes[0]: Attribute[6,15] name="foo" value="bar" name[6,9] value[11,14]
-      attributes[1]: Attribute[32,41] name="yo" value="mama" name[32,34] value[36,40]
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,16]:expected-doctype-but-got-start-tag warning[16,42]:unexpected-start-tag
-```

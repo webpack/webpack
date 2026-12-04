@@ -26,14 +26,3 @@ Document[0,0]
 ```
 <!DOCTYPE html><textarea></textarea>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes[0]: Doctype[0,15] name="html"
-  childNodes[1]: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[15,37] name="textarea" name[16,24] content[25,26] startTag[15,25] endTag[26,37]
-```

@@ -13,12 +13,6 @@ Program[0,41] sourceType="module"
       id: Identifier[4,40] name="ɵResourceLoaderImpl_BaseFactory"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

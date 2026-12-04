@@ -59,12 +59,6 @@ Program[0,178] sourceType="module"
               body: Identifier[167,172] name="Array"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

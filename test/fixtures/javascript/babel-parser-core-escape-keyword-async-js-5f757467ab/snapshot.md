@@ -13,12 +13,6 @@ Program[0,16] sourceType="module"
       callee: Identifier[1,11] name="async"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

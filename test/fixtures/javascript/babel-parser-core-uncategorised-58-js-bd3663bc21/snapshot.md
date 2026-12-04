@@ -9,9 +9,3 @@ comment[0,16|2,16|0,2]// end=17
 ```
 Program[0,17] sourceType="module"
 ```
-
-## parses: script
-
-```
-as the module
-```

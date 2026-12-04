@@ -26,12 +26,6 @@ Program[0,42] sourceType="module"
 warning[27,34]:multiple-defaults-in-switch
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

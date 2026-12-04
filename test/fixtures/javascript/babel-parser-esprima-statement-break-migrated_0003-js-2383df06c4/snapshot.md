@@ -17,12 +17,6 @@ Program[0,45] sourceType="module"
           label: Identifier[32,41] name="__proto__"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

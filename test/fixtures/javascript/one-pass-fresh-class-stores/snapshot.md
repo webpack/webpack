@@ -189,12 +189,6 @@ Program[0,1102] sourceType="module"
         property: Identifier[1093,1099] name="danger"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

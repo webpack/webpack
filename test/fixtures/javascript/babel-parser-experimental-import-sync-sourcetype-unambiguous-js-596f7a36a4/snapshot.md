@@ -26,7 +26,13 @@ Program[0,150] sourceType="module"
 warning[130,134]:unsupported-meta-property
 ```
 
-## parses: script
+## prints {"mode":"minify"}: code
+
+```
+throws: The only valid meta property for import is 'import.meta' (3:7)
+```
+
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,150] sourceType="script"
@@ -40,10 +46,4 @@ Program[0,150] sourceType="script"
         meta: Identifier[123,129] name="import"
         property: Identifier[130,134] name="sync"
       arguments: Literal[135,147] value="./foo.json" raw="\"./foo.json\""
-```
-
-## prints {"mode":"minify"}: code
-
-```
-throws: The only valid meta property for import is 'import.meta' (3:7)
 ```

@@ -16,26 +16,8 @@ undefined
 error[14,18]:strict-with
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
 throws: 'with' in strict mode (1:14)
-```
-
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: tree
-
-```
-undefined
-```
-
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: errors
-
-```
-error[14,18]:strict-with
 ```

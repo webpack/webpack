@@ -468,12 +468,6 @@ Program[0,2778] sourceType="module"
         argument: Identifier[2759,2775] name="__classEvalWrite"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

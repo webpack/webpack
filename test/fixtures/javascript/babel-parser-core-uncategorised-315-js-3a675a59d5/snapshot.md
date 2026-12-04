@@ -15,12 +15,6 @@ Program[0,44] sourceType="module"
       expression: Identifier[36,41] name="error"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

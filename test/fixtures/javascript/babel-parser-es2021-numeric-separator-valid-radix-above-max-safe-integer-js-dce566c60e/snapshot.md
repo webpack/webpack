@@ -16,12 +16,6 @@ Program[0,149] sourceType="module"
     expression: Literal[109,147] value=8.898608954481258e+25 raw="0o4_4633_4231_2214_6446_5553_0205_3161"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

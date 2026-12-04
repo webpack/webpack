@@ -148,12 +148,6 @@ Program[0,693] sourceType="module"
                 arguments: Literal[675,684] value="skipped" raw="\"skipped\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

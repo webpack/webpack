@@ -16,12 +16,6 @@ undefined
 error[0,4]:unterminated-string
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

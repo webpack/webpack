@@ -71,4 +71,6 @@ Stylesheet[61,523]
 
 ```
 /*! a rule that can only match through a name nothing uses *//*! ...and the selectors of a list that still can */.kept{margin:0}/*! ...while a name a functional pseudo holds is not one the rule needs */a:not(.gone){color:red}/*! an `@keyframes` under an unused name, and one under a used name */@keyframes stay-in{0%{opacity:0}}/*! a custom property nothing reads, beside one that is read */:root{--kept:blue}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/*! a rule that can only match through a name nothing uses */\n.gone { color: red }\n/*! ...and the selectors of a list that still can */\n.gone, .kept { margin: 0 }\n/*! ...while a name a functional pseudo holds is not one the rule needs */\na:not(.gone) { color: red }\n/*! an `@keyframes` under an unused name, and one under a used name */\n@keyframes gone-in { from { opacity: 0 } }\n@keyframes stay-in { from { opacity: 0 } }\n/*! a custom property nothing reads, beside one that is read */\n:root { --gone: red; --kept: blue }\n"],"names":[],"mappings":"iHAGA,yFAEA,6FAGA,gGAEA"}
 ```

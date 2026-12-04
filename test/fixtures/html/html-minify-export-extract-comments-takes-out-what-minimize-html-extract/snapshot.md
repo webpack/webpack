@@ -43,84 +43,61 @@ warning[13,16]:expected-doctype-but-got-start-tag
 
 ```
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":true}: minimizer
-
-```
-{"extractedComments":["<!--! one -->","<!-- @license two -->"]}
+── extractedComments
+<!--! one -->
+<!-- @license two -->
 ```
 
 ## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":"some"}: code
 
 ```
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":"some"}: minimizer
-
-```
-{"extractedComments":["<!--! one -->","<!-- @license two -->"]}
+── extractedComments
+<!--! one -->
+<!-- @license two -->
 ```
 
 ## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":"all"}: code
 
 ```
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":"all"}: minimizer
-
-```
-{"extractedComments":["<!--! one -->","<!-- plain -->","<!-- @license two -->"]}
+── extractedComments
+<!--! one -->
+<!-- plain -->
+<!-- @license two -->
 ```
 
 ## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":{"regexp":"license"}}: code
 
 ```
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":{"regexp":"license"}}: minimizer
-
-```
-{"extractedComments":["<!-- @license two -->"]}
+── extractedComments
+<!-- @license two -->
 ```
 
 ## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":"^!"}: code
 
 ```
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":"^!"}: minimizer
-
-```
-{"extractedComments":["<!--! one -->"]}
+── extractedComments
+<!--! one -->
 ```
 
 ## prints {"print":"htmlMinify","minimizer":{"extractComments":{"condition":{"regexp":"license"}},"asset":"a.html"}}: code
 
 ```
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":{"condition":{"regexp":"license"}},"asset":"a.html"}}: minimizer
-
-```
-{"extractedComments":["<!-- @license two -->"]}
+── extractedComments
+<!-- @license two -->
 ```
 
 ## prints {"print":"htmlMinify","minimizer":{"extractComments":true,"asset":"a.html"},"comments":"plain"}: code
 
 ```
 <p>a</p><!-- plain --><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":true,"asset":"a.html"},"comments":"plain"}: minimizer
-
-```
-{"extractedComments":["<!--! one -->","<!-- @license two -->"]}
+── extractedComments
+<!--! one -->
+<!-- @license two -->
 ```
 
 ## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"}}: code
@@ -129,34 +106,18 @@ warning[13,16]:expected-doctype-but-got-start-tag
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
 ```
 
-## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"}}: minimizer
-
-```
-{}
-```
-
 ## prints {"print":"htmlMinify","minimizer":{"extractComments":true,"asset":"a.html"},"extractComments":false}: code
 
 ```
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
 ```
 
-## prints {"print":"htmlMinify","minimizer":{"extractComments":true,"asset":"a.html"},"extractComments":false}: minimizer
-
-```
-{}
-```
-
 ## prints {"print":"htmlMinify","extractComments":{"fixture":"one"},"minimizer":{"extractComments":false,"asset":"a.html"},"check":{"fixture":"taken"}}: code
 
 ```
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
-## prints {"print":"htmlMinify","extractComments":{"fixture":"one"},"minimizer":{"extractComments":false,"asset":"a.html"},"check":{"fixture":"taken"}}: minimizer
-
-```
-{"extractedComments":["<!--! one -->"]}
+── extractedComments
+<!--! one -->
 ```
 
 ## prints {"print":"htmlMinify","extractComments":{"fixture":"one"},"minimizer":{"extractComments":false,"asset":"a.html"},"check":{"fixture":"taken"}}: check

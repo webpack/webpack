@@ -16,12 +16,6 @@ undefined
 error[33,38]:illegal-break-continue
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

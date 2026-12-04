@@ -27,21 +27,3 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[9,10]:invalid-processing
 ```
 <body><?a$><?b$><?good?></body>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,24] name="body" name[1,5] content[6,24] startTag[0,6]
-      childNodes[0]: Comment[6,11] value="?a$"
-      childNodes[1]: Comment[11,16] value="?b$"
-      childNodes[2]: ProcessingInstruction[16,24] name="good"
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,6]:expected-doctype-but-got-start-tag warning[9,10]:invalid-processing-instruction-target warning[14,15]:invalid-processing-instruction-target
-```

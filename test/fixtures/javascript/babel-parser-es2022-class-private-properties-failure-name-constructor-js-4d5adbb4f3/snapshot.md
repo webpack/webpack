@@ -16,12 +16,6 @@ undefined
 error[14,26]:constructor-class-private-field
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

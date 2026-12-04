@@ -29,7 +29,6 @@ const {
 	snapshotText,
 	syntaxTreeText,
 	tokenText,
-	treeLines,
 	unexplained,
 	unlessOverflow,
 	walkLine
@@ -230,14 +229,13 @@ const skipOptions = (options) => {
  * @template T
  * @typedef {object} CssEntryParts
  * @property {(source: string, pos: number, options: CssParseOptions) => T} parse the call
- * @property {(result: T) => number[]} roots the nodes it returned, which the tree and `fields` read from
+ * @property {(result: T) => number[]} roots the nodes it returned, which the tree reads from
  * @property {(result: T) => string=} tree its tree, when the roots alone don't tell its shape
  */
 
 /**
  * A `parseA*` entry point's read: the tree of what it returned, then its parse
- * errors; under `visit`, each comment token it reads is logged, and under
- * `fields`, each node it returned, before the tree reads again.
+ * errors; under `visit`, each comment token it reads is logged.
  * @template T
  * @param {CssEntryParts<T>} parts how to call it and read what it returns
  * @returns {ParseEntry} the entry
@@ -245,8 +243,7 @@ const skipOptions = (options) => {
 const parseEntry = ({ parse, roots, tree: treeOf }) => ({
 	records: true,
 	positions: true,
-	trees: true,
-	read: (source, options, log, { pos, fields }) => {
+	read: (source, options, log, { pos }) => {
 		/** @type {string[]} */
 		const errors = [];
 		/** @type {CssParseOptions} */
@@ -263,12 +260,7 @@ const parseEntry = ({ parse, roots, tree: treeOf }) => ({
 			};
 		}
 		const result = parse(source, pos, given);
-		const tree =
-			fields === undefined || result === undefined
-				? undefined
-				: treeLines(parser, roots(result), fields);
-		/** @type {[string, string][]} */
-		const values = [
+		return [
 			[
 				"tree",
 				result === undefined
@@ -279,10 +271,6 @@ const parseEntry = ({ parse, roots, tree: treeOf }) => ({
 			],
 			["errors", errors.join(" ")]
 		];
-		if (fields !== undefined) {
-			values.push(["fields", tree === undefined ? "" : tree]);
-		}
-		return values;
 	}
 });
 

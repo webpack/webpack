@@ -16,12 +16,6 @@ undefined
 error[16,16]:missing-unicode-escape
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

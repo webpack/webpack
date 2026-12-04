@@ -16,12 +16,6 @@ undefined
 error[11,16]:unexpected-lexical-declaration
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -37,12 +37,6 @@ Program[0,86] sourceType="module"
               right: Identifier[75,84] name="TypeError"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

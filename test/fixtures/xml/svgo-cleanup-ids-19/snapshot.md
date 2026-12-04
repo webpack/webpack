@@ -62,9 +62,3 @@ Document[0,530]
 ```
 <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><style/><linearGradient gradientUnits="userSpaceOnUse" id="file-name_svg__file-name_svg__original-id" x1="12" x2="33" y1="-1" y2="46"><stop offset="0" stop-color="#6b5aed" stop-opacity="0"/><stop offset="1" stop-color="#6b5aed"/></linearGradient></defs><path d="M46 24a21.9 21.9" fill="url(#file-name_svg__file-name_svg__original-id)"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

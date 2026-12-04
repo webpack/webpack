@@ -84,12 +84,6 @@ Program[0,346] sourceType="module"
                   quasis: TemplateElement[338,339] value={"raw":"x","cooked":"x"} tail
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -13,12 +13,6 @@ Program[0,36] sourceType="module"
     source: Literal[23,34] value="Confucius" raw="\"Confucius\""
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,12 +16,6 @@ undefined
 error[9,9]:unterminated-reg-exp
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

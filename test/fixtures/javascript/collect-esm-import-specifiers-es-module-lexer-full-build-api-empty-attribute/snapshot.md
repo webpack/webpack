@@ -12,12 +12,6 @@ Program[0,21] sourceType="module"
     source: Literal[7,12] value="pkg" raw="'pkg'"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

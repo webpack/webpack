@@ -50,12 +50,6 @@ Program[0,172] sourceType="module"
       arguments: Identifier[160,169] name="converted"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

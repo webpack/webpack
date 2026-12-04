@@ -16,14 +16,8 @@ Stylesheet[0,3]
 error[3,3]:eof-in-qualified-rule
 ```
 
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: tree
+## parses {"entry":"parseAListOfComponentValues"}: tree
 
 ```
 Ident[0,3] value="a\ud800b"
-```
-
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: fields
-
-```
-Ident[0,3] value="a\ud800b" name=""
 ```

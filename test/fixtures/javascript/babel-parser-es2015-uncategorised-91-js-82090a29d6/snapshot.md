@@ -12,12 +12,6 @@ Program[0,15] sourceType="module"
     source: Literal[7,15] value="jquery" raw="\"jquery\""
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

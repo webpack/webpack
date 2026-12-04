@@ -17,19 +17,3 @@ Document[0,14]
 ```
 <root>x</root>
 ```
-
-## parses {"fields":["rangeOf:content","rangeOf:endTag"]}: tree
-
-```
-Document[0,14]
-  childNodes: Element[0,14] name="root" name[1,5] content[6,14] startTag[0,6]
-    childNodes: Text[6,7] value="x"
-```
-
-## parses {"fields":["rangeOf:content","rangeOf:endTag"]}: fields
-
-```
-Document[0,14] rangeOf:content=null rangeOf:endTag=null
-  Element[0,14] rangeOf:content=[6,14] rangeOf:endTag=null
-    Text[6,7] rangeOf:content=null rangeOf:endTag=null
-```

@@ -49,12 +49,6 @@ Program[0,163] sourceType="module"
           elements[3]: Identifier[154,158] name="live"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

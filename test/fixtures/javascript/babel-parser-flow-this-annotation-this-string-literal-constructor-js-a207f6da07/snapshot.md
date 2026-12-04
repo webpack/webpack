@@ -16,12 +16,6 @@ undefined
 error[26,30]:unexpected-keyword
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

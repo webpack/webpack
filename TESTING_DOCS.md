@@ -89,13 +89,12 @@ Directories come first, in alphabetical order, then the individual files worth t
     - `"print": "<name>"` picks the printer: `process` (the default), `processAsync` or the language's minimizer (`cssMinify`, `htmlMinify`, `xmlMinify`, `jsMinify`).
     - `"visit"` takes a visit spec (below) and fires its visitors during a `process` or `processAsync` print.
     - `"minimizer": { "extractComments"?, "sourceMap"?, "buffer"?, "asset"? }` sets the minimizer's other arguments: its `extractComments` argument, an input source map read from a file in the fixture's directory, a `Buffer` asset, and the asset's name (`index.<ext>` by default).
-    - The snapshot holds the code (or `throws: …`) as `code`, then what the minimizer returned beside it: with `minimizer` set, everything, as JSON, as `minimizer`, so an absent list differs from an empty one; otherwise only the non-empty warnings, errors and extracted comments, as `reports`. The `visit` log (`visits`) and a recording renderer's offers (`offers`) come last.
-  - `parse.json` — extra calls, each `{ "entry"?, "options"?, "visit"?, "pos"?, "fields"? }`. Each runner's `ENTRIES` lists the entry names; an unknown name or key, or a key the entry does not take, throws.
+    - The snapshot holds the code (or `throws: …`) as `code`, followed by each non-empty value the print returned beside it under a `── <key>` line: with `print` naming the minimizer, every key (a source map among them); otherwise the warnings, errors and extracted comments. The `visit` log (`visits`) and a recording renderer's offers (`offers`) come last.
+  - `parse.json` — extra calls, each `{ "entry"?, "options"?, "visit"?, "pos"?, "check"? }`. Each runner's `ENTRIES` lists the entry names; an unknown name or key, or a key the entry does not take, throws.
     - `entry` is the public entry point by name; the document parse where absent.
     - `options` are its JSON options. A CSS `skip.types` lists `NodeType` names, which `buildSkipSet` turns into the skip set.
     - `pos` is the offset to start reading at.
     - `"visit": true` logs the entry's callbacks as one more snapshot entry, `callbacks`.
-    - `fields` logs reads made through `A` on every node the entry returns, as one more entry, `fields`.
     - On `SourceProcessor`, `"visit"` takes a visit spec instead: `{ "types"?, "fields"?, "exit"?, "at"? }`. It names the `NodeType`s to visit, the reads to log on each enter, and whether exits are logged. `at` lists actions, each `{ "type", "on"?, "name"?, "source"? (a prefix), "index"?, "do", "with"? }`, where `do` is `skipChildren`, `stop`, `remove` or `replace` (`with` is the text).
     - A read is `name`, `value`, `source`, `range`, `loc` or `childCount`; on a path also `index` or `parent`; or `flag:<Flag>`, `fieldCount:<Field>`, or `rangeOf`, `startOf`, `endOf`, `textOf` or `sourceOf` followed by `:<Part>`.
   - `snapshot.md` — the fixture's snapshot entries, which the runner writes ([Snapshot entries](#snapshot-entries)); never edit it by hand, run with `-u`.
@@ -121,24 +120,20 @@ Every value an invariants runner snapshots goes in the fixture's own `snapshot.m
 - `--ci` fails on a changed, new or stale entry; a run without either writes new entries only.
 - The file is Markdown, not Jest's `.snap`, as `-u` deletes a `.snap` file no test file maps to. Prettier and cspell leave it out, and git keeps its line endings.
 
-An empty value is not written: a missing entry reads as empty, and a value that becomes non-empty fails `--ci` as a new snapshot. One label means the same thing in every language:
+An empty value is not written: a missing entry reads as empty, and a value that becomes non-empty fails `--ci` as a new snapshot. A `parse.json` run's `tree` or `errors` equal to the default parse's is not written either. Each tree line also checks that the reads it leaves out (`range`, `loc`, `source`, `childCount`, and `startOf`/`endOf` of each part) agree with the ones it shows. One label means the same thing in every language:
 
-| Label       | Written by                                    | Holds                                                                         |
-| :---------- | :-------------------------------------------- | :---------------------------------------------------------------------------- |
-| `tokens`    | `tokenizes`, a tokenizer run                  | the [token line](#token-lines)                                                |
-| `tree`      | `parses`, a parse run                         | the [tree lines](#tree-lines)                                                 |
-| `errors`    | `parses`, a parse run                         | the parse errors, `severity[start,end]:code` each                             |
-| `script`    | `parses` (JavaScript modules)                 | the tree read as a script, or `as the module` where only `sourceType` differs |
-| `estree`    | a JavaScript `parse` run                      | the ESTree object `parse` returns                                             |
-| `fields`    | a run with `fields`                           | each returned node's reads, one per line, indented by depth                   |
-| `answer`    | an HTML attribute-value run                   | what the value parser returns, as JSON                                        |
-| `visits`    | a `SourceProcessor` run, a print with `visit` | the visit log                                                                 |
-| `callbacks` | a run with `"visit": true`                    | the callbacks the entry made                                                  |
-| `code`      | `prints`                                      | the printed code                                                              |
-| `minimizer` | a print with `minimizer`                      | everything the minimizer returned beside the code, as JSON                    |
-| `reports`   | a minimizer print without `minimizer`         | its non-empty warnings, errors and extracted comments                         |
-| `check`     | a run or print with `check`                   | what the `check` export returns, as JSON                                      |
-| `offers`    | a print with a recording renderer             | what the renderer was offered                                                 |
+| Label       | Written by                                    | Holds                                                    |
+| :---------- | :-------------------------------------------- | :------------------------------------------------------- |
+| `tokens`    | `tokenizes`, a tokenizer run                  | the [token line](#token-lines)                           |
+| `tree`      | `parses`, a parse run                         | the [tree lines](#tree-lines)                            |
+| `errors`    | `parses`, a parse run                         | the parse errors, `severity[start,end]:code` each        |
+| `estree`    | a JavaScript `parse` run                      | the ESTree object `parse` returns                        |
+| `answer`    | an HTML attribute-value run                   | what the value parser returns, as JSON                   |
+| `visits`    | a `SourceProcessor` run, a print with `visit` | the visit log                                            |
+| `callbacks` | a run with `"visit": true`                    | the callbacks the entry made                             |
+| `code`      | `prints`                                      | the printed code, then what the print returned beside it |
+| `check`     | a run or print with `check`                   | what the `check` export returns, as JSON                 |
+| `offers`    | a print with a recording renderer             | what the renderer was offered                            |
 
 A value whose code threw holds `throws: <message>` under the label it would have had.
 

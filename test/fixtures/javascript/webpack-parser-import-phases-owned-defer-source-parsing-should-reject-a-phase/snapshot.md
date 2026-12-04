@@ -22,12 +22,6 @@ Program[0,23] sourceType="module"
 warning[10,16]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

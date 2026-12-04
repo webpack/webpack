@@ -95,12 +95,6 @@ Program[0,447] sourceType="module"
       callee: Identifier[435,443] name="shadowed"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,12 +16,6 @@ Program[0,36] sourceType="module"
       right: Identifier[28,34] name="struct"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

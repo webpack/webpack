@@ -16,12 +16,6 @@ undefined
 error[1,6]:duplicate-reg-exp-flags
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

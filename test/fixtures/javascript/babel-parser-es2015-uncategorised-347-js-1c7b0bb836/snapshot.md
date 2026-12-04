@@ -25,12 +25,6 @@ Program[0,29] sourceType="module"
 warning[18,19]:bad-setter-arity
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

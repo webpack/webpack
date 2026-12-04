@@ -14,12 +14,6 @@ Program[0,15] sourceType="module"
       arguments: Identifier[9,13] name="next"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

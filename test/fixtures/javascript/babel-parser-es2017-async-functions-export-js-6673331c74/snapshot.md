@@ -18,12 +18,6 @@ Program[0,70] sourceType="module"
       body: BlockStatement[67,69]
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

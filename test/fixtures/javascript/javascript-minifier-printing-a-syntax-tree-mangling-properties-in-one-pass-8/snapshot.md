@@ -221,12 +221,6 @@ Program[0,691] sourceType="module"
                 property: Identifier[683,686] name="zSt"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

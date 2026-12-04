@@ -25,12 +25,6 @@ Program[0,54] sourceType="module"
                   argument: Identifier[43,50] name="promise"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

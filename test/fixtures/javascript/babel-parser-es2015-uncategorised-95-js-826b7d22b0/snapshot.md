@@ -20,12 +20,6 @@ Program[0,56] sourceType="module"
     source: Literal[48,56] value="crypto" raw="\"crypto\""
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

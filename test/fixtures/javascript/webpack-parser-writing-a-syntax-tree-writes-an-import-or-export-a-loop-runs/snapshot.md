@@ -16,12 +16,6 @@ undefined
 error[9,15]:unexpected-import-export
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

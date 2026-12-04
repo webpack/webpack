@@ -231,12 +231,6 @@ Program[0,892] sourceType="module"
         callee: Identifier[881,887] name="nested"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

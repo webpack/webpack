@@ -481,12 +481,6 @@ Program[0,2887] sourceType="module"
               arguments: Literal[2875,2880] value="ran" raw="\"ran\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

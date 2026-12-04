@@ -27,12 +27,6 @@ Program[0,75] sourceType="module"
         property: Identifier[71,75] name="trim"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

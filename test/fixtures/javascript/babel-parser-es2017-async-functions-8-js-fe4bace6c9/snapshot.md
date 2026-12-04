@@ -19,12 +19,6 @@ Program[0,40] sourceType="module"
         arguments: Literal[24,38] value="../lang/task" raw="'../lang/task'"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

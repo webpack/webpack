@@ -30,12 +30,6 @@ Program[0,38] sourceType="module"
 warning[19,25]:delete-private-field
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

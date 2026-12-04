@@ -26,16 +26,6 @@ warning[0,7]:expected-doctype-but-got-end-tag
 </body></html>
 ```
 
-## parses {"options":{"fragmentContext":"html","scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-    childNodes[2]: Comment[7,17] value="abc"
-```
-
 ## parses {"options":{"fragmentContext":"html","scripting":true}}: errors
 
 ```

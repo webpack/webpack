@@ -97,9 +97,3 @@ Document[0,602]
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><clipPath id="a"><circle cx="25" cy="15" r="10"/></clipPath><filter id="b"><feColorMatrix type="saturate"/></filter><g filter="url(#b)"><g clip-path="url(#a)"><circle cx="30" cy="10" id="c1" r="10" fill="#ff0"/></g></g><g style="filter:url(#b)"><g clip-path="url(#a)"><circle cx="20" cy="10" id="c2" r="10" fill="blue"/></g></g><circle cx="25" cy="15" r="10" fill="none" stroke="#000" stroke-width=".1"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

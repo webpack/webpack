@@ -24,13 +24,7 @@
 		}
 	},
 	{
-		"pos": 27,
-		"fields": [
-			"name",
-			"range",
-			"fieldCount:attributes",
-			"sourceOf:startTag"
-		]
+		"pos": 27
 	},
 	{
 		"entry": "SourceProcessor",

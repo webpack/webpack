@@ -66,12 +66,6 @@ Program[0,222] sourceType="module"
         argument: Identifier[215,219] name="copy"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

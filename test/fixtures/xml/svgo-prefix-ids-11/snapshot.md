@@ -48,9 +48,3 @@ Document[0,267]
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><linearGradient id="fill"/><linearGradient id="stroke"/><rect height="100" width="100" fill="url(#fill)" stroke="url(#stroke)" x="10" y="10"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

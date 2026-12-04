@@ -20,12 +20,6 @@ Program[0,33] sourceType="module"
           alternate: YieldExpression[27,32]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

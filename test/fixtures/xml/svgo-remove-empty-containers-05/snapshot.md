@@ -48,9 +48,3 @@ Document[0,248]
 ```
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg"><mask id="testMask"/><path d="M100 100H350V250H100" fill="green"/><path d="M100 100H350V250H100" fill="red" mask="url(#testMask)"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

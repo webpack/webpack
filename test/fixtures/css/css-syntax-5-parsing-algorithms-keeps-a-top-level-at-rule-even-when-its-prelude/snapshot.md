@@ -22,7 +22,7 @@ Stylesheet[0,12]
 @x}y;@z{}
 ```
 
-## parses {"entry":"parseAStylesheetsContents","fields":["name","source","childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules"]}: tree
+## parses {"entry":"parseAStylesheetsContents"}: tree
 
 ```
 AtRule[0,6] name="x" name[1,2]
@@ -31,15 +31,4 @@ AtRule[0,6] name="x" name[1,2]
   prelude[2]: Whitespace[4,5] value=" "
   prelude[3]: Ident[5,6] value="y"
 AtRule[8,12] name="z" name[9,10] block[10,12]
-```
-
-## parses {"entry":"parseAStylesheetsContents","fields":["name","source","childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules"]}: fields
-
-```
-AtRule[0,6] name="x" source="@x } y" childCount=4 fieldCount:prelude=4 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
-  Whitespace[2,3] name="" source=" " childCount=0 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
-  RightCurlyBracket[3,4] name="" source="}" childCount=0 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
-  Whitespace[4,5] name="" source=" " childCount=0 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
-  Ident[5,6] name="" source="y" childCount=0 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
-AtRule[8,12] name="z" source="@z{}" childCount=0 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
 ```

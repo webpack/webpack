@@ -100,12 +100,6 @@ Program[0,539] sourceType="module"
         callee: Identifier[523,534] name="computedKey"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

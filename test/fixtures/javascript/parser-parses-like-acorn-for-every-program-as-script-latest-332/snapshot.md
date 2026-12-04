@@ -16,12 +16,6 @@ undefined
 error[27,32]:unexpected-super
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

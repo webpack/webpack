@@ -16,16 +16,16 @@ Program[0,8] sourceType="module"
           argument: Identifier[7,8] name="b"
 ```
 
-## parses: script
+## prints {"mode":"minify"}: code
+
+```
+a< !--b;
+```
+
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,8] sourceType="script"
   body: ExpressionStatement[0,1]
     expression: Identifier[0,1] name="a"
-```
-
-## prints {"mode":"minify"}: code
-
-```
-a< !--b;
 ```

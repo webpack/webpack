@@ -16,12 +16,6 @@ undefined
 error[11,22]:constructor-is-generator
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

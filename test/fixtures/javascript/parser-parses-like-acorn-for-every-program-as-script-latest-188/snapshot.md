@@ -15,7 +15,13 @@ Program[0,12] sourceType="module"
         argument: Literal[10,11] value=1 raw="1"
 ```
 
-## parses: script
+## prints {"mode":"minify"}: code
+
+```
+x=await 1;
+```
+
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,12] sourceType="script"
@@ -25,10 +31,4 @@ Program[0,12] sourceType="script"
       right: Identifier[4,9] name="await"
   body[1]: ExpressionStatement[10,12]
     expression: Literal[10,11] value=1 raw="1"
-```
-
-## prints {"mode":"minify"}: code
-
-```
-x=await 1;
 ```

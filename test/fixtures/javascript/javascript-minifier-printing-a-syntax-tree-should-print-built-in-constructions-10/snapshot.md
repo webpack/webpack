@@ -56,12 +56,6 @@ Program[0,118] sourceType="module"
         alternate: ArrayExpression[116,118]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

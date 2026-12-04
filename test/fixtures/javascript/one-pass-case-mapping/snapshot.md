@@ -77,12 +77,6 @@ Program[0,241] sourceType="module"
           property: Identifier[225,236] name="toLowerCase"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

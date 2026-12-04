@@ -31,12 +31,6 @@ Program[0,115] sourceType="module"
       arguments[2]: Identifier[108,114] name="dropMe"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

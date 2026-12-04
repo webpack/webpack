@@ -234,12 +234,6 @@ Program[0,1090] sourceType="module"
           property: Identifier[1081,1085] name="join"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

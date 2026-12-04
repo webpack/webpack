@@ -12,12 +12,6 @@ Program[0,19] sourceType="module"
     expression: Literal[0,18] raw="/[\\p{RGI_Emoji}]/v"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

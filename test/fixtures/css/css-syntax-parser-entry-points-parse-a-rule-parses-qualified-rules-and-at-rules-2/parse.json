@@ -1,17 +1,5 @@
 [
 	{
-		"entry": "parseARule",
-		"fields": [
-			"name",
-			"source",
-			"childCount",
-			"fieldCount:prelude",
-			"fieldCount:value",
-			"fieldCount:declarations",
-			"fieldCount:rules",
-			"rangeOf:block",
-			"startOf:block",
-			"endOf:block"
-		]
+		"entry": "parseARule"
 	}
 ]

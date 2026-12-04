@@ -16,12 +16,6 @@ undefined
 error[20,29]:static-prototype
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

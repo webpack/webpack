@@ -24,12 +24,6 @@ Program[0,80022] sourceType="module"
       exported: Identifier[80018,80019] name="a"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

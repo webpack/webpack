@@ -17,12 +17,6 @@ Program[0,28] sourceType="module"
       arguments[1]: Literal[20,27] value=2.25e+30 raw="2.25e30"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

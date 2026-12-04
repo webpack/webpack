@@ -77,12 +77,6 @@ Program[0,450] sourceType="module"
         callee: Identifier[432,445] name="dropsTryCatch"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

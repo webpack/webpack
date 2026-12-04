@@ -16,12 +16,6 @@ undefined
 warning[5,6]:unexpected-numeric-separator error[6,7]:number-identifier
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

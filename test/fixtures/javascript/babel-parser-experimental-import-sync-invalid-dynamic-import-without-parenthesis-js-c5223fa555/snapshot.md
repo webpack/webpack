@@ -16,12 +16,6 @@ undefined
 warning[7,11]:unsupported-meta-property error[16,17]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -79,9 +79,3 @@ Document[0,666]
 ```
 <svg viewBox="-5 -5 300 300" xmlns="http://www.w3.org/2000/svg"><style>path.lg{filter:url(#blurMe)}</style><filter id="blurMe" x=".1"><feGaussianBlur stdDeviation="5"/></filter><path d="M0 0h100v80H0z" fill="red" filter="url(#blurMe)"/><path d="M200 0h100v80h-100z" fill="red" filter="url(#blurMe)"/><path d="M0 100h100v80H0z" fill="red" style="filter:url(#blurMe)"/><path d="M200 100h100v80h-100z" fill="red" style="filter:url(#blurMe)"/><path d="M0 200h100v80H0z" fill="red" class="lg"/><path d="M200 200h100v80h-100z" fill="red" class="lg"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

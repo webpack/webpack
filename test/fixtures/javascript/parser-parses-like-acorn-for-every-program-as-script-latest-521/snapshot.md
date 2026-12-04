@@ -16,12 +16,6 @@ undefined
 warning[18,27]:duplicate-proto warning[1,2]:invalid-lhs error[15,16]:invalid-lhs
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

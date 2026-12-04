@@ -16,12 +16,6 @@ undefined
 warning[6,10]:strict-eval-arguments-binding error[45,50]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

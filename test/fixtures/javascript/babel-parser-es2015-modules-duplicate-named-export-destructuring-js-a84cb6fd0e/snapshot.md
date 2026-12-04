@@ -160,12 +160,6 @@ Program[0,523] sourceType="module"
         init: Identifier[518,521] name="bar"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

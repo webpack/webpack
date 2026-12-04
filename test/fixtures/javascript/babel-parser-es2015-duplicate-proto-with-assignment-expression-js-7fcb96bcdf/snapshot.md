@@ -29,12 +29,6 @@ Program[0,49] sourceType="module"
 warning[21,30]:duplicate-proto
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -12,12 +12,6 @@ Program[0,5] sourceType="module"
     expression: Literal[0,4] raw="/a/u"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,12 +16,6 @@ undefined
 error[14,21]:invalid-code-point
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,12 +26,6 @@ Program[0,51] sourceType="module"
 warning[39,43]:module-attributes-with-duplicate-keys
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

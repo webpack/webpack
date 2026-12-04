@@ -24,12 +24,6 @@ t[537,549]
       arguments[1]: Literal[545,547] value=39 raw="39"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -84,23 +78,6 @@ var s="\ud800";call(s,0);call(s,1);call(s,2);call(s,3);call(s,4);call(s,5);call(
 #25 s
 #50 call
 #75 s
-```
-
-## parses {"entry":"parseProgram","check":{"fixture":"lengths"}}: tree
-
-```
-length 9384, sha256 19997f283a753b5f
-Program[0,550] sourceType="module"
-  body[0]: VariableDeclaration[27,39] kind="var"
-    declarations: VariableDeclarator[31,38]
-      id: Identifier[31,32] name="s"
-      init: Literal[35,38] value="\
-…
-t[537,549]
-    expression: CallExpression[537,548]
-      callee: Identifier[537,541] name="call"
-      arguments[0]: Identifier[542,543] name="s"
-      arguments[1]: Literal[545,547] value=39 raw="39"
 ```
 
 ## parses {"entry":"parseProgram","check":{"fixture":"lengths"}}: check

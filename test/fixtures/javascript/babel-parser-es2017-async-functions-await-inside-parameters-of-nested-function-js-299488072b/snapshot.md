@@ -16,12 +16,6 @@ undefined
 warning[42,47]:await-not-in-async-context warning[42,47]:unexpected-reserved-word error[48,49]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

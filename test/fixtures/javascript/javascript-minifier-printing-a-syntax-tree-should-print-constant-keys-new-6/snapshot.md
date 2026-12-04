@@ -85,12 +85,6 @@ Program[0,250] sourceType="module"
               elements: Literal[246,247] value=1 raw="1"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

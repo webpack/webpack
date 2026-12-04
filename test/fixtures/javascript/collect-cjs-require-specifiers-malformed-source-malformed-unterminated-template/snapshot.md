@@ -16,12 +16,6 @@ undefined
 error[27,30]:unterminated-template
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

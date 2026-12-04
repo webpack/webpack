@@ -16,12 +16,6 @@ Program[0,19] sourceType="module"
         callee: Identifier[13,19] name="RegExp"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

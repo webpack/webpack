@@ -29,12 +29,6 @@ Program[0,49] sourceType="module"
 warning[36,39]:var-redeclaration warning[36,39]:duplicate-export
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

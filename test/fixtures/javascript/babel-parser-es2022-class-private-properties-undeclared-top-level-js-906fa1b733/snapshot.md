@@ -16,12 +16,6 @@ undefined
 error[15,20]:invalid-private-field-resolution
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

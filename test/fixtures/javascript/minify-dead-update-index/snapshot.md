@@ -553,12 +553,6 @@ Program[0,3316] sourceType="module"
                     elements: Literal[3288,3306] value="second-chunk-ran" raw="\"second-chunk-ran\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

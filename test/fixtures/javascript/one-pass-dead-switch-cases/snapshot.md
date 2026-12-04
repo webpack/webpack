@@ -191,12 +191,6 @@ Program[0,1023] sourceType="module"
       callee: Identifier[1013,1019] name="caught"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

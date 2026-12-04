@@ -90,4 +90,6 @@ Stylesheet[69,552]
 
 ```
 @document url(https://a.test/){.a{color:red}.b{color:blue}}@-moz-document url-prefix(){.c{color:green}}.d{mask-border:initial}.e{text-emphasis:initial}.f{background:repeating-radial-gradient(red 0%,blue)}.g{background:cross-fade(url(a.png) 50%,url(b.png))}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* The two at-rules that carry a vendor spelling and still gather. */\n@document url(\"https://a.test/\") {\n\t.a { color: red }\n}\n@document url(\"https://a.test/\") {\n\t.b { color: blue }\n}\n@-moz-document url-prefix() {\n\t.c { color: green }\n}\n\n/* Shorthands whose initial keyword is the whole value. */\n.d { mask-border: initial }\n.e { text-emphasis: initial }\n\n/* The gradient and image functions the tables name but nothing spells. */\n.f { background: repeating-radial-gradient(red 0%, blue 100%) }\n.g { background: cross-fade(url(a.png) 50%, url(b.png)) }\n"],"names":[],"mappings":"AACA,2DAMA,4CAKA,uBACA,yBAGA,qDACA"}
 ```

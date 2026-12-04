@@ -20,12 +20,6 @@ Program[0,12] sourceType="module"
 warning[0,3]:unexpected-new-target
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

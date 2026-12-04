@@ -16,12 +16,6 @@ undefined
 error[9,12]:export-binding-is-string
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

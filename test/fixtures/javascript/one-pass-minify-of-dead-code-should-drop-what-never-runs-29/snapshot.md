@@ -58,12 +58,6 @@ Program[0,228] sourceType="module"
         consequent: ContinueStatement[217,225]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -117,12 +117,6 @@ Program[0,450] sourceType="module"
         arguments[1]: Literal[441,446] value=false raw="false"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

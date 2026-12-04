@@ -344,12 +344,6 @@ Program[0,992] sourceType="module"
       callee: Identifier[981,988] name="dropped"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

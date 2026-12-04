@@ -32,12 +32,6 @@ Program[0,90] sourceType="module"
               right: Identifier[82,88] name="Object"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

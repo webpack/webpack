@@ -12,9 +12,3 @@ Program[0,3] sourceType="module"
   body[1]: EmptyStatement[1,2]
   body[2]: EmptyStatement[2,3]
 ```
-
-## parses: script
-
-```
-as the module
-```

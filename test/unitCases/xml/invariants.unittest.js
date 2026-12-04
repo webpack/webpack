@@ -15,7 +15,6 @@ const {
 	snapshotText,
 	syntaxTreeText,
 	tokenText,
-	treeLines,
 	unexplained,
 	unlessOverflow,
 	walkLine
@@ -64,8 +63,7 @@ const tokenLine = (source, pos = 0, log = undefined) =>
 const ENTRIES = {
 	parseHtml: {
 		positions: true,
-		trees: true,
-		read: (source, options, log, { pos, fields }) => {
+		read: (source, options, log, { pos }) => {
 			/** @type {string[]} */
 			const errors = [];
 			const document = parseHtml(source, pos, {
@@ -75,15 +73,10 @@ const ENTRIES = {
 					errors.push(tokenText(severity, [start, end], `:${code}`));
 				}
 			});
-			/** @type {[string, string][]} */
-			const values = [
+			return [
 				["tree", syntaxTreeText(parser, [document])],
 				["errors", errors.join(" ")]
 			];
-			if (fields !== undefined) {
-				values.push(["fields", treeLines(parser, [document], fields)]);
-			}
-			return values;
 		}
 	},
 	tokenizeXml: {

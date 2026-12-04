@@ -20,30 +20,8 @@ Program[0,23] sourceType="module"
 warning[7,12]:defer-import-requires-namespace
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
 throws: 'import defer' can only be used with namespace imports ('import defer * as identifierName from ...'). (1:7)
-```
-
-## parses {"entry":"parseProgram","options":{}}: tree
-
-```
-Program[0,23] sourceType="module"
-  body: ImportDeclaration[0,23] phase="defer"
-    specifiers: ImportDefaultSpecifier[13,14]
-      local: Identifier[13,14] name="a"
-    source: Literal[20,23] value="x" raw="\"x\""
-```
-
-## parses {"entry":"parseProgram","options":{}}: errors
-
-```
-warning[7,12]:defer-import-requires-namespace
 ```

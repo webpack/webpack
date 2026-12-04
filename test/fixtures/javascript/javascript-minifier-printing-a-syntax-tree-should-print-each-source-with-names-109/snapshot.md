@@ -19,12 +19,6 @@ Program[0,41] sourceType="module"
         expression: Literal[29,38] value="use asm" raw="'use asm'"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

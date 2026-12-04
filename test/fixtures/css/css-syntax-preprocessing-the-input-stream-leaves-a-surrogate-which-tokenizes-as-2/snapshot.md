@@ -21,15 +21,3 @@ error[8,8]:eof-in-qualified-rule
 ```
 Url[0,8] value="a�b" value[4,7]
 ```
-
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: tree
-
-```
-Url[0,8] value="a�b" value[4,7]
-```
-
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: fields
-
-```
-Url[0,8] value="a�b" name=""
-```

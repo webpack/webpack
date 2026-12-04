@@ -12,12 +12,6 @@ Program[0,29] sourceType="module"
     expression: Literal[0,28] raw="/\\p{Extended_Pictographic}/u"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

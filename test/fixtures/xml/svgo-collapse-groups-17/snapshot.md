@@ -48,9 +48,3 @@ Document[0,333]
 ```
 <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg"><filter id="a"><feGaussianBlur stdDeviation="1"/></filter><g style="filter:url(#a)" transform="matrix(.6875 0 0 .6875 20.34375 66.34375)"><path d="M33.346591-83.471591-10.744318-36.471591-10.49989-32.5"/></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

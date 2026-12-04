@@ -26,12 +26,6 @@ Program[0,23] sourceType="module"
 warning[12,15]:bad-setter-rest-parameter
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

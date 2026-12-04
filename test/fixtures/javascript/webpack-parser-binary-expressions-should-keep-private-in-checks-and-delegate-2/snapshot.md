@@ -16,12 +16,6 @@ undefined
 error[32,34]:private-in-expected-in
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

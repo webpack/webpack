@@ -26,20 +26,3 @@ warning[0,26]:expected-doctype-but-got-start-tag
 ```
 <body foo=bar yo=mama></body>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,33] name="body" name[1,5] content[26,26] startTag[0,26] endTag[26,33]
-      attributes[0]: Attribute[6,15] name="foo" value="bar" name[6,9] value[11,14]
-      attributes[1]: Attribute[16,25] name="yo" value="mama" name[16,18] value[20,24]
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,26]:expected-doctype-but-got-start-tag
-```

@@ -28,22 +28,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <nobr><marquee></marquee><table></table></nobr><nobr></nobr>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-      childNodes[0]: Element[0,47] name="nobr" name[1,5] content[6,40] startTag[0,6] endTag[40,47]
-        childNodes[0]: Element[6,25] name="marquee" name[7,14] content[15,15] startTag[6,15] endTag[15,25]
-        childNodes[1]: Element[25,40] name="table" name[26,31] content[32,32] startTag[25,32] endTag[32,40]
-      childNodes[1]: Element[47,60] name="nobr" name[48,52] content[53,53] startTag[47,53] endTag[53,60]
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,6]:expected-doctype-but-got-start-tag
-```

@@ -16,12 +16,6 @@ undefined
 error[4,5]:invalid-escape-sequence
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

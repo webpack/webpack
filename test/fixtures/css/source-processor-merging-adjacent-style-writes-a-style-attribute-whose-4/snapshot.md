@@ -15,9 +15,3 @@ Stylesheet[0,9]
 ```
 error[9,9]:eof-in-qualified-rule
 ```
-
-## parses {"entry":"parseAStylesheetsContents"}: errors
-
-```
-error[9,9]:eof-in-qualified-rule
-```

@@ -37,10 +37,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 
 ```
 <style>a { b : c }</style><p style="b : c">x</p><script type=application/json>{"a":1}</script>
-```
-
-## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"css":{"unusedSymbols":42}}: minimizer
-
-```
-{"errors":["TypeError","TypeError"]}
+── errors
+TypeError
+TypeError
 ```

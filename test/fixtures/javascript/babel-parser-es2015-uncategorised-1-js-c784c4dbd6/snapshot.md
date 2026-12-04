@@ -12,12 +12,6 @@ Program[0,18] sourceType="module"
     expression: Literal[0,18] value="煎茶" raw="\"\\u{714E}\\u{8336}\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

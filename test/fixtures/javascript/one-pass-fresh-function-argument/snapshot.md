@@ -354,12 +354,6 @@ Program[0,1547] sourceType="module"
         callee: Identifier[1532,1542] name="outerReads"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

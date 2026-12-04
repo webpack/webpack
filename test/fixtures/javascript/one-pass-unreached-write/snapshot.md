@@ -136,12 +136,6 @@ Program[0,544] sourceType="module"
         callee: Identifier[530,539] name="liveWrite"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

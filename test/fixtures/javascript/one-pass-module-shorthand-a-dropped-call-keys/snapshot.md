@@ -56,12 +56,6 @@ Program[0,243] sourceType="module"
       exported: Identifier[226,239] name="writeFileSync"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

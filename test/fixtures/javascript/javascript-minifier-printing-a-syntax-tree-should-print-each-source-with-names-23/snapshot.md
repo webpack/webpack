@@ -48,12 +48,6 @@ Program[0,96] sourceType="module"
           value: ObjectExpression[91,93]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,12 +19,6 @@ Program[0,42] sourceType="module"
           consequent: DebuggerStatement[32,40]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

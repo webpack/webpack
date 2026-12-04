@@ -20,12 +20,6 @@ Program[0,19] sourceType="module"
 warning[9,15]:module-export-undefined
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

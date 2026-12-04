@@ -64,12 +64,6 @@ Program[0,203] sourceType="module"
           elements[1]: Identifier[197,198] name="t"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

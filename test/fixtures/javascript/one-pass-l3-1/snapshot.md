@@ -538,12 +538,6 @@ Program[0,2719] sourceType="module"
         property: Identifier[2699,2716] name="orientationchange"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

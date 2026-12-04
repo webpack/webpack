@@ -16,12 +16,6 @@ undefined
 error[36,45]:arguments-in-class
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,12 +19,6 @@ Program[0,44] sourceType="module"
             argument: Identifier[37,40] name="bar"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -62,12 +56,10 @@ Identifier[37,40] name="bar"
 
 ```
 x=function(r){return r};
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":{"regexp":"c"}},"sourceMap":"index.js.map"}}: minimizer
-
-```
-{"map":{"version":3,"file":"index.js","sources":["index.js"],"sourcesContent":["// c\nx = function foo(bar) {\n\treturn bar;\n};"],"names":["x","bar"],"mappings":"AACAA,EAAI,SAAaC,GAChB,OAAOA"},"extractedComments":["// c"]}
+── map
+{"version":3,"file":"index.js","sources":["index.js"],"sourcesContent":["// c\nx = function foo(bar) {\n\treturn bar;\n};"],"names":["x","bar"],"mappings":"AACAA,EAAI,SAAaC,GAChB,OAAOA"}
+── extractedComments
+// c
 ```
 
 ## parses {"options":{"sourceType":"module"},"visit":true}: estree
@@ -109,7 +101,7 @@ comment[0,4|2,4|0,2]// name[5,6] =[7,8] function[9,17] name[18,21] ([21,22] name
 Program[0,44] ExpressionStatement[5,44] AssignmentExpression[5,43] Identifier(x)[5,6] /Identifier FunctionExpression[9,43] Identifier(foo)[18,21] /Identifier Identifier(bar)[22,25] /Identifier BlockStatement[27,43] ReturnStatement[30,41] Identifier(bar)[37,40] /Identifier /ReturnStatement /BlockStatement /FunctionExpression /AssignmentExpression /ExpressionStatement /Program
 ```
 
-## parses {"entry":"parseProgram","pos":5,"options":{"sourceType":"script"},"fields":["name","childCount","flag:generator"]}: tree
+## parses {"entry":"parseProgram","pos":5,"options":{"sourceType":"script"}}: tree
 
 ```
 Program[5,44] sourceType="script"
@@ -122,21 +114,6 @@ Program[5,44] sourceType="script"
         body: BlockStatement[27,43]
           body: ReturnStatement[30,41]
             argument: Identifier[37,40] name="bar"
-```
-
-## parses {"entry":"parseProgram","pos":5,"options":{"sourceType":"script"},"fields":["name","childCount","flag:generator"]}: fields
-
-```
-Program[5,44] name="" childCount=1 flag:generator=false
-  ExpressionStatement[5,44] name="" childCount=1 flag:generator=false
-    AssignmentExpression[5,43] name="" childCount=2 flag:generator=false
-      Identifier[5,6] name="x" childCount=0 flag:generator=false
-      FunctionExpression[9,43] name="" childCount=3 flag:generator=false
-        Identifier[18,21] name="foo" childCount=0 flag:generator=false
-        Identifier[22,25] name="bar" childCount=0 flag:generator=false
-        BlockStatement[27,43] name="" childCount=1 flag:generator=false
-          ReturnStatement[30,41] name="" childCount=1 flag:generator=false
-            Identifier[37,40] name="bar" childCount=0 flag:generator=false
 ```
 
 ## parses {"entry":"SourceProcessor","visit":{"types":["Identifier","FunctionExpression"],"fields":["name","parent"],"at":[{"type":"FunctionExpression","on":"exit","do":"stop"}]}}: visits

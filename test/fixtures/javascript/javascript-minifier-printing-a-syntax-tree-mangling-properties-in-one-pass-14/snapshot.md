@@ -43,12 +43,6 @@ Program[0,117] sourceType="module"
           property: Identifier[105,113] name="zRenamed"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

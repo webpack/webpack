@@ -32,20 +32,3 @@ warning[0,14]:unknown-doctype
 ```
 <!DOCTYPE ...>Hello
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes[0]: Doctype[0,14] name="..."
-  childNodes[1]: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-      childNodes: Text[14,19] value="Hello"
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,14]:unknown-doctype
-```

@@ -16,12 +16,6 @@ undefined
 error[7,8]:number-identifier
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

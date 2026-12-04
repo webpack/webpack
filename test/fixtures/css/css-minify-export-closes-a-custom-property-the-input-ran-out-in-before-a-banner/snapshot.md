@@ -31,10 +31,8 @@ error[22,22]:eof-in-string
 
 ```
 .b{--x:"foo"}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! keep */.b{--x:\"foo"],"names":[],"mappings":"AAAW"},"extractedComments":["/*! keep */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! keep */.b{--x:\"foo"],"names":[],"mappings":"AAAW"}
+── extractedComments
+/*! keep */
 ```

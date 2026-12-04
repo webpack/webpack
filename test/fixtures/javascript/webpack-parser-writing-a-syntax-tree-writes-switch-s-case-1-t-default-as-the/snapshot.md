@@ -18,12 +18,6 @@ Program[0,36] sourceType="module"
     cases[1]: SwitchCase[26,34]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

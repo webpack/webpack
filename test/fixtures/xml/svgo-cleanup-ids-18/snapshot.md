@@ -57,9 +57,3 @@ Document[0,322]
 ```
 <svg viewBox="0 0 230 120" xmlns="http://www.w3.org/2000/svg"><defs><circle fill="red" id="abc" cx="60" cy="60" r="50"/><path fill="blue" id="rect" d="M120 10H220V110H120z"/></defs><use href="#abc"/><use href="#rect"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

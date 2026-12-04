@@ -96,4 +96,6 @@ Stylesheet[0,338]
 
 ```
 @namespace url(http://www.w3.org/2000/svg);@namespace html url(http://www.w3.org/1999/xhtml);:is(*|*){color:red}:is(html|*){background-color:blue}:is(|*){opacity:.5}:is(*|rect){fill:green}*|*:not(:is(*|*)){border-width:1px}.safe{stroke:blue}[lang|=en]{stroke-width:2}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["@namespace url(http://www.w3.org/2000/svg);\n@namespace html url(http://www.w3.org/1999/xhtml);\n\n:is(*|*) {\n\tcolor: red;\n}\n\n:is(html|*) {\n\tbackground-color: blue;\n}\n\n:is(|*) {\n\topacity: 0.5;\n}\n\n:is(*|rect) {\n\tfill: green;\n}\n\n*|*:not(:is(*|*)) {\n\tborder-width: 1px;\n}\n\n:is(.safe) {\n\tstroke: blue;\n}\n\n:is([lang|=en]) {\n\tstroke-width: 2px;\n}\n"],"names":[],"mappings":"AAAA,2CACA,kDAEA,mBAIA,kCAIA,mBAIA,uBAIA,mCAIA,kBAIA"}
 ```

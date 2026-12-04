@@ -16,12 +16,6 @@ undefined
 error[0,3]:no-catch-or-finally
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -51,12 +51,6 @@ Program[0,123] sourceType="module"
             alternate: Literal[119,120] value=8 raw="8"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

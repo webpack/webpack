@@ -137,12 +137,6 @@ Program[0,512] sourceType="module"
                                                                                                         body: Identifier[509,510] name="d"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

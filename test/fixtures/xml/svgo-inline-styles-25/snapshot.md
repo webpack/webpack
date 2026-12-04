@@ -57,9 +57,3 @@ Document[0,309]
 ```
 <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><style>.a{stroke:red}[stroke]+path{stroke:purple}</style><path d="M10 10h20" stroke="red" class="a"/><path d="M10 20h20"/><path d="M10 30h20" stroke="yellow"/><path d="M10 40h20"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

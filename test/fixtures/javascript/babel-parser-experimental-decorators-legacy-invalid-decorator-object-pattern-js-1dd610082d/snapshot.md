@@ -16,12 +16,6 @@ undefined
 error[6,6]:invalid-or-unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -185,12 +185,6 @@ Program[0,599] sourceType="module"
       callee: Identifier[583,595] name="keptForWrite"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

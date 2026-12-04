@@ -20,12 +20,6 @@ Program[0,24] sourceType="module"
       expression: Identifier[20,21] name="z"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,12 +19,6 @@ Program[0,30] sourceType="module"
         property: Identifier[13,27] name="toLocaleString"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

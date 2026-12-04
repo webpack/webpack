@@ -87,4 +87,6 @@ Stylesheet[140,548]
 
 ```
 .a{stroke-width:calc(2)}.b{stroke-dasharray:calc(1000)}.c{stroke-dashoffset:calc(1.5)}.d{-webkit-perspective:calc(1000)}.e,.f{stroke-width:2}.g{opacity:.5}.h{z-index:2}.i{width:10px}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* A bare number these read as a length of their own, where Gecko refuses the\n   same number inside a `calc()` — so the parentheses stay. */\n.a { stroke-width: calc(2) }\n.b { stroke-dasharray: calc(1000) }\n.c { stroke-dashoffset: calc(1.5) }\n.d { -webkit-perspective: calc(1000) }\n\n/* The same properties with a unit, and properties that read a number as a\n   number: the fold still writes those bare. */\n.e { stroke-width: calc(2px) }\n.f { stroke-width: calc(1px + 1px) }\n.g { opacity: calc(0.5) }\n.h { z-index: calc(2) }\n.i { width: calc(10px) }\n"],"names":[],"mappings":"AAEA,wBACA,+BACA,+BACA,kCAIA,qBAEA,cACA,aACA"}
 ```

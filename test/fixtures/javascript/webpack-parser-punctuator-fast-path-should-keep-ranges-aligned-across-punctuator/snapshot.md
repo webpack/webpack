@@ -13,12 +13,6 @@ Program[0,7] sourceType="module"
       elements: ObjectExpression[2,4]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,12 +19,6 @@ Program[0,84] sourceType="module"
       callee: Identifier[77,81] name="last"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -36,12 +30,11 @@ first();second();last();
 ```
 /*! @license first */first();second();
 /*! @license last */last();
-```
-
-## prints {"print":"jsMinify","format":{"comments":"first|last"},"minimizer":{"extractComments":{"condition":"@license"},"sourceMap":"input.js.map","asset":"comments.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"comments.js","sources":["comments.js"],"sourcesContent":["/*! @license first */ first();\n/* ordinary */ second();\n/*! @license last */ last();"],"names":["first","second","last"],"mappings":"AAAA,qBAAsBA,QACPC;oBACMC"},"extractedComments":["/*! @license first */","/*! @license last */"]}
+── map
+{"version":3,"file":"comments.js","sources":["comments.js"],"sourcesContent":["/*! @license first */ first();\n/* ordinary */ second();\n/*! @license last */ last();"],"names":["first","second","last"],"mappings":"AAAA,qBAAsBA,QACPC;oBACMC"}
+── extractedComments
+/*! @license first */
+/*! @license last */
 ```
 
 ## prints {"print":"jsMinify","format":{"comments":{"regexp":"first|last"}},"minimizer":{"extractComments":{"condition":{"regexp":"@license"}},"sourceMap":"input.js.map","asset":"comments.js"}}: code
@@ -49,10 +42,9 @@ first();second();last();
 ```
 /*! @license first */first();second();
 /*! @license last */last();
-```
-
-## prints {"print":"jsMinify","format":{"comments":{"regexp":"first|last"}},"minimizer":{"extractComments":{"condition":{"regexp":"@license"}},"sourceMap":"input.js.map","asset":"comments.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"comments.js","sources":["comments.js"],"sourcesContent":["/*! @license first */ first();\n/* ordinary */ second();\n/*! @license last */ last();"],"names":["first","second","last"],"mappings":"AAAA,qBAAsBA,QACPC;oBACMC"},"extractedComments":["/*! @license first */","/*! @license last */"]}
+── map
+{"version":3,"file":"comments.js","sources":["comments.js"],"sourcesContent":["/*! @license first */ first();\n/* ordinary */ second();\n/*! @license last */ last();"],"names":["first","second","last"],"mappings":"AAAA,qBAAsBA,QACPC;oBACMC"}
+── extractedComments
+/*! @license first */
+/*! @license last */
 ```

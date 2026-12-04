@@ -16,12 +16,6 @@ undefined
 warning[2,3]:invalid-parenthesized-assignment error[13,14]:invalid-lhs
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

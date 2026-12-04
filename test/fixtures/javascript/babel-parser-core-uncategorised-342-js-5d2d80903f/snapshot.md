@@ -18,7 +18,13 @@ Program[0,16] sourceType="module"
         right: Identifier[13,16] name="baz"
 ```
 
-## parses: script
+## prints {"mode":"minify"}: code
+
+```
+foo< !--bar+baz;
+```
+
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,16] sourceType="script"
@@ -26,10 +32,4 @@ Program[0,16] sourceType="script"
     expression: BinaryExpression[0,16] operator="+"
       left: Identifier[0,3] name="foo"
       right: Identifier[13,16] name="baz"
-```
-
-## prints {"mode":"minify"}: code
-
-```
-foo< !--bar+baz;
 ```

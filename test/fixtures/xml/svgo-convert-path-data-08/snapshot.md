@@ -77,9 +77,3 @@ Document[0,795]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M100 200c100 0 200 0 300 0"/><path d="M100 200s150 0 150 0 50 0 150 0"/><path d="M100 200s150 0 150 0 50 100 150 10"/><path d="M100 200s150 50 150 50 150 0 250 0"/><path d="M100 200q100 0 200 0"/><path d="M100 200q300 0 500 0t200 0"/><path d="M100 200q300 0 500 0t200 100"/><path d="M100 200q100 0 100 100t0 200 100 0"/><path d="M100 200q300 0 500 0t200 0 100 100"/><path d="M100 200t700 100"/><path d="M100 200a0 150 0 0050-50"/><path d="M100 200a150 0 0 0050-50"/><path d="M100 200c-2.5 10.5-4 21-4 32 0 64 63.5 128 127.5 128s32.5 0 96.5 0 128-64 128-128-64-128-128-128"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

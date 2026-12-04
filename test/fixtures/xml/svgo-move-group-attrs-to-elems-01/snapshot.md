@@ -41,9 +41,3 @@ Document[0,204]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="scale(2)"><path transform="rotate(45)" d="M0 0"/><path transform="translate(10 20)" d="M0 10"/></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

@@ -23,12 +23,6 @@ Program[0,21] sourceType="module"
 warning[5,8]:unexpected-reserved-word warning[5,8]:strict-eval-arguments-binding warning[5,8]:let-in-lexical-binding
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -90,12 +90,6 @@ Program[0,262] sourceType="module"
         property: Identifier[256,260] name="next"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

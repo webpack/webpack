@@ -34,9 +34,3 @@ Document[0,185]
 ```
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M20 30H60V80H20" transform="matrix(-1,-4.371139e-8,4.371139e-8,-1,139.2007,136.8)"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

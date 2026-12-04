@@ -14,12 +14,6 @@ Program[0,62] sourceType="module"
       init: Literal[8,60] raw="/[\\u{61}-b][\\u0061-b][a-\\u{62}][a-\\u0062]\\u{1ffff}/u"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

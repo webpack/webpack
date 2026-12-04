@@ -16,12 +16,6 @@ Program[0,94] sourceType="module"
         right: Identifier[33,92] name="__WEBPACK_MODULE_REFERENCE__0_5b2264656661756c74225d_call__"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

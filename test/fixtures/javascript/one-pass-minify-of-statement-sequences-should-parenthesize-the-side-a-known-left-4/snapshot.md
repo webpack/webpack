@@ -26,12 +26,6 @@ Program[0,63] sourceType="module"
     consequent: EmptyStatement[62,63]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

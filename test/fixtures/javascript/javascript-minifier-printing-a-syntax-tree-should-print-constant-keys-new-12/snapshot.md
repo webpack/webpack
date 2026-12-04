@@ -28,12 +28,6 @@ Program[0,59] sourceType="module"
                   arguments: Literal[45,56] value="this.#a()" raw="\"this.#a()\""
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

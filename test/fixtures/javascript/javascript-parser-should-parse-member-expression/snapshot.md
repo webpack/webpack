@@ -19,12 +19,6 @@ Program[0,133] sourceType="module"
         argument: Identifier[77,87] name="memberExpr"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

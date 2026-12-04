@@ -52,4 +52,6 @@ Stylesheet[138,471]
 
 ```
 /*! nothing is added for the old targets */.t01{user-select:none}/*! and a prefix the targets no longer need is not dropped */.t02{-webkit-border-radius:5px;border-radius:5px}/*! an at-rule keeps to itself */@keyframes spin{to{opacity:1}}/*! and so does a pseudo-element */.t03::placeholder{color:#999}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* The same browserslist target as `minimize-vendor-prefixes`, with prefixing\n   turned off — every prefix is left exactly as authored. */\n\n/*! nothing is added for the old targets */\n.t01 { user-select: none }\n/*! and a prefix the targets no longer need is not dropped */\n.t02 { -webkit-border-radius: 5px; border-radius: 5px }\n/*! an at-rule keeps to itself */\n@keyframes spin { to { opacity: 1 } }\n/*! and so does a pseudo-element */\n.t03::placeholder { color: #999 }\n"],"names":[],"mappings":"2CAIA,mFAEA,kFAEA,iEAEA"}
 ```

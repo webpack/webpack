@@ -25,12 +25,6 @@ Program[0,139] sourceType="module"
       exported: Identifier[129,131] name="ns"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

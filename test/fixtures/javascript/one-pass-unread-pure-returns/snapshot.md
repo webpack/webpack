@@ -404,12 +404,6 @@ Program[0,1948] sourceType="module"
         property: Identifier[1939,1945] name="length"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -37,9 +37,3 @@ Document[0,0]
     childNodes[1]: Element[0,0] name="body"
       childNodes: Text[0,10] value="ab"
 ```
-
-## parses {"options":{"skip":{"comments":true}}}: errors
-
-```
-warning[0,1]:expected-doctype-but-got-chars
-```

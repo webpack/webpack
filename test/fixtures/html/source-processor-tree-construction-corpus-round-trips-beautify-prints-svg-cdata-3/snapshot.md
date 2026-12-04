@@ -24,18 +24,3 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <frameset></frameset>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,10] name="frameset" name[1,9] content[10,10] startTag[0,10]
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,10]:expected-doctype-but-got-start-tag
-```

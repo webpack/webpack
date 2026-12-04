@@ -18,12 +18,6 @@ Program[0,35] sourceType="module"
       property: Identifier[30,35] name="Earth"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

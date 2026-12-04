@@ -16,12 +16,6 @@ undefined
 error[16,27]:constructor-is-async
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

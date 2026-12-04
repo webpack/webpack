@@ -18,12 +18,6 @@ Program[0,31] sourceType="module"
       init: Identifier[29,30] name="b"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

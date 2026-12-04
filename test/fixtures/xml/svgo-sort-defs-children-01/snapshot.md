@@ -76,9 +76,3 @@ Document[0,481]
             referenced text
         </text><path id="d" d="M30 30z"/><circle id="e" cx="60" cy="60" fill="none" fill-rule="evenodd" r="50"/><circle id="f" cx="60" cy="60" fill="none" fill-rule="evenodd" r="50"/></defs></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

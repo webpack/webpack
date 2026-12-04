@@ -22,12 +22,6 @@
 		"pos": 5
 	},
 	{
-		"fields": [
-			"name",
-			"childCount"
-		]
-	},
-	{
 		"entry": "SourceProcessor",
 		"visit": {
 			"fields": [

@@ -16,14 +16,8 @@ Stylesheet[0,8]
 error[8,8]:eof-in-qualified-rule
 ```
 
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: tree
+## parses {"entry":"parseAListOfComponentValues"}: tree
 
 ```
 Url[0,8] value="a\ud800b" value[4,7]
-```
-
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: fields
-
-```
-Url[0,8] value="a\ud800b" name=""
 ```

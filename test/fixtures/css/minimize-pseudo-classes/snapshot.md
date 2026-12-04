@@ -48,4 +48,6 @@ Stylesheet[63,317]
 
 ```
 /*! a pseudo-class the caller asked to be written as a class */.button.focus-visible{outline:2px solid}/*! ...at any depth, since the argument holds selectors of its own */.button:not(.focus-visible){outline:none}/*! ...while one nothing named stays the pseudo-class it is */.button:focus{color:red}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/*! a pseudo-class the caller asked to be written as a class */\n.button:focus-visible { outline: 2px solid }\n/*! ...at any depth, since the argument holds selectors of its own */\n.button:not(:focus-visible) { outline: none }\n/*! ...while one nothing named stays the pseudo-class it is */\n.button:focus { color: red }\n"],"names":[],"mappings":"+DACA,6GAEA,uGAEA"}
 ```

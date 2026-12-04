@@ -21,12 +21,6 @@ Program[0,25] sourceType="module"
 warning[14,20]:strict-delete
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -9,9 +9,3 @@ end=0
 ```
 Program[0,0] sourceType="module"
 ```
-
-## parses: script
-
-```
-as the module
-```

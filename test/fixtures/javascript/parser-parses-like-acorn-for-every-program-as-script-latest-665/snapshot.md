@@ -16,12 +16,6 @@ undefined
 warning[21,31]:await-binding-identifier warning[21,31]:unexpected-reserved-word
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

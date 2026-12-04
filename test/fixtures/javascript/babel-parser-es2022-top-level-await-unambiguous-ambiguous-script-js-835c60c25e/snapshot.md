@@ -31,7 +31,13 @@ Program[0,66] sourceType="module"
       argument: Literal[59,65] raw="/ 0 /u"
 ```
 
-## parses: script
+## prints {"mode":"minify"}: code
+
+```
+await 0;await+0;await-0;await 0;await([0]);await/ 0 /u;
+```
+
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,66] sourceType="script"
@@ -61,10 +67,4 @@ Program[0,66] sourceType="script"
         left: Identifier[53,58] name="await"
         right: Literal[61,62] value=0 raw="0"
       right: Identifier[64,65] name="u"
-```
-
-## prints {"mode":"minify"}: code
-
-```
-await 0;await+0;await-0;await 0;await([0]);await/ 0 /u;
 ```

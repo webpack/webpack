@@ -12,12 +12,6 @@ Program[0,31] sourceType="module"
     expression: Literal[0,30] raw="/[\\ud83d\\ude00-\\ud83d\\ude4f]/u"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

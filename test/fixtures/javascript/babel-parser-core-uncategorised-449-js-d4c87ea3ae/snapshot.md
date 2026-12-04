@@ -16,12 +16,6 @@ undefined
 error[0,6]:escaped-char-not-an-identifier
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

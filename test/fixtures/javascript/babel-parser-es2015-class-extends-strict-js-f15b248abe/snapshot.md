@@ -16,12 +16,6 @@ undefined
 error[34,38]:strict-with
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

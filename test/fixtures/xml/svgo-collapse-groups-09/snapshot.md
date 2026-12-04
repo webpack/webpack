@@ -98,9 +98,3 @@ Document[0,648]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><clipPath id="a"><path d="..."/></clipPath><clipPath id="b"><path d="..."/></clipPath><g transform="matrix(0 -1.25 -1.25 0 100 100)" clip-path="url(#a)"><g transform="scale(.2)"><path d="..."/><path d="..."/></g></g><g transform="matrix(0 -1.25 -1.25 0 100 100)" clip-path="url(#a)"><g transform="scale(.2)" clip-path="url(#b)"><path d="..."/><path d="..."/></g></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

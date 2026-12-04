@@ -16,12 +16,6 @@ undefined
 warning[89,96]:duplicate-default-export warning[111,118]:duplicate-default-export warning[154,161]:duplicate-default-export warning[188,195]:duplicate-default-export warning[236,243]:duplicate-default-export warning[264,271]:duplicate-default-export warning[329,336]:duplicate-default-export warning[386,393]:duplicate-default-export warning[456,463]:duplicate-default-export error[500,501]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

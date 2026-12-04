@@ -21,12 +21,6 @@ Program[0,34] sourceType="module"
 warning[9,14]:unexpected-reserved-word warning[9,14]:strict-eval-arguments-binding
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

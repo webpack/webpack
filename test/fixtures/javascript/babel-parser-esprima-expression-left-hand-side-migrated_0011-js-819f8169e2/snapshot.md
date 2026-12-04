@@ -16,12 +16,6 @@ Program[0,30] sourceType="module"
       property: Identifier[18,29] name="solarsystem"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

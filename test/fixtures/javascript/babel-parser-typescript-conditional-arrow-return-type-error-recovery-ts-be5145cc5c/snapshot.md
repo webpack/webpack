@@ -16,12 +16,6 @@ undefined
 warning[411,412]:var-redeclaration error[416,417]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

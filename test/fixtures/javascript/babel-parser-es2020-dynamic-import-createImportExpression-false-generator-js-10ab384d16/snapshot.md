@@ -17,12 +17,6 @@ Program[0,42] sourceType="module"
             source: Literal[31,37] value="http" raw="'http'"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

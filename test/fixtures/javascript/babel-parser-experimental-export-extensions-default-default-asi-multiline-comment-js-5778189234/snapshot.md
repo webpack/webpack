@@ -14,12 +14,6 @@ Program[0,33] sourceType="module"
     expression: Literal[26,31] value="bar" raw="'bar'"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

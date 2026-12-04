@@ -92,12 +92,6 @@ Program[0,290] sourceType="module"
     body: BreakStatement[285,290]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

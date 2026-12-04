@@ -19,12 +19,6 @@ Program[0,47] sourceType="module"
       exported: Identifier[40,44] name="next"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

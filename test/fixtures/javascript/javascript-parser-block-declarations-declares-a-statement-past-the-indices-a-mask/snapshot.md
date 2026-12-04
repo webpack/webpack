@@ -24,12 +24,6 @@ lue=0 raw="0"
       init: Literal[350,351] value=2 raw="2"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -503,12 +503,6 @@ Program[0,3038] sourceType="module"
                 property: Identifier[3017,3030] name="toBeUndefined"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

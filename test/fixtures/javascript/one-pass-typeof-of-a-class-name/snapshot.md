@@ -120,12 +120,6 @@ Program[0,713] sourceType="module"
       arguments[6]: Identifier[703,710] name="effects"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

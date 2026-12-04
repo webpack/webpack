@@ -113,9 +113,3 @@ Document[0,949]
             <animateTransform attributeName="transform" begin="0" dur="2.2s" values="0;274;360" calcMode="linear" keyTimes="0;0.74;1" repeatCount="indefinite" type="rotate"/>
         </circle></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

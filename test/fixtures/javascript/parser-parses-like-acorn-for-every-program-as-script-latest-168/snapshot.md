@@ -56,12 +56,6 @@ Program[0,197] sourceType="module"
 warning[108,109]:duplicate-export warning[119,120]:module-export-undefined
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

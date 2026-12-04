@@ -30,18 +30,3 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[14,15]:unexpected-null-c
 ```
 <frameset></frameset>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[24,34] name="frameset" name[25,33] content[34,34] startTag[24,34]
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,5]:expected-doctype-but-got-start-tag warning[14,15]:unexpected-null-character warning[5,18]:invalid-codepoint warning[24,34]:unexpected-start-tag warning[34,34]:eof-in-frameset
-```

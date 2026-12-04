@@ -25,6 +25,8 @@ a{background:url(data:image/svg+xml,<svg>x</svg>)}
 
 ```
 a{background:url(data:image/svg+xml,<svg>x</svg>)}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg>x</svg>\")}"],"names":[],"mappings":"AAAA"}
 ```
 
 ## prints {"print":"cssMinify","renderEmbeddedSource":"offers"}: offers
@@ -37,10 +39,14 @@ svg:"<svg>x</svg>"
 
 ```
 @charset "UTF-8";a{background:url(data:image/svg+xml,<svg>é</svg>)}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg>x</svg>\")}"],"names":[],"mappings":"iBAAA"}
 ```
 
 ## prints {"print":"cssMinify","renderEmbeddedSource":{"name":"answers","options":{"svg":"<svg>y</svg>"},"async":true}}: code
 
 ```
 a{background:url(data:image/svg+xml,<svg>y</svg>)}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg>x</svg>\")}"],"names":[],"mappings":"AAAA"}
 ```

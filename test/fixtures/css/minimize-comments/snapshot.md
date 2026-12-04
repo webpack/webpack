@@ -50,4 +50,6 @@ Stylesheet[55,407]
 
 ```
 .t01,.t02,.t03{color:red}/* keep: named by the pattern, so this one survives */.t04{color:red}/*! keep: a banner the pattern does name */.t05{color:red}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* an inert comment, which the pattern does not name */\n.t01 { color: red }\n/*! a banner the pattern does not name either, so it goes with the rest */\n.t02 { color: red }\n/* @license which a pattern standing in for the banner rule does not keep */\n.t03 { color: red }\n/* keep: named by the pattern, so this one survives */\n.t04 { color: red }\n/*! keep: a banner the pattern does name */\n.t05 { color: red }\n"],"names":[],"mappings":"AACA,+EAMA,0DAEA"}
 ```

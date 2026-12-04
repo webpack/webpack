@@ -25,19 +25,3 @@ warning[7,7]:expected-doctype-but-got-eof
 ```
 <?x y?>
 ```
-
-## parses {"options":{"xml":false}}: tree
-
-```
-Document[0,0]
-  childNodes[0]: ProcessingInstruction[0,7] name="x" value="y"
-  childNodes[1]: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-```
-
-## parses {"options":{"xml":false}}: errors
-
-```
-warning[7,7]:expected-doctype-but-got-eof
-```

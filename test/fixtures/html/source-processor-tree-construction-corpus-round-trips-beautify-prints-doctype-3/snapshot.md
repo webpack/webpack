@@ -31,19 +31,3 @@ warning[0,50]:unknown-doctype
 ```
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"><html></html>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes[0]: Doctype[0,50] name="html" publicId[23,48]
-  childNodes[1]: Element[50,63] name="html" name[51,55] content[56,56] startTag[50,56] endTag[56,63]
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,50]:unknown-doctype
-```

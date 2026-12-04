@@ -28,10 +28,6 @@ a:before{content:"é"}
 
 ```
 @charset "UTF-8";a:before{content:"é"}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","buffer":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["a::before {\n\tcontent: \"é\";\n}\n"],"names":[],"mappings":"iBAAA"}}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["a::before {\n\tcontent: \"é\";\n}\n"],"names":[],"mappings":"iBAAA"}
 ```

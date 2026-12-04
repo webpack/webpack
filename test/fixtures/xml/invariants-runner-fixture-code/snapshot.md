@@ -74,18 +74,6 @@ tyle="fill: blue"/><circle r="25" style="fill: blue"/><circle r="26" style="fill
 #30 circle
 ```
 
-## parses {"check":{"fixture":"lengths"}}: tree
-
-```
-length 9472, sha256 2054eb1411954808
-Document[0,1116]
-  childNodes: Element[0,1116] name="svg" name[1,4] content[40,1110] startTag[0,40] endTag[1110,1116]
-    attributes: Attribute[5,39] name="xmlns" value="http://www.w3.org/2000/svg" na
-…
-     attributes[0]: Attribute[1083,1089] name="r" value="29" name[1083,1084] value[1086,1088]
-      attributes[1]: Attribute[1090,1108] name="style" value="fill: blue" name[1090,1095] value[1097,1107]
-```
-
 ## parses {"check":{"fixture":"lengths"}}: check
 
 ```

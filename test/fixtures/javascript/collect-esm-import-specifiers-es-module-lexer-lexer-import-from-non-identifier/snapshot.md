@@ -60,12 +60,6 @@ Program[0,637] sourceType="module"
     source: Literal[604,627] value="./src/LionCombobox.js" raw="'./src/LionCombobox.js'"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

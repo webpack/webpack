@@ -19,12 +19,6 @@ Program[0,69] sourceType="module"
           id: Identifier[61,65] name="each"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

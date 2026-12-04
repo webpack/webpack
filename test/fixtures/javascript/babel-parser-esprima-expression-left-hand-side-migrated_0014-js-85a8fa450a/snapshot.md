@@ -14,12 +14,6 @@ Program[0,21] sourceType="module"
       property: Identifier[9,19] name="galaxyName"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

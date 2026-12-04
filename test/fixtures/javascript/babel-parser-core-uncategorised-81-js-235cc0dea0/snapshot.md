@@ -12,12 +12,6 @@ Program[0,4] sourceType="module"
     expression: Literal[0,4] value=4 raw="0X04"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

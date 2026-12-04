@@ -21,15 +21,3 @@ Document[0,0]
 ```
 <!doctype html><body><base>A</body>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes[0]: Doctype[0,15] name="html"
-  childNodes[1]: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[15,28] name="body" name[16,20] content[21,28] startTag[15,21]
-      childNodes[0]: Element[21,27] name="base" selfClosing name[22,26] content[27,27] startTag[21,27]
-      childNodes[1]: Text[27,28] value="A"
-```

@@ -16,26 +16,8 @@ undefined
 error[2,2]:unterminated-comment
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
 throws: Unterminated comment (1:2)
-```
-
-## parses {"entry":"parseProgram","options":{}}: tree
-
-```
-undefined
-```
-
-## parses {"entry":"parseProgram","options":{}}: errors
-
-```
-error[2,2]:unterminated-comment
 ```

@@ -32,12 +32,6 @@ Program[0,59] sourceType="module"
       arguments[2]: Identifier[54,58] name="many"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

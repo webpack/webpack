@@ -50,9 +50,3 @@ Document[0,336]
 ```
 <svg height="2730" viewBox="0 0 415.412 722.312" width="1570.062" xmlns="http://www.w3.org/2000/svg"><style>.segment.minor{stroke-width:1.5}.minor{stroke:#15c6aa}</style><g transform="translate(200.662 362.87)"><path class="segment minor" d="M163.502-303.979h3.762"/></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

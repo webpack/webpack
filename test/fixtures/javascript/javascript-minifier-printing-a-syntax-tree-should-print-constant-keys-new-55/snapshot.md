@@ -75,12 +75,6 @@ Program[0,136] sourceType="module"
                 property: Literal[132,133] value=0 raw="0"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

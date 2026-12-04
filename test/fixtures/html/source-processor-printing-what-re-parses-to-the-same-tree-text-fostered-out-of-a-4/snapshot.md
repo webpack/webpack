@@ -26,20 +26,3 @@ warning[0,11]:expected-doctype-but-got-chars
 ```
 &&lt;b><<table></table>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-      childNodes[0]: Text[0,11] value="&<b><"
-      childNodes[1]: Element[11,26] name="table" name[12,17] content[18,18] startTag[11,18] endTag[18,26]
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,11]:expected-doctype-but-got-chars
-```

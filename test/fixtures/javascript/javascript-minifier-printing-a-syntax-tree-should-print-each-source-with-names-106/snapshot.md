@@ -51,12 +51,6 @@ Program[0,157] sourceType="module"
           expression: Literal[137,154] value="not a directive" raw="'not a directive'"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

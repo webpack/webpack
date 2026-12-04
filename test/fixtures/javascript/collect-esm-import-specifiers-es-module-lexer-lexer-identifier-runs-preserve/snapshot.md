@@ -63,12 +63,6 @@ Program[0,441] sourceType="module"
       exported: Identifier[420,433] name="LongClassName"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

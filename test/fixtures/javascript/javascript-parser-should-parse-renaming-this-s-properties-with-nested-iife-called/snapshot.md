@@ -30,12 +30,6 @@ Program[0,187] sourceType="module"
         arguments: Identifier[182,185] name="ijk"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

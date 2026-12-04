@@ -14,12 +14,6 @@ Program[0,22] sourceType="module"
       init: Literal[8,22] value="a\nA\t\\z" raw="\"a\\n\\x41\\t\\\\z\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

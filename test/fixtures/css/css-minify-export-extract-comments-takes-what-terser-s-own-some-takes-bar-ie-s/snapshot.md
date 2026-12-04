@@ -32,10 +32,9 @@ a{color:red}b{color:blue}c{margin:0}
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":"some"}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/**! three */a{color:red}/* @licence four */b{color:blue}/* @cc_on */c{margin:0}/* plain */"],"names":[],"mappings":"AAAa,YAA+B,aAAyB"},"extractedComments":["/**! three */","/* @licence four */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/**! three */a{color:red}/* @licence four */b{color:blue}/* @cc_on */c{margin:0}/* plain */"],"names":[],"mappings":"AAAa,YAA+B,aAAyB"}
+── extractedComments
+/**! three */
+/* @licence four */
 ```

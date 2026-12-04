@@ -80,12 +80,6 @@ Program[0,252] sourceType="module"
         property: Identifier[243,250] name="zGlobal"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
