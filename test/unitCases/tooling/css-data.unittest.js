@@ -31,6 +31,7 @@ const {
 } = require("../../../tooling/generate-css-data");
 
 /** @import { SyntaxNode } from "../../../tooling/generate-css-data" */
+/** @import { CompatStatement as BcdCompat, Identifier as BcdNode } from "@mdn/browser-compat-data" */
 /** @typedef {{ initial: string | string[], syntax: string }} MdnProperty an `mdn-data` property, as far as generation reads it */
 
 /**
@@ -949,20 +950,28 @@ describe("CssValueSyntax", () => {
 		});
 
 		it("takes a property's keyword only where its own grammar names one, past bcd's own `__compat`", () => {
-			// Cast because bcd's tree is recursive where `BcdNode` names only its
-			// own `__compat`, so a stub holding sub-features is not one literally.
-			const tree = /** @type {EXPECTED_ANY} */ ({
-				__compat: { support: {}, source_file: "css/types/color.json" },
-				display: {
-					__compat: { support: {} },
-					flex: {
-						__compat: { support: {}, source_file: "css/types/color.json" }
-					},
-					is_transitionable: {
-						__compat: { support: {}, source_file: "css/types/color.json" }
-					}
+			/**
+			 * @param {BcdCompat} compat the node's own row
+			 * @param {Record<string, BcdNode>=} children its sub-features
+			 * @returns {BcdNode} a bcd node holding both
+			 */
+			const node = (compat, children = {}) =>
+				Object.assign({ __compat: compat }, children);
+			const tree = node(
+				{ support: {}, source_file: "css/types/color.json" },
+				{
+					display: node(
+						{ support: {}, source_file: "css/properties/display.json" },
+						{
+							flex: node({ support: {}, source_file: "css/types/color.json" }),
+							is_transitionable: node({
+								support: {},
+								source_file: "css/types/color.json"
+							})
+						}
+					)
 				}
-			});
+			);
 			expect(
 				collectValueSupport([], tree).map(([spelling]) => spelling)
 			).toEqual(["display flex"]);
