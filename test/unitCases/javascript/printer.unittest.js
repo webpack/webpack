@@ -665,6 +665,31 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(first).toMatchSnapshot();
 	});
 
+	it("should forget the labels the last one-pass print dropped", () => {
+		const options = {
+			compress: {},
+			mangle: false,
+			format: { comments: "some" }
+		};
+		minifyOnePass(
+			fixture(
+				"javascript",
+				"javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped"
+			),
+			options
+		);
+		// The same nodes again, the comment keeping the inner label this time.
+		expect(
+			minifyOnePass(
+				fixture(
+					"javascript",
+					"javascript-minifier-printing-a-syntax-tree-should-forget-the-labels-the-last-print-dropped-2"
+				),
+				options
+			).code
+		).toBe("a();/*! keep */inner:b();");
+	});
+
 	it("should keep the parentheses a binary takes under a `!` of `!!`", () => {
 		// Each returns `[<expression>]`, which the print is cut down to.
 		const print = (/** @type {string} */ source) =>

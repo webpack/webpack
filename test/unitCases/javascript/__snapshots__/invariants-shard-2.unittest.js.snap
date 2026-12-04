@@ -18893,7 +18893,7 @@ exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-406 parses: tree 1`] = `"Program[0,32](body=[FunctionDeclaration[0,32](id=Identifier[9,10](name=\\"f\\") expression=false generator=false async=false params=[] body=BlockStatement[12,32](body=[LabeledStatement[13,28](body=BlockStatement[15,28](body=[ExpressionStatement[16,20](expression=CallExpression[16,19](callee=Identifier[16,17](name=\\"g\\") arguments=[] optional=false)),BreakStatement[20,27](label=Identifier[26,27](name=\\"a\\"))]) label=Identifier[13,14](name=\\"a\\")),ExpressionStatement[28,31](expression=CallExpression[28,31](callee=Identifier[28,29](name=\\"h\\") arguments=[] optional=false))]))] sourceType=\\"module\\")"`;
 
-exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-406 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code 1`] = `"function f(){g();h()}"`;
+exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-406 prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code 1`] = `"function f(){g(),h()}"`;
 
 exports[`JavaScript syntax — invariants javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-406 prints {"mode":"minify"}: code 1`] = `"function f(){a:{g();break a}h()}"`;
 
@@ -23868,7 +23868,7 @@ exports[`JavaScript syntax — invariants one-pass-minify-drops-a-label-whose-ju
 exports[`JavaScript syntax — invariants one-pass-minify-drops-a-label-whose-jumps-all-go prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code 1`] = `
 "var log=[];log.push(\\"dead\\",1);log.push(\\"last\\",1);!function(x){ab:for(;;)for(;;){if(x)break ab;log.push(\\"prefixed\\"),x=1}log.push(\\"after\\",x)}(0);a:log.push(\\"break a\\"),log.push(\\"quoted\\",1);a:{
 /*! kept */
-if(0)break a;log.push(\\"commented\\",1)}log.push(\\"kept\\",0);console.log(log.join());"
+if(0)break a;log.push(\\"commented\\",1)}log.push(\\"kept\\",0),console.log(log.join());"
 `;
 
 exports[`JavaScript syntax — invariants one-pass-minify-drops-a-label-whose-jumps-all-go prints {"mode":"minify","compress":{},"mangle":false}: code 1`] = `
