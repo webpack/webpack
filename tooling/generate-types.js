@@ -682,6 +682,45 @@ const isAugmentable = (symbol) => {
 };
 
 /**
+ * @param {ts.Symbol | undefined} symbol a type's alias symbol
+ * @returns {ts.IndexedAccessTypeNode | undefined} the `T[keyof T]` its typedef names, `T` being augmentable
+ */
+const getAugmentableIndexedAccess = (symbol) => {
+	const decl = getDeclaration(symbol);
+	if (
+		!decl ||
+		!ts.isJSDocTypedefTag(decl) ||
+		!decl.typeExpression ||
+		!ts.isJSDocTypeExpression(decl.typeExpression)
+	) {
+		return;
+	}
+	const node = decl.typeExpression.type;
+	if (!ts.isIndexedAccessTypeNode(node)) return;
+	const { objectType, indexType } = node;
+	if (
+		!ts.isTypeReferenceNode(objectType) ||
+		!ts.isTypeOperatorNode(indexType) ||
+		indexType.operator !== ts.SyntaxKind.KeyOfKeyword
+	) {
+		return;
+	}
+	return node;
+};
+
+/**
+ * @param {ts.Type} type a member of a union as written
+ * @returns {boolean} whether it is, or is a union naming, an alias of `T[keyof T]` over an augmentable `T`
+ */
+const namesAugmentableIndex = (type) => {
+	if (getAugmentableIndexedAccess(type.aliasSymbol)) return true;
+	const { origin } = /** @type {ts.Type & { origin?: ts.UnionType }} */ (type);
+	return Boolean(
+		origin && origin.types && origin.types.some(namesAugmentableIndex)
+	);
+};
+
+/**
  * @param {ts.TypeChecker} checker the type checker
  * @param {readonly ts.Type[] | undefined} typeParameters a signature's type parameters
  * @returns {readonly ts.Type[] | undefined} those a declaration still names, the internal ones being erased
@@ -1649,9 +1688,27 @@ const collectTypes = ({ program, checker, options }) => {
 		if (type.isUnion()) {
 			let types = type.types;
 
+			// `T[keyof T]` over an augmentable `T` stays indexed, so it takes merged entries
+			const indexedAccess = getAugmentableIndexedAccess(type.aliasSymbol);
+			if (indexedAccess) {
+				const objectType = checker.getTypeAtLocation(indexedAccess.objectType);
+				if (isAugmentable(objectType.getSymbol())) {
+					return {
+						type: "index",
+						symbolName: parseName(type),
+						objectType,
+						indexType: checker.getTypeAtLocation(indexedAccess.indexType)
+					};
+				}
+			}
+
 			const origin =
 				/** @type {ts.UnionType & { origin?: ts.UnionType }} */
 				(type).origin;
+			// a union naming such an alias keeps naming it, which flattening would lose
+			if (origin && origin.types && origin.types.some(namesAugmentableIndex)) {
+				types = origin.types;
+			}
 			const nodeJSOriginTypes =
 				origin &&
 				origin.types &&
