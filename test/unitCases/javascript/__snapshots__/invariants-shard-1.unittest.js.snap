@@ -69238,7 +69238,7 @@ exports[`JavaScript syntax — invariants one-pass-arrow-folded-return parses: t
         arguments: Literal[733,734] value=1 raw=\\"1\\""
 `;
 
-exports[`JavaScript syntax — invariants one-pass-arrow-folded-return prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code 1`] = `"var get=()=>\\"PASS\\";{let one=get();console.log(one)}console.log((()=>({a:1}))().a),console.log((()=>({}.a))()),console.log((()=>2)()),console.log((()=>\\"a\\"in{a:1})());for(var looped=(()=>\\"a\\"in{a:1}),i=0;i<1;i++)console.log(looped());console.log(void 0);var kept=x=>{if(x)return 2};console.log(kept(0),kept(1));"`;
+exports[`JavaScript syntax — invariants one-pass-arrow-folded-return prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code 1`] = `"var get=()=>\\"PASS\\";{let one=get();console.log(one)}console.log({a:1}.a),console.log({}.a),console.log(2),console.log(\\"a\\"in{a:1});for(var looped=(()=>\\"a\\"in{a:1}),i=0;i<1;i++)console.log(looped());console.log(void 0);var kept=x=>{if(x)return 2};console.log(kept(0),kept(1));"`;
 
 exports[`JavaScript syntax — invariants one-pass-arrow-folded-return prints {"mode":"minify","compress":{},"mangle":false}: code 1`] = `"const one=\\"PASS\\";var get=()=>one;{let one=get();console.log(one)}var object=()=>({a:1});console.log(object().a);var member=()=>({}.a);console.log(member());var listed=()=>2;console.log(listed());var tested=x=>x in{a:1};console.log(tested(\\"a\\"));for(var looped=(()=>\\"a\\"in{a:1}),i=0;i<1;i++)console.log(looped());var voided=()=>{};console.log(voided());var kept=x=>{if(x)return 2};console.log(kept(0),kept(1));"`;
 
@@ -100693,6 +100693,37 @@ exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-print
 exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-fold-an-if-a-call-prints-as-a-sequence-for-5 prints {"mode":"minify"}: code 1`] = `"function m(){({a:g()}).b.c();return 1}if(m())x();"`;
 
 exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-fold-an-if-a-call-prints-as-a-sequence-for-5 tokenizes: tokens 1`] = `"function[0,8] name[9,10] ([10,11] )[11,12] {[13,14] ([16,17] {[17,18] name[19,20] :[20,21] name[22,23] ([23,24] )[24,25] }[26,27] )[27,28] .[28,29] name[29,30] .[30,31] name[31,32] ([32,33] )[33,34] ;[34,35] return[37,43] num[44,45] ;[45,46] }[47,48] if[49,51] ([52,53] name[53,54] ([54,55] )[55,56] )[56,57] name[58,59] ([59,60] )[60,61] ;[61,62] end=63"`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from-3 parses: script 1`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from-3 parses: tree 1`] = `
+"Program[0,90] sourceType=\\"module\\"
+  body: ExpressionStatement[0,89]
+    expression: CallExpression[0,88]
+      callee: Identifier[0,1] name=\\"k\\"
+      arguments: CallExpression[4,86]
+        callee: ArrowFunctionExpression[5,83]
+          body: BlockStatement[11,83]
+            body: IfStatement[15,80]
+              test: SequenceExpression[20,31]
+                expressions[0]: CallExpression[20,23]
+                  callee: Identifier[20,21] name=\\"g\\"
+                expressions[1]: CallExpression[25,28]
+                  callee: Identifier[25,26] name=\\"f\\"
+                expressions[2]: Literal[30,31] value=0 raw=\\"0\\"
+              consequent: BlockStatement[34,54]
+                body: ReturnStatement[39,50]
+                  argument: CallExpression[46,49]
+                    callee: Identifier[46,47] name=\\"x\\"
+              alternate: BlockStatement[60,80]
+                body: ReturnStatement[65,76]
+                  argument: CallExpression[72,75]
+                    callee: Identifier[72,73] name=\\"y\\""
+`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from-3 prints {"mode":"minify"}: code 1`] = `"k((()=>{if(g(),f(),0){return x()}else{return y()}})());"`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from-3 tokenizes: tokens 1`] = `"name[0,1] ([1,2] ([4,5] ([5,6] )[6,7] =>[8,10] {[11,12] if[15,17] ([18,19] ([19,20] name[20,21] ([21,22] )[22,23] ,[23,24] name[25,26] ([26,27] )[27,28] ,[28,29] num[30,31] )[31,32] )[32,33] {[34,35] return[39,45] name[46,47] ([47,48] )[48,49] ;[49,50] }[53,54] else[55,59] {[60,61] return[65,71] name[72,73] ([73,74] )[74,75] ;[75,76] }[79,80] }[82,83] )[83,84] ([84,85] )[85,86] )[87,88] ;[88,89] end=90"`;
 
 exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-print-a-conditional-s-merged-4 parses: script 1`] = `"as the module"`;
 

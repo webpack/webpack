@@ -97565,6 +97565,70 @@ exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-print
 
 exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-fold-an-if-a-call-prints-as-a-sequence-for-3 tokenizes: tokens 1`] = `"function[0,8] name[9,10] ([10,11] )[11,12] {[13,14] name[16,17] ([17,18] )[18,19] ;[19,20] return[22,28] name[29,30] ([30,31] )[31,32] ;[32,33] }[34,35] function[36,44] name[45,46] ([46,47] )[47,48] {[49,50] name[52,53] ([53,54] )[54,55] ;[55,56] return[58,64] name[65,66] ([66,67] )[67,68] ;[68,69] }[70,71] if[72,74] ([75,76] name[76,77] ([77,78] )[78,79] )[79,80] name[81,82] ([82,83] )[83,84] ,[84,85] name[86,87] ([87,88] )[88,89] ;[89,90] else[91,95] name[96,97] ([97,98] )[98,99] ;[99,100] for[101,104] ([105,106] ;[106,107] name[108,109] ([109,110] )[110,111] ?[112,113] name[114,115] :[116,117] name[118,119] ;[119,120] )[121,122] name[123,124] ([124,125] )[125,126] ;[126,127] end=128"`;
 
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from parses: script 1`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from parses: tree 1`] = `
+"Program[0,61] sourceType=\\"module\\"
+  body[0]: FunctionDeclaration[0,52]
+    id: Identifier[9,10] name=\\"h\\"
+    body: BlockStatement[13,52]
+      body[0]: IfStatement[16,39]
+        test: SequenceExpression[21,27]
+          expressions[0]: CallExpression[21,24]
+            callee: Identifier[21,22] name=\\"g\\"
+          expressions[1]: Literal[26,27] value=1 raw=\\"1\\"
+        consequent: ReturnStatement[30,39]
+          argument: Literal[37,38] value=1 raw=\\"1\\"
+      body[1]: ReturnStatement[41,50]
+        argument: Literal[48,49] value=2 raw=\\"2\\"
+  body[1]: ExpressionStatement[53,60]
+    expression: CallExpression[53,59]
+      callee: Identifier[53,54] name=\\"k\\"
+      arguments: CallExpression[55,58]
+        callee: Identifier[55,56] name=\\"h\\""
+`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from prints {"mode":"minify"}: code 1`] = `"function h(){if(g(),1)return 1;return 2}k(h());"`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from tokenizes: tokens 1`] = `"function[0,8] name[9,10] ([10,11] )[11,12] {[13,14] if[16,18] ([19,20] ([20,21] name[21,22] ([22,23] )[23,24] ,[24,25] num[26,27] )[27,28] )[28,29] return[30,36] num[37,38] ;[38,39] return[41,47] num[48,49] ;[49,50] }[51,52] name[53,54] ([54,55] name[55,56] ([56,57] )[57,58] )[58,59] ;[59,60] end=61"`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from-5 parses: script 1`] = `"as the module"`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from-5 parses: tree 1`] = `
+"Program[0,84] sourceType=\\"module\\"
+  body[0]: FunctionDeclaration[0,67]
+    id: Identifier[9,10] name=\\"h\\"
+    body: BlockStatement[13,67]
+      body[0]: IfStatement[16,49]
+        test: SequenceExpression[21,35]
+          expressions[0]: CallExpression[21,24]
+            callee: Identifier[21,22] name=\\"g\\"
+          expressions[1]: CallExpression[26,29]
+            callee: Identifier[26,27] name=\\"f\\"
+          expressions[2]: Literal[31,35] raw=\\"null\\"
+        consequent: ReturnStatement[38,49]
+          argument: CallExpression[45,48]
+            callee: Identifier[45,46] name=\\"x\\"
+      body[1]: ReturnStatement[51,65]
+        argument: SequenceExpression[59,63]
+          expressions[0]: Identifier[59,60] name=\\"a\\"
+          expressions[1]: Identifier[62,63] name=\\"b\\"
+  body[1]: ExpressionStatement[68,75]
+    expression: CallExpression[68,74]
+      callee: Identifier[68,69] name=\\"k\\"
+      arguments: CallExpression[70,73]
+        callee: Identifier[70,71] name=\\"h\\"
+  body[2]: ExpressionStatement[76,83]
+    expression: CallExpression[76,82]
+      callee: Identifier[76,77] name=\\"k\\"
+      arguments: CallExpression[78,81]
+        callee: Identifier[78,79] name=\\"h\\""
+`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from-5 prints {"mode":"minify"}: code 1`] = `"function h(){if(g(),f(),null)return x();return a,b}k(h());k(h());"`;
+
+exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-inline-a-function-a-known-if-test-returns-from-5 tokenizes: tokens 1`] = `"function[0,8] name[9,10] ([10,11] )[11,12] {[13,14] if[16,18] ([19,20] ([20,21] name[21,22] ([22,23] )[23,24] ,[24,25] name[26,27] ([27,28] )[28,29] ,[29,30] null[31,35] )[35,36] )[36,37] return[38,44] name[45,46] ([46,47] )[47,48] ;[48,49] return[51,57] ([58,59] name[59,60] ,[60,61] name[62,63] )[63,64] ;[64,65] }[66,67] name[68,69] ([69,70] name[70,71] ([71,72] )[72,73] )[73,74] ;[74,75] name[76,77] ([77,78] name[78,79] ([79,80] )[80,81] )[81,82] ;[82,83] end=84"`;
+
 exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-print-a-conditional-s-merged-2 parses: script 1`] = `"as the module"`;
 
 exports[`JavaScript syntax — invariants printing-again-what-the-one-pass-printed-should-print-a-conditional-s-merged-2 parses: tree 1`] = `
