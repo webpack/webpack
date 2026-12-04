@@ -5,7 +5,7 @@ module.exports.run = () =>
 	new Promise((resolve) => {
 		let pending = 3;
 		for (let i = 0; i < 3; i++) {
-			const state = { i };
+			const state = /** @mut */ { i };
 			setTimeout(() => {
 				state.i++;
 				if (--pending === 0) resolve();
