@@ -11,7 +11,7 @@ const total = (lookup) => {
 	let sum = lookup.size;
 	for (const [, value] of lookup) sum += value.size;
 	for (const value of lookup.values()) sum += value.size;
-	lookup.forEach((value) => {
+	lookup.forEach(/** @b value */ (value) => {
 		sum += value.size;
 	});
 	return sum + (lookup.has("a") ? /** @type {{ size: number }} */ (lookup.get("a")).size : 0);
