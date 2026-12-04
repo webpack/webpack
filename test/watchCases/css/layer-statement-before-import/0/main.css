@@ -1,0 +1,2 @@
+@layer a, c;
+@import "./in-c.css" layer(c);

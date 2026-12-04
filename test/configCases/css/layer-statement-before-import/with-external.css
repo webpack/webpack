@@ -1,0 +1,3 @@
+@layer e;
+@import url("https://example.com/external.css");
+@import "./fresh2.css";

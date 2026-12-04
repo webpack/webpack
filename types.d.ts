@@ -3448,6 +3448,7 @@ type CodeGenerationResultData = Omit<
 		| InitFragment<ChunkRenderContextJavascriptModulesPlugin>[]
 		| { javascript?: string; "asset-url"?: string }
 		| Map<string, string>
+		| { index: number; source: Source }[]
 	>,
 	"get" | "set" | "has" | "delete"
 > &
@@ -39583,6 +39584,7 @@ declare namespace exports {
 		 * what each class or id name of a CSS module becomes, for an HTML page that names them
 		 */
 		cssLocals: Map<string, string>;
+		cssLayerStatements: { index: number; source: Source }[];
 
 		/**
 		 * the stand-in for marker text an HTML module spells itself, put back once its page resolves the markers
@@ -39853,6 +39855,7 @@ declare namespace exports {
 		 * the source ends inside a comment, string or block
 		 */
 		openAtEnd?: true;
+		layerStatements?: Map<number, [number, number]>;
 	}
 
 	/**

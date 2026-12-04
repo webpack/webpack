@@ -1,0 +1,2 @@
+@layer p;
+@import "./child.css" layer(p);

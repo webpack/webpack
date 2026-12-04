@@ -1,0 +1,6 @@
+@import "./fresh.css";
+@layer t;
+@import url("https://example.com/external.css");
+.trailer {
+	color: silver;
+}

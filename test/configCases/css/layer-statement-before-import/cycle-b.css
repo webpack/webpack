@@ -1,0 +1,5 @@
+@layer s;
+@import "./cycle-a.css";
+.cycle-b {
+	color: silver;
+}

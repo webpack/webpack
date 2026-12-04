@@ -1,0 +1,3 @@
+@import "./first.css";
+@layer b;
+@import "./in-b.css" layer(b);

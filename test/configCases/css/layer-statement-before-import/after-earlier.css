@@ -1,0 +1,6 @@
+@layer w;
+@layer x;
+@import "./earlier.css";
+.late {
+	color: purple;
+}

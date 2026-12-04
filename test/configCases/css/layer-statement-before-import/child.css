@@ -1,0 +1,6 @@
+@layer na, nc;
+@import "./in-c.css" layer(nc);
+@import "./in-a.css" layer(na);
+.child {
+	color: green;
+}

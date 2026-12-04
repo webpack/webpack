@@ -1,0 +1,5 @@
+@layer z;
+@import "./second-dep.css";
+.second {
+	color: olive;
+}

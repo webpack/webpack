@@ -1,0 +1,4 @@
+@import "./cycle-b.css";
+.cycle-a {
+	color: gold;
+}
