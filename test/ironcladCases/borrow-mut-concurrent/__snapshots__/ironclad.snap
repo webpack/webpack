@@ -13,9 +13,9 @@ function                    parameter  kind            calls  passed  unchecked 
 11:23 update                state      @borrowMut      6      6       0          -        3          0                -                    conflicting borrow
 13:21 new Promise callback  resolve    move (default)  6      6       0          -        0          0                -                    released
 
-site   kind                     marker  allocated  mutated  alive after run  alive after dispose  verdict
-13:8   NewExpression            -       6          -        0                -                    freed
-13:20  ArrowFunctionExpression  -       6          -        0                -                    freed
-21:29  ObjectExpression         -       3          -        0                -                    freed
-22:21  ArrayExpression          -       3          -        0                -                    freed"
+site   kind                     marker  allocated  alive after run  alive after dispose  verdict
+13:8   NewExpression            -       6          0                -                    freed
+13:20  ArrowFunctionExpression  -       6          0                -                    freed
+21:29  ObjectExpression         -       3          0                -                    freed
+22:21  ArrayExpression          -       3          0                -                    freed"
 `;
