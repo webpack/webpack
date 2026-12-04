@@ -292,12 +292,6 @@ Program[0,1486] sourceType="module"
         callee: Identifier[1465,1481] name="memberBaseIsRead"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -107,12 +107,6 @@ Program[0,454] sourceType="module"
 warning[8,14]:invalid-regular-expression warning[445,446]:module-export-undefined
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

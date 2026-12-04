@@ -20,12 +20,6 @@ Program[0,74] sourceType="module"
       value: Literal[64,70] value="true" raw="\"true\""
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -155,12 +155,6 @@ Program[0,884] sourceType="module"
               argument: Literal[871,877] value="pork" raw="\"pork\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,12 +16,6 @@ undefined
 error[10,23]:constructor-class-field
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

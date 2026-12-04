@@ -47,9 +47,3 @@ Document[0,336]
 ```
 <svg id="dark" viewBox="0 0 258.12 225.88" xmlns="http://www.w3.org/2000/svg"><style>.cls-7{only-cls-7:1}.cls-7,.cls-8{cls-7-and-8:1}</style><path class="cls-7"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

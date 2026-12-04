@@ -37,12 +37,6 @@ Program[0,324] sourceType="module"
     source: Literal[317,323] value="asdf" raw="'asdf'"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

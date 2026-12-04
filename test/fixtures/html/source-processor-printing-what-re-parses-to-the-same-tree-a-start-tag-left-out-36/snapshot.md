@@ -31,25 +31,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[34,37]:unexpected-start
 ```
 <template><tbody><tr><td>x</tbody><p></template>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-      childNodes: Element[0,48] name="template" name[1,9] content[10,37] startTag[0,10] endTag[37,48]
-        content: DocumentFragment[0,0]
-          childNodes[0]: Element[10,34] name="tbody" name[11,16] content[17,26] startTag[10,17] endTag[26,34]
-            childNodes: Element[17,34] name="tr" name[18,20] content[21,34] startTag[17,21]
-              childNodes: Element[21,34] name="td" name[22,24] content[25,34] startTag[21,25]
-                childNodes: Text[25,26] value="x"
-          childNodes[1]: Element[34,37] name="p" name[35,36] content[37,37] startTag[34,37]
-    childNodes[1]: Element[0,0] name="body"
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,10]:expected-doctype-but-got-start-tag warning[34,37]:unexpected-start-tag-implies-table-voodoo
-```

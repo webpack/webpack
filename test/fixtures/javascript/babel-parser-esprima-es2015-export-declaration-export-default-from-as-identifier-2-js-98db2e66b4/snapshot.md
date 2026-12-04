@@ -14,12 +14,6 @@ Program[0,27] sourceType="module"
       arguments: Identifier[21,24] name="bar"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

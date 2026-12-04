@@ -25,19 +25,13 @@ Program[0,43] sourceType="module"
           value: Literal[38,39] value=2 raw="2"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
 do{a()}while(b);var o={d:1,e:2};
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":5,"sourceType":"script"},"fields":["childCount"]}: tree
+## parses {"entry":"parseProgram","options":{"ecmaVersion":5,"sourceType":"script"}}: tree
 
 ```
 Program[0,43] sourceType="script"
@@ -56,25 +50,4 @@ Program[0,43] sourceType="script"
         properties[1]: Property[35,39] kind="init"
           key: Identifier[35,36] name="e"
           value: Literal[38,39] value=2 raw="2"
-```
-
-## parses {"entry":"parseProgram","options":{"ecmaVersion":5,"sourceType":"script"},"fields":["childCount"]}: fields
-
-```
-Program[0,43] childCount=2
-  DoWhileStatement[0,18] childCount=2
-    ExpressionStatement[3,7] childCount=1
-      CallExpression[3,6] childCount=1
-        Identifier[3,4] childCount=0
-    Identifier[15,16] childCount=0
-  VariableDeclaration[19,42] childCount=1
-    VariableDeclarator[23,41] childCount=2
-      Identifier[23,24] childCount=0
-      ObjectExpression[27,41] childCount=2
-        Property[29,33] childCount=2
-          Identifier[29,30] childCount=0
-          Literal[32,33] childCount=0
-        Property[35,39] childCount=2
-          Identifier[35,36] childCount=0
-          Literal[38,39] childCount=0
 ```

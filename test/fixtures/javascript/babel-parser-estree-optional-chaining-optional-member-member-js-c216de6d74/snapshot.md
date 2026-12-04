@@ -17,12 +17,6 @@ Program[0,15] sourceType="module"
       property: Identifier[11,14] name="qux"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

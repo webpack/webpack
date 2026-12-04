@@ -14,12 +14,6 @@ Program[0,18] sourceType="module"
       init: Literal[12,16] raw="null"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,12 +16,6 @@ undefined
 error[26,31]:await-using-not-in-async-context
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

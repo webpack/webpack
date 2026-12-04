@@ -32,228 +32,197 @@ Stylesheet[10,114]
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{}}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{}}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{"regexp":"license"}}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{"regexp":"license"}}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":"^!"}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":"^!"}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/*! one */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/*! one */
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{"condition":"all"}}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{"condition":"all"}}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/*! one */","/* plain */","/* @license two */","/*# sourceMappingURL=a.map */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* plain */
+/* @license two */
+/*# sourceMappingURL=a.map */
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{"condition":false}}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{"condition":false}}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":false}}: code
 
 ```
 /*! one */a{color:red}b{color:blue}/*! one *//* @license two */c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":false}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"UAAU,YAAuB,yCAAyC"}}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"UAAU,YAAuB,yCAAyC"}
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css"}}: code
 
 ```
 /*! one */a{color:red}b{color:blue}/*! one *//* @license two */c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css"}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"UAAU,YAAuB,yCAAyC"}}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"UAAU,YAAuB,yCAAyC"}
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":"some"}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":"some"}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","extractComments":true,"minimizer":{"asset":"a.css","extractComments":false}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","extractComments":true,"minimizer":{"asset":"a.css","extractComments":false}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","extractComments":"all","minimizer":{"asset":"a.css","extractComments":false}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","extractComments":"all","minimizer":{"asset":"a.css","extractComments":false}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/*! one */","/* plain */","/* @license two */","/*# sourceMappingURL=a.map */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* plain */
+/* @license two */
+/*# sourceMappingURL=a.map */
 ```
 
 ## prints {"print":"cssMinify","extractComments":{"regexp":"license"},"minimizer":{"asset":"a.css","extractComments":false}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","extractComments":{"regexp":"license"},"minimizer":{"asset":"a.css","extractComments":false}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","extractComments":false,"minimizer":{"asset":"a.css","extractComments":true}}: code
 
 ```
 /*! one */a{color:red}b{color:blue}/*! one *//* @license two */c{margin:0}
-```
-
-## prints {"print":"cssMinify","extractComments":false,"minimizer":{"asset":"a.css","extractComments":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"UAAU,YAAuB,yCAAyC"}}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"UAAU,YAAuB,yCAAyC"}
 ```
 
 ## prints {"print":"cssMinify","comments":true,"minimizer":{"asset":"a.css","extractComments":true}}: code
 
 ```
 a{color:red}/* plain */b{color:blue}c{margin:0}/*# sourceMappingURL=a.map */
-```
-
-## prints {"print":"cssMinify","comments":true,"minimizer":{"asset":"a.css","extractComments":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","comments":"all","minimizer":{"asset":"a.css","extractComments":true}}: code
 
 ```
 a{color:red}/* plain */b{color:blue}c{margin:0}/*# sourceMappingURL=a.map */
-```
-
-## prints {"print":"cssMinify","comments":"all","minimizer":{"asset":"a.css","extractComments":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","comments":false,"minimizer":{"asset":"a.css","extractComments":true}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","comments":false,"minimizer":{"asset":"a.css","extractComments":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","comments":"plain","minimizer":{"asset":"a.css","extractComments":true}}: code
 
 ```
 a{color:red}/* plain */b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","comments":"plain","minimizer":{"asset":"a.css","extractComments":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","comments":{"regexp":"plain"},"minimizer":{"asset":"a.css","extractComments":true}}: code
 
 ```
 a{color:red}/* plain */b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","comments":{"regexp":"plain"},"minimizer":{"asset":"a.css","extractComments":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{"condition":{"fixture":"extractTwo"}}},"check":{"fixture":"check"}}: code
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{"condition":{"fixture":"extractTwo"}}},"check":{"fixture":"check"}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":{"condition":{"fixture":"extractTwo"}}},"check":{"fixture":"check"}}: check
@@ -266,12 +235,10 @@ a{color:red}b{color:blue}c{margin:0}
 
 ```
 a{color:red}b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","extractComments":{"fixture":"extractOne"},"minimizer":{"asset":"a.css","extractComments":false},"check":{"fixture":"check"}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"},"extractedComments":["/*! one */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,YAAuB,aAAyC"}
+── extractedComments
+/*! one */
 ```
 
 ## prints {"print":"cssMinify","extractComments":{"fixture":"extractOne"},"minimizer":{"asset":"a.css","extractComments":false},"check":{"fixture":"check"}}: check
@@ -284,12 +251,11 @@ a{color:red}b{color:blue}c{margin:0}
 
 ```
 a{color:red}/* plain */b{color:blue}c{margin:0}
-```
-
-## prints {"print":"cssMinify","comments":{"fixture":"keepPlain"},"minimizer":{"asset":"a.css","extractComments":true},"check":{"fixture":"check"}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"},"extractedComments":["/*! one */","/* @license two */"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */"],"names":[],"mappings":"AAAU,uBAAuB,aAAyC"}
+── extractedComments
+/*! one */
+/* @license two */
 ```
 
 ## prints {"print":"cssMinify","comments":{"fixture":"keepPlain"},"minimizer":{"asset":"a.css","extractComments":true},"check":{"fixture":"check"}}: check

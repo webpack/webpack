@@ -33,9 +33,3 @@ warning[13,16]:expected-doctype-but-got-start-tag
 ```
 <!--@cc_on--><p>a
 ```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":true,"asset":"a.html"},"comments":"cc_on"}: minimizer
-
-```
-{}
-```

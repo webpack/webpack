@@ -24,9 +24,3 @@ Document[0,24]
 ```
 <a title="café">x</a>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"buffer":true,"asset":"data.xml"}}: minimizer
-
-```
-{}
-```

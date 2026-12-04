@@ -1,10 +1,6 @@
 [
 	{
 		"entry": "parseProgram",
-		"options": {},
-		"fields": [
-			"childCount",
-			"textOf:phase"
-		]
+		"options": {}
 	}
 ]

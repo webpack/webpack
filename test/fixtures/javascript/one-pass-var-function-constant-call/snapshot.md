@@ -120,12 +120,6 @@ Program[0,596] sourceType="module"
         callee: Identifier[586,591] name="reset"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

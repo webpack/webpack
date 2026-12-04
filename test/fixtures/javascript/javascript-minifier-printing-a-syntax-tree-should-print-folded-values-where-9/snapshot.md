@@ -17,12 +17,6 @@ Program[0,23] sourceType="module"
         property: Identifier[16,21] name="stack"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

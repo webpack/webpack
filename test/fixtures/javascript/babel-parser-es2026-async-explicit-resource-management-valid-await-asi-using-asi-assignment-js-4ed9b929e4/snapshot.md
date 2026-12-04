@@ -19,7 +19,13 @@ Program[0,35] sourceType="module"
           callee: Identifier[28,29] name="h"
 ```
 
-## parses: script
+## prints {"mode":"minify"}: code
+
+```
+{await using;using=h()}
+```
+
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,35] sourceType="script"
@@ -33,10 +39,4 @@ Program[0,35] sourceType="script"
         left: Identifier[20,25] name="using"
         right: CallExpression[28,31]
           callee: Identifier[28,29] name="h"
-```
-
-## prints {"mode":"minify"}: code
-
-```
-{await using;using=h()}
 ```

@@ -16,12 +16,6 @@ undefined
 error[7,9]:optional-chaining-no-new
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -107,12 +107,6 @@ Program[0,698] sourceType="module"
       callee: Identifier[687,694] name="movedOr"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

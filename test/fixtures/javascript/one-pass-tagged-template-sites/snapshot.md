@@ -212,12 +212,6 @@ Program[0,880] sourceType="module"
       arguments[1]: Identifier[869,877] name="branches"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

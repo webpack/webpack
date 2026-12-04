@@ -32,12 +32,6 @@ Program[0,63] sourceType="module"
             arguments[2]: Identifier[60,61] name="c"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

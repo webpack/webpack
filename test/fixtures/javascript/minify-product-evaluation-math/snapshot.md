@@ -131,12 +131,6 @@ Program[0,1334] sourceType="module"
           value: Identifier[1316,1330] name="throughClosure"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

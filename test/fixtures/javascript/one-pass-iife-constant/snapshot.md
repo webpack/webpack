@@ -217,12 +217,6 @@ Program[0,790] sourceType="module"
             arguments: Literal[774,784] value="sequence" raw="\"sequence\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

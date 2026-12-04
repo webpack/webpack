@@ -17,12 +17,6 @@ Program[0,39] sourceType="module"
         key: Identifier[32,35] name="bar"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

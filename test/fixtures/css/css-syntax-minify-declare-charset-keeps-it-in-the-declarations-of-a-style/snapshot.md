@@ -26,4 +26,6 @@ content:"\1F600"
 
 ```
 content:"\1F600"
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["content:\"\\1F600\""],"names":[],"mappings":"AAAA"}
 ```

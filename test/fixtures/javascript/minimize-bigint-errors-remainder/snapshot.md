@@ -402,12 +402,6 @@ Program[0,2467] sourceType="module"
                 property: Identifier[2452,2459] name="toBeNaN"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

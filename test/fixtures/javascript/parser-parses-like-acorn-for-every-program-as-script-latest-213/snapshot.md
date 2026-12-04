@@ -16,12 +16,6 @@ undefined
 error[21,26]:yield-in-parameter
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

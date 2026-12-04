@@ -45,12 +45,6 @@ Program[0,148] sourceType="module"
       arguments: Identifier[142,147] name="count"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,12 +28,6 @@ Program[0,43] sourceType="module"
 warning[34,36]:private-name-redeclaration
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -123,9 +123,3 @@ Document[0,935]
             referenced text
         </text><path id="crochet" d="..."/><path id="block" d="..."/><path id="two" d="..."/><path id="two" d="..."/></defs><g id="g001"><circle id="circle001" fill="url(#gradient001)" cx="60" cy="60" r="50"/><rect fill="url('#gradient001')" height="100" width="500" x="0" y="0"/><tref xlink:href="#referencedText"/></g><g><tref xlink:href="#referencedText"/></g><animateMotion xlink:href="#crochet" fill="freeze" begin="block.mouseover" dur="0.5s" path="m 0,0 0,-21"/><use xlink:href="#two"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

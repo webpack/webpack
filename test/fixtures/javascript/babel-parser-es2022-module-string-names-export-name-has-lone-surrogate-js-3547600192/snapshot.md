@@ -16,12 +16,6 @@ undefined
 error[42,56]:module-export-name-has-lone-surrogate
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

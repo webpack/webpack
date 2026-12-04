@@ -83,9 +83,3 @@ Document[0,596]
 ```
 <svg height="360" width="480" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><svg height="450" width="450" viewBox="0 0 450 450" id="svg-sub-root"><path d="M225 0H445V220H225z" fill="#f0f"/><path d="M0 225h220v220H0z" fill="#f0f"/><path d="M225 225H445V445H225z" fill="#f0f"/></svg></defs><use height="240" width="240" x="60" xlink:href="#svg-sub-root" y="50"/><path d="M300 170H418V288H300" fill="#f0f"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

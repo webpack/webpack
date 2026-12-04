@@ -18,12 +18,6 @@ Program[0,35] sourceType="module"
             property: Identifier[26,31] name="yield"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,12 +27,6 @@ Program[0,27] sourceType="module"
 warning[21,23]:invalid-private-field-resolution
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

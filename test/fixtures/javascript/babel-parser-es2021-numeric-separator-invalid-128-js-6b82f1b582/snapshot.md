@@ -19,12 +19,6 @@ Program[0,11] sourceType="module"
 warning[4,5]:unexpected-numeric-separator
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

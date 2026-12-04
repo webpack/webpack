@@ -28,9 +28,3 @@ error[3,4]:eof-in-escape
 ```
 AtKeyword[0,4] value="ab�" name[1,4]
 ```
-
-## parses {"entry":"parseAListOfComponentValues"}: errors
-
-```
-error[3,4]:eof-in-escape
-```

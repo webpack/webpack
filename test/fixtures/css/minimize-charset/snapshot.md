@@ -36,4 +36,6 @@ Stylesheet[0,67]
 
 ```
 .icon:before{content:"󰪆"}.accent:before{content:"é"}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":[".icon:before { content: \"\\F0A86\" }\n.accent:before { content: \"é\" }\n"],"names":[],"mappings":"AAAA,0BACA"}
 ```

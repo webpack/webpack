@@ -141,12 +141,6 @@ Program[0,633] sourceType="module"
       arguments[6]: Identifier[627,630] name="log"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

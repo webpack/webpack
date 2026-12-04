@@ -43,12 +43,6 @@ Program[0,214] sourceType="module"
       arguments[4]: Identifier[190,191] name="a"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -66,45 +60,6 @@ undefined
 ```
 5,0,5,73 5,0,5,73
 no parse while walking
-```
-
-## parses {"entry":"parseProgram","check":{"fixture":"roundTrip"}}: tree
-
-```
-Program[0,214] sourceType="module"
-  body[0]: ExpressionStatement[0,13] directive="use strict"
-    expression: Literal[0,12] value="use strict" raw="\"use strict\""
-  body[1]: ImportDeclaration[14,61]
-    specifiers: ImportDefaultSpecifier[21,22]
-      local: Identifier[21,22] name="d"
-    source: Literal[28,38] value="./d.json" raw="\"./d.json\""
-    attributes: ImportAttribute[46,58]
-      key: Identifier[46,50] name="type"
-      value: Literal[52,58] value="json" raw="\"json\""
-  body[2]: ExportNamedDeclaration[62,114]
-    specifiers: ExportSpecifier[71,77]
-      local: Identifier[71,72] name="d"
-      exported: Identifier[76,77] name="e"
-    source: Literal[85,93] value="./e.js" raw="\"./e.js\""
-    attributes: ImportAttribute[101,111]
-      key: Identifier[101,105] name="type"
-      value: Literal[107,111] value="js" raw="\"js\""
-  body[3]: ExportAllDeclaration[115,138]
-    source: Literal[129,137] value="./f.js" raw="\"./f.js\""
-  body[4]: ExpressionStatement[139,213]
-    expression: CallExpression[139,212]
-      callee: Identifier[139,140] name="f"
-      arguments[0]: Literal[141,142] value=1 raw="1"
-      arguments[1]: Literal[144,147] value="s" raw="\"s\""
-      arguments[2]: ArrayExpression[149,158]
-        elements[0]: Identifier[150,151] name="d"
-        elements[1]: SpreadElement[153,157]
-          argument: Identifier[156,157] name="g"
-      arguments[3]: ObjectExpression[160,168]
-        properties: Property[162,166] kind="init"
-          key: Identifier[162,163] name="p"
-          value: Identifier[165,166] name="d"
-      arguments[4]: Identifier[190,191] name="a"
 ```
 
 ## parses {"entry":"parseProgram","check":{"fixture":"roundTrip"}}: check

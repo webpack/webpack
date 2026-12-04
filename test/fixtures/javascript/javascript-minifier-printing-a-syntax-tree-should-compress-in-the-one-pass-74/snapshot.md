@@ -49,12 +49,6 @@ Program[0,113] sourceType="module"
                   callee: Identifier[106,107] name="g"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

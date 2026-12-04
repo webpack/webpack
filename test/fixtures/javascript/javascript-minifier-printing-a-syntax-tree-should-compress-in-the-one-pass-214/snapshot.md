@@ -30,12 +30,6 @@ Program[0,104] sourceType="module"
           arguments[2]: Identifier[91,102] name="contraction"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

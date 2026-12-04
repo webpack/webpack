@@ -32,10 +32,6 @@ warning[13,54]:expected-doctype-but-got-start-tag
 
 ```
 <iframe srcdoc="<!--! inner --><p>x"></iframe>
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":true,"asset":"a.html"},"comments":"all"}: minimizer
-
-```
-{"extractedComments":["<!--! top -->"]}
+── extractedComments
+<!--! top -->
 ```

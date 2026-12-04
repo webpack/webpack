@@ -16,7 +16,13 @@ undefined
 error[0,2]:invalid-or-missing-exponent
 ```
 
-## parses: script
+## prints {"mode":"minify"}: code
+
+```
+throws: Invalid number (1:0)
+```
+
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,18] sourceType="script"
@@ -26,8 +32,8 @@ Program[0,18] sourceType="script"
     expression: Literal[8,16] value=0.95 raw="09.5e-_1"
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: errors
 
 ```
-throws: Invalid number (1:0)
+warning[4,6]:unexpected-numeric-separator warning[14,16]:unexpected-numeric-separator
 ```

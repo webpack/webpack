@@ -55,12 +55,6 @@ Program[0,468] sourceType="module"
     source: Literal[456,467] value="./mod8.js" raw="'./mod8.js'"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

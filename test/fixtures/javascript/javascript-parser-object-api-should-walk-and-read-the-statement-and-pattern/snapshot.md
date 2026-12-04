@@ -52,12 +52,6 @@ Program[0,109] sourceType="module"
       init: Identifier[106,107] name="r"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

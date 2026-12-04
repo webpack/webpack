@@ -60,9 +60,3 @@ Document[0,942]
 ```
 <svg height="1297.3" viewBox="0 0 1145 1216.2" width="1221.3" xmlns="http://www.w3.org/2000/svg"><g stroke="gray" stroke-width="1.46" transform="matrix(-.02646 -1.4538 -1.2888 .02985 1465.1 3284.4)"><path d="M2236.1 787.25c6.625.191 11.52.01 11.828-2.044-8.189-9.2 8.854-46.86-11.828-48.722-17.83 3.99-6.438 26.66-11.828 48.722-.133 2.352 7.537 2.028 11.828 2.044z"/><path d="M2243.9 787.13c-7.561-19.76 6.33-43.05-7.817-50.642"/><path d="M2238.8 787.31c-4.873-19.48 2.772-37.1-2.667-50.82"/><path d="M2228.3 787.13c4.104-21.9-3.13-44.68 7.817-50.642"/><path d="M2233.4 787.31c-.692-5.383-1.098-39.17 2.667-50.82"/></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

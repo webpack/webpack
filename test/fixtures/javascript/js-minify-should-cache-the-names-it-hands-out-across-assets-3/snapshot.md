@@ -14,12 +14,6 @@ Program[0,13] sourceType="module"
       arguments: Identifier[5,11] name="shared"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

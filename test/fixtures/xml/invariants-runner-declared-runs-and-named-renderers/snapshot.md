@@ -44,12 +44,6 @@ Document[0,47]
 <svg><style>a { b: c }</style></svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"}}: minimizer
-
-```
-{}
-```
-
 ## parses {"options":{"skip":{"comments":true}}}: tree
 
 ```
@@ -75,26 +69,6 @@ Document[0,0] Element(svg)[0,47] Element(style)[5,30] Text[12,22] /Text /Element
 
 ```
 open[5,12|6,11] text[12,22] close[22,30|24,29] comment[30,41|34,38|30,34]<!-- close[41,47|43,46] end=47
-```
-
-## parses {"fields":["name","childCount"]}: tree
-
-```
-Document[0,47]
-  childNodes: Element[0,47] name="svg" name[1,4] content[5,41] startTag[0,5] endTag[41,47]
-    childNodes[0]: Element[5,30] name="style" name[6,11] content[12,22] startTag[5,12] endTag[22,30]
-      childNodes: Text[12,22] value="a { b: c }"
-    childNodes[1]: Comment[30,41] value="keep"
-```
-
-## parses {"fields":["name","childCount"]}: fields
-
-```
-Document[0,47] name="" childCount=1
-  Element[0,47] name="svg" childCount=2
-    Element[5,30] name="style" childCount=1
-      Text[12,22] name="" childCount=0
-    Comment[30,41] name="" childCount=0
 ```
 
 ## parses {"entry":"SourceProcessor","visit":{"fields":["name"],"at":[{"type":"Element","name":"style","do":"skipChildren"}]}}: visits

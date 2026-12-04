@@ -16,12 +16,6 @@ undefined
 error[7,11]:unterminated-string
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

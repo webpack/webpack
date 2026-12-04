@@ -22,12 +22,6 @@ Program[0,28] sourceType="module"
 warning[20,25]:yield-binding-identifier warning[20,25]:unexpected-reserved-word warning[20,25]:strict-eval-arguments-binding
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,12 +16,6 @@ undefined
 warning[122,131]:unexpected-reserved-word error[132,133]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

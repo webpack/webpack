@@ -18,12 +18,6 @@ Program[0,61] sourceType="module"
       exported: Literal[44,57] value="學而時習之，不亦說乎？" raw="\"學而時習之，不亦說乎？\""
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

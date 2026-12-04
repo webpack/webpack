@@ -39,21 +39,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><style>a { color : red }</style></svg>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[0,43] name="svg" svg name[1,4] content[5,37] startTag[0,5] endTag[37,43]
-        childNodes: Element[5,37] name="style" svg name[6,11] content[12,29] startTag[5,12] endTag[29,37]
-          childNodes: Text[12,29] value="a { color : red }"
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,5]:expected-doctype-but-got-start-tag
-```

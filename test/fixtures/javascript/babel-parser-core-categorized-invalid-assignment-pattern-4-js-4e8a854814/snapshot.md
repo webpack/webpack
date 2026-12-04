@@ -28,12 +28,6 @@ Program[0,23] sourceType="module"
 warning[6,7]:invalid-lhs
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

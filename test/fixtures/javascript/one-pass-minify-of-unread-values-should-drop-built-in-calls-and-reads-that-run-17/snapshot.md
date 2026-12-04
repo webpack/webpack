@@ -15,12 +15,6 @@ Program[0,23] sourceType="module"
         property: Identifier[7,21] name="getPrototypeOf"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

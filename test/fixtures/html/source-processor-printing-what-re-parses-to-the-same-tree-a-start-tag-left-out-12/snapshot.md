@@ -33,21 +33,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <body><title>x</title>y
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,23] name="body" name[1,5] content[6,23] startTag[0,6]
-      childNodes[0]: Element[6,22] name="title" name[7,12] content[13,14] startTag[6,13] endTag[14,22]
-        childNodes: Text[13,14] value="x"
-      childNodes[1]: Text[22,23] value="y"
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,6]:expected-doctype-but-got-start-tag
-```

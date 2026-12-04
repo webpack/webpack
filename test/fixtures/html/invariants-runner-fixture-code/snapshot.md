@@ -77,21 +77,6 @@ length 852, sha256 729c66967239ddf2
 #30 p
 ```
 
-## parses {"check":{"fixture":"lengths"}}: tree
-
-```
-length 8272, sha256 4427ed52b478d369
-Document[0,0]
-  childNodes[0]: Doctype[0,15] name="html"
-  childNodes[1]: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-      childNodes[0]: Element[15,31] name="title" name[16,
-…
-] content[965,968] startTag[941,965] endTag[968,972]
-        attributes: Attribute[944,964] name="style" value="margin: 29px" name[944,949] value[951,963]
-        childNodes: Text[965,968] value="x29"
-```
-
 ## parses {"check":{"fixture":"lengths"}}: check
 
 ```

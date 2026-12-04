@@ -75,12 +75,6 @@ Program[0,304] sourceType="module"
           property: Identifier[285,301] name="MAX_SAFE_INTEGER"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

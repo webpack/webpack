@@ -530,12 +530,6 @@ Program[0,3457] sourceType="module"
                 elements[3]: Literal[3441,3449] value="branch" raw="\"branch\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

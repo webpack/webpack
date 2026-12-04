@@ -16,12 +16,6 @@ undefined
 warning[14,19]:await-not-in-async-context warning[14,19]:unexpected-reserved-word warning[14,19]:strict-eval-arguments-binding error[14,19]:await-binding-identifier
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

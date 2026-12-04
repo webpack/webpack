@@ -26,12 +26,6 @@ Program[0,73] sourceType="module"
         expression: Literal[54,70] value="no side effect" raw="\"no side effect\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

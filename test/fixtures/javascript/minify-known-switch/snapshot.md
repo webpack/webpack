@@ -717,12 +717,6 @@ Program[0,3876] sourceType="module"
                 elements: Literal[3857,3868] value="undefined" raw="\"undefined\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

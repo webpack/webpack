@@ -59,9 +59,3 @@ Document[0,459]
     <animateTransform attributeName="transform" begin="t_1s.end" dur="0.5s" from="-1 1" id="t_2s" repeatCount="0" to="1 1" type="scale"/>
     </path></g>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

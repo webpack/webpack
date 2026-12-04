@@ -16,12 +16,6 @@ undefined
 warning[5,6]:rest-trailing-comma error[5,6]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

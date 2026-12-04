@@ -18,12 +18,6 @@ Program[0,5] sourceType="module"
 warning[0,4]:unexpected-reserved-word
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -36,12 +36,6 @@ Program[0,125] sourceType="module"
       callee: Identifier[111,121] name="selfReader"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

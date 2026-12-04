@@ -22,12 +22,6 @@ Program[0,12] sourceType="module"
 warning[11,12]:var-redeclaration
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -44,10 +38,4 @@ Program[0,12] sourceType="script"
   body[1]: VariableDeclaration[7,12] kind="var"
     declarations: VariableDeclarator[11,12]
       id: Identifier[11,12] name="a"
-```
-
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: errors
-
-```
-warning[11,12]:var-redeclaration
 ```

@@ -45,12 +45,6 @@ Program[0,136] sourceType="module"
         property: Identifier[128,134] name="zPlain"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

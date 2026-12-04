@@ -16,26 +16,8 @@ undefined
 error[9,12]:invalid-lhs-binding
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
 throws: Binding rvalue (1:9)
-```
-
-## parses {"entry":"parseProgram","options":{"sourceType":"module"}}: tree
-
-```
-undefined
-```
-
-## parses {"entry":"parseProgram","options":{"sourceType":"module"}}: errors
-
-```
-error[9,12]:invalid-lhs-binding
 ```

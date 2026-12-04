@@ -81,12 +81,6 @@ Program[0,403] sourceType="module"
         callee: Identifier[388,398] name="voidedKind"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -33,21 +33,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><sarcasm><div></div></sarcasm></div>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[0,41] name="div" name[1,4] content[5,35] startTag[0,5] endTag[35,41]
-        childNodes: Element[5,35] name="sarcasm" name[6,13] content[14,25] startTag[5,14] endTag[25,35]
-          childNodes: Element[14,25] name="div" name[15,18] content[19,19] startTag[14,19] endTag[19,25]
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,5]:expected-doctype-but-got-start-tag
-```

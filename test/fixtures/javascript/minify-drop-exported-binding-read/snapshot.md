@@ -25,12 +25,6 @@ Program[0,61] sourceType="module"
         callee: Identifier[52,56] name="make"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -464,12 +464,6 @@ Program[0,2458] sourceType="module"
                 elements[2]: Literal[2444,2450] value="tail" raw="\"tail\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

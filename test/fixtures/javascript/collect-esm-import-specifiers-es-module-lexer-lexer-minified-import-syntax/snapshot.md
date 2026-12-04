@@ -40,12 +40,6 @@ Program[0,217] sourceType="module"
       right: Literal[210,216] value="asdf" raw="'asdf'"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

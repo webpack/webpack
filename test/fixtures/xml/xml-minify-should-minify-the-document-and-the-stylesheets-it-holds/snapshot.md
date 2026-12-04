@@ -55,12 +55,9 @@ Document[0,265]
 	</style>
 	<circle class="dot" cx="5" cy="5" r="4" style="stroke: #00ff00"/>
 </svg>
-```
-
-## prints {"print":"xmlMinify","css":{"unusedSymbols":42}}: reports
-
-```
-errors: TypeError | TypeError
+── errors
+TypeError
+TypeError
 ```
 
 ## prints {"print":"xmlMinify","environment":{"browsers":["chrome 50"],"vendorPrefixes":true}}: code

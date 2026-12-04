@@ -38,12 +38,6 @@ Program[0,93] sourceType="module"
           expressions: Identifier[87,88] name="z"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

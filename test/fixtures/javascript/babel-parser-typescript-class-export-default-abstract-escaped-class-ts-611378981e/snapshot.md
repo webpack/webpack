@@ -14,12 +14,6 @@ Program[0,37] sourceType="module"
     expression: Identifier[24,35] name="classa"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -32,20 +32,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 x</body><?x>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,14] name="body" name[1,5] content[6,7] startTag[0,6] endTag[7,14]
-      childNodes: Text[6,7] value="x"
-    childNodes[2]: ProcessingInstruction[14,18] name="x"
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,6]:expected-doctype-but-got-start-tag
-```

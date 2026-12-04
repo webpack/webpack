@@ -26,12 +26,6 @@ Program[0,55] sourceType="module"
         argument: Identifier[50,53] name="fgh"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -89,9 +89,3 @@ Document[0,916]
     <xhtml:button formaction="vbscript:msgbox(1)">Button</xhtml:button>
   </svg:foreignObject><custom:foreignObject srcdoc="Custom data">Non-executable custom content</custom:foreignObject><text>Safe SVG content</text></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

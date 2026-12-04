@@ -49,6 +49,8 @@ a{background:url("data:image/svg+xml,<svg ><g ></g></svg>")}/*k1*/
 
 ```
 a{background:url(data:image/svg+xml,<svg><g/></svg>)}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg ><g ></g></svg>\")/*k1*/}"],"names":[],"mappings":"AAAA"}
 ```
 
 ## prints {"print":"cssMinify","svg":true,"renderEmbeddedSource":{"name":"offers","async":true}}: offers
@@ -74,12 +76,10 @@ Declaration[66,75] name="color"
 
 ```
 a{background:url("data:image/svg+xml,<svg ><g ></g></svg>")}
-```
-
-## prints {"print":"cssMinify","minimizer":{"extractComments":{"regexp":"k\\d"},"sourceMap":"index.css.map","buffer":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg ><g ></g></svg>\")/*k1*/}"],"names":[],"mappings":"AAAA"},"extractedComments":["/*k1*/"]}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{background:url(\"data:image/svg+xml,<svg ><g ></g></svg>\")/*k1*/}"],"names":[],"mappings":"AAAA"}
+── extractedComments
+/*k1*/
 ```
 
 ## parses {"entry":"parseARule","visit":true}: tree
@@ -119,7 +119,7 @@ Declaration[2,65] name="background" value="" index=0 parent="QualifiedRule" chil
 /QualifiedRule
 ```
 
-## parses {"entry":"parseAListOfComponentValues","pos":2,"fields":["name","value","source","range"]}: tree
+## parses {"entry":"parseAListOfComponentValues","pos":2}: tree
 
 ```
 Ident[2,12] value="background"
@@ -129,18 +129,8 @@ Function[13,59] name="url" name[13,16]
 RightCurlyBracket[65,66] value="}"
 ```
 
-## parses {"entry":"parseAListOfComponentValues","pos":2,"fields":["name","value","source","range"]}: errors
+## parses {"entry":"parseAListOfComponentValues","pos":2}: errors
 
 ```
 warning[65,66]:unexpected-right-curly-bracket
-```
-
-## parses {"entry":"parseAListOfComponentValues","pos":2,"fields":["name","value","source","range"]}: fields
-
-```
-Ident[2,12] name="" value="background" source="background" range=[2,12]
-Colon[12,13] name="" value=":" source=":" range=[12,13]
-Function[13,59] name="url" value="" source="url(\"data:image/svg+xml,<svg ><g ></g></svg>\")" range=[13,59]
-  String[17,58] name="" value="data:image/svg+xml,<svg ><g ></g></svg>" source="\"data:image/svg+xml,<svg ><g ></g></svg>\"" range=[17,58]
-RightCurlyBracket[65,66] name="" value="}" source="}" range=[65,66]
 ```

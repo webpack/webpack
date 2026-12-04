@@ -22,12 +22,6 @@ Program[0,13] sourceType="module"
 warning[7,9]:mixing-coalesce-with-logical
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

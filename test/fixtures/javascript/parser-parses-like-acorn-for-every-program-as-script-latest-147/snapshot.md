@@ -16,12 +16,6 @@ undefined
 error[5,8]:malformed-reg-exp-flags
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

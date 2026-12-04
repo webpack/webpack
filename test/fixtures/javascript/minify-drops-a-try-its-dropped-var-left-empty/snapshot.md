@@ -82,12 +82,6 @@ Program[0,392] sourceType="module"
       callee: Identifier[380,388] name="throwing"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

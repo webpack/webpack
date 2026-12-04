@@ -12,12 +12,6 @@ Program[0,13] sourceType="module"
     expression: Identifier[0,13] name="price_9̶9̶_89"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

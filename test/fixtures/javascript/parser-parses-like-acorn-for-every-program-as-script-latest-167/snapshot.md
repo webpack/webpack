@@ -21,12 +21,6 @@ Program[0,47] sourceType="module"
 warning[25,32]:duplicate-default-export
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

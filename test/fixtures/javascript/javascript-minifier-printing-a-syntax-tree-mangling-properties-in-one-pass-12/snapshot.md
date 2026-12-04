@@ -32,12 +32,6 @@ Program[0,65] sourceType="module"
           value: Identifier[55,61] name="zOther"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

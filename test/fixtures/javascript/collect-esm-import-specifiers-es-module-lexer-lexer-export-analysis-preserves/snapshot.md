@@ -19,12 +19,6 @@ Program[0,92] sourceType="module"
       exported: Identifier[77,84] name="exposed"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

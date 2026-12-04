@@ -31,12 +31,6 @@ Program[0,69] sourceType="module"
         property: Identifier[59,68] name="MIN_VALUE"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,12 +21,6 @@ Program[0,30] sourceType="module"
       argument: ArrayExpression[28,30]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

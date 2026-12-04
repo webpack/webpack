@@ -53,12 +53,6 @@ Program[0,224] sourceType="module"
 warning[36,41]:await-binding-identifier warning[36,41]:unexpected-reserved-word warning[36,41]:strict-eval-arguments-binding warning[87,97]:await-binding-identifier warning[87,97]:unexpected-reserved-word warning[87,97]:strict-eval-arguments-binding warning[152,157]:await-binding-identifier warning[152,157]:unexpected-reserved-word warning[152,157]:strict-eval-arguments-binding warning[208,213]:await-binding-identifier warning[208,213]:unexpected-reserved-word warning[208,213]:strict-eval-arguments-binding
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

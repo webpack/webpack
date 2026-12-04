@@ -22,12 +22,6 @@ Program[0,234] sourceType="module"
         consequent: BlockStatement[212,222]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

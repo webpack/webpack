@@ -20,12 +20,6 @@ Program[0,19] sourceType="module"
           value: Identifier[9,16] name="VERSION"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

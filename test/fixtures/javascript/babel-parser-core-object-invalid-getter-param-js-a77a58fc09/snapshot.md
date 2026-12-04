@@ -23,12 +23,6 @@ Program[0,20] sourceType="module"
 warning[11,12]:bad-getter-arity
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

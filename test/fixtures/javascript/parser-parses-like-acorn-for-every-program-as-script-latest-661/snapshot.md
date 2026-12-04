@@ -22,12 +22,6 @@ Program[0,41] sourceType="module"
         key: Identifier[35,38] name="get"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,12 +18,6 @@ Program[0,24] sourceType="module"
               expression: YieldExpression[12,17]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

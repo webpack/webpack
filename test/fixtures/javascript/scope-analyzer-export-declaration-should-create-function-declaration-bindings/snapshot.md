@@ -15,12 +15,6 @@ Program[0,30] sourceType="module"
   body[1]: EmptyStatement[29,30]
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

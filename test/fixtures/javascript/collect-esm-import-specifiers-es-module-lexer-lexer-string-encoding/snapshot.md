@@ -29,12 +29,6 @@ Program[0,208] sourceType="module"
         callee: Literal[182,198] value="./𠈄.js" raw="'./\\u{20204}.js'"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

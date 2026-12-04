@@ -31,12 +31,6 @@ Program[0,90] sourceType="module"
         property: Identifier[87,88] name="k"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

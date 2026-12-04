@@ -16,12 +16,6 @@ undefined
 error[4,10]:import-call-not-new-expression
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

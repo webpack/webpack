@@ -113,12 +113,6 @@ Program[0,530] sourceType="module"
           arguments: Literal[518,526] value="shared" raw="\"shared\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

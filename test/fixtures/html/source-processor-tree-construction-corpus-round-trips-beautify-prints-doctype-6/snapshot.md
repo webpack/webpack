@@ -32,20 +32,3 @@ warning[20,26]:unexpected-start-tag warning[26,36]:unexpected-start-tag warning[
 ```
 <!doctype html><div></div>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes[0]: Doctype[0,15] name="html"
-  childNodes[1]: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[15,36] name="div" name[16,19] content[20,36] startTag[15,20]
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[20,26]:unexpected-start-tag warning[26,36]:unexpected-start-tag warning[36,36]:expected-closing-tag-but-got-eof
-```

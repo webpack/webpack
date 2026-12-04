@@ -25,12 +25,6 @@ Program[0,18] sourceType="module"
 warning[7,8]:rest-trailing-comma
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

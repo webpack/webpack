@@ -32,20 +32,3 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[5,11]:unexpected-end-tag
 ```
 <dd>1</dd>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[0,11] name="dd" name[1,3] content[4,11] startTag[0,4]
-        childNodes: Text[4,5] value="1"
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,4]:expected-doctype-but-got-start-tag warning[5,11]:unexpected-end-tag
-```

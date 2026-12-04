@@ -16,12 +16,6 @@ undefined
 warning[1,2]:invalid-parenthesized-assignment warning[21,22]:invalid-lhs warning[20,21]:invalid-parenthesized-assignment warning[41,42]:invalid-parenthesized-assignment error[43,44]:missing-eq-in-assignment
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

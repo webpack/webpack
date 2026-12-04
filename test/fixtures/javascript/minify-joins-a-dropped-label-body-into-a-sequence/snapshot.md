@@ -93,12 +93,6 @@ Program[0,392] sourceType="module"
       arguments: Literal[368,389] value="after nested labels" raw="\"after nested labels\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

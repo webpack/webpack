@@ -152,12 +152,6 @@ Program[0,738] sourceType="module"
         callee: Identifier[727,733] name="scoped"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

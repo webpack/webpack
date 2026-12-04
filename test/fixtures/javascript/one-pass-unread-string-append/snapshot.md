@@ -143,12 +143,6 @@ Program[0,597] sourceType="module"
       arguments: Literal[586,594] value="global" raw="\"global\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

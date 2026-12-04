@@ -16,12 +16,6 @@ undefined
 warning[7,12]:defer-import-requires-namespace error[22,24]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

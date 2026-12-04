@@ -11,19 +11,3 @@ Stylesheet[0,15]
   rules: QualifiedRule[12,15] block[13,15]
     prelude: Ident[12,13] value="b"
 ```
-
-## parses {"entry":"parseAStylesheet","fields":["name","source","childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules"]}: tree
-
-```
-Stylesheet[0,15]
-  rules: QualifiedRule[12,15] block[13,15]
-    prelude: Ident[12,13] value="b"
-```
-
-## parses {"entry":"parseAStylesheet","fields":["name","source","childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules"]}: fields
-
-```
-Stylesheet[0,15] name="" source="\\2d-a:{x:1} b{}" childCount=1 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=1
-  QualifiedRule[12,15] name="" source="b{}" childCount=1 fieldCount:prelude=1 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
-    Ident[12,13] name="" source="b" childCount=0 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
-```

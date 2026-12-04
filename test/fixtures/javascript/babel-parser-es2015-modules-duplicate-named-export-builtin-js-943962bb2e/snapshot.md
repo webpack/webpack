@@ -18,12 +18,6 @@ Program[0,42] sourceType="module"
       exported: Identifier[30,38] name="toString"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

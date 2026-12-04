@@ -47,12 +47,6 @@
 	},
 	{
 		"entry": "parseAListOfComponentValues",
-		"pos": 2,
-		"fields": [
-			"name",
-			"value",
-			"source",
-			"range"
-		]
+		"pos": 2
 	}
 ]

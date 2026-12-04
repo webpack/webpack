@@ -16,16 +16,9 @@ Stylesheet[0,15]
 error[15,15]:eof-in-qualified-rule
 ```
 
-## parses {"entry":"parseADeclaration","fields":["name","source","childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules","flag:important"]}: tree
+## parses {"entry":"parseADeclaration"}: tree
 
 ```
 Declaration[2,15] name="a" name[2,3] value[14,15]
   value: Ident[14,15] value="b"
-```
-
-## parses {"entry":"parseADeclaration","fields":["name","source","childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules","flag:important"]}: fields
-
-```
-Declaration[2,15] name="a" source="a/**/ :/**/ b" childCount=1 fieldCount:prelude=0 fieldCount:value=1 fieldCount:declarations=0 fieldCount:rules=0 flag:important=false
-  Ident[14,15] name="" source="b" childCount=0 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0 flag:important=false
 ```

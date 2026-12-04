@@ -79,12 +79,6 @@ Program[0,244] sourceType="module"
               property: Identifier[237,241] name="name"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

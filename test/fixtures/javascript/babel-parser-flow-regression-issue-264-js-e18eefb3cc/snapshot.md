@@ -19,12 +19,6 @@ Program[0,45] sourceType="module"
           value: Literal[30,41] value="Too young" raw="'Too young'"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

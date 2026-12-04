@@ -47,12 +47,6 @@ Program[0,188] sourceType="module"
       exported: Identifier[177,184] name="summary"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,12 +20,6 @@ Program[0,16] sourceType="module"
 warning[7,14]:unsupported-meta-property
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

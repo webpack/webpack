@@ -23,12 +23,6 @@ Program[0,31] sourceType="module"
 warning[20,29]:arguments-in-class
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

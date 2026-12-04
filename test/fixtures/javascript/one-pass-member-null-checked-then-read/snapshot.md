@@ -151,12 +151,6 @@ Program[0,659] sourceType="module"
         callee: Identifier[647,653] name="getter"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

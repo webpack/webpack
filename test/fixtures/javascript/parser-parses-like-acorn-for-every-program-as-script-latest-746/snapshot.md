@@ -16,12 +16,6 @@ undefined
 warning[4,7]:unexpected-reserved-word warning[4,7]:strict-eval-arguments-binding warning[9,12]:unexpected-reserved-word error[22,22]:unterminated-comment
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

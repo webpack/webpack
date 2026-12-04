@@ -13,12 +13,6 @@ Program[0,32] sourceType="module"
       source: Literal[8,30] value="./statehashထ.js" raw="\"./statehash\\u1011.js\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

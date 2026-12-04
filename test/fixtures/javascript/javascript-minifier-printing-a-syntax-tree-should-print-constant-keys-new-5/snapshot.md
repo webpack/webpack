@@ -36,12 +36,6 @@ Program[0,117] sourceType="module"
             elements[2]: Identifier[109,114] name="limit"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

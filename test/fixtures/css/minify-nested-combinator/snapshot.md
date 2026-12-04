@@ -142,4 +142,6 @@ Stylesheet[211,861]
 
 ```
 .a>.child{top:0}.b+.next{top:1px}.c~.later{top:2px}.d>.child{top:3px}.e || .col{top:4px}.f .inside{top:5px}:is(.g,.h)>.child{top:6px}.i>.child{top:7px}.j .z,.j+.y,.j>.x{left:0}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* A nested selector opening on a combinator is parted from its parent by that\n   combinator, and the printer writes those tight — so writing a space in front\n   of one leaves a space a second pass takes off. */\n.a { > .child { top: 0 } }\n.b { + .next { top: 1px } }\n.c { ~ .later { top: 2px } }\n\n/* However the source spaced it. */\n.d {   >   .child { top: 3px } }\n\n/* `||` is not one the printer writes tight, so neither is this. */\n.e { || .col { top: 4px } }\n\n/* A descendant is written with the space it means. */\n.f { .inside { top: 5px } }\n\n/* A parent written as a list, and a selector naming it itself. */\n.g, .h { > .child { top: 6px } }\n.i { &> .child { top: 7px } }\n\n/* The list was canonical as the nested rule spelled it; writing the parent in\n   front of each selector is what decides the order they read in. */\n.j { > .x, + .y, .z { left: 0 } }\n"],"names":[],"mappings":"AAGA,gBACA,iBACA,kBAGA,kBAGA,mBAGA,mBAGA,0BACA,kBAIA"}
 ```

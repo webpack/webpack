@@ -16,12 +16,6 @@ undefined
 error[2,2]:missing-eq-in-assignment
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -12,12 +12,6 @@ Program[0,102] sourceType="module"
     expression: Literal[1,15] value="before after" raw="\"before after\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

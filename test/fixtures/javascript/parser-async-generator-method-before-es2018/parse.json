@@ -1,1 +1,8 @@
-[{ "entry": "parseProgram", "options": { "ecmaVersion": 8 }, "fields": ["childCount"] }]
+[
+	{
+		"entry": "parseProgram",
+		"options": {
+			"ecmaVersion": 8
+		}
+	}
+]

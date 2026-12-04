@@ -16,12 +16,6 @@ Program[0,33] sourceType="module"
       arguments: Literal[12,32] value="any non esm syntax" raw="'any non esm syntax'"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -42,9 +42,3 @@ Document[0,275]
 ```
 <svg viewBox="0 0 269 349" xmlns="http://www.w3.org/2000/svg"><style type="text/css">.a{fill:#059669}</style><path class="a" d="M191.5 324.1V355l9.6-31.6a77.49 77.49 0 01-9.6.7z" fill="#059669" transform="translate(-57.17 -13.4)"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

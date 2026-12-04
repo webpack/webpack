@@ -1,9 +1,5 @@
 [
 	{
-		"entry": "parseAListOfComponentValues",
-		"fields": [
-			"value",
-			"name"
-		]
+		"entry": "parseAListOfComponentValues"
 	}
 ]

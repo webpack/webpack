@@ -23,12 +23,6 @@ Program[0,25] sourceType="module"
 warning[9,15]:invalid-escape-sequence-template
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

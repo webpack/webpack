@@ -183,12 +183,6 @@ Program[0,701] sourceType="module"
         arguments: Identifier[691,697] name="Object"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

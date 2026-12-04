@@ -20,12 +20,6 @@ Program[0,47] sourceType="module"
               value: Literal[35,41] value="json" raw="\"json\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

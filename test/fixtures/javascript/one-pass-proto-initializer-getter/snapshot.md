@@ -116,12 +116,6 @@ Program[0,395] sourceType="module"
       arguments: Identifier[388,392] name="hits"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

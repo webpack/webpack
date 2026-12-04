@@ -17,12 +17,6 @@ Program[0,16] sourceType="module"
           value: Identifier[6,11] name="async"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

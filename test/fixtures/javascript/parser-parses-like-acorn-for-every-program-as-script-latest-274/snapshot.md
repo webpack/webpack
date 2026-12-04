@@ -16,12 +16,6 @@ undefined
 error[9,10]:optional-chaining-no-template
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

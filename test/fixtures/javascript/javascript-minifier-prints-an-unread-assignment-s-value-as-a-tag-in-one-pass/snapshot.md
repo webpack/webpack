@@ -165,12 +165,6 @@ Program[0,679] sourceType="module"
                       right: Identifier[660,670] name="globalThis"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -50,4 +50,6 @@ Stylesheet[126,253]
 
 ```
 .t03-a,.t03-b{display:block;position:absolute;transform:scale(.6)}.t03-b{transform:scale(1)}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* A pair over two blocks with a third rule overriding one of them: joining the\n   pair moves what the third stands beside. */\n.t03-a, .t03-b { position: absolute; display: block }\n.t03-a, .t03-b { transform: scale(0.6) }\n.t03-b { transform: scale(1) }\n"],"names":[],"mappings":"AAEA,kEAEA"}
 ```

@@ -53,9 +53,3 @@ Document[0,255]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.a{opacity:.5}</style><g><rect height="20" opacity="0" width="20" x="0" y="0"/><rect height="20" opacity="0" width="20" x="0" y="0" class="a"/></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

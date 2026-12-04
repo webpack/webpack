@@ -20,12 +20,6 @@ Program[0,10] sourceType="module"
 warning[0,3]:unexpected-new-target
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -40,10 +34,4 @@ Program[0,10] sourceType="script"
     expression: MetaProperty[0,10]
       meta: Identifier[0,3] name="new"
       property: Identifier[4,10] name="target"
-```
-
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: errors
-
-```
-warning[0,3]:unexpected-new-target
 ```

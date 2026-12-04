@@ -54,9 +54,3 @@ Document[0,357]
 ```
 <svg viewBox="0 0 230 120" xmlns="http://www.w3.org/2000/svg"><circle id="garbage1" fill="red" cx="60" cy="60" r="50"/><path id="garbage2" fill="blue" d="M120 10H220V110H120z"/><view id="xyzgarbage1" viewBox="0 0 120 120"/><view id="xyzgarbage2" viewBox="110 0 120 120"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

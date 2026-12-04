@@ -22,12 +22,6 @@ Program[0,56] sourceType="module"
               argument: Identifier[48,51] name="baz"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

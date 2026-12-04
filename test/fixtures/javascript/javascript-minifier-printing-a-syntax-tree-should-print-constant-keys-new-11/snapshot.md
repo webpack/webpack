@@ -52,12 +52,6 @@ Program[0,106] sourceType="module"
                   property: PrivateIdentifier[102,104] name="f"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

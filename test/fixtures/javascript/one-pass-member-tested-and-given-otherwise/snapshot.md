@@ -119,12 +119,6 @@ Program[0,477] sourceType="module"
         property: Identifier[468,473] name="count"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

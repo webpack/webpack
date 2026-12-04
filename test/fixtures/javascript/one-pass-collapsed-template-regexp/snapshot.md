@@ -131,12 +131,6 @@ Program[0,726] sourceType="module"
         callee: Identifier[707,720] name="regexpCompare"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

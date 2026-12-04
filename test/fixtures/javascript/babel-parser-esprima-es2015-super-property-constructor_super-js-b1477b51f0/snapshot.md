@@ -21,12 +21,6 @@ Program[0,65] sourceType="module"
                 callee: Super[48,53]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

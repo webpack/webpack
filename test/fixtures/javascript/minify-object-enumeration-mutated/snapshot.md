@@ -373,12 +373,6 @@ Program[0,2024] sourceType="module"
                   right: Identifier[2008,2015] name="entries"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

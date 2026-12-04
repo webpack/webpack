@@ -12,12 +12,6 @@ Program[0,14] sourceType="module"
     discriminant: Identifier[8,9] name="x"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

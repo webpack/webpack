@@ -27,12 +27,6 @@ Program[0,45] sourceType="module"
 warning[27,38]:duplicate-constructor
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

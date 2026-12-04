@@ -52,12 +52,6 @@ Program[0,391] sourceType="module"
       value: Literal[368,384] value="val\\backslash" raw="\"val\\\\backslash\""
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

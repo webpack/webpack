@@ -14,12 +14,6 @@ Program[0,20] sourceType="module"
       body: ClassBody[17,19]
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

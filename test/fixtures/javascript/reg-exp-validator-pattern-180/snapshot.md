@@ -18,12 +18,6 @@ Program[0,17] sourceType="module"
 warning[1,16]:invalid-regular-expression
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

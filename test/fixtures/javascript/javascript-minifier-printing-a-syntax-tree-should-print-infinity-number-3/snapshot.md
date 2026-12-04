@@ -61,12 +61,6 @@ Program[0,197] sourceType="module"
           property: Identifier[179,196] name="NEGATIVE_INFINITY"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

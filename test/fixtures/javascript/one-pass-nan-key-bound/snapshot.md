@@ -56,12 +56,6 @@ Program[0,158] sourceType="module"
             arguments[2]: Identifier[150,153] name="NaN"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

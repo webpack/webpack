@@ -16,12 +16,6 @@ undefined
 error[9,14]:invalid-lhs-binding
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

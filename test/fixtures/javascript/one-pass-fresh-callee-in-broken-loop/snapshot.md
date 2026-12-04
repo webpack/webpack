@@ -127,12 +127,6 @@ Program[0,561] sourceType="module"
               expressions[1]: Identifier[552,555] name="qux"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

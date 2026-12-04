@@ -26,12 +26,6 @@ Program[0,28] sourceType="module"
 warning[4,5]:invalid-parenthesized-assignment
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,12 +14,6 @@ Program[0,12] sourceType="module"
       arguments: Identifier[2,10] name="Infinity"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

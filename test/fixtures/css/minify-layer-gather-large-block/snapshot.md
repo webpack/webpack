@@ -34,8 +34,8 @@ length 59092, sha256 b1b8aa546a9c7f78
 ## prints {"print":"cssMinify","environment":{"browsers":["chrome 120"],"vendorPrefixes":true},"svg":false,"extractComments":false}: code
 
 ```
-length 59092, sha256 b1b8aa546a9c7f78
+length 118771, sha256 f43c60bb9a23777d
 @layer app{@layer a{.first{top:0}.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f12{top:13px}.f13
 …
-3393{top:3394px}.f3394{top:3395px}.f3395{top:3396px}.f3396{top:3397px}.f3397{top:3398px}.f3398{top:3399px}.f3399{top:3400px}.last{bottom:0}}}@layer solo{.kept{left:0}}@layer other{.elsewhere{right:0}}
+ is. */\n@layer solo { .kept { left: 0 } }\n\n/* A block naming another layer is left where it was written. */\n@layer other { .elsewhere { right: 0 } }\n"],"names":[],"mappings":"AAGA,ypzDAOA,0BAGA"}
 ```

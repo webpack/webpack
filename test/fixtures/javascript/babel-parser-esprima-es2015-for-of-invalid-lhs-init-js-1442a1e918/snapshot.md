@@ -16,12 +16,6 @@ undefined
 error[5,9]:invalid-lhs
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

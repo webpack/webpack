@@ -17,12 +17,6 @@ Program[0,50] sourceType="module"
           callee: Identifier[41,46] name="bingo"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

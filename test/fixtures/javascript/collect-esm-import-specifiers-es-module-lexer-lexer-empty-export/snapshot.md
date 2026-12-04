@@ -11,12 +11,6 @@ Program[0,22] sourceType="module"
   body: ExportNamedDeclaration[7,17]
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

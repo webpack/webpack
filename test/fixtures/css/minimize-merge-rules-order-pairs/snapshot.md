@@ -72,4 +72,6 @@ Stylesheet[229,442]
 
 ```
 .cell-early,.cell-late,.row-early,.row-late{color:#000;background:#fff;box-shadow:0 0 red}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* Two pairs in a row, each one selector list over two blocks: joining both\n   leaves them sharing one block where the source had four runs. The four\n   selectors interleave under sorting, which is what makes the move visible. */\n.row-late, .cell-late { box-shadow: 0 0 red }\n.row-late, .cell-late { background: white; color: black }\n.row-early, .cell-early { box-shadow: 0 0 red }\n.row-early, .cell-early { background: white; color: black }\n"],"names":[],"mappings":"AAGA"}
 ```

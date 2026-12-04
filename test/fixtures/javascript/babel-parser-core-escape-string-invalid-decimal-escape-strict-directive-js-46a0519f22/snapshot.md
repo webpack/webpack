@@ -16,12 +16,6 @@ undefined
 error[1,4]:strict-numeric-escape
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

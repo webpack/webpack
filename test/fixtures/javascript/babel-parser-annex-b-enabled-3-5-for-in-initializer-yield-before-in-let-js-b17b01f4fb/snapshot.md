@@ -16,12 +16,6 @@ undefined
 error[23,26]:for-in-of-loop-initializer
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

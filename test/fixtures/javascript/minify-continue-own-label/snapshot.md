@@ -41,12 +41,6 @@ Program[0,144] sourceType="module"
       callee: Identifier[131,140] name="skipSmall"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

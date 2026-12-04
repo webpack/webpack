@@ -32,24 +32,14 @@ warning[0,27]:expected-doctype-but-got-start-tag
 
 ```
 <p onclick="var = broken(">x
-```
-
-## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"renderEmbeddedSource":"throws"}: minimizer
-
-```
-{"errors":["Error: renderer throws"]}
+── errors
+Error: renderer throws
 ```
 
 ## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"renderEmbeddedSource":"offers"}: code
 
 ```
 <p onclick="var = broken(">x
-```
-
-## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"renderEmbeddedSource":"offers"}: minimizer
-
-```
-{}
 ```
 
 ## prints {"print":"htmlMinify","minimizer":{"asset":"page.html"},"renderEmbeddedSource":"offers"}: offers

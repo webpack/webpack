@@ -19,12 +19,6 @@ Program[0,39] sourceType="module"
           arguments: YieldExpression[30,35]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

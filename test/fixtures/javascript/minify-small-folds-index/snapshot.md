@@ -1270,12 +1270,6 @@ Program[0,7064] sourceType="module"
                     elements: Literal[7048,7054] value="kept" raw="\"kept\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

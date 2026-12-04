@@ -16,12 +16,6 @@ undefined
 error[11,17]:illegal-return
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

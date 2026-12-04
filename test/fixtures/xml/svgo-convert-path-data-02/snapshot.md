@@ -49,9 +49,3 @@ Document[0,311]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50"/><path d="M10 50c10-20 30 0 50 20"/><path d="M10 50c10-20 30 0 50 20s-40-40-30-10"/><path d="M10 50q20 10 20 20"/><path d="M10 50q20 10 20 20t10 0"/><path d="M10 50a20 60 45 0130 20"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

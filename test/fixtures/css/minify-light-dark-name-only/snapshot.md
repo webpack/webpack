@@ -41,4 +41,6 @@ Stylesheet[131,310]
 
 ```
 .scheme-light-dark{color-scheme:light dark}.b{width:my-light-dark(1px)}.a{color:red}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* The class name holds the same text the function does, and a name is not a\n   call, so the lowering has nothing to write here. */\n.scheme-light-dark { color-scheme: light dark }\n/* A function whose name ends in the same text is not that function either. */\n.b { width: my-light-dark(1px) }\n.a { color: red }\n"],"names":[],"mappings":"AAEA,2CAEA,4BACA"}
 ```

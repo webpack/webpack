@@ -44,9 +44,3 @@ Document[0,329]
 ```
 <svg viewBox="0 0 48 32" xmlns="http://www.w3.org/2000/svg"><path d="M6 12V6h6a3 3 0 01-6 6"/><path d="M18 12v-6h6a3 3 0 01-6 6z" stroke="red" stroke-width="4"/><path d="M30 12v-6h6a3 3 0 01-6 6z" stroke="red" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

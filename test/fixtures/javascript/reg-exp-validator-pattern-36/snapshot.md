@@ -12,12 +12,6 @@ Program[0,35] sourceType="module"
     expression: Literal[0,34] raw="/(?:(?:(?<x>a)|b)|(?:(?<x>c)|d))/u"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

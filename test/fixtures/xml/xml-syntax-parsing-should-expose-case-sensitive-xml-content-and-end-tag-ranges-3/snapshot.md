@@ -18,16 +18,9 @@ Document[0,16]
 <style>x</style>
 ```
 
-## parses {"options":{"skip":{"text":true}},"fields":["rangeOf:content"]}: tree
+## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
 Document[0,16]
   childNodes: Element[0,16] name="style" name[1,6] content[7,8] startTag[0,7] endTag[8,16]
-```
-
-## parses {"options":{"skip":{"text":true}},"fields":["rangeOf:content"]}: fields
-
-```
-Document[0,16] rangeOf:content=null
-  Element[0,16] rangeOf:content=[7,8]
 ```

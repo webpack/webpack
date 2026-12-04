@@ -114,12 +114,6 @@ Program[0,824] sourceType="module"
         callee: Identifier[813,819] name="looped"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

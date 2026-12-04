@@ -40,12 +40,6 @@ Program[0,91] sourceType="module"
             value: Identifier[83,87] name="stop"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

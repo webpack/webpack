@@ -21,12 +21,6 @@ Program[0,78] sourceType="module"
         quasis: TemplateElement[51,76] value={"raw":":host { solid 1px black }","cooked":":host { solid 1px black }"} tail
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

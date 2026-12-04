@@ -49,10 +49,8 @@ Stylesheet[27,334]
 
 ```
 @charset "UTF-8";.mdi-a:before{content:"󰇉"}.emoji:after{content:"😀!"}.bmp:before{content:"\e900"}.\1F600 {color:red}
-```
-
-## prints {"print":"cssMinify","environment":{"browsers":["and_chr 156","and_ff 159","and_qq 14.9","and_uc 15.5","android 156","chrome 156","chrome 155","chrome 154","chrome 153","chrome 152","chrome 151","chrome 150","chrome 109","edge 155","edge 154","edge 153","edge 152","firefox 159","firefox 158","firefox 156","firefox 155","firefox 153","ios_saf 27.0","ios_saf 26.6","ios_saf 26.5","ios_saf 18.5-18.7","kaios 3.0-3.1","kaios 2.5","op_mini all","op_mob 80","opera 135","opera 134","safari 27","safari 26.6","samsung 30","samsung 29"],"vendorPrefixes":true},"svg":false,"minimizer":{"extractComments":true}}: minimizer
-
-```
-{"map":{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* cssom: declareCharset */\n/* A string's escape of a character past U+FFFF is written as the character,\n   and the stylesheet then opens with `@charset` so it is read as UTF-8. */\n\n/*! Icons 1.0 | MIT */\n.mdi-a:before { content: \"\\F01C9\" }\n.emoji:after { content: \"\\1F600 !\" }\n.bmp:before { content: \"\\e900\" }\n.\\1F600 { color: red }\n"],"names":[],"mappings":"iBAKA,2BACA,2BACA,4BACA"},"extractedComments":["/*! Icons 1.0 | MIT */"]}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* cssom: declareCharset */\n/* A string's escape of a character past U+FFFF is written as the character,\n   and the stylesheet then opens with `@charset` so it is read as UTF-8. */\n\n/*! Icons 1.0 | MIT */\n.mdi-a:before { content: \"\\F01C9\" }\n.emoji:after { content: \"\\1F600 !\" }\n.bmp:before { content: \"\\e900\" }\n.\\1F600 { color: red }\n"],"names":[],"mappings":"iBAKA,2BACA,2BACA,4BACA"}
+── extractedComments
+/*! Icons 1.0 | MIT */
 ```

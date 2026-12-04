@@ -35,12 +35,6 @@ Program[0,135] sourceType="module"
                 property: Identifier[122,126] name="flag"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -177,12 +177,6 @@ Program[0,734] sourceType="module"
       arguments: Identifier[724,731] name="updated"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

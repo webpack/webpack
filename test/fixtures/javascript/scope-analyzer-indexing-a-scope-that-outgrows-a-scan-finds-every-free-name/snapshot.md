@@ -32,12 +32,6 @@ Program[0,33] sourceType="module"
     expression: Identifier[30,33] name="n10"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -55,9 +55,3 @@ Document[0,289]
 ```
 <svg viewBox="0 0 45 35" xmlns="http://www.w3.org/2000/svg"><style>.a .b{fill:none;stroke:#000}</style><g class="a"><circle class="b" cx="42.97" cy="24.92" r="1.14"/><path class="b" d="M26 31s11.91-1.31 15.86-5.64"/></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

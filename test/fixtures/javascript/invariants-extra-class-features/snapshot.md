@@ -56,12 +56,6 @@ Program[0,253] sourceType="module"
         property: Identifier[246,249] name="inc"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

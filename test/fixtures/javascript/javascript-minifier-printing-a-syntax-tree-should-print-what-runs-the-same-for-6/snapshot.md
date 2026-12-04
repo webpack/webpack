@@ -43,12 +43,6 @@ Program[0,87] sourceType="module"
         arguments: Identifier[84,85] name="o"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -373,12 +373,6 @@ Program[0,2152] sourceType="module"
                 value: Literal[2137,2143] value="last" raw="\"last\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

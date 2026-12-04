@@ -304,7 +304,6 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {Record<string, SpecValue>=} options the JSON options the entry is called with
  * @property {(boolean | VisitSpec | FixtureRef)=} visit `true`: the callbacks the entry makes are logged as one more entry of one line; on `SourceProcessor`, what its walk visits, logs and does
  * @property {number=} pos the offset the entry starts reading at, where it takes one
- * @property {string[]=} fields reads (see `fieldRead`) made through `A` on every node the entry returns, logged as one more entry
  * @property {FixtureRef=} check a `fixture.js` function given the values and a `CheckContext`, whose answer is logged as one more entry
  */
 
@@ -332,7 +331,6 @@ const snapshotOfPieces = (source, writeAll) => {
 /**
  * @typedef {object} ParseContext
  * @property {number} pos the run's `pos`
- * @property {string[] | undefined} fields the run's `fields`
  * @property {VisitSpec | FixtureRef | undefined} visit the run's `visit`, where it is an object
  */
 
@@ -347,7 +345,6 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {boolean=} records whether it takes callbacks `visit: true` records
  * @property {boolean=} walks whether it fires the visitors a `visit` object asks for
  * @property {boolean=} positions whether it takes `pos`
- * @property {boolean=} trees whether it returns nodes `fields` reads
  */
 
 /**
@@ -983,24 +980,23 @@ const PART_FIELDS = new Set([
 ]);
 
 /**
- * One read a `fields` list names, made on a path (the node left out) or on
- * `A` with the node: `name`, `value`, `source`, `range`, `loc`, `childCount`,
- * on a path `index` and `parent`, and `flag:`, `fieldCount:` or a part read
- * (`rangeOf:`, `startOf:`, `endOf:`, `textOf:`, `sourceOf:`) with its member.
+ * One read a visit's `fields` list names, made on a path: `name`, `value`,
+ * `source`, `range`, `loc`, `childCount`, `index` and `parent`, and `flag:`,
+ * `fieldCount:` or a part read (`rangeOf:`, `startOf:`, `endOf:`, `textOf:`,
+ * `sourceOf:`) with its member.
  * @param {string} field the read's name
  * @param {SyntaxEnums} enums the language's enums
- * @param {boolean} onPath whether it reads a visitor's path rather than `A`
  * @returns {FieldRead} the read
  */
-const fieldRead = (field, enums, onPath) => {
+const fieldRead = (field, enums) => {
 	const colon = field.indexOf(":");
 	if (colon === -1) {
 		if (PLAIN_FIELDS.has(field)) {
 			const plain = /** @type {PlainField} */ (field);
 			return (reader, node) => reader[plain](node);
 		}
-		if (onPath && field === "index") return (reader) => reader.index;
-		if (onPath && field === "parent") {
+		if (field === "index") return (reader) => reader.index;
+		if (field === "parent") {
 			return (reader) =>
 				reader.parent === null
 					? null
@@ -1092,7 +1088,7 @@ const visitorsOf = (spec, enums, log) => {
 		at = []
 	} = spec;
 	/** @type {[string, FieldRead][]} */
-	const reads = fields.map((field) => [field, fieldRead(field, enums, true)]);
+	const reads = fields.map((field) => [field, fieldRead(field, enums)]);
 	for (const action of at) {
 		checkKeys(action, ACTION_KEYS, "visit action");
 		enumValue(enums.NodeType, action.type, "NodeType");
@@ -1172,43 +1168,84 @@ const visitorsOf = (spec, enums, log) => {
 };
 
 /**
- * The nodes a parse returned and every one under them, each as `nodeLine`
- * writes it with the `fields` reads made through `A`, indented by depth.
- * @param {SyntaxEnums} enums the language's enums, `A` among them
- * @param {number[]} roots what the entry point returned
- * @param {string[]} fields the reads to log
- * @returns {string} one line per node
+ * @param {SyntaxEnums} enums the language's enums
+ * @param {string} input a parse's input
+ * @returns {number[]} where each line starts, as the language's `loc` counts lines
  */
-const treeLines = (enums, roots, fields) => {
+const lineStartsOf = (enums, input) => {
+	// WHY: CSS preprocessing makes a form feed a newline and JavaScript ends a
+	// line at U+2028 and U+2029 too; HTML and XML end one only at CR and LF.
+	const breaks =
+		"Stylesheet" in enums.NodeType
+			? /\r\n|[\n\r\f]/g
+			: "Program" in enums.NodeType
+				? /\r\n|[\n\r\u2028\u2029]/g
+				: /\r\n|[\n\r]/g;
+	const starts = [0];
+	let match;
+	while ((match = breaks.exec(input)) !== null) {
+		starts.push(match.index + match[0].length);
+	}
+	return starts;
+};
+
+/**
+ * @param {number[]} lineStarts where each line of the input starts
+ * @param {number} offset an offset in the input
+ * @returns {[number, number]} its line, from 1, and column, from 0
+ */
+const lineColumnOf = (lineStarts, offset) => {
+	let low = 0;
+	let high = lineStarts.length - 1;
+	while (low < high) {
+		const middle = (low + high + 1) >> 1;
+		if (lineStarts[middle] <= offset) low = middle;
+		else high = middle - 1;
+	}
+	return [low + 1, offset - lineStarts[low]];
+};
+
+/**
+ * Throws where a read the tree line leaves out disagrees with the ones it
+ * shows: `range`, `loc`, `source` and `childCount` with the node's offsets and
+ * children, and `startOf`/`endOf` of each part with its `rangeOf`.
+ * @param {SyntaxEnums} enums the language's enums, `A` among them
+ * @param {number} node a node
+ * @param {number[]} lineStarts where each line of the parse's input starts
+ * @returns {void}
+ */
+const checkReads = (enums, node, lineStarts) => {
 	const { A } = enums;
-	/** @type {[string, FieldRead][]} */
-	const reads = fields.map((field) => [field, fieldRead(field, enums, false)]);
-	const fieldIds = Object.values(enums.Field);
-	/** @type {Set<number>} */
-	const seen = new Set();
-	/** @type {string[]} */
-	const out = [];
-	/**
-	 * @param {number} node a node
-	 * @param {number} depth how far under a root it is
-	 * @returns {void}
-	 */
-	const visit = (node, depth) => {
-		if (seen.has(node)) return;
-		seen.add(node);
-		out.push(
-			"  ".repeat(depth) +
-				nodeLine(A, node, typeName(enums, A.type(node)), reads)
-		);
-		for (const child of A.children(node)) visit(child, depth + 1);
-		for (const id of fieldIds) {
-			for (let i = 0, count = A.fieldCount(id, node); i < count; i++) {
-				visit(A.field(i, id, node), depth + 1);
-			}
+	const start = A.start(node);
+	const end = A.end(node);
+	/** @type {[string, string | number | number[], string | number | number[]][]} */
+	const pairs = [
+		["range", A.range(node), [start, end]],
+		[
+			"loc",
+			A.loc(node),
+			[...lineColumnOf(lineStarts, start), ...lineColumnOf(lineStarts, end)]
+		],
+		["source", A.source(node), A.source(start, end)],
+		["childCount", A.childCount(node), [...A.children(node)].length]
+	];
+	for (const part of Object.keys(enums.Part)) {
+		const range = A.rangeOf(enums.Part[part], node);
+		pairs.push([
+			`startOf/endOf:${part}`,
+			[A.startOf(enums.Part[part], node), A.endOf(enums.Part[part], node)],
+			range === null ? [-1, -1] : range
+		]);
+	}
+	for (const [read, given, expected] of pairs) {
+		if (JSON.stringify(given) !== JSON.stringify(expected)) {
+			throw new Error(
+				`${read} of node ${node} [${start},${end}] reads ${JSON.stringify(
+					given
+				)}, its tree line says ${JSON.stringify(expected)}`
+			);
 		}
-	};
-	for (const root of roots) visit(root, 0);
-	return out.join("\n");
+	}
 };
 
 /**
@@ -1231,6 +1268,7 @@ const writeSyntaxTree = (enums, roots, write) => {
 	for (const name of Object.keys(enums.NodeType)) {
 		types.set(enums.NodeType[name], name);
 	}
+	const lineStarts = lineStartsOf(enums, A.source(0, Number.MAX_SAFE_INTEGER));
 	/** @type {[number, number, string][]} */
 	const work = [];
 	for (let i = roots.length - 1; i >= 0; i--) work.push([roots[i], 0, ""]);
@@ -1250,6 +1288,7 @@ const writeSyntaxTree = (enums, roots, write) => {
 			continue;
 		}
 		line += `${types.get(A.type(node))}[${A.start(node)},${A.end(node)}]`;
+		checkReads(enums, node, lineStarts);
 		const name = A.name(node);
 		if (name !== undefined && name !== null && name !== "") {
 			line += ` name=${valueText(name)}`;
@@ -1328,14 +1367,7 @@ const syntaxTreeText = (enums, roots) => {
 };
 
 /** @type {Set<string>} */
-const RUN_KEYS = new Set([
-	"entry",
-	"options",
-	"visit",
-	"pos",
-	"fields",
-	"check"
-]);
+const RUN_KEYS = new Set(["entry", "options", "visit", "pos", "check"]);
 
 /**
  * What one `parse.json` run snapshots: what its entry answers, then the
@@ -1354,7 +1386,6 @@ const readRun = (entries, source, run) => {
 		options = {},
 		visit = false,
 		pos = 0,
-		fields,
 		check
 	} = run;
 	if (!Object.prototype.hasOwnProperty.call(entries, entry)) {
@@ -1366,8 +1397,7 @@ const readRun = (entries, source, run) => {
 		read,
 		records = false,
 		walks = false,
-		positions = false,
-		trees = false
+		positions = false
 	} = entries[entry];
 	if (visit === true && !records) {
 		throw new Error(`"${entry}" makes no callbacks to visit`);
@@ -1376,9 +1406,6 @@ const readRun = (entries, source, run) => {
 		throw new Error(`"${entry}" fires no visitors`);
 	}
 	if (pos !== 0 && !positions) throw new Error(`"${entry}" takes no pos`);
-	if (fields !== undefined && !trees) {
-		throw new Error(`"${entry}" returns no tree to read fields of`);
-	}
 	/** @type {string[] | undefined} */
 	const log = visit === true ? [] : undefined;
 	const values = read(
@@ -1387,7 +1414,6 @@ const readRun = (entries, source, run) => {
 		log,
 		{
 			pos,
-			fields,
 			visit: typeof visit === "object" ? visit : undefined
 		}
 	);
@@ -1540,11 +1566,37 @@ const errorText = (key, value) =>
 	value instanceof Error ? reportText(value) : value;
 
 /**
+ * A print's code, then each non-empty value it returned beside it under a
+ * `── <key>` line: a list one item per line as `reportText` writes it, anything
+ * else as JSON.
+ * @param {MinimizerResult} result what the print returned
+ * @param {boolean} minimizes whether a minimizer returned it, whose every key is read
+ * @returns {string} the `code` entry
+ */
+const codeText = (result, minimizes) => {
+	// Only an unreadable Buffer input comes back a Buffer, which none is.
+	let text = /** @type {string} */ (result.code);
+	const keys = /** @type {(keyof MinimizerResult)[]} */ (
+		minimizes ? Object.keys(result) : REPORTED
+	);
+	for (const key of keys) {
+		const value = result[key];
+		if (key === "code" || value === undefined || value === null) continue;
+		if (Array.isArray(value)) {
+			if (value.length === 0) continue;
+			text += `\n── ${key}\n${value.map(reportText).join("\n")}`;
+		} else {
+			text += `\n── ${key}\n${JSON.stringify(value, errorText)}`;
+		}
+	}
+	return text;
+};
+
+/**
  * What a print set with `print`, `visit`, `minimizer` or `check` snapshots:
- * the code, or what the print throws (`code`), then what the minimizer returned
- * beside it (`minimizer`, all of it, else `reports`, only non-empty ones), then
- * what `check` returns for the printer's result (`check`), then the `visit` log
- * (`visits`), then a recording renderer's offers (`offers`).
+ * the code and what the print returned beside it, or what it throws (`code`),
+ * then what `check` returns for the printer's result (`check`), then the
+ * `visit` log (`visits`), then a recording renderer's offers (`offers`).
  * @param {Printers} printers the language's printers
  * @param {string} dir the fixture's directory, which `minimizer.sourceMap` is read from
  * @param {string} source the fixture's input
@@ -1609,22 +1661,7 @@ const readPrint = async (printers, dir, source, set) => {
 					? /** @type {ProcessResult} */ (processor.process(source, options))
 					: await processor.processAsync(source, options);
 		}
-		// Only an unreadable Buffer input comes back a Buffer, which none is.
-		values.push(["code", /** @type {string} */ (result.code)]);
-		if (minimizer !== undefined) {
-			const { code, ...returned } = result;
-			values.push(["minimizer", JSON.stringify(returned, errorText)]);
-		} else {
-			/** @type {string[]} */
-			const reported = [];
-			for (const key of REPORTED) {
-				const list = result[key];
-				if (list !== undefined && list.length > 0) {
-					reported.push(`${key}: ${list.map(reportText).join(" | ")}`);
-				}
-			}
-			values.push(["reports", reported.join("\n")]);
-		}
+		values.push(["code", codeText(result, minimizes)]);
 		if (checks !== undefined) {
 			step = "check";
 			values.push([
@@ -1790,8 +1827,21 @@ const jestState = () => {
 };
 
 /**
+ * @param {FixtureSnapshot} snapshot a fixture's snapshot entries
+ * @param {string} key the default parse's entry, `parses: tree` or `parses: errors`
+ * @returns {string} its value this run, else as saved, else empty
+ */
+const defaultEntryOf = (snapshot, key) => {
+	const written = snapshot.written.get(key);
+	if (written !== undefined) return written;
+	const saved = snapshot.saved.get(key);
+	return saved === undefined ? "" : saved;
+};
+
+/**
  * Snapshots each of a test's values under its label in the fixture's
- * `snapshot.md`, leaving an empty one out: a missing entry reads as empty.
+ * `snapshot.md`, leaving an empty one out: a missing entry reads as empty, and
+ * a `parse.json` run's `tree` or `errors` the default parse gave too.
  * @see TESTING_DOCS.md#snapshot-entries for what each label holds
  * @param {string} dir the fixture's directory
  * @param {SnapshotEntry[]} entries the labeled values, in order
@@ -1810,6 +1860,13 @@ const snapshotEntries = (dir, entries) => {
 	const failures = [];
 	for (const [label, value] of entries) {
 		if (value === "") continue;
+		if (
+			test.startsWith("parses ") &&
+			(label === "tree" || label === "errors") &&
+			value === defaultEntryOf(snapshot, `parses: ${label}`)
+		) {
+			continue;
+		}
 		const key = `${test}: ${label}`;
 		if (snapshot.written.has(key)) {
 			throw new Error(`${name}: "${key}" is written twice`);
@@ -1914,7 +1971,6 @@ module.exports = {
 	snapshotText,
 	syntaxTreeText,
 	tokenText,
-	treeLines,
 	unexplained,
 	unlessOverflow,
 	walkLine,

@@ -59,12 +59,6 @@ Program[0,280] sourceType="module"
         callee: Identifier[268,275] name="escaped"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

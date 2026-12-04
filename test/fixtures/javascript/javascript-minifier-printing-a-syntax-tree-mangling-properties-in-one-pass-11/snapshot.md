@@ -27,12 +27,6 @@ Program[0,55] sourceType="module"
         property: Identifier[49,53] name="zKey"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -1,15 +1,5 @@
 [
 	{
-		"entry": "parseADeclaration",
-		"fields": [
-			"name",
-			"source",
-			"childCount",
-			"fieldCount:prelude",
-			"fieldCount:value",
-			"fieldCount:declarations",
-			"fieldCount:rules",
-			"flag:important"
-		]
+		"entry": "parseADeclaration"
 	}
 ]

@@ -12,12 +12,6 @@ Program[0,31] sourceType="module"
     expression: Literal[0,30] raw="/\\p{Script_Extensions=Latin}/u"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

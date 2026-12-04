@@ -27,12 +27,6 @@ Program[0,70] sourceType="module"
           arguments: Literal[62,66] value="no" raw="\"no\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -45,20 +39,10 @@ if(window.x){console.log("clicked",event)}else{alert("no")}
 window.x?console.log("clicked",event):alert("no")
 ```
 
-## prints {"print":"jsMinify","as":"event-handler","minimizer":{"extractComments":true,"asset":"handler.js"}}: minimizer
-
-```
-{"extractedComments":[]}
-```
-
 ## prints {"print":"jsMinify","as":"event-handler","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"handler.js"}}: code
 
 ```
 window.x?console.log("clicked",event):alert("no")
-```
-
-## prints {"print":"jsMinify","as":"event-handler","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"handler.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"handler.js","sources":["handler.js"],"sourcesContent":["if (window.x) { console.log(\"clicked\", event); } else { alert(\"no\"); }"],"names":["window","console","event","alert"],"mappings":"AAAIA,SAAYC,YAAY,UAAWC,OAAiBC,MAAM"},"extractedComments":[]}
+── map
+{"version":3,"file":"handler.js","sources":["handler.js"],"sourcesContent":["if (window.x) { console.log(\"clicked\", event); } else { alert(\"no\"); }"],"names":["window","console","event","alert"],"mappings":"AAAIA,SAAYC,YAAY,UAAWC,OAAiBC,MAAM"}
 ```

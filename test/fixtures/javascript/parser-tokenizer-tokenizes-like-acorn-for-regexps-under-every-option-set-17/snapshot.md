@@ -18,12 +18,6 @@ Program[0,46] sourceType="module"
     expression: Literal[32,46] raw="/(?<\\u{61}>.)/"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

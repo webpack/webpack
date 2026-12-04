@@ -122,12 +122,6 @@ Program[0,571] sourceType="module"
       callee: Identifier[558,567] name="readTwice"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

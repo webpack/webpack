@@ -24,12 +24,6 @@ Program[0,29] sourceType="module"
 warning[20,23]:var-redeclaration
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

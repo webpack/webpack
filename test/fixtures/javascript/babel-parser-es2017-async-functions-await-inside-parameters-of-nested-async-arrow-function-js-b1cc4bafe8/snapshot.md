@@ -16,12 +16,6 @@ undefined
 error[35,40]:await-expression-formal-parameter
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -44,12 +44,6 @@ Program[0,113] sourceType="module"
                 callee: Identifier[101,105] name="mult"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

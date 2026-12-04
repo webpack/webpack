@@ -12,12 +12,6 @@ Program[0,26] sourceType="module"
     declaration: Identifier[15,24] name="from"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

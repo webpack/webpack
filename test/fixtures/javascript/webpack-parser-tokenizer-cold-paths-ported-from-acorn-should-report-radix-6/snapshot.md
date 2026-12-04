@@ -16,7 +16,13 @@ undefined
 warning[9,11]:zero-digit-numeric-separator error[8,11]:invalid-or-missing-exponent
 ```
 
-## parses: script
+## prints {"mode":"minify"}: code
+
+```
+throws: Numeric separator is not allowed in legacy octal numeric literals (1:9)
+```
+
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,11] sourceType="script"
@@ -26,8 +32,8 @@ Program[0,11] sourceType="script"
       init: Literal[8,11] value=0 raw="0_1"
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: errors
 
 ```
-throws: Numeric separator is not allowed in legacy octal numeric literals (1:9)
+warning[9,11]:zero-digit-numeric-separator
 ```

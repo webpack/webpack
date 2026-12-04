@@ -20,12 +20,6 @@ Program[0,4174] sourceType="module"
                                                                                                                                                                     elements: ArrayExpression[3871,3873]
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

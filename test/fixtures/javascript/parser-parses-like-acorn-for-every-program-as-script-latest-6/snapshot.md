@@ -22,12 +22,6 @@ Program[0,62] sourceType="module"
           label: Identifier[56,59] name="lbl"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

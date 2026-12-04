@@ -34,9 +34,3 @@ AtRule(foo�)[0,5] /AtRule
 ```
 AtRule[0,5] name="foo�" name[1,5]
 ```
-
-## parses {"entry":"parseARule"}: errors
-
-```
-error[4,5]:eof-in-escape
-```

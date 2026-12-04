@@ -43,12 +43,6 @@ Program[0,107] sourceType="module"
           elements: Literal[93,104] value="__proto__" raw="\"__proto__\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

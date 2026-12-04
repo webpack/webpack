@@ -88,12 +88,6 @@ Element[27,52] name="style"
 <p style=color:red>x</p><style>a{b:c}</style>
 ```
 
-## prints {"print":"htmlMinify","minimizer":{"extractComments":true}}: minimizer
-
-```
-{}
-```
-
 ## parses {"options":{"fragmentContext":"td","skip":{"comments":true}}}: tree
 
 ```
@@ -124,7 +118,7 @@ vetoesContentMode(title)=false
 Document[0,0] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,27] /Element Element(style)[27,52] /Element Comment[52,63] /Comment /Element /Element /Document
 ```
 
-## parses {"pos":27,"fields":["name","range","fieldCount:attributes","sourceOf:startTag"]}: tree
+## parses {"pos":27}: tree
 
 ```
 Document[0,0]
@@ -136,22 +130,10 @@ Document[0,0]
     childNodes[1]: Element[0,0] name="body"
 ```
 
-## parses {"pos":27,"fields":["name","range","fieldCount:attributes","sourceOf:startTag"]}: errors
+## parses {"pos":27}: errors
 
 ```
 warning[27,34]:expected-doctype-but-got-start-tag
-```
-
-## parses {"pos":27,"fields":["name","range","fieldCount:attributes","sourceOf:startTag"]}: fields
-
-```
-Document[0,0] name="" range=[0,0] fieldCount:attributes=0 sourceOf:startTag=null
-  Element[0,0] name="html" range=[0,0] fieldCount:attributes=0 sourceOf:startTag=null
-    Element[0,0] name="head" range=[0,0] fieldCount:attributes=0 sourceOf:startTag=null
-      Element[27,52] name="style" range=[27,52] fieldCount:attributes=0 sourceOf:startTag="<style>"
-        Text[34,44] name="" range=[34,44] fieldCount:attributes=0 sourceOf:startTag=null
-      Comment[52,63] name="" range=[52,63] fieldCount:attributes=0 sourceOf:startTag=null
-    Element[0,0] name="body" range=[0,0] fieldCount:attributes=0 sourceOf:startTag=null
 ```
 
 ## parses {"entry":"SourceProcessor","visit":{"types":["Element"],"fields":["name","index","parent"],"exit":false,"at":[{"type":"Element","name":"style","do":"stop"}]}}: visits

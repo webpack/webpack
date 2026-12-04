@@ -72,22 +72,6 @@ rgin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;m
 #75 margin
 ```
 
-## parses {"entry":"parseAStylesheet","check":{"fixture":"lengths"}}: tree
-
-```
-length 19837, sha256 10d2a64316648104
-Stylesheet[14,1394]
-  rules[0]: QualifiedRule[27,53] block[37,53]
-    prelude[0]: Delim[27,28] value="."
-    prelude[1]: Ident[28,29] value="u"
-    prelude[2]: Colon[29,30] value=":"
-    prelude[3]: C
-…
-77] value="red"
-    declarations[1]: Declaration[1379,1392] name="margin" name[1379,1385] value[1387,1391]
-      value: Dimension[1387,1391] name="px" value=39 integer name[1389,1391] value[1387,1389]
-```
-
 ## parses {"entry":"parseAStylesheet","check":{"fixture":"lengths"}}: check
 
 ```

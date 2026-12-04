@@ -69,12 +69,6 @@ Program[0,404] sourceType="module"
         property: Identifier[392,402] name="polyfilled"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -10,12 +10,6 @@ comment[0,2|2,2|0,2]#! end=2
 Program[0,2] sourceType="module"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

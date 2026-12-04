@@ -24,12 +24,6 @@ name="a"
       exported: Identifier[80021,80022] name="b"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

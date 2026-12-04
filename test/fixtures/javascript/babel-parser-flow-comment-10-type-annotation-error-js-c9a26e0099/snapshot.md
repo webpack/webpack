@@ -16,12 +16,6 @@ undefined
 error[22,22]:unterminated-comment
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

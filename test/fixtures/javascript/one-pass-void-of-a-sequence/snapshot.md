@@ -132,12 +132,6 @@ Program[0,513] sourceType="module"
       arguments[6]: Identifier[505,510] name="calls"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

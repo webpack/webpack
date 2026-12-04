@@ -18,12 +18,6 @@ Program[0,16] sourceType="module"
       init: ArrayExpression[14,16]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

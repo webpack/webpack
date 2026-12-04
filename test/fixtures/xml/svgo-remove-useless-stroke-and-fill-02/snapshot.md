@@ -87,9 +87,3 @@ Document[0,531]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><g id="test"><path fill-opacity=".5" d="M0 0h100v100H0z"/></g></defs><circle cx="60" cy="60" r="50" fill="none"/><circle cx="90" cy="90" r="50" fill="red" fill-opacity="0"/><circle cx="90" cy="60" r="50" fill-opacity="0" fill-rule="evenodd"/><circle cx="60" cy="60" r="50" fill="red" fill-opacity=".5"/><circle cx="60" cy="60" r="50" fill="none"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

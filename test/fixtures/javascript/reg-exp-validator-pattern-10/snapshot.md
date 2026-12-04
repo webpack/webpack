@@ -12,12 +12,6 @@ Program[0,24] sourceType="module"
     expression: Literal[0,23] raw="/a*b+c?d{2}e{2,}f{2,3}/"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

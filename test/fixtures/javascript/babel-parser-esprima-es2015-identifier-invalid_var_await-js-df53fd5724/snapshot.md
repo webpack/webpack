@@ -20,12 +20,6 @@ Program[0,18] sourceType="module"
 warning[11,16]:await-not-in-async-context warning[11,16]:unexpected-reserved-word warning[11,16]:strict-eval-arguments-binding
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,12 +16,6 @@ Program[0,25] sourceType="module"
           property: Identifier[14,21] name="resolve"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

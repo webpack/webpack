@@ -144,12 +144,6 @@ Program[0,590] sourceType="module"
         callee: Identifier[576,584] name="accessor"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,12 +16,6 @@ undefined
 error[29,34]:super-not-allowed
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

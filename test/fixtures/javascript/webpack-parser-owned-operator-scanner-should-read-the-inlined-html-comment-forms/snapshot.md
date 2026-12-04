@@ -18,7 +18,13 @@ Program[0,10] sourceType="module"
     expression: Identifier[8,9] name="z"
 ```
 
-## parses: script
+## prints {"mode":"minify"}: code
+
+```
+x< !--y;z;
+```
+
+## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,10] sourceType="script"
@@ -26,10 +32,4 @@ Program[0,10] sourceType="script"
     expression: Identifier[0,1] name="x"
   body[1]: ExpressionStatement[8,10]
     expression: Identifier[8,9] name="z"
-```
-
-## prints {"mode":"minify"}: code
-
-```
-x< !--y;z;
 ```

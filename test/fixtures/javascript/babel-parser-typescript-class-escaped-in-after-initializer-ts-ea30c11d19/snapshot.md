@@ -16,12 +16,6 @@ undefined
 warning[20,27]:invalid-escaped-reserved-word error[16,17]:invalid-lhs
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

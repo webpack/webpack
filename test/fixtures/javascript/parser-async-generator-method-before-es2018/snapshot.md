@@ -28,32 +28,20 @@ Program[0,144] sourceType="module"
           body: BlockStatement[139,141]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
 async function f(){}class A{*o(){}async n(){}async*m(){}}
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":8},"fields":["childCount"]}: tree
+## parses {"entry":"parseProgram","options":{"ecmaVersion":8}}: tree
 
 ```
 undefined
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":8},"fields":["childCount"]}: errors
+## parses {"entry":"parseProgram","options":{"ecmaVersion":8}}: errors
 
 ```
 error[134,135]:unexpected-token
-```
-
-## parses {"entry":"parseProgram","options":{"ecmaVersion":8},"fields":["childCount"]}: fields
-
-```
-throws: Unexpected token (3:37)
 ```

@@ -305,12 +305,6 @@ Program[0,1858] sourceType="module"
               arguments: Literal[1837,1851] raw="/[^\\x00-\\x7f]/"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

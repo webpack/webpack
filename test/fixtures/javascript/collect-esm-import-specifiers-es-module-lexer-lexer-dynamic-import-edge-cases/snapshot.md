@@ -44,12 +44,6 @@ Program[0,350] sourceType="module"
               source: Identifier[328,336] name="some_url"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

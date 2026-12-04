@@ -28,10 +28,8 @@ Stylesheet[11,42]
 
 ```
 /*! keep */a{b:c}d{e:f}
-```
-
-## prints {"print":"cssMinify","extractComments":{"regexp":"foo"},"comments":"some"}: reports
-
-```
-extractedComments: /* foo */
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/*! keep */a{b:c}/* foo */d{e:f}/* drop */"],"names":[],"mappings":"WAAW,MAAe"}
+── extractedComments
+/* foo */
 ```

@@ -19,12 +19,6 @@ Program[0,54] sourceType="module"
       body[2]: StaticBlock[42,51]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

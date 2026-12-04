@@ -17,14 +17,8 @@ Stylesheet[0,4]
 @a�b;
 ```
 
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: tree
+## parses {"entry":"parseAListOfComponentValues"}: tree
 
 ```
 AtKeyword[0,4] value="a�b" name[1,4]
-```
-
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: fields
-
-```
-AtKeyword[0,4] value="a�b" name=""
 ```

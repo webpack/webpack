@@ -53,9 +53,3 @@ Document[0,236]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g attr1="val1"><g attr2="val2"><path attr2="val2" d="..."/></g><g attr2="val2"><path attr2="val3" d="..."/></g></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

@@ -28,12 +28,6 @@ Program[0,61] sourceType="module"
 warning[49,54]:unsupported-super
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

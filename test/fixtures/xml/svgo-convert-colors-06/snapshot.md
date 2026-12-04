@@ -72,9 +72,3 @@ Document[0,400]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path fill="#fff"/><mask fill="#fff" id="mask1"/><mask id="mask2"><path fill="rgba(255,255,255,0.75)"/></mask><mask id="mask3"><path fill="#fff"/><path stroke="#000"/><mask fill="rgba(0,0,0,.5)" id="inner-mask"/></mask><path fill="red"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

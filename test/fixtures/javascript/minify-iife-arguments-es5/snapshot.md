@@ -261,12 +261,6 @@ Program[0,1525] sourceType="module"
                   property: Identifier[1509,1516] name="getTime"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

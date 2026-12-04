@@ -32,6 +32,8 @@ Stylesheet[0,105]
 
 ```
 .a{background:url(data:image/svg+xml,<svg></svg>)}.b{background:url("data:text/css,a { color : red }")}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":[".a{background:url(\"data:image/svg+xml,<svg></svg>\")}.b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,kDAAoD"}
 ```
 
 ## prints {"print":"cssMinify","renderEmbeddedSource":"offers"}: offers
@@ -44,12 +46,16 @@ svg:"<svg></svg>" css:"a { color : red }"
 
 ```
 .a{background:url(data:image/svg+xml,<svg\ id=x/>)}.b{background:url("data:text/css,a { color : red }")}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":[".a{background:url(\"data:image/svg+xml,<svg></svg>\")}.b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,mDAAoD"}
 ```
 
 ## prints {"print":"cssMinify","svg":true,"renderEmbeddedSource":"offers"}: code
 
 ```
 .a{background:url(data:image/svg+xml,<svg/>)}.b{background:url("data:text/css,a { color : red }")}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":[".a{background:url(\"data:image/svg+xml,<svg></svg>\")}.b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,6CAAoD"}
 ```
 
 ## prints {"print":"cssMinify","svg":true,"renderEmbeddedSource":"offers"}: offers
@@ -62,18 +68,16 @@ svg:"<svg></svg>" css:"a { color : red }"
 
 ```
 .a{background:url(data:image/svg+xml,<svg/>)}.b{background:url("data:text/css,a { color : red }")}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":[".a{background:url(\"data:image/svg+xml,<svg></svg>\")}.b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,6CAAoD"}
 ```
 
 ## prints {"print":"cssMinify","renderEmbeddedSource":"offers","minimizer":{"asset":"a.css"}}: code
 
 ```
 .a{background:url(data:image/svg+xml,<svg></svg>)}.b{background:url("data:text/css,a { color : red }")}
-```
-
-## prints {"print":"cssMinify","renderEmbeddedSource":"offers","minimizer":{"asset":"a.css"}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":[".a{background:url(\"data:image/svg+xml,<svg></svg>\")}.b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,kDAAoD"}}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":[".a{background:url(\"data:image/svg+xml,<svg></svg>\")}.b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,kDAAoD"}
 ```
 
 ## prints {"print":"cssMinify","renderEmbeddedSource":"offers","minimizer":{"asset":"a.css"}}: offers
@@ -86,10 +90,8 @@ svg:"<svg></svg>" css:"a { color : red }"
 
 ```
 .a{background:url(data:image/svg+xml,<svg></svg>)}.b{background:url("data:text/css,a { color : red }")}
-```
-
-## prints {"print":"cssMinify","renderEmbeddedSource":{"name":"answers","options":{"svg":{"code":"<svg></svg>","warnings":["w"]}}},"minimizer":{"asset":"a.css"}}: minimizer
-
-```
-{"map":{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":[".a{background:url(\"data:image/svg+xml,<svg></svg>\")}.b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,kDAAoD"},"warnings":["w"]}
+── map
+{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":[".a{background:url(\"data:image/svg+xml,<svg></svg>\")}.b{background:url(\"data:text/css,a { color : red }\")}"],"names":[],"mappings":"AAAA,kDAAoD"}
+── warnings
+w
 ```

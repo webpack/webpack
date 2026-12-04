@@ -120,12 +120,6 @@ Program[0,510] sourceType="module"
         arguments: Literal[486,506] value="var Infinity = 'z'" raw="\"var Infinity = 'z'\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,12 +26,6 @@ Program[0,32] sourceType="module"
 warning[4,5]:illegal-language-mode-directive
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

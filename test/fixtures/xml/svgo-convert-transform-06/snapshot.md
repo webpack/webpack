@@ -50,9 +50,3 @@ Document[0,398]
 ```
 <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><text transform="scale(1.0000002 1)" y="32">uwu</text><text transform="translate(.00002)" y="64">uwu</text><text transform="matrix(.9999999847691 1.745329243133368e-4 -1.745329243133368e-4 .9999999847691 0 0)" y="96">uwu</text><text transform="matrix(1.0000002 0 0 1 .00002 0)" y="128">uwu</text></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

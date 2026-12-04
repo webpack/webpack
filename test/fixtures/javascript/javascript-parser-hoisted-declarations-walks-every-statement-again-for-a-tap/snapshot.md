@@ -18,12 +18,6 @@ Program[0,55] sourceType="module"
           body: DebuggerStatement[42,51]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

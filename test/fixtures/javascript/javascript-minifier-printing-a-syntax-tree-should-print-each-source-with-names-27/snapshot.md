@@ -28,12 +28,6 @@ Program[0,76] sourceType="module"
         right: Literal[70,75] value="-->" raw="'-->'"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

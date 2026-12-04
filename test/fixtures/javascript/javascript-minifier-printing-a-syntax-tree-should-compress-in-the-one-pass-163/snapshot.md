@@ -59,12 +59,6 @@ Program[0,133] sourceType="module"
             value: Identifier[120,129] name="__proto__"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,12 +22,6 @@ Program[0,49] sourceType="module"
               init: Identifier[37,42] name="array"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

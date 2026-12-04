@@ -29,23 +29,3 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ```
 <br><table><tr></table><p></html>
 ```
-
-## parses {"options":{"scripting":true}}: tree
-
-```
-Document[0,0]
-  childNodes: Element[0,0] name="html"
-    childNodes[0]: Element[0,0] name="head"
-    childNodes[1]: Element[0,0] name="body"
-      childNodes[0]: Element[0,4] name="br" selfClosing name[1,3] content[4,4] startTag[0,4]
-      childNodes[1]: Element[4,23] name="table" name[5,10] content[11,15] startTag[4,11] endTag[15,23]
-        childNodes: Element[11,15] name="tbody" name[12,14] content[15,15]
-          childNodes: Element[11,15] name="tr" name[12,14] content[15,15] startTag[11,15]
-      childNodes[2]: Element[23,33] name="p" name[24,25] content[26,33] startTag[23,26]
-```
-
-## parses {"options":{"scripting":true}}: errors
-
-```
-warning[0,4]:expected-doctype-but-got-start-tag
-```

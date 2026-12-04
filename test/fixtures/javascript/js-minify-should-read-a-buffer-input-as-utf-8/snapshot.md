@@ -16,12 +16,6 @@ Program[0,19] sourceType="module"
       arguments: Literal[13,16] value="é" raw="\"é\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,10 +26,4 @@ console.log("é");
 
 ```
 console.log("é");
-```
-
-## prints {"print":"jsMinify","minimizer":{"buffer":true,"asset":"a.js"}}: minimizer
-
-```
-{"extractedComments":[]}
 ```

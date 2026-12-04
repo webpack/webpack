@@ -60,12 +60,6 @@ Program[0,204] sourceType="module"
       expressions: Identifier[200,201] name="l"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

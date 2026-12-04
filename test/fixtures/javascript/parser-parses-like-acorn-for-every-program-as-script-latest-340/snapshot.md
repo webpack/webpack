@@ -16,12 +16,6 @@ undefined
 warning[0,3]:unexpected-new-target error[0,3]:invalid-lhs
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

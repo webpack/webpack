@@ -21,9 +21,3 @@ error[1,1]:eof-in-qualified-rule
 ```
 undefined
 ```
-
-## parses {"entry":"parseARule"}: errors
-
-```
-error[1,1]:eof-in-qualified-rule
-```

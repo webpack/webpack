@@ -16,12 +16,6 @@ undefined
 error[21,26]:unexpected-using-declaration
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

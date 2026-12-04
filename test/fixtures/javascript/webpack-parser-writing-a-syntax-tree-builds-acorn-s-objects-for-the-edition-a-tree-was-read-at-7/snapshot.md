@@ -21,12 +21,6 @@ Program[0,58] sourceType="module"
       options: ObjectExpression[53,55]
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

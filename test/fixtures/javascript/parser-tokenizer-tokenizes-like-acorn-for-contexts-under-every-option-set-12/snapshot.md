@@ -26,12 +26,6 @@ Program[0,46] sourceType="module"
         property: Identifier[37,46] name="lastIndex"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -93,12 +93,6 @@ Program[0,260] sourceType="module"
         alternate: Literal[251,257] value="FAIL" raw="\"FAIL\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

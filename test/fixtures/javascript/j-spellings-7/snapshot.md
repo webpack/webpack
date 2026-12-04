@@ -62,12 +62,6 @@ Program[0,260] sourceType="module"
       exported: Identifier[252,256] name="kept"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

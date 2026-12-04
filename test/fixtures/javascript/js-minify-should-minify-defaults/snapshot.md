@@ -64,12 +64,6 @@ Program[0,276] sourceType="module"
             argument: Identifier[266,270] name="list"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
@@ -80,24 +74,18 @@ as the module
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","compress":{},"minimizer":{"extractComments":true,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","compress":{},"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","compress":{},"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","compress":{},"minimizer":{"extractComments":false,"asset":"script.js"}}: code
@@ -107,71 +95,49 @@ as the module
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
 ```
 
-## prints {"print":"jsMinify","compress":{},"minimizer":{"extractComments":false,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":[]}
-```
-
 ## prints {"print":"jsMinify","compress":{},"minimizer":{"extractComments":false,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 /*! @license MIT - keep me */
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","compress":{},"minimizer":{"extractComments":false,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAAA;AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":[]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAAA;AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{"regexp":"@license"},"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{"regexp":"@license"},"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{"regexp":"@license"},"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{"regexp":"@license"},"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":"some"},"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":"some"},"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":"some"},"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":"some"},"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":false},"asset":"script.js"}}: code
@@ -180,22 +146,12 @@ as the module
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
 ```
 
-## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":false},"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":[]}
-```
-
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":false},"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":false},"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":[]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
 ```
 
 ## prints {"print":"jsMinify","format":{"comments":"all"},"minimizer":{"extractComments":false,"asset":"script.js"}}: code
@@ -206,48 +162,32 @@ as the module
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
 ```
 
-## prints {"print":"jsMinify","format":{"comments":"all"},"minimizer":{"extractComments":false,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":[]}
-```
-
 ## prints {"print":"jsMinify","format":{"comments":"all"},"minimizer":{"extractComments":false,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 /*! @license MIT - keep me */
 // a line comment
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","format":{"comments":"all"},"minimizer":{"extractComments":false,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAAA;;AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":[]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAAA;;AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
 ```
 
 ## prints {"print":"jsMinify","format":{"comments":false},"minimizer":{"extractComments":true,"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","format":{"comments":false},"minimizer":{"extractComments":true,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","format":{"comments":false},"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","format":{"comments":false},"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","output":{"comments":"all"},"minimizer":{"extractComments":false,"asset":"script.js"}}: code
@@ -258,168 +198,122 @@ as the module
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
 ```
 
-## prints {"print":"jsMinify","output":{"comments":"all"},"minimizer":{"extractComments":false,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":[]}
-```
-
 ## prints {"print":"jsMinify","output":{"comments":"all"},"minimizer":{"extractComments":false,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 /*! @license MIT - keep me */
 // a line comment
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","output":{"comments":"all"},"minimizer":{"extractComments":false,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAAA;;AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":[]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAAA;;AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
 ```
 
 ## prints {"print":"jsMinify","compress":false,"minimizer":{"extractComments":true,"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function e(){let l=[1,2,3].map(e=>e+1);if(l.length>0){console.log(l)}else{console.log("empty")}return l});
-```
-
-## prints {"print":"jsMinify","compress":false,"minimizer":{"extractComments":true,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","compress":false,"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function e(){let l=[1,2,3].map(e=>e+1);if(l.length>0){console.log(l)}else{console.log("empty")}return l});
-```
-
-## prints {"print":"jsMinify","compress":false,"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","outer","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,SAASC,IACb,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,GAC5C,GAAID,SAAc,EAAG,CAAEE,YAAYF,OAAc,CAAEE,YAAY,SAC/D,OAAOF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","outer","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,SAASC,IACb,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,GAC5C,GAAID,SAAc,EAAG,CAAEE,YAAYF,OAAc,CAAEE,YAAY,SAC/D,OAAOF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","mangle":false,"minimizer":{"extractComments":true,"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(a,b){return a+b}sink(function(){let list=[1,2,3].map(value=>value+1);return list.length>0?console.log(list):console.log("empty"),list});
-```
-
-## prints {"print":"jsMinify","mangle":false,"minimizer":{"extractComments":true,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","mangle":false,"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(a,b){return a+b}sink(function(){let list=[1,2,3].map(value=>value+1);return list.length>0?console.log(list):console.log("empty"),list});
-```
-
-## prints {"print":"jsMinify","mangle":false,"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,KAAO,CAAC,EAAG,EAAG,OAAQC,OAAUA,MAAQ,UACxCD,YAAc,EAAKE,YAAYF,MAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,KAAO,CAAC,EAAG,EAAG,OAAQC,OAAUA,MAAQ,UACxCD,YAAc,EAAKE,YAAYF,MAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","ecma":5,"minimizer":{"extractComments":true,"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","ecma":5,"minimizer":{"extractComments":true,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","ecma":5,"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","ecma":5,"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","as":"script","minimizer":{"extractComments":true,"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","as":"script","minimizer":{"extractComments":true,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","as":"script","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","as":"script","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":true},"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":true},"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":true},"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{"condition":true},"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{},"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{},"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","minimizer":{"extractComments":{},"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":{},"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","format":{"comments":true},"minimizer":{"extractComments":false,"asset":"script.js"}}: code
@@ -430,118 +324,84 @@ as the module
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
 ```
 
-## prints {"print":"jsMinify","format":{"comments":true},"minimizer":{"extractComments":false,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":[]}
-```
-
 ## prints {"print":"jsMinify","format":{"comments":true},"minimizer":{"extractComments":false,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 /*! @license MIT - keep me */
 // a line comment
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","format":{"comments":true},"minimizer":{"extractComments":false,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAAA;;AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":[]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAAA;;AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
 ```
 
 ## prints {"print":"jsMinify","compress":true,"minimizer":{"extractComments":true,"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","compress":true,"minimizer":{"extractComments":true,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","compress":true,"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","compress":true,"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","ecma":5,"compress":{"ecma":2020},"minimizer":{"extractComments":true,"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","ecma":5,"compress":{"ecma":2020},"minimizer":{"extractComments":true,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","ecma":5,"compress":{"ecma":2020},"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","ecma":5,"compress":{"ecma":2020},"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","mangle":{"reserved":["value"]},"minimizer":{"extractComments":true,"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(value=>value+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","mangle":{"reserved":["value"]},"minimizer":{"extractComments":true,"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","mangle":{"reserved":["value"]},"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(value=>value+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","mangle":{"reserved":["value"]},"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,OAAUA,MAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,OAAUA,MAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","format":{"comments":{"fixture":"keepKept"}},"minimizer":{"extractComments":{"fixture":"extractLicense"},"asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","format":{"comments":{"fixture":"keepKept"}},"minimizer":{"extractComments":{"fixture":"extractLicense"},"asset":"script.js"}}: minimizer
-
-```
-{"extractedComments":["/*! @license MIT - keep me */"]}
+── extractedComments
+/*! @license MIT - keep me */
 ```
 
 ## prints {"print":"jsMinify","format":{"comments":{"fixture":"keepKept"}},"minimizer":{"extractComments":{"fixture":"extractLicense"},"sourceMap":"input.js.map","asset":"script.js"}}: code
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
-```
-
-## prints {"print":"jsMinify","format":{"comments":{"fixture":"keepKept"}},"minimizer":{"extractComments":{"fixture":"extractLicense"},"sourceMap":"input.js.map","asset":"script.js"}}: minimizer
-
-```
-{"map":{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"},"extractedComments":["/*! @license MIT - keep me */"]}
+── map
+{"version":3,"file":"script.js","sources":["script.js"],"sourcesContent":["\n/*! @license MIT - keep me */\n// a line comment\n\"use strict\";\nfunction unusedHelper(a, b) { return a + b; }\nsink(function outer() {\n\tlet list = [1, 2, 3].map((value) => value + 1);\n\tif (list.length > 0) { console.log(list); } else { console.log(\"empty\"); }\n\treturn list;\n});\n"],"names":["unusedHelper","a","b","sink","list","value","console"],"mappings":"AAGA,aACA,SAASA,aAAaC,EAAGC,GAAK,OAAOD,EAAIC,EACzCC,KAAK,WACJ,IAAIC,EAAO,CAAC,EAAG,EAAG,OAAQC,GAAUA,EAAQ,UACxCD,SAAc,EAAKE,YAAYF,GAAgBE,YAAY,SACxDF"}
+── extractedComments
+/*! @license MIT - keep me */
 ```

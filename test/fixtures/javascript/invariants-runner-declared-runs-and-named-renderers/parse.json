@@ -25,12 +25,7 @@
 		"pos": 5,
 		"options": {
 			"sourceType": "script"
-		},
-		"fields": [
-			"name",
-			"childCount",
-			"flag:generator"
-		]
+		}
 	},
 	{
 		"entry": "SourceProcessor",

@@ -24,12 +24,6 @@ Program[0,116] sourceType="module"
       source: Literal[105,114] value="./dd.js" raw="'./dd.js'"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

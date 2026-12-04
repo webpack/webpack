@@ -20,12 +20,6 @@ Program[0,21] sourceType="module"
       init: Identifier[16,19] name="obj"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

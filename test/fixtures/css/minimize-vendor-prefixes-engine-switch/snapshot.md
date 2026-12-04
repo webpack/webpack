@@ -46,4 +46,6 @@ Stylesheet[140,501]
 
 ```
 /*! Chromium still needed the flexbox prefix at 28, so this line does too */.t01{-webkit-flex-grow:2;flex-grow:2;-webkit-align-self:center;align-self:center;display:-webkit-flex;display:flex}/*! and at 28 it no longer needed the transition one, which Presto 12.1 read */.t02{transition:opacity 1s}/*! a window that outlives the switch by years keeps the prefix */.t03{-webkit-column-width:12em;column-width:12em;-webkit-appearance:none;appearance:none}
+── map
+{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* Opera 15 is Chromium 28: from there its version line reads what Blink reads,\n   whatever its own Presto releases understood before it. */\n\n/*! Chromium still needed the flexbox prefix at 28, so this line does too */\n.t01 { display: flex; flex-grow: 2; align-self: center }\n/*! and at 28 it no longer needed the transition one, which Presto 12.1 read */\n.t02 { transition: opacity 1s }\n/*! a window that outlives the switch by years keeps the prefix */\n.t03 { column-width: 12em; appearance: none }\n"],"names":[],"mappings":"4EAIA,kMAEA,6FAEA"}
 ```

@@ -16,12 +16,6 @@ undefined
 error[19,22]:invalid-or-missing-exponent
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

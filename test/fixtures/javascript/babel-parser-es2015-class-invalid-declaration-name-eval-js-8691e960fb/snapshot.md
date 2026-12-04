@@ -19,12 +19,6 @@ Program[0,14] sourceType="module"
 warning[6,10]:strict-eval-arguments-binding
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

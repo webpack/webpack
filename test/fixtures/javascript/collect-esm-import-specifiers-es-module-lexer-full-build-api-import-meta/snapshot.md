@@ -20,12 +20,6 @@ Program[0,29] sourceType="module"
         property: Identifier[24,27] name="url"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

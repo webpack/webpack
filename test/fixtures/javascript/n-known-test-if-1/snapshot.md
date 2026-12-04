@@ -244,12 +244,6 @@ Program[0,789] sourceType="module"
       arguments[1]: Identifier[782,786] name="kept"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

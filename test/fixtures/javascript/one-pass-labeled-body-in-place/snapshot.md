@@ -68,12 +68,6 @@ Program[0,230] sourceType="module"
       callee: Identifier[222,226] name="loop"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

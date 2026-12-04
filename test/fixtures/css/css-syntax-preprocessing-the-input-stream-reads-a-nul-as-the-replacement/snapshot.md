@@ -21,15 +21,3 @@ error[3,3]:eof-in-qualified-rule
 ```
 Ident[0,3] value="a�b"
 ```
-
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: tree
-
-```
-Ident[0,3] value="a�b"
-```
-
-## parses {"entry":"parseAListOfComponentValues","fields":["value","name"]}: fields
-
-```
-Ident[0,3] value="a�b" name=""
-```

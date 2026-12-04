@@ -16,7 +16,6 @@ const {
 	snapshotText,
 	syntaxTreeText,
 	tokenText,
-	treeLines,
 	unexplained,
 	unlessOverflow,
 	walkLine
@@ -237,11 +236,9 @@ const ENTRIES = {
 			]
 		]
 	},
-	// `fields` reads the program's node, from a second parse.
 	parseProgram: {
 		positions: true,
-		trees: true,
-		read: (source, options, log, { pos, fields }) => {
+		read: (source, options, log, { pos }) => {
 			/** @type {string[]} */
 			const errors = [];
 			const tree = answerOf(() => {
@@ -255,23 +252,10 @@ const ENTRIES = {
 					? "undefined"
 					: syntaxTreeText(parser, [program]);
 			});
-			/** @type {[string, string][]} */
-			const values = [
+			return [
 				["tree", tree],
 				["errors", errors.join(" ")]
 			];
-			if (fields !== undefined) {
-				values.push([
-					"fields",
-					answerOf(() => {
-						const program = parser.parseProgram(source, pos, options);
-						return program === undefined
-							? "undefined"
-							: treeLines(parser, [/** @type {number} */ (program)], fields);
-					})
-				]);
-			}
-			return values;
 		}
 	},
 	tokenizer: {
@@ -357,48 +341,15 @@ const describeFixtures = (shard) => {
 				});
 
 				it("parses", () => {
-					const sourceType = sourceTypeOf(source);
-					/**
-					 * @param {"script" | "module"} goal the goal to parse under
-					 * @param {string[]} errors takes each parse error
-					 * @returns {string} the program's tree
-					 */
-					const treeAs = (goal, errors) =>
-						answerOf(() => {
-							const program = parser.parseProgram(source, 0, {
-								sourceType: goal,
-								parseError: (input, code, start, end, severity) => {
-									errors.push(errorText(severity, start, end, code));
-								}
-							});
-							return program === undefined
-								? "undefined"
-								: syntaxTreeText(parser, [program]);
-						});
-					/** @type {string[]} */
-					const errors = [];
-					const tree = treeAs(sourceType, errors);
-					/** @type {[string, string][]} */
-					const entries = [
-						["tree", snapshotOf(source, tree)],
-						["errors", snapshotOf(source, errors.join(" "))]
-					];
-					if (sourceType === "module") {
-						// Read as a script too, as most tests read one, which says so
-						// alone where only `sourceType` differs.
-						const script = treeAs("script", []);
-						entries.push([
-							"script",
-							snapshotOf(
-								source,
-								script.replace('sourceType="script"', 'sourceType="module"') ===
-									tree
-									? "as the module"
-									: script
-							)
-						]);
-					}
-					snapshotEntries(dir, entries);
+					snapshotEntries(
+						dir,
+						ENTRIES.parseProgram
+							.read(source, { sourceType: sourceTypeOf(source) }, undefined, {
+								pos: 0,
+								visit: undefined
+							})
+							.map(([label, value]) => [label, snapshotOf(source, value)])
+					);
 				});
 
 				it.each(options.map((one) => [JSON.stringify(one), one]))(

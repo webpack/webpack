@@ -33,9 +33,3 @@ Document[0,154]
 ```
 <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 10z" stroke="#00f" stroke-linecap="round" stroke-linejoin="round"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

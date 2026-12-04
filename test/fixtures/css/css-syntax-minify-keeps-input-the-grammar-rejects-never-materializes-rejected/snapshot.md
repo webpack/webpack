@@ -25,29 +25,3 @@ warning[9,10]:missing-qualified-rule-block
 ```
 a{*zoom:1;color:red}
 ```
-
-## parses {"entry":"parseAStylesheet","fields":["childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules"]}: tree
-
-```
-Stylesheet[0,20]
-  rules: QualifiedRule[0,20] block[1,20]
-    prelude: Ident[0,1] value="a"
-    declarations: Declaration[10,19] name="color" name[10,15] value[16,19]
-      value: Ident[16,19] value="red"
-```
-
-## parses {"entry":"parseAStylesheet","fields":["childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules"]}: errors
-
-```
-warning[9,10]:missing-qualified-rule-block
-```
-
-## parses {"entry":"parseAStylesheet","fields":["childCount","fieldCount:prelude","fieldCount:value","fieldCount:declarations","fieldCount:rules"]}: fields
-
-```
-Stylesheet[0,20] childCount=1 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=1
-  QualifiedRule[0,20] childCount=1 fieldCount:prelude=1 fieldCount:value=0 fieldCount:declarations=1 fieldCount:rules=0
-    Ident[0,1] childCount=0 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
-    Declaration[10,19] childCount=1 fieldCount:prelude=0 fieldCount:value=1 fieldCount:declarations=0 fieldCount:rules=0
-      Ident[16,19] childCount=0 fieldCount:prelude=0 fieldCount:value=0 fieldCount:declarations=0 fieldCount:rules=0
-```

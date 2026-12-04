@@ -70,9 +70,3 @@ Document[0,464]
 ```
 <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><filter height="10" width="12" x="17" y="13" filterUnits="userSpaceOnUse" id="a"><feGaussianBlur stdDeviation=".01"/></filter><g filter="url(#a)"><rect height="6" width="14" x="19" y="12" rx="3" transform="rotate(31 19 12.79)"/><rect height="6" width="14" x="19" y="12" rx="3" transform="rotate(31 19 12.79)"/></g></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

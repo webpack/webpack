@@ -37,12 +37,6 @@ Program[0,111] sourceType="module"
       callee: Identifier[100,107] name="hoisted"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

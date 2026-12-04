@@ -189,12 +189,6 @@ Program[0,1054] sourceType="module"
                 argument: Identifier[1040,1045] name="annex"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

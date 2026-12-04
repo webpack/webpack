@@ -39,12 +39,6 @@ Program[0,89] sourceType="module"
           property: Identifier[79,86] name="toFixed"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

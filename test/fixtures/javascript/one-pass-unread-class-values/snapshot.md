@@ -169,12 +169,6 @@ Program[0,823] sourceType="module"
                 argument: ThisExpression[811,815]
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

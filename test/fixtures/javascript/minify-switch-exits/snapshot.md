@@ -543,12 +543,6 @@ Program[0,2819] sourceType="module"
                 elements: Literal[2804,2811] value="after" raw="\"after\""
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

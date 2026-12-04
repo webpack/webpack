@@ -135,9 +135,3 @@ Document[0,1695]
 ```
 <svg height="300" width="300" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21)"/><path d="M0 0H10V20H0" transform="translate(50 90) matrix(.707 -.707 .707 .707 0 0) translate(130 160)"/><path d="M0 0H10V20H0" transform="translate(50 90) rotate(-45) translate(130 160)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21) scale(2)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21) skewX(45)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21) skewY(45)"/><path d="M0 0H10V20H0" transform="matrix(1 0 1 1 0 0)"/><path d="M0 0H10V20H0" transform="matrix(1.25,0,0,-1.25,0,56.26) scale(1,-1)"/><path d="M0 0H10V20H0" transform="matrix(1.25 0 0 -1.25 0 56.26) matrix(.1325312 0 0 -.1325312 -31.207631 89.011662)"/><path d="M0 0H10V20H0" transform="scale(1 -1)"/><path d="M0 0H10V20H0" transform="scale(-1 1)"/><path d="M0 0H10V20H0" transform="matrix(0 1-1 0 0 0)"/><path d="M0 0H10V20H0" transform="matrix(0-1 1 0 0 0)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 -.707 -.707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(-.707 .707 .707 .707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(-.707 .707 -.707 -.707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(.707 .707 -.707 .707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(.647 -.647 -.6443 -.6443 0 0)"/></svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: minimizer
-
-```
-{}
-```

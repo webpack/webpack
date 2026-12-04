@@ -21,9 +21,3 @@ error[6,6]:eof-in-qualified-rule
 ```
 undefined
 ```
-
-## parses {"entry":"parseARule"}: errors
-
-```
-error[6,6]:eof-in-qualified-rule
-```

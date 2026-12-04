@@ -18,12 +18,6 @@ Program[0,40] sourceType="module"
       exported: Identifier[34,36] name="if"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

@@ -67,12 +67,6 @@ Program[0,414] sourceType="module"
         callee: Identifier[404,409] name="mixed"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

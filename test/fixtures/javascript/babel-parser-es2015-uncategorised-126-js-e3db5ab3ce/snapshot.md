@@ -16,12 +16,6 @@ undefined
 error[14,25]:constructor-is-accessor
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

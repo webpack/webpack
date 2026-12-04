@@ -18,12 +18,6 @@ Program[0,37] sourceType="module"
       exported: Identifier[27,34] name="encrypt"
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

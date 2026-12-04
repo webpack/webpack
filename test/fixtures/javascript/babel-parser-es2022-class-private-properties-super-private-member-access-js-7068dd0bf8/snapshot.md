@@ -16,12 +16,6 @@ undefined
 error[50,52]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

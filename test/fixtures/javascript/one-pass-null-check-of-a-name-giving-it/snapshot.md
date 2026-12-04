@@ -135,12 +135,6 @@ Program[0,661] sourceType="module"
         arguments: Identifier[650,656] name="tested"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

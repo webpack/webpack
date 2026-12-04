@@ -16,12 +16,6 @@ undefined
 error[7,12]:label-redeclaration
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

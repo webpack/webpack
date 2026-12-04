@@ -16,12 +16,6 @@ undefined
 warning[16,26]:yield-binding-identifier warning[16,26]:unexpected-reserved-word error[27,28]:unexpected-token
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

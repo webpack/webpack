@@ -20,12 +20,6 @@ Program[0,65] sourceType="module"
                 callee: Identifier[42,55] name="violentPeople"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

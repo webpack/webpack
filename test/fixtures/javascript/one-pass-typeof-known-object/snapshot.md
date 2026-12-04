@@ -168,12 +168,6 @@ Program[0,808] sourceType="module"
         argument: Identifier[798,805] name="inBlock"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

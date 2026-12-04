@@ -21,12 +21,6 @@ Program[0,49] sourceType="module"
 warning[7,13]:source-phase-import-requires-default
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

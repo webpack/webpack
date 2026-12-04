@@ -46,12 +46,6 @@ Program[0,106] sourceType="module"
         property: Identifier[99,104] name="zLast"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

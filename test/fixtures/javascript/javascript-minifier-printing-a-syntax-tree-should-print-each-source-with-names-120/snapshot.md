@@ -4060,12 +4060,6 @@ Program[0,11290] sourceType="module"
         expressions: Literal[11281,11287] value="t\nu" raw="\"t\\nu\""
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

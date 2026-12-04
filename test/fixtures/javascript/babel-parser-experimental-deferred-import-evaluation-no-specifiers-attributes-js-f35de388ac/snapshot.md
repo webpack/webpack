@@ -21,12 +21,6 @@ Program[0,48] sourceType="module"
 warning[7,12]:defer-import-requires-namespace
 ```
 
-## parses: script
-
-```
-undefined
-```
-
 ## prints {"mode":"minify"}: code
 
 ```

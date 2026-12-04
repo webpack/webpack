@@ -144,12 +144,6 @@ Program[0,534] sourceType="module"
         property: Identifier[527,532] name="zBoth"
 ```
 
-## parses: script
-
-```
-as the module
-```
-
 ## prints {"mode":"minify"}: code
 
 ```
