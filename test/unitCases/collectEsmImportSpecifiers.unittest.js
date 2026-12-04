@@ -318,6 +318,13 @@ describe("collectEsmImportSpecifiers", () => {
 			)
 		],
 		[
+			"dynamic import before a block",
+			fixture(
+				"javascript",
+				"collect-esm-import-specifiers-cases-dynamic-import-before-a-block"
+			)
+		],
+		[
 			"spread of a dynamic import",
 			fixture(
 				"javascript",

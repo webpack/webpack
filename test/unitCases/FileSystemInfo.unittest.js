@@ -4,6 +4,9 @@
 /** @import WebpackError from "../../lib/errors/WebpackError" */
 /** @import { IFs } from "memfs" */
 
+const nodeFs = require("fs");
+const os = require("os");
+const path = require("path");
 const util = require("util");
 const { Volume, createFsFromVolume } = require("memfs");
 const FileSystemInfo = require("../../lib/fs/FileSystemInfo");
@@ -1688,10 +1691,67 @@ ${details(snapshot)}`)
 			);
 		});
 
+		it("scans a required .mts file as an ES module", (done) => {
+			// `require()` of an ES module caches it with no children
+			const project = nodeFs.mkdtempSync(path.join(os.tmpdir(), "webpack-"));
+			const required = path.join(project, "required.mts");
+			nodeFs.writeFileSync(required, "module.exports = {};\n");
+			require(required);
+			nodeFs.unlinkSync(required);
+			nodeFs.rmdirSync(project);
+			const fs = createFsFromVolume(new Volume());
+			fs.mkdirSync(project, { recursive: true });
+			fs.writeFileSync(required, 'import { a } from "./lib.ts";\n');
+			fs.writeFileSync(path.join(project, "lib.ts"), "export const a = 1;\n");
+			const fsInfo = createProjectFsInfo(fs);
+			fsInfo.resolveBuildDependencies(
+				project,
+				[required],
+				undefined,
+				(err, result_) => {
+					if (err) return done(err);
+					try {
+						expect(
+							/** @type {import("../../lib/fs/FileSystemInfo").ResolveBuildDependenciesResult} */ (
+								result_
+							).files
+						).toContain(path.join(project, "lib.ts"));
+					} catch (error) {
+						return done(error);
+					}
+					done();
+				}
+			);
+		});
+
+		it("reports a scan that throws through the callback", (done) => {
+			const fs = createProjectFs();
+			// nested template literal types recurse once per level
+			fs.writeFileSync("/proj/deep.mts", `type T = ${"`${".repeat(100000)}`);
+			const fsInfo = createProjectFsInfo(fs);
+			fsInfo.resolveBuildDependencies(
+				"/proj",
+				["/proj/deep.mts"],
+				undefined,
+				(err) => {
+					try {
+						expect(err).toBeInstanceOf(RangeError);
+					} catch (error) {
+						return done(error);
+					}
+					done();
+				}
+			);
+		});
+
 		// what Node.js's type stripping loads of each fixture, every file it names written
 		for (const [name, loaded] of /** @type {[string, string[]][]} */ ([
 			["build-dependency-type-only-imports", ["type-default", "inline-type"]],
 			["build-dependency-optional-methods", ["v1", "v2", "v3"]],
+			[
+				"build-dependency-expression-edges",
+				["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"]
+			],
 			[
 				"build-dependency-import-types",
 				[
