@@ -20,3 +20,22 @@ console.log(
 		throw 1;
 	})
 );
+function message(run) {
+	try {
+		return run();
+	} catch (error) {
+		return (function (value) {
+			return typeof value === "object" && value !== null && "message" in value;
+		})(error)
+			? error.message
+			: "unknown";
+	}
+}
+console.log(
+	message(() => {
+		throw null;
+	}),
+	message(() => {
+		throw new Error("boom");
+	})
+);
