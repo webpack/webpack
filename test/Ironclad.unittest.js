@@ -116,9 +116,9 @@ describeOnNode("ironclad/lifetimes", () => {
 	const vm = require("vm");
 
 	const FIXTURES = path.join(__dirname, "fixtures/ironclad");
-	// A trailing `// freed` or `// kept` states what the collector must do with
-	// every allocation on that line.
-	const EXPECTATION_REGEXP = /\/\/ (freed|kept)\s*$/;
+	// A trailing tag states, for every allocation on its line, what the collector
+	// must do with it, or that the contract check must report it.
+	const TAG_REGEXP = /\/\/ (freed|kept|violation)\s*$/;
 
 	/** @typedef {{ run: () => unknown, dispose?: () => void }} Fixture */
 
@@ -138,37 +138,83 @@ describeOnNode("ironclad/lifetimes", () => {
 		return loaded.exports;
 	};
 
+	/**
+	 * @param {import("../tooling/ironclad/runtime").Violation[]} found violations
+	 * @returns {string[]} one readable line each
+	 */
+	const describeViolations = (found) =>
+		found.map(
+			({ site, rule }) =>
+				`${site.file}:${site.line}:${site.column} ${site.kind} ${rule}`
+		);
+
 	for (const name of fs.readdirSync(FIXTURES).sort()) {
 		it(name.replace(/\.js$/, ""), async () => {
 			const lines = fs
 				.readFileSync(path.join(FIXTURES, name), "utf8")
 				.split("\n");
+			/** @type {Map<number, string>} */
+			const tags = new Map();
+			for (const [index, line] of lines.entries()) {
+				const match = TAG_REGEXP.exec(line);
+				if (match) tags.set(index + 1, match[1]);
+			}
 			const fixture = load(name);
+			let disposed = false;
 			try {
+				const baseline = ironcladRuntime.checkpoint();
 				await fixture.run();
 				await ironcladRuntime.settle();
 				const sites = ironcladRuntime.sites.filter(
 					(site) => site.file === name
 				);
-				let checked = 0;
-				for (const [index, line] of lines.entries()) {
-					const match = EXPECTATION_REGEXP.exec(line);
-					if (!match) continue;
-					const onLine = sites.filter((site) => site.line === index + 1);
+				for (const [line, tag] of tags) {
+					if (tag === "violation") continue;
+					const onLine = sites.filter((site) => site.line === line);
 					expect(onLine.length).toBeGreaterThan(0);
 					for (const site of onLine) {
 						const where = `${name}:${site.line}:${site.column} ${site.kind}`;
 						expect(site.allocated).toBeGreaterThan(0);
 						expect({ where, finalized: site.finalized }).toEqual({
 							where,
-							finalized: match[1] === "freed" ? site.allocated : 0
+							finalized: tag === "freed" ? site.allocated : 0
 						});
-						checked++;
 					}
 				}
-				expect(checked).toBeGreaterThan(0);
+
+				// `// kept` acknowledges a survivor, so it is no leak.
+				const found = ironcladRuntime
+					.violations(baseline, "run")
+					.filter(
+						({ site, rule }) =>
+							site.file === name &&
+							!(rule === "leak" && tags.get(site.line) === "kept")
+					);
+				if (fixture.dispose) {
+					fixture.dispose();
+					disposed = true;
+					await ironcladRuntime.settle();
+					for (const violation of ironcladRuntime.violations(
+						baseline,
+						"dispose"
+					)) {
+						if (violation.site.file === name) found.push(violation);
+					}
+				}
+				const expected = sites.filter(
+					(site) => tags.get(site.line) === "violation"
+				);
+				expect(describeViolations(found).sort()).toEqual(
+					expected
+						.map((site) => {
+							const match = found.find((violation) => violation.site === site);
+							return `${site.file}:${site.line}:${site.column} ${site.kind} ${match ? match.rule : "(none reported)"}`;
+						})
+						.sort()
+				);
+				expect(tags.size).toBeGreaterThan(0);
 			} finally {
-				if (fixture.dispose) fixture.dispose();
+				if (fixture.dispose && !disposed) fixture.dispose();
 			}
 		});
 	}

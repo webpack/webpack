@@ -9,6 +9,6 @@ module.exports.run = () => {
 		const payload = { rows: new Array(8).fill(i) }; // kept
 		const describe = () => payload.rows.length; // freed
 		describe();
-		retained.push(() => i);
+		retained.push(() => i); // kept
 	}
 };
