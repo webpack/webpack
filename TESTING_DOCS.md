@@ -116,23 +116,47 @@ Directories come first, in alphabetical order, then the individual files worth t
 
 Every value an invariants runner snapshots is labeled, so its key reads `<test>: <label> 1` (`parses: errors 1`, `prints {"mode":"minify"}: code 1`) whatever else the test writes. An empty value is not written: a missing entry reads as empty, and a value that becomes non-empty fails `--ci` as a new snapshot. One label means the same thing in every language:
 
-| Label       | Written by                                    | Holds                                                                                                  |
-| :---------- | :-------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| `tokens`    | `tokenizes`, a tokenizer run                  | the [token line](#token-lines)                                                                         |
-| `tree`      | `parses`, a parse run                         | the tree: CSS in css-parsing-tests' JSON, HTML as html5lib's outline, XML as JSON, JavaScript's ESTree |
-| `errors`    | `parses`, a parse run                         | the parse errors, `severity[start,end]:code` each                                                      |
-| `script`    | `parses` (JavaScript modules)                 | the tree read as a script, or `as the module` where only `sourceType` differs                          |
-| `fields`    | a run with `fields`                           | each returned node's reads, one per line, indented by depth                                            |
-| `answer`    | an HTML attribute-value run                   | what the value parser returns, as JSON                                                                 |
-| `visits`    | a `SourceProcessor` run, a print with `visit` | the visit log                                                                                          |
-| `callbacks` | a run with `"visit": true`                    | the callbacks the entry made                                                                           |
-| `code`      | `prints`                                      | the printed code                                                                                       |
-| `minimizer` | a print with `minimizer`                      | everything the minimizer returned beside the code, as JSON                                             |
-| `reports`   | a minimizer print without `minimizer`         | its non-empty warnings, errors and extracted comments                                                  |
-| `check`     | a run or print with `check`                   | what the `check` export returns, as JSON                                                               |
-| `offers`    | a print with a recording renderer             | what the renderer was offered                                                                          |
+| Label       | Written by                                    | Holds                                                                         |
+| :---------- | :-------------------------------------------- | :---------------------------------------------------------------------------- |
+| `tokens`    | `tokenizes`, a tokenizer run                  | the [token line](#token-lines)                                                |
+| `tree`      | `parses`, a parse run                         | the [tree lines](#tree-lines)                                                 |
+| `errors`    | `parses`, a parse run                         | the parse errors, `severity[start,end]:code` each                             |
+| `script`    | `parses` (JavaScript modules)                 | the tree read as a script, or `as the module` where only `sourceType` differs |
+| `estree`    | a JavaScript `parse` run                      | the ESTree object `parse` returns                                             |
+| `fields`    | a run with `fields`                           | each returned node's reads, one per line, indented by depth                   |
+| `answer`    | an HTML attribute-value run                   | what the value parser returns, as JSON                                        |
+| `visits`    | a `SourceProcessor` run, a print with `visit` | the visit log                                                                 |
+| `callbacks` | a run with `"visit": true`                    | the callbacks the entry made                                                  |
+| `code`      | `prints`                                      | the printed code                                                              |
+| `minimizer` | a print with `minimizer`                      | everything the minimizer returned beside the code, as JSON                    |
+| `reports`   | a minimizer print without `minimizer`         | its non-empty warnings, errors and extracted comments                         |
+| `check`     | a run or print with `check`                   | what the `check` export returns, as JSON                                      |
+| `offers`    | a print with a recording renderer             | what the renderer was offered                                                 |
 
 A value whose code threw holds `throws: <message>` under the label it would have had.
+
+#### Tree lines
+
+Each `tree` entry writes one node per line, in every language (`writeSyntaxTree` in `helpers/fixture.js`), reading it through the language's `A` for every member of its enums:
+
+```text
+Stylesheet[0,47]
+  rules[0]: QualifiedRule[0,29] block[1,29]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,21] name="color" important name[2,7] value[8,11]
+      value: Ident[8,11] value="red"
+Program[0,10] sourceType="module"
+  body: VariableDeclaration[0,10] kind="let"
+    declarations: VariableDeclarator[4,10]
+      id: Identifier[4,5] name="a"
+      init: Literal[6,10] raw="/r/g"
+```
+
+- `field[i]: ` (or `field: ` for a field holding one node) says which field of the parent holds the node; the fields go in the order their first nodes start, each keeping its own order (an HTML tree's is the DOM's). Children no field holds follow, unlabeled. `null` is a hole, such as an array pattern's.
+- `Type[start,end]`: the `NodeType` name and its range, UTF-16 offsets, end exclusive.
+- `name=` and `value=`: what `A.name` and `A.value` answer, as JSON and a bigint with `n`; absent where empty, and for a RegExp, which `raw` spells, as its value depends on what the running Node.js can build.
+- A bare word is a set `Flag`.
+- `part[start,end]` is a `Part`'s range; `part="text"` a `Part` with text but no range, such as JavaScript's `kind`, `operator` or `sourceType`.
 
 #### Token lines
 

@@ -117,4 +117,4 @@ const serializeHtmlTree = (root) => {
 	return lines.join("\n");
 };
 
-module.exports = Object.assign(serializeHtmlTree, { writeHtmlTree });
+module.exports = serializeHtmlTree;

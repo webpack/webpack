@@ -1,7 +1,7 @@
 "use strict";
 
 const { SourceProcessor, parser } = require("../../../lib/html/syntax");
-const { A, parseHtml } = require("../../../lib/html/syntax-parser");
+const { parseHtml } = require("../../../lib/html/syntax-parser");
 const {
 	declaresPrint,
 	fixtures,
@@ -12,13 +12,13 @@ const {
 	snapshotEntries,
 	snapshotOf,
 	snapshotText,
+	syntaxTreeText,
 	tokenText,
 	treeLines,
 	unexplained,
 	unlessOverflow,
 	walkLine
 } = require("../../helpers/fixture");
-const { materializedJson } = require("../../helpers/materializeHtmlTree");
 const {
 	invariantFindings,
 	unexplainedScaling
@@ -76,7 +76,7 @@ const ENTRIES = {
 			});
 			/** @type {[string, string][]} */
 			const values = [
-				["tree", materializedJson(A.children(document))],
+				["tree", syntaxTreeText(parser, [document])],
 				["errors", errors.join(" ")]
 			];
 			if (fields !== undefined) {
@@ -155,7 +155,7 @@ describe("XML syntax — invariants", () => {
 					}
 				});
 				snapshotEntries([
-					["tree", snapshotOf(source, materializedJson(A.children(document)))],
+					["tree", snapshotOf(source, syntaxTreeText(parser, [document]))],
 					["errors", snapshotOf(source, errors.join(" "))]
 				]);
 			});

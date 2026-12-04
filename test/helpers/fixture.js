@@ -1068,6 +1068,122 @@ const treeLines = (enums, roots, fields) => {
 	return out.join("\n");
 };
 
+/**
+ * Writes a parse's nodes and every node under them, one line each, indented by
+ * depth: `field[i]: Type[start,end]`, then `name=`, `value=`, each set flag and
+ * each part, read through `A` for every member of the language's enums.
+ * @see TESTING_DOCS.md#tree-lines for what each piece of a tree line means
+ * @param {SyntaxEnums} enums the language's enums, `A` among them
+ * @param {number[]} roots what the entry point returned
+ * @param {(piece: string) => void} write takes the text, piece by piece
+ * @returns {void}
+ */
+const writeSyntaxTree = (enums, roots, write) => {
+	const { A } = enums;
+	const flags = Object.keys(enums.Flag);
+	const fields = Object.keys(enums.Field);
+	const parts = Object.keys(enums.Part);
+	/** @type {Map<number, string>} */
+	const types = new Map();
+	for (const name of Object.keys(enums.NodeType)) {
+		types.set(enums.NodeType[name], name);
+	}
+	/** @type {[number, number, string][]} */
+	const work = [];
+	for (let i = roots.length - 1; i >= 0; i--) work.push([roots[i], 0, ""]);
+	let first = true;
+	// Iterative, as a tree the parser built deeper than the stack still prints.
+	while (work.length > 0) {
+		const [node, depth, label] = /** @type {[number, number, string]} */ (
+			work.pop()
+		);
+		let line = `${first ? "" : "\n"}${"  ".repeat(depth)}${
+			label === "" ? "" : `${label}: `
+		}`;
+		first = false;
+		// Node 0 is none: an array pattern's hole, say.
+		if (node === 0) {
+			write(`${line}null`);
+			continue;
+		}
+		line += `${types.get(A.type(node))}[${A.start(node)},${A.end(node)}]`;
+		const name = A.name(node);
+		if (name !== undefined && name !== null && name !== "") {
+			line += ` name=${valueText(name)}`;
+		}
+		const value = A.value(node);
+		// A RegExp is null where this Node.js can't build it; `raw` spells it.
+		if (
+			value !== undefined &&
+			value !== null &&
+			value !== "" &&
+			!(value instanceof RegExp)
+		) {
+			line += ` value=${valueText(value)}`;
+		}
+		for (const flag of flags) {
+			if (A.flag(enums.Flag[flag], node)) line += ` ${flag}`;
+		}
+		for (const part of parts) {
+			const range = A.rangeOf(enums.Part[part], node);
+			if (range !== null) {
+				line += ` ${part}[${range[0]},${range[1]}]`;
+				continue;
+			}
+			const text = A.textOf(enums.Part[part], node);
+			if (text !== null && text !== undefined) {
+				line += ` ${part}=${valueText(text)}`;
+			}
+		}
+		write(line);
+		// Each field's nodes keep their order, a DOM's included; the fields go
+		// in the order their first nodes start, then the children none holds.
+		/** @type {[number, string][][]} */
+		const groups = [];
+		/** @type {Set<number>} */
+		const held = new Set();
+		for (const field of fields) {
+			const count = A.fieldCount(enums.Field[field], node);
+			/** @type {[number, string][]} */
+			const group = [];
+			for (let i = 0; i < count; i++) {
+				const child = A.field(i, enums.Field[field], node);
+				held.add(child);
+				group.push([child, count === 1 ? field : `${field}[${i}]`]);
+			}
+			if (count > 0) groups.push(group);
+		}
+		/** @type {[number, string][]} */
+		const rest = [];
+		for (const child of A.children(node)) {
+			if (!held.has(child)) rest.push([child, ""]);
+		}
+		groups.sort((a, b) => A.start(a[0][0]) - A.start(b[0][0]));
+		if (rest.length > 0) groups.push(rest);
+		for (let g = groups.length - 1; g >= 0; g--) {
+			const group = groups[g];
+			for (let i = group.length - 1; i >= 0; i--) {
+				work.push([group[i][0], depth + 1, group[i][1]]);
+			}
+		}
+	}
+};
+
+/**
+ * A parse's tree as `writeSyntaxTree` writes it, in one string.
+ * @param {SyntaxEnums} enums the language's enums, `A` among them
+ * @param {number[]} roots what the entry point returned
+ * @returns {string} one line per node
+ */
+const syntaxTreeText = (enums, roots) => {
+	/** @type {string[]} */
+	const pieces = [];
+	writeSyntaxTree(enums, roots, (piece) => {
+		pieces.push(piece);
+	});
+	return pieces.join("");
+};
+
 /** @type {Set<string>} */
 const RUN_KEYS = new Set([
 	"entry",
@@ -1417,9 +1533,11 @@ module.exports = {
 	snapshotOf,
 	snapshotOfPieces,
 	snapshotText,
+	syntaxTreeText,
 	tokenText,
 	treeLines,
 	unexplained,
 	unlessOverflow,
-	walkLine
+	walkLine,
+	writeSyntaxTree
 };

@@ -26,19 +26,13 @@ const {
 	snapshotEntries,
 	snapshotOf,
 	snapshotText,
+	syntaxTreeText,
 	tokenText,
 	treeLines,
 	unexplained,
 	unlessOverflow,
 	walkLine
 } = require("../../helpers/fixture");
-const {
-	serializeComponentValue,
-	serializeComponentValues,
-	serializeDeclaration,
-	serializeRules,
-	serializeStylesheet
-} = require("../../helpers/serializeCssTree");
 const {
 	invariantFindings,
 	unexplainedScaling
@@ -226,19 +220,19 @@ const skipOptions = (options) => {
  * @template T
  * @typedef {object} CssEntryParts
  * @property {(source: string, pos: number, options: CssParseOptions) => T} parse the call
- * @property {(result: T, source: string) => unknown} serialize its result in css-parsing-tests' JSON form
- * @property {(result: T) => number[]} roots the nodes it returned, which `fields` reads from
+ * @property {(result: T) => number[]} roots the nodes it returned, which the tree and `fields` read from
+ * @property {(result: T) => string=} tree its tree, when the roots alone don't tell its shape
  */
 
 /**
- * A `parseA*` entry point's read: its result in css-parsing-tests' JSON form,
- * then its parse errors; under `visit`, each comment token it reads is logged,
- * and under `fields`, each node it returned, before the JSON form reads again.
+ * A `parseA*` entry point's read: the tree of what it returned, then its parse
+ * errors; under `visit`, each comment token it reads is logged, and under
+ * `fields`, each node it returned, before the tree reads again.
  * @template T
  * @param {CssEntryParts<T>} parts how to call it and read what it returns
  * @returns {ParseEntry} the entry
  */
-const parseEntry = ({ parse, serialize, roots }) => ({
+const parseEntry = ({ parse, roots, tree: treeOf }) => ({
 	records: true,
 	positions: true,
 	trees: true,
@@ -269,7 +263,9 @@ const parseEntry = ({ parse, serialize, roots }) => ({
 				"tree",
 				result === undefined
 					? "undefined"
-					: JSON.stringify(serialize(result, source))
+					: treeOf === undefined
+						? syntaxTreeText(parser, roots(result))
+						: treeOf(result)
 			],
 			["errors", errors.join(" ")]
 		];
@@ -299,58 +295,51 @@ const asRoots = (nodes) => nodes;
 const ENTRIES = {
 	parseAStylesheet: parseEntry({
 		parse: (source, pos, options) => parseAStylesheet(source, pos, options),
-		serialize: serializeStylesheet,
 		roots: asRoot
 	}),
 	parseAStylesheetsContents: parseEntry({
 		parse: (source, pos, options) =>
 			parseAStylesheetsContents(source, pos, options),
-		serialize: serializeRules,
 		roots: asRoots
 	}),
 	parseABlocksContents: parseEntry({
 		parse: (source, pos, options) => parseABlocksContents(source, pos, options),
-		serialize: ({ decls, rules }, source) => {
-			// Declarations first: reading the rules parses their blocks again.
-			const declarations = decls.map(serializeDeclaration);
-			return { decls: declarations, rules: serializeRules(rules, source) };
-		},
 		roots: ({ decls, rules }) => [...decls, ...rules]
 	}),
 	parseARule: parseEntry({
 		parse: (source, pos, options) => parseARule(source, pos, options),
-		serialize: (rule, source) =>
-			rule === undefined ? undefined : serializeRules([rule], source)[0],
 		roots: (rule) => (rule === undefined ? [] : [rule])
 	}),
 	parseADeclaration: parseEntry({
 		parse: (source, pos, options) => parseADeclaration(source, pos, options),
-		serialize: (declaration) =>
-			declaration === undefined ? undefined : serializeDeclaration(declaration),
 		roots: (declaration) => (declaration === undefined ? [] : [declaration])
 	}),
 	parseAComponentValue: parseEntry({
 		parse: (source, pos, options) => parseAComponentValue(source, pos, options),
-		serialize: (value) =>
-			value === undefined ? undefined : serializeComponentValue(value),
 		roots: (value) => (value === undefined ? [] : [value])
 	}),
 	parseAListOfComponentValues: parseEntry({
 		parse: (source, pos, options) =>
 			parseAListOfComponentValues(source, pos, options),
-		serialize: serializeComponentValues,
 		roots: asRoots
 	}),
 	parseACommaSeparatedListOfComponentValues: parseEntry({
 		parse: (source, pos, options) =>
 			parseACommaSeparatedListOfComponentValues(source, pos, options),
-		serialize: (groups) => groups.map(serializeComponentValues),
 		roots: (groups) => {
 			/** @type {number[]} */
 			const roots = [];
 			for (const group of groups) roots.push(...group);
 			return roots;
-		}
+		},
+		tree: (groups) =>
+			groups
+				.map((group, i) =>
+					group.length === 0
+						? `[${i}]`
+						: `[${i}]\n${syntaxTreeText(parser, group).replace(/^/gm, "  ")}`
+				)
+				.join("\n")
 	}),
 	SourceProcessor: {
 		walks: true,
@@ -428,7 +417,7 @@ describe("CSS syntax — invariants", () => {
 							errors.push(tokenText(severity, [start, end], `:${code}`));
 						}
 					});
-					return JSON.stringify(serializeStylesheet(stylesheet, source));
+					return syntaxTreeText(parser, [stylesheet]);
 				});
 				snapshotEntries([
 					["tree", snapshotOf(source, tree)],

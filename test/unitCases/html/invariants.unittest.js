@@ -20,27 +20,14 @@ const {
 	snapshotOf,
 	snapshotOfPieces,
 	snapshotText,
+	syntaxTreeText,
 	tokenText,
 	treeLines,
 	unexplained,
 	unlessOverflow,
-	walkLine
+	walkLine,
+	writeSyntaxTree
 } = require("../../helpers/fixture");
-const serializeHtmlTree = require("../../helpers/serializeHtmlTree");
-
-const { writeHtmlTree } = serializeHtmlTree;
-
-/** The longest indent written so far, which each shorter one is cut from. */
-let indents = "";
-
-/**
- * @param {number} depth a line's depth
- * @returns {string} its indent, two spaces a level
- */
-const indentOf = (depth) => {
-	if (indents.length < depth * 2) indents = "  ".repeat(depth * 2);
-	return indents.slice(0, depth * 2);
-};
 const {
 	invariantFindings,
 	unexplainedScaling
@@ -104,7 +91,7 @@ const ENTRIES = {
 			});
 			/** @type {[string, string][]} */
 			const values = [
-				["tree", serializeHtmlTree(document)],
+				["tree", syntaxTreeText(parser, [document])],
 				["errors", errors.join(" ")]
 			];
 			if (fields !== undefined) {
@@ -200,13 +187,7 @@ describe("HTML syntax — invariants", () => {
 					[
 						"tree",
 						snapshotOfPieces(source, (write) => {
-							let first = true;
-							writeHtmlTree(document, (depth, text) => {
-								write(first ? "| " : "\n| ");
-								first = false;
-								write(indentOf(depth));
-								write(text);
-							});
+							writeSyntaxTree(parser, [document], write);
 						})
 					],
 					["errors", snapshotOf(source, errors.join(" "))]
