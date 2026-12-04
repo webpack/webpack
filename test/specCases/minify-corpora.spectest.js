@@ -1320,6 +1320,11 @@ const outcome = async (minifier, code, options) => {
 const outcomeOfPasses = async (minifier, code, options) => {
 	const result = await outcome(minifier, code, options);
 	const passes = Number(process.env.JS_PASSES || 1);
+	if (!Number.isSafeInteger(passes) || passes < 1) {
+		throw new Error(
+			`JS_PASSES must be a positive integer, not "${process.env.JS_PASSES}"`
+		);
+	}
 	for (let pass = 1; pass < passes && result.code !== undefined; pass++) {
 		const again = await outcome(minifier, result.code, options);
 		// webpack refusing its own output is a bug, never a source refusal.
