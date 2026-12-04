@@ -34,5 +34,7 @@ it("should bake a specifier that is a file on disk", () => {
 		true
 	);
 
-	for (const decoy of DECOYS) expect(bundle).toContain(decoy);
+	for (const decoy of DECOYS) {
+		expect(bundle).toContain(decoy.replace("@@webpack", "@\\u0040webpack"));
+	}
 });

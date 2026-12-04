@@ -2,10 +2,13 @@ import fs from "fs";
 import path from "path";
 import { lookalikes } from "./lookalikes";
 
+// How source text spelling a reserved name reaches an ESM bundle.
+const escaped = (text) => text.replace("@@webpack", "@\\u0040webpack");
+
 // A real reference next to them, so the pass definitely ran over this asset.
 const load = () => import(/* webpackChunkName: "lazy" */ "./lazy");
 
-it("should leave a stand-in it cannot read exactly as written", () => {
+it("should leave a stand-in it cannot read as written, escaped", () => {
 	const bundle = fs.readFileSync(
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
@@ -15,7 +18,7 @@ it("should leave a stand-in it cannot read exactly as written", () => {
 	// The pass ran: the real reference next to these was filled in.
 	expect(bundle).toContain(`${"chunkImports"} = {`);
 	for (const [name, text] of Object.entries(lookalikes)) {
-		expect([name, bundle.includes(text)]).toEqual([name, true]);
+		expect([name, bundle.includes(escaped(text))]).toEqual([name, true]);
 	}
 });
 
@@ -62,5 +65,6 @@ it("should leave an asset alone when it can read none of its stand-ins", async (
 		"utf8"
 	);
 
-	expect(chunk).toContain(unreadable);
+	expect(chunk).toContain(escaped(unreadable));
+	expect(unreadable).toBe(`./${"@@"}webpackAnalyzableChunk:qqqq@@`);
 });
