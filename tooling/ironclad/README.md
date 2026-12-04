@@ -33,6 +33,9 @@ app.js:22:18  ObjectExpression  -       100        0                -           
 
 Rust puts ownership on values and borrows in signatures, and so does ironclad.
 
+Each marker also has a short spelling: `@m` (`@move`), `@b` (`@borrow`),
+`@bm` (`@borrowMut`), `@o` (`@once`).
+
 **Values.** A marker on an allocation — `/** @move */ {}`, or on the
 declaration that introduces it:
 

@@ -90,11 +90,11 @@ describe("ironclad/instrument", () => {
 		expect(
 			ironcladRuntime.sites[ironcladRuntime.sites.length - 1].declared
 		).toBe("move");
-		wrap("/** @mut */\nconst b = {};");
+		wrap("/** @m */\nconst b = {};");
 		expect(
 			ironcladRuntime.sites[ironcladRuntime.sites.length - 1].declared
-		).toBe("borrowMut");
-		wrap("const c = {};");
+		).toBe("move");
+		wrap("/** @mv */\nconst c = {};");
 		expect(
 			ironcladRuntime.sites[ironcladRuntime.sites.length - 1].declared
 		).toBe(null);
@@ -161,6 +161,25 @@ describe("ironclad/instrument", () => {
 				sourceType: "script"
 			});
 		}).not.toThrow();
+	});
+
+	it("reads the one-letter spellings of borrow markers", () => {
+		wrap(
+			[
+				"/**",
+				" * @b input",
+				" * @bm output",
+				" * @mut other",
+				" */",
+				"function fill(input, output, other) {}"
+			].join("\n")
+		);
+		expect(
+			ironcladRuntime.loans.slice(-2).map((loan) => [loan.parameter, loan.kind])
+		).toEqual([
+			["input", "borrow"],
+			["output", "borrowMut"]
+		]);
 	});
 
 	it("lets a lifetime named on @returns or 'static outlive the call", () => {
