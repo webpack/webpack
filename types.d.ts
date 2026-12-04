@@ -21760,6 +21760,15 @@ declare interface LoaderEntry<
 	sourceTest?: (value: string) => boolean;
 	type?: "module" | "commonjs";
 }
+type LoaderError = Error & {
+	fileDependencies?: string[];
+	contextDependencies?: string[];
+	missingDependencies?: string[];
+	buildDependencies?: string[];
+	notCacheableReasons?: string[];
+	cacheable?: boolean;
+	loaderIndex?: number;
+};
 declare interface LoaderItem {
 	loader: string;
 	options?: null | string | { [index: string]: any };
@@ -21770,6 +21779,114 @@ declare interface LoaderItem {
 	 * compiled condition the loader's current input has to match for its normal function to run
 	 */
 	sourceTest?: (value: string) => boolean;
+}
+
+/**
+ * What `_doBuild` holds for one loader chain run.
+ */
+declare interface LoaderJobArgs {
+	/**
+	 * the compilation
+	 */
+	compilation: Compilation;
+
+	/**
+	 * webpack options
+	 */
+	options: WebpackOptionsNormalizedWithDefaults;
+
+	/**
+	 * the file system the build reads through
+	 */
+	fs: InputFileSystem;
+
+	/**
+	 * NormalModule's compilation hooks
+	 */
+	hooks: {
+		/**
+		 * Use the `readResource` hook instead.
+		 * @deprecated
+		 */
+		readResourceForScheme: HookMap<
+			FakeHook<
+				AsyncSeriesBailHook<[string, NormalModule], null | string | Buffer>
+			>
+		>;
+		/**
+		 * @since 5.58.0
+		 */
+		readResource: HookMap<
+			AsyncSeriesBailHook<[AnyLoaderContext], null | string | Buffer>
+		>;
+		loader: SyncHook<[AnyLoaderContext, NormalModule]>;
+		beforeLoaders: SyncHook<[LoaderItem[], NormalModule, AnyLoaderContext]>;
+		/**
+		 * Runs the module's loader chain somewhere other than the main thread.
+		 * A tap that takes the job returns `true` and finishes the build through
+		 * `args.finishLoaders`, or hands it back with `args.runLocal`; without
+		 * one, the chain runs on the main thread.
+		 * @since 5.113.0
+		 */
+		runLoaders: SyncBailHook<[NormalModule, LoaderJobArgs], undefined | true>;
+		/**
+		 * Async since 5.112.0, so a tap can resolve values a module needs
+		 * before it is parsed. `tap` keeps working.
+		 * @since 5.59.0
+		 */
+		beforeParse: AsyncSeriesHook<[NormalModule]>;
+		/**
+		 * @since 5.59.0
+		 */
+		beforeSnapshot: SyncHook<[NormalModule]>;
+		/**
+		 * Async since 5.111.0, so a tap can await work of its own - minifying an
+		 * asset, say, which before only a loader could do. `tap` keeps working.
+		 * @since 5.99.0
+		 */
+		processResult: AsyncSeriesWaterfallHook<
+			[
+				[
+					string | Buffer,
+					undefined | string | RawSourceMap,
+					undefined | AdditionalData
+				],
+				NormalModule
+			],
+			[
+				string | Buffer,
+				undefined | string | RawSourceMap,
+				undefined | AdditionalData
+			]
+		>;
+		/**
+		 * @since 5.49.0
+		 */
+		needBuild: AsyncSeriesBailHook<[NormalModule, NeedBuildContext], boolean>;
+	};
+
+	/**
+	 * the main-thread loader context
+	 */
+	loaderContext: AnyLoaderContext;
+
+	/**
+	 * the module's resolver, for resolves a thread asks for
+	 */
+	resolver: ResolverWithOptions;
+
+	/**
+	 * runs the chain on the main thread
+	 */
+	runLocal: (module: NormalModule, args: LoaderJobArgs) => boolean;
+
+	/**
+	 * finishes the build
+	 */
+	finishLoaders: (
+		err?: null | Error | LoaderError,
+		result?: null | LoaderResult
+	) => void;
 }
 
 /**
@@ -21840,6 +21957,48 @@ declare interface LoaderPluginLoaderContext {
 		) => void
 	) => void;
 	importModule: ImportModuleMethod;
+}
+
+declare interface LoaderResult {
+	/**
+	 * the loader pipeline result
+	 */
+	result?: [
+		undefined | null | string | Buffer,
+		undefined | null | string | RawSourceMap,
+		undefined | AdditionalData
+	];
+
+	/**
+	 * the resource as read, a string when a `readResource` tap answered one
+	 */
+	resourceBuffer?: null | string | Buffer;
+
+	/**
+	 * whether the request is cacheable
+	 */
+	cacheable: boolean;
+
+	/**
+	 * reasons why the request is not cacheable (e.g. paths of loaders that marked it)
+	 */
+	notCacheableReasons: string[];
+
+	/**
+	 * file dependencies
+	 */
+	fileDependencies: string[];
+
+	/**
+	 * context (directory) dependencies
+	 */
+	contextDependencies: string[];
+
+	/**
+	 * missing dependencies
+	 */
+	missingDependencies: string[];
+	buildDependencies?: string[];
 }
 declare interface LoaderRunnerMutableContext<OptionsType> {
 	/**
@@ -24526,6 +24685,13 @@ declare interface ModuleSettings {
 	 * Flags a module as with or without side effects.
 	 */
 	sideEffects?: boolean;
+
+	/**
+	 * Whether this rule's loader chain runs in a worker thread when `experiments.threads` is on (default: false). Set `true` to move the chain off the main thread; a later matching rule can set it back to `false`.
+	 * @since 5.113.0
+	 * @experimental
+	 */
+	threads?: boolean;
 }
 declare abstract class ModuleTemplate {
 	type: string;
@@ -25304,6 +25470,7 @@ declare class NormalModule extends Module {
 	matchResource?: string;
 	loaders: LoaderItem[];
 	extractSourceMap: boolean;
+	threads: boolean;
 	hot: boolean;
 	error: null | Error;
 	getResource(): null | string;
@@ -25374,6 +25541,14 @@ declare class NormalModule extends Module {
 		>;
 		loader: SyncHook<[AnyLoaderContext, NormalModule]>;
 		beforeLoaders: SyncHook<[LoaderItem[], NormalModule, AnyLoaderContext]>;
+		/**
+		 * Runs the module's loader chain somewhere other than the main thread.
+		 * A tap that takes the job returns `true` and finishes the build through
+		 * `args.finishLoaders`, or hands it back with `args.runLocal`; without
+		 * one, the chain runs on the main thread.
+		 * @since 5.113.0
+		 */
+		runLoaders: SyncBailHook<[NormalModule, LoaderJobArgs], undefined | true>;
 		/**
 		 * Async since 5.112.0, so a tap can resolve values a module needs
 		 * before it is parsed. `tap` keeps working.
@@ -25513,6 +25688,11 @@ declare interface NormalModuleCreateData<T extends string = string> {
 	 * enable/disable extracting source map
 	 */
 	extractSourceMap: boolean;
+
+	/**
+	 * run this module's loader chain in a worker thread when `experiments.threads` is on (default: false)
+	 */
+	threads?: boolean;
 }
 declare abstract class NormalModuleFactory extends ModuleFactory {
 	hooks: Readonly<{
@@ -32189,6 +32369,13 @@ declare interface RuleSetRule {
 		| ((value: string) => boolean)
 		| RuleSetLogicalConditionsAbsolute
 		| RuleSetConditionAbsolute[];
+
+	/**
+	 * Whether this rule's loader chain runs in a worker thread when `experiments.threads` is on (default: false). Set `true` to move the chain off the main thread; a later matching rule can set it back to `false`.
+	 * @since 5.113.0
+	 * @experimental
+	 */
+	threads?: boolean;
 
 	/**
 	 * Module type to use for the module.

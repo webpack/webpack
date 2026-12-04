@@ -5695,6 +5695,12 @@ export interface RuleSetRule {
 	 */
 	test?: RuleSetConditionOrConditionsAbsolute;
 	/**
+	 * Whether this rule's loader chain runs in a worker thread when `experiments.threads` is on (default: false). Set `true` to move the chain off the main thread; a later matching rule can set it back to `false`.
+	 * @since 5.113.0
+	 * @experimental
+	 */
+	threads?: boolean;
+	/**
 	 * Module type to use for the module.
 	 */
 	type?: string;
