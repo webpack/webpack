@@ -39,5 +39,5 @@ function f(o,b){return o.a?o.a:b}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(o,n){return o.a?o.a:n}
+function f(o,n){return o.a||n}
 ```

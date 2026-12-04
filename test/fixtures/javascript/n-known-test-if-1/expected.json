@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(s(11),!0)l.push(\"s\")}(),s(12),l.push(\"t\"),console.log(l.j",
+		"contains": "    (s(11),0)||l.push(\"s\");s(12),l.push(\"t\"),console.log(l.join(),o);\n      -> s(11),l.push(\"s\"),s(12),l.push(\"t\"),console.log(l.join(),o);",
 		"presets": [
 			"default"
 		],

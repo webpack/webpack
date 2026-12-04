@@ -41,5 +41,5 @@ function f(a,b){return g(b),a?a:b=1}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a,b){return g(b),a?a:b=1}
+function f(a,b){return g(b),a?a:1}
 ```

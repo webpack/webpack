@@ -160,11 +160,11 @@ var top;var top=typeof top;console.log(top);function same(o){var a;var a=o&&o.b;
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var top=typeof top;console.log(top);function same(o){return o&&o.b}console.log(same({b:1}),same(null)),console.log(1),console.log(function(){var a;return typeof a}()),function(f){var a,a;f(a);return}(console.log),console.log(function(o){var k;for(var k in o);return k}({x:1}));
+var top=typeof top;console.log(top);function same(o){return o&&o.b}console.log(same({b:1}),same(null)),console.log(1),console.log(function(){var a;return typeof a}()),function(f){f(void 0)}(console.log),console.log(function(o){var k;for(var k in o);return k}({x:1}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var top=typeof top;console.log(top);function same(o){return o&&o.b}console.log(same({b:1}),same(null));function after(){return 1}console.log(after());function dead(){var a;return typeof a}console.log(dead());function exits(f){var a,a;f(a);return}exits(console.log);function loop(o){var k;for(var k in o);return k}console.log(loop({x:1}));
+var top=typeof top;console.log(top);function same(o){return o&&o.b}console.log(same({b:1}),same(null));function after(){return 1}console.log(after());function dead(){var a;return typeof a}console.log(dead());function exits(f){f(void 0)}exits(console.log);function loop(o){var k;for(var k in o);return k}console.log(loop({x:1}));
 ```

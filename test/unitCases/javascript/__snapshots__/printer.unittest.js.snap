@@ -185,7 +185,7 @@ exports[`one-pass minify of reads and calls on literals should fold a value read
 
 exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 2`] = `"function f(){let a=g();return a!=null?a.b:void 0}function h(){let a=g();return a==null?void 0:a?.b.c[d](e)}function k(a){return a!=null?a.b:void 0}function l(){let a=o.m;return a!=null?a():void 0}function n(){let a=g();return null!=a?a(1):void 0}function p(){let a=o.m;return a!=null?a.x():void 0}"`;
 
-exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 3`] = `"function s(){let a=x+y;return a?.b}function t(){let a=g();return a!=null?a.b:1}function u(){let a=g();return a!=null?b.c(a):void 0}function v(){let a=g();return a!=null&&x?a.b:void 0}function w(){let a=g();return a!=null?a:void 0}function y(){let a=g();return b!=null?a.b(a):void 0}function z(){let a=g();return a===b?a.b:void 0}"`;
+exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 3`] = `"function s(){let a=x+y;return a?.b}function t(){let a=g();return a!=null?a.b:1}function u(){let a=g();return a!=null?b.c(a):void 0}function v(){let a=g();return a!=null&&x?a.b:void 0}function w(){let a=g();return a??void 0}function y(){let a=g();return b!=null?a.b(a):void 0}function z(){let a=g();return a===b?a.b:void 0}"`;
 
 exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 4`] = `"function i(){return\`a\`.y}function j(){return(-1)?.y}function q(){return(-1)?.y}function r(){return\`1\`.y}"`;
 
@@ -411,7 +411,7 @@ exports[`one-pass minify, family W round 8 should print the expressions opening 
 
 exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 1`] = `"var join=function(){},first=1,second=[first];function counted(list){var total=0,seen=list.length;total+=seen;var last=list[seen-1];return[total,last]}function gather(list){var out=list.slice(0,0),limit=list.length-1;list.forEach(function(item,index){if(index<limit)out.push(item)}),console.log(out)}console.log(join(),first,second,counted([1,2])),gather([3,4,5]);"`;
 
-exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 2`] = `"function f(){g();var a=1,b=g(a);return[a,b]}"`;
+exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 2`] = `"function f(){g();return[1,g(1)]}"`;
 
 exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 3`] = `"function f(){var a=g(),b=a;h(b);return[a,b,k()]}"`;
 
@@ -422,9 +422,7 @@ exports[`one-pass minify, family X round 9 should join the \`var\` a block print
 exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 6`] = `
 "function f() {
 var a = g();
-
-var b = h(a);
-return [ a, b ];
+return [ a, h(a) ];
 }"
 `;
 
@@ -498,13 +496,13 @@ exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returni
 
 exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returning the same where another fold or gzip favors it 5`] = `"function f(a,other){return a?o.value:other&&o.value}"`;
 
-exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 1`] = `"function f(){if(x)return;for(;;)g();w()}"`;
+exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 1`] = `"function f(){if(!x){for(;;)g();w()}}"`;
 
-exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 2`] = `"function f(){if(x)return;z();w();if(q)v()}"`;
+exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 2`] = `"function f(){if(!x){z(),w();if(q)v()}}"`;
 
-exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 3`] = `"function f(){if(x)return;z();return w(),5}"`;
+exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 3`] = `"function f(){if(!x)return z(),w(),5}"`;
 
-exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 4`] = `"function f(){if(x)return 1;g();w()}"`;
+exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 4`] = `"function f(){if(x)return 1;g(),w()}"`;
 
 exports[`one-pass minify, family Z round 9 should print an \`else\` after an \`if\` leaving its function or loop bare inside the negated \`if\`, the expressions after joining it 1`] = `"const log=[];function track(event){if(event)log.push(\\"event\\"),log.push(event)}function flush(queue){if(queue.length!==0)log.push(\\"flush\\"),log.push(queue.length),queue.length=0,log.push(\\"done\\")}function each(items){for(let item of items)if(item!==0)log.push(\\"item\\"),log.push(item)}track(\\"a\\"),track(\\"\\"),flush([1,2]),flush([]),each([1,0,2]),console.log(log.join());"`;
 

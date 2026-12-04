@@ -84,5 +84,5 @@ as the module
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f({a:g()}.b),x=+{}/2,+function(){};a();b();if(x){}else c();g();
+f({a:g()}.b),x=+{}/2,+function(){},a(),b();if(!x)c();g();
 ```

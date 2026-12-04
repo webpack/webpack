@@ -107,7 +107,6 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"terser compress: reduce_vars/defun_call",
 			"terser compress: reduce_vars/redefine_farg_3",
-			"terser compress: reduce_vars/side_effects_assign",
 			"terser compress: reduce_vars/issue_2423_2",
 			"terser compress: reduce_vars/issue_2423_5",
 			"terser compress: reduce_vars/issue_2423_6",
@@ -186,7 +185,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/8841/input.js",
 			"swc minifier: fixture/issues/8953/input.js",
 			"swc minifier: fixture/issues/d3-time-format/3/input.js",
-			"swc minifier: fixture/issues/emotion/react/1/input.js",
 			"swc minifier: fixture/issues/emotion/react/2/input.js",
 			"swc minifier: fixture/issues/firebase-core/1/input.js",
 			"swc minifier: fixture/issues/firebase-firestore/1/input.js",
@@ -407,7 +405,6 @@ const SWC_SMALLER_BY_REASON = [
 		"swc restructures conditionals: an `if` as `&&` or `?:`, a shared tail or call factored out, `continue` and `break` folded into the condition",
 		[
 			"swc minifier: fixture/issues/2926/1/input.js",
-			"swc minifier: fixture/issues/5846/input.js",
 			"swc minifier: fixture/issues/7412/input.js",
 			"swc minifier: fixture/issues/7784/3/input.js",
 			"swc minifier: fixture/projects/angular/5/input.js",

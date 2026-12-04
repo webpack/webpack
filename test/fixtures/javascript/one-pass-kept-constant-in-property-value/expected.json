@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "a={name:1},n={a:!0};var o;({a:o}=n),console.log(a.name,n.a,o",
+		"contains": "    {name:1}.name,a.a,n);\n      -> 1,a.a,n);",
 		"presets": [
 			"default"
 		],

@@ -38,5 +38,5 @@ function f(){{var y=g()}h(y)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var f=g();h(f)}
+function f(){h(g())}
 ```

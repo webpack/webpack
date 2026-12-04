@@ -65,37 +65,37 @@ x=typeof typeof a;y=- -a;v=a- -b;t=a-- >b;s=!--a;r=a< !--b;
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-x=typeof typeof a,y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
+x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-x=typeof typeof a,y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
+x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
-x=typeof typeof a,y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
+x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
 /* p */
-x=typeof typeof a,y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b
+x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b
 
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-x=typeof typeof a,y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
+x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-x=typeof typeof a,y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
+x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
 ```

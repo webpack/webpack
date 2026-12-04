@@ -37,5 +37,5 @@ x;typeof y<"u"&&y;let y;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-x,typeof y<"u"&&y;let y;
+x,y!==void 0&&y;let y;
 ```

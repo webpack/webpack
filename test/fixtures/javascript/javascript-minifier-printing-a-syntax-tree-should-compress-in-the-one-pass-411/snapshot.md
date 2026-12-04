@@ -43,5 +43,5 @@ function f(){{var a=1}{var b=2}h(a,b)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var a=1,b=2;h(a,b)}
+function f(){h(1,2)}
 ```

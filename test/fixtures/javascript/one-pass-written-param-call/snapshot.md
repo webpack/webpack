@@ -68,17 +68,17 @@ console.log(function(a){return a=5}(),function(){var b;return b="set"}(),functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(5,"set",7,function(d){return d+=1}());
+console.log(5,"set",7,function(d){return d+1}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(5,"set",7,function(d){return d+=1}());
+console.log(5,"set",7,function(d){return d+1}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(5,"set",7,function(n){return n+=1}());
+console.log(5,"set",7,function(n){return n+1}());
 ```

@@ -80,5 +80,5 @@ const name=1,foo={name:1},flag=!0,bar={a:!0};var pattern;({a:pattern}=bar),conso
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let foo={name:1},bar={a:!0};var pattern;({a:pattern}=bar),console.log(foo.name,bar.a,pattern);
+let bar={a:!0};var pattern;({a:pattern}=bar),console.log({name:1}.name,bar.a,pattern);
 ```
