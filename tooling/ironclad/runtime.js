@@ -36,15 +36,16 @@
  */
 
 /**
- * A `const`, `let` or `var` binding without `@mut`: Rust's `let`, which may be
- * neither written through nor reassigned.
+ * A `const`, `let`, `var` or parameter without `@mut`: Rust's `let` or
+ * `fn f(p: T)`, which may be neither written through nor reassigned.
  * @typedef {object} Binding
  * @property {string} file file it is declared in
  * @property {number} line 1-based line of its name
  * @property {number} column 1-based column of its name
  * @property {string} name the binding
- * @property {"const" | "let" | "var"} kind how it is declared
+ * @property {"const" | "let" | "var" | "parameter"} kind how it is declared
  * @property {boolean} destructured bound by a pattern, among other names
+ * @property {string | null} owner the function, when it is a parameter
  * @property {number} writes writes made through it
  * @property {number} rebinds times it was reassigned
  */
@@ -55,8 +56,9 @@
  * @property {number} line 1-based line of its name
  * @property {number} column 1-based column of its name
  * @property {string} name the binding
- * @property {"const" | "let" | "var"} kind how it is declared
+ * @property {"const" | "let" | "var" | "parameter"} kind how it is declared
  * @property {boolean} destructured bound by a pattern, among other names
+ * @property {string | null} owner the function, when it is a parameter
  */
 
 /**
@@ -440,6 +442,7 @@ const defineBinding = (descriptor) => {
 		name: descriptor.name,
 		kind: descriptor.kind,
 		destructured: descriptor.destructured,
+		owner: descriptor.owner,
 		writes: 0,
 		rebinds: 0
 	});
@@ -1093,11 +1096,18 @@ const describeViolation = ({ site, binding, loan, rule, objects }) => {
  */
 const describeBinding = (binding, rule, count) => {
 	const name = `\`${binding.name}\``;
+	const what = binding.kind === "parameter" ? "a parameter" : "a binding";
+	let fix = `declare \`/** @mut */ ${binding.kind} ${binding.name}\``;
+	if (binding.kind === "parameter") {
+		fix = `add \`@mut ${binding.name}\` to the JSDoc of \`${binding.owner}\``;
+	} else if (binding.destructured) {
+		fix = `mark it \`/** @mut */ ${binding.name}\` in its pattern`;
+	}
 	switch (rule) {
 		case "mutated immutable":
-			return `${name} was written through ${plural(count, "time")}, but a binding is immutable unless it says \`@mut\`; ${binding.destructured ? `mark it \`/** @mut */ ${binding.name}\` in its pattern` : `declare \`/** @mut */ ${binding.kind} ${binding.name}\``}`;
+			return `${name} was written through ${plural(count, "time")}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
 		case "reassigned immutable":
-			return `${name} was reassigned ${plural(count, "time")}, but a binding is immutable unless it says \`@mut\``;
+			return `${name} was reassigned ${plural(count, "time")}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
 		default:
 			return rule;
 	}
