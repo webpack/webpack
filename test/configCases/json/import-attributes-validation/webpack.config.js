@@ -14,6 +14,13 @@ module.exports = {
 				with: { type: "custom" },
 				type: "javascript/auto",
 				use: require.resolve("./raw-loader")
+			},
+			{
+				// an empty condition matches only an empty value; the query keeps
+				// this rule away from the imports here
+				with: { type: "" },
+				resourceQuery: /^\?never$/,
+				type: "javascript/auto"
 			}
 		]
 	}
