@@ -43,9 +43,9 @@
  * @property {number} line 1-based line of its name
  * @property {number} column 1-based column of its name
  * @property {string} name the binding
- * @property {"const" | "let" | "var" | "parameter"} kind how it is declared
+ * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
- * @property {string | null} owner the function, when it is a parameter
+ * @property {string | null} owner the function, when it is a parameter or `this`
  * @property {number} writes writes made through it
  * @property {number} rebinds times it was reassigned
  */
@@ -56,9 +56,9 @@
  * @property {number} line 1-based line of its name
  * @property {number} column 1-based column of its name
  * @property {string} name the binding
- * @property {"const" | "let" | "var" | "parameter"} kind how it is declared
+ * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
- * @property {string | null} owner the function, when it is a parameter
+ * @property {string | null} owner the function, when it is a parameter or `this`
  */
 
 /**
@@ -1109,6 +1109,9 @@ const describeViolation = ({ site, binding, loan, rule, objects }) => {
  */
 const describeBinding = (binding, rule, count) => {
 	const name = `\`${binding.name}\``;
+	if (binding.kind === "self") {
+		return `\`this\` was written through ${plural(count, "time")} in \`${binding.owner}\`, but a method may only write \`this\` as Rust's \`&mut self\`; add \`@mut this\` to the JSDoc of \`${binding.owner}\``;
+	}
 	const what = binding.kind === "parameter" ? "a parameter" : "a binding";
 	let fix = `declare \`/** @mut */ ${binding.kind} ${binding.name}\``;
 	if (binding.kind === "parameter") {
