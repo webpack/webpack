@@ -52,5 +52,5 @@ export function m(p){var o={x:p};if(g()){let q=k();h(o,q,q)}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"module":true}: code
 
 ```
-export function m(x){var o={x};if(g()){let p=k();h(o,p,p)}}
+export function m(o){var p={x:o};if(g()){let o=k();h(p,o,o)}}
 ```

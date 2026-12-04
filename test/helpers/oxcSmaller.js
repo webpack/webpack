@@ -171,7 +171,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: loops/keep_collapse_const_in_own_block_scope_2",
 			"terser compress: reduce_vars/variables_collision_in_immediately_invoked_func",
 			"terser compress: sequences/make_sequences_2",
-			"terser compress: unicode/issue_3271",
 			"swc minifier: benches-full/echarts.js",
 			"swc minifier: benches-full/moment.js",
 			"swc minifier: benches-full/react.js",
@@ -198,7 +197,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/inline.rs:unmapped_parameters_allow_unused_writes:a2a3e5f1",
 			"oxc minifier: peephole/inline.rs:r:e43f16b0",
 			"oxc minifier: peephole/inline.rs:r:694471bf",
-			"oxc minifier: peephole/minimize_conditions.rs:test_remove_duplicate_statements:6e43bac7",
 			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_while_condition:ee191751",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:83d430dd",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:0fdbf8eb",
@@ -255,8 +253,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding_after_removed_var:a684d82d",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding_after_removed_var:3f7efff2",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding_after_removed_var:d7caf3c1",
-			"swc minifier: fixture/issues/7749/input.js",
-			"swc minifier: fixture/projects/jquery/26/input.js"
+			"swc minifier: fixture/issues/7749/input.js"
 		]
 	],
 	[
@@ -528,9 +525,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_comparison_chains:4fb663e6",
 			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_comparison_chains:bec4382e",
 			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_negative_cases:59c79131",
-			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_negative_cases:6dec11df",
-			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_binary_expressions:377fe14b",
-			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_binary_expressions:20507118"
+			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_negative_cases:6dec11df"
 		]
 	],
 	[
@@ -714,7 +709,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:fdd168a6",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:b08316f7",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:096d8e8a",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:3c29c818",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:1987e8a7",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:b2c0ebf7",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:795cfb69",
@@ -1185,10 +1179,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12669/function-kinds/input.js",
 			"swc minifier: fixture/issues/12669/object-method/input.js"
 		]
-	],
-	[
-		"oxc goes further than webpack on what oxc's `mangler/mod.rs` tests cover",
-		["oxc minifier: mangler/mod.rs:catch_parameter_scope:c9ed7fc2"]
 	],
 	[
 		"oxc goes further than webpack on what oxc's `peephole/collapse_variable_declarations.rs` tests cover",

@@ -129,5 +129,5 @@ const a=g(),b=1;const{x,y:[z=1,...r]}=a;const c=1;c=2;const d=1;d++;const e=1;[e
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"module":true}: code
 
 ```
-const o=g(),{x,y:[c=1,...t]}=o,e=1;e=2;const n=1;n++;const s=1;[s]=[];const k=1;({k}={});const r=1;for(r of o);export const ex=1;for(let a of o)g(a,x,c,t,1,e,n,s,k,r);for(;;)g();while(/*! t */1)g();while(o)g();
+const o=g(),{x:c,y:[t=1,...e]}=o,n=1;n=2;const s=1;s++;const r=1;[r]=[];const a=1;({k:a}={});const i=1;for(i of o);export const ex=1;for(let f of o)g(f,c,t,e,1,n,s,r,a,i);for(;;)g();while(/*! t */1)g();while(o)g();
 ```
