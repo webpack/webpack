@@ -16,7 +16,7 @@ describe("ironclad/instrument", () => {
 	 * @returns {number} how many allocations were wrapped
 	 */
 	const count = (code) =>
-		(wrap(code).match(/__ironclad\.track\(/g) || []).length;
+		(wrap(code).match(/__ironclad\.(?:track|lend)\(/g) || []).length;
 
 	it("wraps every expression that is always an object", () => {
 		expect(count("const a = {};")).toBe(1);
@@ -100,6 +100,36 @@ describe("ironclad/instrument", () => {
 		).toBe(null);
 	});
 
+	it("records a lifetime beside a marker or on its own", () => {
+		/**
+		 * @param {string} code source
+		 * @returns {[string | null, string | null]} marker and lifetime of its last site
+		 */
+		const annotation = (code) => {
+			wrap(code);
+			const site = ironcladRuntime.sites[ironcladRuntime.sites.length - 1];
+			return [site.declared, site.lifetime];
+		};
+		expect(annotation("const a = /** @borrow 'static */ {};")).toEqual([
+			"borrow",
+			"'static"
+		]);
+		expect(annotation("/** 'static */\nconst b = new Map();")).toEqual([
+			null,
+			"'static"
+		]);
+		expect(annotation("const c = /** 'staticky */ {};")).toEqual([null, null]);
+	});
+
+	it("lends a shared borrow instead of tracking it", () => {
+		expect(wrap("f(/** @borrow */ {});")).toMatch(
+			/__ironclad\.lend\(\{\}, \d+\)/
+		);
+		expect(wrap("f(/** @borrowMut */ {});")).toMatch(
+			/__ironclad\.track\(\{\}, \d+\)/
+		);
+	});
+
 	it("leaves a file it cannot parse untouched", () => {
 		expect(wrap("const = ;")).toBe("const = ;");
 	});
@@ -118,7 +148,7 @@ describeOnNode("ironclad/lifetimes", () => {
 
 	const CASES = path.join(__dirname, "ironcladCases");
 
-	/** @typedef {{ run: () => unknown, dispose?: () => void }} Fixture */
+	/** @typedef {import("../tooling/ironclad/runtime").Owner} Fixture */
 
 	/**
 	 * @param {string} file case entry, as reported
@@ -139,41 +169,12 @@ describeOnNode("ironclad/lifetimes", () => {
 	for (const name of fs.readdirSync(CASES).sort()) {
 		it(name, async () => {
 			const file = `${name}/index.js`;
-			const fixture = load(file);
-			let disposed = false;
-			try {
-				const baseline = ironcladRuntime.checkpoint();
-				await fixture.run();
-				await ironcladRuntime.settle();
-				const afterRun = ironcladRuntime.alive();
-				const violations = ironcladRuntime.violations(baseline, "run");
-				/** @type {number[] | null} */
-				let afterDispose = null;
-				if (fixture.dispose) {
-					fixture.dispose();
-					disposed = true;
-					await ironcladRuntime.settle();
-					afterDispose = ironcladRuntime.alive();
-					violations.push(...ironcladRuntime.violations(baseline, "disposed"));
-				} else {
-					violations.push(...ironcladRuntime.violations(baseline, "end"));
-				}
-				matchKindSnapshot(
-					path.join(CASES, name),
-					"ironclad",
-					ironcladRuntime.formatAudit({
-						file,
-						baseline,
-						afterRun,
-						afterDispose,
-						violations: violations.filter(
-							(violation) => violation.site.file === file
-						)
-					})
-				);
-			} finally {
-				if (fixture.dispose && !disposed) fixture.dispose();
-			}
+			const result = await ironcladRuntime.audit(load(file));
+			matchKindSnapshot(
+				path.join(CASES, name),
+				"ironclad",
+				ironcladRuntime.formatAudit({ ...result, file })
+			);
 		});
 	}
 });
