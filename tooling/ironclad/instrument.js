@@ -63,7 +63,7 @@ const isMethodBody = (site) => {
 };
 
 /** @typedef {{ declared: string | null, lifetime: string | null, mutable: boolean }} Annotation */
-/** @typedef {{ name: string, mutable: Set<string>, borrowed: Set<string> }} FunctionContract what a function's JSDoc says about its parameters */
+/** @typedef {{ name: string, mutable: Set<string>, borrowed: Set<string>, mutableSelf: boolean }} FunctionContract what a function's JSDoc says about its parameters and `this` */
 
 // Every marker in a comment, where `@move @mut` writes two.
 const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
@@ -449,14 +449,20 @@ const transform = (code, file) => {
 		const contract = {
 			name: functionName(site),
 			mutable: new Set(),
-			borrowed: new Set()
+			borrowed: new Set(),
+			mutableSelf: false
 		};
 		if (doc) {
 			for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
 				const kind = marker(match[1]);
-				if (kind === "mut" || kind === "borrowMut")
+				// `@mut this` is Rust's `&mut self`.
+				if ((kind === "mut" || kind === "borrowMut") && match[2] === "this") {
+					contract.mutableSelf = true;
+				} else if (kind === "mut" || kind === "borrowMut") {
 					contract.mutable.add(match[2]);
-				else if (kind === "borrow") contract.borrowed.add(match[2]);
+				} else if (kind === "borrow") {
+					contract.borrowed.add(match[2]);
+				}
 			}
 		}
 		contracts.set(site.node.start, contract);
@@ -509,8 +515,71 @@ const transform = (code, file) => {
 	 * @param {SourceNode} node an expression
 	 * @returns {number | undefined} the immutable binding its member chain starts from
 	 */
-	const immutableBase = (node) => {
+	/** @type {Map<number, number | null>} */
+	const selfBindings = new Map();
+	/**
+	 * `this` of the method a write sits in, as a binding: Rust's `&self`, unless
+	 * its JSDoc says `@mut this`. Arrow functions share their method's `this`; a
+	 * constructor or a field initializer builds the value, so it may write.
+	 * @param {JavascriptPath} site path at the write
+	 * @returns {number | undefined} the binding, or undefined when `this` may be written
+	 */
+	const selfBinding = (site) => {
+		for (let level = 1; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor) return undefined;
+			if (
+				ancestor.type === "PropertyDefinition" ||
+				ancestor.type === "StaticBlock"
+			) {
+				return undefined;
+			}
+			if (
+				ancestor.type !== "FunctionDeclaration" &&
+				ancestor.type !== "FunctionExpression"
+			) {
+				continue;
+			}
+			const cached = selfBindings.get(ancestor.start);
+			if (cached !== undefined) return cached === null ? undefined : cached;
+			const holder = site.ancestor(level + 1);
+			const contract = contracts.get(ancestor.start);
+			const isConstructor =
+				holder !== null &&
+				holder.type === "MethodDefinition" &&
+				holder.kind === "constructor";
+			/** @type {number | null} */
+			let id = null;
+			if (!isConstructor && !(contract && contract.mutableSelf)) {
+				const named =
+					holder !== null &&
+					(holder.type === "MethodDefinition" || holder.type === "Property")
+						? /** @type {SourceNode} */ (holder.key)
+						: ancestor;
+				const location = site.loc(named);
+				id = runtime.defineBinding({
+					column: /** @type {number} */ (location.column) + 1,
+					destructured: false,
+					file,
+					kind: "self",
+					line: location.line,
+					name: "this",
+					owner: contract ? contract.name : "<anonymous>"
+				});
+			}
+			selfBindings.set(ancestor.start, id);
+			return id === null ? undefined : id;
+		}
+	};
+
+	/**
+	 * @param {SourceNode} node an expression
+	 * @param {JavascriptPath} site path at the expression using it
+	 * @returns {number | undefined} the immutable binding its member chain starts from
+	 */
+	const immutableBase = (node, site) => {
 		const base = baseOf(node);
+		if (base.type === "ThisExpression") return selfBinding(site);
 		return base.type === "Identifier" ? bindingOf.get(base.start) : undefined;
 	};
 
@@ -676,8 +745,9 @@ const transform = (code, file) => {
 	 * whose target is reached from it.
 	 * @param {SourceNode} node the writing expression
 	 * @param {SourceNode} target what it writes
+	 * @param {JavascriptPath} site path at the writing expression
 	 */
-	const checkWrite = (node, target) => {
+	const checkWrite = (node, target, site) => {
 		if (target.type === "Identifier") {
 			const id = bindingOf.get(target.start);
 			if (id !== undefined) {
@@ -686,7 +756,7 @@ const transform = (code, file) => {
 			return;
 		}
 		if (target.type !== "MemberExpression") return;
-		const id = immutableBase(target);
+		const id = immutableBase(target, site);
 		if (id !== undefined) {
 			surround(node, `(${RUNTIME_GLOBAL}.wrote(${id}), `, ")");
 		}
@@ -714,7 +784,8 @@ const transform = (code, file) => {
 			);
 			checkWrite(
 				/** @type {SourceNode} */ (site.node),
-				/** @type {SourceNode} */ (node.left)
+				/** @type {SourceNode} */ (node.left),
+				site
 			);
 		},
 		[NodeType.UpdateExpression]: (site) => {
@@ -723,7 +794,8 @@ const transform = (code, file) => {
 			);
 			checkWrite(
 				/** @type {SourceNode} */ (site.node),
-				/** @type {SourceNode} */ (node.argument)
+				/** @type {SourceNode} */ (node.argument),
+				site
 			);
 		},
 		[NodeType.UnaryExpression]: (site) => {
@@ -733,7 +805,8 @@ const transform = (code, file) => {
 			if (node.operator !== "delete") return;
 			checkWrite(
 				/** @type {SourceNode} */ (site.node),
-				/** @type {SourceNode} */ (node.argument)
+				/** @type {SourceNode} */ (node.argument),
+				site
 			);
 		},
 		[NodeType.CallExpression]: (site) => {
@@ -775,7 +848,7 @@ const transform = (code, file) => {
 				return;
 			}
 			const receiver = /** @type {SourceNode} */ (callee.object);
-			const id = immutableBase(receiver);
+			const id = immutableBase(receiver, site);
 			if (id !== undefined) {
 				surround(
 					receiver,
