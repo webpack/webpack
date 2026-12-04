@@ -18,7 +18,11 @@
 
 const fs = require("fs");
 const path = require("path");
-const acorn = require("acorn");
+const {
+	WebpackParser,
+	buildLineStarts,
+	positionAt
+} = require("../../lib/javascript/syntax");
 const { MARKER_REGEXP, isObjectSite, marker } = require("./markers");
 const runtime = require("./runtime");
 
@@ -135,23 +139,30 @@ const transform = (code, file) => {
 	/** @type {Comment[]} */
 	const comments = [];
 	let ast;
+	// webpack's own parse: module first, downgrading in place on script-only
+	// syntax, and a full script parse only when that still throws.
 	for (const sourceType of ["module", "script"]) {
 		try {
 			comments.length = 0;
-			ast = acorn.parse(code, {
-				allowAwaitOutsideFunction: true,
-				allowReturnOutsideFunction: true,
-				ecmaVersion: "latest",
-				locations: true,
-				onComment: comments,
-				sourceType: /** @type {"module" | "script"} */ (sourceType)
-			});
+			ast = WebpackParser.parse(
+				code,
+				/** @type {import("acorn").Options} */ ({
+					allowHashBang: true,
+					allowReturnOutsideFunction: true,
+					ecmaVersion: "latest",
+					moduleFallback: sourceType === "module",
+					onComment: comments,
+					sourceType
+				})
+			);
 			break;
 		} catch (_err) {
 			ast = undefined;
 		}
 	}
 	if (!ast) return code;
+	// webpack parses without `locations`; lines come from offsets, as it does.
+	const lineStarts = buildLineStarts(code);
 
 	/** @type {Insertion[]} */
 	const insertions = [];
@@ -163,17 +174,16 @@ const transform = (code, file) => {
 			const parent = ancestors[ancestors.length - 1];
 			if (!isObjectSite(node) || isMethodBody(node, parent)) return;
 			const start = node.start;
-			const location = /** @type {import("estree").SourceLocation} */ (
-				/** @type {unknown} */ (node.loc)
-			);
+			const location = positionAt(lineStarts, start);
 			const id = runtime.defineSite({
-				column: location.start.column + 1,
+				// `positionAt` always sets `column`; `SourcePosition` just types it optional.
+				column: /** @type {number} */ (location.column) + 1,
 				declared:
 					declaredAt(code, comments, start) ||
 					declaredAt(code, comments, statementStart(node, ancestors)),
 				file,
 				kind: node.type,
-				line: location.start.line
+				line: location.line
 			});
 			insertions.push({
 				depth,
