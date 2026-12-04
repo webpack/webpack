@@ -45,6 +45,7 @@
  * @property {string} callee the function's name
  * @property {string} parameter the borrowed parameter
  * @property {"borrow" | "borrowMut" | "move"} kind shared borrow, mutable borrow, or ownership
+ * @property {boolean} implicit nothing was written, so it is a move by default, as in Rust
  * @property {string | null} lifetime lifetime written on the parameter
  * @property {boolean} outlivesCall the lifetime lets it outlive the call (`'static`, or one `@returns` names)
  * @property {number} calls times the function was entered
@@ -63,6 +64,7 @@
  * @property {string} callee the function's name
  * @property {string} parameter the borrowed parameter
  * @property {"borrow" | "borrowMut" | "move"} kind shared borrow, mutable borrow, or ownership
+ * @property {boolean} implicit nothing was written, so it is a move by default, as in Rust
  * @property {string | null} lifetime lifetime written on the parameter
  * @property {boolean} outlivesCall the lifetime lets it outlive the call
  */
@@ -171,6 +173,7 @@ const defineLoan = (descriptor) => {
 		callee: descriptor.callee,
 		parameter: descriptor.parameter,
 		kind: descriptor.kind,
+		implicit: descriptor.implicit,
 		lifetime: descriptor.lifetime,
 		outlivesCall: descriptor.outlivesCall,
 		calls: 0,
@@ -756,7 +759,9 @@ const formatAudit = (result) => {
 					return [
 						`${where(loan)} ${loan.callee}`,
 						loan.parameter,
-						[`@${loan.kind}`, loan.lifetime].filter(Boolean).join(" "),
+						loan.implicit
+							? "move (default)"
+							: [`@${loan.kind}`, loan.lifetime].filter(Boolean).join(" "),
 						String(loan.calls),
 						String(loan.lent),
 						String(loan.unchecked),
@@ -837,6 +842,9 @@ const describeViolation = ({ site, loan, rule, objects }) => {
 					? `${callee} took ownership of ${parameter} ${plural(objects, "time")} while it was borrowed; a borrowed value cannot be moved`
 					: `${callee} borrowed ${parameter} ${plural(objects, "time")} while a conflicting borrow was live; \`@borrowMut\` must be the only borrow`;
 			case "unreleased move":
+				if (loan.implicit) {
+					return `${plural(objects, "object")} passed to ${callee} as ${parameter} ${objects === 1 ? "is" : "are"} still alive after dispose; an unannotated parameter takes ownership — declare \`@borrow ${loan.parameter}\` if ${callee} only uses it, or release ${objects === 1 ? "it" : "them"}`;
+				}
 				return `${plural(objects, "object")} moved into ${callee} as ${parameter} ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}, and the caller must not keep ${objects === 1 ? "it" : "them"}`;
 		}
 	}
