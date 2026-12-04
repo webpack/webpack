@@ -16,7 +16,7 @@ describe("ironclad/instrument", () => {
 	 * @returns {number} how many allocations were wrapped
 	 */
 	const count = (code) =>
-		(wrap(code).match(/__ironclad\.(?:track|lend)\(/g) || []).length;
+		(wrap(code).match(/__ironclad\.track\(/g) || []).length;
 
 	it("wraps every expression that is always an object", () => {
 		expect(count("const a = {};")).toBe(1);
@@ -110,8 +110,8 @@ describe("ironclad/instrument", () => {
 			const site = ironcladRuntime.sites[ironcladRuntime.sites.length - 1];
 			return [site.declared, site.lifetime];
 		};
-		expect(annotation("const a = /** @borrow 'static */ {};")).toEqual([
-			"borrow",
+		expect(annotation("const a = /** @move 'static */ {};")).toEqual([
+			"move",
 			"'static"
 		]);
 		expect(annotation("/** 'static */\nconst b = new Map();")).toEqual([
@@ -121,13 +121,68 @@ describe("ironclad/instrument", () => {
 		expect(annotation("const c = /** 'staticky */ {};")).toEqual([null, null]);
 	});
 
-	it("lends a shared borrow instead of tracking it", () => {
-		expect(wrap("f(/** @borrow */ {});")).toMatch(
-			/__ironclad\.lend\(\{\}, \d+\)/
+	it("lends each parameter a function's JSDoc borrows", () => {
+		const code = wrap(
+			[
+				"/**",
+				" * @borrow input",
+				" * @borrowMut output",
+				" */",
+				"function fill(input, output, other) {",
+				'\t"use strict";',
+				"\toutput.push(input);",
+				"}"
+			].join("\n")
 		);
-		expect(wrap("f(/** @borrowMut */ {});")).toMatch(
-			/__ironclad\.track\(\{\}, \d+\)/
+		expect(code).toMatch(
+			/"use strict"; input = __ironclad\.borrow\(input, \d+\); output = __ironclad\.borrow\(output, \d+\);/
 		);
+		expect(code).not.toMatch(/other = /);
+		const [input, output] = ironcladRuntime.loans.slice(-2);
+		expect([input.callee, input.parameter, input.kind]).toEqual([
+			"fill",
+			"input",
+			"borrow"
+		]);
+		expect([output.parameter, output.kind]).toEqual(["output", "borrowMut"]);
+	});
+
+	it("turns a concise arrow into a block to lend its parameter", () => {
+		const code = wrap("/** @borrow item */\nconst first = (item) => [item];");
+		expect(code).toMatch(
+			/\(item\) => \{ item = __ironclad\.borrow\(item, \d+\); return \( __ironclad\.track\(\[item\], \d+\)\); \}, \d+\)/
+		);
+		expect(() => {
+			WebpackParser.parse(code, {
+				ecmaVersion: "latest",
+				sourceType: "script"
+			});
+		}).not.toThrow();
+	});
+
+	it("lets a lifetime named on @returns or 'static outlive the call", () => {
+		wrap(
+			[
+				"const holder = {",
+				"\t/**",
+				"\t * @borrow value 'a",
+				"\t * @borrow other 'b",
+				"\t * @borrowMut kept 'static",
+				"\t * @returns {'b' | object} 'a",
+				"\t */",
+				"\tpick(value, other, kept) { return value; }",
+				"};"
+			].join("\n")
+		);
+		expect(
+			ironcladRuntime.loans
+				.slice(-3)
+				.map((loan) => [loan.callee, loan.parameter, loan.outlivesCall])
+		).toEqual([
+			["pick", "value", true],
+			["pick", "other", false],
+			["pick", "kept", true]
+		]);
 	});
 
 	it("leaves a file it cannot parse untouched", () => {
