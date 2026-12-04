@@ -22,9 +22,7 @@ const { NodeType, SourceProcessor } = require("../../lib/javascript/syntax");
 const { MARKER_REGEXP, OBJECT_SITE_TYPES, marker } = require("./markers");
 const runtime = require("./runtime");
 
-/** @typedef {import("acorn").Node} Node */
-/** @typedef {import("acorn").Comment} Comment */
-/** @typedef {import("../../lib/javascript/syntax").VisitedNode} VisitedNode */
+/** @typedef {import("../../lib/javascript/syntax").CollectedComment} Comment */
 /** @typedef {InstanceType<typeof import("../../lib/javascript/syntax").SourceProcessor>} JavascriptSourceProcessor */
 /** @typedef {Parameters<JavascriptSourceProcessor["use"]>[0]} VisitorMap */
 /** @typedef {Parameters<Extract<VisitorMap[number], Function>>[0]} JavascriptPath */
@@ -44,10 +42,7 @@ const isMethodBody = (site) => {
 	if (!parent || site.key !== "value") return false;
 	if (parent.type === "MethodDefinition") return true;
 	if (parent.type !== "Property") return false;
-	const property = /** @type {import("estree").Property} */ (
-		/** @type {unknown} */ (parent)
-	);
-	return property.method || property.kind !== "init";
+	return parent.method || parent.kind !== "init";
 };
 
 /**
@@ -130,13 +125,7 @@ const transform = (code, file) => {
 			comments.push(/** @type {Comment} */ (site.node));
 		},
 		[NodeType.Literal]: (site) => {
-			if (
-				/** @type {import("acorn").Literal} */ (
-					/** @type {unknown} */ (site.node)
-				).regex
-			) {
-				record(site);
-			}
+			if ("regex" in site.node) record(site);
 		},
 		[NodeType.FunctionExpression]: (site) => {
 			if (!isMethodBody(site)) record(site);
