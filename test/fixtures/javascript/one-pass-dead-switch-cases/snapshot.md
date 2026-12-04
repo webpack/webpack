@@ -206,7 +206,7 @@ function foo(){return 0}function show(value){console.log(value)}function first()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function first(){console.log(void 0)}first(),first();function second(y){!function(value){console.log(value)}(y+":"+void 0)}second(1),second(2);function lexical(){switch(1){case 0:let w=3;default:try{w=4}catch(e){console.log("lexical",e.name)}}}lexical(),lexical();function caught(){try{throw 5}catch(e){var e;console.log("caught",e)}}caught(),caught();
+function first(){console.log(void 0)}first(),first();function second(y){console.log(y+":"+void 0)}second(1),second(2);function lexical(){switch(1){case 0:let w=3;default:try{w=4}catch(e){console.log("lexical",e.name)}}}lexical(),lexical();function caught(){try{throw 5}catch(e){var e;console.log("caught",e)}}caught(),caught();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -218,5 +218,5 @@ function foo(){return 0}function show(value){console.log(value)}function first()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(){console.log(void 0)}e(),e();function o(e){!function(e){console.log(e)}(e+":"+void 0)}o(1),o(2);function c(){switch(1){case 0:let e=3;default:try{e=4}catch(e){console.log("lexical",e.name)}}}c(),c();function a(){try{throw 5}catch(e){var e;console.log("caught",e)}}a(),a();
+function e(){console.log(void 0)}e(),e();function o(e){console.log(e+":"+void 0)}o(1),o(2);function c(){switch(1){case 0:let e=3;default:try{e=4}catch(e){console.log("lexical",e.name)}}}c(),c();function a(){try{throw 5}catch(e){var e;console.log("caught",e)}}a(),a();
 ```

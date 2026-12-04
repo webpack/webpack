@@ -221,11 +221,11 @@ var seen=[];function f(v){seen.push(v);return v}function viaSwitch(){const get=(
 ## prints {"mode":"minify","compress":{"passes":10},"mangle":false}: code
 
 ```
-var seen=[];function f(v){return seen.push(v),v}function viaSwitch(){return"1"}function viaDefault(){return"d"}function viaBreak(){return"after"}function viaIfs(env){return(()=>"staging")()}function runs(){return f("ran"),"1"}function unknown(x){return(()=>{if(x==="a")return"1";return"3"})()}function tested(){return(()=>f(0)?"0":"1")()}console.log(viaSwitch(),viaDefault(),viaBreak(),viaIfs(),runs(),unknown("a"),unknown("b"),tested(),seen);
+var seen=[];function f(v){return seen.push(v),v}function viaSwitch(){return"1"}function viaDefault(){return"d"}function viaBreak(){return"after"}function viaIfs(env){return"staging"}function runs(){return f("ran"),"1"}function unknown(x){return(()=>{if(x==="a")return"1";return"3"})()}function tested(){return(()=>f(0)?"0":"1")()}console.log(viaSwitch(),viaDefault(),viaBreak(),viaIfs(),runs(),unknown("a"),unknown("b"),tested(),seen);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var seen=[];function f(t){return seen.push(t),t}function unknown(t){return(()=>{if(t==="a")return"1";return"3"})()}console.log("1","d","after",(()=>"staging")(),(f("ran"),"1"),unknown("a"),unknown("b"),(()=>f(0)?"0":"1")(),seen);
+var seen=[];function f(t){return seen.push(t),t}function unknown(t){return(()=>{if(t==="a")return"1";return"3"})()}console.log("1","d","after","staging",(f("ran"),"1"),unknown("a"),unknown("b"),(()=>f(0)?"0":"1")(),seen);
 ```

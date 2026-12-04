@@ -38,5 +38,5 @@ function f(x,g){return[{[null]:1}.a]}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(x,g){return[{null:1}.a]}
+function f(x,g){return[void 0]}
 ```

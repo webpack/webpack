@@ -40,5 +40,5 @@ function f(){try{g()}catch(r){r=1}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"ecma":2020}: code
 
 ```
-function f(){try{g()}catch(c){c=1}}
+function f(){try{g()}catch{}}
 ```

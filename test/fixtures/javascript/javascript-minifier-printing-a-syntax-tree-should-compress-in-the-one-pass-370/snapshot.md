@@ -39,5 +39,5 @@ function f(x){x=x&&1;h(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(x){h(x=x&&1)}
+function f(x){h(x&&1)}
 ```

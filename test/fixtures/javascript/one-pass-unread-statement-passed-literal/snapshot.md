@@ -101,7 +101,7 @@ var v=1;function g(a,b){console.log(JSON.stringify(a),b)}function h(){return 2}(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function g(a,b){console.log(JSON.stringify(a),b)}!function(a,b){g(a,b)}({large:1},2),function(a,b,c){g(a,c)}(2,0,2),g(1,2);
+function g(a,b){console.log(JSON.stringify(a),b)}g({large:1},2),function(a,b,c){g(a,c)}(2,0,2),g(1,2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

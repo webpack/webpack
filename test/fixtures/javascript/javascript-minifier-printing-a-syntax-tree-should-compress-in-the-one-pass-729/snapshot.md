@@ -164,5 +164,5 @@ throws: 'with' in strict mode (8:16)
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a(n){return g(n)}function b(n){return n}function c(){var n=g();return n}function d(n){return n+=n}function e(){y=y}function f(n){var t=arguments;return t}function h(){let n=g();return n=n}function i(x){with(o)x=x;return x}function j(n){n=n;return n}function k(n,t){return g(n=t),n}function l(n){if(!(n=n))g()}function m(x){with(o)x=x;return x}
+function a(n){return g(n)}function b(n){return n}function c(){var n=g();return n}function d(n){return n+=n}function e(){y=y}function f(n){var t=arguments;return t}function h(){let n=g();return n}function i(x){with(o)x=x;return x}function j(n){n=n;return n}function k(n,t){return g(n=t),n}function l(n){if(!(n=n))g()}function m(x){with(o)x=x;return x}
 ```

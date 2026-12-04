@@ -71,5 +71,5 @@ function f(){var c={}.a?g():h();c,1;var d=function(){}.call()?g():h();d;(()=>({}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){({}.a?g():h());(function(){}.call()?g():h());({}.a?g():2),g()}
+function f(){h();(function(){}.call()?g():h());2,g()}
 ```
