@@ -12,6 +12,19 @@ const cssRule = {
 	type: "css/auto"
 };
 
+const sharedOptimization = {
+	splitChunks: {
+		cacheGroups: {
+			styles: {
+				test: /\.css$/,
+				name: "styles",
+				chunks: /** @type {const} */ ("all"),
+				enforce: true
+			}
+		}
+	}
+};
+
 module.exports = /** @type {import("../../../../").Configuration[]} */ ([
 	{
 		...base,
@@ -67,19 +80,22 @@ module.exports = /** @type {import("../../../../").Configuration[]} */ ([
 		mode: "development",
 		devtool: "source-map",
 		entry: { first: "./second.js", main: "./shared.js" },
-		optimization: {
-			splitChunks: {
-				cacheGroups: {
-					styles: {
-						test: /\.css$/,
-						name: "styles",
-						chunks: "all",
-						enforce: true
-					}
-				}
-			}
-		},
+		optimization: sharedOptimization,
 		output: { filename: "shared.[name].js", cssFilename: "shared.[name].css" }
+	},
+	{
+		...base,
+		name: "conflict",
+		mode: "development",
+		entry: {
+			first: ["./shared-layer.css", "./conflict.js"],
+			main: "./conflict.js"
+		},
+		optimization: sharedOptimization,
+		output: {
+			filename: "conflict.[name].js",
+			cssFilename: "conflict.[name].css"
+		}
 	},
 	{
 		...base,
