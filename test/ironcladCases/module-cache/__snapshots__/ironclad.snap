@@ -1,0 +1,10 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"leak: 3 objects at 1 site
+borrow: none
+move: none
+
+site  kind              marker  allocated  alive after run  alive after dispose  verdict
+8:14  ObjectExpression  -       3          3                -                    leak"
+`;
