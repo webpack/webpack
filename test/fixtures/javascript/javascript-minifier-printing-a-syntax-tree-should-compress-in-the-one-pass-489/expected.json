@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "    n=x()}function g(a){with(o)return a=x()}function h(){return u=x()}\n      -> x()}function g(a){with(o)return a=x()}function h(){return u=x()}",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

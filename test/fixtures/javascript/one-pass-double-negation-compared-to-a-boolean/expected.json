@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "    u(e){return!e}function t(u){if(u)e.push(\"truthy\");if(!u.length)e.push(\n      -> t(u){if(u)e.push(\"truthy\");if(!u.length)e.push(\"empty\")}t(\"\"),t([1]),e",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

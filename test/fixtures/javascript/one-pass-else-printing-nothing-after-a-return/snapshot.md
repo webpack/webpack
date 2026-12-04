@@ -63,5 +63,5 @@ var calls=0;function check(){calls++;return calls>1}function run(){if(check())re
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var calls=0;function check(){return calls++,calls>1}function run(){if(!check());}run(),run(),console.log(calls);
+var calls=0;function check(){return calls++,calls>1}function run(){check()}run(),run(),console.log(calls);
 ```

@@ -40,5 +40,5 @@ function f(){h()}
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){{"use strict"}h()}
+function f(){;"use strict";h()}
 ```

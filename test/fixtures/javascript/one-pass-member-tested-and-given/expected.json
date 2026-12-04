@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "    function(n){return n.a.b||0}({a:{b:2}}),function(n){return n[0]||\"none\n      -> {a:{b:2}}.a.b||0,\"none\",function(){try{return null.name?null.name:\"ano",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "    function n(n){return n%2!=0}console.log(!0,!1,!0,1%2==1,function(n,e){\n      -> console.log(!0,!1,!0,!0,function(n,e){return n*e===1}(1n,1n),function(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

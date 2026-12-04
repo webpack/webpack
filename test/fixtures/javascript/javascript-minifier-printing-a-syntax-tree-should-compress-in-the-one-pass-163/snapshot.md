@@ -74,5 +74,5 @@ function m(o){var add=g(),b=h();function f(a){o.x(a)}var c="x";var __proto__=g()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"ecma":2015}: code
 
 ```
-function m(o){var _=g(),b=h(),a=g();return{add:_,b,f:function(_){o.x(_)},c:`x`,["__proto__"]:a}}
+function m(o){var _=g(),b=h();return{add:_,b,f:function(_){o.x(_)},c:`x`,["__proto__"]:g()}}
 ```

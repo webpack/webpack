@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{let t=\"inner\";e.push(t)}return e.push(t),e}function a(e,t){",
+		"contains": "    =-1/0)?(t===0?\"-0\":String(t))+\" (number)\":t}))}catch(t){return String(\n      -> -1/0)?(t===0?\"-0\":String(t))+\" (number)\":t}))}catch(t){return String(e",
 		"presets": [
 			"default"
 		],

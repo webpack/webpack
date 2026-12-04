@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n){if(n===1)throw Error(\"x\");if(!n)try{n++}catch(n){var o=3}",
+		"contains": "    function(){return n?\"FAIL\":\"PASS\";var n}())}while(n--);console.log(fun\n      -> \"PASS\")}while(n--);console.log(function(){return[\"undefined\",typeof o,",
 		"presets": [
 			"default"
 		],

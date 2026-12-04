@@ -49,11 +49,11 @@ function g(q){{return q}if(0)var q=1}console.log(g(2),g(3));
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function g(q){return q;var q}console.log(g(2),g(3));
+function g(q){return q}console.log(g(2),g(3));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function g(g){return g;var g}console.log(g(2),g(3));
+function g(g){return g}console.log(g(2),g(3));
 ```

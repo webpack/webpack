@@ -56,5 +56,5 @@ for(;;){if(a){{f()}}}if(a){{b()}}else d();if(a){{if(b)c()}}else d();
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-for(;;)if(a)f();if(a)b();else d();if(a){if(b)c()}else d();
+for(;;)if(a)f();a?b():d();if(a){if(b)c()}else d();
 ```

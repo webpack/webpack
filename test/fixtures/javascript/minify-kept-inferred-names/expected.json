@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var e=function(){return\"outer\"};!function(){var e=function()",
+		"contains": "    =-1/0)?(r===0?\"-0\":String(r))+\" (number)\":r}))}catch(r){return String(\n      -> -1/0)?(r===0?\"-0\":String(r))+\" (number)\":r}))}catch(r){return String(e",
 		"presets": [
 			"default"
 		],

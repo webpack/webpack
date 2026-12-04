@@ -65,5 +65,5 @@ for(;;){if(x)break;else({}).a=1;z()}for(;;){if(x)break;else{y();q()}z()}for(;;){
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":"all"}}: code
 
 ```
-for(;!x;){({}).a=1;z()}for(;!x;){y(),q();z()}for(;;){if(x)break;else/*k*/y();z()}
+for(;!x;)z();for(;!x;)y(),q(),z();for(;;){if(x)break;else/*k*/y();z()}
 ```
