@@ -187,5 +187,39 @@ module.exports = (env, { testPath }) => [
 				frozen: false
 			})
 		]
+	},
+	{
+		name: "locked-content-changed",
+		...base,
+		entry: "./index.locked-content-changed.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris,
+				// locks content other than the server sends now
+				lockfileLocation: path.join(
+					__dirname,
+					"locked-content-changed.webpack.lock"
+				),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
+	},
+	{
+		name: "max-size",
+		...base,
+		entry: "./index.max-size.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris,
+				lockfileLocation: path.join(testPath, "max-size.webpack.lock"),
+				cacheLocation: false,
+				upgrade: true,
+				frozen: false,
+				// repeat.js is 2020 bytes, 54 gzipped; resolve.js is 40
+				maxSize: 1000
+			})
+		]
 	}
 ];
