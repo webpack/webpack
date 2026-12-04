@@ -19,6 +19,26 @@ const COMPACT = /** @type {const} */ ({
 	collapseWhitespace: true
 });
 
+// The `optimization.minimize.xml` switches svgo's plugins match.
+const MINIFY = {
+	collapseWhitespace: true,
+	sortAttributes: true,
+	removeMetadata: true,
+	removeEditorData: true,
+	removeEmptyAttributes: true,
+	removeEmptyElements: true,
+	shortenColors: true,
+	shortenNumbers: true,
+	shortenPathData: true,
+	sortSymbols: true,
+	convertShapes: true,
+	cleanupStructure: true,
+	mergePaths: true,
+	reusePaths: true,
+	sortDefinitions: true,
+	removeUnusedNamespaces: true
+};
+
 describe("xmlMinify against svgo's plugin tests", () => {
 	it("should write no more than svgo where svgo keeps the rendering", async () => {
 		/** @type {string[]} */
@@ -28,14 +48,11 @@ describe("xmlMinify against svgo's plugin tests", () => {
 		for (const name of fs.readdirSync(FIXTURES).sort()) {
 			if (!name.startsWith("svgo-")) continue;
 			const dir = path.join(FIXTURES, name);
-			const [{ print, minimizer, ...options }] = JSON.parse(
-				fs.readFileSync(path.join(dir, "options.json"), "utf8")
-			);
 			const ours = (
 				await xmlMinify(
 					{ "index.svg": fixture("xml", name) },
 					undefined,
-					options
+					MINIFY
 				)
 			).code.length;
 			const theirs = new SourceProcessor().process(
