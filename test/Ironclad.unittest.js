@@ -135,13 +135,14 @@ describe("ironclad/instrument", () => {
 			].join("\n")
 		);
 		expect(code).toMatch(
-			/"use strict"; const __ironcladCall = __ironclad\.enter\(\); input = __ironclad\.borrow\(input, \d+, __ironcladCall\); output = __ironclad\.borrow\(output, \d+, __ironcladCall\); try \{/
+			/"use strict"; const __ironcladCall = __ironclad\.enter\(\); input = __ironclad\.borrow\(input, \d+, __ironcladCall\); output = __ironclad\.borrow\(output, \d+, __ironcladCall\); other = __ironclad\.take\(other, \d+\); try \{/
 		);
 		expect(code).toMatch(
 			/\} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}$/
 		);
-		expect(code).not.toMatch(/other = /);
-		const [input, output] = ironcladRuntime.loans.slice(-2);
+		// Says nothing, so it is taken by value, as in Rust.
+		expect(code).toMatch(/other = __ironclad\.take\(other, \d+\);/);
+		const [input, output] = ironcladRuntime.loans.slice(-3);
 		expect([input.callee, input.parameter, input.kind]).toEqual([
 			"fill",
 			"input",
@@ -186,11 +187,28 @@ describe("ironclad/instrument", () => {
 			].join("\n")
 		);
 		expect(
-			ironcladRuntime.loans.slice(-2).map((loan) => [loan.parameter, loan.kind])
+			ironcladRuntime.loans
+				.slice(-3)
+				.map((loan) => [loan.parameter, loan.kind, loan.implicit])
 		).toEqual([
-			["input", "borrow"],
-			["output", "borrowMut"]
+			["input", "borrow", false],
+			["output", "borrowMut", false],
+			["other", "move", true]
 		]);
+	});
+
+	it("takes a parameter that says nothing by value, unless an inline callback's", () => {
+		const named = wrap("function remember(item) {}");
+		expect(named).toMatch(/item = __ironclad\.take\(item, \d+\);/);
+		expect(named).not.toMatch(/__ironclad\.enter/);
+		const callback = wrap("items.forEach((item) => use(item));");
+		expect(callback).not.toMatch(/__ironclad\.take|__ironclad\.borrow/);
+		const annotated = wrap(
+			"items.forEach(/** @bm item */ function (item) { item.seen = true; });"
+		);
+		expect(annotated).toMatch(
+			/item = __ironclad\.borrow\(item, \d+, __ironcladCall\);/
+		);
 	});
 
 	it("lets a lifetime named on @returns or 'static outlive the call", () => {
