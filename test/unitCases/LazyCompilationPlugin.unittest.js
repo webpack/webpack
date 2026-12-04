@@ -294,7 +294,8 @@ describe("LazyCompilationPlugin.getCompilerHooks", () => {
 			} finally {
 				/** @type {(error?: Error) => void} */ (finishDispose)(error);
 			}
-			expect(await restarting).toBe(error);
+			// tapable 2.3.5 calls back with `null` on success, 2.3.4 with nothing.
+			expect((await restarting) ?? undefined).toBe(error);
 			expect(transport).toHaveBeenCalledTimes(error ? 1 : 2);
 		}
 	);
