@@ -8,7 +8,7 @@ produce objects the collector never reclaims.
 **Status: experimental.** Not run by CI; covered by `test/Ironclad.unittest.js`.
 
 ```sh
-node --expose-gc tooling/ironclad/instrument.js --run <entry>
+node tooling/ironclad/instrument.js --run <entry>      # `--expose-gc` optional
 node tooling/ironclad/instrument.js --emit <file>     # just show the transform
 ```
 
@@ -35,6 +35,13 @@ survived  alloc  site
 A marker written on a site — `/** @move */ {}`, or on the declaration that
 introduces it — is carried into the table, so a site declared `@borrow` that
 survives reads as a contract the code does not honour.
+
+## Lifetime cases
+
+`test/fixtures/ironclad/` holds one scenario per file. A trailing `// freed` or
+`// kept` on a line says what the collector must do with every allocation on
+it, and `test/Ironclad.unittest.js` runs each file and checks exactly that.
+They pin V8's behaviour, so they run on Node only.
 
 ## Files
 
