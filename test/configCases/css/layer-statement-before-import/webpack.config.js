@@ -63,8 +63,29 @@ module.exports = /** @type {import("../../../../").Configuration[]} */ ([
 	},
 	{
 		...base,
+		name: "shared",
+		mode: "development",
+		devtool: "source-map",
+		entry: { first: "./second.js", main: "./shared.js" },
+		optimization: {
+			splitChunks: {
+				cacheGroups: {
+					styles: {
+						test: /\.css$/,
+						name: "styles",
+						chunks: "all",
+						enforce: true
+					}
+				}
+			}
+		},
+		output: { filename: "shared.[name].js", cssFilename: "shared.[name].css" }
+	},
+	{
+		...base,
 		name: "text",
 		mode: "development",
+		devtool: "source-map",
 		entry: "./text.js",
 		output: { filename: "text.js" },
 		module: { rules: [{ ...cssRule, parser: { exportType: "text" } }] }
@@ -73,6 +94,7 @@ module.exports = /** @type {import("../../../../").Configuration[]} */ ([
 		...base,
 		name: "css-style-sheet",
 		mode: "development",
+		devtool: "source-map",
 		entry: "./sheet.js",
 		output: { filename: "sheet.js" },
 		module: {
