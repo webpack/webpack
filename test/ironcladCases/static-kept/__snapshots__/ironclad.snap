@@ -1,0 +1,8 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"no violations
+
+site  kind              marker   allocated  mutated  alive after run  alive after dispose  verdict
+8:32  ObjectExpression  'static  3          -        3                -                    alive"
+`;

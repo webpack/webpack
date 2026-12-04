@@ -1,10 +1,8 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`ironclad 1`] = `
-"leak: none
-borrow: none
-move: 3 objects at 1 site
+"unreleased move: 3 objects at 1 site
 
-site  kind              marker  allocated  alive after run  alive after dispose  verdict
-8:36  ObjectExpression  @move   3          3                3                    move"
+site  kind              marker  allocated  mutated  alive after run  alive after dispose  verdict
+8:36  ObjectExpression  @move   3          -        3                3                    unreleased move"
 `;
