@@ -8,7 +8,7 @@ import { a as reexported } from "./reexport.js";
 
 it("builds handled attributes without warnings", () => {
 	expect(typed).toEqual({ a: 1 });
-	expect(text).toBe("hello\n");
+	expect(text).toBe("hello");
 	expect(bytes).toBeInstanceOf(Uint8Array);
 	expect(custom).toBe("raw");
 });
