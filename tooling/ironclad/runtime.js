@@ -84,9 +84,14 @@ const track = (value, id) => {
  * @returns {Promise<void>} resolves once the queue has drained
  */
 const settle = async (rounds = 4) => {
-	const collect = globalThis.gc;
-	if (typeof collect !== "function") {
-		throw new Error("ironclad: run node with --expose-gc");
+	/** @type {() => void} */
+	let collect;
+	if (typeof globalThis.gc === "function") {
+		collect = globalThis.gc;
+	} else {
+		// Turning the flag on late still lets a fresh context hand out `gc`.
+		require("v8").setFlagsFromString("--expose-gc");
+		collect = require("vm").runInNewContext("gc");
 	}
 	for (let round = 0; round < rounds; round++) {
 		collect();
