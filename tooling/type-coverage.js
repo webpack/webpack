@@ -72,10 +72,15 @@ const maskLiterals = (typeText) => {
 const mentionsAny = (typeText) =>
 	/\bany\b/.test(maskLiterals(typeText).replace(/\bany\??:/g, "_:"));
 
-// `hot/` is a project of its own, so its files reach only that program.
+// `hot/` is a project of its own, so its files reach only that program; the
+// tests are one too.
 /** @type {[ts.SourceFile, ts.TypeChecker, ts.Program][]} */
 const sourceFiles = [];
-for (const configName of ["tsconfig.json", "tsconfig.hot.json"]) {
+for (const configName of [
+	"tsconfig.json",
+	"tsconfig.hot.json",
+	"tsconfig.types.test.json"
+]) {
 	const program = createTypeScriptProgram(configName);
 	const checker = program.getTypeChecker();
 	for (const sourceFile of program.getSourceFiles()) {
@@ -104,7 +109,35 @@ for (const configName of ["tsconfig.json", "tsconfig.hot.json"]) {
 const coverageReport = Object.create(null);
 
 // Directories whose escape hatches, `any` and untyped identifiers the report counts.
-const ESCAPE_HATCH_DIRECTORIES = ["lib/", "hot/", "declarations/", "bin/"];
+const ESCAPE_HATCH_DIRECTORIES = [
+	"lib/",
+	"hot/",
+	"declarations/",
+	"bin/",
+	"tooling/",
+	"test/"
+];
+
+// Directories that also hold inputs, such as the sources the tests build or
+// parse, whose types are their own; only the files the type check compiles are
+// counted there.
+const CHECKED_ONLY_DIRECTORIES = ["tooling/", "test/"];
+
+// Every file a type check compiles, relative to the root.
+const checkedFiles = new Set(
+	sourceFiles.map(([sourceFile]) =>
+		path.relative(root, sourceFile.fileName).split(path.sep).join("/")
+	)
+);
+
+/**
+ * @param {string} file a file, relative to the root
+ * @returns {boolean} whether the report counts its escape hatches
+ */
+const isCounted = (file) =>
+	ESCAPE_HATCH_DIRECTORIES.some((directory) => file.startsWith(directory)) &&
+	(checkedFiles.has(file) ||
+		CHECKED_ONLY_DIRECTORIES.every((directory) => !file.startsWith(directory)));
 
 /**
  * @typedef {object} Spot
@@ -135,9 +168,7 @@ for (const [sourceFile, typeChecker, program] of sourceFiles) {
 		coverageReport[rep.path] = rep;
 		let statementIndex = 0;
 		const relativeFile = path.relative(root, file).split(path.sep).join("/");
-		const counted = ESCAPE_HATCH_DIRECTORIES.some((directory) =>
-			relativeFile.startsWith(directory)
-		);
+		const counted = isCounted(relativeFile);
 		/** @type {Spot[] | undefined} */
 		const untyped = counted ? (untypedByFile[relativeFile] = []) : undefined;
 
@@ -1012,7 +1043,7 @@ fs.writeFileSync(
 	"utf8"
 );
 
-// What the report counts in `lib/`, `hot/`, `declarations/` and `bin/`, each written
+// What the report counts in `lib/`, `hot/`, `declarations/`, `bin/`, `tooling/` and `test/`, each written
 // escape hatch under the type it stands for, and the identifiers left untyped.
 const KINDS = /** @type {const} */ (["any", "unknown", "object", "Function"]);
 /** @typedef {(typeof KINDS)[number]} Kind */
@@ -1182,7 +1213,10 @@ const findAllEscapeHatches = (revision) => {
 		...ESCAPE_HATCH_DIRECTORIES
 	)
 		.split("\n")
-		.filter((file) => file.endsWith(".js") || file.endsWith(".ts"));
+		.filter(
+			(file) =>
+				(file.endsWith(".js") || file.endsWith(".ts")) && isCounted(file)
+		);
 	/** @type {Record<string, WrittenSpot[]>} */
 	const result = {};
 	for (const file of files) {
@@ -1458,7 +1492,7 @@ const remaining = Object.keys(headCounts)
 			);
 		return total(b) - total(a) || (a < b ? -1 : 1);
 	});
-report += `\n<details><summary>${remaining.length} file(s) in <code>lib/</code>, <code>hot/</code>, <code>declarations/</code> and <code>bin/</code> still have an escape hatch, \`any\` or untyped identifiers</summary>\n\n${header}${remaining.map(fileRow).join("\n")}\n\n</details>\n`;
+report += `\n<details><summary>${remaining.length} file(s) in <code>lib/</code>, <code>hot/</code>, <code>declarations/</code>, <code>bin/</code>, <code>tooling/</code> and <code>test/</code> still have an escape hatch, \`any\` or untyped identifiers</summary>\n\n${header}${remaining.map(fileRow).join("\n")}\n\n</details>\n`;
 
 fs.writeFileSync(
 	path.resolve(outputDirectory, "types-coverage.md"),
