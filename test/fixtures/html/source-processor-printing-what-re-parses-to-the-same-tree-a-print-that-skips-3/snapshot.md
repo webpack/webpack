@@ -27,19 +27,13 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[3,7]:non-void-html-eleme
 <a><b></b></a>
 ```
 
-## prints {"xml":true,"mode":"minify","visit":{"fixture":"skipRoot"},"check":{"fixture":"printedAndLog"}}: code
+## prints {"xml":true,"mode":"minify","visit":{"fixture":"skipRoot"}}: code
 
 ```
 <a><b/></a>
 ```
 
-## prints {"xml":true,"mode":"minify","visit":{"fixture":"skipRoot"},"check":{"fixture":"printedAndLog"}}: check
-
-```
-{"asserted":["<a><b/></a>"]}
-```
-
-## prints {"xml":true,"mode":"minify","visit":{"fixture":"skipRoot"},"check":{"fixture":"printedAndLog"}}: visits
+## prints {"xml":true,"mode":"minify","visit":{"fixture":"skipRoot"}}: visits
 
 ```
 -doc

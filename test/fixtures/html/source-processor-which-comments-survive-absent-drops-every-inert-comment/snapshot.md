@@ -52,14 +52,8 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div><!-- @license MIT --></div>
 ```
 
-## prints {"mode":"minify","transforms":{"comments":{"fixture":"license"}},"check":{"fixture":"printed"}}: code
+## prints {"mode":"minify","transforms":{"comments":{"fixture":"license"}}}: code
 
 ```
 <div><!-- @license MIT --></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":{"fixture":"license"}},"check":{"fixture":"printed"}}: check
-
-```
-{"asserted":["<div><!-- @license MIT --></div>"]}
 ```

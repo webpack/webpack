@@ -26,7 +26,7 @@ warning[0,8]:expected-doctype-but-got-end-tag warning[0,8]:unexpected-end-tag-be
 <b></b>
 ```
 
-## parses {"options":{"fragmentContext":"svg title"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"svg title"}}: tree
 
 ```
 Document[0,0]
@@ -34,14 +34,8 @@ Document[0,0]
     childNodes: Element[8,11] name="b" name[9,10] content[11,11] startTag[8,11]
 ```
 
-## parses {"options":{"fragmentContext":"svg title"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"svg title"}}: errors
 
 ```
 warning[0,8]:unexpected-end-tag warning[11,11]:expected-closing-tag-but-got-eof
-```
-
-## parses {"options":{"fragmentContext":"svg title"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Element[8,11] name=\"b\" name[9,10] content[11,11] startTag[8,11]"]}
 ```

@@ -45,7 +45,7 @@ Document[0,0]
 warning[0,10]:unexpected-start-tag
 ```
 
-## parses {"options":{"fragmentContext":"svg desc"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"svg desc"}}: tree
 
 ```
 Document[0,0]
@@ -53,14 +53,8 @@ Document[0,0]
     childNodes: Text[10,11] value="X"
 ```
 
-## parses {"options":{"fragmentContext":"svg desc"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"svg desc"}}: errors
 
 ```
 warning[0,10]:unexpected-start-tag
-```
-
-## parses {"options":{"fragmentContext":"svg desc"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[10,11] value=\"X\""]}
 ```

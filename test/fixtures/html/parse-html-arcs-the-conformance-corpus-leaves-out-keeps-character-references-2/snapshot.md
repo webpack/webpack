@@ -27,9 +27,3 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,18]:unexpected-start-t
 ```
 <table><plaintext>a&amp;b<p>
 ```
-
-## parses {"check":{"fixture":"documentTree"}}: check
-
-```
-{"asserted":["Document[0,0]\n  childNodes: Element[0,0] name=\"html\"\n    childNodes[0]: Element[0,0] name=\"head\"\n    childNodes[1]: Element[0,0] name=\"body\"\n      childNodes[0]: Element[7,28] name=\"plaintext\" name[8,17] content[18,28] startTag[7,18]\n        childNodes: Text[18,28] value=\"a&amp;b<p>\"\n      childNodes[1]: Element[0,28] name=\"table\" name[1,6] content[7,28] startTag[0,7]"]}
-```

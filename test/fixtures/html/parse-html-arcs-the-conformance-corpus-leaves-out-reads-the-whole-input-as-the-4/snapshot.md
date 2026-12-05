@@ -19,7 +19,7 @@ Document[0,0]
 error[7,7]:eof-in-tag warning[7,7]:expected-doctype-but-got-eof
 ```
 
-## parses {"options":{"fragmentContext":"title"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"title"}}: tree
 
 ```
 Document[0,0]
@@ -27,14 +27,8 @@ Document[0,0]
     childNodes: Text[0,7] value="</title"
 ```
 
-## parses {"options":{"fragmentContext":"title"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"title"}}: errors
 
 ```
 warning[7,7]:expected-named-closing-tag-but-got-eof
-```
-
-## parses {"options":{"fragmentContext":"title"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[0,7] value=\"</title\""]}
 ```

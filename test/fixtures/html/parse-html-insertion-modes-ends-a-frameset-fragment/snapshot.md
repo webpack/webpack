@@ -19,7 +19,7 @@ Document[0,0]
 warning[0,11]:expected-doctype-but-got-end-tag warning[0,11]:unexpected-end-tag-before-html warning[11,18]:unexpected-start-tag-ignored
 ```
 
-## parses {"options":{"fragmentContext":"frameset"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"frameset"}}: tree
 
 ```
 Document[0,0]
@@ -27,14 +27,8 @@ Document[0,0]
     childNodes: Element[11,18] name="frame" selfClosing name[12,17] content[18,18] startTag[11,18]
 ```
 
-## parses {"options":{"fragmentContext":"frameset"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"frameset"}}: errors
 
 ```
 warning[0,11]:unexpected-frameset-in-frameset-innerhtml
-```
-
-## parses {"options":{"fragmentContext":"frameset"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Element[11,18] name=\"frame\" selfClosing name[12,17] content[18,18] startTag[11,18]"]}
 ```

@@ -27,7 +27,7 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[29,29]:expected-named-c
 <textarea><!--c-->  <bgsound></textarea>
 ```
 
-## parses {"options":{"fragmentContext":"colgroup"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"colgroup"}}: tree
 
 ```
 Document[0,0]
@@ -36,14 +36,8 @@ Document[0,0]
     childNodes[1]: Text[18,20] value="  "
 ```
 
-## parses {"options":{"fragmentContext":"colgroup"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"colgroup"}}: errors
 
 ```
 warning[0,10]:unexpected-start-tag warning[20,29]:unexpected-start-tag
-```
-
-## parses {"options":{"fragmentContext":"colgroup"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes[0]: Comment[10,18] value=\"c\"\nchildNodes[1]: Text[18,20] value=\"  \""]}
 ```

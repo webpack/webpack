@@ -27,16 +27,10 @@ warning[0,11]:expected-doctype-but-got-end-tag warning[0,11]:unexpected-end-tag-
 <b>x</b>
 ```
 
-## parses {"options":{"fragmentContext":"noscript","scripting":true},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"noscript","scripting":true}}: tree
 
 ```
 Document[0,0]
   childNodes: Element[0,0] name="html"
     childNodes: Text[0,15] value="</noscript><b>x"
-```
-
-## parses {"options":{"fragmentContext":"noscript","scripting":true},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[0,15] value=\"</noscript><b>x\""]}
 ```

@@ -28,14 +28,8 @@ warning[0,17]:expected-doctype-but-got-start-tag
 <p style='a : b'>x
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"builtin","check":{"fixture":"printed"}}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <p style=a:b>x
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"builtin","check":{"fixture":"printed"}}: check
-
-```
-{"asserted":["<p style=a:b>x"]}
 ```

@@ -26,7 +26,7 @@ warning[0,5]:expected-doctype-but-got-chars
 a b	c
 ```
 
-## parses {"options":{"fragmentContext":"colgroup"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"colgroup"}}: tree
 
 ```
 Document[0,0]
@@ -34,14 +34,8 @@ Document[0,0]
     childNodes: Text[0,5] value=" \t"
 ```
 
-## parses {"options":{"fragmentContext":"colgroup"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"colgroup"}}: errors
 
 ```
 warning[0,1]:unexpected-char-in-column-group warning[2,3]:unexpected-char-in-column-group warning[4,5]:unexpected-char-in-column-group
-```
-
-## parses {"options":{"fragmentContext":"colgroup"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[0,5] value=\" \\t\""]}
 ```

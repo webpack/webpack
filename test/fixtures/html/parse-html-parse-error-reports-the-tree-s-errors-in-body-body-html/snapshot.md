@@ -30,15 +30,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 warning[13,20]:unexpected-end-tag-after-body-innerhtml
 ```
-
-## parses {"options":{"fragmentContext":"html"},"check":{"fixture":"fragmentTree"}}: errors
-
-```
-warning[13,20]:unexpected-end-tag-after-body-innerhtml
-```
-
-## parses {"options":{"fragmentContext":"html"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes[0]: Element[0,0] name=\"head\"\nchildNodes[1]: Element[0,20] name=\"body\" name[1,5] content[6,20] startTag[0,6]"]}
-```

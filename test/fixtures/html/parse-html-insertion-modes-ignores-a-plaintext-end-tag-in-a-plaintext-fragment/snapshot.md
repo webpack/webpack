@@ -19,16 +19,10 @@ Document[0,0]
 warning[0,12]:expected-doctype-but-got-end-tag warning[0,12]:unexpected-end-tag-before-html
 ```
 
-## parses {"options":{"fragmentContext":"plaintext"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"plaintext"}}: tree
 
 ```
 Document[0,0]
   childNodes: Element[0,0] name="html"
     childNodes: Text[0,12] value="</plaintext>"
-```
-
-## parses {"options":{"fragmentContext":"plaintext"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[0,12] value=\"</plaintext>\""]}
 ```

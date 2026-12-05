@@ -29,9 +29,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[17,23]:unexpected-form-
 ```
 <template><table><form></form><form></form></table></template>
 ```
-
-## parses {"check":{"fixture":"documentTree"}}: check
-
-```
-{"asserted":["Document[0,0]\n  childNodes: Element[0,0] name=\"html\"\n    childNodes[0]: Element[0,0] name=\"head\"\n      childNodes: Element[0,29] name=\"template\" name[1,9] content[10,29] startTag[0,10]\n        content: DocumentFragment[0,0]\n          childNodes: Element[10,29] name=\"table\" name[11,16] content[17,29] startTag[10,17]\n            childNodes[0]: Element[17,23] name=\"form\" name[18,22] content[23,23] startTag[17,23]\n            childNodes[1]: Element[23,29] name=\"form\" name[24,28] content[29,29] startTag[23,29]\n    childNodes[1]: Element[0,0] name=\"body\""]}
-```

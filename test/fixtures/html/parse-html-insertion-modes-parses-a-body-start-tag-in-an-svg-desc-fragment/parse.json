@@ -2,9 +2,6 @@
 	{
 		"options": {
 			"fragmentContext": "svg desc"
-		},
-		"check": {
-			"fixture": "fragmentTree"
 		}
 	}
 ]

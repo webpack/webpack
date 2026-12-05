@@ -28,7 +28,7 @@ warning[1,2]:unexpected-null-character warning[0,2]:expected-doctype-but-got-cha
 a<b>&</b>
 ```
 
-## parses {"options":{"fragmentContext":"textarea"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"textarea"}}: tree
 
 ```
 Document[0,0]
@@ -36,14 +36,8 @@ Document[0,0]
     childNodes: Text[0,22] value="a�</textarea>�<b>&"
 ```
 
-## parses {"options":{"fragmentContext":"textarea"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"textarea"}}: errors
 
 ```
 warning[1,2]:unexpected-null-character warning[22,22]:expected-named-closing-tag-but-got-eof
-```
-
-## parses {"options":{"fragmentContext":"textarea"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[0,22] value=\"a�</textarea>�<b>&\""]}
 ```

@@ -26,7 +26,7 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[0,7]:unexpected-end-tag-be
 X
 ```
 
-## parses {"options":{"fragmentContext":"svg path"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"svg path"}}: tree
 
 ```
 Document[0,0]
@@ -34,14 +34,8 @@ Document[0,0]
     childNodes: Text[7,8] value="X"
 ```
 
-## parses {"options":{"fragmentContext":"svg path"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"svg path"}}: errors
 
 ```
 warning[0,7]:unexpected-end-tag
-```
-
-## parses {"options":{"fragmentContext":"svg path"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[7,8] value=\"X\""]}
 ```

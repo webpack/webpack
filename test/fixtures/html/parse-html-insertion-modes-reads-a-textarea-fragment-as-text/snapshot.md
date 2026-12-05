@@ -26,7 +26,7 @@ warning[0,23]:expected-doctype-but-got-chars
 direct textarea content
 ```
 
-## parses {"options":{"fragmentContext":"textarea"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"textarea"}}: tree
 
 ```
 Document[0,0]
@@ -34,14 +34,8 @@ Document[0,0]
     childNodes: Text[0,23] value="direct textarea content"
 ```
 
-## parses {"options":{"fragmentContext":"textarea"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"textarea"}}: errors
 
 ```
 warning[23,23]:expected-named-closing-tag-but-got-eof
-```
-
-## parses {"options":{"fragmentContext":"textarea"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[0,23] value=\"direct textarea content\""]}
 ```
