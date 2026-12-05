@@ -102,8 +102,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: issue-1052/not_hoisted_when_already_nested",
 			"terser compress: issue_1014/ternary_and_private_methods",
 			"terser compress: loops/issue_1648",
-			"terser compress: numbers/evaluate_1",
-			"terser compress: numbers/evaluate_2",
 			"terser compress: reduce_vars/issue_3068_2",
 			"terser compress: reduce_vars/issue_581",
 			"terser compress: reduce_vars/reduce_funcs_in_array_1",
