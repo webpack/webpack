@@ -9238,10 +9238,10 @@ synckit@^0.12.3:
     "@dual-bundle/import-meta-resolve" "^4.2.1"
     "@pkgr/core" "^0.3.6"
 
-tapable@^2.2.1, tapable@^2.3.3, tapable@^2.3.4:
-  version "2.3.4"
-  resolved "https://registry.yarnpkg.com/tapable/-/tapable-2.3.4.tgz#c05c277006ccba52e04e1bbddff2e189ee48fca8"
-  integrity sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==
+tapable@^2.2.1, tapable@^2.3.3, tapable@^2.3.4, tapable@^2.3.5:
+  version "2.3.5"
+  resolved "https://registry.yarnpkg.com/tapable/-/tapable-2.3.5.tgz#23602add704e545458c27866759180fffc880644"
+  integrity sha512-d3v8XoKcB6f2Ez2phHYI8ywkzkSoApnmrgnEkd9JWSZAaWpUI9xWYJFpe1Qorw+iUCnPGAXSZzCQXxmsMib8IA==
 
 tar@^7.5.7:
   version "7.5.22"
