@@ -468,13 +468,15 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, BorrowDeclaration>} borrowDeclarations each `const b = x.path` marked `@b`, and each `b = f(x)`, by where `b` starts
  * @property {[number, number][]} loops where each loop starts and ends
  * @property {Map<number, number>} blockEnds where each node that can open a scope ends, by where it starts
+ * @property {Map<number, number[]>} thisExpressions where each `this` starts, by the method it belongs to
  */
 
 /**
  * `/** @b *\/ const b = x.path`, Rust's `let b = &x.path;` — or `b = f(x)`,
  * which borrows `x` when `f` hands back a borrow of it.
  * @typedef {object} BorrowDeclaration
- * @property {{ start: number, path: string }[]} owners each `x` it may borrow from, and the path
+ * @property {{ start: number, path: string, method: number }[]} owners each `x` it may borrow from, the path, and for `this` the method it is in (-1 otherwise)
+ * @property {boolean} mutable whether it is `@bm`, Rust's `&mut`
  * @property {string} text the borrowed expression as written
  * @property {number} end where the declaration or assignment ends, and the borrow begins
  * @property {string} call the call's range as `start:end`, empty for a `@b` declaration
@@ -642,7 +644,14 @@ const resolveBindings = (code, comments, analysis, facts, file) => {
 			const own = declaration.destructured
 				? annotationAt(code, comments, name.start)
 				: null;
-			if ((annotation && annotation.mutable) || (own && own.mutable)) continue;
+			// `@bm` holds `&mut`: written through without `let mut`, as Rust's `let b = &mut x`.
+			if (
+				(annotation &&
+					(annotation.mutable || annotation.declared === "borrowMut")) ||
+				(own && own.mutable)
+			) {
+				continue;
+			}
 			const id = runtime.defineBinding({
 				...locate(name.start),
 				destructured: declaration.destructured,
@@ -692,7 +701,7 @@ const resolveParameterReferences = (analysis, facts) => {
  * binding's references once the owner's scope has ended, and the calls whose
  * result may be a borrow.
  * @typedef {object} BorrowRoles
- * @property {Map<number, { id: number, path: string }[]>} conflicts each owner reference while a borrow of it lives
+ * @property {Map<number, { id: number, path: string, mutable: boolean }[]>} conflicts each owner reference while a borrow of it lives
  * @property {Map<number, number[]>} outlived each binding reference after an owner it may borrow went out of scope
  * @property {Map<string, { ids: number[], owners: string[] }>} results each call whose result may borrow its arguments, by its range
  */
@@ -762,26 +771,34 @@ const resolveBorrows = (code, analysis, facts, file) => {
 		const ids = [];
 		/** @type {string[]} */
 		const owners = [];
-		for (const { start: ownerStart, path } of borrow.owners) {
-			const owner = variableAt.get(ownerStart);
-			if (owner === undefined || owner === variable) continue;
+		for (const { start: ownerStart, path, method } of borrow.owners) {
+			// `this` is no binding: its references are the method's own `this`.
+			const owner = method === -1 ? variableAt.get(ownerStart) : undefined;
+			if (method === -1 && (owner === undefined || owner === variable)) {
+				continue;
+			}
 			const id = runtime.defineBorrow({
 				column: location.column + 1,
 				file,
 				line: location.line,
+				mutable: borrow.mutable,
 				name: variable.name,
-				owner: owner.name,
+				owner: owner === undefined ? "this" : owner.name,
 				result: borrow.call !== "",
 				text: borrow.text
 			});
 			ids.push(id);
-			owners.push(owner.name);
-			for (const reference of owner.references) {
-				const at = reference.identifier.start;
+			const references =
+				owner === undefined
+					? facts.thisExpressions.get(method) || []
+					: owner.references.map((reference) => reference.identifier.start);
+			for (const at of references) {
 				if (at > borrow.end && at < end) {
-					add(roles.conflicts, at, { id, path });
+					add(roles.conflicts, at, { id, path, mutable: borrow.mutable });
 				}
 			}
+			if (owner === undefined) continue;
+			owners.push(owner.name);
 			// Dropped at the end of its scope while the binding still borrows it.
 			const scopeEnd = facts.blockEnds.get(owner.scope.blockStart);
 			if (
@@ -834,7 +851,8 @@ const transform = (code, file) => {
 		arguments: new Set(),
 		borrowDeclarations: new Map(),
 		loops: [],
-		blockEnds: new Map()
+		blockEnds: new Map(),
+		thisExpressions: new Map()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -934,14 +952,36 @@ const transform = (code, file) => {
 		if (site.type(call) !== NodeType.CallExpression) return;
 		const owners = listOf(site, call, Field.arguments)
 			.filter((argument) => site.type(argument) === NodeType.Identifier)
-			.map((argument) => ({ start: site.start(argument), path: "" }));
+			.map((argument) => ({
+				start: site.start(argument),
+				path: "",
+				method: -1
+			}));
 		if (owners.length === 0) return;
 		facts.borrowDeclarations.set(site.start(binding), {
 			owners,
 			text: site.source(value),
 			end,
-			call: memberKey(site, call)
+			call: memberKey(site, call),
+			mutable: false
 		});
+	};
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @returns {number} where the function whose `this` the walk sees starts, -1 at the top level
+	 */
+	const methodOf = (site) => {
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor) return -1;
+			const type = site.type(ancestor);
+			if (
+				type === NodeType.FunctionDeclaration ||
+				type === NodeType.FunctionExpression
+			) {
+				return site.start(ancestor);
+			}
+		}
 	};
 	/**
 	 * `f(a)` and `new F(a)` move `a` into the callee, if it takes it by value.
@@ -1011,16 +1051,25 @@ const transform = (code, file) => {
 							site.type(init) === NodeType.Identifier
 								? { base: init, path: "" }
 								: memberPath(site, init);
+						const baseType = chain ? site.type(chain.base) : -1;
 						if (
-							annotation.declared === "borrow" &&
 							chain &&
-							site.type(chain.base) === NodeType.Identifier
+							(baseType === NodeType.Identifier ||
+								baseType === NodeType.ThisExpression)
 						) {
 							facts.borrowDeclarations.set(site.start(id), {
-								owners: [{ start: site.start(chain.base), path: chain.path }],
+								owners: [
+									{
+										start: site.start(chain.base),
+										path: chain.path,
+										method:
+											baseType === NodeType.ThisExpression ? methodOf(site) : -1
+									}
+								],
 								text: site.source(init),
 								end: site.end(declarator),
-								call: ""
+								call: "",
+								mutable: annotation.declared === "borrowMut"
 							});
 						}
 						return;
@@ -1059,6 +1108,15 @@ const transform = (code, file) => {
 					const left = child(site, site.node, Field.left);
 					if (site.type(left) !== NodeType.VariableDeclaration) {
 						recordWrite(site, left);
+					}
+				},
+				[NodeType.ThisExpression]: (site) => {
+					const method = methodOf(site);
+					const list = facts.thisExpressions.get(method);
+					if (list === undefined) {
+						facts.thisExpressions.set(method, [site.start()]);
+					} else {
+						list.push(site.start());
 					}
 				},
 				[NodeType.WhileStatement]: recordLoop,
@@ -1632,11 +1690,20 @@ const transform = (code, file) => {
 	 * A use of an owner while a borrow of it lives: assigning the borrowed path
 	 * is E0506, a writing method on it E0502, and moving the owner E0505.
 	 * @param {JavascriptPath} site path at the owner's identifier
-	 * @param {{ id: number, path: string }} borrow the live borrow
+	 * @param {{ id: number, path: string, mutable: boolean }} borrow the live borrow
 	 */
 	const checkBorrowed = (site, borrow) => {
 		const { segments, write, call } = memberUse(site);
-		const name = site.name();
+		const name = site.type() === NodeType.ThisExpression ? "this" : site.name();
+		// While `&mut` lives, even reading what it covers is E0502.
+		const read = (/** @type {string} */ what) => {
+			surround(
+				site,
+				site.node,
+				`(${RUNTIME_GLOBAL}.borrowedRead(`,
+				`, ${borrow.id}, ${JSON.stringify(what)}))`
+			);
+		};
 		if (segments.length === 0) {
 			const start = site.start();
 			// `b = x` moves now; `f(x)` moves if `f` takes it by value.
@@ -1652,6 +1719,8 @@ const transform = (code, file) => {
 					`(${RUNTIME_GLOBAL}.${how}(`,
 					`, ${borrow.id}, ${JSON.stringify(name)}))`
 				);
+			} else if (borrow.mutable) {
+				read(name);
 			}
 			return;
 		}
@@ -1666,7 +1735,13 @@ const transform = (code, file) => {
 			);
 			return;
 		}
-		if (!call) return;
+		if (!call) {
+			const path = segments.join(".");
+			if (borrow.mutable && overlaps(borrow.path, path)) {
+				read(`${name}.${path}`);
+			}
+			return;
+		}
 		const path = segments.slice(0, -1).join(".");
 		if (!overlaps(borrow.path, path)) return;
 		surround(
@@ -1695,6 +1770,11 @@ const transform = (code, file) => {
 		},
 		[NodeType.FunctionDeclaration]: (site) => {
 			lendParameters(site, ++depth);
+		},
+		[NodeType.ThisExpression]: (site) => {
+			for (const borrow of borrows.conflicts.get(site.start()) || []) {
+				checkBorrowed(site, borrow);
+			}
 		},
 		[NodeType.ReturnStatement]: (site) => {
 			const value = child(site, site.node, Field.argument);
@@ -1908,7 +1988,8 @@ const transform = (code, file) => {
 			);
 			const base = baseOf(site, callee);
 			const throughBorrowed =
-				(site.type(base) === NodeType.Identifier &&
+				((site.type(base) === NodeType.Identifier ||
+					site.type(base) === NodeType.ThisExpression) &&
 					borrows.conflicts.has(site.start(base))) ||
 				listOf(site, call, Field.arguments).some((argument) =>
 					borrows.conflicts.has(site.start(argument))
