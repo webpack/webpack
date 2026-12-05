@@ -5,7 +5,7 @@ const timers = /** @mut */ [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		const state = { i };
+		const state = /** @mut */ { i };
 		timers.push(
 			setInterval(() => {
 				state.i++;
