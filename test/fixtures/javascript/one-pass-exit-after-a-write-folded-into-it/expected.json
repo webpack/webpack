@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    e=a(\"same\")}function n(e){return e?1:e=a(\"constant\")}function l(e){ret\n      -> a(\"same\")}function n(e){return e?1:a(\"constant\")}function l(e){return",
+		"contains": "?e:a(\"same\")}function n(e){return e?1:a(\"constant\")}function l(e",
 		"presets": [
 			"default"
 		],

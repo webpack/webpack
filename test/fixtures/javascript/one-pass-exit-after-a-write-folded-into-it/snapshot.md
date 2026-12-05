@@ -140,11 +140,11 @@ var calls=[];function make(value){calls.push(value);return value}function same(v
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=[];function make(value){return calls.push(value),value}function same(value){return value?value:value=make("same")}function constant(value){return value?1:value=make("constant")}function member(value){return value?value.key:(value=make({key:"member"})).key}function negated(value){return value?value=make("negated"):value}console.log(same(0),same(2),constant(0),constant(3),member(null),member({key:"given"}),negated(0),negated(4),calls);
+var calls=[];function make(value){return calls.push(value),value}function same(value){return value?value:make("same")}function constant(value){return value?1:make("constant")}function member(value){return value?value.key:(value=make({key:"member"})).key}function negated(value){return value?make("negated"):value}console.log(same(0),same(2),constant(0),constant(3),member(null),member({key:"given"}),negated(0),negated(4),calls);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var calls=[];function make(e){return calls.push(e),e}function same(e){return e?e:e=make("same")}function constant(e){return e?1:e=make("constant")}function member(e){return e?e.key:(e=make({key:"member"})).key}function negated(e){return e?e=make("negated"):e}console.log(same(0),same(2),constant(0),constant(3),member(null),member({key:"given"}),negated(0),negated(4),calls);
+var calls=[];function make(e){return calls.push(e),e}function same(e){return e?e:make("same")}function constant(e){return e?1:make("constant")}function member(e){return e?e.key:(e=make({key:"member"})).key}function negated(e){return e?make("negated"):e}console.log(same(0),same(2),constant(0),constant(3),member(null),member({key:"given"}),negated(0),negated(4),calls);
 ```

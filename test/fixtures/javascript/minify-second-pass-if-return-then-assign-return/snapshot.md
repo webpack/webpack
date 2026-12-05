@@ -45,5 +45,5 @@ var state,hasRequiredState;export function requireState(){if(hasRequiredState)re
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-var state,hasRequiredState;export function requireState(){if(hasRequiredState)return state;return hasRequiredState=1,state={mark:16}}
+var state,hasRequiredState;export function requireState(){return hasRequiredState?state:(hasRequiredState=1,state={mark:16})}
 ```
