@@ -42707,7 +42707,7 @@ declare namespace exports {
 			) => void;
 			export const registerLoader: (
 				regExp: RegExp,
-				loader: (request: string) => boolean
+				loader: (request: string) => boolean | Promise<boolean>
 			) => void;
 			export const registerNotSerializable: (Constructor: Constructor) => void;
 			export const NOT_SERIALIZABLE: object;

@@ -388,4 +388,77 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 		expect(restored).toBeInstanceOf(require(lateClass));
 		expect(restored.value).toBe(1);
 	});
+
+	it("waits for a loader that returns a promise", async () => {
+		const lateAsyncClass = path.join(fixtures, "late-async-class.js");
+		ObjectMiddleware.registerLoader(/[\\/]late-async-class\.js$/, (request) =>
+			Promise.resolve().then(() => {
+				require(request);
+				return true;
+			})
+		);
+		const written = naming(lateAsyncClass).map((token) =>
+			token === "Moved" ? null : token
+		);
+
+		const tracker = deprecationTracking.start();
+		const result = middleware.deserialize(written, context);
+		// the class is not registered yet, so the result waits for the loader
+		expect(result).toBeInstanceOf(Promise);
+		const [restored] = /** @type {{ value: number }[]} */ (await result);
+
+		expect(tracker()).toEqual([]);
+		expect(restored).toBeInstanceOf(require(lateAsyncClass));
+		expect(restored.value).toBe(1);
+	});
+
+	it("waits for a loader that returns a promise in a lazy value", async () => {
+		const lateLazyClass = path.join(fixtures, "late-lazy-class.js");
+		ObjectMiddleware.registerLoader(/[\\/]late-lazy-class\.js$/, (request) =>
+			Promise.resolve().then(() => {
+				require(request);
+				return true;
+			})
+		);
+		const inner = naming(lateLazyClass).map((token) =>
+			token === "Moved" ? null : token
+		);
+		const written = [
+			.../** @type {PrimitiveSerializableType[]} */ (
+				middleware.serialize([], context)
+			),
+			SerializerMiddleware.createLazy(
+				() => inner,
+				/** @type {LazyTarget} */ (new SerializerMiddleware())
+			)
+		];
+
+		const [lazy] = /** @type {(() => Promise<{ value: number }>)[]} */ (
+			middleware.deserialize(
+				/** @type {PrimitiveSerializableType[]} */ (written),
+				context
+			)
+		);
+		const restored = await lazy();
+
+		expect(restored).toBeInstanceOf(require(lateLazyClass));
+		expect(restored.value).toBe(1);
+	});
+
+	it("requires the request when a loader's promise resolves to false", async () => {
+		// a request no earlier test loaded
+		const unclaimedFlag = path.join(fixtures, "unclaimed-flag.js");
+		ObjectMiddleware.registerLoader(/[\\/]unclaimed-flag\.js$/, () =>
+			Promise.resolve(false)
+		);
+
+		const tracker = deprecationTracking.start();
+		await expect(
+			middleware.deserialize(naming(unclaimedFlag), context)
+		).rejects.toThrow(`No deserializer registered for ${unclaimedFlag}/Moved`);
+		expect(
+			/** @type {FixtureGlobal} */ (globalThis).__serializationFixtureLoaded
+		).toBe(true);
+		expect(tracker()).toHaveLength(1);
+	});
 });
