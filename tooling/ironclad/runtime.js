@@ -109,7 +109,7 @@
  * @property {(target: object, held: number) => void} register
  */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "unreleased move" | "freed static" | "called more than once"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "unreleased move" | "freed static" | "called more than once"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -121,6 +121,7 @@
  * @property {Site | null} site allocation site that breaks the rule
  * @property {Loan | null} loan borrowed parameter that breaks the rule
  * @property {Binding | null} binding immutable binding that breaks the rule
+ * @property {Movable | null} [movable] binding used after its value moved
  * @property {Rule} rule the Rust rule broken
  * @property {number} objects how many objects break it
  */
@@ -139,6 +140,7 @@
  * @property {number[]} extraCalls extra calls per `@once` site
  * @property {number[]} rebinds reassignments per immutable binding
  * @property {number[]} mutableCalls `@mut this` calls per immutable binding
+ * @property {number[]} usesAfterMove uses after move per moved binding
  */
 
 /**
@@ -465,6 +467,99 @@ const createLoanHandler = (id) => {
 			loanRegistry.register(child, id);
 		}
 	);
+};
+
+/**
+ * A binding a value is moved out of — Rust's `let b = a;` — which may not be
+ * used afterwards.
+ * @typedef {object} Movable
+ * @property {string} file file it is declared in
+ * @property {number} line 1-based line of its name
+ * @property {number} column 1-based column of its name
+ * @property {string} name the binding
+ * @property {number} moves values moved out of it
+ * @property {number} usesAfterMove reads, and moves, of a value it no longer owns
+ * @property {Set<string>} destinations the bindings its values moved to
+ */
+
+/** @type {Movable[]} */
+const movables = [];
+// Which binding owns each value, so a move is judged per value and a function
+// called again starts afresh.
+/** @type {WeakMap<object, Movable | string>} */
+const owners = new WeakMap();
+
+/**
+ * @param {{ file: string, line: number, column: number, name: string }} descriptor which binding
+ * @returns {number} the id the instrumented code passes back
+ */
+const defineMovable = (descriptor) => {
+	movables.push({
+		file: descriptor.file,
+		line: descriptor.line,
+		column: descriptor.column,
+		name: descriptor.name,
+		moves: 0,
+		usesAfterMove: 0,
+		destinations: new Set()
+	});
+	return movables.length - 1;
+};
+
+/**
+ * @param {unknown} value a value
+ * @returns {value is object} whether Rust would move it: primitives and functions are `Copy`
+ */
+const isMoved = (value) => value !== null && typeof value === "object";
+
+/**
+ * The value now belongs to the binding: its declaration, a parameter on entry,
+ * or a reassignment.
+ * @template T
+ * @param {T} value the binding's new value
+ * @param {number} id the binding
+ * @returns {T} `value` itself
+ */
+const claim = (value, id) => {
+	if (isMoved(value)) owners.set(value, movables[id]);
+	return value;
+};
+
+/**
+ * A read of a binding something was moved out of: still its own value, or a
+ * use after move.
+ * @template T
+ * @param {T} value what the binding holds
+ * @param {number} id the binding
+ * @returns {T} `value` itself
+ */
+const use = (value, id) => {
+	if (isMoved(value)) {
+		const owner = owners.get(value);
+		if (owner !== undefined && owner !== movables[id]) {
+			movables[id].usesAfterMove++;
+		}
+	}
+	return value;
+};
+
+/**
+ * `b = a`: the value leaves `a` for `b`.
+ * @template T
+ * @param {T} value what `a` holds
+ * @param {number} id the binding `a`
+ * @param {string} destination the name of `b`
+ * @returns {T} `value` itself
+ */
+const moveOut = (value, id, destination) => {
+	use(value, id);
+	if (isMoved(value)) {
+		const movable = movables[id];
+		movable.moves++;
+		movable.destinations.add(destination);
+		owners.set(value, destination);
+	}
+	return value;
 };
 
 /** @type {Binding[]} */
@@ -807,7 +902,8 @@ const checkpoint = () => ({
 	loans: loans.map((loan) => loan.calls),
 	writes: bindings.map((binding) => binding.writes),
 	rebinds: bindings.map((binding) => binding.rebinds),
-	mutableCalls: bindings.map((binding) => sum(binding.mutableCalls))
+	mutableCalls: bindings.map((binding) => sum(binding.mutableCalls)),
+	usesAfterMove: movables.map((movable) => movable.usesAfterMove)
 });
 
 /**
@@ -893,6 +989,19 @@ const violations = (baseline, stage) => {
 					loan: null,
 					rule: "called more than once",
 					objects: extraCalls
+				});
+			}
+		}
+		for (const [id, movable] of movables.entries()) {
+			const uses = movable.usesAfterMove - (baseline.usesAfterMove[id] || 0);
+			if (uses > 0) {
+				found.push({
+					site: null,
+					binding: null,
+					loan: null,
+					movable,
+					rule: "use after move",
+					objects: uses
 				});
 			}
 		}
@@ -1058,14 +1167,14 @@ const inFileScope = (scope, file) =>
  */
 const formatAudit = (result) => {
 	/**
-	 * @param {Site | Loan | Binding} entry site, loan or binding
+	 * @param {Site | Loan | Binding | Movable} entry site, loan or binding
 	 * @returns {boolean} whether it is in scope and ran during the audit
 	 */
 	const inScope = (entry) => inFileScope(result.file, entry.file);
 	/** @type {Set<string>} */
 	const files = new Set();
 	/**
-	 * @param {Site | Loan | Binding} entry site, loan or binding
+	 * @param {Site | Loan | Binding | Movable} entry site, loan or binding
 	 * @returns {string} where it is written — with its file when there is more than one
 	 */
 	const where = (entry) => {
@@ -1093,17 +1202,21 @@ const formatAudit = (result) => {
 
 	/** @type {Map<Rule, { objects: number, entries: number, noun: string }>} */
 	const totals = new Map();
-	/** @type {Map<Site | Loan | Binding, Rule[]>} */
+	/** @type {Map<Site | Loan | Binding | Movable, Rule[]>} */
 	const rulesByEntry = new Map();
 	for (const violation of result.violations) {
-		const entry = violation.site || violation.loan || violation.binding;
+		const entry =
+			violation.site ||
+			violation.loan ||
+			violation.binding ||
+			violation.movable;
 		if (!entry || !inScope(entry)) continue;
 		const total = totals.get(violation.rule) || {
 			objects: 0,
 			entries: 0,
 			noun: violation.loan
 				? "parameter"
-				: violation.binding
+				: violation.binding || violation.movable
 					? "binding"
 					: "site"
 		};
@@ -1256,7 +1369,13 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @param {Violation} violation what broke
  * @returns {string} what happened and how to fix it
  */
-const describeViolation = ({ site, binding, loan, rule, objects }) => {
+const describeViolation = ({ site, binding, loan, movable, rule, objects }) => {
+	if (movable) {
+		const to = [...movable.destinations]
+			.map((destination) => `\`${destination}\``)
+			.join(", ");
+		return `\`${movable.name}\` was used ${plural(objects, "time")} after its value moved to ${to}; Rust's \`let b = a\` leaves \`a\` unusable — use ${to} instead`;
+	}
 	if (binding) return describeBinding(binding, rule, objects);
 	if (loan) {
 		const callee = `\`${loan.callee}\``;
@@ -1352,7 +1471,11 @@ const formatProblems = (result) => {
 	/** @type {Map<string, { line: number, column: number, message: string, rule: string }[]>} */
 	const byFile = new Map();
 	for (const violation of result.violations) {
-		const entry = violation.site || violation.loan || violation.binding;
+		const entry =
+			violation.site ||
+			violation.loan ||
+			violation.binding ||
+			violation.movable;
 		if (!entry || !inFileScope(result.file, entry.file)) continue;
 		const problems = byFile.get(entry.file) || [];
 		problems.push({
@@ -1394,8 +1517,12 @@ const formatProblems = (result) => {
 module.exports = {
 	bindings,
 	called,
+	claim,
 	defineBinding,
+	defineMovable,
 	lent,
+	moveOut,
+	movables,
 	mutableSelf,
 	once,
 	onceSite,
@@ -1420,5 +1547,6 @@ module.exports = {
 	sites,
 	take,
 	track,
+	use,
 	violations
 };
