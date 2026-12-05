@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Allow `registerLoader` loaders to return a promise, e.g. from `import()`.
+Load cached classes with `import()`, and let `registerLoader` return a promise.

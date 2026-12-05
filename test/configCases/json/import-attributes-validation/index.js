@@ -5,6 +5,7 @@ import custom from "./data.json?custom" with { mode: "raw" };
 import prefixed from "./data.json?prefixed" with { type: "custom/raw" };
 import unknownType from "./data.json?foo" with { type: "foo" };
 import unknownKey from "./data.json?key" with { foo: "bar" };
+import urlType from "./data.json?url" with { type: "file:///url-type" };
 import { a as reexported } from "./reexport.js";
 
 it("builds handled attributes without warnings", () => {
@@ -18,6 +19,7 @@ it("builds handled attributes without warnings", () => {
 it("still builds an import whose attributes no rule handles", async () => {
 	expect(unknownType).toEqual({ a: 1 });
 	expect(unknownKey).toEqual({ a: 1 });
+	expect(urlType).toEqual({ a: 1 });
 	expect(reexported).toEqual({ a: 1 });
 	expect((await import("./data.json?dynamic", { with: { type: "baz" } })).default).toEqual({ a: 1 });
 });

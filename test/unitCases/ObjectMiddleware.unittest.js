@@ -350,9 +350,11 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 			token === "test/ObjectMiddleware.unittest/new" ? request : token
 		);
 
-	it("loads the request with a deprecation", () => {
+	it("imports the request with a deprecation", async () => {
 		const tracker = deprecationTracking.start();
-		expect(() => middleware.deserialize(naming(loadedFlag), context)).toThrow(
+		const result = middleware.deserialize(naming(loadedFlag), context);
+		expect(result).toBeInstanceOf(Promise);
+		await expect(result).rejects.toThrow(
 			`No deserializer registered for ${loadedFlag}/Moved`
 		);
 		expect(tracker().map(({ code }) => code)).toEqual([
@@ -363,11 +365,27 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 		).toBe(true);
 	});
 
-	it("says how to register it", () => {
-		expect(() => middleware.deserialize(naming(loadedFlag), context)).toThrow(
-			/registerLoader/
-		);
+	it("says how to register it", async () => {
+		await expect(
+			Promise.resolve().then(() =>
+				middleware.deserialize(naming(loadedFlag), context)
+			)
+		).rejects.toThrow(/registerLoader/);
 	});
+
+	// `import()` with top-level await runs from Node.js 14.8
+	(Number(process.versions.node.split(".")[0]) >= 16 ? it : it.skip)(
+		"imports a request that is an ES module",
+		async () => {
+			const esmFlag = path.join(fixtures, "esm-flag.mjs");
+			await expect(
+				middleware.deserialize(naming(esmFlag), context)
+			).rejects.toThrow(`No deserializer registered for ${esmFlag}/Moved`);
+			expect(
+				/** @type {FixtureGlobal} */ (globalThis).__serializationFixtureLoaded
+			).toBe(true);
+		}
+	);
 
 	it("restores a class a loader registered for the request", () => {
 		ObjectMiddleware.registerLoader(/[\\/]late-class\.js$/, (request) => {
@@ -445,7 +463,7 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 		expect(restored.value).toBe(1);
 	});
 
-	it("requires the request when a loader's promise resolves to false", async () => {
+	it("imports the request when a loader's promise resolves to false", async () => {
 		// a request no earlier test loaded
 		const unclaimedFlag = path.join(fixtures, "unclaimed-flag.js");
 		ObjectMiddleware.registerLoader(/[\\/]unclaimed-flag\.js$/, () =>
@@ -460,5 +478,81 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 			/** @type {FixtureGlobal} */ (globalThis).__serializationFixtureLoaded
 		).toBe(true);
 		expect(tracker()).toHaveLength(1);
+	});
+
+	/** A class a loader registers itself, without loading a file. */
+	class Virtual {
+		/**
+		 * @param {number} value value
+		 */
+		constructor(value) {
+			/** @type {number} */
+			this.value = value;
+		}
+	}
+
+	/**
+	 * @param {string} request request to register `Virtual` under
+	 */
+	const registerVirtual = (request) => {
+		// a constructor registers once, so each request gets its own
+		ObjectMiddleware.register(class extends Virtual {}, request, "Moved", {
+			/**
+			 * @param {Virtual} item item
+			 * @param {import("../../lib/serialization/ObjectMiddleware").ObjectSerializerContext} context context
+			 */
+			serialize(item, { write }) {
+				write(item.value);
+			},
+			/**
+			 * @param {import("../../lib/serialization/ObjectMiddleware").ObjectDeserializerContext} context context
+			 * @returns {Virtual} item
+			 */
+			deserialize({ read }) {
+				return new Virtual(/** @type {number} */ (read()));
+			}
+		});
+	};
+
+	it("tries the next loader when a loader's promise resolves to false", async () => {
+		ObjectMiddleware.registerLoader(/^virtual\/chained$/, () =>
+			Promise.resolve(false)
+		);
+		ObjectMiddleware.registerLoader(/^virtual\/chained$/, (request) => {
+			registerVirtual(request);
+			return true;
+		});
+
+		const tracker = deprecationTracking.start();
+		const [restored] = /** @type {Virtual[]} */ (
+			await middleware.deserialize(naming("virtual/chained"), context)
+		);
+
+		expect(tracker()).toEqual([]);
+		expect(restored).toBeInstanceOf(Virtual);
+		expect(restored.value).toBe(1);
+	});
+
+	it("loads a request once for restores that wait on it together", async () => {
+		let calls = 0;
+		ObjectMiddleware.registerLoader(/^virtual\/shared$/, (request) => {
+			calls++;
+			return Promise.resolve().then(() => {
+				// registering twice would throw
+				registerVirtual(request);
+				return true;
+			});
+		});
+		const written = naming("virtual/shared");
+
+		const restored = /** @type {Virtual[][]} */ (
+			await Promise.all([
+				middleware.deserialize(written, context),
+				middleware.deserialize(written, context)
+			])
+		);
+
+		expect(calls).toBe(1);
+		expect(restored.map(([item]) => item.value)).toEqual([1, 1]);
 	});
 });

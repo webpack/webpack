@@ -21,6 +21,12 @@ module.exports = {
 				with: { type: "" },
 				resourceQuery: /^\?never$/,
 				type: "javascript/auto"
+			},
+			{
+				// a file URL condition matches as its path, not as the URL
+				with: { type: "file:///url-type" },
+				resourceQuery: /^\?never$/,
+				type: "javascript/auto"
 			}
 		]
 	}
