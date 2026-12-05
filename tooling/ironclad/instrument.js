@@ -86,9 +86,13 @@ const annotationAt = (code, comments, position) => {
 		text = `${comment.value} ${text}`;
 		edge = comment.start;
 	}
-	const markers = allMatches(ALL_MARKERS_REGEXP, text).map((match) =>
-		marker(match[1])
-	);
+	const markers = allMatches(ALL_MARKERS_REGEXP, text)
+		// `@once done` names a parameter of the function the comment documents.
+		.filter(
+			(match) =>
+				!/^[ \t]+[A-Za-z_$]/.test(text.slice(match.index + match[0].length))
+		)
+		.map((match) => marker(match[1]));
 	const lifetime = LIFETIME_REGEXP.exec(text);
 	if (markers.length === 0 && !lifetime) return null;
 	return {
@@ -620,7 +624,14 @@ const transform = (code, file) => {
 			lifetime: annotation.lifetime,
 			line: location.line
 		});
-		surround(node, `${RUNTIME_GLOBAL}.track(`, `, ${id})`);
+		// A function made `@once` is handed out behind a call counter.
+		const wrapper =
+			annotation.declared === "once" &&
+			(node.type === "FunctionExpression" ||
+				node.type === "ArrowFunctionExpression")
+				? "onceSite"
+				: "track";
+		surround(node, `${RUNTIME_GLOBAL}.${wrapper}(`, `, ${id})`);
 	};
 
 	/**
@@ -645,7 +656,12 @@ const transform = (code, file) => {
 			}
 			for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
 				const kind = marker(match[1]);
-				if (kind === "borrow" || kind === "borrowMut" || kind === "move") {
+				if (
+					kind === "borrow" ||
+					kind === "borrowMut" ||
+					kind === "move" ||
+					kind === "once"
+				) {
 					declared.set(match[2], { kind, lifetime: match[3] || null });
 				}
 			}
@@ -672,7 +688,9 @@ const transform = (code, file) => {
 				column: /** @type {number} */ (location.column) + 1,
 				file,
 				implicit: !explicit,
-				kind: /** @type {"borrow" | "borrowMut" | "move"} */ (contract.kind),
+				kind: /** @type {"borrow" | "borrowMut" | "move" | "once"} */ (
+					contract.kind
+				),
 				lifetime,
 				line: location.line,
 				outlivesCall:
@@ -682,6 +700,11 @@ const transform = (code, file) => {
 			});
 			if (contract.kind === "move") {
 				statements.push(`${name} = ${RUNTIME_GLOBAL}.take(${name}, ${id});`);
+			} else if (contract.kind === "once") {
+				// Rust's `F: FnOnce`: taken by value, and callable once.
+				statements.push(
+					`${name} = ${RUNTIME_GLOBAL}.once(${RUNTIME_GLOBAL}.take(${name}, ${id}), ${id});`
+				);
 			} else {
 				borrows = true;
 				statements.push(
