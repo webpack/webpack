@@ -1757,6 +1757,8 @@ const transform = (code, file) => {
 	/** @type {VisitorMap} */
 	const visitors = {
 		[NodeType.Literal]: (site) => {
+			const value = site.value();
+			if (typeof value === "string") runtime.literal(value);
 			const raw = site.textOf(Part.raw);
 			if (raw !== null && raw.startsWith("/")) record(site);
 		},
