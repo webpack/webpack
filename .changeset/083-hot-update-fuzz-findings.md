@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix hot updates lost to a repeated hash, a removed chunk or a reordered import.
+Fix hot updates lost to reused hashes, removed chunks, moved modules or reordered imports.
