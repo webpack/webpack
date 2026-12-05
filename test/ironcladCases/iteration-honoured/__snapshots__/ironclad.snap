@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"no problems
+
+--details
+no violations
+
+site   kind             marker  allocated  alive after run  alive after dispose  verdict
+6:29   ArrayExpression  -       1          0                -                    freed
+7:30   ArrayExpression  -       1          0                -                    freed
+12:22  ArrayExpression  -       1          0                -                    freed"
+`;
