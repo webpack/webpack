@@ -1,8 +1,8 @@
 "use strict";
 
-const { WebpackParser } = require("../lib/javascript/syntax");
-const instrument = require("../tooling/ironclad/instrument");
-const ironcladRuntime = require("../tooling/ironclad/runtime");
+const { parseProgram } = require("../../../lib/javascript/syntax-parser");
+const instrument = require("../../../tooling/ironclad/instrument");
+const ironcladRuntime = require("../../../tooling/ironclad/runtime");
 
 describe("ironclad/instrument", () => {
 	/**
@@ -78,10 +78,7 @@ describe("ironclad/instrument", () => {
 			"module.exports = { C, run };"
 		].join("\n");
 		expect(() => {
-			WebpackParser.parse(wrap(code), {
-				ecmaVersion: "latest",
-				sourceType: "script"
-			});
+			parseProgram(wrap(code), 0, { sourceType: "script" });
 		}).not.toThrow();
 	});
 
@@ -161,10 +158,7 @@ describe("ironclad/instrument", () => {
 			/\(item\) => \{ const __ironcladCall = __ironclad\.enter\(\); item = __ironclad\.borrow\(item, \d+, __ironcladCall\); try \{ return \( __ironclad\.track\(\[item\], \d+\)\); \} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}, \d+\)/
 		);
 		expect(() => {
-			WebpackParser.parse(code, {
-				ecmaVersion: "latest",
-				sourceType: "script"
-			});
+			parseProgram(code, 0, { sourceType: "script" });
 		}).not.toThrow();
 	});
 
@@ -231,10 +225,7 @@ describe("ironclad/instrument", () => {
 			/\(template\) => \{ template = __ironclad\.take\(template, \d+\); return \(\n/
 		);
 		expect(() => {
-			WebpackParser.parse(code, {
-				ecmaVersion: "latest",
-				sourceType: "script"
-			});
+			parseProgram(code, 0, { sourceType: "script" });
 		}).not.toThrow();
 	});
 
@@ -318,9 +309,9 @@ describeOnNode("ironclad/lifetimes", () => {
 	const fs = require("fs");
 	const path = require("path");
 	const vm = require("vm");
-	const { matchKindSnapshot } = require("./harness/snapshot");
+	const { matchKindSnapshot } = require("../../harness/snapshot");
 
-	const CASES = path.join(__dirname, "ironcladCases");
+	const CASES = path.join(__dirname, "../../ironcladCases");
 
 	/** @typedef {import("../tooling/ironclad/runtime").Owner} Fixture */
 
