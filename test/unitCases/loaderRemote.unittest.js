@@ -1,13 +1,13 @@
 "use strict";
 
 const v8 = require("v8");
+const UnsupportedLoaderThreadApiError = require("../../lib/errors/UnsupportedLoaderThreadApiError");
 const {
-	UnsupportedLoaderThreadApiError,
 	createRemoteClient,
 	createRemoteServer
-} = require("../../lib/loaders/loader.worker");
+} = require("../../lib/loaders/remoteObjects");
 
-/** @typedef {import("../../lib/loaders/loader.worker").RemoteOp} RemoteOp */
+/** @typedef {import("../../lib/loaders/remoteObjects").RemoteOp} RemoteOp */
 
 /**
  * Connects a client to a server the way a thread reaches the main thread: a
