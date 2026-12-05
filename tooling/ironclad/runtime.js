@@ -30,8 +30,6 @@
  * @property {number} promotedFinalized of those, the ones the collector reclaimed
  * @property {number} acknowledged objects made during a run stored into a container declared `'static`, held on purpose
  * @property {number} acknowledgedFinalized of those, the ones the collector reclaimed
- * @property {number} storedStrings strings stored into this container, when it is `'static` and not declared so
- * @property {number} storedCharacters their length, in characters
  */
 
 /**
@@ -166,8 +164,8 @@
  * @property {number[]} borrowConflicts writes to a borrowed path, per borrow
  * @property {number[]} unnamedReturns borrows handed back without a lifetime, per function
  * @property {number[]} capturingReturns closures handed back holding a borrow, per function
- * @property {number[]} storedStrings strings stored into each `'static` container
- * @property {number[]} storedCharacters their length, per container
+ * @property {number[]} heldStrings strings each module-level container holds
+ * @property {number[]} heldCharacters their length, per container
  */
 
 /**
@@ -281,9 +279,7 @@ const defineSite = (descriptor) => {
 		promoted: 0,
 		promotedFinalized: 0,
 		acknowledged: 0,
-		acknowledgedFinalized: 0,
-		storedStrings: 0,
-		storedCharacters: 0
+		acknowledgedFinalized: 0
 	});
 	return sites.length - 1;
 };
@@ -337,6 +333,10 @@ const track = (value, id) => {
 	if (evaluating > 0) {
 		site.loadAllocated++;
 		loadRegistry.register(object, id);
+		if (typeof value === "object" && site.lifetime !== STATIC_LIFETIME) {
+			holders.push(new WeakReference(object));
+			loading.push(object);
+		}
 	}
 	// What a module makes while it loads is `'static`; `/** 'static */` says so on purpose.
 	if (evaluating > 0 || site.lifetime === STATIC_LIFETIME) {
@@ -352,21 +352,84 @@ const track = (value, id) => {
 const acknowledgedObjects = new WeakSet();
 
 /**
- * A value stored into a `'static` container: an object becomes `'static`
- * too; a string, which no registry can watch, is counted against the container.
+ * A value stored into a `'static` container: an object becomes `'static` too.
  * @param {EXPECTED_OBJECT} container the `'static` container
  * @param {unknown} value what was stored
  */
 const store = (container, value) => {
-	const acknowledged = acknowledgedObjects.has(container);
-	if (typeof value === "string") {
-		const id = siteOf.get(container);
-		if (acknowledged || id === undefined) return;
-		sites[id].storedStrings++;
-		sites[id].storedCharacters += value.length;
-		return;
+	promote(value, acknowledgedObjects.has(container));
+};
+
+// `'static` objects not declared so, whose strings no registry can watch.
+/** @type {WeakReference[]} */
+const holders = [];
+// The source's string literals: holding one makes no new string.
+/** @type {Set<string>} */
+const literals = new Set();
+
+/**
+ * @param {string} value a string literal of instrumented source
+ */
+const literal = (value) => {
+	literals.add(value);
+};
+
+// What a container held when its module finished loading, or when it was promoted.
+/** @type {WeakMap<EXPECTED_OBJECT, [number, number]>} */
+const heldBefore = new WeakMap();
+// Containers made by the modules loading now, until the outermost one finishes.
+/** @type {EXPECTED_OBJECT[]} */
+const loading = [];
+
+/**
+ * @param {EXPECTED_OBJECT} holder a container
+ * @returns {[number, number]} the non-literal strings it holds and their length
+ */
+const countStrings = (holder) => {
+	/** @type {Iterable<unknown>} */
+	let held;
+	if (types.isMap(holder)) {
+		held = [
+			...Map.prototype.keys.call(holder),
+			...Map.prototype.values.call(holder)
+		];
+	} else if (types.isSet(holder)) {
+		held = Set.prototype.values.call(holder);
+	} else {
+		// Data properties only: a getter could run code.
+		held = Object.values(Object.getOwnPropertyDescriptors(holder)).map(
+			(descriptor) => descriptor.value
+		);
 	}
-	promote(value, acknowledged);
+	let strings = 0;
+	let characters = 0;
+	for (const value of held) {
+		if (typeof value !== "string" || literals.has(value)) continue;
+		strings++;
+		characters += value.length;
+	}
+	return [strings, characters];
+};
+
+/**
+ * What each `'static` container holds now, so rewrites count once and deletions not at all.
+ * @returns {{ strings: number[], characters: number[] }} strings and their length, per site
+ */
+const heldStrings = () => {
+	const strings = sites.map(() => 0);
+	const characters = sites.map(() => 0);
+	for (const reference of holders) {
+		const holder = /** @type {EXPECTED_OBJECT | undefined} */ (
+			reference.deref()
+		);
+		if (holder === undefined || acknowledgedObjects.has(holder)) continue;
+		const id = /** @type {number} */ (siteOf.get(holder));
+		const [count, length] = countStrings(holder);
+		const [before, lengthBefore] = heldBefore.get(holder) || [0, 0];
+		strings[id] += Math.max(0, count - before);
+		characters[id] += Math.max(0, length - lengthBefore);
+	}
+	return { strings, characters };
 };
 
 // Every `'static` object: made while a module loaded, or stored into one since.
@@ -408,6 +471,11 @@ const promote = (value, acknowledged) => {
 		} else if (id !== undefined) {
 			sites[id].promoted++;
 			promotedRegistry.register(current, id);
+			if (typeof current === "object") {
+				// What it holds already is reported with it as held by static.
+				heldBefore.set(current, countStrings(current));
+				holders.push(new WeakReference(current));
+			}
 		}
 		guardStatic(current);
 		if (types.isMap(current)) {
@@ -549,6 +617,13 @@ const evaluate = (evaluateModule) => {
 		return evaluateModule();
 	} finally {
 		evaluating--;
+		// A module's load-time contents are the module cache's, not the run's.
+		if (evaluating === 0) {
+			for (const holder of loading) {
+				heldBefore.set(holder, countStrings(holder));
+			}
+			loading.length = 0;
+		}
 	}
 };
 
@@ -1964,22 +2039,25 @@ const settle = async (rounds = 4) => {
 /**
  * @returns {Checkpoint} counts so far, to tell a run's work apart from the load's
  */
-const checkpoint = () => ({
-	sites: sites.map((site) => site.allocated),
-	extraCalls: sites.map((site) => site.extraCalls),
-	loans: loans.map((loan) => loan.calls),
-	writes: bindings.map((binding) => binding.writes),
-	rebinds: bindings.map((binding) => binding.rebinds),
-	mutableCalls: bindings.map((binding) => sum(binding.mutableCalls)),
-	usesAfterMove: movables.map((movable) => movable.usesAfterMove),
-	fromReference: fieldMoves.map((move) => move.fromReference),
-	iterationChanges: iterations.map((iteration) => iteration.changes),
-	borrowConflicts: borrows.map((borrow) => borrow.conflicts),
-	unnamedReturns: returnSites.map((returnSite) => returnSite.unnamed),
-	capturingReturns: returnSites.map((returnSite) => returnSite.captures),
-	storedStrings: sites.map((site) => site.storedStrings),
-	storedCharacters: sites.map((site) => site.storedCharacters)
-});
+const checkpoint = () => {
+	const held = heldStrings();
+	return {
+		sites: sites.map((site) => site.allocated),
+		extraCalls: sites.map((site) => site.extraCalls),
+		loans: loans.map((loan) => loan.calls),
+		writes: bindings.map((binding) => binding.writes),
+		rebinds: bindings.map((binding) => binding.rebinds),
+		mutableCalls: bindings.map((binding) => sum(binding.mutableCalls)),
+		usesAfterMove: movables.map((movable) => movable.usesAfterMove),
+		fromReference: fieldMoves.map((move) => move.fromReference),
+		iterationChanges: iterations.map((iteration) => iteration.changes),
+		borrowConflicts: borrows.map((borrow) => borrow.conflicts),
+		unnamedReturns: returnSites.map((returnSite) => returnSite.unnamed),
+		capturingReturns: returnSites.map((returnSite) => returnSite.captures),
+		heldStrings: held.strings,
+		heldCharacters: held.characters
+	};
+};
 
 /**
  * @returns {number[]} objects per site the collector has not reclaimed yet
@@ -2199,9 +2277,10 @@ const violations = (baseline, stage) => {
 			}
 		}
 	}
+	const held = heldStrings();
 	for (const [id, site] of sites.entries()) {
-		// Strings a `'static` container gained, even one a module made while loading.
-		const strings = site.storedStrings - (baseline.storedStrings[id] || 0);
+		// Strings a module-level container gained over the run.
+		const strings = held.strings[id] - (baseline.heldStrings[id] || 0);
 		if (strings > 0) {
 			found.push({
 				site,
@@ -2209,7 +2288,7 @@ const violations = (baseline, stage) => {
 				loan: null,
 				rule: "strings held by static",
 				objects: strings,
-				characters: site.storedCharacters - (baseline.storedCharacters[id] || 0)
+				characters: held.characters[id] - (baseline.heldCharacters[id] || 0)
 			});
 		}
 		if (baseline.sites[id] > 0 || site.allocated === 0) continue;
@@ -2999,6 +3078,7 @@ module.exports = {
 	iterate,
 	leave,
 	lent,
+	literal,
 	loans,
 	mark,
 	movables,
