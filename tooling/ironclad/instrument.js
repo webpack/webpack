@@ -807,7 +807,11 @@ const resolveBorrows = (code, analysis, facts, file) => {
 				variable.scope !== owner.scope
 			) {
 				for (const identifier of uses) {
-					if (identifier.start >= scopeEnd) {
+					// Assigning afresh ends the borrow, as in Rust.
+					if (
+						identifier.start >= scopeEnd &&
+						!facts.writes.has(identifier.start)
+					) {
 						add(roles.outlived, identifier.start, id);
 					}
 				}
@@ -875,6 +879,18 @@ const overlaps = (borrowed, used) =>
 	borrowed === used ||
 	borrowed.startsWith(`${used}.`) ||
 	used.startsWith(`${borrowed}.`);
+
+/**
+ * @param {string} file the file being instrumented
+ * @param {unknown} err what was thrown
+ * @returns {Error} an error naming the file: a source that parses yet fails here is a bug in this tool
+ */
+const instrumentationError = (file, err) =>
+	new Error(
+		`ironclad failed to instrument ${file}, a bug in ironclad: ${
+			err instanceof Error ? err.stack : String(err)
+		}`
+	);
 
 /**
  * @param {string} code source to instrument
@@ -1041,6 +1057,11 @@ const transform = (code, file) => {
 	try {
 		// First every comment, so a binding's `@mut` is known before its first use.
 		parseProgram(code, 0, { sourceType: SOURCE_TYPE, comments });
+	} catch (_err) {
+		// Not JavaScript the parser reads: left as written.
+		return code;
+	}
+	try {
 		new JavascriptSourceProcessor()
 			.use({
 				[NodeType.Program]: {
@@ -1182,8 +1203,8 @@ const transform = (code, file) => {
 				}
 			})
 			.process(code, { sourceType: SOURCE_TYPE });
-	} catch (_err) {
-		return code;
+	} catch (err) {
+		throw instrumentationError(file, err);
 	}
 	const { contracts } = facts;
 	/** @type {Map<number, number>} */
@@ -1215,19 +1236,8 @@ const transform = (code, file) => {
 			facts,
 			file
 		));
-	} catch (_err) {
-		// What scope analysis cannot read is still instrumented, without bindings.
-		borrows = { conflicts: new Map(), outlived: new Map(), results: new Map() };
-		parameterReferences = new Map();
-		bindingOf = new Map();
-		moves = {
-			moves: new Map(),
-			uses: new Map(),
-			declared: new Map(),
-			assigned: new Map(),
-			passes: new Map(),
-			fieldMoves: new Map()
-		};
+	} catch (err) {
+		throw instrumentationError(file, err);
 	}
 
 	/**
@@ -1571,6 +1581,16 @@ const transform = (code, file) => {
 				}
 				position = site.end(statement);
 			}
+			// In an empty body a closing at the same position would land first.
+			if (borrows && position === site.end(body) - 1) {
+				insertions.push({
+					depth: innerDepth,
+					open: true,
+					position,
+					text: ` ${prologue} ${epilogue} `
+				});
+				return;
+			}
 			insertions.push({
 				depth: innerDepth,
 				open: true,
@@ -1843,10 +1863,11 @@ const transform = (code, file) => {
 			hoisted.length > 0 ? ` let ${hoisted.join(", ")};` : ""
 		} try { `;
 		const after = ` } finally { ${[...dropped].join(" = ")} = void 0; }${braces[1]}`;
-		// In an empty block a closing at the same position would land first.
+		// In an empty block a closing at the same position would land first;
+		// after whatever else opens there, it drops once that has ended.
 		if (open === close) {
 			insertions.push({
-				depth: -Infinity,
+				depth: Infinity,
 				open: true,
 				position: open,
 				text: `${before}${after}`
@@ -2276,8 +2297,8 @@ const transform = (code, file) => {
 		new JavascriptSourceProcessor()
 			.use(visitors)
 			.process(code, { sourceType: SOURCE_TYPE });
-	} catch (_err) {
-		return code;
+	} catch (err) {
+		throw instrumentationError(file, err);
 	}
 	if (insertions.length === 0) return code;
 
@@ -2298,6 +2319,12 @@ const transform = (code, file) => {
 			output.slice(0, insertion.position) +
 			insertion.text +
 			output.slice(insertion.position);
+	}
+	// What the source parsed as must still parse once instrumented.
+	try {
+		parseProgram(output, 0, { sourceType: SOURCE_TYPE });
+	} catch (err) {
+		throw instrumentationError(file, err);
 	}
 	return output;
 };
