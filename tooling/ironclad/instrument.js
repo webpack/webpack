@@ -307,6 +307,63 @@ const baseOf = (site, node) => {
 	return current;
 };
 
+// `==` and `!=` compare objects by identity too.
+const IDENTITY_OPERATORS = new Set(["===", "!==", "==", "!="]);
+// The built-in lookups by identity, and how many leading arguments they compare.
+const IDENTITY_LOOKUPS = new Map([
+	["get", 1],
+	["has", 1],
+	["delete", 1],
+	["indexOf", 1],
+	["lastIndexOf", 1],
+	["includes", 1]
+]);
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} operand an expression
+ * @returns {boolean} whether it can evaluate to a borrowed object
+ */
+const mayBeBorrowed = (site, operand) => {
+	// A sequence is left alone: a wrapper would turn `(a, b)` into two arguments.
+	switch (site.type(operand)) {
+		case NodeType.Literal:
+		case NodeType.TemplateLiteral:
+		case NodeType.UnaryExpression:
+		case NodeType.BinaryExpression:
+		case NodeType.UpdateExpression:
+		case NodeType.SequenceExpression:
+		case NodeType.SpreadElement:
+			return false;
+		case NodeType.Identifier:
+			return site.name(operand) !== "undefined";
+		default:
+			return true;
+	}
+};
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} callee a call's callee
+ * @returns {number} how many leading arguments the call compares by identity
+ */
+const identityArguments = (site, callee) => {
+	if (site.type(callee) !== NodeType.MemberExpression) return 0;
+	if (site.flag(Flag.computed, callee)) return 0;
+	const property = child(site, callee, Field.property);
+	if (site.type(property) !== NodeType.Identifier) return 0;
+	const name = site.name(property);
+	const object = child(site, callee, Field.object);
+	if (
+		name === "is" &&
+		site.type(object) === NodeType.Identifier &&
+		site.name(object) === "Object"
+	) {
+		return 2;
+	}
+	return IDENTITY_LOOKUPS.get(name) || 0;
+};
+
 /**
  * Each name a binding pattern declares: `a`, `{ a, b: [c] }`, `...rest`, `a = 1`.
  * @param {JavascriptPath} site the path
@@ -1466,6 +1523,17 @@ const transform = (code, file) => {
 	};
 
 	/**
+	 * Hands identity the borrowed object instead of its proxy, unless the
+	 * operand cannot be one.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} operand what is compared or looked up
+	 */
+	const unwrapOperand = (site, operand) => {
+		if (!mayBeBorrowed(site, operand)) return;
+		surround(site, operand, `${RUNTIME_GLOBAL}.unwrap(`, ")");
+	};
+
+	/**
 	 * Whether wrapping `node` would cut it out of a `?.` chain: it holds a `?.`
 	 * link of its own and is not the chain's whole expression.
 	 * @param {JavascriptPath} site the path
@@ -1750,6 +1818,25 @@ const transform = (code, file) => {
 		[NodeType.UpdateExpression]: (site) => {
 			checkWrite(site, child(site, site.node, Field.argument));
 		},
+		// Identity sees through a borrow: `a === b`, `switch`, `Object.is` and lookups.
+		[NodeType.BinaryExpression]: (site) => {
+			if (
+				!IDENTITY_OPERATORS.has(
+					/** @type {string} */ (site.textOf(Part.operator))
+				)
+			) {
+				return;
+			}
+			unwrapOperand(site, child(site, site.node, Field.left));
+			unwrapOperand(site, child(site, site.node, Field.right));
+		},
+		[NodeType.SwitchStatement]: (site) => {
+			unwrapOperand(site, child(site, site.node, Field.discriminant));
+		},
+		[NodeType.SwitchCase]: (site) => {
+			const test = child(site, site.node, Field.test);
+			if (test !== 0) unwrapOperand(site, test);
+		},
 		[NodeType.UnaryExpression]: (site) => {
 			if (site.textOf(Part.operator) !== "delete") return;
 			checkWrite(site, child(site, site.node, Field.argument));
@@ -1792,6 +1879,15 @@ const transform = (code, file) => {
 				if (id !== undefined) tagged.push([argument, id]);
 			}
 			const callee = child(site, call, Field.callee);
+			const lookup = identityArguments(site, callee);
+			const callArguments = listOf(site, call, Field.arguments);
+			for (
+				let index = 0;
+				index < Math.min(lookup, callArguments.length);
+				index++
+			) {
+				unwrapOperand(site, callArguments[index]);
+			}
 			const property =
 				site.type(callee) === NodeType.MemberExpression &&
 				!site.flag(Flag.computed, callee)
