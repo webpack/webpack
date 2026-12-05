@@ -337,7 +337,7 @@ var o={a:1,b:2};console.log(function(c){return{x:c.a,y:c.b}}(o));var p={a:1,b:2}
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log({x:1,y:2}),console.log(3);var q={a:1,b:2};console.log(q.a+q.b,q),console.log(function(c){return arguments[0]={a:9},c.a}({a:1,b:2})),console.log(function(c){return c.a=5,c.a+c.b}({a:1,b:2})),console.log(-function(c){return c.a}({a:-1,b:2}));try{console.log(u.a+u.b)}catch(e){console.log("unset")}var u={a:1,b:2};console.log(function(c){return c.a+c.b}({a:1,b:2}));var w={a:1,b:2};console.log(w.a,w.b),console.log(w.a);var x={a:1,b:2};console.log(function(c,d){return c.a+d}(x,x.b));
+console.log({x:1,y:2}),console.log(3);var q={a:1,b:2};console.log(q.a+q.b,q),console.log(function(c){return arguments[0]={a:9},c.a}({a:1,b:2})),console.log(function(c){return c.a=5,c.a+c.b}({a:1,b:2})),console.log(-{a:-1,b:2}.a);try{console.log(u.a+u.b)}catch(e){console.log("unset")}var u={a:1,b:2};console.log(function(c){return c.a+c.b}({a:1,b:2}));var w={a:1,b:2};console.log(w.a,w.b),console.log(w.a);var x={a:1,b:2};console.log(function(c,d){return c.a+d}(x,x.b));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
