@@ -334,7 +334,7 @@ const evaluate = (evaluateModule) => {
 // Brand checks, unlike `instanceof`, hold for objects made in another realm.
 const { types } = require("util");
 
-/** @typedef {"plain" | "map" | "set" | "weakMap" | "weakSet" | "date" | "typedArray"} LendKind */
+/** @typedef {"plain" | "map" | "set" | "weakMap" | "weakSet" | "date" | "typedArray" | "instance"} LendKind */
 
 // What writes to each built-in's internal slots, per the spec; writes to a plain
 // object or array are caught by the traps instead.
@@ -349,12 +349,14 @@ const MUTATING_METHODS = {
 			name.startsWith("set")
 		)
 	),
-	typedArray: new Set(["copyWithin", "fill", "reverse", "set", "sort"])
+	typedArray: new Set(["copyWithin", "fill", "reverse", "set", "sort"]),
+	// A class says which of its methods write, with `@mut this`.
+	instance: new Set()
 };
 
 /**
  * @param {unknown} value candidate
- * @returns {LendKind | null} how a `Proxy` can stand in for it, or null when it cannot
+ * @returns {LendKind | null} how a `Proxy` can stand in for it, or null for no object
  */
 const lendKind = (value) => {
 	if (value === null || typeof value !== "object") return null;
@@ -369,7 +371,7 @@ const lendKind = (value) => {
 	if (types.isWeakSet(value)) return "weakSet";
 	if (types.isDate(value)) return "date";
 	if (types.isTypedArray(value)) return "typedArray";
-	return null;
+	return "instance";
 };
 
 // The array methods that write to their receiver, per the spec.
@@ -391,9 +393,10 @@ const ARRAY_MUTATORS = new Set([
  * through the proxy comes back behind a proxy of the same handler.
  * @param {(target: EXPECTED_OBJECT, method: boolean) => void} recordWrite called with the object written to, and whether a method wrote it
  * @param {(child: EXPECTED_OBJECT) => void} adoptChild called once for each nested proxy handed out
+ * @param {(target: EXPECTED_OBJECT, call: () => unknown) => unknown} callMethod runs a class instance's method on the real object
  * @returns {ProxyHandler<EXPECTED_OBJECT>} the handler
  */
-const createRecordingHandler = (recordWrite, adoptChild) => {
+const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 	/** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT>} */
 	const lentChildren = new WeakMap();
 	/** @type {WeakMap<EXPECTED_OBJECT, Map<string | symbol, unknown>>} */
@@ -472,6 +475,24 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 	const handler = {
 		get(target, key, receiver) {
 			const kind = lendKind(target);
+			if (kind === "instance") {
+				// Methods and accessors run on the real object, so private fields work.
+				const value = Reflect.get(target, key, target);
+				if (
+					typeof value === "function" &&
+					!Object.prototype.hasOwnProperty.call(target, key)
+				) {
+					const method = /** @type {(...args: unknown[]) => unknown} */ (value);
+					return (/** @type {unknown[]} */ ...args) =>
+						callMethod(target, () => method.apply(target, args));
+				}
+				if (lendKind(value) === null) return value;
+				const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
+				if (descriptor && !descriptor.configurable && !descriptor.writable) {
+					return value;
+				}
+				return lendChild(value);
+			}
 			if (kind !== null && kind !== "plain") {
 				// Accessors such as `size` need the real object as `this` too.
 				const value = Reflect.get(target, key, target);
@@ -519,6 +540,14 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 			}
 			return lendChild(value);
 		},
+		set(target, key, value, receiver) {
+			// A class's setter runs on the real object; anything else assigns as usual.
+			if (lendKind(target) !== "instance") {
+				return Reflect.set(target, key, value, receiver);
+			}
+			recordWrite(target, false);
+			return Reflect.set(target, key, value, target);
+		},
 		defineProperty(target, key, descriptor) {
 			recordWrite(target, false);
 			return Reflect.defineProperty(target, key, descriptor);
@@ -546,24 +575,42 @@ const createLoanHandler = (id, argument) => {
 	const loan = loans[id];
 	const readOnly = loan.kind === "borrow";
 	let wrote = false;
+	/**
+	 * @param {EXPECTED_OBJECT} target written to
+	 * @param {boolean} method whether a method wrote it
+	 */
+	const recordWrite = (target, method) => {
+		if (!readOnly) return;
+		// A `&self` method's `&mut self` call, or a field's assignment.
+		loan.mutatedCodes.add(method ? "E0596" : "E0594");
+		if (wrote) return;
+		wrote = true;
+		loan.mutated++;
+	};
 	return createRecordingHandler(
-		(target, method) => {
-			if (!readOnly) return;
-			// A `&self` method's `&mut self` call, or a field's assignment.
-			loan.mutatedCodes.add(method ? "E0596" : "E0594");
-			if (wrote) return;
-			wrote = true;
-			loan.mutated++;
-		},
+		recordWrite,
 		(child) => {
 			lentBy.set(child, readOnly ? SHARED : MUTABLE);
 			loanOf.set(child, id);
 			argumentOf.set(child, argument);
 			loan.lent++;
 			loanRegistry.register(child, id, child);
+		},
+		(target, call) => {
+			if (!readOnly) return call();
+			// A `@mut this` method entered meanwhile is `&mut self` through `&self`.
+			sharedReceivers.push({ target, recordWrite });
+			try {
+				return call();
+			} finally {
+				sharedReceivers.pop();
+			}
 		}
 	);
 };
+
+/** @type {{ target: EXPECTED_OBJECT, recordWrite: (target: EXPECTED_OBJECT, method: boolean) => void }[]} the objects a method is running on through a shared borrow */
+const sharedReceivers = [];
 
 /**
  * A binding a value is moved out of — Rust's `let b = a;` — which may not be
@@ -1324,6 +1371,9 @@ const callArguments = [];
  * @param {string} method the method's name
  */
 const mutableSelf = (self, method) => {
+	for (const receiver of sharedReceivers) {
+		if (receiver.target === self) receiver.recordWrite(receiver.target, true);
+	}
 	let counted = false;
 	for (let index = callArguments.length - 1; index >= 0; index--) {
 		const entry = callArguments[index];
