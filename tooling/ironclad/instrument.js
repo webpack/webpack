@@ -1679,7 +1679,37 @@ const transform = (code, file) => {
 				`${RUNTIME_GLOBAL}.mutableSelf(this, ${JSON.stringify(contract.name)});`
 			);
 		}
-		if (statements.length === 0) return;
+		const body = child(site, node, Field.body);
+		// `(x) => f(x)` drops `x` when its body ends, by a value or a throw; a
+		// parameter a callback captures has no scope flag to wait on here.
+		const conciseDrops =
+			site.type(body) === NodeType.BlockStatement
+				? []
+				: [...(drops.get(`function@${site.start()}`) || [])]
+						.filter(([, drop]) => drop.guards.length === 0)
+						.map(([name]) => name);
+		const dropping =
+			conciseDrops.length > 0
+				? ` finally { ${conciseDrops.join(" = ")} = void 0; }`
+				: "";
+		if (statements.length === 0) {
+			if (dropping === "") return;
+			insertions.push(
+				{
+					depth: ownDepth + 0.5,
+					open: true,
+					position: arrowEnd(code, site),
+					text: " { try { return ("
+				},
+				{
+					depth: ownDepth + 0.5,
+					open: false,
+					position: site.end(),
+					text: `); }${dropping} }`
+				}
+			);
+			return;
+		}
 		// Only a borrow has an end, so only then is the body wrapped to mark it.
 		const prologue = borrows
 			? `const ${CALL_FRAME} = ${RUNTIME_GLOBAL}.enter(); ${statements.join(
@@ -1691,7 +1721,6 @@ const transform = (code, file) => {
 			: "";
 		// Inside the function's own `track(`, around everything its body holds.
 		const innerDepth = ownDepth + 0.5;
-		const body = child(site, node, Field.body);
 		if (site.type(body) === NodeType.BlockStatement) {
 			// After any directive, or `"use strict"` would stop being one.
 			let position = site.start(body) + 1;
@@ -1736,15 +1765,17 @@ const transform = (code, file) => {
 			depth: innerDepth,
 			open: true,
 			position: arrowEnd(code, site),
-			text: ` { ${prologue} return ${handedBack ? handedBack.open : ""}(`
+			text: ` { ${prologue} ${dropping ? "try { " : ""}return ${
+				handedBack ? handedBack.open : ""
+			}(`
 		});
 		insertions.push({
 			depth: innerDepth,
 			open: false,
 			position: site.end(),
 			text: `)${handedBack ? handedBack.close : ""}; ${
-				borrows ? `${epilogue} ` : ""
-			}}`
+				dropping ? `}${dropping} ` : ""
+			}${borrows ? `${epilogue} ` : ""}}`
 		});
 	};
 
@@ -2302,20 +2333,6 @@ const transform = (code, file) => {
 		[NodeType.ArrowFunctionExpression]: (site) => {
 			record(site);
 			lendParameters(site, depth);
-			// `(x) => f(x)` drops `x` once `f(x)` is evaluated.
-			const body = child(site, site.node, Field.body);
-			// A parameter a callback captures has no scope flag to wait on here.
-			const names = [...(drops.get(`function@${site.start()}`) || [])]
-				.filter(([, drop]) => drop.guards.length === 0)
-				.map(([name]) => name);
-			if (site.type(body) !== NodeType.BlockStatement && names.length > 0) {
-				surround(
-					site,
-					body,
-					`${RUNTIME_GLOBAL}.dropped(`,
-					`, ${names.join(" = ")} = void 0)`
-				);
-			}
 		},
 		[NodeType.FunctionDeclaration]: (site) => {
 			lendParameters(site, ++depth);
