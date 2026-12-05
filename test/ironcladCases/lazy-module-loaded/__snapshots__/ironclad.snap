@@ -2,12 +2,12 @@
 
 exports[`ironclad 1`] = `
 "lazy-module-loaded/plugin.js
-  16:13  error  3 objects of 3 allocated here outlived the run with no owner; release them, or mark the value \`@move\` or \`'static\`  leak
+  16:13  warning  3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go  held-by-static
 
-✖ 1 problem (1 error, 0 warnings)
+✖ 1 problem (0 errors, 1 warning)
 
 --details
-leak: 3 objects at 1 site
+held by static: 3 objects at 1 site
 
 function                        parameter  kind        calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 plugin.js:14:19 module.exports  compiler   @borrowMut  3      3       0          -        0          0                -                    ended
@@ -18,5 +18,5 @@ plugin.js:4:21   ArrayExpression          -       1          1                - 
 plugin.js:5:20   NewExpression            -       1          1                -                    loaded
 plugin.js:7:16   NewExpression            -       1          1                -                    loaded
 plugin.js:14:18  ArrowFunctionExpression  -       1          1                -                    loaded
-plugin.js:16:13  ObjectExpression         -       3          3                -                    leak"
+plugin.js:16:13  ObjectExpression         -       3          3                -                    held by static"
 `;
