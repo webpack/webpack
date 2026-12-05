@@ -2068,6 +2068,139 @@ describe("WorkerPool", () => {
 				/exited with code \d+ during sleep/
 			);
 		});
+
+		it("rejects a call when a thread cannot start", async () => {
+			const pool = createThreadPool({ max: 1 });
+			pool._spawn = () => {
+				throw new Error("cannot start");
+			};
+			await expect(pool.run(TARGET, "add", [1, 2])).rejects.toThrow(
+				"cannot start"
+			);
+		});
+
+		it("replaces a thread that reports an error", async () => {
+			const pool = createThreadPool({ max: 1 });
+			await pool.warmup([TARGET], 1);
+			/**
+			 * @param {string} event the thread's event
+			 * @returns {Promise<void>} settled once the pool dropped the thread
+			 */
+			const report = async (event) => {
+				const [worker] = pool._workers;
+				const exited = new Promise((resolve) => {
+					worker.thread.once("exit", resolve);
+				});
+				worker.thread.emit(event, new Error(event));
+				await exited;
+				expect(pool._workers.has(worker)).toBe(false);
+			};
+			await report("messageerror");
+			expect(await pool.run(TARGET, "add", [1, 2])).toBe(3);
+			await report("error");
+			expect(await pool.run(TARGET, "add", [1, 2])).toBe(3);
+		});
+
+		it("answers an rpc call whose result cannot be cloned with an error", async () => {
+			const pool = createThreadPool({ max: 1 });
+			await expect(
+				pool.runJob(TARGET, "rpcAdd", [2, 3], {
+					// @ts-expect-error a function cannot be cloned
+					rpc: () => () => {}
+				})
+			).rejects.toThrow(/could not be cloned|can not be cloned/);
+		});
+
+		describe("calls from a thread with no job", () => {
+			/**
+			 * @returns {Promise<{ pool: WorkerPool, worker: import("../../lib/worker/WorkerPool").PoolWorker, posted: CloneableValue[][] }>} a pool, its thread and what the pool posted to it
+			 */
+			const createIdle = async () => {
+				const pool = createThreadPool({ max: 1 });
+				await pool.warmup([TARGET], 1);
+				const [worker] = pool._workers;
+				/** @type {CloneableValue[][]} */
+				const posted = [];
+				const postMessage = worker.thread.postMessage.bind(worker.thread);
+				worker.thread.postMessage = (
+					/** @type {CloneableValue[]} */ message
+				) => {
+					posted.push(message);
+					postMessage(message);
+				};
+				return { pool, worker, posted };
+			};
+
+			/**
+			 * @param {SharedArrayBuffer} buffer the answer buffer
+			 * @returns {CloneableValue[]} the decoded answer
+			 */
+			const readSync = (buffer) => {
+				const v8 = require("v8");
+				const {
+					SYNC_HEADER_BYTES,
+					SYNC_LENGTH,
+					SYNC_READY,
+					SYNC_STATE
+				} = require("../../lib/worker/protocol");
+
+				const header = new Int32Array(buffer, 0, 2);
+				expect(Atomics.load(header, SYNC_STATE)).toBe(SYNC_READY);
+				return v8.deserialize(
+					Buffer.from(
+						new Uint8Array(buffer, SYNC_HEADER_BYTES, header[SYNC_LENGTH])
+					)
+				);
+			};
+
+			it("answers an rpc call with an error", async () => {
+				const {
+					CHILD_MESSAGE_RPC_RESULT
+				} = require("../../lib/worker/protocol");
+				const { pool, worker, posted } = await createIdle();
+
+				pool._answer(worker, [PARENT_MESSAGE_RPC, 99, 5, "add", [1, 2]]);
+				expect(posted).toHaveLength(1);
+				expect(posted[0].slice(0, 4)).toEqual([
+					CHILD_MESSAGE_RPC_RESULT,
+					99,
+					5,
+					false
+				]);
+				expect(posted[0][5]).toBe("No call in flight");
+				// a fire-and-forget call has no one to answer
+				pool._answer(worker, [PARENT_MESSAGE_RPC, 99, 0, "add", [1, 2]]);
+				expect(posted).toHaveLength(1);
+			});
+
+			it("answers a synchronous call with an error", async () => {
+				const {
+					PARENT_MESSAGE_RPC_SYNC
+				} = require("../../lib/worker/protocol");
+				const { pool, worker } = await createIdle();
+
+				const call = new SharedArrayBuffer(1024);
+				pool._answerSync(worker, [
+					PARENT_MESSAGE_RPC_SYNC,
+					99,
+					call,
+					"add",
+					[]
+				]);
+				expect(readSync(call).slice(0, 1)).toEqual([false]);
+				expect(readSync(call)[2]).toBe("No call in flight");
+
+				const again = new SharedArrayBuffer(1024);
+				pool._answerSync(worker, [
+					PARENT_MESSAGE_RPC_SYNC,
+					99,
+					again,
+					null,
+					null
+				]);
+				expect(readSync(again)[2]).toBe("No synchronous answer is pending");
+			});
+		});
 	});
 
 	describeThreads("WorkerChild", () => {
@@ -2269,6 +2402,243 @@ describe("WorkerPool", () => {
 			child.close();
 			expect(child._rpc.size).toBe(0);
 			await closed(port2);
+		});
+
+		it("reports a module that fails to preload", async () => {
+			const { port2, next } = createChild();
+
+			port2.postMessage([
+				CHILD_MESSAGE_PRELOAD,
+				1,
+				[path.resolve(__dirname, "../fixtures/worker-pool/missing.js")]
+			]);
+			const preloaded = /** @type {CloneableValue[]} */ (await next());
+			expect(preloaded.slice(0, 3)).toEqual([
+				PARENT_MESSAGE_PRELOADED,
+				1,
+				false
+			]);
+			expect(preloaded[4]).toMatch(/Cannot find module/);
+			port2.postMessage([CHILD_MESSAGE_END]);
+			await closed(port2);
+		});
+
+		it("answers a call to a missing export with an error", async () => {
+			const { port2, next } = createChild();
+
+			port2.postMessage([CHILD_MESSAGE_CALL, 2, TARGET, "missing", [], false]);
+			const response = /** @type {ErrorResponseMessage} */ (await next());
+			expect(response[0]).toBe(PARENT_MESSAGE_CLIENT_ERROR);
+			expect(response[3]).toBe(`${TARGET} has no export named missing`);
+			port2.postMessage([CHILD_MESSAGE_END]);
+			await closed(port2);
+		});
+
+		it("answers with an error when the result cannot be cloned", async () => {
+			const { port2, next } = createChild();
+
+			port2.postMessage([
+				CHILD_MESSAGE_CALL,
+				2,
+				TARGET,
+				"returnFunction",
+				[],
+				false
+			]);
+			const response = /** @type {ErrorResponseMessage} */ (await next());
+			expect(response[0]).toBe(PARENT_MESSAGE_CLIENT_ERROR);
+			expect(response[3]).toMatch(/could not be cloned|can not be cloned/);
+			port2.postMessage([CHILD_MESSAGE_END]);
+			await closed(port2);
+		});
+
+		it("rejects an rpc call the main thread failed", async () => {
+			const { encodeError } = require("../../lib/worker/protocol");
+			const { port2, next } = createChild();
+
+			port2.postMessage([
+				CHILD_MESSAGE_CALL,
+				2,
+				TARGET,
+				"rpcAdd",
+				[2, 3],
+				true
+			]);
+			const rpc = /** @type {RpcMessage} */ (await next());
+			port2.postMessage([
+				CHILD_MESSAGE_RPC_RESULT,
+				2,
+				rpc[2],
+				false,
+				...encodeError(new TypeError("main failed"))
+			]);
+			const response = /** @type {ErrorResponseMessage} */ (await next());
+			expect(response[0]).toBe(PARENT_MESSAGE_CLIENT_ERROR);
+			expect(response[2]).toBe("TypeError");
+			expect(response[3]).toBe("main failed");
+			port2.postMessage([CHILD_MESSAGE_END]);
+			await closed(port2);
+		});
+
+		it("ends the thread on a message it cannot handle", async () => {
+			const { port2 } = createChild();
+			/** @type {unknown[]} */
+			const thrown = [];
+			const nextTick = process.nextTick;
+			const spy = jest
+				.spyOn(process, "nextTick")
+				.mockImplementation((fn, ...args) =>
+					nextTick(() => {
+						try {
+							fn(...args);
+						} catch (error) {
+							thrown.push(error);
+						}
+					})
+				);
+			try {
+				port2.postMessage([999]);
+				while (thrown.length === 0) {
+					await new Promise((resolve) => {
+						setTimeout(resolve, 5);
+					});
+				}
+			} finally {
+				spy.mockRestore();
+				port2.close();
+			}
+			expect(String(thrown[0])).toMatch(/Unexpected request.*999/);
+		});
+
+		describe("synchronous rpc", () => {
+			/**
+			 * A child whose port answers a synchronous call at once, as the main
+			 * thread would: the call blocks until the answer is in the buffer.
+			 * @param {(method: string, args: CloneableValue[]) => CloneableValue[]} answer the encoded answer for a call
+			 * @returns {{ context: import("../../lib/worker/protocol").RpcContext, posted: CloneableValue[][] }} the job's context and the calls posted
+			 */
+			const createSyncChild = (answer) => {
+				const v8 = require("v8");
+				const WorkerChild = require("../../lib/worker/WorkerChild");
+				const {
+					PARENT_MESSAGE_RPC_SYNC,
+					SYNC_HEADER_BYTES,
+					SYNC_READY,
+					SYNC_TOO_LARGE
+				} = require("../../lib/worker/protocol");
+
+				/** @type {CloneableValue[][]} */
+				const posted = [];
+				/** @type {Buffer | undefined} */
+				let pending;
+				const port = {
+					on: () => {},
+					/**
+					 * @param {[number, number, SharedArrayBuffer, string | null, CloneableValue[] | null]} message the call
+					 */
+					postMessage: (message) => {
+						expect(message[0]).toBe(PARENT_MESSAGE_RPC_SYNC);
+						posted.push([message[1], message[3], message[4]]);
+						const buffer = message[2];
+						const header = new Int32Array(buffer, 0, 2);
+						const bytes =
+							message[3] === null
+								? /** @type {Buffer} */ (pending)
+								: v8.serialize(
+										answer(
+											message[3],
+											/** @type {CloneableValue[]} */ (message[4])
+										)
+									);
+						header[1] = bytes.length;
+						if (bytes.length > buffer.byteLength - SYNC_HEADER_BYTES) {
+							pending = bytes;
+							Atomics.store(header, 0, SYNC_TOO_LARGE);
+						} else {
+							new Uint8Array(buffer, SYNC_HEADER_BYTES).set(bytes);
+							Atomics.store(header, 0, SYNC_READY);
+						}
+					}
+				};
+				// @ts-expect-error a port answering synchronously, on purpose
+				const child = new WorkerChild(port, 1);
+				return { context: child._createContext(4), posted };
+			};
+
+			it("returns the main thread's answer", () => {
+				const { context, posted } = createSyncChild((method, args) => [
+					true,
+					/** @type {number} */ (args[0]) + /** @type {number} */ (args[1])
+				]);
+				expect(context.callMainSync("add", [2, 3])).toBe(5);
+				// the buffer is reused
+				expect(context.callMainSync("add", [5, 1])).toBe(6);
+				expect(posted).toEqual([
+					[4, "add", [2, 3]],
+					[4, "add", [5, 1]]
+				]);
+			});
+
+			it("throws the main thread's error", () => {
+				const { encodeError } = require("../../lib/worker/protocol");
+				const { context } = createSyncChild(() => [
+					false,
+					...encodeError(new RangeError("main failed"))
+				]);
+				expect(() => context.callMainSync("fail", [])).toThrow(
+					expect.objectContaining({
+						name: "RangeError",
+						message: "main failed"
+					})
+				);
+			});
+
+			it("asks again with a larger buffer for a large answer", () => {
+				const size = 200 * 1024;
+				const { context, posted } = createSyncChild(() => [
+					true,
+					"x".repeat(size)
+				]);
+				expect(
+					/** @type {string} */ (context.callMainSync("large", [])).length
+				).toBe(size);
+				expect(posted).toEqual([
+					[4, "large", []],
+					[4, null, null]
+				]);
+			});
+		});
+
+		it("starts itself on a pool thread", () => {
+			const { WORKER_DATA_KIND } = require("../../lib/worker/protocol");
+			const on = jest.fn();
+			const enableCompileCache = jest.fn(() => {
+				throw new Error("unwritable cache directory");
+			});
+			const env = process.env.NODE_COMPILE_CACHE;
+			const disabled = process.env.NODE_DISABLE_COMPILE_CACHE;
+			delete process.env.NODE_COMPILE_CACHE;
+			delete process.env.NODE_DISABLE_COMPILE_CACHE;
+			try {
+				jest.isolateModules(() => {
+					jest.doMock("worker_threads", () => ({
+						parentPort: { on },
+						workerData: { kind: WORKER_DATA_KIND, workerId: 3 }
+					}));
+					jest.doMock("module", () => ({ enableCompileCache }));
+					require("../../lib/worker/WorkerChild");
+				});
+			} finally {
+				jest.unmock("worker_threads");
+				jest.unmock("module");
+				if (env !== undefined) process.env.NODE_COMPILE_CACHE = env;
+				if (disabled !== undefined) {
+					process.env.NODE_DISABLE_COMPILE_CACHE = disabled;
+				}
+			}
+			// a failing cache only costs the speed-up
+			expect(enableCompileCache).toHaveBeenCalledTimes(1);
+			expect(on).toHaveBeenCalledWith("message", expect.any(Function));
 		});
 
 		it("releases a port that cannot close, so its thread can exit", () => {
