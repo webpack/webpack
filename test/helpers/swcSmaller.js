@@ -72,7 +72,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: collapse_vars/collapse_vars_lvalues_drop_assign",
 			"terser compress: collapse_vars/issue_2364_5",
 			"terser compress: conditionals/cond_7",
-			"terser compress: conditionals/cond_7_1",
 			"terser compress: drop-console/unexpected_side_effects_dropping_console",
 			"terser compress: evaluate/issue_2231_3",
 			"terser compress: functions/function_returning_constant_literal",

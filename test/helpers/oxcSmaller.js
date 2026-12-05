@@ -91,8 +91,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: collapse_vars/collapse_vars_lvalues",
 			"terser compress: collapse_vars/collapse_vars_lvalues_drop_assign",
 			"terser compress: collapse_vars/may_throw_2",
-			"terser compress: conditionals/cond_7_1",
-			"terser compress: conditionals/ifs_6",
 			"terser compress: conditionals/issue_1154",
 			"terser compress: drop-unused/class_used_within_itself_3_var_expname",
 			"terser compress: drop-unused/issue_1715_3",
