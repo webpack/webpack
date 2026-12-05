@@ -2,14 +2,14 @@
 
 exports[`ironclad 1`] = `
 "weak-ref-only/index.js
-  9:13  error  3 objects of 3 allocated here outlived the run with no owner; release them, or mark the value \`@move\` or \`'static\`  leak
+  9:13  warning  3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go  held-by-static
 
-✖ 1 problem (1 error, 0 warnings)
+✖ 1 problem (0 errors, 1 warning)
 
 --details
-leak: 3 objects at 1 site
+held by static: 3 objects at 1 site
 
 site  kind              marker  allocated  alive after run  alive after dispose  verdict
 8:18  ObjectExpression  -       3          0                -                    freed
-9:13  NewExpression     -       3          3                -                    leak"
+9:13  NewExpression     -       3          3                -                    held by static"
 `;
