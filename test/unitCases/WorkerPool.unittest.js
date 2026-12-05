@@ -1058,10 +1058,8 @@ describe("WorkerPool", () => {
 			// An answer the main thread cannot serialize still wakes the thread, with the error
 			expect(
 				await pool.runJob(TARGET, "rpcSyncThrow", [], {
-					// Deliberately not cloneable
-					rpc: /** @type {import("../../lib/worker/WorkerPool").RpcHandler} */ (
-						/** @type {unknown} */ (() => () => {})
-					)
+					// @ts-expect-error deliberately answers with a function, which cannot be cloned
+					rpc: () => () => {}
 				})
 			).toEqual([
 				expect.any(String),

@@ -2,6 +2,7 @@
 
 const path = require("path");
 const { DefinePlugin } = require("../../../../");
+const InternalCompiler = require("../../../../lib/Compiler");
 const WorkerPool = require("../../../../lib/worker/WorkerPool");
 
 /** @import { Compiler, Configuration } from "../../../../" */
@@ -10,10 +11,12 @@ const WorkerPool = require("../../../../lib/worker/WorkerPool");
  * @param {Compiler} compiler the compiler
  * @returns {WorkerPool | undefined} its worker pool
  */
-const getPool = (compiler) =>
-	/** @type {{ _getWorkerPool: () => WorkerPool | undefined }} */ (
-		/** @type {unknown} */ (compiler)
-	)._getWorkerPool();
+const getPool = (compiler) => {
+	if (!(compiler instanceof InternalCompiler)) {
+		throw new Error("the compiler is not one webpack made");
+	}
+	return compiler._getWorkerPool();
+};
 
 /** @type {Configuration} */
 module.exports = {

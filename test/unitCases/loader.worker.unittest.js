@@ -73,11 +73,7 @@ const createContext = (handlers = {}) => {
 			[Symbol("plugin-api")]: () => "symbol-from-main"
 		}
 	};
-	const remote = createRemoteServer(
-		/** @type {Parameters<typeof createRemoteServer>[0]} */ (
-			/** @type {unknown} */ (roots)
-		)
-	);
+	const remote = createRemoteServer(roots);
 	return {
 		context: {
 			workerId: 7,

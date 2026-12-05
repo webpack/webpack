@@ -15943,11 +15943,24 @@ declare interface ImportMetaParserOptionsUnknown {
 	[index: string]: boolean;
 }
 
+/**
+ * Defines the import module callback callback.
+ */
+declare interface ImportModuleCallback<E = any> {
+	(err?: null | Error, exports?: E): void;
+}
+
 declare interface ImportModuleMethod {
+	<E = any>(
+		request: string,
+		options: undefined | ImportModuleOptions,
+		callback: ImportModuleCallback<E>
+	): void;
+	<E = any>(request: string, options?: ImportModuleOptions): Promise<E>;
 	(
 		request: string,
 		options: undefined | ImportModuleOptions,
-		callback: (err?: null | Error, exports?: any) => void
+		callback: ImportModuleCallback<any>
 	): void;
 	(request: string, options?: ImportModuleOptions): Promise<any>;
 }
