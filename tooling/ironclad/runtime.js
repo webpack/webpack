@@ -24,6 +24,8 @@
  * @property {number} allocated times it ran
  * @property {number} finalized times the collector reclaimed what it produced
  * @property {number} extraCalls calls past the first of a `@once` function made here
+ * @property {number} loadAllocated objects made while a module's top-level code ran
+ * @property {number} loadFinalized of those, the ones the collector reclaimed
  */
 
 /**
@@ -167,6 +169,12 @@ const Registry =
 const registry = new Registry((id) => {
 	sites[id].finalized++;
 });
+// What a module allocates while it loads, counted apart from what a run does.
+const loadRegistry = new Registry((id) => {
+	sites[id].loadFinalized++;
+});
+// How many modules are running their top-level code right now.
+let evaluating = 0;
 const loanRegistry = new Registry((id) => {
 	loans[id].released++;
 });
@@ -193,7 +201,9 @@ const defineSite = (descriptor) => {
 		lifetime: descriptor.lifetime,
 		allocated: 0,
 		finalized: 0,
-		extraCalls: 0
+		extraCalls: 0,
+		loadAllocated: 0,
+		loadFinalized: 0
 	});
 	return sites.length - 1;
 };
@@ -235,9 +245,30 @@ const defineLoan = (descriptor) => {
  * @returns {T} `value`, untouched
  */
 const track = (value, id) => {
-	sites[id].allocated++;
+	const site = sites[id];
+	site.allocated++;
 	registry.register(/** @type {object} */ (value), id);
+	if (evaluating > 0) {
+		site.loadAllocated++;
+		loadRegistry.register(/** @type {object} */ (value), id);
+	}
 	return value;
+};
+
+/**
+ * Runs a module's top-level code. What it allocates — directly, or in what it
+ * calls — belongs to the module cache: an implicit `'static`, never a leak.
+ * @template T
+ * @param {() => T} evaluateModule runs the module
+ * @returns {T} what that returns
+ */
+const evaluate = (evaluateModule) => {
+	evaluating++;
+	try {
+		return evaluateModule();
+	} finally {
+		evaluating--;
+	}
 };
 
 // Brand checks, unlike `instanceof`, hold for objects made in another realm.
@@ -921,7 +952,11 @@ const violations = (baseline, stage) => {
 	}
 	for (const [id, site] of sites.entries()) {
 		if (baseline.sites[id] > 0 || site.allocated === 0) continue;
-		const survived = site.allocated - site.finalized;
+		// What a module made while loading is the module cache's.
+		const survived =
+			site.allocated -
+			site.finalized -
+			(site.loadAllocated - site.loadFinalized);
 		/** @type {Rule | null} */
 		let rule = null;
 		let objects = survived;
@@ -1008,22 +1043,40 @@ const bySource = (entry, other) =>
 	entry.column - other.column;
 
 /**
- * @param {AuditResult & { file: string | null }} result what to print; `file` limits it to one file
+ * @param {string | null} scope a file, a directory ending in `/`, or null for all
+ * @param {string} file the file an entry is written in
+ * @returns {boolean} whether the entry is in scope
+ */
+const inFileScope = (scope, file) =>
+	scope === null ||
+	file === scope ||
+	(scope.endsWith("/") && file.startsWith(scope));
+
+/**
+ * @param {AuditResult & { file: string | null }} result what to print; `file` limits it to one file, or to a directory when it ends in `/`
  * @returns {string} the broken rules with their counts, then the borrows and the allocation sites
  */
 const formatAudit = (result) => {
-	const showFile = result.file === null;
 	/**
 	 * @param {Site | Loan | Binding} entry site, loan or binding
 	 * @returns {boolean} whether it is in scope and ran during the audit
 	 */
-	const inScope = (entry) => result.file === null || entry.file === result.file;
+	const inScope = (entry) => inFileScope(result.file, entry.file);
+	/** @type {Set<string>} */
+	const files = new Set();
 	/**
 	 * @param {Site | Loan | Binding} entry site, loan or binding
-	 * @returns {string} where it is written
+	 * @returns {string} where it is written — with its file when there is more than one
 	 */
-	const where = (entry) =>
-		`${showFile ? `${entry.file}:` : ""}${entry.line}:${entry.column}`;
+	const where = (entry) => {
+		const scope = result.file;
+		const file =
+			scope !== null && scope.endsWith("/")
+				? entry.file.slice(scope.length)
+				: entry.file;
+		const named = scope === null || files.size > 1;
+		return `${named ? `${file}:` : ""}${entry.line}:${entry.column}`;
+	};
 
 	const shownLoans = loans
 		.filter(
@@ -1060,6 +1113,9 @@ const formatAudit = (result) => {
 		const rules = rulesByEntry.get(entry) || [];
 		rules.push(violation.rule);
 		rulesByEntry.set(entry, rules);
+	}
+	for (const entry of [...shownLoans, ...shownSites, ...rulesByEntry.keys()]) {
+		files.add(entry.file);
 	}
 
 	/** @type {string[]} */
@@ -1174,7 +1230,13 @@ const formatAudit = (result) => {
 						result.afterDispose === null
 							? "-"
 							: String(result.afterDispose[id]),
-						rules ? rules.join(", ") : left === 0 ? "freed" : "alive"
+						rules
+							? rules.join(", ")
+							: left === 0
+								? "freed"
+								: left <= site.loadAllocated - site.loadFinalized
+									? "loaded"
+									: "alive"
 					];
 				})
 			])
@@ -1228,7 +1290,9 @@ const describeViolation = ({ site, binding, loan, rule, objects }) => {
 				return `${plural(objects, "object")} moved into ${callee} as ${parameter} ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}, and the caller must not keep ${objects === 1 ? "it" : "them"}`;
 		}
 	}
-	const where = site ? `of ${site.allocated} allocated here` : "";
+	const where = site
+		? `of ${site.allocated - site.loadAllocated} allocated here`
+		: "";
 	switch (rule) {
 		case "leak":
 			return `${plural(objects, "object")} ${where} outlived the run with no owner; release ${objects === 1 ? "it" : "them"}, or mark the value \`@move\` or \`'static\``;
@@ -1281,7 +1345,7 @@ const describeBinding = (binding, rule, count) => {
 
 /**
  * ESLint's stylish layout: problems grouped by file, one line each.
- * @param {AuditResult & { file: string | null }} result what to print; `file` limits it to one file
+ * @param {AuditResult & { file: string | null }} result what to print; `file` limits it to one file, or to a directory when it ends in `/`
  * @returns {string} the problems, or an empty string when there are none
  */
 const formatProblems = (result) => {
@@ -1289,8 +1353,7 @@ const formatProblems = (result) => {
 	const byFile = new Map();
 	for (const violation of result.violations) {
 		const entry = violation.site || violation.loan || violation.binding;
-		if (!entry || (result.file !== null && entry.file !== result.file))
-			continue;
+		if (!entry || !inFileScope(result.file, entry.file)) continue;
 		const problems = byFile.get(entry.file) || [];
 		problems.push({
 			line: entry.line,
@@ -1348,6 +1411,7 @@ module.exports = {
 	defineLoan,
 	defineSite,
 	enter,
+	evaluate,
 	formatAudit,
 	formatProblems,
 	leave,

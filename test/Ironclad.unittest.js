@@ -324,27 +324,50 @@ describeOnNode("ironclad/lifetimes", () => {
 
 	/** @typedef {import("../tooling/ironclad/runtime").Owner} Fixture */
 
+	/** @type {Map<string, { exports: EXPECTED_ANY }>} */
+	const loadedModules = new Map();
+
 	/**
-	 * @param {string} file case entry, as reported
-	 * @returns {Fixture} its exports, with every allocation tracked
+	 * Loads a case's module the way the `require` hook does: instrumented, its
+	 * top-level code run as a module load, and its own `./` requires likewise.
+	 * @param {string} file module, relative to the cases, as reported
+	 * @returns {{ exports: EXPECTED_ANY }} its module record
 	 */
 	const load = (file) => {
+		const cached = loadedModules.get(file);
+		if (cached) return cached;
 		const code = fs.readFileSync(path.join(CASES, file), "utf8");
-		const loaded = { exports: /** @type {Fixture} */ ({ run: () => {} }) };
-		vm.compileFunction(instrument.transform(code, file), [
-			"module",
-			"exports",
-			"require",
-			"__ironclad"
-		])(loaded, loaded.exports, require, ironcladRuntime);
-		return loaded.exports;
+		const loaded = { exports: {} };
+		loadedModules.set(file, loaded);
+		/**
+		 * @param {string} request what the module requires
+		 * @returns {EXPECTED_ANY} its exports
+		 */
+		const requireFromCase = (request) =>
+			request.startsWith("./")
+				? load(
+						path.join(path.dirname(file), request).replace(/(\.js)?$/, ".js")
+					).exports
+				: require(request);
+		ironcladRuntime.evaluate(() =>
+			vm.compileFunction(instrument.transform(code, file), [
+				"module",
+				"exports",
+				"require",
+				"__ironclad"
+			])(loaded, loaded.exports, requireFromCase, ironcladRuntime)
+		);
+		return loaded;
 	};
 
 	for (const name of fs.readdirSync(CASES).sort()) {
 		it(name, async () => {
 			const file = `${name}/index.js`;
-			const result = await ironcladRuntime.audit(load(file));
-			const scoped = { ...result, file };
+			const result = await ironcladRuntime.audit(
+				/** @type {Fixture} */ (load(file).exports)
+			);
+			// The case's directory, so modules it requires are reported too.
+			const scoped = { ...result, file: `${name}/` };
 			matchKindSnapshot(
 				path.join(CASES, name),
 				"ironclad",
