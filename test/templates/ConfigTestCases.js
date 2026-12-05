@@ -520,19 +520,17 @@ const describeCases = (config) => {
 												allModules
 											).some((m) => m.type !== "cached modules" && !m.cached)
 										) {
-											return done(
-												new Error(
-													`Some modules were not cached:\n${
-														/** @type {Stats} */ (stats).toString(
-															{
-																all: false,
-																modules: true,
-																modulesSpace: 100
-															}
-														)
-													}`
-												)
+											const uncached = new Error(
+												`Some modules were not cached:\n${
+													/** @type {Stats} */ (stats).toString({
+														all: false,
+														modules: true,
+														modulesSpace: 100
+													})
+												}`
 											);
+											// Closed first, as `closeAfterFatalError` explains.
+											return compiler.close(() => done(uncached));
 										}
 									}
 									// Check after close: the disk cache is stored during close,
