@@ -1,12 +1,10 @@
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
-const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../../../../../");
+const { minifyEmittedAssets } = require("../../../../helpers/minimizerCases");
 const offers = require("./offers");
 
-/** @import { Configuration, WebpackPluginInstance } from "../../../../../" */
+/** @import { Configuration } from "../../../../../" */
 /** @import { BasicMinimizerImplementation, MinimizeFunctionHelpers } from "minimizer-webpack-plugin" */
 /** @typedef {BasicMinimizerImplementation<Record<string, unknown>> & MinimizeFunctionHelpers} MinifyFunction */
 /**
@@ -96,47 +94,28 @@ const RUNS = {
 	}
 };
 
-/** @type {WebpackPluginInstance} */
-const emitInputs = {
-	apply(compiler) {
-		compiler.hooks.compilation.tap("Test", (compilation) => {
-			compilation.hooks.processAssets.tap(
-				{
-					name: "emit-inputs",
-					stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL
-				},
-				() => {
-					for (const name of Object.keys(RUNS)) {
-						compilation.emitAsset(
-							`${name}.css`,
-							new webpack.sources.RawSource(
-								fs.readFileSync(path.join(__dirname, RUNS[name].input), "utf8")
-							)
-						);
-					}
-				}
-			);
-		});
-	}
-};
-
 /** @type {Configuration} */
 module.exports = {
 	mode: "production",
 	devtool: "source-map",
 	optimization: {
 		minimize: true,
-		minimizer: Object.keys(RUNS).map((name) => {
-			const { minimizerOptions, svg } = RUNS[name];
-			const beside = svg === undefined ? [] : [svgMinimizer(name, svg)];
-			return new MinimizerPlugin({
-				test: new RegExp(`^${name}\\.css$`),
-				// Keep coverage counters in the process running the tests.
-				parallel: false,
-				minify: [webpack.css.cssMinify, ...beside],
-				minimizerOptions: [minimizerOptions, ...beside.map(() => ({}))]
-			});
-		})
-	},
-	plugins: [emitInputs]
+		minimizer: [
+			minifyEmittedAssets(
+				__dirname,
+				Object.keys(RUNS).map((name) => {
+					const { input, minimizerOptions, svg } = RUNS[name];
+					const beside = svg === undefined ? [] : [svgMinimizer(name, svg)];
+					return {
+						name: `${name}.css`,
+						input,
+						minimizer: {
+							minify: [webpack.css.cssMinify, ...beside],
+							minimizerOptions: [minimizerOptions, ...beside.map(() => ({}))]
+						}
+					};
+				})
+			)
+		]
+	}
 };

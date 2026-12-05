@@ -1,11 +1,9 @@
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
-const MinimizerPlugin = require("minimizer-webpack-plugin");
-const webpack = require("../../../../");
+const webpack = require("../../../../../");
+const { minifyEmittedAssets } = require("../../../../helpers/minimizerCases");
 
-/** @import { Compiler, Configuration } from "../../../../" */
+/** @import { Configuration } from "../../../../../" */
 
 const { htmlMinify } = webpack.html;
 
@@ -49,38 +47,18 @@ const PAGES = [
 	}
 ];
 
-const minifyPages = {
-	/**
-	 * What each page's renderer was offered, by asset.
-	 * @type {Record<string, string[]>}
-	 */
-	offers: {},
-	/**
-	 * Emits every page and minifies each with options of its own.
-	 * @param {Compiler} compiler the compiler
-	 */
-	apply(compiler) {
-		compiler.hooks.thisCompilation.tap("minify-pages", (compilation) => {
-			compilation.hooks.processAssets.tap(
-				{
-					name: "minify-pages",
-					stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL
-				},
-				() => {
-					for (const { name, input } of PAGES) {
-						compilation.emitAsset(
-							name,
-							new webpack.sources.RawSource(
-								fs.readFileSync(path.join(__dirname, input), "utf8")
-							)
-						);
-					}
-				}
-			);
-		});
-		for (const { name, options } of PAGES) {
+/**
+ * What each page's renderer was offered, by asset.
+ * @type {Record<string, string[]>}
+ */
+const offers = {};
+
+const minifyPages = Object.assign(
+	minifyEmittedAssets(
+		__dirname,
+		PAGES.map(({ name, input, options }) => {
 			// One log across every compiler this configuration builds.
-			const log = this.offers[name] || (this.offers[name] = []);
+			const log = offers[name] || (offers[name] = []);
 			// Bare of `getEmbeddedTypes`, so the plugin hands the page's renderer
 			// on rather than its own. A run the persistent cache answers calls
 			// nothing, so only a run that minifies empties the log.
@@ -89,16 +67,19 @@ const minifyPages = {
 				log.length = 0;
 				return htmlMinify(page, map, given, extractComments);
 			};
-			new MinimizerPlugin({
-				test: new RegExp(`^${name.replace(/\./g, "\\.")}$`),
-				parallel: false,
-				extractComments: false,
-				minify,
-				minimizerOptions: options(log)
-			}).apply(compiler);
-		}
-	}
-};
+			return {
+				name,
+				input,
+				minimizer: {
+					extractComments: false,
+					minify,
+					minimizerOptions: options(log)
+				}
+			};
+		})
+	),
+	{ offers }
+);
 
 /** @type {Configuration} */
 module.exports = {

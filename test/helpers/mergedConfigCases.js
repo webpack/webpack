@@ -2,8 +2,9 @@
 
 /**
  * Runs every directory inside a config case as a case of its own: each keeps
- * its `webpack.config.js`, `test.config.js` and `test.filter.js`, builds into
- * an output directory of its own and has its test titles prefixed by its name.
+ * its `webpack.config.js`, `test.config.js`, `test.filter.js`, `errors.js` and
+ * `warnings.js`, builds into an output directory of its own and has its test
+ * titles prefixed by its name.
  */
 
 const fs = require("fs");
@@ -11,6 +12,7 @@ const path = require("path");
 
 /** @import { Configuration } from "../../" */
 /** @import { CliEnv } from "./prepareOptions.js" */
+/** @import { Expected, ExpectationModule } from "./checkArrayExpectation.js" */
 
 /** @typedef {(title: string, fn?: jest.ProvidesCallback, timeout?: number) => void} ItFn */
 // The module scope a bundle runs in, as the runner hands it to `moduleScope`.
@@ -32,7 +34,12 @@ const HOOKS = ["afterExecute", "findBundle", "moduleScope"];
 /**
  * A part's own files the merge does not read; a part holding one throws.
  */
-const UNREAD = ["errors.js", "warnings.js", "infrastructure-log.js"];
+const UNREAD = ["infrastructure-log.js"];
+
+/**
+ * The expectation files a part may keep, read by the merged case's own.
+ */
+const EXPECTATIONS = ["errors.js", "warnings.js"];
 
 /**
  * @typedef {object} Part
@@ -114,6 +121,13 @@ const webpackConfigOf = (caseDir) => async (env, argv) => {
 						: ".js"
 				}`;
 			}
+			// Names the compiler, so the stats name the part in `compilerPath`.
+			if (
+				!options.name &&
+				EXPECTATIONS.some((file) => fs.existsSync(path.join(part.dir, file)))
+			) {
+				options.name = list.length === 1 ? part.name : `${part.name}-${index}`;
+			}
 			owners.set(options, { part, index, all: list });
 			all.push(options);
 		}
@@ -192,4 +206,38 @@ const testConfigOf = () => ({
 	}
 });
 
-module.exports = { testConfigOf, webpackConfigOf };
+/**
+ * The merged case's `errors.js` or `warnings.js`: every part's own, each entry
+ * matching only what that part's compilers report.
+ * @param {"errors" | "warnings"} kind which expectation file to merge
+ * @returns {(options: Configuration | Configuration[]) => Expected[]} the expectations
+ */
+const expectationsOf = (kind) => (options) => {
+	/** @type {Expected[]} */
+	const expected = [];
+	/** @type {Set<Part>} */
+	const done = new Set();
+	for (const one of Array.isArray(options) ? options : [options]) {
+		const owner = owners.get(one);
+		if (owner === undefined || done.has(owner.part)) continue;
+		const { part, all } = owner;
+		done.add(part);
+		const file = path.join(part.dir, `${kind}.js`);
+		if (!fs.existsSync(file)) continue;
+
+		/** @type {ExpectationModule} */
+		const expectation = require(file);
+
+		const own =
+			typeof expectation === "function"
+				? expectation(all.length === 1 ? all[0] : all)
+				: expectation;
+		const compilerPath = new RegExp(
+			`^${part.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:-\\d+)?$`
+		);
+		for (const entry of own) expected.push([entry, { compilerPath }]);
+	}
+	return expected;
+};
+
+module.exports = { expectationsOf, testConfigOf, webpackConfigOf };

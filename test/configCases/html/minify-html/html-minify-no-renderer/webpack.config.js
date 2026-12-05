@@ -1,11 +1,9 @@
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
-const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../../../../../");
+const { minifyEmittedAssets } = require("../../../../helpers/minimizerCases");
 
-/** @import { Compiler, Configuration } from "../../../../../" */
+/** @import { Configuration } from "../../../../../" */
 
 const { htmlMinify } = webpack.html;
 
@@ -40,56 +38,25 @@ const PAGES = {
 	]
 };
 
-/**
- * @param {string[]} pages the pages it minifies
- * @returns {RegExp} what matches exactly those
- */
-const only = (pages) =>
-	new RegExp(
-		`^(?:${pages.map((page) => page.replace(/\./g, "\\.")).join("|")})$`
-	);
-
-const minifyPages = {
-	pages: [...PAGES.plain, ...PAGES.conditional],
-	/**
-	 * Emits every page and minifies it with no renderer.
-	 * @param {Compiler} compiler the compiler
-	 */
-	apply(compiler) {
-		compiler.hooks.thisCompilation.tap("minify-pages", (compilation) => {
-			compilation.hooks.processAssets.tap(
-				{
-					name: "minify-pages",
-					stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL
-				},
-				() => {
-					for (const name of this.pages) {
-						compilation.emitAsset(
-							name,
-							new webpack.sources.RawSource(
-								fs.readFileSync(path.join(__dirname, name), "utf8")
-							)
-						);
-					}
-				}
-			);
-		});
-		new MinimizerPlugin({
-			test: only(PAGES.plain),
-			parallel: false,
-			extractComments: false,
-			minify,
-			minimizerOptions: {}
-		}).apply(compiler);
-		new MinimizerPlugin({
-			test: only(PAGES.conditional),
-			parallel: false,
-			extractComments: false,
-			minify,
-			minimizerOptions: { minifyConditionalComments: true }
-		}).apply(compiler);
-	}
-};
+const minifyPages = Object.assign(
+	minifyEmittedAssets(__dirname, [
+		...PAGES.plain.map((name) => ({
+			name,
+			input: name,
+			minimizer: { extractComments: false, minify, minimizerOptions: {} }
+		})),
+		...PAGES.conditional.map((name) => ({
+			name,
+			input: name,
+			minimizer: {
+				extractComments: false,
+				minify,
+				minimizerOptions: { minifyConditionalComments: true }
+			}
+		}))
+	]),
+	{ pages: [...PAGES.plain, ...PAGES.conditional] }
+);
 
 /** @type {Configuration} */
 module.exports = {

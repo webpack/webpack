@@ -1,12 +1,10 @@
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
-const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../../../../../");
+const { minifyEmittedAssets } = require("../../../../helpers/minimizerCases");
 const calls = require("./calls");
 
-/** @import { Configuration, WebpackPluginInstance } from "../../../../../" */
+/** @import { Configuration } from "../../../../../" */
 /** @import { ExtractCommentsOptions } from "minimizer-webpack-plugin" */
 
 /**
@@ -171,47 +169,25 @@ const RUNS = {
 	"open-block": { input: "open-block.css", extractComments: true }
 };
 
-/** @type {WebpackPluginInstance} */
-const emitInputs = {
-	apply(compiler) {
-		compiler.hooks.compilation.tap("Test", (compilation) => {
-			compilation.hooks.processAssets.tap(
-				{
-					name: "emit-inputs",
-					stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL
-				},
-				() => {
-					for (const name of Object.keys(RUNS)) {
-						compilation.emitAsset(
-							`${name}.css`,
-							new webpack.sources.RawSource(
-								fs.readFileSync(path.join(__dirname, RUNS[name].input), "utf8")
-							)
-						);
-					}
-				}
-			);
-		});
-	}
-};
-
 /** @type {Configuration} */
 module.exports = {
 	mode: "production",
 	devtool: "source-map",
 	optimization: {
 		minimize: true,
-		minimizer: Object.keys(RUNS).map(
-			(name) =>
-				new MinimizerPlugin({
-					test: new RegExp(`^${name}\\.css$`),
-					// Keep coverage counters in the process running the tests.
-					parallel: false,
-					minify: webpack.css.cssMinify,
-					minimizerOptions: RUNS[name].minimizerOptions || {},
-					extractComments: RUNS[name].extractComments
-				})
-		)
-	},
-	plugins: [emitInputs]
+		minimizer: [
+			minifyEmittedAssets(
+				__dirname,
+				Object.keys(RUNS).map((name) => ({
+					name: `${name}.css`,
+					input: RUNS[name].input,
+					minimizer: {
+						minify: webpack.css.cssMinify,
+						minimizerOptions: RUNS[name].minimizerOptions || {},
+						extractComments: RUNS[name].extractComments
+					}
+				}))
+			)
+		]
+	}
 };
