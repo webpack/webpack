@@ -9628,6 +9628,7 @@ type Effect = EffectUse | EffectBasic;
  */
 declare interface EffectBasic {
 	type: string;
+	hasDependency?: boolean;
 
 	/**
 	 * the rule's value of the setting the effect is named for
@@ -9661,6 +9662,7 @@ declare interface EffectData {
  */
 declare interface EffectUse {
 	type: EffectUseType;
+	hasDependency?: boolean;
 	value: {
 		loader: string;
 		options?: null | string | { [index: string]: any };

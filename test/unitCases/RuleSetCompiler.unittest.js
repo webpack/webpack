@@ -2,6 +2,8 @@
 
 const path = require("path");
 const RuleSetCompiler = require("../../lib/rules/RuleSetCompiler");
+const BasicEffectRulePlugin = require("../../lib/rules/BasicEffectRulePlugin");
+const BasicMatcherRulePlugin = require("../../lib/rules/BasicMatcherRulePlugin");
 
 describe("RuleSetCompiler.hasRuleForResource", () => {
 	/**
@@ -416,5 +418,50 @@ describe("RuleSetCompiler regexp conditions", () => {
 		expect(fn("a")).toBe(true);
 		expect(fn("a")).toBe(true);
 		expect(fn(/** @type {EXPECTED_ANY} */ (undefined))).toBe(false);
+	});
+});
+describe("RuleSetCompiler dependency effects", () => {
+	const createCompiler = () =>
+		new RuleSetCompiler([
+			new BasicMatcherRulePlugin("dependency"),
+			new BasicEffectRulePlugin("type")
+		]);
+
+	it("tracks dependency conditions on matching effects", () => {
+		const compiler = createCompiler();
+		const { exec } = compiler.compile([
+			{ dependency: "url", type: "asset/resource" },
+			{ type: "javascript/auto" }
+		]);
+
+		const effects = exec({ dependency: "url" });
+
+		expect(effects).toEqual([
+			{ type: "type", value: "asset/resource", hasDependency: true },
+			{ type: "type", value: "javascript/auto" }
+		]);
+	});
+
+	it("does not track a non-matching dependency condition", () => {
+		const compiler = createCompiler();
+		const { exec } = compiler.compile([
+			{ dependency: "import", type: "asset/resource" }
+		]);
+
+		expect(exec({ dependency: "url" })).toEqual([]);
+	});
+
+	it("tracks dependency conditions in nested rules", () => {
+		const compiler = createCompiler();
+		const { exec } = compiler.compile([
+			{
+				dependency: "url",
+				rules: [{ type: "asset/resource" }]
+			}
+		]);
+
+		expect(exec({ dependency: "url" })).toEqual([
+			{ type: "type", value: "asset/resource", hasDependency: true }
+		]);
 	});
 });
