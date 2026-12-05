@@ -203,5 +203,5 @@ Object.assign(globalThis,{a:"3",b:{valueOf:()=>2},c:-0,y:1,o:{f:()=>"4"}});conso
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-Object.assign(globalThis,{a:"3",b:{valueOf:()=>2},c:-0,y:1,o:{f:()=>"4"}}),console.log(+a,+b,+c,1/+c,1/+c),console.log(y+ +a,(+a).toFixed(1),+-a,+a*y,y*+a),console.log(y-+a,(+a)**2,2**+a,+o.f(),+o.f),console.log(+a,(y|0)*1,(y>>>0)/1,+!a,-+a,+a),console.log(y*+c,y*(+a*y*1),`${+a}`,y?+b:+c);
+Object.assign(globalThis,{a:"3",b:{valueOf:()=>2},c:-0,y:1,o:{f:()=>"4"}}),console.log(+a,+b,+c,1/c,1/c),console.log(y+ +a,(+a).toFixed(1),+-a,+a*y,y*+a),console.log(y-+a,(+a)**2,2**+a,+o.f(),+o.f),console.log(+a,(y|0)*1,(y>>>0)/1,+!a,-+a,+a),console.log(y*+c,y*(+a*y*1),`${+a}`,y?+b:+c);
 ```

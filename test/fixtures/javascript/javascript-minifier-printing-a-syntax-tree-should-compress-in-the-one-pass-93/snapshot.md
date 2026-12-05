@@ -192,5 +192,5 @@ function g(a,b){var c=(a<b)-1,d=(1>>>0)-1,e=1+"s"-1,h=1n+1n-1n,i=1+2-1,j=a+1-1,k
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function g(n,a){n+1-1,+n-1,a++-1,-(n+1),(n=1),(n+=1)-1}
+function g(n,a){n+1-1,n-1,a++-1,-(n+1),(n=1),(n+=1)-1}
 ```
