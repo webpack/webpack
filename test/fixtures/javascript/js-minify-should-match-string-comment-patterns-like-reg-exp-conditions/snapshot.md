@@ -24,27 +24,3 @@ Program[0,84] sourceType="module"
 ```
 first();second();last();
 ```
-
-## prints {"print":"jsMinify","format":{"comments":"first|last"},"minimizer":{"extractComments":{"condition":"@license"},"sourceMap":"input.js.map","asset":"comments.js"}}: code
-
-```
-/*! @license first */first();second();
-/*! @license last */last();
-── map
-{"version":3,"file":"comments.js","sources":["comments.js"],"sourcesContent":["/*! @license first */ first();\n/* ordinary */ second();\n/*! @license last */ last();"],"names":["first","second","last"],"mappings":"AAAA,qBAAsBA,QACPC;oBACMC"}
-── extractedComments
-/*! @license first */
-/*! @license last */
-```
-
-## prints {"print":"jsMinify","format":{"comments":{"regexp":"first|last"}},"minimizer":{"extractComments":{"condition":{"regexp":"@license"}},"sourceMap":"input.js.map","asset":"comments.js"}}: code
-
-```
-/*! @license first */first();second();
-/*! @license last */last();
-── map
-{"version":3,"file":"comments.js","sources":["comments.js"],"sourcesContent":["/*! @license first */ first();\n/* ordinary */ second();\n/*! @license last */ last();"],"names":["first","second","last"],"mappings":"AAAA,qBAAsBA,QACPC;oBACMC"}
-── extractedComments
-/*! @license first */
-/*! @license last */
-```

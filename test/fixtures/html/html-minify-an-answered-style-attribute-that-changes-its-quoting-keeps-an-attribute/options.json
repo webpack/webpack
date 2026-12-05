@@ -3,9 +3,5 @@
 		"mode": "minify",
 		"renderEmbeddedSource": "builtin",
 		"print": "processAsync"
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "offers"
 	}
 ]

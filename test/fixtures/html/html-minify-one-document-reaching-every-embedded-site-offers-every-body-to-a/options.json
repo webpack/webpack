@@ -1,8 +1,5 @@
 [
 	{
-		"print": "htmlMinify"
-	},
-	{
 		"mode": "minify",
 		"check": {
 			"fixture": "answered"

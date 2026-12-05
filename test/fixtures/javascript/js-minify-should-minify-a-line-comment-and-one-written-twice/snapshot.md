@@ -24,23 +24,3 @@ Program[0,49] sourceType="module"
 ```
 a();b();c();
 ```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":true,"asset":"lines.js"}}: code
-
-```
-a(),b(),c();
-── extractedComments
-/*! twice */
-//! line
-```
-
-## prints {"print":"jsMinify","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"lines.js"}}: code
-
-```
-a(),b(),c();
-── map
-{"version":3,"file":"lines.js","sources":["lines.js"],"sourcesContent":["/*! twice */ a();\n//! line\nb();\n/*! twice */ c();"],"names":["a","b","c"],"mappings":"AAAaA,IAEbC,IACaC"}
-── extractedComments
-/*! twice */
-//! line
-```

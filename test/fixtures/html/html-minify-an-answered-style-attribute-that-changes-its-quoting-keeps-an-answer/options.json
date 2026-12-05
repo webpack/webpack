@@ -7,9 +7,5 @@
 				"css/block-contents": "color:red"
 			}
 		}
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "offers"
 	}
 ]

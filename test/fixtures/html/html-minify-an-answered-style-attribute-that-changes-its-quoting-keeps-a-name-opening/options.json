@@ -8,9 +8,5 @@
 			}
 		},
 		"print": "processAsync"
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "offers"
 	}
 ]

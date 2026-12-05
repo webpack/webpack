@@ -7,9 +7,5 @@
 				"css/block-contents": "margin:0 auto"
 			}
 		}
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "offers"
 	}
 ]

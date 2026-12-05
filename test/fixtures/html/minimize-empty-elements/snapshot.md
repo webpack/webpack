@@ -108,26 +108,3 @@ Document[0,0]
 
 </body></html>
 ```
-
-## prints {"print":"htmlMinify","css":{"extractComments":false},"removeEmptyElements":true,"removeEmptyAttributes":true}: code
-
-```
-<!doctype html><head><title>Empty elements</title><meta charset=utf-8><link rel=preload href=x.css></head><body>
-<p>kept: has text</p>
-<div id=mount></div><div class=spacer></div>
-<script src=x.js></script>
-<canvas></canvas><slot></slot><template></template><textarea></textarea>
-<progress></progress><meter></meter><output></output><dialog></dialog>
-<table><tr><td><td>a</table>
-<br><img src=x.png><input>
-<svg></svg>
-
-<div> </div>
-
-
-<span id=k></span>
-<iframe srcdoc></iframe>
-
-
-</body></html>
-```

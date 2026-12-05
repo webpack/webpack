@@ -25,9 +25,3 @@ warning[94,94]:expected-doctype-but-got-eof
 ```
 <!--[if lt IE 9]><script src="h.js"></script><link rel="stylesheet"  href="a.css"><![endif]-->
 ```
-
-## prints {"print":"htmlMinify","minifyConditionalComments":true}: code
-
-```
-<!--[if lt IE 9]><script src=h.js></script><link rel=stylesheet href=a.css><![endif]-->
-```

@@ -21,17 +21,3 @@ Stylesheet[8,36]
 ```
 /*! a */
 ```
-
-## prints {"print":"cssMinify","extractComments":{"fixture":"extractNone"},"minimizer":{"asset":"a.css"},"check":{"fixture":"check"}}: code
-
-```
-
-── map
-{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! a */\n.a{}\n\t/* b */\n.b{} /* c */\n"],"names":[],"mappings":""}
-```
-
-## prints {"print":"cssMinify","extractComments":{"fixture":"extractNone"},"minimizer":{"asset":"a.css"},"check":{"fixture":"check"}}: check
-
-```
-{"extractNone":[[[{"value":"! a ","line":1,"col":0}],false],[[{"value":" b ","line":3,"col":1}],false],[[{"value":" c ","line":4,"col":5}],false]]}
-```

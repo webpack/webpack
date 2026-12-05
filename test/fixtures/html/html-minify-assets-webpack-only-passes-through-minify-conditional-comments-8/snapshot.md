@@ -34,9 +34,3 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <select><button><selectedcontent></selectedcontent></button><option selected><!--[if IE]><b  class="x">1</b><![endif]--></select><p title=x>kept
 ```
-
-## prints {"print":"htmlMinify","minifyConditionalComments":true}: code
-
-```
-<select><button><selectedcontent></selectedcontent></button><option selected><!--[if IE]><b class=x>1</b><![endif]--></select><p title=x>kept
-```

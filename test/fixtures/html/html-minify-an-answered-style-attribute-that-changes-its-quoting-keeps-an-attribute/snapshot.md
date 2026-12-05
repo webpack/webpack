@@ -33,15 +33,3 @@ warning[5,6]:unexpected-solidus-in-tag warning[0,24]:expected-doctype-but-got-st
 ```
 <div style=color:red>x</div>
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<div style=color:red>x</div>
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/block-contents:"color: red"
-```

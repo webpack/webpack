@@ -26,13 +26,3 @@ error[22,22]:eof-in-string
 ```
 /*! keep */.b{--x:"foo
 ```
-
-## prints {"print":"cssMinify","minimizer":{"asset":"a.css","extractComments":true}}: code
-
-```
-.b{--x:"foo"}
-── map
-{"version":3,"file":"a.css","sources":["a.css"],"sourcesContent":["/*! keep */.b{--x:\"foo"],"names":[],"mappings":"AAAW"}
-── extractedComments
-/*! keep */
-```

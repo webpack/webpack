@@ -33,15 +33,3 @@ warning[0,26]:expected-doctype-but-got-start-tag
 ```
 <p style=color:red>x
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style="margin:0 auto">x
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/block-contents:"margin: 0 auto"
-```

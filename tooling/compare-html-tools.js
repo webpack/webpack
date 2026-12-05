@@ -1422,6 +1422,13 @@ const EXPECTED = [
 	},
 	{
 		relation: "agreement",
+		contains: "/select[1]/button[1]: parse5",
+		source:
+			"html/minify-html/html-minify-no-renderer/conditional-in-select.html",
+		why: "a customizable `<select>` keeps its `<button>`; parse5 8 predates customizable selects, so it drops the button and joins the text around it"
+	},
+	{
+		relation: "agreement",
 		contains: "select[1]/noscript[1]: parse5 nothing, tool <html:noscript>",
 		source: "Noscript",
 		why: "a `noscript` in a `select` is read by the in-body rules since customizable selects took the in-select mode out (§13.2.6.4.7); parse5 8 predates them and drops it"

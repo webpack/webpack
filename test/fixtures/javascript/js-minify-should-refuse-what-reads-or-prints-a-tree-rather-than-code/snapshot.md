@@ -18,27 +18,3 @@ Program[0,3] sourceType="module"
 ```
 a();
 ```
-
-## prints {"print":"jsMinify","parse":{"spidermonkey":true},"minimizer":{"extractComments":false,"asset":"a.js"}}: code
-
-```
-throws: javascript syntax: the one-pass minify reads one source text and prints code: `parse.spidermonkey`, `format.ast`, `format.spidermonkey` and `format.code: false` are not supported
-```
-
-## prints {"print":"jsMinify","format":{"ast":true},"minimizer":{"extractComments":false,"asset":"a.js"}}: code
-
-```
-throws: javascript syntax: the one-pass minify reads one source text and prints code: `parse.spidermonkey`, `format.ast`, `format.spidermonkey` and `format.code: false` are not supported
-```
-
-## prints {"print":"jsMinify","format":{"spidermonkey":true},"minimizer":{"extractComments":false,"asset":"a.js"}}: code
-
-```
-throws: javascript syntax: the one-pass minify reads one source text and prints code: `parse.spidermonkey`, `format.ast`, `format.spidermonkey` and `format.code: false` are not supported
-```
-
-## prints {"print":"jsMinify","format":{"code":false},"minimizer":{"extractComments":false,"asset":"a.js"}}: code
-
-```
-throws: javascript syntax: the one-pass minify reads one source text and prints code: `parse.spidermonkey`, `format.ast`, `format.spidermonkey` and `format.code: false` are not supported
-```

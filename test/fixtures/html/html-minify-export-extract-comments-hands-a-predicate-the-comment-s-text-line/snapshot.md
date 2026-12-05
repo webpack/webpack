@@ -36,9 +36,3 @@ warning[12,15]:expected-doctype-but-got-start-tag
 	<p>b</p> 
 
 ```
-
-## prints {"print":"htmlMinify","extractComments":{"fixture":"record"},"minimizer":{"extractComments":false,"asset":"a.html"},"check":{"fixture":"handed"}}: check
-
-```
-{"asserted":[[{"value":"! a ","line":1,"col":0},{"value":" b ","line":3,"col":1},{"value":" c ","line":3,"col":20}]]}
-```

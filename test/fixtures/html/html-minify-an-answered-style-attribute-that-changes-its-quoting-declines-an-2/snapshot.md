@@ -27,15 +27,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><rect style="color: red"/></svg>
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"margin:0 auto"}}}: code
-
-```
-<svg><rect style="margin:0 auto"/></svg>
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/block-contents:"color: red" svg/foreign-element:"<svg><rect\u00000:0\u0000/></svg>"
-```

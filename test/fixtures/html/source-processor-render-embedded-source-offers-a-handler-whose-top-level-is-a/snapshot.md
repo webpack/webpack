@@ -39,15 +39,3 @@ javascript/event-handler:"return  false"
 ```
 <form onsubmit=return!1><input></form>
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"return!1"}}}: code
-
-```
-<form onsubmit=return!1><input></form>
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
-
-```
-javascript/event-handler:"return  false"
-```

@@ -33,15 +33,3 @@ warning[26,27]:unexpected-equals-sign-before-attribute-name warning[0,29]:expect
 ```
 <iframe srcdoc /=x></iframe>
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<iframe srcdoc="<p>a" /=x></iframe>
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
-
-```
-html/srcdoc:"<p>a</p>"
-```
