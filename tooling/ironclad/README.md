@@ -40,6 +40,7 @@ writes it; a leak has none, since safe Rust may leak:
 | reassigned immutable                                    | E0384                                                                                                                  |
 | conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&` |
 | move out of reference                                   | E0507                                                                                                                  |
+| mutated while iterated                                  | E0502                                                                                                                  |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
 | … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                  |

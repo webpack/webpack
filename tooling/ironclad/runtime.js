@@ -114,7 +114,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -128,6 +128,7 @@
  * @property {Binding | null} binding immutable binding that breaks the rule
  * @property {(Movable | null)=} movable binding used after its value moved
  * @property {(FieldMove | null)=} fieldMove place a value is moved out of a reference
+ * @property {(Iteration | null)=} iteration loop whose collection changed while it ran
  * @property {Rule} rule the Rust rule broken
  * @property {number} objects how many objects break it
  */
@@ -148,6 +149,7 @@
  * @property {number[]} mutableCalls `@mut this` calls per immutable binding
  * @property {number[]} usesAfterMove uses after move per moved binding
  * @property {number[]} fromReference moves out of a reference per field move
+ * @property {number[]} iterationChanges loop runs that changed their collection, per loop
  */
 
 /**
@@ -756,6 +758,128 @@ const recordUseAfterMove = (id, description) => {
 	movable.destinations.add(description);
 };
 
+/**
+ * A `for…of` loop: Rust's `for x in &v` borrows `v` until the loop ends.
+ * @typedef {object} Iteration
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column of the collection
+ * @property {string} text the collection, as written
+ * @property {number} changes loop runs whose collection changed while they ran
+ */
+
+/** @type {Iteration[]} */
+const iterations = [];
+
+/**
+ * @param {{ file: string, line: number, column: number, text: string }} descriptor which loop
+ * @returns {number} the id the instrumented code passes back
+ */
+const defineIteration = (descriptor) => {
+	iterations.push({
+		file: descriptor.file,
+		line: descriptor.line,
+		column: descriptor.column,
+		text: descriptor.text,
+		changes: 0
+	});
+	return iterations.length - 1;
+};
+
+/**
+ * Steps the collection's own iterator, so the loop sees what it always saw,
+ * and between steps checks that the loop body left the collection alone.
+ * @template T
+ * @param {Iterator<T>} iterator the collection's native iterator
+ * @param {(last: T | undefined, steps: number) => boolean} changed whether the collection differs from when the loop began
+ * @param {number} id the loop
+ * @returns {Generator<T, void, undefined>} what the loop iterates instead
+ */
+function* watch(iterator, changed, id) {
+	/** @type {T | undefined} */
+	let last;
+	let steps = 0;
+	let reported = false;
+	/**
+	 * Records the first change of this loop run.
+	 */
+	const check = () => {
+		if (reported) return;
+		if (!changed(last, steps)) return;
+		reported = true;
+		iterations[id].changes++;
+	};
+	try {
+		for (;;) {
+			const step = iterator.next();
+			if (step.done) return;
+			last = step.value;
+			steps++;
+			yield step.value;
+			check();
+		}
+	} finally {
+		// A `break`, `return` or throw ends the loop at a `yield`.
+		check();
+	}
+}
+
+/**
+ * `for (x of collection)`: an array, `Map` or `Set` is borrowed until the loop
+ * ends, so changing it inside the loop, an element assigned in place included
+ * (`Vec`'s `IndexMut`), is Rust's E0502. Any other iterable is left as it is.
+ * @template T
+ * @param {T} collection what the loop iterates
+ * @param {number} id the loop
+ * @returns {T} the collection, or a stand-in stepping its own iterator
+ */
+const iterate = (collection, id) => {
+	if (Array.isArray(collection)) {
+		const array = /** @type {unknown[]} */ (
+			/** @type {unknown} */ (collection)
+		);
+		// A subclass's own iterator is its business; `values` is the native one in any realm.
+		if (array[Symbol.iterator] !== Reflect.get(array, "values")) {
+			return collection;
+		}
+		const { length } = array;
+		return /** @type {T} */ (
+			/** @type {unknown} */ (
+				watch(
+					array[Symbol.iterator](),
+					(last, steps) =>
+						array.length !== length || (steps > 0 && array[steps - 1] !== last),
+					id
+				)
+			)
+		);
+	}
+	if (types.isMap(collection) || types.isSet(collection)) {
+		const keyed = /** @type {Map<unknown, unknown> | Set<unknown>} */ (
+			/** @type {unknown} */ (collection)
+		);
+		const native = types.isMap(keyed) ? keyed.entries : keyed.values;
+		if (keyed[Symbol.iterator] !== native) return collection;
+		const { size } = keyed;
+		return /** @type {T} */ (
+			/** @type {unknown} */ (
+				watch(
+					keyed[Symbol.iterator](),
+					// `set` on a key already there is an `insert`, a method too.
+					(last, steps) => {
+						if (keyed.size !== size) return true;
+						if (steps === 0 || !types.isMap(keyed)) return false;
+						const [key, value] = /** @type {[unknown, unknown]} */ (last);
+						return keyed.get(key) !== value;
+					},
+					id
+				)
+			)
+		);
+	}
+	return collection;
+};
+
 /** @type {Binding[]} */
 const bindings = [];
 
@@ -1130,7 +1254,8 @@ const checkpoint = () => ({
 	rebinds: bindings.map((binding) => binding.rebinds),
 	mutableCalls: bindings.map((binding) => sum(binding.mutableCalls)),
 	usesAfterMove: movables.map((movable) => movable.usesAfterMove),
-	fromReference: fieldMoves.map((move) => move.fromReference)
+	fromReference: fieldMoves.map((move) => move.fromReference),
+	iterationChanges: iterations.map((iteration) => iteration.changes)
 });
 
 /**
@@ -1232,6 +1357,19 @@ const violations = (baseline, stage) => {
 				});
 			}
 		}
+		for (const [id, iteration] of iterations.entries()) {
+			const changes = iteration.changes - (baseline.iterationChanges[id] || 0);
+			if (changes > 0) {
+				found.push({
+					site: null,
+					binding: null,
+					loan: null,
+					iteration,
+					rule: "mutated while iterated",
+					objects: changes
+				});
+			}
+		}
 		for (const [id, movable] of movables.entries()) {
 			const uses = movable.usesAfterMove - (baseline.usesAfterMove[id] || 0);
 			if (uses > 0) {
@@ -1324,6 +1462,20 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration} Entry */
+
+/**
+ * @param {Violation} violation what broke
+ * @returns {Entry | null | undefined} the site, loan, binding or loop it is about
+ */
+const entryOf = (violation) =>
+	violation.site ||
+	violation.loan ||
+	violation.binding ||
+	violation.movable ||
+	violation.fieldMove ||
+	violation.iteration;
+
 /**
  * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
  * `dispose` when there is one, collect, and the end-of-life rules.
@@ -1407,14 +1559,14 @@ const inFileScope = (scope, file) =>
  */
 const formatAudit = (result) => {
 	/**
-	 * @param {Site | Loan | Binding | Movable | FieldMove} entry site, loan or binding
+	 * @param {Entry} entry site, loan or binding
 	 * @returns {boolean} whether it is in scope and ran during the audit
 	 */
 	const inScope = (entry) => inFileScope(result.file, entry.file);
 	/** @type {Set<string>} */
 	const files = new Set();
 	/**
-	 * @param {Site | Loan | Binding | Movable | FieldMove} entry site, loan or binding
+	 * @param {Entry} entry site, loan or binding
 	 * @returns {string} where it is written — with its file when there is more than one
 	 */
 	const where = (entry) => {
@@ -1442,15 +1594,10 @@ const formatAudit = (result) => {
 
 	/** @type {Map<Rule, { objects: number, entries: number, noun: string, codes: Set<RustCode> }>} */
 	const totals = new Map();
-	/** @type {Map<Site | Loan | Binding | Movable | FieldMove, Rule[]>} */
+	/** @type {Map<Entry, Rule[]>} */
 	const rulesByEntry = new Map();
 	for (const violation of result.violations) {
-		const entry =
-			violation.site ||
-			violation.loan ||
-			violation.binding ||
-			violation.movable ||
-			violation.fieldMove;
+		const entry = entryOf(violation);
 		if (!entry || !inScope(entry)) continue;
 		const total = totals.get(violation.rule) || {
 			objects: 0,
@@ -1459,7 +1606,9 @@ const formatAudit = (result) => {
 				? "parameter"
 				: violation.binding || violation.movable
 					? "binding"
-					: "site",
+					: violation.iteration
+						? "loop"
+						: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -1618,6 +1767,7 @@ const RUST_CODES = {
 	"called more than once": "E0382",
 	"reassigned immutable": "E0384",
 	"move out of reference": "E0507",
+	"mutated while iterated": "E0502",
 	"kept borrow": "E0521",
 	"kept mutable borrow": "E0521",
 	"mutated immutable": "E0594",
@@ -1650,12 +1800,7 @@ const rustCodesOf = (result) => {
 	/** @type {Set<RustCode>} */
 	const codes = new Set();
 	for (const violation of result.violations) {
-		const entry =
-			violation.site ||
-			violation.loan ||
-			violation.binding ||
-			violation.movable ||
-			violation.fieldMove;
+		const entry = entryOf(violation);
 		if (!entry || !inFileScope(result.file, entry.file)) continue;
 		for (const code of rustCodes(violation)) codes.add(code);
 	}
@@ -1679,9 +1824,18 @@ const describeViolation = ({
 	loan,
 	movable,
 	fieldMove,
+	iteration,
 	rule,
 	objects
 }) => {
+	if (iteration) {
+		return `\`${
+			iteration.text
+		}\` changed while a \`for…of\` loop over it was running, in ${plural(
+			objects,
+			"run"
+		)}; the loop borrows it until it ends, as Rust's \`for x in &v\` does — collect the changes and apply them after the loop, or iterate a copy`;
+	}
 	if (fieldMove) {
 		const from = fieldMove.fromThis
 			? "`this` is only a reference (`&self`)"
@@ -1876,12 +2030,7 @@ const formatProblems = (result) => {
 	/** @type {Map<string, { line: number, column: number, message: string, rule: string, severity: string }[]>} */
 	const byFile = new Map();
 	for (const violation of result.violations) {
-		const entry =
-			violation.site ||
-			violation.loan ||
-			violation.binding ||
-			violation.movable ||
-			violation.fieldMove;
+		const entry = entryOf(violation);
 		if (!entry || !inFileScope(result.file, entry.file)) continue;
 		const problems = byFile.get(entry.file) || [];
 		problems.push({
@@ -1935,6 +2084,7 @@ module.exports = {
 	claim,
 	defineBinding,
 	defineFieldMove,
+	defineIteration,
 	defineLoan,
 	defineMovable,
 	defineSite,
@@ -1942,6 +2092,7 @@ module.exports = {
 	evaluate,
 	formatAudit,
 	formatProblems,
+	iterate,
 	leave,
 	lent,
 	loans,
