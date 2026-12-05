@@ -704,6 +704,7 @@ const resolveParameterReferences = (analysis, facts) => {
  * @property {Map<number, { id: number, path: string, mutable: boolean }[]>} conflicts each owner reference while a borrow of it lives
  * @property {Map<number, number[]>} outlived each binding reference after an owner it may borrow went out of scope
  * @property {Map<string, { ids: number[], owners: string[] }>} results each call whose result may borrow its arguments, by its range
+ * @property {Map<number, number>} lastUses each borrow's last use, mapped to where the borrow is declared
  */
 
 /**
@@ -720,7 +721,8 @@ const resolveBorrows = (code, analysis, facts, file) => {
 	const roles = {
 		conflicts: new Map(),
 		outlived: new Map(),
-		results: new Map()
+		results: new Map(),
+		lastUses: new Map()
 	};
 	if (facts.borrowDeclarations.size === 0) return roles;
 	/** @type {Map<number, Variable>} */
@@ -747,6 +749,8 @@ const resolveBorrows = (code, analysis, facts, file) => {
 		else list.push(value);
 	};
 	const locations = new LocConverter(code, "javascript");
+	/** @type {Set<Variable>} */
+	const lastUseSeen = new Set();
 	for (const [start, borrow] of facts.borrowDeclarations) {
 		const variable = variableAt.get(start);
 		if (variable === undefined) continue;
@@ -766,6 +770,23 @@ const resolveBorrows = (code, analysis, facts, file) => {
 		}
 		// Never used, so it ends where it begins.
 		if (end === borrow.end) continue;
+		// Rust's borrow ends at its last use: dropped there, unless a loop
+		// reaches it again, a closure may read it later or it is a write.
+		const last = uses.reduce((latest, identifier) =>
+			identifier.start > latest.start ? identifier : latest
+		);
+		if (
+			!lastUseSeen.has(variable) &&
+			end === last.end &&
+			!facts.writes.has(last.start) &&
+			variable.references.every(
+				(reference) =>
+					reference.from.variableScope === variable.scope.variableScope
+			)
+		) {
+			roles.lastUses.set(last.start, variable.identifiers[0].start);
+		}
+		lastUseSeen.add(variable);
 		const location = locations.get(start);
 		/** @type {number[]} */
 		const ids = [];
@@ -824,9 +845,15 @@ const resolveBorrows = (code, analysis, facts, file) => {
 	return roles;
 };
 
-// Scopes whose end drops their bindings: the module's are `'static`, and a
-// `for (let i …; …; i++)` head is copied into each next pass, so it stays.
-const DROPPING_SCOPE_TYPES = new Set(["function", "block", "catch", "for"]);
+// Scopes whose end drops their bindings: the module's are `'static`.
+const DROPPING_SCOPE_TYPES = new Set([
+	"function",
+	"block",
+	"catch",
+	"for",
+	"switch",
+	"class-static-block"
+]);
 
 /**
  * Rust drops a binding when its scope ends. The bindings set to `undefined`
@@ -840,12 +867,7 @@ const resolveDrops = (analysis, facts) => {
 	/** @type {Map<string, Set<string>>} */
 	const drops = new Map();
 	for (const scope of scopesOf(analysis.globalScope)) {
-		if (
-			!DROPPING_SCOPE_TYPES.has(scope.type) ||
-			scope.blockType === "ForStatement"
-		) {
-			continue;
-		}
+		if (!DROPPING_SCOPE_TYPES.has(scope.type)) continue;
 		/** @type {Set<string>} */
 		const names = new Set();
 		for (const variable of scope.variables) {
@@ -1880,6 +1902,77 @@ const transform = (code, file) => {
 		);
 	};
 
+	// Declarations turned into assignments, so their bindings can be written.
+	/** @type {Set<number>} */
+	const undeclared = new Set();
+
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} declaration a variable declaration
+	 * @returns {string[]} every name it declares
+	 */
+	const declaredNames = (site, declaration) =>
+		listOf(site, declaration, Field.declarations).flatMap((declarator) =>
+			patternNames(site, child(site, declarator, Field.id)).map((name) =>
+				site.name(name)
+			)
+		);
+
+	/**
+	 * Turns the scope's `let` and `const` statements into assignments, for
+	 * names declared at its top; one captured name keeps its whole statement.
+	 * @param {JavascriptPath} site the path
+	 * @param {number[]} statements the scope's statements
+	 * @param {Set<string>} dropped the names to drop, less those kept
+	 * @returns {string[]} the names to declare at the top
+	 */
+	const hoist = (site, statements, dropped) => {
+		/** @type {string[]} */
+		const hoisted = [];
+		for (const statement of statements) {
+			if (site.type(statement) !== NodeType.VariableDeclaration) continue;
+			const kind = /** @type {string} */ (site.textOf(Part.kind, statement));
+			if (kind === "var") continue;
+			const names = declaredNames(site, statement);
+			if (names.every((name) => dropped.has(name))) {
+				undeclare(site, statement, kind);
+				undeclared.add(site.start(statement));
+				hoisted.push(...names);
+			} else {
+				for (const name of names) dropped.delete(name);
+			}
+		}
+		return hoisted;
+	};
+
+	/**
+	 * @param {string[]} keys scopes, as `<type>@<start>`
+	 * @returns {Set<string>} the names they drop
+	 */
+	const droppedBy = (keys) => {
+		/** @type {Set<string>} */
+		const dropped = new Set();
+		for (const key of keys) {
+			for (const name of drops.get(key) || []) dropped.add(name);
+		}
+		return dropped;
+	};
+
+	/**
+	 * @param {JavascriptPath} site path at a statement
+	 * @returns {number} it with every label on it, so `continue label` still finds its loop
+	 */
+	const labeled = (site) => {
+		let outer = site.node;
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor || site.type(ancestor) !== NodeType.LabeledStatement) {
+				return outer;
+			}
+			outer = ancestor;
+		}
+	};
+
 	/**
 	 * @param {JavascriptPath} site path at a block
 	 */
@@ -1909,34 +2002,81 @@ const transform = (code, file) => {
 		} else if (parentType === NodeType.CatchClause) {
 			keys.push(`catch@${site.start(parent)}`);
 		}
-		/** @type {Set<string>} */
-		const dropped = new Set();
-		for (const key of keys) {
-			for (const name of drops.get(key) || []) dropped.add(name);
-		}
+		const dropped = droppedBy(keys);
 		if (dropped.size === 0) return;
-		/** @type {string[]} */
-		const hoisted = [];
-		for (const statement of listOf(site, node, Field.body)) {
-			if (site.type(statement) !== NodeType.VariableDeclaration) continue;
-			const kind = /** @type {string} */ (site.textOf(Part.kind, statement));
-			if (kind === "var") continue;
-			const names = listOf(site, statement, Field.declarations).flatMap(
-				(declarator) =>
-					patternNames(site, child(site, declarator, Field.id)).map((name) =>
-						site.name(name)
-					)
-			);
-			// One captured name keeps the whole declaration as it is.
-			if (names.every((name) => dropped.has(name))) {
-				undeclare(site, statement, kind);
-				hoisted.push(...names);
-			} else {
-				for (const name of names) dropped.delete(name);
-			}
-		}
+		const hoisted = hoist(site, listOf(site, node, Field.body), dropped);
 		if (dropped.size === 0) return;
 		dropAtEnd(position, site.end() - 1, hoisted, dropped);
+	};
+
+	/**
+	 * @param {JavascriptPath} site path at a class static block
+	 */
+	const dropStaticBlock = (site) => {
+		const dropped = droppedBy([`class-static-block@${site.start()}`]);
+		if (dropped.size === 0) return;
+		const hoisted = hoist(site, listOf(site, site.node, Field.body), dropped);
+		if (dropped.size === 0) return;
+		dropAtEnd(
+			code.indexOf("{", site.start()) + 1,
+			site.end() - 1,
+			hoisted,
+			dropped
+		);
+	};
+
+	/**
+	 * A `switch` drops what its cases declare once it ends.
+	 * @param {JavascriptPath} site path at a `switch`
+	 */
+	const dropSwitch = (site) => {
+		const dropped = droppedBy([`switch@${site.start()}`]);
+		if (dropped.size === 0) return;
+		const hoisted = hoist(
+			site,
+			listOf(site, site.node, Field.cases).flatMap((switchCase) =>
+				listOf(site, switchCase, Field.consequent)
+			),
+			dropped
+		);
+		if (dropped.size === 0) return;
+		const outer = labeled(site);
+		dropAtEnd(site.start(outer), site.end(outer), hoisted, dropped, [
+			"{",
+			" }"
+		]);
+	};
+
+	/**
+	 * `for (let i = 0; …; i++)` drops `i` once the loop ends. Each pass copies
+	 * `i` into the next, but only a closure could tell, and none captures it.
+	 * @param {JavascriptPath} site path at a `for` loop
+	 */
+	const dropForHead = (site) => {
+		const names = drops.get(`for@${site.start()}`);
+		if (names === undefined) return;
+		const init = child(site, site.node, Field.init);
+		if (init === 0 || site.type(init) !== NodeType.VariableDeclaration) return;
+		const kind = /** @type {string} */ (site.textOf(Part.kind, init));
+		const declared = declaredNames(site, init);
+		if (kind === "var" || declared.some((name) => !names.has(name))) return;
+		const start = site.start(init);
+		insertions.push(
+			{ depth: Infinity, open: true, position: start, text: "/*" },
+			{
+				depth: Infinity,
+				open: true,
+				position: start + kind.length,
+				text: "*/("
+			},
+			{ depth: -Infinity, open: false, position: site.end(init), text: ")" }
+		);
+		undeclared.add(start);
+		const outer = labeled(site);
+		dropAtEnd(site.start(outer), site.end(outer), declared, new Set(declared), [
+			"{",
+			" }"
+		]);
 	};
 
 	/**
@@ -1949,15 +2089,11 @@ const transform = (code, file) => {
 		const left = child(site, site.node, Field.left);
 		if (site.type(left) !== NodeType.VariableDeclaration) return;
 		const kind = /** @type {string} */ (site.textOf(Part.kind, left));
-		const declared = listOf(site, left, Field.declarations).flatMap(
-			(declarator) =>
-				patternNames(site, child(site, declarator, Field.id)).map((name) =>
-					site.name(name)
-				)
-		);
+		const declared = declaredNames(site, left);
 		if (kind === "var" || declared.some((name) => !names.has(name))) return;
 		if (kind === "const") {
 			const start = site.start(left);
+			undeclared.add(start);
 			insertions.push(
 				{ depth: Infinity, open: true, position: start, text: "/*" },
 				{
@@ -1978,6 +2114,8 @@ const transform = (code, file) => {
 	/** @type {VisitorMap} */
 	const visitors = {
 		[NodeType.BlockStatement]: dropBlock,
+		[NodeType.StaticBlock]: dropStaticBlock,
+		[NodeType.ForStatement]: dropForHead,
 		[NodeType.ForInStatement]: dropLoopHead,
 		[NodeType.Literal]: (site) => {
 			const value = site.value();
@@ -1992,6 +2130,17 @@ const transform = (code, file) => {
 		[NodeType.ArrowFunctionExpression]: (site) => {
 			record(site);
 			lendParameters(site, depth);
+			// `(x) => f(x)` drops `x` once `f(x)` is evaluated.
+			const body = child(site, site.node, Field.body);
+			const names = drops.get(`function@${site.start()}`);
+			if (site.type(body) !== NodeType.BlockStatement && names) {
+				surround(
+					site,
+					body,
+					`${RUNTIME_GLOBAL}.dropped(`,
+					`, ${[...names].join(" = ")} = void 0)`
+				);
+			}
 		},
 		[NodeType.FunctionDeclaration]: (site) => {
 			lendParameters(site, ++depth);
@@ -2062,12 +2211,14 @@ const transform = (code, file) => {
 			const move = moves.moves.get(start);
 			const passes = moves.passes.get(start);
 			const use = moves.uses.get(start);
+			const lastUseOf = borrows.lastUses.get(start);
 			if (
 				conflicts === undefined &&
 				outlived === undefined &&
 				move === undefined &&
 				use === undefined &&
-				passes === undefined
+				passes === undefined &&
+				lastUseOf === undefined
 			) {
 				return;
 			}
@@ -2079,6 +2230,22 @@ const transform = (code, file) => {
 			// `{ a }` only reads `a` as its value, which has to be spelled out to wrap it.
 			if (inProperty && site.flag(Flag.shorthand, parent)) {
 				surround(site, identifier, `${site.name()}: `, "");
+			} else if (lastUseOf !== undefined) {
+				// A `const` still declared as one cannot be dropped.
+				const declared = facts.declared.get(lastUseOf);
+				if (
+					declared === undefined ||
+					declared.kind === "parameter" ||
+					declared.declarationKind !== "const" ||
+					undeclared.has(declared.declaration)
+				) {
+					surround(
+						site,
+						identifier,
+						`(${RUNTIME_GLOBAL}.dropped(`,
+						`, ${site.name()} = void 0))`
+					);
+				}
 			}
 			for (const borrow of conflicts || []) checkBorrowed(site, borrow);
 			if (outlived !== undefined) {
@@ -2156,6 +2323,7 @@ const transform = (code, file) => {
 			unwrapOperand(site, child(site, site.node, Field.right));
 		},
 		[NodeType.SwitchStatement]: (site) => {
+			dropSwitch(site);
 			unwrapOperand(site, child(site, site.node, Field.discriminant));
 		},
 		[NodeType.SwitchCase]: (site) => {

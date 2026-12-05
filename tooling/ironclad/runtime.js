@@ -352,6 +352,14 @@ const track = (value, id) => {
 const acknowledgedObjects = new WeakSet();
 
 /**
+ * `dropped(value, binding = void 0)`: the binding is dropped once `value` is read.
+ * @template T
+ * @param {T} value what the expression evaluated to
+ * @returns {T} `value` itself
+ */
+const dropped = (value) => value;
+
+/**
  * A value stored into a `'static` container: an object becomes `'static` too.
  * @param {EXPECTED_OBJECT} container the `'static` container
  * @param {unknown} value what was stored
@@ -3070,6 +3078,7 @@ module.exports = {
 	defineMovable,
 	defineReturn,
 	defineSite,
+	dropped,
 	enter,
 	evaluate,
 	formatAudit,
