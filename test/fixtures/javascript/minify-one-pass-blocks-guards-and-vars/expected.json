@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "(\"called\"),",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a block whose call of a function written in place inlines to expressions prints in braces, its `if` deciding its form before that call prints; a second pass reads the expressions and prints `?:`"
+	}
+]
