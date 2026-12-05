@@ -255,7 +255,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/27/input.js",
 			"swc minifier: fixture/projects/yui/12/input.js",
 			"swc minifier: fixture/projects/yui/13/input.js",
-			"swc minifier: pass-1/7/input.js",
 			"terser compress: asm/asm_mixed",
 			"terser compress: collapse_vars/collapse_rhs_conditional_2",
 			"terser compress: evaluate/unsafe_array",
