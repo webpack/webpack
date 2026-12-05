@@ -1,5 +1,269 @@
 # webpack
 
+## 5.114.0
+
+### Minor Changes
+
+- Minify JavaScript with webpack's own minifier, `webpack.javascript.jsMinify`. (by [@alexander-akait](https://github.com/alexander-akait) in [#23532](https://github.com/webpack/webpack/pull/23532))
+
+- Add crash-safe shared plugin threads via `experiments.threads` and `compiler.worker()`, with keyed calls that do not block other threads, per-thread resource limits, idle-memory recycling, safe error fields, `then` exports and shutdown that waits for fallback calls. (by [@alexander-akait](https://github.com/alexander-akait) in [#23374](https://github.com/webpack/webpack/pull/23374))
+
+- Add an `additionalEntries` hook to inject entries into Web Worker entrypoints. (by [@alexander-akait](https://github.com/alexander-akait) in [#23682](https://github.com/webpack/webpack/pull/23682))
+
+- Skip a side-effect-free `export *` passthrough that also exports `default`. (by [@hai-x](https://github.com/hai-x) in [#23518](https://github.com/webpack/webpack/pull/23518))
+
+- Shorten CSS further and add the `renameKeyframes` and `rebaseZIndex` options. (by [@alexander-akait](https://github.com/alexander-akait) in [#23514](https://github.com/webpack/webpack/pull/23514))
+
+- Add `module.parser.javascript.classicWorker: "preserve"` to keep `type: "classic"` workers as scripts under `output.module`, reject module externals in classic workers, and skip resource hints in workers. (by [@alexander-akait](https://github.com/alexander-akait) in [#23653](https://github.com/webpack/webpack/pull/23653))
+
+- Add `optimization.concatenateModules.crossChunkImports` for native ESM imports. (by [@alexander-akait](https://github.com/alexander-akait) in [#23491](https://github.com/webpack/webpack/pull/23491))
+
+- Let `SourceProcessor` visitors edit the CSS, HTML and JavaScript trees they walk. (by [@alexander-akait](https://github.com/alexander-akait) in [#22948](https://github.com/webpack/webpack/pull/22948))
+
+- Add CSS `tokenize`, CSS token parts and JS parse error codes to the syntax API. (by [@alexander-akait](https://github.com/alexander-akait) in [#23757](https://github.com/webpack/webpack/pull/23757))
+
+- Shrink the runtime and add `objectAssign`, `domIterable` and `domAppendRemove`. (by [@alexander-akait](https://github.com/alexander-akait) in [#23494](https://github.com/webpack/webpack/pull/23494))
+
+- Add experiments.buildHttp.maxSize to cap fetched resources, 256 MiB by default. (by [@alexander-akait](https://github.com/alexander-akait) in [#23771](https://github.com/webpack/webpack/pull/23771))
+
+- Load cached classes with `import()`, and let `registerLoader` return a promise. (by [@alexander-akait](https://github.com/alexander-akait) in [#23810](https://github.com/webpack/webpack/pull/23810))
+
+- Run loader chains on the shared threads instead of `thread-loader`: opt in per rule with `module.rules[].threads: true` under `experiments.threads`. Loaders keep the real `_module`, `_compilation`, `_compiler`, `emitFile` and whatever else plugins put on the loader context through synchronous proxies. Loader jobs warm one thread at compile time and add threads only when they pay for their start-up. The new `NormalModule.getCompilationHooks(compilation).runLoaders` hook lets a plugin run a module's loader chain elsewhere, as the loader threads do. (by [@hai-x](https://github.com/hai-x) in [#22127](https://github.com/webpack/webpack/pull/22127))
+
+### Patch Changes
+
+- Handle JavaScript edge cases in parsing, printing, and dependency scanning. (by [@alexander-akait](https://github.com/alexander-akait) in [#23597](https://github.com/webpack/webpack/pull/23597))
+
+- Free restored cache buffers after the persistent cache unpacks pack content. (by [@alexander-akait](https://github.com/alexander-akait) in [#23485](https://github.com/webpack/webpack/pull/23485))
+
+- Fix TypeScript assertion, generic call, and anonymous class parsing. (by [@alexander-akait](https://github.com/alexander-akait) in [#23716](https://github.com/webpack/webpack/pull/23716))
+
+- Keep `ns.sub.member` read from `export * as sub`, not a sibling `export *`. (by [@alexander-akait](https://github.com/alexander-akait) in [#23550](https://github.com/webpack/webpack/pull/23550))
+
+- Keep barrel imports resolved when export usage analysis is disabled, and barrel exports independent of build order. (by [@alexander-akait](https://github.com/alexander-akait) in [#23558](https://github.com/webpack/webpack/pull/23558))
+
+- Preserve exported then functions and their receivers in dynamic imports. (by [@bjohansebas](https://github.com/bjohansebas) in [#23630](https://github.com/webpack/webpack/pull/23630))
+
+- Keep each chunk's devtool namespace when modules are shared between entries. (by [@bjohansebas](https://github.com/bjohansebas) in [#23632](https://github.com/webpack/webpack/pull/23632))
+
+- Make a late importer wait for an async module whose body has not resumed. (by [@martinjlowm](https://github.com/martinjlowm) in [#23769](https://github.com/webpack/webpack/pull/23769))
+
+- Preserve a leading U+FEFF character when minifying embedded CSS. (by [@alexander-akait](https://github.com/alexander-akait) in [#23693](https://github.com/webpack/webpack/pull/23693))
+
+- Resolve a CSS Modules `@value` named inside another `@value`, imported ones included. (by [@alexander-akait](https://github.com/alexander-akait) in [#23768](https://github.com/webpack/webpack/pull/23768))
+
+- Fix CSS, HTML, XML and JavaScript parser and minifier bugs found by syntax tests and fuzzing. (by [@aryanraj45](https://github.com/aryanraj45) in [#23489](https://github.com/webpack/webpack/pull/23489))
+
+- Preserve SVG rendering and non-UTF-8 XML bytes during minification. (by [@alexander-akait](https://github.com/alexander-akait) in [#23738](https://github.com/webpack/webpack/pull/23738))
+
+- Map every statement the JavaScript minifier joins into a sequence. (by [@alexander-akait](https://github.com/alexander-akait) in [#23498](https://github.com/webpack/webpack/pull/23498))
+
+- Restore minification for SVG files imported with `asset/source`. (by [@alexander-akait](https://github.com/alexander-akait) in [#23500](https://github.com/webpack/webpack/pull/23500))
+
+- Resolve a lazy import() to the latest evaluation of a self-accepting module. (by [@hai-x](https://github.com/hai-x) in [#23517](https://github.com/webpack/webpack/pull/23517))
+
+- Fix hot updates lost to a repeated hash, a removed chunk or a reordered import. (by [@aryanraj45](https://github.com/aryanraj45) in [#23551](https://github.com/webpack/webpack/pull/23551))
+
+- Match a fresh build's warnings and "Did you mean" hints after a watch rebuild. (by [@aryanraj45](https://github.com/aryanraj45) in [#23555](https://github.com/webpack/webpack/pull/23555))
+
+- Cancel the initial build when the watcher closes before it starts. (by [@siddiksawani](https://github.com/siddiksawani) in [#23736](https://github.com/webpack/webpack/pull/23736))
+
+- Match global and sticky regexps in warning and stats filters on every test. (by [@alexander-akait](https://github.com/alexander-akait) in [#23595](https://github.com/webpack/webpack/pull/23595))
+
+- Compile adjacent `**` glob segments as one to avoid slow backtracking. (by [@alexander-akait](https://github.com/alexander-akait) in [#23598](https://github.com/webpack/webpack/pull/23598))
+
+- Fix the default export of CSS text and sheet modules that are not concatenated. (by [@alexander-akait](https://github.com/alexander-akait) in [#23675](https://github.com/webpack/webpack/pull/23675))
+
+- Keep a shared `import()` inside entries and workers that load no async chunks. (by [@alexander-akait](https://github.com/alexander-akait) in [#23717](https://github.com/webpack/webpack/pull/23717))
+
+- Escape line separators in emitted file names and template literal characters. (by [@alexander-akait](https://github.com/alexander-akait) in [#23718](https://github.com/webpack/webpack/pull/23718))
+
+- Use `dependenciesCount` for `percentByDependencies` in `ProgressPlugin`. (by [@ItsAbir005](https://github.com/ItsAbir005) in [#23727](https://github.com/webpack/webpack/pull/23727))
+
+- Escape `[name]` and other placeholders in UMD externals and library names. (by [@alexander-akait](https://github.com/alexander-akait) in [#23728](https://github.com/webpack/webpack/pull/23728))
+
+- Keep CSS `@layer` statements ahead of the `@import` rules that follow them. (by [@alexander-akait](https://github.com/alexander-akait) in [#23811](https://github.com/webpack/webpack/pull/23811))
+
+- Track imports of TypeScript build dependencies, skipping type-only imports. (by [@alexander-akait](https://github.com/alexander-akait) in [#23767](https://github.com/webpack/webpack/pull/23767))
+
+- Assign ids to modules missing from the `SyncModuleIdsPlugin` file. (by [@alexander-akait](https://github.com/alexander-akait) in [#23808](https://github.com/webpack/webpack/pull/23808))
+
+- Reduce JavaScript printer work, allocations and retained memory. (by [@alexander-akait](https://github.com/alexander-akait) in [#23492](https://github.com/webpack/webpack/pull/23492))
+
+- Speed up JavaScript parsing. (by [@alexander-akait](https://github.com/alexander-akait) in [#23493](https://github.com/webpack/webpack/pull/23493))
+
+- Speed up CSS minification of long comma-separated values. (by [@alexander-akait](https://github.com/alexander-akait) in [#23521](https://github.com/webpack/webpack/pull/23521))
+
+- Speed up HTML parsing. (by [@alexander-akait](https://github.com/alexander-akait) in [#23579](https://github.com/webpack/webpack/pull/23579))
+
+- Rename the CSS `TokenStream` to `Tokenizer` and unify syntax-layer class names. (by [@alexander-akait](https://github.com/alexander-akait) in [#23609](https://github.com/webpack/webpack/pull/23609))
+
+- Fold more code when minifying while preserving references and side effects. (by [@alexander-akait](https://github.com/alexander-akait) in [#23495](https://github.com/webpack/webpack/pull/23495))
+
+- Preserve valid update, assignment and destructuring targets when minifying. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#23573](https://github.com/webpack/webpack/pull/23573))
+
+- Preserve block braces when dropping a label during JavaScript minification. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#23636](https://github.com/webpack/webpack/pull/23636))
+
+- Preserve comparison precedence when minifying switch statements. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#23638](https://github.com/webpack/webpack/pull/23638))
+
+- Preserve destructuring assignment targets when minifying JavaScript. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#23635](https://github.com/webpack/webpack/pull/23635))
+
+- Keep each compiler's hash function its own, and hash module ids with it. (by [@alexander-akait](https://github.com/alexander-akait) in [#23486](https://github.com/webpack/webpack/pull/23486))
+
+- Read and write text in the encoding of an HTML page not in UTF-8. (by [@alexander-akait](https://github.com/alexander-akait) in [#23501](https://github.com/webpack/webpack/pull/23501))
+
+- Warn when a file is emitted, copied or cleaned outside of output.path. (by [@alexander-akait](https://github.com/alexander-akait) in [#23504](https://github.com/webpack/webpack/pull/23504))
+
+- Stabilize XML fuzz idempotence across merged text runs. (by [@alexander-akait](https://github.com/alexander-akait) in [#23524](https://github.com/webpack/webpack/pull/23524))
+
+- Keep the latest hot update outside of output.path until a newer one replaces it. (by [@alexander-akait](https://github.com/alexander-akait) in [#23507](https://github.com/webpack/webpack/pull/23507))
+
+- Warn when a base64 hash digest is used in an output filename. (by [@alexander-akait](https://github.com/alexander-akait) in [#23508](https://github.com/webpack/webpack/pull/23508))
+
+- Treat a file written through a link out of output.path as written outside of it. (by [@alexander-akait](https://github.com/alexander-akait) in [#23511](https://github.com/webpack/webpack/pull/23511))
+
+- Check linked output files before writing and clean their actual destinations. (by [@alexander-akait](https://github.com/alexander-akait) in [#23520](https://github.com/webpack/webpack/pull/23520))
+
+- Keep tagged templates and escapes of a script inlined into a non-UTF-8 page. (by [@alexander-akait](https://github.com/alexander-akait) in [#23522](https://github.com/webpack/webpack/pull/23522))
+
+- Give a CSS module's classes one name per file by default. (by [@alexander-akait](https://github.com/alexander-akait) in [#23702](https://github.com/webpack/webpack/pull/23702))
+
+- Put composed rules in CSS text and sheet modules, and external @import in text. (by [@alexander-akait](https://github.com/alexander-akait) in [#23531](https://github.com/webpack/webpack/pull/23531))
+
+- Keep an HTML module script deferred when it loads a classic chunk. (by [@alexander-akait](https://github.com/alexander-akait) in [#23648](https://github.com/webpack/webpack/pull/23648))
+
+- Reload the page under HMR when an HTML entry page changes. (by [@alexander-akait](https://github.com/alexander-akait) in [#23655](https://github.com/webpack/webpack/pull/23655))
+
+- Hand an imported HTML string's hot update to its importer's accept handler. (by [@alexander-akait](https://github.com/alexander-akait) in [#23660](https://github.com/webpack/webpack/pull/23660))
+
+- Hot-update the stylesheets an HTML entry links, relative `<link>` URLs included. (by [@alexander-akait](https://github.com/alexander-akait) in [#23661](https://github.com/webpack/webpack/pull/23661))
+
+- Keep a script's library export and an unextracted HTML entry intact under HMR. (by [@alexander-akait](https://github.com/alexander-akait) in [#23663](https://github.com/webpack/webpack/pull/23663))
+
+- Type JavaScript minimizer options, experiments and plugin instances. (by [@alexander-akait](https://github.com/alexander-akait) in [#23487](https://github.com/webpack/webpack/pull/23487))
+
+- Reuse decoded module references, incoming connections, concatenation lists and unchanged inner-module scope analysis when concatenating modules, with fewer allocations. (by [@bjohansebas](https://github.com/bjohansebas) in [#23482](https://github.com/webpack/webpack/pull/23482))
+
+- Type the JavaScript minimizer's compress, mangle and source map options. (by [@alexander-akait](https://github.com/alexander-akait) in [#23505](https://github.com/webpack/webpack/pull/23505))
+
+- Keep a rest array a class instance field reads shared when minifying. (by [@alexander-akait](https://github.com/alexander-akait) in [#23512](https://github.com/webpack/webpack/pull/23512))
+
+- Build a SortableSet faster, and keep its order and caches across no-op changes. (by [@alexander-akait](https://github.com/alexander-akait) in [#23510](https://github.com/webpack/webpack/pull/23510))
+
+- Speed up restoring the persistent cache. (by [@hai-x](https://github.com/hai-x) in [#23526](https://github.com/webpack/webpack/pull/23526))
+
+- Reduce repeated JavaScript minifier work, eval scans and source-map allocations. (by [@alexander-akait](https://github.com/alexander-akait) in [#23544](https://github.com/webpack/webpack/pull/23544))
+
+- Reduce import allocations and repeated star-reexport copying and analysis. (by [@alexander-akait](https://github.com/alexander-akait) in [#23594](https://github.com/webpack/webpack/pull/23594))
+
+- Preserve HTML, minified markup and ESM semantics, including `@@webpack` text and export names. (by [@alexander-akait](https://github.com/alexander-akait) in [#23589](https://github.com/webpack/webpack/pull/23589))
+
+- Restore a cached ParserPosition as a ParserPosition. (by [@alexander-akait](https://github.com/alexander-akait) in [#23577](https://github.com/webpack/webpack/pull/23577))
+
+- Type `module.hot.data` and the minifier's `sourceMap.content` precisely. (by [@alexander-akait](https://github.com/alexander-akait) in [#23577](https://github.com/webpack/webpack/pull/23577))
+
+- Reduce build memory and rebuild allocations in resolution and code generation. (by [@alexander-akait](https://github.com/alexander-akait) in [#23742](https://github.com/webpack/webpack/pull/23742))
+
+- Resolve each module name once when sorting modules by full name. (by [@g4lb](https://github.com/g4lb) in [#23586](https://github.com/webpack/webpack/pull/23586))
+
+- Type SortableSet caches and drop the minifier's unread `sourceMap` option type. (by [@alexander-akait](https://github.com/alexander-akait) in [#23592](https://github.com/webpack/webpack/pull/23592))
+
+- Let plugins type their own fields on stats groups, parser state and build info. (by [@alexander-akait](https://github.com/alexander-akait) in [#23602](https://github.com/webpack/webpack/pull/23602))
+
+- Keep strings, comments and names from turning into code in generated JavaScript. (by [@alexander-akait](https://github.com/alexander-akait) in [#23606](https://github.com/webpack/webpack/pull/23606))
+
+- Let plugins type the parser and generator of their own module types. (by [@alexander-akait](https://github.com/alexander-akait) in [#23608](https://github.com/webpack/webpack/pull/23608))
+
+- Keep CSS text as text and bound the work one stylesheet can cause. (by [@alexander-akait](https://github.com/alexander-akait) in [#23611](https://github.com/webpack/webpack/pull/23611))
+
+- Fold string and array index reads on collapsed variables. (by [@sparsh-Tyagi01](https://github.com/sparsh-Tyagi01) in [#23614](https://github.com/webpack/webpack/pull/23614))
+
+- Decide a conditional CSS `@import` cycle per import path for every `exportType`, so a stylesheet shared by several paths keeps its conditions on those where the import is no cycle, whichever path resolves first. (by [@alexander-akait](https://github.com/alexander-akait) in [#23621](https://github.com/webpack/webpack/pull/23621))
+
+- Fold template and RegExp property reads on collapsed variables. (by [@alexander-akait](https://github.com/alexander-akait) in [#23662](https://github.com/webpack/webpack/pull/23662))
+
+- Keep the built-in JavaScript minifier from changing what code does. (by [@alexander-akait](https://github.com/alexander-akait) in [#23626](https://github.com/webpack/webpack/pull/23626))
+
+- Resolve each request once per directory and compilation when `resolve.cache` is off. (by [@alexander-akait](https://github.com/alexander-akait) in [#23628](https://github.com/webpack/webpack/pull/23628))
+
+- Type rule parser, generator and loader options and preparsed ASTs. (by [@alexander-akait](https://github.com/alexander-akait) in [#23656](https://github.com/webpack/webpack/pull/23656))
+
+- Keep parentheses on folded values where JavaScript syntax requires them. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#23686](https://github.com/webpack/webpack/pull/23686))
+
+- Skip building side-effect-free modules that only bare imports reach. (by [@hai-x](https://github.com/hai-x) in [#23670](https://github.com/webpack/webpack/pull/23670))
+
+- Preserve reads of non-writable global values after assignments. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#23687](https://github.com/webpack/webpack/pull/23687))
+
+- Let plugins name the stats hook types of keys no registry lists. (by [@alexander-akait](https://github.com/alexander-akait) in [#23667](https://github.com/webpack/webpack/pull/23667))
+
+- Refresh a whole-namespace import of a CommonJS module on an accepted hot update. (by [@alexander-akait](https://github.com/alexander-akait) in [#23681](https://github.com/webpack/webpack/pull/23681))
+
+- Fix minified labeled functions and functions reading their own `length`. (by [@alexander-akait](https://github.com/alexander-akait) in [#23678](https://github.com/webpack/webpack/pull/23678))
+
+- Keep reads before a merged variable initializer completes. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#23688](https://github.com/webpack/webpack/pull/23688))
+
+- Preserve minified statements, binding reads, catch scopes and astral identifiers. (by [@0Cymantek0](https://github.com/0Cymantek0) in [#23708](https://github.com/webpack/webpack/pull/23708))
+
+- Type the env and argv webpack-cli passes to a function style configuration. (by [@alexander-akait](https://github.com/alexander-akait) in [#23690](https://github.com/webpack/webpack/pull/23690))
+
+- Read script tags as browsers do and escape inlined scripts and HMR names. (by [@alexander-akait](https://github.com/alexander-akait) in [#23707](https://github.com/webpack/webpack/pull/23707))
+
+- Minify labeled loop heads, own-label `continue`, computed shorthands and `let`s. (by [@alexander-akait](https://github.com/alexander-akait) in [#23701](https://github.com/webpack/webpack/pull/23701))
+
+- Keep workers of different scripts with the same name in separate entrypoints. (by [@alexander-akait](https://github.com/alexander-akait) in [#23705](https://github.com/webpack/webpack/pull/23705))
+
+- Fix script tag reuse for any JavaScript type, AMD arrays from DefinePlugin and import.meta.resolve. (by [@alexander-akait](https://github.com/alexander-akait) in [#23712](https://github.com/webpack/webpack/pull/23712))
+
+- Fold inlined sequence calls in one minify pass and add Parser#readsText. (by [@alexander-akait](https://github.com/alexander-akait) in [#23721](https://github.com/webpack/webpack/pull/23721))
+
+- Minify `x*1` to `+x`, `switch` statements with a `default` to `||`, string additions to one run, and drop names anonymous functions only get from their place unless kept. (by [@dependabot](https://github.com/apps/dependabot) in [#23730](https://github.com/webpack/webpack/pull/23730))
+
+- Fold loop and if tests of inlined calls, returning ifs too, in one minify pass. (by [@alexander-akait](https://github.com/alexander-akait) in [#23729](https://github.com/webpack/webpack/pull/23729))
+
+- Fold a minified switch or never-looping for testing a call in one pass. (by [@alexander-akait](https://github.com/alexander-akait) in [#23755](https://github.com/webpack/webpack/pull/23755))
+
+- Type the serializer contexts, the CLI configuration and DLL build meta. (by [@alexander-akait](https://github.com/alexander-akait) in [#23749](https://github.com/webpack/webpack/pull/23749))
+
+- Minify `if (t) return a; var b = c; return b` to one `return`, and an empty function's call read as a member's object to `(void 0)`. (by [@alexander-akait](https://github.com/alexander-akait) in [#23774](https://github.com/webpack/webpack/pull/23774))
+
+- Type the remaining unknown and object values by what they hold. (by [@alexander-akait](https://github.com/alexander-akait) in [#23761](https://github.com/webpack/webpack/pull/23761))
+
+- Fold minified blocks and guards in one pass and keep negated folded calls whole. (by [@alexander-akait](https://github.com/alexander-akait) in [#23797](https://github.com/webpack/webpack/pull/23797))
+
+- Write hashed output files aside first when the output file system can move them. (by [@alexander-akait](https://github.com/alexander-akait) in [#23759](https://github.com/webpack/webpack/pull/23759))
+
+- Warn on import attributes no rule handles and reject named `type: "json"` imports. (by [@alexander-akait](https://github.com/alexander-akait) in [#23804](https://github.com/webpack/webpack/pull/23804))
+
+- Fold constant objects, int32 identities and calls of moved functions in one minify pass. (by [@alexander-akait](https://github.com/alexander-akait) in [#23798](https://github.com/webpack/webpack/pull/23798))
+
+- Update enhanced-resolve to 5.27.2 to fix resolver hangs, crashes and leaks. (by [@alexander-akait](https://github.com/alexander-akait) in [#23770](https://github.com/webpack/webpack/pull/23770))
+
+- Update tapable to 2.3.5 and type `runtimeRequirementInTree` taps that bail. (by [@alexander-akait](https://github.com/alexander-akait) in [#23809](https://github.com/webpack/webpack/pull/23809))
+
+- Keep builds bounded on unusual inputs: HTML nested deeply, a relative `<base href>` with many directories, deeply nested `<iframe srcdoc>` frames, long whitespace runs in style attributes, `.env` files and version ranges, long queries in hint requests and asset names, many globstars in `import.meta.glob` and symlinked directories in a context. A trailing `**` in a glob now matches every level below it, in `import.meta.glob` exclusions and the copy plugin alike. An extracted source map with invalid fields is dropped with a warning instead of crashing the build, and the lazy compilation backend answers and closes requests it does not serve. (by [@alexander-akait](https://github.com/alexander-akait) in [#23654](https://github.com/webpack/webpack/pull/23654))
+
+- Keep a CSS stylesheet imported under conditions identified as before, and keep an acyclic chain of conditional `@import`s from making a copy per import path: a conditional cycle is now decided from the importer and the chain of conditions it was imported under, so the build stays the same whichever path resolves first. (by [@alexander-akait](https://github.com/alexander-akait) in [#23643](https://github.com/webpack/webpack/pull/23643))
+
+- Decide and order a conditional CSS `@import` cycle by the import routes that repeat no stylesheet: an import is kept only where such a route takes it, and a stylesheet is placed where such a route first reaches it, for linked and merged (`text`, `css-style-sheet`) output alike. (by [@alexander-akait](https://github.com/alexander-akait) in [#23647](https://github.com/webpack/webpack/pull/23647))
+
+- Give an inline `<style module>` its own page's names when another page holds the same text, and scope same-page fragments correctly under a base and after renaming. (by [@alexander-akait](https://github.com/alexander-akait) in [#23658](https://github.com/webpack/webpack/pull/23658))
+
+- Validate loader options once per distinct schema and options in a build, and remember options that passed in the persistent cache, so a warm build loads no schema validator for them. (by [@alexander-akait](https://github.com/alexander-akait) in [#23763](https://github.com/webpack/webpack/pull/23763))
+
+- Read a `!` in a path, a wasm import name, an evaluated `__dirname` (also in `hot.accept` and `import.meta.resolve`) or an encoded CSS url as part of the name rather than as loader syntax, keep import attributes on `hot.accept`, and make `buildHttp` match its cache directory however it is spelled, keep loader syntax out of fetched code's requests, check locked redirects against `allowedUris`, send plain http through the proxy, report interrupted responses and a 304 without a cached result, and change locked content or its cache policy only on upgrade. (by [@alexander-akait](https://github.com/alexander-akait) in [#23680](https://github.com/webpack/webpack/pull/23680))
+
+- Keep emitted, cleaned and copied files where their names say: refuse an asset name with a null character or a copied link that differs from another asset only in casing, keep backslashes in copied file names on POSIX, collapse repeated slashes in chunk names, and fix web manifest icon URLs, manifest key collisions, CSS source map comments and control characters in linking errors. (by [@alexander-akait](https://github.com/alexander-akait) in [#23671](https://github.com/webpack/webpack/pull/23671))
+
+- Take an automatic `publicPath` from `document.baseURI` when there is no current script instead of scanning the page's scripts, ignore inherited keys in chunk file name lookups, keep `output.charset` for classic scripts under `futureDefaults`, decode `data:` URL scripts and stylesheets in their declared charset, keep remote scripts and module preloads pinned by `integrity` as written, give extracted inline scripts `crossorigin`, `integrity` and (on non-UTF-8 pages) `charset`, merge only inline scripts with the same `nonce`, keep an HTML page's UTF-8 byte order mark, and keep each page's own html options after renaming or when its module moves to another chunk. (by [@alexander-akait](https://github.com/alexander-akait) in [#23695](https://github.com/webpack/webpack/pull/23695))
+
+- Keep the page runtime loading when page elements shadow globals, and fix generated code for scoping, concatenation, re-exports, entries, module ids, source map comments and HTML pages. (by [@alexander-akait](https://github.com/alexander-akait) in [#23664](https://github.com/webpack/webpack/pull/23664))
+
+- Let a loader's `importModule` take the type of the module's exports, as in `this.importModule<MyExports>(request)`. (by [@alexander-akait](https://github.com/alexander-akait) in [#23814](https://github.com/webpack/webpack/pull/23814))
+
+- Type variable tag data and loader data with augmentable `KnownTagDataTypes` and `KnownLoaderData` registries, and keep merged entries of `KnownTagDataTypes` and `KnownPreparsedAsts` in the published types. (by [@alexander-akait](https://github.com/alexander-akait) in [#23803](https://github.com/webpack/webpack/pull/23803))
+
+- Keep workers, lazy chunks and the runtime chunk apart when they share a name, run a worker named like its entry when that entry has no runtime, and keep context modules apart for glob lists that differ only in commas, for `new URL()` and `require.context()` over one directory, for directory names holding `#`, and for lazy proxies in a strict layer. (by [@alexander-akait](https://github.com/alexander-akait) in [#23676](https://github.com/webpack/webpack/pull/23676))
+
 ## 5.113.0
 
 ### Minor Changes
