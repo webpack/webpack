@@ -1,11 +1,11 @@
 # ironclad — allocation lifetime tooling
 
-`instrument.js` parses with webpack's own `WebpackParser`
-(`lib/javascript/syntax.js`) and wraps each allocation in a call that registers
+`instrument.js` walks a source with webpack's own `JavascriptSourceProcessor`,
+resolves its bindings with `analyzeScope` (`lib/javascript/ScopeAnalyzer.js`), and wraps each allocation in a call that registers
 it with a `FinalizationRegistry`, so a run reports which allocation sites
 produce objects the collector never reclaims.
 
-**Status: experimental.** Not run by CI; covered by `test/Ironclad.unittest.js`.
+**Status: experimental.** Not run by CI; covered by `test/unitCases/tooling/ironclad.unittest.js`.
 
 ```sh
 node tooling/ironclad/instrument.js --run <entry> [--details]   # `--expose-gc` optional
@@ -143,7 +143,7 @@ its problems, and exits with `1` when a rule is broken.
 ## Lifetime cases
 
 `test/ironcladCases/<case>/index.js` exports `run()` and, when it owns
-something, `dispose()`. `test/Ironclad.unittest.js` audits each case and
+something, `dispose()`. `test/unitCases/tooling/ironclad.unittest.js` audits each case and
 snapshots the result into `<case>/__snapshots__/ironclad.snap`: the broken rules
 with how many objects break them, then per borrowed parameter how often it was
 lent, written through and kept, then per allocation site how many objects it
@@ -154,11 +154,11 @@ The cases pin V8's behaviour, so they run on Node only. Update a snapshot with
 
 ## Files
 
-| file            | what it holds                                                  |
-| --------------- | -------------------------------------------------------------- |
-| `instrument.js` | `WebpackParser` parse, insertion splicing, `require` hook, CLI |
-| `runtime.js`    | site table, `track()`, the registry, settle loop, report       |
-| `markers.js`    | the marker vocabulary and the "is this an object?" predicate   |
+| file            | what it holds                                                                                       |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| `instrument.js` | `JavascriptSourceProcessor` walks, `analyzeScope` bindings, insertion splicing, `require` hook, CLI |
+| `runtime.js`    | site table, `track()`, the registry, settle loop, report                                            |
+| `markers.js`    | the marker vocabulary and the "is this an object?" predicate                                        |
 
 ## What it cannot do
 
