@@ -98,7 +98,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: drop-unused/issue_1715_3",
 			"terser compress: hoist_props/issue_3046",
 			"terser compress: if_return/if_return_same_value",
-			"terser compress: if_return/issue_2747",
 			"terser compress: issue-1052/not_hoisted_when_already_nested",
 			"terser compress: issue_1014/ternary_and_private_methods",
 			"terser compress: loops/issue_1648",
