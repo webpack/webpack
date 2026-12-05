@@ -77,7 +77,7 @@ function chosen(flag){var kind;if(flag){kind="on"}else{kind="off"}return kind}fu
 ```
 function chosen(flag){return flag?"on":"off"}function licensed(flag){var kind;
 /*! a kept comment stays where it is */
-if(flag)kind="on";else kind="off";return kind}console.log(chosen(1),chosen(0),licensed(1));
+kind=flag?"on":"off";return kind}console.log(chosen(1),chosen(0),licensed(1));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
@@ -85,5 +85,5 @@ if(flag)kind="on";else kind="off";return kind}console.log(chosen(1),chosen(0),li
 ```
 function chosen(flag){return flag?`on`:`off`}function licensed(flag){var kind;
 /*! a kept comment stays where it is */
-if(flag)kind=`on`;else kind=`off`;return kind}console.log(chosen(1),chosen(0),licensed(1));
+kind=flag?`on`:`off`;return kind}console.log(chosen(1),chosen(0),licensed(1));
 ```
