@@ -47,13 +47,9 @@ console.log({ HomeLayout });
 /*!*****************************!*\\\\
   !*** external \\"externals0\\" ***!
   \\\\*****************************/
-(module, __unused_webpack_exports, __webpack_require__) {
+(module) {
 
-const x = (y) => {
-	const x = {}; __webpack_require__.d(x, y); return x
-} 
-const y = (x) => (() => (x))
-module.exports = x({ [\\"HomeLayout\\"]: () => (__WEBPACK_EXTERNAL_MODULE_externals0__.HomeLayout), [\\"a\\"]: () => (__WEBPACK_EXTERNAL_MODULE_externals0__.a) });
+module.exports = __WEBPACK_EXTERNAL_MODULE_externals0__;
 
 /***/ },
 
@@ -61,13 +57,9 @@ module.exports = x({ [\\"HomeLayout\\"]: () => (__WEBPACK_EXTERNAL_MODULE_extern
 /*!*****************************!*\\\\
   !*** external \\"externals1\\" ***!
   \\\\*****************************/
-(module, __unused_webpack_exports, __webpack_require__) {
+(module) {
 
-const x = (y) => {
-	const x = {}; __webpack_require__.d(x, y); return x
-} 
-const y = (x) => (() => (x))
-module.exports = x({ [\\"HomeLayout\\"]: () => (__WEBPACK_EXTERNAL_MODULE_externals1__.HomeLayout), [\\"a\\"]: () => (__WEBPACK_EXTERNAL_MODULE_externals1__.a) });
+module.exports = __WEBPACK_EXTERNAL_MODULE_externals1__;
 
 /***/ },
 
@@ -75,13 +67,9 @@ module.exports = x({ [\\"HomeLayout\\"]: () => (__WEBPACK_EXTERNAL_MODULE_extern
 /*!*****************************!*\\\\
   !*** external \\"externals2\\" ***!
   \\\\*****************************/
-(module, __unused_webpack_exports, __webpack_require__) {
+(module) {
 
-const x = (y) => {
-	const x = {}; __webpack_require__.d(x, y); return x
-} 
-const y = (x) => (() => (x))
-module.exports = x({ [\\"default\\"]: () => (__WEBPACK_EXTERNAL_MODULE_externals2__[\\"default\\"]) });
+module.exports = __WEBPACK_EXTERNAL_MODULE_externals2__;
 
 /***/ },
 
@@ -99,13 +87,9 @@ module.exports = __WEBPACK_EXTERNAL_MODULE_externals3__;
 /*!*****************************!*\\\\
   !*** external \\"externals4\\" ***!
   \\\\*****************************/
-(module, __unused_webpack_exports, __webpack_require__) {
+(module) {
 
-const x = (y) => {
-	const x = {}; __webpack_require__.d(x, y); return x
-} 
-const y = (x) => (() => (x))
-module.exports = x({  });
+module.exports = __WEBPACK_EXTERNAL_MODULE_externals4__;
 
 /***/ }
 
