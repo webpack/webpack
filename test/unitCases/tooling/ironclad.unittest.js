@@ -290,9 +290,27 @@ describe("ironclad/instrument", () => {
 		);
 	});
 
-	it("leaves an optional chain's calls unwrapped", () => {
+	it("wraps an optional chain whole, so it still short-circuits", () => {
 		const code = wrap("const a = [];\na?.b.push(a);");
-		expect(code).toMatch(/\na\?\.b\.push\(a\);$/);
+		expect(code).toMatch(
+			/\n__ironclad\.called\(__ironclad\.mark\(\), \(__ironclad\.usePath\(a, \d+, "b\.push", false\)\)\?\.b\.push\(/
+		);
+		/**
+		 * @param {string} body a function body
+		 * @returns {unknown} what it returns once instrumented
+		 */
+		const run = (body) => {
+			const loaded = { exports: () => undefined };
+			require("vm").compileFunction(wrap(`module.exports = () => {${body}};`), [
+				"module",
+				"__ironclad"
+			])(loaded, ironcladRuntime);
+			return loaded.exports();
+		};
+		const body =
+			"const o = { id: 1 }; const a = null; const m = { f: (x) => ({ g: x.id }) };" +
+			"return [a?.f(o), a?.b.f(o).g, m?.f(o).g, m.f?.(o).g];";
+		expect(run(body)).toEqual(new Function(body)());
 	});
 
 	it("leaves a file it cannot parse untouched", () => {
