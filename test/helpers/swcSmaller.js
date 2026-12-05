@@ -64,7 +64,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/underscore/9/input.js",
 			"swc minifier: full/size/39ee86af2a2157bccd42915ff69b6d3abff2b725/input.js",
 			"swc minifier: pass-1/compute/1/input.js",
-			"swc minifier: pass-1/issue-6123/1/input.js",
 			"swc minifier: pass-1/joda/2/input.js",
 			"swc minifier: pass-default/compute/1/input.js",
 			"swc minifier: projects/files/jquery-1.9.1.js",
