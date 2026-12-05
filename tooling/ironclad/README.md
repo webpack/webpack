@@ -44,6 +44,7 @@ writes it; a leak has none, since safe Rust may leak:
 | owner changed while borrowed                            | E0502 a writing method, E0506 an assignment, E0505 a move, E0597 its scope ending                                      |
 | returned borrow without lifetime                        | E0106; none for a method's, as rustc gives none                                                                        |
 | closure captures borrow                                 | E0700                                                                                                                  |
+| closure outlives borrowed                               | E0373                                                                                                                  |
 | held by static, strings held by static, leak            | warning: safe Rust rejects no leak                                                                                     |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
@@ -141,6 +142,13 @@ Rust's `&self`: writing it needs `@mut this` in the method's JSDoc (`&mut self`)
 a constructor or field initializer builds the value and may, and an arrow
 function shares its method's `this`. Calling a `@mut this` method is a write too —
 through an immutable binding, or from a method that only has `&self`.
+
+**Closures.** A closure that reads or writes a local of the function it is made
+in borrows it, as a Rust closure does: called after that function returned —
+handed back, given to a hook, a timer or a `map` that keeps it — it outlived
+what it borrows, Rust's E0373. `/** @move */` before it is Rust's `move ||`: it
+owns what it captures. One passed to a built-in callback method such as `map`
+or `forEach` ends with the call.
 
 **Parameters.** Named in the function's JSDoc — Rust moves on `let b = a` and
 when passing by value, so `@move` fits both places:

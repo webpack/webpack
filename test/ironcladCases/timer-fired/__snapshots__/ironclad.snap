@@ -13,5 +13,5 @@ site   kind                     marker  allocated  alive after run  alive after 
 5:2    NewExpression            -       1          0                -                    freed
 5:14   ArrowFunctionExpression  -       1          0                -                    freed
 10:18  ObjectExpression         -       3          0                -                    freed
-11:15  ArrowFunctionExpression  -       3          0                -                    freed"
+11:28  ArrowFunctionExpression  -       3          0                -                    freed"
 `;
