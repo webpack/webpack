@@ -111,17 +111,17 @@ var log=[];function foo(){log.push("foo");return 1}({[{foo:foo()}]:0});({[[foo()
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var o=[];function f(){return o.push("foo"),1}f(),f(),f(),f(),f(),{k:f(),...{get g(){o.push("get")}}};var e={[{foo:f()}]:0};console.log(o.join(),Object.keys(e).join());
+var o=[];function f(){return o.push("foo"),1}f(),f(),f(),f(),f(),f(),{...{get g(){o.push("get")}}};var e={[{foo:f()}]:0};console.log(o.join(),Object.keys(e).join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function foo(){return log.push("foo"),1}foo(),foo(),foo(),foo(),foo(),{k:foo(),...{get g(){log.push("get")}}};var kept={[{foo:foo()}]:0};console.log(log.join(),Object.keys(kept).join());
+var log=[];function foo(){return log.push("foo"),1}foo(),foo(),foo(),foo(),foo(),foo(),{...{get g(){log.push("get")}}};var kept={[{foo:foo()}]:0};console.log(log.join(),Object.keys(kept).join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var log=[];function foo(){return log.push("foo"),1}foo(),foo(),foo(),foo(),foo(),{k:foo(),...{get g(){log.push("get")}}};var kept={[{foo:foo()}]:0};console.log(log.join(),Object.keys(kept).join());
+var log=[];function foo(){return log.push("foo"),1}foo(),foo(),foo(),foo(),foo(),foo(),{...{get g(){log.push("get")}}};var kept={[{foo:foo()}]:0};console.log(log.join(),Object.keys(kept).join());
 ```

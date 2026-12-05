@@ -194,9 +194,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:ca2de2ad",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:26693540",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:fd03a3b9",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:e237026e",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:00ce97ec",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1",
 			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952",
 			"oxc minifier: peephole/esbuild.rs:prune_empty_case_before_default:7699a257"
@@ -319,7 +316,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/remove_unused_expression.rs:test_de_morgan_for_unused_expr:3902ec27",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_remove_unused_this:2e6ca9e6",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_array_spread_drop_walks_argument_refs:d0ea7ca1",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_object_literal:50888659",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:8afc5079",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f",
@@ -896,7 +892,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: reduce_vars/issue_t1382",
 			"terser compress: typescript/typescript_disabled_interface",
 			"swc minifier: fixture/issues/11730_class_expr/input.js",
-			"swc minifier: fixture/issues/6422/3/input.js",
 			"swc minifier: fixture/issues/cycle-1/input.js",
 			"swc minifier: fixture/issues/cycle-2/input.js"
 		]
