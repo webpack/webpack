@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"strings-appended/index.js
+  5:27  warning  the module-level container allocated here gained 1 string (21 characters) during the run; Rust allows a \`static\` cache, but nothing ever lets them go — declare it \`/** 'static */\` if that is intended  strings-held-by-static
+
+✖ 1 problem (0 errors, 1 warning)
+
+--details
+strings held by static: 1 string at 1 site"
+`;
