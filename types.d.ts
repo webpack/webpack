@@ -7720,6 +7720,7 @@ declare class CssSyntaxParser extends CssTokenizer {
  * defaulting to the node the walk is at; outside a walk it is `A`, read by
  * passing the node a parse returned. Every field `CssParser` reads goes through
  * it, with `n` an integer node id into the columns, so the storage stays behind it.
+ * @experimental exposed through `webpack.css.syntax.SourceProcessor`; unstable API
  */
 declare abstract class CssSyntaxPath {
 	get node(): number;
@@ -14845,6 +14846,7 @@ declare class HtmlSyntaxParser extends HtmlTokenizer {
  * passing the node a parse returned. Every field a consumer reads goes through
  * it, so the node representation can change underneath; `n` is an `HtmlNodeRef`,
  * valid until the next `parseHtml`.
+ * @experimental exposed through `webpack.html.syntax.SourceProcessor`; unstable API
  */
 declare abstract class HtmlSyntaxPath {
 	get node(): number;
