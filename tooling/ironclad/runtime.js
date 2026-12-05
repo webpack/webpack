@@ -112,9 +112,9 @@
  * @property {(target: EXPECTED_OBJECT, held: number) => void} register
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "mutated while borrowed"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -129,6 +129,7 @@
  * @property {(Movable | null)=} movable binding used after its value moved
  * @property {(FieldMove | null)=} fieldMove place a value is moved out of a reference
  * @property {(Iteration | null)=} iteration loop whose collection changed while it ran
+ * @property {(Borrow | null)=} borrow `@b` binding whose owner was written while it lived
  * @property {Rule} rule the Rust rule broken
  * @property {number} objects how many objects break it
  */
@@ -150,6 +151,7 @@
  * @property {number[]} usesAfterMove uses after move per moved binding
  * @property {number[]} fromReference moves out of a reference per field move
  * @property {number[]} iterationChanges loop runs that changed their collection, per loop
+ * @property {number[]} borrowConflicts writes to a borrowed path, per borrow
  */
 
 /**
@@ -630,7 +632,7 @@ const moveOut = (value, id, destination) => {
  */
 const pass = (value, id) => {
 	use(value, id);
-	if (isMoved(value)) callArguments.push({ value, id, kind: "pass" });
+	if (isMoved(value)) callArguments.push({ value, id, kind: "pass", what: "" });
 	return value;
 };
 
@@ -880,6 +882,101 @@ const iterate = (collection, id) => {
 	return collection;
 };
 
+/**
+ * `/** @b *\/ const b = x.path`: Rust's `let b = &x.path;`, which lives until
+ * the last use of `b`.
+ * @typedef {object} Borrow
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column of the binding
+ * @property {string} name the binding
+ * @property {string} text the borrowed expression, as written
+ * @property {number} conflicts writes to the borrowed path while it lived
+ * @property {Set<RustCode>} codes rustc's code for each kind of write seen
+ * @property {Set<string>} by what wrote it, as `x.path` or `x.method()`
+ */
+
+/** @type {Borrow[]} */
+const borrows = [];
+
+/**
+ * @param {{ file: string, line: number, column: number, name: string, text: string }} descriptor which borrow
+ * @returns {number} the id the instrumented code passes back
+ */
+const defineBorrow = (descriptor) => {
+	borrows.push({
+		file: descriptor.file,
+		line: descriptor.line,
+		column: descriptor.column,
+		name: descriptor.name,
+		text: descriptor.text,
+		conflicts: 0,
+		codes: new Set(),
+		by: new Set()
+	});
+	return borrows.length - 1;
+};
+
+/**
+ * @param {number} id the borrow
+ * @param {RustCode} code rustc's code for the write
+ * @param {string} what what wrote it
+ */
+const recordBorrowConflict = (id, code, what) => {
+	const borrow = borrows[id];
+	borrow.conflicts++;
+	borrow.codes.add(code);
+	borrow.by.add(what);
+};
+
+/**
+ * `x.path = …` while `x.path` is borrowed: "cannot assign to `x.path` because
+ * it is borrowed".
+ * @template T
+ * @param {T} owner the owner, about to be written through
+ * @param {number} id the borrow
+ * @param {string} what the path written, as written
+ * @returns {T} `owner` itself
+ */
+const borrowedWrite = (owner, id, what) => {
+	recordBorrowConflict(id, "E0506", what);
+	return owner;
+};
+
+/**
+ * `x.path.method()` while a path it overlaps is borrowed: a built-in's writing
+ * method is a `&mut self` call, decided here; a `@mut this` method decides it
+ * itself on entry, through `mutableSelf`.
+ * @template T
+ * @param {T} owner the owner the call is made through
+ * @param {number} id the borrow
+ * @param {string} name the owner's binding
+ * @param {string} path the receiver's path off the owner, empty for the owner
+ * @param {string} method the method about to be called
+ * @returns {T} `owner` itself
+ */
+const borrowedCall = (owner, id, name, path, method) => {
+	/** @type {unknown} */
+	let receiver = owner;
+	for (const key of path === "" ? [] : path.split(".")) {
+		if (!isMoved(receiver) && typeof receiver !== "function") return owner;
+		receiver = /** @type {Record<string, unknown>} */ (receiver)[key];
+	}
+	if (!isMoved(receiver) && typeof receiver !== "function") return owner;
+	const what = `${[name, path, method].filter(Boolean).join(".")}()`;
+	const kind = Array.isArray(receiver) ? null : lendKind(receiver);
+	if (
+		Array.isArray(receiver)
+			? ARRAY_MUTATORS.has(method)
+			: kind !== null && kind !== "plain" && MUTATING_METHODS[kind].has(method)
+	) {
+		recordBorrowConflict(id, "E0502", what);
+	} else {
+		callArguments.push({ value: receiver, id, kind: "borrowed", what });
+	}
+	return owner;
+};
+
 /** @type {Binding[]} */
 const bindings = [];
 
@@ -944,7 +1041,7 @@ const via = (object, id, method) => {
 		object !== null &&
 		(typeof object === "object" || typeof object === "function")
 	) {
-		callArguments.push({ value: object, id, kind: "receiver" });
+		callArguments.push({ value: object, id, kind: "receiver", what: method });
 	}
 	const kind = Array.isArray(object) ? null : lendKind(object);
 	if (
@@ -962,7 +1059,7 @@ const via = (object, id, method) => {
  * An argument or receiver of a call still running: `lent` by an immutable
  * binding, the `receiver` of a method called through one, or passed by a
  * binding whose value moves if the callee takes it by value.
- * @typedef {{ value: unknown, id: number, kind: "lent" | "receiver" | "pass" }} CallArgument
+ * @typedef {{ value: unknown, id: number, kind: "lent" | "receiver" | "pass" | "borrowed", what: string }} CallArgument
  */
 
 /** @type {CallArgument[]} arguments and receivers of the calls running, until each returns */
@@ -976,12 +1073,18 @@ const callArguments = [];
  * @param {string} method the method's name
  */
 const mutableSelf = (self, method) => {
+	let counted = false;
 	for (let index = callArguments.length - 1; index >= 0; index--) {
 		const entry = callArguments[index];
-		if (entry.kind !== "receiver" || entry.value !== self) continue;
-		const calls = bindings[entry.id].mutableCalls;
-		calls.set(method, (calls.get(method) || 0) + 1);
-		return;
+		if (entry.value !== self) continue;
+		if (entry.kind === "borrowed") {
+			// `&mut self` while a path of `self` is borrowed.
+			recordBorrowConflict(entry.id, "E0502", entry.what);
+		} else if (entry.kind === "receiver" && !counted) {
+			counted = true;
+			const calls = bindings[entry.id].mutableCalls;
+			calls.set(method, (calls.get(method) || 0) + 1);
+		}
 	}
 };
 
@@ -1000,7 +1103,7 @@ const mark = () => callArguments.length;
  */
 const lent = (value, id) => {
 	if (value !== null && typeof value === "object") {
-		callArguments.push({ value, id, kind: "lent" });
+		callArguments.push({ value, id, kind: "lent", what: "" });
 	}
 	return value;
 };
@@ -1255,7 +1358,8 @@ const checkpoint = () => ({
 	mutableCalls: bindings.map((binding) => sum(binding.mutableCalls)),
 	usesAfterMove: movables.map((movable) => movable.usesAfterMove),
 	fromReference: fieldMoves.map((move) => move.fromReference),
-	iterationChanges: iterations.map((iteration) => iteration.changes)
+	iterationChanges: iterations.map((iteration) => iteration.changes),
+	borrowConflicts: borrows.map((borrow) => borrow.conflicts)
 });
 
 /**
@@ -1370,6 +1474,19 @@ const violations = (baseline, stage) => {
 				});
 			}
 		}
+		for (const [id, borrow] of borrows.entries()) {
+			const conflicts = borrow.conflicts - (baseline.borrowConflicts[id] || 0);
+			if (conflicts > 0) {
+				found.push({
+					site: null,
+					binding: null,
+					loan: null,
+					borrow,
+					rule: "mutated while borrowed",
+					objects: conflicts
+				});
+			}
+		}
 		for (const [id, movable] of movables.entries()) {
 			const uses = movable.usesAfterMove - (baseline.usesAfterMove[id] || 0);
 			if (uses > 0) {
@@ -1462,7 +1579,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -1474,7 +1591,8 @@ const entryOf = (violation) =>
 	violation.binding ||
 	violation.movable ||
 	violation.fieldMove ||
-	violation.iteration;
+	violation.iteration ||
+	violation.borrow;
 
 /**
  * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
@@ -1608,7 +1726,9 @@ const formatAudit = (result) => {
 					? "binding"
 					: violation.iteration
 						? "loop"
-						: "site",
+						: violation.borrow
+							? "borrow"
+							: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -1785,6 +1905,9 @@ const rustCodes = (violation) => {
 	if (violation.rule === "conflicting borrow" && violation.loan) {
 		return [...violation.loan.conflictCodes].sort();
 	}
+	if (violation.rule === "mutated while borrowed" && violation.borrow) {
+		return [...violation.borrow.codes].sort();
+	}
 	if (violation.rule === "mutated borrow" && violation.loan) {
 		return [...violation.loan.mutatedCodes].sort();
 	}
@@ -1825,9 +1948,19 @@ const describeViolation = ({
 	movable,
 	fieldMove,
 	iteration,
+	borrow,
 	rule,
 	objects
 }) => {
+	if (borrow) {
+		const by = [...borrow.by].map((what) => `\`${what}\``).join(", ");
+		return `\`${borrow.name}\` borrows \`${
+			borrow.text
+		}\` until its last use, but ${by} wrote to it meanwhile, ${plural(
+			objects,
+			"time"
+		)}; finish with \`${borrow.name}\` first, or copy what it needs`;
+	}
 	if (iteration) {
 		return `\`${
 			iteration.text
@@ -2079,10 +2212,13 @@ module.exports = {
 	audit,
 	bindings,
 	borrow,
+	borrowedCall,
+	borrowedWrite,
 	called,
 	checkpoint,
 	claim,
 	defineBinding,
+	defineBorrow,
 	defineFieldMove,
 	defineIteration,
 	defineLoan,

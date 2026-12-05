@@ -41,6 +41,7 @@ writes it; a leak has none, since safe Rust may leak:
 | conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&` |
 | move out of reference                                   | E0507                                                                                                                  |
 | mutated while iterated                                  | E0502                                                                                                                  |
+| mutated while borrowed                                  | E0502 a writing method, E0506 an assignment                                                                            |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
 | … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                  |
@@ -96,7 +97,9 @@ is given a value of its own again; `x.f = a;` moves it into the field, and
 `const b = x.f;` moves `f` out of `x`: `x.f` and `x` itself are then unusable,
 `x.g` is not, and `x.f = …` fills it again — Rust's partial move. Out of `this`
 or a borrowed `x` nothing may move (Rust's E0507); `/** @b */ const b = x.f;`
-(or `@bm`) declares a reference instead, as `let b = &x.f;`. Numbers, strings
+(or `@bm`) declares a reference instead, as `let b = &x.f;`. A `@b` one
+lives until the last use of `b`: meanwhile `x.f` may not be assigned or changed
+by a writing method — nor `x` by a `@mut this` one — but `x.g` may. Numbers, strings
 and functions are `Copy`.
 Ownership is judged per value, so a function called again starts afresh. Each name a pattern binds is a binding of its own —
 `const { list, /** @mut */ cache } = …` is Rust's `let (list, mut cache)`. Markers combine, in one comment or several: `/** @mut 'static */`,

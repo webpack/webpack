@@ -429,6 +429,17 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, string>} moveSources identifier offset of each `b = a` source, to the name of `b`
  * @property {Map<string, FieldMoveSource>} fieldMoveSources each `b = x.path` source, by member key
  * @property {Set<number>} arguments where each identifier passed as a call's argument starts
+ * @property {Map<number, BorrowDeclaration>} borrowDeclarations each `const b = x.path` marked `@b`, by where `b` starts
+ * @property {[number, number][]} loops where each loop starts and ends
+ */
+
+/**
+ * `/** @b *\/ const b = x.path`: Rust's `let b = &x.path;`.
+ * @typedef {object} BorrowDeclaration
+ * @property {number} ownerStart where the `x` it borrows from starts
+ * @property {string} path the member path borrowed, empty for `x` itself
+ * @property {string} text the borrowed expression as written
+ * @property {number} end where the declarator ends, and the borrow begins
  */
 
 /**
@@ -613,6 +624,85 @@ const resolveBindings = (code, comments, analysis, facts, file) => {
 	return { byReference, moves };
 };
 
+/** @typedef {Scope["variables"][number]} Variable */
+
+/**
+ * A `/** @b *\/` borrow lives until the last use of its binding, as Rust's
+ * non-lexical lifetimes do, and through the end of any loop that uses it again.
+ * Each reference to the owner meanwhile is where a write could conflict.
+ * @param {string} code source
+ * @param {ScopeAnalysis} analysis its scopes, every binding's references recorded
+ * @param {ProgramFacts} facts what the first pass read off the tree
+ * @param {string} file name to report borrows under
+ * @returns {Map<number, { id: number, path: string }>} the owner's references while a borrow of it lives, to the borrow and its path
+ */
+const resolveBorrows = (code, analysis, facts, file) => {
+	/** @type {Map<number, { id: number, path: string }>} */
+	const conflicts = new Map();
+	if (facts.borrowDeclarations.size === 0) return conflicts;
+	/** @type {Map<number, Variable>} */
+	const declaredAt = new Map();
+	/** @type {Map<number, Variable>} */
+	const referencedAt = new Map();
+	for (const scope of scopesOf(analysis.globalScope)) {
+		for (const variable of scope.variables) {
+			for (const identifier of variable.identifiers) {
+				declaredAt.set(identifier.start, variable);
+			}
+			for (const reference of variable.references) {
+				referencedAt.set(reference.identifier.start, variable);
+			}
+		}
+	}
+	const locations = new LocConverter(code, "javascript");
+	for (const [start, borrow] of facts.borrowDeclarations) {
+		const variable = declaredAt.get(start);
+		const owner = referencedAt.get(borrow.ownerStart);
+		if (variable === undefined || owner === undefined) continue;
+		let end = borrow.end;
+		for (const reference of variable.references) {
+			const at = reference.identifier.start;
+			if (at === start) continue;
+			let until = reference.identifier.end;
+			for (const [loopStart, loopEnd] of facts.loops) {
+				const usedInLoop = loopStart <= at && at < loopEnd;
+				const declaredInLoop = loopStart <= start && start < loopEnd;
+				if (usedInLoop && !declaredInLoop) until = Math.max(until, loopEnd);
+			}
+			end = Math.max(end, until);
+		}
+		// Never used, so it ends where it begins.
+		if (end === borrow.end) continue;
+		const location = locations.get(start);
+		const id = runtime.defineBorrow({
+			column: location.column + 1,
+			file,
+			line: location.line,
+			name: variable.name,
+			text: borrow.text
+		});
+		for (const reference of owner.references) {
+			const at = reference.identifier.start;
+			if (at > borrow.end && at < end) {
+				conflicts.set(at, { id, path: borrow.path });
+			}
+		}
+	}
+	return conflicts;
+};
+
+/**
+ * @param {string} borrowed a borrowed member path, empty for the whole value
+ * @param {string} used a member path written or called through
+ * @returns {boolean} whether one contains the other, so they cannot both be held
+ */
+const overlaps = (borrowed, used) =>
+	borrowed === "" ||
+	used === "" ||
+	borrowed === used ||
+	borrowed.startsWith(`${used}.`) ||
+	used.startsWith(`${borrowed}.`);
+
 /**
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
@@ -629,7 +719,9 @@ const transform = (code, file) => {
 		contracts: new Map(),
 		moveSources: new Map(),
 		fieldMoveSources: new Map(),
-		arguments: new Set()
+		arguments: new Set(),
+		borrowDeclarations: new Map(),
+		loops: []
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -700,6 +792,12 @@ const transform = (code, file) => {
 		}
 	};
 	/**
+	 * @param {JavascriptPath} site path at a loop
+	 */
+	const recordLoop = (site) => {
+		facts.loops.push([site.start(), site.end()]);
+	};
+	/**
 	 * `f(a)` and `new F(a)` move `a` into the callee, if it takes it by value.
 	 * @param {JavascriptPath} site path at a call
 	 */
@@ -762,6 +860,22 @@ const transform = (code, file) => {
 						(annotation.declared === "borrow" ||
 							annotation.declared === "borrowMut")
 					) {
+						const chain =
+							site.type(init) === NodeType.Identifier
+								? { base: init, path: "" }
+								: memberPath(site, init);
+						if (
+							annotation.declared === "borrow" &&
+							chain &&
+							site.type(chain.base) === NodeType.Identifier
+						) {
+							facts.borrowDeclarations.set(site.start(id), {
+								ownerStart: site.start(chain.base),
+								path: chain.path,
+								text: site.source(init),
+								end: site.end(declarator)
+							});
+						}
 						return;
 					}
 					recordMove(site, init, site.name(id));
@@ -785,18 +899,23 @@ const transform = (code, file) => {
 					recordWrite(site, child(site, site.node, Field.argument));
 				},
 				[NodeType.ForInStatement]: (site) => {
+					recordLoop(site);
 					const left = child(site, site.node, Field.left);
 					if (site.type(left) !== NodeType.VariableDeclaration) {
 						recordWrite(site, left);
 					}
 				},
 				[NodeType.ForOfStatement]: (site) => {
+					recordLoop(site);
 					const left = child(site, site.node, Field.left);
 					if (site.type(left) !== NodeType.VariableDeclaration) {
 						recordWrite(site, left);
 					}
 				},
+				[NodeType.WhileStatement]: recordLoop,
+				[NodeType.DoWhileStatement]: recordLoop,
 				[NodeType.ForStatement]: (site) => {
+					recordLoop(site);
 					const init = child(site, site.node, Field.init);
 					const update = child(site, site.node, Field.update);
 					if (init !== 0 && update !== 0) {
@@ -816,7 +935,15 @@ const transform = (code, file) => {
 	let bindingOf;
 	/** @type {MoveRoles} */
 	let moves;
+	/** @type {Map<number, { id: number, path: string }>} */
+	let borrowed;
 	try {
+		borrowed = resolveBorrows(
+			code,
+			/** @type {ScopeAnalysis} */ (analysis),
+			facts,
+			file
+		);
 		({ byReference: bindingOf, moves } = resolveBindings(
 			code,
 			comments,
@@ -826,6 +953,7 @@ const transform = (code, file) => {
 		));
 	} catch (_err) {
 		// What scope analysis cannot read is still instrumented, without bindings.
+		borrowed = new Map();
 		bindingOf = new Map();
 		moves = {
 			moves: new Map(),
@@ -1160,6 +1288,81 @@ const transform = (code, file) => {
 		}
 	};
 
+	/**
+	 * The member path used off the identifier the walk is at, and how.
+	 * @param {JavascriptPath} site path at an identifier
+	 * @returns {{ segments: string[], write: boolean, call: boolean }} the path, whether it is written, and whether its last member is called
+	 */
+	const memberUse = (site) => {
+		const identifier = site.node;
+		/** @type {string[]} */
+		const segments = [];
+		let top = identifier;
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			const type = ancestor ? site.type(ancestor) : -1;
+			if (
+				type === NodeType.MemberExpression &&
+				isIn(site, ancestor, Field.object, top) &&
+				!site.flag(Flag.computed, ancestor)
+			) {
+				const property = child(site, ancestor, Field.property);
+				if (site.type(property) === NodeType.Identifier) {
+					segments.push(site.name(property));
+					top = ancestor;
+					continue;
+				}
+			}
+			const write =
+				top !== identifier &&
+				((type === NodeType.AssignmentExpression &&
+					isIn(site, ancestor, Field.left, top)) ||
+					(type === NodeType.UpdateExpression &&
+						isIn(site, ancestor, Field.argument, top)) ||
+					(type === NodeType.UnaryExpression &&
+						site.textOf(Part.operator, ancestor) === "delete"));
+			const call =
+				top !== identifier &&
+				type === NodeType.CallExpression &&
+				isIn(site, ancestor, Field.callee, top);
+			return { segments, write, call };
+		}
+	};
+
+	/**
+	 * A use of an owner while a `/** @b *\/` borrow of it lives: assigning the
+	 * borrowed path is E0506, and a writing method on it E0502.
+	 * @param {JavascriptPath} site path at the owner's identifier
+	 * @param {{ id: number, path: string }} borrow the live borrow
+	 */
+	const checkBorrowed = (site, borrow) => {
+		const { segments, write, call } = memberUse(site);
+		if (segments.length === 0) return;
+		const name = site.name();
+		if (write) {
+			const path = segments.join(".");
+			if (!overlaps(borrow.path, path)) return;
+			surround(
+				site,
+				site.node,
+				`(${RUNTIME_GLOBAL}.borrowedWrite(`,
+				`, ${borrow.id}, ${JSON.stringify(`${name}.${path}`)}))`
+			);
+			return;
+		}
+		if (!call) return;
+		const path = segments.slice(0, -1).join(".");
+		if (!overlaps(borrow.path, path)) return;
+		surround(
+			site,
+			site.node,
+			`(${RUNTIME_GLOBAL}.borrowedCall(`,
+			`, ${borrow.id}, ${JSON.stringify(name)}, ${JSON.stringify(
+				path
+			)}, ${JSON.stringify(segments[segments.length - 1])}))`
+		);
+	};
+
 	/** @type {VisitorMap} */
 	const visitors = {
 		[NodeType.Literal]: (site) => {
@@ -1214,6 +1417,8 @@ const transform = (code, file) => {
 		[NodeType.Identifier]: (site) => {
 			const identifier = site.node;
 			const start = site.start();
+			const borrow = borrowed.get(start);
+			if (borrow !== undefined) checkBorrowed(site, borrow);
 			const move = moves.moves.get(start);
 			const passes = moves.passes.get(start);
 			const use = moves.uses.get(start);
@@ -1236,36 +1441,7 @@ const transform = (code, file) => {
 				open = "pass";
 				after = `, ${passes}))`;
 			} else {
-				// The member path read off the binding, and whether it is written.
-				/** @type {string[]} */
-				const segments = [];
-				let top = identifier;
-				let write = false;
-				for (let level = 0; ; level++) {
-					const ancestor = site.ancestor(level);
-					const type = ancestor ? site.type(ancestor) : -1;
-					if (
-						type === NodeType.MemberExpression &&
-						isIn(site, ancestor, Field.object, top) &&
-						!site.flag(Flag.computed, ancestor)
-					) {
-						const property = child(site, ancestor, Field.property);
-						if (site.type(property) === NodeType.Identifier) {
-							segments.push(site.name(property));
-							top = ancestor;
-							continue;
-						}
-					}
-					write =
-						top !== identifier &&
-						((type === NodeType.AssignmentExpression &&
-							isIn(site, ancestor, Field.left, top)) ||
-							(type === NodeType.UpdateExpression &&
-								isIn(site, ancestor, Field.argument, top)) ||
-							(type === NodeType.UnaryExpression &&
-								site.textOf(Part.operator, ancestor) === "delete"));
-					break;
-				}
+				const { segments, write } = memberUse(site);
 				after = `, ${use}, ${JSON.stringify(segments.join("."))}, ${write}))`;
 			}
 			surround(
@@ -1358,8 +1534,17 @@ const transform = (code, file) => {
 			const passes = listOf(site, call, Field.arguments).some((argument) =>
 				moves.passes.has(site.start(argument))
 			);
-			// The tags on arguments and receiver, and moves no callee took, last until the call returns.
-			if (tagged.length > 0 || receiverId !== undefined || passes) {
+			const base = baseOf(site, callee);
+			const throughBorrowed =
+				site.type(base) === NodeType.Identifier &&
+				borrowed.has(site.start(base));
+			// The tags on arguments, receiver and borrowed owner, and moves no callee took, last until the call returns.
+			if (
+				tagged.length > 0 ||
+				receiverId !== undefined ||
+				passes ||
+				throughBorrowed
+			) {
 				surround(
 					site,
 					call,
