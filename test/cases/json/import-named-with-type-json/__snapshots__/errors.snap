@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`warnings 1`] = `
+exports[`errors 1`] = `
 Array [
   "Can't import the named export 'aa' (imported as 'aa') from default-exporting module (only default export is available)",
   "Can't import the named export 'named' (imported as 'named') from default-exporting module (only default export is available)",
