@@ -124,7 +124,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -141,6 +141,7 @@
  * @property {(Iteration | null)=} iteration loop whose collection changed while it ran
  * @property {(Borrow | null)=} borrow `@b` binding whose owner was written while it lived
  * @property {(ReturnSite | null)=} returnSite function handing back a borrow it may not
+ * @property {(Misplaced | null)=} misplaced marker written where it means nothing
  * @property {Rule} rule the Rust rule broken
  * @property {number=} characters for strings held by static, their total length
  * @property {number} objects how many objects break it
@@ -324,6 +325,26 @@ const defineLoan = (descriptor) => {
 		extraCalls: 0
 	});
 	return loans.length - 1;
+};
+
+/**
+ * @typedef {object} Misplaced
+ * @property {string} file file the comment is written in
+ * @property {number} line 1-based line of the marker
+ * @property {number} column 1-based column of the marker
+ * @property {string} marker the marker as written
+ * @property {string} hint where it belongs
+ */
+
+/** @type {Misplaced[]} */
+const misplacedMarkers = [];
+
+/**
+ * A marker written where no rule reads it, found while instrumenting.
+ * @param {Misplaced} descriptor where it is and where it belongs
+ */
+const defineMisplaced = (descriptor) => {
+	misplacedMarkers.push(descriptor);
 };
 
 /**
@@ -2297,6 +2318,17 @@ const violations = (baseline, stage) => {
 				});
 			}
 		}
+		// Where it is written is known before anything runs.
+		for (const marker of misplacedMarkers) {
+			found.push({
+				site: null,
+				binding: null,
+				loan: null,
+				misplaced: marker,
+				rule: "misplaced marker",
+				objects: 1
+			});
+		}
 		// Writes count even through a binding a module made while loading.
 		for (const [id, binding] of bindings.entries()) {
 			const writes = binding.writes - (baseline.writes[id] || 0);
@@ -2416,7 +2448,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -2430,7 +2462,8 @@ const entryOf = (violation) =>
 	violation.fieldMove ||
 	violation.iteration ||
 	violation.borrow ||
-	violation.returnSite;
+	violation.returnSite ||
+	violation.misplaced;
 
 /**
  * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
@@ -2568,7 +2601,9 @@ const formatAudit = (result) => {
 							? "borrow"
 							: violation.returnSite
 								? "function"
-								: "site",
+								: violation.misplaced
+									? "comment"
+									: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -2589,7 +2624,11 @@ const formatAudit = (result) => {
 	for (const [rule, total] of totals) {
 		const objects = plural(
 			total.objects,
-			rule === "strings held by static" ? "string" : "object"
+			rule === "strings held by static"
+				? "string"
+				: rule === "misplaced marker"
+					? "marker"
+					: "object"
 		);
 		const preposition = total.noun === "parameter" ? "in" : "at";
 		const entries = `${total.entries} ${total.noun}${
@@ -2807,6 +2846,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @returns {string} what happened and how to fix it
  */
 const describeViolation = ({
+	misplaced,
 	site,
 	binding,
 	loan,
@@ -2819,6 +2859,9 @@ const describeViolation = ({
 	objects,
 	characters = 0
 }) => {
+	if (misplaced) {
+		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
 	if (returnSite) {
 		const callee = `\`${returnSite.callee}\``;
 		if (rule === "closure captures borrow") {
@@ -3156,6 +3199,7 @@ module.exports = {
 	defineFieldMove,
 	defineIteration,
 	defineLoan,
+	defineMisplaced,
 	defineMovable,
 	defineReturn,
 	defineSite,
