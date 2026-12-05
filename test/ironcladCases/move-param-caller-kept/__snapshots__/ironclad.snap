@@ -2,12 +2,14 @@
 
 exports[`ironclad 1`] = `
 "move-param-caller-kept/index.js
-  12:16  error  3 objects moved into \`adopt\` as \`child\` are still alive after dispose; the new owner must release them, and the caller must not keep them  unreleased-move
-  18:17  error  3 objects of 3 allocated here outlived the run with no owner; release them, or mark the value \`@move\` or \`'static\`                         leak
+  12:16  error         3 objects moved into \`adopt\` as \`child\` are still alive after dispose; the new owner must release them, and the caller must not keep them                               unreleased-move
+  18:9   error[E0382]  \`child\` was used 3 times after its value moved into \`adopt\` as \`child\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
+  18:17  error         3 objects of 3 allocated here outlived the run with no owner; release them, or mark the value \`@move\` or \`'static\`                                                      leak
 
-✖ 2 problems (2 errors, 0 warnings)
+✖ 3 problems (3 errors, 0 warnings)
 
 --details
+use after move [E0382]: 3 objects at 1 binding
 unreleased move: 3 objects in 1 parameter
 leak: 3 objects at 1 site
 
