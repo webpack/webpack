@@ -61,6 +61,44 @@ describe("ironclad/instrument", () => {
 		expect(count("function f() {}")).toBe(0);
 	});
 
+	it("leaves a source the parser cannot read as written", () => {
+		expect(wrap("const = ;")).toBe("const = ;");
+	});
+
+	it("names the file when instrumenting a source that parses fails", () => {
+		const { defineSite } = ironcladRuntime;
+		ironcladRuntime.defineSite = () => {
+			throw new Error("site table full");
+		};
+		try {
+			expect(() => wrap("const a = {};")).toThrow(
+				/ironclad failed to instrument fixture\.js, a bug in ironclad: Error: site table full/
+			);
+		} finally {
+			ironcladRuntime.defineSite = defineSite;
+		}
+	});
+
+	it("lets a borrow be assigned afresh after its owner's scope ended", () => {
+		// From lib/graph/buildChunkGraph.js: `entrypoint` borrows `options` in one branch.
+		const code = wrap(
+			[
+				"function f(make, flag) {",
+				"\tlet result;",
+				"\tif (flag) {",
+				"\t\tconst options = {};",
+				"\t\tresult = make(options);",
+				"\t} else {",
+				"\t\tresult = make(null);",
+				"\t}",
+				"\treturn result;",
+				"}"
+			].join("\n")
+		);
+		expect(code).toContain("result = make(null)");
+		expect(code).toMatch(/return \(__ironclad\.outlived\(result, \[\d+\]\)\)/);
+	});
+
 	it("produces source that still parses", () => {
 		const code = [
 			"class C extends Object {",
