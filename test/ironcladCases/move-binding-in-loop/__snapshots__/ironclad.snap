@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "move-binding-in-loop/index.js
-  6:8  error  \`shared\` was used 2 times after its value moved to \`local\`; Rust's \`let b = a\` leaves \`a\` unusable — use \`local\` instead  use-after-move
+  6:8  error  \`shared\` was used 2 times after its value moved to \`local\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
 
 ✖ 1 problem (1 error, 0 warnings)
 

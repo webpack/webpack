@@ -109,7 +109,7 @@
  * @property {(target: object, held: number) => void} register
  */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "unreleased move" | "freed static" | "called more than once"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -122,6 +122,7 @@
  * @property {Loan | null} loan borrowed parameter that breaks the rule
  * @property {Binding | null} binding immutable binding that breaks the rule
  * @property {Movable | null} [movable] binding used after its value moved
+ * @property {FieldMove | null} [fieldMove] place a value is moved out of a reference
  * @property {Rule} rule the Rust rule broken
  * @property {number} objects how many objects break it
  */
@@ -141,6 +142,7 @@
  * @property {number[]} rebinds reassignments per immutable binding
  * @property {number[]} mutableCalls `@mut this` calls per immutable binding
  * @property {number[]} usesAfterMove uses after move per moved binding
+ * @property {number[]} fromReference moves out of a reference per field move
  */
 
 /**
@@ -538,6 +540,9 @@ const use = (value, id) => {
 		const owner = owners.get(value);
 		if (owner !== undefined && owner !== movables[id]) {
 			movables[id].usesAfterMove++;
+			if (typeof owner === "string") {
+				movables[id].destinations.add(`its value moved to \`${owner}\``);
+			}
 		}
 	}
 	return value;
@@ -556,10 +561,134 @@ const moveOut = (value, id, destination) => {
 	if (isMoved(value)) {
 		const movable = movables[id];
 		movable.moves++;
-		movable.destinations.add(destination);
+		movable.destinations.add(`its value moved to \`${destination}\``);
 		owners.set(value, destination);
 	}
 	return value;
+};
+
+/**
+ * A place a value is moved out of a field: `const b = x.path`.
+ * @typedef {object} FieldMove
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} text the moved expression, as written
+ * @property {string} destination where the value goes
+ * @property {boolean} fromThis whether it is moved out of `this`
+ * @property {number} fromReference objects moved out of what is only a reference
+ */
+
+/** @type {FieldMove[]} */
+const fieldMoves = [];
+// The member paths moved out of each value, and where each went.
+/** @type {WeakMap<object, Map<string, string>>} */
+const movedPaths = new WeakMap();
+
+/**
+ * @param {{ file: string, line: number, column: number, text: string, destination: string, fromThis: boolean }} descriptor which move
+ * @returns {number} the id the instrumented code passes back
+ */
+const defineFieldMove = (descriptor) => {
+	fieldMoves.push({
+		file: descriptor.file,
+		line: descriptor.line,
+		column: descriptor.column,
+		text: descriptor.text,
+		destination: descriptor.destination,
+		fromThis: descriptor.fromThis,
+		fromReference: 0
+	});
+	return fieldMoves.length - 1;
+};
+
+/**
+ * `const b = this.path`: `this` is a reference — Rust's `&self` or `&mut self`
+ * — and a value cannot be moved out from behind one.
+ * @template T
+ * @param {T} value the field's value
+ * @param {number} id the move
+ * @returns {T} `value` itself
+ */
+const moveFromThis = (value, id) => {
+	if (isMoved(value)) fieldMoves[id].fromReference++;
+	return value;
+};
+
+/**
+ * `const b = x.path`: a partial move out of `x` — or, when `x` is only
+ * borrowed, a move out from behind a reference.
+ * @template T
+ * @param {unknown} base the binding's value
+ * @param {number} baseId the binding
+ * @param {number} id the move
+ * @param {string} path the path moved
+ * @param {T} value the path's value
+ * @returns {T} `value` itself
+ */
+const moveField = (base, baseId, id, path, value) => {
+	if (!isMoved(value)) return value;
+	if (isMoved(base) && lentBy.has(base)) {
+		fieldMoves[id].fromReference++;
+		return value;
+	}
+	usePath(base, baseId, path, false);
+	if (isMoved(base)) {
+		let paths = movedPaths.get(base);
+		if (paths === undefined) {
+			paths = new Map();
+			movedPaths.set(base, paths);
+		}
+		const move = fieldMoves[id];
+		paths.set(path, `\`${move.text}\` moved to \`${move.destination}\``);
+	}
+	movables[baseId].moves++;
+	return value;
+};
+
+/**
+ * A read — or, with `write`, an assignment — of a path of a binding something
+ * was moved out of. Writing a moved path gives it a value again.
+ * @template T
+ * @param {T} value what the binding holds
+ * @param {number} id the binding
+ * @param {string} path the member path used, empty for the binding itself
+ * @param {boolean} write whether the path is assigned or deleted
+ * @returns {T} `value` itself
+ */
+const usePath = (value, id, path, write) => {
+	use(value, id);
+	if (!isMoved(value)) return value;
+	const paths = movedPaths.get(value);
+	if (paths === undefined) return value;
+	for (const [moved, description] of paths) {
+		if (write) {
+			if (path.startsWith(`${moved}.`)) {
+				recordUseAfterMove(id, description);
+			} else if (moved === path || moved.startsWith(`${path}.`)) {
+				paths.delete(moved);
+			}
+		} else if (
+			path === "" ||
+			moved === path ||
+			moved.startsWith(`${path}.`) ||
+			path.startsWith(`${moved}.`)
+		) {
+			recordUseAfterMove(id, description);
+			break;
+		}
+	}
+	return value;
+};
+
+/**
+ * @param {number} id the binding
+ * @param {string} description what was moved, and where
+ */
+const recordUseAfterMove = (id, description) => {
+	const movable = movables[id];
+	movable.usesAfterMove++;
+	movable.destinations.add(description);
 };
 
 /** @type {Binding[]} */
@@ -903,7 +1032,8 @@ const checkpoint = () => ({
 	writes: bindings.map((binding) => binding.writes),
 	rebinds: bindings.map((binding) => binding.rebinds),
 	mutableCalls: bindings.map((binding) => sum(binding.mutableCalls)),
-	usesAfterMove: movables.map((movable) => movable.usesAfterMove)
+	usesAfterMove: movables.map((movable) => movable.usesAfterMove),
+	fromReference: fieldMoves.map((move) => move.fromReference)
 });
 
 /**
@@ -989,6 +1119,19 @@ const violations = (baseline, stage) => {
 					loan: null,
 					rule: "called more than once",
 					objects: extraCalls
+				});
+			}
+		}
+		for (const [id, fieldMove] of fieldMoves.entries()) {
+			const moved = fieldMove.fromReference - (baseline.fromReference[id] || 0);
+			if (moved > 0) {
+				found.push({
+					site: null,
+					binding: null,
+					loan: null,
+					fieldMove,
+					rule: "move out of reference",
+					objects: moved
 				});
 			}
 		}
@@ -1167,14 +1310,14 @@ const inFileScope = (scope, file) =>
  */
 const formatAudit = (result) => {
 	/**
-	 * @param {Site | Loan | Binding | Movable} entry site, loan or binding
+	 * @param {Site | Loan | Binding | Movable | FieldMove} entry site, loan or binding
 	 * @returns {boolean} whether it is in scope and ran during the audit
 	 */
 	const inScope = (entry) => inFileScope(result.file, entry.file);
 	/** @type {Set<string>} */
 	const files = new Set();
 	/**
-	 * @param {Site | Loan | Binding | Movable} entry site, loan or binding
+	 * @param {Site | Loan | Binding | Movable | FieldMove} entry site, loan or binding
 	 * @returns {string} where it is written — with its file when there is more than one
 	 */
 	const where = (entry) => {
@@ -1202,14 +1345,15 @@ const formatAudit = (result) => {
 
 	/** @type {Map<Rule, { objects: number, entries: number, noun: string }>} */
 	const totals = new Map();
-	/** @type {Map<Site | Loan | Binding | Movable, Rule[]>} */
+	/** @type {Map<Site | Loan | Binding | Movable | FieldMove, Rule[]>} */
 	const rulesByEntry = new Map();
 	for (const violation of result.violations) {
 		const entry =
 			violation.site ||
 			violation.loan ||
 			violation.binding ||
-			violation.movable;
+			violation.movable ||
+			violation.fieldMove;
 		if (!entry || !inScope(entry)) continue;
 		const total = totals.get(violation.rule) || {
 			objects: 0,
@@ -1369,12 +1513,24 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @param {Violation} violation what broke
  * @returns {string} what happened and how to fix it
  */
-const describeViolation = ({ site, binding, loan, movable, rule, objects }) => {
+const describeViolation = ({
+	site,
+	binding,
+	loan,
+	movable,
+	fieldMove,
+	rule,
+	objects
+}) => {
+	if (fieldMove) {
+		const from = fieldMove.fromThis
+			? "`this` is only a reference (`&self`)"
+			: "it is only borrowed";
+		return `\`${fieldMove.destination}\` takes \`${fieldMove.text}\` by value ${plural(objects, "time")}, but ${from}; borrow it instead — \`/** @b */ const ${fieldMove.destination}\` — as Rust's \`&${fieldMove.text.replace(/^this\./, "self.")}\``;
+	}
 	if (movable) {
-		const to = [...movable.destinations]
-			.map((destination) => `\`${destination}\``)
-			.join(", ");
-		return `\`${movable.name}\` was used ${plural(objects, "time")} after its value moved to ${to}; Rust's \`let b = a\` leaves \`a\` unusable — use ${to} instead`;
+		const what = [...movable.destinations].join("; ");
+		return `\`${movable.name}\` was used ${plural(objects, "time")} after ${what}; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving`;
 	}
 	if (binding) return describeBinding(binding, rule, objects);
 	if (loan) {
@@ -1475,7 +1631,8 @@ const formatProblems = (result) => {
 			violation.site ||
 			violation.loan ||
 			violation.binding ||
-			violation.movable;
+			violation.movable ||
+			violation.fieldMove;
 		if (!entry || !inFileScope(result.file, entry.file)) continue;
 		const problems = byFile.get(entry.file) || [];
 		problems.push({
@@ -1519,8 +1676,11 @@ module.exports = {
 	called,
 	claim,
 	defineBinding,
+	defineFieldMove,
 	defineMovable,
 	lent,
+	moveField,
+	moveFromThis,
 	moveOut,
 	movables,
 	mutableSelf,
@@ -1548,5 +1708,6 @@ module.exports = {
 	take,
 	track,
 	use,
+	usePath,
 	violations
 };
