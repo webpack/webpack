@@ -37524,6 +37524,49 @@ declare interface ThreadsOptions {
 	 * @since 5.113.0
 	 */
 	max?: number;
+
+	/**
+	 * V8 resource limits passed to each worker thread. When unset, threads use an 8 MB young generation unless `--max-semi-space-size` is set; setting this option replaces that default.
+	 * @since 5.114.0
+	 */
+	resourceLimits?: ThreadsResourceLimits;
+
+	/**
+	 * After a call, retire a thread whose heap exceeds this limit; `0` retires after every call and values up to `1` are a share of the total system memory. Larger values are bytes. By default no memory-based recycling happens.
+	 * @since 5.114.0
+	 */
+	idleMemoryLimit?: number;
+}
+
+/**
+ * V8 resource limits for worker threads.
+ * @since 5.114.0
+ * @experimental
+ */
+declare interface ThreadsResourceLimits {
+	/**
+	 * Maximum V8 old-generation heap size in megabytes.
+	 * @since 5.114.0
+	 */
+	maxOldGenerationSizeMb?: number;
+
+	/**
+	 * Maximum V8 young-generation heap size in megabytes.
+	 * @since 5.114.0
+	 */
+	maxYoungGenerationSizeMb?: number;
+
+	/**
+	 * Maximum code range size in megabytes.
+	 * @since 5.114.0
+	 */
+	codeRangeSizeMb?: number;
+
+	/**
+	 * Maximum V8 stack size in megabytes.
+	 * @since 5.114.0
+	 */
+	stackSizeMb?: number;
 }
 
 /**

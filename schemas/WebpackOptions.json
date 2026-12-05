@@ -8439,8 +8439,56 @@
           "type": "number",
           "minimum": 0,
           "added": "5.113.0"
+        },
+        "resourceLimits": {
+          "description": "V8 resource limits passed to each worker thread. When unset, threads use an 8 MB young generation unless `--max-semi-space-size` is set; setting this option replaces that default.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/ThreadsResourceLimits"
+            }
+          ],
+          "added": "5.114.0"
+        },
+        "idleMemoryLimit": {
+          "description": "After a call, retire a thread whose heap exceeds this limit; `0` retires after every call and values up to `1` are a share of the total system memory. Larger values are bytes. By default no memory-based recycling happens.",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
         }
       }
+    },
+    "ThreadsResourceLimits": {
+      "description": "V8 resource limits for worker threads.",
+      "type": "object",
+      "additionalProperties": false,
+      "experimental": true,
+      "properties": {
+        "maxOldGenerationSizeMb": {
+          "description": "Maximum V8 old-generation heap size in megabytes.",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
+        },
+        "maxYoungGenerationSizeMb": {
+          "description": "Maximum V8 young-generation heap size in megabytes.",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
+        },
+        "codeRangeSizeMb": {
+          "description": "Maximum code range size in megabytes.",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
+        },
+        "stackSizeMb": {
+          "description": "Maximum V8 stack size in megabytes.",
+          "type": "number",
+          "minimum": 0,
+          "added": "5.114.0"
+        }
+      },
+      "added": "5.114.0"
     },
     "TrustedTypes": {
       "description": "Use a Trusted Types policy to create urls for chunks.",

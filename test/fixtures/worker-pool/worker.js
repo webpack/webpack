@@ -14,6 +14,12 @@ module.exports.info = () => {
 	}
 };
 
+module.exports.heapLimit = () => {
+	const { getHeapStatistics } = require("v8");
+
+	return getHeapStatistics().heap_size_limit;
+};
+
 // Sleeps a little and reports the thread, so calls overlap.
 // Holds the thread for `ms` like a CPU-bound loader, then reports where it ran
 module.exports.busyInfo = (context, ms) => {
@@ -27,6 +33,14 @@ module.exports.busyInfo = (context, ms) => {
 module.exports.infoAfter = async (ms) => {
 	await new Promise((resolve) => setTimeout(resolve, ms));
 	return module.exports.info();
+};
+
+// A worker-only allocation, so an inline fallback is observable as "main thread".
+module.exports.outOfMemory = () => {
+	const { isMainThread } = require("worker_threads");
+	if (isMainThread) return "main thread";
+	const values = [];
+	while (true) values.push(new Array(1e6).fill(1));
 };
 
 /**

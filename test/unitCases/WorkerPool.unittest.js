@@ -1,5 +1,7 @@
 "use strict";
 
+const { spawnSync } = require("child_process");
+const os = require("os");
 const path = require("path");
 const {
 	CHILD_MESSAGE_CALL,
@@ -16,12 +18,17 @@ const Worker = require("../../lib/worker/Worker");
 const WorkerPool = require("../../lib/worker/WorkerPool");
 
 const TARGET = path.resolve(__dirname, "../fixtures/worker-pool/worker.js");
+const OOM_RUNNER = path.resolve(
+	__dirname,
+	"../fixtures/worker-pool/oom-runner.js"
+);
 const OTHER = path.resolve(__dirname, "../fixtures/worker-pool/other.js");
 const BROKEN = path.resolve(__dirname, "../fixtures/worker-pool/broken.js");
 const SLOW = path.resolve(__dirname, "../fixtures/worker-pool/slow.js");
 const THEN = path.resolve(__dirname, "../fixtures/worker-pool/then.js");
 
 /** @typedef {import("../../lib/worker/WorkerPool").WorkerPoolOptions} WorkerPoolOptions */
+/** @typedef {import("../../lib/worker/WorkerFarm")} WorkerFarm */
 /** @typedef {import("../../lib/worker/protocol").CloneableValue} CloneableValue */
 /** @typedef {{ infoAfter: (ms: number) => { threadId: number } }} WorkerFixture */
 /** @typedef {typeof globalThis & { MessageGetterError?: new () => Error }} GlobalWithError */
@@ -71,8 +78,34 @@ const callerThread = () => {
 const describeThreads = WorkerPool.isThreadingAvailable()
 	? describe
 	: describe.skip;
+const availableCores = Math.max(
+	// eslint-disable-next-line n/no-unsupported-features/node-builtins
+	(typeof os.availableParallelism === "function"
+		? // eslint-disable-next-line n/no-unsupported-features/node-builtins
+			os.availableParallelism()
+		: (os.cpus() || { length: 1 }).length) - 1,
+	0
+);
+const itWithAvailableCores =
+	WorkerPool.isThreadingAvailable() && availableCores > 0 ? it : it.skip;
+const [nodeMajor, nodeMinor] = process.versions.node.split(".").map(Number);
+const supportsResourceLimits =
+	!process.versions.bun &&
+	!process.versions.deno &&
+	(nodeMajor > 12 || (nodeMajor === 12 && nodeMinor >= 16));
+const itWithResourceLimits = supportsResourceLimits ? it : it.skip;
 
 describe("WorkerPool", () => {
+	it("knows which Node versions support resource limits", () => {
+		expect(WorkerPool.supportsResourceLimits("10.24.1")).toBe(false);
+		expect(WorkerPool.supportsResourceLimits("12.15.0")).toBe(false);
+		expect(WorkerPool.supportsResourceLimits("12.16.0")).toBe(true);
+		expect(WorkerPool.supportsResourceLimits("13.6.0")).toBe(false);
+		expect(WorkerPool.supportsResourceLimits("13.7.0")).toBe(true);
+		expect(WorkerPool.supportsResourceLimits("14.0.0")).toBe(true);
+		expect(typeof WorkerPool.supportsResourceLimits()).toBe("boolean");
+	});
+
 	describe("inline", () => {
 		it("runs calls on the main thread with max: 0", async () => {
 			const pool = createPool({ max: 0 });
@@ -432,6 +465,76 @@ describe("WorkerPool", () => {
 			await worker._pool.end();
 		});
 
+		itWithAvailableCores(
+			"applies memory options from experiments.threads",
+			async () => {
+				const webpack = require("../../lib/webpack");
+				const compiler = webpack({
+					entry: "data:text/javascript,1",
+					experiments: {
+						threads: {
+							max: 1,
+							resourceLimits: { maxOldGenerationSizeMb: 64 },
+							idleMemoryLimit: 0
+						}
+					}
+				});
+				const worker = compiler.worker(TARGET);
+				expect(worker._pool.options.resourceLimits).toEqual({
+					maxOldGenerationSizeMb: 64
+				});
+				expect(worker._pool.options.idleMemoryLimit).toBe(0);
+				const first = /** @type {{ threadId: number }} */ (
+					await worker.run("info", [])
+				);
+				await waitFor(() => worker._pool.stats.workers === 0);
+				const second = /** @type {{ threadId: number }} */ (
+					await worker.run("info", [])
+				);
+				expect(second.threadId).not.toBe(first.threadId);
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+					})
+				);
+			}
+		);
+
+		it("warns when the Node version ignores resource limits", () => {
+			const WorkerFarm = require("../../lib/worker/WorkerFarm");
+			const warn = jest.fn();
+			const spy = jest
+				.spyOn(WorkerPool, "supportsResourceLimits")
+				.mockReturnValue(false);
+			try {
+				new WorkerFarm(
+					/** @type {EXPECTED_ANY} */ ({
+						options: {
+							experiments: {
+								threads: {
+									max: 1,
+									resourceLimits: { maxOldGenerationSizeMb: 64 }
+								}
+							}
+						},
+						hooks: {
+							compile: { tap() {} },
+							done: { tap() {} },
+							failed: { tap() {} },
+							watchClose: { tap() {} }
+						},
+						running: false,
+						getInfrastructureLogger: () => ({ warn })
+					})
+				);
+			} finally {
+				spy.mockRestore();
+			}
+			expect(warn).toHaveBeenCalledWith(
+				expect.stringContaining("resourceLimits is ignored")
+			);
+		});
+
 		it("runs shutdown again on close after a failed close", async () => {
 			const webpack = require("../../lib/webpack");
 			const compiler = webpack({
@@ -713,6 +816,185 @@ describe("WorkerPool", () => {
 				/could not be cloned|can not be cloned/
 			);
 			expect(await pool.run(TARGET, "add", [2, 3])).toBe(5);
+		});
+
+		itWithAvailableCores(
+			"rejects different memory options for the shared worker pool",
+			async () => {
+				/** @type {WorkerFarm | undefined} */
+				let first;
+				/** @type {WorkerFarm | undefined} */
+				let fourth;
+				jest.isolateModules(() => {
+					const WorkerFarm = require("../../lib/worker/WorkerFarm");
+					/**
+					 * @param {import("../../declarations/WebpackOptions").Experiments["threads"]} threads options
+					 * @returns {WorkerFarm} the farm
+					 */
+					const makeFarm = (threads) =>
+						new WorkerFarm(
+							/** @type {EXPECTED_ANY} */ ({
+								options: { experiments: { threads } },
+								hooks: {
+									compile: { tap() {} },
+									done: { tap() {} },
+									failed: { tap() {} },
+									watchClose: { tap() {} }
+								},
+								running: false
+							})
+						);
+					const limits = { maxOldGenerationSizeMb: 64 };
+					const firstFarm = makeFarm({
+						max: 1,
+						resourceLimits: limits,
+						idleMemoryLimit: 0.5
+					});
+					first = firstFarm;
+					expect(firstFarm._memoryOptions().idleMemoryLimit).toBe(0.5);
+					firstFarm.getWorker(TARGET);
+					const shared = firstFarm._shared;
+					expect(shared).toBeDefined();
+					expect(shared?.pool.options.idleMemoryLimit).toBe(
+						Math.floor(os.totalmem() * 0.5)
+					);
+					limits.maxOldGenerationSizeMb = 128;
+					expect(() => firstFarm.getWorker(TARGET)).not.toThrow();
+					expect(shared?.pool.options.resourceLimits).toEqual({
+						maxOldGenerationSizeMb: 64
+					});
+					expect(shared?.pool.options.resourceLimits).not.toBe(limits);
+					const second = makeFarm({
+						max: 1,
+						resourceLimits: { maxOldGenerationSizeMb: 128 },
+						idleMemoryLimit: 0.5
+					});
+					expect(() => second.getWorker(TARGET)).toThrow(
+						/different memory options/
+					);
+					expect(second._shared).toBeUndefined();
+					expect(shared?.pool.options.max).toBe(1);
+					const third = makeFarm({
+						max: 1,
+						resourceLimits: { maxOldGenerationSizeMb: 64 },
+						idleMemoryLimit: 1
+					});
+					expect(() => third.getWorker(TARGET)).toThrow(
+						/different memory options/
+					);
+					const fourthFarm = makeFarm({
+						max: 1,
+						resourceLimits: { maxOldGenerationSizeMb: 64 },
+						idleMemoryLimit: Math.floor(os.totalmem() * 0.5)
+					});
+					fourth = fourthFarm;
+					expect(() => fourthFarm.getWorker(TARGET)).not.toThrow();
+				});
+				await first?.end();
+				await fourth?.end();
+			}
+		);
+
+		itWithResourceLimits(
+			"rejects an out-of-memory call after retries in an isolated process",
+			() => {
+				const result = spawnSync(process.execPath, [OOM_RUNNER], {
+					encoding: "utf8",
+					env: { ...process.env, NODE_OPTIONS: "" },
+					timeout: 60000
+				});
+				if (result.error !== undefined) throw result.error;
+				if (result.status !== 0) {
+					throw new Error(
+						`OOM runner exited with ${String(result.status)}:\n${result.stdout}\n${result.stderr}`
+					);
+				}
+				expect(result.stdout).toMatch(/out of memory|memory limit/);
+				expect(result.stdout).toMatch(/"crashed":2/);
+			}
+		);
+
+		itWithResourceLimits("passes resource limits to each thread", async () => {
+			const pool = createThreadPool({
+				max: 1,
+				resourceLimits: { maxOldGenerationSizeMb: 64 }
+			});
+			await pool.run(TARGET, "info", []);
+			const [worker] = [...pool._workers];
+			expect(worker.thread.resourceLimits).toMatchObject({
+				maxOldGenerationSizeMb: 64
+			});
+			await pool.end();
+		});
+
+		it("retires a worker after a call above the idle memory limit", async () => {
+			const pool = createThreadPool({
+				max: 1,
+				idleTimeout: 60000,
+				idleMemoryLimit: 1024
+			});
+			const first = /** @type {{ threadId: number }} */ (
+				await pool.run(TARGET, "info", [])
+			);
+			await waitFor(() => pool.stats.workers === 0);
+			const second = /** @type {{ threadId: number }} */ (
+				await pool.run(TARGET, "info", [])
+			);
+			expect(second.threadId).not.toBe(first.threadId);
+			await pool.end();
+		});
+
+		it("retires every worker after a call with idle memory limit zero", async () => {
+			const pool = createThreadPool({
+				max: 1,
+				idleTimeout: 60000,
+				idleMemoryLimit: 0
+			});
+			const first = /** @type {{ threadId: number }} */ (
+				await pool.runJob(TARGET, "info", [], { key: "a" })
+			);
+			const workers = [...pool._workers];
+			await waitFor(() => pool.stats.workers === 0);
+			expect(pool._keys.size).toBe(0);
+			for (const worker of workers) expect(worker.keys.size).toBe(0);
+			const second = /** @type {{ threadId: number }} */ (
+				await pool.runJob(TARGET, "info", [], { key: "a" })
+			);
+			expect(second.threadId).not.toBe(first.threadId);
+			await pool.end();
+		});
+
+		it("keeps a worker when idle memory recycling is disabled", async () => {
+			const pool = createThreadPool({ max: 1, idleTimeout: 60000 });
+			const first = /** @type {{ threadId: number }} */ (
+				await pool.run(TARGET, "info", [])
+			);
+			const second = /** @type {{ threadId: number }} */ (
+				await pool.run(TARGET, "info", [])
+			);
+			expect(second.threadId).toBe(first.threadId);
+			await pool.end();
+		});
+
+		it("resolves a proportional idle memory limit to bytes", async () => {
+			const pool = createThreadPool({ max: 0, idleMemoryLimit: 0.5 });
+			expect(pool.options.idleMemoryLimit).toBe(
+				Math.floor(os.totalmem() * 0.5)
+			);
+			const invalid = createThreadPool({ max: 0, idleMemoryLimit: -1 });
+			expect(invalid.options.idleMemoryLimit).toBeUndefined();
+			await pool.end();
+			await invalid.end();
+		});
+
+		it("keeps a resource limits snapshot", async () => {
+			const limits = { maxOldGenerationSizeMb: 64 };
+			const pool = createThreadPool({ max: 0, resourceLimits: limits });
+			limits.maxOldGenerationSizeMb = 128;
+			expect(pool.options.resourceLimits).toEqual({
+				maxOldGenerationSizeMb: 64
+			});
+			await pool.end();
 		});
 
 		it("uses call id zero for no-wait RPC and reports RPC errors", async () => {
