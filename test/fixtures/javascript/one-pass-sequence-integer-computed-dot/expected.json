@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "42..toFixed(1)),console.log(42..toString(2)),console.log(42[",
+		"contains": "\"s\".length);",
 		"presets": [
 			"default"
 		],
