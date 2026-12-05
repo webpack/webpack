@@ -1,0 +1,18 @@
+"use strict";
+
+// Module-level values, made once when this module loads: the module cache's.
+const EMPTY_ARRAY = [];
+const mergeCache = new WeakMap();
+/** @mut */
+const states = new Set();
+
+/**
+ * @bm compiler
+ * @param {{ name: string }} compiler the compiler applying the plugin
+ * @returns {unknown[]} its cached options, if any
+ */
+module.exports = (compiler) => {
+	// A real leak: one entry per compiler, and nothing ever removes it.
+	states.add({ compiler: compiler.name });
+	return mergeCache.get(compiler) || EMPTY_ARRAY;
+};

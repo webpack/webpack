@@ -949,9 +949,12 @@ const install = (directory) => {
 		}
 		const code = fs.readFileSync(filename, "utf8");
 		const relative = path.relative(root, filename);
-		/** @type {Compilable} */ (/** @type {unknown} */ (loaded))._compile(
-			transform(code, relative),
-			filename
+		const instrumented = transform(code, relative);
+		runtime.evaluate(() =>
+			/** @type {Compilable} */ (/** @type {unknown} */ (loaded))._compile(
+				instrumented,
+				filename
+			)
 		);
 	};
 };
