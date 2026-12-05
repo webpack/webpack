@@ -73,7 +73,12 @@ every `const`, `let` and `var`, and through one without `@mut`:
 So `/** @mut */ const b = a;` may write what `a` cannot, as `let mut b = a;`
 does. `const b = a;` and `b = a;` **move** `a`'s value, as
 Rust's `let b = a;` does: reading `a` afterwards is a use after move, until `a`
-is given a value of its own again. Numbers, strings and functions are `Copy`.
+is given a value of its own again; `x.f = a;` moves it into the field.
+`const b = x.f;` moves `f` out of `x`: `x.f` and `x` itself are then unusable,
+`x.g` is not, and `x.f = …` fills it again — Rust's partial move. Out of `this`
+or a borrowed `x` nothing may move (Rust's E0507); `/** @b */ const b = x.f;`
+(or `@bm`) declares a reference instead, as `let b = &x.f;`. Numbers, strings
+and functions are `Copy`.
 Ownership is judged per value, so a function called again starts afresh. Each name a pattern binds is a binding of its own —
 `const { list, /** @mut */ cache } = …` is Rust's `let (list, mut cache)`. Markers combine, in one comment or several: `/** @mut 'static */`,
 `/** @move */ /** @mut */`. A parameter is a binding too — Rust's `fn f(p: T)` — so writing it
