@@ -436,7 +436,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/dead_code_elimination.rs:dce_if_statement:9963460f",
 			"oxc minifier: peephole/dead_code_elimination.rs:dce_if_statement:188e170c",
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:2d581bea",
-			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:0c0ecc1b",
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:7229043b",
 			"oxc minifier: peephole/dead_code_elimination.rs:block_unwrap_needs_no_extra_pass:199cfb09",
 			"oxc minifier: peephole/dead_code_elimination.rs:block_unwrap_needs_no_extra_pass:067258dd"
@@ -620,7 +619,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/inline.rs:fold_writeonce_falsy_var_in_boolean_context:50cc1a84",
 			"oxc minifier: peephole/inline.rs:fold_writeonce_falsy_var_in_boolean_context:2da4a852",
 			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:94241331",
-			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:a598b493",
 			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:cbef8531",
 			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:d101145e"
 		]
