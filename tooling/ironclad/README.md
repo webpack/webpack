@@ -107,7 +107,8 @@ when `f` hands back a borrow of `x` — through the lifetime its `@returns` name
 or the one elision gives it — and then `x` may not be moved either, nor end its
 scope while `b` is still used. What outlives a run is never an error, since safe
 Rust rejects no leak: a module-level container's contents are `held by static` —
-the strings it gains counted, as no registry can watch a string — and
+the strings it gains counted, as no registry can watch a string (what it holds
+at the end against what it held before the run, literals excluded) — and
 `/** 'static */` on the container says it is held on purpose, as Rust's
 `static CACHE` does. Numbers, strings
 and functions are `Copy`.
@@ -203,8 +204,9 @@ The cases pin V8's behaviour, so they run on Node only. Update a snapshot with
 - **Primitives are not tracked** — `register()` throws a `TypeError` on a
   number, a string, `null` or `undefined`, so only expressions that are
   provably objects are wrapped: object, array and regex literals, `new`,
-  function, arrow and class expressions. A retained string is still a leak;
-  it is just not one this can see.
+  function, arrow and class expressions. A retained string is counted only
+  where a `'static` container holds it directly: not in a `WeakMap`, which
+  cannot be listed, nor in a local object.
 - **Instrumented code allocates differently.** Wrapping an object makes it
   escape, so V8 can no longer scalar-replace it and allocations that the real
   program elides entirely now happen. Read the survival counts; never read
