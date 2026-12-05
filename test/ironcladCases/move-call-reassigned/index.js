@@ -1,0 +1,20 @@
+"use strict";
+
+// Giving a moved binding a value again makes it usable, as in Rust.
+
+/**
+ * @mut options
+ * @param {{ size: number }} options taken by value
+ * @returns {{ size: number }} the same options, handed back
+ */
+const grow = (options) => {
+	options.size++;
+	return options;
+};
+
+module.exports.run = () => {
+	/** @mut */
+	let options = { size: 1 };
+	options = grow(options);
+	void options.size;
+};

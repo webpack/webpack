@@ -427,6 +427,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, FunctionContract>} contracts each function's JSDoc contract, by where the function starts
  * @property {Map<number, string>} moveSources identifier offset of each `b = a` source, to the name of `b`
  * @property {Map<string, FieldMoveSource>} fieldMoveSources each `b = x.path` source, by member key
+ * @property {Set<number>} arguments where each identifier passed as a call's argument starts
  */
 
 /**
@@ -435,6 +436,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, number>} uses identifier offset of each plain read of a moved binding
  * @property {Map<number, number>} declared identifier offset of each moved binding's declaration
  * @property {Map<number, number>} assigned identifier offset of each reassignment target
+ * @property {Map<number, number>} passes identifier offset of each argument that moves if the callee takes it by value
  * @property {Map<string, { site: number, base: number | null, path: string }>} fieldMoves each `b = x.path` source, by member key
  */
 
@@ -464,6 +466,7 @@ const scopesOf = (scope, scopes = []) => {
  */
 const resolveBindings = (code, comments, analysis, facts, file) => {
 	const { declared, writes, loopUpdates, contracts, moveSources } = facts;
+	const passed = facts.arguments;
 	const locations = new LocConverter(code, "javascript");
 	/**
 	 * @param {number} start an offset
@@ -481,6 +484,7 @@ const resolveBindings = (code, comments, analysis, facts, file) => {
 		uses: new Map(),
 		declared: new Map(),
 		assigned: new Map(),
+		passes: new Map(),
 		fieldMoves: new Map()
 	};
 	/**
@@ -522,10 +526,11 @@ const resolveBindings = (code, comments, analysis, facts, file) => {
 				.map((reference) => reference.identifier.start)
 				.filter((start) => !declaring.has(start));
 
-			// Moves out of the binding, by `b = a` or `b = a.path`.
+			// Moves out of the binding, by `b = a`, `b = a.path` or `f(a)`.
 			if (
 				references.some(
-					(start) => moveSources.has(start) || fieldBases.has(start)
+					(start) =>
+						moveSources.has(start) || fieldBases.has(start) || passed.has(start)
 				)
 			) {
 				const id = runtime.defineMovable({
@@ -545,6 +550,8 @@ const resolveBindings = (code, comments, analysis, facts, file) => {
 							base: id,
 							path: field[1].path
 						});
+					} else if (passed.has(start)) {
+						moves.passes.set(start, id);
 					} else if (writes.has(start)) {
 						moves.assigned.set(start, id);
 					} else {
@@ -620,7 +627,8 @@ const transform = (code, file) => {
 		loopUpdates: new Map(),
 		contracts: new Map(),
 		moveSources: new Map(),
-		fieldMoveSources: new Map()
+		fieldMoveSources: new Map(),
+		arguments: new Set()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -690,6 +698,25 @@ const transform = (code, file) => {
 			facts.writes.add(site.start(name));
 		}
 	};
+	/**
+	 * `f(a)` and `new F(a)` move `a` into the callee, if it takes it by value.
+	 * @param {JavascriptPath} site path at a call
+	 */
+	const readArguments = (site) => {
+		// An optional chain's short circuit would not survive a wrapper.
+		const parent = site.parent;
+		if (
+			isOptionalChain(site, site.node) ||
+			(parent !== null && site.type(parent) === NodeType.ChainExpression)
+		) {
+			return;
+		}
+		for (const argument of listOf(site, site.node, Field.arguments)) {
+			if (site.type(argument) === NodeType.Identifier) {
+				facts.arguments.add(site.start(argument));
+			}
+		}
+	};
 	try {
 		// First every comment, so a binding's `@mut` is known before its first use.
 		parseProgram(code, 0, { sourceType: SOURCE_TYPE, comments });
@@ -703,6 +730,8 @@ const transform = (code, file) => {
 				},
 				[NodeType.FunctionDeclaration]: readFunction,
 				[NodeType.FunctionExpression]: readFunction,
+				[NodeType.CallExpression]: readArguments,
+				[NodeType.NewExpression]: readArguments,
 				[NodeType.ArrowFunctionExpression]: readFunction,
 				// `const b = a`, `b = a` and `x.f = a` move `a`'s value; `const b = x.f`
 				// moves `f` out of `x`. A declaration marked `@b` or `@bm` borrows instead.
@@ -802,6 +831,7 @@ const transform = (code, file) => {
 			uses: new Map(),
 			declared: new Map(),
 			assigned: new Map(),
+			passes: new Map(),
 			fieldMoves: new Map()
 		};
 	}
@@ -1180,8 +1210,11 @@ const transform = (code, file) => {
 			const identifier = site.node;
 			const start = site.start();
 			const move = moves.moves.get(start);
+			const passes = moves.passes.get(start);
 			const use = moves.uses.get(start);
-			if (move === undefined && use === undefined) return;
+			if (move === undefined && use === undefined && passes === undefined) {
+				return;
+			}
 			const parent = site.parent;
 			const inProperty =
 				parent !== null && site.type(parent) === NodeType.Property;
@@ -1190,8 +1223,13 @@ const transform = (code, file) => {
 			// `{ a }` only reads `a` as its value, which has to be spelled out to wrap it.
 			const shorthand = inProperty && site.flag(Flag.shorthand, parent);
 			let after = `, ${use}))`;
+			let open = "usePath";
 			if (move !== undefined) {
+				open = "moveOut";
 				after = `, ${move.id}, ${JSON.stringify(move.destination)}))`;
+			} else if (passes !== undefined) {
+				open = "pass";
+				after = `, ${passes}))`;
 			} else {
 				// The member path read off the binding, and whether it is written.
 				/** @type {string[]} */
@@ -1225,7 +1263,6 @@ const transform = (code, file) => {
 				}
 				after = `, ${use}, ${JSON.stringify(segments.join("."))}, ${write}))`;
 			}
-			const open = move !== undefined ? "moveOut" : "usePath";
 			surround(
 				site,
 				identifier,
@@ -1255,6 +1292,19 @@ const transform = (code, file) => {
 		[NodeType.UnaryExpression]: (site) => {
 			if (site.textOf(Part.operator) !== "delete") return;
 			checkWrite(site, child(site, site.node, Field.argument));
+		},
+		[NodeType.NewExpression]: (site) => {
+			const passes = listOf(site, site.node, Field.arguments).some((argument) =>
+				moves.passes.has(site.start(argument))
+			);
+			if (passes) {
+				surround(
+					site,
+					site.node,
+					`${RUNTIME_GLOBAL}.called(${RUNTIME_GLOBAL}.mark(), `,
+					")"
+				);
+			}
 		},
 		[NodeType.CallExpression]: (site) => {
 			const call = site.node;
@@ -1287,8 +1337,11 @@ const transform = (code, file) => {
 				method === null ? null : child(site, callee, Field.object);
 			const receiverId =
 				receiver === null ? undefined : immutableBase(site, receiver);
-			// The tags an immutable path puts on arguments and receiver last until the call returns.
-			if (tagged.length > 0 || receiverId !== undefined) {
+			const passes = listOf(site, call, Field.arguments).some((argument) =>
+				moves.passes.has(site.start(argument))
+			);
+			// The tags on arguments and receiver, and moves no callee took, last until the call returns.
+			if (tagged.length > 0 || receiverId !== undefined || passes) {
 				surround(
 					site,
 					call,
@@ -1313,7 +1366,15 @@ const transform = (code, file) => {
 		if (type === "FunctionExpression" || type === "ArrowFunctionExpression") {
 			continue;
 		}
-		visitors[NodeType[/** @type {keyof typeof NodeType} */ (type)]] = record;
+		const nodeType = NodeType[/** @type {keyof typeof NodeType} */ (type)];
+		const own = visitors[nodeType];
+		visitors[nodeType] =
+			typeof own === "function"
+				? (site) => {
+						record(site);
+						own(site);
+					}
+				: record;
 	}
 
 	try {

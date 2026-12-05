@@ -81,9 +81,12 @@
  * @property {number} calls times the function was entered
  * @property {number} lent objects handed to it — behind a proxy, nested ones included, when borrowed
  * @property {number} released lent objects the collector reclaimed
+ * @property {number} movedOut lent objects moved out of the borrow, already reported as such
  * @property {number} unchecked arguments a proxy cannot stand in for (`Map`, class instances)
  * @property {number} mutated calls that wrote through a shared borrow
  * @property {number} conflicts borrows taken while a conflicting one was live
+ * @property {Set<RustCode>} conflictCodes rustc's code for each kind of conflict seen
+ * @property {Set<RustCode>} mutatedCodes rustc's code for each kind of write through a shared borrow
  * @property {number} mutableOfImmutable mutable borrows of an immutable value
  * @property {Set<number>} immutableSources the immutable bindings those values were passed by
  * @property {number} extraCalls calls past the first of a `@once` argument
@@ -108,6 +111,8 @@
  * @typedef {object} Registry
  * @property {(target: object, held: number) => void} register
  */
+
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597"} RustCode the rustc error code a rule matches */
 
 /** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once"} Rule */
 
@@ -190,6 +195,9 @@ const MUTABLE = "mutable";
 const liveBorrows = new WeakMap();
 /** @type {WeakMap<object, typeof SHARED | typeof MUTABLE>} which kind of borrow handed out each proxy */
 const lentBy = new WeakMap();
+// The loan each borrowed proxy belongs to.
+/** @type {WeakMap<object, number>} */
+const loanOf = new WeakMap();
 
 /**
  * @param {SiteDescriptor} descriptor where and what
@@ -230,9 +238,12 @@ const defineLoan = (descriptor) => {
 		calls: 0,
 		lent: 0,
 		released: 0,
+		movedOut: 0,
 		unchecked: 0,
 		mutated: 0,
 		conflicts: 0,
+		conflictCodes: new Set(),
+		mutatedCodes: new Set(),
 		mutableOfImmutable: 0,
 		immutableSources: new Set(),
 		extraCalls: 0
@@ -316,11 +327,24 @@ const lendKind = (value) => {
 	return null;
 };
 
+// The array methods that write to their receiver, per the spec.
+const ARRAY_MUTATORS = new Set([
+	"copyWithin",
+	"fill",
+	"pop",
+	"push",
+	"reverse",
+	"shift",
+	"sort",
+	"splice",
+	"unshift"
+]);
+
 /**
  * A proxy handler that sees every write — assignment, `delete`, prototype
  * change, or a built-in's writing method — at any depth: what is reached
  * through the proxy comes back behind a proxy of the same handler.
- * @param {(target: object) => void} recordWrite called with the object written to
+ * @param {(target: object, method: boolean) => void} recordWrite called with the object written to, and whether a method wrote it
  * @param {(child: object) => void} adoptChild called once for each nested proxy handed out
  * @returns {ProxyHandler<object>} the handler
  */
@@ -361,7 +385,7 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 		const map = /** @type {Map<unknown, unknown>} */ (target);
 		if (MUTATING_METHODS[kind].has(key)) {
 			return (...args) => {
-				recordWrite(target);
+				recordWrite(target, true);
 				return method.apply(target, args);
 			};
 		}
@@ -423,6 +447,22 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 				return bound;
 			}
 			const value = Reflect.get(target, key, receiver);
+			// `push`, `sort` and the rest take `&mut self`: one write by a method.
+			if (
+				typeof value === "function" &&
+				typeof key === "string" &&
+				Array.isArray(target) &&
+				ARRAY_MUTATORS.has(key)
+			) {
+				return (/** @type {unknown[]} */ ...args) => {
+					recordWrite(target, true);
+					return Reflect.apply(
+						/** @type {(...args: unknown[]) => unknown} */ (value),
+						target,
+						args
+					);
+				};
+			}
 			if (lendKind(value) === null) return value;
 			// A proxy may not change what a frozen data property reads as.
 			const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
@@ -432,15 +472,15 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 			return lendChild(value);
 		},
 		defineProperty(target, key, descriptor) {
-			recordWrite(target);
+			recordWrite(target, false);
 			return Reflect.defineProperty(target, key, descriptor);
 		},
 		deleteProperty(target, key) {
-			recordWrite(target);
+			recordWrite(target, false);
 			return Reflect.deleteProperty(target, key);
 		},
 		setPrototypeOf(target, prototype) {
-			recordWrite(target);
+			recordWrite(target, false);
 			return Reflect.setPrototypeOf(target, prototype);
 		}
 	};
@@ -458,13 +498,17 @@ const createLoanHandler = (id) => {
 	const readOnly = loan.kind === "borrow";
 	let wrote = false;
 	return createRecordingHandler(
-		() => {
-			if (!readOnly || wrote) return;
+		(target, method) => {
+			if (!readOnly) return;
+			// A `&self` method's `&mut self` call, or a field's assignment.
+			loan.mutatedCodes.add(method ? "E0596" : "E0594");
+			if (wrote) return;
 			wrote = true;
 			loan.mutated++;
 		},
 		(child) => {
 			lentBy.set(child, readOnly ? SHARED : MUTABLE);
+			loanOf.set(child, id);
 			loan.lent++;
 			loanRegistry.register(child, id);
 		}
@@ -488,8 +532,12 @@ const createLoanHandler = (id) => {
 const movables = [];
 // Which binding owns each value, so a move is judged per value and a function
 // called again starts afresh.
+// Either the binding, or a description of where the value went.
 /** @type {WeakMap<object, Movable | string>} */
 const owners = new WeakMap();
+// Where a value went into a callee, which the callee's own binding then claims.
+/** @type {WeakMap<object, string>} */
+const movedInto = new WeakMap();
 
 /**
  * @param {{ file: string, line: number, column: number, name: string }} descriptor which binding
@@ -540,9 +588,11 @@ const use = (value, id) => {
 		const owner = owners.get(value);
 		if (owner !== undefined && owner !== movables[id]) {
 			movables[id].usesAfterMove++;
-			if (typeof owner === "string") {
-				movables[id].destinations.add(`its value moved to \`${owner}\``);
-			}
+			movables[id].destinations.add(
+				typeof owner === "string"
+					? owner
+					: movedInto.get(value) || `its value moved to \`${owner.name}\``
+			);
 		}
 	}
 	return value;
@@ -561,9 +611,24 @@ const moveOut = (value, id, destination) => {
 	if (isMoved(value)) {
 		const movable = movables[id];
 		movable.moves++;
-		movable.destinations.add(`its value moved to \`${destination}\``);
-		owners.set(value, destination);
+		const description = `its value moved to \`${destination}\``;
+		movable.destinations.add(description);
+		owners.set(value, description);
 	}
+	return value;
+};
+
+/**
+ * `f(a)`: `a`'s value moves into `f` if `f` takes that parameter by value,
+ * which `take` settles once `f` is entered.
+ * @template T
+ * @param {T} value what `a` holds
+ * @param {number} id the binding `a`
+ * @returns {T} `value` itself
+ */
+const pass = (value, id) => {
+	use(value, id);
+	if (isMoved(value)) callArguments.push({ value, id, kind: "pass" });
 	return value;
 };
 
@@ -740,19 +805,6 @@ const rebound = (id) => {
 	bindings[id].rebinds++;
 };
 
-// The array methods that write to their receiver, per the spec.
-const ARRAY_MUTATORS = new Set([
-	"copyWithin",
-	"fill",
-	"pop",
-	"push",
-	"reverse",
-	"shift",
-	"sort",
-	"splice",
-	"unshift"
-]);
-
 /**
  * Wraps the receiver of a method call made through an immutable binding:
  * whether `method` writes is the receiver's to say, so it is asked here.
@@ -768,21 +820,29 @@ const via = (object, id, method) => {
 		object !== null &&
 		(typeof object === "object" || typeof object === "function")
 	) {
-		immutableArguments.push({ value: object, id, receiver: true });
+		callArguments.push({ value: object, id, kind: "receiver" });
 	}
-	if (Array.isArray(object)) {
-		if (ARRAY_MUTATORS.has(method)) bindings[id].writes++;
-		return object;
-	}
-	const kind = lendKind(object);
-	if (kind !== null && kind !== "plain" && MUTATING_METHODS[kind].has(method)) {
-		bindings[id].writes++;
+	const kind = Array.isArray(object) ? null : lendKind(object);
+	if (
+		Array.isArray(object)
+			? ARRAY_MUTATORS.has(method)
+			: kind !== null && kind !== "plain" && MUTATING_METHODS[kind].has(method)
+	) {
+		const calls = bindings[id].mutableCalls;
+		calls.set(method, (calls.get(method) || 0) + 1);
 	}
 	return object;
 };
 
-/** @type {{ value: unknown, id: number, receiver: boolean }[]} arguments and receivers reached through an immutable binding, until their call returns */
-const immutableArguments = [];
+/**
+ * An argument or receiver of a call still running: `lent` by an immutable
+ * binding, the `receiver` of a method called through one, or passed by a
+ * binding whose value moves if the callee takes it by value.
+ * @typedef {{ value: unknown, id: number, kind: "lent" | "receiver" | "pass" }} CallArgument
+ */
+
+/** @type {CallArgument[]} arguments and receivers of the calls running, until each returns */
+const callArguments = [];
 
 /**
  * Called on entry to a `@mut this` method: reached through an immutable
@@ -792,9 +852,9 @@ const immutableArguments = [];
  * @param {string} method the method's name
  */
 const mutableSelf = (self, method) => {
-	for (let index = immutableArguments.length - 1; index >= 0; index--) {
-		const entry = immutableArguments[index];
-		if (!entry.receiver || entry.value !== self) continue;
+	for (let index = callArguments.length - 1; index >= 0; index--) {
+		const entry = callArguments[index];
+		if (entry.kind !== "receiver" || entry.value !== self) continue;
 		const calls = bindings[entry.id].mutableCalls;
 		calls.set(method, (calls.get(method) || 0) + 1);
 		return;
@@ -804,7 +864,7 @@ const mutableSelf = (self, method) => {
 /**
  * @returns {number} where the arguments of the call about to run start
  */
-const mark = () => immutableArguments.length;
+const mark = () => callArguments.length;
 
 /**
  * Tags an argument passed by an immutable binding, so a `@borrowMut` parameter
@@ -816,7 +876,7 @@ const mark = () => immutableArguments.length;
  */
 const lent = (value, id) => {
 	if (value !== null && typeof value === "object") {
-		immutableArguments.push({ value, id, receiver: false });
+		callArguments.push({ value, id, kind: "lent" });
 	}
 	return value;
 };
@@ -829,7 +889,7 @@ const lent = (value, id) => {
  * @returns {T} `result` itself
  */
 const called = (start, result) => {
-	immutableArguments.length = start;
+	callArguments.length = start;
 	return result;
 };
 
@@ -862,8 +922,8 @@ const checkAliasing = (value, loan, frame) => {
 	const mutable = loan.kind === "borrowMut";
 	// Rust's "cannot borrow as mutable": the value was never declared `@mut`.
 	if (mutable) {
-		const argument = immutableArguments.find(
-			(candidate) => !candidate.receiver && candidate.value === value
+		const argument = callArguments.find(
+			(candidate) => candidate.kind === "lent" && candidate.value === value
 		);
 		if (argument !== undefined) {
 			loan.mutableOfImmutable++;
@@ -872,7 +932,8 @@ const checkAliasing = (value, loan, frame) => {
 	}
 	const origin = lentBy.get(value);
 	if (origin !== undefined) {
-		if (mutable && origin === SHARED) loan.conflicts++;
+		// A reborrow of `&T` as `&mut T` is "cannot borrow as mutable".
+		if (mutable && origin === SHARED) recordConflict(loan, "E0596");
 		return;
 	}
 	let live = liveBorrows.get(value);
@@ -880,10 +941,22 @@ const checkAliasing = (value, loan, frame) => {
 		live = { shared: 0, mutable: 0 };
 		liveBorrows.set(value, live);
 	}
-	if (live.mutable > 0 || (mutable && live.shared > 0)) loan.conflicts++;
+	if (live.mutable > 0 && mutable) recordConflict(loan, "E0499");
+	else if (live.mutable > 0 || (mutable && live.shared > 0)) {
+		recordConflict(loan, "E0502");
+	}
 	if (mutable) live.mutable++;
 	else live.shared++;
 	frame.push({ target: value, mutable });
+};
+
+/**
+ * @param {Loan} loan the borrow or move that conflicts
+ * @param {RustCode} code rustc's code for the conflict
+ */
+const recordConflict = (loan, code) => {
+	loan.conflicts++;
+	loan.conflictCodes.add(code);
 };
 
 /**
@@ -910,6 +983,7 @@ const borrow = (value, id, frame) => {
 	}
 	const lent = new Proxy(object, createLoanHandler(id));
 	lentBy.set(lent, loan.kind === "borrow" ? SHARED : MUTABLE);
+	loanOf.set(lent, id);
 	loan.lent++;
 	loanRegistry.register(lent, id);
 	return /** @type {T} */ (lent);
@@ -931,11 +1005,24 @@ const take = (value, id) => {
 	if (typeof value !== "object" && typeof value !== "function") return value;
 	const object = /** @type {object} */ (/** @type {unknown} */ (value));
 	const live = liveBorrows.get(object);
-	if (
-		lentBy.has(object) ||
-		(live !== undefined && live.shared + live.mutable > 0)
-	) {
-		loan.conflicts++;
+	// Out from behind a reference, or while a borrow of it is live.
+	if (lentBy.has(object)) {
+		recordConflict(loan, "E0507");
+		// Refused, so it cannot also be kept.
+		loans[/** @type {number} */ (loanOf.get(object))].movedOut++;
+	} else if (live !== undefined && live.shared + live.mutable > 0) {
+		recordConflict(loan, "E0505");
+	}
+	// The argument a caller passed by a binding is now the callee's.
+	for (let index = callArguments.length - 1; index >= 0; index--) {
+		const entry = callArguments[index];
+		if (entry.kind !== "pass" || entry.value !== object) continue;
+		callArguments.splice(index, 1);
+		movables[entry.id].moves++;
+		const description = `its value moved into \`${loan.callee}\` as \`${loan.parameter}\``;
+		owners.set(object, description);
+		movedInto.set(object, description);
+		break;
 	}
 	loan.lent++;
 	loanRegistry.register(object, id);
@@ -1094,7 +1181,7 @@ const violations = (baseline, stage) => {
 					objects: loan.conflicts
 				});
 			}
-			const kept = loan.lent - loan.released;
+			const kept = loan.lent - loan.released - loan.movedOut;
 			if (
 				loan.kind !== "move" &&
 				loan.kind !== "once" &&
@@ -1343,7 +1430,7 @@ const formatAudit = (result) => {
 		)
 		.sort(bySource);
 
-	/** @type {Map<Rule, { objects: number, entries: number, noun: string }>} */
+	/** @type {Map<Rule, { objects: number, entries: number, noun: string, codes: Set<RustCode> }>} */
 	const totals = new Map();
 	/** @type {Map<Site | Loan | Binding | Movable | FieldMove, Rule[]>} */
 	const rulesByEntry = new Map();
@@ -1362,8 +1449,10 @@ const formatAudit = (result) => {
 				? "parameter"
 				: violation.binding || violation.movable
 					? "binding"
-					: "site"
+					: "site",
+			codes: new Set()
 		};
+		for (const code of rustCodes(violation)) total.codes.add(code);
 		total.objects += violation.objects;
 		total.entries++;
 		totals.set(violation.rule, total);
@@ -1382,7 +1471,10 @@ const formatAudit = (result) => {
 		const objects = `${total.objects} ${total.objects === 1 ? "object" : "objects"}`;
 		const preposition = total.noun === "parameter" ? "in" : "at";
 		const entries = `${total.entries} ${total.noun}${total.entries === 1 ? "" : "s"}`;
-		lines.push(`${rule}: ${objects} ${preposition} ${entries}`);
+		const codes = [...total.codes].sort().map((code) => `[${code}]`);
+		lines.push(
+			`${[rule, ...codes].join(" ")}: ${objects} ${preposition} ${entries}`
+		);
 	}
 
 	if (shownLoans.length > 0) {
@@ -1502,6 +1594,57 @@ const formatAudit = (result) => {
 	return lines.join("\n");
 };
 
+// What rustc reports for each rule; `leak` and `unreleased move` are no error in safe Rust.
+/** @type {Partial<Record<Rule, RustCode>>} */
+const RUST_CODES = {
+	"use after move": "E0382",
+	"called more than once": "E0382",
+	"reassigned immutable": "E0384",
+	"move out of reference": "E0507",
+	"kept borrow": "E0521",
+	"kept mutable borrow": "E0521",
+	"mutated immutable": "E0594",
+	"mutated borrow": "E0594",
+	"mutable borrow of immutable": "E0596",
+	"mutable call on immutable": "E0596",
+	"freed static": "E0597"
+};
+
+/**
+ * @param {Violation} violation what broke
+ * @returns {RustCode[]} rustc's codes for it, none when Rust has no error
+ */
+const rustCodes = (violation) => {
+	if (violation.rule === "conflicting borrow" && violation.loan) {
+		return [...violation.loan.conflictCodes].sort();
+	}
+	if (violation.rule === "mutated borrow" && violation.loan) {
+		return [...violation.loan.mutatedCodes].sort();
+	}
+	const code = RUST_CODES[violation.rule];
+	return code === undefined ? [] : [code];
+};
+
+/**
+ * @param {AuditResult & { file: string | null }} result what to read; `file` limits it to one file, or to a directory when it ends in `/`
+ * @returns {RustCode[]} every code rustc would report for its violations, sorted
+ */
+const rustCodesOf = (result) => {
+	/** @type {Set<RustCode>} */
+	const codes = new Set();
+	for (const violation of result.violations) {
+		const entry =
+			violation.site ||
+			violation.loan ||
+			violation.binding ||
+			violation.movable ||
+			violation.fieldMove;
+		if (!entry || !inFileScope(result.file, entry.file)) continue;
+		for (const code of rustCodes(violation)) codes.add(code);
+	}
+	return [...codes].sort();
+};
+
 /**
  * @param {number} count how many
  * @param {string} noun what, singular
@@ -1594,9 +1737,15 @@ const describeBinding = (binding, rule, count) => {
 		.map((method) => `\`${method}\``)
 		.join(", ");
 	if (rule === "mutable call on immutable") {
+		const fix =
+			binding.kind === "parameter"
+				? `add \`@mut ${binding.name}\` to the JSDoc of \`${binding.owner}\``
+				: binding.destructured
+					? `mark it \`/** @mut */ ${binding.name}\` in its pattern`
+					: `declare \`/** @mut */ ${binding.kind} ${binding.name}\``;
 		return binding.kind === "self"
 			? `\`${binding.owner}\` called ${methods}, which ${binding.mutableCalls.size === 1 ? "takes" : "take"} \`&mut self\`, ${plural(count, "time")} through its \`&self\`; add \`@mut this\` to the JSDoc of \`${binding.owner}\``
-			: `\`${binding.name}\` was used to call ${methods}, which ${binding.mutableCalls.size === 1 ? "takes" : "take"} \`&mut self\`, ${plural(count, "time")}, but ${binding.kind === "parameter" ? "a parameter" : "a binding"} is immutable unless it says \`@mut\``;
+			: `\`${binding.name}\` was used to call ${methods}, which ${binding.mutableCalls.size === 1 ? "takes" : "take"} \`&mut self\`, ${plural(count, "time")}, but ${binding.kind === "parameter" ? "a parameter" : "a binding"} is immutable unless it says \`@mut\`; ${fix}`;
 	}
 	if (binding.kind === "self") {
 		return `\`this\` was written through ${plural(count, "time")} in \`${binding.owner}\`, but a method may only write \`this\` as Rust's \`&mut self\`; add \`@mut this\` to the JSDoc of \`${binding.owner}\``;
@@ -1624,7 +1773,7 @@ const describeBinding = (binding, rule, count) => {
  * @returns {string} the problems, or an empty string when there are none
  */
 const formatProblems = (result) => {
-	/** @type {Map<string, { line: number, column: number, message: string, rule: string }[]>} */
+	/** @type {Map<string, { line: number, column: number, message: string, rule: string, severity: string }[]>} */
 	const byFile = new Map();
 	for (const violation of result.violations) {
 		const entry =
@@ -1639,7 +1788,11 @@ const formatProblems = (result) => {
 			line: entry.line,
 			column: entry.column,
 			message: describeViolation(violation),
-			rule: violation.rule.replace(/ /g, "-")
+			rule: violation.rule.replace(/ /g, "-"),
+			// As rustc writes it: `error[E0382]`.
+			severity: `error${rustCodes(violation)
+				.map((code) => `[${code}]`)
+				.join("")}`
 		});
 		byFile.set(entry.file, problems);
 	}
@@ -1649,14 +1802,14 @@ const formatProblems = (result) => {
 	let total = 0;
 	for (const file of [...byFile.keys()].sort()) {
 		const problems =
-			/** @type {{ line: number, column: number, message: string, rule: string }[]} */ (
+			/** @type {{ line: number, column: number, message: string, rule: string, severity: string }[]} */ (
 				byFile.get(file)
 			).sort((a, b) => a.line - b.line || a.column - b.column);
 		total += problems.length;
 		lines.push(file);
 		const rows = problems.map((problem) => [
 			`  ${problem.line}:${problem.column}`,
-			"error",
+			problem.severity,
 			problem.message,
 			problem.rule
 		]);
@@ -1685,6 +1838,9 @@ module.exports = {
 	movables,
 	mutableSelf,
 	once,
+	pass,
+	rustCodes,
+	rustCodesOf,
 	onceSite,
 	mark,
 	rebound,
