@@ -116,7 +116,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "mutated while borrowed" | "returned borrow without lifetime" | "closure captures borrow"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -182,6 +182,14 @@ const Registry =
 	 */
 	(/** @type {unknown} */ (globalThis)).FinalizationRegistry;
 
+/** @typedef {{ deref: () => unknown }} WeakReference */
+// Remembering an argument must not keep it alive, or the audit changes what it measures.
+const WeakReference =
+	/**
+	 * @type {{ WeakRef: new (target: EXPECTED_OBJECT) => WeakReference }}
+	 */
+	(/** @type {unknown} */ (globalThis)).WeakRef;
+
 const registry = new Registry((id) => {
 	sites[id].finalized++;
 });
@@ -205,6 +213,12 @@ const lentBy = new WeakMap();
 // The loan each borrowed proxy belongs to.
 /** @type {WeakMap<EXPECTED_OBJECT, number>} */
 const loanOf = new WeakMap();
+// The argument each borrowed proxy was reached from.
+/** @type {WeakMap<EXPECTED_OBJECT, WeakReference>} */
+const argumentOf = new WeakMap();
+// The argument each borrow a function handed back was reached from.
+/** @type {WeakMap<EXPECTED_OBJECT, WeakReference>} */
+const handedBackFrom = new WeakMap();
 
 /**
  * @param {SiteDescriptor} descriptor where and what
@@ -501,9 +515,10 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
  * One handler per call, shared by the argument and everything reached through
  * it, so a borrow is as deep as Rust's.
  * @param {number} id the loan
+ * @param {WeakReference} argument what the caller passed, held weakly so the handler keeps it no longer
  * @returns {ProxyHandler<EXPECTED_OBJECT>} handler lending `target` for one call
  */
-const createLoanHandler = (id) => {
+const createLoanHandler = (id, argument) => {
 	const loan = loans[id];
 	const readOnly = loan.kind === "borrow";
 	let wrote = false;
@@ -519,6 +534,7 @@ const createLoanHandler = (id) => {
 		(child) => {
 			lentBy.set(child, readOnly ? SHARED : MUTABLE);
 			loanOf.set(child, id);
+			argumentOf.set(child, argument);
 			loan.lent++;
 			loanRegistry.register(child, id, child);
 		}
@@ -889,14 +905,17 @@ const iterate = (collection, id) => {
 };
 
 /**
- * `/** @b *\/ const b = x.path`: Rust's `let b = &x.path;`, which lives until
- * the last use of `b`.
+ * `/** @b *\/ const b = x.path`, Rust's `let b = &x.path;` — or `b = f(x)` when
+ * `f` hands back a borrow of `x` — which lives until the last use of `b`.
  * @typedef {object} Borrow
  * @property {string} file file it is written in
  * @property {number} line 1-based line
  * @property {number} column 1-based column of the binding
  * @property {string} name the binding
+ * @property {string} owner the binding it borrows from
  * @property {string} text the borrowed expression, as written
+ * @property {boolean} result whether it is a call's result, a borrow only when the call hands one back
+ * @property {WeakReference | undefined} active for a call's result, the owner it borrows right now
  * @property {number} conflicts writes to the borrowed path while it lived
  * @property {Set<RustCode>} codes rustc's code for each kind of write seen
  * @property {Set<string>} by what wrote it, as `x.path` or `x.method()`
@@ -906,7 +925,7 @@ const iterate = (collection, id) => {
 const borrows = [];
 
 /**
- * @param {{ file: string, line: number, column: number, name: string, text: string }} descriptor which borrow
+ * @param {{ file: string, line: number, column: number, name: string, owner: string, text: string, result: boolean }} descriptor which borrow
  * @returns {number} the id the instrumented code passes back
  */
 const defineBorrow = (descriptor) => {
@@ -915,7 +934,10 @@ const defineBorrow = (descriptor) => {
 		line: descriptor.line,
 		column: descriptor.column,
 		name: descriptor.name,
+		owner: descriptor.owner,
 		text: descriptor.text,
+		result: descriptor.result,
+		active: undefined,
 		conflicts: 0,
 		codes: new Set(),
 		by: new Set()
@@ -936,6 +958,95 @@ const recordBorrowConflict = (id, code, what) => {
 };
 
 /**
+ * @param {number} id the borrow
+ * @param {unknown} owner what the owner holds now
+ * @returns {boolean} whether the borrow holds that owner right now
+ */
+const isLive = (id, owner) => {
+	const borrow = borrows[id];
+	return (
+		!borrow.result ||
+		(borrow.active !== undefined && borrow.active.deref() === owner)
+	);
+};
+
+/**
+ * `b = f(x, …)`: the result borrows the argument `f` handed back a borrow of,
+ * until the last use of `b`; any other result borrows nothing.
+ * @template T
+ * @param {T} value the call's result
+ * @param {number[]} ids the borrow of each identifier argument
+ * @param {unknown[]} owners those arguments
+ * @returns {T} `value` itself
+ */
+const bindResult = (value, ids, owners) => {
+	const reference =
+		value !== null && (typeof value === "object" || typeof value === "function")
+			? handedBackFrom.get(
+					/** @type {EXPECTED_OBJECT} */ (/** @type {unknown} */ (value))
+				)
+			: undefined;
+	const from = reference === undefined ? undefined : reference.deref();
+	for (const [index, id] of ids.entries()) {
+		borrows[id].active =
+			from !== undefined && from === owners[index] ? reference : undefined;
+	}
+	return value;
+};
+
+/**
+ * `x` moved while borrowed: "cannot move out of `x` because it is borrowed".
+ * @template T
+ * @param {T} owner what `x` holds
+ * @param {number} id the borrow
+ * @param {string} name the owner's binding
+ * @returns {T} `owner` itself
+ */
+const borrowedMove = (owner, id, name) => {
+	if (isMoved(owner) && isLive(id, owner)) {
+		recordBorrowConflict(id, "E0505", `\`${name}\` was moved`);
+	}
+	return owner;
+};
+
+/**
+ * `f(x)` while `x` is borrowed: a move if `f` takes it by value, which `take`
+ * settles once `f` is entered.
+ * @template T
+ * @param {T} owner what `x` holds
+ * @param {number} id the borrow
+ * @param {string} name the owner's binding
+ * @returns {T} `owner` itself
+ */
+const borrowedPass = (owner, id, name) => {
+	if (isMoved(owner) && isLive(id, owner)) {
+		callArguments.push({ value: owner, id, kind: "borrowedOwner", what: name });
+	}
+	return owner;
+};
+
+/**
+ * A use of a binding after the owner it borrows went out of scope: "`x` does
+ * not live long enough".
+ * @template T
+ * @param {T} value what the binding holds
+ * @param {number[]} ids the borrows whose owner is gone
+ * @returns {T} `value` itself
+ */
+const outlived = (value, ids) => {
+	for (const id of ids) {
+		if (borrows[id].active !== undefined) {
+			recordBorrowConflict(
+				id,
+				"E0597",
+				`\`${borrows[id].owner}\` went out of scope`
+			);
+		}
+	}
+	return value;
+};
+
+/**
  * `x.path = …` while `x.path` is borrowed: "cannot assign to `x.path` because
  * it is borrowed".
  * @template T
@@ -945,7 +1056,9 @@ const recordBorrowConflict = (id, code, what) => {
  * @returns {T} `owner` itself
  */
 const borrowedWrite = (owner, id, what) => {
-	recordBorrowConflict(id, "E0506", what);
+	if (isLive(id, owner)) {
+		recordBorrowConflict(id, "E0506", `\`${what}\` was assigned`);
+	}
 	return owner;
 };
 
@@ -962,6 +1075,7 @@ const borrowedWrite = (owner, id, what) => {
  * @returns {T} `owner` itself
  */
 const borrowedCall = (owner, id, name, path, method) => {
+	if (!isLive(id, owner)) return owner;
 	/** @type {unknown} */
 	let receiver = owner;
 	for (const key of path === "" ? [] : path.split(".")) {
@@ -969,7 +1083,9 @@ const borrowedCall = (owner, id, name, path, method) => {
 		receiver = /** @type {Record<string, unknown>} */ (receiver)[key];
 	}
 	if (!isMoved(receiver) && typeof receiver !== "function") return owner;
-	const what = `${[name, path, method].filter(Boolean).join(".")}()`;
+	const what = `\`${[name, path, method]
+		.filter(Boolean)
+		.join(".")}()\` wrote to it`;
 	const kind = Array.isArray(receiver) ? null : lendKind(receiver);
 	if (
 		Array.isArray(receiver)
@@ -1039,7 +1155,7 @@ const ownLoanOf = (value, returnSite) => {
 	) {
 		return -1;
 	}
-	const id = loanOf.get(/** @type {EXPECTED_OBJECT} */ (value));
+	const id = loanOf.get(value);
 	return id !== undefined && returnSite.loans.has(id) ? id : -1;
 };
 
@@ -1066,11 +1182,16 @@ const returned = (value, id, captured) => {
 	const returnSite = returnSites[id];
 	const loan = ownLoanOf(value, returnSite);
 	if (loan !== -1) {
-		handBack(
-			/** @type {EXPECTED_OBJECT} */ (/** @type {unknown} */ (value)),
-			loan
+		const proxy = /** @type {EXPECTED_OBJECT} */ (
+			/** @type {unknown} */ (value)
 		);
-		if (!returnSite.allowed.has(loan)) returnSite.unnamed++;
+		handBack(proxy, loan);
+		if (returnSite.allowed.has(loan)) {
+			const argument = argumentOf.get(proxy);
+			if (argument !== undefined) handedBackFrom.set(proxy, argument);
+		} else {
+			returnSite.unnamed++;
+		}
 	}
 	let captures = false;
 	for (const parameter of captured) {
@@ -1165,7 +1286,7 @@ const via = (object, id, method) => {
  * An argument or receiver of a call still running: `lent` by an immutable
  * binding, the `receiver` of a method called through one, or passed by a
  * binding whose value moves if the callee takes it by value.
- * @typedef {{ value: unknown, id: number, kind: "lent" | "receiver" | "pass" | "borrowed", what: string }} CallArgument
+ * @typedef {{ value: unknown, id: number, kind: "lent" | "receiver" | "pass" | "borrowed" | "borrowedOwner", what: string }} CallArgument
  */
 
 /** @type {CallArgument[]} arguments and receivers of the calls running, until each returns */
@@ -1317,9 +1438,11 @@ const borrow = (value, id, frame) => {
 		loan.unchecked++;
 		return value;
 	}
-	const lent = new Proxy(object, createLoanHandler(id));
+	const argument = new WeakReference(object);
+	const lent = new Proxy(object, createLoanHandler(id, argument));
 	lentBy.set(lent, loan.kind === "borrow" ? SHARED : MUTABLE);
 	loanOf.set(lent, id);
+	argumentOf.set(lent, argument);
 	loan.lent++;
 	loanRegistry.register(lent, id, lent);
 	return /** @type {T} */ (lent);
@@ -1351,6 +1474,16 @@ const take = (value, id) => {
 		loanRegistry.unregister(object);
 	} else if (live !== undefined && live.shared + live.mutable > 0) {
 		recordConflict(loan, "E0505");
+	}
+	// A borrowed owner passed by value: "cannot move out because it is borrowed".
+	for (const entry of callArguments) {
+		if (entry.kind === "borrowedOwner" && entry.value === object) {
+			recordBorrowConflict(
+				entry.id,
+				"E0505",
+				`\`${entry.what}\` was moved into \`${loan.callee}\``
+			);
+		}
 	}
 	// The argument a caller passed by a binding is now the callee's.
 	for (let index = callArguments.length - 1; index >= 0; index--) {
@@ -1616,7 +1749,7 @@ const violations = (baseline, stage) => {
 					binding: null,
 					loan: null,
 					borrow,
-					rule: "mutated while borrowed",
+					rule: "owner changed while borrowed",
 					objects: conflicts
 				});
 			}
@@ -2058,7 +2191,7 @@ const rustCodes = (violation) => {
 			? []
 			: [violation.returnSite.code];
 	}
-	if (violation.rule === "mutated while borrowed" && violation.borrow) {
+	if (violation.rule === "owner changed while borrowed" && violation.borrow) {
 		return [...violation.borrow.codes].sort();
 	}
 	if (violation.rule === "mutated borrow" && violation.loan) {
@@ -2133,13 +2266,14 @@ const describeViolation = ({
 				)}, but with several none is implied; name the one it borrows from on \`@returns\` (\`@borrow p 'a\`, \`@returns 'a\`)`;
 	}
 	if (borrow) {
-		const by = [...borrow.by].map((what) => `\`${what}\``).join(", ");
-		return `\`${borrow.name}\` borrows \`${
-			borrow.text
-		}\` until its last use, but ${by} wrote to it meanwhile, ${plural(
-			objects,
-			"time"
-		)}; finish with \`${borrow.name}\` first, or copy what it needs`;
+		const borrowed = borrow.result
+			? `\`${borrow.owner}\` through \`${borrow.text}\``
+			: `\`${borrow.text}\``;
+		return `\`${borrow.name}\` borrows ${borrowed} until its last use, but ${[
+			...borrow.by
+		].join(", ")} meanwhile, ${plural(objects, "time")}; finish with \`${
+			borrow.name
+		}\` first, or copy what it needs`;
 	}
 	if (iteration) {
 		return `\`${
@@ -2390,9 +2524,12 @@ module.exports = {
 	STATIC_LIFETIME,
 	alive,
 	audit,
+	bindResult,
 	bindings,
 	borrow,
 	borrowedCall,
+	borrowedMove,
+	borrowedPass,
 	borrowedWrite,
 	called,
 	checkpoint,
@@ -2421,6 +2558,7 @@ module.exports = {
 	mutableSelf,
 	once,
 	onceSite,
+	outlived,
 	pass,
 	rebound,
 	returned,

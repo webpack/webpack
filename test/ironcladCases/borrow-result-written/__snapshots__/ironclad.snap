@@ -1,0 +1,21 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"borrow-result-written/index.js
+  16:8  error[E0502][E0506]  \`item\` borrows \`items\` through \`first(items)\` until its last use, but \`items.list.push()\` wrote to it, \`items.list\` was assigned meanwhile, 2 times; finish with \`item\` first, or copy what it needs  owner-changed-while-borrowed
+
+✖ 1 problem (1 error, 0 warnings)
+
+--details
+owner changed while borrowed [E0502] [E0506]: 2 objects at 1 borrow
+
+function     parameter  kind     calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+11:16 first  items      @borrow  1      3       0          0        0          0                -                    handed back
+
+site   kind              marker  allocated  alive after run  alive after dispose  verdict
+15:16  ObjectExpression  -       1          0                -                    freed
+15:24  ArrayExpression   -       1          0                -                    freed
+15:25  ObjectExpression  -       1          0                -                    freed
+17:18  ObjectExpression  -       1          0                -                    freed
+18:15  ArrayExpression   -       1          0                -                    freed"
+`;

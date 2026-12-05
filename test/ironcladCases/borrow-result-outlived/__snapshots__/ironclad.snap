@@ -1,0 +1,19 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"borrow-result-outlived/index.js
+  18:3  error[E0597]  \`item\` borrows \`inner\` through \`first(inner)\` until its last use, but \`inner\` went out of scope meanwhile, 2 times; finish with \`item\` first, or copy what it needs  owner-changed-while-borrowed
+
+✖ 1 problem (1 error, 0 warnings)
+
+--details
+owner changed while borrowed [E0597]: 2 objects at 1 borrow
+
+function     parameter  kind     calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+11:16 first  items      @borrow  1      2       0          0        0          0                -                    handed back
+
+site   kind              marker  allocated  alive after run  alive after dispose  verdict
+17:17  ArrayExpression   -       1          0                -                    freed
+17:18  ObjectExpression  -       1          0                -                    freed
+21:7   ObjectExpression  -       1          0                -                    freed"
+`;
