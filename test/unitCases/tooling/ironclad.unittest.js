@@ -155,7 +155,7 @@ describe("ironclad/instrument", () => {
 	it("turns a concise arrow into a block that ends its borrows", () => {
 		const code = wrap("/** @borrow item */\nconst first = (item) => [item];");
 		expect(code).toMatch(
-			/\(item\) => \{ const __ironcladCall = __ironclad\.enter\(\); item = __ironclad\.borrow\(item, \d+, __ironcladCall\); try \{ return \( __ironclad\.track\(\[item\], \d+\)\); \} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}, \d+\)/
+			/\(item\) => \{ const __ironcladCall = __ironclad\.enter\(\); item = __ironclad\.borrow\(item, \d+, __ironcladCall\); try \{ return __ironclad\.returned\(\( __ironclad\.track\(\[item\], \d+\)\), \d+, \[\]\); \} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}, \d+\)/
 		);
 		expect(() => {
 			parseProgram(code, 0, { sourceType: "script" });
@@ -382,7 +382,7 @@ describeOnNode("ironclad/lifetimes", () => {
 
 	/**
 	 * @param {string} name the case
-	 * @returns {string[]} the error codes rustc reports for its `main.rs`, sorted
+	 * @returns {string[]} the error codes rustc reports for its `main.rs`, sorted, with `uncoded` for an error without one
 	 */
 	const rustcCodes = (name) => {
 		const { stderr } = spawnSync(
@@ -405,8 +405,10 @@ describeOnNode("ironclad/lifetimes", () => {
 		for (const line of stderr.split("\n")) {
 			if (!line.startsWith("{")) continue;
 			const diagnostic = JSON.parse(line);
-			if (diagnostic.level === "error" && diagnostic.code) {
-				codes.add(diagnostic.code.code);
+			if (diagnostic.level !== "error") continue;
+			if (diagnostic.code) codes.add(diagnostic.code.code);
+			else if (!diagnostic.message.startsWith("aborting due to")) {
+				codes.add("uncoded");
 			}
 		}
 		return [...codes].sort();

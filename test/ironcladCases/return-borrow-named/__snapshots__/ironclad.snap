@@ -1,0 +1,16 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"no problems
+
+--details
+no violations
+
+function       parameter  kind        calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+12:18 checked  left       @borrow 'a  3      3       0          0        0          0                -                    handed back
+12:24 checked  right      @borrow     3      3       0          0        0          0                -                    ended
+
+site   kind              marker  allocated  alive after run  alive after dispose  verdict
+19:16  ObjectExpression  -       3          0                -                    freed
+19:27  ObjectExpression  -       3          0                -                    freed"
+`;
