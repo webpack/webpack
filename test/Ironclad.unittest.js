@@ -279,7 +279,9 @@ describe("ironclad/instrument", () => {
 		);
 		expect(code).toMatch(/\(__ironclad\.wrote\(\d+\), a\.x = 1\);/);
 		expect(code).toMatch(/\(__ironclad\.wrote\(\d+\), delete a\.x\);/);
-		expect(code).toMatch(/__ironclad\.via\(a\.list, \d+, "push"\)\.push\(1\);/);
+		expect(code).toMatch(
+			/__ironclad\.called\(__ironclad\.mark\(\), __ironclad\.via\(a\.list, \d+, "push"\)\.push\(1\)\);/
+		);
 		expect(code).toMatch(/\(__ironclad\.rebound\(\d+\), n\+\+\);/);
 		expect(code).toMatch(/\nb\.x = 1;\nb\.push\(1\);$/);
 	});
