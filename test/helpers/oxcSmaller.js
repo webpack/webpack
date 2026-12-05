@@ -57,10 +57,8 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: issue_6903_1",
 			"swc exec: issue_6903_2",
 			"swc exec: issue_6903_3",
-			"swc exec: issues_2011_2",
 			"swc exec: terser_collapse_vars_may_throw_2",
 			"swc exec: terser_hoist_props_issue_3046",
-			"swc exec: terser_properties_join_object_assignments_return_2",
 			"swc minifier: benches-full/moment.js",
 			"swc minifier: benches-full/react.js",
 			"swc minifier: benches-full/victory.js",
@@ -218,6 +216,9 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
 		[
+			"swc minifier: fixture/issues/2011/actual/input.js",
+			"swc exec: terser_reduce_vars_unsafe_evaluate_escaped",
+			"terser compress: reduce_vars/unsafe_evaluate_escaped",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_eval_alias_stays_indirect:a6d4c905",
 			"swc exec: terser_properties_join_object_assignments_undefined_1",
 			"swc exec: terser_properties_join_object_assignments_undefined_2",
