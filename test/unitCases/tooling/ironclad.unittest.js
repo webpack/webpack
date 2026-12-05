@@ -82,6 +82,36 @@ describe("ironclad/instrument", () => {
 		}).not.toThrow();
 	});
 
+	it("drops each binding at the end of its scope, unless a closure captures it", () => {
+		const code = wrap(
+			[
+				"function f(p) {",
+				"\tconst a = 1, b = 2;",
+				"\tconst c = p;",
+				"\t{",
+				"\t\tlet d = c;",
+				"\t}",
+				"\ttry {} catch (e) {}",
+				"\tfor (const x of [c]) d2(x);",
+				"\tfor (let i = 0; i < 1; i++) d2(i);",
+				"\treturn () => a;",
+				"}"
+			].join("\n")
+		);
+		// `a` is captured, so its declaration, `b` with it, stays as it is.
+		expect(code).toContain("const a = ");
+		expect(code).toContain("/*const*/;( c = ");
+		expect(code).toMatch(/\{ let c; try \{/);
+		expect(code).toContain("} finally { p = c = void 0; }");
+		expect(code).toContain("{ let d; try {");
+		expect(code).toContain("} finally { d = void 0; }");
+		expect(code).toContain("catch (e) { try {  } finally { e = void 0; }}");
+		expect(code).toContain("for (/*const*/let x of");
+		expect(code).toContain("} finally { x = void 0; } }");
+		expect(code).toContain("for (let i = ");
+		expect(code).not.toContain("i = void 0");
+	});
+
 	it("records the marker written on the allocation or its declaration", () => {
 		wrap("const a = /** @move */ {};");
 		expect(
@@ -136,10 +166,10 @@ describe("ironclad/instrument", () => {
 			].join("\n")
 		);
 		expect(code).toMatch(
-			/"use strict"; const __ironcladCall = __ironclad\.enter\(\); input = __ironclad\.borrow\(input, \d+, __ironcladCall\); output = __ironclad\.borrow\(output, \d+, __ironcladCall\); other = __ironclad\.take\(other, \d+\); __ironclad\.claim\(input, \d+\); try \{/
+			/"use strict"; try \{ {2}const __ironcladCall = __ironclad\.enter\(\); input = __ironclad\.borrow\(input, \d+, __ironcladCall\); output = __ironclad\.borrow\(output, \d+, __ironcladCall\); other = __ironclad\.take\(other, \d+\); __ironclad\.claim\(input, \d+\); try \{/
 		);
 		expect(code).toMatch(
-			/\} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}$/
+			/\} finally \{ __ironclad\.leave\(__ironcladCall\); \} {2}\} finally \{ input = output = other = void 0; \}\}$/
 		);
 		// Says nothing, so it is taken by value, as in Rust.
 		expect(code).toMatch(/other = __ironclad\.take\(other, \d+\);/);
