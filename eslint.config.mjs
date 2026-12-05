@@ -5,6 +5,7 @@ import config, { monomorphicCache } from "eslint-config-webpack";
 import configs from "eslint-config-webpack/configs.js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
+import ironcladMarkers from "./tooling/ironclad/markers.js";
 
 /**
  * Reads one config out of `eslint-config-webpack`, failing with the reason when
@@ -24,6 +25,16 @@ function getSharedConfig(name) {
 
 	return sharedConfig;
 }
+
+// The JSDoc tags `eslint-config-webpack` defines, and ironclad's markers
+// (`@mut`, `@borrow`, …), which `tooling/ironclad` reads off the same comments.
+const definedTags = [
+	...config
+		.flat(Infinity)
+		.filter((entry) => entry.rules && entry.rules["jsdoc/check-tag-names"])
+		.flatMap((entry) => entry.rules["jsdoc/check-tag-names"][1].definedTags),
+	...ironcladMarkers.MARKER_ALIASES.keys()
+];
 
 export default defineConfig([
 	globalIgnores([
@@ -85,7 +96,14 @@ export default defineConfig([
 	]),
 	{
 		ignores: ["lib/**/*.runtime.js", "hot/*.js"],
-		extends: [config],
+		extends: [
+			config,
+			{
+				// Where the shared config sets it, with ironclad's markers added.
+				files: ["**/*.{js,jsx,cjs,mjs}"],
+				rules: { "jsdoc/check-tag-names": ["error", { definedTags }] }
+			}
+		],
 		rules: {
 			// Too noise
 			"jsdoc/require-property-description": "off",

@@ -5,7 +5,8 @@
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		const config = { mode: "development", entries: ["a", "b"] };
-		const copy = /** @mut */ { ...config, entries: [...config.entries] };
+		/** @mut */
+		const copy = { ...config, entries: [...config.entries] };
 		copy.mode = "production";
 		copy.entries.push("c");
 		const text = JSON.stringify(config) + Object.keys(config).join();

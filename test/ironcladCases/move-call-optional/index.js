@@ -4,7 +4,7 @@
 // the chain still short-circuits: `a?.f(x)` skips `f(x)` when `a` is nullish.
 class ChunkGroup {
 	constructor() {
-		this.chunks = /** @mut */ [];
+		this.chunks = [];
 	}
 
 	/**
