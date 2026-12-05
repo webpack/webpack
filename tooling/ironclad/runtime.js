@@ -231,7 +231,7 @@ const unwrap = (value) => {
 		current !== null &&
 		(typeof current === "object" || typeof current === "function")
 	) {
-		const target = targetOf.get(/** @type {EXPECTED_OBJECT} */ (current));
+		const target = targetOf.get(current);
 		if (target === undefined) break;
 		current = target;
 	}
