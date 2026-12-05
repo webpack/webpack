@@ -1298,6 +1298,19 @@ const transform = (code, file) => {
 			if (site.textOf(Part.operator) !== "delete") return;
 			checkWrite(site, child(site, site.node, Field.argument));
 		},
+		// `for (x of v)` borrows `v` until the loop ends, as Rust's `for x in &v`.
+		[NodeType.ForOfStatement]: (site) => {
+			if (site.flag(Flag.await)) return;
+			const right = child(site, site.node, Field.right);
+			const location = locationOf(site, right);
+			const id = runtime.defineIteration({
+				column: location.column + 1,
+				file,
+				line: location.line,
+				text: site.source(right)
+			});
+			surround(site, right, `${RUNTIME_GLOBAL}.iterate(`, `, ${id})`);
+		},
 		[NodeType.NewExpression]: (site) => {
 			const passes = listOf(site, site.node, Field.arguments).some((argument) =>
 				moves.passes.has(site.start(argument))
