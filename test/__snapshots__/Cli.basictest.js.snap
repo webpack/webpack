@@ -1131,6 +1131,19 @@ Object {
     "multiple": false,
     "simpleType": "boolean",
   },
+  "experiments-threads-idle-memory-limit": Object {
+    "configs": Array [
+      Object {
+        "description": "After a call, retire a thread whose heap exceeds this limit; \`0\` retires after every call and values up to \`1\` are a share of the total system memory. Larger values are bytes. By default no memory-based recycling happens.",
+        "multiple": false,
+        "path": "experiments.threads.idleMemoryLimit",
+        "type": "number",
+      },
+    ],
+    "description": "After a call, retire a thread whose heap exceeds this limit; \`0\` retires after every call and values up to \`1\` are a share of the total system memory. Larger values are bytes. By default no memory-based recycling happens.",
+    "multiple": false,
+    "simpleType": "number",
+  },
   "experiments-threads-max": Object {
     "configs": Array [
       Object {
@@ -1141,6 +1154,58 @@ Object {
       },
     ],
     "description": "Number of worker threads, at most one less than the number of CPUs, which is also the default; \`0\` runs the work on the main thread.",
+    "multiple": false,
+    "simpleType": "number",
+  },
+  "experiments-threads-resource-limits-code-range-size-mb": Object {
+    "configs": Array [
+      Object {
+        "description": "Maximum code range size in megabytes.",
+        "multiple": false,
+        "path": "experiments.threads.resourceLimits.codeRangeSizeMb",
+        "type": "number",
+      },
+    ],
+    "description": "Maximum code range size in megabytes.",
+    "multiple": false,
+    "simpleType": "number",
+  },
+  "experiments-threads-resource-limits-max-old-generation-size-mb": Object {
+    "configs": Array [
+      Object {
+        "description": "Maximum V8 old-generation heap size in megabytes.",
+        "multiple": false,
+        "path": "experiments.threads.resourceLimits.maxOldGenerationSizeMb",
+        "type": "number",
+      },
+    ],
+    "description": "Maximum V8 old-generation heap size in megabytes.",
+    "multiple": false,
+    "simpleType": "number",
+  },
+  "experiments-threads-resource-limits-max-young-generation-size-mb": Object {
+    "configs": Array [
+      Object {
+        "description": "Maximum V8 young-generation heap size in megabytes.",
+        "multiple": false,
+        "path": "experiments.threads.resourceLimits.maxYoungGenerationSizeMb",
+        "type": "number",
+      },
+    ],
+    "description": "Maximum V8 young-generation heap size in megabytes.",
+    "multiple": false,
+    "simpleType": "number",
+  },
+  "experiments-threads-resource-limits-stack-size-mb": Object {
+    "configs": Array [
+      Object {
+        "description": "Maximum V8 stack size in megabytes.",
+        "multiple": false,
+        "path": "experiments.threads.resourceLimits.stackSizeMb",
+        "type": "number",
+      },
+    ],
+    "description": "Maximum V8 stack size in megabytes.",
     "multiple": false,
     "simpleType": "number",
   },
