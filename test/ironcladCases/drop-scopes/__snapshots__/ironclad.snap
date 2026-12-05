@@ -6,24 +6,29 @@ exports[`ironclad 1`] = `
 --details
 no violations
 
-function       parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-11:17 scopes   first      move (default)  1      0       0          -        0          0                -                    released
-48:19 counter  start      move (default)  1      0       0          -        0          0                -                    released
-58:22 later    value      move (default)  1      0       0          -        0          0                -                    released
-68:18 capture  value      move (default)  1      0       0          -        0          0                -                    released
+function          parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+11:17 scopes      first      move (default)  1      0       0          -        0          0                -                    released
+62:19 counter     start      move (default)  1      0       0          -        0          0                -                    released
+72:22 later       value      move (default)  1      0       0          -        0          0                -                    released
+82:17 double      value      move (default)  1      0       0          -        0          0                -                    released
+90:21 countItems  holder     move (default)  1      1       0          -        0          0                -                    released
+109:18 capture    value      move (default)  1      0       0          -        0          0                -                    released
 
-site   kind                     marker  allocated  alive after run  alive after dispose  verdict
-16:20  ObjectExpression         -       1          0                -                    freed
-20:9   NewExpression            -       1          0                -                    freed
-25:21  ArrayExpression          -       1          0                -                    freed
-26:31  ArrayExpression          -       1          0                -                    freed
-26:32  ArrayExpression          -       1          0                -                    freed
-26:37  ArrayExpression          -       1          0                -                    freed
-26:42  ArrayExpression          -       1          0                -                    freed
-29:24  ArrayExpression          -       2          0                -                    freed
-34:20  ObjectExpression         -       1          0                -                    freed
-70:9   ArrowFunctionExpression  -       1          0                -                    freed
-74:18  ArrayExpression          -       1          0                -                    freed
-75:13  ObjectExpression         -       1          0                -                    freed
-76:3   ArrayExpression          -       1          0                -                    freed"
+site    kind                     marker  allocated  alive after run  alive after dispose  verdict
+16:20   ObjectExpression         -       1          0                -                    freed
+20:9    NewExpression            -       1          0                -                    freed
+25:21   ArrayExpression          -       1          0                -                    freed
+26:31   ArrayExpression          -       1          0                -                    freed
+26:32   ArrayExpression          -       1          0                -                    freed
+26:37   ArrayExpression          -       1          0                -                    freed
+26:42   ArrayExpression          -       1          0                -                    freed
+29:24   ArrayExpression          -       2          0                -                    freed
+34:20   ObjectExpression         -       1          0                -                    freed
+94:17   ArrayExpression          -       1          0                -                    freed
+111:9   ArrowFunctionExpression  -       1          0                -                    freed
+115:18  ArrayExpression          -       1          0                -                    freed
+116:13  ObjectExpression         -       1          0                -                    freed
+117:3   ArrayExpression          -       1          0                -                    freed
+121:14  ObjectExpression         -       1          0                -                    freed
+121:23  ArrayExpression          -       1          0                -                    freed"
 `;

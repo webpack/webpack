@@ -33,6 +33,20 @@ const scopes = (first, { second }) => {
 	}
 	for (const key in { a: 1 }) total += key.length;
 	for (let i = 0; i < 2; i++) total += i;
+	rows: for (let row = 0; row < 3; row++) {
+		for (let column = 0; column < 3; column++) {
+			if (column > row) continue rows;
+			total += column;
+		}
+	}
+	switch (second) {
+		case 1: {
+			break;
+		}
+		default:
+			const fallback = first * 10;
+			total += fallback;
+	}
 	try {
 		const early = total;
 		return early;
@@ -62,6 +76,33 @@ const later = async (value) => {
 };
 
 /**
+ * @param {number} value what to double
+ * @returns {number} twice the value, `value` dropped once it is read
+ */
+const double = (value) => value * 2;
+
+/**
+ * The borrow of `holder.items` ends at its last use, so `holder` may then change.
+ * @mut holder
+ * @param {{ items: number[] }} holder what to count
+ * @returns {number} how many items it holds
+ */
+const countItems = (holder) => {
+	/** @b */
+	const items = holder.items;
+	const count = items.length;
+	holder.items = [];
+	return count;
+};
+
+class Settings {
+	static {
+		const base = 3;
+		Settings.base = base;
+	}
+}
+
+/**
  * @param {number} value what the closure keeps
  * @returns {() => number} a closure that owns `value`, as a Rust `move` one
  */
@@ -75,9 +116,12 @@ module.exports.run = async () => {
 		scopes(1, { second: 2 }),
 		[...counter(4)].join(),
 		await later(5),
-		capture(6)()
+		capture(6)(),
+		double(7),
+		countItems({ items: [1, 2] }),
+		/** @type {{ base?: number }} */ (/** @type {unknown} */ (Settings)).base
 	];
-	if (results.join(" ") !== "19.5 4,5 5 7") {
+	if (results.join(" ") !== "33.5 4,5 5 7 14 2 3") {
 		throw new Error(`unexpected ${results.join(" ")}`);
 	}
 };

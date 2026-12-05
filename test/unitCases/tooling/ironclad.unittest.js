@@ -96,7 +96,7 @@ describe("ironclad/instrument", () => {
 			].join("\n")
 		);
 		expect(code).toContain("result = make(null)");
-		expect(code).toMatch(/return \(__ironclad\.outlived\(result, \[\d+\]\)\)/);
+		expect(code).toMatch(/\(__ironclad\.outlived\(result, \[\d+\]\)\)/);
 	});
 
 	it("produces source that still parses", () => {
@@ -146,8 +146,56 @@ describe("ironclad/instrument", () => {
 		expect(code).toContain("catch (e) { try {  } finally { e = void 0; }}");
 		expect(code).toContain("for (/*const*/let x of");
 		expect(code).toContain("} finally { x = void 0; } }");
-		expect(code).toContain("for (let i = ");
-		expect(code).not.toContain("i = void 0");
+		// Nothing captures `i`, so it is declared in front of the loop.
+		expect(code).toContain("{ let i; try { for (/*let*/( i = ");
+		expect(code).toContain("} finally { i = void 0; } }");
+	});
+
+	it("drops in a switch, a static block, a concise arrow and at a borrow's last use", () => {
+		const code = wrap(
+			[
+				"const double = (x) => x * 2;",
+				"function f(n, map) {",
+				"\tswitch (n) {",
+				"\t\tdefault:",
+				"\t\t\tconst m = n;",
+				"\t\t\tuse(m);",
+				"\t}",
+				"\t/** @b */",
+				"\tconst entries = map.entries;",
+				"\tconst size = entries.length;",
+				"\treturn size;",
+				"}",
+				"class C {",
+				"\tstatic {",
+				"\t\tconst base = 1;",
+				"\t\tuse(base);",
+				"\t}",
+				"}"
+			].join("\n")
+		);
+		expect(code).toContain("__ironclad.dropped(x * 2, x = void 0)");
+		expect(code).toContain("{ let m; try { switch (");
+		expect(code).toContain("} } finally { m = void 0; } }");
+		expect(code).toMatch(
+			/\(__ironclad\.dropped\(entries, entries = void 0\)\)\.length/
+		);
+		expect(code).toContain("static { let base; try {");
+		expect(code).toContain("} finally { base = void 0; }}");
+	});
+
+	it("keeps a borrow until a loop that reads it again is done", () => {
+		const code = wrap(
+			[
+				"function f(map, list) {",
+				"\t/** @b */",
+				"\tconst entries = map.entries;",
+				"\tfor (const item of list) use(entries, item);",
+				"}"
+			].join("\n")
+		);
+		expect(code).not.toContain("entries = void 0))");
+		expect(code).toContain("} finally { map = list = entries = void 0; }}");
 	});
 
 	it("records the marker written on the allocation or its declaration", () => {
@@ -223,7 +271,7 @@ describe("ironclad/instrument", () => {
 	it("turns a concise arrow into a block that ends its borrows", () => {
 		const code = wrap("/** @borrow item */\nconst first = (item) => [item];");
 		expect(code).toMatch(
-			/\(item\) => \{ const __ironcladCall = __ironclad\.enter\(\); item = __ironclad\.borrow\(item, \d+, __ironcladCall\); try \{ return __ironclad\.returned\(\( __ironclad\.track\(\[item\], \d+\)\), \d+, \[\]\); \} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}, \d+\)/
+			/\(item\) => \{ const __ironcladCall = __ironclad\.enter\(\); item = __ironclad\.borrow\(item, \d+, __ironcladCall\); try \{ return __ironclad\.returned\(\( __ironclad\.dropped\(__ironclad\.track\(\[item\], \d+\), item = void 0\)\), \d+, \[\]\); \} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}, \d+\)/
 		);
 		expect(() => {
 			parseProgram(code, 0, { sourceType: "script" });
