@@ -963,6 +963,16 @@ declare abstract class BasicEvaluatedExpression {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -971,13 +981,8 @@ declare abstract class BasicEvaluatedExpression {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -988,12 +993,21 @@ declare abstract class BasicEvaluatedExpression {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -1013,25 +1027,11 @@ declare abstract class BasicEvaluatedExpression {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 
 	/**
 	 * The expression's node in the syntax tree, for a reader that walks or
@@ -1222,6 +1222,16 @@ declare abstract class BasicEvaluatedExpression {
 			| ExportAllDeclaration
 			| ImportExpressionImport
 			| UnaryExpression
+			| AssignmentProperty
+			| Property
+			| CatchClause
+			| ClassDeclaration
+			| ClassExpression
+			| ClassBody
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -1230,13 +1240,8 @@ declare abstract class BasicEvaluatedExpression {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -1247,12 +1252,21 @@ declare abstract class BasicEvaluatedExpression {
 			| ThisExpression
 			| UpdateExpression
 			| YieldExpression
-			| SpreadElement
-			| PrivateIdentifier
-			| Super
 			| FunctionDeclaration
-			| VariableDeclaration
-			| ClassDeclaration
+			| MethodDefinition
+			| ExportDefaultDeclaration
+			| ImportSpecifier
+			| ImportDefaultSpecifier
+			| ImportNamespaceSpecifier
+			| ExportSpecifier
+			| ObjectPattern
+			| ArrayPattern
+			| RestElement
+			| AssignmentPattern
+			| PrivateIdentifier
+			| Program
+			| PropertyDefinition
+			| SpreadElement
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -1272,25 +1286,11 @@ declare abstract class BasicEvaluatedExpression {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
-			| MethodDefinition
-			| PropertyDefinition
-			| VariableDeclarator
-			| Program
-			| AssignmentProperty
-			| Property
-			| CatchClause
-			| ClassBody
-			| ImportSpecifier
-			| ImportDefaultSpecifier
-			| ImportNamespaceSpecifier
-			| ExportSpecifier
-			| ObjectPattern
-			| ArrayPattern
-			| RestElement
-			| AssignmentPattern
+			| VariableDeclaration
+			| Super
 			| SwitchCase
 			| TemplateElement
+			| VariableDeclarator
 	): BasicEvaluatedExpression;
 
 	/**
@@ -3763,7 +3763,10 @@ declare class Compilation {
 			[Chunk, Set<string>, RuntimeRequirementsContext]
 		>;
 		runtimeRequirementInTree: HookMap<
-			SyncBailHook<[Chunk, Set<string>, RuntimeRequirementsContext], void>
+			SyncBailHook<
+				[Chunk, Set<string>, RuntimeRequirementsContext],
+				boolean | void
+			>
 		>;
 		runtimeModule: SyncHook<[RuntimeModule, Chunk]>;
 		reviveModules: SyncHook<[Iterable<Module>, Records]>;
@@ -3799,14 +3802,14 @@ declare class Compilation {
 		additionalChunkAssets: FakeHook<
 			Pick<
 				AsyncSeriesHook<[Set<Chunk>]>,
-				"name" | "tapAsync" | "tapPromise" | "tap"
+				"name" | "tap" | "tapAsync" | "tapPromise"
 			>
 		>;
 		/**
 		 * @deprecated
 		 */
 		additionalAssets: FakeHook<
-			Pick<AsyncSeriesHook<[]>, "name" | "tapAsync" | "tapPromise" | "tap">
+			Pick<AsyncSeriesHook<[]>, "name" | "tap" | "tapAsync" | "tapPromise">
 		>;
 		/**
 		 * @deprecated
@@ -3814,7 +3817,7 @@ declare class Compilation {
 		optimizeChunkAssets: FakeHook<
 			Pick<
 				AsyncSeriesHook<[Set<Chunk>]>,
-				"name" | "tapAsync" | "tapPromise" | "tap"
+				"name" | "tap" | "tapAsync" | "tapPromise"
 			>
 		>;
 		/**
@@ -3823,7 +3826,7 @@ declare class Compilation {
 		afterOptimizeChunkAssets: FakeHook<
 			Pick<
 				AsyncSeriesHook<[Set<Chunk>]>,
-				"name" | "tapAsync" | "tapPromise" | "tap"
+				"name" | "tap" | "tapAsync" | "tapPromise"
 			>
 		>;
 		/**
@@ -5799,7 +5802,7 @@ declare interface ContextHash {
 	symlinks?: Set<string>;
 }
 type ContextMode =
-	"eager" | "weak" | "lazy" | "lazy-once" | "sync" | "async-weak";
+	"sync" | "eager" | "weak" | "lazy" | "lazy-once" | "async-weak";
 type ContextModuleBuildInfo = exports.KnownBuildInfo &
 	Record<string, any> &
 	exports.KnownContextModuleBuildInfo;
@@ -5820,7 +5823,7 @@ declare abstract class ContextModuleFactory extends ModuleFactory {
 					[ContextAlternativeRequest[]],
 					ContextAlternativeRequest[]
 				>,
-				"name" | "tapAsync" | "tapPromise" | "tap"
+				"name" | "tap" | "tapAsync" | "tapPromise"
 			>
 		>;
 		alternativeRequests: AsyncSeriesWaterfallHook<
@@ -8260,7 +8263,7 @@ declare interface CssVisitorMap<S = undefined> {
 				exit?: VisitorFn<CssNodePath<28, S>>;
 		  };
 }
-type Declaration = FunctionDeclaration | VariableDeclaration | ClassDeclaration;
+type Declaration = ClassDeclaration | FunctionDeclaration | VariableDeclaration;
 declare interface DecodedEntitiesWithMap {
 	text: string;
 	map?: number[];
@@ -9813,7 +9816,7 @@ declare class EditContext {
 	 */
 	resume(): void;
 }
-type EditPlace = "end" | "before" | "after" | "replace";
+type EditPlace = "before" | "end" | "after" | "replace";
 
 /**
  * What a language's tree and walk give the edits {@link EditContext} makes:
@@ -10807,6 +10810,16 @@ type EstreeInput =
 	| ExportAllDeclaration
 	| ImportExpressionImport
 	| UnaryExpression
+	| AssignmentProperty
+	| Property
+	| CatchClause
+	| ClassDeclaration
+	| ClassExpression
+	| ClassBody
+	| Identifier
+	| SimpleLiteral
+	| RegExpLiteral
+	| BigIntLiteral
 	| ArrayExpression
 	| ArrowFunctionExpression
 	| AssignmentExpression
@@ -10815,13 +10828,8 @@ type EstreeInput =
 	| SimpleCallExpression
 	| NewExpression
 	| ChainExpression
-	| ClassExpression
 	| ConditionalExpression
 	| FunctionExpression
-	| Identifier
-	| SimpleLiteral
-	| RegExpLiteral
-	| BigIntLiteral
 	| LogicalExpression
 	| MemberExpression
 	| MetaProperty
@@ -10832,12 +10840,21 @@ type EstreeInput =
 	| ThisExpression
 	| UpdateExpression
 	| YieldExpression
-	| SpreadElement
-	| PrivateIdentifier
-	| Super
 	| FunctionDeclaration
-	| VariableDeclaration
-	| ClassDeclaration
+	| MethodDefinition
+	| ExportDefaultDeclaration
+	| ImportSpecifier
+	| ImportDefaultSpecifier
+	| ImportNamespaceSpecifier
+	| ExportSpecifier
+	| ObjectPattern
+	| ArrayPattern
+	| RestElement
+	| AssignmentPattern
+	| PrivateIdentifier
+	| Program
+	| PropertyDefinition
+	| SpreadElement
 	| ExpressionStatement
 	| BlockStatement
 	| StaticBlock
@@ -10857,25 +10874,11 @@ type EstreeInput =
 	| ForStatement
 	| ForInStatement
 	| ForOfStatement
-	| ExportDefaultDeclaration
-	| MethodDefinition
-	| PropertyDefinition
-	| VariableDeclarator
-	| Program
-	| AssignmentProperty
-	| Property
-	| CatchClause
-	| ClassBody
-	| ImportSpecifier
-	| ImportDefaultSpecifier
-	| ImportNamespaceSpecifier
-	| ExportSpecifier
-	| ObjectPattern
-	| ArrayPattern
-	| RestElement
-	| AssignmentPattern
+	| VariableDeclaration
+	| Super
 	| SwitchCase
 	| TemplateElement
+	| VariableDeclarator
 	| EstreeSource;
 
 /**
@@ -11840,6 +11843,11 @@ type ExposesObjectValue = string | ExposesConfig | string[];
 type Expression =
 	| ImportExpressionImport
 	| UnaryExpression
+	| ClassExpression
+	| Identifier
+	| SimpleLiteral
+	| RegExpLiteral
+	| BigIntLiteral
 	| ArrayExpression
 	| ArrowFunctionExpression
 	| AssignmentExpression
@@ -11848,13 +11856,8 @@ type Expression =
 	| SimpleCallExpression
 	| NewExpression
 	| ChainExpression
-	| ClassExpression
 	| ConditionalExpression
 	| FunctionExpression
-	| Identifier
-	| SimpleLiteral
-	| RegExpLiteral
-	| BigIntLiteral
 	| LogicalExpression
 	| MemberExpression
 	| MetaProperty
@@ -13436,6 +13439,11 @@ declare interface HMRJavascriptParserHooks {
 			(
 				| ImportExpressionImport
 				| UnaryExpression
+				| ClassExpression
+				| Identifier
+				| SimpleLiteral
+				| RegExpLiteral
+				| BigIntLiteral
 				| ArrayExpression
 				| ArrowFunctionExpression
 				| AssignmentExpression
@@ -13444,13 +13452,8 @@ declare interface HMRJavascriptParserHooks {
 				| SimpleCallExpression
 				| NewExpression
 				| ChainExpression
-				| ClassExpression
 				| ConditionalExpression
 				| FunctionExpression
-				| Identifier
-				| SimpleLiteral
-				| RegExpLiteral
-				| BigIntLiteral
 				| LogicalExpression
 				| MemberExpression
 				| MetaProperty
@@ -16970,6 +16973,16 @@ declare interface JavascriptNodeReader {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -16978,13 +16991,8 @@ declare interface JavascriptNodeReader {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -16995,12 +17003,21 @@ declare interface JavascriptNodeReader {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -17020,25 +17037,11 @@ declare interface JavascriptNodeReader {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 	name: (node: number) => string;
 	flag: (flag: number, node: number) => boolean;
 	type: (node: number) => number;
@@ -17260,6 +17263,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					[
 						| ImportExpressionImport
 						| UnaryExpression
+						| ClassExpression
+						| Identifier
+						| SimpleLiteral
+						| RegExpLiteral
+						| BigIntLiteral
 						| ArrayExpression
 						| ArrowFunctionExpression
 						| AssignmentExpression
@@ -17268,13 +17276,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						| SimpleCallExpression
 						| NewExpression
 						| ChainExpression
-						| ClassExpression
 						| ConditionalExpression
 						| FunctionExpression
-						| Identifier
-						| SimpleLiteral
-						| RegExpLiteral
-						| BigIntLiteral
 						| LogicalExpression
 						| MemberExpression
 						| MetaProperty
@@ -17285,8 +17288,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						| ThisExpression
 						| UpdateExpression
 						| YieldExpression
-						| SpreadElement
 						| PrivateIdentifier
+						| SpreadElement
 						| Super
 					],
 					undefined | null | BasicEvaluatedExpression
@@ -17343,6 +17346,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						(
 							| ImportExpressionImport
 							| UnaryExpression
+							| ClassDeclaration
+							| MaybeNamedClassDeclaration
+							| ClassExpression
+							| Identifier
+							| SimpleLiteral
+							| RegExpLiteral
+							| BigIntLiteral
 							| ArrayExpression
 							| ArrowFunctionExpression
 							| AssignmentExpression
@@ -17351,13 +17361,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 							| SimpleCallExpression
 							| NewExpression
 							| ChainExpression
-							| ClassExpression
 							| ConditionalExpression
 							| FunctionExpression
-							| Identifier
-							| SimpleLiteral
-							| RegExpLiteral
-							| BigIntLiteral
 							| LogicalExpression
 							| MemberExpression
 							| MetaProperty
@@ -17368,12 +17373,10 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 							| ThisExpression
 							| UpdateExpression
 							| YieldExpression
-							| PrivateIdentifier
 							| FunctionDeclaration
 							| MaybeNamedFunctionDeclaration
+							| PrivateIdentifier
 							| VariableDeclaration
-							| ClassDeclaration
-							| MaybeNamedClassDeclaration
 						),
 						number
 					],
@@ -17391,11 +17394,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ImportDeclaration
 					| ExportNamedDeclaration
 					| ExportAllDeclaration
-					| FunctionDeclaration
-					| MaybeNamedFunctionDeclaration
-					| VariableDeclaration
 					| ClassDeclaration
 					| MaybeNamedClassDeclaration
+					| FunctionDeclaration
+					| MaybeNamedFunctionDeclaration
+					| ExportDefaultDeclaration
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -17415,7 +17418,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
+					| VariableDeclaration
 				],
 				boolean | void
 			>;
@@ -17437,11 +17440,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ImportDeclaration
 					| ExportNamedDeclaration
 					| ExportAllDeclaration
-					| FunctionDeclaration
-					| MaybeNamedFunctionDeclaration
-					| VariableDeclaration
 					| ClassDeclaration
 					| MaybeNamedClassDeclaration
+					| FunctionDeclaration
+					| MaybeNamedFunctionDeclaration
+					| ExportDefaultDeclaration
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -17461,7 +17464,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
+					| VariableDeclaration
 				],
 				boolean | void
 			>;
@@ -17478,11 +17481,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ImportDeclaration
 					| ExportNamedDeclaration
 					| ExportAllDeclaration
-					| FunctionDeclaration
-					| MaybeNamedFunctionDeclaration
-					| VariableDeclaration
 					| ClassDeclaration
 					| MaybeNamedClassDeclaration
+					| FunctionDeclaration
+					| MaybeNamedFunctionDeclaration
+					| ExportDefaultDeclaration
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -17502,7 +17505,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
+					| VariableDeclaration
 				],
 				boolean | void
 			>;
@@ -17517,15 +17520,15 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			SyncBailHook<
 				[
 					Expression,
-					ClassExpression | ClassDeclaration | MaybeNamedClassDeclaration
+					ClassDeclaration | MaybeNamedClassDeclaration | ClassExpression
 				],
 				boolean | void
 			>;
 		classBodyElement: PathTaps<[number, number], boolean | void> &
 			SyncBailHook<
 				[
-					StaticBlock | MethodDefinition | PropertyDefinition,
-					ClassExpression | ClassDeclaration | MaybeNamedClassDeclaration
+					MethodDefinition | PropertyDefinition | StaticBlock,
+					ClassDeclaration | MaybeNamedClassDeclaration | ClassExpression
 				],
 				boolean | void
 			>;
@@ -17537,7 +17540,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 				[
 					Expression,
 					MethodDefinition | PropertyDefinition,
-					ClassExpression | ClassDeclaration | MaybeNamedClassDeclaration
+					ClassDeclaration | MaybeNamedClassDeclaration | ClassExpression
 				],
 				boolean | void
 			>;
@@ -17584,6 +17587,12 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					(
 						| ImportExpressionImport
 						| UnaryExpression
+						| MaybeNamedClassDeclaration
+						| ClassExpression
+						| Identifier
+						| SimpleLiteral
+						| RegExpLiteral
+						| BigIntLiteral
 						| ArrayExpression
 						| ArrowFunctionExpression
 						| AssignmentExpression
@@ -17592,13 +17601,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						| SimpleCallExpression
 						| NewExpression
 						| ChainExpression
-						| ClassExpression
 						| ConditionalExpression
 						| FunctionExpression
-						| Identifier
-						| SimpleLiteral
-						| RegExpLiteral
-						| BigIntLiteral
 						| LogicalExpression
 						| MemberExpression
 						| MetaProperty
@@ -17610,7 +17614,6 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 						| UpdateExpression
 						| YieldExpression
 						| MaybeNamedFunctionDeclaration
-						| MaybeNamedClassDeclaration
 					)
 				],
 				boolean | void
@@ -17726,6 +17729,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 				[
 					| ImportExpressionImport
 					| UnaryExpression
+					| ClassExpression
+					| Identifier
+					| SimpleLiteral
+					| RegExpLiteral
+					| BigIntLiteral
 					| ArrayExpression
 					| ArrowFunctionExpression
 					| AssignmentExpression
@@ -17734,13 +17742,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| SimpleCallExpression
 					| NewExpression
 					| ChainExpression
-					| ClassExpression
 					| ConditionalExpression
 					| FunctionExpression
-					| Identifier
-					| SimpleLiteral
-					| RegExpLiteral
-					| BigIntLiteral
 					| LogicalExpression
 					| MemberExpression
 					| MetaProperty
@@ -17751,8 +17754,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 					| ThisExpression
 					| UpdateExpression
 					| YieldExpression
-					| VariableDeclaration
 					| ForOfStatement
+					| VariableDeclaration
 				],
 				boolean | void
 			>;
@@ -17882,6 +17885,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -17890,13 +17898,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -17916,6 +17919,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		expr:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -17924,13 +17932,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -17948,7 +17951,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 * Processes the provided classy.
 	 */
 	walkClass(
-		classy: ClassExpression | ClassDeclaration | MaybeNamedClassDeclaration
+		classy: ClassDeclaration | MaybeNamedClassDeclaration | ClassExpression
 	): void;
 
 	/**
@@ -17961,9 +17964,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -17983,7 +17986,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 		)[]
 	): void;
 
@@ -18075,9 +18078,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18097,7 +18100,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 		)[]
 	): void;
 
@@ -18111,9 +18114,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18133,7 +18136,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 		)[]
 	): void;
 
@@ -18145,9 +18148,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18167,7 +18170,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 		)[]
 	): void;
 
@@ -18179,11 +18182,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
 			| MaybeNamedClassDeclaration
+			| FunctionDeclaration
+			| MaybeNamedFunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18203,7 +18206,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 	): void;
 
 	/**
@@ -18214,11 +18217,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
 			| MaybeNamedClassDeclaration
+			| FunctionDeclaration
+			| MaybeNamedFunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18238,7 +18241,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 	): void;
 
 	/**
@@ -18249,11 +18252,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
 			| MaybeNamedClassDeclaration
+			| FunctionDeclaration
+			| MaybeNamedFunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18273,7 +18276,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 	): void;
 
 	/**
@@ -18409,6 +18412,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| undefined
 		| ImportExpressionImport
 		| UnaryExpression
+		| ClassExpression
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -18417,13 +18425,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -18557,6 +18560,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| null
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18565,13 +18573,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -18594,6 +18597,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18602,13 +18610,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -18619,8 +18622,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ThisExpression
 			| UpdateExpression
 			| YieldExpression
-			| SpreadElement
 			| PrivateIdentifier
+			| SpreadElement
 			| Super
 	): void;
 
@@ -18647,7 +18650,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	/**
 	 * Processes the provided prop.
 	 */
-	walkProperty(prop: SpreadElement | Property): void;
+	walkProperty(prop: Property | SpreadElement): void;
 
 	/**
 	 * Walk function expression.
@@ -18780,6 +18783,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		expr:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18788,13 +18796,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -18817,6 +18820,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		expr:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -18825,13 +18833,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -18901,9 +18904,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	inScope(
 		params: (
 			| string
+			| Property
 			| Identifier
 			| MemberExpression
-			| Property
 			| ObjectPattern
 			| ArrayPattern
 			| RestElement
@@ -18949,9 +18952,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -18971,7 +18974,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 			| Directive
 	): undefined | string;
 
@@ -18983,9 +18986,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
-			| FunctionDeclaration
-			| VariableDeclaration
 			| ClassDeclaration
+			| FunctionDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -19005,7 +19008,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 			| Directive
 		)[]
 	): void;
@@ -19016,9 +19019,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	enterPatterns(
 		patterns: (
 			| string
+			| Property
 			| Identifier
 			| MemberExpression
-			| Property
 			| ObjectPattern
 			| ArrayPattern
 			| RestElement
@@ -19044,9 +19047,9 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 */
 	enterPattern(
 		pattern:
+			| Property
 			| Identifier
 			| MemberExpression
-			| Property
 			| ObjectPattern
 			| ArrayPattern
 			| RestElement
@@ -19102,6 +19105,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19110,13 +19118,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19127,8 +19130,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ThisExpression
 			| UpdateExpression
 			| YieldExpression
-			| SpreadElement
 			| PrivateIdentifier
+			| SpreadElement
 			| Super
 	): BasicEvaluatedExpression;
 
@@ -19157,6 +19160,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassDeclaration
+			| MaybeNamedClassDeclaration
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19165,13 +19175,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19182,12 +19187,10 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ThisExpression
 			| UpdateExpression
 			| YieldExpression
-			| PrivateIdentifier
 			| FunctionDeclaration
 			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
-			| ClassDeclaration
-			| MaybeNamedClassDeclaration,
+			| PrivateIdentifier
+			| VariableDeclaration,
 		commentsStartPos: number
 	): boolean;
 
@@ -19236,6 +19239,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ExportAllDeclaration
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassDeclaration
+			| MaybeNamedClassDeclaration
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19244,13 +19254,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19263,9 +19268,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| YieldExpression
 			| FunctionDeclaration
 			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
-			| ClassDeclaration
-			| MaybeNamedClassDeclaration
+			| ExportDefaultDeclaration
 			| ExpressionStatement
 			| BlockStatement
 			| StaticBlock
@@ -19285,7 +19288,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| ForStatement
 			| ForInStatement
 			| ForOfStatement
-			| ExportDefaultDeclaration
+			| VariableDeclaration
 	): number;
 
 	/**
@@ -19327,6 +19330,13 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| ClassDeclaration
+		| MaybeNamedClassDeclaration
+		| ClassExpression
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -19335,13 +19345,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -19354,9 +19359,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| YieldExpression
 		| FunctionDeclaration
 		| MaybeNamedFunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
-		| MaybeNamedClassDeclaration
+		| ExportDefaultDeclaration
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -19376,7 +19379,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration;
+		| VariableDeclaration;
 
 	/**
 	 * Checks whether this javascript parser is asi position.
@@ -19401,6 +19404,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| number
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19409,13 +19417,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19494,6 +19497,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		expression:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19502,13 +19510,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19523,6 +19526,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	):
 		| ImportExpressionImport
 		| UnaryExpression
+		| ClassExpression
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -19531,13 +19539,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -19557,6 +19560,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		expression:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19565,13 +19573,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19588,6 +19591,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		object:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19596,13 +19604,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -19639,6 +19642,11 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		expression:
 			| ImportExpressionImport
 			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
 			| ArrayExpression
 			| ArrowFunctionExpression
 			| AssignmentExpression
@@ -19647,13 +19655,8 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 			| SimpleCallExpression
 			| NewExpression
 			| ChainExpression
-			| ClassExpression
 			| ConditionalExpression
 			| FunctionExpression
-			| Identifier
-			| SimpleLiteral
-			| RegExpLiteral
-			| BigIntLiteral
 			| LogicalExpression
 			| MemberExpression
 			| MetaProperty
@@ -21272,6 +21275,16 @@ declare interface LazySource {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -21280,13 +21293,8 @@ declare interface LazySource {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -21297,12 +21305,21 @@ declare interface LazySource {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -21322,25 +21339,11 @@ declare interface LazySource {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 
 	/**
 	 * for `toEstreeObject`'s objects, each list's array once read, by list
@@ -25109,6 +25112,16 @@ type NodeEstreeIndex =
 	| ExportAllDeclaration
 	| ImportExpressionImport
 	| UnaryExpression
+	| AssignmentProperty
+	| Property
+	| CatchClause
+	| ClassDeclaration
+	| ClassExpression
+	| ClassBody
+	| Identifier
+	| SimpleLiteral
+	| RegExpLiteral
+	| BigIntLiteral
 	| ArrayExpression
 	| ArrowFunctionExpression
 	| AssignmentExpression
@@ -25117,13 +25130,8 @@ type NodeEstreeIndex =
 	| SimpleCallExpression
 	| NewExpression
 	| ChainExpression
-	| ClassExpression
 	| ConditionalExpression
 	| FunctionExpression
-	| Identifier
-	| SimpleLiteral
-	| RegExpLiteral
-	| BigIntLiteral
 	| LogicalExpression
 	| MemberExpression
 	| MetaProperty
@@ -25134,12 +25142,21 @@ type NodeEstreeIndex =
 	| ThisExpression
 	| UpdateExpression
 	| YieldExpression
-	| SpreadElement
-	| PrivateIdentifier
-	| Super
 	| FunctionDeclaration
-	| VariableDeclaration
-	| ClassDeclaration
+	| MethodDefinition
+	| ExportDefaultDeclaration
+	| ImportSpecifier
+	| ImportDefaultSpecifier
+	| ImportNamespaceSpecifier
+	| ExportSpecifier
+	| ObjectPattern
+	| ArrayPattern
+	| RestElement
+	| AssignmentPattern
+	| PrivateIdentifier
+	| Program
+	| PropertyDefinition
+	| SpreadElement
 	| ExpressionStatement
 	| BlockStatement
 	| StaticBlock
@@ -25159,25 +25176,11 @@ type NodeEstreeIndex =
 	| ForStatement
 	| ForInStatement
 	| ForOfStatement
-	| ExportDefaultDeclaration
-	| MethodDefinition
-	| PropertyDefinition
-	| VariableDeclarator
-	| Program
-	| AssignmentProperty
-	| Property
-	| CatchClause
-	| ClassBody
-	| ImportSpecifier
-	| ImportDefaultSpecifier
-	| ImportNamespaceSpecifier
-	| ExportSpecifier
-	| ObjectPattern
-	| ArrayPattern
-	| RestElement
-	| AssignmentPattern
+	| VariableDeclaration
+	| Super
 	| SwitchCase
-	| TemplateElement;
+	| TemplateElement
+	| VariableDeclarator;
 
 /**
  * a node as this parser builds one, whichever fields the options asked for
@@ -27239,8 +27242,8 @@ declare interface OptimizationSplitChunksCacheGroup {
 	chunks?:
 		| RegExp
 		| "all"
-		| "initial"
 		| "async"
+		| "initial"
 		| ((chunk: Chunk) => undefined | boolean);
 
 	/**
@@ -27383,8 +27386,8 @@ declare interface OptimizationSplitChunksOptions {
 	chunks?:
 		| RegExp
 		| "all"
-		| "initial"
 		| "async"
+		| "initial"
 		| ((chunk: Chunk) => undefined | boolean);
 
 	/**
@@ -27417,8 +27420,8 @@ declare interface OptimizationSplitChunksOptions {
 		chunks?:
 			| RegExp
 			| "all"
-			| "initial"
 			| "async"
+			| "initial"
 			| ((chunk: Chunk) => undefined | boolean);
 		/**
 		 * Maximal size hint for the on-demand chunks.
@@ -35418,98 +35421,8 @@ declare interface StatSyncOptions {
 	throwIfNoEntry?: boolean;
 }
 type Statement =
-	| FunctionDeclaration
-	| VariableDeclaration
 	| ClassDeclaration
-	| ExpressionStatement
-	| BlockStatement
-	| StaticBlock
-	| EmptyStatement
-	| DebuggerStatement
-	| WithStatement
-	| ReturnStatement
-	| LabeledStatement
-	| BreakStatement
-	| ContinueStatement
-	| IfStatement
-	| SwitchStatement
-	| ThrowStatement
-	| TryStatement
-	| WhileStatement
-	| DoWhileStatement
-	| ForStatement
-	| ForInStatement
-	| ForOfStatement;
-type StatementHook = PathTaps<[number], boolean | void> &
-	SyncBailHook<
-		[
-			| ImportDeclaration
-			| ExportNamedDeclaration
-			| ExportAllDeclaration
-			| FunctionDeclaration
-			| MaybeNamedFunctionDeclaration
-			| VariableDeclaration
-			| ClassDeclaration
-			| MaybeNamedClassDeclaration
-			| ExpressionStatement
-			| BlockStatement
-			| StaticBlock
-			| EmptyStatement
-			| DebuggerStatement
-			| WithStatement
-			| ReturnStatement
-			| LabeledStatement
-			| BreakStatement
-			| ContinueStatement
-			| IfStatement
-			| SwitchStatement
-			| ThrowStatement
-			| TryStatement
-			| WhileStatement
-			| DoWhileStatement
-			| ForStatement
-			| ForInStatement
-			| ForOfStatement
-			| ExportDefaultDeclaration
-		],
-		boolean | void
-	>;
-type StatementPathItem =
-	| ImportDeclaration
-	| ExportNamedDeclaration
-	| ExportAllDeclaration
-	| ImportExpressionImport
-	| UnaryExpression
-	| ArrayExpression
-	| ArrowFunctionExpression
-	| AssignmentExpression
-	| AwaitExpression
-	| BinaryExpression
-	| SimpleCallExpression
-	| NewExpression
-	| ChainExpression
-	| ClassExpression
-	| ConditionalExpression
-	| FunctionExpression
-	| Identifier
-	| SimpleLiteral
-	| RegExpLiteral
-	| BigIntLiteral
-	| LogicalExpression
-	| MemberExpression
-	| MetaProperty
-	| ObjectExpression
-	| SequenceExpression
-	| TaggedTemplateExpression
-	| TemplateLiteral
-	| ThisExpression
-	| UpdateExpression
-	| YieldExpression
 	| FunctionDeclaration
-	| MaybeNamedFunctionDeclaration
-	| VariableDeclaration
-	| ClassDeclaration
-	| MaybeNamedClassDeclaration
 	| ExpressionStatement
 	| BlockStatement
 	| StaticBlock
@@ -35529,7 +35442,97 @@ type StatementPathItem =
 	| ForStatement
 	| ForInStatement
 	| ForOfStatement
-	| ExportDefaultDeclaration;
+	| VariableDeclaration;
+type StatementHook = PathTaps<[number], boolean | void> &
+	SyncBailHook<
+		[
+			| ImportDeclaration
+			| ExportNamedDeclaration
+			| ExportAllDeclaration
+			| ClassDeclaration
+			| MaybeNamedClassDeclaration
+			| FunctionDeclaration
+			| MaybeNamedFunctionDeclaration
+			| ExportDefaultDeclaration
+			| ExpressionStatement
+			| BlockStatement
+			| StaticBlock
+			| EmptyStatement
+			| DebuggerStatement
+			| WithStatement
+			| ReturnStatement
+			| LabeledStatement
+			| BreakStatement
+			| ContinueStatement
+			| IfStatement
+			| SwitchStatement
+			| ThrowStatement
+			| TryStatement
+			| WhileStatement
+			| DoWhileStatement
+			| ForStatement
+			| ForInStatement
+			| ForOfStatement
+			| VariableDeclaration
+		],
+		boolean | void
+	>;
+type StatementPathItem =
+	| ImportDeclaration
+	| ExportNamedDeclaration
+	| ExportAllDeclaration
+	| ImportExpressionImport
+	| UnaryExpression
+	| ClassDeclaration
+	| MaybeNamedClassDeclaration
+	| ClassExpression
+	| Identifier
+	| SimpleLiteral
+	| RegExpLiteral
+	| BigIntLiteral
+	| ArrayExpression
+	| ArrowFunctionExpression
+	| AssignmentExpression
+	| AwaitExpression
+	| BinaryExpression
+	| SimpleCallExpression
+	| NewExpression
+	| ChainExpression
+	| ConditionalExpression
+	| FunctionExpression
+	| LogicalExpression
+	| MemberExpression
+	| MetaProperty
+	| ObjectExpression
+	| SequenceExpression
+	| TaggedTemplateExpression
+	| TemplateLiteral
+	| ThisExpression
+	| UpdateExpression
+	| YieldExpression
+	| FunctionDeclaration
+	| MaybeNamedFunctionDeclaration
+	| ExportDefaultDeclaration
+	| ExpressionStatement
+	| BlockStatement
+	| StaticBlock
+	| EmptyStatement
+	| DebuggerStatement
+	| WithStatement
+	| ReturnStatement
+	| LabeledStatement
+	| BreakStatement
+	| ContinueStatement
+	| IfStatement
+	| SwitchStatement
+	| ThrowStatement
+	| TryStatement
+	| WhileStatement
+	| DoWhileStatement
+	| ForStatement
+	| ForInStatement
+	| ForOfStatement
+	| VariableDeclaration;
 declare class StaticExportsDependency extends NullDependency {
 	/**
 	 * Creates an instance of StaticExportsDependency.
@@ -36668,6 +36671,16 @@ declare class SyntaxTree {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -36676,13 +36689,8 @@ declare class SyntaxTree {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -36693,12 +36701,21 @@ declare class SyntaxTree {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -36718,25 +36735,11 @@ declare class SyntaxTree {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 
 	/**
 	 * The ESTree object of a node of this tree as `toEstreeObject` builds it,
@@ -36754,6 +36757,16 @@ declare class SyntaxTree {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -36762,13 +36775,8 @@ declare class SyntaxTree {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -36779,12 +36787,21 @@ declare class SyntaxTree {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -36804,25 +36821,11 @@ declare class SyntaxTree {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 
 	/**
 	 * A node's ESTree object, as `estree` makes it: a path's way to an object
@@ -36837,6 +36840,16 @@ declare class SyntaxTree {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -36845,13 +36858,8 @@ declare class SyntaxTree {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -36862,12 +36870,21 @@ declare class SyntaxTree {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -36887,25 +36904,11 @@ declare class SyntaxTree {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 
 	/**
 	 * The lazy ESTree object of a node: it builds a child's object the first
@@ -36921,6 +36924,16 @@ declare class SyntaxTree {
 		| ExportAllDeclaration
 		| ImportExpressionImport
 		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
 		| ArrayExpression
 		| ArrowFunctionExpression
 		| AssignmentExpression
@@ -36929,13 +36942,8 @@ declare class SyntaxTree {
 		| SimpleCallExpression
 		| NewExpression
 		| ChainExpression
-		| ClassExpression
 		| ConditionalExpression
 		| FunctionExpression
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
 		| LogicalExpression
 		| MemberExpression
 		| MetaProperty
@@ -36946,12 +36954,21 @@ declare class SyntaxTree {
 		| ThisExpression
 		| UpdateExpression
 		| YieldExpression
-		| SpreadElement
-		| PrivateIdentifier
-		| Super
 		| FunctionDeclaration
-		| VariableDeclaration
-		| ClassDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
 		| ExpressionStatement
 		| BlockStatement
 		| StaticBlock
@@ -36971,25 +36988,11 @@ declare class SyntaxTree {
 		| ForStatement
 		| ForInStatement
 		| ForOfStatement
-		| ExportDefaultDeclaration
-		| MethodDefinition
-		| PropertyDefinition
-		| VariableDeclarator
-		| Program
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassBody
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
+		| VariableDeclaration
+		| Super
 		| SwitchCase
-		| TemplateElement;
+		| TemplateElement
+		| VariableDeclarator;
 
 	/**
 	 * Records that the legacy `assert` keyword opens a declaration's attributes.
@@ -41611,6 +41614,16 @@ declare namespace exports {
 					| ExportAllDeclaration
 					| ImportExpressionImport
 					| UnaryExpression
+					| AssignmentProperty
+					| Property
+					| CatchClause
+					| ClassDeclaration
+					| ClassExpression
+					| ClassBody
+					| Identifier
+					| SimpleLiteral
+					| RegExpLiteral
+					| BigIntLiteral
 					| ArrayExpression
 					| ArrowFunctionExpression
 					| AssignmentExpression
@@ -41619,13 +41632,8 @@ declare namespace exports {
 					| SimpleCallExpression
 					| NewExpression
 					| ChainExpression
-					| ClassExpression
 					| ConditionalExpression
 					| FunctionExpression
-					| Identifier
-					| SimpleLiteral
-					| RegExpLiteral
-					| BigIntLiteral
 					| LogicalExpression
 					| MemberExpression
 					| MetaProperty
@@ -41636,12 +41644,21 @@ declare namespace exports {
 					| ThisExpression
 					| UpdateExpression
 					| YieldExpression
-					| SpreadElement
-					| PrivateIdentifier
-					| Super
 					| FunctionDeclaration
-					| VariableDeclaration
-					| ClassDeclaration
+					| MethodDefinition
+					| ExportDefaultDeclaration
+					| ImportSpecifier
+					| ImportDefaultSpecifier
+					| ImportNamespaceSpecifier
+					| ExportSpecifier
+					| ObjectPattern
+					| ArrayPattern
+					| RestElement
+					| AssignmentPattern
+					| PrivateIdentifier
+					| Program
+					| PropertyDefinition
+					| SpreadElement
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -41661,25 +41678,11 @@ declare namespace exports {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
-					| MethodDefinition
-					| PropertyDefinition
-					| VariableDeclarator
-					| Program
-					| AssignmentProperty
-					| Property
-					| CatchClause
-					| ClassBody
-					| ImportSpecifier
-					| ImportDefaultSpecifier
-					| ImportNamespaceSpecifier
-					| ExportSpecifier
-					| ObjectPattern
-					| ArrayPattern
-					| RestElement
-					| AssignmentPattern
+					| VariableDeclaration
+					| Super
 					| SwitchCase
-					| TemplateElement;
+					| TemplateElement
+					| VariableDeclarator;
 				export let lineBreak: RegExp;
 				export let nextLineBreak: (
 					code: string,
@@ -41708,6 +41711,16 @@ declare namespace exports {
 					| ExportAllDeclaration
 					| ImportExpressionImport
 					| UnaryExpression
+					| AssignmentProperty
+					| Property
+					| CatchClause
+					| ClassDeclaration
+					| ClassExpression
+					| ClassBody
+					| Identifier
+					| SimpleLiteral
+					| RegExpLiteral
+					| BigIntLiteral
 					| ArrayExpression
 					| ArrowFunctionExpression
 					| AssignmentExpression
@@ -41716,13 +41729,8 @@ declare namespace exports {
 					| SimpleCallExpression
 					| NewExpression
 					| ChainExpression
-					| ClassExpression
 					| ConditionalExpression
 					| FunctionExpression
-					| Identifier
-					| SimpleLiteral
-					| RegExpLiteral
-					| BigIntLiteral
 					| LogicalExpression
 					| MemberExpression
 					| MetaProperty
@@ -41733,12 +41741,21 @@ declare namespace exports {
 					| ThisExpression
 					| UpdateExpression
 					| YieldExpression
-					| SpreadElement
-					| PrivateIdentifier
-					| Super
 					| FunctionDeclaration
-					| VariableDeclaration
-					| ClassDeclaration
+					| MethodDefinition
+					| ExportDefaultDeclaration
+					| ImportSpecifier
+					| ImportDefaultSpecifier
+					| ImportNamespaceSpecifier
+					| ExportSpecifier
+					| ObjectPattern
+					| ArrayPattern
+					| RestElement
+					| AssignmentPattern
+					| PrivateIdentifier
+					| Program
+					| PropertyDefinition
+					| SpreadElement
 					| ExpressionStatement
 					| BlockStatement
 					| StaticBlock
@@ -41758,25 +41775,11 @@ declare namespace exports {
 					| ForStatement
 					| ForInStatement
 					| ForOfStatement
-					| ExportDefaultDeclaration
-					| MethodDefinition
-					| PropertyDefinition
-					| VariableDeclarator
-					| Program
-					| AssignmentProperty
-					| Property
-					| CatchClause
-					| ClassBody
-					| ImportSpecifier
-					| ImportDefaultSpecifier
-					| ImportNamespaceSpecifier
-					| ExportSpecifier
-					| ObjectPattern
-					| ArrayPattern
-					| RestElement
-					| AssignmentPattern
+					| VariableDeclaration
+					| Super
 					| SwitchCase
-					| TemplateElement;
+					| TemplateElement
+					| VariableDeclarator;
 				export namespace tokContexts {
 					export let bStat: TokContext;
 					export let bExpr: TokContext;
@@ -41906,6 +41909,16 @@ declare namespace exports {
 				| ExportAllDeclaration
 				| ImportExpressionImport
 				| UnaryExpression
+				| AssignmentProperty
+				| Property
+				| CatchClause
+				| ClassDeclaration
+				| ClassExpression
+				| ClassBody
+				| Identifier
+				| SimpleLiteral
+				| RegExpLiteral
+				| BigIntLiteral
 				| ArrayExpression
 				| ArrowFunctionExpression
 				| AssignmentExpression
@@ -41914,13 +41927,8 @@ declare namespace exports {
 				| SimpleCallExpression
 				| NewExpression
 				| ChainExpression
-				| ClassExpression
 				| ConditionalExpression
 				| FunctionExpression
-				| Identifier
-				| SimpleLiteral
-				| RegExpLiteral
-				| BigIntLiteral
 				| LogicalExpression
 				| MemberExpression
 				| MetaProperty
@@ -41931,12 +41939,21 @@ declare namespace exports {
 				| ThisExpression
 				| UpdateExpression
 				| YieldExpression
-				| SpreadElement
-				| PrivateIdentifier
-				| Super
 				| FunctionDeclaration
-				| VariableDeclaration
-				| ClassDeclaration
+				| MethodDefinition
+				| ExportDefaultDeclaration
+				| ImportSpecifier
+				| ImportDefaultSpecifier
+				| ImportNamespaceSpecifier
+				| ExportSpecifier
+				| ObjectPattern
+				| ArrayPattern
+				| RestElement
+				| AssignmentPattern
+				| PrivateIdentifier
+				| Program
+				| PropertyDefinition
+				| SpreadElement
 				| ExpressionStatement
 				| BlockStatement
 				| StaticBlock
@@ -41956,25 +41973,11 @@ declare namespace exports {
 				| ForStatement
 				| ForInStatement
 				| ForOfStatement
-				| ExportDefaultDeclaration
-				| MethodDefinition
-				| PropertyDefinition
-				| VariableDeclarator
-				| Program
-				| AssignmentProperty
-				| Property
-				| CatchClause
-				| ClassBody
-				| ImportSpecifier
-				| ImportDefaultSpecifier
-				| ImportNamespaceSpecifier
-				| ExportSpecifier
-				| ObjectPattern
-				| ArrayPattern
-				| RestElement
-				| AssignmentPattern
+				| VariableDeclaration
+				| Super
 				| SwitchCase
-				| TemplateElement;
+				| TemplateElement
+				| VariableDeclarator;
 			/** Usage: `const { analyzeScope } = webpack.javascript.syntax.scopes; analyzeScope(parser.parseProgram(code, 0, { scopes: true }))`. @experimental exposed as `webpack.javascript.syntax.scopes`; unstable API */ export namespace scopes {
 				export let analyzeScope: (
 					program: number,
