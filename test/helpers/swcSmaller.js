@@ -47,7 +47,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/backbone/2/input.js",
 			"swc minifier: fixture/projects/backbone/5/input.js",
 			"swc minifier: fixture/projects/backbone/9/input.js",
-			"swc minifier: fixture/projects/jquery/1/input.js",
 			"swc minifier: fixture/projects/jquery/23/input.js",
 			"swc minifier: fixture/projects/mootools/10/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/hmr/.style-dynamic-component-9a264c0c3df661f65dda/input.js",
