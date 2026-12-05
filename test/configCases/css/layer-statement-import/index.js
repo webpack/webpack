@@ -4,6 +4,7 @@ import "./media.link.css";
 import "./wrapped.link.css";
 import "./trailing.link.css";
 import "./value.module.css";
+import "./value-order.module.css";
 import "./escaped.link.css";
 import open from "./open.text.css";
 import text from "./statements.text.css";
@@ -30,6 +31,7 @@ it("should write a layer statement ahead of the rules its imports bring", () => 
 it("should keep a layer statement naming a CSS Modules value where it is written", () => {
 	expect(chunkCss).toMatch(/\.plain[^}]*\}\s*@layer base;\s*\.[\w-]*value/);
 	expect(chunkCss).not.toMatch(/base\./);
+	expect(chunkCss).toMatch(/\.plain-value[^}]*\}\s*@layer va;\s*@layer vb;/);
 });
 
 it("should keep a layer statement with escaped names in its layer", () => {
