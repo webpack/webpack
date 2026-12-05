@@ -1,7 +1,7 @@
 "use strict";
 
 const REFUSED =
-	/^\S+ from minimizer-webpack-plugin\njavascript syntax: the one-pass minify reads one source text and prints code: `parse\.spidermonkey`, `format\.ast`, `format\.spidermonkey` and `format\.code: false` are not supported\n/;
+	/^\S+ from minimizer-webpack-plugin\njavascript syntax: the one-pass minify reads one source text and prints code: `parse\.spidermonkey`, `format\.ast`, `format\.spidermonkey` and `format\.code: false` are not supported/;
 
 module.exports = [
 	{ file: /^parse-spidermonkey\.js$/, message: REFUSED },
