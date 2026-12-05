@@ -37,6 +37,15 @@ function labeledBlockBranch(value) {
 		}
 	} else side("d");
 }
+function blockWithCalledFunction(value) {
+	if (check(value)) side("a");
+	else {
+		(function () {
+			side("called");
+		})();
+		side("b");
+	}
+}
 function guardInBlock(value) {
 	{
 		side("start");
@@ -211,6 +220,8 @@ blockElseSharedTail(true);
 blockElseSharedTail(false);
 labeledBlockBranch(true);
 labeledBlockBranch(false);
+blockWithCalledFunction(true);
+blockWithCalledFunction(false);
 guardInBlock(true);
 guardInBlock(false);
 guardInBlockLast(true);
