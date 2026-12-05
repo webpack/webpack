@@ -122,9 +122,9 @@
  * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -142,6 +142,7 @@
  * @property {(Borrow | null)=} borrow `@b` binding whose owner was written while it lived
  * @property {(ReturnSite | null)=} returnSite function handing back a borrow it may not
  * @property {(Misplaced | null)=} misplaced marker written where it means nothing
+ * @property {(Closure | null)=} closure closure called after the function it borrows from returned
  * @property {Rule} rule the Rust rule broken
  * @property {number=} characters for strings held by static, their total length
  * @property {number} objects how many objects break it
@@ -167,6 +168,7 @@
  * @property {number[]} borrowConflicts writes to a borrowed path, per borrow
  * @property {number[]} unnamedReturns borrows handed back without a lifetime, per function
  * @property {number[]} capturingReturns closures handed back holding a borrow, per function
+ * @property {number[]} lateCalls calls of each borrowing closure after its function returned
  * @property {number[]} heldStrings strings each module-level container holds
  * @property {number[]} heldCharacters their length, per container
  */
@@ -1611,6 +1613,54 @@ const borrowedCall = (owner, id, name, path, method) => {
 const returnSites = [];
 
 /**
+ * A closure that borrows locals of the function it is made in: Rust rejects
+ * it outliving that function (E0373) unless it is a `move` closure.
+ * @typedef {object} Closure
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} owner the function it borrows from
+ * @property {string[]} captures the locals it borrows
+ * @property {number} lateCalls calls after that function returned
+ */
+
+/** @type {Closure[]} */
+const closures = [];
+
+/**
+ * @param {{ file: string, line: number, column: number, owner: string, captures: string[] }} descriptor which closure
+ * @returns {number} the id its calls report under
+ */
+const defineClosure = (descriptor) => {
+	closures.push({ ...descriptor, lateCalls: 0 });
+	return closures.length - 1;
+};
+
+/** @typedef {{ ended: boolean }} Frame one call of a function whose locals a closure borrows */
+
+/**
+ * @returns {Frame} the call just entered, until it returns
+ */
+const frame = () => ({ ended: false });
+
+/**
+ * @param {Frame} call the call that returned, threw or settled
+ */
+const endFrame = (call) => {
+	call.ended = true;
+};
+
+/**
+ * On entry to a borrowing closure: called after its function returned, it
+ * outlived what it borrows.
+ * @param {Frame} call the call of the function it borrows from
+ * @param {number} id the closure
+ */
+const closureCalled = (call, id) => {
+	if (call.ended) closures[id].lateCalls++;
+};
+
+/**
  * @param {{ file: string, line: number, column: number, callee: string, loans: number[], allowed: number[], code: RustCode | null }} descriptor which function
  * @returns {number} the id the instrumented code passes back
  */
@@ -2150,6 +2200,7 @@ const checkpoint = () => {
 		borrowConflicts: borrows.map((borrow) => borrow.conflicts),
 		unnamedReturns: returnSites.map((returnSite) => returnSite.unnamed),
 		capturingReturns: returnSites.map((returnSite) => returnSite.captures),
+		lateCalls: closures.map((closure) => closure.lateCalls),
 		heldStrings: held.strings,
 		heldCharacters: held.characters
 	};
@@ -2384,6 +2435,19 @@ const violations = (baseline, stage) => {
 			}
 		}
 	}
+	for (const [id, closure] of closures.entries()) {
+		const late = closure.lateCalls - (baseline.lateCalls[id] || 0);
+		if (late > 0) {
+			found.push({
+				site: null,
+				binding: null,
+				loan: null,
+				closure,
+				rule: "closure outlives borrowed",
+				objects: late
+			});
+		}
+	}
 	const held = heldStrings();
 	for (const [id, site] of sites.entries()) {
 		// Strings a module-level container gained over the run.
@@ -2448,7 +2512,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -2463,7 +2527,8 @@ const entryOf = (violation) =>
 	violation.iteration ||
 	violation.borrow ||
 	violation.returnSite ||
-	violation.misplaced;
+	violation.misplaced ||
+	violation.closure;
 
 /**
  * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
@@ -2603,7 +2668,9 @@ const formatAudit = (result) => {
 								? "function"
 								: violation.misplaced
 									? "comment"
-									: "site",
+									: violation.closure
+										? "closure"
+										: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -2774,6 +2841,7 @@ const RUST_CODES = {
 	"called more than once": "E0382",
 	"reassigned immutable": "E0384",
 	"closure captures borrow": "E0700",
+	"closure outlives borrowed": "E0373",
 	"move out of reference": "E0507",
 	"mutated while iterated": "E0502",
 	"kept borrow": "E0521",
@@ -2847,6 +2915,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  */
 const describeViolation = ({
 	misplaced,
+	closure,
 	site,
 	binding,
 	loan,
@@ -2861,6 +2930,16 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (closure) {
+		return `a closure made here was called ${plural(
+			objects,
+			"time"
+		)} after \`${closure.owner}\` returned, but it borrows ${closure.captures
+			.map((name) => `\`${name}\``)
+			.join(", ")} from it; mark it \`/** @move */\` to own ${
+			closure.captures.length === 1 ? "it" : "them"
+		}, as Rust's \`move ||\``;
 	}
 	if (returnSite) {
 		const callee = `\`${returnSite.callee}\``;
@@ -3194,8 +3273,10 @@ module.exports = {
 	called,
 	checkpoint,
 	claim,
+	closureCalled,
 	defineBinding,
 	defineBorrow,
+	defineClosure,
 	defineFieldMove,
 	defineIteration,
 	defineLoan,
@@ -3204,10 +3285,12 @@ module.exports = {
 	defineReturn,
 	defineSite,
 	dropped,
+	endFrame,
 	enter,
 	evaluate,
 	formatAudit,
 	formatProblems,
+	frame,
 	initialized,
 	isWarning,
 	iterate,

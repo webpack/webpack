@@ -8,14 +8,14 @@
  * @param {{ id: number }} item an item
  * @returns {() => number} reads its id
  */
-const reader = (item) => () => item.id;
+const reader = (item) => /** @move */ () => item.id;
 
 /**
  * @borrow item 'a
  * @param {{ id: number }} item an item
  * @returns {() => number} 'a reads its id
  */
-const namedReader = (item) => () => item.id;
+const namedReader = (item) => /** @move */ () => item.id;
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
