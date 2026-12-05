@@ -1,9 +1,9 @@
 "use strict";
 
 const { RawSource, SourceMapSource } = require("webpack-sources");
+const Module = require("../../lib/module/Module");
 const getOriginalLocation = require("../../lib/util/getOriginalLocation");
 
-/** @typedef {import("../../lib/module/Module")} Module */
 /** @typedef {import("webpack-sources").Source} Source */
 
 /**
@@ -11,10 +11,11 @@ const getOriginalLocation = require("../../lib/util/getOriginalLocation");
  * @param {Source | null} source the source
  * @returns {Module} the module
  */
-const moduleWith = (source) =>
-	/** @type {Module} */ (
-		/** @type {unknown} */ ({ originalSource: () => source })
-	);
+const moduleWith = (source) => {
+	const module = new Module("javascript/auto");
+	module.originalSource = () => source;
+	return module;
+};
 
 // "b" and "c" are generated lines 1 and 2, read from original lines 3 and 4,
 // with generated line 2 mapped from column 2 on; line 3 has a segment with
