@@ -67,5 +67,5 @@ function a(skip){if(skip)return;if(log()||1){(()=>{work()})();done()}}function b
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(skip){if(!skip)log(),work(),done()}function b(skip){skip?g():(log(),work(),done())}
+function a(skip){if(!skip){log();{work(),done()}}}function b(skip){if(skip)g();else{log();{work(),done()}}}
 ```

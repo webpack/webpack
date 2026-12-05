@@ -65,5 +65,5 @@ function f(x){if(x){a();b()}else c();while(x){a();var y;b()}if(x){a();(function(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){f?(a(),b()):c();while(f)a(),b();if(f)a(),function(){if(f)b();c()}()}
+function f(f){if(f)a(),b();else c();while(f)a(),b();if(f)a(),function(){if(f)b();c()}()}
 ```
