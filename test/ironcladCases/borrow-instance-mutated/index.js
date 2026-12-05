@@ -1,7 +1,7 @@
 "use strict";
 
-// A class instance may hold private fields, which a `Proxy` breaks, so the
-// borrow is only counted.
+// A class instance is borrowed like any value: its private fields still work,
+// and a `@mut this` method called through a shared borrow is Rust's E0596.
 class Counter {
 	#count = 0;
 
