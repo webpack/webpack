@@ -18,13 +18,11 @@
 
 const fs = require("fs");
 const path = require("path");
-const eslintScope = require("eslint-scope");
-const {
-	NodeType,
-	SourceProcessor,
-	buildLineStarts,
-	positionAt
-} = require("../../lib/javascript/syntax");
+const JavascriptSourceProcessor = require("../../lib/javascript/JavascriptSourceProcessor");
+const analyzeScope = require("../../lib/javascript/ScopeAnalyzer");
+const { Field, Flag, NodeType, Part } = require("../../lib/javascript/data");
+const { parseProgram } = require("../../lib/javascript/syntax-parser");
+const LocConverter = require("../../lib/util/LocConverter");
 const {
 	LIFETIME_REGEXP,
 	MARKER_REGEXP,
@@ -35,18 +33,64 @@ const {
 } = require("./markers");
 const runtime = require("./runtime");
 
-/** @typedef {import("../../lib/javascript/syntax").CollectedComment} Comment */
-/** @typedef {InstanceType<typeof import("../../lib/javascript/syntax").SourceProcessor>} JavascriptSourceProcessor */
+/** @typedef {import("../../lib/javascript/syntax-parser").CollectedComment} Comment */
+/** @typedef {import("../../lib/javascript/syntax-parser").JavascriptPath} JavascriptPath */
+/** @typedef {import("../../lib/javascript/ScopeAnalyzer").ScopeAnalysis} ScopeAnalysis */
+/** @typedef {import("../../lib/javascript/ScopeAnalyzer").Scope} Scope */
 /** @typedef {Parameters<JavascriptSourceProcessor["use"]>[0]} VisitorMap */
-/** @typedef {Parameters<Extract<VisitorMap[number], Function>>[0]} JavascriptPath */
 /** @typedef {{ position: number, text: string, depth: number, open: boolean }} Insertion */
-/** @typedef {import("../../lib/javascript/syntax").SourceNode} SourceNode */
-/** @typedef {import("estree").Function & { start: number, end: number }} FunctionNode */
 /** @typedef {{ _compile(code: string, filename: string): void }} Compilable */
+/** @typedef {{ line: number, column: number }} Location */
 
 const RUNTIME_GLOBAL = "__ironclad";
 // Holds the borrows one call takes, so they end when it returns or settles.
 const CALL_FRAME = "__ironcladCall";
+// What every source is read as: `lib/` and the cases are CommonJS.
+const SOURCE_TYPE = "commonjs";
+
+/**
+ * Each node type's name, by its number.
+ * @type {string[]}
+ */
+const TYPE_NAMES = [];
+for (const name of Object.keys(NodeType)) {
+	TYPE_NAMES[NodeType[/** @type {keyof typeof NodeType} */ (name)]] = name;
+}
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a node
+ * @param {number} field the `Field` holding a single node
+ * @returns {number} that node, `0` for none
+ */
+const child = (site, node, field) => site.field(0, field, node);
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a node
+ * @param {number} field the `Field` holding a list
+ * @returns {number[]} the list's nodes, holes left out
+ */
+const listOf = (site, node, field) => {
+	/** @type {number[]} */
+	const items = [];
+	const count = site.fieldCount(field, node);
+	for (let i = 0; i < count; i++) {
+		const item = site.field(i, field, node);
+		if (item !== 0) items.push(item);
+	}
+	return items;
+};
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number | null} parent a node, `0` or null for none
+ * @param {number} field one of its `Field`s
+ * @param {number} node another node
+ * @returns {boolean} whether `node` is what `field` of `parent` holds
+ */
+const isIn = (site, parent, field, node) =>
+	parent !== 0 && parent !== null && child(site, parent, field) === node;
 
 /**
  * A method's body cannot be wrapped: `class C { m() {} }` has no place to put a
@@ -56,10 +100,15 @@ const CALL_FRAME = "__ironcladCall";
  */
 const isMethodBody = (site) => {
 	const parent = site.parent;
-	if (!parent || site.key !== "value") return false;
-	if (parent.type === "MethodDefinition") return true;
-	if (parent.type !== "Property") return false;
-	return parent.method || parent.kind !== "init";
+	if (parent === null || !isIn(site, parent, Field.value, site.node)) {
+		return false;
+	}
+	const type = site.type(parent);
+	if (type === NodeType.MethodDefinition) return true;
+	if (type !== NodeType.Property) return false;
+	return (
+		site.flag(Flag.method, parent) || site.textOf(Part.kind, parent) !== "init"
+	);
 };
 
 /** @typedef {{ declared: string | null, lifetime: string | null, mutable: boolean }} Annotation */
@@ -70,7 +119,7 @@ const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
 
 /**
  * @param {string} code source
- * @param {Comment[]} comments its comments so far, in source order
+ * @param {Comment[]} comments its comments, in source order
  * @param {number} position offset the site starts at
  * @returns {Annotation | null} marker and lifetime written immediately before it
  */
@@ -109,28 +158,30 @@ const annotationAt = (code, comments, position) => {
  * @returns {number} offset of the declaration that introduces it, else its own
  */
 const statementStart = (site) => {
-	const declaration = site.ancestor(2);
+	const declarator = site.parent;
+	const declaration = site.ancestor(1);
 	if (
-		site.key !== "init" ||
-		!declaration ||
-		declaration.type !== "VariableDeclaration"
+		!isIn(site, declarator, Field.init, site.node) ||
+		declaration === 0 ||
+		site.type(declaration) !== NodeType.VariableDeclaration
 	) {
-		return site.node.start;
+		return site.start();
 	}
-	return declaration.start;
+	return site.start(declaration);
 };
 
 // Nodes a function's JSDoc may sit in front of instead of the function itself.
+/** @type {Set<number>} */
 const FUNCTION_HOLDERS = new Set([
-	"AssignmentExpression",
-	"ExportDefaultDeclaration",
-	"ExportNamedDeclaration",
-	"ExpressionStatement",
-	"MethodDefinition",
-	"Property",
-	"PropertyDefinition",
-	"VariableDeclaration",
-	"VariableDeclarator"
+	NodeType.AssignmentExpression,
+	NodeType.ExportDefaultDeclaration,
+	NodeType.ExportNamedDeclaration,
+	NodeType.ExpressionStatement,
+	NodeType.MethodDefinition,
+	NodeType.Property,
+	NodeType.PropertyDefinition,
+	NodeType.VariableDeclaration,
+	NodeType.VariableDeclarator
 ]);
 // Lifetimes named on `@returns`, with its `{type}` dropped so `{'a' | 'b'}` reads as types.
 const RETURNS_REGEXP = /@returns?\b([^\n]*)/g;
@@ -155,16 +206,16 @@ const allMatches = (regexp, text) => {
 
 /**
  * @param {string} code source
- * @param {Comment[]} comments its comments so far, in source order
+ * @param {Comment[]} comments its comments, in source order
  * @param {JavascriptPath} site path at a function
  * @returns {Comment | null} the block comment documenting it
  */
 const docOf = (code, comments, site) => {
-	const positions = [site.node.start];
-	for (let level = 1; level <= 4; level++) {
+	const positions = [site.start()];
+	for (let level = 0; level < 4; level++) {
 		const holder = site.ancestor(level);
-		if (!holder || !FUNCTION_HOLDERS.has(holder.type)) break;
-		positions.push(holder.start);
+		if (!holder || !FUNCTION_HOLDERS.has(site.type(holder))) break;
+		positions.push(site.start(holder));
 	}
 	for (const position of positions) {
 		for (let index = comments.length - 1; index >= 0; index--) {
@@ -187,30 +238,32 @@ const docOf = (code, comments, site) => {
  * @returns {string} the name a report can call it by
  */
 const functionName = (site) => {
-	const node = /** @type {FunctionNode} */ (site.node);
-	if ("id" in node && node.id) return node.id.name;
+	const id = child(site, site.node, Field.id);
+	if (id !== 0) return site.name(id);
 	const parent = site.parent;
-	if (!parent) return "<anonymous>";
-	if (parent.type === "VariableDeclarator" && parent.id.type === "Identifier") {
-		return parent.id.name;
+	if (parent === null) return "<anonymous>";
+	const type = site.type(parent);
+	if (type === NodeType.VariableDeclarator) {
+		const declared = child(site, parent, Field.id);
+		if (site.type(declared) === NodeType.Identifier) return site.name(declared);
 	}
 	if (
-		(parent.type === "CallExpression" || parent.type === "NewExpression") &&
-		site.key === "arguments"
+		(type === NodeType.CallExpression || type === NodeType.NewExpression) &&
+		listOf(site, parent, Field.arguments).includes(site.node)
 	) {
-		const callee = site.text(/** @type {SourceNode} */ (parent.callee));
-		return `${parent.type === "NewExpression" ? "new " : ""}${callee} callback`;
+		const callee = site.source(child(site, parent, Field.callee));
+		return `${type === NodeType.NewExpression ? "new " : ""}${callee} callback`;
 	}
-	if (parent.type === "AssignmentExpression") {
-		return site.text(/** @type {SourceNode} */ (parent.left));
+	if (type === NodeType.AssignmentExpression) {
+		return site.source(child(site, parent, Field.left));
 	}
 	if (
-		(parent.type === "Property" ||
-			parent.type === "MethodDefinition" ||
-			parent.type === "PropertyDefinition") &&
-		!parent.computed
+		(type === NodeType.Property ||
+			type === NodeType.MethodDefinition ||
+			type === NodeType.PropertyDefinition) &&
+		!site.flag(Flag.computed, parent)
 	) {
-		return site.text(/** @type {SourceNode} */ (parent.key));
+		return site.source(child(site, parent, Field.key));
 	}
 	return "<anonymous>";
 };
@@ -219,12 +272,13 @@ const functionName = (site) => {
  * The `=>` of a concise arrow, found by scanning from its last parameter so a
  * comment before the body — a JSDoc cast, say — cannot hold a false match.
  * @param {string} code source
- * @param {FunctionNode} node an arrow function
+ * @param {JavascriptPath} site path at an arrow function
  * @returns {number} the offset just past its `=>`
  */
-const arrowEnd = (code, node) => {
-	const last = node.params[node.params.length - 1];
-	let index = last ? /** @type {SourceNode} */ (last).end : node.start;
+const arrowEnd = (code, site) => {
+	const params = listOf(site, site.node, Field.params);
+	let index =
+		params.length > 0 ? site.end(params[params.length - 1]) : site.start();
 	while (index < code.length) {
 		if (code.startsWith("/*", index)) {
 			index = code.indexOf("*/", index + 2) + 2;
@@ -240,30 +294,33 @@ const arrowEnd = (code, node) => {
 };
 
 /**
- * @param {SourceNode} node an expression
- * @returns {SourceNode} the identifier a chain of member accesses starts from, else the node
+ * @param {JavascriptPath} site the path
+ * @param {number} node an expression
+ * @returns {number} the node a chain of member accesses starts from, else the node
  */
-const baseOf = (node) => {
+const baseOf = (site, node) => {
 	let current = node;
-	while (current.type === "MemberExpression") {
-		current = /** @type {SourceNode} */ (current.object);
+	while (site.type(current) === NodeType.MemberExpression) {
+		current = child(site, current, Field.object);
 	}
 	return current;
 };
 
 /**
- * @param {SourceNode} node a member or call
+ * @param {JavascriptPath} site the path
+ * @param {number} node a member or call
  * @returns {boolean} true when some link of the chain is `?.`, whose short circuit a wrapper would break
  */
-const isOptionalChain = (node) => {
+const isOptionalChain = (site, node) => {
 	let current = node;
 	for (;;) {
-		if (current.type === "MemberExpression") {
-			if (current.optional) return true;
-			current = /** @type {SourceNode} */ (current.object);
-		} else if (current.type === "CallExpression") {
-			if (current.optional) return true;
-			current = /** @type {SourceNode} */ (current.callee);
+		const type = site.type(current);
+		if (type === NodeType.MemberExpression) {
+			if (site.flag(Flag.optional, current)) return true;
+			current = child(site, current, Field.object);
+		} else if (type === NodeType.CallExpression) {
+			if (site.flag(Flag.optional, current)) return true;
+			current = child(site, current, Field.callee);
 		} else {
 			return false;
 		}
@@ -271,89 +328,106 @@ const isOptionalChain = (node) => {
 };
 
 /**
- * A parameter as a binding: Rust's `fn f(p: T)` may not write `p` unless it is
- * `mut p`. A `@borrow` one is left to its proxy, which sees writes at any depth.
- * @param {string} code source
- * @param {Comment[]} comments all of its comments
- * @param {number[]} lineStarts its line starts
- * @param {Map<number, FunctionContract>} contracts each function's JSDoc contract
- * @param {import("eslint").Scope.Definition} definition the parameter's definition
- * @param {string} file name to report it under
- * @returns {number | undefined} its binding id, or undefined when it may be written
+ * Each name a binding pattern declares: `a`, `{ a, b: [c] }`, `...rest`, `a = 1`.
+ * @param {JavascriptPath} site the path
+ * @param {number} pattern a pattern
+ * @param {number[]} names where to collect each identifier
+ * @returns {number[]} `names`
  */
-const defineParameter = (
-	code,
-	comments,
-	lineStarts,
-	contracts,
-	definition,
-	file
-) => {
-	const fn = /** @type {SourceNode} */ (
-		/** @type {unknown} */ (definition.node)
-	);
-	const name = /** @type {SourceNode} */ (
-		/** @type {unknown} */ (definition.name)
-	);
-	const parameter = definition.name.name;
-	const contract = contracts.get(fn.start);
-	if (
-		contract &&
-		(contract.mutable.has(parameter) || contract.borrowed.has(parameter))
-	) {
-		return undefined;
+const patternNames = (site, pattern, names = []) => {
+	if (pattern === 0) return names;
+	switch (site.type(pattern)) {
+		case NodeType.Identifier:
+			names.push(pattern);
+			break;
+		case NodeType.ObjectPattern:
+			for (const property of listOf(site, pattern, Field.properties)) {
+				patternNames(
+					site,
+					site.type(property) === NodeType.Property
+						? child(site, property, Field.value)
+						: property,
+					names
+				);
+			}
+			break;
+		case NodeType.ArrayPattern:
+			for (const element of listOf(site, pattern, Field.elements)) {
+				patternNames(site, element, names);
+			}
+			break;
+		case NodeType.AssignmentPattern:
+			patternNames(site, child(site, pattern, Field.left), names);
+			break;
+		case NodeType.RestElement:
+			patternNames(site, child(site, pattern, Field.argument), names);
+			break;
 	}
-	const own = annotationAt(code, comments, name.start);
-	if (own && own.mutable) return undefined;
-	const location = positionAt(lineStarts, name.start);
-	return runtime.defineBinding({
-		column: /** @type {number} */ (location.column) + 1,
-		destructured: false,
-		file,
-		kind: "parameter",
-		line: location.line,
-		name: parameter,
-		owner: contract ? contract.name : "<anonymous>"
-	});
+	return names;
 };
+
+/**
+ * What declares a name: a parameter of a function, or a `const`, `let` or
+ * `var` — Rust's `let` — with the declaration and its initializer.
+ * @typedef {{ kind: "parameter", function: number } | { kind: "variable", declaration: number, declarationKind: "const" | "let" | "var", init: number | null, destructured: boolean }} Declared
+ */
 
 /**
  * @typedef {object} FieldMoveSource
  * @property {string} path the member path moved, as `resolve` or `output.path`
- * @property {SourceNode} base what the path is read from: an identifier or `this`
+ * @property {boolean} fromThis whether the path is read off `this`
+ * @property {number} baseStart where the identifier the path is read off starts
  * @property {string} destination where the value goes
  * @property {string} text the moved expression as written
  * @property {number} start where the moved expression starts
  */
 
 /**
- * @param {SourceNode} node an expression
- * @returns {{ base: SourceNode, path: string } | null} a plain member chain's base and dotted path
+ * @param {JavascriptPath} site the path
+ * @param {number} node an expression
+ * @returns {{ base: number, path: string } | null} a plain member chain's base and dotted path
  */
-const memberPath = (node) => {
+const memberPath = (site, node) => {
 	/** @type {string[]} */
 	const segments = [];
 	let current = node;
-	while (current.type === "MemberExpression") {
-		const member = /** @type {import("estree").MemberExpression} */ (
-			/** @type {unknown} */ (current)
-		);
-		if (member.computed || member.property.type !== "Identifier") return null;
-		segments.unshift(member.property.name);
-		current = /** @type {SourceNode} */ (member.object);
+	while (site.type(current) === NodeType.MemberExpression) {
+		const property = child(site, current, Field.property);
+		if (
+			site.flag(Flag.computed, current) ||
+			site.type(property) !== NodeType.Identifier
+		) {
+			return null;
+		}
+		segments.unshift(site.name(property));
+		current = child(site, current, Field.object);
 	}
 	if (segments.length === 0) return null;
-	if (current.type !== "Identifier" && current.type !== "ThisExpression") {
+	const type = site.type(current);
+	if (type !== NodeType.Identifier && type !== NodeType.ThisExpression) {
 		return null;
 	}
 	return { base: current, path: segments.join(".") };
 };
 
 /**
- * @param {SourceNode} node a member expression
+ * @param {JavascriptPath} site the path
+ * @param {number} node a member expression
  * @returns {string} what identifies it, since a chain's members share a start
  */
-const memberKey = (node) => `${node.start}:${node.end}`;
+const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
+
+/**
+ * What the first pass reads off the tree, by source offset, for the scope
+ * analysis to be read against.
+ * @typedef {object} ProgramFacts
+ * @property {Map<number, Declared>} declared what declares each name, by where its identifier starts
+ * @property {Set<number>} writes where each identifier an assignment or update writes starts
+ * @property {Map<number, [number, number]>} loopUpdates each `for` loop's update clause, by where its declaration starts
+ * @property {Map<number, FunctionContract>} contracts each function's JSDoc contract, by where the function starts
+ * @property {Map<number, string>} moveSources identifier offset of each `b = a` source, to the name of `b`
+ * @property {Map<string, FieldMoveSource>} fieldMoveSources each `b = x.path` source, by member key
+ */
 
 /**
  * @typedef {object} MoveRoles
@@ -365,26 +439,44 @@ const memberKey = (node) => `${node.start}:${node.end}`;
  */
 
 /**
- * Rust's `let b = a;` moves `a`'s value, and `a` may not be used afterwards;
- * `let b = x.path;` moves that path out of `x`, which `&self` cannot allow.
- * Every binding something is moved out of is found here, with the references
- * that move it, read it, and give it a value again.
- * @param {import("eslint-scope").ScopeManager} scopeManager the program's scopes
- * @param {Map<number, string>} moveSources identifier offset of each `b = a` source, to the name of `b`
- * @param {Map<string, FieldMoveSource>} fieldMoveSources each `b = x.path` source, by member key
- * @param {number[]} lineStarts the source's line starts
- * @param {string} file name to report bindings under
- * @returns {MoveRoles} where to put each check
+ * @param {Scope} scope a scope
+ * @param {Scope[]} scopes where to collect it and every scope inside it
+ * @returns {Scope[]} `scopes`
  */
-const resolveMoves = (
-	scopeManager,
-	moveSources,
-	fieldMoveSources,
-	lineStarts,
-	file
-) => {
+const scopesOf = (scope, scopes = []) => {
+	scopes.push(scope);
+	for (const inner of scope.childScopes) scopesOf(inner, scopes);
+	return scopes;
+};
+
+/**
+ * Every `const`, `let`, `var` and parameter without `@mut`, keyed by the
+ * offset of each identifier that refers to one; and, as Rust's `let b = a;`
+ * moves `a`'s value and `let b = x.path;` moves that path out of `x`, every
+ * binding something is moved out of, with the references that move it, read
+ * it, and give it a value again.
+ * @param {string} code source
+ * @param {Comment[]} comments all of its comments
+ * @param {ScopeAnalysis} analysis its scopes, every binding's references recorded
+ * @param {ProgramFacts} facts what the first pass read off the tree
+ * @param {string} file name to report bindings under
+ * @returns {{ byReference: Map<number, number>, moves: MoveRoles }} reference offset to binding id, and where values move
+ */
+const resolveBindings = (code, comments, analysis, facts, file) => {
+	const { declared, writes, loopUpdates, contracts, moveSources } = facts;
+	const locations = new LocConverter(code, "javascript");
+	/**
+	 * @param {number} start an offset
+	 * @returns {{ line: number, column: number }} its 1-based line and column
+	 */
+	const locate = (start) => {
+		const location = locations.get(start);
+		return { line: location.line, column: location.column + 1 };
+	};
+	/** @type {Map<number, number>} */
+	const byReference = new Map();
 	/** @type {MoveRoles} */
-	const roles = {
+	const moves = {
 		moves: new Map(),
 		uses: new Map(),
 		declared: new Map(),
@@ -395,213 +487,118 @@ const resolveMoves = (
 	 * @param {FieldMoveSource} source the move
 	 * @returns {number} its site id
 	 */
-	const defineFieldMove = (source) => {
-		const location = positionAt(lineStarts, source.start);
-		return runtime.defineFieldMove({
-			column: /** @type {number} */ (location.column) + 1,
+	const defineFieldMove = (source) =>
+		runtime.defineFieldMove({
+			...locate(source.start),
 			destination: source.destination,
 			file,
-			fromThis: source.base.type === "ThisExpression",
-			line: location.line,
+			fromThis: source.fromThis,
 			text: source.text
 		});
-	};
 	/** @type {Map<number, [string, FieldMoveSource]>} */
 	const fieldBases = new Map();
-	for (const [key, source] of fieldMoveSources) {
-		if (source.base.type === "ThisExpression") {
-			roles.fieldMoves.set(key, {
+	for (const [key, source] of facts.fieldMoveSources) {
+		if (source.fromThis) {
+			moves.fieldMoves.set(key, {
 				site: defineFieldMove(source),
 				base: null,
 				path: source.path
 			});
 		} else {
-			fieldBases.set(source.base.start, [key, source]);
+			fieldBases.set(source.baseStart, [key, source]);
 		}
 	}
-	for (const scope of scopeManager.scopes) {
+	for (const scope of scopesOf(analysis.globalScope)) {
 		for (const variable of scope.variables) {
-			const definition = variable.defs[0];
-			if (
-				!definition ||
-				(definition.type !== "Variable" && definition.type !== "Parameter") ||
-				definition.name.type !== "Identifier"
-			) {
-				continue;
-			}
-			/**
-			 * @param {import("eslint-scope").Reference} reference a reference
-			 * @returns {number} where its identifier starts
-			 */
-			const startOf = (reference) =>
-				/** @type {SourceNode} */ (
-					/** @type {unknown} */ (reference.identifier)
-				).start;
-			const isMoved = variable.references.some(
-				(reference) =>
-					moveSources.has(startOf(reference)) ||
-					fieldBases.has(startOf(reference))
+			if (variable.identifiers.length === 0) continue;
+			const name = variable.identifiers[0];
+			const declaration = declared.get(name.start);
+			if (declaration === undefined) continue;
+			// A declaration's own occurrence is a reference only to its initializer's write.
+			const declaring = new Set(
+				variable.identifiers.map((identifier) => identifier.start)
 			);
-			if (!isMoved) continue;
-			const name = /** @type {SourceNode} */ (
-				/** @type {unknown} */ (definition.name)
-			);
-			const location = positionAt(lineStarts, name.start);
-			const id = runtime.defineMovable({
-				column: /** @type {number} */ (location.column) + 1,
-				file,
-				line: location.line,
-				name: definition.name.name
-			});
-			roles.declared.set(name.start, id);
-			for (const reference of variable.references) {
-				const start = startOf(reference);
-				const destination = moveSources.get(start);
-				const field = fieldBases.get(start);
-				if (destination !== undefined) {
-					roles.moves.set(start, { id, destination });
-				} else if (field !== undefined) {
-					roles.fieldMoves.set(field[0], {
-						site: defineFieldMove(field[1]),
-						base: id,
-						path: field[1].path
-					});
-				} else if (reference.isWrite()) {
-					if (!reference.init) roles.assigned.set(start, id);
-				} else if (reference.isRead()) {
-					roles.uses.set(start, id);
-				}
-			}
-		}
-	}
-	return roles;
-};
+			const references = variable.references
+				.map((reference) => reference.identifier.start)
+				.filter((start) => !declaring.has(start));
 
-/**
- * Every `const`, `let` and `var` without `@mut`, as `eslint-scope` resolves
- * them, keyed by the offset of each identifier that refers to one.
- * @param {string} code source
- * @param {Comment[]} comments all of its comments
- * @param {SourceNode} ast its program, parsed with ranges
- * @param {Map<number, SourceNode>} loopUpdates each `for` loop's update clause, by where its declaration starts
- * @param {Map<number, FunctionContract>} contracts each function's JSDoc contract, by where the function starts
- * @param {Map<number, string>} moveSources identifier offset of each `b = a` source, to the name of `b`
- * @param {Map<string, FieldMoveSource>} fieldMoveSources each `b = x.path` source, by member key
- * @param {string} file name to report bindings under
- * @returns {{ byReference: Map<number, number>, moves: MoveRoles }} reference offset to binding id, and where values move
- */
-const resolveBindings = (
-	code,
-	comments,
-	ast,
-	loopUpdates,
-	contracts,
-	moveSources,
-	fieldMoveSources,
-	file
-) => {
-	/** @type {Map<number, number>} */
-	const byReference = new Map();
-	const scopeManager = eslintScope.analyze(
-		/** @type {import("estree").Program} */ (/** @type {unknown} */ (ast)),
-		{
-			ecmaVersion: 2022,
-			sourceType: /** @type {import("estree").Program} */ (
-				/** @type {unknown} */ (ast)
-			).sourceType,
-			// Node types this `eslint-scope` predates are walked by their keys.
-			fallback: "iteration",
-			ignoreEval: true,
-			optimistic: true
-		}
-	);
-	const lineStarts = buildLineStarts(code);
-	const moves = resolveMoves(
-		scopeManager,
-		moveSources,
-		fieldMoveSources,
-		lineStarts,
-		file
-	);
-	for (const scope of scopeManager.scopes) {
-		for (const variable of scope.variables) {
-			const definition = variable.defs[0];
-			if (!definition) continue;
-			if (definition.type === "Parameter") {
-				const id = defineParameter(
-					code,
-					comments,
-					lineStarts,
-					contracts,
-					definition,
-					file
-				);
-				if (id === undefined) continue;
-				const declared = /** @type {SourceNode} */ (
-					/** @type {unknown} */ (definition.name)
-				);
-				for (const reference of variable.references) {
-					const identifier = /** @type {SourceNode} */ (
-						/** @type {unknown} */ (reference.identifier)
-					);
-					// A default value's own write is the declaration, not a write.
-					if (identifier.start === declared.start) continue;
-					byReference.set(identifier.start, id);
+			// Moves out of the binding, by `b = a` or `b = a.path`.
+			if (
+				references.some(
+					(start) => moveSources.has(start) || fieldBases.has(start)
+				)
+			) {
+				const id = runtime.defineMovable({
+					...locate(name.start),
+					file,
+					name: variable.name
+				});
+				moves.declared.set(name.start, id);
+				for (const start of references) {
+					const destination = moveSources.get(start);
+					const field = fieldBases.get(start);
+					if (destination !== undefined) {
+						moves.moves.set(start, { id, destination });
+					} else if (field !== undefined) {
+						moves.fieldMoves.set(field[0], {
+							site: defineFieldMove(field[1]),
+							base: id,
+							path: field[1].path
+						});
+					} else if (writes.has(start)) {
+						moves.assigned.set(start, id);
+					} else {
+						moves.uses.set(start, id);
+					}
 				}
-				continue;
 			}
-			if (definition.type !== "Variable") continue;
-			const declarator = /** @type {import("estree").VariableDeclarator} */ (
-				definition.node
-			);
-			const declaration = /** @type {SourceNode} */ (
-				/** @type {unknown} */ (definition.parent)
-			);
-			const init = /** @type {SourceNode | null} */ (
-				/** @type {unknown} */ (declarator.init)
-			);
-			const name = /** @type {SourceNode} */ (
-				/** @type {unknown} */ (definition.name)
-			);
-			// `@mut` on the declaration covers every name in it; one in front of a
-			// destructured name covers that name, as `let (a, mut b)` does.
-			const annotation =
-				(init && annotationAt(code, comments, init.start)) ||
-				annotationAt(code, comments, declaration.start);
-			const own =
-				declarator.id === definition.name
-					? null
-					: annotationAt(code, comments, name.start);
-			if ((annotation && annotation.mutable) || (own && own.mutable)) continue;
-			const location = positionAt(lineStarts, name.start);
-			const id = runtime.defineBinding({
-				column: /** @type {number} */ (location.column) + 1,
-				destructured: declarator.id !== definition.name,
-				file,
-				owner: null,
-				kind: /** @type {"const" | "let" | "var"} */ (
-					/** @type {import("estree").VariableDeclaration} */ (
-						/** @type {unknown} */ (declaration)
-					).kind
-				),
-				line: location.line,
-				name: definition.name.name
-			});
-			// `for (let i = 0; …; i++)` is Rust's `for i in 0..n`: the loop steps it.
-			const update = loopUpdates.get(declaration.start);
-			for (const reference of variable.references) {
-				if (reference.init) continue;
-				const identifier = /** @type {SourceNode} */ (
-					/** @type {unknown} */ (reference.identifier)
-				);
+
+			// The binding itself: written only with `@mut`, as Rust's `let mut`.
+			if (declaration.kind === "parameter") {
+				const contract = contracts.get(declaration.function);
 				if (
-					update &&
-					identifier.start >= update.start &&
-					identifier.end <= update.end
+					contract &&
+					(contract.mutable.has(variable.name) ||
+						contract.borrowed.has(variable.name))
 				) {
 					continue;
 				}
-				byReference.set(identifier.start, id);
+				const own = annotationAt(code, comments, name.start);
+				if (own && own.mutable) continue;
+				const id = runtime.defineBinding({
+					...locate(name.start),
+					destructured: false,
+					file,
+					kind: "parameter",
+					name: variable.name,
+					owner: contract ? contract.name : "<anonymous>"
+				});
+				for (const start of references) byReference.set(start, id);
+				continue;
+			}
+			// `@mut` on the declaration covers every name in it; one in front of a
+			// destructured name covers that name, as `let (a, mut b)` does.
+			const annotation =
+				(declaration.init !== null &&
+					annotationAt(code, comments, declaration.init)) ||
+				annotationAt(code, comments, declaration.declaration);
+			const own = declaration.destructured
+				? annotationAt(code, comments, name.start)
+				: null;
+			if ((annotation && annotation.mutable) || (own && own.mutable)) continue;
+			const id = runtime.defineBinding({
+				...locate(name.start),
+				destructured: declaration.destructured,
+				file,
+				owner: null,
+				kind: declaration.declarationKind,
+				name: variable.name
+			});
+			// `for (let i = 0; …; i++)` is Rust's `for i in 0..n`: the loop steps it.
+			const update = loopUpdates.get(declaration.declaration);
+			for (const start of references) {
+				if (update && start >= update[0] && start < update[1]) continue;
+				byReference.set(start, id);
 			}
 		}
 	}
@@ -616,39 +613,42 @@ const resolveBindings = (
 const transform = (code, file) => {
 	/** @type {Comment[]} */
 	const comments = [];
-	/** @type {SourceNode | undefined} */
-	let program;
-	/** @type {Map<number, SourceNode>} */
-	const loopUpdates = new Map();
-	/** @type {Map<number, FunctionContract>} */
-	const contracts = new Map();
-	/** @type {Map<number, string>} */
-	const moveSources = new Map();
-	/** @type {Map<string, FieldMoveSource>} */
-	const fieldMoveSources = new Map();
+	/** @type {ProgramFacts} */
+	const facts = {
+		declared: new Map(),
+		writes: new Set(),
+		loopUpdates: new Map(),
+		contracts: new Map(),
+		moveSources: new Map(),
+		fieldMoveSources: new Map()
+	};
+	/** @type {ScopeAnalysis | undefined} */
+	let analysis;
 	/**
-	 * @param {SourceNode} source the expression a value is moved out of
+	 * @param {JavascriptPath} site the path
+	 * @param {number} source the expression a value is moved out of
 	 * @param {string} destination where it goes
 	 */
-	const recordMove = (source, destination) => {
-		if (source.type === "Identifier") {
-			moveSources.set(source.start, destination);
+	const recordMove = (site, source, destination) => {
+		if (site.type(source) === NodeType.Identifier) {
+			facts.moveSources.set(site.start(source), destination);
 			return;
 		}
-		const chain = memberPath(source);
+		const chain = memberPath(site, source);
 		if (!chain) return;
-		fieldMoveSources.set(memberKey(source), {
-			base: chain.base,
+		facts.fieldMoveSources.set(memberKey(site, source), {
+			baseStart: site.start(chain.base),
 			destination,
+			fromThis: site.type(chain.base) === NodeType.ThisExpression,
 			path: chain.path,
-			start: source.start,
-			text: code.slice(source.start, source.end)
+			start: site.start(source),
+			text: site.source(source)
 		});
 	};
 	/**
 	 * @param {JavascriptPath} site path at a function
 	 */
-	const readContract = (site) => {
+	const readFunction = (site) => {
 		const doc = docOf(code, comments, site);
 		/** @type {FunctionContract} */
 		const contract = {
@@ -670,34 +670,63 @@ const transform = (code, file) => {
 				}
 			}
 		}
-		contracts.set(site.node.start, contract);
+		const start = site.start();
+		facts.contracts.set(start, contract);
+		for (const parameter of listOf(site, site.node, Field.params)) {
+			for (const name of patternNames(site, parameter)) {
+				facts.declared.set(site.start(name), {
+					kind: "parameter",
+					function: start
+				});
+			}
+		}
+	};
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} target what an assignment, update or loop writes
+	 */
+	const recordWrite = (site, target) => {
+		for (const name of patternNames(site, target)) {
+			facts.writes.add(site.start(name));
+		}
 	};
 	try {
 		// First every comment, so a binding's `@mut` is known before its first use.
-		new SourceProcessor()
+		parseProgram(code, 0, { sourceType: SOURCE_TYPE, comments });
+		new JavascriptSourceProcessor()
 			.use({
-				[NodeType.Comment]: (site) => {
-					comments.push(/** @type {Comment} */ (site.node));
+				[NodeType.Program]: {
+					// Once the walk has read every declaration and write.
+					exit: (site) => {
+						analysis = analyzeScope(site.node, true);
+					}
 				},
-				[NodeType.Program]: (site) => {
-					program = /** @type {SourceNode} */ (site.node);
-				},
-				[NodeType.FunctionDeclaration]: readContract,
-				[NodeType.FunctionExpression]: readContract,
-				[NodeType.ArrowFunctionExpression]: readContract,
+				[NodeType.FunctionDeclaration]: readFunction,
+				[NodeType.FunctionExpression]: readFunction,
+				[NodeType.ArrowFunctionExpression]: readFunction,
 				// `const b = a`, `b = a` and `x.f = a` move `a`'s value; `const b = x.f`
 				// moves `f` out of `x`. A declaration marked `@b` or `@bm` borrows instead.
 				[NodeType.VariableDeclarator]: (site) => {
-					const declarator =
-						/** @type {import("estree").VariableDeclarator} */ (
-							/** @type {unknown} */ (site.node)
-						);
-					if (declarator.id.type !== "Identifier" || !declarator.init) return;
-					const init = /** @type {SourceNode} */ (declarator.init);
-					const declaration = /** @type {SourceNode} */ (site.parent);
+					const declarator = site.node;
+					const declaration = /** @type {number} */ (site.parent);
+					const id = child(site, declarator, Field.id);
+					const init = child(site, declarator, Field.init);
+					const destructured = site.type(id) !== NodeType.Identifier;
+					for (const name of patternNames(site, id)) {
+						facts.declared.set(site.start(name), {
+							kind: "variable",
+							declaration: site.start(declaration),
+							declarationKind: /** @type {"const" | "let" | "var"} */ (
+								site.textOf(Part.kind, declaration)
+							),
+							init: init === 0 ? null : site.start(init),
+							destructured
+						});
+					}
+					if (destructured || init === 0) return;
 					const annotation =
-						annotationAt(code, comments, init.start) ||
-						annotationAt(code, comments, declaration.start);
+						annotationAt(code, comments, site.start(init)) ||
+						annotationAt(code, comments, site.start(declaration));
 					if (
 						annotation &&
 						(annotation.declared === "borrow" ||
@@ -705,41 +734,54 @@ const transform = (code, file) => {
 					) {
 						return;
 					}
-					recordMove(init, declarator.id.name);
+					recordMove(site, init, site.name(id));
 				},
 				[NodeType.AssignmentExpression]: (site) => {
-					const assignment =
-						/** @type {import("estree").AssignmentExpression} */ (
-							/** @type {unknown} */ (site.node)
-						);
-					if (assignment.operator !== "=") return;
-					const right = /** @type {SourceNode} */ (assignment.right);
-					if (assignment.left.type === "Identifier") {
-						recordMove(right, assignment.left.name);
+					const left = child(site, site.node, Field.left);
+					recordWrite(site, left);
+					if (site.textOf(Part.operator) !== "=") return;
+					const right = child(site, site.node, Field.right);
+					const leftType = site.type(left);
+					if (leftType === NodeType.Identifier) {
+						recordMove(site, right, site.name(left));
 					} else if (
-						assignment.left.type === "MemberExpression" &&
-						right.type === "Identifier"
+						leftType === NodeType.MemberExpression &&
+						site.type(right) === NodeType.Identifier
 					) {
-						const left = /** @type {SourceNode} */ (assignment.left);
-						moveSources.set(right.start, code.slice(left.start, left.end));
+						facts.moveSources.set(site.start(right), site.source(left));
+					}
+				},
+				[NodeType.UpdateExpression]: (site) => {
+					recordWrite(site, child(site, site.node, Field.argument));
+				},
+				[NodeType.ForInStatement]: (site) => {
+					const left = child(site, site.node, Field.left);
+					if (site.type(left) !== NodeType.VariableDeclaration) {
+						recordWrite(site, left);
+					}
+				},
+				[NodeType.ForOfStatement]: (site) => {
+					const left = child(site, site.node, Field.left);
+					if (site.type(left) !== NodeType.VariableDeclaration) {
+						recordWrite(site, left);
 					}
 				},
 				[NodeType.ForStatement]: (site) => {
-					const loop = /** @type {import("estree").ForStatement} */ (
-						/** @type {unknown} */ (site.node)
-					);
-					if (loop.init && loop.update) {
-						loopUpdates.set(
-							/** @type {SourceNode} */ (loop.init).start,
-							/** @type {SourceNode} */ (loop.update)
-						);
+					const init = child(site, site.node, Field.init);
+					const update = child(site, site.node, Field.update);
+					if (init !== 0 && update !== 0) {
+						facts.loopUpdates.set(site.start(init), [
+							site.start(update),
+							site.end(update)
+						]);
 					}
 				}
 			})
-			.process(code, { ranges: true });
+			.process(code, { sourceType: SOURCE_TYPE });
 	} catch (_err) {
 		return code;
 	}
+	const { contracts } = facts;
 	/** @type {Map<number, number>} */
 	let bindingOf;
 	/** @type {MoveRoles} */
@@ -748,11 +790,8 @@ const transform = (code, file) => {
 		({ byReference: bindingOf, moves } = resolveBindings(
 			code,
 			comments,
-			/** @type {SourceNode} */ (program),
-			loopUpdates,
-			contracts,
-			moveSources,
-			fieldMoveSources,
+			/** @type {ScopeAnalysis} */ (analysis),
+			facts,
 			file
 		));
 	} catch (_err) {
@@ -766,10 +805,17 @@ const transform = (code, file) => {
 			fieldMoves: new Map()
 		};
 	}
+
 	/**
-	 * @param {SourceNode} node an expression
-	 * @returns {number | undefined} the immutable binding its member chain starts from
+	 * @param {JavascriptPath} site the path
+	 * @param {number=} node a node, the current one by default
+	 * @returns {Location} where it starts, line from 1 and column from 0
 	 */
+	const locationOf = (site, node = site.node) => {
+		const [line, column] = site.loc(node);
+		return { line, column };
+	};
+
 	/** @type {Map<number, number | null>} */
 	const selfBindings = new Map();
 	/**
@@ -780,40 +826,42 @@ const transform = (code, file) => {
 	 * @returns {number | undefined} the binding, or undefined when `this` may be written
 	 */
 	const selfBinding = (site) => {
-		for (let level = 1; ; level++) {
+		for (let level = 0; ; level++) {
 			const ancestor = site.ancestor(level);
 			if (!ancestor) return undefined;
+			const type = site.type(ancestor);
 			if (
-				ancestor.type === "PropertyDefinition" ||
-				ancestor.type === "StaticBlock"
+				type === NodeType.PropertyDefinition ||
+				type === NodeType.StaticBlock
 			) {
 				return undefined;
 			}
 			if (
-				ancestor.type !== "FunctionDeclaration" &&
-				ancestor.type !== "FunctionExpression"
+				type !== NodeType.FunctionDeclaration &&
+				type !== NodeType.FunctionExpression
 			) {
 				continue;
 			}
-			const cached = selfBindings.get(ancestor.start);
+			const start = site.start(ancestor);
+			const cached = selfBindings.get(start);
 			if (cached !== undefined) return cached === null ? undefined : cached;
 			const holder = site.ancestor(level + 1);
-			const contract = contracts.get(ancestor.start);
+			const holderType = holder === 0 ? -1 : site.type(holder);
+			const contract = contracts.get(start);
 			const isConstructor =
-				holder !== null &&
-				holder.type === "MethodDefinition" &&
-				holder.kind === "constructor";
+				holderType === NodeType.MethodDefinition &&
+				site.textOf(Part.kind, holder) === "constructor";
 			/** @type {number | null} */
 			let id = null;
 			if (!isConstructor && !(contract && contract.mutableSelf)) {
 				const named =
-					holder !== null &&
-					(holder.type === "MethodDefinition" || holder.type === "Property")
-						? /** @type {SourceNode} */ (holder.key)
+					holderType === NodeType.MethodDefinition ||
+					holderType === NodeType.Property
+						? child(site, holder, Field.key)
 						: ancestor;
-				const location = site.loc(named);
+				const location = locationOf(site, named);
 				id = runtime.defineBinding({
-					column: /** @type {number} */ (location.column) + 1,
+					column: location.column + 1,
 					destructured: false,
 					file,
 					kind: "self",
@@ -822,20 +870,23 @@ const transform = (code, file) => {
 					owner: contract ? contract.name : "<anonymous>"
 				});
 			}
-			selfBindings.set(ancestor.start, id);
+			selfBindings.set(start, id);
 			return id === null ? undefined : id;
 		}
 	};
 
 	/**
-	 * @param {SourceNode} node an expression
 	 * @param {JavascriptPath} site path at the expression using it
+	 * @param {number} node an expression
 	 * @returns {number | undefined} the immutable binding its member chain starts from
 	 */
-	const immutableBase = (node, site) => {
-		const base = baseOf(node);
-		if (base.type === "ThisExpression") return selfBinding(site);
-		return base.type === "Identifier" ? bindingOf.get(base.start) : undefined;
+	const immutableBase = (site, node) => {
+		const base = baseOf(site, node);
+		const type = site.type(base);
+		if (type === NodeType.ThisExpression) return selfBinding(site);
+		return type === NodeType.Identifier
+			? bindingOf.get(site.start(base))
+			: undefined;
 	};
 
 	/** @type {Insertion[]} */
@@ -844,45 +895,56 @@ const transform = (code, file) => {
 	/**
 	 * Surrounds `node` with `before` and `after`, nested inside whatever
 	 * surrounds it already.
-	 * @param {SourceNode} node what to surround
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node what to surround
 	 * @param {string} before text in front of it
 	 * @param {string} after text behind it
 	 */
-	const surround = (node, before, after) => {
+	const surround = (site, node, before, after) => {
 		depth++;
-		insertions.push({ depth, open: true, position: node.start, text: before });
-		insertions.push({ depth, open: false, position: node.end, text: after });
+		insertions.push({
+			depth,
+			open: true,
+			position: site.start(node),
+			text: before
+		});
+		insertions.push({
+			depth,
+			open: false,
+			position: site.end(node),
+			text: after
+		});
 	};
 
 	/**
 	 * @param {JavascriptPath} site path at a provable object
 	 */
 	const record = (site) => {
-		const node = /** @type {SourceNode} */ (site.node);
-		const location = site.loc();
-		const annotation = annotationAt(code, comments, node.start) ||
+		const node = site.node;
+		const location = locationOf(site);
+		const annotation = annotationAt(code, comments, site.start()) ||
 			annotationAt(code, comments, statementStart(site)) || {
 				declared: null,
 				lifetime: null,
 				mutable: false
 			};
+		const type = site.type();
 		const id = runtime.defineSite({
-			// `positionAt` always sets `column`; `SourcePosition` just types it optional.
-			column: /** @type {number} */ (location.column) + 1,
+			column: location.column + 1,
 			declared: annotation.declared,
 			file,
-			kind: node.type,
+			kind: TYPE_NAMES[type],
 			lifetime: annotation.lifetime,
 			line: location.line
 		});
 		// A function made `@once` is handed out behind a call counter.
 		const wrapper =
 			annotation.declared === "once" &&
-			(node.type === "FunctionExpression" ||
-				node.type === "ArrowFunctionExpression")
+			(type === NodeType.FunctionExpression ||
+				type === NodeType.ArrowFunctionExpression)
 				? "onceSite"
 				: "track";
-		surround(node, `${RUNTIME_GLOBAL}.${wrapper}(`, `, ${id})`);
+		surround(site, node, `${RUNTIME_GLOBAL}.${wrapper}(`, `, ${id})`);
 	};
 
 	/**
@@ -893,7 +955,7 @@ const transform = (code, file) => {
 	 */
 	const lendParameters = (site, ownDepth) => {
 		const doc = docOf(code, comments, site);
-		const node = /** @type {FunctionNode} */ (site.node);
+		const node = site.node;
 		/** @type {Set<string>} */
 		const returnLifetimes = new Set();
 		/** @type {Map<string, { kind: string, lifetime: string | null }>} */
@@ -917,26 +979,32 @@ const transform = (code, file) => {
 				}
 			}
 		}
+		/** @type {number[]} */
+		const identifiers = [];
+		for (const parameter of listOf(site, node, Field.params)) {
+			const identifier =
+				site.type(parameter) === NodeType.AssignmentPattern
+					? child(site, parameter, Field.left)
+					: parameter;
+			if (site.type(identifier) === NodeType.Identifier) {
+				identifiers.push(identifier);
+			}
+		}
 		/** @type {string[]} */
 		const statements = [];
 		let borrows = false;
-		for (const parameter of node.params) {
-			const identifier =
-				parameter.type === "AssignmentPattern" ? parameter.left : parameter;
-			if (identifier.type !== "Identifier") continue;
-			const name = identifier.name;
+		for (const identifier of identifiers) {
+			const name = site.name(identifier);
 			const explicit = declared.get(name);
 			// As in Rust, a parameter that says nothing is taken by value — a
 			// callback's included.
 			const contract = explicit || { kind: "move", lifetime: null };
 			// Reported where the parameter is declared, next to what its JSDoc says.
-			const location = site.loc(
-				/** @type {SourceNode} */ (/** @type {unknown} */ (identifier))
-			);
+			const location = locationOf(site, identifier);
 			const lifetime = contract.lifetime;
 			const id = runtime.defineLoan({
 				callee: functionName(site),
-				column: /** @type {number} */ (location.column) + 1,
+				column: location.column + 1,
 				file,
 				implicit: !explicit,
 				kind: /** @type {"borrow" | "borrowMut" | "move" | "once"} */ (
@@ -964,25 +1032,20 @@ const transform = (code, file) => {
 			}
 		}
 		// A parameter that is moved out of owns its argument from entry.
-		for (const parameter of node.params) {
-			const identifier =
-				parameter.type === "AssignmentPattern" ? parameter.left : parameter;
-			if (identifier.type !== "Identifier") continue;
-			const movable = moves.declared.get(
-				/** @type {SourceNode} */ (/** @type {unknown} */ (identifier)).start
-			);
+		for (const identifier of identifiers) {
+			const movable = moves.declared.get(site.start(identifier));
 			if (movable !== undefined) {
 				statements.push(
-					`${RUNTIME_GLOBAL}.claim(${identifier.name}, ${movable});`
+					`${RUNTIME_GLOBAL}.claim(${site.name(identifier)}, ${movable});`
 				);
 			}
 		}
 		// A `@mut this` method checks how it was reached: Rust's `&mut self`.
-		const contract = contracts.get(node.start);
+		const contract = contracts.get(site.start());
 		if (
 			contract &&
 			contract.mutableSelf &&
-			node.type !== "ArrowFunctionExpression"
+			site.type() !== NodeType.ArrowFunctionExpression
 		) {
 			statements.unshift(
 				`${RUNTIME_GLOBAL}.mutableSelf(this, ${JSON.stringify(contract.name)});`
@@ -998,15 +1061,18 @@ const transform = (code, file) => {
 			: "";
 		// Inside the function's own `track(`, around everything its body holds.
 		const innerDepth = ownDepth + 0.5;
-		const body = /** @type {SourceNode} */ (node.body);
-		if (body.type === "BlockStatement") {
+		const body = child(site, node, Field.body);
+		if (site.type(body) === NodeType.BlockStatement) {
 			// After any directive, or `"use strict"` would stop being one.
-			let position = body.start + 1;
-			for (const statement of body.body) {
-				if (!("directive" in statement)) break;
-				position = /** @type {SourceNode} */ (
-					/** @type {unknown} */ (statement)
-				).end;
+			let position = site.start(body) + 1;
+			for (const statement of listOf(site, body, Field.body)) {
+				if (
+					site.type(statement) !== NodeType.ExpressionStatement ||
+					site.textOf(Part.directive, statement) === null
+				) {
+					break;
+				}
+				position = site.end(statement);
 			}
 			insertions.push({
 				depth: innerDepth,
@@ -1018,7 +1084,7 @@ const transform = (code, file) => {
 				insertions.push({
 					depth: innerDepth,
 					open: false,
-					position: body.end - 1,
+					position: site.end(body) - 1,
 					text: ` ${epilogue} `
 				});
 			}
@@ -1028,13 +1094,13 @@ const transform = (code, file) => {
 		insertions.push({
 			depth: innerDepth,
 			open: true,
-			position: arrowEnd(code, node),
+			position: arrowEnd(code, site),
 			text: ` { ${prologue} return (`
 		});
 		insertions.push({
 			depth: innerDepth,
 			open: false,
-			position: node.end,
+			position: site.end(),
 			text: borrows ? `); ${epilogue} }` : "); }"
 		});
 	};
@@ -1042,29 +1108,30 @@ const transform = (code, file) => {
 	/**
 	 * A write through an immutable binding: an assignment, update or `delete`
 	 * whose target is reached from it.
-	 * @param {SourceNode} node the writing expression
-	 * @param {SourceNode} target what it writes
 	 * @param {JavascriptPath} site path at the writing expression
+	 * @param {number} target what it writes
 	 */
-	const checkWrite = (node, target, site) => {
-		if (target.type === "Identifier") {
-			const id = bindingOf.get(target.start);
+	const checkWrite = (site, target) => {
+		const type = site.type(target);
+		if (type === NodeType.Identifier) {
+			const id = bindingOf.get(site.start(target));
 			if (id !== undefined) {
-				surround(node, `(${RUNTIME_GLOBAL}.rebound(${id}), `, ")");
+				surround(site, site.node, `(${RUNTIME_GLOBAL}.rebound(${id}), `, ")");
 			}
 			return;
 		}
-		if (target.type !== "MemberExpression") return;
-		const id = immutableBase(target, site);
+		if (type !== NodeType.MemberExpression) return;
+		const id = immutableBase(site, target);
 		if (id !== undefined) {
-			surround(node, `(${RUNTIME_GLOBAL}.wrote(${id}), `, ")");
+			surround(site, site.node, `(${RUNTIME_GLOBAL}.wrote(${id}), `, ")");
 		}
 	};
 
 	/** @type {VisitorMap} */
 	const visitors = {
 		[NodeType.Literal]: (site) => {
-			if ("regex" in site.node) record(site);
+			const raw = site.textOf(Part.raw);
+			if (raw !== null && raw.startsWith("/")) record(site);
 		},
 		[NodeType.FunctionExpression]: (site) => {
 			if (!isMethodBody(site)) record(site);
@@ -1078,64 +1145,50 @@ const transform = (code, file) => {
 			lendParameters(site, ++depth);
 		},
 		[NodeType.MemberExpression]: (site) => {
-			const member = /** @type {SourceNode} */ (site.node);
-			const move = moves.fieldMoves.get(memberKey(member));
+			const member = site.node;
+			const move = moves.fieldMoves.get(memberKey(site, member));
 			if (move === undefined) return;
 			if (move.base === null) {
 				surround(
+					site,
 					member,
 					`(${RUNTIME_GLOBAL}.moveFromThis(`,
 					`, ${move.site}))`
 				);
 				return;
 			}
-			const chain = /** @type {{ base: SourceNode, path: string }} */ (
-				memberPath(member)
+			const chain = /** @type {{ base: number, path: string }} */ (
+				memberPath(site, member)
 			);
-			const base = /** @type {import("estree").Identifier} */ (
-				/** @type {unknown} */ (chain.base)
-			).name;
 			surround(
+				site,
 				member,
-				`(${RUNTIME_GLOBAL}.moveField(${base}, ${move.base}, ${move.site}, ${JSON.stringify(move.path)}, `,
+				`(${RUNTIME_GLOBAL}.moveField(${site.name(chain.base)}, ${move.base}, ${move.site}, ${JSON.stringify(move.path)}, `,
 				"))"
 			);
 		},
 		[NodeType.VariableDeclarator]: (site) => {
-			const declarator = /** @type {import("estree").VariableDeclarator} */ (
-				/** @type {unknown} */ (site.node)
-			);
-			if (declarator.id.type !== "Identifier" || !declarator.init) return;
-			const movable = moves.declared.get(
-				/** @type {SourceNode} */ (/** @type {unknown} */ (declarator.id)).start
-			);
+			const id = child(site, site.node, Field.id);
+			const init = child(site, site.node, Field.init);
+			if (site.type(id) !== NodeType.Identifier || init === 0) return;
+			const movable = moves.declared.get(site.start(id));
 			if (movable !== undefined) {
-				surround(
-					/** @type {SourceNode} */ (declarator.init),
-					`${RUNTIME_GLOBAL}.claim(`,
-					`, ${movable})`
-				);
+				surround(site, init, `${RUNTIME_GLOBAL}.claim(`, `, ${movable})`);
 			}
 		},
 		[NodeType.Identifier]: (site) => {
-			const identifier = /** @type {SourceNode} */ (site.node);
-			const move = moves.moves.get(identifier.start);
-			const use = moves.uses.get(identifier.start);
+			const identifier = site.node;
+			const start = site.start();
+			const move = moves.moves.get(start);
+			const use = moves.uses.get(start);
 			if (move === undefined && use === undefined) return;
 			const parent = site.parent;
+			const inProperty =
+				parent !== null && site.type(parent) === NodeType.Property;
 			// A shorthand property's key sits where its value does, but is no read.
-			if (parent !== null && parent.type === "Property" && site.key === "key") {
-				return;
-			}
+			if (inProperty && isIn(site, parent, Field.key, identifier)) return;
 			// `{ a }` only reads `a` as its value, which has to be spelled out to wrap it.
-			const shorthand =
-				parent !== null &&
-				parent.type === "Property" &&
-				parent.shorthand &&
-				site.key === "value";
-			const name = /** @type {import("estree").Identifier} */ (
-				/** @type {unknown} */ (identifier)
-			).name;
+			const shorthand = inProperty && site.flag(Flag.shorthand, parent);
 			let after = `, ${use}))`;
 			if (move !== undefined) {
 				after = `, ${move.id}, ${JSON.stringify(move.destination)}))`;
@@ -1143,135 +1196,112 @@ const transform = (code, file) => {
 				// The member path read off the binding, and whether it is written.
 				/** @type {string[]} */
 				const segments = [];
-				/** @type {SourceNode} */
 				let top = identifier;
 				let write = false;
-				for (let level = 1; ; level++) {
+				for (let level = 0; ; level++) {
 					const ancestor = site.ancestor(level);
+					const type = ancestor ? site.type(ancestor) : -1;
 					if (
-						ancestor !== null &&
-						ancestor.type === "MemberExpression" &&
-						ancestor.object === /** @type {unknown} */ (top) &&
-						!ancestor.computed &&
-						ancestor.property.type === "Identifier"
+						type === NodeType.MemberExpression &&
+						isIn(site, ancestor, Field.object, top) &&
+						!site.flag(Flag.computed, ancestor)
 					) {
-						segments.push(ancestor.property.name);
-						top = /** @type {SourceNode} */ (ancestor);
-						continue;
+						const property = child(site, ancestor, Field.property);
+						if (site.type(property) === NodeType.Identifier) {
+							segments.push(site.name(property));
+							top = ancestor;
+							continue;
+						}
 					}
 					write =
-						ancestor !== null &&
 						top !== identifier &&
-						((ancestor.type === "AssignmentExpression" &&
-							ancestor.left === /** @type {unknown} */ (top)) ||
-							(ancestor.type === "UpdateExpression" &&
-								ancestor.argument === /** @type {unknown} */ (top)) ||
-							(ancestor.type === "UnaryExpression" &&
-								ancestor.operator === "delete"));
+						((type === NodeType.AssignmentExpression &&
+							isIn(site, ancestor, Field.left, top)) ||
+							(type === NodeType.UpdateExpression &&
+								isIn(site, ancestor, Field.argument, top)) ||
+							(type === NodeType.UnaryExpression &&
+								site.textOf(Part.operator, ancestor) === "delete"));
 					break;
 				}
 				after = `, ${use}, ${JSON.stringify(segments.join("."))}, ${write}))`;
 			}
 			const open = move !== undefined ? "moveOut" : "usePath";
 			surround(
+				site,
 				identifier,
-				`${shorthand ? `${name}: ` : ""}(${RUNTIME_GLOBAL}.${open}(`,
+				`${shorthand ? `${site.name()}: ` : ""}(${RUNTIME_GLOBAL}.${open}(`,
 				after
 			);
 		},
 		[NodeType.AssignmentExpression]: (site) => {
-			const node = /** @type {import("estree").AssignmentExpression} */ (
-				/** @type {unknown} */ (site.node)
-			);
+			const left = child(site, site.node, Field.left);
 			// Reassigning a moved binding gives it a value of its own again.
-			if (node.left.type === "Identifier") {
-				const movable = moves.assigned.get(
-					/** @type {SourceNode} */ (/** @type {unknown} */ (node.left)).start
-				);
+			if (site.type(left) === NodeType.Identifier) {
+				const movable = moves.assigned.get(site.start(left));
 				if (movable !== undefined) {
 					surround(
-						/** @type {SourceNode} */ (site.node),
+						site,
+						site.node,
 						`${RUNTIME_GLOBAL}.claim(`,
 						`, ${movable})`
 					);
 				}
 			}
-			checkWrite(
-				/** @type {SourceNode} */ (site.node),
-				/** @type {SourceNode} */ (node.left),
-				site
-			);
+			checkWrite(site, left);
 		},
 		[NodeType.UpdateExpression]: (site) => {
-			const node = /** @type {import("estree").UpdateExpression} */ (
-				/** @type {unknown} */ (site.node)
-			);
-			checkWrite(
-				/** @type {SourceNode} */ (site.node),
-				/** @type {SourceNode} */ (node.argument),
-				site
-			);
+			checkWrite(site, child(site, site.node, Field.argument));
 		},
 		[NodeType.UnaryExpression]: (site) => {
-			const node = /** @type {import("estree").UnaryExpression} */ (
-				/** @type {unknown} */ (site.node)
-			);
-			if (node.operator !== "delete") return;
-			checkWrite(
-				/** @type {SourceNode} */ (site.node),
-				/** @type {SourceNode} */ (node.argument),
-				site
-			);
+			if (site.textOf(Part.operator) !== "delete") return;
+			checkWrite(site, child(site, site.node, Field.argument));
 		},
 		[NodeType.CallExpression]: (site) => {
-			const call = /** @type {SourceNode} */ (site.node);
-			const node = /** @type {import("estree").CallExpression} */ (
-				/** @type {unknown} */ (call)
-			);
+			const call = site.node;
 			// An optional chain's short circuit would not survive a wrapper.
+			const parent = site.parent;
 			if (
-				isOptionalChain(call) ||
-				(site.parent !== null && site.parent.type === "ChainExpression")
+				isOptionalChain(site, call) ||
+				(parent !== null && site.type(parent) === NodeType.ChainExpression)
 			) {
 				return;
 			}
-			/** @type {[SourceNode, number][]} */
+			/** @type {[number, number][]} */
 			const tagged = [];
-			for (const argument of node.arguments) {
-				if (argument.type !== "Identifier") continue;
-				const id = bindingOf.get(/** @type {SourceNode} */ (argument).start);
-				if (id !== undefined) {
-					tagged.push([/** @type {SourceNode} */ (argument), id]);
-				}
+			for (const argument of listOf(site, call, Field.arguments)) {
+				if (site.type(argument) !== NodeType.Identifier) continue;
+				const id = bindingOf.get(site.start(argument));
+				if (id !== undefined) tagged.push([argument, id]);
 			}
-			const callee = node.callee;
+			const callee = child(site, call, Field.callee);
+			const property =
+				site.type(callee) === NodeType.MemberExpression &&
+				!site.flag(Flag.computed, callee)
+					? child(site, callee, Field.property)
+					: 0;
 			const method =
-				callee.type === "MemberExpression" &&
-				!callee.computed &&
-				callee.property.type === "Identifier"
-					? callee.property.name
+				property !== 0 && site.type(property) === NodeType.Identifier
+					? site.name(property)
 					: null;
 			const receiver =
-				method === null
-					? null
-					: /** @type {SourceNode} */ (
-							/** @type {import("estree").MemberExpression} */ (callee).object
-						);
+				method === null ? null : child(site, callee, Field.object);
 			const receiverId =
-				receiver === null ? undefined : immutableBase(receiver, site);
+				receiver === null ? undefined : immutableBase(site, receiver);
 			// The tags an immutable path puts on arguments and receiver last until the call returns.
 			if (tagged.length > 0 || receiverId !== undefined) {
 				surround(
+					site,
 					call,
 					`${RUNTIME_GLOBAL}.called(${RUNTIME_GLOBAL}.mark(), `,
 					")"
 				);
 			}
 			for (const [argument, id] of tagged) {
-				surround(argument, `${RUNTIME_GLOBAL}.lent(`, `, ${id})`);
+				surround(site, argument, `${RUNTIME_GLOBAL}.lent(`, `, ${id})`);
 			}
 			if (receiver !== null && receiverId !== undefined) {
 				surround(
+					site,
 					receiver,
 					`${RUNTIME_GLOBAL}.via(`,
 					`, ${receiverId}, ${JSON.stringify(method)})`
@@ -1286,7 +1316,13 @@ const transform = (code, file) => {
 		visitors[NodeType[/** @type {keyof typeof NodeType} */ (type)]] = record;
 	}
 
-	new SourceProcessor().use(visitors).process(code);
+	try {
+		new JavascriptSourceProcessor()
+			.use(visitors)
+			.process(code, { sourceType: SOURCE_TYPE });
+	} catch (_err) {
+		return code;
+	}
 	if (insertions.length === 0) return code;
 
 	// Every position is an offset into the original source, so applying them
