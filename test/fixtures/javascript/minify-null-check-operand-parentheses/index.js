@@ -18,3 +18,12 @@ for (var i = 0; i < inputs.length; i++) {
 		bothMissing(inputs[i], inputs[inputs.length - 1 - i])
 	);
 }
+function assignedMissing(object, other) {
+	var value;
+	return ((value = object.value) === null || value === void 0) && other;
+}
+console.log(
+	assignedMissing({ value: null }, 1),
+	assignedMissing({}, 2),
+	assignedMissing({ value: 0 }, 3)
+);
