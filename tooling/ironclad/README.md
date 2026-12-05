@@ -78,7 +78,8 @@ needs `@mut p` (or `@borrowMut p`) in the function's JSDoc, or `/** @mut */`
 before its name; a `@borrow` one is left to its proxy. And a method's `this` is
 Rust's `&self`: writing it needs `@mut this` in the method's JSDoc (`&mut self`);
 a constructor or field initializer builds the value and may, and an arrow
-function shares its method's `this`.
+function shares its method's `this`. Calling a `@mut this` method is a write too —
+through an immutable binding, or from a method that only has `&self`.
 
 **Parameters.** Named in the function's JSDoc — Rust moves on `let b = a` and
 when passing by value, so `@move` fits both places:

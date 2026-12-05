@@ -49,6 +49,7 @@
  * @property {string | null} owner the function, when it is a parameter or `this`
  * @property {number} writes writes made through it
  * @property {number} rebinds times it was reassigned
+ * @property {Map<string, number>} mutableCalls calls through it of `@mut this` methods, by method
  */
 
 /**
@@ -106,7 +107,7 @@
  * @property {(target: object, held: number) => void} register
  */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "unreleased move" | "freed static" | "called more than once"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "unreleased move" | "freed static" | "called more than once"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -135,6 +136,7 @@
  * @property {number[]} writes writes per immutable binding
  * @property {number[]} extraCalls extra calls per `@once` site
  * @property {number[]} rebinds reassignments per immutable binding
+ * @property {number[]} mutableCalls `@mut this` calls per immutable binding
  */
 
 /**
@@ -438,6 +440,16 @@ const createLoanHandler = (id) => {
 const bindings = [];
 
 /**
+ * @param {Map<string, number>} counts counts by name
+ * @returns {number} their total
+ */
+const sum = (counts) => {
+	let total = 0;
+	for (const count of counts.values()) total += count;
+	return total;
+};
+
+/**
  * @param {BindingDescriptor} descriptor which binding
  * @returns {number} the id the instrumented code passes back
  */
@@ -451,7 +463,8 @@ const defineBinding = (descriptor) => {
 		destructured: descriptor.destructured,
 		owner: descriptor.owner,
 		writes: 0,
-		rebinds: 0
+		rebinds: 0,
+		mutableCalls: new Map()
 	});
 	return bindings.length - 1;
 };
@@ -496,6 +509,12 @@ const ARRAY_MUTATORS = new Set([
  * @returns {T} `object` itself
  */
 const via = (object, id, method) => {
+	if (
+		object !== null &&
+		(typeof object === "object" || typeof object === "function")
+	) {
+		immutableArguments.push({ value: object, id, receiver: true });
+	}
 	if (Array.isArray(object)) {
 		if (ARRAY_MUTATORS.has(method)) bindings[id].writes++;
 		return object;
@@ -507,8 +526,25 @@ const via = (object, id, method) => {
 	return object;
 };
 
-/** @type {{ value: unknown, id: number }[]} arguments passed by an immutable binding, until their call returns */
+/** @type {{ value: unknown, id: number, receiver: boolean }[]} arguments and receivers reached through an immutable binding, until their call returns */
 const immutableArguments = [];
+
+/**
+ * Called on entry to a `@mut this` method: reached through an immutable
+ * binding — or `this` of a `&self` method — it is Rust's "cannot borrow as
+ * mutable".
+ * @param {unknown} self the method's `this`
+ * @param {string} method the method's name
+ */
+const mutableSelf = (self, method) => {
+	for (let index = immutableArguments.length - 1; index >= 0; index--) {
+		const entry = immutableArguments[index];
+		if (!entry.receiver || entry.value !== self) continue;
+		const calls = bindings[entry.id].mutableCalls;
+		calls.set(method, (calls.get(method) || 0) + 1);
+		return;
+	}
+};
 
 /**
  * @returns {number} where the arguments of the call about to run start
@@ -525,7 +561,7 @@ const mark = () => immutableArguments.length;
  */
 const lent = (value, id) => {
 	if (value !== null && typeof value === "object") {
-		immutableArguments.push({ value, id });
+		immutableArguments.push({ value, id, receiver: false });
 	}
 	return value;
 };
@@ -572,7 +608,7 @@ const checkAliasing = (value, loan, frame) => {
 	// Rust's "cannot borrow as mutable": the value was never declared `@mut`.
 	if (mutable) {
 		const argument = immutableArguments.find(
-			(candidate) => candidate.value === value
+			(candidate) => !candidate.receiver && candidate.value === value
 		);
 		if (argument !== undefined) {
 			loan.mutableOfImmutable++;
@@ -739,7 +775,8 @@ const checkpoint = () => ({
 	extraCalls: sites.map((site) => site.extraCalls),
 	loans: loans.map((loan) => loan.calls),
 	writes: bindings.map((binding) => binding.writes),
-	rebinds: bindings.map((binding) => binding.rebinds)
+	rebinds: bindings.map((binding) => binding.rebinds),
+	mutableCalls: bindings.map((binding) => sum(binding.mutableCalls))
 });
 
 /**
@@ -838,6 +875,17 @@ const violations = (baseline, stage) => {
 					loan: null,
 					rule: "mutated immutable",
 					objects: writes
+				});
+			}
+			const mutableCalls =
+				sum(binding.mutableCalls) - (baseline.mutableCalls[id] || 0);
+			if (mutableCalls > 0) {
+				found.push({
+					site: null,
+					binding,
+					loan: null,
+					rule: "mutable call on immutable",
+					objects: mutableCalls
 				});
 			}
 			const rebinds = binding.rebinds - (baseline.rebinds[id] || 0);
@@ -1203,6 +1251,14 @@ const describeViolation = ({ site, binding, loan, rule, objects }) => {
  */
 const describeBinding = (binding, rule, count) => {
 	const name = `\`${binding.name}\``;
+	const methods = [...binding.mutableCalls.keys()]
+		.map((method) => `\`${method}\``)
+		.join(", ");
+	if (rule === "mutable call on immutable") {
+		return binding.kind === "self"
+			? `\`${binding.owner}\` called ${methods}, which ${binding.mutableCalls.size === 1 ? "takes" : "take"} \`&mut self\`, ${plural(count, "time")} through its \`&self\`; add \`@mut this\` to the JSDoc of \`${binding.owner}\``
+			: `\`${binding.name}\` was used to call ${methods}, which ${binding.mutableCalls.size === 1 ? "takes" : "take"} \`&mut self\`, ${plural(count, "time")}, but ${binding.kind === "parameter" ? "a parameter" : "a binding"} is immutable unless it says \`@mut\``;
+	}
 	if (binding.kind === "self") {
 		return `\`this\` was written through ${plural(count, "time")} in \`${binding.owner}\`, but a method may only write \`this\` as Rust's \`&mut self\`; add \`@mut this\` to the JSDoc of \`${binding.owner}\``;
 	}
@@ -1277,6 +1333,7 @@ module.exports = {
 	called,
 	defineBinding,
 	lent,
+	mutableSelf,
 	once,
 	onceSite,
 	mark,
