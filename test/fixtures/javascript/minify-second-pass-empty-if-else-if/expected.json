@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!(\"function\"==typeof e))if(\"object\"!=typeof e||e.kind!==1)return",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]
