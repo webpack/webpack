@@ -311,6 +311,22 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(runProgram(beautified)).toBe(runProgram(source));
 	});
 
+	it("should compress input nested 1000 deep without running out of stack", () => {
+		const depth = 1000;
+		const terms = (/** @type {string} */ separator) =>
+			Array.from({ length: depth }, () => "a").join(separator);
+		expect(
+			minifyOnePass(fixture("javascript", "minify-nested-1000-deep"), {
+				compress: {},
+				mangle: true
+			}).code
+		).toBe(
+			`x=${"a+".repeat(depth)}1,y=${terms("||")}?b:c,z=a${".b".repeat(
+				depth
+			)};if(${terms("&&")})g();g();`
+		);
+	});
+
 	it("should compress in the one pass what a long input, the engine or the map decides", () => {
 		// A literal read too far on stays where it is, the search for the read bounded.
 		expect(
