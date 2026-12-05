@@ -27,3 +27,120 @@ exports[`ConfigTestCases optimization minify-javascript exported tests minify-tr
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 1`] = `"function read(object,other){return object.value+function(object){var value=object.value+object.value;return object.value=7,value+object.value}(other)+object.value}"`;
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 2`] = `"function e(e,a){return e.value+function(e){var a=e.value+e.value;return e.value=7,a+e.value}(a)+e.value}"`;
+
+exports[`ConfigTestCases optimization minify-javascript minify-javascript should compile: js-minify-emitted-assets 1`] = `
+Object {
+  "comments-regexp.js": Object {
+    "code": "/*! For license information please see comments-regexp.js.LICENSE.txt */
+/*! @license first */first();second();
+/*! @license last */last();",
+    "license": "/*! @license first */
+
+/*! @license last */
+",
+    "map": Object {
+      "mappings": ";AAAA,qBAAsBA,QACPC;oBACMC",
+      "names": Array [
+        "first",
+        "second",
+        "last",
+      ],
+      "sources": Array [
+        "webpack:///comments.js",
+      ],
+      "sourcesContent": Array [
+        "/*! @license first */ first();
+/* ordinary */ second();
+/*! @license last */ last();",
+      ],
+    },
+  },
+  "comments-string.js": Object {
+    "code": "/*! For license information please see comments-string.js.LICENSE.txt */
+/*! @license first */first();second();
+/*! @license last */last();",
+    "license": "/*! @license first */
+
+/*! @license last */
+",
+    "map": Object {
+      "mappings": ";AAAA,qBAAsBA,QACPC;oBACMC",
+      "names": Array [
+        "first",
+        "second",
+        "last",
+      ],
+      "sources": Array [
+        "webpack:///comments.js",
+      ],
+      "sourcesContent": Array [
+        "/*! @license first */ first();
+/* ordinary */ second();
+/*! @license last */ last();",
+      ],
+    },
+  },
+  "handler-mapped.js": Object {
+    "code": "__a(_b,___c)",
+    "license": undefined,
+    "map": Object {
+      "mappings": "AAAAA,IAAIC,GAAIC",
+      "names": Array [
+        "__a",
+        "_b",
+        "___c",
+      ],
+      "sources": Array [
+        "webpack:///handler.js",
+      ],
+      "sourcesContent": Array [
+        "__a(_b, ___c);",
+      ],
+    },
+  },
+  "handler.js": Object {
+    "code": "__a(_b,___c)",
+    "license": undefined,
+    "map": undefined,
+  },
+  "lines-mapped.js": Object {
+    "code": "/*! For license information please see lines-mapped.js.LICENSE.txt */
+a(),b(),c();",
+    "license": "/*! twice */
+
+//! line
+",
+    "map": Object {
+      "mappings": ";AAAaA,IAEbC,IACaC",
+      "names": Array [
+        "a",
+        "b",
+        "c",
+      ],
+      "sources": Array [
+        "webpack:///lines.js",
+      ],
+      "sourcesContent": Array [
+        "/*! twice */ a();
+//! line
+b();
+/*! twice */ c();",
+      ],
+    },
+  },
+  "lines.js": Object {
+    "code": "/*! For license information please see lines.js.LICENSE.txt */
+a(),b(),c();",
+    "license": "/*! twice */
+
+//! line
+",
+    "map": undefined,
+  },
+  "nothing.js": Object {
+    "code": "void 0;",
+    "license": undefined,
+    "map": undefined,
+  },
+}
+`;

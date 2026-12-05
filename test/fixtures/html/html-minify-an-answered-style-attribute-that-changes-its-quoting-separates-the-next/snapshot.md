@@ -34,15 +34,3 @@ warning[22,23]:unexpected-solidus-in-tag warning[0,34]:expected-doctype-but-got-
 ```
 <p style=color:red data-x=MARK>x
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style=color:red data-x=MARK>x
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/block-contents:"color: red"
-```

@@ -20,17 +20,3 @@ Program[0,14] sourceType="module"
 ```
 __a(_b,___c);
 ```
-
-## prints {"print":"jsMinify","as":"event-handler","minimizer":{"extractComments":true,"asset":"handler.js"}}: code
-
-```
-__a(_b,___c)
-```
-
-## prints {"print":"jsMinify","as":"event-handler","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"handler.js"}}: code
-
-```
-__a(_b,___c)
-── map
-{"version":3,"file":"handler.js","sources":["handler.js"],"sourcesContent":["__a(_b, ___c);"],"names":["__a","_b","___c"],"mappings":"AAAAA,IAAIC,GAAIC"}
-```

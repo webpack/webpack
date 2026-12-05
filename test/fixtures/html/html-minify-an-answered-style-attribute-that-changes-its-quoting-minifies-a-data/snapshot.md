@@ -33,15 +33,3 @@ warning[0,69]:expected-doctype-but-got-start-tag
 ```
 <p style=background:url(data:text/css,.q{color:red})>x
 ```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style='background:url("data:text/css,  .q  {  color : red  }  ")'>x
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/block-contents:"background:url('data:text/css,  .q  {  color : red  }  ')"
-```

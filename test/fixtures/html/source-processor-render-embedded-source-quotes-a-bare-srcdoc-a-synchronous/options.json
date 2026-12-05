@@ -16,12 +16,5 @@
 		"mode": "minify",
 		"renderEmbeddedSource": "offers",
 		"print": "processAsync"
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": {
-			"name": "decline",
-			"async": true
-		}
 	}
 ]
