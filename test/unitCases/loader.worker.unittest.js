@@ -298,7 +298,7 @@ describe("loader.worker", () => {
 		).rejects.toThrow(/ENOENT/);
 	});
 
-	it("rejects with the worker prefix when a loader throws", async () => {
+	it("rejects with the loader's own message when a loader throws", async () => {
 		const { context } = createContext();
 		await expect(
 			runLoaders(
@@ -309,7 +309,7 @@ describe("loader.worker", () => {
 					]
 				})
 			)
-		).rejects.toThrow(/Loader thread \(worker 7\): loader boom/);
+		).rejects.toThrow(/^loader boom$/);
 	});
 
 	it("strips the source map comment when source maps are off", async () => {
