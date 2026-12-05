@@ -17,13 +17,13 @@ Document[0,102]
       attributes: Attribute[89,96] name="b" value="2" name[89,90] value[92,95]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE d [<!ATTLIST d a NMTOKEN " x "><!ATTLIST e b NMTOKEN " y ">]><d a="1"><e/><e b="2"/></d>
 ```
 
-## prints {"xml":true,"mode":"beautify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE d [<!ATTLIST d a NMTOKEN " x "><!ATTLIST e b NMTOKEN " y ">]><d a=" 1 "><e/><e b=" 2 "/></d>

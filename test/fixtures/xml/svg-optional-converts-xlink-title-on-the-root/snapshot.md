@@ -16,13 +16,13 @@ Document[0,127]
     attributes[4]: Attribute[106,124] name="xlink:title" value="root" name[106,117] value[119,123]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="10" height="10" xlink:title="root"/>
 ```
 
-## prints {"xml":true,"mode":"minify","removeSvgXlink":true,"removeSvgDimensions":true}: code
+## prints {"mode":"minify","removeSvgXlink":true,"removeSvgDimensions":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10"><title>root</title></svg>

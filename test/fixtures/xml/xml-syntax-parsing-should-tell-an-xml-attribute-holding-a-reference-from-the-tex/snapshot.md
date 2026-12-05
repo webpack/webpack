@@ -23,7 +23,7 @@ Document[0,82]
     childNodes[4]: Text[74,78] value=">"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <r a="1" b="&lt;" c="2">&amp;<s d="3" e="&amp;" f="4"/>x &amp; y<t g="5"/>&gt;</r>

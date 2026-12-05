@@ -15,13 +15,13 @@ Document[0,78]
       attributes[1]: Attribute[57,69] name="width" value="1.50" name[57,62] value[64,68]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect fill="red" width="1.50"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"removeSvgAttributes":["fill"]}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"removeSvgAttributes":["fill"]}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect width="1.5"/></svg>

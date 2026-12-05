@@ -47,7 +47,7 @@ Document[0,713]
     childNodes[10]: Text[705,706] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
@@ -78,7 +78,7 @@ Document[0,713]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"removeEmptyAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"removeEmptyAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><style>.test{color:blue}.test2{color:green}#test{color:red}.test3 .test4{color:#000}.test5.test6{color:brown}.test5.test6 #test7{color:#ff0}</style><rect height="100" width="100" x="10" y="10" class="test"/><rect height="100" width="100" x="10" y="10" class="test test2"/><rect height="100" width="100" x="10" y="10" class="test  test2"/><rect height="100" width="100" x="10" y="10" id="test"/></svg>

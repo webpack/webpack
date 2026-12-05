@@ -37,7 +37,7 @@ Document[0,271]
       attributes: Attribute[257,263] name="id" value="d" name[257,259] value[261,262]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="z"><path d="M0 0L1 1"/></symbol> 

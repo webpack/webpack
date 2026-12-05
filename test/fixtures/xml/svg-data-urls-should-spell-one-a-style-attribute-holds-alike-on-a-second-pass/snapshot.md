@@ -13,7 +13,7 @@ Document[0,133]
     childNodes: Text[128,129] value="x"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <p style="background : url('data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22>  &lt;rect   class=%22b%22/>  &lt;/svg>')">x</p>

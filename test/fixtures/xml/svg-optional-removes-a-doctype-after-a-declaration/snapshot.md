@@ -14,13 +14,13 @@ Document[0,96]
     attributes: Attribute[59,93] name="xmlns" value="http://www.w3.org/2000/svg" name[59,64] value[66,92]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <?xml version="1.0" standalone="yes"?><!DOCTYPE svg><svg xmlns="http://www.w3.org/2000/svg"/>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeXmlDoctype":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeXmlDoctype":true}: code
 
 ```
 <?xml version="1.0" standalone="yes"?><svg xmlns="http://www.w3.org/2000/svg"/>

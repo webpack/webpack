@@ -12,7 +12,7 @@ Document[0,7]
     childNodes: Text[3,7] value="&amp"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <r>&amp;amp</r>

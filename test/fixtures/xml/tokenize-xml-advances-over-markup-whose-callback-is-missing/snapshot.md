@@ -27,7 +27,7 @@ Document[0,76]
 error[76,76]:eof-in-tag
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <?g?><!DOCTYPE i><k l="m"/><q>r<t>u</t></q>

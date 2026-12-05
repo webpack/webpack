@@ -16,7 +16,7 @@ Document[0,138]
     childNodes[1]: Element[123,132] name="e:view" selfClosing name[124,130] content[132,132] startTag[123,132]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>required</metadata><e:view/></svg>

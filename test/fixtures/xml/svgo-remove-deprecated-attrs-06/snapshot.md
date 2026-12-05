@@ -18,7 +18,7 @@ Document[0,117]
     childNodes[2]: Text[109,110] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -26,7 +26,7 @@ Document[0,117]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true}: code
+## prints {"mode":"minify","collapseWhitespace":true}: code
 
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text xml:lang="en-US">English text</text></svg>

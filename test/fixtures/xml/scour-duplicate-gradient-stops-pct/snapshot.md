@@ -49,7 +49,7 @@ Document[0,497]
     childNodes[4]: Text[489,490] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1"> 
@@ -65,7 +65,7 @@ Document[0,497]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1"> 
@@ -81,7 +81,7 @@ Document[0,497]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="sea-gradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="lightgrey"/><stop offset=".5" stop-color="darkgrey"/><stop offset="50%" stop-color="darkgrey"/><stop offset="100%" stop-color="white"/></linearGradient><rect height="100" style="fill: url(#sea-gradient) rgb(0, 0, 0);" width="100"/></svg>

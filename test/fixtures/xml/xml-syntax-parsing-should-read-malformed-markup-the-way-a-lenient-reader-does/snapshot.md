@@ -19,7 +19,7 @@ Document[0,97]
   childNodes[1]: Comment[76,97] value="never closed"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <r a="unquoted" b="" c="x" d="y">1 &lt; 2 &amp; &lt;3<u/></r>

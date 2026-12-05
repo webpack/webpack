@@ -21,7 +21,7 @@ Document[0,128]
     childNodes[4]: Text[120,121] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -30,13 +30,13 @@ Document[0,128]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgCurvesToArcs":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgCurvesToArcs":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><marker id="m"><path d="M0 0h1"/></marker><path d="M0 0c2.761 0 5 2.239 5 5"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgCurvesToArcs":true,"svgPrecision":1}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgCurvesToArcs":true,"svgPrecision":1}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><marker id="m"><path d="M0 0h1"/></marker><path d="M0 0c2.8 0 5 2.2 5 5"/></svg>

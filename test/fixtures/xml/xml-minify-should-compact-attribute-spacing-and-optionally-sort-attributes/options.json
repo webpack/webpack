@@ -1,16 +1,13 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"sortAttributes": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": "builtin"
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"sortAttributes": true,
 		"renderEmbeddedSource": "builtin"

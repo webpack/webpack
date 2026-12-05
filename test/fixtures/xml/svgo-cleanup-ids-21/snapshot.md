@@ -113,7 +113,7 @@ Document[0,1405]
     childNodes[12]: Text[1397,1398] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="379px" height="134px" viewBox="0 0 379 134" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -138,7 +138,7 @@ Document[0,1405]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true}: code
 
 ```
 <svg height="134" version="1.1" viewBox="0 0 379 134" width="379" xmlns="http://www.w3.org/2000/svg"><circle cx="110.5" cy="5.5" id="6" r="5.5">

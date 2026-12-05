@@ -11,7 +11,7 @@ Document[0,44]
   childNodes: Doctype[0,44] name="r"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ATTLIST r a CDATA 'open]><r/>

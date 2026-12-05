@@ -69,7 +69,7 @@ Document[0,740]
     childNodes[22]: Text[732,733] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -87,7 +87,7 @@ Document[0,740]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeSvgRasterImages":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeSvgRasterImages":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><image href="drawing.svg" width="1" height="1"/><image width="1" height="1"/><image href="data:image/svg+xml,%3Csvg%3E%3Cdesc%3Elogo.png%3C/desc%3E%3C/svg%3E" width="1" height="1"/><image href="icon.svg?v=a.png" width="1" height="1"/><image href="vector.svg" xlink:href="fallback.png" width="1" height="1"/></svg>

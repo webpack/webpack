@@ -25,7 +25,7 @@ Document[0,169]
     childNodes[4]: Text[161,162] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9">
@@ -36,7 +36,7 @@ Document[0,169]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg"><defs><path d="M1 1l2 2" id="人口" stroke="#000"/></defs><use href="#%E4%BA%BA%E5%8F%A3"/></svg>

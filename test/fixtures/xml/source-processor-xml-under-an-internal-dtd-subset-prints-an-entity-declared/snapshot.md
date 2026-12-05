@@ -13,13 +13,13 @@ Document[0,81]
     childNodes: Text[74,77] value="1"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE d [<!ENTITY e "1"><!ENTITY e "2"><!NOTATION n SYSTEM 'a>b'>]><d>1</d>
 ```
 
-## prints {"xml":true,"mode":"beautify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE d [<!ENTITY e "1"><!ENTITY e "2"><!NOTATION n SYSTEM 'a>b'>]><d>&e;</d>

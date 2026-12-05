@@ -30,7 +30,7 @@ Document[0,288]
     childNodes[6]: Text[280,281] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:x="urn:x">
@@ -40,13 +40,13 @@ Document[0,288]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect fill="#a8c4cc" height="150" width="150"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":false,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":false,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:x="urn:x">
@@ -56,7 +56,7 @@ Document[0,288]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"cleanupSvgStructure":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"cleanupSvgStructure":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect fill="#a8c4cc" height="150" width="150"/></svg>

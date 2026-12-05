@@ -30,7 +30,7 @@ Document[0,249]
   childNodes[2]: Comment[225,248] value="!trailing banner"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!--! Icons v1 - MIT License --><svg xmlns="http://www.w3.org/2000/svg">

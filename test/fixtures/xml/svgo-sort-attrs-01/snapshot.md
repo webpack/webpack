@@ -22,13 +22,13 @@ Document[0,73]
     attributes[10]: Attribute[61,65] name="x" name[61,62] value[64,64]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg r="" b="" x2="" cx="" y1="" a="" y="" y2="" x1="" cy="" x=""/>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
+## prints {"mode":"minify","sortAttributes":true}: code
 
 ```
 <svg a="" b="" cx="" cy="" r="" x="" x1="" x2="" y="" y1="" y2=""/>

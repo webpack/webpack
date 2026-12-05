@@ -1,17 +1,14 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"behavior": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": "builtin",
 		"behavior": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"sortAttributes": true,
 		"removeSvgMetadata": true,
@@ -32,20 +29,17 @@
 		"behavior": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"shortenSvgPathData": true,
 		"behavior": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"shortenSvgPathData": true,
 		"svgPrecision": 2,
 		"behavior": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"shortenSvgPathData": true,
 		"cleanupSvgStructure": true,

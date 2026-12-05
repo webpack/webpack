@@ -110,7 +110,7 @@ Document[0,1269]
     childNodes[12]: Text[1261,1262] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -143,7 +143,7 @@ Document[0,1269]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><desc>Produced by GNUPLOT 5.2 patchlevel 8</desc><path fill="none" d="M0 0h900v600H0"/><g fill="none" color="black"><path d="m88.5 564h9m777.5 0h-9" stroke="#000"/><g fill="#000" font-family="Arial" font-size="12" text-anchor="end" transform="translate(80.2,567.9)"><text><tspan font-family="Arial">0</tspan></text></g></g><g fill="none" color="black"><path d="m88.5 473h9m777.5 0h-9" stroke="#000"/><g fill="#000" font-family="Arial" font-size="12" text-anchor="end" transform="translate(80.2,476.9)"><text><tspan font-family="Arial">5000</tspan></text></g></g><g fill="none" color="black"><path d="m88.5 382h9m777.5 0h-9" stroke="#000"/><g fill="#000" font-family="Arial" font-size="12" text-anchor="end" transform="translate(80.2,385.9)"><text><tspan font-family="Arial">10000</tspan></text></g></g><g fill="none" color="black"><path d="m88.5 291h9m777.5 0h-9" stroke="#000"/><g fill="#000" font-family="Arial" font-size="12" text-anchor="end" transform="translate(80.2,294.9)"><text><tspan font-family="Arial">15000</tspan></text></g></g></svg>

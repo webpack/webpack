@@ -29,6 +29,7 @@ const syntax = require("../../helpers/syntaxInvariants/xml");
 /** @typedef {import("../../../lib/html/syntax-parser").ParseErrorSeverity} ParseErrorSeverity */
 /** @typedef {import("../../helpers/fixture").ParseEntry} ParseEntry */
 /** @typedef {import("../../helpers/fixture").Printers} Printers */
+/** @typedef {import("../../helpers/fixture").PrintSet} PrintSet */
 /** @typedef {import("../../helpers/syntaxInvariants/relations").Report} Report */
 
 /** @type {Record<number, string>} */
@@ -88,6 +89,13 @@ const ENTRIES = {
 };
 
 /**
+ * A print set as the printer takes it: XML unless the set says `xml` itself.
+ * @param {PrintSet} set the set as its `options.json` holds it
+ * @returns {PrintSet} the set with `xml` defaulted
+ */
+const withXml = (set) => ({ xml: true, ...set });
+
+/**
  * The printers a print set's `print` may name.
  * @type {Printers}
  */
@@ -144,11 +152,12 @@ describe("XML syntax — invariants", () => {
 			it.each(options.map((one) => [JSON.stringify(one), one]))(
 				"prints %s",
 				async (_title, one) => {
-					if (declaresPrint(one)) {
-						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, one));
+					const set = withXml(one);
+					if (declaresPrint(set)) {
+						snapshotEntries(dir, await readPrint(PRINTERS, dir, source, set));
 						return;
 					}
-					const { options: given, log } = printOptions(one);
+					const { options: given, log } = printOptions(set);
 					const { code } = /** @type {{ code: string }} */ (
 						new SourceProcessor().process(source, given)
 					);
@@ -177,7 +186,10 @@ describe("XML syntax — invariants", () => {
 					const findings = [];
 					for (const one of behavior) {
 						const { code } = /** @type {{ code: string }} */ (
-							new SourceProcessor().process(source, printOptions(one).options)
+							new SourceProcessor().process(
+								source,
+								printOptions(withXml(one)).options
+							)
 						);
 						const reports = await renders.difference(source, code);
 						// A marked source past the budget, or no SVG, would hold nothing.

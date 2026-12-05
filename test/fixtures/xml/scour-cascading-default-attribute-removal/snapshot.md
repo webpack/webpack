@@ -77,7 +77,7 @@ Document[0,1304]
     childNodes[6]: Text[1294,1297] value="  \n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -104,7 +104,7 @@ Document[0,1304]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -131,7 +131,7 @@ Document[0,1304]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="m1 1z" fill-rule="evenodd" stroke="#000"/><path d="m1 1z" stroke="#000"/><g style="stroke:#f00;marker:none"><path d="m1 1z" style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"/><path d="m1 1z"/><g style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)"><path d="m1 1z" style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"/><path d="m1 1z" fill-rule="nonzero" color="#000"/><path d="m1 1z"/></g><g style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)"><path d="m1 1z" style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"/><path d="m1 1z" fill-rule="nonzero" color="#000"/></g><g style="text-anchor:stop;fill-rule:nonzero;marker:none;stroke-linecap:butt"><path d="m1 1z" style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"/><path d="m1 1z" fill-rule="nonzero"/><path d="m1 1z"/></g></g></svg>

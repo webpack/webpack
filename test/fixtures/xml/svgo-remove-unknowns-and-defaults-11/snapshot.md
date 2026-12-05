@@ -29,7 +29,7 @@ Document[0,229]
     childNodes[8]: Text[221,222] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="title">
@@ -44,7 +44,7 @@ Document[0,229]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
 
 ```
 <svg aria-labelledby="title" xmlns="http://www.w3.org/2000/svg"><title id="title">

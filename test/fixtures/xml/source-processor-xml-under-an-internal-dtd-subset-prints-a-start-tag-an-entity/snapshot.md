@@ -13,7 +13,7 @@ Document[0,42]
     childNodes: Element[35,38] name="b"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE d [<!ENTITY e "<b>">]><d>&e;</d>

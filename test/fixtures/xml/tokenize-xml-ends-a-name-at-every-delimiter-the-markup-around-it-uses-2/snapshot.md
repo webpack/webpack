@@ -16,7 +16,7 @@ Document[0,13]
     attributes[4]: Attribute[11,12] name="f" name[11,12]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a b="" c="" d="" e="" f=""/>

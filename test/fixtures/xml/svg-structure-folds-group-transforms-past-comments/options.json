@@ -1,6 +1,5 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"cleanupSvgStructure": true,
 		"transforms": {

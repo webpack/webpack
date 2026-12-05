@@ -14,7 +14,7 @@ Document[0,105]
     attributes[1]: Attribute[82,103] name="c" value=" a  b\n\tc " name[82,83] value[85,102]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ATTLIST r t NMTOKENS #IMPLIED c CDATA #IMPLIED>]><r t="a b" c=" a  b&#10;&#9;c "/>

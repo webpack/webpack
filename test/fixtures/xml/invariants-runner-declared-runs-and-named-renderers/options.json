@@ -1,11 +1,9 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": "offers"
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"transforms": {
 			"comments": {
@@ -14,7 +12,6 @@
 		}
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"print": "processAsync",
 		"renderEmbeddedSource": {
@@ -23,14 +20,12 @@
 		}
 	},
 	{
-		"xml": true,
 		"skip": {
 			"comments": true
 		},
 		"visit": true
 	},
 	{
-		"xml": true,
 		"visit": {
 			"fields": [
 				"name"

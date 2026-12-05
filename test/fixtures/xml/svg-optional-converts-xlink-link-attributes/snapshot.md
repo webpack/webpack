@@ -70,7 +70,7 @@ Document[0,712]
     childNodes[18]: Text[704,705] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -86,13 +86,13 @@ Document[0,712]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeSvgXlink":true,"removeUnusedSvgNamespaces":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeSvgXlink":true,"removeUnusedSvgNamespaces":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><a href="a.html" target="_blank"><rect width="1" height="1"/></a><a href="b.html" target="_self"><rect width="1" height="1"/></a><a href="c.html" xlink:show="embed" xlink:type="extended"><rect width="1" height="1"/></a><a href="d.html" xlink:show="new" target="frame"><rect width="1" height="1"/></a><use href="#x" xlink:show="new"/><a href="e.html"><title>Duck &amp; &lt;Go&gt;</title><rect width="1" height="1"/></a><a href="f.html" xlink:title="kept"><title>own</title></a><a href="g.html" xlink:title=" "/><s:a xmlns:s="http://www.w3.org/2000/svg"><s:title>prefixed</s:title></s:a></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeSvgXlink":true,"removeUnusedSvgNamespaces":true,"removeSvgTitles":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeSvgXlink":true,"removeUnusedSvgNamespaces":true,"removeSvgTitles":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><a href="a.html" target="_blank"><rect width="1" height="1"/></a><a href="b.html" target="_self"><rect width="1" height="1"/></a><a href="c.html" xlink:show="embed" xlink:type="extended"><rect width="1" height="1"/></a><a href="d.html" xlink:show="new" target="frame"><rect width="1" height="1"/></a><use href="#x" xlink:show="new"/><a href="e.html"><rect width="1" height="1"/></a><a href="f.html"/><a href="g.html"/><s:a xmlns:s="http://www.w3.org/2000/svg"/></svg>

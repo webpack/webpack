@@ -17,7 +17,7 @@ Document[0,74]
       attributes: Attribute[61,68] name="k" value="a b" name[61,62] value[64,67]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY t "<i k='&amp;v' n='p	q'/>">]><r>&t;<j k='a

@@ -31,7 +31,7 @@ Document[0,267]
     childNodes[4]: Text[259,260] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +43,7 @@ Document[0,267]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
 
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><linearGradient id="fill"/><linearGradient id="stroke"/><rect height="100" width="100" fill="url(#fill)" stroke="url(#stroke)" x="10" y="10"/></svg>

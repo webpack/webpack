@@ -103,7 +103,7 @@ Document[0,1203]
     childNodes[60]: Text[1195,1196] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -140,7 +140,7 @@ Document[0,1203]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":3}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":3}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10.123 20.988h20.433V40h1C1 2 3 4 5 6l2 2zm1 1h2v3a5 5 0 1010.001 10Q1 1 2 2l1 1"/><path d="m6 6"/><path d="M.1 250 3 4l7-4"/><path d="M0 0a10.5 10.5 45 11-3 4.5 1 1 0 10.5.5"/><path d="m100 200"/><path d="M100 200h150 150"/><path d="m100 200"/><path d="M100 200h500 200"/><path d="m100 200"/><path d="M10 10t20 0 20 20"/><path d="M10 10t20 0 20 20"/><path d="M10 10h20 5"/><path d="m100 200"/><path d="M0 0c-1 0 5 0 4 0"/><path d="m0 0"/><path d="M0 0l3 3 3 3"/><path d="M300 125a50 50 0 10-.0001 0"/><path d="m300 125"/><path d="m1.5.5"/><path d="M0 0c2.5 0 5-.3 7.3-.8.4-5 .5-10.1.5-15.2"/><path d="M0 0l100 .5.5.5"/><path d="M0 0 L1"/><path d="L1 1"/><path d="M0 0 X1"/><path d="M0 0 1 1 x"/><path d="z"/><path d="M0 0 1 1 #"/><path d="M300 125a50 50 0 100 .0001"/><path d="m0 0"/><path d="M0 0q10 10 20 0zh40"/></svg>

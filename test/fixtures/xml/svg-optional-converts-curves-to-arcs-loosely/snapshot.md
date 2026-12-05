@@ -28,7 +28,7 @@ Document[0,403]
     childNodes[10]: Text[395,396] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -40,13 +40,13 @@ Document[0,403]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgCurvesToArcs":"loose"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgCurvesToArcs":"loose"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="m0 0a5 5 0 015 5"/><path d="m7.234 19.474a5.001 5.001 0 01-4.933-8.683"/><path d="m1.5 13.456a3.418 3.418 0 006.729.854z"/><path d="M13.4 6.62c0-2.5-1.98-4.57-4.4-4.57S4.6 4.1 4.6 6.62"/><path d="M0 0c4 17.5 8 0 12 0"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgCurvesToArcs":"loose","svgPrecision":0}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgCurvesToArcs":"loose","svgPrecision":0}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="m0 0"/><path d="m7 19a5 5 0 01-5-8"/><path d="m2 13a3 3 0 006 1"/><path d="m13 7-4-5-4 5"/><path d="m0 0q6 13 12 0"/></svg>

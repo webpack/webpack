@@ -26,7 +26,7 @@ Document[0,265]
     childNodes[4]: Text[257,258] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
@@ -37,7 +37,7 @@ Document[0,265]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
@@ -46,7 +46,7 @@ Document[0,265]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"environment":{"browsers":["chrome 50"]}}}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"environment":{"browsers":["chrome 50"]}}}}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">

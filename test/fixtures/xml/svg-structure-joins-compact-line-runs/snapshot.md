@@ -14,13 +14,13 @@ Document[0,71]
       attributes: Attribute[46,62] name="d" value="M10 50h10 10" name[46,47] value[49,61]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50h10 10"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","shortenSvgPathData":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","shortenSvgPathData":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50"/></svg>

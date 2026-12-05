@@ -31,7 +31,7 @@ Document[0,301]
     childNodes[2]: Text[293,294] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -44,7 +44,7 @@ Document[0,301]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="test-body-content"><defs><path id="reference" d="M240 1h239v358H240z"/></defs><use id="use" fill="gray" onclick="test(evt)" xlink:href="#reference"/></g></svg>

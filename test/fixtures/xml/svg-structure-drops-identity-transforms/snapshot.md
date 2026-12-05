@@ -91,7 +91,7 @@ Document[0,1076]
     childNodes[20]: Text[1068,1069] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -113,7 +113,7 @@ Document[0,1076]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><linearGradient id="base" gradientTransform="rotate(30)"><stop offset="0"/></linearGradient><linearGradient id="templated" xlink:href="#base" gradientTransform="scale(1)"/><pattern id="tile" width="1" height="1"><rect width="1" height="1"/></pattern><rect width="1" height="1"/><rect width="2" height="1"/><rect width="3" height="1"/><rect width="4" height="1" transform="translate(5)"/><rect width="5" height="1"/><g transform="translate(0)"><foreignObject width="1" height="1"/></g><foreignObject width="2" height="1" transform="scale(1)"/><rect width="6" height="1" transform="translate(1)"/><rect width="7" height="1" fill="url(#templated)" stroke="url(#tile)"/></svg>

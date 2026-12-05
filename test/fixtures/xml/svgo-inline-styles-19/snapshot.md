@@ -81,7 +81,7 @@ Document[0,1329]
     childNodes[6]: Text[1321,1322] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg id="icon_time" data-name="icon time" xmlns="http://www.w3.org/2000/svg" width="51" height="51" viewBox="0 0 51 51">
@@ -118,7 +118,7 @@ Document[0,1329]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg data-name="icon time" id="icon_time" height="51" viewBox="0 0 51 51" width="51" xmlns="http://www.w3.org/2000/svg"><defs><style>.cls-1,.cls-2,.cls-3{fill:#f5f5f5;stroke:gray}.cls-1,.cls-2{stroke-width:1}.cls-2{fill-rule:evenodd}.cls-3{stroke-width:2}</style></defs><circle class="cls-1" cx="25.5" cy="25.5" r="25"/><g><path class="cls-2" d="M1098 2415a8 8 0 018 8v2h-16v-2a8 8 0 018-8z" transform="translate(-1072.5 -2389.5)"/><path class="cls-2" data-name="Ellipse 14 copy" id="Ellipse_14_copy" d="M1098 2415a8 8 0 008-8v-2h-16v2a8 8 0 008 8z" transform="translate(-1072.5 -2389.5)"/><path class="cls-2" d="M1089 2427v-1h18v1h-18z" transform="translate(-1072.5 -2389.5)"/><path class="cls-2" data-name="Shape 10 copy" id="Shape_10_copy" d="M1089 2404v-1h18v1h-18z" transform="translate(-1072.5 -2389.5)"/><circle class="cls-3" data-name="Ellipse 13 copy" id="Ellipse_13_copy" cx="25.5" cy="31.5" r="1"/><circle class="cls-3" data-name="Ellipse 13 copy 3" id="Ellipse_13_copy_3" cx="28.5" cy="31.5" r="1"/><circle class="cls-3" data-name="Ellipse 13 copy 2" id="Ellipse_13_copy_2" cx="22.5" cy="31.5" r="1"/></g></svg>

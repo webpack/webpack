@@ -28,13 +28,13 @@ Document[0,227]
       attributes[3]: Attribute[203,218] name="color" value="inherit" name[203,208] value[210,217]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g fill="red"><rect width="1" height="1" fill="INHERIT" stroke=" inherit " opacity="inherit"/></g><use href="#r" fill="inherit"/><rect id="r" width="1" height="1" color="inherit"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" opacity="inherit" fill="red"/><use href="#r"/><rect id="r" width="1" height="1"/></svg>

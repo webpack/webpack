@@ -17,7 +17,7 @@ Document[0,90]
       attributes[1]: Attribute[61,82] name="stroke-width" value="x." name[61,73] value[75,81]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg><path d="M0 0 X" stroke-width="x"/><path d="M0 0 X" stroke-width="x."/></svg>

@@ -11,7 +11,7 @@ Document[0,3]
   childNodes: Element[0,3] name="a" name[1,2] content[3,3] startTag[0,3]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a/>

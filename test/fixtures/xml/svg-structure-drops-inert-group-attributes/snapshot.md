@@ -59,7 +59,7 @@ Document[0,602]
     childNodes[10]: Text[594,595] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -77,7 +77,7 @@ Document[0,602]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10" stroke="blue"/><g fill="blue"><text>label</text><text>other</text></g><g flood-color="red"><filter flood-color="inherit" id="inherits"><feFlood flood-color="inherit"/></filter></g><g stop-color="red"><linearGradient id="styled"><stop style="stop-color:inherit"/></linearGradient></g><rect fill="url(#styled)" filter="url(#inherits)" height="1" width="1"/></svg>

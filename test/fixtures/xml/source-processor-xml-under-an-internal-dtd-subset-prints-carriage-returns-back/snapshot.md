@@ -15,13 +15,13 @@ Document[0,50]
     childNodes[3]: Text[30,46] value="q\nr"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 "<d>a\nb\nc<?p a\r\nb?>q\nr</d>"
 ```
 
-## prints {"xml":true,"mode":"beautify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "<d>a\r\nb\rc<!--x\r\ny--><?p a\r\nb?><![CDATA[q\r\nr]]></d>"

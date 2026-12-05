@@ -22,7 +22,7 @@ Document[0,245]
     childNodes[4]: Text[237,238] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:filmmaker="http://teaparty.diy" viewBox="0 0 100 100" version="1.1">
@@ -35,7 +35,7 @@ Document[0,245]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
 
 ```
 <svg version="1.1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:filmmaker="http://teaparty.diy"><script>

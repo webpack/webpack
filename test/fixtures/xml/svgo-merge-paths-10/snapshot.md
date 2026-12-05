@@ -55,7 +55,7 @@ Document[0,666]
     childNodes[16]: Text[658,659] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 300 300">
@@ -74,7 +74,7 @@ Document[0,666]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="-5 -5 300 300" xmlns="http://www.w3.org/2000/svg"><style>path.lg{filter:url(#blurMe)}</style><filter id="blurMe" x=".1"><feGaussianBlur stdDeviation="5"/></filter><path d="M0 0h100v80H0z" fill="red" filter="url(#blurMe)"/><path d="M200 0h100v80h-100z" fill="red" filter="url(#blurMe)"/><path d="M0 100h100v80H0z" fill="red" style="filter:url(#blurMe)"/><path d="M200 100h100v80h-100z" fill="red" style="filter:url(#blurMe)"/><path d="M0 200h100v80H0z" fill="red" class="lg"/><path d="M200 200h100v80h-100z" fill="red" class="lg"/></svg>

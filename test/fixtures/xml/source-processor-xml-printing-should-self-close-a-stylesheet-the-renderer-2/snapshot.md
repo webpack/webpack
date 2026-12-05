@@ -14,19 +14,19 @@ Document[0,57]
       childNodes: Text[47,51] value=".cut"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.cut</style></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/embedded-stylesheet:".cut"

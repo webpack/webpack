@@ -13,7 +13,7 @@ Document[0,11]
     childNodes[1]: Comment[4,11] value="FOO b"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <r>a</r>

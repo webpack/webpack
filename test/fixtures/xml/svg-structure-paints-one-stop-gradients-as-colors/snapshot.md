@@ -278,7 +278,7 @@ Document[0,3437]
     childNodes[54]: Text[3429,3430] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
@@ -340,13 +340,13 @@ Document[0,3437]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><linearGradient id="source"><stop stop-color="rgb(10,20,30)"/></linearGradient><linearGradient id="inherits" xlink:href="#source" x1="0" x2="1"/><linearGradient id="stroke"><stop stop-color="red"/></linearGradient><linearGradient id="translucent"><stop stop-color="red" stop-opacity=".5"/></linearGradient><linearGradient id="context"><stop stop-color="currentColor"/></linearGradient><linearGradient id="two"><stop stop-color="red"/><stop stop-color="blue" offset="1"/></linearGradient><linearGradient id="used"><stop stop-color="red"/></linearGradient><linearGradient id="kept"><stop stop-color="olive"/></linearGradient><linearGradient id="chained" href="#inherits"/><linearGradient id="external" href="other.svg#two"/><linearGradient id="classed"><stop stop-color="red" class="c"/></linearGradient><linearGradient id="mixed"><stop style="stop-color:red;fill:blue"/></linearGradient><linearGradient id="both" href="#translucent" xlink:href="#translucent"/><linearGradient id="styledStroke"><stop stop-color="red"/></linearGradient><linearGradient id="filtered"><stop stop-color="red"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter><linearGradient id="extra"><stop stop-color="red"/><title>extra</title></linearGradient><rect height="10" width="10" fill="#ff0000"/><rect height="10" width="10" fill="#ff0000"/><rect height="10" width="10" fill="#00ff00" stroke="blue"/><path stroke="blue" d="M0 0h10"/><rect height="10" width="10" fill="url(#inherits)"/><path stroke="blue" d="M0 0h10"/><rect height="10" width="10"/><path stroke="url(#stroke)" d="M0 0h10"/><rect height="10" width="10" fill="url(#stroke)"/><rect height="10" width="10" fill="url(#translucent)"/><rect height="10" width="10" fill="url(#context)" color="red"/><rect height="10" width="10" fill="url(#two)"/><rect height="10" width="10" fill="url(#used)"/><use href="#used"/><rect height="10" width="10" fill="url(#kept) red"/><rect height="10" width="10" fill="olive"/><rect height="10" width="10" fill="url(#chained)"/><rect height="10" width="10" fill="url(#external)"/><rect height="10" width="10" fill="url(#extra)"/><rect height="10" width="10" fill="url(#classed)"/><rect height="10" width="10" fill="url(#mixed)"/><rect height="10" width="10" fill="url(#both)"/><path stroke="red" d="M0 0h10"/><rect height="10" width="10" stroke="url(#styledStroke)"/><rect height="10" width="10" fill="teal"/><g style="filter:url(#blur)"><rect height="10" width="10" fill="url(#filtered)"/></g></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":false,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":false,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
@@ -406,7 +406,7 @@ Document[0,3437]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"cleanupSvgStructure":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"cleanupSvgStructure":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><linearGradient id="source"><stop stop-color="#0a141e"/></linearGradient><linearGradient id="inherits" xlink:href="#source" x1="0" x2="1"/><linearGradient id="stroke"><stop stop-color="red"/></linearGradient><linearGradient id="translucent"><stop stop-color="red" stop-opacity=".5"/></linearGradient><linearGradient id="context"><stop stop-color="currentColor"/></linearGradient><linearGradient id="two"><stop stop-color="red"/><stop stop-color="blue" offset="1"/></linearGradient><linearGradient id="used"><stop stop-color="red"/></linearGradient><linearGradient id="kept"><stop stop-color="olive"/></linearGradient><linearGradient id="chained" href="#inherits"/><linearGradient id="external" href="other.svg#two"/><linearGradient id="classed"><stop stop-color="red" class="c"/></linearGradient><linearGradient id="mixed"><stop style="stop-color:red;fill:blue"/></linearGradient><linearGradient id="both" href="#translucent" xlink:href="#translucent"/><linearGradient id="styledStroke"><stop stop-color="red"/></linearGradient><linearGradient id="filtered"><stop stop-color="red"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter><linearGradient id="extra"><stop stop-color="red"/><title>extra</title></linearGradient><rect height="10" width="10" fill="red"/><rect height="10" width="10" fill="red"/><rect height="10" width="10" fill="#0f0" stroke="blue"/><path stroke="blue" d="M0 0h10"/><rect height="10" width="10" fill="url(#inherits)"/><path stroke="blue" d="M0 0h10"/><rect height="10" width="10"/><path stroke="url(#stroke)" d="M0 0h10"/><rect height="10" width="10" fill="url(#stroke)"/><rect height="10" width="10" fill="url(#translucent)"/><rect height="10" width="10" fill="url(#context)" color="red"/><rect height="10" width="10" fill="url(#two)"/><rect height="10" width="10" fill="url(#used)"/><use href="#used"/><rect height="10" width="10" fill="url(#kept) red"/><rect height="10" width="10" fill="olive"/><rect height="10" width="10" fill="url(#chained)"/><rect height="10" width="10" fill="url(#external)"/><rect height="10" width="10" fill="url(#extra)"/><rect height="10" width="10" fill="url(#classed)"/><rect height="10" width="10" fill="url(#mixed)"/><rect height="10" width="10" fill="url(#both)"/><path stroke="red" d="M0 0h10"/><rect height="10" width="10" stroke="url(#styledStroke)"/><rect height="10" width="10" fill="teal"/><g style="filter:url(#blur)"><rect height="10" width="10" fill="url(#filtered)"/></g></svg>

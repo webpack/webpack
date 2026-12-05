@@ -84,7 +84,7 @@ Document[0,1197]
     childNodes[4]: Text[1190,1191] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="330" height="270">
@@ -107,7 +107,7 @@ Document[0,1197]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg height="270" width="330" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><text x="10" y="20">Local files</text><image x="10" y="30" height="50" width="150" xlink:href="raster.png"/><image x="10" y="90" height="50" width="150" xlink:href="./raster.png"/><image x="10" y="150" height="50" width="150" xlink:href="../unittests/raster.png"/><g transform="translate(160)"><text x="10" y="20">Local files (file: protocol)</text><image x="10" y="30" height="50" width="150" xlink:href="file:raster.png"/><image x="10" y="90" height="50" width="150" xlink:href="file:./raster.png"/><image x="10" y="150" height="50" width="150" xlink:href="file:../unittests/raster.png"/></g></svg>

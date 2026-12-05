@@ -61,7 +61,7 @@ Document[0,490]
     childNodes[16]: Text[482,483] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg>

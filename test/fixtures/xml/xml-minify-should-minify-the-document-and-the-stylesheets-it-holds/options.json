@@ -1,11 +1,9 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": "builtin"
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": {
 			"name": "builtin",

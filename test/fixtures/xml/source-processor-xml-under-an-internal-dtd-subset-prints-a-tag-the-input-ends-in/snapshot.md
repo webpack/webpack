@@ -17,13 +17,13 @@ Document[0,5]
 error[5,5]:eof-in-tag
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a/>
 ```
 
-## prints {"xml":true,"mode":"beautify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a></a>

@@ -13,7 +13,7 @@ Document[0,63]
   childNodes[1]: ProcessingInstruction[41,62] name="xml" value="version=\"1.0\""
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"/><?xml version="1.0"?>

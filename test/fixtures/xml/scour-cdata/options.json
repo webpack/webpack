@@ -1,17 +1,14 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"behavior": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": "builtin",
 		"behavior": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"sortAttributes": true,
 		"removeSvgMetadata": true,

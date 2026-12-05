@@ -55,7 +55,7 @@ Document[0,410]
     childNodes[18]: Text[402,403] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg>

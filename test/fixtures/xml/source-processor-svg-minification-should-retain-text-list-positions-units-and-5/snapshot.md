@@ -14,7 +14,7 @@ Document[0,67]
       attributes: Attribute[46,59] name="offset" value="01px" name[46,52] value[54,58]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><stop offset="01px"/></svg>

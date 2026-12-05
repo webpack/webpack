@@ -25,7 +25,7 @@ Document[0,177]
         childNodes: Text[156,159] value="102"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 10"><g id="g102"><rect x="0" y="0" width="29" height="10"/><text x="1" y="9">102</text></g></svg>

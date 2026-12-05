@@ -19,7 +19,7 @@ Document[0,100]
     childNodes[2]: Text[91,95] value="fx"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE a [<!ENTITY e "x">]><a b="1" c="2" d="">&lt;d&gt;fx</a>

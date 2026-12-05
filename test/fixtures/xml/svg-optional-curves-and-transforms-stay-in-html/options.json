@@ -1,5 +1,6 @@
 [
 	{
+		"xml": false,
 		"mode": "minify",
 		"shortenSvgPathData": true,
 		"convertSvgCurvesToArcs": true,

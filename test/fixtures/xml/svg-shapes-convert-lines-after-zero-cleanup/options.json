@@ -1,6 +1,5 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"sortAttributes": true,
 		"removeUnusedSvgNamespaces": true,
@@ -11,7 +10,6 @@
 		"convertSvgShapes": true
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"convertSvgShapes": true
 	}

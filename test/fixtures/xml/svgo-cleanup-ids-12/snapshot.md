@@ -38,7 +38,7 @@ Document[0,357]
     childNodes[8]: Text[349,350] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 230 120">
@@ -49,7 +49,7 @@ Document[0,357]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"convertSvgShapes":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"convertSvgShapes":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true}: code
 
 ```
 <svg viewBox="0 0 230 120" xmlns="http://www.w3.org/2000/svg"><circle id="garbage1" fill="red" cx="60" cy="60" r="50"/><path id="garbage2" fill="blue" d="M120 10H220V110H120z"/><view id="xyzgarbage1" viewBox="0 0 120 120"/><view id="xyzgarbage2" viewBox="110 0 120 120"/></svg>

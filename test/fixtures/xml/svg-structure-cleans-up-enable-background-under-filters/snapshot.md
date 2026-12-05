@@ -74,7 +74,7 @@ Document[0,782]
     childNodes[16]: Text[774,775] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="50" enable-background="new 0 0 100 50">
@@ -89,7 +89,7 @@ Document[0,782]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg width="100" height="50" xmlns="http://www.w3.org/2000/svg"><filter id="f"><feOffset dx="0" dy="5"/></filter><svg width="50" height="50" enable-background="new 0 0 100 50"><rect width="10" height="10"/></svg><mask width="100" height="50" enable-background="new" id="m"><rect width="1" height="1"/></mask><pattern width="100" height="50" enable-background="new" id="p"><rect width="1" height="1"/></pattern><mask width="100" enable-background="new 0 0 100 50" id="n"><rect width="1" height="1"/></mask><g enable-background="new 0 0 100 50" filter="url(#f)"><rect width="10" height="10"/></g><rect width="10" height="10" mask="url(#m)" fill="url(#p)"/><rect width="10" height="10" mask="url(#n)"/></svg>

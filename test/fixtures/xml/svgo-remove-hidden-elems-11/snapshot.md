@@ -37,7 +37,7 @@ Document[0,303]
     childNodes[6]: Text[295,296] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="480" height="360" xmlns="http://www.w3.org/2000/svg">
@@ -49,7 +49,7 @@ Document[0,303]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"sortAttributes":true}: code
 
 ```
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg"><clipPath id="opacityclip"><path d="M0 0h100v100H0z" opacity="0"/></clipPath><path d="M.5.5h99v99h-99" fill="red"/><path d="M0 0h100v100H0" fill="lime" clip-path="url(#opacityclip)"/></svg>

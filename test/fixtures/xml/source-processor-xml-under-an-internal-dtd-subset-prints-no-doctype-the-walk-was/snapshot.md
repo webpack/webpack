@@ -12,13 +12,13 @@ Document[0,16]
   childNodes[1]: Element[12,16] name="d" selfClosing name[13,14] content[16,16] startTag[12,16]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE d><d/>
 ```
 
-## prints {"xml":true,"mode":"minify","skip":{"doctype":true}}: code
+## prints {"mode":"minify","skip":{"doctype":true}}: code
 
 ```
 <d/>

@@ -19,7 +19,7 @@ attributes[0]: Attribute[66763,66771] name="b" value="2999" name[66763,66764] va
       attributes[1]: Attribute[66772,66781] name="c" value="2999x" name[66772,66773] value[66775,66780]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 length 66787, sha256 806447dbae2b38f0

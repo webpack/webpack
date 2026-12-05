@@ -13,7 +13,7 @@ Document[0,10]
     attributes[1]: Attribute[7,9] name="d" name[7,8] value[9,9]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a b="c" d=""/>

@@ -17,7 +17,7 @@ Document[0,5]
 warning[0,0]:unexpected-null-character
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a/>

@@ -17,7 +17,7 @@ Document[0,77]
     childNodes[2]: Element[62,70] name="empty" selfClosing name[63,68] content[70,70] startTag[62,70]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <root a="1"><child>text</child><empty/></root>

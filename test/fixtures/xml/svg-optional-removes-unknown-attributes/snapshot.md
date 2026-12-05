@@ -46,7 +46,7 @@ Document[0,482]
     childNodes[8]: Text[474,475] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://example.com/test" attr="val" test:attr="val" data-kept="1" role="img" aria-label="Kept">
@@ -57,19 +57,19 @@ Document[0,482]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeUnknownSvgAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeUnknownSvgAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://example.com/test" test:attr="val" data-kept="1" role="img" aria-label="Kept"><rect width="1" height="1" fill="red" stroke-width="2" vector-effect="non-scaling-stroke"/><unknown made-up="1"/><animate attributeName="x" from="0" to="1" dur="1s" fill="freeze"/><foreignObject width="1" height="1"><div xmlns="http://www.w3.org/1999/xhtml" made-up="1">kept</div></foreignObject></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeUnknownSvgAttributes":"unsafe"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeUnknownSvgAttributes":"unsafe"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://example.com/test" test:attr="val" data-kept="1" aria-label="Kept"><rect width="1" height="1" fill="red" stroke-width="2" vector-effect="non-scaling-stroke"/><unknown made-up="1"/><animate attributeName="x" from="0" to="1" dur="1s" fill="freeze"/><foreignObject width="1" height="1"><div xmlns="http://www.w3.org/1999/xhtml" made-up="1">kept</div></foreignObject></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true}: code
+## prints {"mode":"minify","collapseWhitespace":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://example.com/test" attr="val" test:attr="val" data-kept="1" role="img" aria-label="Kept"><rect width="1" height="1" fill="red" bogus="1" stroke-width="2" vector-effect="non-scaling-stroke"/><unknown made-up="1"/><animate attributeName="x" from="0" to="1" dur="1s" fill="freeze" whatever="1"/><foreignObject width="1" height="1"><div xmlns="http://www.w3.org/1999/xhtml" made-up="1">kept</div></foreignObject></svg>

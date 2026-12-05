@@ -17,13 +17,13 @@ Document[0,105]
       attributes[1]: Attribute[83,96] name="height" value="-2.5" name[83,89] value[91,95]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M.4.6l1.5 1.5"/><rect width="2.5" height="-2.5"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":0}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":0}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="m0 1"/><rect width="3" height="-3"/></svg>

@@ -63,7 +63,7 @@ Document[0,531]
     childNodes[12]: Text[523,524] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -82,7 +82,7 @@ Document[0,531]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><g id="test"><path fill-opacity=".5" d="M0 0h100v100H0z"/></g></defs><circle cx="60" cy="60" r="50" fill="none"/><circle cx="90" cy="90" r="50" fill="red" fill-opacity="0"/><circle cx="90" cy="60" r="50" fill-opacity="0" fill-rule="evenodd"/><circle cx="60" cy="60" r="50" fill="red" fill-opacity=".5"/><circle cx="60" cy="60" r="50" fill="none"/></svg>

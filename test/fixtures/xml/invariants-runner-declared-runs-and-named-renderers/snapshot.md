@@ -14,25 +14,25 @@ Document[0,47]
     childNodes[1]: Comment[30,41] value="keep"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg><style>a { b: c }</style></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","transforms":{"comments":{"regexp":"keep"}}}: code
+## prints {"mode":"minify","transforms":{"comments":{"regexp":"keep"}}}: code
 
 ```
 <svg><style>a { b: c }</style><!--keep--></svg>
 ```
 
-## prints {"xml":true,"skip":{"comments":true},"visit":true}: visits
+## prints {"skip":{"comments":true},"visit":true}: visits
 
 ```
 Document[0,0] Element(svg)[0,47] Element(style)[5,30] Text[12,22] /Text /Element /Element /Document
 ```
 
-## prints {"xml":true,"visit":{"fields":["name"],"at":[{"type":"Element","name":"style","do":"skipChildren"}]}}: visits
+## prints {"visit":{"fields":["name"],"at":[{"type":"Element","name":"style","do":"skipChildren"}]}}: visits
 
 ```
 Document[0,0] name=""

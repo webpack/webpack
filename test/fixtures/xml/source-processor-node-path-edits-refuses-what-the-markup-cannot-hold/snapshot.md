@@ -12,7 +12,7 @@ Document[0,18]
     childNodes: ProcessingInstruction[3,14] name="pi" value="data"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a><?pi data?></a>

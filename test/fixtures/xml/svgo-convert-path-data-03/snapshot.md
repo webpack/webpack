@@ -87,7 +87,7 @@ Document[0,1331]
     childNodes[44]: Text[1323,1324] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -121,7 +121,7 @@ Document[0,1331]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50m10 10"/><path d="M10 50l10 10"/><path d="M10 50l10-20 20 30"/><path d="M10 50l10-20 20 30"/><path d="M10 50c10-20 30 0 50 20-20-30-10-10 10 10"/><path d="M10 50c10-20 30 0 50 20-20-30-10-10 10 10"/><path d="M10 50c10-20 30 0 50 20s-30-40-20-20 20 20 40 50"/><path d="M10 50c10-20 30 0 50 20s-30-40-20-20 20 20 40 50"/><path d="M10 50q20 10 20 20 10 0 20 20"/><path d="M10 50q20 10 20 20 10 0 20 20"/><path d="M10 50q20 10 20 20t10 0 10 20"/><path d="M10 50q20 10 20 20t10 0 10 20"/><path d="M10 50a20 60 45 0130 20 30 50-30 1110 0"/><path d="M10 50a20 60 45 0130 20 30 50-30 1110 0"/><style>.marker-mid{marker-mid:url(#)}</style><path d="M0 0v5 5" class="marker-mid"/><path d="M0 0v5 5" marker-mid="url(#)"/><style>.linecap-round{stroke:#000;stroke-linecap:round}.linecap-butt{stroke:#000;stroke-linecap:butt}</style><path d="M0 0v0" stroke="#000" stroke-linecap="round"/><path d="M0 0v0" class="linecap-round"/><path d="M0 0v0" stroke="#000" stroke-linecap="butt"/><path d="M0 0v0" class="linecap-butt"/></svg>

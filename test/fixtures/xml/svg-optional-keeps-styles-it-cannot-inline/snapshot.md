@@ -28,7 +28,7 @@ Document[0,212]
     childNodes[6]: Text[204,205] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -41,7 +41,7 @@ Document[0,212]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.a:hover { fill: red } .b { fill: blue }</style><rect class="a b"/><svg><style>@media print { .c { fill: red } }</style><rect class="c"/></svg></svg>

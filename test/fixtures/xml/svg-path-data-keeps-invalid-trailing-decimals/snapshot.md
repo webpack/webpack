@@ -34,7 +34,7 @@ Document[0,301]
     childNodes[10]: Text[293,294] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
@@ -46,7 +46,7 @@ Document[0,301]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","shortenSvgPathData":true}: code
+## prints {"mode":"minify","shortenSvgPathData":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
@@ -58,7 +58,7 @@ Document[0,301]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","shortenSvgPathData":true,"svgPrecision":2}: code
+## prints {"mode":"minify","shortenSvgPathData":true,"svgPrecision":2}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
@@ -70,7 +70,7 @@ Document[0,301]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","shortenSvgPathData":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","shortenSvgPathData":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
@@ -82,7 +82,7 @@ Document[0,301]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","shortenSvgPathData":true,"removeOffCanvasSvgPaths":true}: code
+## prints {"mode":"minify","shortenSvgPathData":true,"removeOffCanvasSvgPaths":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">

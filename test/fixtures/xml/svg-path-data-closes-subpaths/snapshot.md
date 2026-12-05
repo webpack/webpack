@@ -152,7 +152,7 @@ Document[0,1494]
     childNodes[72]: Text[1486,1487] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -195,13 +195,13 @@ Document[0,1494]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50"/><path d="M10 50"/><path d="M0 0H10V10H0"/><path d="M0 0H10V10H0M20 0H30V10"/><path d="M0 0h10v10zl5 5 5-5"/><path d="M0 0h10v10M0 0l5 5 5-5"/><path d="M0 0h10v10"/><path d="M20 15"/><path d="M0 0h10v10m10-10h5v5"/><path d="M0 0h10v10H0z" stroke="red"/><path d="M0 0h10v10H0z" stroke="red" stroke-width="2"/><path d="M0 0h10v10 0" stroke="red"/><path d="M10 10h5" stroke="red"/><g stroke="red"><path d="M0 0h10v10H0z"/></g><path d="M0 0H10V10H0" stroke="none"/><path d="M0 0h10v10H0z" pointer-events="stroke"/><path d="M0 0H10V10H0" pointer-events="visiblePainted"/><path d="M0 0m10 10h5" fill="url(#paint)"/><g stroke="red"><path d="M10 10h20v20z" stroke=""/></g><g id="icon"><path d="M0 0h10v10H0z"/></g><path d="M16777216 0h1 1v10zm0 0m0 0m0 0m0 0m0 0"/><path d="M0 0h10v10H0z" id="named"/><path d="M0 0h10v10H0z" pathLength="10"/><path d="M0 0h10v10H0z" marker-start="url(#m)"/><path d="M0 0h10v10H0z" style="stroke:red"/><path d="M0 0h10v10H0z" style="stroke:var(--s)"/><path d="M0 0h10v10H0 x"/><path d="M.1.2h.3v.3H.1"/><path d="M6 6"/><path d="M8 8l1 1v1"/><path d="M6 6h.5" stroke="red"/><path d="M6 6h.5z" stroke="red"/><g filter="url(#f)"><path d="M6 6h.5"/></g><g mask="url(#m)"><path d="M6 6h.5"/></g><g clip-path="url(#c)"><path d="M6 6h.5"/></g><g style="opacity:.5"><path d="M6 6h.5"/></g></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":1}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":1}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="m10 50"/><path d="m10 50"/><path d="m0 0h10v10H0"/><path d="m0 0h10v10H0M20 0h10v10"/><path d="M0 0h10v10zl5 5 5-5"/><path d="m0 0h10v10M0 0l5 5 5-5"/><path d="m0 0h10v10"/><path d="m20 15"/><path d="m0 0h10v10M20 0h5v5"/><path d="M0 0h10v10H0z" stroke="red"/><path d="M0 0h10v10H0z" stroke="red" stroke-width="2"/><path d="M0 0h10v10h0" stroke="red"/><path d="m10 10h5" stroke="red"/><g stroke="red"><path d="M0 0h10v10H0z"/></g><path d="m0 0h10v10H0" stroke="none"/><path d="M0 0h10v10H0z" pointer-events="stroke"/><path d="m0 0h10v10H0" pointer-events="visiblePainted"/><path d="M0 0m10 10h5" fill="url(#paint)"/><g stroke="red"><path d="M10 10h20v20z" stroke=""/></g><g id="icon"><path d="M0 0h10v10H0z"/></g><path d="m16777216 0h1 1v10m-2-10"/><path d="M0 0h10v10H0z" id="named"/><path d="M0 0h10v10H0z" pathLength="10"/><path d="M0 0h10v10H0z" marker-start="url(#m)"/><path d="M0 0h10v10H0z" style="stroke:red"/><path d="M0 0h10v10H0z" style="stroke:var(--s)"/><path d="M0 0h10v10H0 x"/><path d="m.1.2h.3v.3H.1"/><path d="m6 6"/><path d="m8 8 1 1v1"/><path d="M6 6h.5" stroke="red"/><path d="M6 6h.5z" stroke="red"/><g filter="url(#f)"><path d="M6 6h.5"/></g><g mask="url(#m)"><path d="M6 6h.5"/></g><g clip-path="url(#c)"><path d="M6 6h.5"/></g><g style="opacity:.5"><path d="M6 6h.5"/></g></svg>

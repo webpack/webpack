@@ -16,7 +16,7 @@ Document[0,162]
     childNodes[3]: Text[142,156] value="<&"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><![CDATA[<<<<<<<<<<<<<<<<<<<<]]><metadata/>&lt;&amp;</svg>

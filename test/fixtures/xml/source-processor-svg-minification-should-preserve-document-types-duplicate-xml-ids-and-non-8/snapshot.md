@@ -14,7 +14,7 @@ Document[0,66]
       attributes: Attribute[48,58] name="id" value="alone" name[48,50] value[52,57]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><symbol id="alone"/></svg>

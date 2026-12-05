@@ -58,7 +58,7 @@ Document[0,665]
     childNodes[12]: Text[657,658] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -71,13 +71,13 @@ Document[0,665]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(10)"><path transform="translate(0e999)" d="M0 0h1"/><path transform="translate(0e999)" d="M0 0h2"/></g><g transform="translate(4e38)"><path transform="translate(1)" d="M0 0h1"/><path transform="translate(1)" d="M0 0h2"/></g><g transform="translate(10) translate(1e38)"><path d="M0 0h1"/><path d="M0 0h2"/></g><g transform="translate(10)"><path transform="translate(0e999)" d="M0 0h1"/></g><g transform="translate(0e999)"><path transform="translate(1)" d="M0 0h1"/></g><path transform="translate(10) translate(1e38)" d="M0 0h1"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(10)"><path transform="translate(0e999)" d="M0 0h1"/><path transform="translate(0e999)" d="M0 0h2"/></g><g transform="translate(4e38)"><path transform="translate(1)" d="M0 0h1"/><path transform="translate(1)" d="M0 0h2"/></g><g transform="translate(10) translate(1e38)"><path d="M0 0h1"/><path d="M0 0h2"/></g><g transform="translate(10)"><path transform="translate(0e999)" d="M0 0h1"/></g><g transform="translate(0e999)"><path transform="translate(1)" d="M0 0h1"/></g><path transform="translate(10) translate(1e38)" d="M0 0h1"/></svg>

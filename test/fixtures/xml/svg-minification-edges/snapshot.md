@@ -172,7 +172,7 @@ Document[0,1839]
     childNodes[53]: Text[1831,1832] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">

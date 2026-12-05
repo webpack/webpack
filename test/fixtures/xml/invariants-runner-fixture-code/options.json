@@ -1,6 +1,5 @@
 [
 	{
-		"xml": true,
 		"mode": "minify",
 		"renderEmbeddedSource": {
 			"fixture": "dropSpaces"
@@ -10,7 +9,6 @@
 		}
 	},
 	{
-		"xml": true,
 		"mode": "minify",
 		"visit": {
 			"fixture": "countElements"
@@ -20,7 +18,6 @@
 		}
 	},
 	{
-		"xml": true,
 		"visit": {
 			"fixture": "countElements"
 		}

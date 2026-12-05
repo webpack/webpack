@@ -16,7 +16,7 @@ Document[0,350]
     attributes[1]: Attribute[305,347] name="xmlns:xlink" value="http://www.w3.org/1999/xlink" name[305,316] value[318,346]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd" [

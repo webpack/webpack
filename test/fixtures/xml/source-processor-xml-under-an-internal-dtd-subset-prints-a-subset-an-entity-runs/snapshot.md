@@ -11,7 +11,7 @@ Document[0,43]
   childNodes: Doctype[0,43] name="d"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE d [<!ENTITY e "unterminated]><d/>

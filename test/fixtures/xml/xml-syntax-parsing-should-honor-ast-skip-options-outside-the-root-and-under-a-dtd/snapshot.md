@@ -19,7 +19,7 @@ Document[0,65]
     childNodes[5]: Text[59,60] value="d"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <r>a<style>b{}</style>

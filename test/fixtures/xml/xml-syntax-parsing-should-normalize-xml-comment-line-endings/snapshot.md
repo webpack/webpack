@@ -12,7 +12,7 @@ Document[0,26]
     childNodes: Comment[6,19] value="a\nb\nc"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <root/>

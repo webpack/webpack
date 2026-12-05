@@ -122,7 +122,7 @@ Document[0,1207]
     childNodes[60]: Text[1199,1200] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -159,7 +159,7 @@ Document[0,1207]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","removeOffCanvasSvgPaths":true}: code
+## prints {"mode":"minify","removeOffCanvasSvgPaths":true}: code
 
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">

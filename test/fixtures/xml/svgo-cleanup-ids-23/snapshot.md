@@ -30,7 +30,7 @@ Document[0,1031]
     childNodes[6]: Text[1023,1024] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -42,7 +42,7 @@ Document[0,1031]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><path d="M2.046875 0h8.5625c1.796875 0 3.125-.5 4.125-1.59375.9375-.984375 1.46875-2.328125 1.46875-3.8125 0-2.296875-1.046875-3.671875-3.46875-4.609375 1.75-.796875 2.625-2.171875 2.625-4.125 0-1.40625-.515625-2.609375-1.5-3.484375-1.015625-.90625-2.296875-1.328125-4.109375-1.328125h-7.703125zm2.421875-10.796875v-6.03125h4.6875c1.34375 0 2.109375.1875 2.75.6875.671875.515625 1.046875 1.296875 1.046875 2.328125 0 1.046875-.375 1.828125-1.046875 2.34375-.640625.5-1.40625.671875-2.75.671875zm0 8.671875v-6.53125h5.90625c2.125 0 3.40625 1.21875 3.40625 3.28125 0 2.015625-1.28125 3.25-3.40625 3.25zm0 0" id="uwu"/></defs><use href="#a" x="378" y="464"/><use href="#uwu" x="385" y="464"/></svg>

@@ -41,7 +41,7 @@ Document[0,350]
     childNodes[10]: Text[342,343] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -53,7 +53,7 @@ Document[0,350]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -65,7 +65,7 @@ Document[0,350]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -77,7 +77,7 @@ Document[0,350]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/embedded-stylesheet:"a { b : c }d { e : f } g > h { i : j } "

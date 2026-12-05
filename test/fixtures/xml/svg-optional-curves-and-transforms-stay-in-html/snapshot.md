@@ -15,13 +15,13 @@ Document[0,96]
       attributes[1]: Attribute[67,87] name="transform" value="scale(2)" name[67,76] value[78,86]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0C0 1 1 1 1 0" transform="scale(2)"/></svg>
 ```
 
-## prints {"mode":"minify","shortenSvgPathData":true,"convertSvgCurvesToArcs":true,"applySvgTransforms":true}: code
+## prints {"xml":false,"mode":"minify","shortenSvgPathData":true,"convertSvgCurvesToArcs":true,"applySvgTransforms":true}: code
 
 ```
 <svg xmlns=http://www.w3.org/2000/svg><path d="M0 0c0 1 1 1 1 0" transform=scale(2) /></svg>

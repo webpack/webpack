@@ -14,7 +14,7 @@ Document[0,74]
   childNodes[3]: ProcessingInstruction[66,74] name="done"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <?build mode="fast"?><root/><?done?>

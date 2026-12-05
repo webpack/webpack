@@ -15,13 +15,13 @@ Document[0,170]
     childNodes: Text[153,163] value="&&"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg xmlns="http://www.w3.org/2000/svg">&amp;&amp;</svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeXmlDoctype":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeXmlDoctype":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">&amp;&amp;</svg>

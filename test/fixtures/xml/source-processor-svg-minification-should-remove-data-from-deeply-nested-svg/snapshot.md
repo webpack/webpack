@@ -18,7 +18,7 @@ Document[0,42071]
                                                                                                                                                               childNodes: Text[18050,18054] value="data"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 length 42071, sha256 b7acc2f1b946fbb0

@@ -49,7 +49,7 @@ Document[0,431]
     childNodes[16]: Text[423,424] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://example.com/test">
@@ -64,13 +64,13 @@ Document[0,431]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeUnknownSvgElements":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeUnknownSvgElements":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://example.com/test"><test:test>text</test:test><g><rect width="1" height="1"/></g><switch><unknown/><rect width="1" height="1"/></switch><foreignObject width="1" height="1"><div xmlns="http://www.w3.org/1999/xhtml">kept</div></foreignObject><font><glyph/></font><feDropShadow/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true}: code
+## prints {"mode":"minify","collapseWhitespace":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://example.com/test"><test>text</test><test:test>text</test:test><unknown><rect width="1" height="1"/></unknown><g><widget/><rect width="1" height="1"/></g><switch><unknown/><rect width="1" height="1"/></switch><foreignObject width="1" height="1"><div xmlns="http://www.w3.org/1999/xhtml">kept</div></foreignObject><font><glyph/></font><feDropShadow/></svg>

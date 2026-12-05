@@ -39,7 +39,7 @@ Document[0,290]
     childNodes[8]: Text[282,283] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -56,7 +56,7 @@ Document[0,290]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true}: code
+## prints {"mode":"minify","collapseWhitespace":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><clipPath id="a"><path d="..."/></clipPath><path d="..."/><g clip-path="url(#a)"><path d="..." transform="scale(.2)"/></g><g mask="url(#a)"><path d="..." transform="scale(.2)"/></g></svg>

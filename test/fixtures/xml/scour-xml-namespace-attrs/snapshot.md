@@ -84,7 +84,7 @@ Document[0,1299]
     childNodes[10]: Text[1290,1292] value="\n\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256pt" height="3170.0000pt">
@@ -112,7 +112,7 @@ Document[0,1299]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256pt" height="3170.0000pt">
@@ -140,7 +140,7 @@ Document[0,1299]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg height="3170pt" width="256pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><linearGradient id="linearGradient841"><stop id="stop842" offset="0" style="stop-color:#0082ab;stop-opacity:1;"/><stop id="stop843" offset="1" style="stop-color:white;stop-opacity:0;"/></linearGradient><linearGradient id="linearGradient1657" x1=".5161857" x2=".5161857" xlink:href="#linearGradient841" y1=".16666391" y2=".91666669"/></defs><defs><linearGradient id="linearGradient841"><stop id="stop842" offset="0" style="stop-color:#0082ab;stop-opacity:1;"/><stop id="stop843" offset="1" style="stop-color:white;stop-opacity:0;"/></linearGradient><linearGradient id="linearGradient2465" x1="76.846634" x2="76.846633" xlink:href="#linearGradient841" y1="-7656.4473" y2="-7528.6605" gradientTransform="matrix(2.149642 0 0 .465194 -.130153 3495.428)" gradientUnits="userSpaceOnUse"/></defs><rect height="50" width="50" fill="url(#linearGradient841)"/><rect height="69.247704" width="319.89233" fill="url(#linearGradient1657)"/><rect height="69.247704" width="319.99103" fill="url(#linearGradient2465)"/></svg>
