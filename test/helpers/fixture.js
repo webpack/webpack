@@ -1697,15 +1697,8 @@ const SNAPSHOT_FILE = "snapshot.md";
  * @property {boolean} dirty whether the file must be written again
  */
 
-/**
- * What a test reaches of Jest's snapshot state for its own file.
- * @typedef {object} JestSnapshotCounters
- * @property {"all" | "new" | "none"} _updateSnapshot what `-u`, `--ci` or neither asks for
- * @property {number} added entries written for the first time
- * @property {number} matched entries matching their snapshot
- * @property {number} unmatched entries differing from their snapshot
- * @property {number} updated entries written again
- */
+/** @import { SnapshotState } from "jest-snapshot" */
+/** @typedef {"all" | "new" | "none"} JestSnapshotUpdate what `-u`, `--ci` or neither asks for */
 
 /** @type {Map<string, FixtureSnapshot>} */
 const fixtureSnapshots = new Map();
@@ -1788,7 +1781,7 @@ const fixtureSnapshotOf = (dir) => {
 /**
  * Jest's state for the running test: its name, its file's snapshot counters
  * and whether `-t` filters the tests.
- * @returns {{ testName: string, counters: JestSnapshotCounters, filtered: boolean }} that state
+ * @returns {{ testName: string, counters: SnapshotState, update: JestSnapshotUpdate, filtered: boolean }} that state
  */
 const jestState = () => {
 	// Read off the global Jest sets, as the tooling loads this file outside it.
@@ -1798,8 +1791,8 @@ const jestState = () => {
 		);
 	// `snapshotState` is Jest's own; `@jest/globals` leaves it out of the type.
 	const state =
-		/** @type {{ currentTestName?: string, snapshotState: unknown }} */ (
-			/** @type {unknown} */ (expect.getState())
+		/** @type {ReturnType<typeof expect.getState> & { snapshotState: SnapshotState }} */ (
+			expect.getState()
 		);
 	// WHY: jest-circus keeps `-t` on a state under a private symbol; a filtered
 	// run must keep the entries of the tests it skipped.
@@ -1810,13 +1803,15 @@ const jestState = () => {
 		circus === undefined
 			? undefined
 			: /** @type {{ testNamePattern?: RegExp | null, hasFocusedTests?: boolean }} */ (
-					/** @type {Record<symbol, unknown>} */ (
-						/** @type {unknown} */ (globalThis)
-					)[circus]
+					Reflect.get(globalThis, circus)
 				);
 	return {
 		testName: /** @type {string} */ (state.currentTestName),
-		counters: /** @type {JestSnapshotCounters} */ (state.snapshotState),
+		counters: state.snapshotState,
+		// a private field of jest-snapshot's, which nothing public tells
+		update: /** @type {JestSnapshotUpdate} */ (
+			Reflect.get(state.snapshotState, "_updateSnapshot")
+		),
 		filtered:
 			circusState !== undefined &&
 			(Boolean(circusState.testNamePattern) ||
@@ -1894,14 +1889,13 @@ const repeatsDefault = (snapshot, test, label, value) => {
  * @returns {void}
  */
 const snapshotEntries = (dir, entries) => {
-	const { testName, counters } = jestState();
+	const { testName, counters, update } = jestState();
 	const name = path.basename(dir);
 	const at = testName.indexOf(` ${name} `);
 	if (at === -1) throw new Error(`"${testName}" runs no test of ${name}`);
 	const test = testName.slice(at + name.length + 2);
 	const snapshot = fixtureSnapshotOf(dir);
 	snapshot.tests.add(test);
-	const update = counters._updateSnapshot;
 	/** @type {string[]} */
 	const failures = [];
 	for (const [label, value] of entries) {
@@ -1941,8 +1935,7 @@ const snapshotEntries = (dir, entries) => {
  * @returns {void}
  */
 const saveFixtureSnapshots = () => {
-	const { counters, filtered } = jestState();
-	const update = counters._updateSnapshot;
+	const { update, filtered } = jestState();
 	/** @type {string[]} */
 	const stale = [];
 	for (const snapshot of fixtureSnapshots.values()) {

@@ -17871,13 +17871,7 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 		Expression,
 		Set<DestructuringAssignmentProperty>
 	>;
-	currentTagData?:
-		| object
-		| ESMSettings
-		| ImportSettings
-		| CommonJsImportSettings
-		| TopLevelSymbol
-		| CompatibilitySettings;
+	currentTagData?: TagData;
 	magicCommentContext: ContextImport;
 
 	/**
@@ -21708,14 +21702,7 @@ declare interface LoaderContextUtils {
 	 */
 	createHash: (algorithm?: string | typeof Hash) => Hash;
 }
-
-/**
- * What a loader keeps between its pitch and normal phase. Open by default: a
- * loader stores whatever it likes, and reads it back without narrowing.
- */
-declare interface LoaderData {
-	[index: string]: unknown;
-}
+type LoaderData = exports.KnownLoaderData & { [index: string]: unknown };
 type LoaderDefinition<
 	OptionsType = {},
 	ContextAdditions = {}
@@ -28617,9 +28604,7 @@ declare class Parser<TModule extends NormalModule = NormalModule> {
 		source:
 			| string
 			| Buffer
-			| JsonObjectFs
-			| JsonValueFs[]
-			| { type: "Program"; comments?: CommentJavascriptParser[] },
+			| exports.KnownPreparsedAsts[keyof exports.KnownPreparsedAsts],
 		state: ParserState<NormalModule>
 	): ParserState<NormalModule>;
 
@@ -36903,25 +36888,14 @@ declare const TOMBSTONE: unique symbol;
 declare const TRANSITIVE_ONLY: unique symbol;
 type Tag<T = TagData> = symbol & { readonly __tagData?: T };
 type TagData =
-	| object
-	| ESMSettings
-	| ImportSettings
-	| CommonJsImportSettings
-	| TopLevelSymbol
-	| CompatibilitySettings;
+	object | exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes];
 
 /**
  * Defines the tag info type used by this module.
  */
 declare interface TagInfo {
 	tag: Tag<TagData>;
-	data?:
-		| object
-		| ESMSettings
-		| ImportSettings
-		| CommonJsImportSettings
-		| TopLevelSymbol
-		| CompatibilitySettings;
+	data?: TagData;
 	next?: TagInfo;
 }
 type Tail<T> = T extends readonly [infer _First, ...infer R] ? R : T;
@@ -39498,10 +39472,7 @@ declare namespace exports {
 		/**
 		 * the AST webpack should parse instead of the source
 		 */
-		webpackAST?:
-			| JsonObjectFs
-			| JsonValueFs[]
-			| { type: "Program"; comments?: CommentJavascriptParser[] };
+		webpackAST?: exports.KnownPreparsedAsts[keyof exports.KnownPreparsedAsts];
 	}
 
 	/**
@@ -40038,6 +40009,13 @@ declare namespace exports {
 	}
 
 	/**
+	 * What a loader keeps between its pitch and normal phase, by key. webpack keeps
+	 * none of its own, so it starts empty, which only an interface can be.
+	 * A loader types its own keys by declaration merging: `declare module "webpack" { interface KnownLoaderData { myKey?: MyType } }`.
+	 */
+	export interface KnownLoaderData {}
+
+	/**
 	 * Defines the known meta type used by this module.
 	 * A plugin types its own fields by declaration merging: `declare module "webpack" { interface KnownMeta { myField?: MyType } }`.
 	 */
@@ -40148,6 +40126,22 @@ declare namespace exports {
 		current: NormalModule;
 		compilation: Compilation;
 		options: WebpackOptionsNormalizedWithDefaults;
+	}
+
+	/**
+	 * The sources a loader can hand webpack already parsed, as `webpackAST`, by the parser that reads them.
+	 * A plugin adds its parser's by declaration merging: `declare module "webpack" { interface KnownPreparsedAsts { myParser: MyAst } }`.
+	 */
+	export interface KnownPreparsedAsts {
+		/**
+		 * the ESTree program `JavascriptParser` walks (acorn's included), with its comments
+		 */
+		javascript: { type: "Program"; comments?: CommentJavascriptParser[] };
+
+		/**
+		 * the data `JsonParser` reads
+		 */
+		json: JsonObjectFs | JsonValueFs[];
 	}
 
 	/**
@@ -40551,6 +40545,37 @@ declare namespace exports {
 	 */
 	export interface KnownSyncWasmModuleBuildMeta {
 		jsIncompatibleExports?: Record<string, string>;
+	}
+
+	/**
+	 * The data webpack's own plugins tag variables with, one property per kind of tag.
+	 * A plugin types its own tag data by declaration merging: `declare module "webpack" { interface KnownTagDataTypes { myTag: MyData } }`.
+	 */
+	export interface KnownTagDataTypes {
+		/**
+		 * settings of an ESM import binding
+		 */
+		esm: ESMSettings;
+
+		/**
+		 * settings of a binding of a dynamic `import()`
+		 */
+		import: ImportSettings;
+
+		/**
+		 * settings of a CommonJS `require` binding
+		 */
+		commonjsImport: CommonJsImportSettings;
+
+		/**
+		 * a top level declaration tracked by the inner graph
+		 */
+		topLevelSymbol: TopLevelSymbol;
+
+		/**
+		 * a declaration renamed to avoid a clash with webpack's runtime names
+		 */
+		compatibility: CompatibilitySettings;
 	}
 
 	/**
