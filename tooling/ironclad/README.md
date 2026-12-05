@@ -71,7 +71,10 @@ every `const`, `let` and `var`, and through one without `@mut`:
 - passing it to a `@borrowMut` parameter is Rust's "cannot borrow as mutable".
 
 So `/** @mut */ const b = a;` may write what `a` cannot, as `let mut b = a;`
-does. Each name a pattern binds is a binding of its own —
+does. `const b = a;` and `b = a;` **move** `a`'s value, as
+Rust's `let b = a;` does: reading `a` afterwards is a use after move, until `a`
+is given a value of its own again. Numbers, strings and functions are `Copy`.
+Ownership is judged per value, so a function called again starts afresh. Each name a pattern binds is a binding of its own —
 `const { list, /** @mut */ cache } = …` is Rust's `let (list, mut cache)`. Markers combine, in one comment or several: `/** @mut 'static */`,
 `/** @move */ /** @mut */`. A parameter is a binding too — Rust's `fn f(p: T)` — so writing it
 needs `@mut p` (or `@borrowMut p`) in the function's JSDoc, or `/** @mut */`
