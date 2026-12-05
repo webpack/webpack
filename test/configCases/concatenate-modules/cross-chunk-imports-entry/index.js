@@ -2,13 +2,16 @@ import { count, increment } from "./shared.js";
 import { base } from "./paths.js";
 import { viaOther } from "./initial/other.js";
 
+const value = "entry value";
+
 it("should share one instance of a module linked in the entry chunk", async () => {
 	expect(increment()).toBe(1);
 	expect(viaOther()).toBe(1);
 	expect(base()).toBe("string");
 	const page = await import(/* webpackChunkName: "page" */ "./page.js");
 	// the page reads the entry's own binding, so the count carries over
-	expect(page.run()).toEqual(["shared", 2, 2, "string"]);
+	expect(page.run()).toEqual(["shared", 2, 2, "string", "shared value"]);
+	expect(value).toBe("entry value");
 	expect(count).toBe(2);
 });
 
