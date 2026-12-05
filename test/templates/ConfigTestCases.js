@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { FileCacheOptions, Configuration, Compilation, Compiler, Stats, StatsError, StatsModule } from "../../" */
+/** @import { FileCacheOptions, Configuration, Compilation, Compiler, Stats, StatsCompilation, StatsError, StatsModule } from "../../" */
 /** @import { Args } from "../../lib/logging/Logger.js" */
 /** @import { LoggerConsole } from "../../lib/logging/createConsoleLogger.js" */
 /** @import { ModuleExports, ModuleScope, Target, TestConfig as RunnerTestConfig } from "../harness/runner/index.js" */
@@ -496,15 +496,20 @@ const describeCases = (config) => {
 											modules: true,
 											errorsCount: true
 										});
-									if (errorsCount === 0) {
+									// A configuration with errors is exempt; its error-free siblings are not.
+									const multi = Array.isArray(options);
+									if (multi || errorsCount === 0) {
 										const allModules = children
 											? children.reduce(
-													(all, { modules }) => [
-														...all,
-														.../** @type {StatsModule[]} */ (
-															modules || []
-														)
-													],
+													(all, child) =>
+														multi && child.errorsCount
+															? all
+															: [
+																	...all,
+																	.../** @type {StatsModule[]} */ (
+																		child.modules || []
+																	)
+																],
 													/** @type {StatsModule[]} */ (
 														modules || []
 													)
@@ -720,6 +725,8 @@ const describeCases = (config) => {
 
 								if (testConfig.noTests) return process.nextTick(done);
 								if (testConfig.beforeExecute) testConfig.beforeExecute();
+								/** @type {Set<number>} */
+								const bundled = new Set();
 								const { filesCount, results } = TestRunner.runBundles({
 									optionsArr,
 									outputDirectory,
@@ -742,15 +749,24 @@ const describeCases = (config) => {
 											);
 										}
 									},
-									getBundlePaths: (i, options) =>
-										/** @type {NonNullable<TestConfig["findBundle"]>} */ (
+									getBundlePaths: (i, options) => {
+										const paths = /** @type {NonNullable<TestConfig["findBundle"]>} */ (
 											testConfig.findBundle
-										)(i, options)
+										)(i, options);
+										if (paths) bundled.add(i);
+										return paths;
+									}
 								});
-								// give a free pass to compilation that generated an error
+								// A configuration that reported an error may emit no bundle.
+								const compilers = Array.isArray(options)
+									? /** @type {StatsCompilation[]} */ (jsonStats.children)
+									: [jsonStats];
 								if (
-									!(/** @type {StatsError[]} */ (jsonStats.errors).length) &&
-									filesCount !== optionsArr.length
+									optionsArr.some(
+										(_, i) =>
+											!bundled.has(i) &&
+											!(/** @type {StatsError[]} */ (compilers[i].errors).length)
+									)
 								) {
 									return done(
 										new Error(
