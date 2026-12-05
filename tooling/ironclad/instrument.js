@@ -712,6 +712,17 @@ const transform = (code, file) => {
 				);
 			}
 		}
+		// A `@mut this` method checks how it was reached: Rust's `&mut self`.
+		const contract = contracts.get(node.start);
+		if (
+			contract &&
+			contract.mutableSelf &&
+			node.type !== "ArrowFunctionExpression"
+		) {
+			statements.unshift(
+				`${RUNTIME_GLOBAL}.mutableSelf(this, ${JSON.stringify(contract.name)});`
+			);
+		}
 		if (statements.length === 0) return;
 		// Only a borrow has an end, so only then is the body wrapped to mark it.
 		const prologue = borrows
@@ -849,34 +860,41 @@ const transform = (code, file) => {
 			for (const argument of node.arguments) {
 				if (argument.type !== "Identifier") continue;
 				const id = bindingOf.get(/** @type {SourceNode} */ (argument).start);
-				if (id !== undefined)
+				if (id !== undefined) {
 					tagged.push([/** @type {SourceNode} */ (argument), id]);
+				}
 			}
-			if (tagged.length > 0) {
+			const callee = node.callee;
+			const method =
+				callee.type === "MemberExpression" &&
+				!callee.computed &&
+				callee.property.type === "Identifier"
+					? callee.property.name
+					: null;
+			const receiver =
+				method === null
+					? null
+					: /** @type {SourceNode} */ (
+							/** @type {import("estree").MemberExpression} */ (callee).object
+						);
+			const receiverId =
+				receiver === null ? undefined : immutableBase(receiver, site);
+			// The tags an immutable path puts on arguments and receiver last until the call returns.
+			if (tagged.length > 0 || receiverId !== undefined) {
 				surround(
 					call,
 					`${RUNTIME_GLOBAL}.called(${RUNTIME_GLOBAL}.mark(), `,
 					")"
 				);
-				for (const [argument, id] of tagged) {
-					surround(argument, `${RUNTIME_GLOBAL}.lent(`, `, ${id})`);
-				}
 			}
-			const callee = node.callee;
-			if (
-				callee.type !== "MemberExpression" ||
-				callee.computed ||
-				callee.property.type !== "Identifier"
-			) {
-				return;
+			for (const [argument, id] of tagged) {
+				surround(argument, `${RUNTIME_GLOBAL}.lent(`, `, ${id})`);
 			}
-			const receiver = /** @type {SourceNode} */ (callee.object);
-			const id = immutableBase(receiver, site);
-			if (id !== undefined) {
+			if (receiver !== null && receiverId !== undefined) {
 				surround(
 					receiver,
 					`${RUNTIME_GLOBAL}.via(`,
-					`, ${id}, ${JSON.stringify(callee.property.name)})`
+					`, ${receiverId}, ${JSON.stringify(method)})`
 				);
 			}
 		}
