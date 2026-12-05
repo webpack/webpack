@@ -1883,6 +1883,24 @@ const transform = (code, file) => {
 		},
 		[NodeType.AssignmentExpression]: (site) => {
 			const left = child(site, site.node, Field.left);
+			// Stored into a `'static` object, the value becomes `'static`.
+			if (
+				site.textOf(Part.operator) === "=" &&
+				site.type(left) === NodeType.MemberExpression
+			) {
+				const container = child(site, left, Field.object);
+				const type = site.type(container);
+				if (type === NodeType.Identifier || type === NodeType.ThisExpression) {
+					surround(
+						site,
+						child(site, site.node, Field.right),
+						`${RUNTIME_GLOBAL}.storedIn(${
+							type === NodeType.ThisExpression ? "this" : site.name(container)
+						}, `,
+						")"
+					);
+				}
+			}
 			// Reassigning a moved binding gives it a value of its own again.
 			if (site.type(left) === NodeType.Identifier) {
 				const movable = moves.assigned.get(site.start(left));
@@ -2167,7 +2185,9 @@ const main = async () => {
 			})}\n`
 		);
 	}
-	if (result.violations.length > 0) process.exitCode = 1;
+	if (result.violations.some((violation) => !runtime.isWarning(violation))) {
+		process.exitCode = 1;
+	}
 };
 
 module.exports = { install, transform };
