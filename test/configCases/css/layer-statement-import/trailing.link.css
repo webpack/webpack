@@ -1,0 +1,4 @@
+@import "./before-trailing.css";
+@layer t;
+@import url("https://example.com/remote.css");
+.trailer { color: green; }

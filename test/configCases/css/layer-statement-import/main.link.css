@@ -1,0 +1,4 @@
+@layer low, high;
+@import "./blue.css" layer(high);
+@import "./red.css" layer(low);
+.own { color: green; }
