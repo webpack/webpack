@@ -2,14 +2,14 @@
 
 exports[`ironclad 1`] = `
 "borrow-mut-through-shared/index.js
-  10:22  error  \`sortInPlace\` borrowed \`list\` 3 times while a conflicting borrow was live; \`@borrowMut\` must be the only borrow  conflicting-borrow
-  19:19  error  \`smallest\` wrote through \`list\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing  mutated-borrow
+  10:22  error[E0596]  \`sortInPlace\` borrowed \`list\` 3 times while a conflicting borrow was live; \`@borrowMut\` must be the only borrow  conflicting-borrow
+  19:19  error[E0596]  \`smallest\` wrote through \`list\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing  mutated-borrow
 
 ✖ 2 problems (2 errors, 0 warnings)
 
 --details
-conflicting borrow: 3 objects in 1 parameter
-mutated borrow: 3 objects in 1 parameter
+conflicting borrow [E0596]: 3 objects in 1 parameter
+mutated borrow [E0596]: 3 objects in 1 parameter
 
 function           parameter  kind        calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 10:22 sortInPlace  list       @borrowMut  3      3       0          -        3          0                -                    conflicting borrow

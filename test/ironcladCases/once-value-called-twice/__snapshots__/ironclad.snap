@@ -2,12 +2,12 @@
 
 exports[`ironclad 1`] = `
 "once-value-called-twice/index.js
-  12:37  error  a function of 3 allocated here was called 2 extra times, but \`@once\` lets it run at most once (Rust's \`FnOnce\`)  called-more-than-once
+  12:37  error[E0382]  a function of 3 allocated here was called 2 extra times, but \`@once\` lets it run at most once (Rust's \`FnOnce\`)  called-more-than-once
 
 ✖ 1 problem (1 error, 0 warnings)
 
 --details
-called more than once: 2 objects at 1 site
+called more than once [E0382]: 2 objects at 1 site
 
 function             parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 11:14 run            failed     move (default)  3      0       0          -        0          0                -                    released

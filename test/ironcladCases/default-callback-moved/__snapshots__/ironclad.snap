@@ -2,12 +2,12 @@
 
 exports[`ironclad 1`] = `
 "default-callback-moved/index.js
-  14:17  error  \`items.forEach callback\` took ownership of \`item\` 6 times while it was borrowed; a borrowed value cannot be moved  conflicting-borrow
+  14:17  error[E0507]  \`items.forEach callback\` took ownership of \`item\` 6 times while it was borrowed; a borrowed value cannot be moved  conflicting-borrow
 
 ✖ 1 problem (1 error, 0 warnings)
 
 --details
-conflicting borrow: 6 objects in 1 parameter
+conflicting borrow [E0507]: 6 objects in 1 parameter
 
 function                      parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 12:14 sum                     items      @borrow         3      9       0          0        0          0                -                    ended

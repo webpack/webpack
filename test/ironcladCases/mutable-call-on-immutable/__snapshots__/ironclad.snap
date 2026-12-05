@@ -2,13 +2,13 @@
 
 exports[`ironclad 1`] = `
 "mutable-call-on-immutable/index.js
-  29:2  error  \`countAfterPadding\` called \`pushChunk\`, which takes \`&mut self\`, 3 times through its \`&self\`; add \`@mut this\` to the JSDoc of \`countAfterPadding\`  mutable-call-on-immutable
-  37:9  error  \`group\` was used to call \`pushChunk\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless it says \`@mut\`                           mutable-call-on-immutable
+  29:2  error[E0596]  \`countAfterPadding\` called \`pushChunk\`, which takes \`&mut self\`, 3 times through its \`&self\`; add \`@mut this\` to the JSDoc of \`countAfterPadding\`            mutable-call-on-immutable
+  37:9  error[E0596]  \`group\` was used to call \`pushChunk\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const group\`  mutable-call-on-immutable
 
 ✖ 2 problems (2 errors, 0 warnings)
 
 --details
-mutable call on immutable: 6 objects at 2 bindings
+mutable call on immutable [E0596]: 6 objects at 2 bindings
 
 function         parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 14:12 pushChunk  chunk      move (default)  9      9       0          -        0          0                -                    released
