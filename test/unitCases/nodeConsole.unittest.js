@@ -113,8 +113,13 @@ describe("nodeConsole", () => {
 
 	it("keeps nothing per compiler once its status is cleared", () => {
 		const gc = /** @type {() => void} */ (globalThis.gc);
-		const stream = /** @type {Parameters<typeof nodeConsole>[0]["stream"]} */ (
-			/** @type {unknown} */ ({ write: () => true, columns: 80 })
+		const stream = Object.assign(
+			new Writable({
+				write(_chunk, _encoding, callback) {
+					callback();
+				}
+			}),
+			{ columns: 80 }
 		);
 		/**
 		 * @returns {number} heap bytes used after a collection
@@ -134,7 +139,9 @@ describe("nodeConsole", () => {
 						appendOnly: false,
 						stream,
 						// Only a key for the status state, as a closed compiler is.
-						compiler: /** @type {Compiler} */ (/** @type {unknown} */ ({}))
+						compiler: /** @type {Compiler} */ (
+							Object.create(Compiler.prototype)
+						)
 					}).status
 				);
 				status("[MyPlugin] working");
