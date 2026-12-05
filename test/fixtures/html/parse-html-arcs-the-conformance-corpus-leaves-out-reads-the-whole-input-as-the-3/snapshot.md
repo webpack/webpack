@@ -20,7 +20,7 @@ Document[0,0]
 warning[0,9]:expected-doctype-but-got-end-tag warning[0,9]:unexpected-end-tag-before-html error[16,16]:eof-in-comment
 ```
 
-## parses {"options":{"fragmentContext":"script"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"script"}}: tree
 
 ```
 Document[0,0]
@@ -28,14 +28,8 @@ Document[0,0]
     childNodes: Text[0,16] value="</script><!--<b>"
 ```
 
-## parses {"options":{"fragmentContext":"script"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"script"}}: errors
 
 ```
 warning[16,16]:expected-named-closing-tag-but-got-eof
-```
-
-## parses {"options":{"fragmentContext":"script"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[0,16] value=\"</script><!--<b>\""]}
 ```

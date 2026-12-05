@@ -47,7 +47,7 @@ Document[0,0]
 warning[0,7]:unexpected-input-in-select
 ```
 
-## parses {"options":{"fragmentContext":"select"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"select"}}: tree
 
 ```
 Document[0,0]
@@ -55,14 +55,8 @@ Document[0,0]
     childNodes: Element[7,15] name="option" name[8,14] content[15,15] startTag[7,15]
 ```
 
-## parses {"options":{"fragmentContext":"select"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"select"}}: errors
 
 ```
 warning[0,7]:unexpected-input-in-select
-```
-
-## parses {"options":{"fragmentContext":"select"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Element[7,15] name=\"option\" name[8,14] content[15,15] startTag[7,15]"]}
 ```

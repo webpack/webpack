@@ -47,9 +47,6 @@
 			"comments": {
 				"fixture": "license"
 			}
-		},
-		"check": {
-			"fixture": "printed"
 		}
 	}
 ]

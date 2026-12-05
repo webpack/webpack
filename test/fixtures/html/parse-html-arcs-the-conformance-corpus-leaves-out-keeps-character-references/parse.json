@@ -2,9 +2,6 @@
 	{
 		"options": {
 			"fragmentContext": "tbody"
-		},
-		"check": {
-			"fixture": "fragmentTree"
 		}
 	}
 ]

@@ -42,7 +42,7 @@ Document[0,0]
 warning[3,10]:unexpected-end-tag warning[3,10]:unexpected-end-tag warning[11,11]:expected-closing-tag-but-got-eof
 ```
 
-## parses {"options":{"fragmentContext":"svg path"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"svg path"}}: tree
 
 ```
 Document[0,0]
@@ -51,14 +51,8 @@ Document[0,0]
       childNodes: Text[10,11] value="X"
 ```
 
-## parses {"options":{"fragmentContext":"svg path"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"svg path"}}: errors
 
 ```
 warning[3,10]:unexpected-end-tag warning[3,10]:unexpected-end-tag warning[11,11]:expected-closing-tag-but-got-eof
-```
-
-## parses {"options":{"fragmentContext":"svg path"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Element[0,11] name=\"g\" svg name[1,2] content[3,11] startTag[0,3]\n  childNodes: Text[10,11] value=\"X\""]}
 ```

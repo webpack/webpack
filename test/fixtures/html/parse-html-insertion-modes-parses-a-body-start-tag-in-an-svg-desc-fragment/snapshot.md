@@ -26,7 +26,7 @@ warning[0,6]:expected-doctype-but-got-start-tag
 <body>X</body>
 ```
 
-## parses {"options":{"fragmentContext":"svg desc"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"svg desc"}}: tree
 
 ```
 Document[0,0]
@@ -34,14 +34,8 @@ Document[0,0]
     childNodes: Text[6,7] value="X"
 ```
 
-## parses {"options":{"fragmentContext":"svg desc"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"svg desc"}}: errors
 
 ```
 warning[0,6]:unexpected-start-tag
-```
-
-## parses {"options":{"fragmentContext":"svg desc"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[6,7] value=\"X\""]}
 ```

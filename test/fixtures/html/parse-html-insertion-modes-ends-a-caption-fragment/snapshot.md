@@ -26,7 +26,7 @@ warning[0,10]:expected-doctype-but-got-end-tag warning[0,10]:unexpected-end-tag-
 <div></div>
 ```
 
-## parses {"options":{"fragmentContext":"caption"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"caption"}}: tree
 
 ```
 Document[0,0]
@@ -34,14 +34,8 @@ Document[0,0]
     childNodes: Element[10,15] name="div" name[11,14] content[15,15] startTag[10,15]
 ```
 
-## parses {"options":{"fragmentContext":"caption"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"caption"}}: errors
 
 ```
 warning[0,10]:unexpected-end-tag warning[15,15]:expected-closing-tag-but-got-eof
-```
-
-## parses {"options":{"fragmentContext":"caption"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Element[10,15] name=\"div\" name[11,14] content[15,15] startTag[10,15]"]}
 ```

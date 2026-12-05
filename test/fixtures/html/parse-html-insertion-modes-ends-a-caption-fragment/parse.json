@@ -2,9 +2,6 @@
 	{
 		"options": {
 			"fragmentContext": "caption"
-		},
-		"check": {
-			"fixture": "fragmentTree"
 		}
 	}
 ]

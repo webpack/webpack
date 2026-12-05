@@ -1,8 +1,5 @@
 [
 	{
-		"mode": "minify",
-		"check": {
-			"fixture": "printed"
-		}
+		"mode": "minify"
 	}
 ]

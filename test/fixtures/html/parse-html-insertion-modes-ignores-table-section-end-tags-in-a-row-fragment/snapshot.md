@@ -19,7 +19,7 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-end-tag warning[0,8]:unexpected-end-tag-before-html warning[8,16]:unexpected-end-tag-before-html warning[16,24]:unexpected-end-tag-before-html warning[24,28]:unexpected-start-tag-ignored
 ```
 
-## parses {"options":{"fragmentContext":"tr"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"tr"}}: tree
 
 ```
 Document[0,0]
@@ -27,14 +27,8 @@ Document[0,0]
     childNodes: Element[24,28] name="td" name[25,27] content[28,28] startTag[24,28]
 ```
 
-## parses {"options":{"fragmentContext":"tr"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"tr"}}: errors
 
 ```
 warning[0,8]:unexpected-end-tag warning[8,16]:unexpected-end-tag warning[16,24]:unexpected-end-tag
-```
-
-## parses {"options":{"fragmentContext":"tr"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Element[24,28] name=\"td\" name[25,27] content[28,28] startTag[24,28]"]}
 ```

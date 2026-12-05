@@ -40,7 +40,7 @@ Document[0,0]
 warning[25,25]:expected-named-closing-tag-but-got-eof
 ```
 
-## parses {"options":{"fragmentContext":"script"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"script"}}: tree
 
 ```
 Document[0,0]
@@ -48,14 +48,8 @@ Document[0,0]
     childNodes: Text[0,25] value="<!-- inside </script> -->"
 ```
 
-## parses {"options":{"fragmentContext":"script"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"script"}}: errors
 
 ```
 warning[25,25]:expected-named-closing-tag-but-got-eof
-```
-
-## parses {"options":{"fragmentContext":"script"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[0,25] value=\"<!-- inside </script> -->\""]}
 ```

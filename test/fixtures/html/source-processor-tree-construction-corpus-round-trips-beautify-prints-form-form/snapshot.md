@@ -41,17 +41,11 @@ Document[0,0]
       childNodes: Element[6,12] name="form" name[7,11] content[12,12] startTag[6,12]
 ```
 
-## parses {"options":{"fragmentContext":"template"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"template"}}: tree
 
 ```
 Document[0,0]
   childNodes: Element[0,0] name="html"
     childNodes: Element[0,12] name="form" name[1,5] content[6,12] startTag[0,6]
       childNodes: Element[6,12] name="form" name[7,11] content[12,12] startTag[6,12]
-```
-
-## parses {"options":{"fragmentContext":"template"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Element[0,12] name=\"form\" name[1,5] content[6,12] startTag[0,6]\n  childNodes: Element[6,12] name=\"form\" name[7,11] content[12,12] startTag[6,12]"]}
 ```

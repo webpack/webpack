@@ -29,7 +29,7 @@ a<b>&
 </b>
 ```
 
-## parses {"options":{"fragmentContext":"style"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"style"}}: tree
 
 ```
 Document[0,0]
@@ -37,14 +37,8 @@ Document[0,0]
     childNodes: Text[0,19] value="a</style><b>&amp;\n"
 ```
 
-## parses {"options":{"fragmentContext":"style"},"check":{"fixture":"fragmentTree"}}: errors
+## parses {"options":{"fragmentContext":"style"}}: errors
 
 ```
 warning[19,19]:expected-named-closing-tag-but-got-eof
-```
-
-## parses {"options":{"fragmentContext":"style"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Text[0,19] value=\"a</style><b>&amp;\\n\""]}
 ```

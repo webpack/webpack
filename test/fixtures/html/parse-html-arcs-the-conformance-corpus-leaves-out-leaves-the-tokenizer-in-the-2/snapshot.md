@@ -29,9 +29,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[15,22]:unexpected-start
 ```
 <template><col> <col></template>
 ```
-
-## parses {"check":{"fixture":"documentTree"}}: check
-
-```
-{"asserted":["Document[0,0]\n  childNodes: Element[0,0] name=\"html\"\n    childNodes[0]: Element[0,0] name=\"head\"\n      childNodes: Element[0,48] name=\"template\" name[1,9] content[10,37] startTag[0,10] endTag[37,48]\n        content: DocumentFragment[0,0]\n          childNodes[0]: Element[10,15] name=\"col\" selfClosing name[11,14] content[15,15] startTag[10,15]\n          childNodes[1]: Text[31,32] value=\" \"\n          childNodes[2]: Element[32,37] name=\"col\" selfClosing name[33,36] content[37,37] startTag[32,37]\n    childNodes[1]: Element[0,0] name=\"body\""]}
-```

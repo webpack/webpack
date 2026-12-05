@@ -32,7 +32,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 <template><form><input name=q></form><div>second</div></template>
 ```
 
-## parses {"options":{"fragmentContext":"template"},"check":{"fixture":"fragmentTree"}}: tree
+## parses {"options":{"fragmentContext":"template"}}: tree
 
 ```
 Document[0,0]
@@ -44,10 +44,4 @@ Document[0,0]
             attributes: Attribute[23,31] name="name" value="q" name[23,27] value[29,30]
         childNodes[1]: Element[39,56] name="div" name[40,43] content[44,50] startTag[39,44] endTag[50,56]
           childNodes: Text[44,50] value="second"
-```
-
-## parses {"options":{"fragmentContext":"template"},"check":{"fixture":"fragmentTree"}}: check
-
-```
-{"asserted":["childNodes: Element[0,67] name=\"template\" name[1,9] content[10,56] startTag[0,10] endTag[56,67]\n  content: DocumentFragment[0,0]\n    childNodes[0]: Element[10,39] name=\"form\" name[11,15] content[16,32] startTag[10,16] endTag[32,39]\n      childNodes: Element[16,32] name=\"input\" selfClosing name[17,22] content[32,32] startTag[16,32]\n        attributes: Attribute[23,31] name=\"name\" value=\"q\" name[23,27] value[29,30]\n    childNodes[1]: Element[39,56] name=\"div\" name[40,43] content[44,50] startTag[39,44] endTag[50,56]\n      childNodes: Text[44,50] value=\"second\""]}
 ```

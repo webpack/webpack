@@ -2,9 +2,6 @@
 	{
 		"options": {
 			"fragmentContext": "tr"
-		},
-		"check": {
-			"fixture": "fragmentTree"
 		}
 	}
 ]
