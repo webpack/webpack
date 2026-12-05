@@ -52,6 +52,8 @@
  * @property {number} writes writes made through it
  * @property {number} rebinds times it was reassigned
  * @property {Map<string, number>} mutableCalls calls through it of `@mut this` methods, by method
+ * @property {number} writeSites places in the source that write through it, run or not
+ * @property {number} rebindSites places in the source that reassign it, run or not
  */
 
 /**
@@ -1303,9 +1305,22 @@ const defineBinding = (descriptor) => {
 		owner: descriptor.owner,
 		writes: 0,
 		rebinds: 0,
-		mutableCalls: new Map()
+		mutableCalls: new Map(),
+		writeSites: 0,
+		rebindSites: 0
 	});
 	return bindings.length - 1;
+};
+
+/**
+ * A place in the source that writes through, or reassigns, an immutable
+ * binding: rustc rejects it whether or not it ever runs.
+ * @param {number} id the binding
+ * @param {boolean} rebind whether it reassigns the binding rather than writes through it
+ */
+const noteWriteSite = (id, rebind) => {
+	if (rebind) bindings[id].rebindSites++;
+	else bindings[id].writeSites++;
 };
 
 /**
@@ -1845,7 +1860,8 @@ const violations = (baseline, stage) => {
 		// Writes count even through a binding a module made while loading.
 		for (const [id, binding] of bindings.entries()) {
 			const writes = binding.writes - (baseline.writes[id] || 0);
-			if (writes > 0) {
+			// A write no run reached is still one, as rustc checks every path.
+			if (writes > 0 || (binding.writes === 0 && binding.writeSites > 0)) {
 				found.push({
 					site: null,
 					binding,
@@ -1866,7 +1882,7 @@ const violations = (baseline, stage) => {
 				});
 			}
 			const rebinds = binding.rebinds - (baseline.rebinds[id] || 0);
-			if (rebinds > 0) {
+			if (rebinds > 0 || (binding.rebinds === 0 && binding.rebindSites > 0)) {
 				found.push({
 					site: null,
 					binding,
@@ -2481,6 +2497,13 @@ const describeViolation = ({
 };
 
 /**
+ * @param {number} count how often it ran
+ * @returns {string} `3 times`, or where it never ran
+ */
+const times = (count) =>
+	count === 0 ? "on a path no run reached" : plural(count, "time");
+
+/**
  * @param {Binding} binding the binding
  * @param {Rule} rule what broke
  * @param {number} count how often
@@ -2514,7 +2537,7 @@ const describeBinding = (binding, rule, count) => {
 				} is immutable unless it says \`@mut\`; ${fix}`;
 	}
 	if (binding.kind === "self") {
-		return `\`this\` was written through ${plural(count, "time")} in \`${
+		return `\`this\` was written through ${times(count)} in \`${
 			binding.owner
 		}\`, but a method may only write \`this\` as Rust's \`&mut self\`; add \`@mut this\` to the JSDoc of \`${
 			binding.owner
@@ -2529,14 +2552,12 @@ const describeBinding = (binding, rule, count) => {
 	}
 	switch (rule) {
 		case "mutated immutable":
-			return `${name} was written through ${plural(
-				count,
-				"time"
+			return `${name} was written through ${times(
+				count
 			)}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
 		case "reassigned immutable":
-			return `${name} was reassigned ${plural(
-				count,
-				"time"
+			return `${name} was reassigned ${times(
+				count
 			)}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
 		default:
 			return rule;
@@ -2631,6 +2652,7 @@ module.exports = {
 	moveFromThis,
 	moveOut,
 	mutableSelf,
+	noteWriteSite,
 	once,
 	onceSite,
 	outlived,
