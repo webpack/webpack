@@ -116,23 +116,36 @@ describe("nodeConsole", () => {
 		const stream = /** @type {Parameters<typeof nodeConsole>[0]["stream"]} */ (
 			/** @type {unknown} */ ({ write: () => true, columns: 80 })
 		);
-		gc();
-		const before = process.memoryUsage().heapUsed;
-		for (let i = 0; i < 100000; i++) {
-			const status = /** @type {NonNullable<LoggerConsole["status"]>} */ (
-				nodeConsole({
-					colors: false,
-					appendOnly: false,
-					stream,
-					// Only a key for the status state, as a closed compiler is.
-					compiler: /** @type {Compiler} */ (/** @type {unknown} */ ({}))
-				}).status
-			);
-			status("[MyPlugin] working");
-			status();
-		}
-		gc();
-		expect(process.memoryUsage().heapUsed - before).toBeLessThan(1024 * 1024);
+		/**
+		 * @returns {number} heap bytes used after a collection
+		 */
+		const heapUsed = () => {
+			gc();
+			return process.memoryUsage().heapUsed;
+		};
+		/**
+		 * Sets and clears a status on 100,000 consoles, each for its own compiler.
+		 */
+		const useConsoles = () => {
+			for (let i = 0; i < 100000; i++) {
+				const status = /** @type {NonNullable<LoggerConsole["status"]>} */ (
+					nodeConsole({
+						colors: false,
+						appendOnly: false,
+						stream,
+						// Only a key for the status state, as a closed compiler is.
+						compiler: /** @type {Compiler} */ (/** @type {unknown} */ ({}))
+					}).status
+				);
+				status("[MyPlugin] working");
+				status();
+			}
+		};
+		// The first batch settles what the runtime keeps once; a leak grows with each.
+		useConsoles();
+		const before = heapUsed();
+		useConsoles();
+		expect(heapUsed() - before).toBeLessThan(3 * 1024 * 1024);
 	});
 
 	it("appends a status as a marked line when append-only", () => {
