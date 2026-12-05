@@ -174,7 +174,10 @@ describe("ironclad/instrument", () => {
 				"}"
 			].join("\n")
 		);
-		expect(code).toContain("__ironclad.dropped(x * 2, x = void 0)");
+		// Dropped when the body ends, by a value or a throw.
+		expect(code).toContain(
+			"try { return ( x * 2); } finally { x = void 0; } }"
+		);
 		expect(code).toContain("{ let m; try { switch (");
 		expect(code).toContain("} } finally { m = void 0; } }");
 		expect(code).toMatch(
@@ -327,7 +330,7 @@ describe("ironclad/instrument", () => {
 	it("turns a concise arrow into a block that ends its borrows", () => {
 		const code = wrap("/** @borrow item */\nconst first = (item) => [item];");
 		expect(code).toMatch(
-			/\(item\) => \{ const __ironcladCall = __ironclad\.enter\(\); item = __ironclad\.borrow\(item, \d+, __ironcladCall\); try \{ return __ironclad\.returned\(\( __ironclad\.dropped\(__ironclad\.track\(\[item\], \d+\), item = void 0\)\), \d+, \[\]\); \} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}, \d+\)/
+			/\(item\) => \{ const __ironcladCall = __ironclad\.enter\(\); item = __ironclad\.borrow\(item, \d+, __ironcladCall\); try \{ try \{ return __ironclad\.returned\(\( __ironclad\.track\(\[item\], \d+\)\), \d+, \[\]\); \} finally \{ item = void 0; \} \} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}, \d+\)/
 		);
 		expect(() => {
 			parseProgram(code, 0, { sourceType: "script" });
@@ -394,7 +397,7 @@ describe("ironclad/instrument", () => {
 			"use((template) =>\n\t/** @type {{ get: () => number }} */ (template).get());"
 		);
 		expect(code).toMatch(
-			/\(template\) => \{ template = __ironclad\.take\(template, \d+\); return \(\n/
+			/\(template\) => \{ template = __ironclad\.take\(template, \d+\); try \{ return \(\n/
 		);
 		expect(() => {
 			parseProgram(code, 0, { sourceType: "script" });
