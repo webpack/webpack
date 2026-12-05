@@ -160,7 +160,7 @@ const keptByCustomMap = (offset) => {
 	};
 	const outer = () => {
 		const captured = offset + 1;
-		custom.map(() => captured);
+		custom.map(/** @move */ () => captured);
 	};
 	outer();
 	return kept[0]();
@@ -179,7 +179,7 @@ class Settings {
  */
 const capture = (value) => {
 	const own = value + 1;
-	return () => own;
+	return /** @move */ () => own;
 };
 
 module.exports.run = async () => {

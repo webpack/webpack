@@ -8,7 +8,7 @@ module.exports.run = () =>
 		for (let i = 0; i < 3; i++) {
 			/** @mut */
 			const state = { i };
-			setTimeout(() => {
+			setTimeout(/** @move */ () => {
 				state.i++;
 				if (--pending === 0) resolve();
 			}, 0);
