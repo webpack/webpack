@@ -16,10 +16,10 @@ function                      parameter  kind            calls  passed  unchecke
 binding    kind       writes  reassigned  verdict
 8:18 item  parameter  6       0           mutated immutable
 
-site   kind                     marker      allocated  alive after run  alive after dispose  verdict
-7:29   ArrayExpression          -           3          0                -                    freed
-7:30   ObjectExpression         -           3          0                -                    freed
-7:47   ObjectExpression         -           3          0                -                    freed
-8:17   ArrowFunctionExpression  -           3          0                -                    freed
-11:33  ArrowFunctionExpression  @borrowMut  3          0                -                    freed"
+site   kind                     marker  allocated  alive after run  alive after dispose  verdict
+7:29   ArrayExpression          -       3          0                -                    freed
+7:30   ObjectExpression         -       3          0                -                    freed
+7:47   ObjectExpression         -       3          0                -                    freed
+8:17   ArrowFunctionExpression  -       3          0                -                    freed
+11:33  ArrowFunctionExpression  -       3          0                -                    freed"
 `;

@@ -93,13 +93,14 @@ when passing by value, so `@move` fits both places:
  */
 ```
 
-| parameter    | Rust     | broken when                                                             |
-| ------------ | -------- | ----------------------------------------------------------------------- |
-| `@borrow`    | `&T`     | the function keeps it, writes to it at any depth, or it is mutably lent |
-| `@borrowMut` | `&mut T` | the function keeps it, or anyone else borrows it while it is lent       |
-| `@move`      | `T`      | still alive after the owner's `dispose()`, or moved while borrowed      |
-| `… 'static`  |          | may be kept                                                             |
-| `… 'a`       |          | may be kept when `@returns` names `'a`: it was handed back              |
+| parameter    | Rust     | broken when                                                                     |
+| ------------ | -------- | ------------------------------------------------------------------------------- |
+| `@borrow`    | `&T`     | the function keeps it, writes to it at any depth, or it is mutably lent         |
+| `@borrowMut` | `&mut T` | the function keeps it, or anyone else borrows it while it is lent               |
+| `@move`      | `T`      | still alive after the owner's `dispose()`, or moved while borrowed              |
+| `@once`      | `FnOnce` | called more than once per call — or, on a function value, more than once at all |
+| `… 'static`  |          | may be kept                                                                     |
+| `… 'a`       |          | may be kept when `@returns` names `'a`: it was handed back                      |
 
 A borrow lasts until the call returns, throws or — for an async function —
 settles, so two overlapping `update(state)` calls conflict just as `merge(x, x)`
