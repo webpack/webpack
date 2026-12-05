@@ -41,8 +41,8 @@ In order:
 6. **Drop at scope end** — done (README, Rules): each binding is set to
    `undefined` when its scope ends, so a throw in the run is a bug in this tool.
    The real build runs with it and its bundle stays byte-identical; in `lib/`, 53,784 of 69,189 bindings inside functions are dropped, 8,347 captured. Not yet:
-   - moving declarations to the top of the block loses the temporal dead zone;
-   - a closure that captures a binding keeps it, so its own bugs go unseen;
+   - a closure that captures a binding keeps it, unless it is passed straight
+     to a built-in callback method (in `lib/`, 365 bindings, 267 calls);
    - only borrows drop at their last use, and only where no loop reaches it
      again; owned values drop at the end of their scope, as in Rust;
    - a concise arrow skips its drop when its body throws.

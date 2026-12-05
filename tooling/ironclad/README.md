@@ -179,9 +179,15 @@ runs in `try { … } finally { a = b = void 0; }`, so a `return`, `break`,
 when it really ends. Its `let` and `const` are declared by `let` at the top of
 the block, so the `finally` sees them; a `switch` and a `for (let i …)` loop
 get a block of their own around them, and a concise arrow `(x) => f(x)` drops
-`x` once `f(x)` is evaluated. Kept are a binding a closure captures — a Rust
-`move` closure owns it —, function and class declarations (Rust's `fn` items)
-and the module's own bindings (`'static`). A borrow (`@b`, `@bm` or a result
+`x` once `f(x)` is evaluated. A read that may run before the moved declaration
+— earlier in its block, or in another `case` — checks it, and still throws a
+`ReferenceError`. A binding a closure captures is dropped only if each such
+closure is passed straight to a built-in callback method (`map`, `forEach`,
+`filter`, `reduce`, `sort`, …), which calls it before returning and keeps
+none; the call checks the method is the built-in, and if one is not, the scope
+keeps the binding, as a Rust `move` closure would own it. Function and class
+declarations (Rust's `fn` items) and the module's own bindings (`'static`) are
+kept. A borrow (`@b`, `@bm` or a result
 that borrows) is dropped right after its last use, as Rust's non-lexical
 lifetimes end it there, unless a loop reaches that use again or a closure
 captures it. Nothing outside a scope can reach what it dropped, so a run that

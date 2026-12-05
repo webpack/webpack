@@ -95,6 +95,74 @@ const countItems = (holder) => {
 	return count;
 };
 
+/**
+ * @returns {string} what reading a binding before its declaration threw
+ */
+const deadZone = () => {
+	try {
+		// eslint-disable-next-line no-use-before-define
+		return String(late);
+	} catch (err) {
+		return /** @type {Error} */ (err).name;
+	}
+	// eslint-disable-next-line no-unreachable
+	const late = 1;
+};
+
+/**
+ * @param {number} kind which case to enter
+ * @returns {string} what the other case's declaration left behind
+ */
+const switchDeadZone = (kind) => {
+	try {
+		switch (kind) {
+			case 1:
+				// eslint-disable-next-line no-case-declarations
+				const declared = 1;
+				return String(declared);
+			default:
+				// eslint-disable-next-line no-use-before-define
+				return String(declared);
+		}
+	} catch (err) {
+		return /** @type {Error} */ (err).name;
+	}
+};
+
+/**
+ * @param {number[]} list numbers
+ * @param {number} offset what to add, captured by built-in callbacks only
+ * @returns {number[]} the shifted numbers above the offset
+ */
+const shifted = (list, offset) => {
+	const extra = offset * 2;
+	return list.map((item) => item + extra).filter((item) => item > offset);
+};
+
+/**
+ * @param {number} offset what a kept callback captures
+ * @returns {number} what that callback returns once its scope has ended
+ */
+const keptByCustomMap = (offset) => {
+	/** @type {(() => number)[]} */
+	const kept = /** @mut */ [];
+	const custom = {
+		/**
+		 * @param {() => number} callback kept to be called later, as no built-in `map` would
+		 * @returns {void}
+		 */
+		map(callback) {
+			kept.push(callback);
+		}
+	};
+	const outer = () => {
+		const captured = offset + 1;
+		custom.map(() => captured);
+	};
+	outer();
+	return kept[0]();
+};
+
 class Settings {
 	static {
 		const base = 3;
@@ -119,9 +187,14 @@ module.exports.run = async () => {
 		capture(6)(),
 		double(7),
 		countItems({ items: [1, 2] }),
-		/** @type {{ base?: number }} */ (/** @type {unknown} */ (Settings)).base
+		/** @type {{ base?: number }} */ (/** @type {unknown} */ (Settings)).base,
+		deadZone(),
+		switchDeadZone(1),
+		switchDeadZone(2),
+		shifted([1, 2], 1).join(),
+		keptByCustomMap(8)
 	];
-	if (results.join(" ") !== "33.5 4,5 5 7 14 2 3") {
+	if (results.join(" ") !== "33.5 4,5 5 7 14 2 3 ReferenceError 1 ReferenceError 3,4 9") {
 		throw new Error(`unexpected ${results.join(" ")}`);
 	}
 };
