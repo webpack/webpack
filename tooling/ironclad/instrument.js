@@ -308,27 +308,6 @@ const baseOf = (site, node) => {
 };
 
 /**
- * @param {JavascriptPath} site the path
- * @param {number} node a member or call
- * @returns {boolean} true when some link of the chain is `?.`, whose short circuit a wrapper would break
- */
-const isOptionalChain = (site, node) => {
-	let current = node;
-	for (;;) {
-		const type = site.type(current);
-		if (type === NodeType.MemberExpression) {
-			if (site.flag(Flag.optional, current)) return true;
-			current = child(site, current, Field.object);
-		} else if (type === NodeType.CallExpression) {
-			if (site.flag(Flag.optional, current)) return true;
-			current = child(site, current, Field.callee);
-		} else {
-			return false;
-		}
-	}
-};
-
-/**
  * Each name a binding pattern declares: `a`, `{ a, b: [c] }`, `...rest`, `a = 1`.
  * @param {JavascriptPath} site the path
  * @param {number} pattern a pattern
@@ -441,7 +420,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {{ start: number, path: string }[]} owners each `x` it may borrow from, and the path
  * @property {string} text the borrowed expression as written
  * @property {number} end where the declaration or assignment ends, and the borrow begins
- * @property {number} call where the call starts, -1 for a `@b` declaration
+ * @property {string} call the call's range as `start:end`, empty for a `@b` declaration
  */
 
 /**
@@ -658,7 +637,7 @@ const resolveParameterReferences = (analysis, facts) => {
  * @typedef {object} BorrowRoles
  * @property {Map<number, { id: number, path: string }[]>} conflicts each owner reference while a borrow of it lives
  * @property {Map<number, number[]>} outlived each binding reference after an owner it may borrow went out of scope
- * @property {Map<number, { ids: number[], owners: string[] }>} results each call whose result may borrow its arguments, by where it starts
+ * @property {Map<string, { ids: number[], owners: string[] }>} results each call whose result may borrow its arguments, by its range
  */
 
 /**
@@ -735,7 +714,7 @@ const resolveBorrows = (code, analysis, facts, file) => {
 				line: location.line,
 				name: variable.name,
 				owner: owner.name,
-				result: borrow.call !== -1,
+				result: borrow.call !== "",
 				text: borrow.text
 			});
 			ids.push(id);
@@ -760,7 +739,7 @@ const resolveBorrows = (code, analysis, facts, file) => {
 				}
 			}
 		}
-		if (borrow.call !== -1 && ids.length > 0) {
+		if (borrow.call !== "" && ids.length > 0) {
 			roles.results.set(borrow.call, { ids, owners });
 		}
 	}
@@ -890,9 +869,13 @@ const transform = (code, file) => {
 	 * @param {number} end where the borrow begins
 	 */
 	const recordResult = (site, binding, value, end) => {
-		if (site.type(value) !== NodeType.CallExpression) return;
-		if (isOptionalChain(site, value)) return;
-		const owners = listOf(site, value, Field.arguments)
+		// `b = x?.f(a)` is the call inside its chain.
+		const call =
+			site.type(value) === NodeType.ChainExpression
+				? child(site, value, Field.expression)
+				: value;
+		if (site.type(call) !== NodeType.CallExpression) return;
+		const owners = listOf(site, call, Field.arguments)
 			.filter((argument) => site.type(argument) === NodeType.Identifier)
 			.map((argument) => ({ start: site.start(argument), path: "" }));
 		if (owners.length === 0) return;
@@ -900,7 +883,7 @@ const transform = (code, file) => {
 			owners,
 			text: site.source(value),
 			end,
-			call: site.start(value)
+			call: memberKey(site, call)
 		});
 	};
 	/**
@@ -908,14 +891,6 @@ const transform = (code, file) => {
 	 * @param {JavascriptPath} site path at a call
 	 */
 	const readArguments = (site) => {
-		// An optional chain's short circuit would not survive a wrapper.
-		const parent = site.parent;
-		if (
-			isOptionalChain(site, site.node) ||
-			(parent !== null && site.type(parent) === NodeType.ChainExpression)
-		) {
-			return;
-		}
 		for (const argument of listOf(site, site.node, Field.arguments)) {
 			if (site.type(argument) === NodeType.Identifier) {
 				facts.arguments.add(site.start(argument));
@@ -988,7 +963,7 @@ const transform = (code, file) => {
 								owners: [{ start: site.start(chain.base), path: chain.path }],
 								text: site.source(init),
 								end: site.end(declarator),
-								call: -1
+								call: ""
 							});
 						}
 						return;
@@ -1491,6 +1466,58 @@ const transform = (code, file) => {
 	};
 
 	/**
+	 * Whether wrapping `node` would cut it out of a `?.` chain: it holds a `?.`
+	 * link of its own and is not the chain's whole expression.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node a member, call or other expression
+	 * @param {number | null} parent the node holding it
+	 * @returns {boolean} true when a wrapper would break the chain's short circuit
+	 */
+	const cutsChain = (site, node, parent) => {
+		if (parent !== null && site.type(parent) === NodeType.ChainExpression) {
+			return false;
+		}
+		for (let current = node; ;) {
+			const type = site.type(current);
+			if (type === NodeType.MemberExpression) {
+				if (site.flag(Flag.optional, current)) return true;
+				current = child(site, current, Field.object);
+			} else if (type === NodeType.CallExpression) {
+				if (site.flag(Flag.optional, current)) return true;
+				current = child(site, current, Field.callee);
+			} else {
+				return false;
+			}
+		}
+	};
+
+	/**
+	 * The node to wrap for the call the walk is at: the `?.` chain it is the
+	 * spine of, else the call itself.
+	 * @param {JavascriptPath} site path at a call
+	 * @returns {number} the node
+	 */
+	const chainOf = (site) => {
+		let current = site.node;
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor) return site.node;
+			const type = site.type(ancestor);
+			if (type === NodeType.ChainExpression) return ancestor;
+			if (
+				(type === NodeType.MemberExpression &&
+					isIn(site, ancestor, Field.object, current)) ||
+				(type === NodeType.CallExpression &&
+					isIn(site, ancestor, Field.callee, current))
+			) {
+				current = ancestor;
+				continue;
+			}
+			return site.node;
+		}
+	};
+
+	/**
 	 * The member path used off the identifier the walk is at, and how.
 	 * @param {JavascriptPath} site path at an identifier
 	 * @returns {{ segments: string[], write: boolean, call: boolean }} the path, whether it is written, and whether its last member is called
@@ -1621,7 +1648,7 @@ const transform = (code, file) => {
 		[NodeType.MemberExpression]: (site) => {
 			const member = site.node;
 			const move = moves.fieldMoves.get(memberKey(site, member));
-			if (move === undefined) return;
+			if (move === undefined || cutsChain(site, member, site.parent)) return;
 			if (move.base === null) {
 				surround(
 					site,
@@ -1755,14 +1782,8 @@ const transform = (code, file) => {
 		},
 		[NodeType.CallExpression]: (site) => {
 			const call = site.node;
-			// An optional chain's short circuit would not survive a wrapper.
-			const parent = site.parent;
-			if (
-				isOptionalChain(site, call) ||
-				(parent !== null && site.type(parent) === NodeType.ChainExpression)
-			) {
-				return;
-			}
+			// What wraps the call: inside `a?.b()`, the whole chain, or its short circuit breaks.
+			const whole = chainOf(site);
 			/** @type {[number, number][]} */
 			const tagged = [];
 			for (const argument of listOf(site, call, Field.arguments)) {
@@ -1794,11 +1815,11 @@ const transform = (code, file) => {
 				listOf(site, call, Field.arguments).some((argument) =>
 					borrows.conflicts.has(site.start(argument))
 				);
-			const result = borrows.results.get(site.start(call));
+			const result = borrows.results.get(memberKey(site, call));
 			if (result !== undefined) {
 				surround(
 					site,
-					call,
+					whole,
 					`${RUNTIME_GLOBAL}.bindResult(`,
 					`, [${result.ids.join(", ")}], [${result.owners.join(", ")}])`
 				);
@@ -1812,7 +1833,7 @@ const transform = (code, file) => {
 			) {
 				surround(
 					site,
-					call,
+					whole,
 					`${RUNTIME_GLOBAL}.called(${RUNTIME_GLOBAL}.mark(), `,
 					")"
 				);
@@ -1820,7 +1841,11 @@ const transform = (code, file) => {
 			for (const [argument, id] of tagged) {
 				surround(site, argument, `${RUNTIME_GLOBAL}.lent(`, `, ${id})`);
 			}
-			if (receiver !== null && receiverId !== undefined) {
+			if (
+				receiver !== null &&
+				receiverId !== undefined &&
+				!cutsChain(site, receiver, callee)
+			) {
 				surround(
 					site,
 					receiver,
