@@ -1421,11 +1421,9 @@ const install = (directory) => {
 	const self = path.join(__dirname, path.sep);
 	// WHY: a CommonJS `require` hook, the only way to rewrite a module's source
 	// synchronously before Node compiles it on every supported Node version.
-	const extensions = /** @type {NodeJS.RequireExtensions} */ (
-		/** @type {{ _extensions: NodeJS.RequireExtensions }} */ (
-			/** @type {unknown} */ (Module)
-		)._extensions
-	);
+	const extensions = /** @type {{ _extensions: NodeJS.RequireExtensions }} */ (
+		/** @type {unknown} */ (Module)
+	)._extensions;
 	const original = extensions[".js"];
 	extensions[".js"] = (loaded, filename) => {
 		const inScope =

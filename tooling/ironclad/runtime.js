@@ -1061,9 +1061,12 @@ const once = (value, id) => {
 	if (typeof value !== "function") return value;
 	return /** @type {T} */ (
 		/** @type {unknown} */ (
-			countCalls(value, () => {
-				loans[id].extraCalls++;
-			})
+			countCalls(
+				/** @type {(...args: EXPECTED_ANY[]) => EXPECTED_ANY} */ (value),
+				() => {
+					loans[id].extraCalls++;
+				}
+			)
 		)
 	);
 };
