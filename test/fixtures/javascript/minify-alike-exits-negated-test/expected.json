@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(r){return r.error,r.pastDelay,null}(o),function(r,o){re",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]
