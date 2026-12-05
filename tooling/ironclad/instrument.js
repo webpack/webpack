@@ -469,6 +469,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {[number, number][]} loops where each loop starts and ends
  * @property {Map<number, number>} blockEnds where each node that can open a scope ends, by where it starts
  * @property {Map<number, number[]>} thisExpressions where each `this` starts, by the method it belongs to
+ * @property {Map<number, string>} callbacks each function passed straight to a built-in callback method, to that call's range
  */
 
 /**
@@ -855,35 +856,86 @@ const DROPPING_SCOPE_TYPES = new Set([
 	"class-static-block"
 ]);
 
+// Built-in methods that call their callback before they return and keep no
+// reference to it, so a closure passed to one cannot outlive its scope.
+const CALLBACK_METHODS = new Set([
+	"every",
+	"filter",
+	"find",
+	"findIndex",
+	"findLast",
+	"findLastIndex",
+	"flatMap",
+	"forEach",
+	"map",
+	"reduce",
+	"reduceRight",
+	"some",
+	"sort"
+]);
+
+/**
+ * @typedef {object} Drop
+ * @property {string[]} guards the ranges of the calls whose callbacks capture the binding: it is dropped only if each was the built-in
+ * @property {number[]} references where each reference to it starts
+ */
+
 /**
  * Rust drops a binding when its scope ends. The bindings set to `undefined`
- * there: no closure captures one, as a Rust `move` closure would own it, and
- * function and class declarations stay, as Rust's `fn` items are `'static`.
+ * there: a closure may capture one only if it is passed straight to a
+ * built-in callback method, so it cannot outlive the scope; function and
+ * class declarations stay, as Rust's `fn` items are `'static`.
  * @param {ScopeAnalysis} analysis its scopes, every binding's references recorded
  * @param {ProgramFacts} facts what the first pass read off the tree
- * @returns {Map<string, Set<string>>} the names each scope drops, keyed by `<type>@<start>`
+ * @returns {Map<string, Map<string, Drop>>} what each scope drops, keyed by `<type>@<start>`
  */
 const resolveDrops = (analysis, facts) => {
-	/** @type {Map<string, Set<string>>} */
+	/** @type {Map<string, Map<string, Drop>>} */
 	const drops = new Map();
 	for (const scope of scopesOf(analysis.globalScope)) {
 		if (!DROPPING_SCOPE_TYPES.has(scope.type)) continue;
-		/** @type {Set<string>} */
-		const names = new Set();
+		/** @type {Map<string, Drop>} */
+		const names = new Map();
 		for (const variable of scope.variables) {
 			if (
 				variable.identifiers.length === 0 ||
 				variable.identifiers.some(
 					(identifier) =>
 						scope.type !== "catch" && !facts.declared.has(identifier.start)
-				) ||
-				variable.references.some(
-					(reference) => reference.from.variableScope !== scope.variableScope
 				)
 			) {
 				continue;
 			}
-			names.add(variable.name);
+			/** @type {Set<string>} */
+			const guards = new Set();
+			let escapes = false;
+			for (const reference of variable.references) {
+				if (reference.from.variableScope === scope.variableScope) continue;
+				// The function, directly inside the binding's, that the reference sits in.
+				let inner = reference.from.variableScope;
+				while (
+					inner.upper !== null &&
+					inner.upper.variableScope !== scope.variableScope
+				) {
+					inner = inner.upper.variableScope;
+				}
+				const call = facts.callbacks.get(inner.blockStart);
+				if (call === undefined) {
+					escapes = true;
+					break;
+				}
+				guards.add(call);
+			}
+			if (escapes) continue;
+			const declaring = new Set(
+				variable.identifiers.map((identifier) => identifier.start)
+			);
+			names.set(variable.name, {
+				guards: [...guards],
+				references: variable.references
+					.map((reference) => reference.identifier.start)
+					.filter((start) => !declaring.has(start))
+			});
 		}
 		if (names.size > 0) drops.set(`${scope.type}@${scope.blockStart}`, names);
 	}
@@ -934,7 +986,8 @@ const transform = (code, file) => {
 		borrowDeclarations: new Map(),
 		loops: [],
 		blockEnds: new Map(),
-		thisExpressions: new Map()
+		thisExpressions: new Map(),
+		callbacks: new Map()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -1066,6 +1119,31 @@ const transform = (code, file) => {
 		}
 	};
 	/**
+	 * The node to wrap for the call the walk is at: the `?.` chain it is the
+	 * spine of, else the call itself.
+	 * @param {JavascriptPath} site path at a call
+	 * @returns {number} the node
+	 */
+	const chainOf = (site) => {
+		let current = site.node;
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor) return site.node;
+			const type = site.type(ancestor);
+			if (type === NodeType.ChainExpression) return ancestor;
+			if (
+				(type === NodeType.MemberExpression &&
+					isIn(site, ancestor, Field.object, current)) ||
+				(type === NodeType.CallExpression &&
+					isIn(site, ancestor, Field.callee, current))
+			) {
+				current = ancestor;
+				continue;
+			}
+			return site.node;
+		}
+	};
+	/**
 	 * `f(a)` and `new F(a)` move `a` into the callee, if it takes it by value.
 	 * @param {JavascriptPath} site path at a call
 	 */
@@ -1073,6 +1151,29 @@ const transform = (code, file) => {
 		for (const argument of listOf(site, site.node, Field.arguments)) {
 			if (site.type(argument) === NodeType.Identifier) {
 				facts.arguments.add(site.start(argument));
+			}
+		}
+		// `list.map(() => …)`: the closure ends with the call, if `map` is the built-in.
+		const callee = child(site, site.node, Field.callee);
+		if (
+			chainOf(site) !== site.node ||
+			site.type(callee) !== NodeType.MemberExpression ||
+			site.flag(Flag.computed, callee) ||
+			site.flag(Flag.optional, callee) ||
+			site.flag(Flag.optional) ||
+			site.type(child(site, callee, Field.object)) === NodeType.Super
+		) {
+			return;
+		}
+		const property = child(site, callee, Field.property);
+		if (!CALLBACK_METHODS.has(site.name(property))) return;
+		for (const argument of listOf(site, site.node, Field.arguments)) {
+			const type = site.type(argument);
+			if (
+				type === NodeType.ArrowFunctionExpression ||
+				type === NodeType.FunctionExpression
+			) {
+				facts.callbacks.set(site.start(argument), memberKey(site, site.node));
 			}
 		}
 	};
@@ -1237,7 +1338,7 @@ const transform = (code, file) => {
 	let borrows;
 	/** @type {Map<number, number[]>} */
 	let parameterReferences;
-	/** @type {Map<string, Set<string>>} */
+	/** @type {Map<string, Map<string, Drop>>} */
 	let drops = new Map();
 	try {
 		drops = resolveDrops(/** @type {ScopeAnalysis} */ (analysis), facts);
@@ -1709,32 +1810,6 @@ const transform = (code, file) => {
 	};
 
 	/**
-	 * The node to wrap for the call the walk is at: the `?.` chain it is the
-	 * spine of, else the call itself.
-	 * @param {JavascriptPath} site path at a call
-	 * @returns {number} the node
-	 */
-	const chainOf = (site) => {
-		let current = site.node;
-		for (let level = 0; ; level++) {
-			const ancestor = site.ancestor(level);
-			if (!ancestor) return site.node;
-			const type = site.type(ancestor);
-			if (type === NodeType.ChainExpression) return ancestor;
-			if (
-				(type === NodeType.MemberExpression &&
-					isIn(site, ancestor, Field.object, current)) ||
-				(type === NodeType.CallExpression &&
-					isIn(site, ancestor, Field.callee, current))
-			) {
-				current = ancestor;
-				continue;
-			}
-			return site.node;
-		}
-	};
-
-	/**
 	 * The member path used off the identifier the walk is at, and how.
 	 * @param {JavascriptPath} site path at an identifier
 	 * @returns {{ segments: string[], write: boolean, call: boolean }} the path, whether it is written, and whether its last member is called
@@ -1871,20 +1946,50 @@ const transform = (code, file) => {
 		);
 	};
 
+	// Where a closure capturing a binding is passed: the scopes whose flag says
+	// whether the method there was the built-in, keyed by the call's range.
+	/** @type {Map<string, string[]>} */
+	const guardFrames = new Map();
+	let frameCount = 0;
+	// References that may run before their binding's declaration: its name.
+	/** @type {Map<number, string>} */
+	const deadZone = new Map();
+
 	/**
 	 * Wraps a scope's code in `try { … } finally { a = b = void 0; }`: Rust's
-	 * drop at the end of a scope, on `return`, `break`, `continue` and `throw` alike.
+	 * drop at the end of a scope, on `return`, `break`, `continue` and `throw`
+	 * alike. A binding a callback captures drops only if no callback escaped.
 	 * @param {number} open where the scope's code starts
 	 * @param {number} close where it ends
-	 * @param {string[]} hoisted the names to declare in front of it
-	 * @param {Set<string>} dropped the names to drop
+	 * @param {string[]} hoisted the declarations to put in front of it
+	 * @param {Map<string, Drop>} dropped the names to drop
 	 * @param {[string, string]=} braces text around it all, for a body that is no block
 	 */
 	const dropAtEnd = (open, close, hoisted, dropped, braces = ["", ""]) => {
+		const plain = [...dropped.keys()].filter(
+			(name) => /** @type {Drop} */ (dropped.get(name)).guards.length === 0
+		);
+		const guarded = [...dropped.keys()].filter(
+			(name) => /** @type {Drop} */ (dropped.get(name)).guards.length > 0
+		);
+		const declarations = [...hoisted];
+		let ending = plain.length > 0 ? ` ${plain.join(" = ")} = void 0;` : "";
+		if (guarded.length > 0) {
+			const frame = `${RUNTIME_GLOBAL}Scope${frameCount++}`;
+			declarations.unshift(`${frame} = { escaped: false }`);
+			for (const name of guarded) {
+				for (const call of /** @type {Drop} */ (dropped.get(name)).guards) {
+					const frames = guardFrames.get(call);
+					if (frames === undefined) guardFrames.set(call, [frame]);
+					else if (!frames.includes(frame)) frames.push(frame);
+				}
+			}
+			ending += ` if (!${frame}.escaped) { ${guarded.join(" = ")} = void 0; }`;
+		}
 		const before = `${braces[0]}${
-			hoisted.length > 0 ? ` let ${hoisted.join(", ")};` : ""
+			declarations.length > 0 ? ` let ${declarations.join(", ")};` : ""
 		} try { `;
-		const after = ` } finally { ${[...dropped].join(" = ")} = void 0; }${braces[1]}`;
+		const after = ` } finally {${ending} }${braces[1]}`;
 		// In an empty block a closing at the same position would land first;
 		// after whatever else opens there, it drops once that has ended.
 		if (open === close) {
@@ -1920,13 +2025,16 @@ const transform = (code, file) => {
 
 	/**
 	 * Turns the scope's `let` and `const` statements into assignments, for
-	 * names declared at its top; one captured name keeps its whole statement.
+	 * names declared at its top; one name that escapes keeps its whole statement.
+	 * A name read before its declaration can run starts uninitialized, and those
+	 * reads check it, so they still throw a `ReferenceError`.
 	 * @param {JavascriptPath} site the path
 	 * @param {number[]} statements the scope's statements
-	 * @param {Set<string>} dropped the names to drop, less those kept
-	 * @returns {string[]} the names to declare at the top
+	 * @param {Map<string, Drop>} dropped the names to drop, less those kept
+	 * @param {Map<number, number>=} caseOf for a `switch`, the case each statement sits in, by its start
+	 * @returns {string[]} the declarations to put at the top
 	 */
-	const hoist = (site, statements, dropped) => {
+	const hoist = (site, statements, dropped, caseOf) => {
 		/** @type {string[]} */
 		const hoisted = [];
 		for (const statement of statements) {
@@ -1934,12 +2042,27 @@ const transform = (code, file) => {
 			const kind = /** @type {string} */ (site.textOf(Part.kind, statement));
 			if (kind === "var") continue;
 			const names = declaredNames(site, statement);
-			if (names.every((name) => dropped.has(name))) {
-				undeclare(site, statement, kind);
-				undeclared.add(site.start(statement));
-				hoisted.push(...names);
-			} else {
+			if (names.some((name) => !dropped.has(name))) {
 				for (const name of names) dropped.delete(name);
+				continue;
+			}
+			undeclare(site, statement, kind);
+			undeclared.add(site.start(statement));
+			const end = site.end(statement);
+			const switchCase =
+				caseOf === undefined ? undefined : caseOf.get(site.start(statement));
+			for (const name of names) {
+				// Only a later statement of the same block, or case, follows the declaration.
+				const early = /** @type {Drop} */ (dropped.get(name)).references.filter(
+					(start) =>
+						start < end ||
+						(switchCase !== undefined &&
+							(start < site.start(switchCase) || start >= site.end(switchCase)))
+				);
+				for (const start of early) deadZone.set(start, name);
+				hoisted.push(
+					early.length > 0 ? `${name} = ${RUNTIME_GLOBAL}.uninitialized` : name
+				);
 			}
 		}
 		return hoisted;
@@ -1947,13 +2070,13 @@ const transform = (code, file) => {
 
 	/**
 	 * @param {string[]} keys scopes, as `<type>@<start>`
-	 * @returns {Set<string>} the names they drop
+	 * @returns {Map<string, Drop>} the names they drop
 	 */
 	const droppedBy = (keys) => {
-		/** @type {Set<string>} */
-		const dropped = new Set();
+		/** @type {Map<string, Drop>} */
+		const dropped = new Map();
 		for (const key of keys) {
-			for (const name of drops.get(key) || []) dropped.add(name);
+			for (const [name, drop] of drops.get(key) || []) dropped.set(name, drop);
 		}
 		return dropped;
 	};
@@ -2032,12 +2155,20 @@ const transform = (code, file) => {
 	const dropSwitch = (site) => {
 		const dropped = droppedBy([`switch@${site.start()}`]);
 		if (dropped.size === 0) return;
+		/** @type {Map<number, number>} */
+		const caseOf = new Map();
+		for (const switchCase of listOf(site, site.node, Field.cases)) {
+			for (const statement of listOf(site, switchCase, Field.consequent)) {
+				caseOf.set(site.start(statement), switchCase);
+			}
+		}
 		const hoisted = hoist(
 			site,
 			listOf(site, site.node, Field.cases).flatMap((switchCase) =>
 				listOf(site, switchCase, Field.consequent)
 			),
-			dropped
+			dropped,
+			caseOf
 		);
 		if (dropped.size === 0) return;
 		const outer = labeled(site);
@@ -2073,10 +2204,15 @@ const transform = (code, file) => {
 		);
 		undeclared.add(start);
 		const outer = labeled(site);
-		dropAtEnd(site.start(outer), site.end(outer), declared, new Set(declared), [
-			"{",
-			" }"
-		]);
+		dropAtEnd(
+			site.start(outer),
+			site.end(outer),
+			declared,
+			new Map(
+				declared.map((name) => [name, /** @type {Drop} */ (names.get(name))])
+			),
+			["{", " }"]
+		);
 	};
 
 	/**
@@ -2105,10 +2241,46 @@ const transform = (code, file) => {
 			);
 		}
 		const body = child(site, site.node, Field.body);
-		dropAtEnd(site.start(body), site.end(body), [], new Set(declared), [
-			"{",
-			" }"
-		]);
+		dropAtEnd(
+			site.start(body),
+			site.end(body),
+			[],
+			new Map(
+				declared.map((name) => [name, /** @type {Drop} */ (names.get(name))])
+			),
+			["{", " }"]
+		);
+	};
+
+	/**
+	 * A reference that may run before its declaration: a read checks the
+	 * binding, and a write checks it before the assignment it sits in.
+	 * @param {JavascriptPath} site path at the identifier
+	 * @param {string} name its binding
+	 */
+	const checkInitialized = (site, name) => {
+		if (!facts.writes.has(site.start())) {
+			surround(
+				site,
+				site.node,
+				`(${RUNTIME_GLOBAL}.initialized(`,
+				`, ${JSON.stringify(name)}))`
+			);
+			return;
+		}
+		const check = `${RUNTIME_GLOBAL}.initialized(${name}, ${JSON.stringify(name)})`;
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor) return;
+			const type = site.type(ancestor);
+			if (
+				type === NodeType.AssignmentExpression ||
+				type === NodeType.UpdateExpression
+			) {
+				surround(site, ancestor, `(${check}, `, ")");
+				return;
+			}
+		}
 	};
 
 	/** @type {VisitorMap} */
@@ -2132,13 +2304,16 @@ const transform = (code, file) => {
 			lendParameters(site, depth);
 			// `(x) => f(x)` drops `x` once `f(x)` is evaluated.
 			const body = child(site, site.node, Field.body);
-			const names = drops.get(`function@${site.start()}`);
-			if (site.type(body) !== NodeType.BlockStatement && names) {
+			// A parameter a callback captures has no scope flag to wait on here.
+			const names = [...(drops.get(`function@${site.start()}`) || [])]
+				.filter(([, drop]) => drop.guards.length === 0)
+				.map(([name]) => name);
+			if (site.type(body) !== NodeType.BlockStatement && names.length > 0) {
 				surround(
 					site,
 					body,
 					`${RUNTIME_GLOBAL}.dropped(`,
-					`, ${[...names].join(" = ")} = void 0)`
+					`, ${names.join(" = ")} = void 0)`
 				);
 			}
 		},
@@ -2212,13 +2387,15 @@ const transform = (code, file) => {
 			const passes = moves.passes.get(start);
 			const use = moves.uses.get(start);
 			const lastUseOf = borrows.lastUses.get(start);
+			const uninitialized = deadZone.get(start);
 			if (
 				conflicts === undefined &&
 				outlived === undefined &&
 				move === undefined &&
 				use === undefined &&
 				passes === undefined &&
-				lastUseOf === undefined
+				lastUseOf === undefined &&
+				uninitialized === undefined
 			) {
 				return;
 			}
@@ -2228,9 +2405,10 @@ const transform = (code, file) => {
 			// A shorthand property's key sits where its value does, but is no read.
 			if (inProperty && isIn(site, parent, Field.key, identifier)) return;
 			// `{ a }` only reads `a` as its value, which has to be spelled out to wrap it.
-			if (inProperty && site.flag(Flag.shorthand, parent)) {
-				surround(site, identifier, `${site.name()}: `, "");
-			} else if (lastUseOf !== undefined) {
+			const shorthand = inProperty && site.flag(Flag.shorthand, parent);
+			if (shorthand) surround(site, identifier, `${site.name()}: `, "");
+			if (uninitialized !== undefined) checkInitialized(site, uninitialized);
+			if (lastUseOf !== undefined && !shorthand) {
 				// A `const` still declared as one cannot be dropped.
 				const declared = facts.declared.get(lastUseOf);
 				if (
@@ -2444,6 +2622,26 @@ const transform = (code, file) => {
 					`, ${receiverId}, ${JSON.stringify(method)})`
 				);
 			}
+		}
+	};
+	// `list.map(() => …)` with a capture to drop: was `map` the built-in? Inside
+	// the wrappers the call put around its receiver, outside its receiver's own.
+	const ownCall = /** @type {(site: JavascriptPath) => void} */ (
+		visitors[NodeType.CallExpression]
+	);
+	visitors[NodeType.CallExpression] = (site) => {
+		ownCall(site);
+		const frames = guardFrames.get(memberKey(site, site.node));
+		if (frames === undefined) return;
+		const member = child(site, site.node, Field.callee);
+		const method = site.name(child(site, member, Field.property));
+		for (const frame of frames) {
+			surround(
+				site,
+				child(site, member, Field.object),
+				`${RUNTIME_GLOBAL}.receiver(`,
+				`, ${JSON.stringify(method)}, ${frame})`
+			);
 		}
 	};
 	for (const type of OBJECT_SITE_TYPES) {
