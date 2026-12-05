@@ -6736,11 +6736,12 @@ declare class CssModulesPlugin {
 
 	/**
 	 * Marks an entrypoint as loaded by a page not in UTF-8, so its stylesheets
-	 * say they are UTF-8.
+	 * say they are UTF-8 where that page would read them otherwise.
 	 */
 	static markNonUtf8PageEntrypoint(
 		compilation: Compilation,
-		name: string
+		name: string,
+		utf16: boolean
 	): void;
 
 	/**
@@ -31108,9 +31109,9 @@ declare interface RenderContextCssModulesPlugin {
 	modules: CssModule[];
 
 	/**
-	 * whether to mark the chunk as UTF-8 for the page loading it
+	 * the encoding of a page not in UTF-8 loading the chunk, where one does
 	 */
-	utf8Charset?: boolean;
+	nonUtf8Page?: "other" | "utf-16";
 }
 
 /**

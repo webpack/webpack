@@ -127,7 +127,7 @@ or
 <p >Text</p>
 <p   >Text</p>
 
-<script src=\\"page2.js\\" charset=\\"utf-8\\" defer></script>
+<script src=\\"page2.js\\" defer></script>
 <script src=\\"page3.js\\"></script>
 
 <img src=\\"#hash\\" />

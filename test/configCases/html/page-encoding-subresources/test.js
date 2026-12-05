@@ -7,46 +7,63 @@ const path = require("path");
  */
 const read = (name) => fs.readFileSync(path.join(__dirname, name));
 
+/**
+ * @param {string} page the page
+ * @param {string} file the script it loads
+ * @returns {string} the tag loading it
+ */
+const tagOf = (page, file) => {
+	const tag = page.match(
+		new RegExp(
+			`<script[^>]*src="?[^" >]*\\b${file.replace(".", "\\.")}"?[^>]*>`
+		)
+	);
+	expect(tag).toBeTruthy();
+	return tag[0];
+};
+
+const CHARSET = /\bcharset="?utf-8"?/;
+const MINIFIED = __dirname.endsWith("min");
+
 // webpack writes scripts and stylesheets as UTF-8, and a page decodes a
-// classic script or a stylesheet in its own encoding unless told otherwise.
-it("should mark what an ISO-8859-1 page loads as UTF-8", () => {
+// classic script or a stylesheet in its own encoding unless told otherwise;
+// one in an ASCII-compatible encoding reads ASCII the same.
+it("should mark what an ISO-8859-1 page loads only where it holds non-ASCII", () => {
 	const page = read("latin1.html").toString("latin1");
 	expect(page).toContain("<title>café</title>");
-	expect(page).toMatch(/<script charset="?utf-8"? src="?[^" >]*latin1\.js"?>/);
-	expect(page).toMatch(
-		/<script charset="?utf-8"? src="?[^" >]*runtime-latin1-1\.js"?>/
-	);
+	expect(tagOf(page, "latin1.js")).toMatch(CHARSET);
+	expect(read("latin1.js").toString()).toContain("café");
+	// the runtime is ASCII
+	expect(tagOf(page, "runtime-latin1-1.js")).not.toMatch(/charset/);
 	// a tag naming its own charset keeps it alone
-	expect(page).toMatch(/<script charset="?utf-8"? src="?[^" >]*own\.js"?>/);
+	expect(tagOf(page, "own.js").match(/charset/g)).toHaveLength(1);
 	// an inline script that imports is moved to a file of its own
-	expect(page).toMatch(/<script src="?[^" >]*latin11\.js"? charset="?utf-8"?>/);
-	expect(page.match(/charset/g).length).toBe(5);
-	expect(read("latin11.js").toString()).toContain("caf\u00e9");
+	expect(tagOf(page, "latin11.js")).toMatch(CHARSET);
+	expect(read("latin11.js").toString()).toContain("café");
 	expect(read("latin1.css").toString()).toMatch(/^@charset "UTF-8";/);
-	expect(read("lazy-latin1_css.chunk.css").toString()).toMatch(
-		/^@charset "UTF-8";/
+	expect(read("lazy-latin1_css.chunk.css").toString()).not.toContain(
+		"@charset"
 	);
 });
 
-it("should mark what a UTF-16 page loads as UTF-8", () => {
+it("should mark everything a UTF-16 page loads", () => {
 	const bytes = read("utf16.html");
 	expect([bytes[0], bytes[1]]).toEqual([0xff, 0xfe]);
 	const page = bytes.toString("utf16le");
-	expect(page).toMatch(/<script charset="?utf-8"? src="?[^" >]*utf16\.js"?>/);
+	expect(tagOf(page, "utf16.js")).toMatch(CHARSET);
 	// a custom element runs nothing itself, so its chunks get real tags
-	expect(page).toMatch(
-		/<script src="?[^" >]*runtime-utf16-0\.js"? charset="?utf-8"?>/
-	);
+	expect(tagOf(page, "runtime-utf16-0.js")).toMatch(CHARSET);
 	expect(read("utf16.css").toString()).toMatch(/^@charset "UTF-8";/);
-	expect(read("lazy-utf16_css.chunk.css").toString()).toMatch(
-		/^@charset "UTF-8";/
-	);
+	// the CSS minifier keeps `@charset` only for non-ASCII text
+	const lazy = read("lazy-utf16_css.chunk.css").toString();
+	if (MINIFIED) expect(lazy).not.toContain("@charset");
+	else expect(lazy).toMatch(/^@charset "UTF-8";/);
 });
 
 it("should add nothing for a UTF-8 page", () => {
 	const page = read("utf8.html").toString();
-	expect(page).toMatch(/<script src="?[^" >]*utf8\.js"?>/);
-	expect(page.match(/charset/g).length).toBe(1);
+	expect(tagOf(page, "utf8.js")).not.toMatch(/charset/);
+	expect(tagOf(page, "runtime-utf8-1.js")).not.toMatch(/charset/);
 	expect(read("utf8.css").toString()).not.toContain("@charset");
 	expect(read("lazy-utf8_css.chunk.css").toString()).not.toContain("@charset");
 });
