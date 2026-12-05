@@ -40013,6 +40013,11 @@ declare namespace exports {
 		openAtEnd?: true;
 
 		/**
+		 * a `@layer` rule or a wrapping layer declares a cascade layer, so a layer statement can't move ahead of it
+		 */
+		declaresLayers?: true;
+
+		/**
 		 * every top-level rule is a `@layer` statement (or `@charset`) and nothing wraps them, so they may go ahead of an `@import`
 		 */
 		layerStatementsOnly?: true;

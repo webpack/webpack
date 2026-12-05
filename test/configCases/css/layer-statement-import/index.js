@@ -1,10 +1,11 @@
 import "./main.link.css";
 import "./between.link.css";
-import "./remote.link.css";
-import "./layered.link.css";
 import "./media.link.css";
 import "./wrapped.link.css";
 import "./trailing.link.css";
+import "./value.module.css";
+import "./escaped.link.css";
+import open from "./open.text.css";
 import text from "./statements.text.css";
 import sheet from "./statements.css-style-sheet.css";
 import "./statements.style.css";
@@ -26,11 +27,19 @@ it("should write a layer statement ahead of the rules its imports bring", () => 
 	);
 });
 
-it("should write a layer statement ahead of a remote import it precedes", () => {
-	expect(chunkCss).toMatch(
-		/^@layer r1, r2;\s*@import url\("https:\/\/example\.com\/remote\.css"\);\s*@layer foo\.a, foo\.b;\s*@import url\("https:\/\/example\.com\/lib\.css"\) layer\(foo\);/
+it("should keep a layer statement naming a CSS Modules value where it is written", () => {
+	expect(chunkCss).toMatch(/\.plain[^}]*\}\s*@layer base;\s*\.[\w-]*value/);
+	expect(chunkCss).not.toMatch(/base\./);
+});
+
+it("should keep a layer statement with escaped names in its layer", () => {
+	expect(chunkCss).toMatch(/@layer esc\s*\{\s*@layer a\\,b;\s*\}/);
+});
+
+it("should keep a remote import whole after a layer statement left open", () => {
+	expect(withoutComments(open)).toMatch(
+		/^@import url\("https:\/\/example\.com\/remote\.css"\);\s*@layer o/
 	);
-	expect(chunkCss.lastIndexOf("@import")).toBeLessThan(chunkCss.indexOf("{"));
 });
 
 it("should keep a layer statement after the rules written before it", () => {

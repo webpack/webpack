@@ -3,7 +3,7 @@
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration} */
-module.exports = {
+const base = {
 	target: "web",
 	mode: "development",
 	devtool: false,
@@ -36,3 +36,11 @@ module.exports = {
 		css: true
 	}
 };
+
+/** @type {Configuration[]} */
+module.exports = [
+	{ ...base, entry: "./index.js" },
+	{ ...base, entry: "./remote.js" },
+	{ ...base, entry: "./order.js" },
+	{ ...base, entry: "./layered.js" }
+];
