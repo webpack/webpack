@@ -41,11 +41,11 @@ In order:
 6. **Drop at scope end** — done (README, Rules): each binding is set to
    `undefined` when its scope ends, so a throw in the run is a bug in this tool.
    The real build runs with it and its bundle stays byte-identical; in `lib/`, 53,784 of 69,189 bindings inside functions are dropped, 8,347 captured. Not yet:
-   - a concise arrow body (`(p) => p.x`) drops nothing, nor does a `switch`, a
-     class static block or a `for (let i …)` head;
    - moving declarations to the top of the block loses the temporal dead zone;
-   - a closure that captures a binding keeps it, so its own bugs go unseen:
-     dropping at the last use, as Rust's non-lexical lifetimes, would see more.
+   - a closure that captures a binding keeps it, so its own bugs go unseen;
+   - only borrows drop at their last use, and only where no loop reaches it
+     again; owned values drop at the end of their scope, as in Rust;
+   - a concise arrow skips its drop when its body throws.
 
 Real build: `node tooling/ironclad/instrument.js --run <entry> --include lib`; the
 bundle it emits must stay byte-identical to an uninstrumented build. Tests:
