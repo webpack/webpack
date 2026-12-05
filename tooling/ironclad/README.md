@@ -173,6 +173,17 @@ most of itself during the first build — belongs to the module cache: an implic
 `--run` audits the entry's export — a function, or `{ run, dispose }` — prints
 its problems, and exits with `1` when a rule is broken.
 
+Every binding is dropped at the end of its scope, as in Rust: the scope's code
+runs in `try { … } finally { a = b = void 0; }`, so a `return`, `break`,
+`continue` or `throw` drops it too, and a generator or `async` function only
+when it really ends. Its `let` and `const` are declared by `let` at the top of
+the block, so the `finally` sees them. Kept are a binding a closure captures — a
+Rust `move` closure owns it —, function and class declarations (Rust's `fn`
+items), the module's own bindings (`'static`) and a `for (let i …; …; i++)`
+head, which each pass copies into the next. Nothing outside a scope can reach
+what it dropped, so a run that throws where the plain one did not is a bug in
+this tool.
+
 ## Lifetime cases
 
 `test/ironcladCases/<case>/index.js` exports `run()` and, when it owns
