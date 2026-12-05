@@ -65,5 +65,5 @@ if(x){if(true){b();c()}}else d();if(x){if(false){b()}else{c();e()}}else d();whil
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(x){b(),c()}else d();if(x){c(),e()}else d();while(x){b(),c()}
+if(x)b(),c();else d();x?(c(),e()):d();while(x)b(),c();
 ```
