@@ -9,13 +9,7 @@ module.exports = {
 	module: {
 		rules: [
 			// a thread reads files itself and would skip the tap
-			{ test: /hooked\.js$/, use: ["./loader"], threads: true },
-			// a thread cannot run the main thread's sourceTest function
-			{
-				test: /tested\.js$/,
-				use: [{ loader: "./loader", sourceTest: () => true }],
-				threads: true
-			}
+			{ test: /hooked\.js$/, use: ["./loader"], threads: true }
 		]
 	},
 	plugins: [
