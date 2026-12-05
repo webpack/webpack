@@ -6,6 +6,6 @@
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		const apply = require("./plugin");
-		apply(/** @mut */ { name: `compiler-${i}` });
+		apply({ name: `compiler-${i}` });
 	}
 };

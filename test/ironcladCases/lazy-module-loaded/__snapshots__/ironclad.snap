@@ -13,7 +13,7 @@ function                        parameter  kind        calls  passed  unchecked 
 plugin.js:14:19 module.exports  compiler   @borrowMut  3      3       0          -        0          0                -                    ended
 
 site             kind                     marker  allocated  alive after run  alive after dispose  verdict
-index.js:9:21    ObjectExpression         -       3          0                -                    freed
+index.js:9:9     ObjectExpression         -       3          0                -                    freed
 plugin.js:4:21   ArrayExpression          -       1          1                -                    loaded
 plugin.js:5:20   NewExpression            -       1          1                -                    loaded
 plugin.js:7:16   NewExpression            -       1          1                -                    loaded

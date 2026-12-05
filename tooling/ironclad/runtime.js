@@ -28,6 +28,8 @@
  * @property {number} loadFinalized of those, the ones the collector reclaimed
  * @property {number} promoted objects made during a run that became `'static`, stored into a `'static` container
  * @property {number} promotedFinalized of those, the ones the collector reclaimed
+ * @property {number} promotedTaken of those, the ones a parameter took by value first, reported as its move
+ * @property {number} promotedTakenFinalized of those, the ones the collector reclaimed
  * @property {number} acknowledged objects made during a run stored into a container declared `'static`, held on purpose
  * @property {number} acknowledgedFinalized of those, the ones the collector reclaimed
  */
@@ -215,6 +217,9 @@ const loanRegistry = new Registry((id) => {
 const promotedRegistry = new Registry((id) => {
 	sites[id].promotedFinalized++;
 });
+const promotedTakenRegistry = new Registry((id) => {
+	sites[id].promotedTakenFinalized++;
+});
 const acknowledgedRegistry = new Registry((id) => {
 	sites[id].acknowledgedFinalized++;
 });
@@ -232,6 +237,9 @@ const loanOf = new WeakMap();
 // What each borrowed proxy stands in for, so identity sees through it, as `&T`'s does.
 /** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT>} */
 const targetOf = new WeakMap();
+// Objects a parameter took by value: their release is that parameter's to report.
+/** @type {WeakSet<EXPECTED_OBJECT>} */
+const takenByCallee = new WeakSet();
 
 /**
  * A value as identity sees it: a borrow is the object it borrows.
@@ -278,6 +286,8 @@ const defineSite = (descriptor) => {
 		loadFinalized: 0,
 		promoted: 0,
 		promotedFinalized: 0,
+		promotedTaken: 0,
+		promotedTakenFinalized: 0,
 		acknowledged: 0,
 		acknowledgedFinalized: 0
 	});
@@ -511,8 +521,15 @@ const promote = (value, acknowledged) => {
 	while (pending.length > 0) {
 		const current = pending.pop();
 		if (!isObject(current) || staticObjects.has(current)) continue;
-		// A borrow stored away is a kept borrow, reported as such.
-		if (lentBy.has(current)) continue;
+		if (lentBy.has(current)) {
+			// A `'static` borrow may be kept for good: what it stands for is.
+			const loan = loans[/** @type {number} */ (loanOf.get(current))];
+			if (loan !== undefined && loan.lifetime === STATIC_LIFETIME) {
+				pending.push(targetOf.get(current));
+			}
+			// Any other borrow stored away is a kept borrow, reported as such.
+			continue;
+		}
 		staticObjects.add(current);
 		const id = siteOf.get(current);
 		if (acknowledged) {
@@ -524,6 +541,10 @@ const promote = (value, acknowledged) => {
 		} else if (id !== undefined) {
 			sites[id].promoted++;
 			promotedRegistry.register(current, id);
+			if (takenByCallee.has(current)) {
+				sites[id].promotedTaken++;
+				promotedTakenRegistry.register(current, id);
+			}
 			if (typeof current === "object") {
 				// What it holds already is reported with it as held by static.
 				heldBefore.set(current, countStrings(current));
@@ -1985,6 +2006,7 @@ const take = (value, id) => {
 	}
 	loan.lent++;
 	loanRegistry.register(object, id);
+	takenByCallee.add(object);
 	return value;
 };
 
@@ -2349,17 +2371,28 @@ const violations = (baseline, stage) => {
 		// What a `'static` container holds is no leak in Rust: a warning, to keep it visible.
 		const heldByStatic = site.promoted - site.promotedFinalized;
 		const heldOnPurpose = site.acknowledged - site.acknowledgedFinalized;
-		// A `@move` value still owes its release, wherever it is held.
 		const survived =
 			site.allocated -
 			site.finalized -
-			(site.declared === "move" ? 0 : heldByStatic + heldOnPurpose) -
+			heldByStatic -
+			heldOnPurpose -
 			(site.loadAllocated - site.loadFinalized);
-		if (
-			heldByStatic > 0 &&
-			site.lifetime !== STATIC_LIFETIME &&
-			site.declared !== "move"
-		) {
+		// `push`, `set` and `add` take their value by value, as Rust's
+		// `Vec::push(T)` does: once the owner is disposed, it must let go of it.
+		// After dispose, what a parameter took is reported as that parameter's move.
+		const unreleased =
+			heldByStatic - (site.promotedTaken - site.promotedTakenFinalized);
+		if (stage === "disposed") {
+			if (unreleased > 0 && site.lifetime !== STATIC_LIFETIME) {
+				found.push({
+					site,
+					binding: null,
+					loan: null,
+					rule: "unreleased move",
+					objects: unreleased
+				});
+			}
+		} else if (heldByStatic > 0 && site.lifetime !== STATIC_LIFETIME) {
 			found.push({
 				site,
 				binding: null,
@@ -2368,19 +2401,16 @@ const violations = (baseline, stage) => {
 				objects: heldByStatic
 			});
 		}
-		/** @type {Rule | null} */
-		let rule = null;
-		let objects = survived;
-		if (site.lifetime === STATIC_LIFETIME) {
-			rule = "freed static";
-			objects = site.finalized;
-		} else if (site.declared === "move") {
-			if (stage === "disposed") rule = "unreleased move";
-		} else {
-			rule = "leak";
-		}
-		if (rule !== null && objects > 0) {
-			found.push({ site, binding: null, loan: null, rule, objects });
+		const declaredStatic = site.lifetime === STATIC_LIFETIME;
+		const objects = declaredStatic ? site.finalized : survived;
+		if (objects > 0) {
+			found.push({
+				site,
+				binding: null,
+				loan: null,
+				rule: declaredStatic ? "freed static" : "leak",
+				objects
+			});
 		}
 	}
 	return found;
@@ -2938,7 +2968,13 @@ const describeViolation = ({
 				"object"
 			)} ${where} outlived the run, held by a closure, timer, listener or native code rather than a module-level container; release ${
 				objects === 1 ? "it" : "them"
-			}, or mark the value \`@move\` or \`'static\``;
+			}, declare what keeps ${
+				objects === 1 ? "it" : "them"
+			} \`/** 'static */\`, or take ${
+				objects === 1 ? "it" : "them"
+			} with \`@move\` where ${
+				objects === 1 ? "it is" : "they are"
+			} handed over`;
 		case "unreleased move":
 			return `${plural(objects, "object")} ${where} ${
 				objects === 1 ? "was" : "were"

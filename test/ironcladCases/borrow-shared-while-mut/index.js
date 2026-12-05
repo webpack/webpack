@@ -23,7 +23,8 @@ const update = (state, report) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		const state = /** @mut */ { count: 0 };
+		/** @mut */
+		const state = { count: 0 };
 		update(state, () => describe(state));
 	}
 };

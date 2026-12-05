@@ -2,9 +2,9 @@
 
 exports[`ironclad 1`] = `
 "held-by-static-cache/index.js
-  14:17  warning  the module-level container allocated here gained 3 strings (15 characters) during the run; Rust allows a \`static\` cache, but nothing ever lets them go — declare it \`/** 'static */\` if that is intended         strings-held-by-static
-  14:17  warning  1 object of 1 allocated here is held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets it go — declare the container \`/** 'static */\` if that is intended      held-by-static
-  17:30  warning  3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go — declare the container \`/** 'static */\` if that is intended  held-by-static
+  15:17  warning  the module-level container allocated here gained 3 strings (15 characters) during the run; Rust allows a \`static\` cache, but nothing ever lets them go — declare it \`/** 'static */\` if that is intended         strings-held-by-static
+  15:17  warning  1 object of 1 allocated here is held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets it go — declare the container \`/** 'static */\` if that is intended      held-by-static
+  18:30  warning  3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go — declare the container \`/** 'static */\` if that is intended  held-by-static
 
 ✖ 3 problems (0 errors, 3 warnings)
 
@@ -13,8 +13,8 @@ strings held by static: 3 strings at 1 site
 held by static: 4 objects at 2 sites
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
-14:17  NewExpression     -       1          1                -                    strings held by static, held by static
-17:30  ObjectExpression  -       3          3                -                    held by static
-18:13  ObjectExpression  -       3          0                -                    freed
-18:27  ObjectExpression  -       3          0                -                    freed"
+15:17  NewExpression     -       1          1                -                    strings held by static, held by static
+18:30  ObjectExpression  -       3          3                -                    held by static
+19:13  ObjectExpression  -       3          0                -                    freed
+19:27  ObjectExpression  -       3          0                -                    freed"
 `;

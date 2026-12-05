@@ -2,7 +2,8 @@
 
 // Rust's `fn first<'a>(items: &'a [T]) -> &'a T`: what comes back may live as
 // long as the input does, so the caller keeping it is no fault of the borrower.
-const picked = /** @mut */ [];
+/** @mut */
+const picked = [];
 
 /**
  * @borrow items 'a

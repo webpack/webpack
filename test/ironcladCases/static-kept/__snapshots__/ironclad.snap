@@ -6,6 +6,6 @@ exports[`ironclad 1`] = `
 --details
 no violations
 
-site  kind              marker   allocated  alive after run  alive after dispose  verdict
-8:32  ObjectExpression  'static  3          3                -                    alive"
+site  kind              marker  allocated  alive after run  alive after dispose  verdict
+9:17  ObjectExpression  -       3          3                -                    alive"
 `;

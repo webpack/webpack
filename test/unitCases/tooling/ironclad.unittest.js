@@ -257,22 +257,7 @@ describe("ironclad/instrument", () => {
 		expect(code).toContain("} finally { map = list = entries = void 0; }}");
 	});
 
-	it("records the marker written on the allocation or its declaration", () => {
-		wrap("const a = /** @move */ {};");
-		expect(
-			ironcladRuntime.sites[ironcladRuntime.sites.length - 1].declared
-		).toBe("move");
-		wrap("/** @m */\nconst b = {};");
-		expect(
-			ironcladRuntime.sites[ironcladRuntime.sites.length - 1].declared
-		).toBe("move");
-		wrap("/** @mv */\nconst c = {};");
-		expect(
-			ironcladRuntime.sites[ironcladRuntime.sites.length - 1].declared
-		).toBe(null);
-	});
-
-	it("records a lifetime beside a marker or on its own", () => {
+	it("reads a value's markers off its declaration only, as Rust's `static` and `let mut`", () => {
 		/**
 		 * @param {string} code source
 		 * @returns {[string | null, string | null]} marker and lifetime of its last site
@@ -282,19 +267,29 @@ describe("ironclad/instrument", () => {
 			const site = ironcladRuntime.sites[ironcladRuntime.sites.length - 1];
 			return [site.declared, site.lifetime];
 		};
-		expect(annotation("const a = /** @move 'static */ {};")).toEqual([
-			"move",
-			"'static"
-		]);
-		expect(annotation("/** 'static */\nconst b = new Map();")).toEqual([
+		expect(annotation("/** 'static */\nconst a = new Map();")).toEqual([
 			null,
 			"'static"
 		]);
-		expect(annotation("const c = /** 'staticky */ {};")).toEqual([null, null]);
-		expect(annotation("const d = /** 'static */ /** @move */ {};")).toEqual([
-			"move",
+		expect(annotation("/** @mut 'static */\nconst b = [];")).toEqual([
+			null,
 			"'static"
 		]);
+		// One JSDoc block with the type, which TypeScript reads as well.
+		expect(
+			annotation(
+				"/**\n * 'static\n * @type {Map<string, number>}\n */\nconst c = new Map();"
+			)
+		).toEqual([null, "'static"]);
+		expect(annotation("/** @once */\nconst d = () => {};")).toEqual([
+			"once",
+			null
+		]);
+		// On the value, or `@move` anywhere: a move is the callee's to declare.
+		expect(annotation("const e = /** 'static */ {};")).toEqual([null, null]);
+		expect(annotation("/** @move */\nconst f = {};")).toEqual([null, null]);
+		expect(annotation("list.push(/** @move */ {});")).toEqual([null, null]);
+		expect(annotation("const g = /** 'staticky */ {};")).toEqual([null, null]);
 	});
 
 	it("lends each parameter a function's JSDoc borrows", () => {

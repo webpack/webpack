@@ -1,11 +1,13 @@
 "use strict";
 
 // An interval holds its callback, and everything it closes over, until cleared.
-const timers = /** @mut */ [];
+/** @mut */
+const timers = [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		const state = /** @mut */ { i };
+		/** @mut */
+		const state = { i };
 		timers.push(
 			setInterval(() => {
 				state.i++;

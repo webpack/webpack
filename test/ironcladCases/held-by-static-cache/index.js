@@ -3,7 +3,8 @@
 // From lib/util/cleverMerge.js's shape: a cache under a module-level key holds
 // what is stored into it, and what that holds, as a Rust `static` would — a
 // warning, not a leak. Under a short-lived key, the entry dies with its key.
-const cache = /** @mut */ new WeakMap();
+/** @mut */
+const cache = new WeakMap();
 const KEY = {};
 
 module.exports.run = () => {

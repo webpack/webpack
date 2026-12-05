@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "move-never-released/index.js
-  8:36  error  3 objects of 3 allocated here were moved but are still alive after dispose; the new owner must release them  unreleased-move
+  9:23  error  3 objects of 3 allocated here were moved but are still alive after dispose; the new owner must release them  unreleased-move
 
 ✖ 1 problem (1 error, 0 warnings)
 
@@ -10,5 +10,5 @@ exports[`ironclad 1`] = `
 unreleased move: 3 objects at 1 site
 
 site  kind              marker  allocated  alive after run  alive after dispose  verdict
-8:36  ObjectExpression  @move   3          3                3                    unreleased move"
+9:23  ObjectExpression  -       3          3                3                    unreleased move"
 `;

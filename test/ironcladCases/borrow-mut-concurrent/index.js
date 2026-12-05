@@ -18,7 +18,8 @@ const update = async (state) => {
 
 module.exports.run = async () => {
 	for (let i = 0; i < 3; i++) {
-		const state = /** @mut */ { count: 0 };
+		/** @mut */
+		const state = { count: 0 };
 		await Promise.all([update(state), update(state)]);
 	}
 };
