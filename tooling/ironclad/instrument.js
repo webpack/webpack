@@ -1511,6 +1511,7 @@ const transform = (code, file) => {
 		if (type === NodeType.Identifier) {
 			const id = bindingOf.get(site.start(target));
 			if (id !== undefined) {
+				runtime.noteWriteSite(id, true);
 				surround(site, site.node, `(${RUNTIME_GLOBAL}.rebound(${id}), `, ")");
 			}
 			return;
@@ -1518,6 +1519,7 @@ const transform = (code, file) => {
 		if (type !== NodeType.MemberExpression) return;
 		const id = immutableBase(site, target);
 		if (id !== undefined) {
+			runtime.noteWriteSite(id, false);
 			surround(site, site.node, `(${RUNTIME_GLOBAL}.wrote(${id}), `, ")");
 		}
 	};
