@@ -351,6 +351,51 @@ const track = (value, id) => {
 /** @type {WeakSet<EXPECTED_OBJECT>} */
 const acknowledgedObjects = new WeakSet();
 
+// What a binding moved to the top of its block holds until its declaration runs.
+const uninitialized = Symbol("uninitialized");
+
+/**
+ * A read that may run before the binding's declaration, which JavaScript
+ * refuses: the binding was moved to the top of its block to be dropped.
+ * @template T
+ * @param {T} value the binding's value
+ * @param {string} name its name
+ * @returns {T} `value` itself
+ */
+const initialized = (value, name) => {
+	if (value === /** @type {unknown} */ (uninitialized)) {
+		throw new ReferenceError(`Cannot access '${name}' before initialization`);
+	}
+	return value;
+};
+
+const NATIVE_CODE_REGEXP = /\{\s*\[native code\]\s*\}$/;
+
+/**
+ * `list.map(callback)`: a built-in calls its callback before it returns and
+ * keeps none, so what the callback captures may be dropped with its scope.
+ * Any other `map` may keep it, and then the scope keeps it too.
+ * @template T
+ * @param {T} value the receiver
+ * @param {string} name the method called on it
+ * @param {{ escaped: boolean }} scope the flag of the scope whose bindings the callback captures
+ * @returns {T} `value` itself
+ */
+const receiver = (value, name, scope) => {
+	const method =
+		value === null || value === undefined
+			? undefined
+			: /** @type {Record<string, unknown>} */ (value)[name];
+	if (
+		typeof method !== "function" ||
+		method.name !== name ||
+		!NATIVE_CODE_REGEXP.test(Function.prototype.toString.call(method))
+	) {
+		scope.escaped = true;
+	}
+	return value;
+};
+
 /**
  * `dropped(value, binding = void 0)`: the binding is dropped once `value` is read.
  * @template T
@@ -3083,6 +3128,7 @@ module.exports = {
 	evaluate,
 	formatAudit,
 	formatProblems,
+	initialized,
 	isWarning,
 	iterate,
 	leave,
@@ -3101,6 +3147,7 @@ module.exports = {
 	outlived,
 	pass,
 	rebound,
+	receiver,
 	returned,
 	rustCodes,
 	rustCodesOf,
@@ -3109,6 +3156,7 @@ module.exports = {
 	storedIn,
 	take,
 	track,
+	uninitialized,
 	unwrap,
 	use,
 	usePath,
