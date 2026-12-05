@@ -272,7 +272,7 @@ describe("ironclad/instrument", () => {
 				"a.list.push(1);",
 				"let n = 0;",
 				"n++;",
-				"/** @mut */ const b = a;",
+				"/** @mut */ const b = [];",
 				"b.x = 1;",
 				"b.push(1);"
 			].join("\n")
