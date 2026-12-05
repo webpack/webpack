@@ -988,6 +988,7 @@ const iterate = (collection, id) => {
  * @property {string} owner the binding it borrows from
  * @property {string} text the borrowed expression, as written
  * @property {boolean} result whether it is a call's result, a borrow only when the call hands one back
+ * @property {boolean} mutable whether it is `@bm`, Rust's `&mut`, which no other use may overlap
  * @property {WeakReference | undefined} active for a call's result, the owner it borrows right now
  * @property {number} conflicts writes to the borrowed path while it lived
  * @property {Set<RustCode>} codes rustc's code for each kind of write seen
@@ -998,7 +999,7 @@ const iterate = (collection, id) => {
 const borrows = [];
 
 /**
- * @param {{ file: string, line: number, column: number, name: string, owner: string, text: string, result: boolean }} descriptor which borrow
+ * @param {{ file: string, line: number, column: number, name: string, owner: string, text: string, result: boolean, mutable: boolean }} descriptor which borrow
  * @returns {number} the id the instrumented code passes back
  */
 const defineBorrow = (descriptor) => {
@@ -1010,6 +1011,7 @@ const defineBorrow = (descriptor) => {
 		owner: descriptor.owner,
 		text: descriptor.text,
 		result: descriptor.result,
+		mutable: descriptor.mutable,
 		active: undefined,
 		conflicts: 0,
 		codes: new Set(),
@@ -1065,6 +1067,22 @@ const bindResult = (value, ids, owners) => {
 			from !== undefined && from === owners[index] ? reference : undefined;
 	}
 	return value;
+};
+
+/**
+ * A read of what a live `&mut` borrow covers: "cannot borrow as immutable
+ * because it is also borrowed as mutable".
+ * @template T
+ * @param {T} owner what the owner holds
+ * @param {number} id the borrow
+ * @param {string} what what was read, as written
+ * @returns {T} `owner` itself
+ */
+const borrowedRead = (owner, id, what) => {
+	if (isLive(id, owner)) {
+		recordBorrowConflict(id, "E0502", `\`${what}\` was read`);
+	}
+	return owner;
 };
 
 /**
@@ -1155,19 +1173,32 @@ const borrowedCall = (owner, id, name, path, method) => {
 		if (!isMoved(receiver) && typeof receiver !== "function") return owner;
 		receiver = /** @type {Record<string, unknown>} */ (receiver)[key];
 	}
-	if (!isMoved(receiver) && typeof receiver !== "function") return owner;
-	const what = `\`${[name, path, method]
-		.filter(Boolean)
-		.join(".")}()\` wrote to it`;
+	const called = `\`${[name, path, method].filter(Boolean).join(".")}()\``;
+	const mutable = borrows[id].mutable;
+	if (!isMoved(receiver) && typeof receiver !== "function") {
+		if (mutable) recordBorrowConflict(id, "E0502", `${called} used it`);
+		return owner;
+	}
 	const kind = Array.isArray(receiver) ? null : lendKind(receiver);
 	if (
 		Array.isArray(receiver)
 			? ARRAY_MUTATORS.has(method)
 			: kind !== null && kind !== "plain" && MUTATING_METHODS[kind].has(method)
 	) {
-		recordBorrowConflict(id, "E0502", what);
+		// A second `&mut` beside `&mut` is E0499; beside `&`, E0502.
+		recordBorrowConflict(
+			id,
+			mutable ? "E0499" : "E0502",
+			`${called} wrote to it`
+		);
 	} else {
-		callArguments.push({ value: receiver, id, kind: "borrowed", what });
+		// Settled once the call returns: whether a `@mut this` method ran.
+		callArguments.push({
+			value: receiver,
+			id,
+			kind: mutable ? "borrowedUse" : "borrowed",
+			what: called
+		});
 	}
 	return owner;
 };
@@ -1372,7 +1403,7 @@ const via = (object, id, method) => {
  * An argument or receiver of a call still running: `lent` by an immutable
  * binding, the `receiver` of a method called through one, or passed by a
  * binding whose value moves if the callee takes it by value.
- * @typedef {{ value: unknown, id: number, kind: "lent" | "receiver" | "pass" | "borrowed" | "borrowedOwner", what: string }} CallArgument
+ * @typedef {{ value: unknown, id: number, kind: "lent" | "receiver" | "pass" | "borrowed" | "borrowedOwner" | "borrowedUse" | "borrowedUseMutable" | "taken", what: string }} CallArgument
  */
 
 /** @type {CallArgument[]} arguments and receivers of the calls running, until each returns */
@@ -1393,9 +1424,11 @@ const mutableSelf = (self, method) => {
 	for (let index = callArguments.length - 1; index >= 0; index--) {
 		const entry = callArguments[index];
 		if (entry.value !== self) continue;
-		if (entry.kind === "borrowed") {
+		if (entry.kind === "borrowedUse") {
+			entry.kind = "borrowedUseMutable";
+		} else if (entry.kind === "borrowed") {
 			// `&mut self` while a path of `self` is borrowed.
-			recordBorrowConflict(entry.id, "E0502", entry.what);
+			recordBorrowConflict(entry.id, "E0502", `${entry.what} wrote to it`);
 		} else if (entry.kind === "receiver" && !counted) {
 			counted = true;
 			const calls = bindings[entry.id].mutableCalls;
@@ -1432,7 +1465,23 @@ const lent = (value, id) => {
  * @returns {T} `result` itself
  */
 const called = (start, result) => {
-	callArguments.length = start;
+	for (let index = start; index < callArguments.length; index++) {
+		const entry = callArguments[index];
+		if (entry.kind === "borrowedUseMutable") {
+			recordBorrowConflict(entry.id, "E0499", `${entry.what} wrote to it`);
+		} else if (entry.kind === "borrowedUse") {
+			recordBorrowConflict(entry.id, "E0502", `${entry.what} used it`);
+		} else if (entry.kind === "borrowedOwner" && borrows[entry.id].mutable) {
+			// Lent to a callee that did not take it: a second borrow.
+			recordBorrowConflict(
+				entry.id,
+				"E0502",
+				`\`${entry.what}\` was passed on`
+			);
+		}
+	}
+	// Never grows it: a call that threw may have left it shorter than `start`.
+	if (start < callArguments.length) callArguments.length = start;
 	return result;
 };
 
@@ -1573,6 +1622,7 @@ const take = (value, id) => {
 				"E0505",
 				`\`${entry.what}\` was moved into \`${loan.callee}\``
 			);
+			entry.kind = "taken";
 		}
 	}
 	// The argument a caller passed by a binding is now the callee's.
@@ -2626,6 +2676,7 @@ module.exports = {
 	borrowedCall,
 	borrowedMove,
 	borrowedPass,
+	borrowedRead,
 	borrowedWrite,
 	called,
 	checkpoint,
