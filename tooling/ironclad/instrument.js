@@ -153,6 +153,17 @@ const annotationAt = (code, comments, position) => {
 };
 
 /**
+ * @param {string} text a JSDoc comment's text
+ * @returns {boolean} whether it says `@move` of the function itself, Rust's `move ||`
+ */
+const hasMoveMarker = (text) =>
+	allMatches(ALL_MARKERS_REGEXP, text).some(
+		(match) =>
+			marker(match[1]) === "move" &&
+			!/^[ \t]+[A-Za-z_$]/.test(text.slice(match.index + match[0].length))
+	);
+
+/**
  * `/** @move *\/ const a = {}` marks the statement, not the expression, so the
  * declaration is where the marker has to be looked for as well.
  * @param {JavascriptPath} site path at an allocation
@@ -854,6 +865,57 @@ const DROPPING_SCOPE_TYPES = new Set([
 	"class-static-block"
 ]);
 
+/**
+ * Every closure that borrows locals of an enclosing function, with the
+ * functions it borrows from and what: Rust rejects one outliving them (E0373).
+ * A module's own bindings are `'static`, and function and class declarations
+ * are Rust's `fn` items, so neither is borrowed.
+ * @param {ScopeAnalysis} analysis its scopes, every binding's references recorded
+ * @param {ProgramFacts} facts what the first pass read off the tree
+ * @returns {Map<number, Map<number, Set<string>>>} by closure start, the names it borrows by where each owning function starts
+ */
+const resolveClosures = (analysis, facts) => {
+	/** @type {Map<number, Map<number, Set<string>>>} */
+	const closures = new Map();
+	for (const scope of scopesOf(analysis.globalScope)) {
+		const home = scope.variableScope;
+		if (home.type !== "function") continue;
+		for (const variable of scope.variables) {
+			if (
+				variable.identifiers.length === 0 ||
+				variable.identifiers.some(
+					(identifier) =>
+						scope.type !== "catch" && !facts.declared.has(identifier.start)
+				)
+			) {
+				continue;
+			}
+			for (const reference of variable.references) {
+				// Every function between the reference and the binding borrows it.
+				for (
+					let inner = reference.from.variableScope;
+					inner !== home;
+					inner = /** @type {Scope} */ (inner.upper).variableScope
+				) {
+					if (inner.type !== "function") continue;
+					let owners = closures.get(inner.blockStart);
+					if (owners === undefined) {
+						owners = new Map();
+						closures.set(inner.blockStart, owners);
+					}
+					let names = owners.get(home.blockStart);
+					if (names === undefined) {
+						names = new Set();
+						owners.set(home.blockStart, names);
+					}
+					names.add(variable.name);
+				}
+			}
+		}
+	}
+	return closures;
+};
+
 // Built-in methods that call their callback before they return and keep no
 // reference to it, so a closure passed to one cannot outlive its scope.
 const CALLBACK_METHODS = new Set([
@@ -1492,8 +1554,14 @@ const transform = (code, file) => {
 	let parameterReferences;
 	/** @type {Map<string, Map<string, Drop>>} */
 	let drops = new Map();
+	/** @type {Map<number, Map<number, Set<string>>>} */
+	let closureBorrows = new Map();
 	try {
 		drops = resolveDrops(/** @type {ScopeAnalysis} */ (analysis), facts);
+		closureBorrows = resolveClosures(
+			/** @type {ScopeAnalysis} */ (analysis),
+			facts
+		);
 		parameterReferences = resolveParameterReferences(
 			/** @type {ScopeAnalysis} */ (analysis),
 			facts
@@ -1514,6 +1582,15 @@ const transform = (code, file) => {
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
+
+	// Functions whose locals a closure borrows, and where each one's body starts.
+	/** @type {Set<number>} */
+	const closureOwners = new Set();
+	for (const owners of closureBorrows.values()) {
+		for (const owner of owners.keys()) closureOwners.add(owner);
+	}
+	/** @type {Map<number, number>} */
+	const frameBodies = new Map();
 
 	/**
 	 * @param {JavascriptPath} site the path
@@ -1825,6 +1902,34 @@ const transform = (code, file) => {
 				);
 			}
 		}
+		// A closure borrowing locals of a function that already returned: E0373,
+		// unless it says `@move`, Rust's `move ||`, and owns them.
+		const borrowedFrom = closureBorrows.get(site.start());
+		if (borrowedFrom !== undefined && !(doc && hasMoveMarker(doc.value))) {
+			const location = locationOf(site);
+			for (const [owner, names] of borrowedFrom) {
+				const body = frameBodies.get(owner);
+				// A default parameter's closure is made before the frame exists.
+				if (body === undefined || site.start() < body) continue;
+				const ownerContract = contracts.get(owner);
+				const id = runtime.defineClosure({
+					captures: [...names],
+					column: location.column + 1,
+					file,
+					line: location.line,
+					owner: ownerContract ? ownerContract.name : "<anonymous>"
+				});
+				statements.unshift(
+					`${RUNTIME_GLOBAL}.closureCalled(${RUNTIME_GLOBAL}Frame${owner}, ${id});`
+				);
+			}
+		}
+		// A function whose locals a closure borrows marks when its call ends.
+		const ownsBorrows = closureOwners.has(site.start());
+		if (ownsBorrows) {
+			frameBodies.set(site.start(), site.start(child(site, node, Field.body)));
+		}
+		const frameName = `${RUNTIME_GLOBAL}Frame${site.start()}`;
 		// A `@mut this` method checks how it was reached: Rust's `&mut self`.
 		const contract = contracts.get(site.start());
 		if (
@@ -1849,7 +1954,7 @@ const transform = (code, file) => {
 			conciseDrops.length > 0
 				? ` finally { ${conciseDrops.join(" = ")} = void 0; }`
 				: "";
-		if (statements.length === 0) {
+		if (statements.length === 0 && !ownsBorrows) {
 			if (dropping === "") return;
 			insertions.push(
 				{
@@ -1867,15 +1972,26 @@ const transform = (code, file) => {
 			);
 			return;
 		}
-		// Only a borrow has an end, so only then is the body wrapped to mark it.
-		const prologue = borrows
-			? `const ${CALL_FRAME} = ${RUNTIME_GLOBAL}.enter(); ${statements.join(
-					" "
-				)} try {`
-			: statements.join(" ");
-		const epilogue = borrows
-			? `} finally { ${RUNTIME_GLOBAL}.leave(${CALL_FRAME}); }`
-			: "";
+		// Only a borrow and a borrowed frame have an end, so only then is the body wrapped.
+		const wrapped = borrows || ownsBorrows;
+		const prologue = `${
+			ownsBorrows
+				? `const ${frameName} = ${RUNTIME_GLOBAL}.frame(); try { `
+				: ""
+		}${
+			borrows
+				? `const ${CALL_FRAME} = ${RUNTIME_GLOBAL}.enter(); ${statements.join(
+						" "
+					)} try {`
+				: statements.join(" ")
+		}`;
+		const epilogue = `${
+			borrows ? `} finally { ${RUNTIME_GLOBAL}.leave(${CALL_FRAME}); }` : ""
+		}${
+			ownsBorrows
+				? ` } finally { ${RUNTIME_GLOBAL}.endFrame(${frameName}); }`
+				: ""
+		}`;
 		// Inside the function's own `track(`, around everything its body holds.
 		const innerDepth = ownDepth + 0.5;
 		if (site.type(body) === NodeType.BlockStatement) {
@@ -1891,7 +2007,7 @@ const transform = (code, file) => {
 				position = site.end(statement);
 			}
 			// In an empty body a closing at the same position would land first.
-			if (borrows && position === site.end(body) - 1) {
+			if (wrapped && position === site.end(body) - 1) {
 				insertions.push({
 					depth: innerDepth,
 					open: true,
@@ -1906,7 +2022,7 @@ const transform = (code, file) => {
 				position,
 				text: ` ${prologue}`
 			});
-			if (borrows) {
+			if (wrapped) {
 				insertions.push({
 					depth: innerDepth,
 					open: false,
@@ -1932,7 +2048,7 @@ const transform = (code, file) => {
 			position: site.end(),
 			text: `)${handedBack ? handedBack.close : ""}; ${
 				dropping ? `}${dropping} ` : ""
-			}${borrows ? `${epilogue} ` : ""}}`
+			}${wrapped ? `${epilogue} ` : ""}}`
 		});
 	};
 
