@@ -168,6 +168,38 @@ describe("Compiler", () => {
 		compiler.close(done);
 	});
 
+	it("should run the shutdown hooks again on close after a build that followed a close", (done) => {
+		const webpack = require("../..");
+
+		const c = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			entry: "./c",
+			output: { path: "/directory" }
+		});
+		compiler = c;
+		c.outputFileSystem = asOutputFileSystem();
+		let shutdowns = 0;
+		c.hooks.shutdown.tap("test", () => {
+			shutdowns++;
+		});
+		c.run((err) => {
+			if (err) return done(err);
+			c.close((err) => {
+				if (err) return done(err);
+				expect(shutdowns).toBe(1);
+				c.run((err) => {
+					if (err) return done(err);
+					c.close((err) => {
+						if (err) return done(err);
+						// The second build's cache must be flushed as well
+						expect(shutdowns).toBe(2);
+						done();
+					});
+				});
+			});
+		});
+	});
+
 	it("should release codeGenerationResults on close while Stats stays usable and afterDone still sees them (#15521)", (done) => {
 		const webpack = require("../..");
 

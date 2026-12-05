@@ -15,6 +15,15 @@ module.exports.info = () => {
 };
 
 // Sleeps a little and reports the thread, so calls overlap.
+// Holds the thread for `ms` like a CPU-bound loader, then reports where it ran
+module.exports.busyInfo = (context, ms) => {
+	const end = Date.now() + ms;
+	while (Date.now() < end) {
+		// spin
+	}
+	return module.exports.info();
+};
+
 module.exports.infoAfter = async (ms) => {
 	await new Promise((resolve) => setTimeout(resolve, ms));
 	return module.exports.info();
@@ -201,6 +210,25 @@ module.exports.rpcNoWaitOk = (context) => {
 
 module.exports.rpcThrow = (context) => context.callMain("rpcError", []);
 
+module.exports.rpcSync = (context, a, b) => {
+	// Synchronous: no await between the calls
+	const sum = context.callMainSync("add", [a, b]);
+	return [sum, context.callMainSync("add", [sum, 1])];
+};
+
+module.exports.rpcSyncLarge = (context, size) =>
+	context.callMainSync("large", [size]).length;
+
+module.exports.rpcSyncThrow = (context) => {
+	try {
+		context.callMainSync("rpcError", []);
+	} catch (error) {
+		return [error.name, error.message];
+	}
+	return "no error";
+};
+
+
 module.exports.rpcPending = (context) => {
 	context.callMain("never", []).catch(() => {});
 	return "pending";
@@ -213,3 +241,18 @@ module.exports.rpcHold = (context) => {
 
 module.exports.rpcTwo = (context) =>
 	Promise.all([context.callMain("fast", []), context.callMain("nested", [])]);
+
+module.exports.youngGenerationMB = () => {
+	// V8 grows the young generation up to its limit while short-lived objects churn
+	let keep = [];
+	for (let i = 0; i < 2e6; i++) {
+		keep.push({ i, s: String(i) });
+		if (keep.length > 2e4) keep = [];
+	}
+	return (
+		require("v8")
+			.getHeapSpaceStatistics()
+			.filter((space) => space.space_name === "new_space")
+			.reduce((size, space) => size + space.space_size, 0) / 1048576
+	);
+};

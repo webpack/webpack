@@ -744,6 +744,69 @@ describe("WorkerPool", () => {
 			await pool.end();
 		});
 
+		it("answers synchronous RPC calls while the thread blocks", async () => {
+			const pool = createThreadPool({ max: 1 });
+			/** @type {import("../../lib/worker/WorkerPool").RpcHandler} */
+			const rpc = (method, args) => {
+				if (method === "add") {
+					return (
+						/** @type {number} */ (args[0]) + /** @type {number} */ (args[1])
+					);
+				}
+				if (method === "large") {
+					return "x".repeat(/** @type {number} */ (args[0]));
+				}
+				throw new TypeError("sync rpc");
+			};
+
+			expect(await pool.runJob(TARGET, "rpcSync", [2, 3], { rpc })).toEqual([
+				5, 6
+			]);
+			// Larger than the first buffer: the thread asks again with a larger one
+			expect(
+				await pool.runJob(TARGET, "rpcSyncLarge", [200 * 1024], { rpc })
+			).toBe(200 * 1024);
+			expect(await pool.runJob(TARGET, "rpcSync", [1, 1], { rpc })).toEqual([
+				2, 3
+			]);
+			expect(await pool.runJob(TARGET, "rpcSyncThrow", [], { rpc })).toEqual([
+				"TypeError",
+				"sync rpc"
+			]);
+			// An answer the main thread cannot serialize still wakes the thread, with the error
+			expect(
+				await pool.runJob(TARGET, "rpcSyncThrow", [], {
+					// Deliberately not cloneable
+					rpc: /** @type {import("../../lib/worker/WorkerPool").RpcHandler} */ (
+						/** @type {unknown} */ (() => () => {})
+					)
+				})
+			).toEqual([
+				expect.any(String),
+				expect.stringMatching(/could not be cloned|can not be cloned/)
+			]);
+			await pool.end();
+		});
+
+		it("answers synchronous RPC calls inline", async () => {
+			const pool = createPool({ max: 0 });
+			expect(
+				await pool.runJob(TARGET, "rpcSync", [2, 3], {
+					rpc: (method, args) =>
+						/** @type {number} */ (args[0]) + /** @type {number} */ (args[1])
+				})
+			).toEqual([5, 6]);
+			expect(
+				await pool.runJob(TARGET, "rpcSyncThrow", [], {
+					rpc: async () => 1
+				})
+			).toEqual([
+				"Error",
+				"The synchronous main-thread call rpcError answered with a promise"
+			]);
+			await pool.end();
+		});
+
 		it("decodes an error without writing a getter-only message", () => {
 			class MessageGetterError extends Error {
 				constructor() {
@@ -1536,22 +1599,111 @@ describe("WorkerPool", () => {
 			await pool.end();
 		});
 
-		it("spreads concurrent loader jobs over the pool", async () => {
-			const pool = createThreadPool({ max: 4 });
+		/**
+		 * @param {WorkerPool} pool the pool
+		 * @param {number} count jobs to run at once
+		 * @param {string} method the fixture method
+		 * @param {CloneableValue[]} args its arguments
+		 * @returns {Promise<Map<number, number>>} jobs per thread id
+		 */
+		const runLoaderJobs = async (pool, count, method, args) => {
 			/** @type {Promise<CloneableValue>[]} */
 			const jobs = [];
-			for (let i = 0; i < 12; i++) {
-				jobs.push(pool.runJob(TARGET, "info", [], { rpc: () => undefined }));
+			for (let i = 0; i < count; i++) {
+				jobs.push(pool.runJob(TARGET, method, args, { rpc: () => undefined }));
 			}
-			const infos = await Promise.all(jobs);
 			/** @type {Map<number, number>} */
 			const perThread = new Map();
-			for (const info of infos) {
+			for (const info of await Promise.all(jobs)) {
 				const { threadId } = /** @type {{ threadId: number }} */ (info);
 				perThread.set(threadId, (perThread.get(threadId) || 0) + 1);
 			}
-			expect(perThread.size).toBe(4);
-			for (const count of perThread.values()) expect(count).toBe(3);
+			return perThread;
+		};
+
+		it("keeps a few cheap loader jobs on one thread", async () => {
+			// A frozen clock times every job and the thread start as instant, so
+			// a slow or loaded machine can't make the jobs look costly
+			const now = Date.now();
+			const clock = jest.spyOn(Date, "now").mockReturnValue(now);
+			const pool = createThreadPool({ max: 4 });
+			try {
+				const perThread = await runLoaderJobs(pool, 12, "info", []);
+				// Another thread would cost more to start than the jobs take
+				expect(perThread.size).toBe(1);
+				expect(pool.stats.spawned).toBe(1);
+			} finally {
+				clock.mockRestore();
+				await pool.end();
+			}
+		});
+
+		it("sends a job to the idle thread that loaded its affinity", async () => {
+			const pool = createThreadPool({ max: 2 });
+			/**
+			 * @param {string} loader affinity
+			 * @returns {Promise<number>} the thread that ran the job
+			 */
+			const runOn = async (loader) => {
+				const info = await pool.runJob(TARGET, "busyInfo", [20], {
+					affinity: [loader]
+				});
+				return /** @type {{ threadId: number }} */ (info).threadId;
+			};
+			try {
+				// both at once, so each starts its own thread
+				const [x, y] = await Promise.all([runOn("x"), runOn("y")]);
+				expect(x).not.toBe(y);
+				for (let i = 0; i < 3; i++) {
+					expect(await runOn("y")).toBe(y);
+					expect(await runOn("x")).toBe(x);
+				}
+				expect(pool.stats.spawned).toBe(2);
+			} finally {
+				await pool.end();
+			}
+		});
+
+		it("queues a loader job on a thread that is still preloading", async () => {
+			const pool = createThreadPool({ max: 4 });
+			const warm = pool.warmup([TARGET], 1);
+			const perThread = await runLoaderJobs(pool, 4, "info", []);
+			await warm;
+			expect(perThread.size).toBe(1);
+			expect(pool.stats.spawned).toBe(1);
+			await pool.end();
+		});
+
+		it("gives threads a small young generation", async () => {
+			const pool = createThreadPool({ max: 1 });
+			try {
+				const size = /** @type {number} */ (
+					await pool.run(TARGET, "youngGenerationMB", [])
+				);
+				expect(size).toBeLessThanOrEqual(8);
+			} finally {
+				await pool.end();
+			}
+		});
+
+		it("times a loader job queued on a busy thread by what it ran", async () => {
+			const pool = createThreadPool({ max: 1 });
+			try {
+				await runLoaderJobs(pool, 1, "info", []);
+				// 10 jobs of 30ms queue on the one thread: the last waits ~270ms
+				await runLoaderJobs(pool, 10, "busyInfo", [30]);
+				const { job } = pool._loaderTimings;
+				expect(job).toBeGreaterThanOrEqual(25);
+				expect(job).toBeLessThan(100);
+			} finally {
+				await pool.end();
+			}
+		});
+
+		it("grows the pool when loader jobs outweigh a thread's warm-up", async () => {
+			const pool = createThreadPool({ max: 4 });
+			const perThread = await runLoaderJobs(pool, 60, "busyInfo", [40]);
+			expect(perThread.size).toBeGreaterThan(1);
 			await pool.end();
 		});
 

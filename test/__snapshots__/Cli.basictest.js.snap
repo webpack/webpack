@@ -10978,6 +10978,19 @@ Object {
     "multiple": true,
     "simpleType": "string",
   },
+  "module-rules-threads": Object {
+    "configs": Array [
+      Object {
+        "description": "Whether this rule's loader chain runs in a worker thread when \`experiments.threads\` is on (default: false). Set \`true\` to move the chain off the main thread; a later matching rule can set it back to \`false\`.",
+        "multiple": true,
+        "path": "module.rules[].threads",
+        "type": "boolean",
+      },
+    ],
+    "description": "Whether this rule's loader chain runs in a worker thread when \`experiments.threads\` is on (default: false). Set \`true\` to move the chain off the main thread; a later matching rule can set it back to \`false\`.",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
   "module-rules-type": Object {
     "configs": Array [
       Object {
