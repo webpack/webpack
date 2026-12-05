@@ -4398,14 +4398,16 @@ declare class Compilation {
 	): Compiler;
 
 	/**
-	 * Processes the provided module.
+	 * Processes the provided module. A caller names the type of its exports on
+	 * the callback, as in `(err, result?: ExecuteModuleResult<MyExports> | null) => {}`;
+	 * the method itself stays non-generic, so code replacing it keeps its types.
 	 */
 	executeModule(
 		module: Module,
 		options: ExecuteModuleOptions,
 		callback: (
 			err?: null | WebpackError,
-			result?: null | ExecuteModuleResult
+			result?: null | ExecuteModuleResult<any>
 		) => void
 	): void;
 	checkConstraints(): void;
@@ -11087,8 +11089,8 @@ declare interface ExecuteModuleOptions {
 /**
  * Defines the execute module result type used by this module.
  */
-declare interface ExecuteModuleResult {
-	exports: any;
+declare interface ExecuteModuleResult<E = any> {
+	exports: E;
 	cacheable: boolean;
 
 	/**
@@ -43354,6 +43356,7 @@ declare namespace exports {
 		SyncWasmModuleBuildMeta,
 		Asset,
 		AssetInfo,
+		ExecuteModuleResult,
 		EntryOptions,
 		PathData,
 		PathDataChunk,
