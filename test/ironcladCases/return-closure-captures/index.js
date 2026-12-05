@@ -19,7 +19,8 @@ const namedReader = (item) => () => item.id;
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		const item = /** @mut */ { id: i };
+		/** @mut */
+		const item = { id: i };
 		reader(item)();
 		namedReader(item)();
 	}

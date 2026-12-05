@@ -13,7 +13,7 @@ function         parameter  kind            calls  passed  unchecked  mutated  c
 14:12 pushChunk  chunk      move (default)  1      1       0          -        0          0                -                    released
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
-7:29   ArrayExpression   -       1          0                -                    freed
+7:17   ArrayExpression   -       1          0                -                    freed
 21:16  NewExpression     -       1          0                -                    freed
 22:16  ObjectExpression  -       1          0                -                    freed"
 `;

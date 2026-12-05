@@ -18,7 +18,8 @@ const copyFirst = (items) => ({ id: items[0].id });
 const first = (items) => items[0];
 
 module.exports.run = () => {
-	const items = /** @mut */ [{ id: 1 }];
+	/** @mut */
+	const items = [{ id: 1 }];
 	const copy = copyFirst(items);
 	items.push({ id: 2 });
 	void copy.id;

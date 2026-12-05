@@ -9,11 +9,13 @@
  */
 const measure = (input) => input.size;
 
-const owned = /** @mut */ [];
+/** @mut */
+const owned = [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		const value = /** 'static */ { size: i };
+		/** 'static */
+		const value = { size: i };
 		owned.push(value);
 		measure(value);
 	}

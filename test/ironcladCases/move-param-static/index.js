@@ -1,7 +1,8 @@
 "use strict";
 
 // Moved into a store that lives as long as the program does.
-const plugins = /** @mut */ [];
+/** @mut 'static */
+const plugins = [];
 
 /**
  * @move plugin 'static
@@ -13,6 +14,6 @@ const install = (plugin) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		install(/** 'static */ { name: `plugin-${i}` });
+		install({ name: `plugin-${i}` });
 	}
 };

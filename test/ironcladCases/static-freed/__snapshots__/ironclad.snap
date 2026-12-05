@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "static-freed/index.js
-  6:45  error[E0597]  3 objects of 3 allocated here were freed, but \`'static\` must live for the whole program  freed-static
+  7:18  error[E0597]  3 objects of 3 allocated here were freed, but \`'static\` must live for the whole program  freed-static
 
 ✖ 1 problem (1 error, 0 warnings)
 
@@ -10,5 +10,5 @@ exports[`ironclad 1`] = `
 freed static [E0597]: 3 objects at 1 site
 
 site  kind              marker   allocated  alive after run  alive after dispose  verdict
-6:45  ObjectExpression  'static  3          0                -                    freed static"
+7:18  ObjectExpression  'static  3          0                -                    freed static"
 `;

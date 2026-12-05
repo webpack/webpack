@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "listener-kept/index.js
-  10:18  warning  3 objects of 3 allocated here outlived the run, held by a closure, timer, listener or native code rather than a module-level container; release them, or mark the value \`@move\` or \`'static\`  leak
+  10:18  warning  3 objects of 3 allocated here outlived the run, held by a closure, timer, listener or native code rather than a module-level container; release them, declare what keeps them \`/** 'static */\`, or take them with \`@move\` where they are handed over  leak
 
 ✖ 1 problem (0 errors, 1 warning)
 

@@ -7,12 +7,12 @@ exports[`ironclad 1`] = `
 no violations
 
 function                           parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-13:44 config.entries.map callback  entry      move (default)  6      0       0          -        0          0                -                    released
+14:44 config.entries.map callback  entry      move (default)  6      0       0          -        0          0                -                    released
 
 site   kind                     marker  allocated  alive after run  alive after dispose  verdict
 7:18   ObjectExpression         -       3          0                -                    freed
 7:50   ArrayExpression          -       3          0                -                    freed
-8:28   ObjectExpression         -       3          0                -                    freed
-8:50   ArrayExpression          -       3          0                -                    freed
-13:43  ArrowFunctionExpression  -       3          0                -                    freed"
+9:16   ObjectExpression         -       3          0                -                    freed
+9:38   ArrayExpression          -       3          0                -                    freed
+14:43  ArrowFunctionExpression  -       3          0                -                    freed"
 `;

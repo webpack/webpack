@@ -145,7 +145,8 @@ const shifted = (list, offset) => {
  */
 const keptByCustomMap = (offset) => {
 	/** @type {(() => number)[]} */
-	const kept = /** @mut */ [];
+	/** @mut */
+	const kept = [];
 	const custom = {
 		/**
 		 * @param {() => number} callback kept to be called later, as no built-in `map` would

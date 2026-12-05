@@ -2,7 +2,8 @@
 
 // Rust's "cannot move out of a borrowed value": a shared borrower hands what it
 // was only lent to a function that takes ownership.
-const owner = /** @mut */ { children: /** @type {{ id: number }[]} */ ([]) };
+/** @mut */
+const owner = { children: /** @type {{ id: number }[]} */ ([]) };
 
 /**
  * @move child

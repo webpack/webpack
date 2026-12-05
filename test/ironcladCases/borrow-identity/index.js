@@ -2,9 +2,12 @@
 
 // From lib/graph/ModuleGraph.js: a borrowed `module` is still the same object,
 // as `&T` is, to every comparison and lookup.
-const seen = /** @mut */ new Set();
-const byModule = /** @mut */ new Map();
-const order = /** @mut */ [];
+/** @mut */
+const seen = new Set();
+/** @mut */
+const byModule = new Map();
+/** @mut */
+const order = [];
 
 /**
  * @borrow module
@@ -14,7 +17,8 @@ const order = /** @mut */ [];
  * @returns {number} how many ways it was recognized
  */
 const recognize = (module, connection) => {
-	let found = /** @mut */ 0;
+	/** @mut */
+	let found = 0;
 	if (connection.module === module) found++;
 	if (!(connection.module !== module)) found++;
 	if (Object.is(connection.module, module)) found++;

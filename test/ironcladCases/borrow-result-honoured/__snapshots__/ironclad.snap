@@ -12,8 +12,8 @@ function         parameter  kind     calls  passed  unchecked  mutated  conflict
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
 11:31  ObjectExpression  -       1          0                -                    freed
-21:28  ArrayExpression   -       1          0                -                    freed
-21:29  ObjectExpression  -       1          0                -                    freed
-23:13  ObjectExpression  -       1          0                -                    freed
-27:13  ObjectExpression  -       1          0                -                    freed"
+22:16  ArrayExpression   -       1          0                -                    freed
+22:17  ObjectExpression  -       1          0                -                    freed
+24:13  ObjectExpression  -       1          0                -                    freed
+28:13  ObjectExpression  -       1          0                -                    freed"
 `;

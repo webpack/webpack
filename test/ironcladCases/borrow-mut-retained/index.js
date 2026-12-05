@@ -1,7 +1,8 @@
 "use strict";
 
 // The borrower keeps what it was lent mutably.
-const buffers = /** @mut */ [];
+/** @mut */
+const buffers = [];
 
 /**
  * @borrowMut output

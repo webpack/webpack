@@ -6,7 +6,8 @@ module.exports.run = () => {
 		/** @mut */
 		let list = [];
 		list.push(i);
-		const config = /** @mut */ { mode: "development" };
+		/** @mut */
+		const config = { mode: "development" };
 		config.mode = "production";
 		list = [config.mode];
 	}
