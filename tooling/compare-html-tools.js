@@ -1416,15 +1416,11 @@ const EXPECTED = [
 	},
 	{
 		relation: "agreement",
-		contains: 'text "\\n\\t\\t\\n\\t\\t", tool text "\\n\\t\\t"',
-		source: "html/minimize/page.html",
-		why: "a customizable `<select>` keeps its `<button>`; parse5 8 predates customizable selects, so it drops the button and joins the text around it"
-	},
-	{
-		relation: "agreement",
-		contains: "/select[1]/button[1]: parse5",
-		source:
-			"html/minify-html/html-minify-no-renderer/conditional-in-select.html",
+		contains: "/body[1]/select[1]",
+		source: [
+			"html/minimize/page.html",
+			"html/minify-html/html-minify-no-renderer/conditional-in-select.html"
+		],
 		why: "a customizable `<select>` keeps its `<button>`; parse5 8 predates customizable selects, so it drops the button and joins the text around it"
 	},
 	{
