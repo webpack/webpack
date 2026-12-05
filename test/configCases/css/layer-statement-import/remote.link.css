@@ -1,0 +1,3 @@
+@layer r1, r2;
+@import url("https://example.com/remote.css");
+@import "./in-r.css" layer(r2);

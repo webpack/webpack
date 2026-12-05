@@ -1,0 +1,4 @@
+@layer low, high;
+@import url("https://example.com/remote.css");
+@import "./blue.css" layer(high);
+@import "./red.css" layer(low);

@@ -40011,6 +40011,11 @@ declare namespace exports {
 		 * the source ends inside a comment, string or block
 		 */
 		openAtEnd?: true;
+
+		/**
+		 * every top-level rule is a `@layer` statement (or `@charset`) and nothing wraps them, so they may go ahead of an `@import`
+		 */
+		layerStatementsOnly?: true;
 	}
 
 	/**
