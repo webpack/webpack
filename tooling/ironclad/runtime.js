@@ -23,6 +23,7 @@
  * @property {string | null} lifetime lifetime written on it (`'static`), when there is one
  * @property {number} allocated times it ran
  * @property {number} finalized times the collector reclaimed what it produced
+ * @property {number} extraCalls calls past the first of a `@once` function made here
  */
 
 /**
@@ -70,7 +71,7 @@
  * @property {number} column 1-based column of the parameter
  * @property {string} callee the function's name
  * @property {string} parameter the borrowed parameter
- * @property {"borrow" | "borrowMut" | "move"} kind shared borrow, mutable borrow, or ownership
+ * @property {"borrow" | "borrowMut" | "move" | "once"} kind shared borrow, mutable borrow, ownership, or ownership of a function callable once
  * @property {boolean} implicit nothing was written, so it is a move by default, as in Rust
  * @property {string | null} lifetime lifetime written on the parameter
  * @property {boolean} outlivesCall the lifetime lets it outlive the call (`'static`, or one `@returns` names)
@@ -82,6 +83,7 @@
  * @property {number} conflicts borrows taken while a conflicting one was live
  * @property {number} mutableOfImmutable mutable borrows of an immutable value
  * @property {Set<number>} immutableSources the immutable bindings those values were passed by
+ * @property {number} extraCalls calls past the first of a `@once` argument
  */
 
 /**
@@ -91,7 +93,7 @@
  * @property {number} column 1-based column of the parameter
  * @property {string} callee the function's name
  * @property {string} parameter the borrowed parameter
- * @property {"borrow" | "borrowMut" | "move"} kind shared borrow, mutable borrow, or ownership
+ * @property {"borrow" | "borrowMut" | "move" | "once"} kind shared borrow, mutable borrow, ownership, or ownership of a function callable once
  * @property {boolean} implicit nothing was written, so it is a move by default, as in Rust
  * @property {string | null} lifetime lifetime written on the parameter
  * @property {boolean} outlivesCall the lifetime lets it outlive the call
@@ -104,7 +106,7 @@
  * @property {(target: object, held: number) => void} register
  */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "unreleased move" | "freed static"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "unreleased move" | "freed static" | "called more than once"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -131,6 +133,7 @@
  * @property {number[]} sites allocations per site
  * @property {number[]} loans calls per loan
  * @property {number[]} writes writes per immutable binding
+ * @property {number[]} extraCalls extra calls per `@once` site
  * @property {number[]} rebinds reassignments per immutable binding
  */
 
@@ -187,7 +190,8 @@ const defineSite = (descriptor) => {
 		declared: descriptor.declared,
 		lifetime: descriptor.lifetime,
 		allocated: 0,
-		finalized: 0
+		finalized: 0,
+		extraCalls: 0
 	});
 	return sites.length - 1;
 };
@@ -214,7 +218,8 @@ const defineLoan = (descriptor) => {
 		mutated: 0,
 		conflicts: 0,
 		mutableOfImmutable: 0,
-		immutableSources: new Set()
+		immutableSources: new Set(),
+		extraCalls: 0
 	});
 	return loans.length - 1;
 };
@@ -647,6 +652,62 @@ const take = (value, id) => {
 };
 
 /**
+ * @param {Function} fn the function to hand out
+ * @param {() => void} recordExtraCall called for every call past the first
+ * @returns {Function} a stand-in that counts its calls
+ */
+const countCalls = (fn, recordExtraCall) => {
+	let calls = 0;
+	return new Proxy(fn, {
+		apply(target, thisArg, args) {
+			if (++calls > 1) recordExtraCall();
+			return Reflect.apply(target, thisArg, args);
+		}
+	});
+};
+
+/**
+ * Called on entry to a function whose JSDoc says `@once` of a parameter: Rust's
+ * `F: FnOnce`, which may be called at most once.
+ * @template T
+ * @param {T} value the argument, already taken
+ * @param {number} id the loan
+ * @returns {T} a stand-in that counts its calls, when it is a function
+ */
+const once = (value, id) => {
+	if (typeof value !== "function") return value;
+	return /** @type {T} */ (
+		/** @type {unknown} */ (
+			countCalls(value, () => {
+				loans[id].extraCalls++;
+			})
+		)
+	);
+};
+
+/**
+ * `track` for a function marked `@once`: it may be called once.
+ * @template T
+ * @param {T} fn the freshly made function
+ * @param {number} id its site
+ * @returns {T} a stand-in that counts its calls
+ */
+const onceSite = (fn, id) =>
+	track(
+		/** @type {T} */ (
+			/** @type {unknown} */ (
+				countCalls(
+					/** @type {Function} */ (/** @type {unknown} */ (fn)),
+					() => {
+						sites[id].extraCalls++;
+					}
+				)
+			)
+		),
+		id
+	);
+
+/**
  * A finalization callback is queued, not run, by a collection — so a bare
  * `gc()` reads zero every time.
  * @param {number=} rounds how many collect-and-yield passes
@@ -675,6 +736,7 @@ const settle = async (rounds = 4) => {
  */
 const checkpoint = () => ({
 	sites: sites.map((site) => site.allocated),
+	extraCalls: sites.map((site) => site.extraCalls),
 	loans: loans.map((loan) => loan.calls),
 	writes: bindings.map((binding) => binding.writes),
 	rebinds: bindings.map((binding) => binding.rebinds)
@@ -711,6 +773,15 @@ const violations = (baseline, stage) => {
 					objects: loan.mutated
 				});
 			}
+			if (loan.extraCalls > 0) {
+				found.push({
+					site: null,
+					binding: null,
+					loan,
+					rule: "called more than once",
+					objects: loan.extraCalls
+				});
+			}
 			if (loan.mutableOfImmutable > 0) {
 				found.push({
 					site: null,
@@ -730,13 +801,30 @@ const violations = (baseline, stage) => {
 				});
 			}
 			const kept = loan.lent - loan.released;
-			if (loan.kind !== "move" && kept > 0 && !loan.outlivesCall) {
+			if (
+				loan.kind !== "move" &&
+				loan.kind !== "once" &&
+				kept > 0 &&
+				!loan.outlivesCall
+			) {
 				found.push({
 					site: null,
 					binding: null,
 					loan,
 					rule: loan.kind === "borrow" ? "kept borrow" : "kept mutable borrow",
 					objects: kept
+				});
+			}
+		}
+		for (const [id, site] of sites.entries()) {
+			const extraCalls = site.extraCalls - (baseline.extraCalls[id] || 0);
+			if (extraCalls > 0) {
+				found.push({
+					site,
+					binding: null,
+					loan: null,
+					rule: "called more than once",
+					objects: extraCalls
 				});
 			}
 		}
@@ -767,7 +855,9 @@ const violations = (baseline, stage) => {
 	}
 	if (stage === "disposed") {
 		for (const [id, loan] of loans.entries()) {
-			if (loan.kind !== "move" || loan.outlivesCall) continue;
+			if ((loan.kind !== "move" && loan.kind !== "once") || loan.outlivesCall) {
+				continue;
+			}
 			if (baseline.loans[id] > 0 || loan.calls === 0) continue;
 			const kept = loan.lent - loan.released;
 			if (kept > 0) {
@@ -962,7 +1052,7 @@ const formatAudit = (result) => {
 					/** @type {string} */
 					let verdict;
 					if (rules) verdict = rules.join(", ");
-					else if (loan.kind === "move")
+					else if (loan.kind === "move" || loan.kind === "once")
 						verdict = keptAtEnd > 0 ? "owned" : "released";
 					else verdict = kept > 0 ? "outlives call" : "ended";
 					return [
@@ -1067,6 +1157,8 @@ const describeViolation = ({ site, binding, loan, rule, objects }) => {
 			case "kept borrow":
 			case "kept mutable borrow":
 				return `${callee} kept ${plural(objects, "object")} it only borrowed as ${parameter}; a borrow ends with the call — take it with \`@move\` or let go of it`;
+			case "called more than once":
+				return `${callee} called ${parameter} ${plural(objects, "extra time")}, but \`@once\` lets it run at most once per call (Rust's \`FnOnce\`)`;
 			case "mutable borrow of immutable": {
 				// Rust's `&mut x` needs `let mut x` where `x` is declared.
 				const sources = [...loan.immutableSources]
@@ -1094,6 +1186,8 @@ const describeViolation = ({ site, binding, loan, rule, objects }) => {
 			return `${plural(objects, "object")} ${where} outlived the run with no owner; release ${objects === 1 ? "it" : "them"}, or mark the value \`@move\` or \`'static\``;
 		case "unreleased move":
 			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} moved but ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}`;
+		case "called more than once":
+			return `a function ${where} was called ${plural(objects, "extra time")}, but \`@once\` lets it run at most once (Rust's \`FnOnce\`)`;
 		case "freed static":
 			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} freed, but \`'static\` must live for the whole program`;
 		default:
@@ -1183,6 +1277,8 @@ module.exports = {
 	called,
 	defineBinding,
 	lent,
+	once,
+	onceSite,
 	mark,
 	rebound,
 	via,
