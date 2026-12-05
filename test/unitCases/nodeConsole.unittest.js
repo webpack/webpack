@@ -111,6 +111,50 @@ describe("nodeConsole", () => {
 		expect(written().slice(before)).toBe(CLEAR_LINE);
 	});
 
+	it("keeps nothing per compiler once its status is cleared", () => {
+		const gc = /** @type {() => void} */ (globalThis.gc);
+		const stream = Object.assign(
+			new Writable({
+				write(_chunk, _encoding, callback) {
+					callback();
+				}
+			}),
+			{ columns: 80 }
+		);
+		/**
+		 * @returns {number} heap bytes used after a collection
+		 */
+		const heapUsed = () => {
+			gc();
+			return process.memoryUsage().heapUsed;
+		};
+		/**
+		 * Sets and clears a status on 100,000 consoles, each for its own compiler.
+		 */
+		const useConsoles = () => {
+			for (let i = 0; i < 100000; i++) {
+				const status = /** @type {NonNullable<LoggerConsole["status"]>} */ (
+					nodeConsole({
+						colors: false,
+						appendOnly: false,
+						stream,
+						// Only a key for the status state, as a closed compiler is.
+						compiler: /** @type {Compiler} */ (
+							Object.create(Compiler.prototype)
+						)
+					}).status
+				);
+				status("[MyPlugin] working");
+				status();
+			}
+		};
+		// The first batch settles what the runtime keeps once; a leak grows with each.
+		useConsoles();
+		const before = heapUsed();
+		useConsoles();
+		expect(heapUsed() - before).toBeLessThan(3 * 1024 * 1024);
+	});
+
 	it("appends a status as a marked line when append-only", () => {
 		const { console, written } = open(true);
 		/** @type {NonNullable<LoggerConsole["status"]>} */ (console.status)(
