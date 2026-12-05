@@ -44,7 +44,7 @@ writes it; a leak has none, since safe Rust may leak:
 | owner changed while borrowed                            | E0502 a writing method, E0506 an assignment, E0505 a move, E0597 its scope ending                                      |
 | returned borrow without lifetime                        | E0106; none for a method's, as rustc gives none                                                                        |
 | closure captures borrow                                 | E0700                                                                                                                  |
-| held by static, leak                                    | warning: safe Rust rejects no leak                                                                                     |
+| held by static, strings held by static, leak            | warning: safe Rust rejects no leak                                                                                     |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
 | … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                  |
@@ -105,7 +105,11 @@ lives until the last use of `b`: meanwhile `x.f` may not be assigned or changed
 by a writing method — nor `x` by a `@mut this` one — but `x.g` may. So does `b = f(x)`
 when `f` hands back a borrow of `x` — through the lifetime its `@returns` names,
 or the one elision gives it — and then `x` may not be moved either, nor end its
-scope while `b` is still used. Numbers, strings
+scope while `b` is still used. What outlives a run is never an error, since safe
+Rust rejects no leak: a module-level container's contents are `held by static` —
+the strings it gains counted, as no registry can watch a string — and
+`/** 'static */` on the container says it is held on purpose, as Rust's
+`static CACHE` does. Numbers, strings
 and functions are `Copy`.
 Ownership is judged per value, so a function called again starts afresh. Each name a pattern binds is a binding of its own —
 `const { list, /** @mut */ cache } = …` is Rust's `let (list, mut cache)`. Markers combine, in one comment or several: `/** @mut 'static */`,
