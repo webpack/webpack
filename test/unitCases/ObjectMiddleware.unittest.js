@@ -555,4 +555,56 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 		expect(calls).toBe(1);
 		expect(restored.map(([item]) => item.value)).toEqual([1, 1]);
 	});
+
+	it("tests a loader's RegExp only when the loader's turn comes", async () => {
+		ObjectMiddleware.registerLoader(/^virtual\/first$/, (request) => {
+			registerVirtual(request);
+			return true;
+		});
+		// a global RegExp moves its `lastIndex` on each successful test
+		ObjectMiddleware.registerLoader(
+			/^virtual\/(?:first|second)$/g,
+			(request) => {
+				registerVirtual(request);
+				return true;
+			}
+		);
+
+		const tracker = deprecationTracking.start();
+		const first = /** @type {Virtual[]} */ (
+			await middleware.deserialize(naming("virtual/first"), context)
+		);
+		const second = /** @type {Virtual[]} */ (
+			await middleware.deserialize(naming("virtual/second"), context)
+		);
+
+		expect(tracker()).toEqual([]);
+		expect([first[0].value, second[0].value]).toEqual([1, 1]);
+	});
+
+	it("waits for a load that registered its class before it settled", async () => {
+		let initialized = false;
+		/** @type {(() => void) | undefined} */
+		let finish;
+		ObjectMiddleware.registerLoader(/^virtual\/early$/, (request) => {
+			registerVirtual(request);
+			return new Promise((resolve) => {
+				finish = () => {
+					initialized = true;
+					resolve(true);
+				};
+			});
+		});
+		const written = naming("virtual/early");
+
+		const first = middleware.deserialize(written, context);
+		const second = middleware.deserialize(written, context);
+		// the class is registered, but its load has not settled yet
+		expect(second).toBeInstanceOf(Promise);
+		const waited = Promise.resolve(second).then(() => initialized);
+		/** @type {() => void} */ (finish)();
+
+		expect(await waited).toBe(true);
+		await first;
+	});
 });

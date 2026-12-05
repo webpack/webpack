@@ -5,7 +5,7 @@ import custom from "./data.json?custom" with { mode: "raw" };
 import prefixed from "./data.json?prefixed" with { type: "custom/raw" };
 import unknownType from "./data.json?foo" with { type: "foo" };
 import unknownKey from "./data.json?key" with { foo: "bar" };
-import urlType from "./data.json?url" with { type: "file:///url-type" };
+import urlType from "./data.json?url" with { type: "file:///C:/url-type" };
 import { a as reexported } from "./reexport.js";
 
 it("builds handled attributes without warnings", () => {
