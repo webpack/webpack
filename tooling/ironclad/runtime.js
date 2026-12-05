@@ -213,6 +213,29 @@ const lentBy = new WeakMap();
 // The loan each borrowed proxy belongs to.
 /** @type {WeakMap<EXPECTED_OBJECT, number>} */
 const loanOf = new WeakMap();
+// What each borrowed proxy stands in for, so identity sees through it, as `&T`'s does.
+/** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT>} */
+const targetOf = new WeakMap();
+
+/**
+ * A value as identity sees it: a borrow is the object it borrows.
+ * @template T
+ * @param {T} value what is compared or looked up
+ * @returns {T} the borrowed object, through any reborrow, else `value`
+ */
+const unwrap = (value) => {
+	let current = /** @type {unknown} */ (value);
+	while (
+		current !== null &&
+		(typeof current === "object" || typeof current === "function")
+	) {
+		const target = targetOf.get(/** @type {EXPECTED_OBJECT} */ (current));
+		if (target === undefined) break;
+		current = target;
+	}
+	return /** @type {T} */ (current);
+};
+
 // The argument each borrowed proxy was reached from.
 /** @type {WeakMap<EXPECTED_OBJECT, WeakReference>} */
 const argumentOf = new WeakMap();
@@ -390,6 +413,7 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 		if (child === undefined) {
 			child = new Proxy(object, handler);
 			lentChildren.set(object, child);
+			targetOf.set(child, object);
 			adoptChild(child);
 		}
 		return /** @type {T} */ (child);
@@ -1443,6 +1467,7 @@ const borrow = (value, id, frame) => {
 	lentBy.set(lent, loan.kind === "borrow" ? SHARED : MUTABLE);
 	loanOf.set(lent, id);
 	argumentOf.set(lent, argument);
+	targetOf.set(lent, object);
 	loan.lent++;
 	loanRegistry.register(lent, id, lent);
 	return /** @type {T} */ (lent);
@@ -2568,6 +2593,7 @@ module.exports = {
 	sites,
 	take,
 	track,
+	unwrap,
 	use,
 	usePath,
 	via,
