@@ -1,1 +1,11 @@
-[{"mode":"minify","compress":{"global_defs":{"Object":null}},"mangle":false}]
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"global_defs": {
+				"Object": null
+			}
+		},
+		"mangle": false
+	}
+]

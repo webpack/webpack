@@ -26,9 +26,3 @@ Stylesheet[0,54]
 ```
 @supports(display:grid){.a{border-inline-start:none}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@supports(display:grid){.a{border-inline-start:none}}
-```

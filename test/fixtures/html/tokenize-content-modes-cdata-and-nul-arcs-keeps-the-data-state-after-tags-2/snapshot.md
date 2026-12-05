@@ -26,9 +26,3 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <fieldset><b></b></fieldset>
 ```
-
-## parses {"entry":"tokenize","options":{"scripting":true}}: tokens
-
-```
-open[0,10|1,9] open[10,13|11,12] close[13,17|15,16] close[17,28|19,27] end=28
-```

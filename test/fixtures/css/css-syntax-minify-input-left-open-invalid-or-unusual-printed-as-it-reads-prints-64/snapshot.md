@@ -22,9 +22,3 @@ Stylesheet[0,26]
 ```
 a{margin:0em-0.25rem 0}
 ```
-
-## prints {"environment":{"browsers":["safari 15"]},"mode":"minify"}: code
-
-```
-a{margin:0em-0.25rem 0}
-```

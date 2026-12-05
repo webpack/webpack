@@ -25,9 +25,3 @@ warning[41,41]:expected-doctype-but-got-eof
 ```
 <!--[if IE]><html class="ie"><![endif]-->
 ```
-
-## prints {"print":"htmlMinify","minifyConditionalComments":true}: code
-
-```
-<!--[if IE]><html class="ie"><![endif]-->
-```

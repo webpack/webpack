@@ -34,12 +34,3 @@ warning[0,19]:expected-doctype-but-got-start-tag
 </div>
 
 ```
-
-## prints {"mode":"minify","source":"in.txt"}: code
-
-```
-<div class=a>
-  <p>x</p>
-</div>
-
-```

@@ -25,9 +25,3 @@ Stylesheet[0,31]
 ```
 .a,input::-ms-expand{color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
-
-```
-.a,input::-ms-expand{color:red}
-```

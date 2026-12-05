@@ -25,9 +25,3 @@ Program[0,18] sourceType="module"
 ```
 var x=foo(1);h(x);
 ```
-
-## prints {"mode":"minify","compress":{"pure_funcs":["foo"]},"mangle":false}: code
-
-```
-var x=foo(1);h(x);
-```

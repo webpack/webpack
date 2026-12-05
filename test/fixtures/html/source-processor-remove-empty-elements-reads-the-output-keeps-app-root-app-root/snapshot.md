@@ -25,9 +25,3 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <app-root></app-root>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<app-root></app-root>
-```

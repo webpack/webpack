@@ -23,9 +23,3 @@ Stylesheet[0,50]
 ```
 @keyframes k{0%{padding:env(safe-area-inset-top)}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@keyframes k{0%{padding:env(safe-area-inset-top)}}
-```

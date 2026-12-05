@@ -34,9 +34,3 @@ Stylesheet[0,121]
 ```
 .a{color:red}.b{background:url("data:image/svg+xml,<svg>    <rect/>    </svg>")}.c{color:blue}
 ```
-
-## prints {"mode":"minify","source":"s.css","content":".a {\n\tcolor : red ;\n}\n.b {\n\tbackground : url(\"data:image/svg+xml,<svg>    <rect/>    </svg>\") ;\n}\n.c {\n\tcolor : blue ;\n}\n"}: code
-
-```
-.a{color:red}.b{background:url("data:image/svg+xml,<svg>    <rect/>    </svg>")}.c{color:blue}
-```

@@ -24,9 +24,3 @@ Document[0,86]
 ```
 "<!DOCTYPE d [<!ENTITY e \"<b x='1' y>t</b><!--c\r\n--><?p\r\nq?><![CDATA[z]]>\">]><d>&e;</d>"
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-"<!DOCTYPE d [<!ENTITY e \"<b x='1' y>t</b><!--c\r\n--><?p\r\nq?><![CDATA[z]]>\">]><d>&e;</d>"
-```

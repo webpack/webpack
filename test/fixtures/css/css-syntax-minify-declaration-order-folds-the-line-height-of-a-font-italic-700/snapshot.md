@@ -29,9 +29,3 @@ Stylesheet[0,45]
 ```
 a{font:italic 700 12px/2 serif}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{font:italic 700 12px/2 serif}
-```

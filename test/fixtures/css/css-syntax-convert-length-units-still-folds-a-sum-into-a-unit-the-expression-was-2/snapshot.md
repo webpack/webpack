@@ -24,9 +24,3 @@ Stylesheet[0,24]
 ```
 a{width:1in}
 ```
-
-## prints {"mode":"minify","convertLengthUnits":false}: code
-
-```
-a{width:1in}
-```

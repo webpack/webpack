@@ -25,9 +25,3 @@ Stylesheet[0,38]
 ```
 @media (width>=480px){a{color:red}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-@media (width>=480px){a{color:red}}
-```

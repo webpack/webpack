@@ -29,7 +29,7 @@ warning[7,13]:source-phase-import-requires-default
 throws: 'import source' can only be used with direct identifier specifier imports ('import source identifierName from ...'). (1:7)
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: 'import source' can only be used with direct identifier specifier imports ('import source identifierName from ...'). (1:7)

@@ -21,9 +21,3 @@ Program[0,12] sourceType="module"
 ```
 +{valueOf:f};
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-+{valueOf:f};
-```

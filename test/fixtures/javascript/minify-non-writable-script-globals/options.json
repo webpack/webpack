@@ -8,7 +8,9 @@
 	},
 	{
 		"mode": "minify",
-		"compress": { "join_vars": false },
+		"compress": {
+			"join_vars": false
+		},
 		"mangle": false,
 		"sourceType": "script",
 		"behavior": true

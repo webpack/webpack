@@ -48,16 +48,6 @@ Document[0,321]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
-    <rect fill="green" stroke="blue" x="0" y="0" width="4" height="4"/>
-    <rect fill="yellow" stroke="red" x="8" y="0" width="4" height="4"/>
-    <rect fill="blue" stroke="red" x="16" y="0" width="4" height="4"/>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

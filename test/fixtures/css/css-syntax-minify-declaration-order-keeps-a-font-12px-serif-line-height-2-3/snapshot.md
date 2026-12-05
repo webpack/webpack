@@ -25,9 +25,3 @@ Stylesheet[0,34]
 ```
 a{font:12px serif;line-height:2 3}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{font:12px serif;line-height:2 3}
-```

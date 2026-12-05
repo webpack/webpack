@@ -38,9 +38,3 @@ Stylesheet[0,64]
 ```
 a{color:color-mix(in oklch,oklch(.7 .1 20),color(--my 1 0 0))}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-a{color:color-mix(in oklch,oklch(.7 .1 20),color(--my 1 0 0))}
-```

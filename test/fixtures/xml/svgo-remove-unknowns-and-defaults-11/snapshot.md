@@ -44,7 +44,7 @@ Document[0,229]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
 
 ```
 <svg aria-labelledby="title" xmlns="http://www.w3.org/2000/svg"><title id="title">

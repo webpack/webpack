@@ -28,9 +28,3 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[25,25]:expected-closing-
 ```
 <svg><foreignObject><dd>x</dd></foreignObject></svg>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<svg><foreignObject><dd>x</dd></foreignObject></svg>
-```

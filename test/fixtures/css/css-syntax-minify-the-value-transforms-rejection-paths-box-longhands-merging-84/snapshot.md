@@ -26,9 +26,3 @@ Stylesheet[0,33]
 ```
 .a[href="a'\")b"]{color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
-
-```
-.a[href="a'\")b"]{color:red}
-```

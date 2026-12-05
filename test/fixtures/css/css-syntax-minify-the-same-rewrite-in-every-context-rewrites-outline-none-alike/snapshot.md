@@ -20,9 +20,3 @@ Stylesheet[0,16]
 ```
 .a{outline:none}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-.a{outline:none}
-```

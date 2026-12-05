@@ -26,9 +26,3 @@ a{background:url(a)}
 ```
 a{background:u\72 l("a")}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
-
-```
-a{background:url(a)}
-```

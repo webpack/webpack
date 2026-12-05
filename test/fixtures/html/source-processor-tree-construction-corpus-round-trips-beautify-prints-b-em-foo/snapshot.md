@@ -31,9 +31,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[29,33]:adoption-agency-1
 ```
 <b><em><foo><foo><foo></foo></foo></foo></em></b><aside><b></b></aside>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<b><em><foo><foo><foo></foo></foo></foo></em></b><aside><b></b></aside>
-```

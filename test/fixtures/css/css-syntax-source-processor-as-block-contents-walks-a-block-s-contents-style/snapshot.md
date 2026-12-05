@@ -16,7 +16,7 @@ Stylesheet[0,34]
 error[34,34]:eof-in-qualified-rule
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents"},"visit":{"types":["Declaration","Url"],"fields":["name","value"],"exit":false}}: visits
+## prints {"as":"block-contents","visit":{"types":["Declaration","Url"],"fields":["name","value"],"exit":false}}: visits
 
 ```
 Declaration[0,10] name="color" value=""

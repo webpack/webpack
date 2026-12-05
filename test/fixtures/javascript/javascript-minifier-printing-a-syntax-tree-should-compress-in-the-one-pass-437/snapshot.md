@@ -27,9 +27,3 @@ Program[0,37] sourceType="module"
 ```
 function f(){switch(a+b){case 1:b()}}
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){switch(a+b){case 1:b()}}
-```

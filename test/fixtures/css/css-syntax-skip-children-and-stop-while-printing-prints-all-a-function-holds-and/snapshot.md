@@ -25,12 +25,6 @@ Stylesheet[0,19]
 a{color:#010203}
 ```
 
-## prints {"mode":"minify","visit":{"types":["Function","Ident","Hash","Comment"],"exit":true,"at":[{"type":"Function","do":"skipChildren"}]}}: code
-
-```
-a{color:#010203}
-```
-
 ## prints {"mode":"minify","visit":{"types":["Function","Ident","Hash","Comment"],"exit":true,"at":[{"type":"Function","do":"skipChildren"}]}}: visits
 
 ```
@@ -40,7 +34,7 @@ Function[8,18] !skipChildren
 /Function
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Function","Ident","Hash","Comment"],"exit":true,"at":[{"type":"Function","do":"skipChildren"}]}}: visits
+## prints {"visit":{"types":["Function","Ident","Hash","Comment"],"exit":true,"at":[{"type":"Function","do":"skipChildren"}]}}: visits
 
 ```
 Ident[0,1]

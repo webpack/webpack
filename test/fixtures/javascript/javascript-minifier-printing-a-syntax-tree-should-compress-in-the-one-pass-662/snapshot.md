@@ -30,9 +30,3 @@ Program[0,46] sourceType="module"
 ```
 x=hasOwnProperty.call(a,b)+constructor.name(1);
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-x=hasOwnProperty.call(a,b)+constructor.name(1);
-```

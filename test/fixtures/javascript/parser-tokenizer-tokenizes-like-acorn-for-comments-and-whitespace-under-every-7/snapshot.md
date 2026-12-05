@@ -22,7 +22,7 @@ Program[0,8] sourceType="module"
 a< !--b;
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,8] sourceType="script"

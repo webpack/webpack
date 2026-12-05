@@ -49,7 +49,7 @@ Document[0,303]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"sortAttributes":true}: code
 
 ```
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg"><clipPath id="opacityclip"><path d="M0 0h100v100H0z" opacity="0"/></clipPath><path d="M.5.5h99v99h-99" fill="red"/><path d="M0 0h100v100H0" fill="lime" clip-path="url(#opacityclip)"/></svg>

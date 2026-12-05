@@ -1,0 +1,41 @@
+[
+	{
+		"as": "block-contents",
+		"visit": {
+			"types": [
+				"AtRule",
+				"QualifiedRule",
+				"Declaration",
+				"Function"
+			],
+			"fields": [
+				"name",
+				"source",
+				"childCount"
+			],
+			"exit": false
+		}
+	},
+	{
+		"as": "block-contents",
+		"skip": {
+			"types": [
+				"RightCurlyBracket"
+			]
+		},
+		"visit": {
+			"types": [
+				"AtRule",
+				"QualifiedRule",
+				"Declaration",
+				"Function"
+			],
+			"fields": [
+				"name",
+				"source",
+				"childCount"
+			],
+			"exit": false
+		}
+	}
+]

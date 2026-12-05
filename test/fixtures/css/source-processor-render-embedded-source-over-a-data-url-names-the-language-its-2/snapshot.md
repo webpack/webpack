@@ -22,20 +22,8 @@ Stylesheet[0,53]
 .a{background:url('data:application/json,{"a":1}')}
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-.a{background:url('data:application/json,{"a":1}')}
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 json:"{\"a\":1}"
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-.a{background:url('data:application/json,{"a":1}')}
 ```

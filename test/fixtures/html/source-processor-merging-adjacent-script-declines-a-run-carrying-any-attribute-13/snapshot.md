@@ -29,9 +29,3 @@ warning[0,13]:expected-doctype-but-got-start-tag
 ```
 <script id=q>a()</script><script>b()</script>
 ```
-
-## prints {"mode":"minify","mergeScripts":true}: code
-
-```
-<script id=q>a()</script><script>b()</script>
-```

@@ -29,9 +29,3 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ```
 <script crossorigin>a()</script><script>b()</script>
 ```
-
-## prints {"mode":"minify","mergeScripts":true}: code
-
-```
-<script crossorigin>a()</script><script>b()</script>
-```

@@ -1,8 +1,12 @@
 [
 	{
 		"mode": "minify",
-		"compress": { "toplevel": true },
-		"mangle": { "toplevel": true },
+		"compress": {
+			"toplevel": true
+		},
+		"mangle": {
+			"toplevel": true
+		},
 		"behavior": true
 	}
 ]

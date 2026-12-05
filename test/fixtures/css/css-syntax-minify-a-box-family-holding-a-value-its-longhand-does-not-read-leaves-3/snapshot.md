@@ -25,9 +25,3 @@ Stylesheet[0,24]
 ```
 a{inset:1px 2px 3px foo}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["edge 18"]}}: code
-
-```
-a{inset:1px 2px 3px foo}
-```

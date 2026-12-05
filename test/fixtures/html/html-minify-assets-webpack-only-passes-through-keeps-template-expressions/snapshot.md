@@ -26,9 +26,3 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[6,7]:invalid-first-chara
 ```
 <div><%= a && b %></div>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<div><%= a && b %></div>
-```

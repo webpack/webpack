@@ -29,19 +29,19 @@ warning[22,23]:unexpected-solidus-in-tag warning[0,34]:expected-doctype-but-got-
 <a onclick="foo( 1 )"/data-x=MARK>x</a>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"foo(1)"}}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"foo(1)"}}}: code
 
 ```
 <a onclick=foo(1) data-x=MARK>x</a>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"offers","print":"processAsync"}: code
 
 ```
 <a onclick="foo( 1 )" data-x=MARK>x</a>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers","print":"processAsync"}: offers
 
 ```
 javascript/event-handler:"foo( 1 )"

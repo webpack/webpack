@@ -23,9 +23,3 @@ Stylesheet[0,57]
 ```
 a{flex-flow:column wrap;flex-line-count:2}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-a{flex-flow:column wrap;flex-line-count:2}
-```

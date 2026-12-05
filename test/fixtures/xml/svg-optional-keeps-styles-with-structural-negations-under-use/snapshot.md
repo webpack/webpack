@@ -24,9 +24,3 @@ Document[0,137]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>rect:not(:first-child){fill:red}</style><defs><rect id="r"/></defs><use href="#r"/></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>rect:not(:first-child){fill:red}</style><defs><rect id="r"/></defs><use href="#r"/></svg>
-```

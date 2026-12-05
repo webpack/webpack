@@ -1,1 +1,31 @@
-[{"mode":"minify","compress":{},"mangle":false,"behavior":true},{"mode":"minify","compress":{"pureGetters":false},"mangle":false,"behavior":true},{"mode":"minify","compress":{"pristineGlobals":false},"mangle":false,"behavior":true},{"mode":"minify","compress":{"pureGetters":true},"mangle":false}]
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pureGetters": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pristineGlobals": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pureGetters": true
+		},
+		"mangle": false
+	}
+]

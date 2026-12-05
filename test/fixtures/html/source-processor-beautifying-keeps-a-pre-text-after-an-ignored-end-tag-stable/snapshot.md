@@ -28,11 +28,3 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,11]:unexpected-end-tag
 
 ></pre>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<pre>
-
-></pre>
-```

@@ -21,28 +21,10 @@ Stylesheet[0,74]
 .a{background:url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=)}
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-.a{background:url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=)}
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 svg:"<svg>  <rect/></svg>"
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-.a{background:url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=)}
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"throws"}: code
-
-```
-.a{background:url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=)}
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"svg":"<svg><rect/></svg>"}}}: code

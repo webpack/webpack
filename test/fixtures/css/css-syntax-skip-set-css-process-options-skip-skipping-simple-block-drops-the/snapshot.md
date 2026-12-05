@@ -16,7 +16,7 @@ Stylesheet[0,14]
 error[14,14]:eof-in-qualified-rule
 ```
 
-## parses {"entry":"SourceProcessor","options":{"as":"block-contents","skip":{"types":["SimpleBlock"]}},"visit":{"exit":false}}: visits
+## prints {"as":"block-contents","skip":{"types":["SimpleBlock"]},"visit":{"exit":false}}: visits
 
 ```
 Declaration[0,14]

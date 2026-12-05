@@ -24,9 +24,3 @@ Stylesheet[0,37]
 ```
 .p{&:hover{border-inline-start:none}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-.p{&:hover{border-inline-start:none}}
-```

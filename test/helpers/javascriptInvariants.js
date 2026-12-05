@@ -17,8 +17,7 @@ const {
 	syntaxTreeText,
 	tokenText,
 	unexplained,
-	unlessOverflow,
-	walkLine
+	unlessOverflow
 } = require("./fixture");
 const { parse, plain } = require("./javascriptParse");
 const { invariantFindings, unexplainedScaling } = require("./syntaxInvariants");
@@ -205,10 +204,32 @@ const recording = (source, options, log) =>
 
 /**
  * The public entry points a fixture's `parse.json` may name, the document
- * parse first; `SourceProcessor` logs the visitors its walk fires.
+ * parse first.
  * @type {Record<string, ParseEntry>}
  */
 const ENTRIES = {
+	parseProgram: {
+		positions: true,
+		read: (source, options, log, { pos }) => {
+			/** @type {string[]} */
+			const errors = [];
+			const tree = answerOf(() => {
+				const program = parser.parseProgram(source, pos, {
+					...options,
+					parseError: (input, code, start, end, severity) => {
+						errors.push(errorText(severity, start, end, code));
+					}
+				});
+				return program === undefined
+					? "undefined"
+					: syntaxTreeText(parser, [program]);
+			});
+			return [
+				["tree", tree],
+				["errors", errors.join(" ")]
+			];
+		}
+	},
 	// Over a build's options, as `javascriptParse.js` gives them.
 	parse: {
 		records: true,
@@ -236,36 +257,8 @@ const ENTRIES = {
 			]
 		]
 	},
-	parseProgram: {
-		positions: true,
-		read: (source, options, log, { pos }) => {
-			/** @type {string[]} */
-			const errors = [];
-			const tree = answerOf(() => {
-				const program = parser.parseProgram(source, pos, {
-					...options,
-					parseError: (input, code, start, end, severity) => {
-						errors.push(errorText(severity, start, end, code));
-					}
-				});
-				return program === undefined
-					? "undefined"
-					: syntaxTreeText(parser, [program]);
-			});
-			return [
-				["tree", tree],
-				["errors", errors.join(" ")]
-			];
-		}
-	},
 	tokenizer: {
 		read: (source, options) => [["tokens", tokenLine(source, options)]]
-	},
-	SourceProcessor: {
-		walks: true,
-		read: (source, options, log, { visit }) => [
-			["visits", walkLine(SourceProcessor, parser, source, options, visit)]
-		]
 	}
 };
 
@@ -345,8 +338,7 @@ const describeFixtures = (shard) => {
 						dir,
 						ENTRIES.parseProgram
 							.read(source, { sourceType: sourceTypeOf(source) }, undefined, {
-								pos: 0,
-								visit: undefined
+								pos: 0
 							})
 							.map(([label, value]) => [label, snapshotOf(source, value)])
 					);

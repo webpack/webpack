@@ -35,13 +35,13 @@ Program[0,125] sourceType="module"
 var f=([...a],[b])=>0;var g=([...[c]])=>0;
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":6}}: tree
+## parses {"options":{"ecmaVersion":6}}: tree
 
 ```
 undefined
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":6}}: errors
+## parses {"options":{"ecmaVersion":6}}: errors
 
 ```
 error[113,114]:unexpected-token

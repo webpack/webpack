@@ -27,9 +27,3 @@ warning[0,29]:expected-doctype-but-got-start-tag
 ```
 <script type=text/yaml>  <div> x </div>  </script>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<script type=text/yaml>  <div> x </div>  </script>
-```

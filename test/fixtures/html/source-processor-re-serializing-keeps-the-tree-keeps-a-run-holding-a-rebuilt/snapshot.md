@@ -30,9 +30,3 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[13,16]:unexpected-start-
 ```
 <nobr><table><b><colgroup><nobr>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<nobr><table><b><colgroup><nobr>
-```

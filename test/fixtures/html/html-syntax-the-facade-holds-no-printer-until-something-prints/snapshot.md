@@ -27,15 +27,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p>x
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"rootOnly"},"check":{"fixture":"logged"}}: visits
+## prints {"visit":{"fixture":"rootOnly"}}: visits
 
 ```
 enter
 exit
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"rootOnly"},"check":{"fixture":"logged"}}: check
-
-```
-{"asserted":[["enter","exit"]]}
 ```

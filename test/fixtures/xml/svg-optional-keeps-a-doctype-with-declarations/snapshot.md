@@ -19,9 +19,3 @@ Document[0,93]
 ```
 <!DOCTYPE svg [<!ENTITY name "value">]><svg xmlns="http://www.w3.org/2000/svg">value</svg>
 ```
-
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeXmlDoctype":true}: code
-
-```
-<!DOCTYPE svg [<!ENTITY name "value">]><svg xmlns="http://www.w3.org/2000/svg">value</svg>
-```

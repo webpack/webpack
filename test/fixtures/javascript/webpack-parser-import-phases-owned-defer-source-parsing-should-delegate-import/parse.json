@@ -1,5 +1,6 @@
 [
 	{
+		"entry": "parse",
 		"options": {
 			"sourceType": "module",
 			"importPhases": false

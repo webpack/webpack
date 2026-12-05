@@ -28,19 +28,19 @@ warning[8,9]:unexpected-solidus-in-tag warning[0,27]:expected-doctype-but-got-st
 <button/onclick="foo( 1 )">x</button>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"foo(1)"}}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"foo(1)"}},"print":"processAsync"}: code
 
 ```
 <button onclick=foo(1)>x</button>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"offers","print":"processAsync"}: code
 
 ```
 <button onclick="foo( 1 )">x</button>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers","print":"processAsync"}: offers
 
 ```
 javascript/event-handler:"foo( 1 )"

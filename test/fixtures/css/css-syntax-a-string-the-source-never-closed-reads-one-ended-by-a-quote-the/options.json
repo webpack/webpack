@@ -1,0 +1,13 @@
+[
+	{
+		"visit": {
+			"types": [
+				"String"
+			],
+			"fields": [
+				"value"
+			],
+			"exit": false
+		}
+	}
+]

@@ -27,9 +27,3 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ```
 <a ping="/z /a">l</a>
 ```
-
-## prints {"mode":"minify","sortTokenLists":true}: code
-
-```
-<a ping="/z /a">l</a>
-```

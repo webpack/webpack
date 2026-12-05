@@ -36,12 +36,6 @@ a{text-decoration:underline dotted}
 a{text-decoration:overline;text-decoration:underline;text-decoration-style:dotted}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["safari 15"]},"transforms":{"lowerUnsupported":false}}: code
-
-```
-a{text-decoration:overline;text-decoration:underline dotted}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
 
 ```

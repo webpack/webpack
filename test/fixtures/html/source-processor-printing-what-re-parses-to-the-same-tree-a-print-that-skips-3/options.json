@@ -8,5 +8,9 @@
 		"check": {
 			"fixture": "printedAndLog"
 		}
+	},
+	{
+		"xml": true,
+		"visit": true
 	}
 ]

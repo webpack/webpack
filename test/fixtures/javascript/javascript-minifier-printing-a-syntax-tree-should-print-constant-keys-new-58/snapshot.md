@@ -22,9 +22,3 @@ Program[0,25] sourceType="module"
 ```
 export const q=["a","c`"];
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":{},"module":true,"ecma":2020}: code
-
-```
-export const q=["a","c`"];
-```

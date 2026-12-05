@@ -669,7 +669,7 @@ warning[2080,2084]:unexpected-cell-in-table-body
 </body></html>
 ```
 
-## prints {"print":"htmlMinify"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=description content="a,  b kept as written"><title>Transform corpus</title><style type=text/css>:root{--gap:8px}body{color:red;margin:0}.card{background:#fff;border-radius:4px}</style><style type=text/template>a { not css </style></head><body>

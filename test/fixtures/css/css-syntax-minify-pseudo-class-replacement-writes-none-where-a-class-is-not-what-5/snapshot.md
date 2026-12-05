@@ -21,9 +21,3 @@ Stylesheet[0,18]
 ```
 a:focus{color:red}
 ```
-
-## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
-
-```
-a:focus{color:red}
-```

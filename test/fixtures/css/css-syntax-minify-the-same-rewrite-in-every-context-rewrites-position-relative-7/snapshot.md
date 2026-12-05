@@ -35,9 +35,3 @@ Stylesheet[0,96]
 ```
 @container card (width>=400px){.a{cursor:pointer;line-height:0;display:block;position:relative}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@container card (width>=400px){.a{cursor:pointer;line-height:0;display:block;position:relative}}
-```

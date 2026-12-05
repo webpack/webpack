@@ -33,10 +33,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[10,11]:unexpected-charac
 <p><code x</code></code></p><code x< code>
 </code>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<p><code x</code></code></p><code x< code>
-</code>
-```

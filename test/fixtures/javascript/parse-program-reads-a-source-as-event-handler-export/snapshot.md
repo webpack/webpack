@@ -17,13 +17,13 @@ Program[0,9] sourceType="module"
 export{};
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: tree
+## parses {"options":{"sourceType":"event-handler"}}: tree
 
 ```
 undefined
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: errors
+## parses {"options":{"sourceType":"event-handler"}}: errors
 
 ```
 error[0,6]:import-outside-module

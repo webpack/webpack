@@ -28,12 +28,6 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[8,19]:expected-eof-but-got
 <body> <plaintext>x
 ```
 
-## prints {"mode":"beautify"}: code
-
-```
-<body> <plaintext>x
-```
-
 ## prints {"mode":"minify","removeImpliedTags":"all","collapseWhitespace":"all"}: code
 
 ```

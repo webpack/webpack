@@ -22,9 +22,3 @@ Program[0,18] sourceType="module"
 ```
 (async()=>{f()})();
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-(async()=>{f()})();
-```

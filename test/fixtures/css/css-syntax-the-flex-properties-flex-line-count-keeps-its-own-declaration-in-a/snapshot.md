@@ -30,9 +30,3 @@ Stylesheet[0,52]
 ```
 .a{flex-line-count:2}.b{flex:1}.c{flex-line-count:2}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-.a{flex-line-count:2}.b{flex:1}.c{flex-line-count:2}
-```

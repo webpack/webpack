@@ -64,7 +64,7 @@ rgin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;m
 #75 margin
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"countDeclarations"}}: visits
+## prints {"visit":{"fixture":"countDeclarations"}}: visits
 
 ```
 #25 margin
@@ -72,7 +72,7 @@ rgin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;m
 #75 margin
 ```
 
-## parses {"entry":"parseAStylesheet","check":{"fixture":"lengths"}}: check
+## parses {"check":{"fixture":"lengths"}}: check
 
 ```
 [19837,0]

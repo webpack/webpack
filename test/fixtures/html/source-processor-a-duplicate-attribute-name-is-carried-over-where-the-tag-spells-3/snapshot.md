@@ -32,9 +32,3 @@ warning[18,19]:missing-whitespace-between-attributes warning[0,56]:expected-doct
 ```
 <input type=text {% if required %} required{% endif %}>
 ```
-
-## prints {"mode":"minify","sortAttributes":true}: code
-
-```
-<input type=text {% if required %} required{% endif %}>
-```

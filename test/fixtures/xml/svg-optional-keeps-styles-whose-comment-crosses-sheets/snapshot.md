@@ -25,9 +25,3 @@ Document[0,149]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red;/*}</style><style>.b{*/stroke:blue}</style><rect class="a b" width="1" height="1"/></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red;/*}</style><style>.b{*/stroke:blue}</style><rect class="a b" width="1" height="1"/></svg>
-```

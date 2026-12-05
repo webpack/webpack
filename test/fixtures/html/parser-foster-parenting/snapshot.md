@@ -51,14 +51,3 @@ warning[38,41]:unexpected-start-tag-implies-table-voodoo warning[41,42]:unexpect
 
 </body></html>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<!doctype html><body>
-	<b>before</b><b>after</b>tail<table><tr><td>cell</table>
-	one<b>two</b>three<table><tr><td>x</table>
-
-
-</body></html>
-```

@@ -88,7 +88,7 @@ Document[0,664]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"cleanupSvgStructure":true,"removeEmptyAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path/><path d="z"/><path d="M50 50"/><path d="M 50 50 L 0"/><path d="M1.25.75"/><path d="M50 50"/><path d="M50 50"/><path d="M50 50"/><path d="M4.1.5"/><path d="M10.77.45c-.19-.2-.51-.2-.7 0"/><path d="M6.39441613e-11 8.00287799C2.85816855e-11 3.58301052 3.5797863 0 8.00005106 0"/><path marker-start="url(#id)"/><path marker-end="url(#id)"/><path d="M50 50" marker-start="url(#id)"/><path d="M50 50" marker-end="url(#id)"/></svg>

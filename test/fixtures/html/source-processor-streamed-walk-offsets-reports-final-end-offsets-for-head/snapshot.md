@@ -31,7 +31,7 @@ Document[0,0]
 <!doctype html><head><title>t</title><script src=a.js></script><style>.a{color:red}</style><link rel=stylesheet href=a.css></head><body><p>x</body></html>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Element"],"fields":["name","range"],"exit":false}}: visits
+## prints {"visit":{"types":["Element"],"fields":["name","range"],"exit":false}}: visits
 
 ```
 Element[15,170] name="html" range=[15,170]

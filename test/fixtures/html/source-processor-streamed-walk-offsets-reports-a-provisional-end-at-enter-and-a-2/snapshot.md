@@ -37,15 +37,15 @@ length 440020, sha256 b36bde04f648a4fa
 b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b></div>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"ends"},"check":{"fixture":"endsAtBoth"}}: visits
+## prints {"visit":{"fixture":"ends"},"check":{"fixture":"endsAtBoth"}}: check
+
+```
+{"asserted":[14,600020]}
+```
+
+## prints {"visit":{"fixture":"ends"},"check":{"fixture":"endsAtBoth"}}: visits
 
 ```
 enter 14
 exit 600020
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"ends"},"check":{"fixture":"endsAtBoth"}}: check
-
-```
-{"asserted":[14,600020]}
 ```

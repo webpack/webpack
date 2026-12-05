@@ -25,9 +25,3 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <select></select>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<select></select>
-```

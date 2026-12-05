@@ -39,9 +39,3 @@ Stylesheet[0,77]
 ```
 @layer w{@layer inner{.b{margin:0}.d{padding:0}}.c{color:blue}}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-@layer w{@layer inner{.b{margin:0}.d{padding:0}}.c{color:blue}}
-```

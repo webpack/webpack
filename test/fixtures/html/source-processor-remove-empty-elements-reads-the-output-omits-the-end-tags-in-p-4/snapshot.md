@@ -30,9 +30,3 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>a<hr><p><div>x</div>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<p>a<hr><p><div>x</div>
-```

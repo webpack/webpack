@@ -30,9 +30,3 @@ Program[0,37] sourceType="module"
 ```
 (()=>{if(x){function f(){}g(f,f)}})();
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
-
-```
-(()=>{if(x){function f(){}g(f,f)}})();
-```

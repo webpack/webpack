@@ -200,50 +200,6 @@ text2</text>
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
- 
- <text id="txt_a1">text1    text2</text> 
- <text id="txt_a2">text1	text2</text> 
- <text id="txt_a3" xml:space="default">text1    text2</text> 
- <text id="txt_a4" xml:space="default">text1	text2</text> 
- <text id="txt_a5" xml:space="preserve">text1    text2</text> 
- <text id="txt_a6" xml:space="preserve">text1	text2</text> 
-
- 
- <text id="txt_b1">text1
-       text2</text>
- <text id="txt_b2" xml:space="default">text1
-       text2</text>
- <text id="txt_b3" xml:space="preserve">text1
-       text2</text>
-
- 
- <text id="txt_c1" xml:space="preserve"><tspan>text1    text2</tspan></text>
- <text id="txt_c2" xml:space="preserve"><tspan xml:space="default">text1    text2</tspan></text>
- <text id="txt_c3" xml:space="default"><tspan xml:space="preserve">text1    text2</tspan></text>
- <g xml:space="preserve"><text id="txt_c4">text1    text2</text></g>
- <g xml:space="preserve"><text id="txt_c5" xml:space="default">text1    text2</text></g>
- <g xml:space="default"><text id="txt_c6" xml:space="preserve">text1    text2</text></g>
-
- 
- <text id="txt_d1">text1
- text2</text>
- <text id="txt_d2">text1 <tspan>tspan1</tspan> text2</text>
- <text id="txt_d3">text1 <tspan>tspan1 <tspan>tspan2</tspan> text2</tspan></text>
- 
- 
- <text id="txt_e1">text1
-text2</text>
- <text id="txt_e2">text1<tspan>tspan</tspan>text2</text>
- <text id="txt_e3">text1
-<tspan>tspan</tspan>
-text2</text>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

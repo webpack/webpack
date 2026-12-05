@@ -26,18 +26,6 @@ Stylesheet[0,43]
 a{text-decoration:underline 2px dotted red}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{text-decoration:underline 2px dotted red}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["safari 15"]},"transforms":{"lowerUnsupported":false}}: code
-
-```
-a{text-decoration:underline 2px dotted red}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
 
 ```

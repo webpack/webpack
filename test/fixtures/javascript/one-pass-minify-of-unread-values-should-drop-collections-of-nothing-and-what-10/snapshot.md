@@ -23,9 +23,3 @@ Program[0,34] sourceType="module"
 ```
 var undefined=1;new Set(undefined);
 ```
-
-## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
-
-```
-var undefined=1;new Set(undefined);
-```

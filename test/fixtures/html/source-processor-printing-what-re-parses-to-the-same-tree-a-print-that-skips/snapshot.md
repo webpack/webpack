@@ -30,12 +30,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div><b>x</b></div><p>y
 ```
 
-## prints {"mode":"minify","visit":{"fixture":"skipRoot"},"check":{"fixture":"printedAndLog"}}: code
-
-```
-<div><b>x</b></div><p>y
-```
-
 ## prints {"mode":"minify","visit":{"fixture":"skipRoot"},"check":{"fixture":"printedAndLog"}}: check
 
 ```

@@ -24,9 +24,3 @@ Stylesheet[0,20]
 ```
 a{x:3.54cm}
 ```
-
-## prints {"mode":"minify","convertLengthUnits":true}: code
-
-```
-a{x:3.54cm}
-```

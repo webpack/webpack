@@ -30,9 +30,3 @@ Stylesheet[0,40]
 ```
 @media ((1px<=width<=2px)){a{color:red}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-@media ((1px<=width<=2px)){a{color:red}}
-```

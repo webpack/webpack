@@ -31,12 +31,6 @@ Stylesheet[0,38]
 .a{color:red}.b{margin:0}.c{color:red}
 ```
 
-## prints {"mode":"minify","mergeDistantRules":false}: code
-
-```
-.a{color:red}.b{margin:0}.c{color:red}
-```
-
 ## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```

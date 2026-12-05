@@ -28,9 +28,3 @@ error[17,17]:eof-in-comment
 ```
 .a{--x:1px (/*!k*
 ```
-
-## prints {"environment":{"browsers":["chrome 130"]},"mode":"minify"}: code
-
-```
-.a{--x:1px (/*!k*
-```

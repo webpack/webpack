@@ -20,37 +20,37 @@ Program[0,17] sourceType="module"
 import x from"y";
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 undefined
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: errors
+## parses {"options":{"sourceType":"script"}}: errors
 
 ```
 error[0,6]:import-outside-module
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: tree
+## parses {"options":{"sourceType":"event-handler"}}: tree
 
 ```
 undefined
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: errors
+## parses {"options":{"sourceType":"event-handler"}}: errors
 
 ```
 error[0,6]:import-outside-module
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"commonjs"}}: tree
+## parses {"options":{"sourceType":"commonjs"}}: tree
 
 ```
 undefined
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"commonjs"}}: errors
+## parses {"options":{"sourceType":"commonjs"}}: errors
 
 ```
 error[0,6]:import-outside-module

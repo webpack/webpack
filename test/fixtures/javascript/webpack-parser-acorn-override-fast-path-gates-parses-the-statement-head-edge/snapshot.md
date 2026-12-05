@@ -32,7 +32,7 @@ warning[27,34]:multiple-defaults-in-switch
 throws: Multiple default clauses (1:27)
 ```
 
-## parses {"options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
 
 ```
 throws: Multiple default clauses (1:27)

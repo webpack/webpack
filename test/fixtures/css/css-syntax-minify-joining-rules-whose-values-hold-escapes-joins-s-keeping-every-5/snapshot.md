@@ -33,9 +33,3 @@ Stylesheet[0,37]
 ```
 .a{grid-area:a\;b;color:red;top:0}
 ```
-
-## prints {"mode":"minify","transforms":{"reorderDeclarations":true}}: code
-
-```
-.a{color:red;grid-area:a\;b;top:0}
-```

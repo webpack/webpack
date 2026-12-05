@@ -32,7 +32,7 @@ warning[0,6]:expected-doctype-but-got-start-tag
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","removeImpliedTags":true}: code
+## prints {"mode":"minify","removeImpliedTags":true}: code
 
 ```
 <title>K</title><body><!--#include file="a.html"--><p>ssi</p>

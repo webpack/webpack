@@ -26,9 +26,3 @@ Stylesheet[0,20]
 ```
 .a{grid-area:\66oot}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
-
-```
-.a{grid-area:foot}
-```

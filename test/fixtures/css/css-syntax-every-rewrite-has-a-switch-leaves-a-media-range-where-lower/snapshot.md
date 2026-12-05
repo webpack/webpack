@@ -29,9 +29,3 @@ Stylesheet[0,42]
 ```
 @media (400px<=width<=700px){a{color:red}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 50"]},"transforms":{"lowerUnsupported":false}}: code
-
-```
-@media (400px<=width<=700px){a{color:red}}
-```

@@ -22,7 +22,7 @@ Program[0,11] sourceType="module"
 a+b&&c;
 ```
 
-## parses {"options":{"ranges":false}}: estree
+## parses {"entry":"parse","options":{"ranges":false}}: estree
 
 ```
 Program[0,11](body=[ExpressionStatement[0,11](expression=LogicalExpression[0,10](left=BinaryExpression[0,5](left=Identifier[0,1](name="a") operator="+" right=Identifier[4,5](name="b")) operator="&&" right=Identifier[9,10](name="c")))] sourceType="script")

@@ -28,7 +28,7 @@ warning[26,27]:unexpected-equals-sign-before-attribute-name warning[0,29]:expect
 <iframe srcdoc="<p>a</p>" =x></iframe>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"empty"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"empty","print":"processAsync"}: code
 
 ```
 <iframe srcdoc /=x></iframe>

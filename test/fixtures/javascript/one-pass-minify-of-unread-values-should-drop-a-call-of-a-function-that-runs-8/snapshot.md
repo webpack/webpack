@@ -21,9 +21,3 @@ Program[0,19] sourceType="module"
 ```
 x=function*(){}();
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-x=function*(){}();
-```

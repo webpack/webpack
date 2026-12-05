@@ -20,9 +20,3 @@ Stylesheet[0,14]
 ```
 @supports(a:);
 ```
-
-## prints {"environment":{"browsers":["firefox 40"]},"transforms":{"foldCase":false},"mode":"minify"}: code
-
-```
-@supports(a:);
-```

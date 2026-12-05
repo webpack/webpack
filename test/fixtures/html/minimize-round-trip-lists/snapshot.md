@@ -70,24 +70,3 @@ warning[0,4]:expected-doctype-but-got-start-tag
 </ol>
 
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<ul>
-	<li>a
-		<ul>
-			<li>b</li>
-		</ul>
-	</li>
-	<li>c</li>
-</ul>
-<dl>
-	<dt>x</dt>
-	<dd>y</dd>
-</dl>
-<ol reversed>
-	<li>1</li>
-</ol>
-
-```

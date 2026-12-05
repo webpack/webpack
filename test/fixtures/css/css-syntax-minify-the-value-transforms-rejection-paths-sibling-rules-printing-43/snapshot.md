@@ -33,9 +33,3 @@ a{.x,.y{top:0}}
 ```
 a .x,a .y{top:0}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{.x,.y{top:0}}
-```

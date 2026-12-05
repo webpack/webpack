@@ -25,7 +25,7 @@ Stylesheet[0,18]
 a b{c:d}
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"selectorPrelude":true,"atRulePrelude":true}},"visit":{"types":["Ident"],"exit":false}}: visits
+## prints {"skip":{"selectorPrelude":true,"atRulePrelude":true},"visit":{"types":["Ident"],"exit":false}}: visits
 
 ```
 Ident[6,7]

@@ -39,9 +39,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <span><template shadowrootmode=open>a</template></span><my-el><template shadowrootmode=closed>b</template></my-el><font-face><template shadowrootmode=open>c</template></font-face>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<span><template shadowrootmode=open>a</template></span><my-el><template shadowrootmode=closed>b</template></my-el><font-face><template shadowrootmode=open>c</template></font-face>
-```

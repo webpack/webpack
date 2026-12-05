@@ -24,9 +24,3 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[14,15]:unexpected-null-c
 ```
 <frameset></frameset>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<frameset></frameset>
-```

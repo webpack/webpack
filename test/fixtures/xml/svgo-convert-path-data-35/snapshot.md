@@ -22,11 +22,3 @@ Document[0,52]
     <path d="m 0 12 C 4 4 8 4 12 12"/>
 </svg>
 ```
-
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
-
-```
-<svg>
-    <path d="m 0 12 C 4 4 8 4 12 12"/>
-</svg>
-```

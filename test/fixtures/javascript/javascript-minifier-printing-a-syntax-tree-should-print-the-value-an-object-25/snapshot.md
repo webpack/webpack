@@ -28,9 +28,3 @@ Program[0,35] sourceType="module"
 ```
 function f(x,g){return[{a:1}[x]]}
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(x,g){return[{a:1}[x]]}
-```

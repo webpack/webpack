@@ -185,6 +185,7 @@ const checkOf = (ref) => {
  * @typedef {object} CheckContext
  * @property {string} source the fixture's input
  * @property {ParseRun | PrintSet} spec the print set or `parse.json` run it checks
+ * @property {string=} visits a print's visit log, where its set has `visit`
  */
 
 /**
@@ -195,8 +196,9 @@ const checkOf = (ref) => {
 /** @typedef {Summary[]} SummaryArray */
 
 /**
- * A `fixture.js` `check`: given the printer's result, or a run's values.
- * @typedef {(result: MinimizerResult | string[], context: CheckContext) => Summary} Check
+ * A `fixture.js` `check`: given the printer's result (none for a set that
+ * only walks), or a run's values.
+ * @typedef {(result: MinimizerResult | string[] | undefined, context: CheckContext) => Summary} Check
  */
 
 /**
@@ -293,7 +295,7 @@ const snapshotOfPieces = (source, writeAll) => {
 
 /**
  * A print set with what `readPrint` reads off it.
- * @typedef {PrintOptionSet & { print?: string, visit?: VisitSpec | FixtureRef, minimizer?: MinimizerCall, check?: FixtureRef }} PrintSet
+ * @typedef {PrintOptionSet & { print?: string, visit?: true | VisitSpec | FixtureRef, minimizer?: MinimizerCall, check?: FixtureRef }} PrintSet
  */
 
 /**
@@ -302,14 +304,13 @@ const snapshotOfPieces = (source, writeAll) => {
  * @typedef {object} ParseRun
  * @property {string=} entry the public entry point, by the name the language's runner lists it under; its document parse where absent
  * @property {Record<string, SpecValue>=} options the JSON options the entry is called with
- * @property {(boolean | VisitSpec | FixtureRef)=} visit `true`: the callbacks the entry makes are logged as one more entry of one line; on `SourceProcessor`, what its walk visits, logs and does
+ * @property {boolean=} visit whether the callbacks the entry makes are logged as one more entry of one line
  * @property {number=} pos the offset the entry starts reading at, where it takes one
  * @property {FixtureRef=} check a `fixture.js` function given the values and a `CheckContext`, whose answer is logged as one more entry
  */
 
 /**
- * What a walk visits, logs and does, for a `SourceProcessor` run's or a print
- * set's `visit`.
+ * What a walk visits, logs and does, for a print set's `visit`.
  * @typedef {object} VisitSpec
  * @property {string[]=} types the `NodeType` names visited, every one where absent
  * @property {string[]=} fields the reads (see `fieldRead`) each enter logs
@@ -331,7 +332,6 @@ const snapshotOfPieces = (source, writeAll) => {
 /**
  * @typedef {object} ParseContext
  * @property {number} pos the run's `pos`
- * @property {VisitSpec | FixtureRef | undefined} visit the run's `visit`, where it is an object
  */
 
 /**
@@ -343,7 +343,6 @@ const snapshotOfPieces = (source, writeAll) => {
  * @typedef {object} ParseEntry
  * @property {(source: string, options: FixtureOptions, log: string[] | undefined, context: ParseContext) => SnapshotEntry[]} read what to snapshot, in order, writing each callback it makes to `log` where it is given one
  * @property {boolean=} records whether it takes callbacks `visit: true` records
- * @property {boolean=} walks whether it fires the visitors a `visit` object asks for
  * @property {boolean=} positions whether it takes `pos`
  */
 
@@ -422,7 +421,7 @@ const snapshotOfPieces = (source, writeAll) => {
  */
 
 /**
- * What `readPrint` and `walkLine` ask of a language's `SourceProcessor`; its
+ * What `readPrint` asks of a language's `SourceProcessor`; its
  * options are the fixture's, which the language reads.
  * @template [O=FixtureOptions]
  * @typedef {{
@@ -466,6 +465,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {string} minimizer the minimizer's name
  * @property {() => Minimizer} load loads the minimizer, whose arguments and result differ by language
  * @property {string} asset the asset name it is given the source under
+ * @property {((options: FixtureOptions) => FixtureOptions)=} prepare what the language makes of a set's options before printing, such as `NodeType` names read
  */
 
 /**
@@ -1393,17 +1393,9 @@ const readRun = (entries, source, run) => {
 			`unknown entry "${entry}", not one of ${Object.keys(entries).join(", ")}`
 		);
 	}
-	const {
-		read,
-		records = false,
-		walks = false,
-		positions = false
-	} = entries[entry];
-	if (visit === true && !records) {
+	const { read, records = false, positions = false } = entries[entry];
+	if (visit && !records) {
 		throw new Error(`"${entry}" makes no callbacks to visit`);
-	}
-	if (typeof visit === "object" && !walks) {
-		throw new Error(`"${entry}" fires no visitors`);
 	}
 	if (pos !== 0 && !positions) throw new Error(`"${entry}" takes no pos`);
 	/** @type {string[] | undefined} */
@@ -1412,10 +1404,7 @@ const readRun = (entries, source, run) => {
 		source,
 		/** @type {FixtureOptions} */ (resolveRefs(options)),
 		log,
-		{
-			pos,
-			visit: typeof visit === "object" ? visit : undefined
-		}
+		{ pos }
 	);
 	if (log !== undefined) values.push(["callbacks", log.join(" ")]);
 	if (check !== undefined) {
@@ -1432,24 +1421,13 @@ const readRun = (entries, source, run) => {
 };
 
 /**
- * Every visitor call a language's `SourceProcessor` makes. Without `spec`, one
- * line: each node entered as its type, name and range, and each one left as
- * `/` its type; with it, what `visitorsOf` logs, a line per call.
- * @template O
- * @param {new () => Processing<O>} Processor the language's `SourceProcessor`
- * @param {SyntaxEnums} enums its enums
- * @param {string} source what to walk
- * @param {O} options the process options, which print nothing
- * @param {(VisitSpec | FixtureRef)=} spec what to visit, log and do
- * @returns {string} the visit log
+ * Visitors logging each node a walk enters as its type, name and range, and
+ * each one it leaves as `/` and its type, for a print set's `visit: true`.
+ * @param {SyntaxEnums} enums the language's enums
+ * @param {string[]} out where each call is logged
+ * @returns {Visitors} a visitor for every node type
  */
-const walkLine = (Processor, enums, source, options, spec) => {
-	/** @type {string[]} */
-	const out = [];
-	if (spec !== undefined) {
-		new Processor().use(visitorsOf(spec, enums, out)).process(source, options);
-		return out.join("\n");
-	}
+const compactVisitors = (enums, out) => {
 	/** @type {Visitors} */
 	const visitors = {};
 	for (const [name, type] of Object.entries(enums.NodeType)) {
@@ -1467,8 +1445,7 @@ const walkLine = (Processor, enums, source, options, spec) => {
 			}
 		};
 	}
-	new Processor().use(visitors).process(source, options);
-	return out.join(" ");
+	return visitors;
 };
 
 /**
@@ -1617,11 +1594,21 @@ const readPrint = async (printers, dir, source, set) => {
 	if (minimizer !== undefined && !minimizes) {
 		throw new Error(`"minimizer" needs print "${printers.minimizer}"`);
 	}
-	const { options, log } = printOptions(rest);
+	const { options: given, log } = printOptions(rest);
+	const options =
+		printers.prepare === undefined
+			? given
+			: { ...given, ...printers.prepare(given) };
 	/** @type {string[]} */
 	const visits = [];
+	// The compact walk of `visit: true` is one line, a spec's a line per call.
+	const separator = visit === true ? " " : "\n";
 	const visitors =
-		visit === undefined ? undefined : visitorsOf(visit, printers.enums, visits);
+		visit === undefined
+			? undefined
+			: visit === true
+				? compactVisitors(printers.enums, visits)
+				: visitorsOf(visit, printers.enums, visits);
 	const call = minimizer || {};
 	checkKeys(call, MINIMIZER_KEYS, "minimizer");
 	const map =
@@ -1643,7 +1630,7 @@ const readPrint = async (printers, dir, source, set) => {
 	// The entry a throw stands in for: the code's until the check runs.
 	let step = "code";
 	try {
-		/** @type {MinimizerResult} */
+		/** @type {MinimizerResult | undefined} */
 		let result;
 		if (minimizes) {
 			const asset = call.asset || printers.asset;
@@ -1658,15 +1645,24 @@ const readPrint = async (printers, dir, source, set) => {
 			if (visitors !== undefined) processor.use(visitors);
 			result =
 				print === "process"
-					? /** @type {ProcessResult} */ (processor.process(source, options))
+					? processor.process(source, options)
 					: await processor.processAsync(source, options);
 		}
-		values.push(["code", codeText(result, minimizes)]);
+		// A set without `mode` only walks, which prints nothing.
+		if (result !== undefined) {
+			values.push(["code", codeText(result, minimizes)]);
+		}
 		if (checks !== undefined) {
 			step = "check";
 			values.push([
 				"check",
-				summaryText(checks(result, { source, spec: set }))
+				summaryText(
+					checks(result, {
+						source,
+						spec: set,
+						visits: visitors === undefined ? undefined : visits.join(separator)
+					})
+				)
 			]);
 		}
 	} catch (err) {
@@ -1677,7 +1673,9 @@ const readPrint = async (printers, dir, source, set) => {
 				: `throws: ${/** @type {Error} */ (err).message}`
 		]);
 	}
-	if (visitors !== undefined) values.push(["visits", visits.join("\n")]);
+	if (visitors !== undefined) {
+		values.push(["visits", visits.join(separator)]);
+	}
 	if (log !== undefined) values.push(["offers", log.join(" ")]);
 	return values.map(([label, value]) => [
 		label,
@@ -1827,21 +1825,69 @@ const jestState = () => {
 };
 
 /**
+ * The labels a `parse.json` run leaves out where its value is the default
+ * one, with the entry that holds that.
+ * @type {Record<string, string>}
+ */
+const DEFAULT_ENTRIES = {
+	tokens: "tokenizes: tokens",
+	tree: "parses: tree",
+	errors: "parses: errors"
+};
+
+/**
  * @param {FixtureSnapshot} snapshot a fixture's snapshot entries
- * @param {string} key the default parse's entry, `parses: tree` or `parses: errors`
- * @returns {string} its value this run, else as saved, else empty
+ * @param {string} key a default entry, such as `parses: tree`
+ * @returns {string | undefined} its value this run, else as saved
  */
 const defaultEntryOf = (snapshot, key) => {
 	const written = snapshot.written.get(key);
-	if (written !== undefined) return written;
-	const saved = snapshot.saved.get(key);
-	return saved === undefined ? "" : saved;
+	return written === undefined ? snapshot.saved.get(key) : written;
+};
+
+/**
+ * The first print's code, which another print's equal code is left out for.
+ * @param {FixtureSnapshot} snapshot a fixture's snapshot entries
+ * @returns {string | undefined} its key, this run's first print else the first saved
+ */
+const firstCodeKeyOf = (snapshot) => {
+	for (const map of [snapshot.written, snapshot.saved]) {
+		for (const key of map.keys()) {
+			if (key.startsWith("prints ") && key.endsWith(": code")) return key;
+		}
+	}
+	return undefined;
+};
+
+/**
+ * Whether a value repeats one a default entry of the fixture shows: a
+ * `parse.json` run's tokens, tree or errors, or a later print's code.
+ * @param {FixtureSnapshot} snapshot a fixture's snapshot entries
+ * @param {string} test the test, without the fixture's name
+ * @param {string} label the value's label
+ * @param {string} value the value
+ * @returns {boolean} whether it is left out
+ */
+const repeatsDefault = (snapshot, test, label, value) => {
+	if (test.startsWith("parses ")) {
+		return (
+			Object.prototype.hasOwnProperty.call(DEFAULT_ENTRIES, label) &&
+			value === defaultEntryOf(snapshot, DEFAULT_ENTRIES[label])
+		);
+	}
+	if (!test.startsWith("prints ") || label !== "code") return false;
+	const first = firstCodeKeyOf(snapshot);
+	return (
+		first !== undefined &&
+		first !== `${test}: code` &&
+		value === defaultEntryOf(snapshot, first)
+	);
 };
 
 /**
  * Snapshots each of a test's values under its label in the fixture's
- * `snapshot.md`, leaving an empty one out: a missing entry reads as empty, and
- * a `parse.json` run's `tree` or `errors` the default parse gave too.
+ * `snapshot.md`, leaving out an empty one, which reads as missing, and one
+ * repeating a default entry (`repeatsDefault`).
  * @see TESTING_DOCS.md#snapshot-entries for what each label holds
  * @param {string} dir the fixture's directory
  * @param {SnapshotEntry[]} entries the labeled values, in order
@@ -1859,14 +1905,7 @@ const snapshotEntries = (dir, entries) => {
 	/** @type {string[]} */
 	const failures = [];
 	for (const [label, value] of entries) {
-		if (value === "") continue;
-		if (
-			test.startsWith("parses ") &&
-			(label === "tree" || label === "errors") &&
-			value === defaultEntryOf(snapshot, `parses: ${label}`)
-		) {
-			continue;
-		}
+		if (value === "" || repeatsDefault(snapshot, test, label, value)) continue;
 		const key = `${test}: ${label}`;
 		if (snapshot.written.has(key)) {
 			throw new Error(`${name}: "${key}" is written twice`);
@@ -1973,6 +2012,5 @@ module.exports = {
 	tokenText,
 	unexplained,
 	unlessOverflow,
-	walkLine,
 	writeSyntaxTree
 };

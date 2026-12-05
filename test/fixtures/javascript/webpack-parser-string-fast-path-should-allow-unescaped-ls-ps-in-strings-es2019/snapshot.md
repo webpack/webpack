@@ -20,7 +20,7 @@ Program[0,11] sourceType="module"
 var x="\u2028";
 ```
 
-## parses {"options":{"ecmaVersion":2018}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":2018}}: estree
 
 ```
 throws: Unterminated string constant (1:8)

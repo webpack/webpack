@@ -29,12 +29,3 @@ Document[0,0]
 
 </body></html>
 ```
-
-## prints {"print":"htmlMinify","removeOptionalTags":true}: code
-
-```
-<!doctype html><title>shell end tags</title></head><p>the source spelled no shell start tags, only their end tags</p>
-
-
-</body></html>
-```

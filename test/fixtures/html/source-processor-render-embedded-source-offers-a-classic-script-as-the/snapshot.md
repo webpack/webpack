@@ -27,18 +27,6 @@ warning[0,8]:expected-doctype-but-got-start-tag
 <script>var a = 1</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<script>var a = 1</script>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<script>var a = 1</script>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

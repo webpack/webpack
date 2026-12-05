@@ -41,9 +41,3 @@ Stylesheet[0,101]
 ```
 @keyframes rise{0%{z-index:1}to{z-index:1000}}.a{z-index:10}.b{z-index:2000}
 ```
-
-## prints {"mode":"minify","transforms":{"rebaseZIndex":true}}: code
-
-```
-@keyframes rise{0%{z-index:1}to{z-index:1000}}.a{z-index:10}.b{z-index:2000}
-```

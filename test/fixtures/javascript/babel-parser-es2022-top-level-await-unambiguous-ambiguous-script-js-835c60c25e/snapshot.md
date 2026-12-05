@@ -37,7 +37,7 @@ Program[0,66] sourceType="module"
 await 0;await+0;await-0;await 0;await([0]);await/ 0 /u;
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,66] sourceType="script"

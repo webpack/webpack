@@ -65,7 +65,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","css":{"extractComments":false},"collapseBooleanAttributes":false,"comments":"all","normalizeAttributeQuotes":false,"normalizeEnumeratedAttributes":false,"normalizeListAttributes":false,"normalizeNumericAttributes":false,"normalizeUrlAttributes":false,"removeOptionalTags":false}: code
+## prints {"mode":"minify","transforms":{"comments":"all","normalizeAttributeQuotes":false,"normalizeEnumeratedAttributes":false,"normalizeListAttributes":false,"normalizeNumericAttributes":false,"normalizeUrlAttributes":false,"removeOptionalTags":false},"renderEmbeddedSource":"builtin"}: code
 
 ```
 <!doctype html><html lang="en"><head><title>t</title></head><body>

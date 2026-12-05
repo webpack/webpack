@@ -28,20 +28,8 @@ a{display:inline flex}
 a{display:inline-flex}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{display:inline flex}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 114"]}}: code
 
 ```
 a{display:inline-flex}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 115"]}}: code
-
-```
-a{display:inline flex}
 ```

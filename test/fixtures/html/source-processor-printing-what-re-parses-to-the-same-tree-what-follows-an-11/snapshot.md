@@ -28,15 +28,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[34,34]:eof-in-template
 ```
 <template><plaintext>a</template>b
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<template><plaintext>a</template>b
-```
-
-## prints {"mode":"minify","removeImpliedTags":"all","collapseWhitespace":"all"}: code
-
-```
-<template><plaintext>a</template>b
-```

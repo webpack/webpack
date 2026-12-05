@@ -26,9 +26,3 @@ Program[0,30] sourceType="module"
 ```
 function f(y){typeof x===y&&x}
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(y){typeof x===y&&x}
-```

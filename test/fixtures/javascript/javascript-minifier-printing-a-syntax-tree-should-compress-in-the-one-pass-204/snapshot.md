@@ -59,9 +59,3 @@ Program[0,158] sourceType="module"
 ```
 function f(){if(a)throw b;return c}function g(){if(a)return b;if(c)throw d;return e}function h(){if(a){g();throw b}throw c}function i(){if(a)return b;throw c}
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){if(a)throw b;return c}function g(){if(a)return b;if(c)throw d;return e}function h(){if(a){g();throw b}throw c}function i(){if(a)return b;throw c}
-```

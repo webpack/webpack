@@ -27,9 +27,3 @@ warning[0,1]:expected-doctype-but-got-chars warning[17,17]:eof-before-tag-name
 ```
 a<aside></aside><
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-a<aside></aside><
-```

@@ -31,9 +31,3 @@ warning[0,26]:expected-doctype-but-got-start-tag warning[66,67]:unexpected-null-
 ```
 "<iframe srcdoc=\"<b>q</b>\"></iframe><style>a{b:c}</style><p title=\u00000:0\u0000>t"
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-"<iframe srcdoc=\"<b>q</b>\"></iframe><style>a{b:c}</style><p title=\u00000:0\u0000>t"
-```

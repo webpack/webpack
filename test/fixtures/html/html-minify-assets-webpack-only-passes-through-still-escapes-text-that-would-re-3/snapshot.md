@@ -30,9 +30,3 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,8]:unexpected-characte
 ```
 ac<table><tr><td>b</table>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-ac<table><tr><td>b</table>
-```

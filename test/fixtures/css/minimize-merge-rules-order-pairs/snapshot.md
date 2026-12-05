@@ -67,11 +67,3 @@ Stylesheet[229,442]
 ```
 .cell-early,.cell-late,.row-early,.row-late{color:#000;background:#fff;box-shadow:0 0 red}
 ```
-
-## prints {"print":"cssMinify","environment":{"browsers":["and_chr 156","and_ff 159","and_qq 14.9","and_uc 15.5","android 156","chrome 156","chrome 155","chrome 154","chrome 153","chrome 152","chrome 151","chrome 150","chrome 109","edge 155","edge 154","edge 153","edge 152","firefox 159","firefox 158","firefox 156","firefox 155","firefox 153","ios_saf 27.0","ios_saf 26.6","ios_saf 26.5","ios_saf 18.5-18.7","kaios 3.0-3.1","kaios 2.5","op_mini all","op_mob 80","opera 135","opera 134","safari 27","safari 26.6","samsung 30","samsung 29"],"vendorPrefixes":true},"svg":false,"extractComments":false}: code
-
-```
-.cell-early,.cell-late,.row-early,.row-late{color:#000;background:#fff;box-shadow:0 0 red}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* Two pairs in a row, each one selector list over two blocks: joining both\n   leaves them sharing one block where the source had four runs. The four\n   selectors interleave under sorting, which is what makes the move visible. */\n.row-late, .cell-late { box-shadow: 0 0 red }\n.row-late, .cell-late { background: white; color: black }\n.row-early, .cell-early { box-shadow: 0 0 red }\n.row-early, .cell-early { background: white; color: black }\n"],"names":[],"mappings":"AAGA"}
-```

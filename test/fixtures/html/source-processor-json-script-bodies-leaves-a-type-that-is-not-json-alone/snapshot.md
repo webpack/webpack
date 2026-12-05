@@ -27,9 +27,3 @@ warning[0,29]:expected-doctype-but-got-start-tag
 ```
 <script type=text/template>{ "a" : 1 }</script>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<script type=text/template>{ "a" : 1 }</script>
-```

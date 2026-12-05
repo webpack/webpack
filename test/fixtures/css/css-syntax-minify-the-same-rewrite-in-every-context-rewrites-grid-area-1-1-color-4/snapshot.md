@@ -32,9 +32,3 @@ Stylesheet[0,70]
 ```
 @supports(display:grid){.a{color:red;grid-area:2/1}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@supports(display:grid){.a{color:red;grid-area:2/1}}
-```

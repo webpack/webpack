@@ -28,12 +28,6 @@ a{overflow:auto hidden}
 a{overflow-x:auto;overflow-y:hidden}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 68"]}}: code
-
-```
-a{overflow:auto hidden}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
 
 ```

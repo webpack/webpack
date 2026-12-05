@@ -21,9 +21,3 @@ Stylesheet[0,21]
 ```
 a{display:block ruby}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-a{display:block ruby}
-```

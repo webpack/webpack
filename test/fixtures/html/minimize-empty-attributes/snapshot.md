@@ -125,7 +125,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","css":{"extractComments":false},"removeEmptyAttributes":true}: code
+## prints {"mode":"minify","removeEmptyAttributes":true}: code
 
 ```
 <!doctype html><head><title>Empty attributes</title></head><body>

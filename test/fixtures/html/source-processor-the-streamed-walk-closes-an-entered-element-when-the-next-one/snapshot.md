@@ -37,7 +37,16 @@ length 560015, sha256 3bc585304b2f177a
 /span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><div>y</div>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"closed"}}: visits
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"closed"}}: check
+
+```
+length 280091, sha256 9dc4fa67ce12d303
+{"asserted":[40000,["-p","+div","-div","-body","-html"],"head","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","spa
+…
+an","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","p","div","body","html",[]]}
+```
+
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"closed"}}: visits
 
 ```
 length 480051, sha256 19cfe8be9d292ea6
@@ -111,13 +120,4 @@ n
 -div
 -body
 -html
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"closed"}}: check
-
-```
-length 280091, sha256 9dc4fa67ce12d303
-{"asserted":[40000,["-p","+div","-div","-body","-html"],"head","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","spa
-…
-an","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","span","p","div","body","html",[]]}
 ```

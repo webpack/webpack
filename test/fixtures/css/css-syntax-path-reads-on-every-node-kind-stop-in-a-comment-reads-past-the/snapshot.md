@@ -22,13 +22,13 @@ Stylesheet[5,30]
 x{y:1}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"stop"}]}}: visits
+## prints {"visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"stop"}]}}: visits
 
 ```
 Comment[0,5] !stop
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Comment","QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"stop"}]}}: visits
+## prints {"visit":{"types":["Comment","QualifiedRule"],"exit":false,"at":[{"type":"QualifiedRule","do":"stop"}]}}: visits
 
 ```
 Comment[0,5]

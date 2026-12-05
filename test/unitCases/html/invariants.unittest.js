@@ -25,7 +25,6 @@ const {
 	tokenText,
 	unexplained,
 	unlessOverflow,
-	walkLine,
 	writeSyntaxTree
 } = require("../../helpers/fixture");
 const {
@@ -74,7 +73,7 @@ const valueEntry = (read) => ({
 
 /**
  * The public entry points a fixture's `parse.json` may name, the document
- * parse first; `SourceProcessor` logs the visitors its walk fires.
+ * parse first.
  * @type {Record<string, ParseEntry>}
  */
 const ENTRIES = {
@@ -125,13 +124,7 @@ const ENTRIES = {
 	parseSrcset: valueEntry(parseSrcset),
 	parseSrc: valueEntry(parseSrc),
 	parseCssUrls: valueEntry(parseCssUrls),
-	parseMsapplicationTask: valueEntry(parseMsapplicationTask),
-	SourceProcessor: {
-		walks: true,
-		read: (source, options, log, { visit }) => [
-			["visits", walkLine(SourceProcessor, parser, source, options, visit)]
-		]
-	}
+	parseMsapplicationTask: valueEntry(parseMsapplicationTask)
 };
 
 /**

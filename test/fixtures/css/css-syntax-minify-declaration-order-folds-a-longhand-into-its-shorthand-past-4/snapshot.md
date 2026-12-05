@@ -27,9 +27,3 @@ Stylesheet[0,77]
 ```
 a{border-radius:4px 4px 0;border-bottom:1px solid red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{border-radius:4px 4px 0;border-bottom:1px solid red}
-```

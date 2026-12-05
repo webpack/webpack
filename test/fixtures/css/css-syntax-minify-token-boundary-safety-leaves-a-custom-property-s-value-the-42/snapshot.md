@@ -25,9 +25,3 @@ Stylesheet[0,25]
 ```
 a{color:red}b{--x:f(g)}
 ```
-
-## prints {"mode":"minify","source":"s.css","content":"a{color:red}\nb{--x:f( g)}"}: code
-
-```
-a{color:red}b{--x:f(g)}
-```

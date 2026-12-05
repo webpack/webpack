@@ -31,9 +31,3 @@ Program[0,40] sourceType="module"
 ```
 function f(){!function(){g()}()?a():b()}
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){!function(){g()}()?a():b()}
-```

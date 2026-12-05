@@ -25,9 +25,3 @@ warning[0,5]:expected-doctype-but-got-start-tag error[14,14]:eof-in-cdata warnin
 ```
 <svg></svg>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<svg></svg>
-```

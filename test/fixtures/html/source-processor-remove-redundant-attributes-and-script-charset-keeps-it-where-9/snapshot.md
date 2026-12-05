@@ -27,9 +27,3 @@ Document[0,0]
 ```
 <!doctype html><head><meta http-equiv=x content="text/html; charset=utf-8"><title>t</title><script charset=utf-8 src=a.js></script></head>
 ```
-
-## prints {"mode":"minify","removeRedundantAttributes":"smart"}: code
-
-```
-<!doctype html><head><meta http-equiv=x content="text/html; charset=utf-8"><title>t</title><script charset=utf-8 src=a.js></script></head>
-```

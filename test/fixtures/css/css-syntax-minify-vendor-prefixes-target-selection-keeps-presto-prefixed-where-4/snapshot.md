@@ -20,12 +20,6 @@ Stylesheet[0,19]
 a{object-fit:cover}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["opera 10.5"]}}: code
-
-```
-a{object-fit:cover}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["opera 10.6"]}}: code
 
 ```

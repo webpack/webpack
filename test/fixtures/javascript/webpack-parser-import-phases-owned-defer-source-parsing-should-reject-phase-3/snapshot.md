@@ -22,7 +22,7 @@ error[14,15]:unexpected-token
 throws: Unexpected token (1:14)
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: Unexpected token (1:14)

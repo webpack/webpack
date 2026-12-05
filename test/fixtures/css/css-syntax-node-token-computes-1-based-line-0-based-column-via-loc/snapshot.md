@@ -20,7 +20,7 @@ Stylesheet[0,17]
 a{color:red}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Declaration"],"fields":["loc"],"exit":false}}: visits
+## prints {"visit":{"types":["Declaration"],"fields":["loc"],"exit":false}}: visits
 
 ```
 Declaration[5,16] loc=[2,2,3,0]

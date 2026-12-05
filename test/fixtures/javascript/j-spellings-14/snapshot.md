@@ -34,9 +34,3 @@ Program[0,63] sourceType="module"
 ```
 (function(){console.log(1)}).call(this);console.log(2);
 ```
-
-## prints {"mode":"minify","compress":{}}: code
-
-```
-(function(){console.log(1)}).call(this);console.log(2);
-```

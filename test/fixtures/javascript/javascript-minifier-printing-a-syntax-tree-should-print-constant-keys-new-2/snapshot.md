@@ -23,9 +23,3 @@ Program[0,25] sourceType="module"
 ```
 export const o={["a"]:1};
 ```
-
-## prints {"mode":"minify","compress":{"computed_props":false},"mangle":{},"module":true}: code
-
-```
-export const o={["a"]:1};
-```

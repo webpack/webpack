@@ -4,5 +4,8 @@
 	},
 	{
 		"mode": "beautify"
+	},
+	{
+		"visit": true
 	}
 ]

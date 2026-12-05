@@ -27,9 +27,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,13]:unexpected-inhea
 ```
 <noscript><b>x</b></noscript>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<noscript><b>x</b></noscript>
-```

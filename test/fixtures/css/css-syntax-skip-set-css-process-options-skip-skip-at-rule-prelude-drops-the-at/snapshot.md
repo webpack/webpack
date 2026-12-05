@@ -26,7 +26,7 @@ Stylesheet[0,36]
 @media (width>=9px){a{color:red}}
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"atRulePrelude":true}},"visit":{"types":["AtRule","Ident","Declaration"],"fields":["name","value"],"exit":false}}: visits
+## prints {"skip":{"atRulePrelude":true},"visit":{"types":["AtRule","Ident","Declaration"],"fields":["name","value"],"exit":false}}: visits
 
 ```
 AtRule[0,36] name="media" value=""

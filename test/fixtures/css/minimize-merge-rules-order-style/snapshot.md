@@ -45,11 +45,3 @@ Stylesheet[126,253]
 ```
 .t03-a,.t03-b{display:block;position:absolute;transform:scale(.6)}.t03-b{transform:scale(1)}
 ```
-
-## prints {"print":"cssMinify","environment":{"browsers":["and_chr 156","and_ff 159","and_qq 14.9","and_uc 15.5","android 156","chrome 156","chrome 155","chrome 154","chrome 153","chrome 152","chrome 151","chrome 150","chrome 109","edge 155","edge 154","edge 153","edge 152","firefox 159","firefox 158","firefox 156","firefox 155","firefox 153","ios_saf 27.0","ios_saf 26.6","ios_saf 26.5","ios_saf 18.5-18.7","kaios 3.0-3.1","kaios 2.5","op_mini all","op_mob 80","opera 135","opera 134","safari 27","safari 26.6","samsung 30","samsung 29"],"vendorPrefixes":true},"svg":false,"extractComments":false}: code
-
-```
-.t03-a,.t03-b{display:block;position:absolute;transform:scale(.6)}.t03-b{transform:scale(1)}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* A pair over two blocks with a third rule overriding one of them: joining the\n   pair moves what the third stands beside. */\n.t03-a, .t03-b { position: absolute; display: block }\n.t03-a, .t03-b { transform: scale(0.6) }\n.t03-b { transform: scale(1) }\n"],"names":[],"mappings":"AAEA,kEAEA"}
-```

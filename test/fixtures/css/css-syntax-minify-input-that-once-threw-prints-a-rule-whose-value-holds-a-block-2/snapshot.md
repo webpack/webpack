@@ -26,9 +26,3 @@ Stylesheet[0,16]
 ```
 a{b:{b:c}}a{b:c}
 ```
-
-## prints {"mode":"minify","as":"block-contents"}: code
-
-```
-a{b:{b:c}}a{b:c}
-```

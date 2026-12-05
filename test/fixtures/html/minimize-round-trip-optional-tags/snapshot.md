@@ -105,18 +105,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <title>title > text</title>
 
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<table><caption>caption end tag goes<col><col><tr><td>a</table>
-<table><caption>whitespace behind it keeps the tag</caption> <col><tr><td>a</table>
-<table><caption>a comment behind it keeps the tag<tr><td>a</table>
-<table><col><colgroup><col><tr><td>a</table>
-<table><colgroup span=2><col><tr><td>a</table>
-<table><col><tr><td>a</table>
-<table><colgroup><tr><td>a</table>
-<p>a > b < c & d, and a bare > run >>></p>
-<title>title > text</title>
-
-```

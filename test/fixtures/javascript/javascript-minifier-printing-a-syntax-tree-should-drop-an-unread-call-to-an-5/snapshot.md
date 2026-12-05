@@ -28,9 +28,3 @@ Program[0,65] sourceType="module"
 ```
 export{f};function f(){g()}f();
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
-
-```
-export{f};function f(){g()}f();
-```

@@ -23,9 +23,3 @@ Program[0,22] sourceType="module"
 ```
 '\x3c!--';console.log(1);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":true}: code
-
-```
-'\x3c!--';console.log(1);
-```

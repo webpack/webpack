@@ -27,9 +27,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><sarcasm><div></div></sarcasm></div>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<div><sarcasm><div></div></sarcasm></div>
-```

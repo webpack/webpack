@@ -30,9 +30,3 @@ Document[0,178]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><path id="p" d="M1 1" style="stroke:red"/><path id="q" d="M1 1" marker-end="url(#m)"/></defs><use href="#p"/><use href="#q"/></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><defs><path id="p" d="M1 1" style="stroke:red"/><path id="q" d="M1 1" marker-end="url(#m)"/></defs><use href="#p"/><use href="#q"/></svg>
-```

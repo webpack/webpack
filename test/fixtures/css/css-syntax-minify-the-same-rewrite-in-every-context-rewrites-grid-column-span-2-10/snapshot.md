@@ -31,9 +31,3 @@ Stylesheet[0,60]
 ```
 @scope(.card){.a{grid-column:1/3}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@scope(.card){.a{grid-column:1/3}}
-```

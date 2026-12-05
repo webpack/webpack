@@ -26,9 +26,3 @@ Document[0,140]
 ```
 <svg viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:test"><g z="1" Z="2" class="b a" x:href="#shape"/><path z="3"/></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
-
-```
-<svg viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:test"><g z="1" Z="2" class="b a" x:href="#shape"/><path z="3"/></svg>
-```

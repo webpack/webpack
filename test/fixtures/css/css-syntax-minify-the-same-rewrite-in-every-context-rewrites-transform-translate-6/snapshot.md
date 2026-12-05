@@ -42,9 +42,3 @@ Stylesheet[0,86]
 ```
 @container card (width>=400px){.a{transform:translate(1px,-2vw)}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@container card (width>=400px){.a{transform:translate(1px,-2vw)}}
-```

@@ -21,9 +21,3 @@ Stylesheet[0,24]
 ```
 .p{@-webk-keyframes k{}}
 ```
-
-## prints {"environment":{"browsers":["edge 18"]},"mode":"minify"}: code
-
-```
-.p{@-webk-keyframes k{}}
-```

@@ -27,12 +27,6 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[3,10]:unexpected-end-tag
 <g>X</g>
 ```
 
-## prints {"mode":"beautify","fragmentContext":"svg path"}: code
-
-```
-<g>X</g>
-```
-
 ## parses {"options":{"fragmentContext":"svg path","scripting":true}}: tree
 
 ```

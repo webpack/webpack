@@ -43,16 +43,3 @@ Document[0,0]
 
 </body></html>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<!doctype html><body>
-	<b><p>paragraph</p></b>tail
-	<em><li>item</li></em>rest
-	<div><p>kept anyway</div>
-	<b><span>not special</span></b>after
-
-
-</body></html>
-```

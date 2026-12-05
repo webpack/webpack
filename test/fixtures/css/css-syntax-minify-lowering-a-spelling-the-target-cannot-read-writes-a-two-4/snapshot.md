@@ -30,9 +30,3 @@ Stylesheet[0,57]
 ```
 a{background:linear-gradient(green,red 30% 40%,pink)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{background:linear-gradient(green,red 30% 40%,pink)}
-```

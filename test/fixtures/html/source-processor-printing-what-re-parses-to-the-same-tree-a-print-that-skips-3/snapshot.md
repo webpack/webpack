@@ -45,7 +45,7 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[3,7]:non-void-html-eleme
 -doc
 ```
 
-## parses {"entry":"SourceProcessor","options":{"xml":true}}: visits
+## prints {"xml":true,"visit":true}: visits
 
 ```
 Document[0,0] Element(a)[0,11] Element(b)[3,7] /Element /Element /Document

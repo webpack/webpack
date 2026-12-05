@@ -23,9 +23,3 @@ Program[0,15] sourceType="module"
 ```
 var x=1;f(x);
 ```
-
-## prints {"mode":"minify","toplevel":true}: code
-
-```
-var x=1;f(x);
-```

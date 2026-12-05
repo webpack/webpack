@@ -23,9 +23,3 @@ Program[0,16] sourceType="module"
 ```
 var[x=void 0]=[];
 ```
-
-## prints {"mode":"minify","compress":false,"mangle":false}: code
-
-```
-var[x=void 0]=[];
-```

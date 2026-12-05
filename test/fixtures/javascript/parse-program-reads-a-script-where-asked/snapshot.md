@@ -19,13 +19,13 @@ Program[0,11] sourceType="script"
 throws: 'with' in strict mode (1:0)
 ```
 
-## parses {"entry":"parseProgram","options":{}}: tree
+## parses {"options":{}}: tree
 
 ```
 undefined
 ```
 
-## parses {"entry":"parseProgram","options":{}}: errors
+## parses {"options":{}}: errors
 
 ```
 error[0,4]:strict-with

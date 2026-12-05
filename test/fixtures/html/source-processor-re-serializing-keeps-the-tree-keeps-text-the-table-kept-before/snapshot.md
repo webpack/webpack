@@ -31,11 +31,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[10,11]:unexpected-charac
 </main>
 <figcaption>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<p><table>0 
-</main>
-<figcaption>
-```

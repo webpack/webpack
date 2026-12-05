@@ -30,9 +30,3 @@ Stylesheet[0,42]
 ```
 .a{color:red}.b{margin:0}.xxxxx{color:red}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-.a{color:red}.b{margin:0}.xxxxx{color:red}
-```

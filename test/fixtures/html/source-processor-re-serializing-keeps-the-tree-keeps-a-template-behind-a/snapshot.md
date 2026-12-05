@@ -30,9 +30,3 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[12,17]:unexpected-end-ta
 ```
 <br><table><col></colgroup><template></template></table>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<br><table><col></colgroup><template></template></table>
-```

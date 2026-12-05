@@ -27,9 +27,3 @@ Stylesheet[0,37]
 ```
 @laye x{@layer x{@layer x{}}}
 ```
-
-## prints {"as":"block-contents","mode":"minify"}: code
-
-```
-@laye x{@layer x{@layer x{}}}
-```

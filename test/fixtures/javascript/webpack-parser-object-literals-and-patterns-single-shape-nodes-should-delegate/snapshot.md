@@ -27,7 +27,7 @@ Program[0,25] sourceType="module"
 ({a:1,...s,m(){}});
 ```
 
-## parses {"options":{"ranges":false}}: estree
+## parses {"entry":"parse","options":{"ranges":false}}: estree
 
 ```
 Program[0,25](body=[ExpressionStatement[0,25](expression=ObjectExpression[1,23](properties=[Property[3,7](method=false shorthand=false computed=false key=Identifier[3,4](name="a") value=Literal[6,7](value=1 raw="1") kind="init"),SpreadElement[9,13](argument=Identifier[12,13](name="s")),Property[15,21](method=true shorthand=false computed=false key=Identifier[15,16](name="m") value=FunctionExpression[16,21](id=null expression=false generator=false async=false params=[] body=BlockStatement[19,21](body=[])) kind="init")]))] sourceType="script")

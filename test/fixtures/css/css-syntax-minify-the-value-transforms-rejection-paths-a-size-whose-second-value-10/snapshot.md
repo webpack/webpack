@@ -25,9 +25,3 @@ a{background-size:cover}
 ```
 a{-o-background-size:cover;background-size:cover}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["opera 10.5"]}}: code
-
-```
-a{background-size:cover}
-```

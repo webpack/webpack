@@ -20,18 +20,6 @@ Stylesheet[38,73]
 /*! banner *//* @license L */a{b:c}
 ```
 
-## prints {"mode":"minify","transforms":{}}: code
-
-```
-/*! banner *//* @license L */a{b:c}
-```
-
-## prints {"mode":"minify","transforms":{"comments":"some"}}: code
-
-```
-/*! banner *//* @license L */a{b:c}
-```
-
 ## prints {"mode":"minify","transforms":{"comments":true}}: code
 
 ```

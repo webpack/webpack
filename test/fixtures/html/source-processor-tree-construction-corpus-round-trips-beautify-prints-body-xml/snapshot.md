@@ -25,9 +25,3 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[8,11]:disallowed-process
 ```
 <body><?xml></body>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<body><?xml></body>
-```

@@ -54,12 +54,6 @@ Program[0,150] sourceType="module"
 class Kept{value(){return 1}}console.log((new Kept).value());class Moved{value(){return 2}}console.log((new Moved).value());
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":false,"topRetain":"Kept"},"mangle":false}: code
-
-```
-class Kept{value(){return 1}}console.log((new Kept).value());class Moved{value(){return 2}}console.log((new Moved).value());
-```
-
 ## prints {"mode":"minify","compress":{"topRetain":"Kept"},"mangle":false}: code
 
 ```

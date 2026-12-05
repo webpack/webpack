@@ -29,9 +29,3 @@ Stylesheet[0,38]
 ```
 .a:is(.b,input::-ms-expand){color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
-
-```
-.a:is(.b,input::-ms-expand){color:red}
-```

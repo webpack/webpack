@@ -26,9 +26,3 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,29]:char-in-head-nos
 ```
 <noscript>&amp;&nbsp;&lt;&gt;</noscript>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<noscript>&amp;&nbsp;&lt;&gt;</noscript>
-```

@@ -130,7 +130,7 @@ warning[383,389]:control-character-reference
 </body></html>
 ```
 
-## prints {"print":"htmlMinify"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <!doctype html><html lang=en><head><title>Minify & Test</title></head><body>

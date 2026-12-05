@@ -20,12 +20,6 @@ Stylesheet[8,20]
 /*! k */a{color:red}
 ```
 
-## prints {"mode":"minify","visit":{"types":["Comment"],"fields":["source"],"exit":false}}: code
-
-```
-/*! k */a{color:red}
-```
-
 ## prints {"mode":"minify","visit":{"types":["Comment"],"fields":["source"],"exit":false}}: visits
 
 ```

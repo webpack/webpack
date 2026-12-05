@@ -59,12 +59,3 @@ warning[339,365]:unexpected-hidden-input-in-table warning[498,502]:adoption-agen
 <a href=#x></a><div><template shadowrootmode=open><slot></slot></template><a href=#x></a>
 </div>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<!doctype html><title>decoded attribute values</title><math><mi>x</mi><annotation-xml encoding=text/html><div>an HTML integration point</div></annotation-xml></math>
-<table><input type=hidden><tr><td>a hidden input is not foster parented</table>
-<a href=#x></a><div><template shadowrootmode=open><slot></slot></template><a href=#x></a>
-</div>
-```

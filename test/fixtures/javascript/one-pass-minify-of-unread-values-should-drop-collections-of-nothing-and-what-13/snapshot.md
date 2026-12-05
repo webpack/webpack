@@ -23,9 +23,3 @@ Program[0,23] sourceType="module"
 ```
 x=f([g()]);
 ```
-
-## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
-
-```
-x=f([g()]);
-```

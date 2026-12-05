@@ -25,9 +25,3 @@ Stylesheet[0,66]
 ```
 a{text-decoration:underline;text-decoration:underline dotted 1cap}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-a{text-decoration:underline;text-decoration:underline dotted 1cap}
-```

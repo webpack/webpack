@@ -26,9 +26,3 @@ Stylesheet[0,83]
 ```
 .a{-webkit-box-pack:center;justify-content:center;display:flex;display:-webkit-box}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-.a{-webkit-box-pack:center;justify-content:center;display:flex;display:-webkit-box}
-```

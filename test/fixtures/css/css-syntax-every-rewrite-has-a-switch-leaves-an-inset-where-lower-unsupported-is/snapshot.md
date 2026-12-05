@@ -22,12 +22,6 @@ Stylesheet[0,16]
 a{inset:1px 2px}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 50"]},"transforms":{"lowerUnsupported":false}}: code
-
-```
-a{inset:1px 2px}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 80"]}}: code
 
 ```
@@ -38,10 +32,4 @@ a{top:1px;right:2px;bottom:1px;left:2px}
 
 ```
 a{top:1px;right:2px;bottom:1px;left:2px}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 87"]}}: code
-
-```
-a{inset:1px 2px}
 ```

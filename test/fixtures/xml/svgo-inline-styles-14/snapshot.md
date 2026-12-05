@@ -46,7 +46,7 @@ Document[0,415]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg id="test" viewBox="0 0 81.285 81.285" xmlns="http://www.w3.org/2000/svg"><defs><style><![CDATA[@media only screen and (320px<=device-width<=480px) and (-webkit-min-device-pixel-ratio:2){.blue{fill:blue}}]]></style></defs><rect class="blue" height="100" width="100"/></svg>

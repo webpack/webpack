@@ -22,7 +22,7 @@ error[7,13]:illegal-return
 throws: 'return' outside of function (1:7)
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: tree
+## parses {"options":{"sourceType":"event-handler"}}: tree
 
 ```
 Program[0,56] sourceType="script"

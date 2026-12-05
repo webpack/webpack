@@ -28,7 +28,7 @@ warning[5,6]:unexpected-solidus-in-tag warning[0,24]:expected-doctype-but-got-st
 <div/style="color: red">x</div>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"decline"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin","print":"processAsync"}: code
 
 ```
 <div style=color:red>x</div>

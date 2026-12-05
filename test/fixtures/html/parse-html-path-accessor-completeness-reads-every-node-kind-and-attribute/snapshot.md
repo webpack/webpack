@@ -32,7 +32,7 @@ Document[0,0]
 <!doctype html><template><p>t</template><div a=1 b=2 c=3 d>x<i></i></div>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"defaults"},"check":{"fixture":"logged"}}: visits
+## prints {"visit":{"fixture":"defaults"}}: visits
 
 ```
 doc:0:0,0:1,0,1,0:false
@@ -46,10 +46,4 @@ attr:8:d:65,66:65-66:1,65,1,66:null:-1:-1:false:0
 div:<!DOCTYPE:44-90:3/3:5:4:3:false:0:0:0
 comment:1:5:<!--c-->:"":0:0:0:-1:-1:null
 i:2:79,84:true:false
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"defaults"},"check":{"fixture":"logged"}}: check
-
-```
-{"asserted":[["doc:0:0,0:1,0,1,0:false","doctype:-1:-1:null","template:1:2:0","fragment:0:true:\"\":\"\"","attr:8:a=1:49,52:49-52:1,49,1,52:51,52:-1:-1:false:0","attr:8:b=\"2\":53,58:53-58:1,53,1,58:56,57:-1:-1:false:0","attr:8:c='3':59,64:59-64:1,59,1,64:62,63:-1:-1:false:0","attr:8:d:65,66:65-66:1,65,1,66:null:-1:-1:false:0","div:<!DOCTYPE:44-90:3/3:5:4:3:false:0:0:0","comment:1:5:<!--c-->:\"\":0:0:0:-1:-1:null","i:2:79,84:true:false"]]}
 ```

@@ -27,9 +27,3 @@ warning[0,35]:expected-doctype-but-got-start-tag
 ```
 <img decoding=ZzCustomZz alt=a>
 ```
-
-## prints {"mode":"minify","removeRedundantAttributes":"all"}: code
-
-```
-<img decoding=ZzCustomZz alt=a>
-```

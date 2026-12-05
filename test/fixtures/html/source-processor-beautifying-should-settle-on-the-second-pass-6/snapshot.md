@@ -25,9 +25,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <body> leading ws</body></html>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<body> leading ws</body></html>
-```

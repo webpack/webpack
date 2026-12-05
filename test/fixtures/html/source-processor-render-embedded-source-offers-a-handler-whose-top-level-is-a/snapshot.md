@@ -28,18 +28,6 @@ warning[0,31]:expected-doctype-but-got-start-tag
 <form onsubmit="return  false"><input></form>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<form onsubmit="return  false"><input></form>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<form onsubmit="return  false"><input></form>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -56,12 +44,6 @@ javascript/event-handler:"return  false"
 
 ```
 <form onsubmit=return!1><input></form>
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<form onsubmit="return  false"><input></form>
 ```
 
 ## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers

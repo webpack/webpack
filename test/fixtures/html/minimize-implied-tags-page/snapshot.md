@@ -36,14 +36,6 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","removeImpliedTags":true}: code
-
-```
-<!doctype html><meta charset=utf-8><title>Catalog</title><p>page<ul><li>one<li>two</ul>
-
-
-```
-
 ## prints {"mode":"minify","removeImpliedTags":true}: code
 
 ```

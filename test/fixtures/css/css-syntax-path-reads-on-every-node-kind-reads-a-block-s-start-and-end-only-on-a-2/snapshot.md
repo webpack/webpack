@@ -20,7 +20,7 @@ Stylesheet[0,11]
 a{b:url(x)}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Url"],"fields":["startOf:value","endOf:value"],"exit":false}}: visits
+## prints {"visit":{"types":["Url"],"fields":["startOf:value","endOf:value"],"exit":false}}: visits
 
 ```
 Url[4,10] startOf:value=8 endOf:value=9

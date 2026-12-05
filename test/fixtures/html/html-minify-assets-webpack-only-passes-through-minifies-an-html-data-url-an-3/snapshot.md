@@ -28,7 +28,7 @@ warning[0,44]:expected-doctype-but-got-start-tag
 <a href='data:application/json,{ "a" : 1 }'>x</a>
 ```
 
-## prints {"print":"htmlMinify"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <a href='data:application/json,{"a":1}'>x</a>

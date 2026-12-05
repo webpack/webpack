@@ -20,12 +20,6 @@ Stylesheet[0,24]
 a{text-size-adjust:none}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["firefox 13"]}}: code
-
-```
-a{text-size-adjust:none}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["firefox 130"]}}: code
 
 ```

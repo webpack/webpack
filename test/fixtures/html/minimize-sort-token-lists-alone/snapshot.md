@@ -44,7 +44,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","normalizeListAttributes":false,"sortTokenLists":true}: code
+## prints {"mode":"minify","transforms":{"normalizeListAttributes":false},"sortTokenLists":true}: code
 
 ```
 <!doctype html><html lang=en><head><title>t</title></head><body>

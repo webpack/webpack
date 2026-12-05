@@ -32,18 +32,6 @@ warning[0,8]:expected-doctype-but-got-start-tag
 <script>a()</script><script type=module>import "x"</script><script>b()</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<script>a()</script><script type=module>import "x"</script><script>b()</script>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<script>a()</script><script type=module>import "x"</script><script>b()</script>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

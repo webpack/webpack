@@ -29,9 +29,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[21,32]:end-tag-too-early
 ```
 <a><template><applet></template><a>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<a><template><applet></template><a>
-```

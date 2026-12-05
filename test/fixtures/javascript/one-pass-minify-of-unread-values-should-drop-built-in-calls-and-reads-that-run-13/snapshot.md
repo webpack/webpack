@@ -25,9 +25,3 @@ Program[0,23] sourceType="module"
 ```
 Object.create({},{a:1});
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-Object.create({},{a:1});
-```

@@ -20,7 +20,7 @@ Program[0,11] sourceType="module"
 import.meta;
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"commonjs"}}: tree
+## parses {"options":{"sourceType":"commonjs"}}: tree
 
 ```
 Program[0,11] sourceType="script"
@@ -30,13 +30,13 @@ Program[0,11] sourceType="script"
       property: Identifier[7,11] name="meta"
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"commonjs"}}: errors
+## parses {"options":{"sourceType":"commonjs"}}: errors
 
 ```
 warning[0,6]:import-meta-outside-module
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: tree
+## parses {"options":{"sourceType":"event-handler"}}: tree
 
 ```
 Program[0,11] sourceType="script"
@@ -46,7 +46,7 @@ Program[0,11] sourceType="script"
       property: Identifier[7,11] name="meta"
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: errors
+## parses {"options":{"sourceType":"event-handler"}}: errors
 
 ```
 warning[0,6]:import-meta-outside-module

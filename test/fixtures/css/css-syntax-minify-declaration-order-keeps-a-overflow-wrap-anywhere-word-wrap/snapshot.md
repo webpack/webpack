@@ -21,9 +21,3 @@ Stylesheet[0,46]
 ```
 a{overflow-wrap:anywhere;word-wrap:break-word}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{overflow-wrap:anywhere;word-wrap:break-word}
-```

@@ -26,18 +26,6 @@ a{text-size-adjust:100%}
 a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;text-size-adjust:100%}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["edge 79"]}}: code
-
-```
-a{text-size-adjust:100%}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
-
-```
-a{text-size-adjust:100%}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["ie_mob 11"]}}: code
 
 ```

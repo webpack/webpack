@@ -30,8 +30,7 @@ const {
 	syntaxTreeText,
 	tokenText,
 	unexplained,
-	unlessOverflow,
-	walkLine
+	unlessOverflow
 } = require("../../helpers/fixture");
 const {
 	invariantFindings,
@@ -45,6 +44,7 @@ const syntax = require("../../helpers/syntaxInvariants/css");
 /** @typedef {import("../../../lib/css/syntax-parser").CssProcessOptions} CssProcessOptions */
 /** @typedef {import("../../../lib/css/syntax-parser").SkipOptions} SkipOptions */
 /** @typedef {import("../../helpers/fixture").ParseEntry} ParseEntry */
+/** @typedef {import("../../helpers/fixture").FixtureOptions} RunOptions */
 /** @typedef {import("../../helpers/fixture").Printers} Printers */
 /** @typedef {import("../../helpers/syntaxInvariants/relations").Report} Report */
 
@@ -287,7 +287,7 @@ const asRoots = (nodes) => nodes;
 
 /**
  * The public entry points a fixture's `parse.json` may name, the document
- * parse first; `SourceProcessor` logs the visitors its walk fires.
+ * parse first.
  * @type {Record<string, ParseEntry>}
  */
 const ENTRIES = {
@@ -338,16 +338,7 @@ const ENTRIES = {
 						: `[${i}]\n${syntaxTreeText(parser, group).replace(/^/gm, "  ")}`
 				)
 				.join("\n")
-	}),
-	SourceProcessor: {
-		walks: true,
-		read: (source, options, log, { visit }) => [
-			[
-				"visits",
-				walkLine(SourceProcessor, parser, source, skipOptions(options), visit)
-			]
-		]
-	}
+	})
 };
 
 /**
@@ -359,7 +350,11 @@ const PRINTERS = {
 	enums: parser,
 	minimizer: "cssMinify",
 	load: () => require("../../../lib/css/cssMinify"),
-	asset: "index.css"
+	asset: "index.css",
+	prepare: (options) =>
+		/** @type {RunOptions} */ (
+			skipOptions(/** @type {FixtureOptions} */ (options))
+		)
 };
 
 // Every input the CSS tests read is a fixture, and each one is read, printed and

@@ -20,7 +20,7 @@ Program[0,30] sourceType="module"
 import defer*as ns from"x";
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 Program[0,30](body=[ImportDeclaration[0,30](specifiers=[ImportNamespaceSpecifier[13,20](local=Identifier[18,20](name="ns"))] source=Literal[26,29](value="x" raw="\"x\"") attributes=[] phase="defer")] sourceType="module")

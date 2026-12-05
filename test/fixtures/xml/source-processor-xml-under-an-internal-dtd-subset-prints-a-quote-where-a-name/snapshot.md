@@ -17,9 +17,3 @@ Document[0,35]
 ```
 <!DOCTYPE d [<!ATTLIST d "x">]><d/>
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-<!DOCTYPE d [<!ATTLIST d "x">]><d/>
-```

@@ -67,10 +67,8 @@ Stylesheet[61,523]
 /*! a rule that can only match through a name nothing uses */.gone{color:red}/*! ...and the selectors of a list that still can */.gone,.kept{margin:0}/*! ...while a name a functional pseudo holds is not one the rule needs */a:not(.gone){color:red}/*! an `@keyframes` under an unused name, and one under a used name */@keyframes gone-in{0%{opacity:0}}@keyframes stay-in{0%{opacity:0}}/*! a custom property nothing reads, beside one that is read */:root{--gone:red;--kept:blue}
 ```
 
-## prints {"print":"cssMinify","environment":{"browsers":["and_chr 156","and_ff 159","and_qq 14.9","and_uc 15.5","android 156","chrome 156","chrome 155","chrome 154","chrome 153","chrome 152","chrome 151","chrome 150","chrome 109","edge 155","edge 154","edge 153","edge 152","firefox 159","firefox 158","firefox 156","firefox 155","firefox 153","ios_saf 27.0","ios_saf 26.6","ios_saf 26.5","ios_saf 18.5-18.7","kaios 3.0-3.1","kaios 2.5","op_mini all","op_mob 80","opera 135","opera 134","safari 27","safari 26.6","samsung 30","samsung 29"],"vendorPrefixes":true},"svg":false,"extractComments":false,"unusedSymbols":["gone","gone-in","--gone"]}: code
+## prints {"mode":"minify","unusedSymbols":["gone","gone-in","--gone"]}: code
 
 ```
 /*! a rule that can only match through a name nothing uses *//*! ...and the selectors of a list that still can */.kept{margin:0}/*! ...while a name a functional pseudo holds is not one the rule needs */a:not(.gone){color:red}/*! an `@keyframes` under an unused name, and one under a used name */@keyframes stay-in{0%{opacity:0}}/*! a custom property nothing reads, beside one that is read */:root{--kept:blue}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/*! a rule that can only match through a name nothing uses */\n.gone { color: red }\n/*! ...and the selectors of a list that still can */\n.gone, .kept { margin: 0 }\n/*! ...while a name a functional pseudo holds is not one the rule needs */\na:not(.gone) { color: red }\n/*! an `@keyframes` under an unused name, and one under a used name */\n@keyframes gone-in { from { opacity: 0 } }\n@keyframes stay-in { from { opacity: 0 } }\n/*! a custom property nothing reads, beside one that is read */\n:root { --gone: red; --kept: blue }\n"],"names":[],"mappings":"iHAGA,yFAEA,6FAGA,gGAEA"}
 ```

@@ -32,15 +32,6 @@ length 40944, sha256 21f9d8ef35a91423
 ,.f976,.f977,.f978,.f979,.f98,.f980,.f981,.f982,.f983,.f984,.f985,.f986,.f987,.f988,.f989,.f99,.f990,.f991,.f992,.f993,.f994,.f995,.f996,.f997,.f998,.f999{margin:0}.a,:unknown{color:red}.a{color:red}}
 ```
 
-## prints {"mode":"minify","check":{"fixture":"short"}}: code
-
-```
-length 40944, sha256 21f9d8ef35a91423
-@layer x{.f0,.f1,.f10,.f100,.f1000,.f1001,.f1002,.f1003,.f1004,.f1005,.f1006,.f1007,.f1008,.f1009,.f101,.f1010,.f1011,.f1012,.f1013,.f1014,.f1015,.f1016,.f1017,.f1018,.f1019,.f102,.f1020,.f1021,.f1022
-…
-,.f976,.f977,.f978,.f979,.f98,.f980,.f981,.f982,.f983,.f984,.f985,.f986,.f987,.f988,.f989,.f99,.f990,.f991,.f992,.f993,.f994,.f995,.f996,.f997,.f998,.f999{margin:0}.a,:unknown{color:red}.a{color:red}}
-```
-
 ## prints {"mode":"minify","check":{"fixture":"short"}}: check
 
 ```

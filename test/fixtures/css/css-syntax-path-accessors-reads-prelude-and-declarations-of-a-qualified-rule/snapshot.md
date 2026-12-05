@@ -22,7 +22,7 @@ Stylesheet[0,17]
 .b{margin:0}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["QualifiedRule"],"fields":["childCount","fieldCount:declarations","fieldCount:rules"],"exit":false}}: visits
+## prints {"visit":{"types":["QualifiedRule"],"fields":["childCount","fieldCount:declarations","fieldCount:rules"],"exit":false}}: visits
 
 ```
 QualifiedRule[0,17] childCount=3 fieldCount:declarations=1 fieldCount:rules=0

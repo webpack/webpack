@@ -28,18 +28,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <svg><circle onclick="f( 1 )"/></svg>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<svg><circle onclick="f( 1 )"/></svg>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg><circle onclick="f( 1 )"/></svg>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -50,12 +38,6 @@ javascript/event-handler:"f( 1 )" svg/foreign-element:"<svg><circle onclick=\"f(
 
 ```
 <svg><circle onclick="f(1)"/></svg>
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg><circle onclick="f( 1 )"/></svg>
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers

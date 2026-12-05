@@ -23,7 +23,7 @@ Program[0,45] sourceType="module"
 "use strict";function f(){"use strict"}
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":3}}: tree
+## parses {"options":{"ecmaVersion":3}}: tree
 
 ```
 Program[0,45] sourceType="module"
@@ -36,7 +36,7 @@ Program[0,45] sourceType="module"
         expression: Literal[29,41] value="use strict" raw="\"use strict\""
 ```
 
-## parses {"options":{"ecmaVersion":3}}: estree
+## parses {"entry":"parse","options":{"ecmaVersion":3}}: estree
 
 ```
 Program[0,45](body=[ExpressionStatement[0,13](expression=Literal[0,12](value="use strict" raw="\"use strict\"")),FunctionDeclaration[14,44](id=Identifier[23,24](name="f") params=[] body=BlockStatement[27,44](body=[ExpressionStatement[29,42](expression=Literal[29,41](value="use strict" raw="\"use strict\""))]) expression=false)] sourceType="script")

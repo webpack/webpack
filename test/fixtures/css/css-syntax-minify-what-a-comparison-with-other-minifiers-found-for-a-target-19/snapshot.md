@@ -31,9 +31,3 @@ Stylesheet[0,40]
 ```
 @supports(selector(a)) or (x:y){a{x:1}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@supports(selector(a)) or (x:y){a{x:1}}
-```

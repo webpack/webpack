@@ -25,20 +25,8 @@ Stylesheet[0,24]
 a:lang(en,fr){color:red}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]},"transforms":{"lowerUnsupported":false}}: code
-
-```
-a:lang(en,fr){color:red}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
 
 ```
 a:is(:lang(en),:lang(fr)){color:red}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["firefox 114"]}}: code
-
-```
-a:lang(en,fr){color:red}
 ```

@@ -19,9 +19,3 @@ Program[0,7] sourceType="module"
 ```
 a(b);
 ```
-
-## prints {"mode":"minify","inlinesNames":true,"source":"in.js"}: code
-
-```
-a(b);
-```

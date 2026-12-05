@@ -25,9 +25,3 @@ Program[0,29] sourceType="module"
 ```
 var console=k;console.log(1);
 ```
-
-## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
-
-```
-var console=k;console.log(1);
-```

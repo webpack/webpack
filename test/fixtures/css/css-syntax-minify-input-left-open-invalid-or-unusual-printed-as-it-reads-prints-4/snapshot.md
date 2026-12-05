@@ -24,9 +24,3 @@ Stylesheet[0,48]
 ```
 .p{@-webkit-keyframes k{}}
 ```
-
-## prints {"environment":{"browsers":["chrome 80"]},"transforms":{"shortenMediaQueries":false,"foldCase":false,"reduceFunctions":false},"mode":"minify"}: code
-
-```
-.p{@-webkit-keyframes k{}}
-```

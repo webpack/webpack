@@ -30,9 +30,3 @@ a{color:oklch(.6322 .2577 29.23)}
 ```
 a{color:#ff0704;color:oklch(.6322 .2577 29.23)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 111"]}}: code
-
-```
-a{color:oklch(.6322 .2577 29.23)}
-```

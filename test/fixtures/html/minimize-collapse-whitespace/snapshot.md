@@ -74,13 +74,6 @@ warning[246,247]:invalid-first-character-of-tag-name
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","collapseWhitespace":true}: code
-
-```
-<!doctype html><html lang=en><head><title>Collapse test</title></head><body> <p>Hello <b>world</b> & friends</p> <pre>  kept
-   verbatim</pre> <pre><span>also     kept</span></pre> <textarea>  kept  too  </textarea> <p><%=   template   %></p> <p>one tab</p> <p>already spaced</p> <svg><text>foreign text</text></svg> </body></html>
-```
-
 ## prints {"mode":"minify","collapseWhitespace":true}: code
 
 ```

@@ -69,7 +69,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","css":{"extractComments":false,"convertLengthUnits":true,"convertApproximateColors":true,"dropOverriddenDeclarations":true,"rewriteCustomProperties":true}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"convertLengthUnits":true,"convertApproximateColors":true,"rewriteCustomProperties":true}}}: code
 
 ```
 <!doctype html><html lang=en><head><style>.t01{width:1pc}.t02{width:1cm}.t03{width:17px}.t04{--a:#fff}.t05{background:#00c3ff}.t06{color:#c900ff}</style></head><body>

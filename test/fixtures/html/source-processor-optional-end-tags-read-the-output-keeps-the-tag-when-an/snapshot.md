@@ -32,10 +32,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <pre><ul><li>a</li>
 <li>b</ul></pre>
 ```
-
-## prints {"mode":"minify","collapseWhitespace":"all"}: code
-
-```
-<pre><ul><li>a</li>
-<li>b</ul></pre>
-```

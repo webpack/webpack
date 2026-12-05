@@ -27,9 +27,3 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[22,28]:unexpected-end-ta
 ```
 <math><annotation-xml>x</annotation-xml></math>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<math><annotation-xml>x</annotation-xml></math>
-```

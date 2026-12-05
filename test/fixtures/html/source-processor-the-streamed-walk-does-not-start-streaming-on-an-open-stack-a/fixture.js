@@ -1,12 +1,6 @@
 "use strict";
 
 /**
- * @param {string[]} values a `SourceProcessor` run's answer, its visit log
- * @returns {string[]} the log's lines
- */
-const linesOf = (values) => (values[0] === "" ? [] : values[0].split("\n"));
-
-/**
  * @returns {string} a form whose `<div>` holds 25000 texts and comments
  */
 const source = () =>
@@ -26,17 +20,8 @@ const walk = (log, enums) => ({
 	}
 });
 
-/**
- * @param {string[]} values the run's answer
- * @returns {{ asserted: unknown[] }} the whole log
- */
-const logged = (values) => {
-	const log = linesOf(values);
-	return { asserted: [log] };
-};
 
 module.exports = {
-	logged,
 	source,
 	walk
 };

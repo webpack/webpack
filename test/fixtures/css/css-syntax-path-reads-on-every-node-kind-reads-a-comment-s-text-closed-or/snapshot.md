@@ -18,7 +18,7 @@ Stylesheet[7,14]
 error[14,14]:eof-in-comment
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["QualifiedRule","Comment"],"fields":["value"],"exit":false}}: visits
+## prints {"visit":{"types":["QualifiedRule","Comment"],"fields":["value"],"exit":false}}: visits
 
 ```
 Comment[0,7] value=" a "

@@ -28,9 +28,3 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[18,24]:unexpected-end-ta
 ```
 <svg><title><span>x</span></title></svg>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<svg><title><span>x</span></title></svg>
-```

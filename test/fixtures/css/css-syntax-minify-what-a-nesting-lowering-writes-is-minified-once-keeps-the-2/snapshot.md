@@ -34,9 +34,3 @@ Stylesheet[0,39]
 ```
 a{}@namespace url(x);a .b{x:y}a .c{z:w}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-a{}@namespace url(x);a .b{x:y}a .c{z:w}
-```

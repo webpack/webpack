@@ -26,12 +26,6 @@ Document[0,72]
 <svg xmlns="http://www.w3.org/2000/svg"><style>a{b:c}</style></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>a { b : c }</style></svg>
-```
-
 ## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

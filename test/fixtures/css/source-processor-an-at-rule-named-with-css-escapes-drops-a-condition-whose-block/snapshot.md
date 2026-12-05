@@ -26,9 +26,3 @@ Stylesheet[0,39]
 ```
 .a{color:red}
 ```
-
-## prints {"mode":"minify","transforms":{"rewriteEscapes":false}}: code
-
-```
-.a{color:red}
-```

@@ -1,1 +1,16 @@
-[{"mode":"minify","compress":{"keep_fargs":false},"mangle":false},{"mode":"minify","compress":{"keep_fargs":false,"toplevel":true}}]
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"keep_fargs": false
+		},
+		"mangle": false
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"keep_fargs": false,
+			"toplevel": true
+		}
+	}
+]

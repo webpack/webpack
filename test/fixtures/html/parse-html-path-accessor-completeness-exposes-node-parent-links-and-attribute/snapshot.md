@@ -30,7 +30,7 @@ warning[0,30]:unknown-doctype
 <!doctype html PUBLIC "p" "s"><div id=d checked>x</div>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"links"},"check":{"fixture":"logged"}}: visits
+## prints {"visit":{"fixture":"links"}}: visits
 
 ```
 doctype:p/s
@@ -44,10 +44,4 @@ idValue:d
 checkedValue:null
 firstChildType:4
 nextSibling:0
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"links"},"check":{"fixture":"logged"}}: check
-
-```
-{"asserted":[["doctype:p/s","node:true","parentTag:body","index:0","attrs:2","id:id=d","idName:id","idValue:d","checkedValue:null","firstChildType:4","nextSibling:0"]]}
 ```

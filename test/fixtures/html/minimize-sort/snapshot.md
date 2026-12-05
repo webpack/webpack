@@ -65,7 +65,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","sortAttributes":true,"sortTokenLists":true,"removeRedundantAttributes":true}: code
+## prints {"mode":"minify","removeRedundantAttributes":true,"sortAttributes":true,"sortTokenLists":true}: code
 
 ```
 <!doctype html><head><title>Sort</title></head><body>

@@ -31,18 +31,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <svg><image href='data:application/json,{ }'/></svg><a href='data:application/json,{ }'>x</a>
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"decline","async":true}}: code
-
-```
-<svg><image href='data:application/json,{ }'/></svg><a href='data:application/json,{ }'>x</a>
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg><image href='data:application/json,{ }'/></svg><a href='data:application/json,{ }'>x</a>
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

@@ -19,13 +19,13 @@ Program[0,5] sourceType="module"
 1;
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: tree
+## parses {"options":{"sourceType":"event-handler"}}: tree
 
 ```
 undefined
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"event-handler"}}: errors
+## parses {"options":{"sourceType":"event-handler"}}: errors
 
 ```
 error[1,2]:invalid-or-unexpected-token

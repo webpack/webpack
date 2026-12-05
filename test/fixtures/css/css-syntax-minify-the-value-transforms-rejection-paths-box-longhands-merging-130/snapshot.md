@@ -27,9 +27,3 @@ a{overflow:auto;overflow-x:hidden}
 ```
 a{overflow:hidden auto}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["safari 13"]}}: code
-
-```
-a{overflow:auto;overflow-x:hidden}
-```

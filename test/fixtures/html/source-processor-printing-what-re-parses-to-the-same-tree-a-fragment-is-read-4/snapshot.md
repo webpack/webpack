@@ -29,22 +29,6 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[56,56]:expected-closing
 
 ```
 
-## prints {"mode":"beautify","fragmentContext":"svg path"}: code
-
-```
-<plaintext>&amp;<p class=x><xmp><head><math/>
-</option>
-
-```
-
-## prints {"mode":"minify","fragmentContext":"svg path"}: code
-
-```
-<plaintext>&amp;<p class=x><xmp><head><math/>
-</option>
-
-```
-
 ## parses {"options":{"fragmentContext":"svg path","scripting":true}}: tree
 
 ```

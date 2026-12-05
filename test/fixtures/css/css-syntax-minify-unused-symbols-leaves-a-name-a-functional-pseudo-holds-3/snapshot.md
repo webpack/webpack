@@ -23,9 +23,3 @@ Stylesheet[0,28]
 ```
 a[data-x=".gone"]{color:red}
 ```
-
-## prints {"mode":"minify","unusedSymbols":["gone"]}: code
-
-```
-a[data-x=".gone"]{color:red}
-```

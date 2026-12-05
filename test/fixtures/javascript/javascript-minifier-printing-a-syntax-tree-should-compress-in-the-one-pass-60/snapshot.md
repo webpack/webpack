@@ -45,9 +45,3 @@ Program[0,89] sourceType="module"
 ```
 var a=1;class C{static{h(a)}x=a}h();var b=2;function q(){return b}h();
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"toplevel":true}: code
-
-```
-var a=1;class C{static{h(a)}x=a}h();var b=2;function q(){return b}h();
-```

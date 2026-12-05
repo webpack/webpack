@@ -36,7 +36,16 @@ length 300018, sha256 eb23fc503184950d
 a><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta></head>x<p>y
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"flushed"}}: visits
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"flushed"}}: check
+
+```
+length 350076, sha256 a74986e62bd96fc1
+{"asserted":[50000,["+p","-p","-body","-html"],"meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta"
+…
+a","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","head","p","body","html",[]]}
+```
+
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"flushed"}}: visits
 
 ```
 length 600041, sha256 b5ad238c3ff2fb84
@@ -110,13 +119,4 @@ ta
 -p
 -body
 -html
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"flushed"}}: check
-
-```
-length 350076, sha256 a74986e62bd96fc1
-{"asserted":[50000,["+p","-p","-body","-html"],"meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta"
-…
-a","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","meta","head","p","body","html",[]]}
 ```

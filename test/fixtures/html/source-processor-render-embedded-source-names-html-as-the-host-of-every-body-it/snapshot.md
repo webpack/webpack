@@ -29,12 +29,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>.a{color:red}</style><script>var a=1</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"recordHost"},"check":{"fixture":"hostsSeen"}}: code
-
-```
-<style>.a{color:red}</style><script>var a=1</script>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"recordHost"},"check":{"fixture":"hostsSeen"}}: check
 
 ```

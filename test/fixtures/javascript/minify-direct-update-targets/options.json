@@ -1,7 +1,9 @@
 [
 	{
 		"mode": "minify",
-		"compress": { "passes": 2 },
+		"compress": {
+			"passes": 2
+		},
 		"behavior": true
 	}
 ]

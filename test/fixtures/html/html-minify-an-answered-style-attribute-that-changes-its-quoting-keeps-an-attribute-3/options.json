@@ -1,15 +1,17 @@
 [
 	{
-		"print": "htmlMinify",
+		"mode": "minify",
 		"renderEmbeddedSource": {
 			"name": "answers",
 			"options": {
 				"javascript/event-handler": "foo(1)"
 			}
-		}
+		},
+		"print": "processAsync"
 	},
 	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "offers"
+		"mode": "minify",
+		"renderEmbeddedSource": "offers",
+		"print": "processAsync"
 	}
 ]

@@ -46,7 +46,7 @@ Document[0,400]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style id="current-color-scheme">.ColorScheme-Highlight{color:#3daee9}</style><g><path class="ColorScheme-Highlight" d="M5-28h26v2H5z" fill="currentColor" transform="matrix(-1 0 0 1 72 51)"/><path class="ColorScheme-Highlight" d="M5-29h26v1H5z" fill="currentColor" transform="matrix(-1 0 0 1 72 51)"/></g></svg>

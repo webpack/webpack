@@ -82,7 +82,7 @@ Document[0,540]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg"><style>.a{visibility:visible}</style><rect height="96" width="96" x="96" y="96" fill="lime"/><g visibility="hidden"><rect height="96" width="96" x="96" y="96" fill="red"/></g><rect height="95" width="95" x="196.5" y="196.5" fill="red"/><g visibility="hidden"><rect height="96" width="96" x="196" y="196" fill="lime" visibility="visible"/></g><rect height="96" width="96" x="96" y="96" visibility="hidden" class="a"/></svg>

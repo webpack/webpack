@@ -19,9 +19,3 @@ Stylesheet[0,21]
 ```
 a{font-smooth:always}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 40","firefox 40","safari 9"]}}: code
-
-```
-a{font-smooth:always}
-```

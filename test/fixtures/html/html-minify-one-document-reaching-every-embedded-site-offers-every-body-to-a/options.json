@@ -3,12 +3,12 @@
 		"print": "htmlMinify"
 	},
 	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": {
-			"fixture": "answerAll"
-		},
+		"mode": "minify",
 		"check": {
 			"fixture": "answered"
+		},
+		"renderEmbeddedSource": {
+			"fixture": "answerAll"
 		}
 	}
 ]

@@ -40,9 +40,3 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[60,60]:expected-closing-
 ```
 <b x><b x><b x><b x>a</b></b></b></b><i y=a><i y=ab><i y=a>b</i></i></i>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<b x><b x><b x><b x>a</b></b></b></b><i y=a><i y=ab><i y=a>b</i></i></i>
-```

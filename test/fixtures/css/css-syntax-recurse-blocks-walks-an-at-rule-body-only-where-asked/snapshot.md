@@ -23,19 +23,13 @@ Stylesheet[0,27]
 @media screen{a{color:red}}
 ```
 
-## prints {"mode":"minify","recurseBlocks":false}: code
-
-```
-@media screen{a{color:red}}
-```
-
-## parses {"entry":"SourceProcessor","options":{"recurseBlocks":true}}: visits
+## prints {"recurseBlocks":true,"visit":true}: visits
 
 ```
 AtRule(media)[0,27] Whitespace[6,7] /Whitespace Ident[7,13] /Ident QualifiedRule[14,26] Ident[14,15] /Ident Declaration(color)[16,25] Ident[22,25] /Ident /Declaration /QualifiedRule /AtRule
 ```
 
-## parses {"entry":"SourceProcessor","options":{"recurseBlocks":false}}: visits
+## prints {"recurseBlocks":false,"visit":true}: visits
 
 ```
 AtRule(media)[0,27] Whitespace[6,7] /Whitespace Ident[7,13] /Ident /AtRule

@@ -21,15 +21,3 @@ Stylesheet[0,56]
 ```
 .a{background:url(data:image/png;base64,iVBORw0KGgo=)}
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-.a{background:url(data:image/png;base64,iVBORw0KGgo=)}
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-.a{background:url(data:image/png;base64,iVBORw0KGgo=)}
-```

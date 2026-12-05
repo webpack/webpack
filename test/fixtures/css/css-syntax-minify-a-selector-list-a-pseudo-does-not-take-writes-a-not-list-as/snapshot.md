@@ -27,20 +27,8 @@ Stylesheet[0,41]
 p:not(:first-child,.lead){margin-top:1em}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["firefox 77"]}}: code
-
-```
-p:not(:first-child,.lead){margin-top:1em}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["firefox 80"]}}: code
 
 ```
 p:not(:is(:first-child,.lead)){margin-top:1em}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["firefox 84"]}}: code
-
-```
-p:not(:first-child,.lead){margin-top:1em}
 ```

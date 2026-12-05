@@ -39,7 +39,7 @@ Document[0,348]
     </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <?xml version="1.0" encoding="utf-16"?><svg id="Layer_1" style="enable-background:new 0 0 100 100" version="1.1" viewBox="0 0 100 100" x="0" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" y="0"><script/><circle class="st0" cx="50" cy="50" r="50"/></svg>

@@ -36,9 +36,3 @@ Program[0,48] sourceType="module"
 ```
 var a=b,c=d.e;f(a,g,new h);i`x`;
 ```
-
-## prints {"mode":"minify","inlinesNames":true}: code
-
-```
-var a=b,c=d.e;f(a,g,new h);i`x`;
-```

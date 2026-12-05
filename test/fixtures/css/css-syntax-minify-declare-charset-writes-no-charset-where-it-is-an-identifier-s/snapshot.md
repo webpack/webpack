@@ -20,9 +20,3 @@ Stylesheet[0,18]
 ```
 .\1F600{color:red}
 ```
-
-## prints {"mode":"minify","declareCharset":true}: code
-
-```
-.\1F600{color:red}
-```

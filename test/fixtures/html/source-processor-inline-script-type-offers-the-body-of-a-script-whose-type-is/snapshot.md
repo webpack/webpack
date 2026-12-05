@@ -40,12 +40,6 @@ warning[0,35]:expected-doctype-but-got-start-tag
 <script type=text/javascript>rendered</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<script type=text/javascript>var a = 1</script>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

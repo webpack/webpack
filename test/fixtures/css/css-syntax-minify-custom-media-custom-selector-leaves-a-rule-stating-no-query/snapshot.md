@@ -26,9 +26,3 @@ Stylesheet[0,44]
 ```
 @custom-media --m;@media (--m){a{color:red}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"customMedia":true}}: code
-
-```
-@custom-media --m;@media (--m){a{color:red}}
-```

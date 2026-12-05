@@ -25,19 +25,13 @@ Stylesheet[0,21]
 @layer a{d{e{top:0}}}
 ```
 
-## prints {"mode":"minify","recurseBlocks":false}: code
-
-```
-@layer a{d{e{top:0}}}
-```
-
-## parses {"entry":"SourceProcessor","options":{"recurseBlocks":true}}: visits
+## prints {"recurseBlocks":true,"visit":true}: visits
 
 ```
 AtRule(layer)[0,21] Whitespace[6,7] /Whitespace Ident[7,8] /Ident QualifiedRule[9,20] Ident[9,10] /Ident QualifiedRule[11,19] Ident[11,12] /Ident Declaration(top)[13,18] Number[17,18] /Number /Declaration /QualifiedRule /QualifiedRule /AtRule
 ```
 
-## parses {"entry":"SourceProcessor","options":{"recurseBlocks":false}}: visits
+## prints {"recurseBlocks":false,"visit":true}: visits
 
 ```
 AtRule(layer)[0,21] Whitespace[6,7] /Whitespace Ident[7,8] /Ident /AtRule

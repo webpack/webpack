@@ -35,10 +35,3 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 <rb><table><tbody><rb><th><table> </h2>x
 <li>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<rb><table><tbody><rb><th><table> </h2>x
-<li>
-```

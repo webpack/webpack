@@ -30,9 +30,3 @@ Stylesheet[0,33]
 ```
 .a{inset:0}.b{top:1px}.c{inset:0}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-.a{inset:0}.b{top:1px}.c{inset:0}
-```

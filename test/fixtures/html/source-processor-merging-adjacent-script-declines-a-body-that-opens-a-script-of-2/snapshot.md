@@ -28,9 +28,3 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <script>"use strict";a()</script><script>b()</script>
 ```
-
-## prints {"mode":"minify","mergeScripts":true}: code
-
-```
-<script>"use strict";a()</script><script>b()</script>
-```

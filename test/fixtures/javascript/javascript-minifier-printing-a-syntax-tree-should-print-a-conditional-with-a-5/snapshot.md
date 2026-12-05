@@ -37,9 +37,3 @@ Program[0,46] sourceType="module"
 ```
 function f(x,y,g){return[x===y?!0:y?y.a():!1]}
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
-
-```
-function f(x,y,g){return[x===y?!0:y?y.a():!1]}
-```

@@ -29,9 +29,3 @@ Stylesheet[0,43]
 ```
 h1{color:red}h2,h3{color:blue}h2{color:red}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-h1{color:red}h2,h3{color:blue}h2{color:red}
-```

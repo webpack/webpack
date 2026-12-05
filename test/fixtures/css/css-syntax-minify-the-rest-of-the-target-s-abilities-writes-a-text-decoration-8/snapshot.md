@@ -21,9 +21,3 @@ Stylesheet[0,32]
 ```
 a{text-decoration:underline foo}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
-
-```
-a{text-decoration:underline foo}
-```

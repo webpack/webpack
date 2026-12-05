@@ -21,9 +21,3 @@ Stylesheet[0,8]
 ```
 a{b:c}
 ```
-
-## prints {"environment":{"browsers":["firefox 120"]},"transforms":{"removeDeadRules":false},"mode":"minify"}: code
-
-```
-a{b:c}
-```

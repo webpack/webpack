@@ -18,9 +18,3 @@ Document[0,42]
 ```
 <!DOCTYPE d [<!ENTITY e "<b>">]><d>&e;</d>
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-<!DOCTYPE d [<!ENTITY e "<b>">]><d>&e;</d>
-```

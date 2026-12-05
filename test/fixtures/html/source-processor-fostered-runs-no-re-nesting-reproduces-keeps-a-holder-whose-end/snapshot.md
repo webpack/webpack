@@ -34,15 +34,3 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[18,21]:unexpected-start-
 ```
 <div><nobr><table><b><colgroup><nobr></table></nobr></div>y
 ```
-
-## prints {"mode":"beautify","transforms":{"collapseBooleanAttributes":false}}: code
-
-```
-<div><nobr><table><b><colgroup><nobr></table></nobr></div>y
-```
-
-## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":false}}: code
-
-```
-<div><nobr><table><b><colgroup><nobr></table></nobr></div>y
-```

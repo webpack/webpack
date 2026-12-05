@@ -46,9 +46,3 @@ function k(e){let a=e;try{throw 2}catch(e){return a+e}}result=k(1);
 ```
 function k(e){let t=e;try{throw 2}catch(e){return t+e}}result=k(1);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function k(e){let a=e;try{throw 2}catch(e){return a+e}}result=k(1);
-```

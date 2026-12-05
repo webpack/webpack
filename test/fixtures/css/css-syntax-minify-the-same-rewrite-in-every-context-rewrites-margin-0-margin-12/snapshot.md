@@ -26,9 +26,3 @@ Stylesheet[0,66]
 ```
 @keyframes k{0%{margin:0;margin-inline-start:2px;margin-left:3px}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-@keyframes k{0%{margin:0;margin-inline-start:2px;margin-left:3px}}
-```

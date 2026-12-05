@@ -23,9 +23,3 @@ Program[0,12] sourceType="module"
 ```
 ({a:g()}).a;
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-({a:g()}).a;
-```

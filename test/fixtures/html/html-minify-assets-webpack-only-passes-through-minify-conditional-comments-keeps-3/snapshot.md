@@ -28,9 +28,3 @@ warning[40,43]:expected-doctype-but-got-start-tag
 ```
 <!--[if IE]><div class="ie"><![endif]--><p>x</p><!--[if IE]></div><![endif]-->
 ```
-
-## prints {"print":"htmlMinify","minifyConditionalComments":true}: code
-
-```
-<!--[if IE]><div class="ie"><![endif]--><p>x</p><!--[if IE]></div><![endif]-->
-```

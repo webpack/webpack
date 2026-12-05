@@ -21,9 +21,3 @@ Program[0,24] sourceType="module"
 ```
 Object.getPrototypeOf(a);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-Object.getPrototypeOf(a);
-```

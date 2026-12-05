@@ -32,9 +32,3 @@ warning[11,12]:missing-whitespace-between-attributes warning[36,37]:missing-whit
 ```
 <a href=x {{#if y}} target=_blank {{/if}}>t</a>
 ```
-
-## prints {"mode":"minify","sortAttributes":true}: code
-
-```
-<a href=x {{#if y}} target=_blank {{/if}}>t</a>
-```

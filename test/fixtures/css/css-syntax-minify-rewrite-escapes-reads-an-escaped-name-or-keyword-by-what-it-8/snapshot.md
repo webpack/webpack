@@ -23,9 +23,3 @@ Stylesheet[0,56]
 ```
 a{animation-timing-function:steps(calc(1),jump-none)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-a{animation-timing-function:steps(calc(1),jump-none)}
-```

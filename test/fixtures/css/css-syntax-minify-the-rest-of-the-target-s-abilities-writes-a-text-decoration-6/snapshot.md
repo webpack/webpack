@@ -33,9 +33,3 @@ a{text-decoration:underline;text-decoration-thickness:2px}
 ```
 a{text-decoration:underline;text-decoration-thickness:2px}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 87"]}}: code
-
-```
-a{text-decoration:underline 2px}
-```

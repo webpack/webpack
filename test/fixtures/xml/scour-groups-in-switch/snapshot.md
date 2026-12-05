@@ -72,26 +72,6 @@ Document[0,595]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:example="http://www.example.com/olfactory-feedback/0.1" xmlns:xlink="http://www.w3.org/1999/xlink">
-<switch>
- <foreignObject requiredExtensions="http://www.example.com/olfactory-feedback/0.1" x="0" y="0" width="1" height="1">
-  <example:odor xlink:href="#odor1423">
-  </example:odor>
- </foreignObject>
- <g>
-  <rect width="300" height="200" fill="green"/>
-  <circle cx="200" cy="100" r="50" fill="yellow"/>
- </g>
-</switch>
-<defs>
- <example:odor id="odor1423" fill="grape"/>
-</defs>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

@@ -1,16 +1,15 @@
 [
 	{
-		"print": "cssMinify",
+		"mode": "minify",
 		"environment": {
 			"browsers": [
 				"chrome 100"
-			],
-			"vendorPrefixes": true
+			]
 		},
-		"svg": false,
-		"extractComments": false,
-		"customMedia": true,
-		"customSelectors": true,
-		"rewriteDirSelector": true
+		"transforms": {
+			"customMedia": true,
+			"customSelectors": true,
+			"rewriteDirSelector": true
+		}
 	}
 ]

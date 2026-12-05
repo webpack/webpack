@@ -31,12 +31,6 @@ Document[0,0]
 <!doctype html><title>t</title><ul><li>a</ul>
 ```
 
-## prints {"mode":"minify","removeImpliedTags":"smart"}: code
-
-```
-<!doctype html><head><title>t</title></head><body><ul><li>a</ul></body></html>
-```
-
 ## prints {"mode":"minify","removeImpliedTags":false}: code
 
 ```

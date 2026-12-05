@@ -34,7 +34,7 @@ warning[0,16]:expected-doctype-but-got-start-tag
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","removeImpliedTags":true}: code
+## prints {"mode":"minify","removeImpliedTags":true}: code
 
 ```
 <html lang=en><title>H</title><body><noscript>n</noscript><p>after</p>

@@ -35,9 +35,3 @@ Stylesheet[0,98]
 ```
 @media screen{.aaaaaaaa,.cccccccc{color:red;background:blue}}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-@media screen{.aaaaaaaa,.cccccccc{color:red;background:blue}}
-```

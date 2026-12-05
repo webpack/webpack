@@ -57,15 +57,15 @@ warning[0,14]:expected-doctype-but-got-start-tag
 <div id=outer><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b></div>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"ends"},"check":{"fixture":"endAtEnter"}}: visits
+## prints {"visit":{"fixture":"ends"},"check":{"fixture":"endAtEnter"}}: check
+
+```
+{"asserted":[170]}
+```
+
+## prints {"visit":{"fixture":"ends"},"check":{"fixture":"endAtEnter"}}: visits
 
 ```
 enter 170
 exit 170
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"ends"},"check":{"fixture":"endAtEnter"}}: check
-
-```
-{"asserted":[170]}
 ```

@@ -21,12 +21,6 @@ Program[0,10] sourceType="module"
 x;y();
 ```
 
-## prints {"mode":"minify","visit":{"fixture":"callPlace"}}: code
-
-```
-x;y();
-```
-
 ## prints {"mode":"minify","visit":{"fixture":"callPlace"}}: visits
 
 ```

@@ -22,7 +22,7 @@ error[5,8]:unexpected-token
 throws: Unexpected token (1:5)
 ```
 
-## parses {"entry":"parseProgram","pos":5,"options":{}}: tree
+## parses {"pos":5,"options":{}}: tree
 
 ```
 Program[5,9] sourceType="module"

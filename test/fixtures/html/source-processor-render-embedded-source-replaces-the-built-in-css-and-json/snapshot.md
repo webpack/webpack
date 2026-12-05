@@ -36,12 +36,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>.A { COLOR : RED }</style><script type=application/json>{ "A" : 1 }</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<style>.a { color : red }</style><script type=application/json>{ "a" : 1 }</script>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

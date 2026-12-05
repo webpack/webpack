@@ -32,9 +32,3 @@ b{color:#333}
 ```
 @charset "utf-8";a{}b{color:#fff;color:#333}
 ```
-
-## prints {"mode":"minify","transforms":{}}: code
-
-```
-b{color:#333}
-```

@@ -36,9 +36,3 @@ warning[30,31]:unexpected-right-curly-bracket warning[42,43]:unexpected-right-cu
 ```
 @media print{a{!x/* c */}a{b:c}}
 ```
-
-## prints {"environment":{"browsers":["safari 17"]},"mode":"minify"}: code
-
-```
-@media print{a{!x/* c */}a{b:c}}
-```

@@ -90,7 +90,7 @@ Document[0,790]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true}: code
 
 ```
 <svg viewBox="-29.947 60.987 69.975 102.505" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="translate(-59 64)"><g id="b"><path transform="rotate(18 3.157 -.5)" id="a" d="M0 0v1h.5z" fill="#000"/><use transform="scale(-1 1)" height="1" width="1" xlink:href="#a"/></g><use transform="rotate(72)" height="1" width="1" xlink:href="#b"/><use transform="rotate(-72)" height="1" width="1" xlink:href="#b"/><use transform="rotate(144)" height="1" width="1" xlink:href="#b"/><use transform="rotate(-144)" height="1" width="1" xlink:href="#b"/></g><path transform="rotate(18 3.157 -.5)" id="c" d="M0 0v1h.5z" fill="#000"/><use transform="scale(-1 1)" height="1" width="1" xlink:href="#c"/></svg>

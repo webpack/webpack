@@ -28,18 +28,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div></div>
 ```
 
-## prints {"mode":"minify","transforms":{"comments":"some"}}: code
-
-```
-<div></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":false}}: code
-
-```
-<div></div>
-```
-
 ## prints {"mode":"minify","transforms":{"comments":true}}: code
 
 ```
@@ -56,12 +44,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 ```
 <div><!-- @license MIT --></div>
-```
-
-## prints {"mode":"minify","transforms":{}}: code
-
-```
-<div></div>
 ```
 
 ## prints {"mode":"minify","transforms":{"comments":{"regexp":"^\\s*@license"}}}: code

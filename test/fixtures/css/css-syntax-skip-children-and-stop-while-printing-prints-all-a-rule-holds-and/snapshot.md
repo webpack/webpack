@@ -24,12 +24,6 @@ Stylesheet[0,22]
 a{color:red}b{c:d}
 ```
 
-## prints {"mode":"minify","visit":{"types":["QualifiedRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: code
-
-```
-a{color:red}b{c:d}
-```
-
 ## prints {"mode":"minify","visit":{"types":["QualifiedRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: visits
 
 ```
@@ -39,7 +33,7 @@ QualifiedRule[16,22] !skipChildren
 /QualifiedRule
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["QualifiedRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: visits
+## prints {"visit":{"types":["QualifiedRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: visits
 
 ```
 QualifiedRule[0,16] !skipChildren

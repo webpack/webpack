@@ -29,9 +29,3 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ```
 <dl><dt>a<dt>b</dt></dl>
 ```
-
-## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
-
-```
-<dl><dt>a<dt>b</dt></dl>
-```

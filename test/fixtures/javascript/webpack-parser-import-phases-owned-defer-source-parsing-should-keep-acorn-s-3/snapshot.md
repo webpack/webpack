@@ -28,7 +28,7 @@ warning[10,16]:unsupported-meta-property
 throws: 'import.meta' must not contain escaped characters (1:10)
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: 'import.meta' must not contain escaped characters (1:10)

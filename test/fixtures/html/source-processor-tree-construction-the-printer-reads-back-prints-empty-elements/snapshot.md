@@ -34,9 +34,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <pre>x</pre>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<pre><span></span>x<s></s></pre>
-```

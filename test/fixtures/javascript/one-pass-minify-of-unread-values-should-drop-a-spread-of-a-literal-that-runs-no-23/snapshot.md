@@ -22,9 +22,3 @@ Program[0,14] sourceType="module"
 ```
 Math.sin(...a);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-Math.sin(...a);
-```

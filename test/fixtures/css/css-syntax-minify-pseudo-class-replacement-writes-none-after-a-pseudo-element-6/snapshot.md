@@ -25,9 +25,3 @@ Stylesheet[0,31]
 ```
 a::part(label):hover{color:red}
 ```
-
-## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
-
-```
-a::part(label):hover{color:red}
-```

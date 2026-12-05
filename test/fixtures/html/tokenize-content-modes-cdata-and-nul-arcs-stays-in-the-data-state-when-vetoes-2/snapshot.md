@@ -26,12 +26,6 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <b></b>
 ```
 
-## parses {"entry":"tokenize","options":{"fragmentContext":"title","vetoesContentMode":true},"visit":true}: tokens
-
-```
-open[0,3|1,2] close[3,7|5,6] end=7
-```
-
 ## parses {"entry":"tokenize","options":{"fragmentContext":"title","vetoesContentMode":true},"visit":true}: callbacks
 
 ```

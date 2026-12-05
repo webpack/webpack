@@ -20,20 +20,14 @@ Stylesheet[0,6]
 a{b:c}
 ```
 
-## prints {"mode":"minify","as":"bogus"}: code
-
-```
-a{b:c}
-```
-
-## parses {"entry":"SourceProcessor","visit":{"types":["Ident"],"fields":["startOf:block","endOf:block","startOf:name","endOf:name","startOf:value","endOf:value"],"exit":false}}: visits
+## prints {"visit":{"types":["Ident"],"fields":["startOf:block","endOf:block","startOf:name","endOf:name","startOf:value","endOf:value"],"exit":false}}: visits
 
 ```
 Ident[0,1] startOf:block=-1 endOf:block=-1 startOf:name=-1 endOf:name=-1 startOf:value=-1 endOf:value=-1
 Ident[4,5] startOf:block=-1 endOf:block=-1 startOf:name=-1 endOf:name=-1 startOf:value=-1 endOf:value=-1
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"empty"}}: visits
+## prints {"visit":{"fixture":"empty"}}: visits
 
 ```
 ["visitors","Declaration","Ident"]
@@ -42,7 +36,7 @@ Ident[4,5] startOf:block=-1 endOf:block=-1 startOf:name=-1 endOf:name=-1 startOf
 ["Ident",["name",[],""],["value",[],"c"],["childCount",[],0],["children",[],[]],["flag",[2],false],["flag",[1],false],["flag",[4],false],["rangeOf",[2],null],["rangeOf",[3],null],["textOf",[1],null]]
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"leaf"}}: visits
+## prints {"visit":{"fixture":"leaf"}}: visits
 
 ```
 ["visitors","Declaration"]

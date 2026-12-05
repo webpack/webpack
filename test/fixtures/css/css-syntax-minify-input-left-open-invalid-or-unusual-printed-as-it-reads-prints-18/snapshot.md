@@ -27,9 +27,3 @@ Stylesheet[0,54]
 ```
 @layer x{a{b:c}}/*! banner */@lax{a{b:c}}/*! banner */
 ```
-
-## prints {"environment":{"browsers":["chrome 40"]},"mode":"minify"}: code
-
-```
-@layer x{a{b:c}}/*! banner */@lax{a{b:c}}/*! banner */
-```

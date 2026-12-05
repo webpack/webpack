@@ -51,9 +51,3 @@ Stylesheet[0,124]
 ```
 @layer w{@media print{@supports(color:red){.b{margin:0}}}.c{color:blue}@media print{@supports(color:red){.d{margin:2px}}}}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-@layer w{@media print{@supports(color:red){.b{margin:0}}}.c{color:blue}@media print{@supports(color:red){.d{margin:2px}}}}
-```

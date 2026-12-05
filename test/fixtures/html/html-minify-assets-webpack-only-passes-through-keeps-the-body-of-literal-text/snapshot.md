@@ -26,9 +26,3 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <script>if (a < b) { x(); }</script>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<script>if (a < b) { x(); }</script>
-```

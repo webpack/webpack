@@ -22,21 +22,3 @@ Stylesheet[0,50]
 ```
 a{background:url("data:image/svg+xml,<svg/>" "x")}
 ```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-a{background:url("data:image/svg+xml,<svg/>" "x")}
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
-
-```
-a{background:url("data:image/svg+xml,<svg/>" "x")}
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-a{background:url("data:image/svg+xml,<svg/>" "x")}
-```

@@ -29,18 +29,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>a { b: c }</style><p>x
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css":"a{b:'</style><b>x</b>'}"}}}: code
-
-```
-<style>a { b: c }</style><p>x
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<style>a { b: c }</style><p>x
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

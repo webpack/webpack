@@ -29,12 +29,6 @@ de[1]: Ident[46884,46889] value="e5998"
 @layer a{}
 ```
 
-## prints {"mode":"minify","check":{"fixture":"short"}}: code
-
-```
-@layer a{}
-```
-
 ## prints {"mode":"minify","check":{"fixture":"short"}}: check
 
 ```

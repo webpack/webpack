@@ -20,9 +20,3 @@ Stylesheet[0,17]
 ```
 :root{--a\:b:red}
 ```
-
-## prints {"mode":"minify","unusedSymbols":["--a�"]}: code
-
-```
-:root{--a\:b:red}
-```

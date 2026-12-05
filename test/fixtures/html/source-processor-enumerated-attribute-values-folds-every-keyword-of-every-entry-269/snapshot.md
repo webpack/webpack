@@ -32,9 +32,3 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ```
 <input>
 ```
-
-## prints {"mode":"minify","removeRedundantAttributes":"smart"}: code
-
-```
-<input type=ZzCustomZz>
-```

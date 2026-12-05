@@ -105,7 +105,7 @@ Document[0,949]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g stroke="#000"><g id="star"><path d="..." id="bar"/></g></g><g><animate attributeName="visibility" begin="0s;frame27.end" dur="33ms" id="frame0" values="visible"/><path fill="#272727" d="..."/><path fill="#404040" d="..."/><path fill="#2d2d2d" d="..."/></g><g transform="rotate(-90 25 0)"><circle fill="none" stroke="#10cfbd" r="20" stroke-dasharray="110" stroke-linecap="round" stroke-width="3">

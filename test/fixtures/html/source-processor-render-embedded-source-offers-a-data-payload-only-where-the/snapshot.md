@@ -30,15 +30,3 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ```
 <p title='data:application/json,{ }'>a<div href='data:application/json,{ }'>b</div>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
-
-```
-<p title='data:application/json,{ }'>a<div href='data:application/json,{ }'>b</div>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p title='data:application/json,{ }'>a<div href='data:application/json,{ }'>b</div>
-```

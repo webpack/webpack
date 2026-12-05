@@ -26,9 +26,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div>{{ t }}</div>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<div>{{ t }}</div>
-```

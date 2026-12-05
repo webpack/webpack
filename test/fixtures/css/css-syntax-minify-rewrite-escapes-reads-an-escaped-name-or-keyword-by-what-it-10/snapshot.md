@@ -26,9 +26,3 @@ Stylesheet[0,27]
 ```
 a{margin:var(--x)0 0 0}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-a{margin:var(--x)0 0 0}
-```

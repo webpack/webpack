@@ -29,7 +29,16 @@ length 360035, sha256 447cc9f6aa235a07
 ><tr><td>a</table><table><tr><td>a</table><table><tr><td>a</table><table><tr><td>a</table><table><tr><td>a</table><table><tr><td>a</table><table><tr><td>a</table><table><tr><td>a</table></body></html>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"tables"}}: visits
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"tables"}}: check
+
+```
+length 225018, sha256 43e0c65b914f05e1
+{"asserted":[["+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+tabl
+…
+"+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td"]]}
+```
+
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"tables"}}: visits
 
 ```
 length 660035, sha256 cf0d91d6d198cf60
@@ -107,13 +116,4 @@ tbody
 -table
 -body
 -html
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"tables"}}: check
-
-```
-length 225018, sha256 43e0c65b914f05e1
-{"asserted":[["+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+table","+tabl
-…
-"+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td","+td"]]}
 ```

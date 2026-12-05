@@ -21,9 +21,3 @@ Stylesheet[0,46]
 ```
 a{width:-webkit-max-content;width:max-content}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
-
-```
-a{width:-webkit-max-content;width:max-content}
-```

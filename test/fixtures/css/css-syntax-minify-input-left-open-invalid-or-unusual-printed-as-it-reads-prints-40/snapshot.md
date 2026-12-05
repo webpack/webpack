@@ -27,9 +27,3 @@ Stylesheet[0,52]
 ```
 a:-webkit-autofill{color:blue}a{color:#fff;margin:1p}
 ```
-
-## prints {"environment":{"browsers":["safari 15"]},"transforms":{"mergeRules":false},"mode":"minify"}: code
-
-```
-a:-webkit-autofill{color:blue}a{color:#fff;margin:1p}
-```

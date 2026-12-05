@@ -27,9 +27,3 @@ warning[0,22]:expected-doctype-but-got-start-tag
 ```
 <img src=a.png alt=hi>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<img src=a.png alt=hi>
-```

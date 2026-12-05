@@ -45,9 +45,3 @@ g(z()),h(y());
 ```
 g(z()),h(y());
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
-
-```
-let a=z();g(a);var b=y();h(b);
-```

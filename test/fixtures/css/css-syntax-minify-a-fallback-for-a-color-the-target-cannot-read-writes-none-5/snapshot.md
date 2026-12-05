@@ -29,9 +29,3 @@ Stylesheet[0,35]
 ```
 a{color:oklch(from var(--x) l c h)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-a{color:oklch(from var(--x) l c h)}
-```

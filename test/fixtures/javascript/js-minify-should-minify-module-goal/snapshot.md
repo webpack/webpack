@@ -43,38 +43,8 @@ Program[0,188] sourceType="module"
 import{readFile}from"node:fs/promises";export async function read(path){let text=await readFile(path,"utf8");return text.length>0?text:null}
 ```
 
-## prints {"print":"jsMinify","as":"module","minimizer":{"extractComments":true,"asset":"module.mjs"}}: code
+## prints {"mode":"minify","mangle":true,"format":{"comments":false}}: code
 
 ```
 import{readFile as t}from"node:fs/promises";export async function read(e){let r=await t(e,"utf8");return r.length>0?r:null}
-── extractedComments
-/*! @preserve banner */
-```
-
-## prints {"print":"jsMinify","as":"module","minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"module.mjs"}}: code
-
-```
-import{readFile as t}from"node:fs/promises";export async function read(e){let r=await t(e,"utf8");return r.length>0?r:null}
-── map
-{"version":3,"file":"module.mjs","sources":["module.mjs"],"sourcesContent":["\n/*! @preserve banner */\nimport { readFile } from \"node:fs/promises\";\nexport async function read(path) {\n\tlet text = await readFile(path, \"utf8\");\n\treturn text.length > 0 ? text : null;\n}\n"],"names":["readFile","read","path","text"],"mappings":"AAEA,OAAS,YAAAA,MAAgB,mBACzB,OAAO,eAAeC,KAAKC,GAC1B,IAAIC,EAAO,MAAMH,EAASE,EAAM,QAChC,OAAOC,SAAc,EAAIA,EAAO"}
-── extractedComments
-/*! @preserve banner */
-```
-
-## prints {"print":"jsMinify","module":true,"minimizer":{"extractComments":true,"asset":"module.mjs"}}: code
-
-```
-import{readFile as t}from"node:fs/promises";export async function read(e){let r=await t(e,"utf8");return r.length>0?r:null}
-── extractedComments
-/*! @preserve banner */
-```
-
-## prints {"print":"jsMinify","module":true,"minimizer":{"extractComments":true,"sourceMap":"input.js.map","asset":"module.mjs"}}: code
-
-```
-import{readFile as t}from"node:fs/promises";export async function read(e){let r=await t(e,"utf8");return r.length>0?r:null}
-── map
-{"version":3,"file":"module.mjs","sources":["module.mjs"],"sourcesContent":["\n/*! @preserve banner */\nimport { readFile } from \"node:fs/promises\";\nexport async function read(path) {\n\tlet text = await readFile(path, \"utf8\");\n\treturn text.length > 0 ? text : null;\n}\n"],"names":["readFile","read","path","text"],"mappings":"AAEA,OAAS,YAAAA,MAAgB,mBACzB,OAAO,eAAeC,KAAKC,GAC1B,IAAIC,EAAO,MAAMH,EAASE,EAAM,QAChC,OAAOC,SAAc,EAAIA,EAAO"}
-── extractedComments
-/*! @preserve banner */
 ```

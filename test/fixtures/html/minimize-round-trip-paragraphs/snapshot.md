@@ -35,10 +35,3 @@ warning[0,12]:expected-doctype-but-got-start-tag
 <div id=p><p>x</p><span>y</span><p>z</p>tail</div>
 
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<div id=p><p>x</p><span>y</span><p>z</p>tail</div>
-
-```

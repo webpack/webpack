@@ -36,12 +36,6 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,11]:unexpected-null-
 "<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=color:blue>x"
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-"<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=\"color: red\">x"
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

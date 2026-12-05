@@ -27,12 +27,6 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 <body><noscript><li></html></noscript></body>
 ```
 
-## prints {"mode":"beautify"}: code
-
-```
-<body><noscript><li></html></noscript></body>
-```
-
 ## parses {"options":{"scripting":true}}: tree
 
 ```

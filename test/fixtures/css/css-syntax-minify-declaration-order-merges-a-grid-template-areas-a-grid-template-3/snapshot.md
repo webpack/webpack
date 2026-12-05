@@ -25,9 +25,3 @@ Stylesheet[0,88]
 ```
 a{grid-template:"a"1fr/1fr;grid-gap:1px}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-a{grid-template:"a"1fr/1fr;grid-gap:1px}
-```

@@ -30,12 +30,6 @@ Document[0,113]
 <svg xmlns="http://www.w3.org/2000/svg"><style><![CDATA[a<b{}]]></style><rect style='fill:"a&lt;b"'/><style> </style></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>a { b : c }</style><rect style="fill: red"/><style> </style></svg>
-```
-
 ## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

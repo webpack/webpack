@@ -21,9 +21,3 @@ Stylesheet[0,38]
 ```
 a{overflow:hidden;overflow-x:sideways}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{overflow:hidden;overflow-x:sideways}
-```

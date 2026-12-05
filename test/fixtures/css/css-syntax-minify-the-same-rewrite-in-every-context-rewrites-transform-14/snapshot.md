@@ -38,9 +38,3 @@ Stylesheet[0,62]
 ```
 .p{.a{transform:translate3d(1px,0,calc(0% + 2px))}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-.p{.a{transform:translate3d(1px,0,calc(0% + 2px))}}
-```

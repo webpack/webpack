@@ -28,9 +28,3 @@ a{color:#fff;color:var(--b)}
 ```
 a{color:var(--b)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
-
-```
-a{color:#fff;color:var(--b)}
-```

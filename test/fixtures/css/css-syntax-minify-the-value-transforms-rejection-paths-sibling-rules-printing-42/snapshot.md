@@ -27,9 +27,3 @@ Stylesheet[0,48]
 ```
 a:totally-made-up{top:0}b:totally-made-up{top:0}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a:totally-made-up{top:0}b:totally-made-up{top:0}
-```

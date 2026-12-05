@@ -33,12 +33,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>a{b:'</styles'}</style>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<style>a { b: c }</style>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

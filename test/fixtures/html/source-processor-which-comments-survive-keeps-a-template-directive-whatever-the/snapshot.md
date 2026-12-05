@@ -26,21 +26,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><?php echo 1; ?></div>
 ```
-
-## prints {"mode":"minify","transforms":{"comments":false}}: code
-
-```
-<div><?php echo 1; ?></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":"some"}}: code
-
-```
-<div><?php echo 1; ?></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":"nothing-matches"}}: code
-
-```
-<div><?php echo 1; ?></div>
-```

@@ -28,9 +28,3 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <template><colgroup><col></template>
 ```
-
-## prints {"mode":"minify","fragmentContext":"div"}: code
-
-```
-<template><colgroup><col></template>
-```

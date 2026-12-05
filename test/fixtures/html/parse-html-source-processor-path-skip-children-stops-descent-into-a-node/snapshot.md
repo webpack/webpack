@@ -30,7 +30,7 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div><span>a</span></div><p>b
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Element"],"fields":["name"],"exit":false,"at":[{"type":"Element","name":"div","do":"skipChildren"}]}}: visits
+## prints {"visit":{"types":["Element"],"fields":["name"],"exit":false,"at":[{"type":"Element","name":"div","do":"skipChildren"}]}}: visits
 
 ```
 Element[0,0] name="html"

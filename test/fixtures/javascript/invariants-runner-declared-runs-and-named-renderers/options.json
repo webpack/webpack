@@ -8,8 +8,7 @@
 		}
 	},
 	{
-		"print": "jsMinify",
-		"compress": {},
+		"mode": "minify",
 		"mangle": {}
 	},
 	{
@@ -25,14 +24,25 @@
 		}
 	},
 	{
-		"print": "jsMinify",
-		"minimizer": {
-			"extractComments": {
-				"condition": {
-					"regexp": "c"
+		"visit": true
+	},
+	{
+		"visit": {
+			"types": [
+				"Identifier",
+				"FunctionExpression"
+			],
+			"fields": [
+				"name",
+				"parent"
+			],
+			"at": [
+				{
+					"type": "FunctionExpression",
+					"on": "exit",
+					"do": "stop"
 				}
-			},
-			"sourceMap": "index.js.map"
+			]
 		}
 	}
 ]

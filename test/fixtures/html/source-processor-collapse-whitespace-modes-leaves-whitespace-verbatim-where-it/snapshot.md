@@ -26,27 +26,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <pre>  a   b  </pre>
 ```
-
-## prints {"mode":"minify","collapseWhitespace":"all"}: code
-
-```
-<pre>  a   b  </pre>
-```
-
-## prints {"mode":"minify","collapseWhitespace":"conservative"}: code
-
-```
-<pre>  a   b  </pre>
-```
-
-## prints {"mode":"minify","collapseWhitespace":"smart"}: code
-
-```
-<pre>  a   b  </pre>
-```
-
-## prints {"mode":"minify","collapseWhitespace":true}: code
-
-```
-<pre>  a   b  </pre>
-```

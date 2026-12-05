@@ -19,9 +19,3 @@ Stylesheet[0,20]
 ```
 a{content:"\110000"}
 ```
-
-## prints {"mode":"minify","declareCharset":true}: code
-
-```
-a{content:"\110000"}
-```

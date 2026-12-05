@@ -21,9 +21,3 @@ Stylesheet[0,28]
 ```
 a{columns:2;column-gap:10px}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
-
-```
-a{columns:2;column-gap:10px}
-```

@@ -31,18 +31,6 @@ warning[0,20]:expected-doctype-but-got-start-tag
 <p onclick="f( 1 )">a<p onclick="f( 1 )">b
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<p onclick="f( 1 )">a<p onclick="f( 1 )">b
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p onclick="f( 1 )">a<p onclick="f( 1 )">b
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

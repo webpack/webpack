@@ -20,7 +20,7 @@ Stylesheet[0,18]
 a{color:red}/*!c*/
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Declaration","Comment"],"fields":["source"],"exit":false}}: visits
+## prints {"visit":{"types":["Declaration","Comment"],"fields":["source"],"exit":false}}: visits
 
 ```
 Comment[11,17] source="/*!c*/"

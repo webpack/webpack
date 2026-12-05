@@ -22,7 +22,7 @@ error[11,17]:illegal-return
 throws: 'return' outside of function (2:7)
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"commonjs"}}: tree
+## parses {"options":{"sourceType":"commonjs"}}: tree
 
 ```
 Program[0,39] sourceType="script"

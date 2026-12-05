@@ -26,9 +26,3 @@ Stylesheet[0,25]
 ```
 @supports(width:16p{x){a}});
 ```
-
-## prints {"environment":{"browsers":["samsung 4"]},"mode":"minify"}: code
-
-```
-@supports(width:16p{x){a}});
-```

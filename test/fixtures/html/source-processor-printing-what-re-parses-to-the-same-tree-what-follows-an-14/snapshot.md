@@ -29,15 +29,3 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,11]:unexpected-start-t
 ```
 <table><rb><dd><plaintext>a
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<table><rb><dd><plaintext>a
-```
-
-## prints {"mode":"minify","removeImpliedTags":"all","collapseWhitespace":"all"}: code
-
-```
-<table><rb><dd><plaintext>a
-```

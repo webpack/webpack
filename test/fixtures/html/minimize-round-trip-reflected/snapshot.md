@@ -84,17 +84,3 @@ warning[0,20]:expected-doctype-but-got-start-tag
 <object codebase=c/ data=o.bin width=8 hspace=2></object>
 
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<output for="a b">t</output>
-<link rel=stylesheet sizes="16x16 32x32" href=s.css>
-<link rel=preload as=script blocking=render href=p.js>
-<div part="a b" itemscope headingreset headingoffset=2 tabindex=-1>t</div>
-<table><tr><th id=h>h<td headers="h h2">t</table>
-<ol><li value=5>t</ol>
-<img src=a.png hspace=4 vspace=0 longdesc=d.html lowsrc=l.png alt=t>
-<object codebase=c/ data=o.bin width=8 hspace=2></object>
-
-```

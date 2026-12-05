@@ -22,9 +22,3 @@ Program[0,12] sourceType="module"
 ```
 [...`t${a}`];
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-[...`t${a}`];
-```

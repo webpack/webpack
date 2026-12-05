@@ -19,9 +19,3 @@ Program[0,9] sourceType="module"
 ```
 [...null];
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-[...null];
-```

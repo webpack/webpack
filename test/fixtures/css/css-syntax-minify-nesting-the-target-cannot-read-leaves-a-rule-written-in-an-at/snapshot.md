@@ -24,9 +24,3 @@ Stylesheet[0,37]
 ```
 a{color:red;@media print{color:blue}}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
-
-```
-a{color:red;@media print{color:blue}}
-```

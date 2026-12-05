@@ -19,7 +19,7 @@ Program[0,17] sourceType="module"
 import.defer("x");
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,17] sourceType="script"

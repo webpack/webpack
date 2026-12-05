@@ -3,10 +3,10 @@
 const BIG_ROWS = 15000;
 
 /**
- * @param {string[]} values a `SourceProcessor` run's answer, its visit log
+ * @param {string} visits a print's visit log
  * @returns {string[]} the log's lines
  */
-const linesOf = (values) => (values[0] === "" ? [] : values[0].split("\n"));
+const linesOf = (visits) => (visits === "" ? [] : visits.split("\n"));
 
 /**
  * @param {string[]} log a walk's log
@@ -36,11 +36,12 @@ const walk = (log, enums) => ({
 });
 
 /**
- * @param {string[]} values the run's answer
+ * @param {import("../../../helpers/fixture").ProcessResult} result the print's result
+ * @param {import("../../../helpers/fixture").CheckContext} context the print, its visit log read
  * @returns {{ asserted: unknown[] }} the tables and cells entered
  */
-const tables = (values) => {
-	const log = linesOf(values);
+const tables = (result, { visits }) => {
+	const log = linesOf(visits);
 	return { asserted: [only(log, "+table"), only(log, "+td")] };
 };
 

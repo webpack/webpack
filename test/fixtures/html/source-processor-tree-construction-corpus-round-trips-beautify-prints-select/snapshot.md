@@ -26,9 +26,3 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[8,15]:unexpected-input-i
 ```
 <select></select><input>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<select></select><input>
-```

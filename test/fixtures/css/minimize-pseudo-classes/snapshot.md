@@ -44,10 +44,8 @@ Stylesheet[63,317]
 /*! a pseudo-class the caller asked to be written as a class */.button:focus-visible{outline:2px solid}/*! ...at any depth, since the argument holds selectors of its own */.button:not(:focus-visible){outline:none}/*! ...while one nothing named stays the pseudo-class it is */.button:focus{color:red}
 ```
 
-## prints {"print":"cssMinify","environment":{"browsers":["and_chr 156","and_ff 159","and_qq 14.9","and_uc 15.5","android 156","chrome 156","chrome 155","chrome 154","chrome 153","chrome 152","chrome 151","chrome 150","chrome 109","edge 155","edge 154","edge 153","edge 152","firefox 159","firefox 158","firefox 156","firefox 155","firefox 153","ios_saf 27.0","ios_saf 26.6","ios_saf 26.5","ios_saf 18.5-18.7","kaios 3.0-3.1","kaios 2.5","op_mini all","op_mob 80","opera 135","opera 134","safari 27","safari 26.6","samsung 30","samsung 29"],"vendorPrefixes":true},"svg":false,"extractComments":false,"pseudoClasses":{"focus-visible":"focus-visible"}}: code
+## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible"}}: code
 
 ```
 /*! a pseudo-class the caller asked to be written as a class */.button.focus-visible{outline:2px solid}/*! ...at any depth, since the argument holds selectors of its own */.button:not(.focus-visible){outline:none}/*! ...while one nothing named stays the pseudo-class it is */.button:focus{color:red}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/*! a pseudo-class the caller asked to be written as a class */\n.button:focus-visible { outline: 2px solid }\n/*! ...at any depth, since the argument holds selectors of its own */\n.button:not(:focus-visible) { outline: none }\n/*! ...while one nothing named stays the pseudo-class it is */\n.button:focus { color: red }\n"],"names":[],"mappings":"+DACA,6GAEA,uGAEA"}
 ```

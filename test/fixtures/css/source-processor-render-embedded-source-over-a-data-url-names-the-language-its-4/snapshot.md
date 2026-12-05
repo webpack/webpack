@@ -21,15 +21,3 @@ Stylesheet[0,31]
 ```
 .a{background:url(./img.png)}
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-.a{background:url(./img.png)}
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-.a{background:url(./img.png)}
-```

@@ -26,7 +26,7 @@ Stylesheet[0,27]
 .a .b url(p.png){color:red}
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"selectorPrelude":true}},"visit":{"types":["QualifiedRule","Declaration","Url"],"fields":["name","value"],"exit":false}}: visits
+## prints {"skip":{"selectorPrelude":true},"visit":{"types":["QualifiedRule","Declaration","Url"],"fields":["name","value"],"exit":false}}: visits
 
 ```
 QualifiedRule[0,27] name="" value=""

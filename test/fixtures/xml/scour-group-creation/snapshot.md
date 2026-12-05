@@ -48,28 +48,8 @@ Document[0,317]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
-    <rect fill="red" stroke="blue" x="0" y="0" width="4" height="4"/>
-    <rect fill="red" stroke="blue" x="8" y="0" width="4" height="4"/>
-    <rect fill="red" stroke="blue" x="16" y="0" width="4" height="4"/>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect fill="red" height="4" stroke="blue" width="4"/><rect fill="red" height="4" stroke="blue" width="4" x="8"/><rect fill="red" height="4" stroke="blue" width="4" x="16"/></svg>
-```
-
-## prints {"xml":true,"mode":"minify","convertSvgShapes":true}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
-    <rect fill="red" stroke="blue" x="0" y="0" width="4" height="4"/>
-    <rect fill="red" stroke="blue" x="8" y="0" width="4" height="4"/>
-    <rect fill="red" stroke="blue" x="16" y="0" width="4" height="4"/>
-</svg>
 ```

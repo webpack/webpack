@@ -22,9 +22,3 @@ Program[0,37] sourceType="module"
 ```
 Object.getOwnPropertyDescriptor({},a);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-Object.getOwnPropertyDescriptor({},a);
-```

@@ -27,9 +27,3 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ```
 <a href="/a?x=1&y=2">y</a>
 ```
-
-## prints {"mode":"minify","transforms":{"normalizeAttributeQuotes":false}}: code
-
-```
-<a href="/a?x=1&y=2">y</a>
-```

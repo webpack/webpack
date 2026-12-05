@@ -28,12 +28,6 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[17,24]:unexpected-start-
 <math><tbody><mo></mo></tbody></math>
 ```
 
-## prints {"mode":"minify","fragmentContext":"tbody"}: code
-
-```
-<math><tbody><mo></mo></tbody></math>
-```
-
 ## parses {"options":{"fragmentContext":"tbody","scripting":true}}: tree
 
 ```

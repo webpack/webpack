@@ -20,9 +20,3 @@ Stylesheet[0,25]
 ```
 a{color:red}
 ```
-
-## prints {"mode":"minify","source":"in.txt"}: code
-
-```
-a{color:red}
-```

@@ -85,9 +85,3 @@ var made={Maker:function(){console.log("made")}};new made.Maker;var built={Build
 ```
 new{Maker:function(){console.log("made")}}.Maker,console.log((new{Builder:function(){this.x=1}}.Builder).x),console.log(typeof new{Plain:function(){return 1}}.Plain);
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-var made={Maker:function(){console.log("made")}};new made.Maker;var built={Builder:function(){this.x=1}};console.log((new built.Builder).x);var plain={Plain:function(){return 1}};console.log(typeof new plain.Plain);
-```

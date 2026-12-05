@@ -25,7 +25,7 @@ Stylesheet[0,43]
 a{z-index:5;content:"x";color:#123}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Hash","Number","String","Ident"],"fields":["value","flag:id","flag:integer"],"exit":false}}: visits
+## prints {"visit":{"types":["Hash","Number","String","Ident"],"fields":["value","flag:id","flag:integer"],"exit":false}}: visits
 
 ```
 Ident[0,1] value="a" flag:id=false flag:integer=false

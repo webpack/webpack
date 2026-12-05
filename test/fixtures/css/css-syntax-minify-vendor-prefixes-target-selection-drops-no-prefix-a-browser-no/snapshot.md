@@ -21,21 +21,3 @@ Stylesheet[0,46]
 ```
 a{-webkit-border-radius:5px;border-radius:5px}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","bb 10"]}}: code
-
-```
-a{-webkit-border-radius:5px;border-radius:5px}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["op_mini all","chrome"]}}: code
-
-```
-a{-webkit-border-radius:5px;border-radius:5px}
-```
-
-## prints {"mode":"minify","environment":{"browsers":[]}}: code
-
-```
-a{-webkit-border-radius:5px;border-radius:5px}
-```

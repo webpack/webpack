@@ -28,9 +28,3 @@ warning[51,54]:expected-doctype-but-got-start-tag
 ```
 <!--[if IE]><p>kept</p><![endif]--><p>after
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<!--[if IE]><p>kept</p><![endif]--><p>after
-```

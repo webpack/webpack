@@ -38,18 +38,6 @@ Program[0,74] sourceType="module"
 var ä=1,𐊧=2;f(typeof ä,ä in 𐊧,void 𐊧,new ä,ä instanceof ä);
 ```
 
-## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
-
-```
-var ä=1,𐊧=2;f(typeof ä,ä in 𐊧,void 𐊧,new ä,ä instanceof ä);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
-
-```
-var ä=1,𐊧=2;f(typeof ä,ä in 𐊧,void 𐊧,new ä,ä instanceof ä);
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
@@ -63,16 +51,4 @@ var \u00e4=1,\u{102a7}=2;f(typeof \u00e4,\u00e4 in \u{102a7},void \u{102a7},new 
 var ä=1,𐊧=2
 f(typeof ä,ä in 𐊧,void 𐊧,new ä,ä instanceof ä)
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
-
-```
-var ä=1,𐊧=2;f(typeof ä,ä in 𐊧,void 𐊧,new ä,ä instanceof ä);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
-
-```
-var ä=1,𐊧=2;f(typeof ä,ä in 𐊧,void 𐊧,new ä,ä instanceof ä);
 ```

@@ -22,9 +22,3 @@ Stylesheet[0,53]
 ```
 .a{position:-webkit-sticky!important;position:sticky}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-.a{position:-webkit-sticky!important;position:sticky}
-```

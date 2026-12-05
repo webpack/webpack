@@ -31,10 +31,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <pre>  keep
   me  </pre><textarea>  and  me  </textarea><p>a < b
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<pre>  keep
-  me  </pre><textarea>  and  me  </textarea><p>a < b
-```

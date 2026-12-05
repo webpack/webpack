@@ -25,9 +25,3 @@ Stylesheet[0,30]
 ```
 a::slotted(b):hover{color:red}
 ```
-
-## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
-
-```
-a::slotted(b):hover{color:red}
-```

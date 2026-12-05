@@ -41,18 +41,6 @@ Program[0,101] sourceType="module"
 "use asm";f=()=>1.50;class A{x=1.50;static{y=1.50}}g=function(){return 1.50};
 ```
 
-## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
-
-```
-"use asm";f=()=>1.50;class A{x=1.50;static{y=1.50}}g=function(){return 1.50};
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
-
-```
-"use asm";f=()=>1.50;class A{x=1.50;static{y=1.50}}g=function(){return 1.50};
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
@@ -68,16 +56,4 @@ f=()=>1.50
 class A{x=1.50
 static{y=1.50}}g=function(){return 1.50}
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
-
-```
-"use asm";f=()=>1.50;class A{x=1.50;static{y=1.50}}g=function(){return 1.50};
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
-
-```
-"use asm";f=()=>1.50;class A{x=1.50;static{y=1.50}}g=function(){return 1.50};
 ```

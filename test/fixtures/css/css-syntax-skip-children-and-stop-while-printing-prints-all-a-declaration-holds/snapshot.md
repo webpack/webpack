@@ -24,12 +24,6 @@ Stylesheet[0,27]
 a{color:red;margin:0}
 ```
 
-## prints {"mode":"minify","visit":{"types":["Declaration","Ident","Hash","Comment"],"exit":true,"at":[{"type":"Declaration","do":"skipChildren"}]}}: code
-
-```
-a{color:red;margin:0}
-```
-
 ## prints {"mode":"minify","visit":{"types":["Declaration","Ident","Hash","Comment"],"exit":true,"at":[{"type":"Declaration","do":"skipChildren"}]}}: visits
 
 ```
@@ -41,7 +35,7 @@ Declaration[16,26] !skipChildren
 /Declaration
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Declaration","Ident","Hash","Comment"],"exit":true,"at":[{"type":"Declaration","do":"skipChildren"}]}}: visits
+## prints {"visit":{"types":["Declaration","Ident","Hash","Comment"],"exit":true,"at":[{"type":"Declaration","do":"skipChildren"}]}}: visits
 
 ```
 Ident[0,1]

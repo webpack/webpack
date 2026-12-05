@@ -27,14 +27,8 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>__WEBPACK_HTML_INLINE__30__css__END__</style>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"decline"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
-<style>__WEBPACK_HTML_INLINE__30__css__END__</style>
-```
-
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
-
-```
-<style>__WEBPACK_HTML_INLINE__30__css__END__</style>
+css/embedded-stylesheet:"__WEBPACK_HTML_INLINE__30__css__END__"
 ```

@@ -21,9 +21,3 @@ Stylesheet[0,36]
 ```
 a{text-decoration:underline inherit}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
-
-```
-a{text-decoration:underline inherit}
-```

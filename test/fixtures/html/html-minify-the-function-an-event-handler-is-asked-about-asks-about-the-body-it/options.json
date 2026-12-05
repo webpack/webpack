@@ -1,14 +1,10 @@
 [
 	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "decline"
-	},
-	{
-		"print": "htmlMinify",
+		"mode": "minify",
 		"renderEmbeddedSource": "offers"
 	},
 	{
-		"print": "htmlMinify",
+		"mode": "minify",
 		"renderEmbeddedSource": {
 			"name": "answers",
 			"options": {

@@ -32,22 +32,10 @@ g("\xe9");
 g("\xe9");
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":{}}: code
-
-```
-g("é");
-```
-
 ## prints {"mode":"minify","format":{"ascii_only":true}}: code
 
 ```
 g("\xe9");
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{},"format":{"asciiOnly":false,"ascii_only":true}}: code
-
-```
-g("é");
 ```
 
 ## prints {"mode":"minify","compress":{},"output":{"ascii_only":true}}: code

@@ -24,9 +24,3 @@ Stylesheet[0,28]
 ```
 @supports((display:grid){)});
 ```
-
-## prints {"environment":{"browsers":["chrome 130"]},"transforms":{"shortenSelectors":false},"mode":"minify"}: code
-
-```
-@supports((display:grid){)});
-```

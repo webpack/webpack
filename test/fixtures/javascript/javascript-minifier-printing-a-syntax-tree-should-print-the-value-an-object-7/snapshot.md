@@ -51,9 +51,3 @@ Program[0,98] sourceType="module"
 ```
 class C{#x;static t(){try{return{x:1}.#x}catch(e){return e.constructor.name}}}console.log(C.t());
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-class C{#x;static t(){try{return{x:1}.#x}catch(e){return e.constructor.name}}}console.log(C.t());
-```

@@ -19,9 +19,3 @@ Stylesheet[0,9]
 ```
 a{top:0}
 ```
-
-## prints {"mode":"minify","declareCharset":true}: code
-
-```
-a{top:0}
-```

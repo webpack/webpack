@@ -20,9 +20,3 @@ Stylesheet[0,23]
 ```
 a{--x:some-fn(#ffffff)}
 ```
-
-## prints {"mode":"minify","rewriteCustomProperties":true}: code
-
-```
-a{--x:some-fn(#ffffff)}
-```

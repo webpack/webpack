@@ -25,7 +25,7 @@ Program[0,35] sourceType="module"
 {await using;using=h()}
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"script"}}: tree
+## parses {"options":{"sourceType":"script"}}: tree
 
 ```
 Program[0,35] sourceType="script"

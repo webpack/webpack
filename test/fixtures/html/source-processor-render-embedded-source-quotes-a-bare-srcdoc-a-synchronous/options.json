@@ -13,17 +13,9 @@
 		"renderEmbeddedSource": "offers"
 	},
 	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": {
-			"name": "answers",
-			"options": {
-				"html/srcdoc": "<p a=\"b\">"
-			}
-		}
-	},
-	{
-		"print": "htmlMinify",
-		"renderEmbeddedSource": "offers"
+		"mode": "minify",
+		"renderEmbeddedSource": "offers",
+		"print": "processAsync"
 	},
 	{
 		"print": "htmlMinify",

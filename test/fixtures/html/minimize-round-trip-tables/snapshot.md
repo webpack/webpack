@@ -37,9 +37,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <table><thead><tr><th>h<tbody><tr><td>a<tfoot><tr><td>f</table>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<table><thead><tr><th>h<tbody><tr><td>a<tfoot><tr><td>f</table>
-```

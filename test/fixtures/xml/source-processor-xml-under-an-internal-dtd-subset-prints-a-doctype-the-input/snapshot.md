@@ -16,9 +16,3 @@ Document[0,36]
 ```
 <!DOCTYPE d [<!ATTLIST d a CDATA "v"
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-<!DOCTYPE d [<!ATTLIST d a CDATA "v"
-```

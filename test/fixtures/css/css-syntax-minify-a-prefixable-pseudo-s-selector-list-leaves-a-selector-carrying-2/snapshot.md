@@ -25,9 +25,3 @@ Stylesheet[0,40]
 ```
 input::placeholder::selection{color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 40","firefox 40"]}}: code
-
-```
-input::placeholder::selection{color:red}
-```

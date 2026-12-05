@@ -25,14 +25,6 @@ Document[0,463]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
-  <path d="m 1.11 2.22 3.33 4.44            M 0 0            C 1.11 2.22 3.33 4.44 5.55 6.66            c 1.11 2.22 3.33 4.44 5.55 6.66 1.11 2.22 3.33 4.44 5.55 6.66            M 0 0            S 1.11 2.22 3.33 4.44            s 1.11 2.22 3.33 4.44 1.11 2.22 3.33 4.44            M 0 0            Q 1.11 2.22 3.33 4.44            q 1.11 2.22 3.33 4.44 1.11 2.22 3.33 4.44"/>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

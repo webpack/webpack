@@ -22,19 +22,19 @@ Program[0,22] sourceType="module"
 const y=import.meta;
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 Program[0,22](body=[VariableDeclaration[0,22](declarations=[VariableDeclarator[6,21](id=Identifier[6,7](name="y") init=MetaProperty[10,21](meta=Identifier[10,16](name="import") property=Identifier[17,21](name="meta")))] kind="const")] sourceType="module")
 ```
 
-## parses {"options":{"sourceType":"script","importPhases":true}}: estree
+## parses {"entry":"parse","options":{"sourceType":"script","importPhases":true}}: estree
 
 ```
 throws: Cannot use 'import.meta' outside a module (1:10)
 ```
 
-## parses {"options":{"sourceType":"module","importPhases":false}}: estree
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":false}}: estree
 
 ```
 Program[0,22](body=[VariableDeclaration[0,22](declarations=[VariableDeclarator[6,21](id=Identifier[6,7](name="y") init=MetaProperty[10,21](meta=Identifier[10,16](name="import") property=Identifier[17,21](name="meta")))] kind="const")] sourceType="module")

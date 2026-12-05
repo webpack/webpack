@@ -23,7 +23,7 @@ Stylesheet[0,16]
 a{@media s{b:1}}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"}}: visits
+## prints {"visit":{"fixture":"walk"}}: visits
 
 ```
 ["visitors","AtRule","Declaration","QualifiedRule"]

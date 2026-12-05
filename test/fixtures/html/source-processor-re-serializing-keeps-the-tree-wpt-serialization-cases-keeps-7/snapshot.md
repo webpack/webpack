@@ -27,9 +27,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <span><xmp><&></xmp></span>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<span><xmp><&></xmp></span>
-```

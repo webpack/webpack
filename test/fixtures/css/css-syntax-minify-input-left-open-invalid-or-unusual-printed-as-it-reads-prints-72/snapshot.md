@@ -39,9 +39,3 @@ Stylesheet[0,52]
 ```
 a,b{x:1}a{content:"x"}
 ```
-
-## prints {"environment":{"browsers":["opera 12"]},"mode":"minify"}: code
-
-```
-a,b{x:1}a{content:"x"}
-```

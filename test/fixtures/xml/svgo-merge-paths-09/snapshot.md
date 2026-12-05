@@ -79,7 +79,7 @@ Document[0,782]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="-5 -5 300 300" xmlns="http://www.w3.org/2000/svg"><style>path.lg{stroke:url(#gradient)}</style><linearGradient id="gradient"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="#00f"/></linearGradient><path d="M0 0h100v80H0z" stroke-width="10" stroke="url(#gradient)"/><path d="M200 0h100v80h-100z" stroke-width="10" stroke="url(#gradient)"/><path d="M0 100h100v80H0z" stroke-width="10" style="stroke:url(#gradient)"/><path d="M200 100h100v80h-100z" stroke-width="10" style="stroke:url(#gradient)"/><path d="M0 200h100v80H0z" stroke-width="10" class="lg"/><path d="M200 200h100v80h-100z" stroke-width="10" class="lg"/></svg>

@@ -47,7 +47,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","collapseBooleanAttributes":"all"}: code
+## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":"all"}}: code
 
 ```
 <!doctype html><html lang=en><head><title>t</title></head><body>

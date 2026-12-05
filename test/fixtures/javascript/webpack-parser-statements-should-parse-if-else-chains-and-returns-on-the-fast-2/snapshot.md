@@ -22,7 +22,7 @@ error[0,6]:illegal-return
 throws: 'return' outside of function (1:0)
 ```
 
-## parses {"entry":"parseProgram","options":{"sourceType":"auto","allowReturnOutsideFunction":true}}: tree
+## parses {"options":{"sourceType":"auto","allowReturnOutsideFunction":true}}: tree
 
 ```
 Program[0,9] sourceType="script"

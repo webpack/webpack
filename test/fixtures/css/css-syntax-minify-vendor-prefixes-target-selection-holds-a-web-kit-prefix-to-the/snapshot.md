@@ -26,18 +26,6 @@ a{font-kerning:normal}
 a{-webkit-font-kerning:normal;font-kerning:normal}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["ios_saf 12.0"]}}: code
-
-```
-a{font-kerning:normal}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["safari 9.1"]}}: code
-
-```
-a{font-kerning:normal}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["safari 9"]}}: code
 
 ```

@@ -37,9 +37,3 @@ Stylesheet[0,69]
 ```
 .a{color:red}.b{color:blue}@keyframes k{0%{opacity:0}}.c{color:red}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-.a{color:red}.b{color:blue}@keyframes k{0%{opacity:0}}.c{color:red}
-```

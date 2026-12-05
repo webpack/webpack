@@ -5,5 +5,31 @@
 	},
 	{
 		"mode": "minify"
+	},
+	{
+		"visit": {
+			"types": [
+				"Ident"
+			],
+			"fields": [
+				"startOf:block",
+				"endOf:block",
+				"startOf:name",
+				"endOf:name",
+				"startOf:value",
+				"endOf:value"
+			],
+			"exit": false
+		}
+	},
+	{
+		"visit": {
+			"fixture": "empty"
+		}
+	},
+	{
+		"visit": {
+			"fixture": "leaf"
+		}
 	}
 ]

@@ -1,1 +1,6 @@
-[{ "mode": "minify", "sourceType": "script" }]
+[
+	{
+		"mode": "minify",
+		"sourceType": "script"
+	}
+]

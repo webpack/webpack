@@ -107,29 +107,6 @@ Document[0,1197]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="330" height="270">
- <g>
-  <text x="10" y="20">Local files</text>
-  <image x="10" y="30" width="150" height="50" xlink:href="raster.png"/>
-  <image x="10" y="90" width="150" height="50" xlink:href="./raster.png"/>
-  <image x="10" y="150" width="150" height="50" xlink:href="../unittests/raster.png"/>
-  
-  
- </g>
- <g transform="translate(160)">
-  <text x="10" y="20">Local files (file: protocol)</text>
-  <image x="10" y="30" width="150" height="50" xlink:href="file:raster.png"/>
-  <image x="10" y="90" width="150" height="50" xlink:href="file:./raster.png"/>
-  <image x="10" y="150" width="150" height="50" xlink:href="file:../unittests/raster.png"/>
-  
-  
- </g>
-</svg>
-```
-
 ## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```

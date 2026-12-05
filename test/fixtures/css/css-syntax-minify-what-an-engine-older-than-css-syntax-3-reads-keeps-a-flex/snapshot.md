@@ -40,12 +40,6 @@ Stylesheet[0,45]
 a{flex:1}b{flex:0px}c{flex:none}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 140"]}}: code
-
-```
-a{flex:1}b{flex:0px}c{flex:none}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
 
 ```

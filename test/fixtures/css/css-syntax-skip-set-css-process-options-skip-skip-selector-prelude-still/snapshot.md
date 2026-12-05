@@ -22,7 +22,7 @@ Stylesheet[0,25]
 :x(url(p.png)){color:red}
 ```
 
-## parses {"entry":"SourceProcessor","options":{"skip":{"selectorPrelude":true}},"visit":{"types":["Url"],"fields":["value"],"exit":false}}: visits
+## prints {"skip":{"selectorPrelude":true},"visit":{"types":["Url"],"fields":["value"],"exit":false}}: visits
 
 ```
 Url[3,13] value="p.png"

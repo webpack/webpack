@@ -34,13 +34,13 @@ Program[0,144] sourceType="module"
 async function f(){}class A{*o(){}async n(){}async*m(){}}
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":8}}: tree
+## parses {"options":{"ecmaVersion":8}}: tree
 
 ```
 undefined
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":8}}: errors
+## parses {"options":{"ecmaVersion":8}}: errors
 
 ```
 error[134,135]:unexpected-token

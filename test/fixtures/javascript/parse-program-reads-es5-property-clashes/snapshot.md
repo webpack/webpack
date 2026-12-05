@@ -46,7 +46,7 @@ Program[0,89] sourceType="module"
 var o={a:1,a:2,get b(){return 1},set b(c){},get d(){return 1},d:3};
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":5,"sourceType":"script"}}: tree
+## parses {"options":{"ecmaVersion":5,"sourceType":"script"}}: tree
 
 ```
 Program[0,89] sourceType="script"
@@ -82,7 +82,7 @@ Program[0,89] sourceType="script"
           value: Literal[84,85] value=3 raw="3"
 ```
 
-## parses {"entry":"parseProgram","options":{"ecmaVersion":5,"sourceType":"script"}}: errors
+## parses {"options":{"ecmaVersion":5,"sourceType":"script"}}: errors
 
 ```
 warning[81,82]:redefinition-of-property

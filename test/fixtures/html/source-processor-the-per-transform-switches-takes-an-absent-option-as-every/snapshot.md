@@ -27,9 +27,3 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div>a</div>
 ```
-
-## prints {"mode":"minify","transforms":{}}: code
-
-```
-<div>a</div>
-```

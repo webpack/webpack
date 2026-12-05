@@ -25,9 +25,3 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <fieldset></fieldset>
 ```
-
-## prints {"mode":"minify","removeEmptyElements":true}: code
-
-```
-<fieldset></fieldset>
-```

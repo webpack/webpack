@@ -68,7 +68,7 @@ Document[0,0]
 </body></html>
 ```
 
-## prints {"print":"htmlMinify","normalizeAttributeQuotes":false}: code
+## prints {"mode":"minify","transforms":{"normalizeAttributeQuotes":false}}: code
 
 ```
 <!doctype html><head><meta name=viewport content="width=device-width"></head><body>

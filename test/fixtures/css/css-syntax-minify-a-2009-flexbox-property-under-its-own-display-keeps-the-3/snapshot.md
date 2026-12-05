@@ -24,9 +24,3 @@ Stylesheet[0,43]
 ```
 .a{-moz-box-flex:1;flex:1;display:-moz-box}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
-
-```
-.a{-moz-box-flex:1;flex:1;display:-moz-box}
-```

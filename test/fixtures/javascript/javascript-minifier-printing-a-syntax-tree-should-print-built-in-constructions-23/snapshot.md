@@ -24,9 +24,3 @@ Program[0,23] sourceType="module"
 ```
 var Object;Object(f)(1);
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-var Object;Object(f)(1);
-```

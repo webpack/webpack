@@ -22,9 +22,3 @@ Stylesheet[0,26]
 ```
 :not(:autofill){color:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
-
-```
-:not(:autofill){color:red}
-```

@@ -20,7 +20,7 @@ Stylesheet[5,11]
 b{c:d}
 ```
 
-## parses {"entry":"SourceProcessor"}: visits
+## prints {"visit":true}: visits
 
 ```
 Comment[0,5] /Comment QualifiedRule[5,11] Ident[5,6] /Ident Declaration(c)[7,10] Ident[9,10] /Ident /Declaration /QualifiedRule

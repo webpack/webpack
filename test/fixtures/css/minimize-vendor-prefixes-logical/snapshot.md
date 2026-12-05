@@ -40,10 +40,8 @@ Stylesheet[137,471]
 /*! the two renames BCD records */.t01{inline-size:20em;block-size:10em}/*! the four it files as a prefix on the standard name, which nothing parsed */.t02{min-inline-size:1em;max-inline-size:30em}/*! the block axis reads the physical height, the same way round */.t03{min-block-size:2em;max-block-size:40em}
 ```
 
-## prints {"print":"cssMinify","environment":{"browsers":["safari 12"],"vendorPrefixes":true},"svg":false,"extractComments":false}: code
+## prints {"mode":"minify","environment":{"browsers":["safari 12"]}}: code
 
 ```
 /*! the two renames BCD records */.t01{-webkit-logical-width:20em;inline-size:20em;-webkit-logical-height:10em;block-size:10em}/*! the four it files as a prefix on the standard name, which nothing parsed */.t02{-webkit-min-logical-width:1em;min-inline-size:1em;-webkit-max-logical-width:30em;max-inline-size:30em}/*! the block axis reads the physical height, the same way round */.t03{-webkit-min-logical-height:2em;min-block-size:2em;-webkit-max-logical-height:40em;max-block-size:40em}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* WebKit named logical sizing after the physical axis, and took the standard\n   names for all six properties together in Safari 12.1. */\n\n/*! the two renames BCD records */\n.t01 { inline-size: 20em; block-size: 10em }\n/*! the four it files as a prefix on the standard name, which nothing parsed */\n.t02 { min-inline-size: 1em; max-inline-size: 30em }\n/*! the block axis reads the physical height, the same way round */\n.t03 { min-block-size: 2em; max-block-size: 40em }\n"],"names":[],"mappings":"kCAIA,4KAEA,8KAEA"}
 ```

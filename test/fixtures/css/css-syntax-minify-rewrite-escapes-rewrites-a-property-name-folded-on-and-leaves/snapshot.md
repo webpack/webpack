@@ -25,9 +25,3 @@ a{color:red}
 ```
 a{CO\4c OR:red}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
-
-```
-a{color:red}
-```

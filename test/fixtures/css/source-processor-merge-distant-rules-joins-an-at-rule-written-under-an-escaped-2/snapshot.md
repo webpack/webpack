@@ -42,9 +42,3 @@ Stylesheet[0,96]
 ```
 @media (width>=1px){.a{color:red}}.b{color:green}@media (width>=1px){.c{color:blue}}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-@media (width>=1px){.a{color:red}}.b{color:green}@media (width>=1px){.c{color:blue}}
-```

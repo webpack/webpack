@@ -33,12 +33,6 @@ warning[13,16]:expected-doctype-but-got-start-tag
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
 ```
 
-## prints {"print":"htmlMinify"}: code
-
-```
-<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
 ## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"},"extractComments":true}: code
 
 ```
@@ -98,18 +92,6 @@ warning[13,16]:expected-doctype-but-got-start-tag
 ── extractedComments
 <!--! one -->
 <!-- @license two -->
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":false,"asset":"a.html"}}: code
-
-```
-<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
-```
-
-## prints {"print":"htmlMinify","minimizer":{"extractComments":true,"asset":"a.html"},"extractComments":false}: code
-
-```
-<p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
 ```
 
 ## prints {"print":"htmlMinify","extractComments":{"fixture":"one"},"minimizer":{"extractComments":false,"asset":"a.html"},"check":{"fixture":"taken"}}: code

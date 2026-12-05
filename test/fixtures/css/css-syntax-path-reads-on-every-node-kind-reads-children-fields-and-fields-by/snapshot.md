@@ -30,7 +30,7 @@ Stylesheet[0,33]
 a b{color:red;width:1}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"}}: visits
+## prints {"visit":{"fixture":"walk"}}: visits
 
 ```
 ["visitors","QualifiedRule"]

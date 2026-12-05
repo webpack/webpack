@@ -90,10 +90,8 @@ Stylesheet[66,767]
 input::-ms-expand{display:none}input:-ms-input-placeholder{color:red}.opera-only :-o-prefocus{word-spacing:-.43em}input::-webkit-slider-thumb{width:1px}input::-moz-range-thumb{width:2px}.kept,input::-ms-track{color:green}.forgiving:is(.b,input::-ms-clear){color:teal}.plain{color:blue}
 ```
 
-## prints {"print":"cssMinify","environment":{"browsers":["chrome 120","firefox 120","safari 17.0"],"vendorPrefixes":true},"svg":false,"extractComments":false}: code
+## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17.0"]}}: code
 
 ```
 input::-webkit-slider-thumb{width:1px}input::-moz-range-thumb{width:2px}.kept,input::-ms-track{color:green}.forgiving:is(.b,input::-ms-clear){color:teal}.plain{color:blue}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* Only Trident and EdgeHTML ever read these, so both rules go. */\ninput::-ms-expand {\n\tdisplay: none;\n}\ninput:-ms-input-placeholder {\n\tcolor: red;\n}\n\n/* Only Presto read this one. */\n.opera-only :-o-prefocus {\n\tword-spacing: -0.43em;\n}\n\n/* A live engine in the selection reads these, so they stay. */\ninput::-webkit-slider-thumb {\n\twidth: 1px;\n}\ninput::-moz-range-thumb {\n\twidth: 2px;\n}\n\n/* One live selector stands in this list, so the whole rule stays: taking the\n   dead half out would start the live one matching. */\n.kept,\ninput::-ms-track {\n\tcolor: green;\n}\n\n/* A forgiving list drops only the argument an engine cannot parse, so the rest\n   of this selector goes on matching. */\n.forgiving:is(.b, input::-ms-clear) {\n\tcolor: teal;\n}\n\n.plain {\n\tcolor: blue;\n}\n"],"names":[],"mappings":"AAcA,sCAGA,kCAMA,mCAOA,8CAIA"}
 ```

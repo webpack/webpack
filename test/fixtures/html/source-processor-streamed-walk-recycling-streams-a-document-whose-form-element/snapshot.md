@@ -30,102 +30,7 @@ length 680035, sha256 7b2045be9a6606f4
 form><p>x</form><form><p>x</form><form><p>x</form><form><p>x</form><form><p>x</form><form><p>x</form><form><p>x</form><form><p>x</form><form><p>x</form><form><p>x</form><form><p>x</form></body></html>
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"forms"}}: visits
-
-```
-length 720035, sha256 dfc9f196799cd797
-+html
-+head
--head
-+body
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--f
-…
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
-+form
-+p
--p
--form
--body
--html
-```
-
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"forms"}}: check
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"forms"}}: check
 
 ```
 length 640018, sha256 3b46f1269ed4e490
@@ -134,7 +39,7 @@ length 640018, sha256 3b46f1269ed4e490
 form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form","-form"]]}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"formsBalanced"}}: visits
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"forms"}}: visits
 
 ```
 length 720035, sha256 dfc9f196799cd797
@@ -229,11 +134,106 @@ length 720035, sha256 dfc9f196799cd797
 -html
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"fixture":"walk"},"check":{"fixture":"formsBalanced"}}: check
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"formsBalanced"}}: check
 
 ```
 length 440050, sha256 8bb997d0ee183b78
 {"asserted":[40000,40000,"head","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p"
 …
 form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","p","form","body","html",[]]}
+```
+
+## prints {"visit":{"fixture":"walk"},"check":{"fixture":"formsBalanced"}}: visits
+
+```
+length 720035, sha256 dfc9f196799cd797
++html
++head
+-head
++body
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-f
+…
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
++form
++p
+-p
+-form
+-body
+-html
 ```

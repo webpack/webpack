@@ -27,9 +27,3 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing-
 ```
 <video><track kind=ZzCustomZz></video>
 ```
-
-## prints {"mode":"minify","removeRedundantAttributes":"all"}: code
-
-```
-<video><track kind=ZzCustomZz></video>
-```

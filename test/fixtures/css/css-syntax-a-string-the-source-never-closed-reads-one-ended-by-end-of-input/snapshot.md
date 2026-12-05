@@ -26,7 +26,7 @@ error[7,7]:eof-in-string
 a{b:"xy"}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["String"],"fields":["value"],"exit":false}}: visits
+## prints {"visit":{"types":["String"],"fields":["value"],"exit":false}}: visits
 
 ```
 String[4,7] value="xy"

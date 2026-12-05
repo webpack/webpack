@@ -24,9 +24,3 @@ Program[0,13] sourceType="module"
 ```
 x=(1?2:0)||3;
 ```
-
-## prints {"mode":"minify","compress":{"dead_code":false},"mangle":{"toplevel":false}}: code
-
-```
-x=(1?2:0)||3;
-```

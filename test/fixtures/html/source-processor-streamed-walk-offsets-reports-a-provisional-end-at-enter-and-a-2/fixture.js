@@ -33,11 +33,12 @@ const ends = (log, enums) => {
 };
 
 /**
- * @param {string[]} values the run's answer
+ * @param {import("../../../helpers/fixture").ProcessResult} result the print's result
+ * @param {import("../../../helpers/fixture").CheckContext} context the print, its visit log read
  * @returns {{ asserted: unknown[] }} the outer `<div>`'s end at enter and at exit
  */
-const endsAtBoth = (values) => {
-	const ends = values[0].split("\n").map((line) => Number(line.split(" ")[1]));
+const endsAtBoth = (result, { visits }) => {
+	const ends = visits.split("\n").map((line) => Number(line.split(" ")[1]));
 	return { asserted: ends };
 };
 

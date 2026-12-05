@@ -28,9 +28,3 @@ Program[0,50] sourceType="module"
 ```
 function f(){switch(foo){case 1:if(a)break;baz()}}
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){switch(foo){case 1:if(a)break;baz()}}
-```

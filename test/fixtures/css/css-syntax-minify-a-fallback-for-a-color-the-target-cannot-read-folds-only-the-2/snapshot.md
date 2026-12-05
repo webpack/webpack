@@ -25,20 +25,8 @@ Stylesheet[0,25]
 a{color:hwb(120 20% 30%)}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 105"]}}: code
-
-```
-a{color:hwb(120 20% 30%)}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{color:#33b333;color:hwb(120 20% 30%)}
-```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 101"]}}: code
-
-```
-a{color:hwb(120 20% 30%)}
 ```

@@ -27,9 +27,3 @@ warning[0,33]:expected-doctype-but-got-start-tag
 ```
 <script type=unknown/thing>  <div> x </div>  </script>
 ```
-
-## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<script type=unknown/thing>  <div> x </div>  </script>
-```

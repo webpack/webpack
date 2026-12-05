@@ -28,18 +28,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <svg><iframe srcdoc="<p>x</p>"/></svg>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<svg><iframe srcdoc="<p>x</p>"/></svg>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg><iframe srcdoc="<p>x</p>"/></svg>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

@@ -26,9 +26,3 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[9,10]:unknown-named-char
 ```
 <p>a &foo; b
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<p>a &foo; b
-```

@@ -31,9 +31,3 @@ Program[0,52] sourceType="module"
 ```
 function f(){switch(d){case 1:x();break;case 2:y()}}
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){switch(d){case 1:x();break;case 2:y()}}
-```

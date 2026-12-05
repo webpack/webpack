@@ -21,9 +21,3 @@ Program[0,10] sourceType="module"
 ```
 x==null&&y;
 ```
-
-## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"ecma":2019}: code
-
-```
-x==null&&y;
-```

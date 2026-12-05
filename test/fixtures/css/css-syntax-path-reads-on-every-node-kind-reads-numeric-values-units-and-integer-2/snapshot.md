@@ -26,7 +26,7 @@ error[6,7]:eof-in-escape
 a{b:1p�}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Dimension"],"fields":["name"],"exit":false}}: visits
+## prints {"visit":{"types":["Dimension"],"fields":["name"],"exit":false}}: visits
 
 ```
 Dimension[4,7] name="p�"

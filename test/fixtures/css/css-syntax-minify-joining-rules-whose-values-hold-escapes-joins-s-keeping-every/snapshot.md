@@ -27,15 +27,3 @@ Stylesheet[0,46]
 ```
 .a{margin:a\"";color:red}.b{x:1;y:";top:0}
 ```
-
-## prints {"mode":"minify","transforms":{"reorderDeclarations":false}}: code
-
-```
-.a{margin:a\"";color:red}.b{x:1;y:";top:0}
-```
-
-## prints {"mode":"minify","transforms":{"reorderDeclarations":true}}: code
-
-```
-.a{margin:a\"";color:red}.b{x:1;y:";top:0}
-```

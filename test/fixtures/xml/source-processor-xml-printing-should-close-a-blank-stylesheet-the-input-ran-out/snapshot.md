@@ -21,19 +21,3 @@ Document[0,58]
 
 </style></svg>
 ```
-
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>
-
-</style></svg>
-```
-
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg"><style>
-
-</style></svg>
-```

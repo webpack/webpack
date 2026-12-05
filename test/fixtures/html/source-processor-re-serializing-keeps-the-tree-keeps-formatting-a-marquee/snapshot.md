@@ -28,9 +28,3 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[20,30]:unexpected-end-ta
 ```
 <marquee><b><select>x</select></b></marquee>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<marquee><b><select>x</select></b></marquee>
-```

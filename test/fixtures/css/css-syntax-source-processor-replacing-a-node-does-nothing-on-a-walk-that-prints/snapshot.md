@@ -20,7 +20,7 @@ Stylesheet[0,13]
 a{color:red}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
+## prints {"visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits
 
 ```
 Hash[8,12] !replace

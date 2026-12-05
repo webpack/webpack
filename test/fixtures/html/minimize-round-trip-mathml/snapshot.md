@@ -31,9 +31,3 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <math><mi>x</mi><annotation-xml encoding=text/html><div>y</div></annotation-xml></math>
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<math><mi>x</mi><annotation-xml encoding=text/html><div>y</div></annotation-xml></math>
-```

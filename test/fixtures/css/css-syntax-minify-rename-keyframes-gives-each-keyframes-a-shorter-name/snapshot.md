@@ -124,11 +124,3 @@ Stylesheet[0,494]
 ```
 @keyframes b{0%{opacity:0}to{opacity:1}}@-webkit-keyframes b{0%{opacity:0}to{opacity:1}}@keyframes a{0%{top:0}}@keyframes keptByProperty{0%{top:0}}@keyframes keptByFallback{0%{top:0}}@keyframes "quoted"{0%{top:0}}.one{animation:b 1s ease-in;-webkit-animation-name:b}.two{animation-name:missing,b}.three{animation:var(--motion,keptByFallback)1s}:root{--motion:keptByProperty}
 ```
-
-## prints {"print":"cssMinify","renameKeyframes":true}: code
-
-```
-@keyframes b{0%{opacity:0}to{opacity:1}}@-webkit-keyframes b{0%{opacity:0}to{opacity:1}}@keyframes a{0%{top:0}}@keyframes keptByProperty{0%{top:0}}@keyframes keptByFallback{0%{top:0}}@keyframes "quoted"{0%{top:0}}.one{animation:b 1s ease-in;-webkit-animation-name:b}.two{animation-name:missing,b}.three{animation:var(--motion,keptByFallback)1s}:root{--motion:keptByProperty}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }\n@-webkit-keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }\n@keyframes a { from { top: 0 } }\n@keyframes keptByProperty { from { top: 0 } }\n@keyframes keptByFallback { from { top: 0 } }\n@keyframes \"quoted\" { from { top: 0 } }\n.one { animation: fadeIn 1s ease-in; -webkit-animation-name: fadeIn }\n.two { animation-name: missing, fadeIn }\n.three { animation: var(--motion, keptByFallback) 1s }\n:root { --motion: keptByProperty }\n"],"names":[],"mappings":"AAAA,wCACA,gDACA,uBACA,oCACA,oCACA,8BACA,qDACA,8BACA,gDACA"}
-```

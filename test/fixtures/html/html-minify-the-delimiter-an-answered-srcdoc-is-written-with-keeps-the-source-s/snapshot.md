@@ -28,19 +28,19 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p><iframe srcdoc="<p>a"></iframe>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"html/srcdoc":"<p>b"}}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"html/srcdoc":"<p>b"}}}: code
 
 ```
 <p><iframe srcdoc='<p>b'></iframe>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"offers","print":"processAsync"}: code
 
 ```
 <p><iframe srcdoc='&lt;p&gt;a'></iframe>
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers","print":"processAsync"}: offers
 
 ```
 html/srcdoc:"<p>a"

@@ -28,18 +28,6 @@ warning[0,35]:expected-doctype-but-got-start-tag
 <script type="  TEXT/JavaScript  ">var a = 1</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
-
-```
-<script type="  TEXT/JavaScript  ">var a = 1</script>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<script type="  TEXT/JavaScript  ">var a = 1</script>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

@@ -20,18 +20,6 @@ Stylesheet[0,19]
 a{content:"\1F600"}
 ```
 
-## prints {"mode":"minify","declareCharset":false}: code
-
-```
-a{content:"\1F600"}
-```
-
-## prints {"mode":"minify","declareCharset":true,"transforms":{"rewriteEscapes":false}}: code
-
-```
-a{content:"\1F600"}
-```
-
 ## prints {"mode":"minify","declareCharset":true}: code
 
 ```
@@ -42,12 +30,4 @@ a{content:"\1F600"}
 
 ```
 @charset "UTF-8";a{content:"😀"}
-```
-
-## prints {"print":"cssMinify"}: code
-
-```
-@charset "UTF-8";a{content:"😀"}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["a{content:\"\\1F600\"}"],"names":[],"mappings":"iBAAA"}
 ```

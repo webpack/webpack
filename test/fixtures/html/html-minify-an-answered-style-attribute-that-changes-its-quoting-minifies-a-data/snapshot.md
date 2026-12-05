@@ -28,7 +28,7 @@ warning[0,69]:expected-doctype-but-got-start-tag
 <p style="background:url('data:text/css,  .q  {  color : red  }  ')">x
 ```
 
-## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"background:url(data:text/css,.q{color:red})"}}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"background:url(data:text/css,.q{color:red})"}}}: code
 
 ```
 <p style=background:url(data:text/css,.q{color:red})>x

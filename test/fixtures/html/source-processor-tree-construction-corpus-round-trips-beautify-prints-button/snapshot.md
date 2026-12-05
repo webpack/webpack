@@ -26,9 +26,3 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[8,16]:unexpected-start-t
 ```
 <button></button><button></button>
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<button></button><button></button>
-```

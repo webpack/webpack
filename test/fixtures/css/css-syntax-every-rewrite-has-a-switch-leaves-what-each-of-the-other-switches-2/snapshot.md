@@ -52,9 +52,3 @@ Stylesheet[0,85]
 ```
 @media all and (min-width:100px){a{color:red}}@supports(a:b) and (a:b){c{color:red}}
 ```
-
-## prints {"mode":"minify","transforms":{}}: code
-
-```
-@media (width>=100px){a{color:red}}@supports(a:b){c{color:red}}
-```

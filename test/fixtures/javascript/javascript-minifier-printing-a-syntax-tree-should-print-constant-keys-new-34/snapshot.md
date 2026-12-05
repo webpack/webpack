@@ -23,9 +23,3 @@ Program[0,17] sourceType="module"
 ```
 (()=>{eval(x)})();
 ```
-
-## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
-
-```
-(()=>{eval(x)})();
-```

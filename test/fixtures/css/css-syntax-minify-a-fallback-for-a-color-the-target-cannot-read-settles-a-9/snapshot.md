@@ -37,9 +37,3 @@ Stylesheet[0,65]
 ```
 a{color:#00829c;color:rgb(from color(display-p3 .2 .5 .6) r g b)}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
-
-```
-a{color:#00829c;color:rgb(from color(display-p3 .2 .5 .6) r g b)}
-```

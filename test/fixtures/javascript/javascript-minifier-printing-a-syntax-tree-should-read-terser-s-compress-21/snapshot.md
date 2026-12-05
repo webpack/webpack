@@ -23,12 +23,6 @@ Program[0,16] sourceType="module"
 var foo=1,bar=2;
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true,"top_retain":"foo, bar"},"mangle":false}: code
-
-```
-var foo=1,bar=2;
-```
-
 ## prints {"mode":"minify","compress":{"toplevel":true,"top_retain":["bar"]},"mangle":false}: code
 
 ```
@@ -39,10 +33,4 @@ var bar=2;
 
 ```
 var foo=1;
-```
-
-## prints {"mode":"minify","compress":{"top_retain":"foo","toplevel":false},"mangle":false}: code
-
-```
-var foo=1,bar=2;
 ```

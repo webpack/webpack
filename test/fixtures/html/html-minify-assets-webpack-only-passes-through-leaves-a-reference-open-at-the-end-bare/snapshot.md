@@ -26,9 +26,3 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>a &
 ```
-
-## prints {"print":"htmlMinify"}: code
-
-```
-<p>a &
-```

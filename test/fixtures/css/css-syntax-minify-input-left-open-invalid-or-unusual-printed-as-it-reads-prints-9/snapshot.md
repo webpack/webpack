@@ -25,9 +25,3 @@ Stylesheet[0,55]
 ```
 .p{a{grid-row:1,!important;grid-row-end:3!important}}
 ```
-
-## prints {"as":"block-contents","mode":"minify"}: code
-
-```
-.p{a{grid-row:1,!important;grid-row-end:3!important}}
-```

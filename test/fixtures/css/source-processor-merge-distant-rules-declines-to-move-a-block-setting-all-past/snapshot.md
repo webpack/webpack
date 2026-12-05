@@ -29,9 +29,3 @@ Stylesheet[0,38]
 ```
 .a{all:unset}p{color:red}.b{all:unset}
 ```
-
-## prints {"mode":"minify","mergeDistantRules":true}: code
-
-```
-.a{all:unset}p{color:red}.b{all:unset}
-```

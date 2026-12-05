@@ -23,9 +23,25 @@
 		}
 	},
 	{
-		"print": "xmlMinify",
-		"minimizer": {
-			"asset": "index.svg"
+		"xml": true,
+		"skip": {
+			"comments": true
+		},
+		"visit": true
+	},
+	{
+		"xml": true,
+		"visit": {
+			"fields": [
+				"name"
+			],
+			"at": [
+				{
+					"type": "Element",
+					"name": "style",
+					"do": "skipChildren"
+				}
+			]
 		}
 	}
 ]

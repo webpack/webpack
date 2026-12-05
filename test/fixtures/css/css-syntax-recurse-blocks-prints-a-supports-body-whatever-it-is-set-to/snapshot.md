@@ -25,9 +25,3 @@ Stylesheet[0,25]
 ```
 @supports(a:b){x{top:0}}
 ```
-
-## prints {"mode":"minify","recurseBlocks":false}: code
-
-```
-@supports(a:b){x{top:0}}
-```

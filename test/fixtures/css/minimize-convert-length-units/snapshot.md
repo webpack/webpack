@@ -52,10 +52,8 @@ Stylesheet[152,600]
 /*! sixteen pixels are one pica */.t01{width:16px}/*! one hundred twenty pixels are ninety points */.t02{width:120px}/*! one hundred ninety-two pixels are two inches */.t03{width:192px}/*! ten millimeters are one centimeter */.t04{width:10mm}/*! a length no other unit spells shorter keeps its own */.t05{width:17px}/*! a relative unit never converts: only the absolute ones are fixed ratios */.t06{width:16em}
 ```
 
-## prints {"print":"cssMinify","environment":{"browsers":["and_chr 156","and_ff 159","and_qq 14.9","and_uc 15.5","android 156","chrome 156","chrome 155","chrome 154","chrome 153","chrome 152","chrome 151","chrome 150","chrome 109","edge 155","edge 154","edge 153","edge 152","firefox 159","firefox 158","firefox 156","firefox 155","firefox 153","ios_saf 27.0","ios_saf 26.6","ios_saf 26.5","ios_saf 18.5-18.7","kaios 3.0-3.1","kaios 2.5","op_mini all","op_mob 80","opera 135","opera 134","safari 27","safari 26.6","samsung 30","samsung 29"],"vendorPrefixes":true},"svg":false,"extractComments":false,"convertLengthUnits":true}: code
+## prints {"mode":"minify","convertLengthUnits":true}: code
 
 ```
 /*! sixteen pixels are one pica */.t01{width:1pc}/*! one hundred twenty pixels are ninety points */.t02{width:90pt}/*! one hundred ninety-two pixels are two inches */.t03{width:2in}/*! ten millimeters are one centimeter */.t04{width:1cm}/*! a length no other unit spells shorter keeps its own */.t05{width:17px}/*! a relative unit never converts: only the absolute ones are fixed ratios */.t06{width:16em}
-── map
-{"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":["/* `optimization.minimize.css.convertLengthUnits` lets a length be rewritten\n   into a shorter unit it is exactly equal in — off by default, on here. */\n\n/*! sixteen pixels are one pica */\n.t01 { width: 16px }\n/*! one hundred twenty pixels are ninety points */\n.t02 { width: 120px }\n/*! one hundred ninety-two pixels are two inches */\n.t03 { width: 192px }\n/*! ten millimeters are one centimeter */\n.t04 { width: 10mm }\n/*! a length no other unit spells shorter keeps its own */\n.t05 { width: 17px }\n/*! a relative unit never converts: only the absolute ones are fixed ratios */\n.t06 { width: 16em }\n"],"names":[],"mappings":"kCAIA,iEAEA,mEAEA,wDAEA,yEAEA,8FAEA"}
 ```

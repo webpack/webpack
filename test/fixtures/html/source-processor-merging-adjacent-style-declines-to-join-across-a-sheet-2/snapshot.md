@@ -28,9 +28,3 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>@namespace s url(x);</style><style>s|a{color:red}</style>
 ```
-
-## prints {"mode":"minify","mergeStyles":true}: code
-
-```
-<style>@namespace s url(x);</style><style>s|a{color:red}</style>
-```

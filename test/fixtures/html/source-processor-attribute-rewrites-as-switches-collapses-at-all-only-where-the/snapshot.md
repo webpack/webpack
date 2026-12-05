@@ -27,9 +27,3 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ```
 <p contenteditable=contenteditable>x
 ```
-
-## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":"all"}}: code
-
-```
-<p contenteditable=contenteditable>x
-```

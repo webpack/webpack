@@ -25,7 +25,7 @@ Stylesheet[0,39]
 a{color:red!important;--empty:;b:x y}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["Declaration"],"fields":["rangeOf:value"],"exit":false}}: visits
+## prints {"visit":{"types":["Declaration"],"fields":["rangeOf:value"],"exit":false}}: visits
 
 ```
 Declaration[2,23] rangeOf:value=[9,12]

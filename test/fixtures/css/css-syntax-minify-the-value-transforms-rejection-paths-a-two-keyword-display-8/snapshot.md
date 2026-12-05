@@ -20,12 +20,6 @@ Stylesheet[0,15]
 a{display:flex}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["ie 10"],"vendorPrefixes":false}}: code
-
-```
-a{display:flex}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["ie 10"]}}: code
 
 ```

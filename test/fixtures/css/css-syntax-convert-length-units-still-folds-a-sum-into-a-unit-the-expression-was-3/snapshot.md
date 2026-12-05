@@ -25,12 +25,6 @@ Stylesheet[0,25]
 a{width:16px}
 ```
 
-## prints {"mode":"minify","convertLengthUnits":false}: code
-
-```
-a{width:16px}
-```
-
 ## prints {"mode":"minify","convertLengthUnits":true}: code
 
 ```

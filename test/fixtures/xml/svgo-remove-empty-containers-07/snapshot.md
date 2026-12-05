@@ -57,7 +57,7 @@ Document[0,363]
 </svg>
 ```
 
-## prints {"print":"xmlMinify","minimizer":{"asset":"index.svg"},"collapseWhitespace":true,"sortAttributes":true,"removeMetadata":true,"removeEditorData":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"shortenColors":true,"shortenNumbers":true,"shortenPathData":true,"sortSymbols":true,"convertShapes":true,"cleanupStructure":true,"mergePaths":true,"reusePaths":true,"sortDefinitions":true,"removeUnusedNamespaces":true}: code
+## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><filter x="0" y="0" height="50" id="a" width="50" filterUnits="userSpaceOnUse"><feFlood flood-color="#aaa"/></filter><mask x="0" y="0" height="50" id="b" width="50"><g style="filter:url(#a)"/></mask><text x="16" y="16" style="mask:url(#b)">•ᴗ•</text></svg>

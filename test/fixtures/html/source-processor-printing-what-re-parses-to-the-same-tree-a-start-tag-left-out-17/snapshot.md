@@ -25,9 +25,3 @@ warning[0,7]:expected-doctype-but-got-end-tag
 ```
 </html><?x>
 ```
-
-## prints {"mode":"minify","removeImpliedTags":"all"}: code
-
-```
-</html><?x>
-```

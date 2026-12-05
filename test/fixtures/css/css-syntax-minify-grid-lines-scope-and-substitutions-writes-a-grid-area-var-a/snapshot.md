@@ -23,9 +23,3 @@ Stylesheet[0,39]
 ```
 .a{grid-area:var(--a);grid-row-start:1}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
-
-```
-.a{grid-area:var(--a);grid-row-start:1}
-```

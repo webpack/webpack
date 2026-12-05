@@ -26,7 +26,7 @@ error[8,8]:eof-in-string
 a{b:"a'"}
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["String"],"fields":["value"],"exit":false}}: visits
+## prints {"visit":{"types":["String"],"fields":["value"],"exit":false}}: visits
 
 ```
 String[4,8] value="a'"

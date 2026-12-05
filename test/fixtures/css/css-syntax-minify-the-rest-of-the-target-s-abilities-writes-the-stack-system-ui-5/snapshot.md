@@ -19,9 +19,3 @@ Stylesheet[0,12]
 ```
 a{font:menu}
 ```
-
-## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
-
-```
-a{font:menu}
-```

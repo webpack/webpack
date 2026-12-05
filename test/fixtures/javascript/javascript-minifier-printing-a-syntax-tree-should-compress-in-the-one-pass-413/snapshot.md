@@ -25,9 +25,3 @@ Program[0,33] sourceType="module"
 ```
 function f(){{"use strict";g()}}
 ```
-
-## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{"toplevel":false}}: code
-
-```
-function f(){{"use strict";g()}}
-```

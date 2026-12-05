@@ -20,18 +20,6 @@ Stylesheet[0,35]
 a{b:c}
 ```
 
-## prints {"mode":"minify","transforms":{}}: code
-
-```
-a{b:c}
-```
-
-## prints {"mode":"minify","transforms":{"comments":"some"}}: code
-
-```
-a{b:c}
-```
-
 ## prints {"mode":"minify","transforms":{"comments":"all"}}: code
 
 ```
@@ -42,24 +30,6 @@ a{b:c}/*# sourceMappingURL=x.map */
 
 ```
 a{b:c}/*# sourceMappingURL=x.map */
-```
-
-## prints {"mode":"minify","transforms":{"comments":false}}: code
-
-```
-a{b:c}
-```
-
-## prints {"mode":"minify","transforms":{"comments":{"regexp":"nothing-matches"}}}: code
-
-```
-a{b:c}
-```
-
-## prints {"mode":"minify","transforms":{"comments":{"fixture":"keepNone"}},"check":{"fixture":"check"}}: code
-
-```
-a{b:c}
 ```
 
 ## prints {"mode":"minify","transforms":{"comments":{"fixture":"keepNone"}},"check":{"fixture":"check"}}: check

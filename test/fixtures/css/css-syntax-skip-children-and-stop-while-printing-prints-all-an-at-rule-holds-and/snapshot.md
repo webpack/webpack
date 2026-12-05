@@ -31,12 +31,6 @@ Stylesheet[0,34]
 @media (x:3px){a{b:c}}
 ```
 
-## prints {"mode":"minify","visit":{"types":["AtRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"AtRule","do":"skipChildren"}]}}: code
-
-```
-@media (x:3px){a{b:c}}
-```
-
 ## prints {"mode":"minify","visit":{"types":["AtRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"AtRule","do":"skipChildren"}]}}: visits
 
 ```
@@ -44,7 +38,7 @@ AtRule[0,34] !skipChildren
 /AtRule
 ```
 
-## parses {"entry":"SourceProcessor","visit":{"types":["AtRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"AtRule","do":"skipChildren"}]}}: visits
+## prints {"visit":{"types":["AtRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"AtRule","do":"skipChildren"}]}}: visits
 
 ```
 AtRule[0,34] !skipChildren

@@ -26,9 +26,3 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>a b
 ```
-
-## prints {"mode":"minify","collapseWhitespace":true}: code
-
-```
-<p>a b
-```

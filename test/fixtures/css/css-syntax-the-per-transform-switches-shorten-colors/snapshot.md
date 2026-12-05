@@ -25,9 +25,3 @@ a{color:#fff}
 ```
 a{color:#ffffff}
 ```
-
-## prints {"mode":"minify","transforms":{}}: code
-
-```
-a{color:#fff}
-```

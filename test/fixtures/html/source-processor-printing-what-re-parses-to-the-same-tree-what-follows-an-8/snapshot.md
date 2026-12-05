@@ -30,15 +30,3 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,11]:unexpected-cell-in
 ```
 <table><td><plaintext>a
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-<table><td><plaintext>a
-```
-
-## prints {"mode":"minify","removeImpliedTags":"all","collapseWhitespace":"all"}: code
-
-```
-<table><td><plaintext>a
-```

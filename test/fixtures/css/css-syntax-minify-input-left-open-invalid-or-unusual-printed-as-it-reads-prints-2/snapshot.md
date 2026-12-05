@@ -31,9 +31,3 @@ Stylesheet[0,54]
 ```
 @starting-style{y:2}.a{x:1}@starting-style{y:2}
 ```
-
-## prints {"environment":{"browsers":["ie 9"]},"mergeDistantRules":true,"mode":"minify"}: code
-
-```
-@starting-style{y:2}.a{x:1}@starting-style{y:2}
-```

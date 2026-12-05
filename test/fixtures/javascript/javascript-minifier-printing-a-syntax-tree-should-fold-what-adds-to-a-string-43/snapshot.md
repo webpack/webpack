@@ -38,9 +38,3 @@ Program[0,54] sourceType="module"
 ```
 function f(){g();var x="ab";function g(){a=[x]+""}}f();
 ```
-
-## prints {"mode":"minify","compress":{"unused":false},"mangle":false}: code
-
-```
-function f(){g();var x="ab";function g(){a=[x]+""}}f();
-```

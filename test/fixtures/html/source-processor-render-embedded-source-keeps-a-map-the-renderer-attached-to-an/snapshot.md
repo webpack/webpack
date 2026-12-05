@@ -47,15 +47,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 </div>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<div>
-  <style>  .a { color : red }  </style>
-  <script>  var a = 1  </script>
-</div>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```

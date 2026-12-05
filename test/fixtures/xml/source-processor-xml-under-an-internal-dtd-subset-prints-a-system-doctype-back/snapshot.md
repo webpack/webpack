@@ -17,9 +17,3 @@ Document[0,27]
 ```
 <!DOCTYPE d SYSTEM "s"><d/>
 ```
-
-## prints {"xml":true,"mode":"beautify"}: code
-
-```
-<!DOCTYPE d SYSTEM "s"><d/>
-```

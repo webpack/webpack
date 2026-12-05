@@ -1,5 +1,7 @@
 [
 	{
-		"check": { "fixture": "decodedAttributes" }
+		"check": {
+			"fixture": "decodedAttributes"
+		}
 	}
 ]
