@@ -2,9 +2,9 @@
 
 exports[`ironclad 1`] = `
 "move-param-caller-kept/index.js
-  12:16  error         3 objects moved into \`adopt\` as \`child\` are still alive after dispose; the new owner must release them, and the caller must not keep them                               unreleased-move
-  18:9   error[E0382]  \`child\` was used 3 times after its value moved into \`adopt\` as \`child\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
-  18:17  warning       3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go                      held-by-static
+  12:16  error         3 objects moved into \`adopt\` as \`child\` are still alive after dispose; the new owner must release them, and the caller must not keep them                                                                        unreleased-move
+  18:9   error[E0382]  \`child\` was used 3 times after its value moved into \`adopt\` as \`child\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving                                           use-after-move
+  18:17  warning       3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go — declare the container \`/** 'static */\` if that is intended  held-by-static
 
 ✖ 3 problems (2 errors, 1 warning)
 

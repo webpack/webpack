@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "default-move-kept/index.js
-  10:19  error    3 objects passed to \`remember\` as \`item\` are still alive after dispose; an unannotated parameter takes ownership — declare \`@borrow item\` if \`remember\` only uses it, or release them  unreleased-move
-  16:12  warning  3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go                                     held-by-static
+  10:19  error    3 objects passed to \`remember\` as \`item\` are still alive after dispose; an unannotated parameter takes ownership — declare \`@borrow item\` if \`remember\` only uses it, or release them                            unreleased-move
+  16:12  warning  3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go — declare the container \`/** 'static */\` if that is intended  held-by-static
 
 ✖ 2 problems (1 error, 1 warning)
 

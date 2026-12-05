@@ -28,6 +28,10 @@
  * @property {number} loadFinalized of those, the ones the collector reclaimed
  * @property {number} promoted objects made during a run that became `'static`, stored into a `'static` container
  * @property {number} promotedFinalized of those, the ones the collector reclaimed
+ * @property {number} acknowledged objects made during a run stored into a container declared `'static`, held on purpose
+ * @property {number} acknowledgedFinalized of those, the ones the collector reclaimed
+ * @property {number} storedStrings strings stored into this container, when it is `'static` and not declared so
+ * @property {number} storedCharacters their length, in characters
  */
 
 /**
@@ -120,7 +124,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -138,6 +142,7 @@
  * @property {(Borrow | null)=} borrow `@b` binding whose owner was written while it lived
  * @property {(ReturnSite | null)=} returnSite function handing back a borrow it may not
  * @property {Rule} rule the Rust rule broken
+ * @property {number=} characters for strings held by static, their total length
  * @property {number} objects how many objects break it
  */
 
@@ -161,6 +166,8 @@
  * @property {number[]} borrowConflicts writes to a borrowed path, per borrow
  * @property {number[]} unnamedReturns borrows handed back without a lifetime, per function
  * @property {number[]} capturingReturns closures handed back holding a borrow, per function
+ * @property {number[]} storedStrings strings stored into each `'static` container
+ * @property {number[]} storedCharacters their length, per container
  */
 
 /**
@@ -209,6 +216,9 @@ const loanRegistry = new Registry((id) => {
 // What became `'static` by storage and was freed anyway, once its container let go.
 const promotedRegistry = new Registry((id) => {
 	sites[id].promotedFinalized++;
+});
+const acknowledgedRegistry = new Registry((id) => {
+	sites[id].acknowledgedFinalized++;
 });
 
 const SHARED = "shared";
@@ -269,7 +279,11 @@ const defineSite = (descriptor) => {
 		loadAllocated: 0,
 		loadFinalized: 0,
 		promoted: 0,
-		promotedFinalized: 0
+		promotedFinalized: 0,
+		acknowledged: 0,
+		acknowledgedFinalized: 0,
+		storedStrings: 0,
+		storedCharacters: 0
 	});
 	return sites.length - 1;
 };
@@ -323,10 +337,36 @@ const track = (value, id) => {
 	if (evaluating > 0) {
 		site.loadAllocated++;
 		loadRegistry.register(object, id);
+	}
+	// What a module makes while it loads is `'static`; `/** 'static */` says so on purpose.
+	if (evaluating > 0 || site.lifetime === STATIC_LIFETIME) {
 		staticObjects.add(object);
+		if (site.lifetime === STATIC_LIFETIME) acknowledgedObjects.add(object);
 		guardStatic(object);
 	}
 	return value;
+};
+
+// The `'static` objects held on purpose: declared `/** 'static */`, or stored into one.
+/** @type {WeakSet<EXPECTED_OBJECT>} */
+const acknowledgedObjects = new WeakSet();
+
+/**
+ * A value stored into a `'static` container: an object becomes `'static`
+ * too; a string, which no registry can watch, is counted against the container.
+ * @param {EXPECTED_OBJECT} container the `'static` container
+ * @param {unknown} value what was stored
+ */
+const store = (container, value) => {
+	const acknowledged = acknowledgedObjects.has(container);
+	if (typeof value === "string") {
+		const id = siteOf.get(container);
+		if (acknowledged || id === undefined) return;
+		sites[id].storedStrings++;
+		sites[id].storedCharacters += value.length;
+		return;
+	}
+	promote(value, acknowledged);
 };
 
 // Every `'static` object: made while a module loaded, or stored into one since.
@@ -347,8 +387,9 @@ const isObject = (value) =>
  * Stored into a `'static` container, a value is `'static` too, as inserting
  * into a Rust `static` demands — and so is everything it holds.
  * @param {unknown} value what was stored
+ * @param {boolean} acknowledged whether its container was declared `'static`
  */
-const promote = (value) => {
+const promote = (value, acknowledged) => {
 	/** @type {unknown[]} */
 	const pending = [value];
 	while (pending.length > 0) {
@@ -358,7 +399,13 @@ const promote = (value) => {
 		if (lentBy.has(current)) continue;
 		staticObjects.add(current);
 		const id = siteOf.get(current);
-		if (id !== undefined) {
+		if (acknowledged) {
+			acknowledgedObjects.add(current);
+			if (id !== undefined) {
+				sites[id].acknowledged++;
+				acknowledgedRegistry.register(current, id);
+			}
+		} else if (id !== undefined) {
 			sites[id].promoted++;
 			promotedRegistry.register(current, id);
 		}
@@ -410,8 +457,8 @@ const guardStatic = (container) => {
 			"set",
 			(original) =>
 				function set(key, value) {
-					promote(key);
-					promote(value);
+					store(container, key);
+					store(container, value);
 					return original.call(container, key, value);
 				}
 		);
@@ -421,7 +468,7 @@ const guardStatic = (container) => {
 			"set",
 			(original) =>
 				function set(key, value) {
-					if (staticObjects.has(key)) promote(value);
+					if (staticObjects.has(key)) store(container, value);
 					return original.call(container, key, value);
 				}
 		);
@@ -430,7 +477,7 @@ const guardStatic = (container) => {
 			"add",
 			(original) =>
 				function add(value) {
-					promote(value);
+					store(container, value);
 					return original.call(container, value);
 				}
 		);
@@ -440,7 +487,7 @@ const guardStatic = (container) => {
 				name,
 				(original) =>
 					function insert(...items) {
-						for (const item of items) promote(item);
+						for (const item of items) store(container, item);
 						return original.apply(container, items);
 					}
 			);
@@ -449,7 +496,7 @@ const guardStatic = (container) => {
 			"splice",
 			(original) =>
 				function splice(...args) {
-					for (const item of args.slice(2)) promote(item);
+					for (const item of args.slice(2)) store(container, item);
 					return original.apply(container, args);
 				}
 		);
@@ -465,7 +512,9 @@ const guardStatic = (container) => {
  * @returns {T} `value` itself
  */
 const storedIn = (container, value) => {
-	if (isStatic(container)) promote(value);
+	if (isStatic(container)) {
+		store(/** @type {EXPECTED_OBJECT} */ (container), value);
+	}
 	return value;
 };
 
@@ -1927,7 +1976,9 @@ const checkpoint = () => ({
 	iterationChanges: iterations.map((iteration) => iteration.changes),
 	borrowConflicts: borrows.map((borrow) => borrow.conflicts),
 	unnamedReturns: returnSites.map((returnSite) => returnSite.unnamed),
-	capturingReturns: returnSites.map((returnSite) => returnSite.captures)
+	capturingReturns: returnSites.map((returnSite) => returnSite.captures),
+	storedStrings: sites.map((site) => site.storedStrings),
+	storedCharacters: sites.map((site) => site.storedCharacters)
 });
 
 /**
@@ -2149,15 +2200,28 @@ const violations = (baseline, stage) => {
 		}
 	}
 	for (const [id, site] of sites.entries()) {
+		// Strings a `'static` container gained, even one a module made while loading.
+		const strings = site.storedStrings - (baseline.storedStrings[id] || 0);
+		if (strings > 0) {
+			found.push({
+				site,
+				binding: null,
+				loan: null,
+				rule: "strings held by static",
+				objects: strings,
+				characters: site.storedCharacters - (baseline.storedCharacters[id] || 0)
+			});
+		}
 		if (baseline.sites[id] > 0 || site.allocated === 0) continue;
 		// What a module made while loading is the module cache's.
 		// What a `'static` container holds is no leak in Rust: a warning, to keep it visible.
 		const heldByStatic = site.promoted - site.promotedFinalized;
+		const heldOnPurpose = site.acknowledged - site.acknowledgedFinalized;
 		// A `@move` value still owes its release, wherever it is held.
 		const survived =
 			site.allocated -
 			site.finalized -
-			(site.declared === "move" ? 0 : heldByStatic) -
+			(site.declared === "move" ? 0 : heldByStatic + heldOnPurpose) -
 			(site.loadAllocated - site.loadFinalized);
 		if (
 			heldByStatic > 0 &&
@@ -2361,9 +2425,10 @@ const formatAudit = (result) => {
 	const lines = [];
 	if (totals.size === 0) lines.push("no violations");
 	for (const [rule, total] of totals) {
-		const objects = `${total.objects} ${
-			total.objects === 1 ? "object" : "objects"
-		}`;
+		const objects = plural(
+			total.objects,
+			rule === "strings held by static" ? "string" : "object"
+		);
 		const preposition = total.noun === "parameter" ? "in" : "at";
 		const entries = `${total.entries} ${total.noun}${
 			total.entries === 1 ? "" : "s"
@@ -2589,7 +2654,8 @@ const describeViolation = ({
 	borrow,
 	returnSite,
 	rule,
-	objects
+	objects,
+	characters = 0
 }) => {
 	if (returnSite) {
 		const callee = `\`${returnSite.callee}\``;
@@ -2720,12 +2786,20 @@ const describeViolation = ({
 		? `of ${site.allocated - site.loadAllocated} allocated here`
 		: "";
 	switch (rule) {
+		case "strings held by static":
+			return `the module-level container allocated here gained ${plural(
+				objects,
+				"string"
+			)} (${plural(
+				characters,
+				"character"
+			)}) during the run; Rust allows a \`static\` cache, but nothing ever lets them go — declare it \`/** 'static */\` if that is intended`;
 		case "held by static":
 			return `${plural(objects, "object")} ${where} ${
 				objects === 1 ? "is" : "are"
 			} held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets ${
 				objects === 1 ? "it" : "them"
-			} go`;
+			} go — declare the container \`/** 'static */\` if that is intended`;
 		case "leak":
 			return `${plural(
 				objects,
@@ -2829,7 +2903,9 @@ const describeBinding = (binding, rule, count) => {
  */
 const isWarning = (violation) =>
 	// Safe Rust rejects no leak: whatever outlives the work is a `static`, leaked or in a cycle.
-	violation.rule === "held by static" || violation.rule === "leak";
+	violation.rule === "held by static" ||
+	violation.rule === "strings held by static" ||
+	violation.rule === "leak";
 
 /**
  * ESLint's stylish layout: problems grouped by file, one line each.
