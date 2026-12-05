@@ -2,9 +2,9 @@
 
 exports[`ironclad 1`] = `
 "default-move-caller-keeps/index.js
-  11:19  error         3 objects passed to \`describe\` as \`item\` are still alive after dispose; an unannotated parameter takes ownership — declare \`@borrow item\` if \`describe\` only uses it, or release them  unreleased-move
-  15:9   error[E0382]  \`item\` was used 3 times after its value moved into \`describe\` as \`item\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving                use-after-move
-  15:16  warning       3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go                                     held-by-static
+  11:19  error         3 objects passed to \`describe\` as \`item\` are still alive after dispose; an unannotated parameter takes ownership — declare \`@borrow item\` if \`describe\` only uses it, or release them                            unreleased-move
+  15:9   error[E0382]  \`item\` was used 3 times after its value moved into \`describe\` as \`item\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving                                          use-after-move
+  15:16  warning       3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go — declare the container \`/** 'static */\` if that is intended  held-by-static
 
 ✖ 3 problems (2 errors, 1 warning)
 

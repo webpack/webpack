@@ -1,0 +1,16 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"strings-held-by-static/index.js
+  5:27   warning  the module-level container allocated here gained 9 strings (51 characters) during the run; Rust allows a \`static\` cache, but nothing ever lets them go — declare it \`/** 'static */\` if that is intended         strings-held-by-static
+  10:25  warning  3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go — declare the container \`/** 'static */\` if that is intended  held-by-static
+
+✖ 2 problems (0 errors, 2 warnings)
+
+--details
+strings held by static: 9 strings at 1 site
+held by static: 3 objects at 1 site
+
+site   kind              marker  allocated  alive after run  alive after dispose  verdict
+10:25  ObjectExpression  -       3          3                -                    held by static"
+`;

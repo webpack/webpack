@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "move-param-unreleased/index.js
-  13:16  error    3 objects moved into \`adopt\` as \`child\` are still alive after dispose; the new owner must release them, and the caller must not keep them           unreleased-move
-  19:9   warning  3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go  held-by-static
+  13:16  error    3 objects moved into \`adopt\` as \`child\` are still alive after dispose; the new owner must release them, and the caller must not keep them                                                                        unreleased-move
+  19:9   warning  3 objects of 3 allocated here are held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets them go — declare the container \`/** 'static */\` if that is intended  held-by-static
 
 ✖ 2 problems (1 error, 1 warning)
 
