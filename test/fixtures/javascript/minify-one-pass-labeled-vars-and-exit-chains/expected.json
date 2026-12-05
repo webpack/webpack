@@ -2,7 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": ";a(n+r())}(),console.log",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a `var` whose dropped declarator's value prints as a statement of its own keeps the statement after it apart, a bare `var` alike, which a second pass joins"
 	}
 ]

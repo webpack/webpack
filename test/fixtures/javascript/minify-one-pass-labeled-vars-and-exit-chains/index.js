@@ -48,6 +48,14 @@ function folded() {
 		z;
 	g(w);
 }
+// A value its unread name leaves as a statement ends the `var`: the next
+// declares its own name.
+function split() {
+	l: var a = side(),
+		unused = h(8);
+	var b = side();
+	g(a + b);
+}
 for (var a = 0; a < 2; a++) {
 	for (var b = 0; b < 2; b++) {
 		chain(a, b);
@@ -58,4 +66,5 @@ for (var a = 0; a < 2; a++) {
 unread();
 joined();
 folded();
+split();
 console.log(log.join());
