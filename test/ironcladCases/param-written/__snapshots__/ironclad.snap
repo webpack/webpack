@@ -2,14 +2,14 @@
 
 exports[`ironclad 1`] = `
 "param-written/index.js
-  8:16   error  \`entry\` was written through 6 times, but a parameter is immutable unless it says \`@mut\`; add \`@mut entry\` to the JSDoc of \`reset\`  mutated-immutable
-  17:16  error  \`retries\` was reassigned 3 times, but a parameter is immutable unless it says \`@mut\`; add \`@mut retries\` to the JSDoc of \`retry\`   reassigned-immutable
+  8:16   error[E0594]  \`entry\` was written through 6 times, but a parameter is immutable unless it says \`@mut\`; add \`@mut entry\` to the JSDoc of \`reset\`  mutated-immutable
+  17:16  error[E0384]  \`retries\` was reassigned 3 times, but a parameter is immutable unless it says \`@mut\`; add \`@mut retries\` to the JSDoc of \`retry\`   reassigned-immutable
 
 ✖ 2 problems (2 errors, 0 warnings)
 
 --details
-mutated immutable: 6 objects at 1 binding
-reassigned immutable: 3 objects at 1 binding
+mutated immutable [E0594]: 6 objects at 1 binding
+reassigned immutable [E0384]: 3 objects at 1 binding
 
 function     parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 8:16 reset   entry      move (default)  3      3       0          -        0          0                -                    released
