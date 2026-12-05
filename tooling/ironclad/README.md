@@ -26,9 +26,9 @@ is any:
 compiler.js
   13:27  error[E0594]  `normalizeOptions` wrote through `options` in 3 calls, but `@borrow` is read-only; declare it `@borrowMut` or stop writing  mutated-borrow
   24:18  error[E0521]  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it with `@move` or let go of it   kept-borrow
-  65:18  error         3 objects of 3 allocated here outlived the run with no owner; release them, or mark the value `@move` or `'static`          leak
+  65:18  warning       3 objects of 3 allocated here outlived the run, held by a closure; release them, or mark the value `@move` or `'static`          leak
 
-✖ 3 problems (3 errors, 0 warnings)
+✖ 3 problems (2 errors, 1 warning)
 ```
 
 Each error carries the code rustc gives the same mistake, written as rustc
@@ -44,6 +44,7 @@ writes it; a leak has none, since safe Rust may leak:
 | owner changed while borrowed                            | E0502 a writing method, E0506 an assignment, E0505 a move, E0597 its scope ending                                      |
 | returned borrow without lifetime                        | E0106; none for a method's, as rustc gives none                                                                        |
 | closure captures borrow                                 | E0700                                                                                                                  |
+| held by static, leak                                    | warning: safe Rust rejects no leak                                                                                     |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
 | … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                  |

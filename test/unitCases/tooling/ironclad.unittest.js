@@ -268,13 +268,17 @@ describe("ironclad/instrument", () => {
 				"b.push(1);"
 			].join("\n")
 		);
-		expect(code).toMatch(/\(__ironclad\.wrote\(\d+\), a\.x = 1\);/);
+		expect(code).toMatch(
+			/\(__ironclad\.wrote\(\d+\), a\.x = __ironclad\.storedIn\(a, 1\)\);/
+		);
 		expect(code).toMatch(/\(__ironclad\.wrote\(\d+\), delete a\.x\);/);
 		expect(code).toMatch(
 			/__ironclad\.called\(__ironclad\.mark\(\), __ironclad\.via\(a\.list, \d+, "push"\)\.push\(1\)\);/
 		);
 		expect(code).toMatch(/\(__ironclad\.rebound\(\d+\), n\+\+\);/);
-		expect(code).toMatch(/\nb\.x = 1;\nb\.push\(1\);$/);
+		expect(code).toMatch(
+			/\nb\.x = __ironclad\.storedIn\(b, 1\);\nb\.push\(1\);$/
+		);
 	});
 
 	it("lets a for loop step its own variable, but not its body", () => {

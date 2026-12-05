@@ -26,6 +26,8 @@
  * @property {number} extraCalls calls past the first of a `@once` function made here
  * @property {number} loadAllocated objects made while a module's top-level code ran
  * @property {number} loadFinalized of those, the ones the collector reclaimed
+ * @property {number} promoted objects made during a run that became `'static`, stored into a `'static` container
+ * @property {number} promotedFinalized of those, the ones the collector reclaimed
  */
 
 /**
@@ -118,7 +120,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -204,6 +206,10 @@ let evaluating = 0;
 const loanRegistry = new Registry((id) => {
 	loans[id].released++;
 });
+// What became `'static` by storage and was freed anyway, once its container let go.
+const promotedRegistry = new Registry((id) => {
+	sites[id].promotedFinalized++;
+});
 
 const SHARED = "shared";
 const MUTABLE = "mutable";
@@ -261,7 +267,9 @@ const defineSite = (descriptor) => {
 		finalized: 0,
 		extraCalls: 0,
 		loadAllocated: 0,
-		loadFinalized: 0
+		loadFinalized: 0,
+		promoted: 0,
+		promotedFinalized: 0
 	});
 	return sites.length - 1;
 };
@@ -308,13 +316,175 @@ const defineLoan = (descriptor) => {
  */
 const track = (value, id) => {
 	const site = sites[id];
+	const object = /** @type {EXPECTED_OBJECT} */ (value);
 	site.allocated++;
-	registry.register(/** @type {EXPECTED_OBJECT} */ (value), id);
+	registry.register(object, id, object);
+	siteOf.set(object, id);
 	if (evaluating > 0) {
 		site.loadAllocated++;
-		loadRegistry.register(/** @type {EXPECTED_OBJECT} */ (value), id);
+		loadRegistry.register(object, id);
+		staticObjects.add(object);
+		guardStatic(object);
 	}
 	return value;
+};
+
+// Every `'static` object: made while a module loaded, or stored into one since.
+/** @type {WeakSet<EXPECTED_OBJECT>} */
+const staticObjects = new WeakSet();
+// The allocation site of each tracked object.
+/** @type {WeakMap<EXPECTED_OBJECT, number>} */
+const siteOf = new WeakMap();
+
+/**
+ * @param {unknown} value a value
+ * @returns {value is EXPECTED_OBJECT} whether it is an object or function
+ */
+const isObject = (value) =>
+	value !== null && (typeof value === "object" || typeof value === "function");
+
+/**
+ * Stored into a `'static` container, a value is `'static` too, as inserting
+ * into a Rust `static` demands — and so is everything it holds.
+ * @param {unknown} value what was stored
+ */
+const promote = (value) => {
+	/** @type {unknown[]} */
+	const pending = [value];
+	while (pending.length > 0) {
+		const current = pending.pop();
+		if (!isObject(current) || staticObjects.has(current)) continue;
+		// A borrow stored away is a kept borrow, reported as such.
+		if (lentBy.has(current)) continue;
+		staticObjects.add(current);
+		const id = siteOf.get(current);
+		if (id !== undefined) {
+			sites[id].promoted++;
+			promotedRegistry.register(current, id);
+		}
+		guardStatic(current);
+		if (types.isMap(current)) {
+			for (const [key, held] of Map.prototype.entries.call(current)) {
+				pending.push(key, held);
+			}
+		} else if (types.isSet(current)) {
+			for (const held of Set.prototype.values.call(current)) pending.push(held);
+		} else if (typeof current === "object" && !types.isWeakMap(current)) {
+			// Data properties only: a getter could run code.
+			for (const descriptor of Object.values(
+				Object.getOwnPropertyDescriptors(current)
+			)) {
+				if ("value" in descriptor) pending.push(descriptor.value);
+			}
+		}
+	}
+};
+
+/**
+ * Makes a `'static` container promote what is stored into it from now on.
+ * @param {EXPECTED_OBJECT} container a `'static` object
+ */
+const guardStatic = (container) => {
+	/**
+	 * @param {string} name the method to shadow on this one object
+	 * @param {(original: (...args: EXPECTED_ANY[]) => EXPECTED_ANY) => (...args: EXPECTED_ANY[]) => EXPECTED_ANY} wrap what it becomes
+	 */
+	const shadow = (name, wrap) => {
+		const original =
+			/** @type {Record<string, (...args: EXPECTED_ANY[]) => EXPECTED_ANY>} */ (
+				container
+			)[name];
+		try {
+			Object.defineProperty(container, name, {
+				value: wrap(original),
+				writable: true,
+				configurable: true,
+				enumerable: false
+			});
+		} catch (_err) {
+			// A frozen container stores nothing.
+		}
+	};
+	if (types.isMap(container)) {
+		shadow(
+			"set",
+			(original) =>
+				function set(key, value) {
+					promote(key);
+					promote(value);
+					return original.call(container, key, value);
+				}
+		);
+	} else if (types.isWeakMap(container)) {
+		// A weak entry lives as long as its key: `'static` only with a `'static` key.
+		shadow(
+			"set",
+			(original) =>
+				function set(key, value) {
+					if (staticObjects.has(key)) promote(value);
+					return original.call(container, key, value);
+				}
+		);
+	} else if (types.isSet(container)) {
+		shadow(
+			"add",
+			(original) =>
+				function add(value) {
+					promote(value);
+					return original.call(container, value);
+				}
+		);
+	} else if (Array.isArray(container)) {
+		for (const name of ["push", "unshift"]) {
+			shadow(
+				name,
+				(original) =>
+					function insert(...items) {
+						for (const item of items) promote(item);
+						return original.apply(container, items);
+					}
+			);
+		}
+		shadow(
+			"splice",
+			(original) =>
+				function splice(...args) {
+					for (const item of args.slice(2)) promote(item);
+					return original.apply(container, args);
+				}
+		);
+	}
+};
+
+/**
+ * `x.f = value` or `x[k] = value`: into a `'static` object, `value` becomes
+ * `'static` too.
+ * @template T
+ * @param {unknown} container what is written to
+ * @param {T} value what is stored
+ * @returns {T} `value` itself
+ */
+const storedIn = (container, value) => {
+	if (isStatic(container)) promote(value);
+	return value;
+};
+
+/**
+ * @param {unknown} value a value
+ * @returns {boolean} whether it is `'static`: made at load, stored into a `'static` container, or the prototype of a class no run made
+ */
+const isStatic = (value) => {
+	if (!isObject(value)) return false;
+	if (staticObjects.has(value)) return true;
+	const owner = Object.prototype.hasOwnProperty.call(value, "constructor")
+		? /** @type {{ constructor: unknown }} */ (value).constructor
+		: undefined;
+	// A class is a type: `'static` unless a run made it.
+	return (
+		typeof owner === "function" &&
+		owner.prototype === value &&
+		(!siteOf.has(owner) || staticObjects.has(owner))
+	);
 };
 
 /**
@@ -1709,6 +1879,22 @@ const onceSite = (fn, id) =>
  * @returns {Promise<void>} resolves once the queue has drained
  */
 const settle = async (rounds = 4) => {
+	// File reads still running hold their callers; let them finish first.
+	const deadline = Date.now() + 2000;
+	while (
+		typeof process.getActiveResourcesInfo === "function" &&
+		Date.now() < deadline &&
+		process
+			.getActiveResourcesInfo()
+			.some(
+				(resource) =>
+					resource === "FSReqCallback" || resource === "FSReqPromise"
+			)
+	) {
+		await new Promise((resolve) => {
+			setTimeout(resolve, 10);
+		});
+	}
 	/** @type {() => void} */
 	let collect;
 	if (typeof globalThis.gc === "function") {
@@ -1965,10 +2151,27 @@ const violations = (baseline, stage) => {
 	for (const [id, site] of sites.entries()) {
 		if (baseline.sites[id] > 0 || site.allocated === 0) continue;
 		// What a module made while loading is the module cache's.
+		// What a `'static` container holds is no leak in Rust: a warning, to keep it visible.
+		const heldByStatic = site.promoted - site.promotedFinalized;
+		// A `@move` value still owes its release, wherever it is held.
 		const survived =
 			site.allocated -
 			site.finalized -
+			(site.declared === "move" ? 0 : heldByStatic) -
 			(site.loadAllocated - site.loadFinalized);
+		if (
+			heldByStatic > 0 &&
+			site.lifetime !== STATIC_LIFETIME &&
+			site.declared !== "move"
+		) {
+			found.push({
+				site,
+				binding: null,
+				loan: null,
+				rule: "held by static",
+				objects: heldByStatic
+			});
+		}
 		/** @type {Rule | null} */
 		let rule = null;
 		let objects = survived;
@@ -2517,11 +2720,17 @@ const describeViolation = ({
 		? `of ${site.allocated - site.loadAllocated} allocated here`
 		: "";
 	switch (rule) {
+		case "held by static":
+			return `${plural(objects, "object")} ${where} ${
+				objects === 1 ? "is" : "are"
+			} held by a module-level container after the run; Rust allows it (a \`static\` cache), but nothing ever lets ${
+				objects === 1 ? "it" : "them"
+			} go`;
 		case "leak":
 			return `${plural(
 				objects,
 				"object"
-			)} ${where} outlived the run with no owner; release ${
+			)} ${where} outlived the run, held by a closure, timer, listener or native code rather than a module-level container; release ${
 				objects === 1 ? "it" : "them"
 			}, or mark the value \`@move\` or \`'static\``;
 		case "unreleased move":
@@ -2615,6 +2824,14 @@ const describeBinding = (binding, rule, count) => {
 };
 
 /**
+ * @param {Violation} violation what broke
+ * @returns {boolean} whether Rust allows it, so it is only reported to be seen
+ */
+const isWarning = (violation) =>
+	// Safe Rust rejects no leak: whatever outlives the work is a `static`, leaked or in a cycle.
+	violation.rule === "held by static" || violation.rule === "leak";
+
+/**
  * ESLint's stylish layout: problems grouped by file, one line each.
  * @param {AuditResult & { file: string | null }} result what to print; `file` limits it to one file, or to a directory when it ends in `/`
  * @returns {string} the problems, or an empty string when there are none
@@ -2631,10 +2848,12 @@ const formatProblems = (result) => {
 			column: entry.column,
 			message: describeViolation(violation),
 			rule: violation.rule.replace(/ /g, "-"),
-			// As rustc writes it: `error[E0382]`.
-			severity: `error${rustCodes(violation)
-				.map((code) => `[${code}]`)
-				.join("")}`
+			// As rustc writes it: `error[E0382]`; what Rust allows is only a warning.
+			severity: isWarning(violation)
+				? "warning"
+				: `error${rustCodes(violation)
+						.map((code) => `[${code}]`)
+						.join("")}`
 		});
 		byFile.set(entry.file, problems);
 	}
@@ -2642,12 +2861,16 @@ const formatProblems = (result) => {
 	/** @type {string[]} */
 	const lines = [];
 	let total = 0;
+	let warnings = 0;
 	for (const file of [...byFile.keys()].sort()) {
 		const problems =
 			/** @type {{ line: number, column: number, message: string, rule: string, severity: string }[]} */ (
 				byFile.get(file)
 			).sort((a, b) => a.line - b.line || a.column - b.column);
 		total += problems.length;
+		warnings += problems.filter(
+			(problem) => problem.severity === "warning"
+		).length;
 		lines.push(file);
 		const rows = problems.map((problem) => [
 			`  ${problem.line}:${problem.column}`,
@@ -2661,7 +2884,10 @@ const formatProblems = (result) => {
 		lines.push("");
 	}
 	lines.push(
-		`✖ ${plural(total, "problem")} (${plural(total, "error")}, 0 warnings)`
+		`✖ ${plural(total, "problem")} (${plural(
+			total - warnings,
+			"error"
+		)}, ${plural(warnings, "warning")})`
 	);
 	return lines.join("\n");
 };
@@ -2693,6 +2919,7 @@ module.exports = {
 	evaluate,
 	formatAudit,
 	formatProblems,
+	isWarning,
 	iterate,
 	leave,
 	lent,
@@ -2714,6 +2941,7 @@ module.exports = {
 	rustCodesOf,
 	settle,
 	sites,
+	storedIn,
 	take,
 	track,
 	unwrap,
