@@ -952,6 +952,130 @@ const overlaps = (borrowed, used) =>
 	borrowed.startsWith(`${used}.`) ||
 	used.startsWith(`${borrowed}.`);
 
+// Where each marker belongs, for the report on one written anywhere else.
+const MARKER_HOMES = new Map([
+	[
+		"mut",
+		"Rust puts `mut` on the binding, so write it before the declaration, `/** @mut */ const x`, or before a name in a pattern or parameter list"
+	],
+	[
+		"'static",
+		"a lifetime goes before the declaration of what keeps the value, as Rust's `static CACHE`, or after a parameter in a function's JSDoc"
+	],
+	[
+		"move",
+		"a move is the callee's to declare, as `@move p` in its JSDoc; a built-in's `push`, `set` and `add` already take their value by value"
+	],
+	[
+		"once",
+		"it goes before the declaration of the function, or as `@once p` in a function's JSDoc"
+	],
+	[
+		"borrow",
+		"a borrow is declared on the binding, `/** @b */ const b = x.f`, or as `@borrow p` in a function's JSDoc"
+	],
+	[
+		"borrowMut",
+		"a mutable borrow is declared on the binding, `/** @bm */ const b = x.f`, or as `@borrowMut p` in a function's JSDoc"
+	]
+]);
+
+/**
+ * Reports each marker written where no rule reads it: on a value, a `@move`
+ * outside a signature, or behind a `@type` block TypeScript then no longer sees.
+ * @param {string} code source
+ * @param {Comment[]} comments all of its comments
+ * @param {Map<number, "declaration" | "function" | "name">} anchors what may carry a marker, by where it starts
+ * @param {string} file name to report under
+ */
+const reportMisplacedMarkers = (code, comments, anchors, file) => {
+	/** @type {LocConverter | undefined} */
+	let locations;
+	/** @type {Map<number, Comment>} */
+	const commentAt = new Map(
+		comments.map((comment) => [comment.start, comment])
+	);
+	for (const [index, comment] of comments.entries()) {
+		if (!code.startsWith("/**", comment.start)) continue;
+		const text = comment.value;
+		/** @type {{ marker: string, kind: string, named: boolean, at: number }[]} */
+		const found = [];
+		for (const match of allMatches(ALL_MARKERS_REGEXP, text)) {
+			const named = /^[ \t]+[A-Za-z_$]/.test(
+				text.slice(match.index + match[0].length)
+			);
+			found.push({
+				marker: `@${match[1]}`,
+				kind: marker(match[1]),
+				named,
+				at: match.index + match[0].indexOf("@")
+			});
+		}
+		const lifetime = LIFETIME_REGEXP.exec(text);
+		// After a parameter's name it is that parameter's, read with its marker.
+		if (lifetime && found.every((entry) => !entry.named)) {
+			found.push({
+				marker: "'static",
+				kind: "'static",
+				named: false,
+				at: lifetime.index + lifetime[0].indexOf("'")
+			});
+		}
+		if (found.length === 0) continue;
+		// What the comment stands before: past other comments and grouping parens.
+		let position = comment.end;
+		for (;;) {
+			while (/\s/.test(code[position] || "")) position++;
+			if (anchors.has(position)) break;
+			const next = commentAt.get(position);
+			if (next !== undefined) {
+				position = next.end;
+			} else if (code[position] === "(") {
+				position++;
+			} else {
+				break;
+			}
+		}
+		const home = anchors.get(position);
+		const previous = index > 0 ? comments[index - 1] : undefined;
+		const hidesType =
+			home === "declaration" &&
+			previous !== undefined &&
+			/^\s*$/.test(code.slice(previous.end, comment.start)) &&
+			/(?:^|[\s*])@type\b/.test(previous.value);
+		for (const entry of found) {
+			/** @type {string | null} */
+			let hint = null;
+			if (hidesType) {
+				hint =
+					"TypeScript reads only the JSDoc block closest to the declaration, so this one hides the `@type` above it; write the marker in that block, or before it";
+			} else if (home === "function") {
+				// A function's JSDoc reads every marker.
+			} else if (entry.named) {
+				hint = "a marker naming a parameter belongs in that function's JSDoc";
+			} else if (home === "declaration" && entry.kind !== "move") {
+				// `@mut`, `@once`, `@b`, `@bm` and `'static` belong here.
+			} else if (home === "name" && entry.kind === "mut") {
+				// `{ a, /** @mut */ b }` and `(/** @mut */ p)`.
+			} else {
+				hint = /** @type {string} */ (MARKER_HOMES.get(entry.kind));
+			}
+			if (hint === null) continue;
+			if (locations === undefined) {
+				locations = new LocConverter(code, "javascript");
+			}
+			const location = locations.get(comment.start + 2 + entry.at);
+			runtime.defineMisplaced({
+				column: location.column + 1,
+				file,
+				hint,
+				line: location.line,
+				marker: entry.marker
+			});
+		}
+	}
+};
+
 /**
  * @param {string} file the file being instrumented
  * @param {unknown} err what was thrown
@@ -989,6 +1113,9 @@ const transform = (code, file) => {
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
+	// What may carry a marker, by where it starts: what a comment before it means.
+	/** @type {Map<number, "declaration" | "function" | "name">} */
+	const anchors = new Map();
 	/**
 	 * @param {JavascriptPath} site the path
 	 * @param {number} source the expression a value is moved out of
@@ -1037,12 +1164,32 @@ const transform = (code, file) => {
 		}
 		const start = site.start();
 		facts.contracts.set(start, contract);
+		anchors.set(start, "function");
+		// Its JSDoc may sit on what holds it: a method, a declaration or an assignment.
+		const parent = site.parent;
+		if (parent !== null) {
+			const parentType = site.type(parent);
+			if (
+				parentType === NodeType.MethodDefinition ||
+				parentType === NodeType.Property ||
+				parentType === NodeType.PropertyDefinition
+			) {
+				anchors.set(site.start(parent), "function");
+			} else if (
+				parentType === NodeType.VariableDeclarator ||
+				parentType === NodeType.AssignmentExpression
+			) {
+				const holder = site.ancestor(1);
+				if (holder) anchors.set(site.start(holder), "function");
+			}
+		}
 		for (const parameter of listOf(site, site.node, Field.params)) {
 			for (const name of patternNames(site, parameter)) {
 				facts.declared.set(site.start(name), {
 					kind: "parameter",
 					function: start
 				});
+				anchors.set(site.start(name), "name");
 			}
 		}
 	};
@@ -1213,7 +1360,11 @@ const transform = (code, file) => {
 					const id = child(site, declarator, Field.id);
 					const init = child(site, declarator, Field.init);
 					const destructured = site.type(id) !== NodeType.Identifier;
+					if (anchors.get(site.start(declaration)) !== "function") {
+						anchors.set(site.start(declaration), "declaration");
+					}
 					for (const name of patternNames(site, id)) {
+						if (destructured) anchors.set(site.start(name), "name");
 						facts.declared.set(site.start(name), {
 							kind: "variable",
 							declaration: site.start(declaration),
@@ -1329,6 +1480,7 @@ const transform = (code, file) => {
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
+	reportMisplacedMarkers(code, comments, anchors, file);
 	const { contracts } = facts;
 	/** @type {Map<number, number>} */
 	let bindingOf;

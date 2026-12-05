@@ -1,14 +1,18 @@
 "use strict";
 
 // Rust puts `mut` on the binding and `static` on the item, never on the value:
-// a marker on the value says nothing, one on the declaration does, in its own
-// comment or in the JSDoc block that also holds the type.
+// a marker on the value is reported as misplaced, and one on the declaration
+// counts, in its own comment or in the JSDoc block that also holds the type.
 
 /**
  * @mut 'static
  * @type {Map<string, number>}
  */
 const counts = new Map();
+
+/** @type {{ id: number }[]} */
+/** @mut 'static */
+const moved = [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
@@ -21,5 +25,7 @@ module.exports.run = () => {
 		const onDeclaration = { size: 0 };
 		onDeclaration.size++;
 		counts.set(`run-${i}`, onDeclaration.size);
+		// A move is the callee's to declare: `push` takes its value by value.
+		moved.push(/** @move */ { id: i });
 	}
 };

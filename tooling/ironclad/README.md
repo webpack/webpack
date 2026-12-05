@@ -26,7 +26,7 @@ is any:
 compiler.js
   13:27  error[E0594]  `normalizeOptions` wrote through `options` in 3 calls, but `@borrow` is read-only; declare it `@borrowMut` or stop writing  mutated-borrow
   24:18  error[E0521]  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it with `@move` or let go of it   kept-borrow
-  65:18  warning       3 objects of 3 allocated here outlived the run, held by a closure; release them, or mark the value `@move` or `'static`          leak
+  65:18  warning       3 objects of 3 allocated here outlived the run, held by a closure; release them, declare what keeps them `/** 'static */`, …  leak
 
 ✖ 3 problems (2 errors, 1 warning)
 ```
@@ -50,6 +50,7 @@ writes it; a leak has none, since safe Rust may leak:
 | … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                  |
 | mutable call on immutable, mutable borrow of immutable  | E0596                                                                                                                  |
 | freed static                                            | E0597                                                                                                                  |
+| misplaced marker                                        | none: a marker Rust could not even place there, or one that hides a `@type` from TypeScript                            |
 
 `--details` adds the counts behind them: per annotated parameter how often it
 was passed, written through, in conflict and still alive, and per allocation site
@@ -74,7 +75,9 @@ binding, `static` on the item — never on a value: `const config = /** @mut */
 {}` says nothing, and the report asks for `/** @mut */ const config`. Write it
 in its own comment before the declaration, or as a line of the JSDoc block that
 holds its `@type`; a comment between `@type` and the declaration hides the type
-from TypeScript, which reads only the closest block.
+from TypeScript, which reads only the closest block. A marker anywhere else —
+on a value, `@move` outside a signature, a parameter's name outside a
+function's JSDoc, or behind a `@type` block — is reported as a misplaced marker.
 
 ```js
 /**

@@ -144,8 +144,10 @@ const shifted = (list, offset) => {
  * @returns {number} what that callback returns once its scope has ended
  */
 const keptByCustomMap = (offset) => {
-	/** @type {(() => number)[]} */
-	/** @mut */
+	/**
+	 * @mut
+	 * @type {(() => number)[]}
+	 */
 	const kept = [];
 	const custom = {
 		/**
