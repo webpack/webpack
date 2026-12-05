@@ -64,17 +64,6 @@ const OBJECT_SITE_TYPES = new Set([
  */
 const marker = (alias) => /** @type {string} */ (MARKER_ALIASES.get(alias));
 
-/**
- * A regex literal is an object too, but it arrives as a `Literal` carrying a
- * `regex` field rather than as a node type of its own.
- * Takes the shape both ESLint's and `WebpackParser`'s nodes have.
- * @param {{ type: string, regex?: unknown }} node node to test
- * @returns {boolean} true when the expression always evaluates to an object
- */
-const isObjectSite = (node) =>
-	OBJECT_SITE_TYPES.has(node.type) ||
-	(node.type === "Literal" && Boolean(node.regex));
-
 module.exports = {
 	MARKER_ALIASES,
 	MARKER_ALTERNATION,
@@ -83,6 +72,5 @@ module.exports = {
 	NAMED_MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
 	STATIC_LIFETIME,
-	isObjectSite,
 	marker
 };

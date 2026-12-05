@@ -80,7 +80,10 @@ module.exports = {
 			basename === "ironclad" &&
 			snapshotPath.startsWith(ironcladCasesDir + path.sep)
 		) {
-			return path.resolve(__dirname, "../../Ironclad.unittest.js");
+			return path.resolve(
+				__dirname,
+				"../../unitCases/tooling/ironclad.unittest.js"
+			);
 		}
 
 		// Default behavior: remove __snapshots__ dir and .snap extension
