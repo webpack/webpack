@@ -350,9 +350,11 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 			token === "test/ObjectMiddleware.unittest/new" ? request : token
 		);
 
-	it("loads the request with a deprecation", () => {
+	it("imports the request with a deprecation", async () => {
 		const tracker = deprecationTracking.start();
-		expect(() => middleware.deserialize(naming(loadedFlag), context)).toThrow(
+		const result = middleware.deserialize(naming(loadedFlag), context);
+		expect(result).toBeInstanceOf(Promise);
+		await expect(result).rejects.toThrow(
 			`No deserializer registered for ${loadedFlag}/Moved`
 		);
 		expect(tracker().map(({ code }) => code)).toEqual([
@@ -363,11 +365,27 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 		).toBe(true);
 	});
 
-	it("says how to register it", () => {
-		expect(() => middleware.deserialize(naming(loadedFlag), context)).toThrow(
-			/registerLoader/
-		);
+	it("says how to register it", async () => {
+		await expect(
+			Promise.resolve().then(() =>
+				middleware.deserialize(naming(loadedFlag), context)
+			)
+		).rejects.toThrow(/registerLoader/);
 	});
+
+	// `import()` with top-level await runs from Node.js 14.8
+	(Number(process.versions.node.split(".")[0]) >= 16 ? it : it.skip)(
+		"imports a request that is an ES module",
+		async () => {
+			const esmFlag = path.join(fixtures, "esm-flag.mjs");
+			await expect(
+				middleware.deserialize(naming(esmFlag), context)
+			).rejects.toThrow(`No deserializer registered for ${esmFlag}/Moved`);
+			expect(
+				/** @type {FixtureGlobal} */ (globalThis).__serializationFixtureLoaded
+			).toBe(true);
+		}
+	);
 
 	it("restores a class a loader registered for the request", () => {
 		ObjectMiddleware.registerLoader(/[\\/]late-class\.js$/, (request) => {
@@ -387,5 +405,206 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 		expect(tracker()).toEqual([]);
 		expect(restored).toBeInstanceOf(require(lateClass));
 		expect(restored.value).toBe(1);
+	});
+
+	it("waits for a loader that returns a promise", async () => {
+		const lateAsyncClass = path.join(fixtures, "late-async-class.js");
+		ObjectMiddleware.registerLoader(/[\\/]late-async-class\.js$/, (request) =>
+			Promise.resolve().then(() => {
+				require(request);
+				return true;
+			})
+		);
+		const written = naming(lateAsyncClass).map((token) =>
+			token === "Moved" ? null : token
+		);
+
+		const tracker = deprecationTracking.start();
+		const result = middleware.deserialize(written, context);
+		// the class is not registered yet, so the result waits for the loader
+		expect(result).toBeInstanceOf(Promise);
+		const [restored] = /** @type {{ value: number }[]} */ (await result);
+
+		expect(tracker()).toEqual([]);
+		expect(restored).toBeInstanceOf(require(lateAsyncClass));
+		expect(restored.value).toBe(1);
+	});
+
+	it("waits for a loader that returns a promise in a lazy value", async () => {
+		const lateLazyClass = path.join(fixtures, "late-lazy-class.js");
+		ObjectMiddleware.registerLoader(/[\\/]late-lazy-class\.js$/, (request) =>
+			Promise.resolve().then(() => {
+				require(request);
+				return true;
+			})
+		);
+		const inner = naming(lateLazyClass).map((token) =>
+			token === "Moved" ? null : token
+		);
+		const written = [
+			.../** @type {PrimitiveSerializableType[]} */ (
+				middleware.serialize([], context)
+			),
+			SerializerMiddleware.createLazy(
+				() => inner,
+				/** @type {LazyTarget} */ (new SerializerMiddleware())
+			)
+		];
+
+		const [lazy] = /** @type {(() => Promise<{ value: number }>)[]} */ (
+			middleware.deserialize(
+				/** @type {PrimitiveSerializableType[]} */ (written),
+				context
+			)
+		);
+		const restored = await lazy();
+
+		expect(restored).toBeInstanceOf(require(lateLazyClass));
+		expect(restored.value).toBe(1);
+	});
+
+	it("imports the request when a loader's promise resolves to false", async () => {
+		// a request no earlier test loaded
+		const unclaimedFlag = path.join(fixtures, "unclaimed-flag.js");
+		ObjectMiddleware.registerLoader(/[\\/]unclaimed-flag\.js$/, () =>
+			Promise.resolve(false)
+		);
+
+		const tracker = deprecationTracking.start();
+		await expect(
+			middleware.deserialize(naming(unclaimedFlag), context)
+		).rejects.toThrow(`No deserializer registered for ${unclaimedFlag}/Moved`);
+		expect(
+			/** @type {FixtureGlobal} */ (globalThis).__serializationFixtureLoaded
+		).toBe(true);
+		expect(tracker()).toHaveLength(1);
+	});
+
+	/** A class a loader registers itself, without loading a file. */
+	class Virtual {
+		/**
+		 * @param {number} value value
+		 */
+		constructor(value) {
+			/** @type {number} */
+			this.value = value;
+		}
+	}
+
+	/**
+	 * @param {string} request request to register `Virtual` under
+	 */
+	const registerVirtual = (request) => {
+		// a constructor registers once, so each request gets its own
+		ObjectMiddleware.register(class extends Virtual {}, request, "Moved", {
+			/**
+			 * @param {Virtual} item item
+			 * @param {import("../../lib/serialization/ObjectMiddleware").ObjectSerializerContext} context context
+			 */
+			serialize(item, { write }) {
+				write(item.value);
+			},
+			/**
+			 * @param {import("../../lib/serialization/ObjectMiddleware").ObjectDeserializerContext} context context
+			 * @returns {Virtual} item
+			 */
+			deserialize({ read }) {
+				return new Virtual(/** @type {number} */ (read()));
+			}
+		});
+	};
+
+	it("tries the next loader when a loader's promise resolves to false", async () => {
+		ObjectMiddleware.registerLoader(/^virtual\/chained$/, () =>
+			Promise.resolve(false)
+		);
+		ObjectMiddleware.registerLoader(/^virtual\/chained$/, (request) => {
+			registerVirtual(request);
+			return true;
+		});
+
+		const tracker = deprecationTracking.start();
+		const [restored] = /** @type {Virtual[]} */ (
+			await middleware.deserialize(naming("virtual/chained"), context)
+		);
+
+		expect(tracker()).toEqual([]);
+		expect(restored).toBeInstanceOf(Virtual);
+		expect(restored.value).toBe(1);
+	});
+
+	it("loads a request once for restores that wait on it together", async () => {
+		let calls = 0;
+		ObjectMiddleware.registerLoader(/^virtual\/shared$/, (request) => {
+			calls++;
+			return Promise.resolve().then(() => {
+				// registering twice would throw
+				registerVirtual(request);
+				return true;
+			});
+		});
+		const written = naming("virtual/shared");
+
+		const restored = /** @type {Virtual[][]} */ (
+			await Promise.all([
+				middleware.deserialize(written, context),
+				middleware.deserialize(written, context)
+			])
+		);
+
+		expect(calls).toBe(1);
+		expect(restored.map(([item]) => item.value)).toEqual([1, 1]);
+	});
+
+	it("tests a loader's RegExp only when the loader's turn comes", async () => {
+		ObjectMiddleware.registerLoader(/^virtual\/first$/, (request) => {
+			registerVirtual(request);
+			return true;
+		});
+		// a global RegExp moves its `lastIndex` on each successful test
+		ObjectMiddleware.registerLoader(
+			/^virtual\/(?:first|second)$/g,
+			(request) => {
+				registerVirtual(request);
+				return true;
+			}
+		);
+
+		const tracker = deprecationTracking.start();
+		const first = /** @type {Virtual[]} */ (
+			await middleware.deserialize(naming("virtual/first"), context)
+		);
+		const second = /** @type {Virtual[]} */ (
+			await middleware.deserialize(naming("virtual/second"), context)
+		);
+
+		expect(tracker()).toEqual([]);
+		expect([first[0].value, second[0].value]).toEqual([1, 1]);
+	});
+
+	it("waits for a load that registered its class before it settled", async () => {
+		let initialized = false;
+		/** @type {(() => void) | undefined} */
+		let finish;
+		ObjectMiddleware.registerLoader(/^virtual\/early$/, (request) => {
+			registerVirtual(request);
+			return new Promise((resolve) => {
+				finish = () => {
+					initialized = true;
+					resolve(true);
+				};
+			});
+		});
+		const written = naming("virtual/early");
+
+		const first = middleware.deserialize(written, context);
+		const second = middleware.deserialize(written, context);
+		// the class is registered, but its load has not settled yet
+		expect(second).toBeInstanceOf(Promise);
+		const waited = Promise.resolve(second).then(() => initialized);
+		/** @type {() => void} */ (finish)();
+
+		expect(await waited).toBe(true);
+		await first;
 	});
 });

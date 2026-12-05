@@ -178,6 +178,21 @@ export default defineConfig([
 		}
 	},
 	{
+		// Loads a cached class's request with `import()`; Node.js 10 parses it
+		files: ["lib/serialization/ObjectMiddleware.js"],
+		languageOptions: {
+			ecmaVersion: 2020
+		},
+		rules: {
+			"n/no-unsupported-features/es-syntax": [
+				"error",
+				{
+					ignores: ["dynamic-import"]
+				}
+			]
+		}
+	},
+	{
 		files: ["lib/**/*.runtime.js", "hot/*.js"],
 		extends: [getSharedConfig("javascript/es5")],
 		languageOptions: {
