@@ -36,7 +36,7 @@ _{{memory.js}}_
 
 # counter.wasm
 
-`counter.wasm` is compiled from this WebAssembly text with `wat2wasm --enable-threads counter.wat`:
+To rebuild `counter.wasm`, save this WebAssembly text as `counter.wat` and run `wat2wasm --enable-threads counter.wat`:
 
 ```wat
 (module

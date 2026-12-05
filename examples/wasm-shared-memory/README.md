@@ -56,7 +56,7 @@ export const memory =
 
 # counter.wasm
 
-`counter.wasm` is compiled from this WebAssembly text with `wat2wasm --enable-threads counter.wat`:
+To rebuild `counter.wasm`, save this WebAssembly text as `counter.wat` and run `wat2wasm --enable-threads counter.wat`:
 
 ```wat
 (module
@@ -295,7 +295,7 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 /******/ 	(() => {
 /******/ 		__webpack_require__.v = (exports, wasmModuleId, wasmModuleHash, importsObj) => {
 /******/ 		
-/******/ 			var req = fetch("/dist/" + "" + wasmModuleHash + ".wasm");
+/******/ 			var req = fetch(__webpack_require__.p + "" + wasmModuleHash + ".wasm");
 /******/ 			var fallback = () => (req
 /******/ 				.then((x) => (x.arrayBuffer()))
 /******/ 				.then((bytes) => (WebAssembly.instantiate(bytes, importsObj)))
@@ -333,7 +333,17 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/publicPath */
-/******/ 	__webpack_require__.p = "/dist/";
+/******/ 	(() => {
+/******/ 		var scriptUrl;
+/******/ 		if (typeof document !== "undefined") {
+/******/ 			var currentScript = document.currentScript;
+/******/ 			scriptUrl = currentScript && /^script$/i.test(currentScript.tagName) && currentScript.src || document.baseURI;
+/******/ 		} else if (typeof importScripts !== "undefined") scriptUrl = location + "";
+/******/ 		// When supporting browsers where an automatic publicPath is not supported you must specify an output.publicPath manually via configuration
+/******/ 		// or pass an empty string ("") and set the __webpack_public_path__ variable from your code to use your own logic.
+/******/ 		if (!scriptUrl) throw new Error("Automatic publicPath is not supported in this browser");
+/******/ 		__webpack_require__.p = scriptUrl.replace(/^blob:|[?#].*$/g, "").replace(/\/[^/]+$/, "/");
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/jsonp chunk loading */
 /******/ 	(() => {
@@ -377,20 +387,20 @@ __webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 ## Unoptimized
 
 ```
-asset output.js 12 KiB [emitted] (name: main)
-asset 447.output.js 10.6 KiB [emitted]
+asset output.js 12.8 KiB [emitted] (name: main)
+asset 447.output.js 11.5 KiB [emitted]
 asset 7c6feb8d9b013603238d.wasm 86 bytes [emitted] [immutable] (auxiliary name: main)
-chunk (runtime: 1fad8bf8de78b0a77bfd) 447.output.js 463 bytes (javascript) 86 bytes (webassembly) 3.85 KiB (runtime) [entry] [rendered]
+chunk (runtime: 1fad8bf8de78b0a77bfd) 447.output.js 463 bytes (javascript) 86 bytes (webassembly) 4.57 KiB (runtime) [entry] [rendered]
   > ./example.js 4:15-66
-  runtime modules 3.85 KiB 5 modules
+  runtime modules 4.57 KiB 6 modules
   dependent modules 389 bytes (javascript) 86 bytes (webassembly) [dependent] 2 modules
   ./worker.js 74 bytes [built] [code generated]
     [no exports]
     [used exports unknown]
     new Worker() ./worker.js ./example.js 4:15-66
-chunk (runtime: main) output.js (main) 696 bytes (javascript) 86 bytes (webassembly) 4.29 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 696 bytes (javascript) 86 bytes (webassembly) 4.98 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.29 KiB 8 modules
+  runtime modules 4.98 KiB 8 modules
   dependent modules 389 bytes (javascript) 86 bytes (webassembly) [dependent] 2 modules
   ./example.js 307 bytes [built] [code generated]
     [no exports]
@@ -402,23 +412,23 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-assets by path *.js 5.4 KiB
-  asset output.js 2.81 KiB [emitted] [minimized] (name: main)
-  asset 447.output.js 2.59 KiB [emitted] [minimized]
+assets by path *.js 5.97 KiB
+  asset output.js 3.09 KiB [emitted] [minimized] (name: main)
+  asset 447.output.js 2.88 KiB [emitted] [minimized]
 assets by path *.wasm 172 bytes
   asset 6e1dad1c8e37cd7d8a18.wasm 86 bytes [emitted] [immutable] (auxiliary name: main)
   asset ae72c0ed4e28572f4d02.wasm 86 bytes [emitted] [immutable]
-chunk (runtime: 1fad8bf8de78b0a77bfd) 447.output.js 463 bytes (javascript) 86 bytes (webassembly) 4.03 KiB (runtime) [entry] [rendered]
+chunk (runtime: 1fad8bf8de78b0a77bfd) 447.output.js 463 bytes (javascript) 86 bytes (webassembly) 4.74 KiB (runtime) [entry] [rendered]
   > ./example.js 4:15-66
-  runtime modules 4.03 KiB 4 modules
+  runtime modules 4.74 KiB 5 modules
   dependent modules 389 bytes (javascript) 86 bytes (webassembly) [dependent] 2 modules
   ./worker.js 74 bytes [built] [code generated]
     [no exports]
     [no exports used]
     new Worker() ./worker.js ./example.js 4:15-66
-chunk (runtime: main) output.js (main) 696 bytes (javascript) 86 bytes (webassembly) 4.46 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 696 bytes (javascript) 86 bytes (webassembly) 5.15 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.46 KiB 7 modules
+  runtime modules 5.15 KiB 7 modules
   dependent modules 389 bytes (javascript) 86 bytes (webassembly) [dependent] 2 modules
   ./example.js 307 bytes [built] [code generated]
     [no exports]
