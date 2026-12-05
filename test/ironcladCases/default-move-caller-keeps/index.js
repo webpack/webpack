@@ -2,7 +2,8 @@
 
 // `describe` only reads its argument, but says nothing, so it takes it by
 // value; the caller keeping it afterwards is a use after move.
-const items = /** @mut */ [];
+/** @mut */
+const items = [];
 
 /**
  * @param {{ id: number }} item what to describe

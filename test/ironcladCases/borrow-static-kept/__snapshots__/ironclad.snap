@@ -7,8 +7,8 @@ exports[`ironclad 1`] = `
 no violations
 
 function        parameter  kind             calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-10:19 register  plugin     @borrow 'static  3      3       0          0        0          3                -                    outlives call
+11:19 register  plugin     @borrow 'static  3      3       0          0        0          3                -                    outlives call
 
-site   kind              marker   allocated  alive after run  alive after dispose  verdict
-16:27  ObjectExpression  'static  3          3                -                    alive"
+site   kind              marker  allocated  alive after run  alive after dispose  verdict
+17:12  ObjectExpression  -       3          3                -                    alive"
 `;

@@ -1,7 +1,8 @@
 "use strict";
 
 // Cached, then the cache is emptied.
-const cache = /** @mut */ [];
+/** @mut */
+const cache = [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {

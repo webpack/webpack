@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "iteration-element-assigned/index.js
-  7:21  error[E0502]  \`sizes\` changed while a \`for…of\` loop over it was running, in 1 run; the loop borrows it until it ends, as Rust's \`for x in &v\` does — collect the changes and apply them after the loop, or iterate a copy  mutated-while-iterated
+  8:21  error[E0502]  \`sizes\` changed while a \`for…of\` loop over it was running, in 1 run; the loop borrows it until it ends, as Rust's \`for x in &v\` does — collect the changes and apply them after the loop, or iterate a copy  mutated-while-iterated
 
 ✖ 1 problem (1 error, 0 warnings)
 
@@ -10,5 +10,5 @@ exports[`ironclad 1`] = `
 mutated while iterated [E0502]: 1 object at 1 loop
 
 site  kind             marker  allocated  alive after run  alive after dispose  verdict
-6:28  ArrayExpression  -       1          0                -                    freed"
+7:16  ArrayExpression  -       1          0                -                    freed"
 `;

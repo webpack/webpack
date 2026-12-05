@@ -5,7 +5,7 @@
 // disjoint field may still be written.
 class ChunkGroup {
 	constructor() {
-		this.chunks = /** @mut */ [{ id: 0 }, { id: 1 }];
+		this.chunks = [{ id: 0 }, { id: 1 }];
 		this.size = 2;
 	}
 

@@ -69,15 +69,32 @@ Rust puts ownership on values and borrows in signatures, and so does ironclad.
 Each marker also has a short spelling: `@m` (`@move`), `@b` (`@borrow`),
 `@bm` (`@borrowMut`), `@o` (`@once`).
 
-**Values.** A marker on an allocation — `/** @move */ {}`, or on the
-declaration that introduces it:
+**Declarations.** As in Rust, a marker goes on the declaration — `mut` on the
+binding, `static` on the item — never on a value: `const config = /** @mut */
+{}` says nothing, and the report asks for `/** @mut */ const config`. Write it
+in its own comment before the declaration, or as a line of the JSDoc block that
+holds its `@type`; a comment between `@type` and the declaration hides the type
+from TypeScript, which reads only the closest block.
+
+```js
+/**
+ * @mut 'static
+ * @type {Map<string, number>}
+ */
+const counts = new Map();
+```
 
 | marker    | Rust      | broken when                                                     |
 | --------- | --------- | --------------------------------------------------------------- |
 | none      | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
-| `@move`   | by value  | still alive after the new owner's `dispose()`                   |
-| `'static` | `'static` | freed; such a value is never a leak                             |
+| `'static` | `static`  | freed; what it holds is never a leak                            |
 | `@mut`    | `let mut` | — without it, a binding written through or reassigned           |
+| `@once`   | `FnOnce`  | the function it declares is called more than once               |
+
+A move is the callee's to declare, in its signature (`@move p` below). A
+built-in's is known: an array's `push` and `splice`, `Map#set` and `Set#add` take
+their value by value, as `Vec::push(T)` does, so what a module-level container
+still holds after `dispose()` is an unreleased move.
 
 As in Rust, a binding is **immutable unless it says `@mut`** — whatever its
 value, and whatever other bindings of that value may do. Scope analysis finds
@@ -114,7 +131,7 @@ at the end against what it held before the run, literals excluded) — and
 and functions are `Copy`.
 Ownership is judged per value, so a function called again starts afresh. Each name a pattern binds is a binding of its own —
 `const { list, /** @mut */ cache } = …` is Rust's `let (list, mut cache)`. Markers combine, in one comment or several: `/** @mut 'static */`,
-`/** @move */ /** @mut */`. A parameter is a binding too — Rust's `fn f(p: T)` — so writing it
+`/** 'static */ /** @mut */`. A parameter is a binding too — Rust's `fn f(p: T)` — so writing it
 needs `@mut p` (or `@borrowMut p`) in the function's JSDoc, or `/** @mut */`
 before its name; a `@borrow` one is left to its proxy. And a method's `this` is
 Rust's `&self`: writing it needs `@mut this` in the method's JSDoc (`&mut self`);

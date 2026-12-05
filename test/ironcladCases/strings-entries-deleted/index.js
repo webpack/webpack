@@ -1,7 +1,8 @@
 "use strict";
 
 // Every entry added during the run is deleted before it ends: nothing is held.
-const cache = /** @mut */ new Map();
+/** @mut */
+const cache = new Map();
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
