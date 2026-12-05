@@ -136,7 +136,7 @@ describe("ironclad/instrument", () => {
 			].join("\n")
 		);
 		expect(code).toMatch(
-			/"use strict"; const __ironcladCall = __ironclad\.enter\(\); input = __ironclad\.borrow\(input, \d+, __ironcladCall\); output = __ironclad\.borrow\(output, \d+, __ironcladCall\); other = __ironclad\.take\(other, \d+\); try \{/
+			/"use strict"; const __ironcladCall = __ironclad\.enter\(\); input = __ironclad\.borrow\(input, \d+, __ironcladCall\); output = __ironclad\.borrow\(output, \d+, __ironcladCall\); other = __ironclad\.take\(other, \d+\); __ironclad\.claim\(input, \d+\); try \{/
 		);
 		expect(code).toMatch(
 			/\} finally \{ __ironclad\.leave\(__ironcladCall\); \} \}$/
@@ -286,7 +286,7 @@ describe("ironclad/instrument", () => {
 	it("nests wrappers that start where a tracked literal does", () => {
 		const code = wrap("const x = {};\n[].concat(x).length;");
 		expect(code).toMatch(
-			/__ironclad\.called\(__ironclad\.mark\(\), __ironclad\.track\(\[\], \d+\)\.concat\(__ironclad\.lent\(x, \d+\)\)\)\.length;/
+			/__ironclad\.called\(__ironclad\.mark\(\), __ironclad\.track\(\[\], \d+\)\.concat\(__ironclad\.lent\(\(__ironclad\.pass\(x, \d+\)\), \d+\)\)\)\.length;/
 		);
 	});
 
@@ -351,6 +351,9 @@ describeOnNode("ironclad/lifetimes", () => {
 		return loaded;
 	};
 
+	/** @type {Map<string, string[]>} */
+	const codesByCase = new Map();
+
 	for (const name of fs.readdirSync(CASES).sort()) {
 		it(name, async () => {
 			const file = `${name}/index.js`;
@@ -359,11 +362,58 @@ describeOnNode("ironclad/lifetimes", () => {
 			);
 			// The case's directory, so modules it requires are reported too.
 			const scoped = { ...result, file: `${name}/` };
+			codesByCase.set(name, ironcladRuntime.rustCodesOf(scoped));
 			matchKindSnapshot(
 				path.join(CASES, name),
 				"ironclad",
 				`${ironcladRuntime.formatProblems(scoped) || "no problems"}\n\n--details\n${ironcladRuntime.formatAudit(scoped)}`
 			);
+		});
+	}
+
+	// A case's `main.rs` is the same program written in Rust: rustc must reject
+	// it with exactly the codes ironclad reports, and accept it when ironclad does.
+	const { spawnSync } = require("child_process");
+	const os = require("os");
+	const hasRustc = spawnSync("rustc", ["--version"]).status === 0;
+	const itWithRustc = hasRustc ? it : it.skip;
+
+	/**
+	 * @param {string} name the case
+	 * @returns {string[]} the error codes rustc reports for its `main.rs`, sorted
+	 */
+	const rustcCodes = (name) => {
+		const { stderr } = spawnSync(
+			"rustc",
+			[
+				"--edition",
+				"2021",
+				"--crate-type",
+				"bin",
+				"--emit=metadata",
+				"--error-format=json",
+				"-o",
+				path.join(os.tmpdir(), `ironclad-${name}.rmeta`),
+				path.join(CASES, name, "main.rs")
+			],
+			{ encoding: "utf8" }
+		);
+		/** @type {Set<string>} */
+		const codes = new Set();
+		for (const line of stderr.split("\n")) {
+			if (!line.startsWith("{")) continue;
+			const diagnostic = JSON.parse(line);
+			if (diagnostic.level === "error" && diagnostic.code) {
+				codes.add(diagnostic.code.code);
+			}
+		}
+		return [...codes].sort();
+	};
+
+	for (const name of fs.readdirSync(CASES).sort()) {
+		if (!fs.existsSync(path.join(CASES, name, "main.rs"))) continue;
+		itWithRustc(`${name} matches rustc`, () => {
+			expect(rustcCodes(name)).toEqual(codesByCase.get(name));
 		});
 	}
 });

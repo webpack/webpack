@@ -23,12 +23,27 @@ is any:
 
 ```
 compiler.js
-  13:27  error  `normalizeOptions` wrote through `options` in 3 calls, but `@borrow` is read-only; declare it `@borrowMut` or stop writing  mutated-borrow
-  24:18  error  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it with `@move` or let go of it   kept-borrow
-  65:18  error  3 objects of 3 allocated here outlived the run with no owner; release them, or mark the value `@move` or `'static`          leak
+  13:27  error[E0594]  `normalizeOptions` wrote through `options` in 3 calls, but `@borrow` is read-only; declare it `@borrowMut` or stop writing  mutated-borrow
+  24:18  error[E0521]  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it with `@move` or let go of it   kept-borrow
+  65:18  error         3 objects of 3 allocated here outlived the run with no owner; release them, or mark the value `@move` or `'static`          leak
 
 ✖ 3 problems (3 errors, 0 warnings)
 ```
+
+Each error carries the code rustc gives the same mistake, written as rustc
+writes it; a leak has none, since safe Rust may leak:
+
+| Rule                                                    | rustc                                                                                                                  |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| use after move — `b = a`, `f(a)`, a field — or `FnOnce` | E0382                                                                                                                  |
+| reassigned immutable                                    | E0384                                                                                                                  |
+| conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&` |
+| move out of reference                                   | E0507                                                                                                                  |
+| kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
+| mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
+| … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                  |
+| mutable call on immutable, mutable borrow of immutable  | E0596                                                                                                                  |
+| freed static                                            | E0597                                                                                                                  |
 
 `--details` adds the counts behind them: per annotated parameter how often it
 was passed, written through, in conflict and still alive, and per allocation site
@@ -73,7 +88,9 @@ every `const`, `let` and `var`, and through one without `@mut`:
 So `/** @mut */ const b = a;` may write what `a` cannot, as `let mut b = a;`
 does. `const b = a;` and `b = a;` **move** `a`'s value, as
 Rust's `let b = a;` does: reading `a` afterwards is a use after move, until `a`
-is given a value of its own again; `x.f = a;` moves it into the field.
+is given a value of its own again; `x.f = a;` moves it into the field, and
+`f(a)` into `f` when `f` takes that parameter by value — a built-in such as
+`Array.prototype.push` is not instrumented, so it takes nothing.
 `const b = x.f;` moves `f` out of `x`: `x.f` and `x` itself are then unusable,
 `x.g` is not, and `x.f = …` fills it again — Rust's partial move. Out of `this`
 or a borrowed `x` nothing may move (Rust's E0507); `/** @b */ const b = x.f;`
@@ -149,8 +166,14 @@ with how many objects break them, then per borrowed parameter how often it was
 lent, written through and kept, then per allocation site how many objects it
 made and how many are alive after `run()` and after `dispose()`.
 
+A case's `main.rs` is the same program written in Rust. Where `rustc` is
+installed, the test compiles it and expects exactly the codes ironclad reported
+— none when ironclad found nothing — so a change to either side that makes them
+disagree fails. Cases about the collector alone (timers, listeners, weak
+references) have no Rust twin.
+
 The cases pin V8's behaviour, so they run on Node only. Update a snapshot with
-`yarn test:base --testPathPatterns=Ironclad -u`.
+`yarn test:base --testPathPatterns=ironclad -u`.
 
 ## Files
 
