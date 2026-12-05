@@ -37,8 +37,8 @@ site    kind                     marker  allocated  alive after run  alive after
 151:15  ArrayExpression          -       1          0                -                    freed
 152:17  ObjectExpression         -       1          0                -                    freed
 161:16  ArrowFunctionExpression  -       1          0                -                    freed
-163:14  ArrowFunctionExpression  -       1          0                -                    freed
-182:9   ArrowFunctionExpression  -       1          0                -                    freed
+163:27  ArrowFunctionExpression  -       1          0                -                    freed
+182:22  ArrowFunctionExpression  -       1          0                -                    freed
 186:18  ArrayExpression          -       1          0                -                    freed
 187:13  ObjectExpression         -       1          0                -                    freed
 188:3   ArrayExpression          -       1          0                -                    freed
