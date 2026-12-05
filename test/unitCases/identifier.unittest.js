@@ -563,4 +563,29 @@ describe("util/identifier", () => {
 			});
 		}
 	});
+
+	describe("getNodeModulesPackageName", () => {
+		/** @type {[string, string | undefined][]} */
+		const cases = [
+			["/app/node_modules/tapable/lib/Hook.js", "tapable"],
+			["C:\\app\\node_modules\\tapable\\lib\\Hook.js", "tapable"],
+			["/app/Node_Modules/tapable/index.js", "tapable"],
+			[
+				"/app/node_modules/@webassemblyjs/ast/lib/index.js",
+				"@webassemblyjs/ast"
+			],
+			["/app/node_modules/a/node_modules/b/index.js", "b"],
+			["/app/node_modules/.pnpm/a@1.0.0/node_modules/a/index.js", "a"],
+			["/app/src/index.js", undefined],
+			["/app/node_modules/index.js", undefined],
+			["/app/node_modules/@scope/index.js", undefined],
+			["/app/node_modules", undefined]
+		];
+
+		for (const [file, expected] of cases) {
+			it(`should read ${JSON.stringify(expected)} from ${JSON.stringify(file)}`, () => {
+				expect(identifierUtil.getNodeModulesPackageName(file)).toBe(expected);
+			});
+		}
+	});
 });

@@ -89,4 +89,45 @@ describe("ErrorHelpers.contextifyStackFrames", () => {
 			true
 		);
 	});
+
+	// A dependency of webpack's moves its lines with any update webpack takes.
+	it("should drop the position of a frame in a package webpack depends on", () => {
+		const nodeModules = path.join(REPOSITORY_ROOT, "node_modules");
+
+		expect(
+			keepsPosition(path.join(nodeModules, "tapable", "lib", "Hook.js"))
+		).toBe(false);
+		expect(
+			keepsPosition(path.join(nodeModules, "@webassemblyjs", "ast", "a.js"))
+		).toBe(false);
+		expect(
+			keepsPosition(
+				path.join(
+					nodeModules,
+					".pnpm",
+					"tapable@2.3.5",
+					"node_modules",
+					"tapable",
+					"lib",
+					"Hook.js"
+				)
+			)
+		).toBe(false);
+	});
+
+	it("should keep the position of a frame in any other package", () => {
+		const nodeModules = path.join(REPOSITORY_ROOT, "node_modules");
+
+		expect(keepsPosition(path.join(nodeModules, "my-loader", "index.js"))).toBe(
+			true
+		);
+		expect(
+			keepsPosition(path.join(nodeModules, "tapable-extra", "index.js"))
+		).toBe(true);
+		expect(
+			keepsPosition(
+				path.join(nodeModules, "tapable", "node_modules", "x", "index.js")
+			)
+		).toBe(true);
+	});
 });
