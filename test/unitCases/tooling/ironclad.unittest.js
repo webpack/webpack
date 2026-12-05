@@ -184,6 +184,62 @@ describe("ironclad/instrument", () => {
 		expect(code).toContain("} finally { base = void 0; }}");
 	});
 
+	it("checks a read that may run before its moved declaration", () => {
+		const code = wrap(
+			[
+				"function f(n) {",
+				"\tuse(a);",
+				"\tlet a = 1;",
+				"\tuse(a);",
+				"\tswitch (n) {",
+				"\t\tcase 1:",
+				"\t\t\tconst b = 2;",
+				"\t\t\tuse(b);",
+				"\t\tdefault:",
+				"\t\t\tuse(b);",
+				"\t}",
+				"}"
+			].join("\n")
+		);
+		expect(code).toContain("let a = __ironclad.uninitialized;");
+		expect(code).toContain("__ironclad.initialized((__ironclad.pass(a, ");
+		expect(code.match(/initialized\(/g)).toHaveLength(2);
+		expect(code).toContain(
+			"{ let b = __ironclad.uninitialized; try { switch ("
+		);
+		expect(code).toContain("__ironclad.initialized((__ironclad.pass(b, ");
+	});
+
+	it("drops what built-in callbacks capture once no callback escaped", () => {
+		const code = wrap(
+			[
+				"function f(list, offset) {",
+				"\treturn list.map((item) => item + offset);",
+				"}",
+				"function g(list, offset) {",
+				"\tconst later = () => offset;",
+				"\treturn list.map(later);",
+				"}"
+			].join("\n")
+		);
+		expect(code).toMatch(
+			/let (__ironcladScope\d+) = \{ escaped: false \};[\s\S]*__ironclad\.receiver\(list, "map", \1\)[\s\S]*if \(!\1\.escaped\) \{ offset = void 0; \}/
+		);
+		// From lib/javascript/ConstPlugin.js: two calls that start at `list`.
+		const chained = wrap(
+			[
+				"function h(list, offset) {",
+				"\treturn list.map((item) => item + offset).filter((item) => item > offset);",
+				"}"
+			].join("\n")
+		);
+		expect(chained).toMatch(
+			/__ironclad\.receiver\([\s\S]*__ironclad\.receiver\(list, "map", (__ironcladScope\d+)\)[\s\S]*, "filter", \1\)\.filter\(/
+		);
+		// `later` is no callback written in the call, so `offset` may outlive it.
+		expect(code.match(/offset = void 0/g)).toHaveLength(1);
+	});
+
 	it("keeps a borrow until a loop that reads it again is done", () => {
 		const code = wrap(
 			[
