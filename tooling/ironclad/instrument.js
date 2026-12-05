@@ -820,6 +820,50 @@ const resolveBorrows = (code, analysis, facts, file) => {
 	return roles;
 };
 
+// Scopes whose end drops their bindings: the module's are `'static`, and a
+// `for (let i …; …; i++)` head is copied into each next pass, so it stays.
+const DROPPING_SCOPE_TYPES = new Set(["function", "block", "catch", "for"]);
+
+/**
+ * Rust drops a binding when its scope ends. The bindings set to `undefined`
+ * there: no closure captures one, as a Rust `move` closure would own it, and
+ * function and class declarations stay, as Rust's `fn` items are `'static`.
+ * @param {ScopeAnalysis} analysis its scopes, every binding's references recorded
+ * @param {ProgramFacts} facts what the first pass read off the tree
+ * @returns {Map<string, Set<string>>} the names each scope drops, keyed by `<type>@<start>`
+ */
+const resolveDrops = (analysis, facts) => {
+	/** @type {Map<string, Set<string>>} */
+	const drops = new Map();
+	for (const scope of scopesOf(analysis.globalScope)) {
+		if (
+			!DROPPING_SCOPE_TYPES.has(scope.type) ||
+			scope.blockType === "ForStatement"
+		) {
+			continue;
+		}
+		/** @type {Set<string>} */
+		const names = new Set();
+		for (const variable of scope.variables) {
+			if (
+				variable.identifiers.length === 0 ||
+				variable.identifiers.some(
+					(identifier) =>
+						scope.type !== "catch" && !facts.declared.has(identifier.start)
+				) ||
+				variable.references.some(
+					(reference) => reference.from.variableScope !== scope.variableScope
+				)
+			) {
+				continue;
+			}
+			names.add(variable.name);
+		}
+		if (names.size > 0) drops.set(`${scope.type}@${scope.blockStart}`, names);
+	}
+	return drops;
+};
+
 /**
  * @param {string} borrowed a borrowed member path, empty for the whole value
  * @param {string} used a member path written or called through
@@ -1150,7 +1194,10 @@ const transform = (code, file) => {
 	let borrows;
 	/** @type {Map<number, number[]>} */
 	let parameterReferences;
+	/** @type {Map<string, Set<string>>} */
+	let drops = new Map();
 	try {
+		drops = resolveDrops(/** @type {ScopeAnalysis} */ (analysis), facts);
 		parameterReferences = resolveParameterReferences(
 			/** @type {ScopeAnalysis} */ (analysis),
 			facts
@@ -1754,8 +1801,163 @@ const transform = (code, file) => {
 		);
 	};
 
+	/**
+	 * `const a = …;` becomes `/*const*\/;(a = …);`, its names declared at the
+	 * top of the block by `let`, so its `finally` can drop them.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} statement a `let` or `const` declaration
+	 * @param {string} kind its keyword
+	 */
+	const undeclare = (site, statement, kind) => {
+		const start = site.start(statement);
+		const end = site.end(statement);
+		// Right against the keyword, inside whatever else opens here.
+		insertions.push(
+			{ depth: Infinity, open: true, position: start, text: "/*" },
+			{
+				depth: Infinity,
+				open: true,
+				position: start + kind.length,
+				text: "*/;("
+			},
+			{
+				depth: -Infinity,
+				open: false,
+				position: code[end - 1] === ";" ? end - 1 : end,
+				text: ")"
+			}
+		);
+	};
+
+	/**
+	 * Wraps a scope's code in `try { … } finally { a = b = void 0; }`: Rust's
+	 * drop at the end of a scope, on `return`, `break`, `continue` and `throw` alike.
+	 * @param {number} open where the scope's code starts
+	 * @param {number} close where it ends
+	 * @param {string[]} hoisted the names to declare in front of it
+	 * @param {Set<string>} dropped the names to drop
+	 * @param {[string, string]=} braces text around it all, for a body that is no block
+	 */
+	const dropAtEnd = (open, close, hoisted, dropped, braces = ["", ""]) => {
+		const before = `${braces[0]}${
+			hoisted.length > 0 ? ` let ${hoisted.join(", ")};` : ""
+		} try { `;
+		const after = ` } finally { ${[...dropped].join(" = ")} = void 0; }${braces[1]}`;
+		// In an empty block a closing at the same position would land first.
+		if (open === close) {
+			insertions.push({
+				depth: -Infinity,
+				open: true,
+				position: open,
+				text: `${before}${after}`
+			});
+			return;
+		}
+		insertions.push(
+			{ depth: -Infinity, open: true, position: open, text: before },
+			{ depth: -Infinity, open: false, position: close, text: after }
+		);
+	};
+
+	/**
+	 * @param {JavascriptPath} site path at a block
+	 */
+	const dropBlock = (site) => {
+		const node = site.node;
+		const parent = /** @type {number} */ (site.parent);
+		const parentType = site.type(parent);
+		const keys = [`block@${site.start()}`];
+		let position = site.start() + 1;
+		if (
+			(parentType === NodeType.FunctionDeclaration ||
+				parentType === NodeType.FunctionExpression ||
+				parentType === NodeType.ArrowFunctionExpression) &&
+			child(site, parent, Field.body) === node
+		) {
+			keys.push(`function@${site.start(parent)}`);
+			// After any directive, or `"use strict"` would stop being one.
+			for (const statement of listOf(site, node, Field.body)) {
+				if (
+					site.type(statement) !== NodeType.ExpressionStatement ||
+					site.textOf(Part.directive, statement) === null
+				) {
+					break;
+				}
+				position = site.end(statement);
+			}
+		} else if (parentType === NodeType.CatchClause) {
+			keys.push(`catch@${site.start(parent)}`);
+		}
+		/** @type {Set<string>} */
+		const dropped = new Set();
+		for (const key of keys) {
+			for (const name of drops.get(key) || []) dropped.add(name);
+		}
+		if (dropped.size === 0) return;
+		/** @type {string[]} */
+		const hoisted = [];
+		for (const statement of listOf(site, node, Field.body)) {
+			if (site.type(statement) !== NodeType.VariableDeclaration) continue;
+			const kind = /** @type {string} */ (site.textOf(Part.kind, statement));
+			if (kind === "var") continue;
+			const names = listOf(site, statement, Field.declarations).flatMap(
+				(declarator) =>
+					patternNames(site, child(site, declarator, Field.id)).map((name) =>
+						site.name(name)
+					)
+			);
+			// One captured name keeps the whole declaration as it is.
+			if (names.every((name) => dropped.has(name))) {
+				undeclare(site, statement, kind);
+				hoisted.push(...names);
+			} else {
+				for (const name of names) dropped.delete(name);
+			}
+		}
+		if (dropped.size === 0) return;
+		dropAtEnd(position, site.end() - 1, hoisted, dropped);
+	};
+
+	/**
+	 * `for (const x of xs)` drops `x` at the end of each pass.
+	 * @param {JavascriptPath} site path at a `for…of` or `for…in` loop
+	 */
+	const dropLoopHead = (site) => {
+		const names = drops.get(`for@${site.start()}`);
+		if (names === undefined) return;
+		const left = child(site, site.node, Field.left);
+		if (site.type(left) !== NodeType.VariableDeclaration) return;
+		const kind = /** @type {string} */ (site.textOf(Part.kind, left));
+		const declared = listOf(site, left, Field.declarations).flatMap(
+			(declarator) =>
+				patternNames(site, child(site, declarator, Field.id)).map((name) =>
+					site.name(name)
+				)
+		);
+		if (kind === "var" || declared.some((name) => !names.has(name))) return;
+		if (kind === "const") {
+			const start = site.start(left);
+			insertions.push(
+				{ depth: Infinity, open: true, position: start, text: "/*" },
+				{
+					depth: Infinity,
+					open: true,
+					position: start + kind.length,
+					text: "*/let"
+				}
+			);
+		}
+		const body = child(site, site.node, Field.body);
+		dropAtEnd(site.start(body), site.end(body), [], new Set(declared), [
+			"{",
+			" }"
+		]);
+	};
+
 	/** @type {VisitorMap} */
 	const visitors = {
+		[NodeType.BlockStatement]: dropBlock,
+		[NodeType.ForInStatement]: dropLoopHead,
 		[NodeType.Literal]: (site) => {
 			const value = site.value();
 			if (typeof value === "string") runtime.literal(value);
@@ -1945,6 +2147,7 @@ const transform = (code, file) => {
 		},
 		// `for (x of v)` borrows `v` until the loop ends, as Rust's `for x in &v`.
 		[NodeType.ForOfStatement]: (site) => {
+			dropLoopHead(site);
 			if (site.flag(Flag.await)) return;
 			const right = child(site, site.node, Field.right);
 			const location = locationOf(site, right);
