@@ -41,7 +41,7 @@ writes it; a leak has none, since safe Rust may leak:
 | conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&` |
 | move out of reference                                   | E0507                                                                                                                  |
 | mutated while iterated                                  | E0502                                                                                                                  |
-| mutated while borrowed                                  | E0502 a writing method, E0506 an assignment                                                                            |
+| owner changed while borrowed                            | E0502 a writing method, E0506 an assignment, E0505 a move, E0597 its scope ending                                      |
 | returned borrow without lifetime                        | E0106; none for a method's, as rustc gives none                                                                        |
 | closure captures borrow                                 | E0700                                                                                                                  |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
@@ -101,7 +101,10 @@ is given a value of its own again; `x.f = a;` moves it into the field, and
 or a borrowed `x` nothing may move (Rust's E0507); `/** @b */ const b = x.f;`
 (or `@bm`) declares a reference instead, as `let b = &x.f;`. A `@b` one
 lives until the last use of `b`: meanwhile `x.f` may not be assigned or changed
-by a writing method — nor `x` by a `@mut this` one — but `x.g` may. Numbers, strings
+by a writing method — nor `x` by a `@mut this` one — but `x.g` may. So does `b = f(x)`
+when `f` hands back a borrow of `x` — through the lifetime its `@returns` names,
+or the one elision gives it — and then `x` may not be moved either, nor end its
+scope while `b` is still used. Numbers, strings
 and functions are `Copy`.
 Ownership is judged per value, so a function called again starts afresh. Each name a pattern binds is a binding of its own —
 `const { list, /** @mut */ cache } = …` is Rust's `let (list, mut cache)`. Markers combine, in one comment or several: `/** @mut 'static */`,
