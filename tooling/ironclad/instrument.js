@@ -318,6 +318,79 @@ const defineParameter = (
 };
 
 /**
+ * @typedef {object} MoveRoles
+ * @property {Map<number, { id: number, destination: string }>} moves identifier offset of each `b = a` source, to the moved binding and where it went
+ * @property {Map<number, number>} uses identifier offset of each plain read of a moved binding
+ * @property {Map<number, number>} declared identifier offset of each moved binding's declaration
+ * @property {Map<number, number>} assigned identifier offset of each reassignment target
+ */
+
+/**
+ * Rust's `let b = a;` moves `a`'s value, and `a` may not be used afterwards.
+ * Every binding something is moved out of is found here, with the references
+ * that move it, read it, and give it a value again.
+ * @param {import("eslint-scope").ScopeManager} scopeManager the program's scopes
+ * @param {Map<number, string>} moveSources identifier offset of each `b = a` source, to the name of `b`
+ * @param {number[]} lineStarts the source's line starts
+ * @param {string} file name to report bindings under
+ * @returns {MoveRoles} where to put each check
+ */
+const resolveMoves = (scopeManager, moveSources, lineStarts, file) => {
+	/** @type {MoveRoles} */
+	const roles = {
+		moves: new Map(),
+		uses: new Map(),
+		declared: new Map(),
+		assigned: new Map()
+	};
+	for (const scope of scopeManager.scopes) {
+		for (const variable of scope.variables) {
+			const definition = variable.defs[0];
+			if (
+				!definition ||
+				(definition.type !== "Variable" && definition.type !== "Parameter") ||
+				definition.name.type !== "Identifier"
+			) {
+				continue;
+			}
+			const isMoved = variable.references.some((reference) =>
+				moveSources.has(
+					/** @type {SourceNode} */ (
+						/** @type {unknown} */ (reference.identifier)
+					).start
+				)
+			);
+			if (!isMoved) continue;
+			const name = /** @type {SourceNode} */ (
+				/** @type {unknown} */ (definition.name)
+			);
+			const location = positionAt(lineStarts, name.start);
+			const id = runtime.defineMovable({
+				column: /** @type {number} */ (location.column) + 1,
+				file,
+				line: location.line,
+				name: definition.name.name
+			});
+			roles.declared.set(name.start, id);
+			for (const reference of variable.references) {
+				const start = /** @type {SourceNode} */ (
+					/** @type {unknown} */ (reference.identifier)
+				).start;
+				const destination = moveSources.get(start);
+				if (destination !== undefined) {
+					roles.moves.set(start, { id, destination });
+				} else if (reference.isWrite()) {
+					if (!reference.init) roles.assigned.set(start, id);
+				} else if (reference.isRead()) {
+					roles.uses.set(start, id);
+				}
+			}
+		}
+	}
+	return roles;
+};
+
+/**
  * Every `const`, `let` and `var` without `@mut`, as `eslint-scope` resolves
  * them, keyed by the offset of each identifier that refers to one.
  * @param {string} code source
@@ -325,10 +398,19 @@ const defineParameter = (
  * @param {SourceNode} ast its program, parsed with ranges
  * @param {Map<number, SourceNode>} loopUpdates each `for` loop's update clause, by where its declaration starts
  * @param {Map<number, FunctionContract>} contracts each function's JSDoc contract, by where the function starts
+ * @param {Map<number, string>} moveSources identifier offset of each `b = a` source, to the name of `b`
  * @param {string} file name to report bindings under
- * @returns {Map<number, number>} reference offset to binding id
+ * @returns {{ byReference: Map<number, number>, moves: MoveRoles }} reference offset to binding id, and where values move
  */
-const resolveBindings = (code, comments, ast, loopUpdates, contracts, file) => {
+const resolveBindings = (
+	code,
+	comments,
+	ast,
+	loopUpdates,
+	contracts,
+	moveSources,
+	file
+) => {
 	/** @type {Map<number, number>} */
 	const byReference = new Map();
 	const scopeManager = eslintScope.analyze(
@@ -345,6 +427,7 @@ const resolveBindings = (code, comments, ast, loopUpdates, contracts, file) => {
 		}
 	);
 	const lineStarts = buildLineStarts(code);
+	const moves = resolveMoves(scopeManager, moveSources, lineStarts, file);
 	for (const scope of scopeManager.scopes) {
 		for (const variable of scope.variables) {
 			const definition = variable.defs[0];
@@ -427,7 +510,7 @@ const resolveBindings = (code, comments, ast, loopUpdates, contracts, file) => {
 			}
 		}
 	}
-	return byReference;
+	return { byReference, moves };
 };
 
 /**
@@ -444,6 +527,8 @@ const transform = (code, file) => {
 	const loopUpdates = new Map();
 	/** @type {Map<number, FunctionContract>} */
 	const contracts = new Map();
+	/** @type {Map<number, string>} */
+	const moveSources = new Map();
 	/**
 	 * @param {JavascriptPath} site path at a function
 	 */
@@ -484,6 +569,39 @@ const transform = (code, file) => {
 				[NodeType.FunctionDeclaration]: readContract,
 				[NodeType.FunctionExpression]: readContract,
 				[NodeType.ArrowFunctionExpression]: readContract,
+				// `const b = a` and `b = a` move `a`'s value into `b`.
+				[NodeType.VariableDeclarator]: (site) => {
+					const declarator =
+						/** @type {import("estree").VariableDeclarator} */ (
+							/** @type {unknown} */ (site.node)
+						);
+					if (
+						declarator.id.type === "Identifier" &&
+						declarator.init &&
+						declarator.init.type === "Identifier"
+					) {
+						moveSources.set(
+							/** @type {SourceNode} */ (declarator.init).start,
+							declarator.id.name
+						);
+					}
+				},
+				[NodeType.AssignmentExpression]: (site) => {
+					const assignment =
+						/** @type {import("estree").AssignmentExpression} */ (
+							/** @type {unknown} */ (site.node)
+						);
+					if (
+						assignment.operator === "=" &&
+						assignment.left.type === "Identifier" &&
+						assignment.right.type === "Identifier"
+					) {
+						moveSources.set(
+							/** @type {SourceNode} */ (assignment.right).start,
+							assignment.left.name
+						);
+					}
+				},
 				[NodeType.ForStatement]: (site) => {
 					const loop = /** @type {import("estree").ForStatement} */ (
 						/** @type {unknown} */ (site.node)
@@ -502,18 +620,27 @@ const transform = (code, file) => {
 	}
 	/** @type {Map<number, number>} */
 	let bindingOf;
+	/** @type {MoveRoles} */
+	let moves;
 	try {
-		bindingOf = resolveBindings(
+		({ byReference: bindingOf, moves } = resolveBindings(
 			code,
 			comments,
 			/** @type {SourceNode} */ (program),
 			loopUpdates,
 			contracts,
+			moveSources,
 			file
-		);
+		));
 	} catch (_err) {
 		// What scope analysis cannot read is still instrumented, without bindings.
 		bindingOf = new Map();
+		moves = {
+			moves: new Map(),
+			uses: new Map(),
+			declared: new Map(),
+			assigned: new Map()
+		};
 	}
 	/**
 	 * @param {SourceNode} node an expression
@@ -712,6 +839,20 @@ const transform = (code, file) => {
 				);
 			}
 		}
+		// A parameter that is moved out of owns its argument from entry.
+		for (const parameter of node.params) {
+			const identifier =
+				parameter.type === "AssignmentPattern" ? parameter.left : parameter;
+			if (identifier.type !== "Identifier") continue;
+			const movable = moves.declared.get(
+				/** @type {SourceNode} */ (/** @type {unknown} */ (identifier)).start
+			);
+			if (movable !== undefined) {
+				statements.push(
+					`${RUNTIME_GLOBAL}.claim(${identifier.name}, ${movable});`
+				);
+			}
+		}
 		// A `@mut this` method checks how it was reached: Rust's `&mut self`.
 		const contract = contracts.get(node.start);
 		if (
@@ -812,10 +953,69 @@ const transform = (code, file) => {
 		[NodeType.FunctionDeclaration]: (site) => {
 			lendParameters(site, ++depth);
 		},
+		[NodeType.VariableDeclarator]: (site) => {
+			const declarator = /** @type {import("estree").VariableDeclarator} */ (
+				/** @type {unknown} */ (site.node)
+			);
+			if (declarator.id.type !== "Identifier" || !declarator.init) return;
+			const movable = moves.declared.get(
+				/** @type {SourceNode} */ (/** @type {unknown} */ (declarator.id)).start
+			);
+			if (movable !== undefined) {
+				surround(
+					/** @type {SourceNode} */ (declarator.init),
+					`${RUNTIME_GLOBAL}.claim(`,
+					`, ${movable})`
+				);
+			}
+		},
+		[NodeType.Identifier]: (site) => {
+			const identifier = /** @type {SourceNode} */ (site.node);
+			const move = moves.moves.get(identifier.start);
+			const use = moves.uses.get(identifier.start);
+			if (move === undefined && use === undefined) return;
+			const parent = site.parent;
+			// A shorthand property's key sits where its value does, but is no read.
+			if (parent !== null && parent.type === "Property" && site.key === "key") {
+				return;
+			}
+			// `{ a }` only reads `a` as its value, which has to be spelled out to wrap it.
+			const shorthand =
+				parent !== null &&
+				parent.type === "Property" &&
+				parent.shorthand &&
+				site.key === "value";
+			const name = /** @type {import("estree").Identifier} */ (
+				/** @type {unknown} */ (identifier)
+			).name;
+			const open = move !== undefined ? "moveOut" : "use";
+			const after =
+				move !== undefined
+					? `, ${move.id}, ${JSON.stringify(move.destination)}))`
+					: `, ${use}))`;
+			surround(
+				identifier,
+				`${shorthand ? `${name}: ` : ""}(${RUNTIME_GLOBAL}.${open}(`,
+				after
+			);
+		},
 		[NodeType.AssignmentExpression]: (site) => {
 			const node = /** @type {import("estree").AssignmentExpression} */ (
 				/** @type {unknown} */ (site.node)
 			);
+			// Reassigning a moved binding gives it a value of its own again.
+			if (node.left.type === "Identifier") {
+				const movable = moves.assigned.get(
+					/** @type {SourceNode} */ (/** @type {unknown} */ (node.left)).start
+				);
+				if (movable !== undefined) {
+					surround(
+						/** @type {SourceNode} */ (site.node),
+						`${RUNTIME_GLOBAL}.claim(`,
+						`, ${movable})`
+					);
+				}
+			}
 			checkWrite(
 				/** @type {SourceNode} */ (site.node),
 				/** @type {SourceNode} */ (node.left),
