@@ -125,7 +125,10 @@ What can be lent, and how a write is seen:
 Anything else — a class instance may hold private fields a `Proxy` breaks — is
 counted as `unchecked`.
 
-Only what `run()` did is judged; what a module did while loading is not.
+Only what `run()` did is judged. What a module allocates while its top-level
+code runs — even when it is first required during `run()`, as webpack loads
+most of itself during the first build — belongs to the module cache: an implicit
+`'static`, shown as `loaded`, never a leak.
 `--run` audits the entry's export — a function, or `{ run, dispose }` — prints
 its problems, and exits with `1` when a rule is broken.
 
