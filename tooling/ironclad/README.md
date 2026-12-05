@@ -178,8 +178,8 @@ runs in `try { … } finally { a = b = void 0; }`, so a `return`, `break`,
 `continue` or `throw` drops it too, and a generator or `async` function only
 when it really ends. Its `let` and `const` are declared by `let` at the top of
 the block, so the `finally` sees them; a `switch` and a `for (let i …)` loop
-get a block of their own around them, and a concise arrow `(x) => f(x)` drops
-`x` once `f(x)` is evaluated. A read that may run before the moved declaration
+get a block of their own around them, and a concise arrow `(x) => f(x)` gets a
+block body whose `finally` drops `x`. A read that may run before the moved declaration
 — earlier in its block, or in another `case` — checks it, and still throws a
 `ReferenceError`. A binding a closure captures is dropped only if each such
 closure is passed straight to a built-in callback method (`map`, `forEach`,
