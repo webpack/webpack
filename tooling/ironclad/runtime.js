@@ -82,6 +82,7 @@
  * @property {number} lent objects handed to it — behind a proxy, nested ones included, when borrowed
  * @property {number} released lent objects the collector reclaimed
  * @property {number} movedOut lent objects moved out of the borrow, already reported as such
+ * @property {number} returned lent objects handed back to the caller, whose borrow they now are
  * @property {number} unchecked arguments a proxy cannot stand in for (`Map`, class instances)
  * @property {number} mutated calls that wrote through a shared borrow
  * @property {number} conflicts borrows taken while a conflicting one was live
@@ -109,12 +110,13 @@
  * `FinalizationRegistry` is declared in an ES2021 lib this repository's
  * `tsconfig` does not include, so it is read off the global.
  * @typedef {object} Registry
- * @property {(target: EXPECTED_OBJECT, held: number) => void} register
+ * @property {(target: EXPECTED_OBJECT, held: number, token?: EXPECTED_OBJECT) => void} register
+ * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "mutated while borrowed"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "mutated while borrowed" | "returned borrow without lifetime" | "closure captures borrow"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -130,6 +132,7 @@
  * @property {(FieldMove | null)=} fieldMove place a value is moved out of a reference
  * @property {(Iteration | null)=} iteration loop whose collection changed while it ran
  * @property {(Borrow | null)=} borrow `@b` binding whose owner was written while it lived
+ * @property {(ReturnSite | null)=} returnSite function handing back a borrow it may not
  * @property {Rule} rule the Rust rule broken
  * @property {number} objects how many objects break it
  */
@@ -152,6 +155,8 @@
  * @property {number[]} fromReference moves out of a reference per field move
  * @property {number[]} iterationChanges loop runs that changed their collection, per loop
  * @property {number[]} borrowConflicts writes to a borrowed path, per borrow
+ * @property {number[]} unnamedReturns borrows handed back without a lifetime, per function
+ * @property {number[]} capturingReturns closures handed back holding a borrow, per function
  */
 
 /**
@@ -241,6 +246,7 @@ const defineLoan = (descriptor) => {
 		lent: 0,
 		released: 0,
 		movedOut: 0,
+		returned: 0,
 		unchecked: 0,
 		mutated: 0,
 		conflicts: 0,
@@ -514,7 +520,7 @@ const createLoanHandler = (id) => {
 			lentBy.set(child, readOnly ? SHARED : MUTABLE);
 			loanOf.set(child, id);
 			loan.lent++;
-			loanRegistry.register(child, id);
+			loanRegistry.register(child, id, child);
 		}
 	);
 };
@@ -977,6 +983,106 @@ const borrowedCall = (owner, id, name, path, method) => {
 	return owner;
 };
 
+/**
+ * A function that borrows: what it hands back may carry a borrow only through
+ * a lifetime its `@returns` names, or the one Rust's elision gives it.
+ * @typedef {object} ReturnSite
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} callee the function's name
+ * @property {Set<number>} loans its borrowed parameters
+ * @property {Set<number>} allowed those whose borrow it may hand back
+ * @property {RustCode | null} code rustc's code for handing back another, none for a method's
+ * @property {number} unnamed borrows handed back without a lifetime
+ * @property {number} captures closures handed back holding a borrow they do not name
+ */
+
+/** @type {ReturnSite[]} */
+const returnSites = [];
+
+/**
+ * @param {{ file: string, line: number, column: number, callee: string, loans: number[], allowed: number[], code: RustCode | null }} descriptor which function
+ * @returns {number} the id the instrumented code passes back
+ */
+const defineReturn = (descriptor) => {
+	returnSites.push({
+		file: descriptor.file,
+		line: descriptor.line,
+		column: descriptor.column,
+		callee: descriptor.callee,
+		loans: new Set(descriptor.loans),
+		allowed: new Set(descriptor.allowed),
+		code: descriptor.code,
+		unnamed: 0,
+		captures: 0
+	});
+	return returnSites.length - 1;
+};
+
+/**
+ * @param {Loan} loan a borrow or move
+ * @returns {number} its objects still alive and still the borrower's
+ */
+const keptOf = (loan) =>
+	loan.lent - loan.released - loan.movedOut - loan.returned;
+
+/**
+ * @param {unknown} value a value
+ * @param {ReturnSite} returnSite the function returning
+ * @returns {number} the loan whose borrow `value` is, among the function's own, or -1
+ */
+const ownLoanOf = (value, returnSite) => {
+	if (
+		value === null ||
+		(typeof value !== "object" && typeof value !== "function")
+	) {
+		return -1;
+	}
+	const id = loanOf.get(/** @type {EXPECTED_OBJECT} */ (value));
+	return id !== undefined && returnSite.loans.has(id) ? id : -1;
+};
+
+/**
+ * @param {EXPECTED_OBJECT} proxy a borrow handed back
+ * @param {number} id its loan
+ */
+const handBack = (proxy, id) => {
+	loans[id].returned++;
+	loanRegistry.unregister(proxy);
+};
+
+/**
+ * A borrowing function returns: a borrow it hands back becomes the caller's,
+ * but only through a lifetime it named or elided — else E0106 — and a closure
+ * holding a borrow it does not name is E0700.
+ * @template T
+ * @param {T} value what is returned
+ * @param {number} id the function
+ * @param {unknown[]} captured the borrowed parameters a returned closure holds without naming them
+ * @returns {T} `value` itself
+ */
+const returned = (value, id, captured) => {
+	const returnSite = returnSites[id];
+	const loan = ownLoanOf(value, returnSite);
+	if (loan !== -1) {
+		handBack(
+			/** @type {EXPECTED_OBJECT} */ (/** @type {unknown} */ (value)),
+			loan
+		);
+		if (!returnSite.allowed.has(loan)) returnSite.unnamed++;
+	}
+	let captures = false;
+	for (const parameter of captured) {
+		const held = ownLoanOf(parameter, returnSite);
+		if (held === -1) continue;
+		captures = true;
+		handBack(/** @type {EXPECTED_OBJECT} */ (parameter), held);
+	}
+	if (captures) returnSite.captures++;
+	return value;
+};
+
 /** @type {Binding[]} */
 const bindings = [];
 
@@ -1215,7 +1321,7 @@ const borrow = (value, id, frame) => {
 	lentBy.set(lent, loan.kind === "borrow" ? SHARED : MUTABLE);
 	loanOf.set(lent, id);
 	loan.lent++;
-	loanRegistry.register(lent, id);
+	loanRegistry.register(lent, id, lent);
 	return /** @type {T} */ (lent);
 };
 
@@ -1242,6 +1348,7 @@ const take = (value, id) => {
 		recordConflict(loan, "E0507");
 		// Refused, so it cannot also be kept.
 		loans[/** @type {number} */ (loanOf.get(object))].movedOut++;
+		loanRegistry.unregister(object);
 	} else if (live !== undefined && live.shared + live.mutable > 0) {
 		recordConflict(loan, "E0505");
 	}
@@ -1359,7 +1466,9 @@ const checkpoint = () => ({
 	usesAfterMove: movables.map((movable) => movable.usesAfterMove),
 	fromReference: fieldMoves.map((move) => move.fromReference),
 	iterationChanges: iterations.map((iteration) => iteration.changes),
-	borrowConflicts: borrows.map((borrow) => borrow.conflicts)
+	borrowConflicts: borrows.map((borrow) => borrow.conflicts),
+	unnamedReturns: returnSites.map((returnSite) => returnSite.unnamed),
+	capturingReturns: returnSites.map((returnSite) => returnSite.captures)
 });
 
 /**
@@ -1420,7 +1529,7 @@ const violations = (baseline, stage) => {
 					objects: loan.conflicts
 				});
 			}
-			const kept = loan.lent - loan.released - loan.movedOut;
+			const kept = keptOf(loan);
 			if (
 				loan.kind !== "move" &&
 				loan.kind !== "once" &&
@@ -1471,6 +1580,31 @@ const violations = (baseline, stage) => {
 					iteration,
 					rule: "mutated while iterated",
 					objects: changes
+				});
+			}
+		}
+		for (const [id, returnSite] of returnSites.entries()) {
+			const unnamed = returnSite.unnamed - (baseline.unnamedReturns[id] || 0);
+			if (unnamed > 0) {
+				found.push({
+					site: null,
+					binding: null,
+					loan: null,
+					returnSite,
+					rule: "returned borrow without lifetime",
+					objects: unnamed
+				});
+			}
+			const captures =
+				returnSite.captures - (baseline.capturingReturns[id] || 0);
+			if (captures > 0) {
+				found.push({
+					site: null,
+					binding: null,
+					loan: null,
+					returnSite,
+					rule: "closure captures borrow",
+					objects: captures
 				});
 			}
 		}
@@ -1542,7 +1676,7 @@ const violations = (baseline, stage) => {
 				continue;
 			}
 			if (baseline.loans[id] > 0 || loan.calls === 0) continue;
-			const kept = loan.lent - loan.released;
+			const kept = keptOf(loan);
 			if (kept > 0) {
 				found.push({
 					site: null,
@@ -1579,7 +1713,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -1592,7 +1726,8 @@ const entryOf = (violation) =>
 	violation.movable ||
 	violation.fieldMove ||
 	violation.iteration ||
-	violation.borrow;
+	violation.borrow ||
+	violation.returnSite;
 
 /**
  * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
@@ -1610,7 +1745,7 @@ const audit = async (owner) => {
 	}
 	await settle();
 	const afterRun = alive();
-	const keptAfterRun = loans.map((loan) => loan.lent - loan.released);
+	const keptAfterRun = loans.map(keptOf);
 	const found = violations(baseline, "run");
 	/** @type {number[] | null} */
 	let afterDispose = null;
@@ -1620,7 +1755,7 @@ const audit = async (owner) => {
 		owner.dispose();
 		await settle();
 		afterDispose = alive();
-		keptAfterDispose = loans.map((loan) => loan.lent - loan.released);
+		keptAfterDispose = loans.map(keptOf);
 		found.push(...violations(baseline, "disposed"));
 	} else {
 		found.push(...violations(baseline, "end"));
@@ -1728,7 +1863,9 @@ const formatAudit = (result) => {
 						? "loop"
 						: violation.borrow
 							? "borrow"
-							: "site",
+							: violation.returnSite
+								? "function"
+								: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -1792,7 +1929,14 @@ const formatAudit = (result) => {
 					} else if (loan.kind === "move" || loan.kind === "once") {
 						verdict = keptAtEnd > 0 ? "owned" : "released";
 					} else {
-						verdict = kept > 0 ? "outlives call" : "ended";
+						verdict =
+							kept > 0
+								? "outlives call"
+								: loan.returned > 0
+									? "handed back"
+									: loan.movedOut > 0
+										? "moved out"
+										: "ended";
 					}
 					return [
 						`${where(loan)} ${loan.callee}`,
@@ -1886,6 +2030,7 @@ const RUST_CODES = {
 	"use after move": "E0382",
 	"called more than once": "E0382",
 	"reassigned immutable": "E0384",
+	"closure captures borrow": "E0700",
 	"move out of reference": "E0507",
 	"mutated while iterated": "E0502",
 	"kept borrow": "E0521",
@@ -1905,6 +2050,14 @@ const rustCodes = (violation) => {
 	if (violation.rule === "conflicting borrow" && violation.loan) {
 		return [...violation.loan.conflictCodes].sort();
 	}
+	if (
+		violation.rule === "returned borrow without lifetime" &&
+		violation.returnSite
+	) {
+		return violation.returnSite.code === null
+			? []
+			: [violation.returnSite.code];
+	}
 	if (violation.rule === "mutated while borrowed" && violation.borrow) {
 		return [...violation.borrow.codes].sort();
 	}
@@ -1917,15 +2070,23 @@ const rustCodes = (violation) => {
 
 /**
  * @param {AuditResult & { file: string | null }} result what to read; `file` limits it to one file, or to a directory when it ends in `/`
- * @returns {RustCode[]} every code rustc would report for its violations, sorted
+ * @returns {(RustCode | "uncoded")[]} every code rustc would report for its violations, sorted, with `uncoded` for an error it reports without one
  */
 const rustCodesOf = (result) => {
-	/** @type {Set<RustCode>} */
+	/** @type {Set<RustCode | "uncoded">} */
 	const codes = new Set();
 	for (const violation of result.violations) {
 		const entry = entryOf(violation);
 		if (!entry || !inFileScope(result.file, entry.file)) continue;
 		for (const code of rustCodes(violation)) codes.add(code);
+		// An error rustc gives without a code, unlike a leak, which is none.
+		if (
+			violation.rule === "returned borrow without lifetime" &&
+			violation.returnSite &&
+			violation.returnSite.code === null
+		) {
+			codes.add("uncoded");
+		}
 	}
 	return [...codes].sort();
 };
@@ -1949,9 +2110,28 @@ const describeViolation = ({
 	fieldMove,
 	iteration,
 	borrow,
+	returnSite,
 	rule,
 	objects
 }) => {
+	if (returnSite) {
+		const callee = `\`${returnSite.callee}\``;
+		if (rule === "closure captures borrow") {
+			return `${callee} returned a closure holding a parameter it only borrowed, ${plural(
+				objects,
+				"time"
+			)}; name that parameter's lifetime on \`@returns\` (\`@borrow p 'a\`, \`@returns 'a\`) — Rust's \`impl Fn() + 'a\``;
+		}
+		return returnSite.code === null
+			? `${callee} handed back a parameter it only borrowed, ${plural(
+					objects,
+					"time"
+				)}, but a method's result borrows from \`this\`; name the parameter's lifetime on \`@returns\` (\`@borrow p 'a\`, \`@returns 'a\`)`
+			: `${callee} handed back one of its borrowed parameters, ${plural(
+					objects,
+					"time"
+				)}, but with several none is implied; name the one it borrows from on \`@returns\` (\`@borrow p 'a\`, \`@returns 'a\`)`;
+	}
 	if (borrow) {
 		const by = [...borrow.by].map((what) => `\`${what}\``).join(", ");
 		return `\`${borrow.name}\` borrows \`${
@@ -2223,6 +2403,7 @@ module.exports = {
 	defineIteration,
 	defineLoan,
 	defineMovable,
+	defineReturn,
 	defineSite,
 	enter,
 	evaluate,
@@ -2242,6 +2423,7 @@ module.exports = {
 	onceSite,
 	pass,
 	rebound,
+	returned,
 	rustCodes,
 	rustCodesOf,
 	settle,

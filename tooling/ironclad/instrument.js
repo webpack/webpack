@@ -627,6 +627,29 @@ const resolveBindings = (code, comments, analysis, facts, file) => {
 /** @typedef {Scope["variables"][number]} Variable */
 
 /**
+ * @param {ScopeAnalysis} analysis its scopes, every binding's references recorded
+ * @param {ProgramFacts} facts what the first pass read off the tree
+ * @returns {Map<number, number[]>} where each parameter is referenced, by where it is declared
+ */
+const resolveParameterReferences = (analysis, facts) => {
+	/** @type {Map<number, number[]>} */
+	const references = new Map();
+	for (const scope of scopesOf(analysis.globalScope)) {
+		for (const variable of scope.variables) {
+			if (variable.identifiers.length === 0) continue;
+			const start = variable.identifiers[0].start;
+			const declared = facts.declared.get(start);
+			if (declared === undefined || declared.kind !== "parameter") continue;
+			references.set(
+				start,
+				variable.references.map((reference) => reference.identifier.start)
+			);
+		}
+	}
+	return references;
+};
+
+/**
  * A `/** @b *\/` borrow lives until the last use of its binding, as Rust's
  * non-lexical lifetimes do, and through the end of any loop that uses it again.
  * Each reference to the owner meanwhile is where a write could conflict.
@@ -937,7 +960,13 @@ const transform = (code, file) => {
 	let moves;
 	/** @type {Map<number, { id: number, path: string }>} */
 	let borrowed;
+	/** @type {Map<number, number[]>} */
+	let parameterReferences;
 	try {
+		parameterReferences = resolveParameterReferences(
+			/** @type {ScopeAnalysis} */ (analysis),
+			facts
+		);
 		borrowed = resolveBorrows(
 			code,
 			/** @type {ScopeAnalysis} */ (analysis),
@@ -954,6 +983,7 @@ const transform = (code, file) => {
 	} catch (_err) {
 		// What scope analysis cannot read is still instrumented, without bindings.
 		borrowed = new Map();
+		parameterReferences = new Map();
 		bindingOf = new Map();
 		moves = {
 			moves: new Map(),
@@ -1106,6 +1136,43 @@ const transform = (code, file) => {
 		surround(site, node, `${RUNTIME_GLOBAL}.${wrapper}(`, `, ${id})`);
 	};
 
+	/** @type {Map<number, { id: number, parameters: { id: number, identifier: number, named: boolean }[] }>} */
+	const returnsOf = new Map();
+	/**
+	 * The wrapper a returned value of a borrowing function goes through, naming
+	 * the borrowed parameters a returned closure captures without their lifetime.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} functionStart where the returning function starts
+	 * @param {number} value what is returned
+	 * @returns {{ open: string, close: string } | null} the wrapper, or null when the function borrows nothing
+	 */
+	const returnHook = (site, functionStart, value) => {
+		const returns = returnsOf.get(functionStart);
+		if (returns === undefined) return null;
+		const type = site.type(value);
+		/** @type {string[]} */
+		const captured = [];
+		if (
+			type === NodeType.ArrowFunctionExpression ||
+			type === NodeType.FunctionExpression
+		) {
+			const start = site.start(value);
+			const end = site.end(value);
+			for (const parameter of returns.parameters) {
+				if (parameter.named) continue;
+				const references =
+					parameterReferences.get(site.start(parameter.identifier)) || [];
+				if (references.some((at) => at >= start && at < end)) {
+					captured.push(site.name(parameter.identifier));
+				}
+			}
+		}
+		return {
+			open: `${RUNTIME_GLOBAL}.returned(`,
+			close: `, ${returns.id}, [${captured.join(", ")}])`
+		};
+	};
+
 	/**
 	 * Rebinds every parameter to what its JSDoc says it is — borrowed, or taken
 	 * by value — first thing in its body.
@@ -1152,6 +1219,8 @@ const transform = (code, file) => {
 		/** @type {string[]} */
 		const statements = [];
 		let borrows = false;
+		/** @type {{ id: number, identifier: number, named: boolean }[]} */
+		const borrowedParameters = [];
 		for (const identifier of identifiers) {
 			const name = site.name(identifier);
 			const explicit = declared.get(name);
@@ -1185,10 +1254,42 @@ const transform = (code, file) => {
 				);
 			} else {
 				borrows = true;
+				borrowedParameters.push({
+					id,
+					identifier,
+					named:
+						lifetime !== null &&
+						(lifetime === STATIC_LIFETIME || returnLifetimes.has(lifetime))
+				});
 				statements.push(
 					`${name} = ${RUNTIME_GLOBAL}.borrow(${name}, ${id}, ${CALL_FRAME});`
 				);
 			}
+		}
+		if (borrowedParameters.length > 0) {
+			// Rust's elision: one borrowed input lends its lifetime to the output,
+			// unless a method's `&self` does; otherwise it has to be named.
+			const method =
+				site.type() === NodeType.FunctionExpression && isMethodBody(site);
+			const elided =
+				!method && borrowedParameters.length === 1
+					? borrowedParameters[0].id
+					: -1;
+			const location = locationOf(site);
+			returnsOf.set(site.start(), {
+				id: runtime.defineReturn({
+					allowed: borrowedParameters
+						.filter((parameter) => parameter.named || parameter.id === elided)
+						.map((parameter) => parameter.id),
+					callee: functionName(site),
+					code: method ? null : "E0106",
+					column: location.column + 1,
+					file,
+					line: location.line,
+					loans: borrowedParameters.map((parameter) => parameter.id)
+				}),
+				parameters: borrowedParameters
+			});
 		}
 		// A parameter that is moved out of owns its argument from entry.
 		for (const identifier of identifiers) {
@@ -1252,17 +1353,20 @@ const transform = (code, file) => {
 			return;
 		}
 		// `x => expr` becomes `x => { … try { return (expr); } finally { … } }`.
+		const handedBack = returnHook(site, site.start(), body);
 		insertions.push({
 			depth: innerDepth,
 			open: true,
 			position: arrowEnd(code, site),
-			text: ` { ${prologue} return (`
+			text: ` { ${prologue} return ${handedBack ? handedBack.open : ""}(`
 		});
 		insertions.push({
 			depth: innerDepth,
 			open: false,
 			position: site.end(),
-			text: borrows ? `); ${epilogue} }` : "); }"
+			text: `)${handedBack ? handedBack.close : ""}; ${
+				borrows ? `${epilogue} ` : ""
+			}}`
 		});
 	};
 
@@ -1379,6 +1483,25 @@ const transform = (code, file) => {
 		},
 		[NodeType.FunctionDeclaration]: (site) => {
 			lendParameters(site, ++depth);
+		},
+		[NodeType.ReturnStatement]: (site) => {
+			const value = child(site, site.node, Field.argument);
+			if (value === 0) return;
+			for (let level = 0; ; level++) {
+				const ancestor = site.ancestor(level);
+				if (!ancestor) return;
+				const type = site.type(ancestor);
+				if (
+					type !== NodeType.FunctionDeclaration &&
+					type !== NodeType.FunctionExpression &&
+					type !== NodeType.ArrowFunctionExpression
+				) {
+					continue;
+				}
+				const hook = returnHook(site, site.start(ancestor), value);
+				if (hook !== null) surround(site, value, hook.open, hook.close);
+				return;
+			}
 		},
 		[NodeType.MemberExpression]: (site) => {
 			const member = site.node;

@@ -42,6 +42,8 @@ writes it; a leak has none, since safe Rust may leak:
 | move out of reference                                   | E0507                                                                                                                  |
 | mutated while iterated                                  | E0502                                                                                                                  |
 | mutated while borrowed                                  | E0502 a writing method, E0506 an assignment                                                                            |
+| returned borrow without lifetime                        | E0106; none for a method's, as rustc gives none                                                                        |
+| closure captures borrow                                 | E0700                                                                                                                  |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
 | … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                  |
