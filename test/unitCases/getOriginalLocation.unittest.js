@@ -62,10 +62,26 @@ describe("getOriginalLocation", () => {
 		).toEqual({ start: { line: 4, column: 4 }, end: { line: 4 } });
 	});
 
+	it("keeps a location in an unmapped span after a mapped one", () => {
+		const loaderAdded = moduleWith(
+			// cspell:disable-next-line
+			new SourceMapSource(generated, "x", { ...map, mappings: "AAEA,I" })
+		);
+		const afterSpan = { start: { line: 1, column: 4 } };
+		expect(getOriginalLocation(loaderAdded, afterSpan)).toBe(afterSpan);
+		expect(
+			getOriginalLocation(loaderAdded, { start: { line: 1, column: 3 } })
+		).toEqual({ start: { line: 3, column: 3 } });
+	});
+
 	it("keeps a location whose start has no mapping", () => {
 		const beforeSegment = { start: { line: 2, column: 1 } };
 		const unmappedLine = { start: { line: 3, column: 0 } };
 		const pastTheEnd = { start: { line: 9, column: 0 } };
+		const unmappedLineOnly = { start: { line: 3 } };
+		expect(getOriginalLocation(mapped, unmappedLineOnly)).toBe(
+			unmappedLineOnly
+		);
 		expect(getOriginalLocation(mapped, beforeSegment)).toBe(beforeSegment);
 		expect(getOriginalLocation(mapped, unmappedLine)).toBe(unmappedLine);
 		expect(getOriginalLocation(mapped, pastTheEnd)).toBe(pastTheEnd);
