@@ -158,6 +158,7 @@
 
 [wasm-simple](./wasm-simple) example demonstrating simple import from a WebAssembly module
 [wasm-complex](./wasm-complex) example demonstrating top-level await and import of WebAssembly text format with wast-loader
+[wasm-shared-memory](./wasm-shared-memory) example demonstrating a shared `WebAssembly.Memory` exported from JavaScript and used by a worker
 
 ## Web Worker
 
