@@ -313,7 +313,7 @@ describeOnNode("ironclad/lifetimes", () => {
 
 	const CASES = path.join(__dirname, "../../ironcladCases");
 
-	/** @typedef {import("../tooling/ironclad/runtime").Owner} Fixture */
+	/** @typedef {import("../../../tooling/ironclad/runtime").Owner} Fixture */
 
 	/** @type {Map<string, { exports: EXPECTED_ANY }>} */
 	const loadedModules = new Map();
@@ -366,7 +366,9 @@ describeOnNode("ironclad/lifetimes", () => {
 			matchKindSnapshot(
 				path.join(CASES, name),
 				"ironclad",
-				`${ironcladRuntime.formatProblems(scoped) || "no problems"}\n\n--details\n${ironcladRuntime.formatAudit(scoped)}`
+				`${
+					ironcladRuntime.formatProblems(scoped) || "no problems"
+				}\n\n--details\n${ironcladRuntime.formatAudit(scoped)}`
 			);
 		});
 	}
