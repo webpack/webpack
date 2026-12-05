@@ -52,12 +52,14 @@ const createData = (overrides = {}) => ({
 
 /**
  * @param {Record<string, (args: CloneableValue[]) => CloneableValue>=} handlers main-thread handlers
- * @returns {{ context: LoaderContext, calls: [string, CloneableValue[]][] }} the RPC context and what it received
+ * @returns {{ context: LoaderContext, calls: [string, CloneableValue[]][], emitted: [string, string][] }} the RPC context, what it received and the files emitted
  */
 const createContext = (handlers = {}) => {
 	/** @type {[string, CloneableValue[]][]} */
 	const calls = [];
 	// Plain stand-ins for webpack's objects: the server only reads and writes keys
+	/** @type {[string, string][]} */
+	const emitted = [];
 	const roots = {
 		module: { buildMeta: {} },
 		compilation: {
@@ -69,6 +71,9 @@ const createContext = (handlers = {}) => {
 		compiler: { hooks: { done: { tap: () => {} } } },
 		// What a plugin put on the main-thread loader context
 		loaderContext: {
+			emitFile: (/** @type {string} */ name, /** @type {string} */ content) => {
+				emitted.push([name, content]);
+			},
 			pluginFn: () => "from-main",
 			[Symbol("plugin-api")]: () => "symbol-from-main"
 		}
@@ -104,7 +109,8 @@ const createContext = (handlers = {}) => {
 				);
 			}
 		},
-		calls
+		calls,
+		emitted
 	};
 };
 
@@ -292,6 +298,33 @@ describe("loader.worker", () => {
 				})
 			)
 		).rejects.toThrow(/ENOENT/);
+	});
+
+	it("reads a path with a scheme through the main thread", async () => {
+		const { context, calls } = createContext({
+			// what a structured clone of a Buffer arrives as
+			readResource: () => new Uint8Array(Buffer.from("module.exports = 1;"))
+		});
+		const result = await runLoaders(
+			context,
+			createData({ resource: "virtual:value", resourcePath: "virtual:value" })
+		);
+
+		expect(firstCall(calls, "readResource")).toEqual(["virtual:value"]);
+		expect(result.result && Buffer.isBuffer(result.result[0])).toBe(true);
+		expect(firstValue(result)).toBe("module.exports = 1;");
+	});
+
+	it("emits files on the main-thread module", async () => {
+		const { context, emitted } = createContext();
+		await runLoaders(
+			context,
+			createData({
+				loaders: [{ loader: path.join(FIXTURE, "emit.js"), options: undefined }]
+			})
+		);
+
+		expect(emitted).toEqual([["asset.txt", "content"]]);
 	});
 
 	it("rejects with the worker prefix when a loader throws", async () => {
