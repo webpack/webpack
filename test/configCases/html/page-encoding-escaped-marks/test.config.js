@@ -1,7 +1,7 @@
 "use strict";
 
 module.exports = {
-	findBundle() {
-		return ["test.js"];
+	findBundle(i) {
+		return [i ? "min/test.js" : "test.js"];
 	}
 };

@@ -15,6 +15,12 @@ it("should patch the head of a page that marks only some scripts", (done) => {
 			);
 			expect(meta).toHaveLength(1);
 			expect(meta[0].getAttribute("content")).toBe("v2");
+			// a script's body is compared as written, only its start tag loosely
+			const notes = document.head.children.filter(
+				(element) => element.getAttribute("id") === "note"
+			);
+			expect(notes).toHaveLength(1);
+			expect(notes[0].textContent).toBe("");
 			done();
 		})
 	);
