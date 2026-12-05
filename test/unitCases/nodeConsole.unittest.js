@@ -111,6 +111,30 @@ describe("nodeConsole", () => {
 		expect(written().slice(before)).toBe(CLEAR_LINE);
 	});
 
+	it("keeps nothing per compiler once its status is cleared", () => {
+		const gc = /** @type {() => void} */ (globalThis.gc);
+		const stream = /** @type {Parameters<typeof nodeConsole>[0]["stream"]} */ (
+			/** @type {unknown} */ ({ write: () => true, columns: 80 })
+		);
+		gc();
+		const before = process.memoryUsage().heapUsed;
+		for (let i = 0; i < 100000; i++) {
+			const status = /** @type {NonNullable<LoggerConsole["status"]>} */ (
+				nodeConsole({
+					colors: false,
+					appendOnly: false,
+					stream,
+					// Only a key for the status state, as a closed compiler is.
+					compiler: /** @type {Compiler} */ (/** @type {unknown} */ ({}))
+				}).status
+			);
+			status("[MyPlugin] working");
+			status();
+		}
+		gc();
+		expect(process.memoryUsage().heapUsed - before).toBeLessThan(1024 * 1024);
+	});
+
 	it("appends a status as a marked line when append-only", () => {
 		const { console, written } = open(true);
 		/** @type {NonNullable<LoggerConsole["status"]>} */ (console.status)(
