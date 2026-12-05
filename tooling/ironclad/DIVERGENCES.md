@@ -34,6 +34,21 @@ In order:
 3. **Rows 14–16**: narrow the runtime limits — a `@borrow` proxy breaking `===`, class
    instances lent unchecked, calls inside `?.` left unwrapped.
 4. **A pull request**, when wanted: a `feat/…` branch, a changeset and the PR template.
+5. **Coverage of the instrumentation**: we patch runtime code, so report what was
+   handled. Per file and in total: lines, statements, functions, bindings,
+   allocation sites and borrows instrumented, then how many of each ran. A
+   check that never ran proves nothing, so the report must show it.
+6. **Drop at scope end**: Rust drops a binding when its scope ends. Set every
+   binding to `undefined` at the end of its scope: function, block, method,
+   loop body, `catch`. A throw in the run then means a bug in this tool, because
+   a use after the scope ends is E0597 or E0373 and must be reported first.
+   Open points:
+   - A `const` cannot be reassigned, so it needs another way to drop.
+   - A closure that escapes keeps the binding: drop only bindings the analysis
+     says nothing captures.
+   - Generators and `async` functions pause mid-scope, so drop at the real end
+     only.
+   - `var` and function declarations are function-scoped.
 
 Real build: `node tooling/ironclad/instrument.js --run <entry> --include lib`; the
 bundle it emits must stay byte-identical to an uninstrumented build. Tests:
