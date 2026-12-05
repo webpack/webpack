@@ -1,6 +1,6 @@
 "use strict";
 
-const { parseProgram } = require("../../../lib/javascript/syntax-parser");
+const { parseProgram } = require("../../../lib/javascript/syntax").parser;
 const instrument = require("../../../tooling/ironclad/instrument");
 const ironcladRuntime = require("../../../tooling/ironclad/runtime");
 

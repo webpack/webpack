@@ -1,5 +1,5 @@
 /*
-	MIT License http://www.opensource.org/licenses/mit-license.php
+	MIT License https://www.opensource.org/licenses/mit-license.php
 	Author Alexander Akait @alexander-akait
 */
 
@@ -109,7 +109,7 @@
  * `FinalizationRegistry` is declared in an ES2021 lib this repository's
  * `tsconfig` does not include, so it is read off the global.
  * @typedef {object} Registry
- * @property {(target: object, held: number) => void} register
+ * @property {(target: EXPECTED_OBJECT, held: number) => void} register
  */
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597"} RustCode the rustc error code a rule matches */
@@ -118,7 +118,7 @@
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
- * @typedef {{ target: object, mutable: boolean }[]} CallFrame
+ * @typedef {{ target: EXPECTED_OBJECT, mutable: boolean }[]} CallFrame
  */
 
 /**
@@ -126,8 +126,8 @@
  * @property {Site | null} site allocation site that breaks the rule
  * @property {Loan | null} loan borrowed parameter that breaks the rule
  * @property {Binding | null} binding immutable binding that breaks the rule
- * @property {Movable | null} [movable] binding used after its value moved
- * @property {FieldMove | null} [fieldMove] place a value is moved out of a reference
+ * @property {(Movable | null)=} movable binding used after its value moved
+ * @property {(FieldMove | null)=} fieldMove place a value is moved out of a reference
  * @property {Rule} rule the Rust rule broken
  * @property {number} objects how many objects break it
  */
@@ -169,9 +169,7 @@ const loans = [];
 
 const Registry =
 	/**
-	 * @type {{
-	 *   FinalizationRegistry: new (onFinalize: (held: number) => void) => Registry
-	 * }}
+	 * @type {{ FinalizationRegistry: new (onFinalize: (held: number) => void) => Registry }}
 	 */
 	(/** @type {unknown} */ (globalThis)).FinalizationRegistry;
 
@@ -191,12 +189,12 @@ const loanRegistry = new Registry((id) => {
 const SHARED = "shared";
 const MUTABLE = "mutable";
 /** @typedef {{ shared: number, mutable: number }} LiveBorrows */
-/** @type {WeakMap<object, LiveBorrows>} live borrows per original object */
+/** @type {WeakMap<EXPECTED_OBJECT, LiveBorrows>} live borrows per original object */
 const liveBorrows = new WeakMap();
-/** @type {WeakMap<object, typeof SHARED | typeof MUTABLE>} which kind of borrow handed out each proxy */
+/** @type {WeakMap<EXPECTED_OBJECT, typeof SHARED | typeof MUTABLE>} which kind of borrow handed out each proxy */
 const lentBy = new WeakMap();
 // The loan each borrowed proxy belongs to.
-/** @type {WeakMap<object, number>} */
+/** @type {WeakMap<EXPECTED_OBJECT, number>} */
 const loanOf = new WeakMap();
 
 /**
@@ -262,10 +260,10 @@ const defineLoan = (descriptor) => {
 const track = (value, id) => {
 	const site = sites[id];
 	site.allocated++;
-	registry.register(/** @type {object} */ (value), id);
+	registry.register(/** @type {EXPECTED_OBJECT} */ (value), id);
 	if (evaluating > 0) {
 		site.loadAllocated++;
-		loadRegistry.register(/** @type {object} */ (value), id);
+		loadRegistry.register(/** @type {EXPECTED_OBJECT} */ (value), id);
 	}
 	return value;
 };
@@ -344,14 +342,14 @@ const ARRAY_MUTATORS = new Set([
  * A proxy handler that sees every write — assignment, `delete`, prototype
  * change, or a built-in's writing method — at any depth: what is reached
  * through the proxy comes back behind a proxy of the same handler.
- * @param {(target: object, method: boolean) => void} recordWrite called with the object written to, and whether a method wrote it
- * @param {(child: object) => void} adoptChild called once for each nested proxy handed out
- * @returns {ProxyHandler<object>} the handler
+ * @param {(target: EXPECTED_OBJECT, method: boolean) => void} recordWrite called with the object written to, and whether a method wrote it
+ * @param {(child: EXPECTED_OBJECT) => void} adoptChild called once for each nested proxy handed out
+ * @returns {ProxyHandler<EXPECTED_OBJECT>} the handler
  */
 const createRecordingHandler = (recordWrite, adoptChild) => {
-	/** @type {WeakMap<object, object>} */
+	/** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT>} */
 	const lentChildren = new WeakMap();
-	/** @type {WeakMap<object, Map<string | symbol, unknown>>} */
+	/** @type {WeakMap<EXPECTED_OBJECT, Map<string | symbol, unknown>>} */
 	const boundMethods = new WeakMap();
 
 	/**
@@ -361,7 +359,9 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 	 */
 	const lendChild = (value) => {
 		if (lendKind(value) === null) return value;
-		const object = /** @type {object} */ (/** @type {unknown} */ (value));
+		const object = /** @type {EXPECTED_OBJECT} */ (
+			/** @type {unknown} */ (value)
+		);
 		let child = lentChildren.get(object);
 		if (child === undefined) {
 			child = new Proxy(object, handler);
@@ -374,11 +374,11 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 	/**
 	 * A built-in's methods need the real object as `this`, so they are bound to
 	 * it; mutating ones record the write, and a `Map`'s values come back lent.
-	 * @param {object} target the collection
+	 * @param {EXPECTED_OBJECT} target the collection
 	 * @param {Exclude<LendKind, "plain">} kind which built-in it is
 	 * @param {string | symbol} key method name
 	 * @param {(...args: unknown[]) => unknown} method the method
-	 * @param {object} receiver the proxy
+	 * @param {EXPECTED_OBJECT} receiver the proxy
 	 * @returns {(...args: unknown[]) => unknown} what the borrower calls instead
 	 */
 	const bindMethod = (target, kind, key, method, receiver) => {
@@ -389,14 +389,14 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 				return method.apply(target, args);
 			};
 		}
-		if (kind === "map" || kind === "weakMap") {
-			if (key === "get") return (mapKey) => lendChild(map.get(mapKey));
+		if ((kind === "map" || kind === "weakMap") && key === "get") {
+			return (mapKey) => lendChild(map.get(mapKey));
 		}
 		if (kind === "map") {
 			if (key === "forEach") {
 				return (callback, thisArg) => {
 					const visit =
-						/** @type {(value: unknown, key: unknown, map: object) => void} */ (
+						/** @type {(value: unknown, key: unknown, map: EXPECTED_OBJECT) => void} */ (
 							callback
 						);
 					for (const [entryKey, value] of map) {
@@ -420,7 +420,7 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
 		return (...args) => method.apply(target, args);
 	};
 
-	/** @type {ProxyHandler<object>} */
+	/** @type {ProxyHandler<EXPECTED_OBJECT>} */
 	const handler = {
 		get(target, key, receiver) {
 			const kind = lendKind(target);
@@ -491,7 +491,7 @@ const createRecordingHandler = (recordWrite, adoptChild) => {
  * One handler per call, shared by the argument and everything reached through
  * it, so a borrow is as deep as Rust's.
  * @param {number} id the loan
- * @returns {ProxyHandler<object>} handler lending `target` for one call
+ * @returns {ProxyHandler<EXPECTED_OBJECT>} handler lending `target` for one call
  */
 const createLoanHandler = (id) => {
 	const loan = loans[id];
@@ -533,10 +533,10 @@ const movables = [];
 // Which binding owns each value, so a move is judged per value and a function
 // called again starts afresh.
 // Either the binding, or a description of where the value went.
-/** @type {WeakMap<object, Movable | string>} */
+/** @type {WeakMap<EXPECTED_OBJECT, Movable | string>} */
 const owners = new WeakMap();
 // Where a value went into a callee, which the callee's own binding then claims.
-/** @type {WeakMap<object, string>} */
+/** @type {WeakMap<EXPECTED_OBJECT, string>} */
 const movedInto = new WeakMap();
 
 /**
@@ -558,7 +558,7 @@ const defineMovable = (descriptor) => {
 
 /**
  * @param {unknown} value a value
- * @returns {value is object} whether Rust would move it: primitives and functions are `Copy`
+ * @returns {value is EXPECTED_OBJECT} whether Rust would move it: primitives and functions are `Copy`
  */
 const isMoved = (value) => value !== null && typeof value === "object";
 
@@ -647,7 +647,7 @@ const pass = (value, id) => {
 /** @type {FieldMove[]} */
 const fieldMoves = [];
 // The member paths moved out of each value, and where each went.
-/** @type {WeakMap<object, Map<string, string>>} */
+/** @type {WeakMap<EXPECTED_OBJECT, Map<string, string>>} */
 const movedPaths = new WeakMap();
 
 /**
@@ -914,7 +914,7 @@ const leave = (frame) => {
  * Rust's aliasing rule: an object borrowed mutably is borrowed by no one else,
  * and one borrowed shared is borrowed mutably by no one. Passing on a proxy one
  * already holds is a reborrow, which only a mutable holder may make mutable.
- * @param {object} value the argument
+ * @param {EXPECTED_OBJECT} value the argument
  * @param {Loan} loan the borrow being taken
  * @param {CallFrame} frame the call taking it
  */
@@ -941,8 +941,9 @@ const checkAliasing = (value, loan, frame) => {
 		live = { shared: 0, mutable: 0 };
 		liveBorrows.set(value, live);
 	}
-	if (live.mutable > 0 && mutable) recordConflict(loan, "E0499");
-	else if (live.mutable > 0 || (mutable && live.shared > 0)) {
+	if (live.mutable > 0 && mutable) {
+		recordConflict(loan, "E0499");
+	} else if (live.mutable > 0 || (mutable && live.shared > 0)) {
 		recordConflict(loan, "E0502");
 	}
 	if (mutable) live.mutable++;
@@ -974,7 +975,9 @@ const borrow = (value, id, frame) => {
 	loan.calls++;
 	if (value === null) return value;
 	if (typeof value !== "object" && typeof value !== "function") return value;
-	const object = /** @type {object} */ (/** @type {unknown} */ (value));
+	const object = /** @type {EXPECTED_OBJECT} */ (
+		/** @type {unknown} */ (value)
+	);
 	checkAliasing(object, loan, frame);
 	// Calling through a proxy needs no internal slot, so callbacks can be lent.
 	if (typeof value !== "function" && lendKind(value) === null) {
@@ -1003,7 +1006,9 @@ const take = (value, id) => {
 	loan.calls++;
 	if (value === null) return value;
 	if (typeof value !== "object" && typeof value !== "function") return value;
-	const object = /** @type {object} */ (/** @type {unknown} */ (value));
+	const object = /** @type {EXPECTED_OBJECT} */ (
+		/** @type {unknown} */ (value)
+	);
 	const live = liveBorrows.get(object);
 	// Out from behind a reference, or while a borrow of it is live.
 	if (lentBy.has(object)) {
@@ -1030,9 +1035,9 @@ const take = (value, id) => {
 };
 
 /**
- * @param {Function} fn the function to hand out
+ * @param {(...args: EXPECTED_ANY[]) => EXPECTED_ANY} fn the function to hand out
  * @param {() => void} recordExtraCall called for every call past the first
- * @returns {Function} a stand-in that counts its calls
+ * @returns {(...args: EXPECTED_ANY[]) => EXPECTED_ANY} a stand-in that counts its calls
  */
 const countCalls = (fn, recordExtraCall) => {
 	let calls = 0;
@@ -1075,7 +1080,9 @@ const onceSite = (fn, id) =>
 		/** @type {T} */ (
 			/** @type {unknown} */ (
 				countCalls(
-					/** @type {Function} */ (/** @type {unknown} */ (fn)),
+					/** @type {(...args: EXPECTED_ANY[]) => EXPECTED_ANY} */ (
+						/** @type {unknown} */ (fn)
+					),
 					() => {
 						sites[id].extraCalls++;
 					}
@@ -1468,9 +1475,13 @@ const formatAudit = (result) => {
 	const lines = [];
 	if (totals.size === 0) lines.push("no violations");
 	for (const [rule, total] of totals) {
-		const objects = `${total.objects} ${total.objects === 1 ? "object" : "objects"}`;
+		const objects = `${total.objects} ${
+			total.objects === 1 ? "object" : "objects"
+		}`;
 		const preposition = total.noun === "parameter" ? "in" : "at";
-		const entries = `${total.entries} ${total.noun}${total.entries === 1 ? "" : "s"}`;
+		const entries = `${total.entries} ${total.noun}${
+			total.entries === 1 ? "" : "s"
+		}`;
 		const codes = [...total.codes].sort().map((code) => `[${code}]`);
 		lines.push(
 			`${[rule, ...codes].join(" ")}: ${objects} ${preposition} ${entries}`
@@ -1504,10 +1515,13 @@ const formatAudit = (result) => {
 					const rules = rulesByEntry.get(loan);
 					/** @type {string} */
 					let verdict;
-					if (rules) verdict = rules.join(", ");
-					else if (loan.kind === "move" || loan.kind === "once")
+					if (rules) {
+						verdict = rules.join(", ");
+					} else if (loan.kind === "move" || loan.kind === "once") {
 						verdict = keptAtEnd > 0 ? "owned" : "released";
-					else verdict = kept > 0 ? "outlives call" : "ended";
+					} else {
+						verdict = kept > 0 ? "outlives call" : "ended";
+					}
 					return [
 						`${where(loan)} ${loan.callee}`,
 						loan.parameter,
@@ -1669,11 +1683,21 @@ const describeViolation = ({
 		const from = fieldMove.fromThis
 			? "`this` is only a reference (`&self`)"
 			: "it is only borrowed";
-		return `\`${fieldMove.destination}\` takes \`${fieldMove.text}\` by value ${plural(objects, "time")}, but ${from}; borrow it instead — \`/** @b */ const ${fieldMove.destination}\` — as Rust's \`&${fieldMove.text.replace(/^this\./, "self.")}\``;
+		return `\`${fieldMove.destination}\` takes \`${
+			fieldMove.text
+		}\` by value ${plural(
+			objects,
+			"time"
+		)}, but ${from}; borrow it instead — \`/** @b */ const ${
+			fieldMove.destination
+		}\` — as Rust's \`&${fieldMove.text.replace(/^this\./, "self.")}\``;
 	}
 	if (movable) {
 		const what = [...movable.destinations].join("; ");
-		return `\`${movable.name}\` was used ${plural(objects, "time")} after ${what}; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving`;
+		return `\`${movable.name}\` was used ${plural(
+			objects,
+			"time"
+		)} after ${what}; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving`;
 	}
 	if (binding) return describeBinding(binding, rule, objects);
 	if (loan) {
@@ -1681,12 +1705,21 @@ const describeViolation = ({
 		const parameter = `\`${loan.parameter}\``;
 		switch (rule) {
 			case "mutated borrow":
-				return `${callee} wrote through ${parameter} in ${plural(objects, "call")}, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing`;
+				return `${callee} wrote through ${parameter} in ${plural(
+					objects,
+					"call"
+				)}, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing`;
 			case "kept borrow":
 			case "kept mutable borrow":
-				return `${callee} kept ${plural(objects, "object")} it only borrowed as ${parameter}; a borrow ends with the call — take it with \`@move\` or let go of it`;
+				return `${callee} kept ${plural(
+					objects,
+					"object"
+				)} it only borrowed as ${parameter}; a borrow ends with the call — take it with \`@move\` or let go of it`;
 			case "called more than once":
-				return `${callee} called ${parameter} ${plural(objects, "extra time")}, but \`@once\` lets it run at most once per call (Rust's \`FnOnce\`)`;
+				return `${callee} called ${parameter} ${plural(
+					objects,
+					"extra time"
+				)}, but \`@once\` lets it run at most once per call (Rust's \`FnOnce\`)`;
 			case "mutable borrow of immutable": {
 				// Rust's `&mut x` needs `let mut x` where `x` is declared.
 				const sources = [...loan.immutableSources]
@@ -1695,17 +1728,44 @@ const describeViolation = ({
 						return `\`${binding.name}\` (${binding.file}:${binding.line})`;
 					})
 					.join(", ");
-				return `${callee} borrowed ${parameter} mutably ${plural(objects, "time")}, but the caller passes ${sources}, declared without \`@mut\`; declare ${loan.immutableSources.size === 1 ? "it" : "them"} \`@mut\`, or borrow with \`@borrow\``;
+				return `${callee} borrowed ${parameter} mutably ${plural(
+					objects,
+					"time"
+				)}, but the caller passes ${sources}, declared without \`@mut\`; declare ${
+					loan.immutableSources.size === 1 ? "it" : "them"
+				} \`@mut\`, or borrow with \`@borrow\``;
 			}
 			case "conflicting borrow":
 				return loan.kind === "move"
-					? `${callee} took ownership of ${parameter} ${plural(objects, "time")} while it was borrowed; a borrowed value cannot be moved`
-					: `${callee} borrowed ${parameter} ${plural(objects, "time")} while a conflicting borrow was live; \`@borrowMut\` must be the only borrow`;
+					? `${callee} took ownership of ${parameter} ${plural(
+							objects,
+							"time"
+						)} while it was borrowed; a borrowed value cannot be moved`
+					: `${callee} borrowed ${parameter} ${plural(
+							objects,
+							"time"
+						)} while a conflicting borrow was live; \`@borrowMut\` must be the only borrow`;
 			case "unreleased move":
 				if (loan.implicit) {
-					return `${plural(objects, "object")} passed to ${callee} as ${parameter} ${objects === 1 ? "is" : "are"} still alive after dispose; an unannotated parameter takes ownership — declare \`@borrow ${loan.parameter}\` if ${callee} only uses it, or release ${objects === 1 ? "it" : "them"}`;
+					return `${plural(
+						objects,
+						"object"
+					)} passed to ${callee} as ${parameter} ${
+						objects === 1 ? "is" : "are"
+					} still alive after dispose; an unannotated parameter takes ownership — declare \`@borrow ${
+						loan.parameter
+					}\` if ${callee} only uses it, or release ${
+						objects === 1 ? "it" : "them"
+					}`;
 				}
-				return `${plural(objects, "object")} moved into ${callee} as ${parameter} ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}, and the caller must not keep ${objects === 1 ? "it" : "them"}`;
+				return `${plural(
+					objects,
+					"object"
+				)} moved into ${callee} as ${parameter} ${
+					objects === 1 ? "is" : "are"
+				} still alive after dispose; the new owner must release ${
+					objects === 1 ? "it" : "them"
+				}, and the caller must not keep ${objects === 1 ? "it" : "them"}`;
 		}
 	}
 	const where = site
@@ -1713,13 +1773,29 @@ const describeViolation = ({
 		: "";
 	switch (rule) {
 		case "leak":
-			return `${plural(objects, "object")} ${where} outlived the run with no owner; release ${objects === 1 ? "it" : "them"}, or mark the value \`@move\` or \`'static\``;
+			return `${plural(
+				objects,
+				"object"
+			)} ${where} outlived the run with no owner; release ${
+				objects === 1 ? "it" : "them"
+			}, or mark the value \`@move\` or \`'static\``;
 		case "unreleased move":
-			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} moved but ${objects === 1 ? "is" : "are"} still alive after dispose; the new owner must release ${objects === 1 ? "it" : "them"}`;
+			return `${plural(objects, "object")} ${where} ${
+				objects === 1 ? "was" : "were"
+			} moved but ${
+				objects === 1 ? "is" : "are"
+			} still alive after dispose; the new owner must release ${
+				objects === 1 ? "it" : "them"
+			}`;
 		case "called more than once":
-			return `a function ${where} was called ${plural(objects, "extra time")}, but \`@once\` lets it run at most once (Rust's \`FnOnce\`)`;
+			return `a function ${where} was called ${plural(
+				objects,
+				"extra time"
+			)}, but \`@once\` lets it run at most once (Rust's \`FnOnce\`)`;
 		case "freed static":
-			return `${plural(objects, "object")} ${where} ${objects === 1 ? "was" : "were"} freed, but \`'static\` must live for the whole program`;
+			return `${plural(objects, "object")} ${where} ${
+				objects === 1 ? "was" : "were"
+			} freed, but \`'static\` must live for the whole program`;
 		default:
 			return rule;
 	}
@@ -1744,11 +1820,26 @@ const describeBinding = (binding, rule, count) => {
 					? `mark it \`/** @mut */ ${binding.name}\` in its pattern`
 					: `declare \`/** @mut */ ${binding.kind} ${binding.name}\``;
 		return binding.kind === "self"
-			? `\`${binding.owner}\` called ${methods}, which ${binding.mutableCalls.size === 1 ? "takes" : "take"} \`&mut self\`, ${plural(count, "time")} through its \`&self\`; add \`@mut this\` to the JSDoc of \`${binding.owner}\``
-			: `\`${binding.name}\` was used to call ${methods}, which ${binding.mutableCalls.size === 1 ? "takes" : "take"} \`&mut self\`, ${plural(count, "time")}, but ${binding.kind === "parameter" ? "a parameter" : "a binding"} is immutable unless it says \`@mut\`; ${fix}`;
+			? `\`${binding.owner}\` called ${methods}, which ${
+					binding.mutableCalls.size === 1 ? "takes" : "take"
+				} \`&mut self\`, ${plural(
+					count,
+					"time"
+				)} through its \`&self\`; add \`@mut this\` to the JSDoc of \`${
+					binding.owner
+				}\``
+			: `\`${binding.name}\` was used to call ${methods}, which ${
+					binding.mutableCalls.size === 1 ? "takes" : "take"
+				} \`&mut self\`, ${plural(count, "time")}, but ${
+					binding.kind === "parameter" ? "a parameter" : "a binding"
+				} is immutable unless it says \`@mut\`; ${fix}`;
 	}
 	if (binding.kind === "self") {
-		return `\`this\` was written through ${plural(count, "time")} in \`${binding.owner}\`, but a method may only write \`this\` as Rust's \`&mut self\`; add \`@mut this\` to the JSDoc of \`${binding.owner}\``;
+		return `\`this\` was written through ${plural(count, "time")} in \`${
+			binding.owner
+		}\`, but a method may only write \`this\` as Rust's \`&mut self\`; add \`@mut this\` to the JSDoc of \`${
+			binding.owner
+		}\``;
 	}
 	const what = binding.kind === "parameter" ? "a parameter" : "a binding";
 	let fix = `declare \`/** @mut */ ${binding.kind} ${binding.name}\``;
@@ -1759,9 +1850,15 @@ const describeBinding = (binding, rule, count) => {
 	}
 	switch (rule) {
 		case "mutated immutable":
-			return `${name} was written through ${plural(count, "time")}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
+			return `${name} was written through ${plural(
+				count,
+				"time"
+			)}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
 		case "reassigned immutable":
-			return `${name} was reassigned ${plural(count, "time")}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
+			return `${name} was reassigned ${plural(
+				count,
+				"time"
+			)}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
 		default:
 			return rule;
 	}
@@ -1825,45 +1922,45 @@ const formatProblems = (result) => {
 };
 
 module.exports = {
-	bindings,
-	called,
-	claim,
-	defineBinding,
-	defineFieldMove,
-	defineMovable,
-	lent,
-	moveField,
-	moveFromThis,
-	moveOut,
-	movables,
-	mutableSelf,
-	once,
-	pass,
-	rustCodes,
-	rustCodesOf,
-	onceSite,
-	mark,
-	rebound,
-	via,
-	wrote,
 	STATIC_LIFETIME,
 	alive,
 	audit,
+	bindings,
 	borrow,
+	called,
 	checkpoint,
+	claim,
+	defineBinding,
+	defineFieldMove,
 	defineLoan,
+	defineMovable,
 	defineSite,
 	enter,
 	evaluate,
 	formatAudit,
 	formatProblems,
 	leave,
+	lent,
 	loans,
+	mark,
+	movables,
+	moveField,
+	moveFromThis,
+	moveOut,
+	mutableSelf,
+	once,
+	onceSite,
+	pass,
+	rebound,
+	rustCodes,
+	rustCodesOf,
 	settle,
 	sites,
 	take,
 	track,
 	use,
 	usePath,
-	violations
+	via,
+	violations,
+	wrote
 };
