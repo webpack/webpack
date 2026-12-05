@@ -9,8 +9,6 @@ const {
 
 /** @typedef {import("../../lib/loaders/loader.worker").RemoteOp} RemoteOp */
 
-/** @typedef {Parameters<typeof createRemoteServer>[0]} Roots */
-
 /**
  * Connects a client to a server the way a thread reaches the main thread: a
  * structured clone each way, so nothing passes by reference.
@@ -20,15 +18,15 @@ const {
  */
 const connect = (roots) => {
 	// Plain stand-ins for webpack's objects: the server only reads and writes keys
-	const server = createRemoteServer(
-		/** @type {Roots} */ (/** @type {unknown} */ (roots))
-	);
+	const server = createRemoteServer({ ...roots, loaderContext: {} });
 	/** @type {Error[]} */
 	const unsupported = [];
 	/** @type {RemoteOp[]} */
 	const ops = [];
 	/** @type {string[]} */
 	const internals = [];
+	// the proxies mirror the stand-ins they reach
+	/** @type {R & { loaderContext: Record<string, never> }} */
 	const remote = createRemoteClient(
 		(op) => {
 			ops.push(op);
@@ -39,9 +37,8 @@ const connect = (roots) => {
 		(error) => unsupported.push(error),
 		(api) => internals.push(api)
 	);
-	// the proxies mirror the stand-ins they reach
 	return {
-		remote: /** @type {R} */ (/** @type {unknown} */ (remote)),
+		remote,
 		unsupported,
 		ops,
 		internals
