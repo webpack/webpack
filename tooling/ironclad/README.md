@@ -184,6 +184,10 @@ head, which each pass copies into the next. Nothing outside a scope can reach
 what it dropped, so a run that throws where the plain one did not is a bug in
 this tool.
 
+A file the parser cannot read is left as written. One it reads but fails to
+instrument, or whose instrumented code no longer parses, stops the run with an
+error naming it: a bug in this tool, never skipped in silence.
+
 ## Lifetime cases
 
 `test/ironcladCases/<case>/index.js` exports `run()` and, when it owns
