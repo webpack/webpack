@@ -1,5 +1,5 @@
 /*
-	MIT License http://www.opensource.org/licenses/mit-license.php
+	MIT License https://www.opensource.org/licenses/mit-license.php
 	Author Alexander Akait @alexander-akait
 
 	Wraps every allocation that is provably an object in a call that
@@ -17,11 +17,9 @@
 "use strict";
 
 const fs = require("fs");
+const Module = require("module");
 const path = require("path");
-const JavascriptSourceProcessor = require("../../lib/javascript/JavascriptSourceProcessor");
-const analyzeScope = require("../../lib/javascript/ScopeAnalyzer");
-const { Field, Flag, NodeType, Part } = require("../../lib/javascript/data");
-const { parseProgram } = require("../../lib/javascript/syntax-parser");
+const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const {
 	LIFETIME_REGEXP,
@@ -33,11 +31,14 @@ const {
 } = require("./markers");
 const runtime = require("./runtime");
 
-/** @typedef {import("../../lib/javascript/syntax-parser").CollectedComment} Comment */
-/** @typedef {import("../../lib/javascript/syntax-parser").JavascriptPath} JavascriptPath */
-/** @typedef {import("../../lib/javascript/ScopeAnalyzer").ScopeAnalysis} ScopeAnalysis */
-/** @typedef {import("../../lib/javascript/ScopeAnalyzer").Scope} Scope */
-/** @typedef {Parameters<JavascriptSourceProcessor["use"]>[0]} VisitorMap */
+const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
+const { analyzeScope } = syntax.scopes;
+const JavascriptSourceProcessor = syntax.SourceProcessor;
+
+/** @import { CollectedComment as Comment, JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
+/** @typedef {ReturnType<typeof syntax.scopes.analyzeScope>} ScopeAnalysis */
+/** @typedef {ScopeAnalysis["globalScope"]} Scope */
+/** @typedef {Parameters<InstanceType<typeof JavascriptSourceProcessor>["use"]>[0]} VisitorMap */
 /** @typedef {{ position: number, text: string, depth: number, open: boolean }} Insertion */
 /** @typedef {{ _compile(code: string, filename: string): void }} Compilable */
 /** @typedef {{ line: number, column: number }} Location */
@@ -1084,7 +1085,9 @@ const transform = (code, file) => {
 		if (statements.length === 0) return;
 		// Only a borrow has an end, so only then is the body wrapped to mark it.
 		const prologue = borrows
-			? `const ${CALL_FRAME} = ${RUNTIME_GLOBAL}.enter(); ${statements.join(" ")} try {`
+			? `const ${CALL_FRAME} = ${RUNTIME_GLOBAL}.enter(); ${statements.join(
+					" "
+				)} try {`
 			: statements.join(" ");
 		const epilogue = borrows
 			? `} finally { ${RUNTIME_GLOBAL}.leave(${CALL_FRAME}); }`
@@ -1193,7 +1196,9 @@ const transform = (code, file) => {
 			surround(
 				site,
 				member,
-				`(${RUNTIME_GLOBAL}.moveField(${site.name(chain.base)}, ${move.base}, ${move.site}, ${JSON.stringify(move.path)}, `,
+				`(${RUNTIME_GLOBAL}.moveField(${site.name(chain.base)}, ${move.base}, ${
+					move.site
+				}, ${JSON.stringify(move.path)}, `,
 				"))"
 			);
 		},
@@ -1414,8 +1419,15 @@ const transform = (code, file) => {
 const install = (directory) => {
 	const root = path.resolve(directory);
 	const self = path.join(__dirname, path.sep);
-	const original = require.extensions[".js"];
-	require.extensions[".js"] = (loaded, filename) => {
+	// WHY: a CommonJS `require` hook, the only way to rewrite a module's source
+	// synchronously before Node compiles it on every supported Node version.
+	const extensions = /** @type {NodeJS.RequireExtensions} */ (
+		/** @type {{ _extensions: NodeJS.RequireExtensions }} */ (
+			/** @type {unknown} */ (Module)
+		)._extensions
+	);
+	const original = extensions[".js"];
+	extensions[".js"] = (loaded, filename) => {
 		const inScope =
 			filename.startsWith(root + path.sep) &&
 			!filename.includes(`${path.sep}node_modules${path.sep}`) &&
@@ -1468,7 +1480,9 @@ const main = async () => {
 	/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (globalThis))[
 		RUNTIME_GLOBAL
 	] = runtime;
+
 	const exported = require(resolved);
+
 	/** @type {import("./runtime").Owner} */
 	const owner =
 		typeof exported === "function"
@@ -1482,7 +1496,10 @@ const main = async () => {
 	if (problems) process.stdout.write(`${problems}\n`);
 	if (args.includes("--details")) {
 		process.stdout.write(
-			`${problems ? "\n" : ""}${runtime.formatAudit({ ...result, file: null })}\n`
+			`${problems ? "\n" : ""}${runtime.formatAudit({
+				...result,
+				file: null
+			})}\n`
 		);
 	}
 	if (result.violations.length > 0) process.exitCode = 1;
