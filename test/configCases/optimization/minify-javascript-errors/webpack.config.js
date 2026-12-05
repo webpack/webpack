@@ -62,6 +62,8 @@ module.exports = {
 	output: { pathinfo: false },
 	plugins: [emitInputs],
 	optimization: {
+		// Emit despite the refusals, so `index.js` checks the accepted asset.
+		emitOnErrors: true,
 		minimize: true,
 		minimizer: ASSETS.map(
 			([name, , minimizerOptions]) =>
