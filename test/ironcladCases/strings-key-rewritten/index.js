@@ -2,7 +2,8 @@
 
 // One key rewritten each pass: the cache holds one key and one value at the end,
 // so only those two strings are reported.
-const cache = /** @mut */ new Map();
+/** @mut */
+const cache = new Map();
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {

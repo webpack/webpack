@@ -31,7 +31,8 @@ const bumpTwice = (state) => {
 
 module.exports.run = async () => {
 	for (let i = 0; i < 3; i++) {
-		const state = /** @mut */ { count: 0 };
+		/** @mut */
+		const state = { count: 0 };
 		await bumpTwice(state);
 		bump(state);
 	}

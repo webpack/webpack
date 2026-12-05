@@ -16,5 +16,5 @@ function           parameter  kind        calls  passed  unchecked  mutated  con
 site   kind                     marker  allocated  alive after run  alive after dispose  verdict
 11:26  ArrowFunctionExpression  -       3          0                -                    freed
 18:31  ArrowFunctionExpression  -       3          0                -                    freed
-22:28  ObjectExpression         -       3          0                -                    freed"
+23:16  ObjectExpression         -       3          0                -                    freed"
 `;

@@ -1,7 +1,8 @@
 "use strict";
 
 // A borrowed `Map` is kept: its methods run through the proxy, so this is seen.
-const kept = /** @mut */ [];
+/** @mut */
+const kept = [];
 
 /**
  * @borrow lookup

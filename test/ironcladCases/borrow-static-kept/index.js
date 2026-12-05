@@ -1,7 +1,8 @@
 "use strict";
 
 // A `'static` borrow of a `'static` value may outlive the call.
-const registry = /** @mut */ [];
+/** @mut 'static */
+const registry = [];
 
 /**
  * @borrow plugin 'static
@@ -13,6 +14,6 @@ const register = (plugin) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		register(/** 'static */ { name: `plugin-${i}` });
+		register({ name: `plugin-${i}` });
 	}
 };

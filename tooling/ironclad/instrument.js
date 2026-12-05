@@ -637,11 +637,9 @@ const resolveBindings = (code, comments, analysis, facts, file) => {
 				continue;
 			}
 			// `@mut` on the declaration covers every name in it; one in front of a
-			// destructured name covers that name, as `let (a, mut b)` does.
-			const annotation =
-				(declaration.init !== null &&
-					annotationAt(code, comments, declaration.init)) ||
-				annotationAt(code, comments, declaration.declaration);
+			// destructured name covers that name, as `let (a, mut b)` does. Rust
+			// puts `mut` on the binding, never on the value.
+			const annotation = annotationAt(code, comments, declaration.declaration);
 			const own = declaration.destructured
 				? annotationAt(code, comments, name.start)
 				: null;
@@ -1227,9 +1225,11 @@ const transform = (code, file) => {
 						});
 					}
 					if (destructured || init === 0) return;
-					const annotation =
-						annotationAt(code, comments, site.start(init)) ||
-						annotationAt(code, comments, site.start(declaration));
+					const annotation = annotationAt(
+						code,
+						comments,
+						site.start(declaration)
+					);
 					if (
 						annotation &&
 						(annotation.declared === "borrow" ||
@@ -1479,12 +1479,17 @@ const transform = (code, file) => {
 	const record = (site) => {
 		const node = site.node;
 		const location = locationOf(site);
-		const annotation = annotationAt(code, comments, site.start()) ||
-			annotationAt(code, comments, statementStart(site)) || {
-				declared: null,
-				lifetime: null,
-				mutable: false
-			};
+		// Only a declaration says what its value is: `/** 'static */ const cache`,
+		// Rust's `static CACHE`. A move is the callee's to say, in its signature.
+		const declaration = statementStart(site);
+		const written =
+			declaration === site.start()
+				? null
+				: annotationAt(code, comments, declaration);
+		const annotation = {
+			declared: written && written.declared === "once" ? "once" : null,
+			lifetime: written ? written.lifetime : null
+		};
 		const type = site.type();
 		const id = runtime.defineSite({
 			column: location.column + 1,

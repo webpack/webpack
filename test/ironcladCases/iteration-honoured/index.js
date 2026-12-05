@@ -3,8 +3,10 @@
 // Changes collected during the loop and applied after it, a copy iterated
 // instead, and a loop left early change nothing the loop still reads.
 module.exports.run = () => {
-	const chunks = /** @mut */ [1, 2, 3, 4];
-	const removed = /** @mut */ [];
+	/** @mut */
+	const chunks = [1, 2, 3, 4];
+	/** @mut */
+	const removed = [];
 	for (const chunk of chunks) {
 		if (chunk % 2 === 0) removed.push(chunk);
 	}

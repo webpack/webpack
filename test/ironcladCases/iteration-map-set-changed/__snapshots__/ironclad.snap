@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "iteration-map-set-changed/index.js
-  7:30   error[E0502]  \`byName\` changed while a \`for…of\` loop over it was running, in 1 run; the loop borrows it until it ends, as Rust's \`for x in &v\` does — collect the changes and apply them after the loop, or iterate a copy  mutated-while-iterated
-  12:21  error[E0502]  \`names\` changed while a \`for…of\` loop over it was running, in 1 run; the loop borrows it until it ends, as Rust's \`for x in &v\` does — collect the changes and apply them after the loop, or iterate a copy   mutated-while-iterated
+  8:30   error[E0502]  \`byName\` changed while a \`for…of\` loop over it was running, in 1 run; the loop borrows it until it ends, as Rust's \`for x in &v\` does — collect the changes and apply them after the loop, or iterate a copy  mutated-while-iterated
+  14:21  error[E0502]  \`names\` changed while a \`for…of\` loop over it was running, in 1 run; the loop borrows it until it ends, as Rust's \`for x in &v\` does — collect the changes and apply them after the loop, or iterate a copy   mutated-while-iterated
 
 ✖ 2 problems (2 errors, 0 warnings)
 
@@ -11,9 +11,9 @@ exports[`ironclad 1`] = `
 mutated while iterated [E0502]: 2 objects at 2 loops
 
 site   kind             marker  allocated  alive after run  alive after dispose  verdict
-6:29   NewExpression    -       1          0                -                    freed
-6:37   ArrayExpression  -       1          0                -                    freed
-6:38   ArrayExpression  -       1          0                -                    freed
-11:28  NewExpression    -       1          0                -                    freed
-11:36  ArrayExpression  -       1          0                -                    freed"
+7:17   NewExpression    -       1          0                -                    freed
+7:25   ArrayExpression  -       1          0                -                    freed
+7:26   ArrayExpression  -       1          0                -                    freed
+13:16  NewExpression    -       1          0                -                    freed
+13:24  ArrayExpression  -       1          0                -                    freed"
 `;

@@ -4,7 +4,8 @@
 // frees the pair, where reference counting would not.
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		const parent = /** @mut */ { children: [] };
+		/** @mut */
+		const parent = { children: [] };
 		const child = { parent };
 		parent.children.push(child);
 	}

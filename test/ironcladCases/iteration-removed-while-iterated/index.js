@@ -4,7 +4,7 @@
 // shifts the next one into the slot just visited, so every other one is skipped.
 class ChunkGroup {
 	constructor() {
-		this.chunks = /** @mut */ [{ id: 0 }, { id: 1 }, { id: 2 }, { id: 3 }];
+		this.chunks = [{ id: 0 }, { id: 1 }, { id: 2 }, { id: 3 }];
 	}
 
 	/**

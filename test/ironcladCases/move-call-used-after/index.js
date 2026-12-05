@@ -4,7 +4,7 @@
 // parameter that says nothing does, so the caller may not use it afterwards.
 class ChunkGroup {
 	constructor() {
-		this.chunks = /** @mut */ [];
+		this.chunks = [];
 	}
 
 	/**

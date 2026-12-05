@@ -14,9 +14,9 @@ function                              parameter  kind            calls  passed  
 17:56 this.chunks.findIndex callback  chunk      @borrow         3      3       0          0        0          0                -                    ended
 
 site   kind                     marker  allocated  alive after run  alive after dispose  verdict
-8:29   ArrayExpression          -       3          0                -                    freed
-8:30   ObjectExpression         -       3          0                -                    freed
-8:41   ObjectExpression         -       3          0                -                    freed
+8:17   ArrayExpression          -       3          0                -                    freed
+8:18   ObjectExpression         -       3          0                -                    freed
+8:29   ObjectExpression         -       3          0                -                    freed
 17:55  ArrowFunctionExpression  -       3          0                -                    freed
 37:17  NewExpression            -       3          0                -                    freed"
 `;
