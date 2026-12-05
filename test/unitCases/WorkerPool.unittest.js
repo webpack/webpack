@@ -2518,21 +2518,36 @@ describe("WorkerPool", () => {
 					);
 			}
 			const pool = multi.compilers[0].worker(TARGET)._pool;
-			await /** @type {Promise<void>} */ (
-				new Promise((resolve, reject) => {
-					multi.run((err) => (err ? reject(err) : resolve(undefined)));
-				})
-			);
+			// Threads alive at once, counted where the pool starts one. Not
+			// `stats.spawned`: a thread that retires on a slow machine and is
+			// replaced counts twice there, though never two at a time.
+			let peak = 0;
+			const spawn = pool._spawn.bind(pool);
+			pool._spawn = () => {
+				const worker = spawn();
+				peak = Math.max(peak, pool.stats.workers);
+				return worker;
+			};
+			try {
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						multi.run((err) => (err ? reject(err) : resolve(undefined)));
+					})
+				);
 
-			for (const compiler of multi.compilers) {
-				expect(compiler.worker(TARGET)._pool).toBe(pool);
+				for (const compiler of multi.compilers) {
+					expect(compiler.worker(TARGET)._pool).toBe(pool);
+				}
+				expect(peak).toBeGreaterThan(0);
+				expect(peak).toBeLessThanOrEqual(pool.options.max);
+			} finally {
+				// a failed assertion must not leave the shared pool to the next test
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						multi.close((err) => (err ? reject(err) : resolve(undefined)));
+					})
+				);
 			}
-			expect(pool.stats.spawned).toBeLessThanOrEqual(pool.options.max);
-			await /** @type {Promise<void>} */ (
-				new Promise((resolve, reject) => {
-					multi.close((err) => (err ? reject(err) : resolve(undefined)));
-				})
-			);
 			expect(pool.ending).toBe(true);
 		});
 	});
