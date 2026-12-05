@@ -5,12 +5,12 @@
 /**
  * Returns the configuration for one way of placing the entry chunk.
  * @param {number} index the configuration index
- * @param {{ runtimeChunk?: boolean, hashed?: boolean, publicPath?: string, initialSplit?: boolean }} variant what differs
+ * @param {{ runtimeChunk?: boolean, hashed?: boolean, publicPath?: string, initialSplit?: boolean, library?: boolean }} variant what differs
  * @returns {Configuration} configuration
  */
 const config = (
 	index,
-	{ runtimeChunk, hashed, publicPath = "auto", initialSplit }
+	{ runtimeChunk, hashed, publicPath = "auto", initialSplit, library }
 ) => ({
 	mode: "production",
 	target: "node",
@@ -21,7 +21,8 @@ const config = (
 		chunkFormat: "module",
 		publicPath,
 		filename: hashed ? "[name].[contenthash].mjs" : "[name].mjs",
-		chunkFilename: `[name]-${index}.chunk.mjs`
+		chunkFilename: `[name]-${index}.chunk.mjs`,
+		library: library ? { type: "module" } : undefined
 	},
 	optimization: {
 		minimize: false,
@@ -53,5 +54,7 @@ module.exports = [
 	// on-demand chunks resolve against a public path the entry may not share
 	config(3, { publicPath: "./" }),
 	// the entry imports its initial chunk first
-	config(4, { initialSplit: true })
+	config(4, { initialSplit: true }),
+	// a library's live exports need the entry inlined at the top level
+	config(5, { runtimeChunk: true, library: true })
 ];

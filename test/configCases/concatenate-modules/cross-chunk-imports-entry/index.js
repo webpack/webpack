@@ -30,17 +30,19 @@ const getBailouts = (name) =>
 it("should link an entry chunk's modules other chunks import only by a URL beside the entry", () => {
 	const prefix = "Cross-chunk imports bailout: ";
 	const chunk = `${prefix}chunk holds the runtime or an entry`;
+	const library = `${prefix}entry chunk exports a library, whose live bindings need the entry inlined`;
 	expect(getBailouts("./shared.js")).toEqual(
 		[
 			[],
 			[],
 			[chunk],
 			[chunk],
-			[`${prefix}./initial/other.js imports it from another initial chunk`]
+			[`${prefix}./initial/other.js imports it from another initial chunk`],
+			[library]
 		][__STATS_I__]
 	);
 	expect(getBailouts("./paths.js")).toEqual(
-		[[], [], [chunk], [chunk], []][__STATS_I__]
+		[[], [], [chunk], [chunk], [], [library]][__STATS_I__]
 	);
 	if (__STATS_I__ < 2) {
 		const fs = __non_webpack_require__("fs");
