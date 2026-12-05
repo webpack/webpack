@@ -1315,6 +1315,10 @@ const invariantFixtures = () => {
 	return { corpus: out, missing };
 };
 
+// What a UTF-16 page meets in a sweep reading every file as UTF-8.
+const UTF16_MISREAD =
+	"the sweep reads every file as UTF-8, so a UTF-16 page arrives as its bytes misread, NUL characters among them; what a browser makes of those stray bytes is no print of the page a build decodes first";
+
 const TEMPLATE_DELIMITER_REFERENCES =
 	"a template delimiter (`<?`, `<%`, `{{`) the source spells with character references stays one, as a template engine that reads the page next would run it; spelled literally it is the engine's and stays live";
 
@@ -1388,7 +1392,13 @@ const EXPECTED = [
 		relation: "behavior",
 		contains: "px ",
 		source: "test/configCases/html/page-encoding/utf-16.html",
-		why: "the sweep reads every file as UTF-8, so a UTF-16 page arrives as its bytes misread, NUL characters among them; what a browser makes of those stray bytes is no print of the page a build decodes first"
+		why: UTF16_MISREAD
+	},
+	{
+		relation: "behavior",
+		contains: "px ",
+		source: "test/configCases/html/page-encoding-subresources/utf16.html",
+		why: UTF16_MISREAD
 	},
 	{
 		relation: "respelling references",
