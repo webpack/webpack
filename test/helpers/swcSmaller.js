@@ -92,7 +92,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: reduce_vars/defun_call",
 			"terser compress: reduce_vars/defun_var_3",
 			"terser compress: reduce_vars/issue_2757_2",
-			"terser compress: reduce_vars/issue_294",
 			"terser compress: reduce_vars/redefine_farg_2",
 			"terser compress: reduce_vars/redefine_farg_3"
 		]
