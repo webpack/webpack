@@ -8,7 +8,8 @@ const { namedRenderer } = require("./embeddedRenderers");
 
 /** @typedef {Parameters<typeof namedRenderer>[0]} RendererName */
 
-const FIXTURES = path.join(__dirname, "..", "fixtures");
+const ROOT = path.join(__dirname, "..", "..");
+const FIXTURES = path.join(ROOT, "test", "fixtures");
 
 /** @typedef {"css" | "html" | "javascript" | "json" | "typescript" | "xml"} FixtureLanguage */
 
@@ -500,12 +501,34 @@ const BROWSER_RELATIONS = new Set([
 const readList = (file) =>
 	fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
 
+// A `configCases/` path a README names in backticks, up to the closing one.
+const CONFIG_CASE_RE = /`(test\/configCases\/[^`]+)`/g;
+
+/**
+ * Throws when a fixture's `README.md` names a `test/configCases/` path that
+ * does not exist, so a renamed or removed build case cannot leave it stale.
+ * @param {string} dir the fixture's directory
+ * @returns {void}
+ */
+const checkReadme = (dir) => {
+	const file = path.join(dir, "README.md");
+	if (!fs.existsSync(file)) return;
+	const text = fs.readFileSync(file, "utf8");
+	CONFIG_CASE_RE.lastIndex = 0;
+	let match;
+	while ((match = CONFIG_CASE_RE.exec(text)) !== null) {
+		if (!fs.existsSync(path.join(ROOT, match[1]))) {
+			throw new Error(`${file} names \`${match[1]}\`, which does not exist`);
+		}
+	}
+};
+
 /**
  * Every fixture of a language with what the runner asks of it. Its
  * `options.json` lists option sets to print it under as well; a JavaScript one
  * marked `"behavior": true` (marker left out of what the printer gets) also
  * runs, a CSS, HTML or SVG one also renders, and a mark in another language
- * throws.
+ * throws, as does a `README.md` naming a missing `test/configCases/` path.
  * A print set names a renderer and a RegExp in JSON (see `printOptions`), and
  * `print`, `visit`, `minimizer` and `check` in one are read by `readPrint`;
  * `parse.json` lists `ParseRun`s, each read by `readRun`. A `fixture.js`
@@ -541,6 +564,7 @@ const fixtures = (lang) => {
 		) {
 			continue;
 		}
+		checkReadme(path.join(dir, name));
 		/** @type {Map<string, PrintOptionSet>} */
 		const options = new Map([[JSON.stringify(first), first]]);
 		/** @type {Set<PrintOptionSet>} */
@@ -1984,6 +2008,7 @@ module.exports = {
 	INVARIANT_BUDGET,
 	OVERFLOW,
 	answerOf,
+	checkReadme,
 	commentText,
 	declaresPrint,
 	enumValue,
