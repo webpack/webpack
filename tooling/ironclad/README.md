@@ -1,7 +1,8 @@
 # ironclad — allocation lifetime tooling
 
 `instrument.js` walks a source with webpack's own `JavascriptSourceProcessor`,
-resolves its bindings with `analyzeScope` (`lib/javascript/ScopeAnalyzer.js`), and wraps each allocation in a call that registers
+resolves its bindings with `analyzeScope`, both reached through the
+`lib/javascript/syntax.js` facade, and wraps each allocation in a call that registers
 it with a `FinalizationRegistry`, so a run reports which allocation sites
 produce objects the collector never reclaims.
 
@@ -21,7 +22,7 @@ files are instrumented; it defaults to the entry's directory.
 Problems, one per line, the way ESLint prints them — exit code `1` when there
 is any:
 
-```
+```text
 compiler.js
   13:27  error[E0594]  `normalizeOptions` wrote through `options` in 3 calls, but `@borrow` is read-only; declare it `@borrowMut` or stop writing  mutated-borrow
   24:18  error[E0521]  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it with `@move` or let go of it   kept-borrow

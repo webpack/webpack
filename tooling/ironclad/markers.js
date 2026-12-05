@@ -1,5 +1,5 @@
 /*
-	MIT License http://www.opensource.org/licenses/mit-license.php
+	MIT License https://www.opensource.org/licenses/mit-license.php
 	Author Alexander Akait @alexander-akait
 */
 
@@ -65,9 +65,9 @@ const OBJECT_SITE_TYPES = new Set([
 const marker = (alias) => /** @type {string} */ (MARKER_ALIASES.get(alias));
 
 module.exports = {
+	LIFETIME_REGEXP,
 	MARKER_ALIASES,
 	MARKER_ALTERNATION,
-	LIFETIME_REGEXP,
 	MARKER_REGEXP,
 	NAMED_MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
