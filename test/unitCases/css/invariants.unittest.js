@@ -1,6 +1,7 @@
 "use strict";
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { SourceProcessor, parser } = require("../../../lib/css/syntax");
 const {
@@ -15,6 +16,7 @@ const {
 	parseAStylesheetsContents
 } = require("../../../lib/css/syntax-parser");
 const {
+	checkReadme,
 	commentText,
 	declaresPrint,
 	enumValue,
@@ -523,5 +525,31 @@ describe("CSS syntax — invariants", () => {
 		}, all);
 		// A runtime without V8's inspector has nothing to count with.
 		if (left !== null) expect(left).toEqual([]);
+	});
+});
+
+describe("CSS fixture checks", () => {
+	const name = "css-minify-export-extract-comments-takes-out-what-true-names";
+
+	it("accepts a README naming a configCases/ path that exists", () => {
+		expect(() =>
+			checkReadme(path.join(__dirname, "../../fixtures/css", name))
+		).not.toThrow();
+	});
+
+	it("rejects a README naming a configCases/ path that does not exist", () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fixture-readme-"));
+		try {
+			fs.writeFileSync(
+				path.join(dir, "README.md"),
+				"The build in `test/configCases/css/minify-css/missing/` tests this.\n"
+			);
+			expect(() => checkReadme(dir)).toThrow(
+				"`test/configCases/css/minify-css/missing/`, which does not exist"
+			);
+		} finally {
+			fs.unlinkSync(path.join(dir, "README.md"));
+			fs.rmdirSync(dir);
+		}
 	});
 });
