@@ -6,7 +6,8 @@ const offers = require("./offers");
 
 /** @import { Configuration } from "../../../../../" */
 /** @import { BasicMinimizerImplementation, MinimizeFunctionHelpers } from "minimizer-webpack-plugin" */
-/** @typedef {BasicMinimizerImplementation<Record<string, unknown>> & MinimizeFunctionHelpers} MinifyFunction */
+/** @typedef {BasicMinimizerImplementation<Record<string, never>> & MinimizeFunctionHelpers} MinifyFunction */
+/** @typedef {NonNullable<Parameters<typeof webpack.css.cssMinify>[2]>} CssMinifyOptions */
 /**
  * What an SVG minimizer answers a body with: its text, or that with warnings.
  * @typedef {string | { code: string, warnings: string[] }} SvgAnswer
@@ -16,7 +17,7 @@ const offers = require("./offers");
  * One stylesheet minified on its own, under the name its asset is emitted as.
  * @typedef {object} Run
  * @property {string} input the stylesheet in this directory it reads
- * @property {Record<string, unknown>} minimizerOptions what `cssMinify` is given as `optimization.minimize.css`
+ * @property {CssMinifyOptions} minimizerOptions what `cssMinify` is given as `optimization.minimize.css`
  * @property {SvgAnswer | null=} svg what an SVG minimizer beside it answers, declining at `null`; none beside it where absent
  */
 

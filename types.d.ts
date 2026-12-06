@@ -13136,9 +13136,8 @@ declare interface GetOptionsMethod<OptionsType> {
 		check?: PrecompiledCheck<OptionsType>
 	): OptionsType;
 }
-type GivenCompressOptions = Omit<Partial<CompressOptions>, "globalDefs"> & {
-	globalDefs?: false | object;
-} & TerserCompressAliases &
+type GivenCompressOptions = Partial<CompressOptions> &
+	TerserCompressAliases &
 	TerserOnlyCompressOptions;
 
 /**
@@ -37270,7 +37269,7 @@ declare interface TerserCompressAliases {
 	/**
 	 * terser's name for `globalDefs`
 	 */
-	global_defs?: false | object;
+	global_defs?: false | { [index: string]: EvaluatedValue };
 
 	/**
 	 * terser's name for `joinVars`

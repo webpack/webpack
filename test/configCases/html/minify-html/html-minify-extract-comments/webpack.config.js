@@ -22,7 +22,7 @@ const { htmlMinify } = webpack.html;
 
 /**
  * What the `predicate.html` predicate was handed.
- * @type {unknown[]}
+ * @type {{ value: string, line: number, col: number }[]}
  */
 const handed = [];
 
