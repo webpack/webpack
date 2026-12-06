@@ -39,6 +39,7 @@ writes it; a leak has none, since safe Rust may leak:
 | use after move — `b = a`, `f(a)`, a field — or `FnOnce` | E0382                                                                                                                      |
 | reassigned immutable                                    | E0384                                                                                                                      |
 | read before assigned                                    | E0381                                                                                                                      |
+| private member                                          | E0616 a field, E0624 a method                                                                                              |
 | conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&`     |
 | move out of reference                                   | E0507                                                                                                                      |
 | mutated while iterated                                  | E0502                                                                                                                      |
@@ -153,6 +154,12 @@ until it is assigned, so a read before that is E0381, and the program still
 reads `undefined`. Its first assignment is no reassignment, so `let x; if (a)
 x = 1; else x = 2;` needs no `@mut`; a second one is E0384. A value that may
 stay unset is Rust's `Option`: `let x = undefined;`.
+
+**Private members.** A member named `_x` is private by webpack's convention,
+Rust's field or method without `pub`: only the module it is declared in, its
+class's file, may reach it. `x._y` reached from another file is E0616 for a
+field (a `this._y = …` or a class field) and E0624 for a method; `this._y` is
+the class's own.
 
 **Closures.** A closure that reads or writes a local of the function it is made
 in borrows it, as a Rust closure does: called after that function returned —
