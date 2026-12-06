@@ -32,6 +32,10 @@
  * @property {number} promotedTakenFinalized of those, the ones the collector reclaimed
  * @property {number} acknowledged objects made during a run stored into a container declared `'static`, held on purpose
  * @property {number} acknowledgedFinalized of those, the ones the collector reclaimed
+ * @property {number} dropOf the drop of the class it makes, `-1` when it has none
+ * @property {number} dropsMade instances made during a run that owe their drop
+ * @property {number} dropsRan of those, the ones whose drop ran
+ * @property {number} dropsMissed of those, the ones freed before it ran
  */
 
 /**
@@ -134,7 +138,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -153,6 +157,7 @@
  * @property {(ReturnSite | null)=} returnSite function handing back a borrow it may not
  * @property {(Misplaced | null)=} misplaced marker written where it means nothing
  * @property {(Closure | null)=} closure closure called after the function it borrows from returned
+ * @property {(Drop | null)=} drop class whose `@drop` was missed, repeated or followed by a use
  * @property {Rule} rule the Rust rule broken
  * @property {number=} characters for strings held by static, their total length
  * @property {number} objects how many objects break it
@@ -179,6 +184,11 @@
  * @property {number[]} unnamedReturns borrows handed back without a lifetime, per function
  * @property {number[]} capturingReturns closures handed back holding a borrow, per function
  * @property {number[]} lateCalls calls of each borrowing closure after its function returned
+ * @property {number[]} dropsMissed per site, instances freed without their drop
+ * @property {number[]} dropsMade per site, instances made during a run that owe one
+ * @property {number[]} dropsRun per site, instances whose drop ran
+ * @property {number[]} usesAfterDrop per class, methods called after the drop
+ * @property {number[]} dropsRepeated per class, drops run again
  * @property {number[]} heldStrings strings each module-level container holds
  * @property {number[]} heldCharacters their length, per container
  */
@@ -305,7 +315,11 @@ const defineSite = (descriptor) => {
 		promotedTaken: 0,
 		promotedTakenFinalized: 0,
 		acknowledged: 0,
-		acknowledgedFinalized: 0
+		acknowledgedFinalized: 0,
+		dropOf: -1,
+		dropsMade: 0,
+		dropsRan: 0,
+		dropsMissed: 0
 	});
 	return sites.length - 1;
 };
@@ -376,6 +390,7 @@ const track = (value, id) => {
 	const object = /** @type {EXPECTED_OBJECT} */ (value);
 	site.allocated++;
 	if (site.declared === "shared") sharedValues.add(object);
+	if (evaluating === 0 && typeof value === "object") watchDrop(object, id);
 	registry.register(object, id, object);
 	siteOf.set(object, id);
 	if (evaluating > 0) {
@@ -1671,6 +1686,114 @@ const defineClosure = (descriptor) => {
 	return closures.length - 1;
 };
 
+/**
+ * A class with a `@drop` method, Rust's `impl Drop`.
+ * @typedef {object} Drop
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} className the class
+ * @property {string} method its `@drop` method
+ * @property {number} ran instances whose drop ran
+ * @property {number} usedAfter methods called on an instance after its drop
+ * @property {number} repeated drops run again on the same instance
+ */
+
+/** @type {Drop[]} */
+const drops = [];
+// The drop of each class registered with one, by its prototype.
+/** @type {WeakMap<EXPECTED_OBJECT, number>} */
+const dropTypes = new WeakMap();
+// Instances whose drop ran.
+/** @type {WeakSet<EXPECTED_OBJECT>} */
+const droppedObjects = new WeakSet();
+const dropRegistry = new Registry((id) => {
+	sites[id].dropsMissed++;
+});
+// Instances made during a run that owe their drop.
+/** @type {WeakSet<EXPECTED_OBJECT>} */
+const owingDrop = new WeakSet();
+
+/**
+ * @param {{ file: string, line: number, column: number, className: string, method: string }} descriptor which class
+ * @returns {number} the id its methods report under
+ */
+const defineDrop = (descriptor) => {
+	drops.push({
+		...descriptor,
+		ran: 0,
+		usedAfter: 0,
+		repeated: 0
+	});
+	return drops.length - 1;
+};
+
+/**
+ * @template T
+ * @param {T} type a class with a `@drop` method, once it exists
+ * @param {number} id its drop
+ * @returns {T} `type` itself
+ */
+const dropType = (type, id) => {
+	dropTypes.set(
+		/** @type {{ prototype: EXPECTED_OBJECT }} */ (
+			/** @type {unknown} */ (type)
+		).prototype,
+		id
+	);
+	return type;
+};
+
+/**
+ * An instance made during a run of a class with a `@drop` method owes its drop.
+ * @param {EXPECTED_OBJECT} object a fresh object
+ * @param {number} site where it was made
+ */
+const watchDrop = (object, site) => {
+	for (
+		let prototype = Object.getPrototypeOf(object);
+		prototype !== null && prototype !== Object.prototype;
+		prototype = Object.getPrototypeOf(prototype)
+	) {
+		const id = dropTypes.get(prototype);
+		if (id !== undefined) {
+			sites[site].dropOf = id;
+			sites[site].dropsMade++;
+			owingDrop.add(object);
+			dropRegistry.register(object, site, object);
+			return;
+		}
+	}
+};
+
+/**
+ * On entry to a `@drop` method.
+ * @param {EXPECTED_OBJECT} instance `this`
+ * @param {number} id its class's drop
+ */
+const dropRan = (instance, id) => {
+	if (droppedObjects.has(instance)) {
+		drops[id].repeated++;
+		return;
+	}
+	droppedObjects.add(instance);
+	drops[id].ran++;
+	const site = siteOf.get(instance);
+	if (owingDrop.has(instance) && site !== undefined) {
+		sites[site].dropsRan++;
+		dropRegistry.unregister(instance);
+	}
+};
+
+/**
+ * On entry to any other method of a class with a `@drop` method.
+ * @param {EXPECTED_OBJECT} instance `this`
+ * @param {number} id its class's drop
+ */
+const notDropped = (instance, id) => {
+	if (droppedObjects.has(instance)) drops[id].usedAfter++;
+};
+
 /** @typedef {{ ended: boolean }} Frame one call of a function whose locals a closure borrows */
 
 /**
@@ -2274,6 +2397,11 @@ const checkpoint = () => {
 		unnamedReturns: returnSites.map((returnSite) => returnSite.unnamed),
 		capturingReturns: returnSites.map((returnSite) => returnSite.captures),
 		lateCalls: closures.map((closure) => closure.lateCalls),
+		dropsMissed: sites.map((site) => site.dropsMissed),
+		dropsMade: sites.map((site) => site.dropsMade),
+		dropsRun: sites.map((site) => site.dropsRan),
+		usesAfterDrop: drops.map((drop) => drop.usedAfter),
+		dropsRepeated: drops.map((drop) => drop.repeated),
 		heldStrings: held.strings,
 		heldCharacters: held.characters
 	};
@@ -2531,6 +2659,42 @@ const violations = (baseline, stage) => {
 			}
 		}
 	}
+	for (const [id, site] of sites.entries()) {
+		if (site.dropOf === -1) continue;
+		const made = site.dropsMade - (baseline.dropsMade[id] || 0);
+		const ran = site.dropsRan - (baseline.dropsRun[id] || 0);
+		const missed = site.dropsMissed - (baseline.dropsMissed[id] || 0);
+		// After `dispose()`, what is still alive and was never dropped was missed too.
+		const unreleased =
+			stage === "disposed" ? Math.max(0, made - ran - missed) : 0;
+		if (missed + unreleased > 0) {
+			found.push({
+				site,
+				binding: null,
+				loan: null,
+				drop: drops[site.dropOf],
+				rule: "missed drop",
+				objects: missed + unreleased
+			});
+		}
+	}
+	for (const [id, drop] of drops.entries()) {
+		for (const [rule, objects] of /** @type {[Rule, number][]} */ ([
+			["use after drop", drop.usedAfter - (baseline.usesAfterDrop[id] || 0)],
+			["dropped twice", drop.repeated - (baseline.dropsRepeated[id] || 0)]
+		])) {
+			if (objects > 0) {
+				found.push({
+					site: null,
+					binding: null,
+					loan: null,
+					drop,
+					rule,
+					objects
+				});
+			}
+		}
+	}
 	for (const [id, closure] of closures.entries()) {
 		const late = closure.lateCalls - (baseline.lateCalls[id] || 0);
 		if (late > 0) {
@@ -2608,7 +2772,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -2624,7 +2788,8 @@ const entryOf = (violation) =>
 	violation.borrow ||
 	violation.returnSite ||
 	violation.misplaced ||
-	violation.closure;
+	violation.closure ||
+	violation.drop;
 
 /**
  * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
@@ -2766,7 +2931,9 @@ const formatAudit = (result) => {
 									? "comment"
 									: violation.closure
 										? "closure"
-										: "site",
+										: violation.drop
+											? "class"
+											: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -2939,6 +3106,8 @@ const RUST_CODES = {
 	"closure captures borrow": "E0700",
 	"closure outlives borrowed": "E0373",
 	"mutable static": "E0133",
+	"use after drop": "E0382",
+	"dropped twice": "E0382",
 	"move out of reference": "E0507",
 	"mutated while iterated": "E0502",
 	"kept borrow": "E0521",
@@ -3013,6 +3182,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 const describeViolation = ({
 	misplaced,
 	closure,
+	drop,
 	site,
 	binding,
 	loan,
@@ -3027,6 +3197,28 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (drop) {
+		const what = `\`${drop.method}\` (the \`@drop\` of \`${drop.className}\`)`;
+		if (rule === "use after drop") {
+			return `an instance of \`${drop.className}\` was used ${plural(
+				objects,
+				"time"
+			)} after ${what} ran; a dropped value cannot be used`;
+		}
+		if (rule === "dropped twice") {
+			return `${what} ran again on the same instance ${plural(
+				objects,
+				"time"
+			)}; a value is dropped once`;
+		}
+		return `${plural(objects, "instance")} of \`${
+			drop.className
+		}\` made during the run ${
+			objects === 1 ? "was" : "were"
+		} never dropped: ${what} did not run before ${
+			objects === 1 ? "it was" : "they were"
+		} let go of; call it when done with ${objects === 1 ? "it" : "them"}`;
 	}
 	if (closure) {
 		return `a closure made here was called ${plural(
@@ -3402,6 +3594,7 @@ module.exports = {
 	defineBorrow,
 	defineCell,
 	defineClosure,
+	defineDrop,
 	defineFieldMove,
 	defineIteration,
 	defineLoan,
@@ -3409,6 +3602,8 @@ module.exports = {
 	defineMovable,
 	defineReturn,
 	defineSite,
+	dropRan,
+	dropType,
 	dropped,
 	endFrame,
 	enter,
@@ -3431,6 +3626,7 @@ module.exports = {
 	moveFromThis,
 	moveOut,
 	mutableSelf,
+	notDropped,
 	noteWriteSite,
 	once,
 	onceSite,
