@@ -457,11 +457,11 @@ describe("ironclad/instrument", () => {
 			].join("\n")
 		);
 		expect(code).toMatch(
-			/\(__ironclad\.wrote\(\d+, "x"\), a\.x = __ironclad\.storedIn\(a, 1\)\);/
+			/\(__ironclad\.wrote\(\d+, "x", a\), a\.x = __ironclad\.storedIn\(a, 1\)\);/
 		);
-		expect(code).toMatch(/\(__ironclad\.wrote\(\d+, "x"\), delete a\.x\);/);
+		expect(code).toMatch(/\(__ironclad\.wrote\(\d+, "x", a\), delete a\.x\);/);
 		expect(code).toMatch(
-			/__ironclad\.called\(__ironclad\.mark\(\), __ironclad\.via\(a\.list, \d+, "push", "list"\)\.push\(1\)\);/
+			/__ironclad\.called\(__ironclad\.mark\(\), __ironclad\.via\(a\.list, \d+, "push", "list", a\)\.push\(1\)\);/
 		);
 		expect(code).toMatch(/\(__ironclad\.rebound\(\d+\), n\+\+\);/);
 		expect(code).toMatch(
