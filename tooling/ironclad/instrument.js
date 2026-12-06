@@ -547,6 +547,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, string>} callbacks each function passed straight to a built-in callback method, to that call's range
  * @property {Set<number>} moveClosures where each function marked `@move`, Rust's `move ||`, starts
  * @property {Map<number, string>} dropMethods each class with a `@drop` method, by where the class starts, to that method's name
+ * @property {Set<number>} unsafeFunctions where each function marked `@unsafe` starts
  */
 
 /**
@@ -1161,6 +1162,10 @@ const MARKER_HOMES = new Map([
 		"Rust's `Rc` owns a value from its declaration: write it before the declaration, `/** @shared */ const x`"
 	],
 	[
+		"unsafe",
+		"Rust's `unsafe` covers code: write it in the JSDoc of the function whose body breaks the rules on purpose"
+	],
+	[
 		"outlives",
 		"a bound between lifetimes belongs in a function's JSDoc, beside the `@borrow` lines it relates"
 	],
@@ -1314,7 +1319,8 @@ const transform = (code, file) => {
 		thisExpressions: new Map(),
 		callbacks: new Map(),
 		moveClosures: new Set(),
-		dropMethods: new Map()
+		dropMethods: new Map(),
+		unsafeFunctions: new Set()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -1370,6 +1376,7 @@ const transform = (code, file) => {
 		const start = site.start();
 		facts.contracts.set(start, contract);
 		if (doc && hasMoveMarker(doc.value)) facts.moveClosures.add(start);
+		if (doc && hasMarker(doc.value, "unsafe")) facts.unsafeFunctions.add(start);
 		// `/** @drop */ close() {…}` is the class's `impl Drop`.
 		const holder = classOfMethod(site);
 		if (holder !== null && doc && hasMarker(doc.value, "drop")) {
@@ -2229,6 +2236,17 @@ const transform = (code, file) => {
 			frameBodies.set(site.start(), site.start(child(site, node, Field.body)));
 		}
 		const frameName = `${RUNTIME_GLOBAL}Frame${site.start()}`;
+		// An `@unsafe` function is listed with how often it ran.
+		if (facts.unsafeFunctions.has(site.start())) {
+			const location = locationOf(site);
+			const id = runtime.defineUnsafe({
+				column: location.column + 1,
+				file,
+				line: location.line,
+				name: functionName(site)
+			});
+			statements.unshift(`${RUNTIME_GLOBAL}.unsafeRan(${id});`);
+		}
 		// A class with a `@drop` method, Rust's `impl Drop`: its drop runs once,
 		// and nothing else of it runs after.
 		const holder = classOfMethod(site);
@@ -2379,6 +2397,19 @@ const transform = (code, file) => {
 	};
 
 	/**
+	 * Rust's `unsafe` is lexical: a closure inside an `@unsafe` function is too.
+	 * @param {JavascriptPath} site the path
+	 * @returns {boolean} whether it sits in a function marked `@unsafe`
+	 */
+	const insideUnsafe = (site) => {
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor) return false;
+			if (facts.unsafeFunctions.has(site.start(ancestor))) return true;
+		}
+	};
+
+	/**
 	 * @param {JavascriptPath} site the path
 	 * @returns {boolean} whether it sits in a function, not in its module's top-level code
 	 */
@@ -2407,6 +2438,10 @@ const transform = (code, file) => {
 		const type = site.type(target);
 		if (type === NodeType.Identifier) {
 			const id = bindingOf.get(site.start(target));
+			// A `static mut` may be changed in `unsafe`.
+			if (id !== undefined && runtime.isStaticMut(id) && insideUnsafe(site)) {
+				return;
+			}
 			if (id !== undefined) {
 				if (insideFunction(site) || !runtime.isStaticMut(id)) {
 					runtime.noteWriteSite(id, true);
@@ -2417,6 +2452,9 @@ const transform = (code, file) => {
 		}
 		if (type !== NodeType.MemberExpression) return;
 		const id = immutableBase(site, target);
+		if (id !== undefined && runtime.isStaticMut(id) && insideUnsafe(site)) {
+			return;
+		}
 		if (id !== undefined) {
 			// Through a `@cell` field, Rust's `RefCell`, `&self` may write.
 			const field = firstField(site, target);
@@ -3253,8 +3291,15 @@ const transform = (code, file) => {
 					: null;
 			const receiver =
 				method === null ? null : child(site, callee, Field.object);
-			const receiverId =
+			const reachedId =
 				receiver === null ? undefined : immutableBase(site, receiver);
+			// A `static mut` may be changed in `unsafe`.
+			const receiverId =
+				reachedId !== undefined &&
+				runtime.isStaticMut(reachedId) &&
+				insideUnsafe(site)
+					? undefined
+					: reachedId;
 			const passes = listOf(site, call, Field.arguments).some((argument) =>
 				moves.passes.has(site.start(argument))
 			);

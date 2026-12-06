@@ -1,0 +1,19 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"unsafe-static-mut/index.js
+  8:7    error[E0133]  \`counts\` is a module's own binding declared \`@mut\`, Rust's \`static mut\`, and was changed 3 times after its module loaded, which Rust allows only in \`unsafe\`; declare it \`/** @cell */\` instead, a \`static\` behind a \`Mutex\`  mutable-static
+  14:16  warning       \`record\` is \`@unsafe\` and ran 3 times: a \`static mut\` it changes is not checked there, as in Rust's \`unsafe\`                                                                                                                  unsafe-ran
+
+✖ 2 problems (1 error, 1 warning)
+
+--details
+mutable static [E0133]: 3 objects at 1 binding
+unsafe ran: 3 objects at 1 function
+
+function      parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+14:17 record  value      move (default)  3      0       0          -        0          0                -                    released
+
+binding     kind   writes  reassigned  verdict
+8:7 counts  const  0       0           mutable static"
+`;
