@@ -136,9 +136,9 @@
  * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -160,6 +160,7 @@
  * @property {(Drop | null)=} drop class whose `@drop` was missed, repeated or followed by a use
  * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
  * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
+ * @property {(PrivateAccess | null)=} privateAccess `x._y` reached from outside the file its class is declared in
  * @property {Rule} rule the Rust rule broken
  * @property {number=} characters for strings held by static, their total length
  * @property {number} objects how many objects break it
@@ -193,6 +194,7 @@
  * @property {number[]} dropsRepeated per class, drops run again
  * @property {number[]} unsafeRuns per `@unsafe` function, how often it ran
  * @property {number[]} unassignedReads per `let x;`, reads before it was assigned
+ * @property {number[]} privateReaches per `x._y`, reaches from outside its class's file
  * @property {number[]} heldStrings strings each module-level container holds
  * @property {number[]} heldCharacters their length, per container
  */
@@ -1869,6 +1871,135 @@ const assigned = (value, id) => {
 	return undefined;
 };
 
+/**
+ * A class declaring members named `_x`, private by webpack's convention.
+ * @typedef {object} PrivateClass
+ * @property {string} file file it is declared in, Rust's module
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} name the class
+ * @property {Map<string, "field" | "method">} instance its instances' private members
+ * @property {Map<string, "field" | "method">} statics its own private members
+ */
+
+/** @type {PrivateClass[]} */
+const privateClasses = [];
+
+/** @type {WeakMap<EXPECTED_FUNCTION, number>} */
+const privateClassOf = new WeakMap();
+
+/**
+ * @param {{ file: string, line: number, column: number, name: string, instance: [string, "field" | "method"][], statics: [string, "field" | "method"][] }} descriptor which class
+ * @returns {number} the id it registers under
+ */
+const definePrivateClass = (descriptor) => {
+	privateClasses.push({
+		...descriptor,
+		instance: new Map(descriptor.instance),
+		statics: new Map(descriptor.statics)
+	});
+	return privateClasses.length - 1;
+};
+
+/**
+ * Once a class declaring `_` members exists.
+ * @template T
+ * @param {T} value the class
+ * @param {number} id its registration
+ * @returns {T} `value` itself
+ */
+const privateClass = (value, id) => {
+	if (typeof value === "function") privateClassOf.set(value, id);
+	return value;
+};
+
+/**
+ * `x._y` reached through something other than `this`.
+ * @typedef {object} PrivateAccess
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} name the member
+ * @property {number} outside reaches into a class declared in another file
+ * @property {PrivateClass | null} owner that class, once one was reached
+ * @property {"field" | "method"} kind what the member is there
+ */
+
+/** @type {PrivateAccess[]} */
+const privateAccesses = [];
+
+/**
+ * @param {{ file: string, line: number, column: number, name: string }} descriptor which access
+ * @returns {number} the id it reports under
+ */
+const definePrivateAccess = (descriptor) => {
+	privateAccesses.push({
+		...descriptor,
+		outside: 0,
+		owner: null,
+		kind: "field"
+	});
+	return privateAccesses.length - 1;
+};
+
+/**
+ * @param {unknown} value what a member is read off
+ * @param {string} name the member
+ * @returns {{ owner: PrivateClass, kind: "field" | "method" } | null} the class declaring it private, if any
+ */
+const declaredBy = (value, name) => {
+	if (typeof value === "function") {
+		for (
+			let current = /** @type {unknown} */ (value);
+			typeof current === "function";
+			current = Object.getPrototypeOf(current)
+		) {
+			const id = privateClassOf.get(current);
+			const kind =
+				id === undefined ? undefined : privateClasses[id].statics.get(name);
+			if (kind !== undefined) {
+				return { owner: privateClasses[/** @type {number} */ (id)], kind };
+			}
+		}
+		return null;
+	}
+	if (value === null || typeof value !== "object") return null;
+	for (
+		let prototype = Object.getPrototypeOf(value);
+		prototype !== null;
+		prototype = Object.getPrototypeOf(prototype)
+	) {
+		if (!Object.prototype.hasOwnProperty.call(prototype, "constructor")) {
+			continue;
+		}
+		const id = privateClassOf.get(prototype.constructor);
+		const kind =
+			id === undefined ? undefined : privateClasses[id].instance.get(name);
+		if (kind !== undefined) {
+			return { owner: privateClasses[/** @type {number} */ (id)], kind };
+		}
+	}
+	return null;
+};
+
+/**
+ * The object of `x._y`: whether its class is declared in another file.
+ * @template T
+ * @param {T} value the object
+ * @param {number} id the access
+ * @returns {T} `value` itself
+ */
+const reach = (value, id) => {
+	const access = privateAccesses[id];
+	const declared = declaredBy(value, access.name);
+	if (declared !== null && declared.owner.file !== access.file) {
+		access.outside++;
+		access.owner = declared.owner;
+		access.kind = declared.kind;
+	}
+	return value;
+};
+
 /** @typedef {{ ended: boolean }} Frame one call of a function whose locals a closure borrows */
 
 /**
@@ -2482,6 +2613,7 @@ const checkpoint = () => {
 		dropsRepeated: drops.map((drop) => drop.repeated),
 		unsafeRuns: unsafeFunctions.map((entry) => entry.runs),
 		unassignedReads: unassignedBindings.map((binding) => binding.reads),
+		privateReaches: privateAccesses.map((access) => access.outside),
 		heldStrings: held.strings,
 		heldCharacters: held.characters
 	};
@@ -2758,6 +2890,19 @@ const violations = (baseline, stage) => {
 			});
 		}
 	}
+	for (const [id, access] of privateAccesses.entries()) {
+		const reaches = access.outside - (baseline.privateReaches[id] || 0);
+		if (reaches > 0) {
+			found.push({
+				site: null,
+				binding: null,
+				loan: null,
+				privateAccess: access,
+				rule: "private member",
+				objects: reaches
+			});
+		}
+	}
 	for (const [id, binding] of unassignedBindings.entries()) {
 		const reads = binding.reads - (baseline.unassignedReads[id] || 0);
 		if (reads > 0) {
@@ -2878,7 +3023,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -2897,7 +3042,8 @@ const entryOf = (violation) =>
 	violation.closure ||
 	violation.drop ||
 	violation.unsafe ||
-	violation.unassigned;
+	violation.unassigned ||
+	violation.privateAccess;
 
 /**
  * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
@@ -3045,7 +3191,9 @@ const formatAudit = (result) => {
 												? "function"
 												: violation.unassigned
 													? "binding"
-													: "site",
+													: violation.privateAccess
+														? "use"
+														: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -3218,6 +3366,7 @@ const RUST_CODES = {
 	"closure captures borrow": "E0700",
 	"closure outlives borrowed": "E0373",
 	"read before assigned": "E0381",
+	"private member": "E0616",
 	"mutable static": "E0133",
 	"use after drop": "E0382",
 	"dropped twice": "E0382",
@@ -3237,6 +3386,9 @@ const RUST_CODES = {
  * @returns {RustCode[]} rustc's codes for it, none when Rust has no error
  */
 const rustCodes = (violation) => {
+	if (violation.privateAccess) {
+		return [violation.privateAccess.kind === "method" ? "E0624" : "E0616"];
+	}
 	if (violation.rule === "conflicting borrow" && violation.loan) {
 		return [...violation.loan.conflictCodes].sort();
 	}
@@ -3293,6 +3445,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @returns {string} what happened and how to fix it
  */
 const describeViolation = ({
+	privateAccess,
 	unassigned: unassignedBinding,
 	misplaced,
 	closure,
@@ -3312,6 +3465,15 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (privateAccess) {
+		const { name, kind } = privateAccess;
+		const owner = /** @type {PrivateClass} */ (privateAccess.owner);
+		return `\`${name}\` is a private ${kind} of \`${owner.name}\`, declared in ${
+			owner.file
+		}, and was reached from here ${times(
+			objects
+		)}, but Rust lets only its own module reach it; make it public — drop the \`_\` and document it — or move this use into ${owner.file}`;
 	}
 	if (unassignedBinding) {
 		const { name } = unassignedBinding;
@@ -3723,6 +3885,7 @@ const checkLocations = () => {
 	locations.set("loops", iterations);
 	locations.set("closures", closures);
 	locations.set("returns", returnSites);
+	locations.set("private", privateAccesses);
 	return locations;
 };
 
@@ -3755,6 +3918,8 @@ module.exports = {
 	defineLoan,
 	defineMisplaced,
 	defineMovable,
+	definePrivateAccess,
+	definePrivateClass,
 	defineReturn,
 	defineSite,
 	defineUnassigned,
@@ -3789,6 +3954,8 @@ module.exports = {
 	onceSite,
 	outlived,
 	pass,
+	privateClass,
+	reach,
 	rebound,
 	receiver,
 	returned,

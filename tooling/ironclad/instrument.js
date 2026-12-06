@@ -587,6 +587,15 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Set<number>} unsafeFunctions where each function marked `@unsafe` starts
  * @property {Set<number>} unassigned where each `let` declared without a value starts, Rust's `let x;`
  * @property {Set<number>} compoundWrites where each identifier `x += …` or `x++` both reads and writes starts
+ * @property {Map<number, PrivateMembers>} privateMembers each class declaring a `_` member, by where it starts
+ */
+
+/**
+ * A class's members named `_x`, private by webpack's convention: Rust's
+ * fields and methods without `pub`.
+ * @typedef {object} PrivateMembers
+ * @property {Map<string, "field" | "method">} instance on its instances
+ * @property {Map<string, "field" | "method">} statics on the class itself
  */
 
 /**
@@ -1416,7 +1425,8 @@ const instrument = (code, file) => {
 		dropMethods: new Map(),
 		unsafeFunctions: new Set(),
 		unassigned: new Set(),
-		compoundWrites: new Set()
+		compoundWrites: new Set(),
+		privateMembers: new Map()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -1565,6 +1575,68 @@ const instrument = (code, file) => {
 			call: memberKey(site, call),
 			mutable: false
 		});
+	};
+	/**
+	 * A member named `_x` of the class starting at `owner`.
+	 * @param {number} owner where the class starts
+	 * @param {number} key the member's name
+	 * @param {JavascriptPath} site the path
+	 * @param {"field" | "method"} kind what it is
+	 * @param {boolean} isStatic whether it sits on the class itself
+	 */
+	const recordPrivate = (owner, key, site, kind, isStatic) => {
+		if (site.type(key) !== NodeType.Identifier) return;
+		const name = site.name(key);
+		if (name.length < 2 || name[0] !== "_") return;
+		let members = facts.privateMembers.get(owner);
+		if (members === undefined) {
+			members = { instance: new Map(), statics: new Map() };
+			facts.privateMembers.set(owner, members);
+		}
+		const list = isStatic ? members.statics : members.instance;
+		if (!list.has(name)) list.set(name, kind);
+	};
+	/**
+	 * The class whose `this` the walk is at, through arrow functions.
+	 * @param {JavascriptPath} site the path
+	 * @returns {{ start: number, isStatic: boolean } | null} where it starts, and whether `this` is the class itself
+	 */
+	const classOfThis = (site) => {
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor) return null;
+			const type = site.type(ancestor);
+			if (
+				type === NodeType.FunctionDeclaration ||
+				type === NodeType.FunctionExpression
+			) {
+				const definition = site.ancestor(level + 1);
+				const owner = site.ancestor(level + 3);
+				if (
+					!definition ||
+					!owner ||
+					site.type(definition) !== NodeType.MethodDefinition
+				) {
+					return null;
+				}
+				return {
+					start: site.start(owner),
+					isStatic: site.flag(Flag.static, definition)
+				};
+			}
+			if (
+				type === NodeType.PropertyDefinition ||
+				type === NodeType.StaticBlock
+			) {
+				const owner = site.ancestor(level + 2);
+				if (!owner) return null;
+				return {
+					start: site.start(owner),
+					isStatic:
+						type === NodeType.StaticBlock || site.flag(Flag.static, ancestor)
+				};
+			}
+		}
 	};
 	/**
 	 * @param {JavascriptPath} site the path
@@ -1778,6 +1850,24 @@ const instrument = (code, file) => {
 				[NodeType.AssignmentExpression]: (site) => {
 					const left = child(site, site.node, Field.left);
 					readField(site, left);
+					// `this._x = …` in a class declares a private field of it.
+					if (
+						site.type(left) === NodeType.MemberExpression &&
+						site.type(child(site, left, Field.object)) ===
+							NodeType.ThisExpression &&
+						!site.flag(Flag.computed, left)
+					) {
+						const owner = classOfThis(site);
+						if (owner !== null) {
+							recordPrivate(
+								owner.start,
+								child(site, left, Field.property),
+								site,
+								"field",
+								owner.isStatic
+							);
+						}
+					}
 					recordWrite(site, left);
 					if (site.textOf(Part.operator) !== "=") {
 						if (site.type(left) === NodeType.Identifier) {
@@ -1828,9 +1918,31 @@ const instrument = (code, file) => {
 					}
 				},
 				// `cache = new Map();` in a class body.
+				[NodeType.MethodDefinition]: (site) => {
+					const owner = site.ancestor(1);
+					if (!owner || site.flag(Flag.computed)) return;
+					const kind = site.textOf(Part.kind);
+					recordPrivate(
+						site.start(owner),
+						child(site, site.node, Field.key),
+						site,
+						kind === "method" ? "method" : "field",
+						site.flag(Flag.static)
+					);
+				},
 				[NodeType.PropertyDefinition]: (site) => {
 					const key = child(site, site.node, Field.key);
 					anchors.set(site.start(), "field");
+					const owner = site.ancestor(1);
+					if (owner && !site.flag(Flag.computed)) {
+						recordPrivate(
+							site.start(owner),
+							key,
+							site,
+							"field",
+							site.flag(Flag.static)
+						);
+					}
 					const annotation = annotationAt(code, comments, site.start());
 					if (
 						annotation &&
@@ -3531,6 +3643,83 @@ const instrument = (code, file) => {
 				);
 			}
 		}
+	};
+	// A class declaring `_` members, so a reach into one knows whose it is.
+	for (const nodeType of [
+		NodeType.ClassDeclaration,
+		NodeType.ClassExpression
+	]) {
+		const own = visitors[nodeType];
+		/**
+		 * @param {JavascriptPath} site path at a class
+		 */
+		const registerPrivate = (site) => {
+			const members = facts.privateMembers.get(site.start());
+			if (members === undefined) return;
+			const classId = child(site, site.node, Field.id);
+			const name = classId === 0 ? null : site.name(classId);
+			const location = locationOf(site);
+			const id = runtime.definePrivateClass({
+				column: location.column + 1,
+				file,
+				instance: [...members.instance],
+				line: location.line,
+				name: name || "<anonymous>",
+				statics: [...members.statics]
+			});
+			if (site.type() === NodeType.ClassDeclaration) {
+				if (name === null) return;
+				insertions.push({
+					depth: -Infinity,
+					open: false,
+					position: site.end(),
+					text: `\n${RUNTIME_GLOBAL}.privateClass(${name}, ${id});`
+				});
+				return;
+			}
+			surround(site, site.node, `${RUNTIME_GLOBAL}.privateClass(`, `, ${id})`);
+		};
+		visitors[nodeType] =
+			typeof own === "function"
+				? (site) => {
+						own(site);
+						registerPrivate(site);
+					}
+				: registerPrivate;
+	}
+	// `x._y` from outside `this`: Rust's private field or method, reachable only
+	// from the module, the file, its class is declared in.
+	const ownMember = /** @type {(site: JavascriptPath) => void} */ (
+		visitors[NodeType.MemberExpression]
+	);
+	visitors[NodeType.MemberExpression] = (site) => {
+		ownMember(site);
+		const property = child(site, site.node, Field.property);
+		if (
+			site.flag(Flag.computed) ||
+			site.type(property) !== NodeType.Identifier
+		) {
+			return;
+		}
+		const name = site.name(property);
+		if (name.length < 2 || name[0] !== "_") return;
+		const object = child(site, site.node, Field.object);
+		const objectType = site.type(object);
+		if (
+			objectType === NodeType.ThisExpression ||
+			objectType === NodeType.Super ||
+			cutsChain(site, object, site.node)
+		) {
+			return;
+		}
+		const location = locationOf(site, property);
+		const id = runtime.definePrivateAccess({
+			column: location.column + 1,
+			file,
+			line: location.line,
+			name
+		});
+		surround(site, object, `${RUNTIME_GLOBAL}.reach(`, `, ${id})`);
 	};
 	// A read of a `let x;`: innermost, so every other wrapper sees its value.
 	const ownIdentifier = /** @type {(site: JavascriptPath) => void} */ (
