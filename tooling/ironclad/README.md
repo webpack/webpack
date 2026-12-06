@@ -157,7 +157,9 @@ through an immutable binding, or from a method that only has `&self`.
 until it is assigned, so a read before that is E0381, and the program still
 reads `undefined`. Its first assignment is no reassignment, so `let x; if (a)
 x = 1; else x = 2;` needs no `@mut`; a second one is E0384. A value that may
-stay unset is Rust's `Option`: `let x = undefined;`.
+stay unset is Rust's `Option`: `let x = undefined;`, or `let x;` under a
+`@type` that allows `undefined`; either starts as `None`, so setting it later is
+a reassignment.
 
 **Overrides.** A class's methods are Rust's `impl` of a trait its base class
 declares: an override takes `this` and each parameter as the method it

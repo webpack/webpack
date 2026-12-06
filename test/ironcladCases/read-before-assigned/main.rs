@@ -1,5 +1,5 @@
 // A `let` without a value: a read before it is assigned is E0381, and a
-// second assignment is E0384.
+// second assignment is E0384, as is setting an `Option` that started as `None`.
 
 fn kind(flag: bool) -> &'static str {
     let name;
@@ -32,6 +32,14 @@ fn twice() -> i32 {
     result
 }
 
+fn lazy() -> i32 {
+    let cached: Option<i32> = None;
+    if cached.is_none() {
+        cached = Some(3);
+    }
+    cached.unwrap()
+}
+
 fn main() {
     kind(true);
     kind(false);
@@ -39,4 +47,5 @@ fn main() {
     pick(false);
     count();
     twice();
+    lazy();
 }

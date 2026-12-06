@@ -47,6 +47,17 @@ const twice = () => {
 	return result;
 };
 
+/**
+ * @returns {number} its `@type` allows `undefined`, so it starts as `None`, and
+ * setting it later is a reassignment: E0384, not E0381
+ */
+const lazy = () => {
+	/** @type {number | undefined} */
+	let cached;
+	if (cached === undefined) cached = 3;
+	return cached;
+};
+
 module.exports.run = () => {
 	kind(true);
 	kind(false);
@@ -54,4 +65,5 @@ module.exports.run = () => {
 	pick(false);
 	count();
 	twice();
+	lazy();
 };
