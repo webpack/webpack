@@ -2944,6 +2944,21 @@ declare interface ChunkHashes {
 	[index: string]: string;
 }
 type ChunkId = string | number;
+
+/**
+ * Options for the import map of chunk aliases.
+ */
+declare interface ChunkImportMapOptions {
+	/**
+	 * The URL the import map's keys and values start with: where the page loads the output from. Defaults to 'output.publicPath' when it is a string other than 'auto', else '/'.
+	 */
+	baseUrl?: string;
+
+	/**
+	 * The file name of the emitted import map, relative to 'output.path'. Defaults to 'importmap.json'.
+	 */
+	fileName?: string;
+}
 declare interface ChunkInjectedModuleIds {
 	[index: number]: ModuleId[];
 	[index: string]: ModuleId[];
@@ -13061,7 +13076,8 @@ declare class GetChunkFilenameRuntimeModule extends RuntimeModule {
 			| false
 			| ((pathData: PathDataChunk, assetInfo?: AssetInfo) => string),
 		allChunks: boolean,
-		usesFullHashDigest?: boolean
+		usesFullHashDigest?: boolean,
+		aliased?: boolean
 	);
 	contentType: string;
 	global: string;
@@ -13072,6 +13088,7 @@ declare class GetChunkFilenameRuntimeModule extends RuntimeModule {
 		| false
 		| ((pathData: PathDataChunk, assetInfo?: AssetInfo) => string);
 	allChunks: boolean;
+	aliased: boolean;
 
 	/**
 	 * The answer a runtime module gives when it installs no chunk handler at all
@@ -27812,6 +27829,11 @@ declare interface Output {
 	chunkFormat?: string | false;
 
 	/**
+	 * Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file.
+	 */
+	chunkImportMap?: boolean | ChunkImportMapOptions;
+
+	/**
 	 * Number of milliseconds before chunk request expires.
 	 */
 	chunkLoadTimeout?: number;
@@ -28373,6 +28395,11 @@ declare interface OutputNormalized {
 	 * The format of chunks (formats included by default are 'array-push' (web/WebWorker), 'commonjs' (node.js), 'module' (ESM), but others might be added by plugins).
 	 */
 	chunkFormat?: string | false;
+
+	/**
+	 * Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file.
+	 */
+	chunkImportMap?: false | ChunkImportMapOptions;
 
 	/**
 	 * Number of milliseconds before chunk request expires.

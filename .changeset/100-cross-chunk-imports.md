@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Add `optimization.concatenateModules.crossChunkImports` for native ESM imports.
+Add `optimization.concatenateModules.crossChunkImports` and `output.chunkImportMap` for native ESM imports.

@@ -753,6 +753,7 @@ describe("snapshots", () => {
 		    "charset": true,
 		    "chunkFilename": "[name].js",
 		    "chunkFormat": "array-push",
+		    "chunkImportMap": false,
 		    "chunkLoadTimeout": 120000,
 		    "chunkLoading": "jsonp",
 		    "chunkLoadingGlobal": "webpackChunkwebpack",

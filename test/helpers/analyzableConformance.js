@@ -12,6 +12,7 @@ const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 /** @import Chunk from "../../lib/graph/Chunk.js" */
 /** @import Compilation from "../../lib/Compilation.js" */
 /** @import Module from "../../lib/module/Module.js" */
+/** @import { ChunkImportMapOptions } from "../../declarations/WebpackOptions.js" */
 /** @import { AnyNode as AstNode } from "acorn" */
 
 /**
@@ -311,6 +312,30 @@ const checkAnalyzableConformance = (compilation) => {
 	}
 	if (javascript.size === 0) return [];
 
+	// `output.chunkImportMap` imports a chunk by an alias its map resolves, as a page does
+	/** @type {Map<string, string>} */
+	const aliases = new Map();
+	const { chunkImportMap } = outputOptions;
+	if (chunkImportMap) {
+		const { baseUrl, fileName } =
+			/** @type {Required<ChunkImportMapOptions>} */ (chunkImportMap);
+		const { imports } = JSON.parse(
+			/** @type {string} */ (emittedCode(compilation, root, fileName))
+		);
+		const base = compilation.getPath(baseUrl, { hash: compilation.hash });
+		// a relative base is written with `./`, so no key reads as a bare specifier
+		const prefix = /^(?:\.{0,2}\/|[a-z][\w+.-]*:)/i.test(base)
+			? base
+			: `./${base}`;
+		for (const alias of Object.keys(imports)) {
+			if (!alias.startsWith(prefix)) continue;
+			aliases.set(
+				decodeUrlPath(alias.slice(prefix.length)),
+				decodeUrlPath(imports[alias].slice(prefix.length))
+			);
+		}
+	}
+
 	/** @type {string[]} */
 	const findings = [];
 	/** @type {Set<string>} */
@@ -351,7 +376,10 @@ const checkAnalyzableConformance = (compilation) => {
 			for (const specifier of specifiers) {
 				const named = placeOf(specifier, from);
 				if (named === undefined) continue;
-				const asset = assetNamed(named.place, assets);
+				const asset = assetNamed(
+					aliases.get(named.place) || named.place,
+					assets
+				);
 				if (asset === undefined) {
 					// A sibling compilation writes into the same directory, so the disk
 					// answers for names this one did not emit but the case still ships.
