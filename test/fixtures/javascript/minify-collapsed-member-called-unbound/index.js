@@ -1,7 +1,7 @@
 var target = {
 	name: "target",
 	read: function () {
-		return this === undefined || this === globalThis ? "unbound" : this.name;
+		return this && this.name === "target" ? this.name : "unbound";
 	}
 };
 function unbound(object) {

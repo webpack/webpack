@@ -105,5 +105,5 @@ let hook;let late;export function sites(value){if(hook)hook(value);if(!hook)cons
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-let hook,late;export function sites(value){console.log("no hook"),console.log(value,hook,value)}export function install(next){late=next}export function run(value){return late?late(value):value}sites(1),install(value=>value*2),console.log(run(2));
+let hook,late;export function sites(value){if(hook)hook(value);if(!hook)console.log("no hook");console.log(hook?hook(value):value,hook&&hook(value),hook||value)}export function install(next){late=next}export function run(value){return late?late(value):value}sites(1),install(value=>value*2),console.log(run(2));
 ```

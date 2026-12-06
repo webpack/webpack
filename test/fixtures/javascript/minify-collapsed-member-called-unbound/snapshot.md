@@ -1,95 +1,95 @@
 ## tokenizes: tokens
 
 ```
-var[0,3] name[4,10] =[11,12] {[13,14] name[16,20] :[20,21] string[22,30|23,29]="target" ,[30,31] name[33,37] :[37,38] function[39,47] ([48,49] )[49,50] {[51,52] return[55,61] this[62,66] ==/!=/===/!==[67,70] name[71,80] ||[81,83] this[84,88] ==/!=/===/!==[89,92] name[93,103] ?[104,105] string[106,115|107,114]="unbound" :[116,117] this[118,122] .[122,123] name[123,127] ;[127,128] }[130,131] }[132,133] ;[133,134] function[135,143] name[144,151] ([151,152] name[152,158] )[158,159] {[160,161] name[163,166] name[167,173] =[174,175] name[176,182] .[182,183] name[183,187] ;[187,188] return[190,196] ([197,198] num[198,199] ,[199,200] name[201,207] )[207,208] ([208,209] )[209,210] ;[210,211] }[212,213] function[214,222] name[223,228] ([228,229] name[229,235] )[235,236] {[237,238] name[240,243] name[244,250] =[251,252] name[253,259] .[259,260] name[260,264] ;[264,265] return[267,273] name[274,280] .[280,281] name[281,285] ([285,286] )[286,287] +/-[288,289] string[290,293|291,292]="," +/-[294,295] ([296,297] num[297,298] ,[298,299] name[300,306] )[306,307] ([307,308] )[308,309] ;[309,310] }[311,312] name[313,320] .[320,321] name[321,324] ([324,325] name[325,332] ([332,333] name[333,339] )[339,340] ,[340,341] name[342,347] ([347,348] name[348,354] )[354,355] )[355,356] ;[356,357] end=358
+var[0,3] name[4,10] =[11,12] {[13,14] name[16,20] :[20,21] string[22,30|23,29]="target" ,[30,31] name[33,37] :[37,38] function[39,47] ([48,49] )[49,50] {[51,52] return[55,61] this[62,66] &&[67,69] this[70,74] .[74,75] name[75,79] ==/!=/===/!==[80,83] string[84,92|85,91]="target" ?[93,94] this[95,99] .[99,100] name[100,104] :[105,106] string[107,116|108,115]="unbound" ;[116,117] }[119,120] }[121,122] ;[122,123] function[124,132] name[133,140] ([140,141] name[141,147] )[147,148] {[149,150] name[152,155] name[156,162] =[163,164] name[165,171] .[171,172] name[172,176] ;[176,177] return[179,185] ([186,187] num[187,188] ,[188,189] name[190,196] )[196,197] ([197,198] )[198,199] ;[199,200] }[201,202] function[203,211] name[212,217] ([217,218] name[218,224] )[224,225] {[226,227] name[229,232] name[233,239] =[240,241] name[242,248] .[248,249] name[249,253] ;[253,254] return[256,262] name[263,269] .[269,270] name[270,274] ([274,275] )[275,276] +/-[277,278] string[279,282|280,281]="," +/-[283,284] ([285,286] num[286,287] ,[287,288] name[289,295] )[295,296] ([296,297] )[297,298] ;[298,299] }[300,301] name[302,309] .[309,310] name[310,313] ([313,314] name[314,321] ([321,322] name[322,328] )[328,329] ,[329,330] name[331,336] ([336,337] name[337,343] )[343,344] )[344,345] ;[345,346] end=347
 ```
 
 ## parses: tree
 
 ```
-Program[0,358] sourceType="module"
-  body[0]: VariableDeclaration[0,134] kind="var"
-    declarations: VariableDeclarator[4,133]
+Program[0,347] sourceType="module"
+  body[0]: VariableDeclaration[0,123] kind="var"
+    declarations: VariableDeclarator[4,122]
       id: Identifier[4,10] name="target"
-      init: ObjectExpression[13,133]
+      init: ObjectExpression[13,122]
         properties[0]: Property[16,30] kind="init"
           key: Identifier[16,20] name="name"
           value: Literal[22,30] value="target" raw="\"target\""
-        properties[1]: Property[33,131] kind="init"
+        properties[1]: Property[33,120] kind="init"
           key: Identifier[33,37] name="read"
-          value: FunctionExpression[39,131]
-            body: BlockStatement[51,131]
-              body: ReturnStatement[55,128]
-                argument: ConditionalExpression[62,127]
-                  test: LogicalExpression[62,103] operator="||"
-                    left: BinaryExpression[62,80] operator="==="
-                      left: ThisExpression[62,66]
-                      right: Identifier[71,80] name="undefined"
-                    right: BinaryExpression[84,103] operator="==="
-                      left: ThisExpression[84,88]
-                      right: Identifier[93,103] name="globalThis"
-                  consequent: Literal[106,115] value="unbound" raw="\"unbound\""
-                  alternate: MemberExpression[118,127]
-                    object: ThisExpression[118,122]
-                    property: Identifier[123,127] name="name"
-  body[1]: FunctionDeclaration[135,213]
-    id: Identifier[144,151] name="unbound"
-    params: Identifier[152,158] name="object"
-    body: BlockStatement[160,213]
-      body[0]: VariableDeclaration[163,188] kind="let"
-        declarations: VariableDeclarator[167,187]
-          id: Identifier[167,173] name="method"
-          init: MemberExpression[176,187]
-            object: Identifier[176,182] name="object"
-            property: Identifier[183,187] name="read"
-      body[1]: ReturnStatement[190,211]
-        argument: CallExpression[197,210]
-          callee: SequenceExpression[198,207]
-            expressions[0]: Literal[198,199] value=0 raw="0"
-            expressions[1]: Identifier[201,207] name="method"
-  body[2]: FunctionDeclaration[214,312]
-    id: Identifier[223,228] name="bound"
-    params: Identifier[229,235] name="object"
-    body: BlockStatement[237,312]
-      body[0]: VariableDeclaration[240,265] kind="let"
-        declarations: VariableDeclarator[244,264]
-          id: Identifier[244,250] name="method"
-          init: MemberExpression[253,264]
-            object: Identifier[253,259] name="object"
-            property: Identifier[260,264] name="read"
-      body[1]: ReturnStatement[267,310]
-        argument: BinaryExpression[274,309] operator="+"
-          left: BinaryExpression[274,293] operator="+"
-            left: CallExpression[274,287]
-              callee: MemberExpression[274,285]
-                object: Identifier[274,280] name="object"
-                property: Identifier[281,285] name="read"
-            right: Literal[290,293] value="," raw="\",\""
-          right: CallExpression[296,309]
-            callee: SequenceExpression[297,306]
-              expressions[0]: Literal[297,298] value=0 raw="0"
-              expressions[1]: Identifier[300,306] name="method"
-  body[3]: ExpressionStatement[313,357]
-    expression: CallExpression[313,356]
-      callee: MemberExpression[313,324]
-        object: Identifier[313,320] name="console"
-        property: Identifier[321,324] name="log"
-      arguments[0]: CallExpression[325,340]
-        callee: Identifier[325,332] name="unbound"
-        arguments: Identifier[333,339] name="target"
-      arguments[1]: CallExpression[342,355]
-        callee: Identifier[342,347] name="bound"
-        arguments: Identifier[348,354] name="target"
+          value: FunctionExpression[39,120]
+            body: BlockStatement[51,120]
+              body: ReturnStatement[55,117]
+                argument: ConditionalExpression[62,116]
+                  test: LogicalExpression[62,92] operator="&&"
+                    left: ThisExpression[62,66]
+                    right: BinaryExpression[70,92] operator="==="
+                      left: MemberExpression[70,79]
+                        object: ThisExpression[70,74]
+                        property: Identifier[75,79] name="name"
+                      right: Literal[84,92] value="target" raw="\"target\""
+                  consequent: MemberExpression[95,104]
+                    object: ThisExpression[95,99]
+                    property: Identifier[100,104] name="name"
+                  alternate: Literal[107,116] value="unbound" raw="\"unbound\""
+  body[1]: FunctionDeclaration[124,202]
+    id: Identifier[133,140] name="unbound"
+    params: Identifier[141,147] name="object"
+    body: BlockStatement[149,202]
+      body[0]: VariableDeclaration[152,177] kind="let"
+        declarations: VariableDeclarator[156,176]
+          id: Identifier[156,162] name="method"
+          init: MemberExpression[165,176]
+            object: Identifier[165,171] name="object"
+            property: Identifier[172,176] name="read"
+      body[1]: ReturnStatement[179,200]
+        argument: CallExpression[186,199]
+          callee: SequenceExpression[187,196]
+            expressions[0]: Literal[187,188] value=0 raw="0"
+            expressions[1]: Identifier[190,196] name="method"
+  body[2]: FunctionDeclaration[203,301]
+    id: Identifier[212,217] name="bound"
+    params: Identifier[218,224] name="object"
+    body: BlockStatement[226,301]
+      body[0]: VariableDeclaration[229,254] kind="let"
+        declarations: VariableDeclarator[233,253]
+          id: Identifier[233,239] name="method"
+          init: MemberExpression[242,253]
+            object: Identifier[242,248] name="object"
+            property: Identifier[249,253] name="read"
+      body[1]: ReturnStatement[256,299]
+        argument: BinaryExpression[263,298] operator="+"
+          left: BinaryExpression[263,282] operator="+"
+            left: CallExpression[263,276]
+              callee: MemberExpression[263,274]
+                object: Identifier[263,269] name="object"
+                property: Identifier[270,274] name="read"
+            right: Literal[279,282] value="," raw="\",\""
+          right: CallExpression[285,298]
+            callee: SequenceExpression[286,295]
+              expressions[0]: Literal[286,287] value=0 raw="0"
+              expressions[1]: Identifier[289,295] name="method"
+  body[3]: ExpressionStatement[302,346]
+    expression: CallExpression[302,345]
+      callee: MemberExpression[302,313]
+        object: Identifier[302,309] name="console"
+        property: Identifier[310,313] name="log"
+      arguments[0]: CallExpression[314,329]
+        callee: Identifier[314,321] name="unbound"
+        arguments: Identifier[322,328] name="target"
+      arguments[1]: CallExpression[331,344]
+        callee: Identifier[331,336] name="bound"
+        arguments: Identifier[337,343] name="target"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-var target={name:"target",read:function(){return this===undefined||this===globalThis?"unbound":this.name}};function unbound(object){let method=object.read;return(0,method)()}function bound(object){let method=object.read;return object.read()+","+(0,method)()}console.log(unbound(target),bound(target));
+var target={name:"target",read:function(){return this&&this.name==="target"?this.name:"unbound"}};function unbound(object){let method=object.read;return(0,method)()}function bound(object){let method=object.read;return object.read()+","+(0,method)()}console.log(unbound(target),bound(target));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var target={name:"target",read:function(){return this===void 0||this===globalThis?"unbound":this.name}};function unbound(object){return(0,object.read)()}function bound(object){let method=object.read;return object.read()+","+method()}console.log(unbound(target),bound(target));
+var target={name:"target",read:function(){return this&&this.name==="target"?this.name:"unbound"}};function unbound(object){return(0,object.read)()}function bound(object){let method=object.read;return object.read()+","+method()}console.log(unbound(target),bound(target));
 ```
