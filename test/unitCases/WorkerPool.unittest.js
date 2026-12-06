@@ -3534,20 +3534,29 @@ describe("WorkerPool", () => {
 			}
 		});
 
-		it("replaces a worn thread for a loader job of another module at max", async () => {
-			const pool = createKeptPool({ max: 1, idleTimeout: 1 });
-			try {
-				const [first] = await infoTimes(pool, TARGET, 8);
-				const other = /** @type {Info} */ (
-					await pool.runJob(OTHER, "info", [], { rpc: () => undefined })
-				);
+		it.each([
+			[7, 1],
+			[7, 2],
+			[8, 1],
+			[8, 2]
+		])(
+			"runs a loader after %i calls of another module with max %i",
+			async (calls, max) => {
+				const pool = createKeptPool({ max, idleTimeout: 1 });
+				try {
+					const [first] = await infoTimes(pool, TARGET, calls);
+					const other = /** @type {Info} */ (
+						await pool.runJob(OTHER, "info", [], { rpc: () => undefined })
+					);
 
-				expect(other.threadId).not.toBe(first);
-				expect(pool.stats.spawned).toBe(2);
-			} finally {
-				await pool.end({ force: true });
+					expect(other.threadId === first).toBe(calls < 8);
+					expect(pool.stats.spawned).toBe(calls < 8 ? 1 : 2);
+					await waitFor(() => pool.stats.workers === 1);
+				} finally {
+					await pool.end({ force: true });
+				}
 			}
-		});
+		);
 
 		it("lets a worn thread finish its preload before replacing it", async () => {
 			const pool = createKeptPool({ max: 1, idleTimeout: 1 });
