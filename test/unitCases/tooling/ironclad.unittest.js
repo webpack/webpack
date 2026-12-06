@@ -96,7 +96,24 @@ describe("ironclad/instrument", () => {
 			].join("\n")
 		);
 		expect(code).toContain("result = make(null)");
-		expect(code).toMatch(/\(__ironclad\.outlived\(result, \[\d+\]\)\)/);
+		expect(code).toMatch(
+			/\(__ironclad\.outlived\(__ironclad\.assigned\(result, \d+\), \[\d+\]\)\)/
+		);
+	});
+
+	it("starts a `let` without a value unassigned, and checks each read", () => {
+		const code = wrap(
+			"function f(list) { let a; let b, c = 1; for (let d of list) a = d; b += c; return { a }; }"
+		);
+		expect(code).toContain("/*let*/;( a = __ironclad.unassigned);");
+		expect(code).toContain("/*let*/;( b = __ironclad.unassigned, c = 1);");
+		expect(code).toContain("for (let d of __ironclad.iterate(list, ");
+		expect(code).toMatch(/\(__ironclad\.rebound\(\d+, a\), a = /);
+		// Its first assignment is told apart before the read turns it `undefined`.
+		expect(code).toMatch(
+			/\(__ironclad\.rebound\(\d+, b\), \(b = __ironclad\.assigned\(b, \d+\), b \+= c\)\)/
+		);
+		expect(code).toMatch(/\{ a: __ironclad\.assigned\(a, \d+\) \}/);
 	});
 
 	it("produces source that still parses", () => {

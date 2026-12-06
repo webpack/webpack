@@ -585,6 +585,8 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Set<number>} moveClosures where each function marked `@move`, Rust's `move ||`, starts
  * @property {Map<number, string>} dropMethods each class with a `@drop` method, by where the class starts, to that method's name
  * @property {Set<number>} unsafeFunctions where each function marked `@unsafe` starts
+ * @property {Set<number>} unassigned where each `let` declared without a value starts, Rust's `let x;`
+ * @property {Set<number>} compoundWrites where each identifier `x += …` or `x++` both reads and writes starts
  */
 
 /**
@@ -995,6 +997,50 @@ const resolveBorrows = (code, analysis, facts, file) => {
 };
 
 // Scopes whose end drops their bindings: the module's are `'static`.
+/**
+ * @typedef {object} UnassignedRoles
+ * @property {Map<number, number>} declared each `let x;`, by where `x` starts, to its id
+ * @property {Map<number, number>} reads each reference that only reads one, to its id
+ * @property {Map<number, number>} writes each reference that writes one, to its id
+ */
+
+/**
+ * `let x;`, Rust's `let x;`: it holds no value until it is assigned, and a
+ * read before that is E0381; the first assignment is no reassignment.
+ * @param {string} code the source
+ * @param {ScopeAnalysis} analysis its scopes
+ * @param {ProgramFacts} facts what the first walk read
+ * @param {string} file name to report under
+ * @returns {UnassignedRoles} each such binding and its references
+ */
+const resolveUnassigned = (code, analysis, facts, file) => {
+	/** @type {UnassignedRoles} */
+	const roles = { declared: new Map(), reads: new Map(), writes: new Map() };
+	if (facts.unassigned.size === 0) return roles;
+	const locations = new LocConverter(code, "javascript");
+	for (const scope of scopesOf(analysis.globalScope)) {
+		for (const variable of scope.variables) {
+			if (variable.identifiers.length !== 1) continue;
+			const declaration = variable.identifiers[0].start;
+			if (!facts.unassigned.has(declaration)) continue;
+			const location = locations.get(declaration);
+			const id = runtime.defineUnassigned({
+				column: location.column + 1,
+				file,
+				line: location.line,
+				name: variable.name
+			});
+			roles.declared.set(declaration, id);
+			for (const reference of variable.references) {
+				const start = reference.identifier.start;
+				if (start === declaration) continue;
+				(facts.writes.has(start) ? roles.writes : roles.reads).set(start, id);
+			}
+		}
+	}
+	return roles;
+};
+
 const DROPPING_SCOPE_TYPES = new Set([
 	"function",
 	"block",
@@ -1368,7 +1414,9 @@ const instrument = (code, file) => {
 		callbacks: new Map(),
 		moveClosures: new Set(),
 		dropMethods: new Map(),
-		unsafeFunctions: new Set()
+		unsafeFunctions: new Set(),
+		unassigned: new Set(),
+		compoundWrites: new Set()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -1671,6 +1719,21 @@ const instrument = (code, file) => {
 							destructured
 						});
 					}
+					// `let x;` holds no value yet, unless it is a `for…in`/`for…of` head.
+					const loop = site.ancestor(1);
+					if (
+						init === 0 &&
+						!destructured &&
+						site.textOf(Part.kind, declaration) === "let" &&
+						!(
+							loop &&
+							(site.type(loop) === NodeType.ForInStatement ||
+								site.type(loop) === NodeType.ForOfStatement) &&
+							isIn(site, loop, Field.left, declaration)
+						)
+					) {
+						facts.unassigned.add(site.start(id));
+					}
 					if (destructured || init === 0) return;
 					const annotation = annotationAt(
 						code,
@@ -1716,7 +1779,12 @@ const instrument = (code, file) => {
 					const left = child(site, site.node, Field.left);
 					readField(site, left);
 					recordWrite(site, left);
-					if (site.textOf(Part.operator) !== "=") return;
+					if (site.textOf(Part.operator) !== "=") {
+						if (site.type(left) === NodeType.Identifier) {
+							facts.compoundWrites.add(site.start(left));
+						}
+						return;
+					}
 					const right = child(site, site.node, Field.right);
 					const leftType = site.type(left);
 					if (leftType === NodeType.Identifier) {
@@ -1730,7 +1798,11 @@ const instrument = (code, file) => {
 					}
 				},
 				[NodeType.UpdateExpression]: (site) => {
-					recordWrite(site, child(site, site.node, Field.argument));
+					const argument = child(site, site.node, Field.argument);
+					recordWrite(site, argument);
+					if (site.type(argument) === NodeType.Identifier) {
+						facts.compoundWrites.add(site.start(argument));
+					}
 				},
 				[NodeType.ForInStatement]: (site) => {
 					recordLoop(site);
@@ -1803,6 +1875,8 @@ const instrument = (code, file) => {
 	let parameterReferences;
 	/** @type {Map<string, Map<string, Drop>>} */
 	let drops = new Map();
+	/** @type {UnassignedRoles} */
+	let unassigned;
 	/** @type {Map<number, Map<number, Set<string>>>} */
 	let closureBorrows = new Map();
 	/** @type {Map<number, Set<Variable>>} */
@@ -1848,6 +1922,12 @@ const instrument = (code, file) => {
 			file,
 			movedIntoClosures
 		));
+		unassigned = resolveUnassigned(
+			code,
+			/** @type {ScopeAnalysis} */ (analysis),
+			facts,
+			file
+		);
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
@@ -2493,12 +2573,21 @@ const instrument = (code, file) => {
 			if (id !== undefined && runtime.isStaticMut(id) && insideUnsafe(site)) {
 				return;
 			}
-			if (id !== undefined) {
-				if (insideFunction(site) || !runtime.isStaticMut(id)) {
-					runtime.noteWriteSite(id, true);
-				}
-				surround(site, site.node, `(${RUNTIME_GLOBAL}.rebound(${id}), `, ")");
+			if (id === undefined) return;
+			// Only a run tells a `let x;`'s first assignment from a second one.
+			if (unassigned.writes.has(site.start(target))) {
+				surround(
+					site,
+					site.node,
+					`(${RUNTIME_GLOBAL}.rebound(${id}, ${site.name(target)}), `,
+					")"
+				);
+				return;
 			}
+			if (insideFunction(site) || !runtime.isStaticMut(id)) {
+				runtime.noteWriteSite(id, true);
+			}
+			surround(site, site.node, `(${RUNTIME_GLOBAL}.rebound(${id}), `, ")");
 			return;
 		}
 		if (type !== NodeType.MemberExpression) return;
@@ -2707,6 +2796,9 @@ const instrument = (code, file) => {
 	// References that may run before their binding's declaration: its name.
 	/** @type {Map<number, string>} */
 	const deadZone = new Map();
+	// Shorthand properties `{ a }` already spelled out as `{ a: a }`.
+	/** @type {Set<number>} */
+	const expandedShorthands = new Set();
 
 	/**
 	 * Wraps a scope's code in `try { … } finally { a = b = void 0; }`: Rust's
@@ -3006,6 +3098,26 @@ const instrument = (code, file) => {
 	};
 
 	/**
+	 * `x += 1` or `x++` reads `x` first: a `let x;` still unassigned is E0381
+	 * there, and holds `undefined` for the write, as it does in JavaScript.
+	 * @param {JavascriptPath} site path at the assignment or update
+	 * @param {number} target what it writes
+	 */
+	const readBeforeWrite = (site, target) => {
+		if (site.type(target) !== NodeType.Identifier) return;
+		const start = site.start(target);
+		const id = unassigned.writes.get(start);
+		if (id === undefined || !facts.compoundWrites.has(start)) return;
+		const name = site.name(target);
+		surround(
+			site,
+			site.node,
+			`(${name} = ${RUNTIME_GLOBAL}.assigned(${name}, ${id}), `,
+			")"
+		);
+	};
+
+	/**
 	 * A reference that may run before its declaration: a read checks the
 	 * binding, and a write checks it before the assignment it sits in.
 	 * @param {JavascriptPath} site path at the identifier
@@ -3134,6 +3246,15 @@ const instrument = (code, file) => {
 		[NodeType.VariableDeclarator]: (site) => {
 			const id = child(site, site.node, Field.id);
 			const init = child(site, site.node, Field.init);
+			if (unassigned.declared.has(site.start(id))) {
+				// Innermost, so it lands in front of a `)` that `undeclare` closes there.
+				insertions.push({
+					depth: Infinity,
+					open: false,
+					position: site.end(id),
+					text: ` = ${RUNTIME_GLOBAL}.unassigned`
+				});
+			}
 			if (site.type(id) !== NodeType.Identifier || init === 0) return;
 			const movable = moves.declared.get(site.start(id));
 			if (movable !== undefined) {
@@ -3168,7 +3289,10 @@ const instrument = (code, file) => {
 			if (inProperty && isIn(site, parent, Field.key, identifier)) return;
 			// `{ a }` only reads `a` as its value, which has to be spelled out to wrap it.
 			const shorthand = inProperty && site.flag(Flag.shorthand, parent);
-			if (shorthand) surround(site, identifier, `${site.name()}: `, "");
+			if (shorthand) {
+				surround(site, identifier, `${site.name()}: `, "");
+				expandedShorthands.add(site.start());
+			}
 			if (uninitialized !== undefined) checkInitialized(site, uninitialized);
 			if (lastUseOf !== undefined && !shorthand) {
 				// A `const` still declared as one cannot be dropped.
@@ -3246,9 +3370,12 @@ const instrument = (code, file) => {
 				}
 			}
 			checkWrite(site, left);
+			readBeforeWrite(site, left);
 		},
 		[NodeType.UpdateExpression]: (site) => {
-			checkWrite(site, child(site, site.node, Field.argument));
+			const argument = child(site, site.node, Field.argument);
+			checkWrite(site, argument);
+			readBeforeWrite(site, argument);
 		},
 		// Identity sees through a borrow: `a === b`, `switch`, `Object.is` and lookups.
 		[NodeType.BinaryExpression]: (site) => {
@@ -3404,6 +3531,26 @@ const instrument = (code, file) => {
 				);
 			}
 		}
+	};
+	// A read of a `let x;`: innermost, so every other wrapper sees its value.
+	const ownIdentifier = /** @type {(site: JavascriptPath) => void} */ (
+		visitors[NodeType.Identifier]
+	);
+	visitors[NodeType.Identifier] = (site) => {
+		ownIdentifier(site);
+		const id = unassigned.reads.get(site.start());
+		if (id === undefined) return;
+		const parent = site.parent;
+		if (parent !== null && site.type(parent) === NodeType.Property) {
+			if (isIn(site, parent, Field.key, site.node)) return;
+			if (
+				site.flag(Flag.shorthand, parent) &&
+				!expandedShorthands.has(site.start())
+			) {
+				surround(site, site.node, `${site.name()}: `, "");
+			}
+		}
+		surround(site, site.node, `${RUNTIME_GLOBAL}.assigned(`, `, ${id})`);
 	};
 	// `list.map(() => …)` with a capture to drop: was `map` the built-in? Inside
 	// the wrappers the call put around its receiver, outside its receiver's own.
