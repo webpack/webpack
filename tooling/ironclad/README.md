@@ -48,6 +48,7 @@ writes it; a leak has none, since safe Rust may leak:
 | mutable static                                          | E0133                                                                                                                      |
 | use after drop, dropped twice                           | E0382                                                                                                                      |
 | missed drop                                             | none: Rust runs `Drop` itself                                                                                              |
+| unsafe ran                                              | warning: Rust's `unsafe` compiles, unchecked                                                                               |
 | held by static, strings held by static, leak            | warning: safe Rust rejects no leak                                                                                         |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                      |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                      |
@@ -180,6 +181,10 @@ are. A `@move` parameter hands the duty to drop to its new owner.
 while the module loads is its initializer, and changing it afterwards needs
 `/** @cell */` on its declaration — a `static` behind a `Mutex`. `@mut` on it
 is `static mut`, which Rust lets code change only in `unsafe`: E0133.
+`/** @unsafe */` in a function's JSDoc is Rust's `fn f() { unsafe { … } }`:
+inside it, and in the closures it holds, a `static mut` may be changed. Every
+other rule still applies, and each `@unsafe` function that ran is listed as a
+warning, so code nothing checked is never silent.
 
 | marker on a module's binding | Rust                 | changed after load |
 | ---------------------------- | -------------------- | ------------------ |

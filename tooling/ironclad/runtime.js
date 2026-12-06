@@ -138,7 +138,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -158,6 +158,7 @@
  * @property {(Misplaced | null)=} misplaced marker written where it means nothing
  * @property {(Closure | null)=} closure closure called after the function it borrows from returned
  * @property {(Drop | null)=} drop class whose `@drop` was missed, repeated or followed by a use
+ * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
  * @property {Rule} rule the Rust rule broken
  * @property {number=} characters for strings held by static, their total length
  * @property {number} objects how many objects break it
@@ -189,6 +190,7 @@
  * @property {number[]} dropsRun per site, instances whose drop ran
  * @property {number[]} usesAfterDrop per class, methods called after the drop
  * @property {number[]} dropsRepeated per class, drops run again
+ * @property {number[]} unsafeRuns per `@unsafe` function, how often it ran
  * @property {number[]} heldStrings strings each module-level container holds
  * @property {number[]} heldCharacters their length, per container
  */
@@ -1795,6 +1797,37 @@ const notDropped = (instance, id) => {
 	if (droppedObjects.has(instance)) drops[id].usedAfter++;
 };
 
+/**
+ * A function marked `@unsafe`, Rust's `unsafe`: where the rules Rust lifts there
+ * are not checked.
+ * @typedef {object} Unsafe
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} name the function
+ * @property {number} runs how often it ran
+ */
+
+/** @type {Unsafe[]} */
+const unsafeFunctions = [];
+
+/**
+ * @param {{ file: string, line: number, column: number, name: string }} descriptor which function
+ * @returns {number} the id its runs count under
+ */
+const defineUnsafe = (descriptor) => {
+	unsafeFunctions.push({ ...descriptor, runs: 0 });
+	return unsafeFunctions.length - 1;
+};
+
+/**
+ * On entry to an `@unsafe` function.
+ * @param {number} id the function
+ */
+const unsafeRan = (id) => {
+	unsafeFunctions[id].runs++;
+};
+
 /** @typedef {{ ended: boolean }} Frame one call of a function whose locals a closure borrows */
 
 /**
@@ -2404,6 +2437,7 @@ const checkpoint = () => {
 		dropsRun: sites.map((site) => site.dropsRan),
 		usesAfterDrop: drops.map((drop) => drop.usedAfter),
 		dropsRepeated: drops.map((drop) => drop.repeated),
+		unsafeRuns: unsafeFunctions.map((entry) => entry.runs),
 		heldStrings: held.strings,
 		heldCharacters: held.characters
 	};
@@ -2680,6 +2714,19 @@ const violations = (baseline, stage) => {
 			});
 		}
 	}
+	for (const [id, entry] of unsafeFunctions.entries()) {
+		const runs = entry.runs - (baseline.unsafeRuns[id] || 0);
+		if (runs > 0) {
+			found.push({
+				site: null,
+				binding: null,
+				loan: null,
+				unsafe: entry,
+				rule: "unsafe ran",
+				objects: runs
+			});
+		}
+	}
 	for (const [id, drop] of drops.entries()) {
 		for (const [rule, objects] of /** @type {[Rule, number][]} */ ([
 			["use after drop", drop.usedAfter - (baseline.usesAfterDrop[id] || 0)],
@@ -2774,7 +2821,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -2791,7 +2838,8 @@ const entryOf = (violation) =>
 	violation.returnSite ||
 	violation.misplaced ||
 	violation.closure ||
-	violation.drop;
+	violation.drop ||
+	violation.unsafe;
 
 /**
  * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
@@ -2935,7 +2983,9 @@ const formatAudit = (result) => {
 										? "closure"
 										: violation.drop
 											? "class"
-											: "site",
+											: violation.unsafe
+												? "function"
+												: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -3185,6 +3235,7 @@ const describeViolation = ({
 	misplaced,
 	closure,
 	drop,
+	unsafe,
 	site,
 	binding,
 	loan,
@@ -3199,6 +3250,12 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (unsafe) {
+		return `\`${unsafe.name}\` is \`@unsafe\` and ran ${plural(
+			objects,
+			"time"
+		)}: a \`static mut\` it changes is not checked there, as in Rust's \`unsafe\``;
 	}
 	if (drop) {
 		const what = `\`${drop.method}\` (the \`@drop\` of \`${drop.className}\`)`;
@@ -3519,7 +3576,9 @@ const isWarning = (violation) =>
 	// Safe Rust rejects no leak: whatever outlives the work is a `static`, leaked or in a cycle.
 	violation.rule === "held by static" ||
 	violation.rule === "strings held by static" ||
-	violation.rule === "leak";
+	violation.rule === "leak" ||
+	// Not wrong, but unchecked: listed so it is never silent.
+	violation.rule === "unsafe ran";
 
 /**
  * ESLint's stylish layout: problems grouped by file, one line each.
@@ -3610,6 +3669,7 @@ module.exports = {
 	defineMovable,
 	defineReturn,
 	defineSite,
+	defineUnsafe,
 	dropRan,
 	dropType,
 	dropped,
@@ -3651,6 +3711,7 @@ module.exports = {
 	take,
 	track,
 	uninitialized,
+	unsafeRan,
 	unwrap,
 	use,
 	usePath,
