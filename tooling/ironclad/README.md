@@ -152,6 +152,13 @@ function afterwards is a use after move (a number or string is `Copy`). One
 passed to a built-in callback method such as `map` or `forEach` ends with the
 call.
 
+**Shared ownership.** `/** @shared */` before a declaration is Rust's `Rc`: its
+value has many owners, so `const b = a`, passing it by value or storing it
+clones it instead of moving it, and no owner may change its data — a write is
+E0594 and a writing method E0596, `@mut` or not, which only lets the binding be
+given another value. What must change goes in a `@cell` field, as
+`Rc<RefCell<T>>`.
+
 **Classes holding a borrow.** A lifetime on a constructor's borrowed parameter —
 `@borrow hooks 'a` — is Rust's `struct Parser<'a> { hooks: &'a Hooks }`: the
 instance may keep it in a field, and `const parser = new Parser(hooks)` then

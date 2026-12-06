@@ -55,6 +55,8 @@
  * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
+ * @property {boolean} shared declared `@shared`, Rust's `Rc`: its data is never written through it
+ * @property {boolean} mayReassign `@shared` and `@mut`: the binding itself may be given another value
  * @property {number} writes writes made through it
  * @property {number} rebinds times it was reassigned
  * @property {Map<string, number>} mutableCalls calls through it of `@mut this` methods, by method
@@ -71,6 +73,8 @@
  * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
+ * @property {boolean=} shared declared `@shared`, Rust's `Rc`
+ * @property {boolean=} mayReassign `@shared` and `@mut`
  */
 
 /**
@@ -367,6 +371,7 @@ const track = (value, id) => {
 	const site = sites[id];
 	const object = /** @type {EXPECTED_OBJECT} */ (value);
 	site.allocated++;
+	if (site.declared === "shared") sharedValues.add(object);
 	registry.register(object, id, object);
 	siteOf.set(object, id);
 	if (evaluating > 0) {
@@ -1067,7 +1072,12 @@ const defineMovable = (descriptor) => {
  * @param {unknown} value a value
  * @returns {value is EXPECTED_OBJECT} whether Rust would move it: primitives and functions are `Copy`
  */
-const isMoved = (value) => value !== null && typeof value === "object";
+const isMoved = (value) =>
+	value !== null && typeof value === "object" && !sharedValues.has(value);
+
+// Values declared `@shared`, Rust's `Rc`: handing one on clones it, never moves it.
+/** @type {WeakSet<EXPECTED_OBJECT>} */
+const sharedValues = new WeakSet();
 
 /**
  * The value now belongs to the binding: its declaration, a parameter on entry,
@@ -1794,6 +1804,8 @@ const defineBinding = (descriptor) => {
 		kind: descriptor.kind,
 		destructured: descriptor.destructured,
 		owner: descriptor.owner,
+		shared: Boolean(descriptor.shared),
+		mayReassign: Boolean(descriptor.mayReassign),
 		writes: 0,
 		rebinds: 0,
 		mutableCalls: new Map(),
@@ -1810,6 +1822,7 @@ const defineBinding = (descriptor) => {
  * @param {boolean} rebind whether it reassigns the binding rather than writes through it
  */
 const noteWriteSite = (id, rebind) => {
+	if (rebind && bindings[id].mayReassign) return;
 	if (rebind) bindings[id].rebindSites++;
 	else bindings[id].writeSites++;
 };
@@ -1846,6 +1859,7 @@ const isCell = (name) => cellFields.has(name);
  * @param {number} id the binding
  */
 const rebound = (id) => {
+	if (bindings[id].mayReassign) return;
 	bindings[id].rebinds++;
 };
 
@@ -2085,6 +2099,8 @@ const take = (value, id) => {
 	const object = /** @type {EXPECTED_OBJECT} */ (
 		/** @type {unknown} */ (value)
 	);
+	// `Rc::clone`: the callee gets an owner of its own, and nothing moves.
+	if (sharedValues.has(object)) return value;
 	const live = liveBorrows.get(object);
 	// Out from behind a reference, or while a borrow of it is live.
 	if (lentBy.has(object)) {
@@ -3179,6 +3195,18 @@ const describeBinding = (binding, rule, count) => {
 	const methods = [...binding.mutableCalls.keys()]
 		.map((method) => `\`${method}\``)
 		.join(", ");
+	if (binding.shared && rule !== "reassigned immutable") {
+		const how =
+			rule === "mutable call on immutable"
+				? `was used to call ${methods}, which ${
+						binding.mutableCalls.size === 1 ? "takes" : "take"
+					} \`&mut self\`,`
+				: "was written through";
+		return `${name} ${how} ${plural(
+			count,
+			"time"
+		)}, but it holds a \`@shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`@cell\` field`;
+	}
 	if (rule === "mutable call on immutable") {
 		const fix =
 			binding.kind === "parameter"
