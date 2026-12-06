@@ -23,7 +23,8 @@ const MARKER_ALIASES = new Map([
 	["move", "move"],
 	["mut", "mut"],
 	["o", "once"],
-	["once", "once"]
+	["once", "once"],
+	["shared", "shared"]
 ]);
 
 // Longest first, so `borrowMut` is never read as `borrow` followed by `Mut`.
