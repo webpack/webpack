@@ -1,11 +1,20 @@
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
-const BASE_URLS = ["/", "/app/", "https://cdn.example/assets/"];
+const BASE_URLS = [
+	"/",
+	"/app/",
+	"https://cdn.example/assets/",
+	// a map ignores an address that is no URL
+	"./",
+	`/assets/${__STATS__.children[__STATS_I__].hash}/`
+];
 const MAP_FILES = [
 	"importmap.json",
 	"maps/importmap.json",
-	"importmap-2.json"
+	"importmap-2.json",
+	"importmap-3.json",
+	"importmap-4.json"
 ];
 
 /**
@@ -83,5 +92,13 @@ it("should link an on-demand chunk to the hashed entry it imports from", () => {
 	const source = read(files.a);
 	// a fixed public path lets the page load the entry from anywhere
 	expect(source.includes("__webpack_linked_")).toBe(true);
-	expect(/from "[^"]*main\./.test(source)).toBe(__STATS_I__ !== 2);
+	expect(/from "[^"]*main\./.test(source)).toBe(__STATS_I__ < 2);
 });
+
+if (__STATS_I__ === 3) {
+	it("should leave out hints that would name an alias", () => {
+		const runtime = read(getFiles().main);
+		// a reassigned public path builds the hint from the id, which names the alias
+		expect(runtime).toContain("// no prefetching");
+	});
+}

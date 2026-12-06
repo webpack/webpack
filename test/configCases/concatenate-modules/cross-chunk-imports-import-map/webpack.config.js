@@ -13,7 +13,8 @@ const config = (index, output) => ({
 	target: "node",
 	entry: {
 		bundle: { import: "./index.js", filename: `bundle${index}.mjs` },
-		main: "./main.js",
+		// reassigns the public path and prefetches a chunk
+		main: index === 3 ? "./main-hints.js" : "./main.js",
 		other: "./other.js"
 	},
 	output: { module: true, ...output },
@@ -54,10 +55,24 @@ module.exports = [
 		publicPath: "https://cdn.example/assets/",
 		filename: "[name].[contenthash].mjs",
 		// a function names each chunk on its own in the runtime
-		chunkFilename: (pathData) =>
-			pathData.chunk && pathData.chunk.name === "a"
-				? "a/[name].[contenthash:base64url:10].mjs"
+		chunkFilename: ({ chunk }) =>
+			chunk && chunk.name === "a"
+				? `a/[name].${chunk.hash ? chunk.hash.slice(0, 4) : "x"}.[contenthash:base64url:10].mjs`
 				: "[name].[contenthash].mjs",
 		chunkImportMap: { fileName: "importmap-2.json" }
+	}),
+	config(3, {
+		// prefetch hints need a document
+		environment: { document: true },
+		publicPath: "",
+		filename: "[name].[contenthash].mjs",
+		chunkFilename: "[name].[contenthash].mjs",
+		chunkImportMap: { fileName: "importmap-3.json" }
+	}),
+	config(4, {
+		publicPath: "/assets/[fullhash]/",
+		filename: "[name].[contenthash].mjs",
+		chunkFilename: "[name].[contenthash].mjs",
+		chunkImportMap: { fileName: "importmap-4.json" }
 	})
 ];

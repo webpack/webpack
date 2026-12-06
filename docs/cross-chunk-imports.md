@@ -25,7 +25,7 @@ CI's `cross-chunk-imports` job runs every config case again with the option forc
 With `[contenthash]` file names, a native import writes the imported chunk's hashed file name into the importer. Editing one chunk then renames every chunk that imports it, as Rollup, esbuild, Rolldown and Vite do by default. `output.chunkImportMap` (experimental, `boolean | { baseUrl?, fileName? }`) stops that cascade, like Rolldown's `experimental.chunkImportMap` and Vite's `build.chunkImportMap`:
 
 - **Aliases.** A chunk imports another by an alias: its file name template with every hash swapped for a hash of the chunk id (`lib/esm/getChunkFilename.js`). The runtime loads on-demand chunks by alias too, so it no longer reads their hashes.
-- **The map.** webpack emits `importmap.json`, `{ "imports": { "<baseUrl><alias>": "<baseUrl><file>" } }`, holding the final names `RealContentHashPlugin` gives. `baseUrl` defaults to `output.publicPath` when it is a string other than `"auto"`, else `"/"`.
+- **The map.** webpack emits `importmap.json`, `{ "imports": { "<baseUrl><alias>": "<baseUrl><file>" } }`, holding the final names `RealContentHashPlugin` gives. `baseUrl` defaults to `output.publicPath` when it is a string other than `"auto"`, else `"/"`. Its placeholders are expanded as the runtime expands the public path, and a relative one is written with `./`, since a map ignores an address that is no URL.
 - **The page** puts the map in a `<script type="importmap">` before its first module script. webpack doesn't inject it.
 - **Hashed entry chunks** link too: the map resolves the alias to the file the page loaded.
 
@@ -34,7 +34,7 @@ With `[contenthash]` file names, a native import writes the imported chunk's has
 Limits:
 
 - **Browsers only.** Node.js and module workers read no document import map, so the aliases resolve to no file there.
-- **Prefetch and preload** still name the hashed files, so a runtime using them still changes with each chunk.
+- **Prefetch and preload** still name the hashed files, so a runtime using them still changes with each chunk. A runtime that reassigns `__webpack_public_path__` builds them from the alias instead, which a hint can't resolve, so it leaves them out.
 - **Literal `import()` specifiers** for on-demand chunks give way to `__webpack_require__.u`, which names the aliases.
 
 ## Limitations

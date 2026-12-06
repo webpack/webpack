@@ -322,10 +322,16 @@ const checkAnalyzableConformance = (compilation) => {
 		const { imports } = JSON.parse(
 			/** @type {string} */ (emittedCode(compilation, root, fileName))
 		);
+		const base = compilation.getPath(baseUrl, { hash: compilation.hash });
+		// a relative base is written with `./`, so no key reads as a bare specifier
+		const prefix = /^(?:\.{0,2}\/|[a-z][\w+.-]*:)/i.test(base)
+			? base
+			: `./${base}`;
 		for (const alias of Object.keys(imports)) {
+			if (!alias.startsWith(prefix)) continue;
 			aliases.set(
-				decodeUrlPath(alias.slice(baseUrl.length)),
-				decodeUrlPath(imports[alias].slice(baseUrl.length))
+				decodeUrlPath(alias.slice(prefix.length)),
+				decodeUrlPath(imports[alias].slice(prefix.length))
 			);
 		}
 	}
