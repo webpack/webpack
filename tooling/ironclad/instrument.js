@@ -1039,12 +1039,15 @@ const resolveBorrows = (code, analysis, facts, file) => {
 			.map((reference) => reference.identifier)
 			.filter((identifier) => identifier.start > borrow.end);
 		let end = borrow.end;
+		// A borrow set again inside a loop still lives across its iterations
+		// when the binding was declared outside it.
+		const declared = variable.identifiers[0].start;
 		for (const identifier of uses) {
 			let until = identifier.end;
 			for (const [loopStart, loopEnd] of facts.loops) {
 				const usedInLoop =
 					loopStart <= identifier.start && identifier.start < loopEnd;
-				const declaredInLoop = loopStart <= start && start < loopEnd;
+				const declaredInLoop = loopStart <= declared && declared < loopEnd;
 				if (usedInLoop && !declaredInLoop) until = Math.max(until, loopEnd);
 			}
 			end = Math.max(end, until);
