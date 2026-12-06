@@ -49,14 +49,12 @@ describe("worker transfer protocol", () => {
 			[Buffer.alloc(4)],
 			[buffer, buffer]
 		]) {
-			// @ts-expect-error a caller from JavaScript can hand anything
 			expect(() => snapshotTransferList(invalid)).toThrow(TypeError);
 		}
 		if (typeof SharedArrayBuffer === "function") {
-			expect(() =>
-				// @ts-expect-error a shared buffer cannot be transferred
-				snapshotTransferList([new SharedArrayBuffer(4)])
-			).toThrow(TypeError);
+			expect(() => snapshotTransferList([new SharedArrayBuffer(4)])).toThrow(
+				TypeError
+			);
 		}
 	});
 
