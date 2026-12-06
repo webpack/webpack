@@ -1796,10 +1796,29 @@ const noteWriteSite = (id, rebind) => {
 /**
  * Called before an assignment, update or `delete` through an immutable binding.
  * @param {number} id the binding
+ * @param {string=} field the field right after it, which may be a `@cell`
  */
-const wrote = (id) => {
+const wrote = (id, field) => {
+	if (field !== undefined && cellFields.has(field)) return;
 	bindings[id].writes++;
 };
+
+// Fields declared `@cell`, Rust's `RefCell`: written through `&self` freely.
+/** @type {Set<string>} */
+const cellFields = new Set();
+
+/**
+ * @param {string} name a field declared `/** @cell *\/`
+ */
+const defineCell = (name) => {
+	cellFields.add(name);
+};
+
+/**
+ * @param {string} name a field
+ * @returns {boolean} whether it was declared `@cell`
+ */
+const isCell = (name) => cellFields.has(name);
 
 /**
  * Called before an immutable `let` or `var` is reassigned.
@@ -1817,9 +1836,11 @@ const rebound = (id) => {
  * @param {T} object the receiver
  * @param {number} id the binding it was reached through
  * @param {string} method the method about to be called
+ * @param {string=} field the field the receiver was reached through, which may be a `@cell`
  * @returns {T} `object` itself
  */
-const via = (object, id, method) => {
+const via = (object, id, method, field) => {
+	if (field !== undefined && cellFields.has(field)) return object;
 	if (
 		object !== null &&
 		(typeof object === "object" || typeof object === "function")
@@ -3276,6 +3297,7 @@ module.exports = {
 	closureCalled,
 	defineBinding,
 	defineBorrow,
+	defineCell,
 	defineClosure,
 	defineFieldMove,
 	defineIteration,
@@ -3292,6 +3314,7 @@ module.exports = {
 	formatProblems,
 	frame,
 	initialized,
+	isCell,
 	isWarning,
 	iterate,
 	leave,
