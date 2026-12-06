@@ -1351,7 +1351,13 @@ const transform = (code, file) => {
 			site.type(value) === NodeType.ChainExpression
 				? child(site, value, Field.expression)
 				: value;
-		if (site.type(call) !== NodeType.CallExpression) return;
+		// `b = new P(x)` borrows `x` when `P` keeps it, as `struct P<'a>` does.
+		if (
+			site.type(call) !== NodeType.CallExpression &&
+			site.type(call) !== NodeType.NewExpression
+		) {
+			return;
+		}
 		const owners = listOf(site, call, Field.arguments)
 			.filter((argument) => site.type(argument) === NodeType.Identifier)
 			.map((argument) => ({
@@ -1939,6 +1945,13 @@ const transform = (code, file) => {
 		let borrows = false;
 		/** @type {{ id: number, identifier: number, named: boolean }[]} */
 		const borrowedParameters = [];
+		// Rust's `impl<'a> P<'a> { fn new(h: &'a H) }`: a constructor's named
+		// lifetime lets the instance keep that parameter.
+		const parent = site.parent;
+		const constructor =
+			parent !== null &&
+			site.type(parent) === NodeType.MethodDefinition &&
+			site.textOf(Part.kind, parent) === "constructor";
 		for (const identifier of identifiers) {
 			const name = site.name(identifier);
 			const explicit = declared.get(name);
@@ -1960,7 +1973,10 @@ const transform = (code, file) => {
 				line: location.line,
 				outlivesCall:
 					lifetime !== null &&
-					(lifetime === STATIC_LIFETIME || returnLifetimes.has(lifetime)),
+					(lifetime === STATIC_LIFETIME ||
+						returnLifetimes.has(lifetime) ||
+						constructor),
+				holdsBorrow: constructor && lifetime !== null,
 				parameter: name
 			});
 			if (contract.kind === "move") {
@@ -2966,6 +2982,15 @@ const transform = (code, file) => {
 			surround(site, right, `${RUNTIME_GLOBAL}.iterate(`, `, ${id})`);
 		},
 		[NodeType.NewExpression]: (site) => {
+			const result = borrows.results.get(memberKey(site, site.node));
+			if (result !== undefined) {
+				surround(
+					site,
+					site.node,
+					`${RUNTIME_GLOBAL}.bindResult(`,
+					`, [${result.ids.join(", ")}], [${result.owners.join(", ")}])`
+				);
+			}
 			const passes = listOf(site, site.node, Field.arguments).some((argument) =>
 				moves.passes.has(site.start(argument))
 			);

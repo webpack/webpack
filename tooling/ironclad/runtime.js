@@ -86,6 +86,7 @@
  * @property {boolean} implicit nothing was written, so it is a move by default, as in Rust
  * @property {string | null} lifetime lifetime written on the parameter
  * @property {boolean} outlivesCall the lifetime lets it outlive the call (`'static`, or one `@returns` names)
+ * @property {boolean} holdsBorrow a constructor's parameter its lifetime lets the instance keep, Rust's `struct P<'a>`
  * @property {number} calls times the function was entered
  * @property {number} lent objects handed to it — behind a proxy, nested ones included, when borrowed
  * @property {number} released lent objects the collector reclaimed
@@ -112,6 +113,7 @@
  * @property {boolean} implicit nothing was written, so it is a move by default, as in Rust
  * @property {string | null} lifetime lifetime written on the parameter
  * @property {boolean} outlivesCall the lifetime lets it outlive the call
+ * @property {boolean=} holdsBorrow a constructor's parameter the instance may keep
  */
 
 /**
@@ -269,6 +271,9 @@ const argumentOf = new WeakMap();
 // The argument each borrow a function handed back was reached from.
 /** @type {WeakMap<EXPECTED_OBJECT, WeakReference>} */
 const handedBackFrom = new WeakMap();
+// What each instance of a class holding a borrow keeps borrowed, Rust's `struct P<'a>`.
+/** @type {WeakMap<EXPECTED_OBJECT, WeakReference[]>} */
+const heldBorrows = new WeakMap();
 
 /**
  * @param {SiteDescriptor} descriptor where and what
@@ -312,6 +317,7 @@ const defineLoan = (descriptor) => {
 		implicit: descriptor.implicit,
 		lifetime: descriptor.lifetime,
 		outlivesCall: descriptor.outlivesCall,
+		holdsBorrow: Boolean(descriptor.holdsBorrow),
 		calls: 0,
 		lent: 0,
 		released: 0,
@@ -677,6 +683,17 @@ const guardStatic = (container) => {
  * @returns {T} `value` itself
  */
 const storedIn = (container, value) => {
+	// A constructor keeping a borrow its lifetime names, Rust's `struct P<'a>`:
+	// the instance borrows the caller's value for as long as it is used.
+	if (isObject(container) && isObject(value) && lentBy.has(value)) {
+		const loan = loans[/** @type {number} */ (loanOf.get(value))];
+		const argument = argumentOf.get(value);
+		if (loan.holdsBorrow && argument !== undefined) {
+			const held = heldBorrows.get(container);
+			if (held === undefined) heldBorrows.set(container, [argument]);
+			else held.push(argument);
+		}
+	}
 	if (isStatic(container)) {
 		store(/** @type {EXPECTED_OBJECT} */ (container), value);
 	}
@@ -1446,16 +1463,20 @@ const isLive = (id, owner) => {
  * @returns {T} `value` itself
  */
 const bindResult = (value, ids, owners) => {
+	const object = isObject(value) ? value : undefined;
 	const reference =
-		value !== null && (typeof value === "object" || typeof value === "function")
-			? handedBackFrom.get(
-					/** @type {EXPECTED_OBJECT} */ (/** @type {unknown} */ (value))
-				)
-			: undefined;
+		object === undefined ? undefined : handedBackFrom.get(object);
 	const from = reference === undefined ? undefined : reference.deref();
+	// `new P(x)` whose constructor kept `x`: the instance borrows it.
+	const held = (object !== undefined && heldBorrows.get(object)) || [];
 	for (const [index, id] of ids.entries()) {
+		const kept = held.find((entry) => entry.deref() === owners[index]);
 		borrows[id].active =
-			from !== undefined && from === owners[index] ? reference : undefined;
+			kept !== undefined
+				? kept
+				: from !== undefined && from === owners[index]
+					? reference
+					: undefined;
 	}
 	return value;
 };
