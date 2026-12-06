@@ -20,6 +20,7 @@ function                                                 parameter  kind        
 146:26 keptByCustomMap                                   offset     move (default)  1      0       0          -        0          0                -                    released
 157:7 map                                                callback   move (default)  1      1       0          -        0          0                -                    released
 180:18 capture                                           value      move (default)  1      0       0          -        0          0                -                    released
+191:16 visit                                             seen       move (default)  1      1       0          -        0          0                -                    released
 
 site    kind                     marker  allocated  alive after run  alive after dispose  verdict
 16:20   ObjectExpression         -       1          0                -                    freed
@@ -39,10 +40,12 @@ site    kind                     marker  allocated  alive after run  alive after
 161:16  ArrowFunctionExpression  -       1          0                -                    freed
 163:27  ArrowFunctionExpression  -       1          0                -                    freed
 182:22  ArrowFunctionExpression  -       1          0                -                    freed
-186:18  ArrayExpression          -       1          0                -                    freed
-187:13  ObjectExpression         -       1          0                -                    freed
-188:3   ArrayExpression          -       1          0                -                    freed
-192:14  ObjectExpression         -       1          0                -                    freed
-192:23  ArrayExpression          -       1          0                -                    freed
-197:11  ArrayExpression          -       1          0                -                    freed"
+197:11  NewExpression            -       1          0                -                    freed
+205:18  ArrayExpression          -       1          0                -                    freed
+206:13  ObjectExpression         -       1          0                -                    freed
+207:3   ArrayExpression          -       1          0                -                    freed
+211:14  ObjectExpression         -       1          0                -                    freed
+211:23  ArrayExpression          -       1          0                -                    freed
+216:11  ArrayExpression          -       1          0                -                    freed
+218:9   NewExpression            -       1          0                -                    freed"
 `;
