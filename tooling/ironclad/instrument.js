@@ -124,6 +124,56 @@ const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
  * @param {string} code source
  * @param {Comment[]} comments its comments, in source order
  * @param {number} position offset the site starts at
+ * @returns {string} the text of every comment run up against it
+ */
+const commentsBefore = (code, comments, position) => {
+	let text = "";
+	let edge = position;
+	for (let index = comments.length - 1; index >= 0; index--) {
+		const comment = comments[index];
+		if (comment.end > edge) continue;
+		if (!/^[\s(]*$/.test(code.slice(comment.end, edge))) break;
+		text = `${comment.value} ${text}`;
+		edge = comment.start;
+	}
+	return text;
+};
+
+/**
+ * @param {string} text a JSDoc comment's text
+ * @param {"param" | "type"} tag the tag to read
+ * @param {string | null} name the parameter `@param` names, `null` for `@type`
+ * @returns {string | null} the type it writes, when it has no braces inside
+ */
+const jsdocType = (text, tag, name) => {
+	const regexp =
+		name === null
+			? /@type\s+\{([^{}]*)\}/
+			: new RegExp(`@param\\s+\\{([^{}]*)\\}\\s+\\[?${name}\\b`);
+	const match = regexp.exec(text);
+	return match ? match[1].trim() : null;
+};
+
+/**
+ * @param {string} type a JSDoc type
+ * @param {Map<string, string>} typedefs the file's `@typedef`s, by name
+ * @returns {string[] | null} its members, when it is a union of string literals only
+ */
+const literalUnion = (type, typedefs) => {
+	const resolved = typedefs.get(type) || type;
+	const members = [];
+	for (const part of resolved.split("|")) {
+		const match = /^\s*(["'])([^"']*)\1\s*$/.exec(part);
+		if (!match) return null;
+		members.push(match[2]);
+	}
+	return members.length > 1 ? members : null;
+};
+
+/**
+ * @param {string} code source
+ * @param {Comment[]} comments its comments, in source order
+ * @param {number} position offset the site starts at
  * @returns {Annotation | null} marker and lifetime written immediately before it
  */
 const annotationAt = (code, comments, position) => {
@@ -591,6 +641,8 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Set<number>} errorParameters where each callback's first parameter named `err` or `error` starts
  * @property {Set<number>} writtenThrough where each name a member assignment, update or `delete` writes through starts
  * @property {Set<number>} calledThrough where each name a method call is made through starts
+ * @property {Map<number, string>} declaredTypes each JSDoc type a parameter or declared name is given, by where the name starts
+ * @property {number[]} switches where each `switch` whose cases are all string literals, with no `default`, starts
  */
 
 /**
@@ -1095,6 +1147,30 @@ const resolveUnassigned = (code, analysis, facts, file) => {
 	return roles;
 };
 
+/**
+ * @param {ScopeAnalysis} analysis the scopes
+ * @param {ProgramFacts} facts what the first walk read
+ * @returns {Map<number, string>} the JSDoc type of what each reference names, by where it starts
+ */
+const resolveDeclaredTypes = (analysis, facts) => {
+	/** @type {Map<number, string>} */
+	const byReference = new Map();
+	if (facts.switches.length === 0) return byReference;
+	for (const scope of scopesOf(analysis.globalScope)) {
+		for (const variable of scope.variables) {
+			if (variable.identifiers.length !== 1) continue;
+			const type = facts.declaredTypes.get(variable.identifiers[0].start);
+			if (type === undefined) continue;
+			for (const reference of variable.references) {
+				byReference.set(reference.identifier.start, type);
+			}
+		}
+	}
+	return byReference;
+};
+
+const TYPEDEF_REGEXP = /@typedef\s+\{([^{}]*)\}\s+([A-Za-z_$][\w$]*)/g;
+
 // A callback's first parameter by these names is the error it is handed.
 const ERROR_PARAMETER_NAMES = new Set(["err", "error"]);
 
@@ -1512,7 +1588,9 @@ const instrument = (code, file) => {
 		classMembers: new Map(),
 		errorParameters: new Set(),
 		writtenThrough: new Set(),
-		calledThrough: new Set()
+		calledThrough: new Set(),
+		declaredTypes: new Map(),
+		switches: []
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -1569,6 +1647,13 @@ const instrument = (code, file) => {
 		}
 		const start = site.start();
 		facts.contracts.set(start, contract);
+		if (doc) {
+			for (const parameter of listOf(site, site.node, Field.params)) {
+				if (site.type(parameter) !== NodeType.Identifier) continue;
+				const type = jsdocType(doc.value, "param", site.name(parameter));
+				if (type !== null) facts.declaredTypes.set(site.start(parameter), type);
+			}
+		}
 		// `items.forEach(/** @bm item *\/ …)` is `iter_mut`: it writes through `items`.
 		const call = site.parent;
 		if (
@@ -1941,6 +2026,14 @@ const instrument = (code, file) => {
 							destructured
 						});
 					}
+					if (!destructured) {
+						const type = jsdocType(
+							commentsBefore(code, comments, site.start(declaration)),
+							"type",
+							null
+						);
+						if (type !== null) facts.declaredTypes.set(site.start(id), type);
+					}
 					// `let x;` holds no value yet, unless it is a `for…in`/`for…of` head.
 					const loop = site.ancestor(1);
 					if (
@@ -2115,7 +2208,24 @@ const instrument = (code, file) => {
 				[NodeType.WhileStatement]: recordLoop,
 				[NodeType.DoWhileStatement]: recordLoop,
 				[NodeType.BlockStatement]: recordBlock,
-				[NodeType.SwitchStatement]: recordBlock,
+				[NodeType.SwitchStatement]: (site) => {
+					recordBlock(site);
+					const cases = listOf(site, site.node, Field.cases);
+					if (
+						site.type(child(site, site.node, Field.discriminant)) ===
+							NodeType.Identifier &&
+						cases.every((switchCase) => {
+							const test = child(site, switchCase, Field.test);
+							return (
+								test !== 0 &&
+								site.type(test) === NodeType.Literal &&
+								typeof site.value(test) === "string"
+							);
+						})
+					) {
+						facts.switches.push(site.start());
+					}
+				},
 				[NodeType.CatchClause]: recordBlock,
 				[NodeType.StaticBlock]: recordBlock,
 				[NodeType.ForStatement]: (site) => {
@@ -2140,6 +2250,8 @@ const instrument = (code, file) => {
 	let bindingOf;
 	/** @type {Map<number, number>} */
 	let mutableOf = new Map();
+	/** @type {Map<number, string>} */
+	let declaredTypeOf = new Map();
 	/** @type {MoveRoles} */
 	let moves;
 	/** @type {BorrowRoles} */
@@ -2210,6 +2322,10 @@ const instrument = (code, file) => {
 			/** @type {ScopeAnalysis} */ (analysis),
 			facts,
 			file
+		);
+		declaredTypeOf = resolveDeclaredTypes(
+			/** @type {ScopeAnalysis} */ (analysis),
+			facts
 		);
 	} catch (err) {
 		throw instrumentationError(file, err);
@@ -3414,6 +3530,46 @@ const instrument = (code, file) => {
 		);
 	};
 
+	/** @type {Map<string, string> | undefined} */
+	let typedefs;
+	/**
+	 * A `switch` over a union of string literals its JSDoc declares, with no
+	 * `default`, is Rust's `match`: a member it misses is E0004.
+	 * @param {JavascriptPath} site path at a `switch`
+	 */
+	const checkExhaustive = (site) => {
+		if (!facts.switches.includes(site.start())) return;
+		const discriminant = child(site, site.node, Field.discriminant);
+		const type = declaredTypeOf.get(site.start(discriminant));
+		if (type === undefined) return;
+		if (typedefs === undefined) {
+			typedefs = new Map();
+			for (const comment of comments) {
+				for (const match of allMatches(TYPEDEF_REGEXP, comment.value)) {
+					typedefs.set(match[2], match[1].trim());
+				}
+			}
+		}
+		const members = literalUnion(type, typedefs);
+		if (members === null) return;
+		const handled = new Set(
+			listOf(site, site.node, Field.cases).map((switchCase) =>
+				site.value(child(site, switchCase, Field.test))
+			)
+		);
+		const missing = members.filter((member) => !handled.has(member));
+		if (missing.length === 0) return;
+		const location = locationOf(site);
+		runtime.defineNonExhaustive({
+			column: location.column + 1,
+			declared: type,
+			file,
+			line: location.line,
+			missing,
+			name: site.name(discriminant)
+		});
+	};
+
 	/**
 	 * `x += 1` or `x++` reads `x` first: a `let x;` still unassigned is E0381
 	 * there, and holds `undefined` for the write, as it does in JavaScript.
@@ -3707,6 +3863,7 @@ const instrument = (code, file) => {
 			unwrapOperand(site, child(site, site.node, Field.right));
 		},
 		[NodeType.SwitchStatement]: (site) => {
+			checkExhaustive(site);
 			dropSwitch(site);
 			unwrapOperand(site, child(site, site.node, Field.discriminant));
 		},
