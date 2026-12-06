@@ -127,8 +127,8 @@ describe("worker transfer protocol", () => {
 	it("keeps deferred preparation separate from the public protocol", () => {
 		let preparations = 0;
 		/**
-		 * @param {number} value the payload
-		 * @returns {import("../../lib/worker/transfer").PreparedTransfer<number>} prepared output
+		 * @param {import("../../lib/worker/protocol").CloneableValue} value the payload
+		 * @returns {import("../../lib/worker/transfer").PreparedTransfer<import("../../lib/worker/protocol").CloneableValue>} prepared output
 		 */
 		const prepare = (value) => {
 			preparations++;

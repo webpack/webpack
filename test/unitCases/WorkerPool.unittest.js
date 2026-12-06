@@ -95,6 +95,23 @@ const supportsResourceLimits =
 	(nodeMajor > 12 || (nodeMajor === 12 && nodeMinor >= 16));
 const itWithResourceLimits = supportsResourceLimits ? it : it.skip;
 
+/**
+ * A compiler holding only the given `experiments.threads`, with no plugin
+ * applied, so a test builds its own worker farm on it.
+ * @param {import("../../declarations/WebpackOptions").Experiments["threads"]} threads the threads options
+ * @returns {import("../../lib/Compiler")} the compiler
+ */
+const compilerWithThreads = (threads) => {
+	const Compiler = require("../../lib/Compiler");
+	const {
+		getNormalizedWebpackOptions
+	} = require("../../lib/config/normalization");
+	return new Compiler(
+		process.cwd(),
+		getNormalizedWebpackOptions({ experiments: { threads } })
+	);
+};
+
 describe("WorkerPool", () => {
 	it("knows which Node versions support resource limits", () => {
 		expect(WorkerPool.supportsResourceLimits("10.24.1")).toBe(false);
@@ -502,38 +519,27 @@ describe("WorkerPool", () => {
 
 		it("warns when the Node version ignores resource limits", () => {
 			const WorkerFarm = require("../../lib/worker/WorkerFarm");
-			const warn = jest.fn();
+			const compiler = compilerWithThreads({
+				max: 1,
+				resourceLimits: { maxOldGenerationSizeMb: 64 }
+			});
+			/** @type {string[]} */
+			const warnings = [];
+			compiler.hooks.infrastructureLog.tap("test", (origin, type, args) => {
+				if (type === "warn") warnings.push(String(args && args[0]));
+				return true;
+			});
 			const spy = jest
 				.spyOn(WorkerPool, "supportsResourceLimits")
 				.mockReturnValue(false);
 			try {
-				new WorkerFarm(
-					// @ts-expect-error a stand-in holding only what the farm reads, not a whole compiler
-					/** @type {import("../../lib/Compiler")} */ ({
-						options: {
-							experiments: {
-								threads: {
-									max: 1,
-									resourceLimits: { maxOldGenerationSizeMb: 64 }
-								}
-							}
-						},
-						hooks: {
-							compile: { tap() {} },
-							done: { tap() {} },
-							failed: { tap() {} },
-							watchClose: { tap() {} }
-						},
-						running: false,
-						getInfrastructureLogger: () => ({ warn })
-					})
-				);
+				new WorkerFarm(compiler);
 			} finally {
 				spy.mockRestore();
 			}
-			expect(warn).toHaveBeenCalledWith(
+			expect(warnings).toEqual([
 				expect.stringContaining("resourceLimits is ignored")
-			);
+			]);
 		});
 
 		it("runs shutdown again on close after a failed close", async () => {
@@ -833,19 +839,7 @@ describe("WorkerPool", () => {
 					 * @returns {WorkerFarm} the farm
 					 */
 					const makeFarm = (threads) =>
-						new WorkerFarm(
-							// @ts-expect-error a stand-in holding only what the farm reads, not a whole compiler
-							/** @type {import("../../lib/Compiler")} */ ({
-								options: { experiments: { threads } },
-								hooks: {
-									compile: { tap() {} },
-									done: { tap() {} },
-									failed: { tap() {} },
-									watchClose: { tap() {} }
-								},
-								running: false
-							})
-						);
+						new WorkerFarm(compilerWithThreads(threads));
 					const limits = { maxOldGenerationSizeMb: 64 };
 					const firstFarm = makeFarm({
 						max: 1,
