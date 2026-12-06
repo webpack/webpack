@@ -1,0 +1,16 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"non-exhaustive-switch/index.js
+  14:2  error[E0004]  \`switch (kind)\` handles no case for \`\\"asset\\"\` of the \`Kind\` its JSDoc declares, and has no \`default\`; Rust's \`match\` must cover every value — add the cases, or a \`default\`  non-exhaustive-switch
+
+✖ 1 problem (1 error, 0 warnings)
+
+--details
+non-exhaustive switch [E0004]: 1 object at 1 switch
+
+function      parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+13:16 weigh   kind       move (default)  1      0       0          -        0          0                -                    released
+27:15 flag    mode       move (default)  1      0       0          -        0          0                -                    released
+41:17 isCode  kind       move (default)  1      0       0          -        0          0                -                    released"
+`;
