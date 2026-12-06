@@ -694,11 +694,15 @@ const resolveBindings = (
 			const own = declaration.destructured
 				? annotationAt(code, comments, name.start)
 				: null;
+			// `@shared` is Rust's `Rc`: no binding may write its data, `mut` only
+			// lets the binding itself be given another value.
+			const shared = Boolean(annotation && annotation.declared === "shared");
 			// `@bm` holds `&mut`: written through without `let mut`, as Rust's `let b = &mut x`.
 			if (
-				(annotation &&
+				!shared &&
+				((annotation &&
 					(annotation.mutable || annotation.declared === "borrowMut")) ||
-				(own && own.mutable)
+					(own && own.mutable))
 			) {
 				continue;
 			}
@@ -708,7 +712,9 @@ const resolveBindings = (
 				file,
 				owner: null,
 				kind: declaration.declarationKind,
-				name: variable.name
+				name: variable.name,
+				shared,
+				mayReassign: shared && Boolean(annotation && annotation.mutable)
 			});
 			// `for (let i = 0; …; i++)` is Rust's `for i in 0..n`: the loop steps it.
 			const update = loopUpdates.get(declaration.declaration);
@@ -1083,6 +1089,10 @@ const MARKER_HOMES = new Map([
 	[
 		"borrow",
 		"a borrow is declared on the binding, `/** @b */ const b = x.f`, or as `@borrow p` in a function's JSDoc"
+	],
+	[
+		"shared",
+		"Rust's `Rc` owns a value from its declaration: write it before the declaration, `/** @shared */ const x`"
 	],
 	[
 		"cell",
@@ -1838,7 +1848,11 @@ const transform = (code, file) => {
 				? null
 				: annotationAt(code, comments, declaration);
 		const annotation = {
-			declared: written && written.declared === "once" ? "once" : null,
+			declared:
+				written &&
+				(written.declared === "once" || written.declared === "shared")
+					? written.declared
+					: null,
 			lifetime: written ? written.lifetime : null
 		};
 		const type = site.type();
