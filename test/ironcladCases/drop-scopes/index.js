@@ -182,6 +182,25 @@ const capture = (value) => {
 	return /** @move */ () => own;
 };
 
+/**
+ * @param {Set<number>} seen what was visited, copied before it first grows
+ * @mut seen
+ * @returns {number} how many were visited: `seen` is set again inside the loop,
+ * yet lives across its iterations, as `ExportInfo._getTarget`'s does
+ */
+const visit = (seen) => {
+	/** @mut */
+	let owned = false;
+	for (let step = 0; ; step++) {
+		if (seen.has(step)) return seen.size;
+		if (!owned) {
+			seen = new Set(seen);
+			owned = true;
+		}
+		seen.add(step + 1);
+	}
+};
+
 module.exports.run = async () => {
 	const results = [
 		scopes(1, { second: 2 }),
@@ -195,9 +214,10 @@ module.exports.run = async () => {
 		switchDeadZone(1),
 		switchDeadZone(2),
 		shifted([1, 2], 1).join(),
-		keptByCustomMap(8)
+		keptByCustomMap(8),
+		visit(new Set())
 	];
-	if (results.join(" ") !== "33.5 4,5 5 7 14 2 3 ReferenceError 1 ReferenceError 3,4 9") {
+	if (results.join(" ") !== "33.5 4,5 5 7 14 2 3 ReferenceError 1 ReferenceError 3,4 9 1") {
 		throw new Error(`unexpected ${results.join(" ")}`);
 	}
 };
