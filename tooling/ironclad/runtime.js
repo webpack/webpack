@@ -138,9 +138,9 @@
  * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -161,6 +161,7 @@
  * @property {(Closure | null)=} closure closure called after the function it borrows from returned
  * @property {(Drop | null)=} drop class whose `@drop` was missed, repeated or followed by a use
  * @property {(DropUse | null)=} dropUse where it was repeated or followed by a use
+ * @property {(Override | null)=} override method whose signature differs from the one it overrides
  * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
  * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
  * @property {(PrivateAccess | null)=} privateAccess `x._y` reached from outside the file its class is declared in
@@ -2111,7 +2112,34 @@ const assigned = (value, id) => {
  * @property {Map<string, "field" | "method">} instance its instances' private members
  * @property {Map<string, "field" | "method">} statics its own private members
  * @property {Set<string>} cells its instances' fields declared `@cell`, Rust's `RefCell`
+ * @property {Map<string, MethodSignature>} methods its instance methods' signatures
  */
+
+/**
+ * A method's signature as its JSDoc writes it, Rust's `fn` in an `impl`.
+ * @typedef {object} MethodSignature
+ * @property {string} name the method
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {"&self" | "&mut self"} self how it takes `this`
+ * @property {("&T" | "&mut T" | "T")[]} parameters how it takes each parameter
+ */
+
+/**
+ * An override whose signature differs from the method it overrides: Rust's
+ * impl of a trait method with another signature (E0053).
+ * @typedef {object} Override
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} className the class it is in
+ * @property {MethodSignature} method its signature
+ * @property {ClassFacts} base the class whose method it overrides
+ * @property {MethodSignature} overridden that method's signature
+ */
+
+/** @type {Override[]} */
+const overrides = [];
 
 /** @type {ClassFacts[]} */
 const declaredClasses = [];
@@ -2120,7 +2148,7 @@ const declaredClasses = [];
 const classFactsOf = new WeakMap();
 
 /**
- * @param {{ file: string, line: number, column: number, name: string, instance: [string, "field" | "method"][], statics: [string, "field" | "method"][], cells: string[] }} descriptor which class
+ * @param {{ file: string, line: number, column: number, name: string, instance: [string, "field" | "method"][], statics: [string, "field" | "method"][], cells: string[], methods: MethodSignature[] }} descriptor which class
  * @returns {number} the id it registers under
  */
 const defineClass = (descriptor) => {
@@ -2128,7 +2156,8 @@ const defineClass = (descriptor) => {
 		...descriptor,
 		instance: new Map(descriptor.instance),
 		statics: new Map(descriptor.statics),
-		cells: new Set(descriptor.cells)
+		cells: new Set(descriptor.cells),
+		methods: new Map(descriptor.methods.map((method) => [method.name, method]))
 	});
 	return declaredClasses.length - 1;
 };
@@ -2141,8 +2170,49 @@ const defineClass = (descriptor) => {
  * @returns {T} `value` itself
  */
 const registerClass = (value, id) => {
-	if (typeof value === "function") classFactsOf.set(value, id);
+	if (typeof value !== "function") return value;
+	classFactsOf.set(value, id);
+	const facts = declaredClasses[id];
+	for (const method of facts.methods.values()) {
+		const overridden = inheritedMethod(value, method.name);
+		if (
+			overridden !== null &&
+			(overridden.method.self !== method.self ||
+				overridden.method.parameters.join(",") !== method.parameters.join(","))
+		) {
+			overrides.push({
+				file: facts.file,
+				line: method.line,
+				column: method.column,
+				className: facts.name,
+				method,
+				base: overridden.base,
+				overridden: overridden.method
+			});
+		}
+	}
 	return value;
+};
+
+/**
+ * @param {EXPECTED_FUNCTION} type a class
+ * @param {string} name one of its methods
+ * @returns {{ base: ClassFacts, method: MethodSignature } | null} the nearest class it extends that has the method too
+ */
+const inheritedMethod = (type, name) => {
+	for (
+		let base = Object.getPrototypeOf(type);
+		typeof base === "function";
+		base = Object.getPrototypeOf(base)
+	) {
+		const id = classFactsOf.get(base);
+		const method =
+			id === undefined ? undefined : declaredClasses[id].methods.get(name);
+		if (method !== undefined) {
+			return { base: declaredClasses[/** @type {number} */ (id)], method };
+		}
+	}
+	return null;
 };
 
 /**
@@ -3199,6 +3269,17 @@ const violations = (baseline, stage) => {
 			});
 		}
 	}
+	// A signature is the source's to say, whether the method ran or not.
+	for (const override of overrides) {
+		found.push({
+			site: null,
+			binding: null,
+			loan: null,
+			override,
+			rule: "override signature",
+			objects: 1
+		});
+	}
 	for (const [id, use] of dropUses.entries()) {
 		for (const [rule, objects] of /** @type {[Rule, number][]} */ ([
 			["use after drop", use.usedAfter - (baseline.usesAfterDrop[id] || 0)],
@@ -3294,7 +3375,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse | Override} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -3311,6 +3392,7 @@ const entryOf = (violation) =>
 	violation.returnSite ||
 	violation.misplaced ||
 	violation.closure ||
+	violation.override ||
 	violation.dropUse ||
 	violation.drop ||
 	violation.unsafe ||
@@ -3457,17 +3539,19 @@ const formatAudit = (result) => {
 									? "comment"
 									: violation.closure
 										? "closure"
-										: violation.dropUse
-											? "use"
-											: violation.drop
-												? "class"
-												: violation.unsafe
-													? "function"
-													: violation.unassigned
-														? "binding"
-														: violation.privateAccess
-															? "use"
-															: "site",
+										: violation.override
+											? "method"
+											: violation.dropUse
+												? "use"
+												: violation.drop
+													? "class"
+													: violation.unsafe
+														? "function"
+														: violation.unassigned
+															? "binding"
+															: violation.privateAccess
+																? "use"
+																: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -3641,6 +3725,7 @@ const RUST_CODES = {
 	"closure outlives borrowed": "E0373",
 	"read before assigned": "E0381",
 	"private member": "E0616",
+	"override signature": "E0053",
 	"mutable static": "E0133",
 	"use after drop": "E0382",
 	"dropped twice": "E0382",
@@ -3722,6 +3807,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @returns {string} what happened and how to fix it
  */
 const describeViolation = ({
+	override,
 	dropUse,
 	privateAccess,
 	unassigned: unassignedBinding,
@@ -3743,6 +3829,19 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (override) {
+		const { method, overridden, base } = override;
+		const index = method.parameters.findIndex(
+			(parameter, at) => parameter !== overridden.parameters[at]
+		);
+		const difference =
+			method.self === overridden.self
+				? `takes parameter ${index + 1} as \`${
+						method.parameters[index] || "nothing"
+					}\` here but as \`${overridden.parameters[index] || "nothing"}\``
+				: `takes \`${method.self}\` here but \`${overridden.self}\``;
+		return `\`${method.name}\` ${difference} in \`${base.name}\` (${base.file}), the class it extends; an override keeps the signature it overrides, as an impl keeps its trait's`;
 	}
 	if (rule === "mutated shared" && site) {
 		return `the \`@shared\` value made here, Rust's \`Rc\`, was changed ${times(
