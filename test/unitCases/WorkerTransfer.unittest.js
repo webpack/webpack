@@ -296,6 +296,10 @@ describeThreads("threaded transfer", () => {
 		expect(await pool.run(ORDINARY, "add", [1, 2])).toBe(3);
 	});
 
+	it("clones ordinary results without inspecting their prototype chain", async () => {
+		expect(await pool.run(TARGET, "proxyPrototype")).toEqual({ answer: 42 });
+	});
+
 	it("rejects detached input at dispatch without losing the worker", async () => {
 		const input = new Uint8Array([3]);
 		const buffer = input.buffer;

@@ -49,5 +49,10 @@ exports.plainProxy = () => new Proxy({ answer: 42 }, {
 	getPrototypeOf() { throw new Error("prototype trap invoked"); }
 });
 
+/** @returns {{ answer: number }} a cloneable result with a proxy prototype */
+exports.proxyPrototype = () => Object.setPrototypeOf({ answer: 42 }, new Proxy({}, {
+	getPrototypeOf() { throw new Error("prototype trap invoked"); }
+}));
+
 /** @returns {ReturnType<typeof transfer<{ value: number }>>} a nested result without transfer intent after cloning */
 exports.nested = () => transfer(transfer(42, []), []);
