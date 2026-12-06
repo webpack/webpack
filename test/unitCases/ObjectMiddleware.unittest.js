@@ -445,9 +445,12 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 			.../** @type {PrimitiveSerializableType[]} */ (
 				middleware.serialize([], context)
 			),
+			// no options and nothing serialized yet, so neither is left to inference
 			SerializerMiddleware.createLazy(
 				() => inner,
-				/** @type {LazyTarget} */ (new SerializerMiddleware())
+				/** @type {LazyTarget} */ (new SerializerMiddleware()),
+				undefined,
+				undefined
 			)
 		];
 

@@ -6,6 +6,7 @@ const calls = require("./calls");
 
 /** @import { Configuration } from "../../../../../" */
 /** @import { ExtractCommentsOptions } from "minimizer-webpack-plugin" */
+/** @typedef {NonNullable<Parameters<typeof webpack.css.cssMinify>[2]>} CssMinifyOptions */
 
 /**
  * @typedef {object} CommentInfo
@@ -19,7 +20,7 @@ const calls = require("./calls");
  * @typedef {object} Run
  * @property {string} input the stylesheet in this directory it reads
  * @property {ExtractCommentsOptions} extractComments the plugin's `extractComments`
- * @property {Record<string, unknown>=} minimizerOptions what `cssMinify` is given as `optimization.minimize.css`
+ * @property {CssMinifyOptions=} minimizerOptions what `cssMinify` is given as `optimization.minimize.css`
  */
 
 /**
@@ -51,9 +52,8 @@ const RUNS = {
 	string: {
 		input: "licenses.css",
 		// The plugin's schema takes a pattern string; its type names only two.
-		extractComments: /** @type {ExtractCommentsOptions} */ (
-			/** @type {unknown} */ ("^!")
-		)
+		// @ts-expect-error a pattern string is not among the strings its type names
+		extractComments: "^!"
 	},
 	"condition-all": {
 		input: "licenses.css",

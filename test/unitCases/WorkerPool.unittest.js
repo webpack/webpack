@@ -508,7 +508,8 @@ describe("WorkerPool", () => {
 				.mockReturnValue(false);
 			try {
 				new WorkerFarm(
-					/** @type {EXPECTED_ANY} */ ({
+					// @ts-expect-error a stand-in holding only what the farm reads, not a whole compiler
+					/** @type {import("../../lib/Compiler")} */ ({
 						options: {
 							experiments: {
 								threads: {
@@ -833,7 +834,8 @@ describe("WorkerPool", () => {
 					 */
 					const makeFarm = (threads) =>
 						new WorkerFarm(
-							/** @type {EXPECTED_ANY} */ ({
+							// @ts-expect-error a stand-in holding only what the farm reads, not a whole compiler
+							/** @type {import("../../lib/Compiler")} */ ({
 								options: { experiments: { threads } },
 								hooks: {
 									compile: { tap() {} },
@@ -2088,6 +2090,7 @@ describe("WorkerPool", () => {
 			 */
 			const report = async (event) => {
 				const [worker] = pool._workers;
+				/** @type {Promise<number>} */
 				const exited = new Promise((resolve) => {
 					worker.thread.once("exit", resolve);
 				});
@@ -2482,7 +2485,7 @@ describe("WorkerPool", () => {
 
 		it("ends the thread on a message it cannot handle", async () => {
 			const { port2 } = createChild();
-			/** @type {unknown[]} */
+			/** @type {ThrownValue[]} */
 			const thrown = [];
 			const nextTick = process.nextTick;
 			const spy = jest
@@ -2499,9 +2502,11 @@ describe("WorkerPool", () => {
 			try {
 				port2.postMessage([999]);
 				while (thrown.length === 0) {
-					await new Promise((resolve) => {
-						setTimeout(resolve, 5);
-					});
+					await /** @type {Promise<void>} */ (
+						new Promise((resolve) => {
+							setTimeout(resolve, 5);
+						})
+					);
 				}
 			} finally {
 				spy.mockRestore();
@@ -2611,10 +2616,18 @@ describe("WorkerPool", () => {
 
 		it("starts itself on a pool thread", () => {
 			const { WORKER_DATA_KIND } = require("../../lib/worker/protocol");
-			const on = jest.fn();
-			const enableCompileCache = jest.fn(() => {
-				throw new Error("unwritable cache directory");
-			});
+			const on = jest.fn(
+				/** @type {(this: void, event: string, listener: (...args: never[]) => void) => void} */
+				(() => {})
+			);
+			const enableCompileCache = jest.fn(
+				/** @type {(this: void) => never} */
+				(
+					() => {
+						throw new Error("unwritable cache directory");
+					}
+				)
+			);
 			const env = process.env.NODE_COMPILE_CACHE;
 			const disabled = process.env.NODE_DISABLE_COMPILE_CACHE;
 			delete process.env.NODE_COMPILE_CACHE;
