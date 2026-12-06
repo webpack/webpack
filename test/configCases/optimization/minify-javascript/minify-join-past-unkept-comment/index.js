@@ -10,7 +10,7 @@ function joined(value) {
 	return url;
 }
 
-it("should join a declaration and its set across a comment only where it prints", () => {
+it("should join a declaration and its set across a comment a callback decides on", () => {
 	expect(joined("x")).toBe("x");
 	expect(() => joined("")).toThrow("none");
 });
