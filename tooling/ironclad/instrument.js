@@ -115,7 +115,7 @@ const isMethodBody = (site) => {
 };
 
 /** @typedef {{ declared: string | null, lifetime: string | null, mutable: boolean }} Annotation */
-/** @typedef {{ name: string, mutable: Set<string>, borrowed: Set<string>, mutableSelf: boolean }} FunctionContract what a function's JSDoc says about its parameters and `this` */
+/** @typedef {{ name: string, mutable: Set<string>, borrowed: Set<string>, borrowedMut: Set<string>, mutableSelf: boolean }} FunctionContract what a function's JSDoc says about its parameters and `this` */
 
 // Every marker in a comment, where `@move @mut` writes two.
 const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
@@ -1465,6 +1465,7 @@ const instrument = (code, file) => {
 			name: functionName(site),
 			mutable: new Set(),
 			borrowed: new Set(),
+			borrowedMut: new Set(),
 			mutableSelf: false
 		};
 		if (doc) {
@@ -1475,6 +1476,7 @@ const instrument = (code, file) => {
 					contract.mutableSelf = true;
 				} else if (kind === "mut" || kind === "borrowMut") {
 					contract.mutable.add(match[2]);
+					if (kind === "borrowMut") contract.borrowedMut.add(match[2]);
 				} else if (kind === "borrow") {
 					contract.borrowed.add(match[2]);
 				}
@@ -3697,7 +3699,51 @@ const instrument = (code, file) => {
 			}
 		}
 	};
-	// A class declaring `_` members or `@cell` fields, registered once it exists.
+	/**
+	 * Each instance method's signature as its JSDoc writes it, Rust's `fn`
+	 * in an `impl`: `&self` or `&mut self`, then how each parameter is taken.
+	 * @param {JavascriptPath} site path at a class
+	 * @returns {import("./runtime").MethodSignature[]} its methods
+	 */
+	const methodSignatures = (site) => {
+		/** @type {import("./runtime").MethodSignature[]} */
+		const methods = [];
+		const body = child(site, site.node, Field.body);
+		for (const member of listOf(site, body, Field.body)) {
+			if (
+				site.type(member) !== NodeType.MethodDefinition ||
+				site.textOf(Part.kind, member) !== "method" ||
+				site.flag(Flag.static, member) ||
+				site.flag(Flag.computed, member)
+			) {
+				continue;
+			}
+			const key = child(site, member, Field.key);
+			const value = child(site, member, Field.value);
+			const contract = contracts.get(site.start(value));
+			if (site.type(key) !== NodeType.Identifier || contract === undefined) {
+				continue;
+			}
+			const location = locationOf(site, key);
+			methods.push({
+				column: location.column + 1,
+				line: location.line,
+				name: site.name(key),
+				parameters: listOf(site, value, Field.params).map((parameter) => {
+					const names = patternNames(site, parameter);
+					const name = names.length === 1 ? site.name(names[0]) : "";
+					return contract.borrowed.has(name)
+						? "&T"
+						: contract.borrowedMut.has(name)
+							? "&mut T"
+							: "T";
+				}),
+				self: contract.mutableSelf ? "&mut self" : "&self"
+			});
+		}
+		return methods;
+	};
+	// A class with methods, `_` members or `@cell` fields, registered once it exists.
 	for (const nodeType of [
 		NodeType.ClassDeclaration,
 		NodeType.ClassExpression
@@ -3708,18 +3754,20 @@ const instrument = (code, file) => {
 		 */
 		const registerPrivate = (site) => {
 			const members = facts.classMembers.get(site.start());
-			if (members === undefined) return;
+			const methods = methodSignatures(site);
+			if (members === undefined && methods.length === 0) return;
 			const classId = child(site, site.node, Field.id);
 			const name = classId === 0 ? null : site.name(classId);
 			const location = locationOf(site);
 			const id = runtime.defineClass({
 				column: location.column + 1,
 				file,
-				cells: [...members.cells],
-				instance: [...members.instance],
+				cells: members ? [...members.cells] : [],
+				instance: members ? [...members.instance] : [],
 				line: location.line,
+				methods,
 				name: name || "<anonymous>",
-				statics: [...members.statics]
+				statics: members ? [...members.statics] : []
 			});
 			if (site.type() === NodeType.ClassDeclaration) {
 				if (name === null) return;
