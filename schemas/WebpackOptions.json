@@ -335,6 +335,36 @@
         }
       ]
     },
+    "ChunkImportMap": {
+      "description": "Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file, so editing a chunk renames only that chunk. The page must load the import map before its first module script. Applies to 'output.module' builds with the 'module' chunk format. Defaults to 'false'.",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/ChunkImportMapOptions"
+        }
+      ],
+      "experimental": true,
+      "added": "5.114.0"
+    },
+    "ChunkImportMapOptions": {
+      "description": "Options for the import map of chunk aliases.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baseUrl": {
+          "description": "The URL the import map's keys and values start with: where the page loads the output from. Defaults to 'output.publicPath' when it is a string other than 'auto', else '/'.",
+          "type": "string"
+        },
+        "fileName": {
+          "description": "The file name of the emitted import map, relative to 'output.path'. Defaults to 'importmap.json'.",
+          "type": "string",
+          "absolutePath": false,
+          "minLength": 1
+        }
+      }
+    },
     "ChunkLoadTimeout": {
       "description": "Number of milliseconds before chunk request expires.",
       "type": "number"
@@ -5680,6 +5710,14 @@
         "chunkFormat": {
           "$ref": "#/definitions/ChunkFormat"
         },
+        "chunkImportMap": {
+          "description": "Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/ChunkImportMap"
+            }
+          ]
+        },
         "chunkLoadTimeout": {
           "$ref": "#/definitions/ChunkLoadTimeout"
         },
@@ -6127,6 +6165,17 @@
         },
         "chunkFormat": {
           "$ref": "#/definitions/ChunkFormat"
+        },
+        "chunkImportMap": {
+          "description": "Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file.",
+          "anyOf": [
+            {
+              "enum": [false]
+            },
+            {
+              "$ref": "#/definitions/ChunkImportMapOptions"
+            }
+          ]
         },
         "chunkLoadTimeout": {
           "$ref": "#/definitions/ChunkLoadTimeout"

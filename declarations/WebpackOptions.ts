@@ -279,6 +279,27 @@ export type ChunkFormat =
 	("array-push" | "commonjs" | "module" | false) | string;
 
 /**
+ * Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file, so editing a chunk renames only that chunk. The page must load the import map before its first module script. Applies to 'output.module' builds with the 'module' chunk format. Defaults to 'false'.
+ * @since 5.114.0
+ * @experimental
+ */
+export type ChunkImportMap = boolean | ChunkImportMapOptions;
+
+/**
+ * Options for the import map of chunk aliases.
+ */
+export interface ChunkImportMapOptions {
+	/**
+	 * The URL the import map's keys and values start with: where the page loads the output from. Defaults to 'output.publicPath' when it is a string other than 'auto', else '/'.
+	 */
+	baseUrl?: string;
+	/**
+	 * The file name of the emitted import map, relative to 'output.path'. Defaults to 'importmap.json'.
+	 */
+	fileName?: NonEmptyRelativePath;
+}
+
+/**
  * Number of milliseconds before chunk request expires.
  */
 export type ChunkLoadTimeout = number;
@@ -4243,6 +4264,10 @@ export interface Output {
 	 */
 	chunkFormat?: ChunkFormat;
 	/**
+	 * Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file.
+	 */
+	chunkImportMap?: ChunkImportMap;
+	/**
 	 * Number of milliseconds before chunk request expires.
 	 */
 	chunkLoadTimeout?: ChunkLoadTimeout;
@@ -4633,6 +4658,10 @@ export interface OutputNormalized {
 	 * The format of chunks (formats included by default are 'array-push' (web/WebWorker), 'commonjs' (node.js), 'module' (ESM), but others might be added by plugins).
 	 */
 	chunkFormat?: ChunkFormat;
+	/**
+	 * Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file.
+	 */
+	chunkImportMap?: false | ChunkImportMapOptions;
 	/**
 	 * Number of milliseconds before chunk request expires.
 	 */

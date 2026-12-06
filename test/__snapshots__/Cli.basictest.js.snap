@@ -15299,6 +15299,45 @@ Object {
     "multiple": false,
     "simpleType": "string",
   },
+  "output-chunk-import-map": Object {
+    "configs": Array [
+      Object {
+        "description": "Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file, so editing a chunk renames only that chunk. The page must load the import map before its first module script. Applies to 'output.module' builds with the 'module' chunk format. Defaults to 'false'.",
+        "multiple": false,
+        "path": "output.chunkImportMap",
+        "type": "boolean",
+      },
+    ],
+    "description": "Import other chunks by alias file names that keep their names when a chunk's hash changes, and emit an import map from each alias to the hashed file, so editing a chunk renames only that chunk. The page must load the import map before its first module script. Applies to 'output.module' builds with the 'module' chunk format. Defaults to 'false'.",
+    "multiple": false,
+    "simpleType": "boolean",
+  },
+  "output-chunk-import-map-base-url": Object {
+    "configs": Array [
+      Object {
+        "description": "The URL the import map's keys and values start with: where the page loads the output from. Defaults to 'output.publicPath' when it is a string other than 'auto', else '/'.",
+        "multiple": false,
+        "path": "output.chunkImportMap.baseUrl",
+        "type": "string",
+      },
+    ],
+    "description": "The URL the import map's keys and values start with: where the page loads the output from. Defaults to 'output.publicPath' when it is a string other than 'auto', else '/'.",
+    "multiple": false,
+    "simpleType": "string",
+  },
+  "output-chunk-import-map-file-name": Object {
+    "configs": Array [
+      Object {
+        "description": "The file name of the emitted import map, relative to 'output.path'. Defaults to 'importmap.json'.",
+        "multiple": false,
+        "path": "output.chunkImportMap.fileName",
+        "type": "string",
+      },
+    ],
+    "description": "The file name of the emitted import map, relative to 'output.path'. Defaults to 'importmap.json'.",
+    "multiple": false,
+    "simpleType": "string",
+  },
   "output-chunk-load-timeout": Object {
     "configs": Array [
       Object {
