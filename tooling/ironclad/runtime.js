@@ -140,7 +140,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -162,6 +162,7 @@
  * @property {(Drop | null)=} drop class whose `@drop` was missed, repeated or followed by a use
  * @property {(DropUse | null)=} dropUse where it was repeated or followed by a use
  * @property {(Override | null)=} override method whose signature differs from the one it overrides
+ * @property {(IgnoredError | null)=} ignoredError callback's error parameter never read
  * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
  * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
  * @property {(PrivateAccess | null)=} privateAccess `x._y` reached from outside the file its class is declared in
@@ -2141,6 +2142,26 @@ const assigned = (value, id) => {
 /** @type {Override[]} */
 const overrides = [];
 
+/**
+ * A callback's error parameter never read: Rust's unused `Result` warning.
+ * @typedef {object} IgnoredError
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} name the parameter
+ */
+
+/** @type {IgnoredError[]} */
+const ignoredErrors = [];
+
+/**
+ * @param {IgnoredError} descriptor which parameter
+ * @returns {void}
+ */
+const defineIgnoredError = (descriptor) => {
+	ignoredErrors.push(descriptor);
+};
+
 /** @type {ClassFacts[]} */
 const declaredClasses = [];
 
@@ -3269,6 +3290,17 @@ const violations = (baseline, stage) => {
 			});
 		}
 	}
+	// A lint is the source's to say, whether the callback ran or not.
+	for (const ignoredError of ignoredErrors) {
+		found.push({
+			site: null,
+			binding: null,
+			loan: null,
+			ignoredError,
+			rule: "unused result",
+			objects: 1
+		});
+	}
 	// A signature is the source's to say, whether the method ran or not.
 	for (const override of overrides) {
 		found.push({
@@ -3375,7 +3407,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse | Override} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse | Override | IgnoredError} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -3392,6 +3424,7 @@ const entryOf = (violation) =>
 	violation.returnSite ||
 	violation.misplaced ||
 	violation.closure ||
+	violation.ignoredError ||
 	violation.override ||
 	violation.dropUse ||
 	violation.drop ||
@@ -3539,19 +3572,21 @@ const formatAudit = (result) => {
 									? "comment"
 									: violation.closure
 										? "closure"
-										: violation.override
-											? "method"
-											: violation.dropUse
-												? "use"
-												: violation.drop
-													? "class"
-													: violation.unsafe
-														? "function"
-														: violation.unassigned
-															? "binding"
-															: violation.privateAccess
-																? "use"
-																: "site",
+										: violation.ignoredError
+											? "parameter"
+											: violation.override
+												? "method"
+												: violation.dropUse
+													? "use"
+													: violation.drop
+														? "class"
+														: violation.unsafe
+															? "function"
+															: violation.unassigned
+																? "binding"
+																: violation.privateAccess
+																	? "use"
+																	: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -3807,6 +3842,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @returns {string} what happened and how to fix it
  */
 const describeViolation = ({
+	ignoredError,
 	override,
 	dropUse,
 	privateAccess,
@@ -3829,6 +3865,9 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (ignoredError) {
+		return `\`${ignoredError.name}\` is never read: the error this callback is handed is dropped unseen, as an unused \`Result\` Rust warns about; handle it, or name it \`_${ignoredError.name}\` to ignore it on purpose`;
 	}
 	if (override) {
 		const { method, overridden, base } = override;
@@ -4190,7 +4229,9 @@ const isWarning = (violation) =>
 	violation.rule === "strings held by static" ||
 	violation.rule === "leak" ||
 	// Not wrong, but unchecked: listed so it is never silent.
-	violation.rule === "unsafe ran";
+	violation.rule === "unsafe ran" ||
+	// A lint: rustc warns, and compiles.
+	violation.rule === "unused result";
 
 /**
  * ESLint's stylish layout: problems grouped by file, one line each.
@@ -4297,6 +4338,7 @@ module.exports = {
 	defineClosure,
 	defineDrop,
 	defineFieldMove,
+	defineIgnoredError,
 	defineIteration,
 	defineLoan,
 	defineMisplaced,

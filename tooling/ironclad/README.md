@@ -52,6 +52,7 @@ writes it; a leak has none, since safe Rust may leak:
 | use after drop, dropped twice                           | E0382                                                                                                                      |
 | missed drop                                             | none: Rust runs `Drop` itself                                                                                              |
 | unsafe ran                                              | warning: Rust's `unsafe` compiles, unchecked                                                                               |
+| unused result                                           | warning: rustc's `unused_must_use` lint                                                                                    |
 | held by static, strings held by static, leak            | warning: safe Rust rejects no leak                                                                                         |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                      |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                      |
@@ -161,6 +162,10 @@ declares: an override takes `this` and each parameter as the method it
 overrides does — `@mut this` against a `&self` base method, or a parameter
 taken by value where the base says `@borrow`, is E0053, reported where the
 override is written, whether it ran or not.
+
+**Errors handed to a callback.** A callback's first parameter named `err` or
+`error` is the `Result` it is handed: never read, the error is dropped unseen,
+a warning as rustc's for an unused `Result`. `_err` ignores it on purpose.
 
 **Private members.** A member named `_x` is private by webpack's convention,
 Rust's field or method without `pub`: only the module it is declared in, its
