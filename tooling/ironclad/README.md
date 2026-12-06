@@ -45,6 +45,7 @@ writes it; a leak has none, since safe Rust may leak:
 | returned borrow without lifetime                        | E0106; none for a method's, as rustc gives none                                                                        |
 | closure captures borrow                                 | E0700                                                                                                                  |
 | closure outlives borrowed                               | E0373                                                                                                                  |
+| mutable static                                          | E0133                                                                                                                  |
 | held by static, strings held by static, leak            | warning: safe Rust rejects no leak                                                                                     |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
@@ -164,6 +165,17 @@ given another value. What must change goes in a `@cell` field, as
 instance may keep it in a field, and `const parser = new Parser(hooks)` then
 borrows `hooks` until the last use of `parser`, as `b = f(x)` does: changed
 meanwhile is E0502 or E0506, moved E0505, out of scope first E0597.
+
+**Module-level bindings.** A module's own binding is Rust's `static`: building it
+while the module loads is its initializer, and changing it afterwards needs
+`/** @cell */` on its declaration — a `static` behind a `Mutex`. `@mut` on it
+is `static mut`, which Rust lets code change only in `unsafe`: E0133.
+
+| marker on a module's binding | Rust                 | changed after load |
+| ---------------------------- | -------------------- | ------------------ |
+| none                         | `static X`           | E0594 or E0596     |
+| `@mut`                       | `static mut X`       | E0133              |
+| `@cell`                      | `static X: Mutex<…>` | allowed            |
 
 **Interior mutability.** `/** @cell */` before a field — `this.cache = new Map();`
 in the constructor, or a class field `cache = new Map();` — is Rust's

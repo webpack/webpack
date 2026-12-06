@@ -1,6 +1,6 @@
 "use strict";
 
-/** @mut */
+/** @cell */
 const registry = new Map();
 
 module.exports.run = () => {

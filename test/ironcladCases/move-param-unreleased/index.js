@@ -1,7 +1,7 @@
 "use strict";
 
 // The owner forgets what was moved into it when it is disposed.
-/** @mut */
+/** @cell */
 const owner = {
 	children: /** @type {{ id: number }[]} */ ([]),
 	closed: false

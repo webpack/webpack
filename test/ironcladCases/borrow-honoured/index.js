@@ -9,7 +9,7 @@
  */
 const measure = (input) => input.size;
 
-/** @mut */
+/** @cell */
 const owned = [];
 
 module.exports.run = () => {

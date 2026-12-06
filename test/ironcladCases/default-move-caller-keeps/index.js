@@ -2,7 +2,7 @@
 
 // `describe` only reads its argument, but says nothing, so it takes it by
 // value; the caller keeping it afterwards is a use after move.
-/** @mut */
+/** @cell */
 const items = [];
 
 /**

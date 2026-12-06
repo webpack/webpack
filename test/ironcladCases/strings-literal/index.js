@@ -1,9 +1,9 @@
 "use strict";
 
 // Literals live in the source already: storing them makes no new string.
-/** @mut */
+/** @cell */
 const status = new Map();
-/** @mut */
+/** @cell */
 const steps = [];
 
 module.exports.run = () => {

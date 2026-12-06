@@ -1,7 +1,7 @@
 "use strict";
 
 // A WeakRef does not keep its target alive.
-/** @mut */
+/** @cell */
 const refs = [];
 
 module.exports.run = () => {

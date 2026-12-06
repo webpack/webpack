@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "marker-placement/index.js
-  14:5   error         \`@mut\` is misplaced: TypeScript reads only the JSDoc block closest to the declaration, so this one hides the \`@type\` above it; write the marker in that block, or before it     misplaced-marker
-  14:10  error         \`'static\` is misplaced: TypeScript reads only the JSDoc block closest to the declaration, so this one hides the \`@type\` above it; write the marker in that block, or before it  misplaced-marker
+  14:5   error         \`@cell\` is misplaced: TypeScript reads only the JSDoc block closest to the declaration, so this one hides the \`@type\` above it; write the marker in that block, or before it    misplaced-marker
+  14:11  error         \`'static\` is misplaced: TypeScript reads only the JSDoc block closest to the declaration, so this one hides the \`@type\` above it; write the marker in that block, or before it  misplaced-marker
   19:9   error[E0594]  \`onValue\` was written through 3 times, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const onValue\`                                                    mutated-immutable
   19:23  error         \`@mut\` is misplaced: Rust puts \`mut\` on the binding, so write it before the declaration, \`/** @mut */ const x\`, or before a name in a pattern or parameter list                 misplaced-marker
   29:18  error         \`@move\` is misplaced: a move is the callee's to declare, as \`@move p\` in its JSDoc; a built-in's \`push\`, \`set\` and \`add\` already take their value by value                      misplaced-marker

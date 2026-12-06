@@ -2,7 +2,7 @@
 
 // A string grown with `+=` on a module-level object is held as much as one
 // stored with `=`.
-/** @mut */
+/** @cell */
 const state = { log: "" };
 
 module.exports.run = () => {
