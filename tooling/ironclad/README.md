@@ -191,7 +191,9 @@ so every instance made during a run must have it called, once, before it is let
 go of — collected, or still alive after the entry's `dispose()`. A missed drop
 is reported where the instance was made; a method called after the drop, or the
 drop run again, is E0382, as Rust's `drop(x); x.f()` and `drop(x); drop(x)`
-are. A `@move` parameter hands the duty to drop to its new owner.
+are, reported where it was called: the stack frame of the call is mapped back
+through the inserted text. A `@move` parameter hands the duty to drop to its
+new owner.
 
 **Module-level bindings.** A module's own binding is Rust's `static`: building it
 while the module loads is its initializer, and changing it afterwards needs
