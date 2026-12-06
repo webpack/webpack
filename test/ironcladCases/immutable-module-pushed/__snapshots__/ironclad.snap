@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "immutable-module-pushed/index.js
-  4:7  error[E0594]  \`seen\` was written through 1 time, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const seen\`                                 mutated-immutable
-  4:7  error[E0596]  \`seen\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const seen\`  mutable-call-on-immutable
+  4:7  error[E0594]  \`seen\` was written through 1 time, but a module's own binding is Rust's \`static\`, changed only behind \`@cell\`; declare \`/** @cell */ const seen\`                                 mutated-immutable
+  4:7  error[E0596]  \`seen\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a module's own binding is Rust's \`static\`, changed only behind \`@cell\`; declare \`/** @cell */ const seen\`  mutable-call-on-immutable
 
 ✖ 2 problems (2 errors, 0 warnings)
 

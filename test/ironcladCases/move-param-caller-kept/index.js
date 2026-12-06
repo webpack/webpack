@@ -2,9 +2,9 @@
 
 // The caller keeps what it moved away, which Rust would reject as a use after
 // move: the owner lets go, yet the value lives on.
-/** @mut */
+/** @cell */
 const owner = { children: /** @type {{ id: number }[]} */ ([]) };
-/** @mut */
+/** @cell */
 const stillMine = [];
 
 /**

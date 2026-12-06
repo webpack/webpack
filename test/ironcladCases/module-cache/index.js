@@ -1,7 +1,7 @@
 "use strict";
 
 // Pushed into a module-level array that nothing ever empties.
-/** @mut */
+/** @cell */
 const cache = [];
 
 module.exports.run = () => {

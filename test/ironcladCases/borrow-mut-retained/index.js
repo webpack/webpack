@@ -1,7 +1,7 @@
 "use strict";
 
 // The borrower keeps what it was lent mutably.
-/** @mut */
+/** @cell */
 const buffers = [];
 
 /**

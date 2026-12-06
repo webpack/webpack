@@ -1,7 +1,7 @@
 "use strict";
 
 // A `'static` borrow of a `'static` value may outlive the call.
-/** @mut 'static */
+/** @cell 'static */
 const registry = [];
 
 /**

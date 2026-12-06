@@ -57,6 +57,8 @@
  * @property {string | null} owner the function, when it is a parameter or `this`
  * @property {boolean} shared declared `@shared`, Rust's `Rc`: its data is never written through it
  * @property {boolean} mayReassign `@shared` and `@mut`: the binding itself may be given another value
+ * @property {boolean} moduleLevel its module's own binding, Rust's `static`
+ * @property {boolean} staticMut a module's own binding declared `@mut`, Rust's `static mut`
  * @property {number} writes writes made through it
  * @property {number} rebinds times it was reassigned
  * @property {Map<string, number>} mutableCalls calls through it of `@mut this` methods, by method
@@ -75,6 +77,8 @@
  * @property {string | null} owner the function, when it is a parameter or `this`
  * @property {boolean=} shared declared `@shared`, Rust's `Rc`
  * @property {boolean=} mayReassign `@shared` and `@mut`
+ * @property {boolean=} moduleLevel its module's own binding
+ * @property {boolean=} staticMut a module's own binding declared `@mut`
  */
 
 /**
@@ -128,9 +132,9 @@
  * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -1806,6 +1810,8 @@ const defineBinding = (descriptor) => {
 		owner: descriptor.owner,
 		shared: Boolean(descriptor.shared),
 		mayReassign: Boolean(descriptor.mayReassign),
+		moduleLevel: Boolean(descriptor.moduleLevel),
+		staticMut: Boolean(descriptor.staticMut),
 		writes: 0,
 		rebinds: 0,
 		mutableCalls: new Map(),
@@ -1834,6 +1840,7 @@ const noteWriteSite = (id, rebind) => {
  */
 const wrote = (id, field) => {
 	if (field !== undefined && cellFields.has(field)) return;
+	if (bindings[id].staticMut && evaluating > 0) return;
 	bindings[id].writes++;
 };
 
@@ -1855,11 +1862,18 @@ const defineCell = (name) => {
 const isCell = (name) => cellFields.has(name);
 
 /**
+ * @param {number} id a binding
+ * @returns {boolean} whether it is a module's own binding declared `@mut`, Rust's `static mut`
+ */
+const isStaticMut = (id) => bindings[id].staticMut;
+
+/**
  * Called before an immutable `let` or `var` is reassigned.
  * @param {number} id the binding
  */
 const rebound = (id) => {
 	if (bindings[id].mayReassign) return;
+	if (bindings[id].staticMut && evaluating > 0) return;
 	bindings[id].rebinds++;
 };
 
@@ -1876,6 +1890,7 @@ const rebound = (id) => {
  */
 const via = (object, id, method, field) => {
 	if (field !== undefined && cellFields.has(field)) return object;
+	if (bindings[id].staticMut && evaluating > 0) return object;
 	if (
 		object !== null &&
 		(typeof object === "object" || typeof object === "function")
@@ -2440,6 +2455,29 @@ const violations = (baseline, stage) => {
 		}
 		// Writes count even through a binding a module made while loading.
 		for (const [id, binding] of bindings.entries()) {
+			if (binding.staticMut) {
+				const changes =
+					binding.writes -
+					(baseline.writes[id] || 0) +
+					sum(binding.mutableCalls) -
+					(baseline.mutableCalls[id] || 0) +
+					binding.rebinds -
+					(baseline.rebinds[id] || 0);
+				const neverRun =
+					binding.writes === 0 &&
+					binding.rebinds === 0 &&
+					binding.writeSites + binding.rebindSites > 0;
+				if (changes > 0 || neverRun) {
+					found.push({
+						site: null,
+						binding,
+						loan: null,
+						rule: "mutable static",
+						objects: changes
+					});
+				}
+				continue;
+			}
 			const writes = binding.writes - (baseline.writes[id] || 0);
 			// A write no run reached is still one, as rustc checks every path.
 			if (writes > 0 || (binding.writes === 0 && binding.writeSites > 0)) {
@@ -2900,6 +2938,7 @@ const RUST_CODES = {
 	"reassigned immutable": "E0384",
 	"closure captures borrow": "E0700",
 	"closure outlives borrowed": "E0373",
+	"mutable static": "E0133",
 	"move out of reference": "E0507",
 	"mutated while iterated": "E0502",
 	"kept borrow": "E0521",
@@ -3185,6 +3224,17 @@ const times = (count) =>
 	count === 0 ? "on a path no run reached" : plural(count, "time");
 
 /**
+ * @param {Binding} binding a binding written without the right to
+ * @returns {string} why it may not be, as Rust would say
+ */
+const immutable = (binding) =>
+	binding.moduleLevel
+		? "a module's own binding is Rust's `static`, changed only behind `@cell`"
+		: `${
+				binding.kind === "parameter" ? "a parameter" : "a binding"
+			} is immutable unless it says \`@mut\``;
+
+/**
  * @param {Binding} binding the binding
  * @param {Rule} rule what broke
  * @param {number} count how often
@@ -3192,6 +3242,12 @@ const times = (count) =>
  */
 const describeBinding = (binding, rule, count) => {
 	const name = `\`${binding.name}\``;
+	if (rule === "mutable static") {
+		return `${name} is a module's own binding declared \`@mut\`, Rust's \`static mut\`, and was changed ${plural(
+			count,
+			"time"
+		)} after its module loaded, which Rust allows only in \`unsafe\`; declare it \`/** @cell */\` instead, a \`static\` behind a \`Mutex\``;
+	}
 	const methods = [...binding.mutableCalls.keys()]
 		.map((method) => `\`${method}\``)
 		.join(", ");
@@ -3213,7 +3269,7 @@ const describeBinding = (binding, rule, count) => {
 				? `add \`@mut ${binding.name}\` to the JSDoc of \`${binding.owner}\``
 				: binding.destructured
 					? `mark it \`/** @mut */ ${binding.name}\` in its pattern`
-					: `declare \`/** @mut */ ${binding.kind} ${binding.name}\``;
+					: `declare \`/** @${binding.moduleLevel ? "cell" : "mut"} */ ${binding.kind} ${binding.name}\``;
 		return binding.kind === "self"
 			? `\`${binding.owner}\` called ${methods}, which ${
 					binding.mutableCalls.size === 1 ? "takes" : "take"
@@ -3225,9 +3281,7 @@ const describeBinding = (binding, rule, count) => {
 				}\``
 			: `\`${binding.name}\` was used to call ${methods}, which ${
 					binding.mutableCalls.size === 1 ? "takes" : "take"
-				} \`&mut self\`, ${plural(count, "time")}, but ${
-					binding.kind === "parameter" ? "a parameter" : "a binding"
-				} is immutable unless it says \`@mut\`; ${fix}`;
+				} \`&mut self\`, ${plural(count, "time")}, but ${immutable(binding)}; ${fix}`;
 	}
 	if (binding.kind === "self") {
 		return `\`this\` was written through ${times(count)} in \`${
@@ -3236,8 +3290,8 @@ const describeBinding = (binding, rule, count) => {
 			binding.owner
 		}\``;
 	}
-	const what = binding.kind === "parameter" ? "a parameter" : "a binding";
-	let fix = `declare \`/** @mut */ ${binding.kind} ${binding.name}\``;
+	// A module's own binding is Rust's `static`: safely changed only behind a `Mutex`.
+	let fix = `declare \`/** @${binding.moduleLevel ? "cell" : "mut"} */ ${binding.kind} ${binding.name}\``;
 	if (binding.kind === "parameter") {
 		fix = `add \`@mut ${binding.name}\` to the JSDoc of \`${binding.owner}\``;
 	} else if (binding.destructured) {
@@ -3247,11 +3301,11 @@ const describeBinding = (binding, rule, count) => {
 		case "mutated immutable":
 			return `${name} was written through ${times(
 				count
-			)}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
+			)}, but ${immutable(binding)}; ${fix}`;
 		case "reassigned immutable":
 			return `${name} was reassigned ${times(
 				count
-			)}, but ${what} is immutable unless it says \`@mut\`; ${fix}`;
+			)}, but ${immutable(binding)}; ${fix}`;
 		default:
 			return rule;
 	}
@@ -3364,6 +3418,7 @@ module.exports = {
 	frame,
 	initialized,
 	isCell,
+	isStaticMut,
 	isWarning,
 	iterate,
 	leave,

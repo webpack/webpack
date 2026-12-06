@@ -1,0 +1,14 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"static-mut/index.js
+  9:7  error[E0133]  \`counts\` is a module's own binding declared \`@mut\`, Rust's \`static mut\`, and was changed 3 times after its module loaded, which Rust allows only in \`unsafe\`; declare it \`/** @cell */\` instead, a \`static\` behind a \`Mutex\`  mutable-static
+
+✖ 1 problem (1 error, 0 warnings)
+
+--details
+mutable static [E0133]: 3 objects at 1 binding
+
+binding     kind   writes  reassigned  verdict
+9:7 counts  const  0       0           mutable static"
+`;

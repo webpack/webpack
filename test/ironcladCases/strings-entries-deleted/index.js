@@ -1,7 +1,7 @@
 "use strict";
 
 // Every entry added during the run is deleted before it ends: nothing is held.
-/** @mut */
+/** @cell */
 const cache = new Map();
 
 module.exports.run = () => {
