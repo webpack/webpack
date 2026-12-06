@@ -1872,44 +1872,47 @@ const assigned = (value, id) => {
 };
 
 /**
- * A class declaring members named `_x`, private by webpack's convention.
- * @typedef {object} PrivateClass
+ * A class declaring members named `_x`, private by webpack's convention, or
+ * fields declared `@cell`.
+ * @typedef {object} ClassFacts
  * @property {string} file file it is declared in, Rust's module
  * @property {number} line 1-based line
  * @property {number} column 1-based column
  * @property {string} name the class
  * @property {Map<string, "field" | "method">} instance its instances' private members
  * @property {Map<string, "field" | "method">} statics its own private members
+ * @property {Set<string>} cells its instances' fields declared `@cell`, Rust's `RefCell`
  */
 
-/** @type {PrivateClass[]} */
-const privateClasses = [];
+/** @type {ClassFacts[]} */
+const declaredClasses = [];
 
 /** @type {WeakMap<EXPECTED_FUNCTION, number>} */
-const privateClassOf = new WeakMap();
+const classFactsOf = new WeakMap();
 
 /**
- * @param {{ file: string, line: number, column: number, name: string, instance: [string, "field" | "method"][], statics: [string, "field" | "method"][] }} descriptor which class
+ * @param {{ file: string, line: number, column: number, name: string, instance: [string, "field" | "method"][], statics: [string, "field" | "method"][], cells: string[] }} descriptor which class
  * @returns {number} the id it registers under
  */
-const definePrivateClass = (descriptor) => {
-	privateClasses.push({
+const defineClass = (descriptor) => {
+	declaredClasses.push({
 		...descriptor,
 		instance: new Map(descriptor.instance),
-		statics: new Map(descriptor.statics)
+		statics: new Map(descriptor.statics),
+		cells: new Set(descriptor.cells)
 	});
-	return privateClasses.length - 1;
+	return declaredClasses.length - 1;
 };
 
 /**
- * Once a class declaring `_` members exists.
+ * Once a class declaring `_` members or `@cell` fields exists.
  * @template T
  * @param {T} value the class
  * @param {number} id its registration
  * @returns {T} `value` itself
  */
-const privateClass = (value, id) => {
-	if (typeof value === "function") privateClassOf.set(value, id);
+const registerClass = (value, id) => {
+	if (typeof value === "function") classFactsOf.set(value, id);
 	return value;
 };
 
@@ -1921,7 +1924,7 @@ const privateClass = (value, id) => {
  * @property {number} column 1-based column
  * @property {string} name the member
  * @property {number} outside reaches into a class declared in another file
- * @property {PrivateClass | null} owner that class, once one was reached
+ * @property {ClassFacts | null} owner that class, once one was reached
  * @property {"field" | "method"} kind what the member is there
  */
 
@@ -1945,7 +1948,7 @@ const definePrivateAccess = (descriptor) => {
 /**
  * @param {unknown} value what a member is read off
  * @param {string} name the member
- * @returns {{ owner: PrivateClass, kind: "field" | "method" } | null} the class declaring it private, if any
+ * @returns {{ owner: ClassFacts, kind: "field" | "method" } | null} the class declaring it private, if any
  */
 const declaredBy = (value, name) => {
 	if (typeof value === "function") {
@@ -1954,11 +1957,11 @@ const declaredBy = (value, name) => {
 			typeof current === "function";
 			current = Object.getPrototypeOf(current)
 		) {
-			const id = privateClassOf.get(current);
+			const id = classFactsOf.get(current);
 			const kind =
-				id === undefined ? undefined : privateClasses[id].statics.get(name);
+				id === undefined ? undefined : declaredClasses[id].statics.get(name);
 			if (kind !== undefined) {
-				return { owner: privateClasses[/** @type {number} */ (id)], kind };
+				return { owner: declaredClasses[/** @type {number} */ (id)], kind };
 			}
 		}
 		return null;
@@ -1972,14 +1975,35 @@ const declaredBy = (value, name) => {
 		if (!Object.prototype.hasOwnProperty.call(prototype, "constructor")) {
 			continue;
 		}
-		const id = privateClassOf.get(prototype.constructor);
+		const id = classFactsOf.get(prototype.constructor);
 		const kind =
-			id === undefined ? undefined : privateClasses[id].instance.get(name);
+			id === undefined ? undefined : declaredClasses[id].instance.get(name);
 		if (kind !== undefined) {
-			return { owner: privateClasses[/** @type {number} */ (id)], kind };
+			return { owner: declaredClasses[/** @type {number} */ (id)], kind };
 		}
 	}
 	return null;
+};
+
+/**
+ * @param {unknown} value an instance
+ * @param {string} field one of its fields
+ * @returns {boolean} whether its class, or one it extends, declares the field `@cell`
+ */
+const declaresCell = (value, field) => {
+	if (value === null || typeof value !== "object") return false;
+	for (
+		let prototype = Object.getPrototypeOf(value);
+		prototype !== null;
+		prototype = Object.getPrototypeOf(prototype)
+	) {
+		if (!Object.prototype.hasOwnProperty.call(prototype, "constructor")) {
+			continue;
+		}
+		const id = classFactsOf.get(prototype.constructor);
+		if (id !== undefined && declaredClasses[id].cells.has(field)) return true;
+	}
+	return false;
 };
 
 /**
@@ -2167,14 +2191,16 @@ const noteWriteSite = (id, rebind) => {
  * Called before an assignment, update or `delete` through an immutable binding.
  * @param {number} id the binding
  * @param {string=} field the field right after it, which may be a `@cell`
+ * @param {unknown=} base the object the field is read off, whose class says
  */
-const wrote = (id, field) => {
-	if (field !== undefined && cellFields.has(field)) return;
+const wrote = (id, field, base) => {
+	if (field !== undefined && declaresCell(base, field)) return;
 	if (bindings[id].staticMut && evaluating > 0) return;
 	bindings[id].writes++;
 };
 
-// Fields declared `@cell`, Rust's `RefCell`: written through `&self` freely.
+// Names of fields declared `@cell`: a write through one may be lifted, so it
+// is left to the run rather than counted where it is written.
 /** @type {Set<string>} */
 const cellFields = new Set();
 
@@ -2218,10 +2244,11 @@ const rebound = (id, value) => {
  * @param {number} id the binding it was reached through
  * @param {string} method the method about to be called
  * @param {string=} field the field the receiver was reached through, which may be a `@cell`
+ * @param {unknown=} base the object that field is read off, whose class says
  * @returns {T} `object` itself
  */
-const via = (object, id, method, field) => {
-	if (field !== undefined && cellFields.has(field)) return object;
+const via = (object, id, method, field, base) => {
+	if (field !== undefined && declaresCell(base, field)) return object;
 	if (bindings[id].staticMut && evaluating > 0) return object;
 	if (
 		object !== null &&
@@ -3468,7 +3495,7 @@ const describeViolation = ({
 	}
 	if (privateAccess) {
 		const { name, kind } = privateAccess;
-		const owner = /** @type {PrivateClass} */ (privateAccess.owner);
+		const owner = /** @type {ClassFacts} */ (privateAccess.owner);
 		return `\`${name}\` is a private ${kind} of \`${owner.name}\`, declared in ${
 			owner.file
 		}, and was reached from here ${times(
@@ -3911,6 +3938,7 @@ module.exports = {
 	defineBinding,
 	defineBorrow,
 	defineCell,
+	defineClass,
 	defineClosure,
 	defineDrop,
 	defineFieldMove,
@@ -3919,7 +3947,6 @@ module.exports = {
 	defineMisplaced,
 	defineMovable,
 	definePrivateAccess,
-	definePrivateClass,
 	defineReturn,
 	defineSite,
 	defineUnassigned,
@@ -3954,10 +3981,10 @@ module.exports = {
 	onceSite,
 	outlived,
 	pass,
-	privateClass,
 	reach,
 	rebound,
 	receiver,
+	registerClass,
 	returned,
 	rustCodes,
 	rustCodesOf,
