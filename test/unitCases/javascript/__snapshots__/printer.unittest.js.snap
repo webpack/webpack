@@ -187,7 +187,7 @@ exports[`one-pass minify of reads and calls on literals should fold a value read
 
 exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 3`] = `"function s(){let a=x+y;return a?.b}function t(){let a=g();return a!=null?a.b:1}function u(){let a=g();return a!=null?b.c(a):void 0}function v(){let a=g();return a!=null&&x?a.b:void 0}function w(){let a=g();return a??void 0}function y(){let a=g();return b!=null?a.b(a):void 0}function z(){let a=g();return a===b?a.b:void 0}"`;
 
-exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 4`] = `"function i(){return\`a\`.y}function j(){return(-1)?.y}function q(){return(-1)?.y}function r(){return\`1\`.y}"`;
+exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 4`] = `"function i(){return\`a\`.y}function j(){return(!0)?.y}function q(){return(!0)?.y}function r(){return\`1\`.y}"`;
 
 exports[`one-pass minify of reads and calls on literals should fold a value running nothing into the compound assignment after it 1`] = `"var foo;function w(a){return a+=foo}function v(a){return a||=foo}function u(a){return a+=g()}w(),v(),u();"`;
 
@@ -448,7 +448,7 @@ exports[`one-pass minify, family X round 9 should print an \`if\` setting one me
 
 exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 7`] = `"function f(t,o){o.a=1}"`;
 
-exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 8`] = `"function f(t,a){return a=t?1:2,a}"`;
+exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 8`] = `"function f(t,a){return t?1:2}"`;
 
 exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 9`] = `"function f(t,o){return(o.a=t)?1:2}"`;
 

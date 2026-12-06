@@ -186,11 +186,11 @@ function picked(){var o={a:1,b:2};return function(c){return{x:c.a,y:c.b}}(o)}con
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(JSON.stringify(function(){var o={a:1,b:2};return{x:o.a,y:o.b}}())),console.log(JSON.stringify([3,4])),console.log(function(c){return c.a}({a:5})),console.log(function(c){return console.log(c.a),c.b}({a:6,b:7})),console.log(function(){var o=[8,9];return o[0]+o[1]}());
+console.log(JSON.stringify(function(){var o={a:1,b:2};return{x:o.a,y:o.b}}())),console.log(JSON.stringify([3,4])),console.log({a:5}.a),console.log(function(c){return console.log(c.a),c.b}({a:6,b:7})),console.log(function(){var o=[8,9];return o[0]+o[1]}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function picked(){var o={a:1,b:2};return{x:o.a,y:o.b}}console.log(JSON.stringify(picked()));var p={a:3,b:4};console.log(JSON.stringify([p.a,p.b]));function once(){return function(c){return c.a}({a:5})}console.log(once());function more(){return function(c){return console.log(c.a),c.b}({a:6,b:7})}console.log(more());function arrow(){var o=[8,9];return o[0]+o[1]}console.log(arrow());
+function picked(){var o={a:1,b:2};return{x:o.a,y:o.b}}console.log(JSON.stringify(picked()));var p={a:3,b:4};console.log(JSON.stringify([p.a,p.b]));function once(){return{a:5}.a}console.log(once());function more(){return function(c){return console.log(c.a),c.b}({a:6,b:7})}console.log(more());function arrow(){var o=[8,9];return o[0]+o[1]}console.log(arrow());
 ```

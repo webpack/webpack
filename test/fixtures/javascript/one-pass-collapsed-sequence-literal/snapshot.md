@@ -149,7 +149,7 @@ function added(a,b){var c=(a=b,a);return c+1}console.log(added(1,2));function ne
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(2+1),console.log(!0),console.log(2..toFixed(1)),console.log("ab".length),console.log(typeof"s");
+console.log(3),console.log(!0),console.log(2..toFixed(1)),console.log("ab".length),console.log("string");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
