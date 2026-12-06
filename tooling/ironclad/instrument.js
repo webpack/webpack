@@ -237,6 +237,9 @@ const FUNCTION_HOLDERS = new Set([
 // Lifetimes named on `@returns`, with its `{type}` dropped so `{'a' | 'b'}` reads as types.
 const RETURNS_REGEXP = /@returns?\b([^\n]*)/g;
 const RETURN_LIFETIME_REGEXP = /'[A-Za-z_$][\w$]*/g;
+// `@outlives 'a 'b`: Rust's bound `'a: 'b`.
+const OUTLIVES_REGEXP =
+	/(?:^|[\s*])@outlives[ \t]+('[A-Za-z_$][\w$]*)[ \t]+('[A-Za-z_$][\w$]*)/g;
 
 /**
  * @param {RegExp} regexp a global regexp
@@ -1120,6 +1123,17 @@ const overlaps = (borrowed, used) =>
 	borrowed.startsWith(`${used}.`) ||
 	used.startsWith(`${borrowed}.`);
 
+// What a declaration may say of its binding or value.
+const DECLARATION_MARKERS = new Set([
+	"mut",
+	"once",
+	"borrow",
+	"borrowMut",
+	"shared",
+	"cell",
+	"'static"
+]);
+
 // Where each marker belongs, for the report on one written anywhere else.
 const MARKER_HOMES = new Map([
 	[
@@ -1145,6 +1159,10 @@ const MARKER_HOMES = new Map([
 	[
 		"shared",
 		"Rust's `Rc` owns a value from its declaration: write it before the declaration, `/** @shared */ const x`"
+	],
+	[
+		"outlives",
+		"a bound between lifetimes belongs in a function's JSDoc, beside the `@borrow` lines it relates"
 	],
 	[
 		"drop",
@@ -1233,7 +1251,10 @@ const reportMisplacedMarkers = (code, comments, anchors, file) => {
 				// A function's JSDoc reads every marker.
 			} else if (entry.named) {
 				hint = "a marker naming a parameter belongs in that function's JSDoc";
-			} else if (home === "declaration" && entry.kind !== "move") {
+			} else if (
+				home === "declaration" &&
+				DECLARATION_MARKERS.has(entry.kind)
+			) {
 				// `@mut`, `@once`, `@b`, `@bm` and `'static` belong here.
 			} else if (home === "name" && entry.kind === "mut") {
 				// `{ a, /** @mut */ b }` and `(/** @mut */ p)`.
@@ -2004,6 +2025,9 @@ const transform = (code, file) => {
 		const node = site.node;
 		/** @type {Set<string>} */
 		const returnLifetimes = new Set();
+		// `@outlives 'a 'b`, Rust's `'a: 'b`.
+		/** @type {[string, string][]} */
+		const bounds = [];
 		/** @type {Map<string, { kind: string, lifetime: string | null }>} */
 		const declared = new Map();
 		if (doc) {
@@ -2012,6 +2036,9 @@ const transform = (code, file) => {
 				for (const lifetime of allMatches(RETURN_LIFETIME_REGEXP, text)) {
 					returnLifetimes.add(lifetime[0]);
 				}
+			}
+			for (const bound of allMatches(OUTLIVES_REGEXP, doc.value)) {
+				bounds.push([bound[1], bound[2]]);
 			}
 			for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
 				const kind = marker(match[1]);
@@ -2022,6 +2049,17 @@ const transform = (code, file) => {
 					kind === "once"
 				) {
 					declared.set(match[2], { kind, lifetime: match[3] || null });
+				}
+			}
+		}
+		// A lifetime `@returns` names, and every one that outlives it, may be handed back.
+		const returnable = new Set(returnLifetimes);
+		for (let grew = true; grew;) {
+			grew = false;
+			for (const [longer, shorter] of bounds) {
+				if (returnable.has(shorter) && !returnable.has(longer)) {
+					returnable.add(longer);
+					grew = true;
 				}
 			}
 		}
@@ -2039,7 +2077,7 @@ const transform = (code, file) => {
 		/** @type {string[]} */
 		const statements = [];
 		let borrows = false;
-		/** @type {{ id: number, identifier: number, named: boolean }[]} */
+		/** @type {{ id: number, identifier: number, named: boolean, lifetime: string | null, name: string }[]} */
 		const borrowedParameters = [];
 		// Rust's `impl<'a> P<'a> { fn new(h: &'a H) }`: a constructor's named
 		// lifetime lets the instance keep that parameter.
@@ -2070,7 +2108,7 @@ const transform = (code, file) => {
 				outlivesCall:
 					lifetime !== null &&
 					(lifetime === STATIC_LIFETIME ||
-						returnLifetimes.has(lifetime) ||
+						returnable.has(lifetime) ||
 						constructor),
 				holdsBorrow: constructor && lifetime !== null,
 				parameter: name
@@ -2089,7 +2127,9 @@ const transform = (code, file) => {
 					identifier,
 					named:
 						lifetime !== null &&
-						(lifetime === STATIC_LIFETIME || returnLifetimes.has(lifetime))
+						(lifetime === STATIC_LIFETIME || returnable.has(lifetime)),
+					lifetime,
+					name
 				});
 				statements.push(
 					`${name} = ${RUNTIME_GLOBAL}.borrow(${name}, ${id}, ${CALL_FRAME});`
@@ -2106,13 +2146,44 @@ const transform = (code, file) => {
 					? borrowedParameters[0].id
 					: -1;
 			const location = locationOf(site);
+			const others = borrowedParameters.filter(
+				(parameter) => !parameter.named && parameter.id !== elided
+			);
+			const [named] = returnLifetimes;
+			// rustc: E0106 when no lifetime is named, E0621 when the one handed back
+			// has none, and no code when it has another the named one is not bound to.
+			/** @type {{ code: "E0106" | "E0621" | null, hint: string | null }} */
+			const reason = method
+				? { code: null, hint: null }
+				: named === undefined
+					? { code: "E0106", hint: null }
+					: others.every((parameter) => parameter.lifetime === null)
+						? {
+								code: "E0621",
+								hint: `give ${others
+									.map((parameter) => `\`${parameter.name}\``)
+									.join(", ")} the lifetime \`${named}\`: \`@borrow ${
+									others[0] ? others[0].name : "p"
+								} ${named}\``
+							}
+						: {
+								code: null,
+								hint: `${others
+									.map((parameter) => `\`${parameter.lifetime}\``)
+									.join(
+										", "
+									)} may not live as long as \`${named}\`; say it does, \`@outlives ${
+									others[0] ? others[0].lifetime : "'a"
+								} ${named}\`, or give both one lifetime`
+							};
 			returnsOf.set(site.start(), {
 				id: runtime.defineReturn({
 					allowed: borrowedParameters
 						.filter((parameter) => parameter.named || parameter.id === elided)
 						.map((parameter) => parameter.id),
 					callee: functionName(site),
-					code: method ? null : "E0106",
+					code: reason.code,
+					hint: reason.hint,
 					column: location.column + 1,
 					file,
 					line: location.line,

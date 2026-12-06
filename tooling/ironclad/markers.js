@@ -25,6 +25,7 @@ const MARKER_ALIASES = new Map([
 	["mut", "mut"],
 	["o", "once"],
 	["once", "once"],
+	["outlives", "outlives"],
 	["shared", "shared"]
 ]);
 

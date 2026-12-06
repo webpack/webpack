@@ -136,7 +136,7 @@
  * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621"} RustCode the rustc error code a rule matches */
 
 /** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice"} Rule */
 
@@ -1655,6 +1655,7 @@ const borrowedCall = (owner, id, name, path, method) => {
  * @property {Set<number>} loans its borrowed parameters
  * @property {Set<number>} allowed those whose borrow it may hand back
  * @property {RustCode | null} code rustc's code for handing back another, none for a method's
+ * @property {string | null} hint what to write, when a lifetime is named but does not cover it
  * @property {number} unnamed borrows handed back without a lifetime
  * @property {number} captures closures handed back holding a borrow they do not name
  */
@@ -1819,7 +1820,7 @@ const closureCalled = (call, id) => {
 };
 
 /**
- * @param {{ file: string, line: number, column: number, callee: string, loans: number[], allowed: number[], code: RustCode | null }} descriptor which function
+ * @param {{ file: string, line: number, column: number, callee: string, loans: number[], allowed: number[], code: RustCode | null, hint?: string | null }} descriptor which function
  * @returns {number} the id the instrumented code passes back
  */
 const defineReturn = (descriptor) => {
@@ -1831,6 +1832,7 @@ const defineReturn = (descriptor) => {
 		loans: new Set(descriptor.loans),
 		allowed: new Set(descriptor.allowed),
 		code: descriptor.code,
+		hint: descriptor.hint === undefined ? null : descriptor.hint,
 		unnamed: 0,
 		captures: 0
 	});
@@ -3237,6 +3239,12 @@ const describeViolation = ({
 				objects,
 				"time"
 			)}; name that parameter's lifetime on \`@returns\` (\`@borrow p 'a\`, \`@returns 'a\`) — Rust's \`impl Fn() + 'a\``;
+		}
+		if (returnSite.hint !== null) {
+			return `${callee} handed back a borrowed parameter its \`@returns\` lifetime does not cover, ${plural(
+				objects,
+				"time"
+			)}; ${returnSite.hint}`;
 		}
 		return returnSite.code === null
 			? `${callee} handed back a parameter it only borrowed, ${plural(
