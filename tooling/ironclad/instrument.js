@@ -2532,7 +2532,9 @@ const instrument = (code, file) => {
 			if (holder.method === dropMethod) {
 				statements.unshift(`${RUNTIME_GLOBAL}.dropRan(this, ${drop});`);
 			} else if (holder.kind !== "constructor") {
-				statements.unshift(`${RUNTIME_GLOBAL}.notDropped(this, ${drop});`);
+				statements.unshift(
+					`${RUNTIME_GLOBAL}.notDropped(this, ${drop}, ${JSON.stringify(holder.method)});`
+				);
 			}
 		}
 		// A `@mut this` method checks how it was reached: Rust's `&mut self`.
@@ -3935,7 +3937,10 @@ const install = (directory) => {
 		const code = fs.readFileSync(filename, "utf8");
 		const relative = path.relative(root, filename);
 		const { code: instrumented, plan } = instrument(code, relative);
-		if (plan !== null) coverage.defineScript(relative, filename, code, plan);
+		if (plan !== null) {
+			coverage.defineScript(relative, filename, code, plan);
+			runtime.defineSource(filename, relative, code, instrumented, plan);
+		}
 		runtime.evaluate(() =>
 			/** @type {Compilable} */ (/** @type {unknown} */ (loaded))._compile(
 				instrumented,
