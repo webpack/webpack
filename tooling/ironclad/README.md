@@ -9,7 +9,7 @@ produce objects the collector never reclaims.
 **Status: experimental.** Not run by CI; covered by `test/unitCases/tooling/ironclad.unittest.js`.
 
 ```sh
-node tooling/ironclad/instrument.js --run <entry> [--details]   # `--expose-gc` optional
+node tooling/ironclad/instrument.js --run <entry> [--details] [--coverage]   # `--expose-gc` optional
 node tooling/ironclad/instrument.js --emit <file>     # just show the transform
 ```
 
@@ -276,6 +276,35 @@ A file the parser cannot read is left as written. One it reads but fails to
 instrument, or whose instrumented code no longer parses, stops the run with an
 error naming it: a bug in this tool, never skipped in silence.
 
+`--coverage` adds what ran of what was instrumented, so a check that never ran
+no longer reads like one that passed. V8's block coverage of the instrumented
+code is mapped back to the source through the inserted text. A real build:
+
+```text
+coverage: what ran of what was instrumented, in 380 files
+  lines        14,544 of 45,120  32.2%
+  statements   14,758 of 48,036  30.7%
+  functions    1,818 of 7,138    25.5%
+  bindings     10,112 of 28,219  35.8%
+  borrows      3,144 of 13,095   24.0%
+  moves        4,348 of 14,297   30.4%
+  allocations  4,112 of 11,709   35.1%
+  loops        331 of 1,535      21.6%
+  closures     654 of 2,416      27.1%
+  returns      0 of 0            -
+  drops        4,522 of 20,614   21.9%
+  callbacks    16 of 136         11.8%
+
+never ran, by file:
+  file            statements      functions   checks
+  Compilation.js  1,081 of 2,653  121 of 293  2,182 of 4,711
+  …
+```
+
+A check counts as run when the code holding it ran: a binding or a drop when
+its declaration did, since its scope's end then runs too. Only files loaded
+after coverage started are counted.
+
 ## Lifetime cases
 
 `test/ironcladCases/<case>/index.js` exports `run()` and, when it owns
@@ -301,6 +330,7 @@ The cases pin V8's behaviour, so they run on Node only. Update a snapshot with
 | `instrument.js` | `JavascriptSourceProcessor` walks, `analyzeScope` bindings, insertion splicing, `require` hook, CLI |
 | `runtime.js`    | site table, `track()`, the registry, settle loop, report                                            |
 | `markers.js`    | the marker vocabulary and the "is this an object?" predicate                                        |
+| `coverage.js`   | V8 block coverage mapped back to the source: what ran of what was instrumented                      |
 
 ## What it cannot do
 
