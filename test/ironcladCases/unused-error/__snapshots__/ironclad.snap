@@ -1,0 +1,25 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"unused-error/index.js
+  15:8  warning  \`err\` is never read: the error this callback is handed is dropped unseen, as an unused \`Result\` Rust warns about; handle it, or name it \`_err\` to ignore it on purpose  unused-result
+
+✖ 1 problem (0 errors, 1 warning)
+
+--details
+unused result: 1 object in 1 parameter
+
+function             parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+10:15 load           callback   move (default)  3      3       0          -        0          0                -                    released
+15:8 load callback   err        move (default)  1      0       0          -        0          0                -                    released
+15:13 load callback  value      move (default)  1      0       0          -        0          0                -                    released
+18:8 load callback   _err       move (default)  1      0       0          -        0          0                -                    released
+18:14 load callback  value      move (default)  1      0       0          -        0          0                -                    released
+21:8 load callback   err        move (default)  1      0       0          -        0          0                -                    released
+21:13 load callback  value      move (default)  1      0       0          -        0          0                -                    released
+
+site  kind                     marker  allocated  alive after run  alive after dispose  verdict
+15:7  ArrowFunctionExpression  -       1          0                -                    freed
+18:7  ArrowFunctionExpression  -       1          0                -                    freed
+21:7  ArrowFunctionExpression  -       1          0                -                    freed"
+`;
