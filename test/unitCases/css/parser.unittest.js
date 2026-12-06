@@ -132,8 +132,7 @@ describe("CssSyntax — parser entry points", () => {
 		);
 		parseAStylesheet(declared);
 		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
-		/** @type {unknown[]} */
-		const errors = [];
+		let refused = 0;
 		new SourceProcessor()
 			.use({
 				[NodeType.Declaration]: () => {
@@ -143,14 +142,14 @@ describe("CssSyntax — parser entry points", () => {
 					]) {
 						try {
 							call();
-						} catch (error) {
-							errors.push(error);
+						} catch {
+							refused++;
 						}
 					}
 				}
 			})
 			.process(declared);
-		expect(errors).toHaveLength(2);
+		expect(refused).toBe(2);
 		tree.release();
 	});
 

@@ -190,8 +190,7 @@ describe("parseHtml — SourceProcessor", () => {
 		expect(takeParsedTree()).toBeNull();
 		parseHtmlRefs(iframeSource);
 		const last = /** @type {HtmlTree} */ (takeParsedTree());
-		/** @type {unknown[]} */
-		const errors = [];
+		let refused = 0;
 		new SourceProcessor()
 			.use({
 				[NodeType.Element]: () => {
@@ -201,14 +200,14 @@ describe("parseHtml — SourceProcessor", () => {
 					]) {
 						try {
 							call();
-						} catch (error) {
-							errors.push(error);
+						} catch {
+							refused++;
 						}
 					}
 				}
 			})
 			.process(anchorSource);
-		expect(errors.length).toBeGreaterThan(1);
+		expect(refused).toBeGreaterThan(1);
 		last.release();
 	});
 });
