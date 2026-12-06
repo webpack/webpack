@@ -588,6 +588,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Set<number>} unassigned where each `let` declared without a value starts, Rust's `let x;`
  * @property {Set<number>} compoundWrites where each identifier `x += …` or `x++` both reads and writes starts
  * @property {Map<number, ClassMembers>} classMembers each class declaring a `_` member or a `@cell` field, by where it starts
+ * @property {Set<number>} errorParameters where each callback's first parameter named `err` or `error` starts
  */
 
 /**
@@ -1051,6 +1052,44 @@ const resolveUnassigned = (code, analysis, facts, file) => {
 	return roles;
 };
 
+// A callback's first parameter by these names is the error it is handed.
+const ERROR_PARAMETER_NAMES = new Set(["err", "error"]);
+
+/**
+ * A callback that never reads the error it is handed drops it unseen, as an
+ * unused `Result` Rust warns about (`#[must_use]`); `_err` ignores it on purpose.
+ * @param {string} code the source
+ * @param {ScopeAnalysis} analysis its scopes
+ * @param {ProgramFacts} facts what the first walk read
+ * @param {string} file name to report under
+ * @returns {void}
+ */
+const reportIgnoredErrors = (code, analysis, facts, file) => {
+	if (facts.errorParameters.size === 0) return;
+	const locations = new LocConverter(code, "javascript");
+	for (const scope of scopesOf(analysis.globalScope)) {
+		for (const variable of scope.variables) {
+			if (
+				variable.identifiers.length !== 1 ||
+				!facts.errorParameters.has(variable.identifiers[0].start) ||
+				variable.references.some(
+					(reference) =>
+						reference.identifier.start !== variable.identifiers[0].start
+				)
+			) {
+				continue;
+			}
+			const location = locations.get(variable.identifiers[0].start);
+			runtime.defineIgnoredError({
+				column: location.column + 1,
+				file,
+				line: location.line,
+				name: variable.name
+			});
+		}
+	}
+};
+
 const DROPPING_SCOPE_TYPES = new Set([
 	"function",
 	"block",
@@ -1427,7 +1466,8 @@ const instrument = (code, file) => {
 		unsafeFunctions: new Set(),
 		unassigned: new Set(),
 		compoundWrites: new Set(),
-		classMembers: new Map()
+		classMembers: new Map(),
+		errorParameters: new Set()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -1726,8 +1766,22 @@ const instrument = (code, file) => {
 	 */
 	const readArguments = (site) => {
 		for (const argument of listOf(site, site.node, Field.arguments)) {
-			if (site.type(argument) === NodeType.Identifier) {
+			const type = site.type(argument);
+			if (type === NodeType.Identifier) {
 				facts.arguments.add(site.start(argument));
+			} else if (
+				type === NodeType.ArrowFunctionExpression ||
+				type === NodeType.FunctionExpression
+			) {
+				// `(err, result) => …`: the error a callback is handed, Rust's `Result`.
+				const [first] = listOf(site, argument, Field.params);
+				if (
+					first !== undefined &&
+					site.type(first) === NodeType.Identifier &&
+					ERROR_PARAMETER_NAMES.has(site.name(first))
+				) {
+					facts.errorParameters.add(site.start(first));
+				}
 			}
 		}
 		// `list.map(() => …)`: the closure ends with the call, if `map` is the built-in.
@@ -2055,6 +2109,12 @@ const instrument = (code, file) => {
 			movedIntoClosures
 		));
 		unassigned = resolveUnassigned(
+			code,
+			/** @type {ScopeAnalysis} */ (analysis),
+			facts,
+			file
+		);
+		reportIgnoredErrors(
 			code,
 			/** @type {ScopeAnalysis} */ (analysis),
 			facts,
