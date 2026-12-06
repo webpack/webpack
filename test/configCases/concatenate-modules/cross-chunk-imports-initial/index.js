@@ -43,9 +43,11 @@ it("should report the bailouts of an initial chunk's modules", () => {
 		}
 		return;
 	}
-	expect(getBailouts("./shared/both.js")).toEqual([
-		`${prefix}./lazy.js imports it from an on-demand chunk`
-	]);
+	expect(getBailouts("./shared/both.js")).toEqual(
+		CONFIG_INDEX === 0
+			? []
+			: [`${prefix}./lazy.js imports it from an on-demand chunk`]
+	);
 	expect(getBailouts("./shared/greet.js")).toEqual([]);
 });
 
@@ -55,15 +57,27 @@ it("should import the scope natively and keep on-demand importers on the registr
 	const path = __non_webpack_require__("path");
 	const read = (file) => fs.readFileSync(path.join(__dirname, file), "utf-8");
 	const shared = read(`shared-${CONFIG_INDEX}.mjs`);
-	const parts = shared.split(/^\};$/m);
+	// with "auto" every shared module links, so the registry is empty
+	const parts =
+		CONFIG_INDEX === 0
+			? shared.split("__webpack_esm_modules__ = {};")
+			: shared.split(/^\};$/m);
 	expect(parts).toHaveLength(2);
 	const [registry, scope] = parts;
 	expect(scope).toContain("function greet(");
 	// the entry runs its effect first, so the chunk load may run it
 	expect(scope).toContain("globalThis.crossChunkRegistered = ");
 	expect(scope).not.toContain("__webpack_require__");
-	// the on-demand lazy chunk resolves imports against the public path, not the entry
-	expect(registry).toContain('const both = () => "both";');
+	if (CONFIG_INDEX === 0) {
+		// with "auto" the on-demand lazy chunk resolves the chunk to the entry's URL
+		expect(scope).toContain('const both = () => "both";');
+		expect(read("lazy-0.mjs")).toMatch(
+			/^import \{ \$\d\w* as __webpack_linked_\S+ \} from "\.\/shared-0\.mjs";$/m
+		);
+	} else {
+		// the on-demand lazy chunk resolves imports against the public path, not the entry
+		expect(registry).toContain('const both = () => "both";');
+	}
 	const imports = read(`bundle${CONFIG_INDEX}.mjs`)
 		.split("\n")
 		.filter((line) =>

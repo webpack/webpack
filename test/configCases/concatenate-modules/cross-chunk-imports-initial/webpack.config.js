@@ -21,6 +21,8 @@ const config = (index, runtimeChunk, secondEntry) => ({
 	output: {
 		module: true,
 		chunkFormat: "module",
+		// only "auto" places on-demand chunks beside the entry, so they can import its chunks
+		publicPath: index === 1 ? "./" : "auto",
 		filename: "[name].mjs",
 		chunkFilename: `[name]-${index}.mjs`
 	},
