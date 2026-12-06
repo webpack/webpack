@@ -49,12 +49,14 @@ describe("worker transfer protocol", () => {
 			[Buffer.alloc(4)],
 			[buffer, buffer]
 		]) {
+			// @ts-expect-error a caller from JavaScript can hand anything
 			expect(() => snapshotTransferList(invalid)).toThrow(TypeError);
 		}
 		if (typeof SharedArrayBuffer === "function") {
-			expect(() => snapshotTransferList([new SharedArrayBuffer(4)])).toThrow(
-				TypeError
-			);
+			expect(() =>
+				// @ts-expect-error a shared buffer cannot be transferred
+				snapshotTransferList([new SharedArrayBuffer(4)])
+			).toThrow(TypeError);
 		}
 	});
 
@@ -127,8 +129,8 @@ describe("worker transfer protocol", () => {
 	it("keeps deferred preparation separate from the public protocol", () => {
 		let preparations = 0;
 		/**
-		 * @param {number} value the payload
-		 * @returns {import("../../lib/worker/transfer").PreparedTransfer<number>} prepared output
+		 * @param {import("../../lib/worker/protocol").CloneableValue} value the payload
+		 * @returns {import("../../lib/worker/transfer").PreparedTransfer<import("../../lib/worker/protocol").CloneableValue>} prepared output
 		 */
 		const prepare = (value) => {
 			preparations++;
