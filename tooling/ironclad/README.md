@@ -147,8 +147,17 @@ through an immutable binding, or from a method that only has `&self`.
 in borrows it, as a Rust closure does: called after that function returned —
 handed back, given to a hook, a timer or a `map` that keeps it — it outlived
 what it borrows, Rust's E0373. `/** @move */` before it is Rust's `move ||`: it
-owns what it captures. One passed to a built-in callback method such as `map`
-or `forEach` ends with the call.
+owns what it captures, taken when it is made, so using a captured object in the
+function afterwards is a use after move (a number or string is `Copy`). One
+passed to a built-in callback method such as `map` or `forEach` ends with the
+call.
+
+**Interior mutability.** `/** @cell */` before a field — `this.cache = new Map();`
+in the constructor, or a class field `cache = new Map();` — is Rust's
+`RefCell`: what is reached through that field may be written through `&self`
+and through an immutable binding (`this.cache.set(…)`, `resolver.cache.set(…)`),
+while every other field still needs `@mut this` or `@mut`. A field is known by
+its name, wherever it is reached from.
 
 **Parameters.** Named in the function's JSDoc — Rust moves on `let b = a` and
 when passing by value, so `@move` fits both places:
