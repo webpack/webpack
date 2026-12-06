@@ -38,6 +38,21 @@ function opens(a) {
 	}
 	return g(15);
 }
+// A label, or a string read as no directive, keeps the block apart.
+function labeled(a) {
+	if (a) {
+		label: g(19);
+		return g(20);
+	}
+	return g(21);
+}
+function strings(a) {
+	if (a) {
+		"x" + "y";
+		return g(22);
+	}
+	return g(23);
+}
 // asm.js joins no statements, a branch's block neither.
 function asm() {
 	"use asm";
@@ -54,6 +69,8 @@ for (var a = 0; a < 2; a++) {
 	chained(a, 1 - a);
 	arrow(a);
 	opens(a);
+	labeled(a);
+	strings(a);
 	asm()(a);
 }
 console.log(log.join());

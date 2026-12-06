@@ -7,7 +7,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(n)return a(12),function(){a(13)}.call(this),a(14);return a(15)",
+		"contains": "if(n)return r(12),function(){r(13)}.call(this),r(14);return r(15)",
 		"presets": ["default"],
 		"why": "a statement opening as a function after another keeps its block, as `joinsBody` joins none; the `return` it joins prints the sequence a second pass reads as one value"
 	}
