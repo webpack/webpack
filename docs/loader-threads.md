@@ -45,7 +45,7 @@ thread-loader is a pitch loader: it borrows `loader-runner`'s pitch/normal order
 
 ## Worker side
 
-`loader.worker.js` runs `loader-runner` with a context equivalent to thread-loader's:
+`LoaderThreadsPlugin.runLoaders`, a static method the thread calls, runs `loader-runner` with a context equivalent to thread-loader's:
 
 - `this.async()` / `this.callback()`
 - `this.getOptions(schema)`
@@ -147,14 +147,13 @@ A resolve sends back the file, context and missing dependencies it recorded, fai
 
 ## Files
 
-| File                                 | Holds                                                                                                                                                                               |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lib/loaders/LoaderThreadsPlugin.js` | taps `NormalModule`'s `runLoaders` hook: which modules go to a thread, the job, the main-thread calls it makes, the main-thread loader context's keys, and warming the first thread |
-| `lib/loaders/remoteObjects.js`       | both sides of the `_module` / `_compilation` / `_compiler` proxies                                                                                                                  |
-| `lib/loaders/loader.worker.js`       | `loader-runner` + the worker-side loader context                                                                                                                                    |
-| `lib/worker/WorkerChild.js`          | RPC context and job dispatch                                                                                                                                                        |
-| `lib/worker/WorkerPool.js`           | loader jobs beside plain calls                                                                                                                                                      |
-| `lib/module/NormalModule.js`         | rule flag, cache key, the `runLoaders` hook and the main-thread run; no thread code                                                                                                 |
+| File                                 | Holds                                                                                                                                                                                                                                                                                         |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lib/loaders/LoaderThreadsPlugin.js` | taps `NormalModule`'s `runLoaders` hook: which modules go to a thread, the job, the main-thread calls it makes, the main-thread loader context's keys, and warming the first thread; on the thread, `LoaderThreadsPlugin.runLoaders` runs `loader-runner` with the worker-side loader context |
+| `lib/loaders/remoteObjects.js`       | both sides of the `_module` / `_compilation` / `_compiler` proxies                                                                                                                                                                                                                            |
+| `lib/worker/WorkerChild.js`          | RPC context and job dispatch                                                                                                                                                                                                                                                                  |
+| `lib/worker/WorkerPool.js`           | loader jobs beside plain calls                                                                                                                                                                                                                                                                |
+| `lib/module/NormalModule.js`         | rule flag, cache key, the `runLoaders` hook and the main-thread run; no thread code                                                                                                                                                                                                           |
 
 ## Tests
 
