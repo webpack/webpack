@@ -38,6 +38,7 @@ writes it; a leak has none, since safe Rust may leak:
 | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | use after move — `b = a`, `f(a)`, a field — or `FnOnce` | E0382                                                                                                                      |
 | reassigned immutable                                    | E0384                                                                                                                      |
+| read before assigned                                    | E0381                                                                                                                      |
 | conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&`     |
 | move out of reference                                   | E0507                                                                                                                      |
 | mutated while iterated                                  | E0502                                                                                                                      |
@@ -146,6 +147,12 @@ Rust's `&self`: writing it needs `@mut this` in the method's JSDoc (`&mut self`)
 a constructor or field initializer builds the value and may, and an arrow
 function shares its method's `this`. Calling a `@mut this` method is a write too —
 through an immutable binding, or from a method that only has `&self`.
+
+**Declared without a value.** `let x;` is Rust's `let x;`: it holds no value
+until it is assigned, so a read before that is E0381, and the program still
+reads `undefined`. Its first assignment is no reassignment, so `let x; if (a)
+x = 1; else x = 2;` needs no `@mut`; a second one is E0384. A value that may
+stay unset is Rust's `Option`: `let x = undefined;`.
 
 **Closures.** A closure that reads or writes a local of the function it is made
 in borrows it, as a Rust closure does: called after that function returned —
