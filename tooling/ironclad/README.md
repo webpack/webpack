@@ -46,6 +46,8 @@ writes it; a leak has none, since safe Rust may leak:
 | closure captures borrow                                 | E0700                                                                                                                  |
 | closure outlives borrowed                               | E0373                                                                                                                  |
 | mutable static                                          | E0133                                                                                                                  |
+| use after drop, dropped twice                           | E0382                                                                                                                  |
+| missed drop                                             | none: Rust runs `Drop` itself                                                                                          |
 | held by static, strings held by static, leak            | warning: safe Rust rejects no leak                                                                                     |
 | kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
 | mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
@@ -165,6 +167,14 @@ given another value. What must change goes in a `@cell` field, as
 instance may keep it in a field, and `const parser = new Parser(hooks)` then
 borrows `hooks` until the last use of `parser`, as `b = f(x)` does: changed
 meanwhile is E0502 or E0506, moved E0505, out of scope first E0597.
+
+**Drop.** `/** @drop */` on a class method — `close()`, `dispose()` — is the
+class's `impl Drop`. Rust runs it when the owner lets go; JavaScript never does,
+so every instance made during a run must have it called, once, before it is let
+go of — collected, or still alive after the entry's `dispose()`. A missed drop
+is reported where the instance was made; a method called after the drop, or the
+drop run again, is E0382, as Rust's `drop(x); x.f()` and `drop(x); drop(x)`
+are. A `@move` parameter hands the duty to drop to its new owner.
 
 **Module-level bindings.** A module's own binding is Rust's `static`: building it
 while the module loads is its initializer, and changing it afterwards needs
