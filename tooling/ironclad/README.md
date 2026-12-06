@@ -41,6 +41,7 @@ writes it; a leak has none, since safe Rust may leak:
 | read before assigned                                    | E0381                                                                                                                      |
 | private member                                          | E0616 a field, E0624 a method                                                                                              |
 | override signature                                      | E0053                                                                                                                      |
+| non-exhaustive switch                                   | E0004                                                                                                                      |
 | conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&`     |
 | move out of reference                                   | E0507                                                                                                                      |
 | mutated while iterated                                  | E0502                                                                                                                      |
@@ -163,6 +164,11 @@ declares: an override takes `this` and each parameter as the method it
 overrides does — `@mut this` against a `&self` base method, or a parameter
 taken by value where the base says `@borrow`, is E0053, reported where the
 override is written, whether it ran or not.
+
+**Exhaustive `switch`.** A `switch` on a name whose JSDoc declares a union of
+string literals — `@param {"read" | "write"} mode`, `/** @type {…} */`, or a
+`@typedef` in the same file — is Rust's `match`: with no `default`, a member
+no case handles is E0004, whether it ran or not.
 
 **Unneeded `mut`.** A `@mut` binding nothing needed it for is a warning, as
 rustc's `unused_mut`: a reassignment, a write through it, passing it on, or a

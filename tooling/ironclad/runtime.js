@@ -138,9 +138,9 @@
  * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053" | "E0004"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut" | "non-exhaustive switch"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -164,6 +164,7 @@
  * @property {(Override | null)=} override method whose signature differs from the one it overrides
  * @property {(IgnoredError | null)=} ignoredError callback's error parameter never read
  * @property {(Mutable | null)=} mutable binding declared `@mut` that nothing wrote
+ * @property {(NonExhaustive | null)=} nonExhaustive `switch` missing a member of its union
  * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
  * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
  * @property {(PrivateAccess | null)=} privateAccess `x._y` reached from outside the file its class is declared in
@@ -2156,6 +2157,29 @@ const overrides = [];
 const ignoredErrors = [];
 
 /**
+ * A `switch` over a union of string literals that misses a member and has
+ * no `default`: Rust's non-exhaustive `match` (E0004).
+ * @typedef {object} NonExhaustive
+ * @property {string} file file it is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} name what it switches on
+ * @property {string} declared the type its JSDoc declares
+ * @property {string[]} missing the members no case handles
+ */
+
+/** @type {NonExhaustive[]} */
+const nonExhaustive = [];
+
+/**
+ * @param {NonExhaustive} descriptor which `switch`
+ * @returns {void}
+ */
+const defineNonExhaustive = (descriptor) => {
+	nonExhaustive.push(descriptor);
+};
+
+/**
  * A binding declared `@mut`, Rust's `let mut`: if nothing needed `mut`, rustc
  * warns (`unused_mut`).
  * @typedef {object} Mutable
@@ -3371,6 +3395,17 @@ const violations = (baseline, stage) => {
 			objects: 1
 		});
 	}
+	// Exhaustiveness is the source's to say, whether the `switch` ran or not.
+	for (const entry of nonExhaustive) {
+		found.push({
+			site: null,
+			binding: null,
+			loan: null,
+			nonExhaustive: entry,
+			rule: "non-exhaustive switch",
+			objects: 1
+		});
+	}
 	// A lint is the source's to say, whether the callback ran or not.
 	for (const ignoredError of ignoredErrors) {
 		found.push({
@@ -3488,7 +3523,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse | Override | IgnoredError | Mutable} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse | Override | IgnoredError | Mutable | NonExhaustive} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -3505,6 +3540,7 @@ const entryOf = (violation) =>
 	violation.returnSite ||
 	violation.misplaced ||
 	violation.closure ||
+	violation.nonExhaustive ||
 	violation.mutable ||
 	violation.ignoredError ||
 	violation.override ||
@@ -3654,23 +3690,25 @@ const formatAudit = (result) => {
 									? "comment"
 									: violation.closure
 										? "closure"
-										: violation.mutable
-											? "binding"
-											: violation.ignoredError
-												? "parameter"
-												: violation.override
-													? "method"
-													: violation.dropUse
-														? "use"
-														: violation.drop
-															? "class"
-															: violation.unsafe
-																? "function"
-																: violation.unassigned
-																	? "binding"
-																	: violation.privateAccess
-																		? "use"
-																		: "site",
+										: violation.nonExhaustive
+											? "switch"
+											: violation.mutable
+												? "binding"
+												: violation.ignoredError
+													? "parameter"
+													: violation.override
+														? "method"
+														: violation.dropUse
+															? "use"
+															: violation.drop
+																? "class"
+																: violation.unsafe
+																	? "function"
+																	: violation.unassigned
+																		? "binding"
+																		: violation.privateAccess
+																			? "use"
+																			: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -3845,6 +3883,7 @@ const RUST_CODES = {
 	"read before assigned": "E0381",
 	"private member": "E0616",
 	"override signature": "E0053",
+	"non-exhaustive switch": "E0004",
 	"mutable static": "E0133",
 	"use after drop": "E0382",
 	"dropped twice": "E0382",
@@ -3926,6 +3965,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @returns {string} what happened and how to fix it
  */
 const describeViolation = ({
+	nonExhaustive: switchStatement,
 	mutable,
 	ignoredError,
 	override,
@@ -3950,6 +3990,12 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (switchStatement) {
+		const missing = switchStatement.missing
+			.map((member) => `\`"${member}"\``)
+			.join(", ");
+		return `\`switch (${switchStatement.name})\` handles no case for ${missing} of the \`${switchStatement.declared}\` its JSDoc declares, and has no \`default\`; Rust's \`match\` must cover every value — add the cases, or a \`default\``;
 	}
 	if (mutable) {
 		return `\`${mutable.name}\` is declared \`@mut\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`@mut\``;
@@ -4433,6 +4479,7 @@ module.exports = {
 	defineMisplaced,
 	defineMovable,
 	defineMutable,
+	defineNonExhaustive,
 	definePrivateAccess,
 	defineReturn,
 	defineSite,
