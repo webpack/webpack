@@ -785,3 +785,23 @@ describeOnNode("ironclad/drop uses", () => {
 		]);
 	});
 });
+
+describe("ironclad/private fields", () => {
+	it("reads a #field off a @shared value's real object, and counts a write", () => {
+		const id = ironcladRuntime.defineSite({
+			column: 1,
+			declared: "shared",
+			file: "probe.js",
+			kind: "ObjectExpression",
+			lifetime: null,
+			line: 1
+		});
+		const object = {};
+		const shared = ironcladRuntime.track(object, id);
+		expect(shared).not.toBe(object);
+		expect(ironcladRuntime.privateField(shared, false)).toBe(object);
+		expect(ironcladRuntime.privateField(shared, true)).toBe(object);
+		expect(ironcladRuntime.sites[id].sharedWrites).toBe(1);
+		expect([...ironcladRuntime.sites[id].sharedCodes]).toEqual(["E0594"]);
+	});
+});
