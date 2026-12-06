@@ -155,6 +155,30 @@ const jsdocType = (text, tag, name) => {
 };
 
 /**
+ * @param {string} text a JSDoc comment's text
+ * @returns {boolean} whether its `@type` lets the value be `undefined`, Rust's `Option`
+ */
+const typeAllowsUndefined = (text) => {
+	const tag = /@type\s+\{/.exec(text);
+	if (tag === null) return false;
+	let depth = 0;
+	let member = "";
+	for (let index = tag.index + tag[0].length; index < text.length; index++) {
+		const char = text[index];
+		if (depth === 0 && (char === "|" || char === "}")) {
+			if (member.trim() === "undefined") return true;
+			if (char === "}") return false;
+			member = "";
+			continue;
+		}
+		if ("{<([".includes(char)) depth++;
+		else if ("}>)]".includes(char)) depth--;
+		member += char;
+	}
+	return false;
+};
+
+/**
  * @param {string} type a JSDoc type
  * @param {Map<string, string>} typedefs the file's `@typedef`s, by name
  * @returns {string[] | null} its members, when it is a union of string literals only
@@ -2034,12 +2058,16 @@ const instrument = (code, file) => {
 						);
 						if (type !== null) facts.declaredTypes.set(site.start(id), type);
 					}
-					// `let x;` holds no value yet, unless it is a `for…in`/`for…of` head.
+					// `let x;` holds no value yet, unless it is a `for…in`/`for…of` head
+					// or its `@type` allows `undefined`: then it starts as `None`.
 					const loop = site.ancestor(1);
 					if (
 						init === 0 &&
 						!destructured &&
 						site.textOf(Part.kind, declaration) === "let" &&
+						!typeAllowsUndefined(
+							commentsBefore(code, comments, site.start(declaration))
+						) &&
 						!(
 							loop &&
 							(site.type(loop) === NodeType.ForInStatement ||
