@@ -18,7 +18,7 @@ Document[0,145]
     childNodes[2]: Text[137,138] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 3 3">
@@ -26,7 +26,7 @@ Document[0,145]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg viewBox="5 0 3 3" xmlns="http://www.w3.org/2000/svg"><path d="M10000 0"/></svg>

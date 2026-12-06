@@ -17,13 +17,13 @@ Document[0,108]
     childNodes[2]: Element[94,101] name="rect" selfClosing name[95,99] content[101,101] startTag[94,101]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>rect:not(.b){fill:red}</style><rect class="b"/><rect/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect class="b"/><rect style="fill:red"/></svg>

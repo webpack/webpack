@@ -114,7 +114,7 @@ Document[0,1235]
     childNodes[30]: Text[1227,1228] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -136,7 +136,7 @@ Document[0,1235]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10" stroke-width="3"/><path d="M0 0h10"/><path d="M0 0h10" stroke-dasharray="2" stroke="red"/><g stroke="red"><path d="M0 0h10" stroke-dasharray="2"/><path d="M0 1h10" stroke-dasharray="2"/></g><path d="M0 0h10" stroke-dasharray="2" id="lent"/><g id="lentGroup"><path d="M0 0h10" stroke-dasharray="2"/><path d="M0 1h10" stroke-dasharray="2"/></g><g style="stroke:var(--paint)"><path d="M0 0h10" stroke-dasharray="2"/><path d="M0 1h10" stroke-dasharray="2"/></g><rect fill="none" height="10" width="10"/><rect fill="red" height="10" width="10" fill-rule="evenodd" fill-opacity=".5"/><g pointer-events="all"><rect fill="none" height="10" width="10" fill-rule="evenodd"/><rect height="1" width="1"/></g><circle fill="none" r="5"/><text stroke-dasharray="2">text</text><path d="M0 0h10" stroke-width="10" style="STROKE:red" stroke-linecap="round"/><use stroke="red" href="#lent"/><use stroke="red" href="#lentGroup"/></svg>

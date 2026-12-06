@@ -62,7 +62,7 @@ Document[0,596]
     childNodes[6]: Text[588,589] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="480" height="360" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -78,7 +78,7 @@ Document[0,596]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg height="360" width="480" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><svg height="450" width="450" viewBox="0 0 450 450" id="svg-sub-root"><path d="M225 0H445V220H225z" fill="#f0f"/><path d="M0 225h220v220H0z" fill="#f0f"/><path d="M225 225H445V445H225z" fill="#f0f"/></svg></defs><use height="240" width="240" x="60" xlink:href="#svg-sub-root" y="50"/><path d="M300 170H418V288H300" fill="#f0f"/></svg>

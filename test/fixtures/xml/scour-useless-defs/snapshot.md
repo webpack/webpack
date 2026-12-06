@@ -74,7 +74,7 @@ Document[0,837]
     childNodes[2]: Text[829,830] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -99,7 +99,7 @@ Document[0,837]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -124,7 +124,7 @@ Document[0,837]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs id="defs_one"><linearGradient id="testgradient"><stop offset="0" style="stop-color:#e4ff01"/><stop offset=".36267" style="stop-color:#befb00"/><stop offset=".78168" style="stop-color:#216908"/><stop offset="1" style="stop-color:#0a2002"/></linearGradient><filter id="CDS" height="1.4" width="1.4" x="-.2" y=".2"><feGaussianBlur stdDeviation="8"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .6 0"/></filter><pattern id="testpattern"><path d="M0 0H10V10H0z" fill="#f00"/></pattern><symbol id="testsymbol"><path d="M0 0H10V10H0z" fill="#0f0"/></symbol></defs></svg>

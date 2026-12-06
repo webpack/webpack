@@ -17,7 +17,7 @@ Document[0,74]
     childNodes[2]: Text[66,70] value=")b"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY e "<x a='1'>t</x>"><!ENTITY w "(&e;)">]><r>a&w;b</r>

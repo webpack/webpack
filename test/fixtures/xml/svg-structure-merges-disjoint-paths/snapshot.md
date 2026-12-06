@@ -97,7 +97,7 @@ Document[0,850]
     childNodes[40]: Text[842,843] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -124,13 +124,13 @@ Document[0,850]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"mergeDisjointSvgPaths":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"mergeDisjointSvgPaths":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0v100h100V0zM200 0v100h100V0zM400 0l 0 10 10 0zM600 0" fill="red"/><path d="M0 0v100h100V0z" fill="blue"/><path d="M50 50h10v10z" fill="blue"/><path d="M0 300h5M100 300h5" stroke="red" stroke-width="2" stroke-miterlimit="1"/><path d="M0 500h5M100 500h5" stroke="none"/><path d="M0 600h5" fill="url(#g)"/><path d="M100 600h5" fill="url(#g)"/><path d="M0 700h5" style="fill:red"/><path d="M0 800h5" marker-end="url(#m)"/><path d="M0 900h5" stroke-dasharray="1"/><g><path d="M0 1100h5" id="a"/><path d="M100 1100h5"/></g><path d="M0 1200 x"/><path d="m"/><path d="M0 1300h5" stroke="red" stroke-width="1em"/><path/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"mergeDisjointSvgPaths":true,"shortenSvgPathData":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"mergeDisjointSvgPaths":true,"shortenSvgPathData":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0v100h100V0M200 0v100h100V0M400 0v10h10M600 0" fill="red"/><path d="M0 0v100h100V0" fill="blue"/><path d="M50 50h10v10" fill="blue"/><path d="M0 300h5m95 0h5" stroke="red" stroke-width="2" stroke-miterlimit="1"/><path d="M100 500" stroke="none"/><path d="M0 600h5" fill="url(#g)"/><path d="M100 600h5" fill="url(#g)"/><path d="M0 700h5" style="fill:red"/><path d="M0 800h5" marker-end="url(#m)"/><path d="M0 900" stroke-dasharray="1"/><g><path d="M0 1100h5" id="a"/><path d="M100 1100"/></g><path d="M0 1200 x"/><path d="m"/><path d="M0 1300h5" stroke="red" stroke-width="1em"/><path/></svg>

@@ -35,7 +35,7 @@ Document[0,390]
     childNodes[8]: Text[382,383] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.12345 9.99999">
@@ -46,7 +46,7 @@ Document[0,390]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":3}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":3}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.123 10"><rect x="1.235" width="2" height="0" transform="translate(1.235 7) matrix(-.02646 -1.45383 -1.28883 .02985 1465.12346 3284.4)"/><rect x="1e40" width="0" height="1" stroke-width="100"/><rect width="2e3" height="1"/><text x="1.235 2.346" y="0">t</text></svg>

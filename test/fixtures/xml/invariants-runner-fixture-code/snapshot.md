@@ -19,7 +19,7 @@ Document[0,1116]
       attributes[1]: Attribute[1090,1108] name="style" value="fill: blue" name[1090,1095] value[1097,1107]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 length 1116, sha256 baf8e413fded5819
@@ -28,7 +28,7 @@ length 1116, sha256 baf8e413fded5819
 tyle="fill: blue"/><circle r="25" style="fill: blue"/><circle r="26" style="fill: blue"/><circle r="27" style="fill: blue"/><circle r="28" style="fill: blue"/><circle r="29" style="fill: blue"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":{"fixture":"dropSpaces"},"check":{"fixture":"check"}}: code
+## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"dropSpaces"},"check":{"fixture":"check"}}: code
 
 ```
 length 1082, sha256 596cafe501fd3e3d
@@ -37,19 +37,19 @@ length 1082, sha256 596cafe501fd3e3d
 "24" style="fill:blue"/><circle r="25" style="fill:blue"/><circle r="26" style="fill:blue"/><circle r="27" style="fill:blue"/><circle r="28" style="fill:blue"/><circle r="29" style="fill:blue"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":{"fixture":"dropSpaces"},"check":{"fixture":"check"}}: check
+## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"dropSpaces"},"check":{"fixture":"check"}}: check
 
 ```
 {"length":1082,"offers":{"css/html":31},"elements":0}
 ```
 
-## prints {"xml":true,"mode":"minify","visit":{"fixture":"countElements"},"check":{"fixture":"check"}}: check
+## prints {"mode":"minify","visit":{"fixture":"countElements"},"check":{"fixture":"check"}}: check
 
 ```
 {"length":1116,"offers":{},"elements":32}
 ```
 
-## prints {"xml":true,"mode":"minify","visit":{"fixture":"countElements"},"check":{"fixture":"check"}}: visits
+## prints {"mode":"minify","visit":{"fixture":"countElements"},"check":{"fixture":"check"}}: visits
 
 ```
 #10 circle
@@ -57,7 +57,7 @@ length 1082, sha256 596cafe501fd3e3d
 #30 circle
 ```
 
-## prints {"xml":true,"visit":{"fixture":"countElements"}}: visits
+## prints {"visit":{"fixture":"countElements"}}: visits
 
 ```
 #10 circle

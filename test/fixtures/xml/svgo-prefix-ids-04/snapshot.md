@@ -30,7 +30,7 @@ Document[0,333]
     childNodes[6]: Text[325,326] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
@@ -47,7 +47,7 @@ Document[0,333]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><style>rect{cursor:pointer;shape-rendering:crispedges;fill:url(#MyGradient)}</style><rect height="100" width="100" x="10" y="10"/><rect height="100" width="100" x="10" y="10"/></svg>

@@ -53,7 +53,7 @@ Document[0,995]
     childNodes[6]: Text[987,988] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -73,7 +73,7 @@ Document[0,995]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -93,7 +93,7 @@ Document[0,995]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path id="p" d="M7.7592046 36.982095C7.8831049 40.873696 7.8339808 45.305308 7.8339808 49.436888z" fill="black" style="stroke: none; stroke-width: 1px; stroke-linecap: butt; stroke-dasharray: none; stroke-dashoffset: 2; stroke-linejoin: miter; stroke-opacity: 1;"/><g id="g1" stroke="#000"><path id="p0" d="M7.7592046 36.982095C7.8831049 40.873696 7.8339808 45.305308 7.8339808 49.436888z"/><path id="p1" d="M7.7592046 36.982095C7.8831049 40.873696 7.8339808 45.305308 7.8339808 49.436888z" stroke="none"/><g id="g2" stroke="none"><path id="p2" d="M7.7592046 36.982095C7.8831049 40.873696 7.8339808 45.305308 7.8339808 49.436888z"/></g></g><g id="g3" stroke="none" stroke-width="1"><path id="p3" d="M7.7592046 36.982095C7.8831049 40.873696 7.8339808 45.305308 7.8339808 49.436888z" stroke="#000"/></g></svg>

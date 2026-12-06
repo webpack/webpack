@@ -11,7 +11,7 @@ Document[0,17]
   childNodes: Doctype[0,17] name="r" systemId[13,17]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r "open

@@ -83,7 +83,7 @@ Document[0,1003]
     childNodes[22]: Text[995,996] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" xmlns:custom="urn:custom" xmlns:h="http://www.w3.org/1999/xhtml">
@@ -101,7 +101,7 @@ Document[0,1003]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeSvgScripts":true,"cleanupSvgStructure":true,"removeUnusedSvgNamespaces":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeSvgScripts":true,"cleanupSvgStructure":true,"removeUnusedSvgNamespaces":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:custom="urn:custom" xmlns:h="http://www.w3.org/1999/xhtml"><text y="10">prefixed</text><rect width="1" height="1"/><rect width="1" height="1"/><rect width="1" height="1"/><rect width="1" height="1"/><a href="data:image/png;base64,iVBOR"><rect width="1" height="1"/></a><a xml:href="javascript:kept"><rect width="1" height="1"/></a><a custom:href="javascript:kept"><rect width="1" height="1"/></a><image href="data:image/svg+xml;base64,PHN2Zz4=" width="1" height="1"/><foreignObject width="1" height="1"><h:iframe/><h:a href="https://example.com">kept</h:a></foreignObject><text><a> text </a></text></svg>

@@ -24,7 +24,7 @@ Document[0,201]
     childNodes[8]: Text[193,194] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!--#include virtual="/header.svg" --><svg xmlns="http://www.w3.org/2000/svg">

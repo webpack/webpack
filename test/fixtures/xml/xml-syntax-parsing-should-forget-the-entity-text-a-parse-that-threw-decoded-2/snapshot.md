@@ -14,7 +14,7 @@ Document[0,50]
     childNodes: Text[43,46] value="NEW"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY e "NEW">]><r a="NEW">NEW</r>

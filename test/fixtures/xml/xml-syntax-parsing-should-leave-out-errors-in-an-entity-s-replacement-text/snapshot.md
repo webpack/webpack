@@ -12,7 +12,7 @@ Document[0,62]
   childNodes[1]: Element[42,62] name="root" name[43,47] content[48,55] startTag[42,48] endTag[55,62]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE root [<!ENTITY value "<child">]><root>&value;</root>

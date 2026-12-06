@@ -17,7 +17,7 @@ Document[0,77]
     childNodes[2]: Text[69,70] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -25,7 +25,7 @@ Document[0,77]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"convertSvgShapes":true,"removeSvgAttributes":["ellipse:ry"]}: code
+## prints {"mode":"minify","collapseWhitespace":true,"convertSvgShapes":true,"removeSvgAttributes":["ellipse:ry"]}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><ellipse rx="auto"/></svg>

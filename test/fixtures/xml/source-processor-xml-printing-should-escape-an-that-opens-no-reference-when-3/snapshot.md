@@ -13,7 +13,7 @@ Document[0,24]
     attributes[1]: Attribute[14,22] name="b" value="&#38" name[14,15] value[17,21]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <r a="&amp;amp x" b="&amp;#38"/>

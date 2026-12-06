@@ -96,7 +96,7 @@ Document[0,1594]
     childNodes[22]: Text[1586,1587] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://ns.adobe.com/Extensibility/1.0/" xmlns:i="http://ns.adobe.com/AdobeIllustrator/10.0/" xmlns:graph="http://ns.adobe.com/Graphs/1.0/" xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/" xmlns:f="http://ns.adobe.com/Flows/1.0/" xmlns:ir="http://ns.adobe.com/ImageReplacement/1.0/" xmlns:custom="http://ns.adobe.com/GenericCustomNamespace/1.0/" xmlns:xpath="http://ns.adobe.com/XPath/1.0/" xmlns:ok="A.namespace.we.want.left.in" i:viewOrigin="190.2959 599.1841" i:rulerOrigin="0 0" i:pageBounds="0 792 612 0">
@@ -122,7 +122,7 @@ Document[0,1594]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/" xmlns:custom="http://ns.adobe.com/GenericCustomNamespace/1.0/" xmlns:f="http://ns.adobe.com/Flows/1.0/" xmlns:graph="http://ns.adobe.com/Graphs/1.0/" xmlns:ir="http://ns.adobe.com/ImageReplacement/1.0/" xmlns:ok="A.namespace.we.want.left.in" xmlns:xpath="http://ns.adobe.com/XPath/1.0/"><graph:foo>bar</graph:foo><a:foo>bar</a:foo><f:foo>bar</f:foo><ir:foo>bar</ir:foo><custom:foo>bar</custom:foo><xpath:foo>bar</xpath:foo><variableSets xmlns="http://ns.adobe.com/Variables/1.0/">

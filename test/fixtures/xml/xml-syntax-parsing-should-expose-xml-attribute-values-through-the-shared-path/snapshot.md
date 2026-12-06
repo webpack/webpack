@@ -13,7 +13,7 @@ Document[0,85]
     attributes: Attribute[50,83] name="value" value="declared &&nbsp;" name[50,55] value[57,82]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE Root [<!ENTITY value "declared">]><Root value="declared &amp;&amp;nbsp;"/>

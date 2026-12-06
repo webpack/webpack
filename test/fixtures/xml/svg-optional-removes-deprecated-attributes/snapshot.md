@@ -33,7 +33,7 @@ Document[0,267]
     childNodes[8]: Text[259,260] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
@@ -44,19 +44,19 @@ Document[0,267]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeDeprecatedSvgAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeDeprecatedSvgAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><text lang="en-CA">both</text><text lang="en-US">alone</text><text lang="fr">lang only</text><g xmlns:x="http://example.com/x" x:lang="kept"><text>other prefix</text></g></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeDeprecatedSvgAttributes":"unsafe"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeDeprecatedSvgAttributes":"unsafe"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><text lang="en-US">both</text><text>alone</text><text lang="fr">lang only</text><g xmlns:x="http://example.com/x" x:lang="kept"><text>other prefix</text></g></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeDeprecatedSvgAttributes":false}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeDeprecatedSvgAttributes":false}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><text xml:lang="en-CA" lang="en-US">both</text><text xml:lang="en-US">alone</text><text lang="fr">lang only</text><g xmlns:x="http://example.com/x" x:lang="kept"><text>other prefix</text></g></svg>

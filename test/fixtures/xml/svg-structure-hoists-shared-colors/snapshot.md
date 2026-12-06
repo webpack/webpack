@@ -85,7 +85,7 @@ Document[0,729]
     childNodes[16]: Text[721,722] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -100,7 +100,7 @@ Document[0,729]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g color="red"><rect fill="currentColor" width="1" height="1"/><circle fill="currentColor" r="1"/></g><g color="red"><rect width="1" height="1"/><unknown/></g><rect color="red" width="1" height="1"/><unknown/><g filter="drop-shadow(1px 1px)"><rect color="red" width="1" height="1"/><circle color="red" r="1"/></g><g text-decoration="underline"><text color="red">a</text><text color="red">b</text></g><rect color="currentColor" width="1" height="1"/><circle color="currentColor" r="1"/><rect color="red" width="1" height="1"/><circle color="blue" r="1"/><rect color="red" width="1" height="1"/><title color="red">t</title></svg>

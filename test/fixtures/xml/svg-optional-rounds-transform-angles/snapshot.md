@@ -29,7 +29,7 @@ Document[0,323]
     childNodes[6]: Text[315,316] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
@@ -39,19 +39,19 @@ Document[0,323]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"convertSvgTransforms":true,"svgAnglePrecision":1}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"convertSvgTransforms":true,"svgAnglePrecision":1}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><text y="96" transform="scale(1)">tiny</text><text y="96" transform="rotate(30.5)">kept to a place</text><text y="96" transform="rotate(30)scale(2)">scaled</text></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"convertSvgTransforms":true,"svgAnglePrecision":1.5}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"convertSvgTransforms":true,"svgAnglePrecision":1.5}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><text y="96" transform="rotate(.01)">tiny</text><text y="96" transform="rotate(30.457)">kept to a place</text><text y="96" transform="rotate(30.04)scale(2)">scaled</text></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"convertSvgTransforms":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"convertSvgTransforms":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><text y="96" transform="rotate(.01)">tiny</text><text y="96" transform="rotate(30.457)">kept to a place</text><text y="96" transform="rotate(30.04)scale(2)">scaled</text></svg>

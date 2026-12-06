@@ -16,7 +16,7 @@ Document[0,58]
     childNodes[2]: Text[43,53] value="ub&c"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY e "<i>t</i>u">]>

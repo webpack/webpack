@@ -27,7 +27,7 @@ Document[0,77]
 warning[0,0]:unexpected-null-character error[77,77]:eof-in-tag
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <?g?><!DOCTYPE i><k l="m"/><q>r<t>u</t></q>

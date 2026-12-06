@@ -33,7 +33,7 @@ Document[0,248]
     childNodes[6]: Text[240,241] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="480" height="360" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +43,7 @@ Document[0,248]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"sortAttributes":true}: code
 
 ```
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg"><mask id="testMask"/><path d="M100 100H350V250H100" fill="green"/><path d="M100 100H350V250H100" fill="red" mask="url(#testMask)"/></svg>

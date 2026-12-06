@@ -33,7 +33,7 @@ Document[0,334]
     childNodes[6]: Text[326,327] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
@@ -51,7 +51,7 @@ Document[0,334]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"removeEmptyAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"removeEmptyAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><style>.test{color:blue}#test{color:red}</style><rect height="100" width="100" x="10" y="10" class="test"/><rect height="100" width="100" x="10" y="10" id="test"/></svg>

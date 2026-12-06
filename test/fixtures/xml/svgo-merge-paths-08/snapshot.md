@@ -53,7 +53,7 @@ Document[0,662]
     childNodes[16]: Text[654,655] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
@@ -73,7 +73,7 @@ Document[0,662]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><style>path.lg{fill:url(#gradient)}</style><linearGradient id="gradient"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="#00f"/></linearGradient><path d="M0 0h100v80H0z" fill="url(#gradient)"/><path d="M200 0h100v80h-100z" fill="url(#gradient)"/><path d="M0 100h100v80H0z" style="fill:url(#gradient)"/><path d="M200 100h100v80h-100z" style="fill:url(#gradient)"/><path d="M0 200h100v80H0z" class="lg"/><path d="M200 200h100v80h-100z" class="lg"/></svg>

@@ -42,7 +42,7 @@ Document[0,514]
     childNodes[10]: Text[506,507] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -64,13 +64,13 @@ Document[0,514]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style type="text/invalid">.a{fill:pink}</style><g id="b"><rect class="keep" style="fill:red;opacity:.5;stroke:blue;fill:yellow"/><rect width="2" style="fill:red;fill:green!important;stroke:blue"/></g><path d="M0 0h1" fill="red" style="stroke-width:2"/><path d="M0 0h2" fill="blue" data-x="1" style="stroke:blue"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style type="text/invalid">.a{fill:pink}</style><g id="b"><rect class="keep" style="fill:red;opacity:.5;stroke:blue;fill:yellow"/><rect width="2" style="fill:red;fill:green!important;stroke:blue"/></g><path d="M0 0h1" fill="red" style="stroke-width:2"/><path d="M0 0h2" fill="blue" data-x="1" style="stroke:blue"/></svg>

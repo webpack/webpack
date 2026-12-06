@@ -63,7 +63,7 @@ Document[0,477]
     childNodes[18]: Text[469,470] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -79,7 +79,7 @@ Document[0,477]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect width="100%"/><rect width="100%" height="100%"/><rect width="50%" height="50%" x="25%" y="25%"/><rect width="50pt" height="50pt" x="25pt" y="25pt"/><rect width="50" height="50" x="10" y="10" rx="4"/><rect width="20" height="20" ry="5"/><path d="M0 0H32V32H0"/><path d="M20 10H70V50H20"/><path d="M10 10H20V20H10" fill="#666"/></svg>

@@ -63,7 +63,7 @@ Document[0,632]
     childNodes[17]: Text[624,625] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -78,7 +78,7 @@ Document[0,632]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g style="font:italic 30px serif"><text font-style="normal">AW</text></g><g style="font:bold 30px serif"><text font-weight="normal">AW</text></g><marker id="m"><rect width="10" height="10"/></marker><g style="marker:url(#m)"><path d="M10 10h80v80" stroke="#000" marker-start="none"/></g><path d="M10 10h50v50z" fill="red"/><linearGradient id="s" gradientTransform="scale(0)"><stop stop-color="red"/></linearGradient><linearGradient id="t" href="#s"/><rect width="50" height="50" fill="url(#s)"/><rect width="50" height="50" fill="url(#t)"/></svg>

@@ -14,7 +14,7 @@ Document[0,17]
     childNodes[2]: Text[16,17] value=">"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a>&amp;<!DOCTYPE a>></a>

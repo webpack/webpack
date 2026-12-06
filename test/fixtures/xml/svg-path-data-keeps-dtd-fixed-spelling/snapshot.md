@@ -17,7 +17,7 @@ Document[0,130]
     childNodes[2]: Text[122,123] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST path d CDATA #FIXED "M0-1l-1-1">]><svg xmlns="http://www.w3.org/2000/svg">
@@ -25,13 +25,13 @@ Document[0,130]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST path d CDATA #FIXED "M0-1l-1-1">]><svg xmlns="http://www.w3.org/2000/svg"><path d="M0-1l-1-1"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":1}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"svgPrecision":1}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST path d CDATA #FIXED "M0-1l-1-1">]><svg xmlns="http://www.w3.org/2000/svg"><path d="M0-1l-1-1"/></svg>

@@ -72,7 +72,7 @@ Document[0,653]
     childNodes[18]: Text[645,646] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -88,7 +88,7 @@ Document[0,653]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feFlood flood-color="red"/></filter><text x="10" y="50"><a opacity="0">XX</a><tspan><a visibility="hidden">XX</a></tspan>Y</text><path d="M10 10" filter="url(#f)"/><polyline points="10 10" filter="url(#f)"/><rect width="10" height="10" visibility="hidden" filter="url(#f)"/><switch><a><circle r="30" visibility="hidden"/><text>A</text></a></switch></svg>

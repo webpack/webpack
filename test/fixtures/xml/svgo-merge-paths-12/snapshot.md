@@ -75,7 +75,7 @@ Document[0,993]
     childNodes[20]: Text[985,986] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 400 400">
@@ -97,7 +97,7 @@ Document[0,993]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="-5 -5 400 400" xmlns="http://www.w3.org/2000/svg"><style>path.lg{mask:url(#mask)}</style><mask id="mask" maskContentUnits="objectBoundingBox"><rect fill="#fff" height="100%" width="100%" x="0" y="0"/><circle fill="#000" cx=".5" cy=".5" r=".5"/></mask><path fill="red" d="M0 0h100v80H0z" mask="url(#mask)"/><path fill="red" d="M200 0h100v80h-100z" mask="url(#mask)"/><path fill="red" d="M0 100h100v80H0z" style="mask:url(#mask)"/><path fill="red" d="M200 100h100v80h-100z" style="mask:url(#mask)"/><path fill="red" d="M0 200h100v80H0z" class="lg"/><path fill="red" d="M200 200h100v80h-100z" class="lg"/><path fill="red" d="M0 300h100v80H0z" style="mask-image:linear-gradient(to left top,#000,#0000)"/><path fill="red" d="M200 300h100v80h-100z" style="mask-image:linear-gradient(to left top,#000,#0000)"/></svg>

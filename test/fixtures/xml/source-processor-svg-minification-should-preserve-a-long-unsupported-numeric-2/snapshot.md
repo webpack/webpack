@@ -15,7 +15,7 @@ Document[0,30064]
                                                                                                                                                                           x" name[46,51] value[53,30055]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 length 30064, sha256 aa8e301fbc7bcde9

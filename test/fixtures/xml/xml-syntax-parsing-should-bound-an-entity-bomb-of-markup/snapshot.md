@@ -16,7 +16,7 @@ Document[0,557]
 l1;&l1;&l1;&l2;&l2;&l2;&l3;&l3;&l3;&l3;&l3;&l3;&l3;&l3;&l5;&l5;&l5;&l5;&l5;&l5;&l5;&l5;&l5;&l6;&l6;&l6;&l6;&l6;&l6;&l6;&l6;&l6;&l7;&l7;&l7;&l7;&l7;&l7;&l7;&l7;&l7;&l8;&l8;&l8;&l8;&l8;&l8;&l8;&l8;&l8;"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 length 557, sha256 0070224e9ce02726

@@ -22,7 +22,7 @@ n￘m;&n￙m;&nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n�
 warning[0,0]:unexpected-null-character
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 length 337645, sha256 c63f242a23b3a5f8

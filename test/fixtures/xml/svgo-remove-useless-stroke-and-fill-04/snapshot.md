@@ -45,7 +45,7 @@ Document[0,402]
     childNodes[6]: Text[394,395] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="480" height="360" xmlns="http://www.w3.org/2000/svg">
@@ -59,7 +59,7 @@ Document[0,402]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
 
 ```
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg"><marker id="testMarker"><rect height="100" width="100" fill="blue"/></marker><path d="M150 150h15" marker-end="url(#testMarker)" stroke="red" stroke-width="25"/><path d="M250 250h15" marker-end="url(#testMarker)" stroke="red" stroke-width="0"/></svg>

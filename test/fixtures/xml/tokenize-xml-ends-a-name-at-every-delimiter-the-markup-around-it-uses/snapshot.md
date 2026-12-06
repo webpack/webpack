@@ -12,7 +12,7 @@ Document[0,16]
     attributes: Attribute[3,15] name="b" value="c\"d'e[f?g/" name[3,4] value[5,15]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a b="c&quot;d'e[f?g/"/>

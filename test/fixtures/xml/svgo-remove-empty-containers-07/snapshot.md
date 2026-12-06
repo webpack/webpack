@@ -43,7 +43,7 @@ Document[0,363]
     childNodes[6]: Text[355,356] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
@@ -57,7 +57,7 @@ Document[0,363]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><filter x="0" y="0" height="50" id="a" width="50" filterUnits="userSpaceOnUse"><feFlood flood-color="#aaa"/></filter><mask x="0" y="0" height="50" id="b" width="50"><g style="filter:url(#a)"/></mask><text x="16" y="16" style="mask:url(#b)">•ᴗ•</text></svg>

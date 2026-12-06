@@ -68,7 +68,7 @@ Document[0,602]
     childNodes[10]: Text[594,595] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
@@ -92,7 +92,7 @@ Document[0,602]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><clipPath id="a"><circle cx="25" cy="15" r="10"/></clipPath><filter id="b"><feColorMatrix type="saturate"/></filter><g filter="url(#b)"><g clip-path="url(#a)"><circle cx="30" cy="10" id="c1" r="10" fill="#ff0"/></g></g><g style="filter:url(#b)"><g clip-path="url(#a)"><circle cx="20" cy="10" id="c2" r="10" fill="blue"/></g></g><circle cx="25" cy="15" r="10" fill="none" stroke="#000" stroke-width=".1"/></svg>

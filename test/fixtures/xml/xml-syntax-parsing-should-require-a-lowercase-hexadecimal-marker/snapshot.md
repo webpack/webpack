@@ -12,7 +12,7 @@ Document[0,25]
     childNodes: Text[6,18] value="J&#X4A;"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <root>J&amp;#X4A;</root>

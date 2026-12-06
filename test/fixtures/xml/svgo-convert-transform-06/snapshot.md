@@ -34,7 +34,7 @@ Document[0,398]
     childNodes[8]: Text[390,391] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
@@ -45,7 +45,7 @@ Document[0,398]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true}: code
 
 ```
 <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><text transform="scale(1.0000002 1)" y="32">uwu</text><text transform="translate(.00002)" y="64">uwu</text><text transform="matrix(.9999999847691 1.745329243133368e-4 -1.745329243133368e-4 .9999999847691 0 0)" y="96">uwu</text><text transform="matrix(1.0000002 0 0 1 .00002 0)" y="128">uwu</text></svg>

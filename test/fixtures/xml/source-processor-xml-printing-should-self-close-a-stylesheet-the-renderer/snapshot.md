@@ -14,19 +14,19 @@ Document[0,64]
       childNodes: Text[47,50] value="a{}"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>a{}</style></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/embedded-stylesheet:"a{}"

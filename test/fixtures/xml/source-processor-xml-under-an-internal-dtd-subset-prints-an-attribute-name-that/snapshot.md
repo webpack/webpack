@@ -13,7 +13,7 @@ Document[0,44]
     attributes: Attribute[-1,-1] name="1x" value="v"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE d [<!ATTLIST d 1x CDATA "v">]><d/>

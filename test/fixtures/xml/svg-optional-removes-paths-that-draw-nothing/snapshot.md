@@ -124,7 +124,7 @@ Document[0,1175]
     childNodes[49]: Text[1167,1168] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -142,7 +142,7 @@ Document[0,1175]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M50 50 20 20"/><path d="M0 0H1"/><path d="M0 0v1"/><path d="M0 0l1 1"/><path d="M0 0t1 1"/><path d="M0 0c1 1 2 2 3 3"/><path d="M0 0s1 1 2 2"/><path d="M0 0q1 1 2 2"/><path d="M0 0z"/><path d="M0 0a1 1 0 00 1 1"/><path d="M50 50" marker-start="url(#m)"/><g marker-mid="url(#m)"><path d="M1 1"/></g><g style="marker:url(#m)"><path d="M1 1"/></g><polyline points="0 0 1 1"/><polyline marker-end="url(#m)" points="1 1"/><polygon points="1 1"/><g visibility="hidden"><rect width="1" height="1" visibility="visible"/></g><g visibility="collapse"><rect width="1" height="1" style="visibility:visible"/></g><use visibility="hidden" href="#r"/><marker id="m"><rect id="r" width="1" height="1"/></marker></svg>

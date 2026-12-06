@@ -13,7 +13,7 @@ Document[0,24]
     childNodes: Text[18,19] value="x"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a title="café">x</a>

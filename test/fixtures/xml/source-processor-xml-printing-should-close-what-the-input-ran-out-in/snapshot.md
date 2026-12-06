@@ -12,13 +12,13 @@ Document[0,12]
     childNodes: Comment[3,12] value=" open"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <r/>
 ```
 
-## prints {"xml":true,"mode":"beautify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <r><!-- open--></r>

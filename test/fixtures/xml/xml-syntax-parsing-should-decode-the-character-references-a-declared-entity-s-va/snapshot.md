@@ -13,7 +13,7 @@ Document[0,54]
     childNodes: Text[47,50] value="AB�"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY e "&#65;&#x42;&#1;">]><r>AB�</r>

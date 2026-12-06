@@ -14,7 +14,7 @@ Document[0,45]
       attributes: Attribute[-1,-1] name="a"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY e "<x a/>">]><r>&e;</r>

@@ -40,7 +40,7 @@ Document[0,322]
     childNodes[8]: Text[314,315] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150">
@@ -53,7 +53,7 @@ Document[0,322]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"cleanupSvgStructure":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"cleanupSvgStructure":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg"><text fill="currentColor" x="0" y="32">uwu</text><text fill="currentcolor" x="0" y="64">owo</text><text fill="red" x="0" y="96">eue</text></svg>

@@ -28,7 +28,7 @@ Document[0,254]
     childNodes[2]: Text[246,247] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
@@ -39,7 +39,7 @@ Document[0,254]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg height="100" width="100" xmlns="http://www.w3.org/2000/svg"><foreignObject height="100%" width="100%">

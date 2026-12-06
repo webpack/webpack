@@ -16,7 +16,7 @@ Document[0,42]
     childNodes[2]: Element[27,36] name=":n" name[28,30] content[31,31] startTag[27,31] endTag[31,36]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <é:ü _x="1" :y="2"><A/><_/><:n/></é:ü>

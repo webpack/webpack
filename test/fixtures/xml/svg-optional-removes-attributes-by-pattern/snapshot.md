@@ -35,7 +35,7 @@ Document[0,276]
     childNodes[8]: Text[268,269] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
@@ -46,7 +46,7 @@ Document[0,276]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeSvgAttributes":["circle:stroke.*","path:fill","*:(stroke|fill):((?!#fff).)*","svg:version","image:href:data:image/png;.*","*:opacity:0\\.5"]}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeSvgAttributes":["circle:stroke.*","path:fill","*:(stroke|fill):((?!#fff).)*","svg:version","image:href:data:image/png;.*","*:opacity:0\\.5"]}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><circle r="1"/><path d="M0 0h1" stroke="#FFF"/><image opacity=".5"/><rect width="1" height="1"/></svg>

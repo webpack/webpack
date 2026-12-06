@@ -20,13 +20,13 @@ Document[0,156]
       attributes[2]: Attribute[131,147] name="fill" value="url(#%61)" name[131,135] value[137,146]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"><stop stop-color="red"/></linearGradient><rect width="1" height="1" fill="url(#%61)"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="red"/></svg>

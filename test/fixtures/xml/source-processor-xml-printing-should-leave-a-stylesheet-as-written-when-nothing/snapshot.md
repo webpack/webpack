@@ -16,13 +16,13 @@ Document[0,98]
       attributes: Attribute[72,90] name="style" value="fill : red" name[72,77] value[79,89]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>a { b : c }</style><rect style="fill : red"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/embedded-stylesheet:"a { b : c }" css/block-contents:"fill : red"

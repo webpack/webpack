@@ -14,7 +14,7 @@ Document[0,31]
     attributes[2]: Attribute[21,29] name="style" name[21,26] value[28,28]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <root class="" id="" style=""/>

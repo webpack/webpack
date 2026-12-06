@@ -12,7 +12,7 @@ Document[0,49]
     childNodes: Text[6,42] value="<>&\"'AB"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <root>&lt;&gt;&amp;"'AB</root>

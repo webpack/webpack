@@ -20,13 +20,13 @@ Document[0,41]
 warning[0,0]:unexpected-null-character
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <d a="1">��</d>
 ```
 
-## prints {"xml":true,"mode":"beautify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "<d a=\"1\" a=\"2\">\u0000<![CDATA[\u0000]]><!--\u0000--></d>"

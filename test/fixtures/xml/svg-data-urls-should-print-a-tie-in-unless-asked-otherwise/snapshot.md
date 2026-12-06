@@ -12,13 +12,13 @@ Document[0,12]
     attributes: Attribute[4,9] name="b" value="c" name[4,5] value[7,8]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a b="c"/>
 ```
 
-## prints {"xml":true,"mode":"minify","xmlQuote":"'"}: code
+## prints {"mode":"minify","xmlQuote":"'"}: code
 
 ```
 <a b='c'/>

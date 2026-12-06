@@ -19,7 +19,7 @@ Document[0,86]
     childNodes[3]: Text[79,82] value="z"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 "<!DOCTYPE d [<!ENTITY e \"<b x='1' y>t</b><!--c\r\n--><?p\r\nq?><![CDATA[z]]>\">]><d>&e;</d>"

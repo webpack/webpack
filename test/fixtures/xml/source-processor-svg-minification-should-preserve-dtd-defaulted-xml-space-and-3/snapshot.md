@@ -17,7 +17,7 @@ Document[0,125]
     childNodes[2]: Text[118,119] value=" "
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE svg [<!ENTITY % defaults SYSTEM "defaults.dtd">%defaults;]><svg xmlns="http://www.w3.org/2000/svg"> <g> </g> </svg>

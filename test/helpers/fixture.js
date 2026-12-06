@@ -529,10 +529,8 @@ const fixtures = (lang) => {
 	/** @type {FixtureEntry[]} */
 	const entries = [];
 	const dir = path.join(FIXTURES, lang);
-	// XML prints through the HTML printer, so its defaults name the dialect.
 	/** @type {PrintOptionSet} */
-	const first =
-		lang === "xml" ? { xml: true, mode: "minify" } : { mode: "minify" };
+	const first = { mode: "minify" };
 	for (const name of fs.readdirSync(dir).sort()) {
 		const code = codeOf(path.join(dir, name));
 		if (

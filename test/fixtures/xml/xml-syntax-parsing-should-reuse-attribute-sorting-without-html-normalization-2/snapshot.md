@@ -13,13 +13,13 @@ Document[0,19]
     attributes[1]: Attribute[12,17] name="A" value="2" name[12,13] value[15,16]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <Root z="1" A="2"/>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
+## prints {"mode":"minify","sortAttributes":true}: code
 
 ```
 <Root A="2" z="1"/>

@@ -16,7 +16,7 @@ Document[0,125]
       childNodes: Text[104,108] value="kept"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST metadata id CDATA "record">]><svg xmlns="http://www.w3.org/2000/svg"><metadata>kept</metadata></svg>

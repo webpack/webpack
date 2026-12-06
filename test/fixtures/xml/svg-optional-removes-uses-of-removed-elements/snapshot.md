@@ -23,13 +23,13 @@ Document[0,134]
       attributes: Attribute[116,125] name="href" value="#y" name[116,120] value[122,124]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><g id="g"><rect id="x"/></g><rect id="y"/></defs><use href="#g"/><use href="#y"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true,"removeSvgElements":{"id":["x","y"]}}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true,"removeSvgElements":{"id":["x","y"]}}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><g id="g"/></defs></svg>

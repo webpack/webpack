@@ -102,7 +102,7 @@ Document[0,1018]
     childNodes[14]: Text[1010,1011] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -126,7 +126,7 @@ Document[0,1018]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><g id="test"><path stroke-dashoffset="5" d="M0 0h100v100H0z"/></g></defs><circle cx="60" cy="60" r="50" fill="red"/><circle cx="60" cy="60" r="50" fill="red" stroke="#000" stroke-dashoffset="5" stroke-width="6" stroke-opacity="0"/><circle cx="60" cy="60" r="50" fill="red"/><circle cx="60" cy="60" r="50" fill="red" stroke="#000" stroke-dashoffset="5" stroke-width="6"/><g fill="red" stroke="#000" stroke-width="6"><circle cx="60" cy="60" r="50" stroke="none"/><circle cx="60" cy="60" r="50" stroke-dashoffset="5"/></g><g fill="red"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50"/></g></svg>

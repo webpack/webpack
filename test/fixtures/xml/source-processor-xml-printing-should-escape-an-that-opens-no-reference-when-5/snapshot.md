@@ -12,7 +12,7 @@ Document[0,22]
     childNodes: Text[3,18] value="&foo?;&a(b;&.c;"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <r>&amp;foo?;&amp;a(b;&amp;.c;</r>

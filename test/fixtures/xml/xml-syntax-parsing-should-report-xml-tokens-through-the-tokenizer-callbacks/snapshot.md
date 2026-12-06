@@ -15,7 +15,7 @@ Document[0,76]
   childNodes[3]: ProcessingInstruction[64,71] name="p" value="d"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE d PUBLIC "p" 's' [<!ENTITY e "]">]><a k="v"/><?p d?>

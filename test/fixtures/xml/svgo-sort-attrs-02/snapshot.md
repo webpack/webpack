@@ -16,13 +16,13 @@ Document[0,69]
     attributes[4]: Attribute[44,61] name="stroke-opacity" name[44,58] value[60,60]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg a="" fill-opacity="" stroke="" fill="" stroke-opacity=""/>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
+## prints {"mode":"minify","sortAttributes":true}: code
 
 ```
 <svg a="" fill="" fill-opacity="" stroke="" stroke-opacity=""/>

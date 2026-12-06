@@ -73,7 +73,7 @@ Document[0,777]
     childNodes[7]: Text[769,770] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g opacity=".8"><g opacity=".5" transform="translate(10)"><rect width="10" height="10" style="transform:inherit"/></g><g opacity=".6" transform="translate(10)"><circle r="5"/></g></g>
@@ -83,7 +83,7 @@ Document[0,777]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g opacity=".8"><g opacity=".5" transform="translate(10)"><rect width="10" height="10" style="transform:inherit"/></g><g opacity=".6" transform="translate(10)"><circle r="5"/></g></g><g opacity=".8"><g opacity=".5" transform="translate(10)"><g style="all:inherit"><rect width="10" height="10"/></g></g><g opacity=".6" transform="translate(10)"><circle r="5"/></g></g><g opacity=".8"><g opacity=".5" transform="translate(10)"><rect width="10" height="10" style="tr\61nsform:inherit"/></g><g opacity=".6" transform="translate(10)"><circle r="5"/></g></g><g opacity=".8" transform="translate(10)"><g opacity=".5"><rect width="10" height="10" fill="red"/></g><g opacity=".6"><circle r="5"/></g></g></svg>

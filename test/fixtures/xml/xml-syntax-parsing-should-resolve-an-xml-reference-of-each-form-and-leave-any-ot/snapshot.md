@@ -12,7 +12,7 @@ Document[0,60]
   childNodes[1]: Element[56,60] name="r" selfClosing name[57,58] content[60,60] startTag[56,60]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY lt2 "two"><!ENTITY amp "shadow">]><r/>

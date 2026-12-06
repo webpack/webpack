@@ -12,7 +12,7 @@ Document[0,103]
     attributes: Attribute[5,102] name="src" value="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>" name[5,8] value[10,101]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <img src="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg'  >  &lt;rect   width='1' />  &lt;/svg>"/>

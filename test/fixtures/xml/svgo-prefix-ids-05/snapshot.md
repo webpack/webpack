@@ -75,7 +75,7 @@ Document[0,830]
     childNodes[8]: Text[822,823] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="340" height="120" xmlns="http://www.w3.org/2000/svg">
@@ -99,7 +99,7 @@ Document[0,830]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg height="120" width="340" xmlns="http://www.w3.org/2000/svg"><linearGradient id="gradient_1"><stop offset="5%" stop-color="green"/><stop offset="95%" stop-color="gold"/></linearGradient><linearGradient id="gradient_2"><stop offset="5%" stop-color="red"/><stop offset="95%" stop-color="#000"/></linearGradient><linearGradient id="gradient_3"><stop offset="5%" stop-color="blue"/><stop offset="95%" stop-color="orange"/></linearGradient><path d="M10 10H110V110H10z" fill="url(#gradient_1)"/><path d="M120 10H220V110H120z" fill="url(#gradient_2)"/><path d="M230 10H330V110H230z" fill="url(#gradient_3)"/></svg>

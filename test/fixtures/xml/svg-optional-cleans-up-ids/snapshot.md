@@ -62,7 +62,7 @@ Document[0,646]
     childNodes[12]: Text[638,639] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml" aria-labelledby="label missing">
@@ -80,7 +80,7 @@ Document[0,646]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgIds":true,"sortSvgDefinitions":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgIds":true,"sortSvgDefinitions":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml" aria-labelledby="d missing"><defs><linearGradient><stop/></linearGradient><clipPath id="c"><rect width="1" height="1"/></clipPath><linearGradient id="a"><stop/></linearGradient><path id="b" d="M0 0h1"/></defs><text id="d">Label</text><rect width="1" height="1" fill="url( 'gradient' )" style="fill:url(#a)" clip-path="url(#c)"/><use href=" #b "/><use href="other.svg#unused"/><foreignObject width="1" height="1"><h:label for="e">x</h:label><h:input id="e"/></foreignObject></svg>

@@ -14,7 +14,7 @@ Document[0,41]
     childNodes[2]: Element[26,34] name="child" selfClosing name[27,32] content[34,34] startTag[26,34]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <root>text<child/></root>

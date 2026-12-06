@@ -14,7 +14,7 @@ Document[0,119]
     childNodes: Text[61,112] value="\n    test & <& > ' \" &\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="  http://www.w3.org/2000/svg   " attr="a      b"><![CDATA[
@@ -22,7 +22,7 @@ Document[0,119]
 ]]></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
+## prints {"mode":"minify","sortAttributes":true}: code
 
 ```
 <svg attr="a      b" xmlns="  http://www.w3.org/2000/svg   "><![CDATA[

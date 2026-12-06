@@ -80,7 +80,7 @@ Document[0,816]
     childNodes[16]: Text[808,809] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -95,7 +95,7 @@ Document[0,816]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#c)"><path transform="scale(2)" d="M0 0h1"/><path transform="scale(2)" d="M0 0h2"/></g><path transform="scale(2)" d="M0 0h1"/><svg transform="scale(2)"/><path transform="scale(2)" d="M0 0h1"/><path transform="scale(2)" transform-origin="1 1" d="M0 0h2"/><path transform="scale(2)" d="M0 0h1"/><path transform="scale(2)" transform-box="view-box" d="M0 0h2"/><path transform="scale(2)" d="M0 0h1"/><path transform="scale(3)" d="M0 0h2"/><path d="M0 0h1"/><path transform="scale(2)" d="M0 0h2"/><g transform="rotate(45)"><path transform="bogus(2)" d="M0 0h1"/><path transform="bogus(2)" d="M0 0h2"/></g><g transform="bogus(45)"><path transform="scale(2)" d="M0 0h1"/><path transform="scale(2)" d="M0 0h2"/></g></svg>

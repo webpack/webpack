@@ -12,7 +12,7 @@ Document[0,19]
     childNodes: Text[3,15] value="&undeclared;"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <r>&undeclared;</r>

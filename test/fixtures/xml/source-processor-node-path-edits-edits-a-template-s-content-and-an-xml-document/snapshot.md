@@ -12,7 +12,7 @@ Document[0,11]
     childNodes: Element[3,7] name="b" selfClosing name[4,5] content[7,7] startTag[3,7]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <a><b/></a>

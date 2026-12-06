@@ -18,7 +18,7 @@ Document[0,129]
       childNodes: Text[100,115] value="g { fill: red }"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><metadata><style>drop{}</style></metadata><style>g { fill: red }</style></svg>

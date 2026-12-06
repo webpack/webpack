@@ -21,7 +21,7 @@ Document[0,187]
     childNodes[2]: Text[179,180] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE svg [

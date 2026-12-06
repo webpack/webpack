@@ -13,7 +13,7 @@ Document[0,38]
       attributes: Attribute[13,30] name="opacity" value="+000.50" name[13,20] value[22,29]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg><custom opacity="+000.50"/></svg>

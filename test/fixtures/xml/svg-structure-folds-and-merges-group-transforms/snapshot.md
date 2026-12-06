@@ -17,13 +17,13 @@ Document[0,136]
         attributes[1]: Attribute[86,123] name="transform" value="translate(3 15) scale(.7)" name[86,95] value[97,122]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(66)"><path d="M0 0h1" transform="translate(3 15) scale(.7)"/></g></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"shortenSvgNumbers":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"shortenSvgNumbers":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h1" transform="translate(69 15) scale(.7)"/></svg>

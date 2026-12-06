@@ -94,7 +94,7 @@ Document[0,748]
     childNodes[32]: Text[740,741] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -117,13 +117,13 @@ Document[0,748]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"convertSvgShapes":true,"shortenSvgPathData":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"convertSvgShapes":true,"shortenSvgPathData":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0H32V32H0"/><path d="M20 10H70V50H20"/><path d="M10 10H20V20H10" fill="#666"/><rect x="20" y="10" width="150" height="100" fill="none" stroke="red" stroke-dasharray="37 11"/><path d="M-.5 1.25h150.125v100H-.5"/><rect width="1.1" height="2"/><rect width="100%" height="5"/><rect width="5px" height="5"/><rect width="5" height="5" rx="1"/><rect width="5" height="5" style="fill:red"/><rect width="0" height="5"/><rect width="5"/><path d="M0 0H1V1H0"/><rect x="1e7" width="5" height="5"/><path d="M-123456.5-123456.5h1v1h-1"/><s:path d="M0 0H32V32H0" xmlns:s="http://www.w3.org/2000/svg"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"convertSvgShapes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"convertSvgShapes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0H32V32H0z"/><path d="M20 10H70V50H20z"/><path d="M10 10H20V20H10z" fill="#666"/><rect x="20" y="10" width="150" height="100" fill="none" stroke="red" stroke-dasharray="37 11"/><path d="M-.5 1.25H149.625V101.25H-.5z"/><rect width="1.1" height="2"/><rect width="100%" height="5"/><rect width="5px" height="5"/><rect width="5" height="5" rx="1"/><rect width="5" height="5" style="fill:red"/><rect width="0" height="5"/><rect width="5"/><path d="M0 0H1V1H0z"/><rect x="1e7" width="5" height="5"/><rect x="-123456.5" y="-123456.5" width="1" height="1"/><s:path d="M0 0H32V32H0z" xmlns:s="http://www.w3.org/2000/svg"/></svg>

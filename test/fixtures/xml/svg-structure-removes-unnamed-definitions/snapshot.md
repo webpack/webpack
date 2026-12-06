@@ -77,7 +77,7 @@ Document[0,693]
     childNodes[28]: Text[685,686] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -98,7 +98,7 @@ Document[0,693]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeUnusedSvgNamespaces":true,"collapseWhitespace":true,"shortenSvgColors":true,"removeEmptyElements":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><pattern><rect height="1" id="named" width="1"/></pattern><mask id="mask"><rect height="1" width="1"/></mask><symbol><text>label</text></symbol><linearGradient><desc>kept</desc></linearGradient><use href="#named"/><path d="M0 0h1v1z"/></svg>

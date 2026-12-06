@@ -19,13 +19,13 @@ Document[0,109]
       attributes[1]: Attribute[90,100] name="d" value="M0 0h1" name[90,91] value[93,99]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><marker><a/><use href="#p"/></marker><path id="p" d="M0 0h1"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><marker><use href="#p"/></marker><path id="p" d="M0 0h1"/></svg>

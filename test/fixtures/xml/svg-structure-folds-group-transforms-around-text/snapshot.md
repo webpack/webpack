@@ -24,13 +24,13 @@ Document[0,162]
       childNodes[1]: Text[149,151] value="  "
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="scale(2)">x<rect width="1" height="1"/></g><g transform="scale(3)"><rect width="1" height="1"/>  </g></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="scale(2)">x<rect width="1" height="1"/></g><rect width="1" height="1" transform="scale(3)"/></svg>

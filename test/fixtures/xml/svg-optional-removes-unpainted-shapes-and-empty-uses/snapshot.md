@@ -119,7 +119,7 @@ Document[0,1015]
     childNodes[30]: Text[1007,1008] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -152,7 +152,7 @@ Document[0,1015]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="empty"/><symbol id="full"><rect width="1" height="1"/></symbol><path id="dot" d="M1 1"/><filter id="flood" filterUnits="userSpaceOnUse"><feFlood/></filter><g id="filtered" filter="url(#flood)"/></defs><g fill="none"><rect width="1" height="1" stroke="red"/><rect width="1" height="1" style="fill:red"/><path d="M0 0h1" marker-end="url(#m)"/></g><g fill="none" color="red"><circle r="1" fill="currentColor"/></g><rect width="1" height="1" fill="none" pointer-events="all"/><use href="#full"/><use href="#dot" marker-start="url(#m)"/><use href="#filtered"/><text>a</text><tref href="#t"/><g fill="none" style="all:initial;-x:1"><path d="M0 0h1"/></g><g fill="none" style="all/**/:initial;-x:1"><path d="M0 0h1"/></g></svg>

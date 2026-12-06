@@ -58,7 +58,7 @@ Document[0,960]
     childNodes[14]: Text[952,953] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg id="Ebene_1" data-name="Ebene 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 57.28">
@@ -86,7 +86,7 @@ Document[0,960]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg id="Ebene_1" data-name="Ebene 1" viewBox="0 0 222 57.28" xmlns="http://www.w3.org/2000/svg"><defs><style>#id0{stroke:red}.cls-1{fill:#37d0cd}.cls-2{fill:#fff}</style></defs><title>button</title><rect class="cls-1" id="id0" height="57.28" rx="28.64" ry="28.64" width="222"/><path class="cls-2" transform="translate(-119 -131.36)" d="M312.75 168.66A2.15 2.15 0 01311.2 165l4.8-5-4.8-5a2.15 2.15 0 113.1-3l6.21 6.49a2.15 2.15 0 010 3l-6.2 6.51a2.14 2.14 0 01-1.56.67zm0 0"/><circle class="cls-2" cx="33.5" cy="27.25" r="2.94"/><circle class="cls-2" cx="162.5" cy="158.61" r="2.94" transform="translate(-181.03 61.15) rotate(-52.89)"/><circle class="cls-2" cx="172.5" cy="158.61" r="2.94" transform="translate(-157.03 -75.67) rotate(-16.55)"/></svg>

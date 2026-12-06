@@ -16,7 +16,7 @@ Document[0,118]
     childNodes[2]: Comment[100,112] value=" \u001b(B "
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <?xml version="1.0" encoding="ISO-2022-JP"?><svg xmlns="http://www.w3.org/2000/svg"><g/></svg>

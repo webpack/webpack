@@ -18,19 +18,19 @@ Document[0,113]
       childNodes: Text[98,99] value=" "
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>a { b : c }</style><rect style="fill: red"/><style> </style></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","print":"processAsync","renderEmbeddedSource":{"name":"answers","options":{"css":"a<b{}","css/block-contents":"fill:\"a<b\""},"async":true}}: code
+## prints {"mode":"minify","print":"processAsync","renderEmbeddedSource":{"name":"answers","options":{"css":"a<b{}","css/block-contents":"fill:\"a<b\""},"async":true}}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style><![CDATA[a<b{}]]></style><rect style='fill:"a&lt;b"'/><style> </style></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/embedded-stylesheet:"a { b : c }" css/block-contents:"fill: red"

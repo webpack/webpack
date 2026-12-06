@@ -162,7 +162,7 @@ Document[0,1414]
     childNodes[60]: Text[1406,1407] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -199,7 +199,7 @@ Document[0,1414]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"removeHiddenSvgElements":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g visibility="hidden"><rect width="1" height="1" visibility="visible"/></g><rect width="1" height="1" style="opacity:0"/><path style="d:path('M0 0h1')"/><rect id="named" width="0" height="1"/><g display="none"><rect id="inner" width="1" height="1"/></g><use href="#inner"/><switch><rect width="0" height="1"/><rect width="1" height="1"/></switch><g filter="url(#f)"><rect width="1" height="1" opacity="0"/></g><g style="mask:url(#m)"><rect width="0" height="1"/></g><clipPath id="c"><rect width="1" height="1" opacity="0"/></clipPath><linearGradient display="none"><stop/></linearGradient><rect width="1" height="1" clip-path="url(#c)"/><filter id="f"><feGaussianBlur stdDeviation="1"/></filter><mask id="m"><rect width="1" height="1" fill="#fff"/></mask></svg>

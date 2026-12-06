@@ -25,7 +25,7 @@ Document[0,160]
     childNodes[2]: Text[152,153] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns:editor2="link" fill="" b="" xmlns:xlink="" xmlns:editor1="link" xmlns="" d="">
@@ -33,7 +33,7 @@ Document[0,160]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
+## prints {"mode":"minify","sortAttributes":true}: code
 
 ```
 <svg b="" d="" fill="" xmlns="" xmlns:editor1="link" xmlns:editor2="link" xmlns:xlink="">

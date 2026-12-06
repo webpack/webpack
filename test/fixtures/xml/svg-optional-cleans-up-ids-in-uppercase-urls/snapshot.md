@@ -21,13 +21,13 @@ Document[0,163]
       attributes[2]: Attribute[136,154] name="fill" value="URL(#paint)" name[136,140] value[142,153]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="paint"><stop/><stop offset="1"/></linearGradient><rect width="1" height="1" fill="URL(#paint)"/></svg>
 ```
 
-## prints {"xml":true,"mode":"minify","cleanupSvgIds":true}: code
+## prints {"mode":"minify","cleanupSvgIds":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"><stop/><stop offset="1"/></linearGradient><rect width="1" height="1" fill="url(#a)"/></svg>

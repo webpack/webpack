@@ -46,7 +46,7 @@ Document[0,289]
     childNodes[10]: Text[281,282] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -58,7 +58,7 @@ Document[0,289]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"removeEmptyElements":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"removeEmptyElements":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><a><a><rect width="50" height="50"/></a></a><text><a><a>X</a></a>Y</text><switch><a><g/><text>A</text></a></switch><switch><g><a><g/><rect width="1" height="1"/></a></g></switch><rect width="1" height="1" fill="red"/></svg>

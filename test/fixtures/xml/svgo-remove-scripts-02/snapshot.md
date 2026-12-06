@@ -23,7 +23,7 @@ Document[0,180]
     childNodes[2]: Text[172,173] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
@@ -33,7 +33,7 @@ Document[0,180]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
 
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><a href="javascript:(() => { alert('uwu') })();"><text onclick="alert('uwu')" y="10">uwu</text></a></svg>

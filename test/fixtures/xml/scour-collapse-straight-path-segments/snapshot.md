@@ -91,7 +91,7 @@ Document[0,1662]
     childNodes[46]: Text[1654,1655] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
@@ -127,7 +127,7 @@ Document[0,1662]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
+## prints {"mode":"minify","sortAttributes":true,"removeSvgMetadata":true,"removeSvgEditorData":true,"removeUnusedSvgNamespaces":true,"removeEmptyAttributes":true,"collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"removeEmptyElements":true,"sortSvgSymbols":true,"convertSvgShapes":true,"cleanupSvgStructure":true,"mergeSvgPaths":true,"reuseSvgPaths":true,"sortSvgDefinitions":true}: code
 
 ```
 <svg height="100" width="100" xmlns="http://www.w3.org/2000/svg"><marker id="dot"><circle r="5"/></marker><path d="m0 0h10 20"/><path d="m0 0v10 20"/><path d="m0 0h10 .5v10 .5"/><path d="m0 0h10-1v10-1"/><path d="m0 0h10 20" marker-end="url(#dot)" marker-start="url(#dot)"/><path d="m0 0h10 20" style="marker-start:url(#dot);marker-end:url(#dot)"/><path d="m0 0h10 20" marker="url(#dot)"/><path d="m0 0h10 20" marker-mid="url(#dot)"/><path d="m0 0h10 20" style="marker:url(#dot)"/><path d="m0 0h10 20" style="marker-mid:url(#dot)"/><path d="m0 0 10 20 .25.5.75 1.5 5 10 .2.4 3 6 .8 1.6v1l1 2 9 18"/><path d="m0 0 10 10-20-20 10 10-20-20"/><path d="m0 0 1 2m1 2 1 2 1 2m1 2 1 2 1 2"/><path d="m6.3227953 7.1547422 10.6709787 5.9477588 9.20334 5.129731 22.977448 12.807101 30.447251 16.970601 7.898986 4.402712"/></svg>

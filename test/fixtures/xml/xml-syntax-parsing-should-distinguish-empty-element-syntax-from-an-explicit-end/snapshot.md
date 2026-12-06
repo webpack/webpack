@@ -13,7 +13,7 @@ Document[0,38]
     childNodes[1]: Element[14,31] name="paired" name[15,21] content[22,22] startTag[14,22] endTag[22,31]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <root><empty/><paired/></root>

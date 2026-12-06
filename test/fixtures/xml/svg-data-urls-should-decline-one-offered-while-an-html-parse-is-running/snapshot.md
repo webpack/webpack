@@ -12,7 +12,7 @@ Document[0,12]
     childNodes: Text[5,6] value=" "
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg> </svg>

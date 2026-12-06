@@ -18,7 +18,7 @@ Document[0,94]
       attributes[1]: Attribute[79,88] name="e" value="&" name[79,80] value[82,87]
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY e "x	y">]><r a="1 2 3" b="x yA" c="4 5"><s d="6 7" e="&amp;"/></r>

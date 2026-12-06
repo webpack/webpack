@@ -34,7 +34,7 @@ Document[0,210]
     childNodes[8]: Text[202,203] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
@@ -45,7 +45,7 @@ Document[0,210]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"sortAttributes":true}: code
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgPathData":true,"convertSvgShapes":true,"sortAttributes":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><line x2="100%" y2="100%"/><path d="M24 0"/><path d="M10 10"/><path d="M10 10l40 10" stroke="#000"/></svg>

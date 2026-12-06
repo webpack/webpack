@@ -51,7 +51,7 @@ Document[0,641]
     childNodes[18]: Text[634,635] value="\n"
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml">
@@ -71,7 +71,7 @@ Document[0,641]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml">
@@ -87,7 +87,7 @@ Document[0,641]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: code
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml">
@@ -107,7 +107,7 @@ Document[0,641]
 </svg>
 ```
 
-## prints {"xml":true,"mode":"minify","renderEmbeddedSource":"offers"}: offers
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/embedded-stylesheet:"\n\t.a  { fill : #FFFFFF ; }\n\ttext > tspan { stroke: red }\n\ta[href=\"x&y\"] { fill: blue }\n" css/block-contents:"fill: #ff0000 ;  stroke : none" css/embedded-stylesheet:"p  { color : red }" css/block-contents:"color : red" css/embedded-stylesheet:"a { b : c }" css/embedded-stylesheet:"b { c : d }"

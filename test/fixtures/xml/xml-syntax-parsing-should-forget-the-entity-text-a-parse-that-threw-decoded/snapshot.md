@@ -20,7 +20,7 @@ Document[0,50]
 error[50,50]:eof-in-tag
 ```
 
-## prints {"xml":true,"mode":"minify"}: code
+## prints {"mode":"minify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY e "OLD">]><r a="OLD">OLD</r>
