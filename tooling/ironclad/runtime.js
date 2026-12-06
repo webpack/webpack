@@ -3641,8 +3641,26 @@ const formatProblems = (result) => {
 	return lines.join("\n");
 };
 
+/**
+ * Where each kind of check was instrumented, for coverage to tell which ran.
+ * @returns {Map<string, { file: string, line: number, column: number }[]>} by kind
+ */
+const checkLocations = () => {
+	/** @type {Map<string, { file: string, line: number, column: number }[]>} */
+	const locations = new Map();
+	locations.set("bindings", bindings);
+	locations.set("borrows", [...borrows, ...loans]);
+	locations.set("moves", [...movables, ...fieldMoves]);
+	locations.set("allocations", sites);
+	locations.set("loops", iterations);
+	locations.set("closures", closures);
+	locations.set("returns", returnSites);
+	return locations;
+};
+
 module.exports = {
 	STATIC_LIFETIME,
+	alignColumns,
 	alive,
 	audit,
 	bindResult,
@@ -3654,6 +3672,7 @@ module.exports = {
 	borrowedRead,
 	borrowedWrite,
 	called,
+	checkLocations,
 	checkpoint,
 	claim,
 	closureCalled,
