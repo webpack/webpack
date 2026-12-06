@@ -3404,11 +3404,6 @@ declare interface CodeGenerationContext {
 	 * source types
 	 */
 	sourceTypes?: ReadonlySet<string>;
-
-	/**
-	 * the caller takes a promise of a function that finishes the result, for work a module sends to threads
-	 */
-	deferrable?: boolean;
 }
 declare interface CodeGenerationJob {
 	module: Module;
@@ -23342,6 +23337,15 @@ declare class Module extends DependenciesBlock {
 	 * Generates code and runtime requirements for this module.
 	 */
 	codeGeneration(context: CodeGenerationContext): CodeGenerationResult;
+
+	/**
+	 * Generates code like `codeGeneration`, or returns a promise of a function
+	 * that finishes the result, for work the module sends to threads.
+	 * `Compilation` calls this one.
+	 */
+	deferrableCodeGeneration(
+		context: CodeGenerationContext
+	): CodeGenerationResult | Promise<() => CodeGenerationResult>;
 
 	/**
 	 * Returns true if the module can be placed in the chunk.

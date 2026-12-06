@@ -1,5 +1,7 @@
 "use strict";
 
+const WorkerPool = require("../../../../lib/worker/WorkerPool");
+
 /** @type {import("../../../../").Configuration} */
 module.exports = {
 	mode: "production",
@@ -14,27 +16,21 @@ module.exports = {
 	},
 	plugins: [
 		(compiler) => {
-			let batches = 0;
-			const counted = new WeakSet();
-			const internal =
-				/** @type {{ _getWorkerPool: () => import("../../../../lib/worker/WorkerPool") | undefined }} */ (
-					/** @type {unknown} */ (compiler)
-				);
-			const getWorkerPool = internal._getWorkerPool;
-			internal._getWorkerPool = function _getWorkerPool() {
-				const pool = getWorkerPool.call(this);
-				if (pool !== undefined && !counted.has(pool)) {
-					counted.add(pool);
-					const originalRun = pool.run;
-					pool.run = function run(module, method, args) {
+			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+				let batches = 0;
+				const originalRun = WorkerPool.prototype.run;
+				compilation.hooks.beforeCodeGeneration.tap("Test", () => {
+					/**
+					 * @this {WorkerPool}
+					 * @type {WorkerPool["run"]}
+					 */
+					WorkerPool.prototype.run = function run(module, method, args) {
 						if (method === "parseScopesBatch") batches++;
 						return originalRun.call(this, module, method, args);
 					};
-				}
-				return pool;
-			};
-			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+				});
 				compilation.hooks.afterCodeGeneration.tap("Test", () => {
+					WorkerPool.prototype.run = originalRun;
 					// A build that restores the code from the cache parses nothing
 					const generated = [...compilation.modules].some(
 						(module) =>
