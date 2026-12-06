@@ -33,7 +33,6 @@ const tagOf = (page, file) => {
 };
 
 const CHARSET = /\bcharset="?utf-8"?/;
-const MINIFIED = __dirname.endsWith("min");
 
 // webpack writes scripts and stylesheets as UTF-8, and a page decodes a
 // classic script or a stylesheet in its own encoding unless told otherwise;
@@ -65,10 +64,10 @@ it("should mark everything a UTF-16 page loads", () => {
 	// a custom element runs nothing itself, so its chunks get real tags
 	expect(tagOf(page, "runtime-utf16-0.js")).toMatch(CHARSET);
 	expect(read("utf16.css").toString()).toMatch(/^@charset "UTF-8";/);
-	// the CSS minifier keeps `@charset` only for non-ASCII text
-	const lazy = read("lazy-utf16_css.chunk.css").toString();
-	if (MINIFIED) expect(lazy).not.toContain("@charset");
-	else expect(lazy).toMatch(/^@charset "UTF-8";/);
+	// a UTF-16 page reads even ASCII as UTF-16, so minifying keeps the mark
+	expect(read("lazy-utf16_css.chunk.css").toString()).toMatch(
+		/^@charset "UTF-8";/
+	);
 });
 
 it("should add nothing for a UTF-8 page", () => {
@@ -77,4 +76,10 @@ it("should add nothing for a UTF-8 page", () => {
 	expect(tagOf(page, "runtime-utf8-1.js")).not.toMatch(/charset/);
 	expect(read("utf8.css").toString()).not.toContain("@charset");
 	expect(read("lazy-utf8_css.chunk.css").toString()).not.toContain("@charset");
+});
+
+it("should write the mark of a UTF-16 page's stylesheet once", () => {
+	for (const file of ["utf16.css", "lazy-utf16_css.chunk.css"]) {
+		expect(read(file).toString().match(/@charset/g)).toHaveLength(1);
+	}
 });
