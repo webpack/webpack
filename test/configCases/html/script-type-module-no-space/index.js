@@ -5,9 +5,9 @@ it("should keep the next attribute apart when a quoted type=module with no space
 	expect(page).not.toContain("type=");
 	expect(page).not.toContain("<scriptsrc");
 	expect(page).not.toContain('"src');
-	expect(page).toMatch(/<script defer charset="utf-8" src="entry\.js"><\/script>/);
+	expect(page).toMatch(/<script charset="utf-8" defer src="entry\.js"><\/script>/);
 	expect(page).toMatch(
-		/<script defer charset="utf-8" src="other\.js" data-x="MARK"><\/script>/
+		/<script charset="utf-8" defer src="other\.js" data-x="MARK"><\/script>/
 	);
 });
 

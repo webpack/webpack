@@ -6737,6 +6737,16 @@ declare class CssModulesPlugin {
 	): null | Source;
 
 	/**
+	 * Marks an entrypoint as loaded by a page not in UTF-8, so its stylesheets
+	 * say they are UTF-8 where that page would read them otherwise.
+	 */
+	static markNonUtf8PageEntrypoint(
+		compilation: Compilation,
+		name: string,
+		utf16: boolean
+	): void;
+
+	/**
 	 * Gets chunk filename template.
 	 */
 	static getChunkFilenameTemplate(
@@ -31101,6 +31111,11 @@ declare interface RenderContextCssModulesPlugin {
 	 * modules
 	 */
 	modules: CssModule[];
+
+	/**
+	 * the encoding of a page not in UTF-8 loading the chunk, where one does
+	 */
+	nonUtf8Page?: "other" | "utf-16";
 }
 
 /**
