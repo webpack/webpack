@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Preserve builtin ESM bindings and skip unchanged external export mappings.
+Skip unchanged external export mappings and reject module externals in classic workers.
