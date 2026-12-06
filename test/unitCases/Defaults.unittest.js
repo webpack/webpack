@@ -26,9 +26,10 @@ afterAll(() => {
 
 /** @import { Configuration, WebpackOptionsNormalized } from "../../lib/index" */
 /** @import { Compiler, WebpackPluginInstance } from "../.." */
+/** @typedef {import("../../lib/javascript/jsMinify")} JsMinify */
 /**
  * The options of a MinimizerPlugin instance read here.
- * @typedef {{ minimizer: { implementation: string | string[] } }} MinimizerPluginOptions
+ * @typedef {{ minimizer: { implementation: JsMinify | JsMinify[] } }} MinimizerPluginOptions
  */
 /** @typedef {ReturnType<expect>} ExceptResult */
 /** @typedef {Parameters<import("pretty-format").OldPlugin["print"]>[0]} SerializedValue */
@@ -6545,7 +6546,7 @@ describe("optimization.minimize", () => {
 		 * The JavaScript `minify` the default minimizer dispatches to, taken off
 		 * the plugin instead of applied: the asset pipeline is not the subject.
 		 * @param {boolean} futureDefaults whether `experiments.futureDefaults` is on
-		 * @returns {string} the minifier's module path, or the first of the array it sits in
+		 * @returns {JsMinify} the minify function, or the first of the array it sits in
 		 */
 		const wiredMinify = (futureDefaults) => {
 			const normalized = getNormalizedWebpackOptions({
@@ -6553,7 +6554,7 @@ describe("optimization.minimize", () => {
 				experiments: { futureDefaults }
 			});
 			applyWebpackOptionsDefaults(normalized);
-			/** @type {string | string[] | undefined} */
+			/** @type {JsMinify | JsMinify[] | undefined} */
 			let implementation;
 			const { apply } = MinimizerPlugin.prototype;
 			MinimizerPlugin.prototype.apply = function () {
@@ -6571,18 +6572,14 @@ describe("optimization.minimize", () => {
 			} finally {
 				MinimizerPlugin.prototype.apply = apply;
 			}
-			return /** @type {string} */ (
+			return /** @type {JsMinify} */ (
 				Array.isArray(implementation) ? implementation[0] : implementation
 			);
 		};
 
 		// webpack's own minifier with or without `futureDefaults`.
-		expect(wiredMinify(false)).toBe(
-			require.resolve("../../lib/javascript/jsMinify")
-		);
-		expect(wiredMinify(true)).toBe(
-			require.resolve("../../lib/javascript/jsMinify")
-		);
+		expect(wiredMinify(false)).toBe(require("../../lib/javascript/jsMinify"));
+		expect(wiredMinify(true)).toBe(require("../../lib/javascript/jsMinify"));
 
 		/**
 		 * @param {boolean} futureDefaults whether `experiments.futureDefaults` is on

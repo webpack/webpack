@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Cut main-thread time of minification and of module concatenation on threads.
+Parse the scopes of concatenated modules on threads.
