@@ -3404,6 +3404,11 @@ declare interface CodeGenerationContext {
 	 * source types
 	 */
 	sourceTypes?: ReadonlySet<string>;
+
+	/**
+	 * the caller takes a promise of a function that finishes the result, for work a module sends to threads
+	 */
+	deferrable?: boolean;
 }
 declare interface CodeGenerationJob {
 	module: Module;
