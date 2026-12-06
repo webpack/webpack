@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "+c,1/+c),console.log(y+ +a,(+a).toFixed(1),+-a,+a*y,y*+a),co",
+		"contains": "function(r){return r.error,r.pastDelay,null}(o),function(r,o){re",
 		"presets": [
 			"default"
 		],

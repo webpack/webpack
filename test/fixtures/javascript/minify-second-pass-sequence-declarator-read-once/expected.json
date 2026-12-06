@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "1+3},end:{dts:1+7},base:1}),JSON.stringify(function(s){var e",
+		"contains": "{let o=(console.log(\"REQUIRE\"),1);console.log(o)}",
 		"presets": [
 			"default"
 		],

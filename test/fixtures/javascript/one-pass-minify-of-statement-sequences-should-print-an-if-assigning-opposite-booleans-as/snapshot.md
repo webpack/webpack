@@ -140,5 +140,5 @@ var a,b;function f(c){if(c){a=true}else{a=false}return a}function g(c){if(c)a=!1
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a,b;function f(c){return a=!!c,a}function g(c){return a=!c,a}function h(c){return a=c<1,a}function k(c){return a=(b=c,c)?!0:!1,a}function m(c){return c?a=!0:b=!1,a}console.log(f(2),g(2),h(2),k(0),m(0));
+var a,b;function f(c){return a=!!c}function g(c){return a=!c}function h(c){return a=c<1}function k(c){return a=!!((b=c,c))}function m(c){return c?a=!0:b=!1,a}console.log(f(2),g(2),h(2),k(0),m(0));
 ```

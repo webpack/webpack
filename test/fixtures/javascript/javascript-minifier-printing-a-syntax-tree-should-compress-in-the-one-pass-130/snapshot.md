@@ -67,5 +67,5 @@ function f(a,b){a=2;return[(x=>x+1)(a),(x=>()=>x)(b),function(){return this}(),f
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,t){return[(n=>n+1)(2),(n=>()=>n)(t),function(){return this}(),function n(){return n}(),(async()=>1)(),t,1]}
+function f(n,t){return[3,(n=>()=>n)(t),function(){return this}(),function n(){return n}(),(async()=>1)(),t,1]}
 ```

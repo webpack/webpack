@@ -216,7 +216,7 @@ function returned(a,b){var c=(a=b,a);return c}console.log(returned(1,2));functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(2),console.log(2+1),console.log(!0),console.log(0?"yes":"no"),console.log(function(){var c=3;try{throw c}catch(e){return e}}()),console.log(function(a){return(a={x:4}).y=1,a.x+a.y}(1)),console.log(typeof"s");
+console.log(2),console.log(3),console.log(!0),console.log("no"),console.log(function(){var c=3;try{throw c}catch(e){return e}}()),console.log(function(a){return(a={x:4}).y=1,a.x+a.y}(1)),console.log("string");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "let o=o=>!!o,e=o=>o>1;console.log(o(0),o(\"a\"),e(2),e(0),!0);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]
