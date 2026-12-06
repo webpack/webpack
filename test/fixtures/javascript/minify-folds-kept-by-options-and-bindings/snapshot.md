@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] function[14,22] name[23,27] ([27,28] )[28,29] {[30,31] name[33,36] .[36,37] name[37,41] ([41,42] string[42,48|43,47]="load" )[48,49] ;[49,50] return[52,58] num[59,60] ;[60,61] }[62,63] function[64,72] name[73,77] ([77,78] name[78,79] ,[79,80] name[81,82] )[82,83] {[84,85] return[87,93] [[94,95] name[95,96] ,[96,97] name[98,99] ][99,100] ;[100,101] }[102,103] function[104,112] name[113,119] ([119,120] )[120,121] {[122,123] const[125,130] name[131,132] =[133,134] name[135,139] ([139,140] )[140,141] ;[141,142] return[144,150] ([151,152] ([152,153] name[153,154] )[154,155] =>[156,158] ([159,160] ([160,161] name[161,162] )[162,163] =>[164,166] name[167,168] +/-[169,170] num[171,172] )[172,173] ([173,174] name[174,175] )[175,176] )[176,177] ([177,178] name[178,179] )[179,180] ;[180,181] }[182,183] function[184,192] name[193,199] ([199,200] name[200,201] )[201,202] {[203,204] var[206,209] name[210,211] ;[211,212] switch[214,220] ([221,222] name[222,223] )[223,224] {[225,226] case[229,233] num[234,235] :[235,236] name[240,241] =[242,243] num[244,245] ;[245,246] break[250,255] ;[255,256] comment[259,277|261,277|259,261]// default[280,287] :[287,288] name[292,293] =[294,295] num[296,297] ;[297,298] }[300,301] return[303,309] name[310,311] ;[311,312] }[313,314] var[315,318] name[319,326] ;[326,327] try[328,331] {[332,333] name[335,342] =[343,344] ([345,346] function[346,354] ([355,356] )[356,357] {[358,359] const[362,367] name[368,369] =[370,371] name[372,376] ([376,377] )[377,378] ;[378,379] return[382,388] ([389,390] )[390,391] =>[392,394] name[395,396] ++/--[396,398] ;[398,399] }[401,402] )[402,403] ([403,404] )[404,405] ([405,406] )[406,407] ;[407,408] }[409,410] catch[411,416] ([417,418] name[418,423] )[423,424] {[425,426] name[428,435] =[436,437] name[438,443] .[443,444] name[444,448] ;[448,449] }[450,451] var[452,455] name[456,462] =[463,464] ([465,466] function[466,474] ([475,476] )[476,477] {[478,479] var[481,484] name[485,486] =[487,488] name[489,493] ([493,494] )[494,495] ;[495,496] return[498,504] name[505,509] ([509,510] name[510,511] ,[511,512] name[513,514] )[514,515] ;[515,516] }[517,518] )[518,519] ([519,520] )[520,521] ;[521,522] name[523,530] .[530,531] name[531,534] ([534,535] name[535,541] ([541,542] )[542,543] ,[543,544] name[545,551] ([551,552] )[552,553] ,[553,554] name[555,561] ([561,562] num[562,563] )[563,564] ,[564,565] name[566,572] ([572,573] num[573,574] )[574,575] ,[575,576] name[577,584] ,[584,585] name[586,592] ,[592,593] name[594,597] .[597,598] name[598,602] ([602,603] )[603,604] )[604,605] ;[605,606] end=607
+var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] function[14,22] name[23,27] ([27,28] )[28,29] {[30,31] name[33,36] .[36,37] name[37,41] ([41,42] string[42,48|43,47]="load" )[48,49] ;[49,50] return[52,58] num[59,60] ;[60,61] }[62,63] function[64,72] name[73,77] ([77,78] name[78,79] ,[79,80] name[81,82] )[82,83] {[84,85] return[87,93] [[94,95] name[95,96] ,[96,97] name[98,99] ][99,100] ;[100,101] }[102,103] function[104,112] name[113,119] ([119,120] )[120,121] {[122,123] const[125,130] name[131,132] =[133,134] name[135,139] ([139,140] )[140,141] ;[141,142] return[144,150] ([151,152] ([152,153] name[153,154] )[154,155] =>[156,158] ([159,160] ([160,161] name[161,162] )[162,163] =>[164,166] name[167,168] +/-[169,170] num[171,172] )[172,173] ([173,174] name[174,175] )[175,176] )[176,177] ([177,178] name[178,179] )[179,180] ;[180,181] }[182,183] function[184,192] name[193,199] ([199,200] name[200,201] )[201,202] {[203,204] var[206,209] name[210,211] ;[211,212] switch[214,220] ([221,222] name[222,223] )[223,224] {[225,226] case[229,233] num[234,235] :[235,236] name[240,241] =[242,243] num[244,245] ;[245,246] break[250,255] ;[255,256] comment[259,277|261,277|259,261]// default[280,287] :[287,288] name[292,293] =[294,295] num[296,297] ;[297,298] }[300,301] return[303,309] name[310,311] ;[311,312] }[313,314] var[315,318] name[319,326] ;[326,327] try[328,331] {[332,333] name[335,342] =[343,344] ([345,346] function[346,354] ([355,356] )[356,357] {[358,359] const[362,367] name[368,369] =[370,371] name[372,376] ([376,377] )[377,378] ;[378,379] return[382,388] ([389,390] )[390,391] =>[392,394] name[395,396] ++/--[396,398] ;[398,399] }[401,402] )[402,403] ([403,404] )[404,405] ([405,406] )[406,407] ;[407,408] }[409,410] catch[411,416] ([417,418] name[418,423] )[423,424] {[425,426] name[428,435] =[436,437] name[438,443] .[443,444] name[444,448] ;[448,449] }[450,451] var[452,455] name[456,460] =[461,462] num[463,464] ;[464,465] var[466,469] name[470,475] =[476,477] num[478,479] ;[479,480] function[481,489] name[490,505] ([505,506] )[506,507] {[508,509] const[511,516] name[517,522] =[523,524] name[525,529] ([529,530] )[530,531] ;[531,532] return[534,540] name[541,546] ==/!=/===/!==[547,550] ([551,552] name[552,556] ?[557,558] void[559,563] num[564,565] :[566,567] void[568,572] name[573,578] )[578,579] ||[580,582] name[583,588] ==/!=/===/!==[589,592] null[593,597] ;[597,598] }[599,600] var[601,604] name[605,611] =[612,613] ([614,615] function[615,623] ([624,625] )[625,626] {[627,628] var[630,633] name[634,635] =[636,637] name[638,642] ([642,643] )[643,644] ;[644,645] return[647,653] name[654,658] ([658,659] name[659,660] ,[660,661] name[662,663] )[663,664] ;[664,665] }[666,667] )[667,668] ([668,669] )[669,670] ;[670,671] name[672,679] .[679,680] name[680,683] ([683,684] name[684,699] ([699,700] )[700,701] ,[701,702] name[703,709] ([709,710] )[710,711] ,[711,712] name[713,719] ([719,720] )[720,721] ,[721,722] name[723,729] ([729,730] num[730,731] )[731,732] ,[732,733] name[734,740] ([740,741] num[741,742] )[742,743] ,[743,744] name[745,752] ,[752,753] name[754,760] ,[760,761] name[762,765] .[765,766] name[766,770] ([770,771] )[771,772] )[772,773] ;[773,774] end=775
 ```
 
 ## parses: tree
 
 ```
-Program[0,607] sourceType="module"
+Program[0,775] sourceType="module"
   body[0]: VariableDeclaration[0,13] kind="var"
     declarations: VariableDeclarator[4,12]
       id: Identifier[4,7] name="log"
@@ -105,49 +105,80 @@ Program[0,607] sourceType="module"
             right: MemberExpression[438,448]
               object: Identifier[438,443] name="error"
               property: Identifier[444,448] name="name"
-  body[7]: VariableDeclaration[452,522] kind="var"
-    declarations: VariableDeclarator[456,521]
-      id: Identifier[456,462] name="paired"
-      init: CallExpression[465,521]
-        callee: FunctionExpression[466,518]
-          body: BlockStatement[478,518]
-            body[0]: VariableDeclaration[481,496] kind="var"
-              declarations: VariableDeclarator[485,495]
-                id: Identifier[485,486] name="x"
-                init: CallExpression[489,495]
-                  callee: Identifier[489,493] name="load"
-            body[1]: ReturnStatement[498,516]
-              argument: CallExpression[505,515]
-                callee: Identifier[505,509] name="pair"
-                arguments[0]: Identifier[510,511] name="x"
-                arguments[1]: Identifier[513,514] name="x"
-  body[8]: ExpressionStatement[523,606]
-    expression: CallExpression[523,605]
-      callee: MemberExpression[523,534]
-        object: Identifier[523,530] name="console"
-        property: Identifier[531,534] name="log"
-      arguments[0]: CallExpression[535,543]
-        callee: Identifier[535,541] name="nested"
-      arguments[1]: CallExpression[545,553]
-        callee: Identifier[545,551] name="nested"
-      arguments[2]: CallExpression[555,564]
-        callee: Identifier[555,561] name="chosen"
-        arguments: Literal[562,563] value=1 raw="1"
-      arguments[3]: CallExpression[566,575]
-        callee: Identifier[566,572] name="chosen"
-        arguments: Literal[573,574] value=2 raw="2"
-      arguments[4]: Identifier[577,584] name="written"
-      arguments[5]: Identifier[586,592] name="paired"
-      arguments[6]: CallExpression[594,604]
-        callee: MemberExpression[594,602]
-          object: Identifier[594,597] name="log"
-          property: Identifier[598,602] name="join"
+  body[7]: VariableDeclaration[452,465] kind="var"
+    declarations: VariableDeclarator[456,464]
+      id: Identifier[456,460] name="flag"
+      init: Literal[463,464] value=1 raw="1"
+  body[8]: VariableDeclaration[466,480] kind="var"
+    declarations: VariableDeclarator[470,479]
+      id: Identifier[470,475] name="other"
+      init: Literal[478,479] value=2 raw="2"
+  body[9]: FunctionDeclaration[481,600]
+    id: Identifier[490,505] name="unlikeUndefined"
+    body: BlockStatement[508,600]
+      body[0]: VariableDeclaration[511,532] kind="const"
+        declarations: VariableDeclarator[517,531]
+          id: Identifier[517,522] name="value"
+          init: CallExpression[525,531]
+            callee: Identifier[525,529] name="load"
+      body[1]: ReturnStatement[534,598]
+        argument: LogicalExpression[541,597] operator="||"
+          left: BinaryExpression[541,579] operator="==="
+            left: Identifier[541,546] name="value"
+            right: ConditionalExpression[552,578]
+              test: Identifier[552,556] name="flag"
+              consequent: UnaryExpression[559,565] prefix operator="void"
+                argument: Literal[564,565] value=0 raw="0"
+              alternate: UnaryExpression[568,578] prefix operator="void"
+                argument: Identifier[573,578] name="other"
+          right: BinaryExpression[583,597] operator="==="
+            left: Identifier[583,588] name="value"
+            right: Literal[593,597] raw="null"
+  body[10]: VariableDeclaration[601,671] kind="var"
+    declarations: VariableDeclarator[605,670]
+      id: Identifier[605,611] name="paired"
+      init: CallExpression[614,670]
+        callee: FunctionExpression[615,667]
+          body: BlockStatement[627,667]
+            body[0]: VariableDeclaration[630,645] kind="var"
+              declarations: VariableDeclarator[634,644]
+                id: Identifier[634,635] name="x"
+                init: CallExpression[638,644]
+                  callee: Identifier[638,642] name="load"
+            body[1]: ReturnStatement[647,665]
+              argument: CallExpression[654,664]
+                callee: Identifier[654,658] name="pair"
+                arguments[0]: Identifier[659,660] name="x"
+                arguments[1]: Identifier[662,663] name="x"
+  body[11]: ExpressionStatement[672,774]
+    expression: CallExpression[672,773]
+      callee: MemberExpression[672,683]
+        object: Identifier[672,679] name="console"
+        property: Identifier[680,683] name="log"
+      arguments[0]: CallExpression[684,701]
+        callee: Identifier[684,699] name="unlikeUndefined"
+      arguments[1]: CallExpression[703,711]
+        callee: Identifier[703,709] name="nested"
+      arguments[2]: CallExpression[713,721]
+        callee: Identifier[713,719] name="nested"
+      arguments[3]: CallExpression[723,732]
+        callee: Identifier[723,729] name="chosen"
+        arguments: Literal[730,731] value=1 raw="1"
+      arguments[4]: CallExpression[734,743]
+        callee: Identifier[734,740] name="chosen"
+        arguments: Literal[741,742] value=2 raw="2"
+      arguments[5]: Identifier[745,752] name="written"
+      arguments[6]: Identifier[754,760] name="paired"
+      arguments[7]: CallExpression[762,772]
+        callee: MemberExpression[762,770]
+          object: Identifier[762,765] name="log"
+          property: Identifier[766,770] name="join"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-var log=[];function load(){log.push("load");return 5}function pair(a,b){return[a,b]}function nested(){const x=load();return(a=>(b=>b+1)(a))(x)}function chosen(w){var u;switch(w){case 1:u=1;break;default:u=2}return u}var written;try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var paired=function(){var x=load();return pair(x,x)}();console.log(nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
+var log=[];function load(){log.push("load");return 5}function pair(a,b){return[a,b]}function nested(){const x=load();return(a=>(b=>b+1)(a))(x)}function chosen(w){var u;switch(w){case 1:u=1;break;default:u=2}return u}var written;try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var flag=1;var other=2;function unlikeUndefined(){const value=load();return value===(flag?void 0:void other)||value===null}var paired=function(){var x=load();return pair(x,x)}();console.log(unlikeUndefined(),nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015}: code
@@ -155,7 +186,7 @@ var log=[];function load(){log.push("load");return 5}function pair(a,b){return[a
 ```
 var log=[],written;function load(){return log.push(`load`),5}function pair(a,b){return[a,b]}function nested(){return load()+1}function chosen(w){var u;switch(w){case 1:u=1;break;
 //! a kept comment
-default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var paired=(x=>pair(x,x))(load());console.log(nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
+default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var flag=1,other=2;function unlikeUndefined(){let value=load();return value==null}var paired=(x=>pair(x,x))(load());console.log(unlikeUndefined(),nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"conditionals":false},"mangle":false}: code
@@ -163,7 +194,7 @@ default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}ca
 ```
 var log=[],written;function load(){return log.push("load"),5}function pair(a,b){return[a,b]}function nested(){return load()+1}function chosen(w){var u;switch(w){case 1:u=1;break;
 //! a kept comment
-default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var paired=function(){var x=load();return pair(x,x)}();console.log(nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
+default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var flag=1,other=2;function unlikeUndefined(){let value=load();return value==null}var paired=function(){var x=load();return pair(x,x)}();console.log(unlikeUndefined(),nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"arrows":false},"mangle":false,"ecma":2015}: code
@@ -171,5 +202,5 @@ default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}ca
 ```
 var log=[],written;function load(){return log.push(`load`),5}function pair(a,b){return[a,b]}function nested(){return load()+1}function chosen(w){var u;switch(w){case 1:u=1;break;
 //! a kept comment
-default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var paired=function(){var x=load();return pair(x,x)}();console.log(nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
+default:u=2}return u}try{written=function(){const x=load();return()=>x++}()()}catch(error){written=error.name}var flag=1,other=2;function unlikeUndefined(){let value=load();return value==null}var paired=function(){var x=load();return pair(x,x)}();console.log(unlikeUndefined(),nested(),nested(),chosen(1),chosen(2),written,paired,log.join());
 ```
