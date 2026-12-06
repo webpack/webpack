@@ -3558,6 +3558,30 @@ describe("WorkerPool", () => {
 			}
 		);
 
+		it("replaces a worn loader thread when termination emits exit synchronously", async () => {
+			const pool = createKeptPool({ max: 2, idleTimeout: 1 });
+			try {
+				const [first] = await infoTimes(pool, TARGET, 8);
+				const [worker] = pool._workers;
+				const terminate = worker.thread.terminate.bind(worker.thread);
+				jest.spyOn(worker.thread, "terminate").mockImplementation(() => {
+					const result = terminate();
+					worker.thread.emit("exit", 1);
+					return result;
+				});
+				const other = /** @type {Info} */ (
+					await pool.runJob(OTHER, "info", [], { rpc: () => undefined })
+				);
+
+				expect(other.threadId).not.toBe(first);
+				expect(pool.stats.spawned).toBe(2);
+				expect(pool.stats.workers).toBe(1);
+				expect(pool.stats.queued).toBe(0);
+			} finally {
+				await pool.end({ force: true });
+			}
+		});
+
 		it("lets a worn thread finish its preload before replacing it", async () => {
 			const pool = createKeptPool({ max: 1, idleTimeout: 1 });
 			try {
