@@ -99,6 +99,9 @@ if (__STATS_I__ === 3) {
 	it("should leave out hints that would name an alias", () => {
 		const runtime = read(getFiles().main);
 		// a reassigned public path builds the hint from the id, which names the alias
-		expect(runtime).toContain("// no prefetching");
+		expect(runtime).not.toContain("document.createElement");
+		// the startup prefetch still calls the handler, so it is a no-op
+		expect(runtime).toContain("__webpack_require__.E(996)");
+		expect(runtime).toMatch(/__webpack_require__\.F\.j = [^;]*\{\s*\}/);
 	});
 }
