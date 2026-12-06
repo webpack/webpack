@@ -1,11 +1,9 @@
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
-const MinimizerPlugin = require("minimizer-webpack-plugin");
 const webpack = require("../../../../../");
+const { minifyEmittedAssets } = require("../../../../helpers/minimizerCases");
 
-/** @import { Compiler, Configuration } from "../../../../../" */
+/** @import { Configuration } from "../../../../../" */
 /** @import { ExtractCommentsOptions } from "minimizer-webpack-plugin" */
 
 const { htmlMinify } = webpack.html;
@@ -123,33 +121,10 @@ const PAGES = [
 	}
 ];
 
-const minifyPages = {
-	handed,
-	pages: PAGES.map(({ name }) => name),
-	/**
-	 * Emits every page and minifies each with options of its own.
-	 * @param {Compiler} compiler the compiler
-	 */
-	apply(compiler) {
-		compiler.hooks.thisCompilation.tap("minify-pages", (compilation) => {
-			compilation.hooks.processAssets.tap(
-				{
-					name: "minify-pages",
-					stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL
-				},
-				() => {
-					for (const { name, input } of PAGES) {
-						compilation.emitAsset(
-							name,
-							new webpack.sources.RawSource(
-								fs.readFileSync(path.join(__dirname, input), "utf8")
-							)
-						);
-					}
-				}
-			);
-		});
-		for (const { name, options, extractComments } of PAGES) {
+const minifyPages = Object.assign(
+	minifyEmittedAssets(
+		__dirname,
+		PAGES.map(({ name, input, options, extractComments }) => {
 			// A run the persistent cache answers calls nothing, so only a run
 			// that minifies empties what the predicate was handed.
 			/** @type {BareMinify} */
@@ -157,16 +132,19 @@ const minifyPages = {
 				if (name === "predicate.html") handed.length = 0;
 				return htmlMinify(page, map, given, plugin);
 			};
-			new MinimizerPlugin({
-				test: new RegExp(`^${name.replace(/\./g, "\\.")}$`),
-				parallel: false,
-				extractComments,
-				minify: Object.assign(minify, htmlMinify),
-				minimizerOptions: options
-			}).apply(compiler);
-		}
-	}
-};
+			return {
+				name,
+				input,
+				minimizer: {
+					extractComments,
+					minify: Object.assign(minify, htmlMinify),
+					minimizerOptions: options
+				}
+			};
+		})
+	),
+	{ handed, pages: PAGES.map(({ name }) => name) }
+);
 
 /** @type {Configuration} */
 module.exports = {
