@@ -37851,6 +37851,15 @@ declare class TopLevelSymbol {
 	setPure(pure: PureCondition): void;
 	isPure(compilation: Compilation, module: Module): boolean;
 }
+
+/**
+ * A top-level worker result carrying an explicit ownership transfer request.
+ */
+declare abstract class TransferResult<T> {
+	readonly value: T;
+	readonly transferList: ReadonlyArray<ArrayBuffer>;
+	readonly "webpack.worker.transfer": 1;
+}
 type TreeDefinition = null | MinifierVariable | MinifierLabel;
 
 /**
@@ -39458,7 +39467,11 @@ declare abstract class Worker<
 	run<K extends string>(
 		method: K,
 		...args: Parameters<Extract<M[K], (...args: never[]) => void>>
-	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
+	): Promise<
+		WorkerResultValue<
+			Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>
+		>
+	>;
 
 	/**
 	 * The arguments after `methodOrTask` are read from `arguments`: a JSDoc
@@ -39471,7 +39484,11 @@ declare abstract class Worker<
 	run<K extends string>(
 		task: WorkerTask<M, K>,
 		options?: WorkerRunOptions
-	): Promise<Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>>;
+	): Promise<
+		WorkerResultValue<
+			Awaited<ReturnType<Extract<M[K], (...args: never[]) => void>>>
+		>
+	>;
 }
 declare class WorkerAndWorkletPlugin {
 	/**
@@ -39540,13 +39557,16 @@ declare interface WorkerOptions {
 		...args: CloneableValue[]
 	) => undefined | null | string;
 }
+type WorkerResultValue<T> = T extends TransferResult<infer V> ? V : T;
 
 /**
- * Per-call options. Reserved for transfer, cancellation and timing controls;
- * no field is supported yet.
+ * Per-call controls for the explicit task form of `run`.
  */
 declare interface WorkerRunOptions {
-	[index: string]: never;
+	/**
+	 * input buffers the caller surrenders; nonempty lists disable crash retries and fallback
+	 */
+	transferList?: ReadonlyArray<ArrayBuffer>;
 }
 declare interface WorkerTask<
 	M extends Record<string, unknown>,
@@ -42256,6 +42276,12 @@ declare namespace exports {
 	}
 	export namespace esm {
 		export { ModuleChunkLoadingRuntimeModule };
+	}
+	export namespace worker {
+		export const transfer: <T>(
+			value: T,
+			transferList: ReadonlyArray<ArrayBuffer>
+		) => TransferResult<T>;
 	}
 	export namespace webworker {
 		export { WebWorkerTemplatePlugin };

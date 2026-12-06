@@ -13,14 +13,19 @@ const globals = /** @type {{ loaderLoads?: number }} */ (global);
 globals.loaderLoads = (globals.loaderLoads || 0) + 1;
 
 let jobs = 0;
+const cachedSource = Buffer.allocUnsafeSlow(1024);
 
 /** @type {import("../../../../").LoaderDefinition} */
 module.exports = function loader(source) {
 	jobs++;
-	return `module.exports = ${JSON.stringify({
+	if (cachedSource.byteLength !== 1024) throw new Error("cached loader source detached");
+	const result = `module.exports = ${JSON.stringify({
 		value: source.trim(),
 		threadId,
 		loads: globals.loaderLoads,
 		jobs
 	})};`;
+	cachedSource.fill(32);
+	cachedSource.write(result);
+	return cachedSource;
 };

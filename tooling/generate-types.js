@@ -3192,6 +3192,12 @@ const generateDeclarations = ({
 						)})[]`;
 					}
 
+					const reference = parsedCollectedTypes.get(t);
+					if (reference && reference.type === "reference") {
+						const args = reference.typeArgumentsWithoutDefaults;
+						return `${getCode(reference.target, typeArgs, "with type args")}${args.length === 0 ? "" : `<${args.map(getExtendsString).join(", ")}>`}`;
+					}
+
 					// An object literal is rendered property-wise too, so `infer` in a
 					// property's type survives, e.g. `{ readonly key?: infer V }`.
 					if (
