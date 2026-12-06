@@ -1,0 +1,42 @@
+// A `let` without a value: a read before it is assigned is E0381, and a
+// second assignment is E0384.
+
+fn kind(flag: bool) -> &'static str {
+    let name;
+    if flag {
+        name = "on";
+    } else {
+        name = "off";
+    }
+    name
+}
+
+fn pick(flag: bool) -> i32 {
+    let value;
+    if flag {
+        value = 1;
+    }
+    value
+}
+
+fn count() -> i32 {
+    let total: i32;
+    total += 1;
+    total
+}
+
+fn twice() -> i32 {
+    let result;
+    result = 1;
+    result = 2;
+    result
+}
+
+fn main() {
+    kind(true);
+    kind(false);
+    pick(true);
+    pick(false);
+    count();
+    twice();
+}

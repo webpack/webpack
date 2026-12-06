@@ -136,9 +136,9 @@
  * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -159,6 +159,7 @@
  * @property {(Closure | null)=} closure closure called after the function it borrows from returned
  * @property {(Drop | null)=} drop class whose `@drop` was missed, repeated or followed by a use
  * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
+ * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
  * @property {Rule} rule the Rust rule broken
  * @property {number=} characters for strings held by static, their total length
  * @property {number} objects how many objects break it
@@ -191,6 +192,7 @@
  * @property {number[]} usesAfterDrop per class, methods called after the drop
  * @property {number[]} dropsRepeated per class, drops run again
  * @property {number[]} unsafeRuns per `@unsafe` function, how often it ran
+ * @property {number[]} unassignedReads per `let x;`, reads before it was assigned
  * @property {number[]} heldStrings strings each module-level container holds
  * @property {number[]} heldCharacters their length, per container
  */
@@ -1828,6 +1830,45 @@ const unsafeRan = (id) => {
 	unsafeFunctions[id].runs++;
 };
 
+/**
+ * A `let` declared without a value, Rust's `let x;`.
+ * @typedef {object} Unassigned
+ * @property {string} file file it is declared in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} name the binding
+ * @property {number} reads reads before anything was assigned to it
+ */
+
+/** @type {Unassigned[]} */
+const unassignedBindings = [];
+
+// What a `let x;` holds until it is assigned; a read sees `undefined`.
+const unassigned = Symbol("unassigned");
+
+/**
+ * @param {{ file: string, line: number, column: number, name: string }} descriptor which binding
+ * @returns {number} the id its reads report under
+ */
+const defineUnassigned = (descriptor) => {
+	unassignedBindings.push({ ...descriptor, reads: 0 });
+	return unassignedBindings.length - 1;
+};
+
+/**
+ * A read of a `let x;`: before any assignment it is E0381, and the program
+ * still reads `undefined`, as JavaScript gives it.
+ * @template T
+ * @param {T} value the binding's value
+ * @param {number} id the binding
+ * @returns {T | undefined} `value`, or `undefined` while it is unassigned
+ */
+const assigned = (value, id) => {
+	if (value !== /** @type {unknown} */ (unassigned)) return value;
+	unassignedBindings[id].reads++;
+	return undefined;
+};
+
 /** @typedef {{ ended: boolean }} Frame one call of a function whose locals a closure borrows */
 
 /**
@@ -2028,8 +2069,10 @@ const isStaticMut = (id) => bindings[id].staticMut;
 /**
  * Called before an immutable `let` or `var` is reassigned.
  * @param {number} id the binding
+ * @param {unknown=} value its value so far, for a `let x;`: its first assignment is none
  */
-const rebound = (id) => {
+const rebound = (id, value) => {
+	if (value === unassigned) return;
 	if (bindings[id].mayReassign) return;
 	if (bindings[id].staticMut && evaluating > 0) return;
 	bindings[id].rebinds++;
@@ -2438,6 +2481,7 @@ const checkpoint = () => {
 		usesAfterDrop: drops.map((drop) => drop.usedAfter),
 		dropsRepeated: drops.map((drop) => drop.repeated),
 		unsafeRuns: unsafeFunctions.map((entry) => entry.runs),
+		unassignedReads: unassignedBindings.map((binding) => binding.reads),
 		heldStrings: held.strings,
 		heldCharacters: held.characters
 	};
@@ -2714,6 +2758,19 @@ const violations = (baseline, stage) => {
 			});
 		}
 	}
+	for (const [id, binding] of unassignedBindings.entries()) {
+		const reads = binding.reads - (baseline.unassignedReads[id] || 0);
+		if (reads > 0) {
+			found.push({
+				site: null,
+				binding: null,
+				loan: null,
+				unassigned: binding,
+				rule: "read before assigned",
+				objects: reads
+			});
+		}
+	}
 	for (const [id, entry] of unsafeFunctions.entries()) {
 		const runs = entry.runs - (baseline.unsafeRuns[id] || 0);
 		if (runs > 0) {
@@ -2821,7 +2878,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -2839,7 +2896,8 @@ const entryOf = (violation) =>
 	violation.misplaced ||
 	violation.closure ||
 	violation.drop ||
-	violation.unsafe;
+	violation.unsafe ||
+	violation.unassigned;
 
 /**
  * Runs `owner` and judges what it did: `run`, collect, the borrow rules, then
@@ -2985,7 +3043,9 @@ const formatAudit = (result) => {
 											? "class"
 											: violation.unsafe
 												? "function"
-												: "site",
+												: violation.unassigned
+													? "binding"
+													: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -3157,6 +3217,7 @@ const RUST_CODES = {
 	"reassigned immutable": "E0384",
 	"closure captures borrow": "E0700",
 	"closure outlives borrowed": "E0373",
+	"read before assigned": "E0381",
 	"mutable static": "E0133",
 	"use after drop": "E0382",
 	"dropped twice": "E0382",
@@ -3232,6 +3293,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @returns {string} what happened and how to fix it
  */
 const describeViolation = ({
+	unassigned: unassignedBinding,
 	misplaced,
 	closure,
 	drop,
@@ -3250,6 +3312,12 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (unassignedBinding) {
+		const { name } = unassignedBinding;
+		return `\`${name}\` was read ${times(
+			objects
+		)} before anything was assigned to it, but Rust reads a \`let\` only once every path has assigned it; assign it first, or declare \`let ${name} = undefined\` when it may stay unset, Rust's \`Option\``;
 	}
 	if (unsafe) {
 		return `\`${unsafe.name}\` is \`@unsafe\` and ran ${plural(
@@ -3662,6 +3730,7 @@ module.exports = {
 	STATIC_LIFETIME,
 	alignColumns,
 	alive,
+	assigned,
 	audit,
 	bindResult,
 	bindings,
@@ -3688,6 +3757,7 @@ module.exports = {
 	defineMovable,
 	defineReturn,
 	defineSite,
+	defineUnassigned,
 	defineUnsafe,
 	dropRan,
 	dropType,
@@ -3729,6 +3799,7 @@ module.exports = {
 	storedIn,
 	take,
 	track,
+	unassigned,
 	uninitialized,
 	unsafeRan,
 	unwrap,
