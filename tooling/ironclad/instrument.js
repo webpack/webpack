@@ -587,15 +587,16 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Set<number>} unsafeFunctions where each function marked `@unsafe` starts
  * @property {Set<number>} unassigned where each `let` declared without a value starts, Rust's `let x;`
  * @property {Set<number>} compoundWrites where each identifier `x += …` or `x++` both reads and writes starts
- * @property {Map<number, PrivateMembers>} privateMembers each class declaring a `_` member, by where it starts
+ * @property {Map<number, ClassMembers>} classMembers each class declaring a `_` member or a `@cell` field, by where it starts
  */
 
 /**
  * A class's members named `_x`, private by webpack's convention: Rust's
- * fields and methods without `pub`.
- * @typedef {object} PrivateMembers
- * @property {Map<string, "field" | "method">} instance on its instances
- * @property {Map<string, "field" | "method">} statics on the class itself
+ * fields and methods without `pub`; and its fields declared `@cell`.
+ * @typedef {object} ClassMembers
+ * @property {Map<string, "field" | "method">} instance private on its instances
+ * @property {Map<string, "field" | "method">} statics private on the class itself
+ * @property {Set<string>} cells its instances' fields declared `@cell`
  */
 
 /**
@@ -1426,7 +1427,7 @@ const instrument = (code, file) => {
 		unsafeFunctions: new Set(),
 		unassigned: new Set(),
 		compoundWrites: new Set(),
-		privateMembers: new Map()
+		classMembers: new Map()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -1577,6 +1578,18 @@ const instrument = (code, file) => {
 		});
 	};
 	/**
+	 * @param {number} owner where a class starts
+	 * @returns {ClassMembers} what it declares, recorded so far
+	 */
+	const membersOf = (owner) => {
+		let members = facts.classMembers.get(owner);
+		if (members === undefined) {
+			members = { instance: new Map(), statics: new Map(), cells: new Set() };
+			facts.classMembers.set(owner, members);
+		}
+		return members;
+	};
+	/**
 	 * A member named `_x` of the class starting at `owner`.
 	 * @param {number} owner where the class starts
 	 * @param {number} key the member's name
@@ -1588,11 +1601,7 @@ const instrument = (code, file) => {
 		if (site.type(key) !== NodeType.Identifier) return;
 		const name = site.name(key);
 		if (name.length < 2 || name[0] !== "_") return;
-		let members = facts.privateMembers.get(owner);
-		if (members === undefined) {
-			members = { instance: new Map(), statics: new Map() };
-			facts.privateMembers.set(owner, members);
-		}
+		const members = membersOf(owner);
 		const list = isStatic ? members.statics : members.instance;
 		if (!list.has(name)) list.set(name, kind);
 	};
@@ -1700,7 +1709,12 @@ const instrument = (code, file) => {
 		anchors.set(site.start(statement), "field");
 		const annotation = annotationAt(code, comments, site.start(statement));
 		if (annotation && annotation.declared === "cell") {
-			runtime.defineCell(site.name(child(site, left, Field.property)));
+			const name = site.name(child(site, left, Field.property));
+			runtime.defineCell(name);
+			const owner = classOfThis(site);
+			if (owner !== null && !owner.isStatic) {
+				membersOf(owner.start).cells.add(name);
+			}
 		}
 	};
 
@@ -1951,6 +1965,10 @@ const instrument = (code, file) => {
 						!site.flag(Flag.computed)
 					) {
 						runtime.defineCell(site.name(key));
+						const owner = site.ancestor(1);
+						if (owner && !site.flag(Flag.static)) {
+							membersOf(site.start(owner)).cells.add(site.name(key));
+						}
 					}
 				},
 				[NodeType.WhileStatement]: recordLoop,
@@ -2672,6 +2690,34 @@ const instrument = (code, file) => {
 	};
 
 	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node a member chain starting at a binding or `this`
+	 * @returns {string} that start, as code
+	 */
+	const baseText = (site, node) => site.source(baseOf(site, node));
+
+	/**
+	 * @param {string | null} field the first field of a written path
+	 * @param {string} base what the path starts at, as code
+	 * @returns {string} the arguments telling the runtime whether that field is a `@cell` of its class
+	 */
+	const cellArguments = (field, base) =>
+		field === null ? "" : `, ${JSON.stringify(field)}, ${base}`;
+
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @returns {Set<string>} the `@cell` fields of the class whose `this` the walk sees
+	 */
+	const ownCells = (site) => {
+		const owner = classOfThis(site);
+		const members =
+			owner === null || owner.isStatic
+				? undefined
+				: facts.classMembers.get(owner.start);
+		return members === undefined ? new Set() : members.cells;
+	};
+
+	/**
 	 * A write through an immutable binding: an assignment, update or `delete`
 	 * whose target is reached from it.
 	 * @param {JavascriptPath} site path at the writing expression
@@ -2710,17 +2756,21 @@ const instrument = (code, file) => {
 		if (id !== undefined) {
 			// Through a `@cell` field, Rust's `RefCell`, `&self` may write.
 			const field = firstField(site, target);
-			if (field !== null && runtime.isCell(field)) return;
+			const base = baseText(site, target);
+			if (field !== null && base === "this" && ownCells(site).has(field)) {
+				return;
+			}
 			// A `static mut` is built while its module loads; only later writes count.
-			if (insideFunction(site) || !runtime.isStaticMut(id)) {
+			if (
+				(insideFunction(site) || !runtime.isStaticMut(id)) &&
+				(field === null || !runtime.isCell(field))
+			) {
 				runtime.noteWriteSite(id, false);
 			}
 			surround(
 				site,
 				site.node,
-				`(${RUNTIME_GLOBAL}.wrote(${id}${
-					field === null ? "" : `, ${JSON.stringify(field)}`
-				}), `,
+				`(${RUNTIME_GLOBAL}.wrote(${id}${cellArguments(field, base)}), `,
 				")"
 			);
 		}
@@ -3637,14 +3687,15 @@ const instrument = (code, file) => {
 					site,
 					receiver,
 					`${RUNTIME_GLOBAL}.via(`,
-					`, ${receiverId}, ${JSON.stringify(method)}${
-						field === null ? "" : `, ${JSON.stringify(field)}`
-					})`
+					`, ${receiverId}, ${JSON.stringify(method)}${cellArguments(
+						field,
+						baseText(site, receiver)
+					)})`
 				);
 			}
 		}
 	};
-	// A class declaring `_` members, so a reach into one knows whose it is.
+	// A class declaring `_` members or `@cell` fields, registered once it exists.
 	for (const nodeType of [
 		NodeType.ClassDeclaration,
 		NodeType.ClassExpression
@@ -3654,14 +3705,15 @@ const instrument = (code, file) => {
 		 * @param {JavascriptPath} site path at a class
 		 */
 		const registerPrivate = (site) => {
-			const members = facts.privateMembers.get(site.start());
+			const members = facts.classMembers.get(site.start());
 			if (members === undefined) return;
 			const classId = child(site, site.node, Field.id);
 			const name = classId === 0 ? null : site.name(classId);
 			const location = locationOf(site);
-			const id = runtime.definePrivateClass({
+			const id = runtime.defineClass({
 				column: location.column + 1,
 				file,
+				cells: [...members.cells],
 				instance: [...members.instance],
 				line: location.line,
 				name: name || "<anonymous>",
@@ -3673,11 +3725,11 @@ const instrument = (code, file) => {
 					depth: -Infinity,
 					open: false,
 					position: site.end(),
-					text: `\n${RUNTIME_GLOBAL}.privateClass(${name}, ${id});`
+					text: `\n${RUNTIME_GLOBAL}.registerClass(${name}, ${id});`
 				});
 				return;
 			}
-			surround(site, site.node, `${RUNTIME_GLOBAL}.privateClass(`, `, ${id})`);
+			surround(site, site.node, `${RUNTIME_GLOBAL}.registerClass(`, `, ${id})`);
 		};
 		visitors[nodeType] =
 			typeof own === "function"

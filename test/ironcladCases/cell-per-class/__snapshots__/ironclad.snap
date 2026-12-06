@@ -1,0 +1,26 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ironclad 1`] = `
+"cell-per-class/index.js
+  32:2  error[E0596]  \`get\` called \`set\`, which takes \`&mut self\`, 1 time through its \`&self\`; add \`@mut this\` to the JSDoc of \`get\`                                        mutable-call-on-immutable
+  40:8  error[E0596]  \`plain\` was used to call \`set\`, which takes \`&mut self\`, 1 time, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const plain\`  mutable-call-on-immutable
+
+✖ 2 problems (2 errors, 0 warnings)
+
+--details
+mutable call on immutable [E0596]: 2 objects at 2 bindings
+
+function  parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+17:6 get  key        move (default)  1      0       0          -        0          0                -                    released
+32:6 get  key        move (default)  1      0       0          -        0          0                -                    released
+
+binding     kind   writes  reassigned  verdict
+40:8 plain  const  0       0           mutable call on immutable
+32:2 this   self   0       0           mutable call on immutable
+
+site   kind           marker  allocated  alive after run  alive after dispose  verdict
+10:16  NewExpression  -       1          0                -                    freed
+25:16  NewExpression  -       1          0                -                    freed
+39:15  NewExpression  -       1          0                -                    freed
+40:16  NewExpression  -       1          0                -                    freed"
+`;
