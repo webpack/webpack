@@ -40,6 +40,7 @@ writes it; a leak has none, since safe Rust may leak:
 | reassigned immutable                                    | E0384                                                                                                                      |
 | read before assigned                                    | E0381                                                                                                                      |
 | private member                                          | E0616 a field, E0624 a method                                                                                              |
+| override signature                                      | E0053                                                                                                                      |
 | conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&`     |
 | move out of reference                                   | E0507                                                                                                                      |
 | mutated while iterated                                  | E0502                                                                                                                      |
@@ -154,6 +155,12 @@ until it is assigned, so a read before that is E0381, and the program still
 reads `undefined`. Its first assignment is no reassignment, so `let x; if (a)
 x = 1; else x = 2;` needs no `@mut`; a second one is E0384. A value that may
 stay unset is Rust's `Option`: `let x = undefined;`.
+
+**Overrides.** A class's methods are Rust's `impl` of a trait its base class
+declares: an override takes `this` and each parameter as the method it
+overrides does — `@mut this` against a `&self` base method, or a parameter
+taken by value where the base says `@borrow`, is E0053, reported where the
+override is written, whether it ran or not.
 
 **Private members.** A member named `_x` is private by webpack's convention,
 Rust's field or method without `pub`: only the module it is declared in, its
