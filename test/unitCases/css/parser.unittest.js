@@ -9,6 +9,8 @@ const { fixture } = require("../../helpers/fixture");
 // snapshot; these hold the other entry points, accessors, skips and visitors.
 
 const { SourceProcessor } = require("../../../lib/css/syntax");
+
+/** @typedef {NonNullable<ReturnType<typeof import("../../../lib/css/syntax-parser").takeParsedTree>>} SyntaxTree */
 const {
 	A,
 	buildSkipSet,
@@ -24,6 +26,8 @@ const {
 	parseARule,
 	parseAStylesheet,
 	parseAStylesheetsContents,
+	readParsedTree,
+	takeParsedTree,
 	Tokenizer
 } = require("../../../lib/css/syntax-parser");
 
@@ -68,7 +72,7 @@ describe("CssSyntax — parser entry points", () => {
 		).toBeDefined();
 	});
 
-	it("builds into the processor it is given, and into the module's tree without one", () => {
+	it("keeps a processor's tree through later parses until it is taken", () => {
 		const empty = fixture(
 			"css",
 			"source-processor-merging-adjacent-style-drops-a-run-s-first-element-only-where-4"
@@ -80,15 +84,74 @@ describe("CssSyntax — parser entry points", () => {
 		const first = new SourceProcessor();
 		const second = new SourceProcessor();
 		const inFirst = parseAStylesheet(empty, 0, {}, first);
-		expect(A.fieldCount(Field.rules, inFirst)).toBe(1);
+		parseAStylesheet(empty, 0, {}, first);
 		const inSecond = parseAStylesheet(declared, 0, {}, second);
 		expect(A.source(inSecond)).toBe(declared);
-		expect(A.source(parseAStylesheet(empty))).toBe(empty);
-		// A run on a processor whose tree is kept aside takes it back.
-		expect(first.process(declared, { mode: "minify" })).toEqual(
+		// A run writes the shared tree, after moving the processor's out of it.
+		expect(
 			new SourceProcessor().process(declared, { mode: "minify" })
+		).toMatchObject({ code: declared });
+		expect(A.source(parseAStylesheet(declared))).toBe(declared);
+		expect(takeParsedTree(new SourceProcessor())).toBeNull();
+		const firstTree = /** @type {SyntaxTree} */ (takeParsedTree(first));
+		const secondTree = /** @type {SyntaxTree} */ (takeParsedTree(second));
+		expect(takeParsedTree(first)).toBeNull();
+		readParsedTree(firstTree);
+		expect(A.fieldCount(Field.rules, inFirst)).toBe(1);
+		expect(A.source(inFirst)).toBe(empty);
+		readParsedTree(secondTree);
+		expect(A.source(inSecond)).toBe(declared);
+		firstTree.release();
+		secondTree.release();
+		secondTree.release();
+		expect(() => readParsedTree(firstTree)).toThrow(/released tree/);
+		expect(takeParsedTree()).toBeNull();
+	});
+
+	it("takes the last parse's tree, and lets a large one go once released", () => {
+		const declared = fixture(
+			"css",
+			"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
 		);
-		expect(parseADeclaration(declared.slice(2, 5), 0, {}, first)).toBeDefined();
+		const large = declared.repeat(20000);
+		const stylesheet = parseAStylesheet(large);
+		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
+		const small = parseAStylesheet(declared);
+		expect(A.source(small)).toBe(declared);
+		readParsedTree(tree);
+		expect(A.fieldCount(Field.rules, stylesheet)).toBe(20000);
+		tree.release();
+		expect(A.source(parseAStylesheet(declared))).toBe(declared);
+		expect(takeParsedTree()).not.toBeNull();
+	});
+
+	it("refuses to take or lend a tree during a run", () => {
+		const declared = fixture(
+			"css",
+			"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
+		);
+		parseAStylesheet(declared);
+		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
+		/** @type {unknown[]} */
+		const errors = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: () => {
+					for (const call of [
+						() => takeParsedTree(),
+						() => readParsedTree(tree)
+					]) {
+						try {
+							call();
+						} catch (error) {
+							errors.push(error);
+						}
+					}
+				}
+			})
+			.process(declared);
+		expect(errors).toHaveLength(2);
+		tree.release();
 	});
 
 	it("accepts a pre-built Tokenizer as input", () => {
