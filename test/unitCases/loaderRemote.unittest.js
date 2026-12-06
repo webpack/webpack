@@ -76,9 +76,93 @@ describe("loaderRemote", () => {
 		expect("missing" in remote.module.buildMeta).toBe(false);
 		expect(delete remote.module.buildMeta.a).toBe(true);
 		expect(module.buildMeta).toEqual({ b: 2, c: { nested: true } });
-		Object.defineProperty(remote.module.buildMeta, "d", { value: 4 });
-		expect(module.buildMeta).toEqual({ b: 2, c: { nested: true }, d: 4 });
 	});
+
+	it.each([
+		{ value: 4 },
+		{ value: 4, writable: false, enumerable: false, configurable: true },
+		{ writable: false },
+		{ get: () => 4 }
+	])(
+		"refuses a property definition before changing the real object: %p",
+		(descriptor) => {
+			const module = { value: 1 };
+			const { remote, unsupported, ops } = connect({
+				module,
+				compilation: {},
+				compiler: {}
+			});
+			const before = Object.getOwnPropertyDescriptor(module, "value");
+
+			expect(() =>
+				Object.defineProperty(remote.module, "value", descriptor)
+			).toThrow(/Defining a property/);
+			expect(Object.getOwnPropertyDescriptor(module, "value")).toEqual(before);
+			expect(ops).toHaveLength(0);
+			expect(unsupported).toHaveLength(1);
+		}
+	);
+
+	it.each(["object", "array"])(
+		"reports a circular %s before sending it",
+		(kind) => {
+			/** @type {import("../../lib/loaders/remoteObjects").RemoteRecord} */
+			const object = {};
+			/** @type {import("../../lib/loaders/remoteObjects").RemoteArray} */
+			const array = [];
+			const value = kind === "object" ? object : array;
+			if (kind === "object") object.self = object;
+			else array.push(array);
+			const module = { value };
+			const { remote, unsupported, ops } = connect({
+				module,
+				compilation: {},
+				compiler: {}
+			});
+
+			expect(() => {
+				remote.module.value = value;
+			}).toThrow(/Passing a circular object/);
+			expect(ops).toHaveLength(0);
+			expect(module.value).toBe(value);
+			expect(unsupported).toHaveLength(1);
+			delete object.self;
+			array.length = 0;
+			remote.module.value = value;
+			expect(module.value).toEqual(value);
+			expect(module.value).not.toBe(value);
+		}
+	);
+
+	it("copies repeated references without mistaking them for a cycle", () => {
+		const shared = { value: 42 };
+		const module = { values: [shared, shared] };
+		const { remote, unsupported } = connect({
+			module,
+			compilation: {},
+			compiler: {}
+		});
+
+		remote.module.values = [shared, shared];
+		expect(module.values).toEqual([{ value: 42 }, { value: 42 }]);
+		expect(unsupported).toHaveLength(0);
+	});
+
+	it.each([Symbol("local"), Symbol.for("global"), Symbol.iterator])(
+		"reports a symbol read or returned by a method: %s",
+		(value) => {
+			const compiler = { value, read: () => value };
+			const { remote, unsupported } = connect({
+				module: {},
+				compilation: {},
+				compiler
+			});
+
+			expect(() => remote.compiler.value).toThrow(/Reading a symbol/);
+			expect(() => remote.compiler.read()).toThrow(/Reading a symbol/);
+			expect(unsupported).toHaveLength(2);
+		}
+	);
 
 	it("keeps identity and hands back the real object for a proxy", () => {
 		const shared = { id: 1 };
@@ -267,7 +351,7 @@ describe("loaderRemote", () => {
 			Object.defineProperty(remote.compiler.hooks, "getter", {
 				get: () => 1
 			})
-		).toThrow(/Defining an accessor/);
+		).toThrow(/Defining a property/);
 		expect(unsupported).toHaveLength(4);
 		expect(
 			/** @type {Error & { loaderThreadUnsupported?: boolean }} */ (
