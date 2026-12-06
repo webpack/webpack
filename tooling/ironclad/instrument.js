@@ -431,6 +431,28 @@ const patternNames = (site, pattern, names = []) => {
  */
 
 /**
+ * `x.cache.set(…)` and `this.cache[k] = …` reach `x` through `cache`.
+ * @param {JavascriptPath} site the path
+ * @param {number} node a member expression
+ * @returns {string | null} the field right after its base, when it is named
+ */
+const firstField = (site, node) => {
+	/** @type {string | null} */
+	let field = null;
+	let current = node;
+	while (site.type(current) === NodeType.MemberExpression) {
+		const property = child(site, current, Field.property);
+		field =
+			!site.flag(Flag.computed, current) &&
+			site.type(property) === NodeType.Identifier
+				? site.name(property)
+				: null;
+		current = child(site, current, Field.object);
+	}
+	return field;
+};
+
+/**
  * @param {JavascriptPath} site the path
  * @param {number} node an expression
  * @returns {{ base: number, path: string } | null} a plain member chain's base and dotted path
@@ -481,6 +503,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, number>} blockEnds where each node that can open a scope ends, by where it starts
  * @property {Map<number, number[]>} thisExpressions where each `this` starts, by the method it belongs to
  * @property {Map<number, string>} callbacks each function passed straight to a built-in callback method, to that call's range
+ * @property {Set<number>} moveClosures where each function marked `@move`, Rust's `move ||`, starts
  */
 
 /**
@@ -526,9 +549,17 @@ const scopesOf = (scope, scopes = []) => {
  * @param {ScopeAnalysis} analysis its scopes, every binding's references recorded
  * @param {ProgramFacts} facts what the first pass read off the tree
  * @param {string} file name to report bindings under
+ * @param {Map<Variable, [number, number][]>} movedIntoClosures each binding a `move` closure captures, with where those closures are
  * @returns {{ byReference: Map<number, number>, moves: MoveRoles }} reference offset to binding id, and where values move
  */
-const resolveBindings = (code, comments, analysis, facts, file) => {
+const resolveBindings = (
+	code,
+	comments,
+	analysis,
+	facts,
+	file,
+	movedIntoClosures
+) => {
 	const { declared, writes, loopUpdates, contracts, moveSources } = facts;
 	const passed = facts.arguments;
 	const locations = new LocConverter(code, "javascript");
@@ -590,8 +621,10 @@ const resolveBindings = (code, comments, analysis, facts, file) => {
 				.map((reference) => reference.identifier.start)
 				.filter((start) => !declaring.has(start));
 
-			// Moves out of the binding, by `b = a`, `b = a.path` or `f(a)`.
+			// Moves out of the binding, by `b = a`, `b = a.path`, `f(a)` or a `move` closure.
+			const closures = movedIntoClosures.get(variable);
 			if (
+				closures !== undefined ||
 				references.some(
 					(start) =>
 						moveSources.has(start) || fieldBases.has(start) || passed.has(start)
@@ -604,6 +637,13 @@ const resolveBindings = (code, comments, analysis, facts, file) => {
 				});
 				moves.declared.set(name.start, id);
 				for (const start of references) {
+					// Inside a `move` closure it is the closure's own copy.
+					if (
+						closures !== undefined &&
+						closures.some(([from, to]) => start >= from && start < to)
+					) {
+						continue;
+					}
 					const destination = moveSources.get(start);
 					const field = fieldBases.get(start);
 					if (destination !== undefined) {
@@ -872,11 +912,13 @@ const DROPPING_SCOPE_TYPES = new Set([
  * are Rust's `fn` items, so neither is borrowed.
  * @param {ScopeAnalysis} analysis its scopes, every binding's references recorded
  * @param {ProgramFacts} facts what the first pass read off the tree
- * @returns {Map<number, Map<number, Set<string>>>} by closure start, the names it borrows by where each owning function starts
+ * @returns {{ closures: Map<number, Map<number, Set<string>>>, captured: Map<number, Set<Variable>> }} by closure start, the names it borrows by where each owning function starts, and the bindings themselves
  */
 const resolveClosures = (analysis, facts) => {
 	/** @type {Map<number, Map<number, Set<string>>>} */
 	const closures = new Map();
+	/** @type {Map<number, Set<Variable>>} */
+	const captured = new Map();
 	for (const scope of scopesOf(analysis.globalScope)) {
 		const home = scope.variableScope;
 		if (home.type !== "function") continue;
@@ -909,11 +951,17 @@ const resolveClosures = (analysis, facts) => {
 						owners.set(home.blockStart, names);
 					}
 					names.add(variable.name);
+					let variables = captured.get(inner.blockStart);
+					if (variables === undefined) {
+						variables = new Set();
+						captured.set(inner.blockStart, variables);
+					}
+					variables.add(variable);
 				}
 			}
 		}
 	}
-	return closures;
+	return { closures, captured };
 };
 
 // Built-in methods that call their callback before they return and keep no
@@ -1037,6 +1085,10 @@ const MARKER_HOMES = new Map([
 		"a borrow is declared on the binding, `/** @b */ const b = x.f`, or as `@borrow p` in a function's JSDoc"
 	],
 	[
+		"cell",
+		"Rust's `RefCell` is a field's type: write it before the field, `/** @cell */ this.cache = …` or `/** @cell */ cache = …`"
+	],
+	[
 		"borrowMut",
 		"a mutable borrow is declared on the binding, `/** @bm */ const b = x.f`, or as `@borrowMut p` in a function's JSDoc"
 	]
@@ -1047,7 +1099,7 @@ const MARKER_HOMES = new Map([
  * outside a signature, or behind a `@type` block TypeScript then no longer sees.
  * @param {string} code source
  * @param {Comment[]} comments all of its comments
- * @param {Map<number, "declaration" | "function" | "name">} anchors what may carry a marker, by where it starts
+ * @param {Map<number, "declaration" | "function" | "name" | "field">} anchors what may carry a marker, by where it starts
  * @param {string} file name to report under
  */
 const reportMisplacedMarkers = (code, comments, anchors, file) => {
@@ -1115,10 +1167,16 @@ const reportMisplacedMarkers = (code, comments, anchors, file) => {
 				// A function's JSDoc reads every marker.
 			} else if (entry.named) {
 				hint = "a marker naming a parameter belongs in that function's JSDoc";
-			} else if (home === "declaration" && entry.kind !== "move") {
+			} else if (
+				home === "declaration" &&
+				entry.kind !== "move" &&
+				entry.kind !== "cell"
+			) {
 				// `@mut`, `@once`, `@b`, `@bm` and `'static` belong here.
 			} else if (home === "name" && entry.kind === "mut") {
 				// `{ a, /** @mut */ b }` and `(/** @mut */ p)`.
+			} else if (home === "field" && entry.kind === "cell") {
+				// `/** @cell */ this.cache = …`, Rust's `RefCell` field.
 			} else {
 				hint = /** @type {string} */ (MARKER_HOMES.get(entry.kind));
 			}
@@ -1171,12 +1229,13 @@ const transform = (code, file) => {
 		loops: [],
 		blockEnds: new Map(),
 		thisExpressions: new Map(),
-		callbacks: new Map()
+		callbacks: new Map(),
+		moveClosures: new Set()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
 	// What may carry a marker, by where it starts: what a comment before it means.
-	/** @type {Map<number, "declaration" | "function" | "name">} */
+	/** @type {Map<number, "declaration" | "function" | "name" | "field">} */
 	const anchors = new Map();
 	/**
 	 * @param {JavascriptPath} site the path
@@ -1226,6 +1285,7 @@ const transform = (code, file) => {
 		}
 		const start = site.start();
 		facts.contracts.set(start, contract);
+		if (doc && hasMoveMarker(doc.value)) facts.moveClosures.add(start);
 		anchors.set(start, "function");
 		// Its JSDoc may sit on what holds it: a method, a declaration or an assignment.
 		const parent = site.parent;
@@ -1350,6 +1410,30 @@ const transform = (code, file) => {
 			return site.node;
 		}
 	};
+	/**
+	 * `this.cache = new Map();` as a statement declares a field: `@cell` before
+	 * it is Rust's `RefCell`, which `&self` may write through.
+	 * @param {JavascriptPath} site path at an assignment
+	 * @param {number} left what it assigns
+	 */
+	const readField = (site, left) => {
+		const statement = site.parent;
+		if (
+			statement === null ||
+			site.type(statement) !== NodeType.ExpressionStatement ||
+			site.type(left) !== NodeType.MemberExpression ||
+			site.flag(Flag.computed, left) ||
+			site.type(child(site, left, Field.object)) !== NodeType.ThisExpression
+		) {
+			return;
+		}
+		anchors.set(site.start(statement), "field");
+		const annotation = annotationAt(code, comments, site.start(statement));
+		if (annotation && annotation.declared === "cell") {
+			runtime.defineCell(site.name(child(site, left, Field.property)));
+		}
+	};
+
 	/**
 	 * `f(a)` and `new F(a)` move `a` into the callee, if it takes it by value.
 	 * @param {JavascriptPath} site path at a call
@@ -1480,6 +1564,7 @@ const transform = (code, file) => {
 				},
 				[NodeType.AssignmentExpression]: (site) => {
 					const left = child(site, site.node, Field.left);
+					readField(site, left);
 					recordWrite(site, left);
 					if (site.textOf(Part.operator) !== "=") return;
 					const right = child(site, site.node, Field.right);
@@ -1520,6 +1605,20 @@ const transform = (code, file) => {
 						list.push(site.start());
 					}
 				},
+				// `cache = new Map();` in a class body.
+				[NodeType.PropertyDefinition]: (site) => {
+					const key = child(site, site.node, Field.key);
+					anchors.set(site.start(), "field");
+					const annotation = annotationAt(code, comments, site.start());
+					if (
+						annotation &&
+						annotation.declared === "cell" &&
+						site.type(key) === NodeType.Identifier &&
+						!site.flag(Flag.computed)
+					) {
+						runtime.defineCell(site.name(key));
+					}
+				},
 				[NodeType.WhileStatement]: recordLoop,
 				[NodeType.DoWhileStatement]: recordLoop,
 				[NodeType.BlockStatement]: recordBlock,
@@ -1556,12 +1655,28 @@ const transform = (code, file) => {
 	let drops = new Map();
 	/** @type {Map<number, Map<number, Set<string>>>} */
 	let closureBorrows = new Map();
+	/** @type {Map<number, Set<Variable>>} */
+	let closureCaptures = new Map();
+	// What a `move` closure captures moves into it when it is made, as Rust's `move ||`.
+	/** @type {Map<Variable, [number, number][]>} */
+	const movedIntoClosures = new Map();
 	try {
 		drops = resolveDrops(/** @type {ScopeAnalysis} */ (analysis), facts);
-		closureBorrows = resolveClosures(
+		({ closures: closureBorrows, captured: closureCaptures } = resolveClosures(
 			/** @type {ScopeAnalysis} */ (analysis),
 			facts
-		);
+		));
+		for (const start of facts.moveClosures) {
+			const end = /** @type {number} */ (facts.blockEnds.get(start));
+			for (const variable of closureCaptures.get(start) || []) {
+				const ranges = movedIntoClosures.get(variable);
+				if (ranges === undefined) {
+					movedIntoClosures.set(variable, [[start, end]]);
+				} else {
+					ranges.push([start, end]);
+				}
+			}
+		}
 		parameterReferences = resolveParameterReferences(
 			/** @type {ScopeAnalysis} */ (analysis),
 			facts
@@ -1577,7 +1692,8 @@ const transform = (code, file) => {
 			comments,
 			/** @type {ScopeAnalysis} */ (analysis),
 			facts,
-			file
+			file,
+			movedIntoClosures
 		));
 	} catch (err) {
 		throw instrumentationError(file, err);
@@ -2071,8 +2187,18 @@ const transform = (code, file) => {
 		if (type !== NodeType.MemberExpression) return;
 		const id = immutableBase(site, target);
 		if (id !== undefined) {
+			// Through a `@cell` field, Rust's `RefCell`, `&self` may write.
+			const field = firstField(site, target);
+			if (field !== null && runtime.isCell(field)) return;
 			runtime.noteWriteSite(id, false);
-			surround(site, site.node, `(${RUNTIME_GLOBAL}.wrote(${id}), `, ")");
+			surround(
+				site,
+				site.node,
+				`(${RUNTIME_GLOBAL}.wrote(${id}${
+					field === null ? "" : `, ${JSON.stringify(field)}`
+				}), `,
+				")"
+			);
 		}
 	};
 
@@ -2587,6 +2713,25 @@ const transform = (code, file) => {
 		}
 	};
 
+	/**
+	 * `/** @move *\/ () => x` takes `x` when it is made, as Rust's `move ||`:
+	 * reading `x` afterwards is a use after move, unless it holds a `Copy` value.
+	 * @param {JavascriptPath} site path at a function expression
+	 */
+	const moveCaptures = (site) => {
+		if (!facts.moveClosures.has(site.start())) return;
+		const parts = [];
+		for (const variable of closureCaptures.get(site.start()) || []) {
+			const id = moves.declared.get(variable.identifiers[0].start);
+			if (id === undefined) continue;
+			parts.push(
+				`${RUNTIME_GLOBAL}.moveOut(${variable.name}, ${id}, "a move closure")`
+			);
+		}
+		if (parts.length === 0) return;
+		surround(site, site.node, `(${parts.join(", ")}, `, ")");
+	};
+
 	/** @type {VisitorMap} */
 	const visitors = {
 		[NodeType.BlockStatement]: dropBlock,
@@ -2600,11 +2745,15 @@ const transform = (code, file) => {
 			if (raw !== null && raw.startsWith("/")) record(site);
 		},
 		[NodeType.FunctionExpression]: (site) => {
-			if (!isMethodBody(site)) record(site);
+			if (!isMethodBody(site)) {
+				record(site);
+				moveCaptures(site);
+			}
 			lendParameters(site, depth);
 		},
 		[NodeType.ArrowFunctionExpression]: (site) => {
 			record(site);
+			moveCaptures(site);
 			lendParameters(site, depth);
 		},
 		[NodeType.FunctionDeclaration]: (site) => {
@@ -2905,11 +3054,14 @@ const transform = (code, file) => {
 				receiverId !== undefined &&
 				!cutsChain(site, receiver, callee)
 			) {
+				const field = firstField(site, receiver);
 				surround(
 					site,
 					receiver,
 					`${RUNTIME_GLOBAL}.via(`,
-					`, ${receiverId}, ${JSON.stringify(method)})`
+					`, ${receiverId}, ${JSON.stringify(method)}${
+						field === null ? "" : `, ${JSON.stringify(field)}`
+					})`
 				);
 			}
 		}
