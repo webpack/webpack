@@ -550,13 +550,24 @@ describeOnNode("ironclad/lifetimes", () => {
 						path.join(path.dirname(file), request).replace(/(\.js)?$/, ".js")
 					).exports
 				: require(request);
+		// Named, so a stack frame maps back to the case as written.
+		const filename = path.join(CASES, file);
+		const { code: instrumented, plan } = instrument.instrument(code, file);
+		ironcladRuntime.defineSource(
+			filename,
+			file,
+			code,
+			instrumented,
+			/** @type {import("../../../tooling/ironclad/coverage").CoveragePlan} */ (
+				plan
+			)
+		);
 		ironcladRuntime.evaluate(() =>
-			vm.compileFunction(instrument.transform(code, file), [
-				"module",
-				"exports",
-				"require",
-				"__ironclad"
-			])(loaded, loaded.exports, requireFromCase, ironcladRuntime)
+			vm.compileFunction(
+				instrumented,
+				["module", "exports", "require", "__ironclad"],
+				{ filename }
+			)(loaded, loaded.exports, requireFromCase, ironcladRuntime)
 		);
 		return loaded;
 	};
@@ -714,5 +725,63 @@ describeOnNode("ironclad/coverage", () => {
 			code: "const = ;",
 			plan: null
 		});
+	});
+});
+
+describeOnNode("ironclad/drop uses", () => {
+	const path = require("path");
+	const vm = require("vm");
+
+	it("reports a use after drop where it was called, through inserted text too", () => {
+		const id = ironcladRuntime.defineDrop({
+			className: "Probe",
+			column: 1,
+			file: "probe.js",
+			line: 1,
+			method: "close"
+		});
+		const instance = {};
+		const baseline = ironcladRuntime.checkpoint();
+		// No instrumented caller: reported at the class.
+		ironcladRuntime.dropRan(instance, id);
+		ironcladRuntime.dropRan(instance, id);
+		const filename = path.join(__dirname, "probe-drop.js");
+		const code = "module.exports = (check) => {\n\tcheck();\n};\n";
+		const position = code.indexOf("check();");
+		const text = "check(), ";
+		const instrumented = code.slice(0, position) + text + code.slice(position);
+		ironcladRuntime.defineSource(filename, "probe.js", code, instrumented, {
+			positions: [position],
+			shifts: [text.length]
+		});
+		const loaded = {
+			exports: /** @type {(check: () => void) => void} */ () => {}
+		};
+		vm.compileFunction(instrumented, ["module"], { filename })(loaded);
+		// The first call sits in inserted text: it maps to where that was inserted.
+		loaded.exports(() => ironcladRuntime.notDropped(instance, id, "poll"));
+		const found = ironcladRuntime
+			.violations(baseline, "end")
+			.filter(
+				(violation) => violation.drop && violation.drop.className === "Probe"
+			);
+		expect(
+			found.map((violation) => {
+				const use =
+					/** @type {import("../../../tooling/ironclad/runtime").DropUse} */ (
+						violation.dropUse
+					);
+				return [
+					violation.rule,
+					use.file,
+					use.line,
+					use.column,
+					violation.objects
+				];
+			})
+		).toEqual([
+			["dropped twice", "probe.js", 1, 1, 1],
+			["use after drop", "probe.js", 2, 2, 2]
+		]);
 	});
 });
