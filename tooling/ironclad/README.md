@@ -174,8 +174,10 @@ call.
 value has many owners, so `const b = a`, passing it by value or storing it
 clones it instead of moving it, and no owner may change its data — a write is
 E0594 and a writing method E0596, `@mut` or not, which only lets the binding be
-given another value. What must change goes in a `@cell` field, as
-`Rc<RefCell<T>>`.
+given another value. The value itself carries this: it is handed out behind a
+proxy, so a write through any other owner — an alias, a parameter it was
+passed to, or something reached through it — is reported at the declaration.
+What must change goes in a `@cell` field, as `Rc<RefCell<T>>`.
 
 **Classes holding a borrow.** A lifetime on a constructor's borrowed parameter —
 `@borrow hooks 'a` — is Rust's `struct Parser<'a> { hooks: &'a Hooks }`: the

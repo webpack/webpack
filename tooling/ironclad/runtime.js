@@ -36,6 +36,8 @@
  * @property {number} dropsMade instances made during a run that owe their drop
  * @property {number} dropsRan of those, the ones whose drop ran
  * @property {number} dropsMissed of those, the ones freed before it ran
+ * @property {number} sharedWrites writes to a `@shared` value made here, through an owner other than its declaration
+ * @property {Set<RustCode>} sharedCodes E0594 for an assignment among them, E0596 for a `&mut self` method
  */
 
 /**
@@ -138,7 +140,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -197,6 +199,7 @@
  * @property {number[]} privateReaches per `x._y`, reaches from outside its class's file
  * @property {number[]} heldStrings strings each module-level container holds
  * @property {number[]} heldCharacters their length, per container
+ * @property {number[]} sharedWrites per site, writes to its `@shared` values through another owner
  */
 
 /**
@@ -325,7 +328,9 @@ const defineSite = (descriptor) => {
 		dropOf: -1,
 		dropsMade: 0,
 		dropsRan: 0,
-		dropsMissed: 0
+		dropsMissed: 0,
+		sharedWrites: 0,
+		sharedCodes: new Set()
 	});
 	return sites.length - 1;
 };
@@ -413,7 +418,62 @@ const track = (value, id) => {
 		if (site.lifetime === STATIC_LIFETIME) acknowledgedObjects.add(object);
 		guardStatic(object);
 	}
-	return value;
+	if (site.declared !== "shared" || typeof value !== "object") return value;
+	// Every owner of an `Rc` reaches the same data, so all are handed the proxy.
+	const proxy = new Proxy(object, createSharedHandler(site));
+	sharedValues.add(proxy);
+	targetOf.set(proxy, object);
+	return /** @type {T} */ (proxy);
+};
+
+// Set by a write through a `@shared` value's own declaration, already counted there.
+let ownerWrite = false;
+
+/**
+ * Rust's `Rc`: no owner may change its data, so a write through any of them,
+ * or through anything reached from it, is seen, unless through a `@cell`.
+ * @param {Site} site where the value was made
+ * @returns {ProxyHandler<EXPECTED_OBJECT>} the handler its proxy uses
+ */
+const createSharedHandler = (site) => {
+	/**
+	 * @param {EXPECTED_OBJECT} target written to
+	 * @param {boolean} method whether a method wrote it
+	 */
+	const recordWrite = (target, method) => {
+		if (!method && ownerWrite) {
+			ownerWrite = false;
+			return;
+		}
+		// A method called through the declaration is counted there.
+		if (
+			method &&
+			callArguments.some(
+				(entry) =>
+					entry.kind === "receiver" &&
+					bindings[entry.id].shared &&
+					unwrap(entry.value) === target
+			)
+		) {
+			return;
+		}
+		site.sharedWrites++;
+		site.sharedCodes.add(method ? "E0596" : "E0594");
+	};
+	return createRecordingHandler(
+		recordWrite,
+		(child) => {
+			sharedValues.add(child);
+		},
+		(target, call) => {
+			sharedReceivers.push({ target, recordWrite });
+			try {
+				return call();
+			} finally {
+				sharedReceivers.pop();
+			}
+		}
+	);
 };
 
 // The `'static` objects held on purpose: declared `/** 'static */`, or stored into one.
@@ -927,6 +987,8 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 						callMethod(target, () => method.apply(target, args));
 				}
 				if (lendKind(value) === null) return value;
+				// A `@cell` field is Rust's `RefCell`: written through `&self` freely.
+				if (typeof key === "string" && declaresCell(target, key)) return value;
 				const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
 				if (descriptor && !descriptor.configurable && !descriptor.writable) {
 					return value;
@@ -985,7 +1047,9 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 			if (lendKind(target) !== "instance") {
 				return Reflect.set(target, key, value, receiver);
 			}
-			recordWrite(target, false);
+			if (typeof key !== "string" || !declaresCell(target, key)) {
+				recordWrite(target, false);
+			}
 			return Reflect.set(target, key, value, target);
 		},
 		defineProperty(target, key, descriptor) {
@@ -2195,6 +2259,7 @@ const noteWriteSite = (id, rebind) => {
  */
 const wrote = (id, field, base) => {
 	if (field !== undefined && declaresCell(base, field)) return;
+	if (bindings[id].shared) ownerWrite = true;
 	if (bindings[id].staticMut && evaluating > 0) return;
 	bindings[id].writes++;
 };
@@ -2642,7 +2707,8 @@ const checkpoint = () => {
 		unassignedReads: unassignedBindings.map((binding) => binding.reads),
 		privateReaches: privateAccesses.map((access) => access.outside),
 		heldStrings: held.strings,
-		heldCharacters: held.characters
+		heldCharacters: held.characters,
+		sharedWrites: sites.map((site) => site.sharedWrites)
 	};
 };
 
@@ -2914,6 +2980,18 @@ const violations = (baseline, stage) => {
 				drop: drops[site.dropOf],
 				rule: "missed drop",
 				objects: missed + unreleased
+			});
+		}
+	}
+	for (const [id, site] of sites.entries()) {
+		const writes = site.sharedWrites - (baseline.sharedWrites[id] || 0);
+		if (writes > 0) {
+			found.push({
+				site,
+				binding: null,
+				loan: null,
+				rule: "mutated shared",
+				objects: writes
 			});
 		}
 	}
@@ -3413,6 +3491,9 @@ const RUST_CODES = {
  * @returns {RustCode[]} rustc's codes for it, none when Rust has no error
  */
 const rustCodes = (violation) => {
+	if (violation.rule === "mutated shared" && violation.site) {
+		return [...violation.site.sharedCodes].sort();
+	}
 	if (violation.privateAccess) {
 		return [violation.privateAccess.kind === "method" ? "E0624" : "E0616"];
 	}
@@ -3492,6 +3573,11 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (rule === "mutated shared" && site) {
+		return `the \`@shared\` value made here, Rust's \`Rc\`, was changed ${times(
+			objects
+		)} through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in a \`@cell\` field`;
 	}
 	if (privateAccess) {
 		const { name, kind } = privateAccess;
