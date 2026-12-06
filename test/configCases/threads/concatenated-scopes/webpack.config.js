@@ -35,7 +35,13 @@ module.exports = {
 			};
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				compilation.hooks.afterCodeGeneration.tap("Test", () => {
-					if (batches === 0) {
+					// A build that restores the code from the cache parses nothing
+					const generated = [...compilation.modules].some(
+						(module) =>
+							module.constructor.name === "ConcatenatedModule" &&
+							compilation.codeGeneratedModules.has(module)
+					);
+					if (generated && batches === 0) {
 						compilation.errors.push(
 							new Error("No scope parse was sent to a thread")
 						);
