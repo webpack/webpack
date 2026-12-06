@@ -160,6 +160,7 @@
  * @property {(Misplaced | null)=} misplaced marker written where it means nothing
  * @property {(Closure | null)=} closure closure called after the function it borrows from returned
  * @property {(Drop | null)=} drop class whose `@drop` was missed, repeated or followed by a use
+ * @property {(DropUse | null)=} dropUse where it was repeated or followed by a use
  * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
  * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
  * @property {(PrivateAccess | null)=} privateAccess `x._y` reached from outside the file its class is declared in
@@ -192,8 +193,8 @@
  * @property {number[]} dropsMissed per site, instances freed without their drop
  * @property {number[]} dropsMade per site, instances made during a run that owe one
  * @property {number[]} dropsRun per site, instances whose drop ran
- * @property {number[]} usesAfterDrop per class, methods called after the drop
- * @property {number[]} dropsRepeated per class, drops run again
+ * @property {number[]} usesAfterDrop per use, methods called after the drop
+ * @property {number[]} dropsRepeated per use, drops run again
  * @property {number[]} unsafeRuns per `@unsafe` function, how often it ran
  * @property {number[]} unassignedReads per `let x;`, reads before it was assigned
  * @property {number[]} privateReaches per `x._y`, reaches from outside its class's file
@@ -1766,9 +1767,26 @@ const defineClosure = (descriptor) => {
  * @property {string} className the class
  * @property {string} method its `@drop` method
  * @property {number} ran instances whose drop ran
- * @property {number} usedAfter methods called on an instance after its drop
- * @property {number} repeated drops run again on the same instance
  */
+
+/**
+ * Where an instance was used after its drop ran, or dropped again: Rust's
+ * E0382 at that use.
+ * @typedef {object} DropUse
+ * @property {Drop} drop the class's drop
+ * @property {string} file file the use is written in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} method the method it called
+ * @property {number} usedAfter calls of another method after the drop
+ * @property {number} repeated calls of the drop again
+ */
+
+/** @type {DropUse[]} */
+const dropUses = [];
+
+/** @type {Map<string, DropUse>} by drop, place and method */
+const dropUseByKey = new Map();
 
 /** @type {Drop[]} */
 const drops = [];
@@ -1790,12 +1808,7 @@ const owingDrop = new WeakSet();
  * @returns {number} the id its methods report under
  */
 const defineDrop = (descriptor) => {
-	drops.push({
-		...descriptor,
-		ran: 0,
-		usedAfter: 0,
-		repeated: 0
-	});
+	drops.push({ ...descriptor, ran: 0 });
 	return drops.length - 1;
 };
 
@@ -1844,7 +1857,7 @@ const watchDrop = (object, site) => {
  */
 const dropRan = (instance, id) => {
 	if (droppedObjects.has(instance)) {
-		drops[id].repeated++;
+		dropUseOf(id, drops[id].method, dropRan).repeated++;
 		return;
 	}
 	droppedObjects.add(instance);
@@ -1860,9 +1873,161 @@ const dropRan = (instance, id) => {
  * On entry to any other method of a class with a `@drop` method.
  * @param {EXPECTED_OBJECT} instance `this`
  * @param {number} id its class's drop
+ * @param {string} method the method entered
  */
-const notDropped = (instance, id) => {
-	if (droppedObjects.has(instance)) drops[id].usedAfter++;
+const notDropped = (instance, id, method) => {
+	if (droppedObjects.has(instance)) {
+		dropUseOf(id, method, notDropped).usedAfter++;
+	}
+};
+
+/**
+ * @param {number} id a class's drop
+ * @param {string} method the method entered
+ * @param {EXPECTED_FUNCTION} entry the runtime function the method's prologue called
+ * @returns {DropUse} the use where the method was called from, else at the class
+ */
+const dropUseOf = (id, method, entry) => {
+	const drop = drops[id];
+	const location = callerLocation(entry) || drop;
+	const key = `${id}:${location.file}:${location.line}:${location.column}:${method}`;
+	let use = dropUseByKey.get(key);
+	if (use === undefined) {
+		use = {
+			drop,
+			file: location.file,
+			line: location.line,
+			column: location.column,
+			method,
+			usedAfter: 0,
+			repeated: 0
+		};
+		dropUses.push(use);
+		dropUseByKey.set(key, use);
+	}
+	return use;
+};
+
+/**
+ * An instrumented file, to map a stack frame back to the source as written.
+ * @typedef {object} Source
+ * @property {string} file name sites are reported under
+ * @property {number[]} lineStarts offset of each line's first character, as written
+ * @property {number[]} instrumentedLineStarts the same, once instrumented
+ * @property {number[]} positions where text was inserted, ascending
+ * @property {number[]} shifts the length of all text inserted at or before each of `positions`
+ */
+
+/** @type {Map<string, Source>} by the file's path, as a stack frame names it */
+const sources = new Map();
+
+/**
+ * @param {string} code a source
+ * @returns {number[]} offset of each line's first character
+ */
+const lineStartsOf = (code) => {
+	const starts = [0];
+	for (
+		let index = code.indexOf("\n");
+		index !== -1;
+		index = code.indexOf("\n", index + 1)
+	) {
+		starts.push(index + 1);
+	}
+	return starts;
+};
+
+/**
+ * @param {string} filename the path a stack frame names it by
+ * @param {string} file name sites are reported under
+ * @param {string} code its source, as written
+ * @param {string} instrumented its source, instrumented
+ * @param {{ positions: number[], shifts: number[] }} inserted where text was inserted, and how much
+ * @returns {void}
+ */
+const defineSource = (filename, file, code, instrumented, inserted) => {
+	sources.set(filename, {
+		file,
+		lineStarts: lineStartsOf(code),
+		instrumentedLineStarts: lineStartsOf(instrumented),
+		positions: inserted.positions,
+		shifts: inserted.shifts
+	});
+};
+
+/**
+ * @param {number[]} sorted ascending numbers
+ * @param {(value: number, index: number) => boolean} fits whether one is at most what is looked for
+ * @returns {number} the index of the last number that fits, `-1` for none
+ */
+const lastFitting = (sorted, fits) => {
+	let low = 0;
+	let high = sorted.length - 1;
+	let found = -1;
+	while (low <= high) {
+		const middle = (low + high) >> 1;
+		if (fits(sorted[middle], middle)) {
+			found = middle;
+			low = middle + 1;
+		} else {
+			high = middle - 1;
+		}
+	}
+	return found;
+};
+
+/**
+ * @param {Source} source an instrumented file
+ * @param {number} offset an offset into its instrumented code
+ * @returns {number} the offset as written; inside inserted text, where that text was inserted
+ */
+const writtenOffset = (source, offset) => {
+	const { positions, shifts } = source;
+	// The last insertion whose text starts at or before `offset`.
+	const index = lastFitting(
+		positions,
+		(position, at) => position + (at === 0 ? 0 : shifts[at - 1]) <= offset
+	);
+	if (index === -1) return offset;
+	return offset < positions[index] + shifts[index]
+		? positions[index]
+		: offset - shifts[index];
+};
+
+/**
+ * Where the method running now was called from, in the source as written.
+ * @param {EXPECTED_FUNCTION} entry the runtime function its prologue called
+ * @returns {{ file: string, line: number, column: number } | null} the first instrumented caller, if a stack frame names one
+ */
+const callerLocation = (entry) => {
+	const holder = /** @type {{ stack: NodeJS.CallSite[] }} */ ({});
+	const prepare = Error.prepareStackTrace;
+	const limit = Error.stackTraceLimit;
+	Error.prepareStackTrace = (_err, frames) => frames;
+	Error.stackTraceLimit = 30;
+	Error.captureStackTrace(holder, entry);
+	const frames = holder.stack;
+	Error.prepareStackTrace = prepare;
+	Error.stackTraceLimit = limit;
+	// The first frame is the method itself.
+	for (const frame of frames.slice(1)) {
+		const filename = frame.getFileName();
+		const source = filename ? sources.get(filename) : undefined;
+		const line = frame.getLineNumber();
+		const column = frame.getColumnNumber();
+		if (source === undefined || line === null || column === null) continue;
+		const offset = writtenOffset(
+			source,
+			source.instrumentedLineStarts[line - 1] + column - 1
+		);
+		const written = lastFitting(source.lineStarts, (start) => start <= offset);
+		return {
+			file: source.file,
+			line: written + 1,
+			column: offset - source.lineStarts[written] + 1
+		};
+	}
+	return null;
 };
 
 /**
@@ -2701,8 +2866,8 @@ const checkpoint = () => {
 		dropsMissed: sites.map((site) => site.dropsMissed),
 		dropsMade: sites.map((site) => site.dropsMade),
 		dropsRun: sites.map((site) => site.dropsRan),
-		usesAfterDrop: drops.map((drop) => drop.usedAfter),
-		dropsRepeated: drops.map((drop) => drop.repeated),
+		usesAfterDrop: dropUses.map((use) => use.usedAfter),
+		dropsRepeated: dropUses.map((use) => use.repeated),
 		unsafeRuns: unsafeFunctions.map((entry) => entry.runs),
 		unassignedReads: unassignedBindings.map((binding) => binding.reads),
 		privateReaches: privateAccesses.map((access) => access.outside),
@@ -3034,17 +3199,18 @@ const violations = (baseline, stage) => {
 			});
 		}
 	}
-	for (const [id, drop] of drops.entries()) {
+	for (const [id, use] of dropUses.entries()) {
 		for (const [rule, objects] of /** @type {[Rule, number][]} */ ([
-			["use after drop", drop.usedAfter - (baseline.usesAfterDrop[id] || 0)],
-			["dropped twice", drop.repeated - (baseline.dropsRepeated[id] || 0)]
+			["use after drop", use.usedAfter - (baseline.usesAfterDrop[id] || 0)],
+			["dropped twice", use.repeated - (baseline.dropsRepeated[id] || 0)]
 		])) {
 			if (objects > 0) {
 				found.push({
 					site: null,
 					binding: null,
 					loan: null,
-					drop,
+					drop: use.drop,
+					dropUse: use,
 					rule,
 					objects
 				});
@@ -3128,7 +3294,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -3145,6 +3311,7 @@ const entryOf = (violation) =>
 	violation.returnSite ||
 	violation.misplaced ||
 	violation.closure ||
+	violation.dropUse ||
 	violation.drop ||
 	violation.unsafe ||
 	violation.unassigned ||
@@ -3290,15 +3457,17 @@ const formatAudit = (result) => {
 									? "comment"
 									: violation.closure
 										? "closure"
-										: violation.drop
-											? "class"
-											: violation.unsafe
-												? "function"
-												: violation.unassigned
-													? "binding"
-													: violation.privateAccess
-														? "use"
-														: "site",
+										: violation.dropUse
+											? "use"
+											: violation.drop
+												? "class"
+												: violation.unsafe
+													? "function"
+													: violation.unassigned
+														? "binding"
+														: violation.privateAccess
+															? "use"
+															: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -3553,6 +3722,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @returns {string} what happened and how to fix it
  */
 const describeViolation = ({
+	dropUse,
 	privateAccess,
 	unassigned: unassignedBinding,
 	misplaced,
@@ -3603,10 +3773,10 @@ const describeViolation = ({
 	if (drop) {
 		const what = `\`${drop.method}\` (the \`@drop\` of \`${drop.className}\`)`;
 		if (rule === "use after drop") {
-			return `an instance of \`${drop.className}\` was used ${plural(
-				objects,
-				"time"
-			)} after ${what} ran; a dropped value cannot be used`;
+			const called = dropUse ? `\`${dropUse.method}\` was called on ` : "";
+			return `${called}an instance of \`${drop.className}\` ${
+				dropUse ? "" : "was used "
+			}${plural(objects, "time")} after ${what} ran; a dropped value cannot be used`;
 		}
 		if (rule === "dropped twice") {
 			return `${what} ran again on the same instance ${plural(
@@ -4035,6 +4205,7 @@ module.exports = {
 	definePrivateAccess,
 	defineReturn,
 	defineSite,
+	defineSource,
 	defineUnassigned,
 	defineUnsafe,
 	dropRan,
