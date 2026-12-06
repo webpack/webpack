@@ -237,7 +237,7 @@ export const add = (content, from) => {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -259,8 +259,8 @@ export const add = (content, from) => {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -275,7 +275,7 @@ export const add = (content, from) => {
 /******/ 	
 /******/ 	/* webpack/runtime/jsonp chunk loading */
 /******/ 	(() => {
-/******/ 		__webpack_require__.b = (typeof document !== 'undefined' && document.baseURI) || location.href;
+/******/ 		__webpack_require__.b = (typeof document !== 'undefined' && typeof document.baseURI === 'string' && document.baseURI) || location.href;
 /******/ 		
 /******/ 		// object to store loaded and loading chunks
 /******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
@@ -697,7 +697,7 @@ function fibonacci(n) {
 ## Unoptimized
 
 ```
-asset main.js 11.5 KiB [emitted] (name: main)
+asset main.js 11.6 KiB [emitted] (name: main)
 asset workers/fibonacci.js 4.66 KiB [emitted] (name: fibonacci)
 asset chat.js 839 bytes [emitted] (name: chat)
 asset 129.js 768 bytes [emitted]
@@ -721,9 +721,9 @@ chunk (runtime: 9a81d90cfd0dfd13d748) workers/fibonacci.js (fibonacci) 176 bytes
   ./fib-worker.js 176 bytes [built] [code generated]
     [no exports used]
     new Worker() ./fib-worker.js ./example.js 80:18-84:2
-chunk (runtime: main) main.js (main) 2.25 KiB (javascript) 5.28 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) main.js (main) 2.25 KiB (javascript) 5.4 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.28 KiB 7 modules
+  runtime modules 5.4 KiB 7 modules
   ./example.js 2.25 KiB [built] [code generated]
     [no exports used]
     entry ./example.js main
@@ -733,7 +733,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset main.js 3.2 KiB [emitted] [minimized] (name: main)
+asset main.js 3.31 KiB [emitted] [minimized] (name: main)
 asset workers/fibonacci.js 762 bytes [emitted] [minimized] (name: fibonacci)
 asset chat.js 269 bytes [emitted] [minimized] (name: chat)
 asset 129.js 189 bytes [emitted] [minimized]
@@ -757,9 +757,9 @@ chunk (runtime: 9a81d90cfd0dfd13d748) workers/fibonacci.js (fibonacci) 176 bytes
   ./fib-worker.js 176 bytes [built] [code generated]
     [no exports used]
     new Worker() ./fib-worker.js ./example.js 80:18-84:2
-chunk (runtime: main) main.js (main) 2.25 KiB (javascript) 5.28 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) main.js (main) 2.25 KiB (javascript) 5.4 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.28 KiB 7 modules
+  runtime modules 5.4 KiB 7 modules
   ./example.js 2.25 KiB [built] [code generated]
     [no exports used]
     entry ./example.js main

@@ -51,11 +51,11 @@ module.exports = config;
 ## Unoptimized
 
 ```
-asset 5c7b051384624840ef33.js 38.1 KiB [emitted] [immutable] (name: main)
+asset 16ad0106782e2229000c.js 38.2 KiB [emitted] [immutable] (name: main)
 asset ab099c378697954b5655.js 12.9 KiB [emitted] [immutable]
-chunk (runtime: main) 5c7b051384624840ef33.js (main) 17.8 KiB (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) 16ad0106782e2229000c.js (main) 17.8 KiB (javascript) 4.8 KiB (runtime) [entry] [rendered]
   > ./example main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.8 KiB 6 modules
   dependent modules 17.8 KiB [dependent] 2 modules
   ./example.js 42 bytes [built] [code generated]
 chunk (runtime: main) ab099c378697954b5655.js 8.48 KiB [rendered]
@@ -68,15 +68,15 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset a041e2751e3d7f653dcf.js 9.31 KiB [emitted] [immutable] [minimized] (name: main) 1 related asset
+asset b91446eb423e5feb2d27.js 9.38 KiB [emitted] [immutable] [minimized] (name: main) 1 related asset
 asset 62c951b680dd45d4781c.js 3.88 KiB [emitted] [immutable] [minimized] 1 related asset
 chunk (runtime: main) 62c951b680dd45d4781c.js 8.48 KiB [rendered]
   > react-dom ./example.js 2:0-22
   dependent modules 7.15 KiB [dependent] 1 module
   ../../node_modules/react-dom/index.js 1.33 KiB [built] [code generated]
-chunk (runtime: main) a041e2751e3d7f653dcf.js (main) 17.8 KiB (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) b91446eb423e5feb2d27.js (main) 17.8 KiB (javascript) 4.8 KiB (runtime) [entry] [rendered]
   > ./example main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.8 KiB 6 modules
   dependent modules 17.8 KiB [dependent] 2 modules
   ./example.js 42 bytes [built] [code generated]
 webpack X.X.X compiled successfully

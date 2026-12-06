@@ -317,7 +317,7 @@ function createModule(moduleArg = {}) {
 /******/ 					return d[webpackExports];
 /******/ 				}))
 /******/ 				var promise = new Promise((resolve) => {
-/******/ 					fn = () => (resolve(getResult));
+/******/ 					fn = () => (queue || ((queue = []).d = 0), resolve(getResult));
 /******/ 					fn.r = 0;
 /******/ 					var fnQueue = (q) => (q !== queue && !depQueues.has(q) && (depQueues.add(q), q && !q.d && (fn.r++, q.push(fn))));
 /******/ 					currentDeps.forEach((dep) => (dep[webpackQueues](fnQueue)));
@@ -398,9 +398,9 @@ function createModule(moduleArg = {}) {
 ```
 asset output.js 10.5 KiB [emitted] (name: main)
 asset f052564a523e50ee50a2.module.wasm 96 bytes [emitted] [immutable] (auxiliary name: main)
-chunk (runtime: main) output.js (main) 1.74 KiB (javascript) 96 bytes (webassembly) 3.21 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 1.74 KiB (javascript) 96 bytes (webassembly) 3.24 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 3.21 KiB 5 modules
+  runtime modules 3.24 KiB 5 modules
   dependent modules 1.04 KiB (javascript) 96 bytes (webassembly) [dependent] 2 modules
   ./example.js 720 bytes [built] [code generated]
     [no exports]
@@ -412,11 +412,11 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.23 KiB [emitted] [minimized] (name: main)
+asset output.js 2.24 KiB [emitted] [minimized] (name: main)
 asset f5155e54cc54c8650d10.module.wasm 96 bytes [emitted] [immutable] (auxiliary name: main)
-chunk (runtime: main) output.js (main) 1.74 KiB (javascript) 96 bytes (webassembly) 3.04 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 1.74 KiB (javascript) 96 bytes (webassembly) 3.07 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 3.04 KiB 4 modules
+  runtime modules 3.07 KiB 4 modules
   dependent modules 1.04 KiB (javascript) 96 bytes (webassembly) [dependent] 2 modules
   ./example.js 720 bytes [built] [code generated]
     [no exports]

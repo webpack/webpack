@@ -112,7 +112,7 @@ require.ensure(["./a"], function(require) {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -134,8 +134,8 @@ require.ensure(["./a"], function(require) {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -340,7 +340,7 @@ module.exports = "d";
 ## Unoptimized
 
 ```
-asset output.js 8.71 KiB [emitted] (name: main)
+asset output.js 8.78 KiB [emitted] (name: main)
 asset a_js-b_js.output.js 657 bytes [emitted]
 asset c_js.output.js 368 bytes [emitted]
 asset d_js.output.js 368 bytes [emitted]
@@ -369,9 +369,9 @@ chunk (runtime: main) d_js.output.js 21 bytes [rendered]
     [used exports unknown]
     cjs self exports reference ./d.js 1:0-14
     cjs require ./d ./example.js 7:1-15
-chunk (runtime: main) output.js (main) 164 bytes (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 164 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./example.js 164 bytes [built] [code generated]
     [used exports unknown]
     entry ./example.js main
@@ -381,7 +381,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.72 KiB [emitted] [minimized] (name: main)
+asset output.js 1.79 KiB [emitted] [minimized] (name: main)
 asset b_js-c_js.output.js 142 bytes [emitted] [minimized]
 asset a_js.output.js 115 bytes [emitted] [minimized]
 chunk (runtime: main) a_js.output.js 21 bytes [rendered] reused as split chunk (cache group: default)
@@ -403,9 +403,9 @@ chunk (runtime: main) b_js-c_js.output.js 42 bytes [rendered]
     [used exports unknown]
     cjs self exports reference ./c.js 1:0-14
     amd require ./c ./example.js 2:0-30
-chunk (runtime: main) output.js (main) 164 bytes (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 164 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./example.js 164 bytes [built] [code generated]
     [no exports used]
     entry ./example.js main

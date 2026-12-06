@@ -67,9 +67,9 @@ module.exports = config;
 ## Unoptimized
 
 ```
-asset pageA.bundle.js 8.41 KiB [emitted] (name: pageA)
-asset pageB.bundle.js 8.41 KiB [emitted] (name: pageB)
-asset pageC.bundle.js 8.41 KiB [emitted] (name: pageC)
+asset pageA.bundle.js 8.49 KiB [emitted] (name: pageA)
+asset pageB.bundle.js 8.49 KiB [emitted] (name: pageB)
+asset pageC.bundle.js 8.49 KiB [emitted] (name: pageC)
 asset 531.chunk.js 6.32 KiB [emitted]
 asset 78.chunk.js 620 bytes [emitted]
 chunk (runtime: pageC) 78.chunk.js 42 bytes [rendered]
@@ -84,15 +84,15 @@ chunk (runtime: pageC) 78.chunk.js 42 bytes [rendered]
     cjs self exports reference ./b.js 1:0-14
     cjs require ./b ./pageB.js 2:8-22
     cjs require ./b ./pageC.js 2:17-31
-chunk (runtime: pageB) pageB.bundle.js (pageB) 69 bytes (javascript) 4.71 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageB) pageB.bundle.js (pageB) 69 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./pageB pageB
-  runtime modules 4.71 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./pageB.js 69 bytes [built] [code generated]
     [used exports unknown]
     entry ./pageB pageB
-chunk (runtime: pageA) pageA.bundle.js (pageA) 69 bytes (javascript) 4.71 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageA) pageA.bundle.js (pageA) 69 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./pageA pageA
-  runtime modules 4.71 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./pageA.js 69 bytes [built] [code generated]
     [used exports unknown]
     entry ./pageA pageA
@@ -114,9 +114,9 @@ chunk (runtime: pageA, pageB) 531.chunk.js 5.45 KiB [rendered]
     cjs self exports reference ./common.js 1:0-14
     amd require ./common ./pageA.js 1:0-3:2
     amd require ./common ./pageB.js 1:0-3:2
-chunk (runtime: pageC) pageC.bundle.js (pageC) 68 bytes (javascript) 4.71 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageC) pageC.bundle.js (pageC) 68 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./pageC pageC
-  runtime modules 4.71 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./pageC.js 68 bytes [built] [code generated]
     [used exports unknown]
     entry ./pageC pageC
@@ -126,9 +126,9 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset pageC.bundle.js 1.67 KiB [emitted] [minimized] (name: pageC)
-asset pageA.bundle.js 1.66 KiB [emitted] [minimized] (name: pageA)
-asset pageB.bundle.js 1.66 KiB [emitted] [minimized] (name: pageB)
+asset pageC.bundle.js 1.74 KiB [emitted] [minimized] (name: pageC)
+asset pageA.bundle.js 1.73 KiB [emitted] [minimized] (name: pageA)
+asset pageB.bundle.js 1.73 KiB [emitted] [minimized] (name: pageB)
 asset 531.chunk.js 183 bytes [emitted] [minimized]
 asset 78.chunk.js 133 bytes [emitted] [minimized]
 chunk (runtime: pageC) 78.chunk.js 42 bytes [rendered]
@@ -143,15 +143,15 @@ chunk (runtime: pageC) 78.chunk.js 42 bytes [rendered]
     cjs self exports reference ./b.js 1:0-14
     cjs require ./b ./pageB.js 2:8-22
     cjs require ./b ./pageC.js 2:17-31
-chunk (runtime: pageB) pageB.bundle.js (pageB) 69 bytes (javascript) 4.71 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageB) pageB.bundle.js (pageB) 69 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./pageB pageB
-  runtime modules 4.71 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./pageB.js 69 bytes [built] [code generated]
     [no exports used]
     entry ./pageB pageB
-chunk (runtime: pageA) pageA.bundle.js (pageA) 69 bytes (javascript) 4.71 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageA) pageA.bundle.js (pageA) 69 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./pageA pageA
-  runtime modules 4.71 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./pageA.js 69 bytes [built] [code generated]
     [no exports used]
     entry ./pageA pageA
@@ -173,9 +173,9 @@ chunk (runtime: pageA, pageB) 531.chunk.js 5.45 KiB [rendered]
     cjs self exports reference ./common.js 1:0-14
     amd require ./common ./pageA.js 1:0-3:2
     amd require ./common ./pageB.js 1:0-3:2
-chunk (runtime: pageC) pageC.bundle.js (pageC) 68 bytes (javascript) 4.71 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageC) pageC.bundle.js (pageC) 68 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./pageC pageC
-  runtime modules 4.71 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./pageC.js 68 bytes [built] [code generated]
     [no exports used]
     entry ./pageC pageC

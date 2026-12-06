@@ -177,7 +177,7 @@ module.exports = config;
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -199,8 +199,8 @@ module.exports = config;
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -441,14 +441,14 @@ module.exports = function() {
 ## Unoptimized
 
 ```
-asset output.js 8.64 KiB [emitted] (name: main)
+asset output.js 8.72 KiB [emitted] (name: main)
 asset pageB_js.output.js 799 bytes [emitted]
 asset pageA_js.output.js 604 bytes [emitted]
 asset pageC_js.output.js 586 bytes [emitted]
 asset reusableComponent_js.output.js 480 bytes [emitted]
-chunk (runtime: main) output.js (main) 220 bytes (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 220 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./example.js 220 bytes [built] [code generated]
     [used exports unknown]
     entry ./example.js main
@@ -484,14 +484,14 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.76 KiB [emitted] [minimized] (name: main)
+asset output.js 1.83 KiB [emitted] [minimized] (name: main)
 asset pageB_js.output.js 260 bytes [emitted] [minimized]
 asset reusableComponent_js.output.js 173 bytes [emitted] [minimized]
 asset pageC_js.output.js 170 bytes [emitted] [minimized]
 asset pageA_js.output.js 169 bytes [emitted] [minimized]
-chunk (runtime: main) output.js (main) 220 bytes (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 220 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   ./example.js 220 bytes [built] [code generated]
     [no exports used]
     entry ./example.js main

@@ -168,7 +168,7 @@ module.exports = webpackAsyncContext;
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -190,8 +190,8 @@ module.exports = webpackAsyncContext;
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -338,7 +338,7 @@ __webpack_require__(1)("./ba" + createContextVar).then(function(bar) {
 ## Unoptimized
 
 ```
-asset output.js 10.8 KiB [emitted] (name: main)
+asset output.js 10.9 KiB [emitted] (name: main)
 asset 792.output.js 885 bytes [emitted] (name: chunk-bar-baz2)
 asset 994.output.js 885 bytes [emitted] (name: chunk-bar-baz0)
 asset 45.output.js 884 bytes [emitted] (name: chunk-foo)
@@ -350,9 +350,9 @@ chunk (runtime: main) 45.output.js (chunk-foo) 38 bytes [rendered]
     [used exports unknown]
     import() ./templates/foo ./example.js 1:0-62
     cjs require ./templates/foo ./example.js 6:11-37
-chunk (runtime: main) output.js (main) 565 bytes (javascript) 5.2 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 565 bytes (javascript) 5.27 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.2 KiB 8 modules
+  runtime modules 5.27 KiB 8 modules
   dependent modules 160 bytes [dependent] 1 module
   ./example.js 405 bytes [built] [code generated]
     [used exports unknown]
@@ -379,7 +379,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.5 KiB [emitted] [minimized] (name: main)
+asset output.js 2.57 KiB [emitted] [minimized] (name: main)
 asset 994.output.js 149 bytes [emitted] [minimized] (name: chunk-bar-baz0)
 asset 45.output.js 148 bytes [emitted] [minimized] (name: chunk-foo)
 asset 792.output.js 148 bytes [emitted] [minimized] (name: chunk-bar-baz2)
@@ -390,9 +390,9 @@ chunk (runtime: main) 45.output.js (chunk-foo) 38 bytes [rendered]
     [exports: default]
     import() ./templates/foo ./example.js 1:0-62
     cjs require ./templates/foo ./example.js 6:11-37
-chunk (runtime: main) output.js (main) 565 bytes (javascript) 5.55 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 565 bytes (javascript) 5.62 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.55 KiB 8 modules
+  runtime modules 5.62 KiB 8 modules
   dependent modules 160 bytes [dependent] 1 module
   ./example.js 405 bytes [built] [code generated]
     [no exports used]

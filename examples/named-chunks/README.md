@@ -104,7 +104,7 @@ require.ensure(["b"], function(require) {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -126,8 +126,8 @@ require.ensure(["b"], function(require) {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -348,12 +348,12 @@ __webpack_require__.e(/*! require.ensure */ "node_modules_b_js-node_modules_d_js
 ## Unoptimized
 
 ```
-asset output.js 9.41 KiB [emitted] (name: main)
+asset output.js 9.49 KiB [emitted] (name: main)
 asset my own chunk.output.js 785 bytes [emitted] (name: my own chunk)
 asset node_modules_b_js-node_modules_d_js.output.js 601 bytes [emitted]
-chunk (runtime: main) output.js (main) 432 bytes (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 432 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   dependent modules 11 bytes [dependent] 1 module
   ./example.js 421 bytes [built] [code generated]
     [used exports unknown]
@@ -391,12 +391,12 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 1.88 KiB [emitted] [minimized] (name: main)
+asset output.js 1.95 KiB [emitted] [minimized] (name: main)
 asset my own chunk.output.js 163 bytes [emitted] [minimized] (name: my own chunk)
 asset node_modules_b_js-node_modules_d_js.output.js 140 bytes [emitted] [minimized]
-chunk (runtime: main) output.js (main) 432 bytes (javascript) 4.72 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 432 bytes (javascript) 4.79 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 4.72 KiB 6 modules
+  runtime modules 4.79 KiB 6 modules
   dependent modules 11 bytes [dependent] 1 module
   ./example.js 421 bytes [built] [code generated]
     [no exports used]

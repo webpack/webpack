@@ -441,10 +441,10 @@ client:
     asset page_js.css 352 bytes [emitted]
     asset main.css 263 bytes [emitted] (name: main)
   Entrypoint main 1.89 MiB = main.js 1.88 MiB main.css 263 bytes
-  chunk (runtime: main) main.js, main.css (main) 1.85 MiB (javascript) 176 bytes (css) 8.82 KiB (runtime) [entry] [rendered]
+  chunk (runtime: main) main.js, main.css (main) 1.85 MiB (javascript) 176 bytes (css) 8.89 KiB (runtime) [entry] [rendered]
     > ./example.js main
     dependent modules 1.85 MiB (javascript) 176 bytes (css) [dependent] 17 modules
-    runtime modules 8.82 KiB 11 modules
+    runtime modules 8.89 KiB 11 modules
     ./example.js 617 bytes [built] [code generated]
       [no exports]
       [used exports unknown]
@@ -486,7 +486,7 @@ server:
 ```
 client:
   assets by path *.js 217 KiB
-    asset main.js 217 KiB [emitted] [minimized] (name: main) 1 related asset
+    asset main.js 216 KiB [emitted] [minimized] (name: main) 1 related asset
     asset page_js-page_css.js 597 bytes [emitted] [minimized]
   assets by path *.json 2.07 KiB
     asset ssr-manifest.json 1.57 KiB [emitted]
@@ -494,10 +494,10 @@ client:
   assets by path *.css 440 bytes
     asset main.css 231 bytes [emitted] [minimized] (name: main)
     asset page_js-page_css.css 209 bytes [emitted] [minimized]
-  Entrypoint main 217 KiB = main.js 217 KiB main.css 231 bytes
-  chunk (runtime: main) main.js, main.css (main) 650 KiB (javascript) 176 bytes (css) 9.08 KiB (runtime) [entry] [rendered]
+  Entrypoint main 217 KiB = main.js 216 KiB main.css 231 bytes
+  chunk (runtime: main) main.js, main.css (main) 650 KiB (javascript) 176 bytes (css) 9.15 KiB (runtime) [entry] [rendered]
     > ./example.js main
-    runtime modules 9.08 KiB 11 modules
+    runtime modules 9.15 KiB 11 modules
     dependent modules 18.4 KiB [dependent] 4 modules
     cacheable modules 632 KiB (javascript) 176 bytes (css)
       ./example.js + 8 modules 632 KiB [built] [code generated]
@@ -518,7 +518,7 @@ client:
   client (webpack X.X.X) compiled successfully
 
 server:
-  asset main.mjs 4.6 KiB [emitted] [javascript module] [minimized] (name: main)
+  asset main.mjs 4.59 KiB [emitted] [javascript module] [minimized] (name: main)
   asset page_js-page_css.mjs 591 bytes [emitted] [javascript module] [minimized]
   asset page_js-page_css.css 209 bytes [emitted] [minimized]
   chunk (runtime: main) main.mjs (main) 5.07 KiB (javascript) 6.06 KiB (runtime) [entry] [rendered]
