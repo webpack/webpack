@@ -6,7 +6,7 @@
 	registers it with a FinalizationRegistry, so a run says which allocation
 	sites produce objects the collector never reclaims.
 
-	  node tooling/ironclad/instrument.js --run <entry> [--details]
+	  node tooling/ironclad/instrument.js --run <entry> [--details] [--coverage]
 	  node tooling/ironclad/instrument.js --emit <file>
 
 	Instrumented code allocates differently from the real program — wrapping an
@@ -21,6 +21,7 @@ const Module = require("module");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
+const coverage = require("./coverage");
 const {
 	LIFETIME_REGEXP,
 	MARKER_REGEXP,
@@ -40,6 +41,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 /** @typedef {ScopeAnalysis["globalScope"]} Scope */
 /** @typedef {Parameters<InstanceType<typeof JavascriptSourceProcessor>["use"]>[0]} VisitorMap */
 /** @typedef {{ position: number, text: string, depth: number, open: boolean }} Insertion */
+/** @import { CoveragePlan } from "./coverage.js" */
 /** @typedef {{ _compile(code: string, filename: string): void }} Compilable */
 /** @typedef {{ line: number, column: number }} Location */
 
@@ -220,6 +222,41 @@ const statementStart = (site) => {
 	}
 	return site.start(declaration);
 };
+
+/** @type {Set<string>} what coverage counts as a function */
+const FUNCTION_TYPES = new Set([
+	"ArrowFunctionExpression",
+	"FunctionDeclaration",
+	"FunctionExpression"
+]);
+
+/** @type {Set<string>} loops whose head may declare a binding */
+const FOR_TYPES = new Set(["ForInStatement", "ForOfStatement", "ForStatement"]);
+
+/** What coverage counts: each function, and each statement but a block. */
+const COVERED_TYPES = [
+	...FUNCTION_TYPES,
+	"BreakStatement",
+	"ClassDeclaration",
+	"ContinueStatement",
+	"DebuggerStatement",
+	"DoWhileStatement",
+	"ExportAllDeclaration",
+	"ExportDefaultDeclaration",
+	"ExportNamedDeclaration",
+	"ExpressionStatement",
+	...FOR_TYPES,
+	"IfStatement",
+	"ImportDeclaration",
+	"LabeledStatement",
+	"ReturnStatement",
+	"SwitchStatement",
+	"ThrowStatement",
+	"TryStatement",
+	"VariableDeclaration",
+	"WhileStatement",
+	"WithStatement"
+];
 
 // Nodes a function's JSDoc may sit in front of instead of the function itself.
 /** @type {Set<number>} */
@@ -1048,6 +1085,7 @@ const CALLBACK_METHODS = new Set([
  * @typedef {object} Drop
  * @property {string[]} guards the ranges of the calls whose callbacks capture the binding: it is dropped only if each was the built-in
  * @property {number[]} references where each reference to it starts
+ * @property {number} declared where its first declaration starts
  */
 
 /**
@@ -1101,6 +1139,7 @@ const resolveDrops = (analysis, facts) => {
 				variable.identifiers.map((identifier) => identifier.start)
 			);
 			names.set(variable.name, {
+				declared: variable.identifiers[0].start,
 				guards: [...guards],
 				references: variable.references
 					.map((reference) => reference.identifier.start)
@@ -1299,9 +1338,18 @@ const instrumentationError = (file, err) =>
 /**
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
- * @returns {string} the same program, with each allocation registered
+ * @returns {{ code: string, plan: CoveragePlan | null }} the same program, with each allocation registered, and what was instrumented in it, `null` when it was left as written
  */
-const transform = (code, file) => {
+const instrument = (code, file) => {
+	/** @type {CoveragePlan} */
+	const plan = {
+		statements: [],
+		functions: [],
+		drops: [],
+		callbacks: [],
+		positions: [],
+		shifts: []
+	};
 	/** @type {Comment[]} */
 	const comments = [];
 	/** @type {ProgramFacts} */
@@ -1575,7 +1623,7 @@ const transform = (code, file) => {
 		parseProgram(code, 0, { sourceType: SOURCE_TYPE, comments });
 	} catch (_err) {
 		// Not JavaScript the parser reads: left as written.
-		return code;
+		return { code, plan: null };
 	}
 	try {
 		new JavascriptSourceProcessor()
@@ -1764,6 +1812,9 @@ const transform = (code, file) => {
 	const movedIntoClosures = new Map();
 	try {
 		drops = resolveDrops(/** @type {ScopeAnalysis} */ (analysis), facts);
+		for (const names of drops.values()) {
+			for (const drop of names.values()) plan.drops.push(drop.declared);
+		}
 		({ closures: closureBorrows, captured: closureCaptures } = resolveClosures(
 			/** @type {ScopeAnalysis} */ (analysis),
 			facts
@@ -3363,6 +3414,7 @@ const transform = (code, file) => {
 		ownCall(site);
 		const frames = guardFrames.get(memberKey(site, site.node));
 		if (frames === undefined) return;
+		plan.callbacks.push(site.start());
 		const member = child(site, site.node, Field.callee);
 		const method = site.name(child(site, member, Field.property));
 		for (const frame of frames) {
@@ -3389,6 +3441,33 @@ const transform = (code, file) => {
 				: record;
 	}
 
+	for (const type of COVERED_TYPES) {
+		const nodeType = NodeType[/** @type {keyof typeof NodeType} */ (type)];
+		const list = FUNCTION_TYPES.has(type) ? plan.functions : plan.statements;
+		const own = visitors[nodeType];
+		/**
+		 * @param {JavascriptPath} site the path
+		 */
+		const cover = (site) => {
+			// A `for` head's declaration runs with its loop, not as a statement.
+			if (
+				type !== "VariableDeclaration" ||
+				!FOR_TYPES.has(
+					TYPE_NAMES[site.type(/** @type {number} */ (site.parent))]
+				)
+			) {
+				list.push(site.start());
+			}
+		};
+		visitors[nodeType] =
+			typeof own === "function"
+				? (site) => {
+						cover(site);
+						own(site);
+					}
+				: cover;
+	}
+
 	try {
 		new JavascriptSourceProcessor()
 			.use(visitors)
@@ -3396,7 +3475,7 @@ const transform = (code, file) => {
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
-	if (insertions.length === 0) return code;
+	if (insertions.length === 0) return { code, plan };
 
 	// Every position is an offset into the original source, so applying them
 	// from the end backwards keeps all the earlier ones valid. Text applied
@@ -3422,8 +3501,26 @@ const transform = (code, file) => {
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
-	return output;
+	let shift = 0;
+	for (let index = insertions.length - 1; index >= 0; index--) {
+		const { position, text } = insertions[index];
+		shift += text.length;
+		if (plan.positions[plan.positions.length - 1] === position) {
+			plan.shifts[plan.shifts.length - 1] = shift;
+		} else {
+			plan.positions.push(position);
+			plan.shifts.push(shift);
+		}
+	}
+	return { code: output, plan };
 };
+
+/**
+ * @param {string} code source to instrument
+ * @param {string} file name to report sites under
+ * @returns {string} the same program, with each allocation registered
+ */
+const transform = (code, file) => instrument(code, file).code;
 
 /**
  * @param {string} directory root whose files get instrumented
@@ -3449,7 +3546,8 @@ const install = (directory) => {
 		}
 		const code = fs.readFileSync(filename, "utf8");
 		const relative = path.relative(root, filename);
-		const instrumented = transform(code, relative);
+		const { code: instrumented, plan } = instrument(code, relative);
+		if (plan !== null) coverage.defineScript(relative, filename, code, plan);
 		runtime.evaluate(() =>
 			/** @type {Compilable} */ (/** @type {unknown} */ (loaded))._compile(
 				instrumented,
@@ -3481,12 +3579,13 @@ const main = async () => {
 	const entry = valueOf("--run");
 	if (!entry) {
 		process.stdout.write(
-			"usage: instrument.js --run <entry> [--include <dir>] [--details] | --emit <file>\n"
+			"usage: instrument.js --run <entry> [--include <dir>] [--details] [--coverage] | --emit <file>\n"
 		);
 		process.exitCode = 1;
 		return;
 	}
 	const resolved = path.resolve(entry);
+	if (args.includes("--coverage")) coverage.start();
 	install(valueOf("--include") || path.dirname(resolved));
 	/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (globalThis))[
 		RUNTIME_GLOBAL
@@ -3513,12 +3612,17 @@ const main = async () => {
 			})}\n`
 		);
 	}
+	if (args.includes("--coverage")) {
+		const tallies = await coverage.take();
+		const separator = problems || args.includes("--details") ? "\n" : "";
+		process.stdout.write(`${separator}${coverage.format(tallies)}\n`);
+	}
 	if (result.violations.some((violation) => !runtime.isWarning(violation))) {
 		process.exitCode = 1;
 	}
 };
 
-module.exports = { install, transform };
+module.exports = { install, instrument, transform };
 
 if (require.main === module) {
 	main().catch((err) => {

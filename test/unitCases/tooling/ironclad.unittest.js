@@ -614,3 +614,87 @@ describeOnNode("ironclad/lifetimes", () => {
 		});
 	}
 });
+
+describeOnNode("ironclad/coverage", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const vm = require("vm");
+	const coverage = require("../../../tooling/ironclad/coverage");
+
+	it("reports what ran of what was instrumented", async () => {
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-coverage/index.js"
+		);
+		const code = fs.readFileSync(filename, "utf8");
+		const file = "ironclad-coverage/index.js";
+		coverage.start();
+		const { code: instrumented, plan } = instrument.instrument(code, file);
+		coverage.defineScript(
+			file,
+			filename,
+			code,
+			/** @type {import("../../../tooling/ironclad/coverage").CoveragePlan} */ (
+				plan
+			)
+		);
+		const loaded = { exports: /** @type {{ run: () => number[] }} */ ({}) };
+		ironcladRuntime.evaluate(() =>
+			vm.compileFunction(
+				instrumented,
+				["module", "exports", "require", "__ironclad"],
+				{ filename }
+			)(loaded, loaded.exports, require, ironcladRuntime)
+		);
+		expect(loaded.exports.run()).toEqual([2, 4, 5]);
+		const tallies = await coverage.take();
+		expect([...tallies.keys()]).toEqual([file]);
+		expect(coverage.format(tallies)).toBe(
+			[
+				"coverage: what ran of what was instrumented, in 1 file",
+				"  lines        10 of 14  71.4%",
+				"  statements   11 of 15  73.3%",
+				"  functions    3 of 4    75.0%",
+				"  bindings     6 of 8    75.0%",
+				"  borrows      2 of 2    100.0%",
+				"  moves        1 of 1    100.0%",
+				"  allocations  6 of 9    66.7%",
+				"  loops        1 of 1    100.0%",
+				"  closures     1 of 1    100.0%",
+				"  returns      0 of 0    -",
+				"  drops        5 of 7    71.4%",
+				"  callbacks    1 of 1    100.0%",
+				"",
+				"never ran, by file:",
+				"  file                        statements  functions  checks",
+				"  ironclad-coverage/index.js  11 of 15    3 of 4     23 of 30"
+			].join("\n")
+		);
+	});
+
+	it("lists no file when everything ran", () => {
+		const tallies = new Map([
+			[
+				"all.js",
+				new Map([
+					["statements", { instrumented: 2, ran: 2 }],
+					["functions", { instrumented: 0, ran: 0 }]
+				])
+			]
+		]);
+		expect(coverage.format(tallies)).toBe(
+			[
+				"coverage: what ran of what was instrumented, in 1 file",
+				"  statements  2 of 2  100.0%",
+				"  functions   0 of 0  -"
+			].join("\n")
+		);
+	});
+
+	it("has no plan for a file left as written", () => {
+		expect(instrument.instrument("const = ;", "broken.js")).toEqual({
+			code: "const = ;",
+			plan: null
+		});
+	});
+});
