@@ -255,7 +255,7 @@ describe("WorkerPool", () => {
 			await expect(
 				// @ts-expect-error an unsupported option, on purpose
 				worker.run({ method: "add", args: [1, 2] }, { maxRetries: 0 })
-			).rejects.toThrow(/no supported fields/);
+			).rejects.toThrow(/only supports/);
 			await expect(
 				// @ts-expect-error task mode takes at most one options argument
 				worker.run({ method: "add", args: [1, 2] }, {}, {})
@@ -2276,6 +2276,69 @@ describe("WorkerPool", () => {
 			expect(await next()).toEqual([PARENT_MESSAGE_OK, 2, 3]);
 			port2.postMessage([CHILD_MESSAGE_END]);
 			await closed(port2);
+		});
+
+		it("posts public and deferred results with their transfer lists", async () => {
+			const { transfer } = require("../../lib/worker/transfer");
+			const DeferredTransferResult = require("../../lib/worker/DeferredTransferResult");
+			const { child, port2, next } = createChild();
+			const input = new Uint8Array([7]);
+			const owned = new Uint8Array([8]);
+			let preparations = 0;
+			/** @returns {import("../../lib/worker/transfer").PreparedTransfer<CloneableValue>} prepared bytes */
+			const prepare = () => {
+				preparations++;
+				return { value: owned, transferList: [owned.buffer] };
+			};
+			const load = jest.spyOn(child, "load").mockResolvedValue({
+				exports: {
+					publicResult: () => transfer(input, [input.buffer]),
+					deferredResult: () =>
+						new DeferredTransferResult(
+							/** @type {CloneableValue} */ (input),
+							prepare
+						),
+					failedResult: () => {
+						throw new Error("job failed");
+					}
+				}
+			});
+			const send = jest.spyOn(child.port, "postMessage");
+			try {
+				for (const method of ["publicResult", "deferredResult"]) {
+					await child.receive([
+						CHILD_MESSAGE_CALL,
+						2,
+						TARGET,
+						method,
+						[],
+						false
+					]);
+					const message = await next();
+					expect(message[0]).toBe(PARENT_MESSAGE_OK);
+					expect(message[2]).toEqual(
+						new Uint8Array([method === "publicResult" ? 7 : 8])
+					);
+				}
+				expect(input.byteLength).toBe(0);
+				expect(owned.byteLength).toBe(0);
+				expect(preparations).toBe(1);
+				await child.receive([
+					CHILD_MESSAGE_CALL,
+					3,
+					TARGET,
+					"failedResult",
+					[],
+					false
+				]);
+				expect((await next())[0]).toBe(PARENT_MESSAGE_CLIENT_ERROR);
+				expect(send.mock.calls[2]).toHaveLength(1);
+			} finally {
+				load.mockRestore();
+				send.mockRestore();
+				child.close();
+				port2.close();
+			}
 		});
 
 		it("routes rpc calls to the main thread", async () => {

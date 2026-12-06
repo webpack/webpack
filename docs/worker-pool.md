@@ -54,7 +54,7 @@ await worker.run({ method: "minify", args: [options] });
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `compiler.worker(workerPath, options?)` | Absolute path or `file:` URL, required. Returns the facade; without `experiments.threads` or `worker_threads`, its calls run directly on the main thread. |
 | `worker.run(method, ...args)`           | Quick call; keeps the existing main API shape and has no per-call options.                                                                                |
-| `worker.run(task, options?)`            | Task call; `task` is `{ method, args }`, `options` is reserved and must be empty for now. Use this mode for per-call controls.                            |
+| `worker.run(task, options?)`            | Task call; `task` is `{ method, args }`; `options.transferList` explicitly transfers input ArrayBuffers.                                                  |
 
 `options.numWorkers` asks for threads without `experiments.threads`, for work that ran on `jest-worker` before, such as minification:
 
@@ -101,6 +101,74 @@ New `options` fields reuse the `jest-worker` or `thread-loader` name for the sam
 - `compiler.close()` sets a closed flag immediately and, if it is the pool's last compiler, ends the pool before `shutdown`; an existing facade can still run calls until the pool ends;
 - the farm is created on first use, so a plugin calls `compiler.worker` the same way whether threads are on or off, as it calls `getCache` whether caching is on or off;
 - after `compiler.close()` starts, a farm whose pool was never created throws; otherwise the same facade is returned, and its calls reject because the pool ended.
+
+## Explicit ownership transfer
+
+Plugins can surrender input buffers through the task form:
+
+```js
+const input = new Uint8Array(new ArrayBuffer(4096));
+const worker = compiler.worker(require.resolve("./worker"), { numWorkers: 1 });
+const output = await worker.run(
+	{ method: "transform", args: [input] },
+	{ transferList: [input.buffer] }
+);
+```
+
+Worker methods surrender output buffers with an explicit top-level return wrapper:
+
+```js
+// worker.js
+const { transfer } = require("webpack").worker;
+exports.transform = (input) => {
+	input[0]++;
+	return transfer(input, [input.buffer]);
+};
+```
+
+The caller receives the payload, not the wrapper. Sync and async methods use the same helper.
+Nested wrappers are ordinary data, not transfer requests. The helper is experimental.
+
+- Stop using each listed buffer and every view sharing it after submission or returning the helper result.
+- The helper records intent; physical detachment happens when the thread posts the message, after any queue wait.
+- Inline calls unwrap the result without detaching. They retain the pool's existing `strictClone` behavior.
+- Only ordinary `ArrayBuffer` entries are accepted. Pass a view's `.buffer`, not the view itself.
+- Resizable `ArrayBuffer` entries are accepted; transfer behavior follows the host runtime without additional compatibility handling.
+- `SharedArrayBuffer`, `MessagePort`, duplicate entries and non-array lists are rejected, even inline.
+- Lists are snapshotted before key calculation. The list snapshot is frozen; the payload is not copied or frozen.
+- `run` rejects invalid options through its Promise. `transfer` throws for an invalid list.
+- A transferred view surrenders its whole backing store, including bytes outside its visible range.
+- A pooled Node Buffer can share untransferable storage. Node versions may clone or reject that storage; webpack adds no protective copy.
+- Failed native transfers reject the call. They do not silently retry through cloning.
+- Once dispatched, calls with nonempty input lists never retry or fall back inline after a worker crash.
+- Calls with empty lists or only output transfers retain normal retry behavior. Output transfer does not promise exactly-once execution.
+
+For an independent transferable Buffer, allocate with `Buffer.allocUnsafeSlow(size)` and initialize every byte.
+Use `Buffer.from(view.buffer, view.byteOffset, view.byteLength)` if a plugin needs a Buffer view of a returned Uint8Array.
+The generic pool does not restore Buffer types.
+
+The public result protocol reserves the own `"webpack.worker.transfer"` property with version `1`.
+The helper makes this marker non-enumerable, so cloning a nested wrapper drops its transfer intent.
+Return types unwrap only the top-level wrapper; they do not model property loss during cloning of nested values.
+After cloning, a nested wrapper's marker is absent even if its declared type still includes it.
+The string key gives compatible webpack versions the same structural TypeScript type.
+Webpack copies recognize the same data envelope; incompatible versions and accessor fields reject the job.
+Plugins should use the helper instead of constructing the protocol directly.
+
+### Built-in loader source transfer
+
+Threaded loader jobs can copy the final Buffer in `LoaderResult.result[0]` into an exact, independent ArrayBuffer.
+This automatic optimization requires absent or null trailing results and string-only dependency and cacheability-reason lists.
+Results with source maps, metadata or other trailing values retain ordinary cloning of the complete result graph.
+Getters in those objects can mutate source aliases during serialization, so separating the source would change the snapshot.
+Preparation happens after the loader task resolves, immediately before posting its successful result.
+Webpack transfers that owned copy and restores a Buffer view on the receiver without another payload copy.
+The loader's original Buffer stays usable, including cached buffers and slices.
+
+Strings and SharedArrayBuffer-backed sources retain ordinary cloning. Inline loader execution does not prepare a transfer.
+Source maps, metadata, resource reads, emitted assets and loader RPC messages keep their existing transports.
+Metadata aliases retain the original structured-clone snapshot and receiver copying behavior.
+This trades the source's structured clone and receiver copy for one explicit copy; it is not zero-copy from the loader.
 
 ## Usage
 

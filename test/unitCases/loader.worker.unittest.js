@@ -1,7 +1,8 @@
 "use strict";
 
 const path = require("path");
-const { runLoaders } = require("../../lib/loaders/loader.worker");
+const loaderWorker = require("../../lib/loaders/loader.worker");
+const DeferredTransferResult = require("../../lib/worker/DeferredTransferResult");
 const v8 = require("v8");
 const { createRemoteServer } = require("../../lib/loaders/remoteObjects");
 const { decodeError } = require("../../lib/worker/protocol");
@@ -9,6 +10,18 @@ const { decodeError } = require("../../lib/worker/protocol");
 const FIXTURE = path.resolve(__dirname, "../fixtures/loader-worker");
 const RESOURCE = path.join(FIXTURE, "value.js");
 const MAP_RESOURCE = path.join(FIXTURE, "with-map.js");
+
+/**
+ * @param {LoaderContext} context the RPC context
+ * @param {LoaderWorkerData} data the job
+ * @returns {Promise<import("../../lib/module/NormalModule").LoaderResult>} the unwrapped result
+ */
+const runLoaders = async (context, data) => {
+	const result = await loaderWorker.runLoaders(context, data);
+	return result instanceof DeferredTransferResult
+		? result.prepare(result.value).value
+		: result;
+};
 
 /** @typedef {import("../../lib/loaders/loader.worker").LoaderWorkerData} LoaderWorkerData */
 /** @typedef {import("../../lib/worker/protocol").RpcContext} LoaderContext */
@@ -134,6 +147,33 @@ const firstCall = (calls, method) => {
 };
 
 describe("loader.worker", () => {
+	it.each([
+		"fileDependencies",
+		"contextDependencies",
+		"missingDependencies",
+		"buildDependencies",
+		"notCacheableReasons"
+	])("keeps objects in %s on the original clone path", async (field) => {
+		const { context } = createContext();
+		const result = await loaderWorker.runLoaders(context, createData());
+		if (!(result instanceof DeferredTransferResult)) {
+			throw new Error("expected deferred Buffer result");
+		}
+		const dependencies = /** @type {string[]} */ (
+			Reflect.get(result.value, field)
+		);
+		Object.defineProperty(dependencies, 0, {
+			value: {
+				get alias() {
+					throw new Error("dependency getter inspected");
+				}
+			}
+		});
+		const prepared = result.prepare(result.value);
+		expect(prepared.value).toBe(result.value);
+		expect(prepared.transferList).toEqual([]);
+	});
+
 	it("runs a loader chain and applies compiler.options.loader", async () => {
 		const { context } = createContext();
 		const result = await runLoaders(
