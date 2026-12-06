@@ -1,7 +1,7 @@
 "use strict";
 
 // A Map holds its values until they are deleted.
-/** @mut */
+/** @cell */
 const registry = new Map();
 
 module.exports.run = () => {
