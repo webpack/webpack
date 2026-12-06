@@ -1402,11 +1402,8 @@ declare interface BufferedMap {
 	 */
 	file: string;
 }
-
-declare interface BuffersSerializerContext {
-	logger?: Logger;
-	retainedBuffer?: (x: Buffer) => Buffer;
-}
+type BuffersSerializerContext = ContextObjectMiddleware &
+	ContextBinaryMiddleware;
 type BuildDependencyItem =
 	| string
 	| {
@@ -3404,6 +3401,11 @@ declare interface CodeGenerationContext {
 	 * source types
 	 */
 	sourceTypes?: ReadonlySet<string>;
+
+	/**
+	 * the caller takes a promise of a function that finishes the result, for work a module sends to threads
+	 */
+	deferrable?: boolean;
 }
 declare interface CodeGenerationJob {
 	module: Module;
@@ -5749,6 +5751,9 @@ declare interface ContextAlternativeRequest {
 	context: string;
 	request: string;
 }
+declare interface ContextBinaryMiddleware {
+	retainedBuffer?: (x: Buffer) => Buffer;
+}
 declare abstract class ContextDependency extends Dependency {
 	options: ContextDependencyOptions;
 	userRequest: string;
@@ -5857,6 +5862,9 @@ declare interface ContextModuleOptionsExtras {
 	resourceQuery?: string;
 	resourceFragment?: string;
 	resolveOptions?: ResolveOptionsWebpackOptions;
+}
+declare interface ContextObjectMiddleware {
+	logger?: Logger;
 }
 declare interface ContextOptions {
 	mode: ContextMode;
@@ -21847,6 +21855,13 @@ declare interface LoaderJobArgs {
 		 */
 		runLoaders: SyncBailHook<[NormalModule, LoaderJobArgs], undefined | true>;
 		/**
+		 * Parses the module somewhere other than the main thread. A tap that
+		 * takes the job returns `true` and finishes the build through
+		 * `args.finishParse`; without one, the module's parser runs here.
+		 * @since 5.114.0
+		 */
+		parse: SyncBailHook<[NormalModule, ParseJobArgs], undefined | true>;
+		/**
 		 * Async since 5.112.0, so a tap can resolve values a module needs
 		 * before it is parsed. `tap` keeps working.
 		 * @since 5.59.0
@@ -25567,6 +25582,13 @@ declare class NormalModule extends Module {
 		 */
 		runLoaders: SyncBailHook<[NormalModule, LoaderJobArgs], undefined | true>;
 		/**
+		 * Parses the module somewhere other than the main thread. A tap that
+		 * takes the job returns `true` and finishes the build through
+		 * `args.finishParse`; without one, the module's parser runs here.
+		 * @since 5.114.0
+		 */
+		parse: SyncBailHook<[NormalModule, ParseJobArgs], undefined | true>;
+		/**
 		 * Async since 5.112.0, so a tap can resolve values a module needs
 		 * before it is parsed. `tap` keeps working.
 		 * @since 5.59.0
@@ -28700,6 +28722,36 @@ declare interface ParameterizedComparator<TArg extends object, T> {
 	(tArg: TArg): Comparator<T>;
 }
 type ParseErrorSeverity = "error" | "warning";
+
+/**
+ * What `build` holds for one parse.
+ */
+declare interface ParseJobArgs {
+	/**
+	 * the compilation
+	 */
+	compilation: Compilation;
+
+	/**
+	 * webpack options
+	 */
+	options: WebpackOptionsNormalizedWithDefaults;
+
+	/**
+	 * the source to parse
+	 */
+	source: string | Buffer;
+
+	/**
+	 * finishes the build; an error is a parse error
+	 */
+	finishParse: (err?: null | Error) => void;
+
+	/**
+	 * parses on the main thread and finishes the build
+	 */
+	runLocal: () => void;
+}
 
 /**
  * Defines the parse options type used by this module.
@@ -42990,6 +43042,11 @@ declare namespace exports {
 				ComplexSerializableType,
 				BufferSerializableType[],
 				BuffersSerializerContext
+			>;
+			export const valuesSerializer: Serializer<
+				ComplexSerializableType,
+				PrimitiveSerializableType[],
+				ContextObjectMiddleware
 			>;
 			export let createFileSerializer: <D, S, C>(
 				fs: IntermediateFileSystem,
