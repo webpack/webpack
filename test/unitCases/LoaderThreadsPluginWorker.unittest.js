@@ -1,7 +1,7 @@
 "use strict";
 
 const path = require("path");
-const loaderWorker = require("../../lib/loaders/loader.worker");
+const LoaderThreadsPlugin = require("../../lib/loaders/LoaderThreadsPlugin");
 const DeferredTransferResult = require("../../lib/worker/DeferredTransferResult");
 const v8 = require("v8");
 const { createRemoteServer } = require("../../lib/loaders/remoteObjects");
@@ -17,13 +17,13 @@ const MAP_RESOURCE = path.join(FIXTURE, "with-map.js");
  * @returns {Promise<import("../../lib/module/NormalModule").LoaderResult>} the unwrapped result
  */
 const runLoaders = async (context, data) => {
-	const result = await loaderWorker.runLoaders(context, data);
+	const result = await LoaderThreadsPlugin.runLoaders(context, data);
 	return result instanceof DeferredTransferResult
 		? result.prepare(result.value).value
 		: result;
 };
 
-/** @typedef {import("../../lib/loaders/loader.worker").LoaderWorkerData} LoaderWorkerData */
+/** @typedef {import("../../lib/loaders/LoaderThreadsPlugin").LoaderWorkerData} LoaderWorkerData */
 /** @typedef {import("../../lib/worker/protocol").RpcContext} LoaderContext */
 /** @typedef {import("../../lib/worker/protocol").EncodedError} EncodedError */
 /** @typedef {import("../../lib/worker/protocol").CloneableValue} CloneableValue */
@@ -146,7 +146,7 @@ const firstCall = (calls, method) => {
 	return call === undefined ? undefined : call[1];
 };
 
-describe("loader.worker", () => {
+describe("LoaderThreadsPlugin.runLoaders", () => {
 	it.each([
 		"fileDependencies",
 		"contextDependencies",
@@ -155,7 +155,7 @@ describe("loader.worker", () => {
 		"notCacheableReasons"
 	])("keeps objects in %s on the original clone path", async (field) => {
 		const { context } = createContext();
-		const result = await loaderWorker.runLoaders(context, createData());
+		const result = await LoaderThreadsPlugin.runLoaders(context, createData());
 		if (!(result instanceof DeferredTransferResult)) {
 			throw new Error("expected deferred Buffer result");
 		}
