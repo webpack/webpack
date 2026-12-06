@@ -156,12 +156,51 @@ const annotationAt = (code, comments, position) => {
  * @param {string} text a JSDoc comment's text
  * @returns {boolean} whether it says `@move` of the function itself, Rust's `move ||`
  */
-const hasMoveMarker = (text) =>
+const hasMoveMarker = (text) => hasMarker(text, "move");
+
+/**
+ * @param {string} text a JSDoc comment's text
+ * @param {string} kind a marker, as the tools spell it
+ * @returns {boolean} whether it says that marker of the function itself, naming no parameter
+ */
+const hasMarker = (text, kind) =>
 	allMatches(ALL_MARKERS_REGEXP, text).some(
 		(match) =>
-			marker(match[1]) === "move" &&
+			marker(match[1]) === kind &&
 			!/^[ \t]+[A-Za-z_$]/.test(text.slice(match.index + match[0].length))
 	);
+
+/**
+ * @param {JavascriptPath} site path at a function expression
+ * @returns {{ start: number, node: number, method: string, kind: string } | null} the class it is a method of, and its name and kind
+ */
+const classOfMethod = (site) => {
+	const definition = site.parent;
+	if (
+		definition === null ||
+		site.type(definition) !== NodeType.MethodDefinition ||
+		!isIn(site, definition, Field.value, site.node)
+	) {
+		return null;
+	}
+	const key = child(site, definition, Field.key);
+	const owner = site.ancestor(2);
+	if (
+		!owner ||
+		(site.type(owner) !== NodeType.ClassDeclaration &&
+			site.type(owner) !== NodeType.ClassExpression) ||
+		site.type(key) !== NodeType.Identifier ||
+		site.flag(Flag.computed, definition)
+	) {
+		return null;
+	}
+	return {
+		start: site.start(owner),
+		node: owner,
+		method: site.name(key),
+		kind: /** @type {string} */ (site.textOf(Part.kind, definition))
+	};
+};
 
 /**
  * `/** @move *\/ const a = {}` marks the statement, not the expression, so the
@@ -504,6 +543,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, number[]>} thisExpressions where each `this` starts, by the method it belongs to
  * @property {Map<number, string>} callbacks each function passed straight to a built-in callback method, to that call's range
  * @property {Set<number>} moveClosures where each function marked `@move`, Rust's `move ||`, starts
+ * @property {Map<number, string>} dropMethods each class with a `@drop` method, by where the class starts, to that method's name
  */
 
 /**
@@ -1107,6 +1147,10 @@ const MARKER_HOMES = new Map([
 		"Rust's `Rc` owns a value from its declaration: write it before the declaration, `/** @shared */ const x`"
 	],
 	[
+		"drop",
+		"Rust's `Drop` is a type's own method: write it in the JSDoc of the class method that cleans up, `/** @drop */ close() {…}`"
+	],
+	[
 		"cell",
 		"Rust's `RefCell` or `Mutex` holds a value: write it before the declaration or the field, `/** @cell */ const cache = …` or `/** @cell */ this.cache = …`"
 	],
@@ -1248,7 +1292,8 @@ const transform = (code, file) => {
 		blockEnds: new Map(),
 		thisExpressions: new Map(),
 		callbacks: new Map(),
-		moveClosures: new Set()
+		moveClosures: new Set(),
+		dropMethods: new Map()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -1304,6 +1349,11 @@ const transform = (code, file) => {
 		const start = site.start();
 		facts.contracts.set(start, contract);
 		if (doc && hasMoveMarker(doc.value)) facts.moveClosures.add(start);
+		// `/** @drop */ close() {…}` is the class's `impl Drop`.
+		const holder = classOfMethod(site);
+		if (holder !== null && doc && hasMarker(doc.value, "drop")) {
+			facts.dropMethods.set(holder.start, holder.method);
+		}
 		anchors.set(start, "function");
 		// Its JSDoc may sit on what holds it: a method, a declaration or an assignment.
 		const parent = site.parent;
@@ -1731,6 +1781,30 @@ const transform = (code, file) => {
 	}
 	/** @type {Map<number, number>} */
 	const frameBodies = new Map();
+	// The drop of each class with a `@drop` method, by where the class starts.
+	/** @type {Map<number, number>} */
+	const dropIds = new Map();
+
+	/**
+	 * Registers a class with a `@drop` method once it exists: after a
+	 * declaration, around an expression.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node the class
+	 * @param {number} drop its drop
+	 */
+	const registerDropType = (site, node, drop) => {
+		if (site.type(node) === NodeType.ClassDeclaration) {
+			const name = site.name(child(site, node, Field.id));
+			insertions.push({
+				depth: -Infinity,
+				open: false,
+				position: site.end(node),
+				text: `\n${RUNTIME_GLOBAL}.dropType(${name}, ${drop});`
+			});
+			return;
+		}
+		surround(site, node, `${RUNTIME_GLOBAL}.dropType(`, `, ${drop})`);
+	};
 
 	/**
 	 * @param {JavascriptPath} site the path
@@ -2084,6 +2158,33 @@ const transform = (code, file) => {
 			frameBodies.set(site.start(), site.start(child(site, node, Field.body)));
 		}
 		const frameName = `${RUNTIME_GLOBAL}Frame${site.start()}`;
+		// A class with a `@drop` method, Rust's `impl Drop`: its drop runs once,
+		// and nothing else of it runs after.
+		const holder = classOfMethod(site);
+		const dropMethod =
+			holder === null ? undefined : facts.dropMethods.get(holder.start);
+		if (holder !== null && dropMethod !== undefined) {
+			let drop = dropIds.get(holder.start);
+			if (drop === undefined) {
+				const location = locationOf(site, holder.node);
+				const classId = child(site, holder.node, Field.id);
+				const className = classId === 0 ? null : site.name(classId);
+				drop = runtime.defineDrop({
+					className: className || "<anonymous>",
+					column: location.column + 1,
+					file,
+					line: location.line,
+					method: dropMethod
+				});
+				dropIds.set(holder.start, drop);
+				registerDropType(site, holder.node, drop);
+			}
+			if (holder.method === dropMethod) {
+				statements.unshift(`${RUNTIME_GLOBAL}.dropRan(this, ${drop});`);
+			} else if (holder.kind !== "constructor") {
+				statements.unshift(`${RUNTIME_GLOBAL}.notDropped(this, ${drop});`);
+			}
+		}
 		// A `@mut this` method checks how it was reached: Rust's `&mut self`.
 		const contract = contracts.get(site.start());
 		if (

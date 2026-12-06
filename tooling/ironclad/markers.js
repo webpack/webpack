@@ -19,6 +19,7 @@ const MARKER_ALIASES = new Map([
 	["borrow", "borrow"],
 	["borrowMut", "borrowMut"],
 	["cell", "cell"],
+	["drop", "drop"],
 	["m", "move"],
 	["move", "move"],
 	["mut", "mut"],

@@ -1,0 +1,43 @@
+"use strict";
+
+// A `Watcher` moved into the registry is the registry's to drop; disposing
+// it without dropping what it holds misses every drop.
+class Watcher {
+	/**
+	 * @param {string} path what it watches
+	 */
+	constructor(path) {
+		this.path = path;
+	}
+
+	/** @drop */
+	close() {}
+
+	/**
+	 * @returns {string} what it watches
+	 */
+	poll() {
+		return this.path;
+	}
+}
+
+/** @cell */
+const registry = new Set();
+
+/**
+ * @move watcher
+ * @param {Watcher} watcher owned by the registry from now on
+ */
+const register = (watcher) => {
+	registry.add(watcher);
+};
+
+module.exports.run = () => {
+	for (let i = 0; i < 3; i++) {
+		register(new Watcher("lib"));
+	}
+};
+
+module.exports.dispose = () => {
+	registry.clear();
+};
