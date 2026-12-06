@@ -40590,6 +40590,14 @@ declare namespace exports {
 		runtime: RuntimeSpec;
 		cachedGetErrors: (compilation: Compilation) => Error[];
 		cachedGetWarnings: (compilation: Compilation) => Error[];
+
+		/**
+		 * maps a location in a module's source after its loaders back to its original file, reading each source map once per stats call
+		 */
+		cachedGetOriginalLocation: (
+			module: Module,
+			loc: DependencyLocation
+		) => DependencyLocation;
 	}
 
 	/**
