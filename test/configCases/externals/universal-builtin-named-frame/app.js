@@ -1,3 +1,3 @@
-const os = require("os");
+import os from "os";
 
 globalThis.started = typeof os;
