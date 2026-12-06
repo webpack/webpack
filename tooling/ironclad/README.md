@@ -210,8 +210,9 @@ warning, so code nothing checked is never silent.
 in the constructor, or a class field `cache = new Map();` — is Rust's
 `RefCell`: what is reached through that field may be written through `&self`
 and through an immutable binding (`this.cache.set(…)`, `resolver.cache.set(…)`),
-while every other field still needs `@mut this` or `@mut`. A field is known by
-its name, wherever it is reached from.
+while every other field still needs `@mut this` or `@mut`. The cell is that
+class's field, as `RefCell` is one struct's field type: another class's field
+of the same name is not lifted, which the run tells by the object's class.
 
 **Parameters.** Named in the function's JSDoc — Rust moves on `let b = a` and
 when passing by value, so `@move` fits both places:
