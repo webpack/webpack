@@ -1,7 +1,7 @@
 "use strict";
 
 // The borrower keeps what it was only lent.
-/** @mut */
+/** @cell */
 const remembered = [];
 
 /**

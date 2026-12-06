@@ -697,12 +697,22 @@ const resolveBindings = (
 			// `@shared` is Rust's `Rc`: no binding may write its data, `mut` only
 			// lets the binding itself be given another value.
 			const shared = Boolean(annotation && annotation.declared === "shared");
+			// `@cell` is Rust's `RefCell`, or a `static` behind a `Mutex`: written freely.
+			if (annotation && annotation.declared === "cell") continue;
+			// A module's own binding is Rust's `static`; `@mut` on it is `static
+			// mut`, which Rust lets code change only in `unsafe` (E0133).
+			const moduleLevel =
+				scope.variableScope.type === "module" ||
+				scope.variableScope.type === "global";
+			const mutable = Boolean(
+				(annotation && annotation.mutable) || (own && own.mutable)
+			);
+			const staticMut = moduleLevel && mutable && !shared;
 			// `@bm` holds `&mut`: written through without `let mut`, as Rust's `let b = &mut x`.
 			if (
 				!shared &&
-				((annotation &&
-					(annotation.mutable || annotation.declared === "borrowMut")) ||
-					(own && own.mutable))
+				!staticMut &&
+				(mutable || (annotation && annotation.declared === "borrowMut"))
 			) {
 				continue;
 			}
@@ -714,7 +724,9 @@ const resolveBindings = (
 				kind: declaration.declarationKind,
 				name: variable.name,
 				shared,
-				mayReassign: shared && Boolean(annotation && annotation.mutable)
+				mayReassign: shared && Boolean(annotation && annotation.mutable),
+				moduleLevel,
+				staticMut
 			});
 			// `for (let i = 0; …; i++)` is Rust's `for i in 0..n`: the loop steps it.
 			const update = loopUpdates.get(declaration.declaration);
@@ -1096,7 +1108,7 @@ const MARKER_HOMES = new Map([
 	],
 	[
 		"cell",
-		"Rust's `RefCell` is a field's type: write it before the field, `/** @cell */ this.cache = …` or `/** @cell */ cache = …`"
+		"Rust's `RefCell` or `Mutex` holds a value: write it before the declaration or the field, `/** @cell */ const cache = …` or `/** @cell */ this.cache = …`"
 	],
 	[
 		"borrowMut",
@@ -1177,11 +1189,7 @@ const reportMisplacedMarkers = (code, comments, anchors, file) => {
 				// A function's JSDoc reads every marker.
 			} else if (entry.named) {
 				hint = "a marker naming a parameter belongs in that function's JSDoc";
-			} else if (
-				home === "declaration" &&
-				entry.kind !== "move" &&
-				entry.kind !== "cell"
-			) {
+			} else if (home === "declaration" && entry.kind !== "move") {
 				// `@mut`, `@once`, `@b`, `@bm` and `'static` belong here.
 			} else if (home === "name" && entry.kind === "mut") {
 				// `{ a, /** @mut */ b }` and `(/** @mut */ p)`.
@@ -2199,6 +2207,25 @@ const transform = (code, file) => {
 	};
 
 	/**
+	 * @param {JavascriptPath} site the path
+	 * @returns {boolean} whether it sits in a function, not in its module's top-level code
+	 */
+	const insideFunction = (site) => {
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor) return false;
+			const type = site.type(ancestor);
+			if (
+				type === NodeType.FunctionDeclaration ||
+				type === NodeType.FunctionExpression ||
+				type === NodeType.ArrowFunctionExpression
+			) {
+				return true;
+			}
+		}
+	};
+
+	/**
 	 * A write through an immutable binding: an assignment, update or `delete`
 	 * whose target is reached from it.
 	 * @param {JavascriptPath} site path at the writing expression
@@ -2209,7 +2236,9 @@ const transform = (code, file) => {
 		if (type === NodeType.Identifier) {
 			const id = bindingOf.get(site.start(target));
 			if (id !== undefined) {
-				runtime.noteWriteSite(id, true);
+				if (insideFunction(site) || !runtime.isStaticMut(id)) {
+					runtime.noteWriteSite(id, true);
+				}
 				surround(site, site.node, `(${RUNTIME_GLOBAL}.rebound(${id}), `, ")");
 			}
 			return;
@@ -2220,7 +2249,10 @@ const transform = (code, file) => {
 			// Through a `@cell` field, Rust's `RefCell`, `&self` may write.
 			const field = firstField(site, target);
 			if (field !== null && runtime.isCell(field)) return;
-			runtime.noteWriteSite(id, false);
+			// A `static mut` is built while its module loads; only later writes count.
+			if (insideFunction(site) || !runtime.isStaticMut(id)) {
+				runtime.noteWriteSite(id, false);
+			}
 			surround(
 				site,
 				site.node,

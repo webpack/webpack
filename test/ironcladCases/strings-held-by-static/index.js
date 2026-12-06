@@ -2,7 +2,7 @@
 
 // A module-level cache gains strings no registry can watch, and objects: both
 // are what a Rust `static` cache would hold, reported as warnings.
-/** @mut */
+/** @cell */
 const cache = new Map();
 
 module.exports.run = () => {

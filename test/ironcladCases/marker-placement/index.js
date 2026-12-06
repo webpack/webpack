@@ -5,13 +5,13 @@
 // counts, in its own comment or in the JSDoc block that also holds the type.
 
 /**
- * @mut 'static
+ * @cell 'static
  * @type {Map<string, number>}
  */
 const counts = new Map();
 
 /** @type {{ id: number }[]} */
-/** @mut 'static */
+/** @cell 'static */
 const moved = [];
 
 module.exports.run = () => {

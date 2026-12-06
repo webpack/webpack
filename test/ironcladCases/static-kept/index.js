@@ -1,7 +1,7 @@
 "use strict";
 
 // Declared `'static`, and kept for the life of the program: no leak.
-/** @mut 'static */
+/** @cell 'static */
 const registry = [];
 
 module.exports.run = () => {

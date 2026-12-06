@@ -2,7 +2,7 @@
 
 // The same cache declared `'static`, as Rust's `static CACHE`: what it holds
 // is held on purpose, so nothing is reported.
-/** @mut 'static */
+/** @cell 'static */
 const cache = new Map();
 
 module.exports.run = () => {

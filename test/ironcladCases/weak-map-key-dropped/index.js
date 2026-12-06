@@ -2,7 +2,7 @@
 
 // A WeakMap value lives exactly as long as its key — even when it points back
 // at the key, which a strong Map would turn into a leak.
-/** @mut */
+/** @cell */
 const metadata = new WeakMap();
 
 module.exports.run = () => {
