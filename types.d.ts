@@ -6797,12 +6797,12 @@ type CssNodePath<T = number, S = undefined> = Omit<
 	| "fieldCount"
 	| "field"
 	| "textOf"
+	| "state"
 	| "within"
 	| "fieldNamed"
 	| "rangeOf"
 	| "startOf"
 	| "endOf"
-	| "state"
 > & {
 	readonly node: TypedNode<number, T>;
 	readonly state: S;
@@ -8119,11 +8119,6 @@ declare interface CssTransformOptions {
 	 */
 	shortenValues?: boolean;
 }
-
-/**
- * A CSS `SourceProcessor`, whatever its visitors' state, as the owner of the tree a parse builds
- */
-declare interface CssTreeOwner {}
 declare interface CssVisitorMap<S = undefined> {
 	"1"?:
 		| VisitorFn<CssNodePath<1, S>>
@@ -13980,12 +13975,12 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 	| "fieldCount"
 	| "field"
 	| "textOf"
+	| "state"
 	| "within"
 	| "fieldNamed"
 	| "rangeOf"
 	| "startOf"
 	| "endOf"
-	| "state"
 > & {
 	readonly node: TypedNode<number, T>;
 	readonly state: S;
@@ -14263,8 +14258,8 @@ declare interface HtmlParserOptions {
 							| "script"
 							| "css-url"
 							| "stylesheet"
-							| "srcdoc"
 							| "script-module"
+							| "srcdoc"
 							| "src"
 							| "srcset"
 							| "stylesheet-style"
@@ -15423,11 +15418,6 @@ declare interface HtmlTransformTagsContext {
 	outputName: string;
 	html: string;
 }
-
-/**
- * An HTML `SourceProcessor`, whatever its visitors' state, as the owner of the tree a parse builds
- */
-declare interface HtmlTreeOwner {}
 declare interface HtmlVisitorMap<S = undefined> {
 	"1"?:
 		| VisitorFn<HtmlNodePath<1, S>>
@@ -20993,11 +20983,6 @@ declare abstract class JavascriptTokenizer {
 	readWord(): void;
 	[Symbol.iterator](): Iterator<Token, Token>;
 }
-
-/**
- * A JavaScript `SourceProcessor`, whatever its visitors' state, as the owner of the tree a parse builds
- */
-declare interface JavascriptTreeOwner {}
 declare interface JoinCacheEntry {
 	/**
 	 * cached join function
@@ -35585,9 +35570,9 @@ type SourceType =
 	| "stylesheet"
 	| "prefetch"
 	| "preload"
-	| "srcdoc"
 	| "script-module"
 	| "modulepreload"
+	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
@@ -35600,9 +35585,9 @@ type SourceTypeOrResolver =
 	| "stylesheet"
 	| "prefetch"
 	| "preload"
-	| "srcdoc"
 	| "script-module"
 	| "modulepreload"
+	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
@@ -38060,12 +38045,12 @@ type TypedNodePath<TPath, TNode, P extends NodeParts, T, S = undefined> = Omit<
 	| "fieldCount"
 	| "field"
 	| "textOf"
+	| "state"
 	| "within"
 	| "fieldNamed"
 	| "rangeOf"
 	| "startOf"
 	| "endOf"
-	| "state"
 > & {
 	readonly node: TypedNode<TNode, T>;
 	readonly state: S;
@@ -39713,14 +39698,12 @@ declare interface _functionSyntaxParserFunction_1 {
 	(
 		input: string,
 		pos?: number,
-		options?: JavascriptParseOptions & { parseError?: undefined },
-		processor?: JavascriptTreeOwner
+		options?: JavascriptParseOptions & { parseError?: undefined }
 	): number;
 	(
 		input: string,
 		pos?: number,
-		options?: JavascriptParseOptions,
-		processor?: JavascriptTreeOwner
+		options?: JavascriptParseOptions
 	): undefined | number;
 }
 declare interface _functionSyntaxParserFunction_2 {
@@ -41864,9 +41847,7 @@ declare namespace exports {
 					program: NodeEstreeIndex,
 					input: string
 				) => { tree: JavascriptSyntaxTree; program: number };
-				export let takeParsedTree: (
-					processor?: JavascriptTreeOwner
-				) => null | JavascriptSyntaxTree;
+				export let takeParsedTree: () => null | JavascriptSyntaxTree;
 				export let toEstreeObject: (
 					node: number,
 					options?: EstreeObjectOptions
@@ -42549,50 +42530,42 @@ declare namespace exports {
 				export let parseABlocksContents: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions,
-					processor?: CssTreeOwner
+					options?: CssParseOptions
 				) => { decls: number[]; rules: number[] };
 				export let parseACommaSeparatedListOfComponentValues: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions,
-					processor?: CssTreeOwner
+					options?: CssParseOptions
 				) => number[][];
 				export let parseAComponentValue: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions,
-					processor?: CssTreeOwner
+					options?: CssParseOptions
 				) => undefined | number;
 				export let parseADeclaration: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions,
-					processor?: CssTreeOwner
+					options?: CssParseOptions
 				) => undefined | number;
 				export let parseAListOfComponentValues: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions,
-					processor?: CssTreeOwner
+					options?: CssParseOptions
 				) => number[];
 				export let parseARule: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions,
-					processor?: CssTreeOwner
+					options?: CssParseOptions
 				) => undefined | number;
 				export let parseAStylesheet: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions,
-					processor?: CssTreeOwner
+					options?: CssParseOptions
 				) => number;
 				export let parseAStylesheetsContents: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions,
-					processor?: CssTreeOwner
+					options?: CssParseOptions
 				) => number[];
 				export let pickTransforms: (
 					options: CssTransformOptions
@@ -42616,9 +42589,7 @@ declare namespace exports {
 					out: MutableToken
 				) => undefined | MutableToken;
 				export let skipEscape: (input: string, pos: number) => number;
-				export let takeParsedTree: (
-					processor?: CssTreeOwner
-				) => null | CssSyntaxTree;
+				export let takeParsedTree: () => null | CssSyntaxTree;
 				export let terminateIdentifier: (identifier: string) => string;
 				export let toLowerCaseIfNeeded: (s: string) => string;
 				export let tokenize: (
@@ -42810,8 +42781,7 @@ declare namespace exports {
 				export let parseHtml: (
 					input: string,
 					pos?: number,
-					options?: HtmlParseOptions,
-					processor?: HtmlTreeOwner
+					options?: HtmlParseOptions
 				) => number;
 				export let parseMsapplicationTask: (
 					input: string
@@ -42824,9 +42794,7 @@ declare namespace exports {
 				export let readParsedTree: (tree: HtmlSyntaxTree) => void;
 				export let startsWithAsciiWhitespace: (s: string) => boolean;
 				export let stripAsciiWhitespace: (value: string) => string;
-				export let takeParsedTree: (
-					processor?: HtmlTreeOwner
-				) => null | HtmlSyntaxTree;
+				export let takeParsedTree: () => null | HtmlSyntaxTree;
 				export let tokenize: (
 					input: string,
 					pos?: number,

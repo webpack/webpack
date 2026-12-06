@@ -144,7 +144,7 @@ describe("parseHtml — SourceProcessor", () => {
 		expect(a).toBeGreaterThan(0);
 	});
 
-	it("keeps a processor's tree through later parses until it is taken", () => {
+	it("keeps a taken tree through later parses and runs until it is released", () => {
 		const {
 			readParsedTree,
 			takeParsedTree
@@ -167,18 +167,16 @@ describe("parseHtml — SourceProcessor", () => {
 					? [A.name(child), ...names(child)]
 					: names(child)
 			);
-		const first = new SourceProcessor();
-		const second = new SourceProcessor();
-		const anchorDocument = parseHtmlRefs(anchorSource, 0, {}, first);
-		parseHtmlRefs(anchorSource, 0, {}, first);
-		const iframeDocument = parseHtmlRefs(iframeSource, 0, {}, second);
-		// A run writes the shared tree, after moving the processor's out of it.
+		const anchorDocument = parseHtmlRefs(anchorSource);
+		const firstTree = /** @type {HtmlTree} */ (takeParsedTree());
+		expect(takeParsedTree()).toBeNull();
+		const iframeDocument = parseHtmlRefs(iframeSource);
+		const secondTree = /** @type {HtmlTree} */ (takeParsedTree());
+		readParsedTree(secondTree);
+		// A run gives the lent tree back before it writes the shared one.
 		new SourceProcessor().process(iframeSource);
+		expect(takeParsedTree()).toBeNull();
 		expect(names(parseHtmlRefs(anchorSource))).toContain("a");
-		expect(takeParsedTree(new SourceProcessor())).toBeNull();
-		const firstTree = /** @type {HtmlTree} */ (takeParsedTree(first));
-		const secondTree = /** @type {HtmlTree} */ (takeParsedTree(second));
-		expect(takeParsedTree(first)).toBeNull();
 		readParsedTree(firstTree);
 		expect(names(anchorDocument)).toContain("a");
 		readParsedTree(secondTree);

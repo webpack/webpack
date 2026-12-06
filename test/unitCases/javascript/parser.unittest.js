@@ -6495,39 +6495,6 @@ describe("SyntaxTree", () => {
 		expect(empty.nodeOf(call)).toBe(0);
 	});
 
-	it("keeps a processor's tree through later parses until it is taken", () => {
-		const {
-			A,
-			parseProgram,
-			readParsedTree,
-			takeParsedTree
-		} = require("../../../lib/javascript/syntax-parser");
-		const JavascriptSourceProcessor = require("../../../lib/javascript/JavascriptSourceProcessor");
-		const two = fixture(
-			"javascript",
-			"a-hook-with-path-taps-gives-a-path-tap-ids-from-a-node-object-outside-a-parse"
-		);
-		const one = fixture(
-			"javascript",
-			"a-hook-with-path-taps-gives-a-path-tap-ids-from-a-node-object-outside-a-parse-2"
-		);
-		const first = new JavascriptSourceProcessor();
-		parseProgram(one, 0, {}, first);
-		const program = /** @type {number} */ (parseProgram(two, 0, {}, first));
-		parseProgram(one);
-		expect(takeParsedTree(new JavascriptSourceProcessor())).toBeNull();
-		const tree = /** @type {SyntaxTree} */ (takeParsedTree(first));
-		expect(takeParsedTree(first)).toBeNull();
-		readParsedTree(tree, two);
-		expect(A.fieldCount(Field.body, program)).toBe(2);
-		tree.release();
-		// taken before any later parse, it is the one the parse left for `A`
-		parseProgram(two, 0, {}, first);
-		const last = /** @type {SyntaxTree} */ (takeParsedTree(first));
-		expect(last.fieldCount(Field.body, program)).toBe(2);
-		last.release();
-	});
-
 	it("reads children, legacy assert and pinned nodes of a tree and a view", () => {
 		const {
 			LEGACY_ASSERT_ATTRIBUTES,

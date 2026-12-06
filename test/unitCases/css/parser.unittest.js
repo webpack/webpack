@@ -72,7 +72,7 @@ describe("CssSyntax — parser entry points", () => {
 		).toBeDefined();
 	});
 
-	it("keeps a processor's tree through later parses until it is taken", () => {
+	it("keeps a taken tree through later parses and runs until it is released", () => {
 		const empty = fixture(
 			"css",
 			"source-processor-merging-adjacent-style-drops-a-run-s-first-element-only-where-4"
@@ -81,21 +81,18 @@ describe("CssSyntax — parser entry points", () => {
 			"css",
 			"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
 		);
-		const first = new SourceProcessor();
-		const second = new SourceProcessor();
-		const inFirst = parseAStylesheet(empty, 0, {}, first);
-		parseAStylesheet(empty, 0, {}, first);
-		const inSecond = parseAStylesheet(declared, 0, {}, second);
-		expect(A.source(inSecond)).toBe(declared);
-		// A run writes the shared tree, after moving the processor's out of it.
+		const inFirst = parseAStylesheet(empty);
+		const firstTree = /** @type {SyntaxTree} */ (takeParsedTree());
+		expect(takeParsedTree()).toBeNull();
+		const inSecond = parseAStylesheet(declared);
+		const secondTree = /** @type {SyntaxTree} */ (takeParsedTree());
+		readParsedTree(secondTree);
+		// A run gives the lent tree back before it writes the shared one.
 		expect(
 			new SourceProcessor().process(declared, { mode: "minify" })
 		).toMatchObject({ code: declared });
+		expect(takeParsedTree()).toBeNull();
 		expect(A.source(parseAStylesheet(declared))).toBe(declared);
-		expect(takeParsedTree(new SourceProcessor())).toBeNull();
-		const firstTree = /** @type {SyntaxTree} */ (takeParsedTree(first));
-		const secondTree = /** @type {SyntaxTree} */ (takeParsedTree(second));
-		expect(takeParsedTree(first)).toBeNull();
 		readParsedTree(firstTree);
 		expect(A.fieldCount(Field.rules, inFirst)).toBe(1);
 		expect(A.source(inFirst)).toBe(empty);
