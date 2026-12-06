@@ -152,6 +152,12 @@ function afterwards is a use after move (a number or string is `Copy`). One
 passed to a built-in callback method such as `map` or `forEach` ends with the
 call.
 
+**Classes holding a borrow.** A lifetime on a constructor's borrowed parameter —
+`@borrow hooks 'a` — is Rust's `struct Parser<'a> { hooks: &'a Hooks }`: the
+instance may keep it in a field, and `const parser = new Parser(hooks)` then
+borrows `hooks` until the last use of `parser`, as `b = f(x)` does: changed
+meanwhile is E0502 or E0506, moved E0505, out of scope first E0597.
+
 **Interior mutability.** `/** @cell */` before a field — `this.cache = new Map();`
 in the constructor, or a class field `cache = new Map();` — is Rust's
 `RefCell`: what is reached through that field may be written through `&self`
