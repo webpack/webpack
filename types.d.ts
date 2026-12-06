@@ -8494,6 +8494,12 @@ declare class Dependency {
 	): void;
 
 	/**
+	 * Whether the dependency starts and ends where `loc` does, compared
+	 * without building its `loc` object.
+	 */
+	isLocatedAt(loc: RealDependencyLocation): boolean;
+
+	/**
 	 * Updates loc from a source location plus an explicit index, without
 	 * materializing the `loc` object (keeps `get loc` lazy). Replaces the
 	 * `dep.loc = Object.create(loc); dep.loc.index = i` pattern, which both

@@ -1,10 +1,13 @@
 "use strict";
 
 const { RawSource, SourceMapSource } = require("webpack-sources");
+const Dependency = require("../../lib/graph/Dependency");
+const AsyncDependenciesBlock = require("../../lib/graph/AsyncDependenciesBlock");
 const Module = require("../../lib/module/Module");
 const getOriginalLocation = require("../../lib/util/getOriginalLocation");
 
 /** @typedef {import("webpack-sources").Source} Source */
+/** @typedef {import("../../lib/graph/Dependency").DependencyLocation} DependencyLocation */
 
 /**
  * A module whose source after its loaders is `source`.
@@ -32,12 +35,26 @@ const map = {
 };
 
 /**
- * Maps a location with a cache of its own.
- * @param {Module} module the module
- * @param {import("../../lib/graph/Dependency").DependencyLocation} loc the location
- * @returns {import("../../lib/graph/Dependency").DependencyLocation} the mapped location
+ * A dependency at `loc`.
+ * @param {DependencyLocation} loc the location
+ * @returns {Dependency} the dependency
  */
-const locate = (module, loc) => getOriginalLocation(module, loc, new Map());
+const dependencyAt = (loc) => {
+	const dependency = new Dependency();
+	dependency.loc = loc;
+	return dependency;
+};
+
+/**
+ * Maps the location of a dependency added there, with a cache of its own.
+ * @param {Module} module the module
+ * @param {DependencyLocation} loc the location
+ * @returns {DependencyLocation} the mapped location
+ */
+const locate = (module, loc) => {
+	module.addDependency(dependencyAt(loc));
+	return getOriginalLocation(module, loc, new Map());
+};
 
 describe("getOriginalLocation", () => {
 	const mapped = moduleWith(new SourceMapSource(generated, "x", map));
@@ -56,19 +73,31 @@ describe("getOriginalLocation", () => {
 		});
 	});
 
-	it("maps a position without a column to its line", () => {
-		expect(
-			locate(mapped, {
-				start: { line: 2 },
-				end: { line: 2 }
-			})
-		).toEqual({ start: { line: 4 }, end: { line: 4 } });
-		expect(
-			locate(mapped, {
-				start: { line: 2, column: 4 },
-				end: { line: 2 }
-			})
-		).toEqual({ start: { line: 4, column: 4 }, end: { line: 4 } });
+	it("keeps a location no dependency of the module sits at", () => {
+		// e.g. a type checker's diagnostic, already in the original file
+		const module = moduleWith(new SourceMapSource(generated, "x", map));
+		module.addDependency(dependencyAt({ start: { line: 1, column: 0 } }));
+		const checked = { start: { line: 1, column: 4 } };
+		const otherEnd = {
+			start: { line: 1, column: 0 },
+			end: { line: 2, column: 2 }
+		};
+		expect(getOriginalLocation(module, checked, new Map())).toBe(checked);
+		expect(getOriginalLocation(module, otherEnd, new Map())).toBe(otherEnd);
+	});
+
+	it("maps the location of a dependency in a nested block", () => {
+		const module = moduleWith(new SourceMapSource(generated, "x", map));
+		const block = new AsyncDependenciesBlock({});
+		const inner = new AsyncDependenciesBlock({});
+		const loc = { start: { line: 2, column: 4 }, end: { line: 2, column: 5 } };
+		inner.addDependency(dependencyAt(loc));
+		block.addBlock(inner);
+		module.addBlock(block);
+		expect(getOriginalLocation(module, loc, new Map())).toEqual({
+			start: { line: 4, column: 4 },
+			end: { line: 4, column: 5 }
+		});
 	});
 
 	it("keeps a location in an unmapped span after a mapped one", () => {
@@ -87,8 +116,9 @@ describe("getOriginalLocation", () => {
 		const beforeSegment = { start: { line: 2, column: 1 } };
 		const unmappedLine = { start: { line: 3, column: 0 } };
 		const pastTheEnd = { start: { line: 9, column: 0 } };
-		const unmappedLineOnly = { start: { line: 3 } };
-		expect(locate(mapped, unmappedLineOnly)).toBe(unmappedLineOnly);
+		// a dependency always has columns, so none sits here
+		const withoutColumn = { start: { line: 2 } };
+		expect(locate(mapped, withoutColumn)).toBe(withoutColumn);
 		expect(locate(mapped, beforeSegment)).toBe(beforeSegment);
 		expect(locate(mapped, unmappedLine)).toBe(unmappedLine);
 		expect(locate(mapped, pastTheEnd)).toBe(pastTheEnd);

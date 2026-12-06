@@ -4,6 +4,9 @@ exports[`StatsTestCases source-map-location-error should print correct stats for
 "ERROR in ./index.js 1:0-36
 Module not found: Error: Can't resolve './missing-added-by-loader' in 'Xdir/source-map-location-error'
 
+ERROR in ./index.js 2:0-1
+Reported at line 2 of the original file
+
 ERROR in ./index.js 4:0-38
 Module not found: Error: Can't resolve './missing-after-blank-lines' in 'Xdir/source-map-location-error'
 
@@ -15,5 +18,5 @@ ERROR in ./other.js (./too-many-sources-loader.js!./other.js) 2:0-29
 Module not found: Error: Can't resolve './missing-in-other' in 'Xdir/source-map-location-error'
  @ ./index.js 6:0-44
 
-webpack compiled with 4 errors"
+webpack compiled with 5 errors"
 `;
