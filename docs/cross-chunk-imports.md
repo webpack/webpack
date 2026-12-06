@@ -26,7 +26,7 @@ With `[contenthash]` file names, a native import writes the imported chunk's has
 
 - **Aliases.** A chunk imports another by an alias: its file name template with every hash swapped for a hash of the chunk id (`lib/esm/getChunkFilename.js`). The runtime loads on-demand chunks by alias too, so it no longer reads their hashes.
 - **The map.** webpack emits `importmap.json`, `{ "imports": { "<baseUrl><alias>": "<baseUrl><file>" } }`, holding the final names `RealContentHashPlugin` gives. `baseUrl` defaults to `output.publicPath` when it is a string other than `"auto"`, else `"/"`. Its placeholders are expanded as the runtime expands the public path, and a relative one is written with `./`, since a map ignores an address that is no URL.
-- **The page** puts the map in a `<script type="importmap">` before its first module script. webpack doesn't inject it.
+- **The page** puts the map in a `<script type="importmap">` before its first module script. With `experiments.html`, webpack injects it at the start of each emitted page's `<head>`, with a relative `baseUrl` written from the page's own directory (`../assets/…` for `pages/sub.html`). A page that already has an import map gets a second one, which older browsers reject.
 - **`baseUrl` must name the chunks' directory as the page sees it.** The browser resolves map keys against the page URL, but a chunk's imports against the importing chunk's URL. So `baseUrl`, resolved against the page URL, must reach the chunks' directory. With the page at `/index.html` and chunks under `/assets/`, `baseUrl: "/assets/"` and `"assets/"` both work; the default `""` from `publicPath: ""` doesn't.
 - **Hashed entry chunks** link too: the map resolves the alias to the file the page loaded.
 
