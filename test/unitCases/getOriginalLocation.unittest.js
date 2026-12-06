@@ -86,6 +86,20 @@ describe("getOriginalLocation", () => {
 		expect(getOriginalLocation(module, otherEnd, new Map())).toBe(otherEnd);
 	});
 
+	it("maps the location of a presentational dependency", () => {
+		// e.g. the warning for an unsupported `require.extensions`
+		const module = moduleWith(new SourceMapSource(generated, "x", map));
+		const loc = { start: { line: 2, column: 4 }, end: { line: 2, column: 5 } };
+		module.addPresentationalDependency(
+			dependencyAt({ start: { line: 1, column: 0 } })
+		);
+		module.addPresentationalDependency(dependencyAt(loc));
+		expect(getOriginalLocation(module, loc, new Map())).toEqual({
+			start: { line: 4, column: 4 },
+			end: { line: 4, column: 5 }
+		});
+	});
+
 	it("maps the location of a dependency in a nested block", () => {
 		const module = moduleWith(new SourceMapSource(generated, "x", map));
 		const block = new AsyncDependenciesBlock({});
