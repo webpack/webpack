@@ -8,6 +8,7 @@ const getOriginalLocation = require("../../lib/util/getOriginalLocation");
 
 /** @typedef {import("webpack-sources").Source} Source */
 /** @typedef {import("../../lib/graph/Dependency").DependencyLocation} DependencyLocation */
+/** @typedef {import("../../lib/util/getOriginalLocation").MappingsCache} MappingsCache */
 
 /**
  * A module whose source after its loaders is `source`.
@@ -162,6 +163,7 @@ describe("getOriginalLocation", () => {
 	it("reads each source's map once per cache", () => {
 		const source = new SourceMapSource(generated, "x", map);
 		const read = jest.spyOn(source, "map");
+		/** @type {MappingsCache} */
 		const cache = new Map();
 		const module = moduleWith(source);
 		const loc = { start: { line: 1, column: 0 } };
