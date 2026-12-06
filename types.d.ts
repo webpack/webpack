@@ -6797,12 +6797,12 @@ type CssNodePath<T = number, S = undefined> = Omit<
 	| "fieldCount"
 	| "field"
 	| "textOf"
-	| "state"
 	| "within"
 	| "fieldNamed"
 	| "rangeOf"
 	| "startOf"
 	| "endOf"
+	| "state"
 > & {
 	readonly node: TypedNode<number, T>;
 	readonly state: S;
@@ -8106,6 +8106,11 @@ declare interface CssTransformOptions {
 	 */
 	shortenValues?: boolean;
 }
+
+/**
+ * A CSS `SourceProcessor`, whatever its visitors' state, as the owner of the tree a parse builds
+ */
+declare interface CssTreeOwner {}
 declare interface CssVisitorMap<S = undefined> {
 	"1"?:
 		| VisitorFn<CssNodePath<1, S>>
@@ -13962,12 +13967,12 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 	| "fieldCount"
 	| "field"
 	| "textOf"
-	| "state"
 	| "within"
 	| "fieldNamed"
 	| "rangeOf"
 	| "startOf"
 	| "endOf"
+	| "state"
 > & {
 	readonly node: TypedNode<number, T>;
 	readonly state: S;
@@ -38019,12 +38024,12 @@ type TypedNodePath<TPath, TNode, P extends NodeParts, T, S = undefined> = Omit<
 	| "fieldCount"
 	| "field"
 	| "textOf"
-	| "state"
 	| "within"
 	| "fieldNamed"
 	| "rangeOf"
 	| "startOf"
 	| "endOf"
+	| "state"
 > & {
 	readonly node: TypedNode<TNode, T>;
 	readonly state: S;
@@ -42501,42 +42506,50 @@ declare namespace exports {
 				export let parseABlocksContents: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => { decls: number[]; rules: number[] };
 				export let parseACommaSeparatedListOfComponentValues: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => number[][];
 				export let parseAComponentValue: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => undefined | number;
 				export let parseADeclaration: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => undefined | number;
 				export let parseAListOfComponentValues: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => number[];
 				export let parseARule: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => undefined | number;
 				export let parseAStylesheet: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => number;
 				export let parseAStylesheetsContents: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => number[];
 				export let pickTransforms: (
 					options: CssTransformOptions

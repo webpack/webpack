@@ -146,6 +146,7 @@ Conventions every language keeps, and a new member follows:
 ## CSS
 
 - `syntax.js` publishes the parser, the printer and `SourceProcessor` only — read a former re-export off `parser` or `printer`.
+- Each `SourceProcessor` owns its tree, and every `parseA*` entry takes one last (`parseAStylesheet(input, pos, options, processor)`) to build into it; without one it builds into the module's own tree. The hot code reads the constant `T`, so a run or parse moves the owner's columns into `T` only when the owner differs from the last one (`bindOwner`); copying them on every run cost 0.5–1.3% of a minify.
 - `syntax-tokenizer.js` holds the tokenizer (§4): the stateless `readToken` and its `consume*` helpers, and `Tokenizer`, the token stream the parser pulls from. It reports parse errors into the tree `syntax-parser.js` names with `setParseTree`, and `syntax-parser.js` re-exports what it publishes.
 - `syntax-targets.js` holds the `ALLOWS_*` bits of `SyntaxParser#_targetAllows`: what every browser a print targets reads, resolved once per print, and read by the parser and the printer.
 

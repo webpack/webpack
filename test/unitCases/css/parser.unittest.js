@@ -68,6 +68,29 @@ describe("CssSyntax — parser entry points", () => {
 		).toBeDefined();
 	});
 
+	it("builds into the processor it is given, and into the module's tree without one", () => {
+		const empty = fixture(
+			"css",
+			"source-processor-merging-adjacent-style-drops-a-run-s-first-element-only-where-4"
+		);
+		const declared = fixture(
+			"css",
+			"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
+		);
+		const first = new SourceProcessor();
+		const second = new SourceProcessor();
+		const inFirst = parseAStylesheet(empty, 0, {}, first);
+		expect(A.fieldCount(Field.rules, inFirst)).toBe(1);
+		const inSecond = parseAStylesheet(declared, 0, {}, second);
+		expect(A.source(inSecond)).toBe(declared);
+		expect(A.source(parseAStylesheet(empty))).toBe(empty);
+		// A run on a processor whose tree is kept aside takes it back.
+		expect(first.process(declared, { mode: "minify" })).toEqual(
+			new SourceProcessor().process(declared, { mode: "minify" })
+		);
+		expect(parseADeclaration(declared.slice(2, 5), 0, {}, first)).toBeDefined();
+	});
+
 	it("accepts a pre-built Tokenizer as input", () => {
 		const ss = parseAStylesheet(
 			new Tokenizer(
