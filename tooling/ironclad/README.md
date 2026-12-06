@@ -34,27 +34,27 @@ compiler.js
 Each error carries the code rustc gives the same mistake, written as rustc
 writes it; a leak has none, since safe Rust may leak:
 
-| Rule                                                    | rustc                                                                                                                  |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| use after move — `b = a`, `f(a)`, a field — or `FnOnce` | E0382                                                                                                                  |
-| reassigned immutable                                    | E0384                                                                                                                  |
-| conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&` |
-| move out of reference                                   | E0507                                                                                                                  |
-| mutated while iterated                                  | E0502                                                                                                                  |
-| owner changed while borrowed                            | E0502 a writing method, E0506 an assignment, E0505 a move, E0597 its scope ending                                      |
-| returned borrow without lifetime                        | E0106; none for a method's, as rustc gives none                                                                        |
-| closure captures borrow                                 | E0700                                                                                                                  |
-| closure outlives borrowed                               | E0373                                                                                                                  |
-| mutable static                                          | E0133                                                                                                                  |
-| use after drop, dropped twice                           | E0382                                                                                                                  |
-| missed drop                                             | none: Rust runs `Drop` itself                                                                                          |
-| held by static, strings held by static, leak            | warning: safe Rust rejects no leak                                                                                     |
-| kept borrow, kept mutable borrow                        | E0521                                                                                                                  |
-| mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                  |
-| … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                  |
-| mutable call on immutable, mutable borrow of immutable  | E0596                                                                                                                  |
-| freed static                                            | E0597                                                                                                                  |
-| misplaced marker                                        | none: a marker Rust could not even place there, or one that hides a `@type` from TypeScript                            |
+| Rule                                                    | rustc                                                                                                                      |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| use after move — `b = a`, `f(a)`, a field — or `FnOnce` | E0382                                                                                                                      |
+| reassigned immutable                                    | E0384                                                                                                                      |
+| conflicting borrow                                      | E0499 two `&mut`, E0502 `&mut` and `&`, E0505 moved while borrowed, E0507 moved out of a borrow, E0596 `&mut` from `&`     |
+| move out of reference                                   | E0507                                                                                                                      |
+| mutated while iterated                                  | E0502                                                                                                                      |
+| owner changed while borrowed                            | E0502 a writing method, E0506 an assignment, E0505 a move, E0597 its scope ending                                          |
+| returned borrow without lifetime                        | E0106 none named; E0621 the one handed back has none; none for another unbound lifetime or a method's, as rustc gives none |
+| closure captures borrow                                 | E0700                                                                                                                      |
+| closure outlives borrowed                               | E0373                                                                                                                      |
+| mutable static                                          | E0133                                                                                                                      |
+| use after drop, dropped twice                           | E0382                                                                                                                      |
+| missed drop                                             | none: Rust runs `Drop` itself                                                                                              |
+| held by static, strings held by static, leak            | warning: safe Rust rejects no leak                                                                                         |
+| kept borrow, kept mutable borrow                        | E0521                                                                                                                      |
+| mutated immutable, mutated borrow — a field assigned    | E0594                                                                                                                      |
+| … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                      |
+| mutable call on immutable, mutable borrow of immutable  | E0596                                                                                                                      |
+| freed static                                            | E0597                                                                                                                      |
+| misplaced marker                                        | none: a marker Rust could not even place there, or one that hides a `@type` from TypeScript                                |
 
 `--details` adds the counts behind them: per annotated parameter how often it
 was passed, written through, in conflict and still alive, and per allocation site
@@ -207,14 +207,15 @@ when passing by value, so `@move` fits both places:
  */
 ```
 
-| parameter    | Rust     | broken when                                                                     |
-| ------------ | -------- | ------------------------------------------------------------------------------- |
-| `@borrow`    | `&T`     | the function keeps it, writes to it at any depth, or it is mutably lent         |
-| `@borrowMut` | `&mut T` | the function keeps it, or anyone else borrows it while it is lent               |
-| `@move`      | `T`      | still alive after the owner's `dispose()`, or moved while borrowed              |
-| `@once`      | `FnOnce` | called more than once per call — or, on a function value, more than once at all |
-| `… 'static`  |          | may be kept                                                                     |
-| `… 'a`       |          | may be kept when `@returns` names `'a`: it was handed back                      |
+| parameter         | Rust     | broken when                                                                     |
+| ----------------- | -------- | ------------------------------------------------------------------------------- |
+| `@borrow`         | `&T`     | the function keeps it, writes to it at any depth, or it is mutably lent         |
+| `@borrowMut`      | `&mut T` | the function keeps it, or anyone else borrows it while it is lent               |
+| `@move`           | `T`      | still alive after the owner's `dispose()`, or moved while borrowed              |
+| `@once`           | `FnOnce` | called more than once per call — or, on a function value, more than once at all |
+| `… 'static`       |          | may be kept                                                                     |
+| `… 'a`            |          | may be kept when `@returns` names `'a`: it was handed back                      |
+| `@outlives 'a 'b` | `'a: 'b` | — what lives for `'a` may also be handed back as `'b`                           |
 
 A borrow lasts until the call returns, throws or — for an async function —
 settles, so two overlapping `update(state)` calls conflict just as `merge(x, x)`
