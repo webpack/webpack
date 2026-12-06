@@ -2,11 +2,11 @@
 
 // From lib/graph/ModuleGraph.js: a borrowed `module` is still the same object,
 // as `&T` is, to every comparison and lookup.
-/** @mut */
+/** @cell */
 const seen = new Set();
-/** @mut */
+/** @cell */
 const byModule = new Map();
-/** @mut */
+/** @cell */
 const order = [];
 
 /**

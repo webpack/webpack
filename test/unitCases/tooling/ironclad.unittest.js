@@ -424,7 +424,7 @@ describe("ironclad/instrument", () => {
 		]);
 	});
 
-	it("checks writes through an immutable binding, and none through a @mut one", () => {
+	it("checks writes through an immutable binding, and none through a @cell one", () => {
 		const code = wrap(
 			[
 				"const a = {};",
@@ -433,7 +433,8 @@ describe("ironclad/instrument", () => {
 				"a.list.push(1);",
 				"let n = 0;",
 				"n++;",
-				"/** @mut */ const b = [];",
+				// At module level `@mut` is `static mut`; `@cell` is changed safely.
+				"/** @cell */ const b = [];",
 				"b.x = 1;",
 				"b.push(1);"
 			].join("\n")

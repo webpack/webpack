@@ -1,7 +1,7 @@
 "use strict";
 
 // Ownership moves into `owner`, which lets go when it is disposed.
-/** @mut */
+/** @cell */
 const owner = { children: /** @type {{ id: number }[]} */ ([]) };
 
 module.exports.run = () => {

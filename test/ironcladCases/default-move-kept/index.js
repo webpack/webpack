@@ -2,7 +2,7 @@
 
 // No annotation, so `remember` takes `item` by value, as Rust would — and its
 // owner never lets go.
-/** @mut */
+/** @cell */
 const remembered = [];
 
 /**
