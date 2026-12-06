@@ -589,6 +589,8 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Set<number>} compoundWrites where each identifier `x += …` or `x++` both reads and writes starts
  * @property {Map<number, ClassMembers>} classMembers each class declaring a `_` member or a `@cell` field, by where it starts
  * @property {Set<number>} errorParameters where each callback's first parameter named `err` or `error` starts
+ * @property {Set<number>} writtenThrough where each name a member assignment, update or `delete` writes through starts
+ * @property {Set<number>} calledThrough where each name a method call is made through starts
  */
 
 /**
@@ -644,7 +646,7 @@ const scopesOf = (scope, scopes = []) => {
  * @param {ProgramFacts} facts what the first pass read off the tree
  * @param {string} file name to report bindings under
  * @param {Map<Variable, [number, number][]>} movedIntoClosures each binding a `move` closure captures, with where those closures are
- * @returns {{ byReference: Map<number, number>, moves: MoveRoles }} reference offset to binding id, and where values move
+ * @returns {{ byReference: Map<number, number>, moves: MoveRoles, byMutable: Map<number, number> }} reference offset to binding id, where values move, and reference offset to each `@mut` binding whose need for it only a run tells
  */
 const resolveBindings = (
 	code,
@@ -656,6 +658,35 @@ const resolveBindings = (
 ) => {
 	const { declared, writes, loopUpdates, contracts, moveSources } = facts;
 	const passed = facts.arguments;
+	/** @type {Map<number, number>} */
+	const byMutable = new Map();
+	/**
+	 * A `@mut` binding, Rust's `let mut`: unless the source writes it, passes it
+	 * on or calls a method through it, it never needed `mut` (`unused_mut`).
+	 * @param {{ start: number }} name where it is declared
+	 * @param {string} bindingName its name
+	 * @param {number[]} references where it is used
+	 */
+	const defineMutable = (name, bindingName, references) => {
+		const evidence = references.some(
+			(start) =>
+				writes.has(start) ||
+				passed.has(start) ||
+				facts.writtenThrough.has(start)
+		);
+		const callSites = references.filter((start) =>
+			facts.calledThrough.has(start)
+		);
+		const id = runtime.defineMutable({
+			...locate(name.start),
+			callSites: callSites.length,
+			file,
+			name: bindingName,
+			needed: evidence
+		});
+		if (evidence) return;
+		for (const start of callSites) byMutable.set(start, id);
+	};
 	const locations = new LocConverter(code, "javascript");
 	/**
 	 * @param {number} start an offset
@@ -766,10 +797,19 @@ const resolveBindings = (
 					(contract.mutable.has(variable.name) ||
 						contract.borrowed.has(variable.name))
 				) {
+					if (
+						contract.mutable.has(variable.name) &&
+						!contract.borrowedMut.has(variable.name)
+					) {
+						defineMutable(name, variable.name, references);
+					}
 					continue;
 				}
 				const own = annotationAt(code, comments, name.start);
-				if (own && own.mutable) continue;
+				if (own && own.mutable) {
+					defineMutable(name, variable.name, references);
+					continue;
+				}
 				const id = runtime.defineBinding({
 					...locate(name.start),
 					destructured: false,
@@ -808,6 +848,9 @@ const resolveBindings = (
 				!staticMut &&
 				(mutable || (annotation && annotation.declared === "borrowMut"))
 			) {
+				if (mutable && !(annotation && annotation.declared === "borrowMut")) {
+					defineMutable(name, variable.name, references);
+				}
 				continue;
 			}
 			const id = runtime.defineBinding({
@@ -830,7 +873,7 @@ const resolveBindings = (
 			}
 		}
 	}
-	return { byReference, moves };
+	return { byReference, moves, byMutable };
 };
 
 /** @typedef {Scope["variables"][number]} Variable */
@@ -1467,7 +1510,9 @@ const instrument = (code, file) => {
 		unassigned: new Set(),
 		compoundWrites: new Set(),
 		classMembers: new Map(),
-		errorParameters: new Set()
+		errorParameters: new Set(),
+		writtenThrough: new Set(),
+		calledThrough: new Set()
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
@@ -1524,6 +1569,22 @@ const instrument = (code, file) => {
 		}
 		const start = site.start();
 		facts.contracts.set(start, contract);
+		// `items.forEach(/** @bm item *\/ …)` is `iter_mut`: it writes through `items`.
+		const call = site.parent;
+		if (
+			contract.borrowedMut.size > 0 &&
+			call !== null &&
+			site.type(call) === NodeType.CallExpression &&
+			isIn(site, call, Field.arguments, site.node)
+		) {
+			const callee = child(site, call, Field.callee);
+			if (site.type(callee) === NodeType.MemberExpression) {
+				const base = baseOf(site, child(site, callee, Field.object));
+				if (site.type(base) === NodeType.Identifier) {
+					facts.writtenThrough.add(site.start(base));
+				}
+			}
+		}
 		if (doc && hasMoveMarker(doc.value)) facts.moveClosures.add(start);
 		if (doc && hasMarker(doc.value, "unsafe")) facts.unsafeFunctions.add(start);
 		// `/** @drop */ close() {…}` is the class's `impl Drop`.
@@ -1567,6 +1628,18 @@ const instrument = (code, file) => {
 	const recordWrite = (site, target) => {
 		for (const name of patternNames(site, target)) {
 			facts.writes.add(site.start(name));
+		}
+		recordWrittenThrough(site, target);
+	};
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} target what an assignment, update or `delete` writes
+	 */
+	const recordWrittenThrough = (site, target) => {
+		if (site.type(target) !== NodeType.MemberExpression) return;
+		const base = baseOf(site, target);
+		if (site.type(base) === NodeType.Identifier) {
+			facts.writtenThrough.add(site.start(base));
 		}
 	};
 	/**
@@ -1765,6 +1838,13 @@ const instrument = (code, file) => {
 	 * @param {JavascriptPath} site path at a call
 	 */
 	const readArguments = (site) => {
+		const called = child(site, site.node, Field.callee);
+		if (site.type(called) === NodeType.MemberExpression) {
+			const base = baseOf(site, child(site, called, Field.object));
+			if (site.type(base) === NodeType.Identifier) {
+				facts.calledThrough.add(site.start(base));
+			}
+		}
 		for (const argument of listOf(site, site.node, Field.arguments)) {
 			const type = site.type(argument);
 			if (type === NodeType.Identifier) {
@@ -1957,6 +2037,11 @@ const instrument = (code, file) => {
 						facts.moveSources.set(site.start(right), site.source(left));
 					}
 				},
+				[NodeType.UnaryExpression]: (site) => {
+					if (site.textOf(Part.operator) === "delete") {
+						recordWrittenThrough(site, child(site, site.node, Field.argument));
+					}
+				},
 				[NodeType.UpdateExpression]: (site) => {
 					const argument = child(site, site.node, Field.argument);
 					recordWrite(site, argument);
@@ -2053,6 +2138,8 @@ const instrument = (code, file) => {
 	const { contracts } = facts;
 	/** @type {Map<number, number>} */
 	let bindingOf;
+	/** @type {Map<number, number>} */
+	let mutableOf = new Map();
 	/** @type {MoveRoles} */
 	let moves;
 	/** @type {BorrowRoles} */
@@ -2100,7 +2187,11 @@ const instrument = (code, file) => {
 			facts,
 			file
 		);
-		({ byReference: bindingOf, moves } = resolveBindings(
+		({
+			byReference: bindingOf,
+			moves,
+			byMutable: mutableOf
+		} = resolveBindings(
 			code,
 			comments,
 			/** @type {ScopeAnalysis} */ (analysis),
@@ -3708,6 +3799,11 @@ const instrument = (code, file) => {
 				moves.passes.has(site.start(argument))
 			);
 			const base = baseOf(site, callee);
+			// A `@mut` binding a method is called through: the run tells if it writes.
+			const mutableId =
+				receiver === null || site.type(base) !== NodeType.Identifier
+					? undefined
+					: mutableOf.get(site.start(base));
 			const throughBorrowed =
 				((site.type(base) === NodeType.Identifier ||
 					site.type(base) === NodeType.ThisExpression) &&
@@ -3728,6 +3824,7 @@ const instrument = (code, file) => {
 			if (
 				tagged.length > 0 ||
 				receiverId !== undefined ||
+				mutableId !== undefined ||
 				passes ||
 				throughBorrowed
 			) {
@@ -3736,6 +3833,18 @@ const instrument = (code, file) => {
 					whole,
 					`${RUNTIME_GLOBAL}.called(${RUNTIME_GLOBAL}.mark(), `,
 					")"
+				);
+			}
+			if (
+				receiver !== null &&
+				mutableId !== undefined &&
+				!cutsChain(site, receiver, callee)
+			) {
+				surround(
+					site,
+					receiver,
+					`${RUNTIME_GLOBAL}.mutableVia(`,
+					`, ${mutableId}, ${JSON.stringify(method)})`
 				);
 			}
 			for (const [argument, id] of tagged) {

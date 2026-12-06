@@ -140,7 +140,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -163,6 +163,7 @@
  * @property {(DropUse | null)=} dropUse where it was repeated or followed by a use
  * @property {(Override | null)=} override method whose signature differs from the one it overrides
  * @property {(IgnoredError | null)=} ignoredError callback's error parameter never read
+ * @property {(Mutable | null)=} mutable binding declared `@mut` that nothing wrote
  * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
  * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
  * @property {(PrivateAccess | null)=} privateAccess `x._y` reached from outside the file its class is declared in
@@ -2155,6 +2156,66 @@ const overrides = [];
 const ignoredErrors = [];
 
 /**
+ * A binding declared `@mut`, Rust's `let mut`: if nothing needed `mut`, rustc
+ * warns (`unused_mut`).
+ * @typedef {object} Mutable
+ * @property {string} file file it is declared in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} name the binding
+ * @property {boolean} needed whether the source writes it, passes it on or writes through it
+ * @property {number} callSites methods called through it, in the source
+ * @property {number} calls of those, calls that ran
+ * @property {boolean} wrote whether one of them took `&mut self`
+ */
+
+/** @type {Mutable[]} */
+const mutBindings = [];
+
+/**
+ * @param {{ file: string, line: number, column: number, name: string, needed: boolean, callSites: number }} descriptor which binding
+ * @returns {number} the id its method calls report under
+ */
+const defineMutable = (descriptor) => {
+	mutBindings.push({ ...descriptor, calls: 0, wrote: false });
+	return mutBindings.length - 1;
+};
+
+/**
+ * The receiver of a method called through a `@mut` binding: a built-in
+ * mutator, or a `@mut this` method entered meanwhile, needed the `mut`.
+ * @template T
+ * @param {T} object the receiver
+ * @param {number} id the binding
+ * @param {string} method the method about to be called
+ * @returns {T} `object` itself
+ */
+const mutableVia = (object, id, method) => {
+	const mutable = mutBindings[id];
+	mutable.calls++;
+	if (
+		object !== null &&
+		(typeof object === "object" || typeof object === "function")
+	) {
+		callArguments.push({
+			value: object,
+			id,
+			kind: "mutableReceiver",
+			what: method
+		});
+	}
+	const kind = Array.isArray(object) ? null : lendKind(object);
+	if (
+		Array.isArray(object)
+			? ARRAY_MUTATORS.has(method)
+			: kind !== null && kind !== "plain" && MUTATING_METHODS[kind].has(method)
+	) {
+		mutable.wrote = true;
+	}
+	return object;
+};
+
+/**
  * @param {IgnoredError} descriptor which parameter
  * @returns {void}
  */
@@ -2593,7 +2654,7 @@ const via = (object, id, method, field, base) => {
  * An argument or receiver of a call still running: `lent` by an immutable
  * binding, the `receiver` of a method called through one, or passed by a
  * binding whose value moves if the callee takes it by value.
- * @typedef {{ value: unknown, id: number, kind: "lent" | "receiver" | "pass" | "borrowed" | "borrowedOwner" | "borrowedUse" | "borrowedUseMutable" | "taken", what: string }} CallArgument
+ * @typedef {{ value: unknown, id: number, kind: "lent" | "receiver" | "pass" | "borrowed" | "borrowedOwner" | "borrowedUse" | "borrowedUseMutable" | "taken" | "mutableReceiver", what: string }} CallArgument
  */
 
 /** @type {CallArgument[]} arguments and receivers of the calls running, until each returns */
@@ -2619,6 +2680,8 @@ const mutableSelf = (self, method) => {
 		} else if (entry.kind === "borrowed") {
 			// `&mut self` while a path of `self` is borrowed.
 			recordBorrowConflict(entry.id, "E0502", `${entry.what} wrote to it`);
+		} else if (entry.kind === "mutableReceiver") {
+			mutBindings[entry.id].wrote = true;
 		} else if (entry.kind === "receiver" && !counted) {
 			counted = true;
 			const calls = bindings[entry.id].mutableCalls;
@@ -3290,6 +3353,24 @@ const violations = (baseline, stage) => {
 			});
 		}
 	}
+	// What no write needed: certain from the source, else once a call ran.
+	for (const mutable of mutBindings) {
+		if (
+			mutable.needed ||
+			mutable.wrote ||
+			(mutable.callSites > 0 && mutable.calls === 0)
+		) {
+			continue;
+		}
+		found.push({
+			site: null,
+			binding: null,
+			loan: null,
+			mutable,
+			rule: "unused mut",
+			objects: 1
+		});
+	}
 	// A lint is the source's to say, whether the callback ran or not.
 	for (const ignoredError of ignoredErrors) {
 		found.push({
@@ -3407,7 +3488,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse | Override | IgnoredError} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse | Override | IgnoredError | Mutable} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -3424,6 +3505,7 @@ const entryOf = (violation) =>
 	violation.returnSite ||
 	violation.misplaced ||
 	violation.closure ||
+	violation.mutable ||
 	violation.ignoredError ||
 	violation.override ||
 	violation.dropUse ||
@@ -3572,21 +3654,23 @@ const formatAudit = (result) => {
 									? "comment"
 									: violation.closure
 										? "closure"
-										: violation.ignoredError
-											? "parameter"
-											: violation.override
-												? "method"
-												: violation.dropUse
-													? "use"
-													: violation.drop
-														? "class"
-														: violation.unsafe
-															? "function"
-															: violation.unassigned
-																? "binding"
-																: violation.privateAccess
-																	? "use"
-																	: "site",
+										: violation.mutable
+											? "binding"
+											: violation.ignoredError
+												? "parameter"
+												: violation.override
+													? "method"
+													: violation.dropUse
+														? "use"
+														: violation.drop
+															? "class"
+															: violation.unsafe
+																? "function"
+																: violation.unassigned
+																	? "binding"
+																	: violation.privateAccess
+																		? "use"
+																		: "site",
 			codes: new Set()
 		};
 		for (const code of rustCodes(violation)) total.codes.add(code);
@@ -3842,6 +3926,7 @@ const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
  * @returns {string} what happened and how to fix it
  */
 const describeViolation = ({
+	mutable,
 	ignoredError,
 	override,
 	dropUse,
@@ -3865,6 +3950,9 @@ const describeViolation = ({
 }) => {
 	if (misplaced) {
 		return `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
+	}
+	if (mutable) {
+		return `\`${mutable.name}\` is declared \`@mut\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`@mut\``;
 	}
 	if (ignoredError) {
 		return `\`${ignoredError.name}\` is never read: the error this callback is handed is dropped unseen, as an unused \`Result\` Rust warns about; handle it, or name it \`_${ignoredError.name}\` to ignore it on purpose`;
@@ -4231,7 +4319,8 @@ const isWarning = (violation) =>
 	// Not wrong, but unchecked: listed so it is never silent.
 	violation.rule === "unsafe ran" ||
 	// A lint: rustc warns, and compiles.
-	violation.rule === "unused result";
+	violation.rule === "unused result" ||
+	violation.rule === "unused mut";
 
 /**
  * ESLint's stylish layout: problems grouped by file, one line each.
@@ -4343,6 +4432,7 @@ module.exports = {
 	defineLoan,
 	defineMisplaced,
 	defineMovable,
+	defineMutable,
 	definePrivateAccess,
 	defineReturn,
 	defineSite,
@@ -4373,6 +4463,7 @@ module.exports = {
 	moveFromThis,
 	moveOut,
 	mutableSelf,
+	mutableVia,
 	notDropped,
 	noteWriteSite,
 	once,
