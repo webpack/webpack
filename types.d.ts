@@ -19720,6 +19720,24 @@ declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
 	 * Whether a definition is a variable rather than a free name or a scope.
 	 */
 	static isVariableInfo(value?: string | VariableInfo | ScopeInfo): boolean;
+
+	/**
+	 * Parses a concatenated module's generated code for its scopes on a thread,
+	 * and returns the scope log the parse wrote: plain arrays, which the main
+	 * thread turns into the scope tree without parsing again.
+	 */
+	static parseScopesForThread(
+		code: string,
+		options: ScopeParseOptions
+	): null | ScopeLogData;
+
+	/**
+	 * Runs {@link JavascriptParser.parseScopesForThread} over a batch, in one
+	 * thread job: one job per module would cost more than the parse it saves.
+	 */
+	static parseScopesBatch(
+		items: [string, ScopeParseOptions][]
+	): (null | ScopeLogData)[];
 	static ALLOWED_MEMBER_TYPES_ALL: number;
 	static ALLOWED_MEMBER_TYPES_CALL_EXPRESSION: number;
 	static ALLOWED_MEMBER_TYPES_EXPRESSION: number;
@@ -23325,6 +23343,15 @@ declare class Module extends DependenciesBlock {
 	 * Generates code and runtime requirements for this module.
 	 */
 	codeGeneration(context: CodeGenerationContext): CodeGenerationResult;
+
+	/**
+	 * Generates code like `codeGeneration`, or returns a promise of a function
+	 * that finishes the result, for work the module sends to threads.
+	 * `Compilation` calls this one.
+	 */
+	deferrableCodeGeneration(
+		context: CodeGenerationContext
+	): CodeGenerationResult | Promise<() => CodeGenerationResult>;
 
 	/**
 	 * Returns true if the module can be placed in the chunk.
@@ -33967,6 +33994,98 @@ declare class ScopeLog {
 		flags: number,
 		paramBoundary: number
 	): void;
+}
+declare interface ScopeLogData {
+	/**
+	 * where the program starts
+	 */
+	programStart: number;
+
+	/**
+	 * events
+	 */
+	count: number;
+
+	/**
+	 * event kinds
+	 */
+	infos: number[];
+
+	/**
+	 * name starts
+	 */
+	starts: number[];
+
+	/**
+	 * name ends
+	 */
+	ends: number[];
+
+	/**
+	 * names
+	 */
+	names: string[];
+
+	/**
+	 * scopes
+	 */
+	scopeCount: number;
+
+	/**
+	 * scope types
+	 */
+	scopeTypes: string[];
+
+	/**
+	 * block types
+	 */
+	blockTypes: string[];
+
+	/**
+	 * block starts
+	 */
+	blockStarts: number[];
+
+	/**
+	 * scope starts
+	 */
+	scopeStarts: number[];
+
+	/**
+	 * scope ends
+	 */
+	scopeEnds: number[];
+
+	/**
+	 * scope flags
+	 */
+	scopeFlags: number[];
+
+	/**
+	 * parameter boundaries
+	 */
+	paramBoundaries: number[];
+
+	/**
+	 * shorthands
+	 */
+	shorthandCount: number;
+
+	/**
+	 * shorthand starts
+	 */
+	shorthands: number[];
+}
+declare interface ScopeParseOptions {
+	/**
+	 * how to parse
+	 */
+	sourceType: "module" | "auto";
+
+	/**
+	 * whether import phases parse
+	 */
+	importPhases: boolean;
 }
 type ScopeType =
 	| "function"
