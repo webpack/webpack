@@ -431,6 +431,36 @@ const track = (value, id) => {
 	return /** @type {T} */ (proxy);
 };
 
+/**
+ * The object of `other.#x`: a private field is read off the real object, as
+ * JavaScript's brand check demands; written through a shared borrow or a
+ * `@shared` value, it is E0594.
+ * @template T
+ * @param {T} object what `#x` is read off, maybe a proxy
+ * @param {boolean} written whether `#x` is assigned
+ * @returns {T} the real object
+ */
+const privateField = (object, written) => {
+	const target = unwrap(object);
+	if (!written || target === object) return target;
+	const proxy = /** @type {EXPECTED_OBJECT} */ (
+		/** @type {unknown} */ (object)
+	);
+	if (lentBy.get(proxy) === SHARED) {
+		const loan = loans[/** @type {number} */ (loanOf.get(proxy))];
+		loan.mutatedCodes.add("E0594");
+		loan.mutated++;
+	}
+	const site = siteOf.get(
+		/** @type {EXPECTED_OBJECT} */ (/** @type {unknown} */ (target))
+	);
+	if (sharedValues.has(proxy) && site !== undefined) {
+		sites[site].sharedWrites++;
+		sites[site].sharedCodes.add("E0594");
+	}
+	return target;
+};
+
 // Set by a write through a `@shared` value's own declaration, already counted there.
 let ownerWrite = false;
 
@@ -4517,6 +4547,7 @@ module.exports = {
 	onceSite,
 	outlived,
 	pass,
+	privateField,
 	reach,
 	rebound,
 	receiver,

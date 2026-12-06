@@ -3852,6 +3852,20 @@ const instrument = (code, file) => {
 		},
 		// Identity sees through a borrow: `a === b`, `switch`, `Object.is` and lookups.
 		[NodeType.BinaryExpression]: (site) => {
+			// `#x in other` brand-checks the real object too.
+			if (
+				site.textOf(Part.operator) === "in" &&
+				site.type(child(site, site.node, Field.left)) ===
+					NodeType.PrivateIdentifier
+			) {
+				surround(
+					site,
+					child(site, site.node, Field.right),
+					`${RUNTIME_GLOBAL}.unwrap(`,
+					")"
+				);
+				return;
+			}
 			if (
 				!IDENTITY_OPERATORS.has(
 					/** @type {string} */ (site.textOf(Part.operator))
@@ -4123,6 +4137,29 @@ const instrument = (code, file) => {
 	visitors[NodeType.MemberExpression] = (site) => {
 		ownMember(site);
 		const property = child(site, site.node, Field.property);
+		// `other.#x` brand-checks the real object, which a borrow's proxy is not.
+		if (site.type(property) === NodeType.PrivateIdentifier) {
+			const object = child(site, site.node, Field.object);
+			if (
+				site.type(object) === NodeType.ThisExpression ||
+				cutsChain(site, object, site.node)
+			) {
+				return;
+			}
+			const parent = site.parent;
+			const written =
+				parent !== null &&
+				((site.type(parent) === NodeType.AssignmentExpression &&
+					isIn(site, parent, Field.left, site.node)) ||
+					site.type(parent) === NodeType.UpdateExpression);
+			surround(
+				site,
+				object,
+				`${RUNTIME_GLOBAL}.privateField(`,
+				`, ${written})`
+			);
+			return;
+		}
 		if (
 			site.flag(Flag.computed) ||
 			site.type(property) !== NodeType.Identifier
