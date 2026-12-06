@@ -1036,6 +1036,13 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
+		"oxc reads a module's `let` nothing sets as `undefined` inside an exported function, which an importer in a cycle may call before the `let` runs, where the input throws a ReferenceError",
+		[
+			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:0c0ecc1b",
+			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:a598b493"
+		]
+	],
+	[
 		"oxc goes further than webpack on what terser's `arrays` tests cover",
 		["terser compress: arrays/for_loop"]
 	],
