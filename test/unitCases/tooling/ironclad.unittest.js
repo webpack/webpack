@@ -679,6 +679,7 @@ describeOnNode("ironclad/coverage", () => {
 				"  loops        1 of 1    100.0%",
 				"  closures     1 of 1    100.0%",
 				"  returns      0 of 0    -",
+				"  private      0 of 0    -",
 				"  drops        5 of 7    71.4%",
 				"  callbacks    1 of 1    100.0%",
 				"",
