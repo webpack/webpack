@@ -136,6 +136,8 @@ A hint reuses existing reporting: `SizeLimitsPlugin` and `DuplicatePackagesPlugi
 
 Use the most specific real type, in `test/` too. `EXPECTED_ANY`, `EXPECTED_OBJECT`, `EXPECTED_FUNCTION` (aliases for `any`, `object`, `Function`) are **only** for a value that genuinely can be any value/object/function. `unknown` is for a type you can't yet name (then narrow); prefer a real one such as `import("…").Foo`. When a function's output type depends on its input, use a generic (`@template`) rather than widening.
 
+> [!REQUIRED] > **Add no new `any`, `unknown`, `object`, `Function` or untyped identifier without a real reason**, written in a comment beside it and in the PR body. Real reasons: the value truly is any value (a thrown one is `ThrownValue`), or a compatibility fallback marked `TODO in the next major release`. Not reasons: silencing an error, skipping a cast, a stand-in or mock in a test, or a type that is merely long. Don't dodge the count with an alias of the same type (`{}`, `WeakKey`, a renamed `object`): that hides it, and doesn't remove it.
+
 Never write `@ts-ignore`, and don't silence a type error with `@ts-expect-error` either: fix the type, or the code, so it type-checks. `@ts-expect-error` belongs only in a type test, to prove a wrong use is refused (a guard that fails once that use type-checks), and one per behavior is enough.
 
 ### Naming

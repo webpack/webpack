@@ -21926,16 +21926,17 @@ declare class LoaderOptionsPlugin {
 	/**
 	 * Creates an instance of LoaderOptionsPlugin.
 	 */
-	constructor(
-		options?: LoaderOptionsPluginOptions & MatchObject & Record<string, any>
-	);
-	options: LoaderOptionsPluginOptions & MatchObject & Record<string, any>;
+	constructor(options?: LoaderOptionsPluginArgument);
+	options: LoaderOptionsPluginArgument;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
 	apply(compiler: Compiler): void;
 }
+type LoaderOptionsPluginArgument = LoaderOptionsPluginOptions &
+	MatchObject &
+	Record<string, any>;
 
 /**
  * A configuration object that can be used to configure older loaders.
