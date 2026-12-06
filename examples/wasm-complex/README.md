@@ -321,7 +321,7 @@ function getRandomNumber() {
 /******/ 					return d[webpackExports];
 /******/ 				}))
 /******/ 				var promise = new Promise((resolve) => {
-/******/ 					fn = () => (resolve(getResult));
+/******/ 					fn = () => (queue || ((queue = []).d = 0), resolve(getResult));
 /******/ 					fn.r = 0;
 /******/ 					var fnQueue = (q) => (q !== queue && !depQueues.has(q) && (depQueues.add(q), q && !q.d && (fn.r++, q.push(fn))));
 /******/ 					currentDeps.forEach((dep) => (dep[webpackQueues](fnQueue)));
@@ -414,11 +414,11 @@ function getRandomNumber() {
 ## Unoptimized
 
 ```
-asset output.js 14 KiB [emitted] (name: main)
+asset output.js 14.1 KiB [emitted] (name: main)
 asset cf07fd0bebb4a2f09ee0.module.wasm 139 bytes [emitted] [immutable] (auxiliary name: main)
-chunk (runtime: main) output.js (main) 696 bytes (javascript) 139 bytes (webassembly) 3.83 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 696 bytes (javascript) 139 bytes (webassembly) 3.86 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 3.83 KiB 5 modules
+  runtime modules 3.86 KiB 5 modules
   dependent modules 449 bytes (javascript) 139 bytes (webassembly) [dependent] 4 modules
   ./example.js 247 bytes [built] [code generated]
     [no exports]
@@ -430,12 +430,12 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.95 KiB [emitted] [minimized] (name: main)
+asset output.js 2.97 KiB [emitted] [minimized] (name: main)
 asset 47966e1f5b3cc3c4f5d0.module.wasm 139 bytes [emitted] [immutable] (auxiliary name: main)
-chunk (runtime: main) output.js (main) 696 bytes (javascript) 139 bytes (webassembly) 4 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 696 bytes (javascript) 139 bytes (webassembly) 4.03 KiB (runtime) [entry] [rendered]
   > ./example.js main
   dependent modules 449 bytes (javascript) 139 bytes (webassembly) [dependent] 4 modules
-  runtime modules 4 KiB 4 modules
+  runtime modules 4.03 KiB 4 modules
   ./example.js 247 bytes [built] [code generated]
     [no exports]
     [no exports used]

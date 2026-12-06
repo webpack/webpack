@@ -554,7 +554,7 @@ module.exports = new Promise((resolve, reject) => {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url || s.getAttribute("data-webpack") == dataWebpackPrefix + key) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url || s.getAttribute("data-webpack") == dataWebpackPrefix + key) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -576,8 +576,8 @@ module.exports = new Promise((resolve, reject) => {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -768,7 +768,7 @@ module.exports = new Promise((resolve, reject) => {
 /******/ 		var findSingletonVersionKey = (scope, key, eager) => {
 /******/ 			var versions = eager ? eagerOnly(scope[key]) : scope[key];
 /******/ 			return Object.keys(versions).reduce((a, b) => {
-/******/ 				return !a || (!versions[a].loaded && versionLt(a, b)) ? b : a;
+/******/ 				return !a || (!versions[a].loaded && (versions[b].loaded || versionLt(a, b))) ? b : a;
 /******/ 			}, 0);
 /******/ 		};
 /******/ 		var getInvalidSingletonVersionMessage = (scope, key, version, requiredVersion) => {
@@ -1119,7 +1119,7 @@ __webpack_require__.d(exports, {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url || s.getAttribute("data-webpack") == dataWebpackPrefix + key) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url || s.getAttribute("data-webpack") == dataWebpackPrefix + key) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -1141,8 +1141,8 @@ __webpack_require__.d(exports, {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -1260,7 +1260,7 @@ __webpack_require__.d(exports, {
 /******/ 		var findSingletonVersionKey = (scope, key, eager) => {
 /******/ 			var versions = eager ? eagerOnly(scope[key]) : scope[key];
 /******/ 			return Object.keys(versions).reduce((a, b) => {
-/******/ 				return !a || (!versions[a].loaded && versionLt(a, b)) ? b : a;
+/******/ 				return !a || (!versions[a].loaded && (versions[b].loaded || versionLt(a, b))) ? b : a;
 /******/ 			}, 0);
 /******/ 		};
 /******/ 		var getInvalidSingletonVersionMessage = (scope, key, version, requiredVersion) => {
@@ -1635,7 +1635,7 @@ __webpack_require__.d(exports, {
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url || s.getAttribute("data-webpack") == dataWebpackPrefix + key) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url || s.getAttribute("data-webpack") == dataWebpackPrefix + key) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -1657,8 +1657,8 @@ __webpack_require__.d(exports, {
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -1776,7 +1776,7 @@ __webpack_require__.d(exports, {
 /******/ 		var findSingletonVersionKey = (scope, key, eager) => {
 /******/ 			var versions = eager ? eagerOnly(scope[key]) : scope[key];
 /******/ 			return Object.keys(versions).reduce((a, b) => {
-/******/ 				return !a || (!versions[a].loaded && versionLt(a, b)) ? b : a;
+/******/ 				return !a || (!versions[a].loaded && (versions[b].loaded || versionLt(a, b))) ? b : a;
 /******/ 			}, 0);
 /******/ 		};
 /******/ 		var getInvalidSingletonVersionMessage = (scope, key, version, requiredVersion) => {
@@ -2012,11 +2012,11 @@ __webpack_require__.d(exports, {
 ```
 app:
   asset src_bootstrap_js.js 46.9 KiB [emitted]
-  asset app.js 30 KiB [emitted] (name: app)
+  asset app.js 30.1 KiB [emitted] (name: app)
   asset vendors-node_modules_react_index_js.js 29.8 KiB [emitted] (id hint: vendors)
-  chunk (runtime: app) app.js (app) 672 bytes (javascript) 42 bytes (share-init) 18.9 KiB (runtime) [entry] [rendered]
+  chunk (runtime: app) app.js (app) 672 bytes (javascript) 42 bytes (share-init) 19 KiB (runtime) [entry] [rendered]
     > ./src/index.js app
-    runtime modules 18.9 KiB 14 modules
+    runtime modules 19 KiB 14 modules
     built modules 672 bytes (javascript) 42 bytes (share-init) [built]
       ./src/index.js 588 bytes [built] [code generated]
       external "mfeBBB@/dist/bbb/mfeBBB.js" 42 bytes [built] [code generated]
@@ -2041,11 +2041,11 @@ mfe-b:
   assets by chunk 1 MiB (id hint: vendors)
     asset vendors-node_modules_date-fns_index_js.js 998 KiB [emitted] (id hint: vendors)
     asset vendors-node_modules_react_index_js.js 29.8 KiB [emitted] (id hint: vendors)
-  asset mfeBBB.js 23.5 KiB [emitted] (name: mfeBBB)
+  asset mfeBBB.js 23.6 KiB [emitted] (name: mfeBBB)
   asset src-b_Component_js.js 4.08 KiB [emitted]
-  chunk (runtime: mfeBBB) mfeBBB.js (mfeBBB) 42 bytes (javascript) 84 bytes (share-init) 15.6 KiB (runtime) [entry] [rendered]
+  chunk (runtime: mfeBBB) mfeBBB.js (mfeBBB) 42 bytes (javascript) 84 bytes (share-init) 15.7 KiB (runtime) [entry] [rendered]
     > mfeBBB
-    runtime modules 15.6 KiB 10 modules
+    runtime modules 15.7 KiB 10 modules
     built modules 42 bytes (javascript) 84 bytes (share-init) [built]
       container entry 42 bytes [built] [code generated]
       provide shared module (default) date-fns@4.4.0 = ../../node_modules/dat...(truncated) 42 bytes [built] [code generated]
@@ -2070,12 +2070,12 @@ mfe-c:
   assets by chunk 1020 KiB (id hint: vendors)
     asset vendors-node_modules_date-fns_index_js.js 998 KiB [emitted] (id hint: vendors)
     asset vendors-node_modules_lodash_random_js.js 24.8 KiB [emitted] (id hint: vendors)
-  asset mfeCCC.js 24.9 KiB [emitted] (name: mfeCCC)
+  asset mfeCCC.js 25 KiB [emitted] (name: mfeCCC)
   asset src-c_LazyComponent_js.js 4.01 KiB [emitted]
   asset src-c_Component_js.js 3.8 KiB [emitted]
-  chunk (runtime: mfeCCC) mfeCCC.js (mfeCCC) 42 bytes (javascript) 84 bytes (share-init) 16.3 KiB (runtime) [entry] [rendered]
+  chunk (runtime: mfeCCC) mfeCCC.js (mfeCCC) 42 bytes (javascript) 84 bytes (share-init) 16.4 KiB (runtime) [entry] [rendered]
     > mfeCCC
-    runtime modules 16.3 KiB 12 modules
+    runtime modules 16.4 KiB 12 modules
     built modules 42 bytes (javascript) 84 bytes (share-init) [built]
       container entry 42 bytes [built] [code generated]
       provide shared module (default) date-fns@4.4.0 = ../../node_modules/dat...(truncated) 42 bytes [built] [code generated]
@@ -2110,11 +2110,11 @@ mfe-c:
 ```
 app:
   asset src_bootstrap_js.js 13.2 KiB [emitted] [minimized] 1 related asset
-  asset node_modules_react_index_js.js 7.85 KiB [emitted] [minimized] 1 related asset
-  asset app.js 7.81 KiB [emitted] [minimized] (name: app)
-  chunk (runtime: app) app.js (app) 672 bytes (javascript) 42 bytes (share-init) 19.2 KiB (runtime) [entry] [rendered]
+  asset app.js 7.9 KiB [emitted] [minimized] (name: app)
+  asset node_modules_react_index_js.js 7.84 KiB [emitted] [minimized] 1 related asset
+  chunk (runtime: app) app.js (app) 672 bytes (javascript) 42 bytes (share-init) 19.3 KiB (runtime) [entry] [rendered]
     > ./src/index.js app
-    runtime modules 19.2 KiB 15 modules
+    runtime modules 19.3 KiB 15 modules
     built modules 672 bytes (javascript) 42 bytes (share-init) [built]
       ./src/index.js 588 bytes [built] [code generated]
       external "mfeBBB@/dist/bbb/mfeBBB.js" 42 bytes [built] [code generated]
@@ -2136,13 +2136,13 @@ app:
   app (webpack X.X.X) compiled successfully
 
 mfe-b:
-  asset vendors-node_modules_date-fns_index_js.js 70.3 KiB [emitted] [minimized] (id hint: vendors)
-  asset node_modules_react_index_js.js 7.85 KiB [emitted] [minimized] 1 related asset
-  asset mfeBBB.js 6.24 KiB [emitted] [minimized] (name: mfeBBB)
+  asset vendors-node_modules_date-fns_index_js.js 70.2 KiB [emitted] [minimized] (id hint: vendors)
+  asset node_modules_react_index_js.js 7.84 KiB [emitted] [minimized] 1 related asset
+  asset mfeBBB.js 6.33 KiB [emitted] [minimized] (name: mfeBBB)
   asset src-b_Component_js.js 712 bytes [emitted] [minimized] 1 related asset
-  chunk (runtime: mfeBBB) mfeBBB.js (mfeBBB) 42 bytes (javascript) 84 bytes (share-init) 15.9 KiB (runtime) [entry] [rendered]
+  chunk (runtime: mfeBBB) mfeBBB.js (mfeBBB) 42 bytes (javascript) 84 bytes (share-init) 16 KiB (runtime) [entry] [rendered]
     > mfeBBB
-    runtime modules 15.9 KiB 11 modules
+    runtime modules 16 KiB 11 modules
     built modules 42 bytes (javascript) 84 bytes (share-init) [built]
       container entry 42 bytes [built] [code generated]
       provide shared module (default) date-fns@4.4.0 = ../../node_modules/dat...(truncated) 42 bytes [built] [code generated]
@@ -2163,14 +2163,14 @@ mfe-b:
   mfe-b (webpack X.X.X) compiled successfully
 
 mfe-c:
-  asset vendors-node_modules_date-fns_index_js.js 70.3 KiB [emitted] [minimized] (id hint: vendors)
-  asset mfeCCC.js 6.9 KiB [emitted] [minimized] (name: mfeCCC)
-  asset node_modules_lodash_random_js.js 3.11 KiB [emitted] [minimized]
+  asset vendors-node_modules_date-fns_index_js.js 70.2 KiB [emitted] [minimized] (id hint: vendors)
+  asset mfeCCC.js 6.98 KiB [emitted] [minimized] (name: mfeCCC)
+  asset node_modules_lodash_random_js.js 3.1 KiB [emitted] [minimized]
   asset src-c_LazyComponent_js.js 763 bytes [emitted] [minimized] 1 related asset
   asset src-c_Component_js.js 699 bytes [emitted] [minimized] 1 related asset
-  chunk (runtime: mfeCCC) mfeCCC.js (mfeCCC) 42 bytes (javascript) 84 bytes (share-init) 16.6 KiB (runtime) [entry] [rendered]
+  chunk (runtime: mfeCCC) mfeCCC.js (mfeCCC) 42 bytes (javascript) 84 bytes (share-init) 16.7 KiB (runtime) [entry] [rendered]
     > mfeCCC
-    runtime modules 16.6 KiB 12 modules
+    runtime modules 16.7 KiB 12 modules
     built modules 42 bytes (javascript) 84 bytes (share-init) [built]
       container entry 42 bytes [built] [code generated]
       provide shared module (default) date-fns@4.4.0 = ../../node_modules/dat...(truncated) 42 bytes [built] [code generated]

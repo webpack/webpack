@@ -222,7 +222,7 @@ __webpack_require__.e(/*! AMD require */ "shared_js").then(function() { var __WE
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -244,8 +244,8 @@ __webpack_require__.e(/*! AMD require */ "shared_js").then(function() { var __WE
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -478,7 +478,7 @@ __webpack_require__.e(/*! require.ensure */ "shared_js").then((function(require)
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -500,8 +500,8 @@ __webpack_require__.e(/*! require.ensure */ "shared_js").then((function(require)
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -649,12 +649,12 @@ module.exports = function(msg) {
 ## Unoptimized
 
 ```
-asset pageA.js 9.88 KiB [emitted] (name: pageA)
-asset pageB.js 9.81 KiB [emitted] (name: pageB)
+asset pageA.js 9.96 KiB [emitted] (name: pageA)
+asset pageB.js 9.88 KiB [emitted] (name: pageB)
 asset shared_js.js 542 bytes [emitted]
 asset commons.js 409 bytes [emitted] (name: commons) (id hint: commons)
-Entrypoint pageA 10.3 KiB = commons.js 409 bytes pageA.js 9.88 KiB
-Entrypoint pageB 10.2 KiB = commons.js 409 bytes pageB.js 9.81 KiB
+Entrypoint pageA 10.4 KiB = commons.js 409 bytes pageA.js 9.96 KiB
+Entrypoint pageB 10.3 KiB = commons.js 409 bytes pageB.js 9.88 KiB
 chunk (runtime: pageA, pageB) commons.js (commons) (id hint: commons) 26 bytes [initial] [rendered] split chunk (cache group: commons) (name: commons)
   > ./pageA pageA
   > ./pageB pageB
@@ -664,15 +664,15 @@ chunk (runtime: pageA, pageB) commons.js (commons) (id hint: commons) 26 bytes [
     cjs require ./common ./pageA.js 1:13-32
     cjs require ./common ./pageB.js 1:13-32
     cjs require ./common ./shared.js 1:13-32
-chunk (runtime: pageA) pageA.js (pageA) 105 bytes (javascript) 5.31 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageA) pageA.js (pageA) 105 bytes (javascript) 5.39 KiB (runtime) [entry] [rendered]
   > ./pageA pageA
-  runtime modules 5.31 KiB 7 modules
+  runtime modules 5.39 KiB 7 modules
   ./pageA.js 105 bytes [built] [code generated]
     [used exports unknown]
     entry ./pageA pageA
-chunk (runtime: pageB) pageB.js (pageB) 148 bytes (javascript) 5.31 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageB) pageB.js (pageB) 148 bytes (javascript) 5.39 KiB (runtime) [entry] [rendered]
   > ./pageB pageB
-  runtime modules 5.31 KiB 7 modules
+  runtime modules 5.39 KiB 7 modules
   ./pageB.js 148 bytes [built] [code generated]
     [used exports unknown]
     entry ./pageB pageB
@@ -692,12 +692,12 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset pageA.js 1.99 KiB [emitted] [minimized] (name: pageA)
-asset pageB.js 1.97 KiB [emitted] [minimized] (name: pageB)
+asset pageA.js 2.06 KiB [emitted] [minimized] (name: pageA)
+asset pageB.js 2.04 KiB [emitted] [minimized] (name: pageB)
 asset shared_js.js 154 bytes [emitted] [minimized]
 asset commons.js 123 bytes [emitted] [minimized] (name: commons) (id hint: commons)
-Entrypoint pageA 2.11 KiB = commons.js 123 bytes pageA.js 1.99 KiB
-Entrypoint pageB 2.09 KiB = commons.js 123 bytes pageB.js 1.97 KiB
+Entrypoint pageA 2.18 KiB = commons.js 123 bytes pageA.js 2.06 KiB
+Entrypoint pageB 2.16 KiB = commons.js 123 bytes pageB.js 2.04 KiB
 chunk (runtime: pageA, pageB) commons.js (commons) (id hint: commons) 26 bytes [initial] [rendered] split chunk (cache group: commons) (name: commons)
   > ./pageA pageA
   > ./pageB pageB
@@ -707,15 +707,15 @@ chunk (runtime: pageA, pageB) commons.js (commons) (id hint: commons) 26 bytes [
     cjs require ./common ./pageA.js 1:13-32
     cjs require ./common ./pageB.js 1:13-32
     cjs require ./common ./shared.js 1:13-32
-chunk (runtime: pageA) pageA.js (pageA) 105 bytes (javascript) 5.31 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageA) pageA.js (pageA) 105 bytes (javascript) 5.39 KiB (runtime) [entry] [rendered]
   > ./pageA pageA
-  runtime modules 5.31 KiB 7 modules
+  runtime modules 5.39 KiB 7 modules
   ./pageA.js 105 bytes [built] [code generated]
     [no exports used]
     entry ./pageA pageA
-chunk (runtime: pageB) pageB.js (pageB) 148 bytes (javascript) 5.31 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageB) pageB.js (pageB) 148 bytes (javascript) 5.39 KiB (runtime) [entry] [rendered]
   > ./pageB pageB
-  runtime modules 5.31 KiB 7 modules
+  runtime modules 5.39 KiB 7 modules
   ./pageB.js 148 bytes [built] [code generated]
     [no exports used]
     entry ./pageB pageB

@@ -567,7 +567,7 @@ module.exports = __webpack_require__.p + "logo.svg";
 /******/ 					return d[webpackExports];
 /******/ 				}))
 /******/ 				var promise = new Promise((resolve) => {
-/******/ 					fn = () => (resolve(getResult));
+/******/ 					fn = () => (queue || ((queue = []).d = 0), resolve(getResult));
 /******/ 					fn.r = 0;
 /******/ 					var fnQueue = (q) => (q !== queue && !depQueues.has(q) && (depQueues.add(q), q && !q.d && (fn.r++, q.push(fn))));
 /******/ 					currentDeps.forEach((dep) => (dep[webpackQueues](fnQueue)));
@@ -685,10 +685,10 @@ asset output.js 19.6 KiB [emitted] (name: main)
 asset 1.output.js 787 bytes [emitted]
 asset 2.output.js 787 bytes [emitted]
 asset logo.svg 78 bytes [emitted] [from: virtual:logo.svg] (auxiliary name: main)
-chunk (runtime: main) output.js (main) 1.98 KiB (javascript) 78 bytes (asset) 3.84 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 1.98 KiB (javascript) 78 bytes (asset) 3.87 KiB (runtime) [entry] [rendered]
   > ./example.js main
   dependent modules 617 bytes (javascript) 78 bytes (asset) [dependent] 12 modules
-  runtime modules 3.84 KiB 8 modules
+  runtime modules 3.87 KiB 8 modules
   ./example.js 1.38 KiB [built] [code generated]
     [no exports]
     [used exports unknown]
@@ -711,7 +711,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.49 KiB [emitted] [minimized] (name: main)
+asset output.js 2.5 KiB [emitted] [minimized] (name: main)
 asset 263.output.js 93 bytes [emitted] [minimized]
 asset 722.output.js 93 bytes [emitted] [minimized]
 asset logo.svg 78 bytes [emitted] [from: virtual:logo.svg] (auxiliary name: main)
@@ -725,10 +725,10 @@ chunk (runtime: main) 722.output.js 20 bytes [rendered]
   ./routes/b.js 20 bytes [built] [code generated]
     [exports: default]
     import() ./routes/b.js virtual:routes 2:9-32
-chunk (runtime: main) output.js (main) 1.85 KiB (javascript) 78 bytes (asset) 4.19 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 1.85 KiB (javascript) 78 bytes (asset) 4.22 KiB (runtime) [entry] [rendered]
   > ./example.js main
   dependent modules 482 bytes (javascript) 78 bytes (asset) [dependent] 8 modules
-  runtime modules 4.19 KiB 8 modules
+  runtime modules 4.22 KiB 8 modules
   ./example.js 1.38 KiB [built] [code generated]
     [no exports]
     [no exports used]

@@ -1066,17 +1066,17 @@ url-hints-global:
 
 async-css-preload:
   assets by path *.js 14.5 KiB
-    asset runtime.1b4f10ca.js 11.5 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset runtime.69a88bd5.js 11.5 KiB [emitted] [immutable] [javascript module] (name: runtime)
     asset mid.b131f8a3.chunk.js 1.07 KiB [emitted] [immutable] [javascript module] (name: mid)
-    asset home.6d310c6b.js 1.06 KiB [emitted] [immutable] [javascript module] (name: data-f953a09c-0)
+    asset home.ed8d22ac.js 1.06 KiB [emitted] [immutable] [javascript module] (name: data-f953a09c-0)
     asset styled-route.7b25afbd.chunk.js 871 bytes [emitted] [immutable] [javascript module] (name: styled-route)
   assets by chunk 0 bytes (auxiliary name: styled-route)
     asset 31d6cfe0d16ae931b73c.woff 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff] (auxiliary name: styled-route)
     asset 31d6cfe0d16ae931b73c.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: styled-route)
   asset styled-route.84a7fce8.chunk.css 313 bytes [emitted] [immutable] (name: styled-route)
-  asset home.4b2fb30c.html 218 bytes [emitted] [immutable] (auxiliary name: home)
-  Entrypoint home 11.5 KiB (218 bytes) = runtime.1b4f10ca.js 1 auxiliary asset
-  Entrypoint data-f953a09c-0 12.6 KiB = runtime.1b4f10ca.js 11.5 KiB home.6d310c6b.js 1.06 KiB
+  asset home.43371157.html 218 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 11.5 KiB (218 bytes) = runtime.69a88bd5.js 1 auxiliary asset
+  Entrypoint data-f953a09c-0 12.6 KiB = runtime.69a88bd5.js 11.5 KiB home.ed8d22ac.js 1.06 KiB
   runtime modules 7.4 KiB 10 modules
   cacheable modules 460 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url) 104 bytes (html) 181 bytes (css)
     modules by path ./src/ 460 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url)
@@ -1176,13 +1176,13 @@ object-form:
   object-form (webpack X.X.X) compiled successfully
 
 csp-no-polyfill:
-  asset runtime.d8c80fc3.js 9.33 KiB [emitted] [immutable] [javascript module] (name: runtime)
+  asset runtime.c81a0a4e.js 9.41 KiB [emitted] [immutable] [javascript module] (name: runtime)
   asset home.1138e8e8.js 1.19 KiB [emitted] [immutable] [javascript module] (name: data-9b425bba-0)
   asset src_routes_settings_js.8431b3dc.chunk.js 905 bytes [emitted] [immutable] [javascript module]
-  asset home.6302ea0d.html 218 bytes [emitted] [immutable] (auxiliary name: home)
-  Entrypoint home 9.33 KiB (218 bytes) = runtime.d8c80fc3.js 1 auxiliary asset
-  Entrypoint data-9b425bba-0 10.5 KiB = runtime.d8c80fc3.js 9.33 KiB home.1138e8e8.js 1.19 KiB
-  runtime modules 5.85 KiB 9 modules
+  asset home.a5574a0a.html 218 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 9.41 KiB (218 bytes) = runtime.c81a0a4e.js 1 auxiliary asset
+  Entrypoint data-9b425bba-0 10.6 KiB = runtime.c81a0a4e.js 9.41 KiB home.1138e8e8.js 1.19 KiB
+  runtime modules 5.92 KiB 9 modules
   cacheable modules 98 bytes (html) 362 bytes (javascript)
     data:text/html,<!doctype html><html><head><script src="./src/routes/home.js"></script></head><bod...(truncated) 98 bytes [built] [code generated]
       [exports: default]
@@ -1199,17 +1199,17 @@ csp-no-polyfill:
 
 async-js-css-preload:
   assets by path *.js 15.4 KiB
-    asset runtime.431852ca.js 12.4 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset runtime.9d7c006e.js 12.4 KiB [emitted] [immutable] [javascript module] (name: runtime)
     asset mid.28a1c432.chunk.js 1.07 KiB [emitted] [immutable] [javascript module] (name: mid)
-    asset home.a99bd238.js 1.06 KiB [emitted] [immutable] [javascript module] (name: data-f953a09c-0)
+    asset home.f44b391e.js 1.06 KiB [emitted] [immutable] [javascript module] (name: data-f953a09c-0)
     asset styled-route.7b25afbd.chunk.js 871 bytes [emitted] [immutable] [javascript module] (name: styled-route)
   assets by chunk 0 bytes (auxiliary name: styled-route)
     asset 31d6cfe0d16ae931b73c.woff 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff] (auxiliary name: styled-route)
     asset 31d6cfe0d16ae931b73c.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: styled-route)
   asset styled-route.84a7fce8.chunk.css 313 bytes [emitted] [immutable] (name: styled-route)
-  asset home.45f9810d.html 218 bytes [emitted] [immutable] (auxiliary name: home)
-  Entrypoint home 12.4 KiB (218 bytes) = runtime.431852ca.js 1 auxiliary asset
-  Entrypoint data-f953a09c-0 13.5 KiB = runtime.431852ca.js 12.4 KiB home.a99bd238.js 1.06 KiB
+  asset home.620df4ff.html 218 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 12.4 KiB (218 bytes) = runtime.9d7c006e.js 1 auxiliary asset
+  Entrypoint data-f953a09c-0 13.5 KiB = runtime.9d7c006e.js 12.4 KiB home.f44b391e.js 1.06 KiB
   runtime modules 8.14 KiB 10 modules
   cacheable modules 460 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url) 104 bytes (html) 181 bytes (css)
     modules by path ./src/ 460 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url)

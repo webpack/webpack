@@ -198,7 +198,7 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -220,8 +220,8 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -454,11 +454,11 @@ module.exports = function() {
 ## Unoptimized
 
 ```
-asset output.js 12.5 KiB [emitted] (name: main)
+asset output.js 12.6 KiB [emitted] (name: main)
 asset require_context_templates_sync_recursive_js_.output.js 2.32 KiB [emitted]
-chunk (runtime: main) output.js (main) 1010 bytes (javascript) 5.2 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 1010 bytes (javascript) 5.28 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.2 KiB 8 modules
+  runtime modules 5.28 KiB 8 modules
   dependent modules 617 bytes [dependent] 3 modules
   ./example.js 396 bytes [built] [code generated]
     [used exports unknown]
@@ -476,11 +476,11 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 2.3 KiB [emitted] [minimized] (name: main)
+asset output.js 2.38 KiB [emitted] [minimized] (name: main)
 asset require_context_templates_sync_recursive_js_.output.js 639 bytes [emitted] [minimized]
-chunk (runtime: main) output.js (main) 1010 bytes (javascript) 5.2 KiB (runtime) [entry] [rendered]
+chunk (runtime: main) output.js (main) 1010 bytes (javascript) 5.28 KiB (runtime) [entry] [rendered]
   > ./example.js main
-  runtime modules 5.2 KiB 8 modules
+  runtime modules 5.28 KiB 8 modules
   dependent modules 617 bytes [dependent] 3 modules
   ./example.js 396 bytes [built] [code generated]
     [no exports used]

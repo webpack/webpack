@@ -338,7 +338,7 @@ render(__webpack_require__(/*! ./aPage */ 2));
 /******/ 				var scripts = document.getElementsByTagName("script");
 /******/ 				for(var i = 0; i < scripts.length; i++) {
 /******/ 					var s = scripts[i];
-/******/ 					if(s.getAttribute("src") == url) { script = s; break; }
+/******/ 					if((s.getAttribute("src") == url) && /^(module|(text|application)\/(x-)?(java|ecma)script)?$/i.test(s.type)) { script = s; break; }
 /******/ 				}
 /******/ 			}
 /******/ 			if(!script) {
@@ -360,8 +360,8 @@ render(__webpack_require__(/*! ./aPage */ 2));
 /******/ 				clearTimeout(timeout);
 /******/ 				var doneFns = inProgress[url];
 /******/ 				delete inProgress[url];
-/******/ 				script.parentNode?.removeChild(script);
 /******/ 				doneFns?.forEach((fn) => (fn(event)));
+/******/ 				script.parentNode?.removeChild(script);
 /******/ 				if(prev) return prev(event);
 /******/ 			}
 /******/ 			var timeout = setTimeout(onScriptComplete.bind(0, 0, { type: 'timeout', target: script }), 120000);
@@ -513,13 +513,13 @@ module.exports = function() {
 ## Unoptimized
 
 ```
-asset pageA.bundle.js 11.9 KiB [emitted] (name: pageA)
-asset pageB.bundle.js 11.9 KiB [emitted] (name: pageB)
+asset pageA.bundle.js 12 KiB [emitted] (name: pageA)
+asset pageB.bundle.js 12 KiB [emitted] (name: pageB)
 asset router_js.bundle.js 2.63 KiB [emitted]
 asset aPage.bundle.js 419 bytes [emitted] (name: aPage)
 asset bPage.bundle.js 419 bytes [emitted] (name: bPage)
-Entrypoint pageA 15 KiB = router_js.bundle.js 2.63 KiB aPage.bundle.js 419 bytes pageA.bundle.js 11.9 KiB
-Entrypoint pageB 15 KiB = router_js.bundle.js 2.63 KiB bPage.bundle.js 419 bytes pageB.bundle.js 11.9 KiB
+Entrypoint pageA 15 KiB = router_js.bundle.js 2.63 KiB aPage.bundle.js 419 bytes pageA.bundle.js 12 KiB
+Entrypoint pageB 15 KiB = router_js.bundle.js 2.63 KiB bPage.bundle.js 419 bytes pageB.bundle.js 12 KiB
 chunk (runtime: pageA, pageB) aPage.bundle.js (aPage) 59 bytes [initial] [rendered] reused as split chunk (cache group: default)
   > ./aPage ././ lazy ^\.\/.*Page$ referencedExports: default chunkName: [request] namespace object ./aPage
   > ./aEntry pageA
@@ -538,17 +538,17 @@ chunk (runtime: pageA, pageB) bPage.bundle.js (bPage) 59 bytes [initial] [render
     cjs require ./bPage ./bEntry.js 3:7-25
     cjs self exports reference ./bPage.js 1:0-14
     import() context element ./bPage ././ lazy ^\.\/.*Page$ referencedExports: default chunkName: [request] namespace object ./bPage
-chunk (runtime: pageA) pageA.bundle.js (pageA) 87 bytes (javascript) 6.9 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageA) pageA.bundle.js (pageA) 87 bytes (javascript) 6.98 KiB (runtime) [entry] [rendered]
   > ./aEntry pageA
   > ./router pageA
-  runtime modules 6.9 KiB 10 modules
+  runtime modules 6.98 KiB 10 modules
   ./aEntry.js 87 bytes [built] [code generated]
     [used exports unknown]
     entry ./aEntry pageA
-chunk (runtime: pageB) pageB.bundle.js (pageB) 87 bytes (javascript) 6.9 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageB) pageB.bundle.js (pageB) 87 bytes (javascript) 6.98 KiB (runtime) [entry] [rendered]
   > ./bEntry pageB
   > ./router pageB
-  runtime modules 6.9 KiB 10 modules
+  runtime modules 6.98 KiB 10 modules
   ./bEntry.js 87 bytes [built] [code generated]
     [used exports unknown]
     entry ./bEntry pageB
@@ -568,13 +568,13 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset pageA.bundle.js 2.57 KiB [emitted] [minimized] (name: pageA)
-asset pageB.bundle.js 2.57 KiB [emitted] [minimized] (name: pageB)
+asset pageA.bundle.js 2.64 KiB [emitted] [minimized] (name: pageA)
+asset pageB.bundle.js 2.64 KiB [emitted] [minimized] (name: pageB)
 asset router_js.bundle.js 604 bytes [emitted] [minimized]
 asset aPage.bundle.js 148 bytes [emitted] [minimized] (name: aPage)
 asset bPage.bundle.js 148 bytes [emitted] [minimized] (name: bPage)
-Entrypoint pageA 3.3 KiB = router_js.bundle.js 604 bytes aPage.bundle.js 148 bytes pageA.bundle.js 2.57 KiB
-Entrypoint pageB 3.3 KiB = router_js.bundle.js 604 bytes bPage.bundle.js 148 bytes pageB.bundle.js 2.57 KiB
+Entrypoint pageA 3.37 KiB = router_js.bundle.js 604 bytes aPage.bundle.js 148 bytes pageA.bundle.js 2.64 KiB
+Entrypoint pageB 3.37 KiB = router_js.bundle.js 604 bytes bPage.bundle.js 148 bytes pageB.bundle.js 2.64 KiB
 chunk (runtime: pageA, pageB) aPage.bundle.js (aPage) 59 bytes [initial] [rendered] reused as split chunk (cache group: default)
   > ./aPage ././ lazy ^\.\/.*Page$ referencedExports: default chunkName: [request] namespace object ./aPage
   > ./aEntry pageA
@@ -593,17 +593,17 @@ chunk (runtime: pageA, pageB) bPage.bundle.js (bPage) 59 bytes [initial] [render
     cjs require ./bPage ./bEntry.js 3:7-25
     cjs self exports reference ./bPage.js 1:0-14
     import() context element ./bPage ././ lazy ^\.\/.*Page$ referencedExports: default chunkName: [request] namespace object ./bPage
-chunk (runtime: pageA) pageA.bundle.js (pageA) 87 bytes (javascript) 6.9 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageA) pageA.bundle.js (pageA) 87 bytes (javascript) 6.98 KiB (runtime) [entry] [rendered]
   > ./aEntry pageA
   > ./router pageA
-  runtime modules 6.9 KiB 10 modules
+  runtime modules 6.98 KiB 10 modules
   ./aEntry.js 87 bytes [built] [code generated]
     [no exports used]
     entry ./aEntry pageA
-chunk (runtime: pageB) pageB.bundle.js (pageB) 87 bytes (javascript) 6.9 KiB (runtime) [entry] [rendered]
+chunk (runtime: pageB) pageB.bundle.js (pageB) 87 bytes (javascript) 6.98 KiB (runtime) [entry] [rendered]
   > ./bEntry pageB
   > ./router pageB
-  runtime modules 6.9 KiB 10 modules
+  runtime modules 6.98 KiB 10 modules
   ./bEntry.js 87 bytes [built] [code generated]
     [no exports used]
     entry ./bEntry pageB

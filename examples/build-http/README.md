@@ -89,7 +89,7 @@ webpack X.X.X compiled successfully
 ## Production mode
 
 ```
-asset output.js 12.3 KiB [emitted] [minimized] (name: main)
+asset output.js 12.2 KiB [emitted] [minimized] (name: main)
 orphan modules 30 KiB [orphan] 26 modules
 ./example.js + 25 modules 30.2 KiB [built] [code generated]
   [no exports]
