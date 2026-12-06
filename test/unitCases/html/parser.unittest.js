@@ -8,6 +8,7 @@ const { fixture } = require("../../helpers/fixture");
 // cspell:ignore malignmark menuitem noembed noframes optgroup reparent spacer
 
 /** @import { HtmlAttribute } from "../../../lib/html/syntax-parser" */
+/** @typedef {NonNullable<ReturnType<typeof import("../../../lib/html/syntax-parser").takeParsedTree>>} HtmlTree */
 /** @import { MatComment, MatDoctype, MatDocument, MatElement, MatFragment, MatNode, MatProcessingInstruction, MatText } from "../../helpers/materializeHtmlTree" */
 
 const {
@@ -141,6 +142,74 @@ describe("parseHtml — SourceProcessor", () => {
 		);
 		expect(a).toBe(b);
 		expect(a).toBeGreaterThan(0);
+	});
+
+	it("keeps a processor's tree through later parses until it is taken", () => {
+		const {
+			readParsedTree,
+			takeParsedTree
+		} = require("../../../lib/html/syntax-parser");
+		const anchorSource = fixture(
+			"html",
+			"tokenize-coverage-state-machine-branches-after-attr-value-quoted-on-close-tag"
+		);
+		const iframeSource = fixture(
+			"html",
+			"source-processor-an-empty-value-is-the-bare-name-prints-any-empty-value-as-the-2"
+		);
+		/**
+		 * @param {number} node a node
+		 * @returns {string[]} the names of its elements, in document order
+		 */
+		const names = (node) =>
+			A.children(node).flatMap((child) =>
+				A.type(child) === NodeType.Element
+					? [A.name(child), ...names(child)]
+					: names(child)
+			);
+		const first = new SourceProcessor();
+		const second = new SourceProcessor();
+		const anchorDocument = parseHtmlRefs(anchorSource, 0, {}, first);
+		parseHtmlRefs(anchorSource, 0, {}, first);
+		const iframeDocument = parseHtmlRefs(iframeSource, 0, {}, second);
+		// A run writes the shared tree, after moving the processor's out of it.
+		new SourceProcessor().process(iframeSource);
+		expect(names(parseHtmlRefs(anchorSource))).toContain("a");
+		expect(takeParsedTree(new SourceProcessor())).toBeNull();
+		const firstTree = /** @type {HtmlTree} */ (takeParsedTree(first));
+		const secondTree = /** @type {HtmlTree} */ (takeParsedTree(second));
+		expect(takeParsedTree(first)).toBeNull();
+		readParsedTree(firstTree);
+		expect(names(anchorDocument)).toContain("a");
+		readParsedTree(secondTree);
+		expect(names(iframeDocument)).toContain("iframe");
+		firstTree.release();
+		secondTree.release();
+		secondTree.release();
+		expect(() => readParsedTree(firstTree)).toThrow(/released tree/);
+		expect(takeParsedTree()).toBeNull();
+		parseHtmlRefs(iframeSource);
+		const last = /** @type {HtmlTree} */ (takeParsedTree());
+		/** @type {unknown[]} */
+		const errors = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Element]: () => {
+					for (const call of [
+						() => takeParsedTree(),
+						() => readParsedTree(last)
+					]) {
+						try {
+							call();
+						} catch (error) {
+							errors.push(error);
+						}
+					}
+				}
+			})
+			.process(anchorSource);
+		expect(errors.length).toBeGreaterThan(1);
+		last.release();
 	});
 });
 
@@ -484,7 +553,9 @@ describe("SourceProcessor — streamed walk offsets", () => {
 								);
 							// The outer tree is the one read again once the nested walk is done.
 							outer.push(
-								`${path.source()} in ${A.name(/** @type {number} */ (path.parent))}`
+								`${path.source()} in ${A.name(
+									/** @type {number} */ (path.parent)
+								)}`
 							);
 						},
 						exit: (path) => {

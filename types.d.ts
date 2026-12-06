@@ -1302,7 +1302,7 @@ declare abstract class BasicEvaluatedExpression {
 	 * Set's the expression to a node of a syntax tree, its object made only
 	 * when `expression` is first read.
 	 */
-	setNode(tree: SyntaxTree, node: number): BasicEvaluatedExpression;
+	setNode(tree: JavascriptSyntaxTree, node: number): BasicEvaluatedExpression;
 }
 type BeforeContextResolveData = ContextResolveData & ContextOptions;
 
@@ -6797,12 +6797,12 @@ type CssNodePath<T = number, S = undefined> = Omit<
 	| "fieldCount"
 	| "field"
 	| "textOf"
-	| "state"
 	| "within"
 	| "fieldNamed"
 	| "rangeOf"
 	| "startOf"
 	| "endOf"
+	| "state"
 > & {
 	readonly node: TypedNode<number, T>;
 	readonly state: S;
@@ -7855,6 +7855,19 @@ declare abstract class CssSyntaxPath {
 	 */
 	textOf(part: number, n?: number): null | string;
 }
+
+/**
+ * The node and list columns one parse writes: the stylesheet as typed-array
+ * columns indexed by node id. `T` is the tree being read; a nested run parks
+ * it in a spare beside the parser's (see `swapTrees`).
+ */
+declare abstract class CssSyntaxTree {
+	/**
+	 * Hand the columns back once nothing reads the tree: the next take refills
+	 * `T` with small ones, and large ones are let go.
+	 */
+	release(): void;
+}
 declare interface CssTokenCallbacks {
 	/**
 	 * each token but a comment, as `readToken` fills it; the object is reused, so read it before returning
@@ -8106,6 +8119,11 @@ declare interface CssTransformOptions {
 	 */
 	shortenValues?: boolean;
 }
+
+/**
+ * A CSS `SourceProcessor`, whatever its visitors' state, as the owner of the tree a parse builds
+ */
+declare interface CssTreeOwner {}
 declare interface CssVisitorMap<S = undefined> {
 	"1"?:
 		| VisitorFn<CssNodePath<1, S>>
@@ -13962,12 +13980,12 @@ type HtmlNodePath<T = number, S = undefined> = Omit<
 	| "fieldCount"
 	| "field"
 	| "textOf"
-	| "state"
 	| "within"
 	| "fieldNamed"
 	| "rangeOf"
 	| "startOf"
 	| "endOf"
+	| "state"
 > & {
 	readonly node: TypedNode<number, T>;
 	readonly state: S;
@@ -14245,8 +14263,8 @@ declare interface HtmlParserOptions {
 							| "script"
 							| "css-url"
 							| "stylesheet"
-							| "script-module"
 							| "srcdoc"
+							| "script-module"
 							| "src"
 							| "srcset"
 							| "stylesheet-style"
@@ -15011,6 +15029,19 @@ declare abstract class HtmlSyntaxPath {
 }
 
 /**
+ * The node and attribute columns one parse writes: the document as typed-array
+ * columns indexed by node and attribute id. `T` is the tree being read; a nested
+ * run parks it in a spare beside the parser's (see `swapTrees`).
+ */
+declare abstract class HtmlSyntaxTree {
+	/**
+	 * Hand the tree back once nothing reads it: the next take reuses a small
+	 * one, its source let go, and a large one is let go whole.
+	 */
+	release(): void;
+}
+
+/**
  * A tag to inject into an emitted page as a structured descriptor. Injected
  * verbatim (not re-bundled) at the `injectTo` position.
  */
@@ -15392,6 +15423,11 @@ declare interface HtmlTransformTagsContext {
 	outputName: string;
 	html: string;
 }
+
+/**
+ * An HTML `SourceProcessor`, whatever its visitors' state, as the owner of the tree a parse builds
+ */
+declare interface HtmlTreeOwner {}
 declare interface HtmlVisitorMap<S = undefined> {
 	"1"?:
 		| VisitorFn<HtmlNodePath<1, S>>
@@ -20231,6 +20267,582 @@ declare abstract class JavascriptSyntaxPath {
 }
 
 /**
+ * A JavaScript syntax tree held as a struct of arrays: a node is an integer
+ * id from 1, `0` is no node, and it reads as the CSS and HTML paths do.
+ * @experimental exposed as `webpack.javascript.syntax.parser.SyntaxTree`; unstable API
+ */
+declare class JavascriptSyntaxTree {
+	constructor();
+
+	/**
+	 * Hands the columns back once nothing reads the tree: the next tree reuses
+	 * small ones, and a large one's ArrayBuffers are freed at once, where they
+	 * would otherwise outlast the parse into the work after it.
+	 */
+	release(): void;
+
+	/**
+	 * Forgets every node, keeping the columns for the next tree.
+	 */
+	reset(): void;
+	add(type: number, start: number, end: number): number;
+
+	/**
+	 * Sets one field of a node: a child node, an array of them for a list,
+	 * `0` or null where ESTree has null.
+	 */
+	set(
+		node: number,
+		name: string,
+		value?:
+			| null
+			| string
+			| number
+			| bigint
+			| boolean
+			| RegExp
+			| { cooked?: null | string; raw: string }
+			| (null | number)[]
+	): void;
+
+	/**
+	 * Writes a node from its record, each slot a child node, a list from
+	 * `addList` or a value from `addValue`, `0` or left out for none.
+	 */
+	addNode<T extends string = string>(
+		type: number | TreeTypeCode<T>,
+		start: number,
+		end: number,
+		flags: number,
+		slot0?: null | number,
+		slot1?: null | number,
+		slot2?: null | number,
+		slot3?: null | number
+	): TreeNode<T>;
+
+	/**
+	 * `addNode` for a node whose record holds no slot, as `this`.
+	 */
+	addNode0<T extends string = string>(
+		type: number | TreeTypeCode<T>,
+		start: number,
+		end: number,
+		flags: number
+	): TreeNode<T>;
+
+	/**
+	 * `addNode` for a node whose record holds two slots, as a member
+	 * expression or a call does, written without reading its slot count.
+	 */
+	addNode2<T extends string = string>(
+		type: number | TreeTypeCode<T>,
+		start: number,
+		end: number,
+		flags: number,
+		slot0: number,
+		slot1: number
+	): TreeNode<T>;
+
+	/**
+	 * `addNode` for a literal, its value and raw text written in place, as a
+	 * parse writes one for every string and number.
+	 */
+	addLiteralNode(
+		start: number,
+		end: number,
+		value: TreeValue,
+		raw: string
+	): TreeNode<"Literal">;
+
+	/**
+	 * `addNode` for a node whose record is one value, as an identifier's name.
+	 */
+	addValueNode<T extends string = string>(
+		type: number | TreeTypeCode<T>,
+		start: number,
+		end: number,
+		value: TreeValue
+	): TreeNode<T>;
+	addValue(
+		value?:
+			| null
+			| string
+			| number
+			| bigint
+			| boolean
+			| RegExp
+			| { cooked?: null | string; raw: string }
+	): number;
+	addList(items: number[], count: number): number;
+
+	/**
+	 * Replaces `removeCount` items of a node's list field from `index` with
+	 * `items`, in place where the list shrinks or ends the item column.
+	 */
+	spliceList(
+		node: number,
+		field: number,
+		index: number,
+		removeCount: number,
+		items: number[]
+	): void;
+
+	/**
+	 * Places nodes the editor parsed at one offset of the input, so a node
+	 * written nowhere in it starts and ends where it was put.
+	 */
+	place(first: number, last: number, offset: number): void;
+	get size(): number;
+
+	/**
+	 * Retypes a node whose record the new type reads the same, as an
+	 * expression the parser then reads as a pattern.
+	 */
+	setType(node: number, type: number): void;
+
+	/**
+	 * Retypes a node whose record the new type lays out otherwise, as a `while`
+	 * turned into a `for`: it keeps its id and gets an empty record of the new type.
+	 * @experimental `javascript.syntax` tree; unstable API
+	 */
+	setTypeEmpty(node: number, type: number): void;
+
+	/**
+	 * Sets the slot a node's record holds a part in.
+	 */
+	setPart(part: number, node: number, text: string): void;
+
+	/**
+	 * Writes a parsed node and everything under it, children before their
+	 * parent in source order, as the parser writes; a child already written
+	 * stands as its id.
+	 */
+	addEstree(root: EstreeInput, input?: string, skipUnknown?: boolean): number;
+
+	/**
+	 * Writes a node a plugin built while this tree is read into it, keeping
+	 * the lazy objects already made reading the columns the write may grow.
+	 */
+	appendEstree(object: EstreeInput, input: string): number;
+
+	/**
+	 * Grows the columns once to hold this many more nodes, slots, lists and
+	 * list items, where writing a tree of a known size would double them,
+	 * copying each column every time.
+	 */
+	reserve(nodes: number, slots: number, lists: number, items: number): void;
+
+	/**
+	 * The ESTree object of a node of this tree, the same object each time:
+	 * the lazy one once `lazyEstree` was asked for, else as `toEstreeObject`
+	 * builds it without options.
+	 */
+	estree(
+		node: number
+	):
+		| null
+		| ImportDeclaration
+		| ExportNamedDeclaration
+		| ExportAllDeclaration
+		| ImportExpressionImport
+		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
+		| ArrayExpression
+		| ArrowFunctionExpression
+		| AssignmentExpression
+		| AwaitExpression
+		| BinaryExpression
+		| SimpleCallExpression
+		| NewExpression
+		| ChainExpression
+		| ConditionalExpression
+		| FunctionExpression
+		| LogicalExpression
+		| MemberExpression
+		| MetaProperty
+		| ObjectExpression
+		| SequenceExpression
+		| TaggedTemplateExpression
+		| TemplateLiteral
+		| ThisExpression
+		| UpdateExpression
+		| YieldExpression
+		| FunctionDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
+		| ExpressionStatement
+		| BlockStatement
+		| StaticBlock
+		| EmptyStatement
+		| DebuggerStatement
+		| WithStatement
+		| ReturnStatement
+		| LabeledStatement
+		| BreakStatement
+		| ContinueStatement
+		| IfStatement
+		| SwitchStatement
+		| ThrowStatement
+		| TryStatement
+		| WhileStatement
+		| DoWhileStatement
+		| ForStatement
+		| ForInStatement
+		| ForOfStatement
+		| VariableDeclaration
+		| Super
+		| SwitchCase
+		| TemplateElement
+		| VariableDeclarator;
+
+	/**
+	 * The ESTree object of a node of this tree as `toEstreeObject` builds it,
+	 * the same object for the same options. A long node reads each child from
+	 * the tree when its field is first read: a release copies what they read.
+	 */
+	estreeObject(
+		node: number,
+		options?: EstreeObjectOptions,
+		input?: string
+	):
+		| null
+		| ImportDeclaration
+		| ExportNamedDeclaration
+		| ExportAllDeclaration
+		| ImportExpressionImport
+		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
+		| ArrayExpression
+		| ArrowFunctionExpression
+		| AssignmentExpression
+		| AwaitExpression
+		| BinaryExpression
+		| SimpleCallExpression
+		| NewExpression
+		| ChainExpression
+		| ConditionalExpression
+		| FunctionExpression
+		| LogicalExpression
+		| MemberExpression
+		| MetaProperty
+		| ObjectExpression
+		| SequenceExpression
+		| TaggedTemplateExpression
+		| TemplateLiteral
+		| ThisExpression
+		| UpdateExpression
+		| YieldExpression
+		| FunctionDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
+		| ExpressionStatement
+		| BlockStatement
+		| StaticBlock
+		| EmptyStatement
+		| DebuggerStatement
+		| WithStatement
+		| ReturnStatement
+		| LabeledStatement
+		| BreakStatement
+		| ContinueStatement
+		| IfStatement
+		| SwitchStatement
+		| ThrowStatement
+		| TryStatement
+		| WhileStatement
+		| DoWhileStatement
+		| ForStatement
+		| ForInStatement
+		| ForOfStatement
+		| VariableDeclaration
+		| Super
+		| SwitchCase
+		| TemplateElement
+		| VariableDeclarator;
+
+	/**
+	 * A node's ESTree object, as `estree` makes it: a path's way to an object
+	 * for code that still reads one.
+	 */
+	object(
+		node: number
+	):
+		| null
+		| ImportDeclaration
+		| ExportNamedDeclaration
+		| ExportAllDeclaration
+		| ImportExpressionImport
+		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
+		| ArrayExpression
+		| ArrowFunctionExpression
+		| AssignmentExpression
+		| AwaitExpression
+		| BinaryExpression
+		| SimpleCallExpression
+		| NewExpression
+		| ChainExpression
+		| ConditionalExpression
+		| FunctionExpression
+		| LogicalExpression
+		| MemberExpression
+		| MetaProperty
+		| ObjectExpression
+		| SequenceExpression
+		| TaggedTemplateExpression
+		| TemplateLiteral
+		| ThisExpression
+		| UpdateExpression
+		| YieldExpression
+		| FunctionDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
+		| ExpressionStatement
+		| BlockStatement
+		| StaticBlock
+		| EmptyStatement
+		| DebuggerStatement
+		| WithStatement
+		| ReturnStatement
+		| LabeledStatement
+		| BreakStatement
+		| ContinueStatement
+		| IfStatement
+		| SwitchStatement
+		| ThrowStatement
+		| TryStatement
+		| WhileStatement
+		| DoWhileStatement
+		| ForStatement
+		| ForInStatement
+		| ForOfStatement
+		| VariableDeclaration
+		| Super
+		| SwitchCase
+		| TemplateElement
+		| VariableDeclarator;
+
+	/**
+	 * The lazy ESTree object of a node: it builds a child's object the first
+	 * time its field is read, so a node nothing reads gets none. From then on
+	 * `estree` serves these objects for every node of this tree.
+	 */
+	lazyEstree(
+		node: number
+	):
+		| null
+		| ImportDeclaration
+		| ExportNamedDeclaration
+		| ExportAllDeclaration
+		| ImportExpressionImport
+		| UnaryExpression
+		| AssignmentProperty
+		| Property
+		| CatchClause
+		| ClassDeclaration
+		| ClassExpression
+		| ClassBody
+		| Identifier
+		| SimpleLiteral
+		| RegExpLiteral
+		| BigIntLiteral
+		| ArrayExpression
+		| ArrowFunctionExpression
+		| AssignmentExpression
+		| AwaitExpression
+		| BinaryExpression
+		| SimpleCallExpression
+		| NewExpression
+		| ChainExpression
+		| ConditionalExpression
+		| FunctionExpression
+		| LogicalExpression
+		| MemberExpression
+		| MetaProperty
+		| ObjectExpression
+		| SequenceExpression
+		| TaggedTemplateExpression
+		| TemplateLiteral
+		| ThisExpression
+		| UpdateExpression
+		| YieldExpression
+		| FunctionDeclaration
+		| MethodDefinition
+		| ExportDefaultDeclaration
+		| ImportSpecifier
+		| ImportDefaultSpecifier
+		| ImportNamespaceSpecifier
+		| ExportSpecifier
+		| ObjectPattern
+		| ArrayPattern
+		| RestElement
+		| AssignmentPattern
+		| PrivateIdentifier
+		| Program
+		| PropertyDefinition
+		| SpreadElement
+		| ExpressionStatement
+		| BlockStatement
+		| StaticBlock
+		| EmptyStatement
+		| DebuggerStatement
+		| WithStatement
+		| ReturnStatement
+		| LabeledStatement
+		| BreakStatement
+		| ContinueStatement
+		| IfStatement
+		| SwitchStatement
+		| ThrowStatement
+		| TryStatement
+		| WhileStatement
+		| DoWhileStatement
+		| ForStatement
+		| ForInStatement
+		| ForOfStatement
+		| VariableDeclaration
+		| Super
+		| SwitchCase
+		| TemplateElement
+		| VariableDeclarator;
+
+	/**
+	 * Records that the legacy `assert` keyword opens a declaration's attributes.
+	 */
+	markLegacyAssert(node: number): void;
+	legacyAssert(node: number): boolean;
+
+	/**
+	 * Where the text reads `<!--` as `<`, `!` and `--`, as only a module does;
+	 * a script, the source's text set in one, would read a comment from there.
+	 */
+	htmlOpensAsOperators(): ReadonlyArray<number>;
+
+	/**
+	 * The node a lazy object of this tree stands for, the way back from `lazyEstree`.
+	 */
+	nodeOf(object: NodeEstreeIndex): number;
+
+	/**
+	 * The columns a reader of this tree's nodes keeps reading after the tree is
+	 * released and reused: a release copies them for it, as for a lazy object.
+	 */
+	pinSource(): LazySource;
+
+	/**
+	 * Lets a release skip copying the columns for readers of nodes the text
+	 * parses back to: such a reader parses the text again if it reads later.
+	 */
+	setRebuild(rebuild: () => JavascriptSyntaxTree): void;
+
+	/**
+	 * The source an evaluation of a node reads: unpinned when a rebuild can
+	 * make the node again, so a release copies nothing for it.
+	 */
+	evaluationSource(node: number): LazySource;
+	type(node: number): number;
+	start(node: number): number;
+	end(node: number): number;
+	range(node: number): [number, number];
+	name(node: number): string;
+	value(
+		node: number
+	):
+		| undefined
+		| null
+		| string
+		| number
+		| bigint
+		| boolean
+		| RegExp
+		| { cooked?: null | string; raw: string };
+	fieldCount(field: number, node: number): number;
+
+	/**
+	 * Walks a node and what it holds, each before its children in field order.
+	 */
+	findNode(node: number, test: (node: number) => undefined | boolean): boolean;
+	field(i: number, field: number, node: number): number;
+	flag(flag: number, node: number): boolean;
+
+	/**
+	 * Pushes a node's children in its fields' order, holes left out, for a
+	 * walk that reaches every node without naming each type's fields.
+	 */
+	pushChildren(node: number, out: number[]): void;
+
+	/**
+	 * Writes a node's children as `pushChildren` pushes them, from `at` on, so
+	 * a walk can reuse one list as its stack without resizing it.
+	 */
+	writeChildren(node: number, out: number[], at: number): number;
+	textOf(part: number, node: number): null | string;
+}
+
+/**
  * The JavaScript tokenizer (acorn's `tokenize.js` and `tokencontext.js`): the
  * token state and the methods that read it, which `SyntaxParser` extends.
  */
@@ -20381,6 +20993,11 @@ declare abstract class JavascriptTokenizer {
 	readWord(): void;
 	[Symbol.iterator](): Iterator<Token, Token>;
 }
+
+/**
+ * A JavaScript `SourceProcessor`, whatever its visitors' state, as the owner of the tree a parse builds
+ */
+declare interface JavascriptTreeOwner {}
 declare interface JoinCacheEntry {
 	/**
 	 * cached join function
@@ -21252,7 +21869,7 @@ declare interface LazySource {
 	/**
 	 * parses the same text into a new tree, for a reader after the release
 	 */
-	rebuild?: () => SyntaxTree;
+	rebuild?: () => JavascriptSyntaxTree;
 
 	/**
 	 * the source of that tree, once a reader asked for it
@@ -28787,7 +29404,7 @@ declare interface ParsedTree {
 	/**
 	 * the tree
 	 */
-	tree: SyntaxTree;
+	tree: JavascriptSyntaxTree;
 
 	/**
 	 * its program
@@ -34968,9 +35585,9 @@ type SourceType =
 	| "stylesheet"
 	| "prefetch"
 	| "preload"
+	| "srcdoc"
 	| "script-module"
 	| "modulepreload"
-	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
@@ -34983,9 +35600,9 @@ type SourceTypeOrResolver =
 	| "stylesheet"
 	| "prefetch"
 	| "preload"
+	| "srcdoc"
 	| "script-module"
 	| "modulepreload"
-	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
@@ -36529,582 +37146,6 @@ type SyncWasmModuleBuildMeta = exports.KnownBuildMeta &
 	exports.KnownSyncWasmModuleBuildMeta;
 
 /**
- * A JavaScript syntax tree held as a struct of arrays: a node is an integer
- * id from 1, `0` is no node, and it reads as the CSS and HTML paths do.
- * @experimental exposed as `webpack.javascript.syntax.parser.SyntaxTree`; unstable API
- */
-declare class SyntaxTree {
-	constructor();
-
-	/**
-	 * Hands the columns back once nothing reads the tree: the next tree reuses
-	 * small ones, and a large one's ArrayBuffers are freed at once, where they
-	 * would otherwise outlast the parse into the work after it.
-	 */
-	release(): void;
-
-	/**
-	 * Forgets every node, keeping the columns for the next tree.
-	 */
-	reset(): void;
-	add(type: number, start: number, end: number): number;
-
-	/**
-	 * Sets one field of a node: a child node, an array of them for a list,
-	 * `0` or null where ESTree has null.
-	 */
-	set(
-		node: number,
-		name: string,
-		value?:
-			| null
-			| string
-			| number
-			| bigint
-			| boolean
-			| RegExp
-			| { cooked?: null | string; raw: string }
-			| (null | number)[]
-	): void;
-
-	/**
-	 * Writes a node from its record, each slot a child node, a list from
-	 * `addList` or a value from `addValue`, `0` or left out for none.
-	 */
-	addNode<T extends string = string>(
-		type: number | TreeTypeCode<T>,
-		start: number,
-		end: number,
-		flags: number,
-		slot0?: null | number,
-		slot1?: null | number,
-		slot2?: null | number,
-		slot3?: null | number
-	): TreeNode<T>;
-
-	/**
-	 * `addNode` for a node whose record holds no slot, as `this`.
-	 */
-	addNode0<T extends string = string>(
-		type: number | TreeTypeCode<T>,
-		start: number,
-		end: number,
-		flags: number
-	): TreeNode<T>;
-
-	/**
-	 * `addNode` for a node whose record holds two slots, as a member
-	 * expression or a call does, written without reading its slot count.
-	 */
-	addNode2<T extends string = string>(
-		type: number | TreeTypeCode<T>,
-		start: number,
-		end: number,
-		flags: number,
-		slot0: number,
-		slot1: number
-	): TreeNode<T>;
-
-	/**
-	 * `addNode` for a literal, its value and raw text written in place, as a
-	 * parse writes one for every string and number.
-	 */
-	addLiteralNode(
-		start: number,
-		end: number,
-		value: TreeValue,
-		raw: string
-	): TreeNode<"Literal">;
-
-	/**
-	 * `addNode` for a node whose record is one value, as an identifier's name.
-	 */
-	addValueNode<T extends string = string>(
-		type: number | TreeTypeCode<T>,
-		start: number,
-		end: number,
-		value: TreeValue
-	): TreeNode<T>;
-	addValue(
-		value?:
-			| null
-			| string
-			| number
-			| bigint
-			| boolean
-			| RegExp
-			| { cooked?: null | string; raw: string }
-	): number;
-	addList(items: number[], count: number): number;
-
-	/**
-	 * Replaces `removeCount` items of a node's list field from `index` with
-	 * `items`, in place where the list shrinks or ends the item column.
-	 */
-	spliceList(
-		node: number,
-		field: number,
-		index: number,
-		removeCount: number,
-		items: number[]
-	): void;
-
-	/**
-	 * Places nodes the editor parsed at one offset of the input, so a node
-	 * written nowhere in it starts and ends where it was put.
-	 */
-	place(first: number, last: number, offset: number): void;
-	get size(): number;
-
-	/**
-	 * Retypes a node whose record the new type reads the same, as an
-	 * expression the parser then reads as a pattern.
-	 */
-	setType(node: number, type: number): void;
-
-	/**
-	 * Retypes a node whose record the new type lays out otherwise, as a `while`
-	 * turned into a `for`: it keeps its id and gets an empty record of the new type.
-	 * @experimental `javascript.syntax` tree; unstable API
-	 */
-	setTypeEmpty(node: number, type: number): void;
-
-	/**
-	 * Sets the slot a node's record holds a part in.
-	 */
-	setPart(part: number, node: number, text: string): void;
-
-	/**
-	 * Writes a parsed node and everything under it, children before their
-	 * parent in source order, as the parser writes; a child already written
-	 * stands as its id.
-	 */
-	addEstree(root: EstreeInput, input?: string, skipUnknown?: boolean): number;
-
-	/**
-	 * Writes a node a plugin built while this tree is read into it, keeping
-	 * the lazy objects already made reading the columns the write may grow.
-	 */
-	appendEstree(object: EstreeInput, input: string): number;
-
-	/**
-	 * Grows the columns once to hold this many more nodes, slots, lists and
-	 * list items, where writing a tree of a known size would double them,
-	 * copying each column every time.
-	 */
-	reserve(nodes: number, slots: number, lists: number, items: number): void;
-
-	/**
-	 * The ESTree object of a node of this tree, the same object each time:
-	 * the lazy one once `lazyEstree` was asked for, else as `toEstreeObject`
-	 * builds it without options.
-	 */
-	estree(
-		node: number
-	):
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassDeclaration
-		| ClassExpression
-		| ClassBody
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| FunctionDeclaration
-		| MethodDefinition
-		| ExportDefaultDeclaration
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| PrivateIdentifier
-		| Program
-		| PropertyDefinition
-		| SpreadElement
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| VariableDeclaration
-		| Super
-		| SwitchCase
-		| TemplateElement
-		| VariableDeclarator;
-
-	/**
-	 * The ESTree object of a node of this tree as `toEstreeObject` builds it,
-	 * the same object for the same options. A long node reads each child from
-	 * the tree when its field is first read: a release copies what they read.
-	 */
-	estreeObject(
-		node: number,
-		options?: EstreeObjectOptions,
-		input?: string
-	):
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassDeclaration
-		| ClassExpression
-		| ClassBody
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| FunctionDeclaration
-		| MethodDefinition
-		| ExportDefaultDeclaration
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| PrivateIdentifier
-		| Program
-		| PropertyDefinition
-		| SpreadElement
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| VariableDeclaration
-		| Super
-		| SwitchCase
-		| TemplateElement
-		| VariableDeclarator;
-
-	/**
-	 * A node's ESTree object, as `estree` makes it: a path's way to an object
-	 * for code that still reads one.
-	 */
-	object(
-		node: number
-	):
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassDeclaration
-		| ClassExpression
-		| ClassBody
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| FunctionDeclaration
-		| MethodDefinition
-		| ExportDefaultDeclaration
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| PrivateIdentifier
-		| Program
-		| PropertyDefinition
-		| SpreadElement
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| VariableDeclaration
-		| Super
-		| SwitchCase
-		| TemplateElement
-		| VariableDeclarator;
-
-	/**
-	 * The lazy ESTree object of a node: it builds a child's object the first
-	 * time its field is read, so a node nothing reads gets none. From then on
-	 * `estree` serves these objects for every node of this tree.
-	 */
-	lazyEstree(
-		node: number
-	):
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassDeclaration
-		| ClassExpression
-		| ClassBody
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| FunctionDeclaration
-		| MethodDefinition
-		| ExportDefaultDeclaration
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| PrivateIdentifier
-		| Program
-		| PropertyDefinition
-		| SpreadElement
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| VariableDeclaration
-		| Super
-		| SwitchCase
-		| TemplateElement
-		| VariableDeclarator;
-
-	/**
-	 * Records that the legacy `assert` keyword opens a declaration's attributes.
-	 */
-	markLegacyAssert(node: number): void;
-	legacyAssert(node: number): boolean;
-
-	/**
-	 * Where the text reads `<!--` as `<`, `!` and `--`, as only a module does;
-	 * a script, the source's text set in one, would read a comment from there.
-	 */
-	htmlOpensAsOperators(): ReadonlyArray<number>;
-
-	/**
-	 * The node a lazy object of this tree stands for, the way back from `lazyEstree`.
-	 */
-	nodeOf(object: NodeEstreeIndex): number;
-
-	/**
-	 * The columns a reader of this tree's nodes keeps reading after the tree is
-	 * released and reused: a release copies them for it, as for a lazy object.
-	 */
-	pinSource(): LazySource;
-
-	/**
-	 * Lets a release skip copying the columns for readers of nodes the text
-	 * parses back to: such a reader parses the text again if it reads later.
-	 */
-	setRebuild(rebuild: () => SyntaxTree): void;
-
-	/**
-	 * The source an evaluation of a node reads: unpinned when a rebuild can
-	 * make the node again, so a release copies nothing for it.
-	 */
-	evaluationSource(node: number): LazySource;
-	type(node: number): number;
-	start(node: number): number;
-	end(node: number): number;
-	range(node: number): [number, number];
-	name(node: number): string;
-	value(
-		node: number
-	):
-		| undefined
-		| null
-		| string
-		| number
-		| bigint
-		| boolean
-		| RegExp
-		| { cooked?: null | string; raw: string };
-	fieldCount(field: number, node: number): number;
-
-	/**
-	 * Walks a node and what it holds, each before its children in field order.
-	 */
-	findNode(node: number, test: (node: number) => undefined | boolean): boolean;
-	field(i: number, field: number, node: number): number;
-	flag(flag: number, node: number): boolean;
-
-	/**
-	 * Pushes a node's children in its fields' order, holes left out, for a
-	 * walk that reaches every node without naming each type's fields.
-	 */
-	pushChildren(node: number, out: number[]): void;
-
-	/**
-	 * Writes a node's children as `pushChildren` pushes them, from `at` on, so
-	 * a walk can reuse one list as its stack without resizing it.
-	 */
-	writeChildren(node: number, out: number[], at: number): number;
-	textOf(part: number, node: number): null | string;
-}
-
-/**
  * Defines the synthetic dependency location type used by this module.
  */
 declare interface SyntheticDependencyLocation {
@@ -38019,12 +38060,12 @@ type TypedNodePath<TPath, TNode, P extends NodeParts, T, S = undefined> = Omit<
 	| "fieldCount"
 	| "field"
 	| "textOf"
-	| "state"
 	| "within"
 	| "fieldNamed"
 	| "rangeOf"
 	| "startOf"
 	| "endOf"
+	| "state"
 > & {
 	readonly node: TypedNode<TNode, T>;
 	readonly state: S;
@@ -39056,7 +39097,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 			lazyComments?: CollectedComment[];
 			importPhases?: boolean;
 			moduleFallback?: boolean;
-			syntaxTree?: SyntaxTree;
+			syntaxTree?: JavascriptSyntaxTree;
 			typescript?: boolean;
 			typeRanges?: number[];
 		},
@@ -39672,12 +39713,14 @@ declare interface _functionSyntaxParserFunction_1 {
 	(
 		input: string,
 		pos?: number,
-		options?: JavascriptParseOptions & { parseError?: undefined }
+		options?: JavascriptParseOptions & { parseError?: undefined },
+		processor?: JavascriptTreeOwner
 	): number;
 	(
 		input: string,
 		pos?: number,
-		options?: JavascriptParseOptions
+		options?: JavascriptParseOptions,
+		processor?: JavascriptTreeOwner
 	): undefined | number;
 }
 declare interface _functionSyntaxParserFunction_2 {
@@ -41810,15 +41853,20 @@ declare namespace exports {
 				export let nonASCIIwhitespace: RegExp;
 				export let parseErrorCode: (message: string) => string;
 				export let parseProgram: _functionSyntaxParserFunction_1;
-				export let parsedTree: () => null | SyntaxTree;
+				export let parsedTree: () => null | JavascriptSyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;
-				export let readParsedTree: (tree: SyntaxTree, input: string) => void;
+				export let readParsedTree: (
+					tree: JavascriptSyntaxTree,
+					input: string
+				) => void;
 				export let releaseParserCaches: () => void;
 				export let syntaxTreeOfEstree: (
 					program: NodeEstreeIndex,
 					input: string
-				) => { tree: SyntaxTree; program: number };
-				export let takeParsedTree: () => null | SyntaxTree;
+				) => { tree: JavascriptSyntaxTree; program: number };
+				export let takeParsedTree: (
+					processor?: JavascriptTreeOwner
+				) => null | JavascriptSyntaxTree;
 				export let toEstreeObject: (
 					node: number,
 					options?: EstreeObjectOptions
@@ -41955,7 +42003,7 @@ declare namespace exports {
 					export let coalesce: TokenType;
 				}
 				export let walkSyntaxTree: (
-					tree: SyntaxTree,
+					tree: JavascriptSyntaxTree,
 					program: number,
 					input: string,
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
@@ -41971,7 +42019,7 @@ declare namespace exports {
 					ParserSourceLocation,
 					Position,
 					ScopeLog,
-					SyntaxTree,
+					JavascriptSyntaxTree as SyntaxTree,
 					TokContext,
 					Token,
 					TokenType,
@@ -42002,7 +42050,7 @@ declare namespace exports {
 					text: string,
 					options: JavascriptProcessOptions
 				) => {
-					tree: SyntaxTree;
+					tree: JavascriptSyntaxTree;
 					program: number;
 					text: string;
 					options: NodePrintOptions;
@@ -42501,42 +42549,50 @@ declare namespace exports {
 				export let parseABlocksContents: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => { decls: number[]; rules: number[] };
 				export let parseACommaSeparatedListOfComponentValues: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => number[][];
 				export let parseAComponentValue: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => undefined | number;
 				export let parseADeclaration: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => undefined | number;
 				export let parseAListOfComponentValues: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => number[];
 				export let parseARule: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => undefined | number;
 				export let parseAStylesheet: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => number;
 				export let parseAStylesheetsContents: (
 					input: string | CssTokenizer,
 					pos?: number,
-					options?: CssParseOptions
+					options?: CssParseOptions,
+					processor?: CssTreeOwner
 				) => number[];
 				export let pickTransforms: (
 					options: CssTransformOptions
@@ -42553,12 +42609,16 @@ declare namespace exports {
 					end: number,
 					lit: string
 				) => boolean;
+				export let readParsedTree: (tree: CssSyntaxTree) => void;
 				export let readToken: (
 					input: string,
 					pos: number,
 					out: MutableToken
 				) => undefined | MutableToken;
 				export let skipEscape: (input: string, pos: number) => number;
+				export let takeParsedTree: (
+					processor?: CssTreeOwner
+				) => null | CssSyntaxTree;
 				export let terminateIdentifier: (identifier: string) => string;
 				export let toLowerCaseIfNeeded: (s: string) => string;
 				export let tokenize: (
@@ -42750,7 +42810,8 @@ declare namespace exports {
 				export let parseHtml: (
 					input: string,
 					pos?: number,
-					options?: HtmlParseOptions
+					options?: HtmlParseOptions,
+					processor?: HtmlTreeOwner
 				) => number;
 				export let parseMsapplicationTask: (
 					input: string
@@ -42760,8 +42821,12 @@ declare namespace exports {
 				export let pickTransforms: (
 					options: HtmlTransformOptions
 				) => undefined | HtmlTransformOptions;
+				export let readParsedTree: (tree: HtmlSyntaxTree) => void;
 				export let startsWithAsciiWhitespace: (s: string) => boolean;
 				export let stripAsciiWhitespace: (value: string) => string;
+				export let takeParsedTree: (
+					processor?: HtmlTreeOwner
+				) => null | HtmlSyntaxTree;
 				export let tokenize: (
 					input: string,
 					pos?: number,
