@@ -229,7 +229,7 @@ proves it is done; a phase ends with a milestone that runs.
 | 1.1 | M    | Done: `checkNumbers` in `typecheck.js`: `mixed-types`, `mismatched-types`, `literal-out-of-range`, `condition-not-bool`; overflow left as a divergence                 | it rejects a mixed `i32`/`f64` expression with no conversion   |
 | 1.2 | M    | Done: `compile.js` lowers to basic blocks, Binaryen's Relooper structures them; `instantiate` converts `bool` and `u32` at the boundary; overflow differs, as recorded | `fib`, `gcd` and `isPrime` compile, validate and match Node.js |
 | 1.3 | S    | Done: calls in both directions and recursion; a top-level `const` with a literal is a WebAssembly global; `let` and other values at the top wait for `static`          | a multi-function file compiles and matches                     |
-| 1.4 | S    | `switch` on numbers and string literals, compiled to a jump table                                                                                                      | the tokenizer's character switches compile                     |
+| 1.4 | S    | Done: `switch` on numbers; 3 cases or more within 128 values (or 4 per case) take a `br_table`, others test `===` in order; on strings it moves to 3.1                 | the tokenizer's character switches compile                     |
 
 ### Phase 2: memory and ownership
 
@@ -243,13 +243,13 @@ proves it is done; a phase ends with a milestone that runs.
 
 ### Phase 3: strings and collections
 
-| #   | Size | Step                                                                                    | Done when                                                  |
-| --- | ---- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| 3.1 | M    | Strings: UTF-16 in linear memory, counted; `charCodeAt`, `slice`, `indexOf`, `===`, `+` | the parser's identifier and string scanning compiles       |
-| 3.2 | S    | Strings across the JavaScript boundary: copy in and out                                 | a compiled function takes and returns strings from Node.js |
-| 3.3 | M    | `Array<T>` with `push`, `pop`, indexing, iteration, as owner of its items               | array-heavy tests match Node.js                            |
-| 3.4 | M    | `Map` and `Set`, insertion-ordered, keys by value or by identity                        | the parser's keyword and option tables compile             |
-| 3.5 | S    | `for…of` over arrays, `Map`, `Set` and strings                                          | iteration tests match                                      |
+| #   | Size | Step                                                                                                                 | Done when                                                  |
+| --- | ---- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| 3.1 | M    | Strings: UTF-16 in linear memory, counted; `charCodeAt`, `slice`, `indexOf`, `===`, `+`; `switch` on string literals | the parser's identifier and string scanning compiles       |
+| 3.2 | S    | Strings across the JavaScript boundary: copy in and out                                                              | a compiled function takes and returns strings from Node.js |
+| 3.3 | M    | `Array<T>` with `push`, `pop`, indexing, iteration, as owner of its items                                            | array-heavy tests match Node.js                            |
+| 3.4 | M    | `Map` and `Set`, insertion-ordered, keys by value or by identity                                                     | the parser's keyword and option tables compile             |
+| 3.5 | S    | `for…of` over arrays, `Map`, `Set` and strings                                                                       | iteration tests match                                      |
 
 ### Phase 4: what the parser needs
 
