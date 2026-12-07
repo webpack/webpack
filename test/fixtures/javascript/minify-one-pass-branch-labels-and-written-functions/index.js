@@ -27,6 +27,19 @@ function nested(a) {
 		}
 	} else g(10);
 }
+// A block of a label opening with another label opens with what it holds.
+function deep(a) {
+	if (a) {
+		g(14);
+		x: {
+			y: {
+				g(15);
+				g(16);
+			}
+			g(17);
+		}
+	} else g(18);
+}
 function statement(a) {
 	if (a) {
 		g(11);
@@ -50,6 +63,7 @@ for (var a = 0; a < 2; a++) {
 	last(a);
 	nested(a);
 	statement(a);
+	deep(a);
 	returned(a)();
 	try {
 		thrown(a);
