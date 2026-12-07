@@ -1,10 +1,8 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "switch(x){case\"a\":default:f();break;case 3:g()}switch(x){cas",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"contains": "switch(x){default:f();break;case 3:g()}switch(x){case 1:f();case 2:f()",
+		"presets": ["default"],
+		"why": "known bug: a `switch` whose labels print its cases as two clauses reads its own shape before them, so the `?:` those two print as waits for a second pass"
 	}
 ]
