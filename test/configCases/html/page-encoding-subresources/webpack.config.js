@@ -2,9 +2,21 @@
 
 const fs = require("fs");
 const path = require("path");
+// a global only from Node.js 11
+// eslint-disable-next-line n/prefer-global/text-decoder
+const { TextDecoder } = require("util");
 const webpack = require("../../../../");
 
 /** @import { WebpackPluginInstance, Configuration } from "../../../../" */
+
+// Without a decoder for it, the minifier leaves the ISO-8859-1 page as written.
+const decodesLatin1 = (() => {
+	try {
+		return new TextDecoder("iso-8859-1").encoding === "windows-1252";
+	} catch (_err) {
+		return false;
+	}
+})();
 
 /** @type {WebpackPluginInstance} */
 const copyTest = {
@@ -72,6 +84,7 @@ const config = (minimize) => {
 			}
 		},
 		experiments: { html: true, css: true },
+		ignoreWarnings: decodesLatin1 ? undefined : [/Left as written/],
 		plugins: [copyTest]
 	};
 };
