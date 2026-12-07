@@ -158,8 +158,9 @@ until it is assigned, so a read before that is E0381, and the program still
 reads `undefined`. Its first assignment is no reassignment, so `let x; if (a)
 x = 1; else x = 2;` needs no `@mut`; a second one is E0384. A value that may
 stay unset is Rust's `Option`: `let x = undefined;`, or `let x;` under a
-`@type` that allows `undefined`; either starts as `None`, so setting it later is
-a reassignment.
+`@type` that allows `undefined`, followed through imports and optional
+properties (`Entry["trace"]` for a `@property {string=} trace`); either starts
+as `None`, so setting it later is a reassignment.
 
 **Overrides.** A class's methods are Rust's `impl` of a trait its base class
 declares: an override takes `this` and each parameter as the method it
@@ -168,9 +169,11 @@ taken by value where the base says `@borrow`, is E0053, reported where the
 override is written, whether it ran or not.
 
 **Exhaustive `switch`.** A `switch` on a name whose JSDoc declares a union of
-string literals — `@param {"read" | "write"} mode`, `/** @type {…} */`, or a
-`@typedef` in the same file — is Rust's `match`: with no `default`, a member
-no case handles is E0004, whether it ran or not.
+string literals — `@param {"read" | "write"} mode`, `/** @type {…} */`, a
+`@typedef` in the same file or one it imports, or a property of one such as
+`Job["mode"]` — is Rust's `match`: with no `default`, a member no case handles
+is E0004, whether it ran or not. `types.js` follows each `@typedef`, `@import`,
+`import("…")` and indexed type to the union it stands for.
 
 **Unneeded `mut`.** A `@mut` binding nothing needed it for is a warning, as
 rustc's `unused_mut`: a reassignment, a write through it, passing it on, or a

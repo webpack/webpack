@@ -4,6 +4,8 @@
 // string literals its JSDoc declares, with no `default`, must have a case for
 // each member, whether it runs or not.
 
+/** @import { Job, Operation } from "./types" */
+
 /** @typedef {"module" | "chunk" | "asset"} Kind */
 
 /**
@@ -47,8 +49,38 @@ const isCode = (kind) => {
 	}
 };
 
+/**
+ * @param {Operation} operation a union imported from another file
+ * @returns {number} its cost
+ */
+const cost = (operation) => {
+	switch (operation) {
+		case "stat":
+			return 1;
+		case "read":
+			return 2;
+	}
+	return 0;
+};
+
+/**
+ * @param {Job["operation"]} operation a property of an imported type
+ * @returns {boolean} whether it reads the file
+ */
+const reads = (operation) => {
+	switch (operation) {
+		case "read":
+			return true;
+		case "watch":
+			return false;
+	}
+	return false;
+};
+
 module.exports.run = () => {
 	weigh("module");
 	flag("read");
 	isCode("chunk");
+	cost("stat");
+	reads("read");
 };

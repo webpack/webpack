@@ -3766,9 +3766,7 @@ const formatAudit = (result) => {
 					: "object"
 		);
 		const preposition = total.noun === "parameter" ? "in" : "at";
-		const entries = `${total.entries} ${total.noun}${
-			total.entries === 1 ? "" : "s"
-		}`;
+		const entries = plural(total.entries, total.noun);
 		const codes = [...total.codes].sort().map((code) => `[${code}]`);
 		lines.push(
 			`${[rule, ...codes].join(" ")}: ${objects} ${preposition} ${entries}`
@@ -3988,7 +3986,8 @@ const rustCodesOf = (result) => {
  * @param {string} noun what, singular
  * @returns {string} `1 object`, `3 objects`
  */
-const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
+const plural = (count, noun) =>
+	`${count} ${noun}${count === 1 ? "" : /(?:s|x|z|ch|sh)$/.test(noun) ? "es" : "s"}`;
 
 /**
  * @param {Violation} violation what broke
