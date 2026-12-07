@@ -23,12 +23,6 @@ const filter = process.env.LEAK_CASES
 	? new RegExp(process.env.LEAK_CASES)
 	: null;
 
-// `LEAK_SHARD=<index>/<count>` runs every `count`th case, from `index`: dealt by
-// case, not category, as one category can take most of the run.
-const [shardIndex, shardCount] = (process.env.LEAK_SHARD || "1/1")
-	.split("/")
-	.map(Number);
-
 /**
  * @param {[string, string[]][]} groups each reason, with the cases it explains
  * @returns {Map<string, string>} each case's reason, by `category/name`
@@ -103,7 +97,7 @@ const SKIPPED = byCase([
 		["chunk-graph/available-modules"]
 	],
 	[
-		"reads a manifest another case writes, which may run on another shard",
+		"reads a manifest another case writes, so it fails when run without that case",
 		[
 			"dll-plugin-entry/1-use-dll",
 			"dll-plugin-entry/2-error-non-entry",
@@ -150,7 +144,8 @@ const collect = async (refs) => {
 		// build started but never waited for still holds it until it completes.
 		await /** @type {Promise<void>} */ (
 			new Promise((resolve) => {
-				setTimeout(resolve, 50);
+				if (round === 0) setImmediate(resolve);
+				else setTimeout(resolve, 50);
 			})
 		);
 		/** @type {() => void} */ (global.gc)();
@@ -317,8 +312,6 @@ describe("LeakConfigCases", () => {
 
 		return;
 	}
-	// `describe` runs its callback at once, so the cases are dealt in this order
-	const dealt = { count: 0 };
 	for (const category of fs.readdirSync(casesPath).sort()) {
 		const categoryDirectory = path.join(casesPath, category);
 		if (!fs.statSync(categoryDirectory).isDirectory()) continue;
@@ -330,7 +323,6 @@ describe("LeakConfigCases", () => {
 				if (!fs.existsSync(path.join(testDirectory, "webpack.config.js"))) {
 					continue;
 				}
-				if (dealt.count++ % shardCount !== shardIndex - 1) continue;
 				if (filter && !filter.test(name)) continue;
 				if (SKIPPED.has(name)) continue;
 				const filterPath = path.join(testDirectory, "test.filter.js");
