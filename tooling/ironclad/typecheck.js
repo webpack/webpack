@@ -15,7 +15,7 @@ const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const types = require("./types");
 
-const { Field, NodeType, parseProgram } = syntax.parser;
+const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
 const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /** @import { CollectedComment as Comment, JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
@@ -175,4 +175,139 @@ const declarationTypes = (code, filename) => {
 		.map(({ start: _start, ...declaration }) => declaration);
 };
 
-module.exports = { declarationTypes };
+/**
+ * @typedef {object} Problem
+ * @property {string} rule the broken rule's id, as `SUBSET.md` names it
+ * @property {number} line where, 1-based
+ * @property {number} column where, 1-based
+ * @property {string} message what is wrong
+ */
+
+// Each rule `checkSubset` enforces, by id, with the message it reports.
+const RULES = {
+	"typed-parameter": "a parameter needs a `@param` type",
+	"typed-return":
+		"a function needs a `@returns` type, `void` when it returns nothing",
+	"no-var": "`var` is function-scoped; declare it with `let` or `const`",
+	"strict-equality": "`==` and `!=` convert their operands; use `===` or `!==`",
+	"no-for-in":
+		"`for…in` walks the prototype chain; iterate `Object.keys` or a `Map`",
+	"no-with": "`with` makes names resolve at run time",
+	"no-delete":
+		"`delete` changes an object's layout; set the field to `undefined`",
+	"no-arguments": "`arguments` has no fixed type; use a rest parameter",
+	"no-eval": "code built at run time cannot be compiled ahead",
+	"no-this": "`this` outside a class method has no type",
+	"no-accessor":
+		"a getter or setter runs code where a field is read or written",
+	"no-proxy": "a `Proxy` runs code on every access"
+};
+
+/** @typedef {keyof typeof RULES} Rule */
+
+/**
+ * @param {JavascriptPath} site path at an identifier
+ * @returns {boolean} whether it names a property, not a binding
+ */
+const isPropertyName = (site) => {
+	const parent = site.parent;
+	if (parent === null || site.flag(Flag.computed, parent)) return false;
+	const type = site.type(parent);
+	if (type === NodeType.MemberExpression) {
+		return site.field(0, Field.property, parent) === site.node;
+	}
+	return (
+		(type === NodeType.Property || type === NodeType.MethodDefinition) &&
+		site.field(0, Field.key, parent) === site.node
+	);
+};
+
+/**
+ * @param {string} code a JavaScript file's source
+ * @param {string} filename its absolute path, to follow `@import` from
+ * @returns {Problem[]} each place it breaks a rule of ironclad's subset, in source order
+ */
+const checkSubset = (code, filename) => {
+	const locations = new LocConverter(code, "javascript");
+	/** @type {Problem[]} */
+	const problems = [];
+
+	/**
+	 * @param {Rule} rule the broken rule
+	 * @param {number} start where
+	 */
+	const report = (rule, start) => {
+		const { line, column } = locations.get(start);
+		problems.push({ rule, line, column: column + 1, message: RULES[rule] });
+	};
+
+	for (const declaration of declarationTypes(code, filename)) {
+		if (declaration.written !== null || declaration.kind === "variable") {
+			continue;
+		}
+		/** @type {Rule} */
+		const rule =
+			declaration.kind === "parameter" ? "typed-parameter" : "typed-return";
+		const { line, column } = declaration;
+		problems.push({ rule, line, column, message: RULES[rule] });
+	}
+
+	/**
+	 * @param {JavascriptPath} site path at a call or `new`
+	 */
+	const checkCallee = (site) => {
+		const callee = site.field(0, Field.callee, site.node);
+		if (site.type(callee) !== NodeType.Identifier) return;
+		const name = site.name(callee);
+		if (name === "eval" || name === "Function") report("no-eval", site.start());
+		if (name === "Proxy" && site.type() === NodeType.NewExpression) {
+			report("no-proxy", site.start());
+		}
+	};
+
+	/**
+	 * @param {JavascriptPath} site path at a property or method
+	 */
+	const checkAccessor = (site) => {
+		const kind = site.textOf(Part.kind);
+		if (kind === "get" || kind === "set") report("no-accessor", site.start());
+	};
+
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.VariableDeclaration]: (site) => {
+				if (site.textOf(Part.kind) === "var") report("no-var", site.start());
+			},
+			[NodeType.BinaryExpression]: (site) => {
+				const operator = site.textOf(Part.operator);
+				if (operator === "==" || operator === "!=") {
+					report("strict-equality", site.start());
+				}
+			},
+			[NodeType.ForInStatement]: (site) => report("no-for-in", site.start()),
+			[NodeType.WithStatement]: (site) => report("no-with", site.start()),
+			[NodeType.UnaryExpression]: (site) => {
+				if (site.textOf(Part.operator) === "delete") {
+					report("no-delete", site.start());
+				}
+			},
+			[NodeType.Identifier]: (site) => {
+				if (site.name() === "arguments" && !isPropertyName(site)) {
+					report("no-arguments", site.start());
+				}
+			},
+			[NodeType.CallExpression]: checkCallee,
+			[NodeType.NewExpression]: checkCallee,
+			[NodeType.ThisExpression]: (site) => {
+				if (!site.within(NodeType.MethodDefinition)) {
+					report("no-this", site.start());
+				}
+			},
+			[NodeType.Property]: checkAccessor,
+			[NodeType.MethodDefinition]: checkAccessor
+		})
+		.process(code, { sourceType: "script" });
+	return problems.sort((a, b) => a.line - b.line || a.column - b.column);
+};
+
+module.exports = { RULES, checkSubset, declarationTypes };

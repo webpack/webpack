@@ -1116,3 +1116,69 @@ describe("ironclad/compare", () => {
 		);
 	});
 });
+
+describe("ironclad/subset", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const { RULES, checkSubset } = require("../../../tooling/ironclad/typecheck");
+
+	const FIXTURE = path.join(
+		__dirname,
+		"../../fixtures/ironclad-subset/index.js"
+	);
+
+	/**
+	 * @param {string} code a source
+	 * @returns {string[]} each problem as `line:column rule`
+	 */
+	const check = (code) =>
+		checkSubset(code, FIXTURE).map(
+			({ line, column, rule }) => `${line}:${column} ${rule}`
+		);
+
+	it("reports each rule the fixture breaks, where it breaks it", () => {
+		expect(check(fs.readFileSync(FIXTURE, "utf8"))).toEqual([
+			"13:10 typed-return",
+			"13:18 typed-parameter",
+			"23:2 no-var",
+			"24:6 strict-equality",
+			"24:20 strict-equality",
+			"25:2 no-for-in",
+			"26:2 no-delete",
+			"27:11 no-arguments",
+			"28:2 no-eval",
+			"29:2 no-eval",
+			"30:2 no-proxy",
+			"31:2 no-this",
+			"35:2 no-accessor",
+			"48:2 no-accessor"
+		]);
+	});
+
+	it("reports with, which strict mode cannot parse", () => {
+		expect(check("with (Math) max(1, 2);")).toEqual(["1:1 no-with"]);
+	});
+
+	it("tells the arguments binding from a property named arguments", () => {
+		expect(
+			check(
+				"function f() { return [{ arguments: 1 }, { arguments() {} }, arguments]; }"
+			).filter((problem) => problem.endsWith("no-arguments"))
+		).toEqual(["1:62 no-arguments"]);
+	});
+
+	it("reports nothing on a program in the subset", () => {
+		const gcd = path.join(__dirname, "../../fixtures/ironclad-programs/gcd.js");
+		expect(checkSubset(fs.readFileSync(gcd, "utf8"), gcd)).toEqual([]);
+	});
+
+	it("documents every rule it reports in SUBSET.md", () => {
+		const subset = fs.readFileSync(
+			path.join(__dirname, "../../../tooling/ironclad/SUBSET.md"),
+			"utf8"
+		);
+		for (const rule of Object.keys(RULES)) {
+			expect(subset).toContain(`| \`${rule}\``);
+		}
+	});
+});
