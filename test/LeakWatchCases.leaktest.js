@@ -216,6 +216,8 @@ const watchSteps = async (
 		}
 	};
 
+	let heldPrevious = 0;
+	let closed = false;
 	try {
 		// a hook that throws ends the build, the case's subject in some steps
 		const watching = compiler.watch({ aggregateTimeout: 50 }, () => {});
@@ -242,14 +244,21 @@ const watchSteps = async (
 		const previous = perChild.flatMap((compilations) =>
 			compilations.slice(0, -1)
 		);
-		const heldPrevious = await collect(previous);
+		heldPrevious = await collect(previous);
 		if (heldPrevious > 0) snapshot(`${name}-rebuild`);
-		return { heldPrevious, all };
 	} finally {
 		// closing waits for a running build, so one that never ends fails the case
 		// with its own error rather than Jest's timeout
-		await Promise.race([close(compiler), delay(BUILD_TIMEOUT)]);
+		closed = await Promise.race([
+			close(compiler).then(() => true),
+			delay(BUILD_TIMEOUT).then(() => false)
+		]);
 	}
+	// reached only without a build error, which would explain the close instead
+	if (!closed) {
+		throw new Error(`The compiler did not close within ${BUILD_TIMEOUT}ms`);
+	}
+	return { heldPrevious, all };
 };
 
 /**
