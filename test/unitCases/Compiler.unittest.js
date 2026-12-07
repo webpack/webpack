@@ -362,6 +362,52 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should keep an immutable asset when writing it fails on opening it", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: {
+				path: "/directory",
+				filename: "bundle.js",
+				compareBeforeEmit: false
+			},
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const volume = new Volume();
+		const outputFileSystem = createFsFromVolume(volume);
+		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
+		const writeFile =
+			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+				/** @type {unknown} */ (outputFileSystem.writeFile)
+			);
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ ({
+					...outputFileSystem,
+					/** @type {typeof writeFile} */
+					writeFile: (file, data, callback) => {
+						if (file !== "/directory/stamped.txt") {
+							return writeFile(file, data, callback);
+						}
+						// as a read-only file does: it fails before anything is written
+						callback(
+							Object.assign(new Error("permission denied"), { code: "EACCES" })
+						);
+					}
+				})
+			);
+		compiler.run((err) => {
+			expect(/** @type {Error} */ (err).message).toBe("permission denied");
+			expect(
+				outputFileSystem.readFileSync("/directory/stamped.txt", "utf8")
+			).toBe("stamped");
+			done();
+		});
+	});
+
 	it("should keep an immutable asset whose file is on disk", (done) => {
 		const webpack = require("../..");
 
