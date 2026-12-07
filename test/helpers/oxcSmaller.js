@@ -107,7 +107,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: reduce_vars/unsafe_evaluate_side_effect_free_2",
 			"terser compress: reduce_vars/variables_collision_in_immediately_invoked_func",
 			"terser compress: sequences/side_effects_cascade_3",
-			"terser compress: switch/collapse_same_branches_as_default_not_in_a_row",
 			"terser compress: switch/issue_445",
 			"terser compress: typescript/typescript_disabled_call_type_parameters_are_valid_js"
 		]

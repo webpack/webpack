@@ -127,17 +127,17 @@ function nested(list){outer:inner:break outer;first:{second:{list.push("block");
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function nested(list){list.push("block");return list}function body(list){let count=0;while(count++<2);for(let item of list);return count}function kept(list){outer:{if(list.length)break outer;list.push("inner"),console.log(list.length)}return list}console.log(nested([]),body([1,2]),kept([]),kept([0]));
+function nested(list){return list.push("block"),list}function body(list){let count=0;while(count++<2);for(let item of list);return count}function kept(list){outer:{if(list.length)break outer;list.push("inner"),console.log(list.length)}return list}console.log(nested([]),body([1,2]),kept([]),kept([0]));
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function nested(t){t.push("block");return t}function body(t){let e=0;while(e++<2);for(let e of t);return e}function kept(t){t:{if(t.length)break t;t.push("inner"),console.log(t.length)}return t}console.log(nested([]),body([1,2]),kept([]),kept([0]));
+function nested(t){return t.push("block"),t}function body(t){let e=0;while(e++<2);for(let e of t);return e}function kept(t){t:{if(t.length)break t;t.push("inner"),console.log(t.length)}return t}console.log(nested([]),body([1,2]),kept([]),kept([0]));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function nested(list){list.push("block");return list}function body(list){let count=0;while(count++<2);for(let item of list);return count}function kept(list){outer:{if(list.length)break outer;list.push("inner"),console.log(list.length)}return list}console.log(nested([]),body([1,2]),kept([]),kept([0]));
+function nested(list){return list.push("block"),list}function body(list){let count=0;while(count++<2);for(let item of list);return count}function kept(list){outer:{if(list.length)break outer;list.push("inner"),console.log(list.length)}return list}console.log(nested([]),body([1,2]),kept([]),kept([0]));
 ```

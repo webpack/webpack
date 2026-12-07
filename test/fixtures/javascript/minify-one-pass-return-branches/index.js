@@ -38,7 +38,7 @@ function opens(a) {
 	}
 	return g(15);
 }
-// A label, or a string read as no directive, keeps the block apart.
+// A label dropped joins the one expression it holds into the `return`.
 function labeled(a) {
 	if (a) {
 		label: g(19);
@@ -46,6 +46,7 @@ function labeled(a) {
 	}
 	return g(21);
 }
+// A string read as no directive keeps the block apart.
 function strings(a) {
 	if (a) {
 		"x" + "y";

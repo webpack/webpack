@@ -64,5 +64,5 @@ function x(){if(c){k();return 1}else{h();return 2}}function y(){if(c){k();return
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-function x(){if(c)return k(),1;return h(),2}function y(){if(c)return k(),function(){if(a)b()};if(d)return k(),3;g()}
+function x(){return c?(k(),1):(h(),2)}function y(){if(c)return k(),function(){if(a)b()};if(d)return k(),3;g()}
 ```
