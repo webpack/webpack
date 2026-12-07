@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ",r=\"(W)\".replace(\"W\",a);g(RegExp(\"^\"+r+n+\"$\"),a,\"\\\\.\");",
+		"contains": "\"+\"(W)\".replace(\"W\",a)+n+\"$\"),a,\"\\\\.\");",
 		"presets": [
 			"default"
 		],
