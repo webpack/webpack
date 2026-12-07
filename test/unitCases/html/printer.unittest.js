@@ -1118,6 +1118,20 @@ describe("htmlMinify — a page in another encoding", () => {
 		]);
 	});
 
+	it.each([
+		// ASCII, so its bytes read back, but each reference to ESC would be an escape
+		["-5", "an ISO-2022-JP page referring to ESC"],
+		// a NUL is read as U+FFFD, which a script would hold as a reference
+		["-6", "a page holding a NUL"]
+	])("leaves %s, %s, as written", async (name) => {
+		const source = page(name);
+		const result = await htmlMinify({ "page.html": source });
+		expect(result.code).toBe(source);
+		expect(result.warnings).toEqual([
+			expect.stringMatching(/^Left as written/)
+		]);
+	});
+
 	it("leaves text that is not one character per byte as written", async () => {
 		const source = page("-4");
 		const result = await htmlMinify({ "page.html": source });
