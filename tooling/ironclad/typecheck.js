@@ -200,7 +200,13 @@ const RULES = {
 	"no-this": "`this` outside a class method has no type",
 	"no-accessor":
 		"a getter or setter runs code where a field is read or written",
-	"no-proxy": "a `Proxy` runs code on every access"
+	"no-proxy": "a `Proxy` runs code on every access",
+	"mixed-types":
+		"both operands of an operator need one type; convert one first",
+	"mismatched-types":
+		"a value assigned, passed or returned needs its target's type",
+	"literal-out-of-range": "a literal needs to fit in its type",
+	"condition-not-bool": "a condition needs to be a `bool`; compare explicitly"
 };
 
 /** @typedef {keyof typeof RULES} Rule */
@@ -220,6 +226,625 @@ const isPropertyName = (site) => {
 		(type === NodeType.Property || type === NodeType.MethodDefinition) &&
 		site.field(0, Field.key, parent) === site.node
 	);
+};
+
+/**
+ * @typedef {object} Typed
+ * @property {string | null} type its type (`i32`, `f64`, `bool`, …), `null` when not known
+ * @property {number | bigint | null} literal its value, when it is a number literal
+ * @property {boolean} float whether that literal is written with a fraction or an exponent
+ */
+
+/**
+ * @typedef {object} Signature
+ * @property {(string | null)[]} parameters each parameter's type
+ * @property {string | null} returns its return type
+ */
+
+/** @type {Typed} */
+const UNKNOWN = { type: null, literal: null, float: false };
+
+// Integer types that hold a JavaScript number, by their range.
+/** @type {Map<string, [number, number]>} */
+const SMALL_INTEGERS = new Map([
+	["i8", [-128, 127]],
+	["i16", [-32768, 32767]],
+	["i32", [-2147483648, 2147483647]],
+	["u8", [0, 255]],
+	["u16", [0, 65535]],
+	["u32", [0, 4294967295]]
+]);
+
+// Integer types that hold a JavaScript bigint, by their range.
+/** @type {Map<string, [bigint, bigint]>} */
+const BIG_INTEGERS = new Map([
+	["i64", [-(BigInt(2) ** BigInt(63)), BigInt(2) ** BigInt(63) - BigInt(1)]],
+	["u64", [BigInt(0), BigInt(2) ** BigInt(64) - BigInt(1)]]
+]);
+
+// Which types each type widens to with no loss, so with no conversion written.
+/** @type {Map<string, string[]>} */
+const WIDENS_TO = new Map([
+	["i8", ["i16", "i32", "f32", "f64"]],
+	["u8", ["i16", "u16", "i32", "u32", "f32", "f64"]],
+	["i16", ["i32", "f32", "f64"]],
+	["u16", ["i32", "u32", "f32", "f64"]],
+	["i32", ["f64"]],
+	["u32", ["f64"]],
+	["f32", ["f64"]]
+]);
+
+// Operators whose result is a `bool` from two operands of one type.
+const COMPARISONS = new Set(["<", ">", "<=", ">=", "===", "!==", "==", "!="]);
+
+// Operators that convert both operands to `i32` and give an `i32`.
+const BITWISE = new Set(["|", "&", "^", "<<", ">>"]);
+
+/**
+ * @param {string | null} written a JSDoc type
+ * @param {string} filename the file it is written in
+ * @returns {string | null} the type the checker reads it as
+ */
+const valueType = (written, filename) => {
+	if (written === null) return null;
+	const type = types.numberType(written, filename);
+	if (type === "isize") return "i32";
+	if (type === "usize") return "u32";
+	if (type !== null) return type;
+	const trimmed = written.trim();
+	return trimmed === "boolean" ? "bool" : trimmed === "void" ? "void" : null;
+};
+
+/**
+ * @param {string} target a type
+ * @param {Typed} value a value
+ * @returns {boolean} whether the value can be written where the type is expected
+ */
+const fits = (target, value) => {
+	const { literal } = value;
+	if (literal !== null) {
+		const big = BIG_INTEGERS.get(target);
+		if (big !== undefined) {
+			return (
+				typeof literal === "bigint" && literal >= big[0] && literal <= big[1]
+			);
+		}
+		if (typeof literal === "bigint") return false;
+		const small = SMALL_INTEGERS.get(target);
+		if (small !== undefined) {
+			return (
+				!value.float &&
+				Number.isInteger(literal) &&
+				literal >= small[0] &&
+				literal <= small[1]
+			);
+		}
+		if (target === "f32") return Math.fround(literal) === literal;
+		return target === "f64";
+	}
+	if (value.type === target) return true;
+	const wider = WIDENS_TO.get(/** @type {string} */ (value.type));
+	return wider !== undefined && wider.includes(target);
+};
+
+/**
+ * @param {string} target a number type
+ * @param {Typed} value a literal
+ * @returns {boolean} whether the literal is of the type's kind (integer, bigint, float), so only its value is wrong
+ */
+const sameKind = (target, value) =>
+	BIG_INTEGERS.has(target)
+		? typeof value.literal === "bigint"
+		: SMALL_INTEGERS.has(target)
+			? typeof value.literal === "number" && !value.float
+			: typeof value.literal === "number";
+
+/**
+ * @param {Typed} value a value
+ * @returns {string} how a message names its type
+ */
+const describe = (value) =>
+	value.literal !== null ? `\`${value.literal}\`` : `\`${value.type}\``;
+
+/**
+ * Checks the number rules in every typed function: each expression's type is
+ * inferred and checked where operands meet and where a value is stored.
+ * @param {string} code a JavaScript file's source
+ * @param {string} filename its absolute path, to follow `@import` from
+ * @returns {Problem[]} each place it breaks a number rule
+ */
+const checkNumbers = (code, filename) => {
+	/** @type {Comment[]} */
+	const comments = [];
+	parseProgram(code, 0, { sourceType: "script", comments });
+	const locations = new LocConverter(code, "javascript");
+	/** @type {Problem[]} */
+	const problems = [];
+	/** @type {Map<string, Signature>} */
+	const signatures = new Map();
+
+	/**
+	 * @param {Rule} rule the broken rule
+	 * @param {number} start where
+	 * @param {string} message what is wrong
+	 */
+	const report = (rule, start, message) => {
+		const { line, column } = locations.get(start);
+		problems.push({ rule, line, column: column + 1, message });
+	};
+
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} fn a function node
+	 * @param {string} doc its JSDoc
+	 * @returns {{ names: string[], signature: Signature }} its parameters' names and its signature
+	 */
+	const signatureOf = (site, fn, doc) => {
+		/** @type {string[]} */
+		const names = [];
+		/** @type {(string | null)[]} */
+		const parameters = [];
+		const count = site.fieldCount(Field.params, fn);
+		for (let i = 0; i < count; i++) {
+			const parameter = site.field(i, Field.params, fn);
+			const name =
+				site.type(parameter) === NodeType.Identifier
+					? site.name(parameter)
+					: "";
+			names.push(name);
+			parameters.push(
+				name ? valueType(parameterType(doc, name), filename) : null
+			);
+		}
+		const returns = valueType(
+			types.tagType(doc, "returns") || types.tagType(doc, "return"),
+			filename
+		);
+		return { names, signature: { parameters, returns } };
+	};
+
+	/**
+	 * @param {(site: JavascriptPath, fn: number, name: string, doc: string) => void} visit called with each function a file declares at its top level
+	 */
+	const eachFunction = (visit) => {
+		new JavascriptSourceProcessor()
+			.use({
+				[NodeType.FunctionDeclaration]: (site) => {
+					const id = site.field(0, Field.id, site.node);
+					visit(
+						site,
+						site.node,
+						site.name(id),
+						docBefore(code, comments, site.start())
+					);
+				},
+				[NodeType.VariableDeclaration]: (site) => {
+					if (site.fieldCount(Field.declarations, site.node) !== 1) return;
+					const declarator = site.field(0, Field.declarations, site.node);
+					const id = site.field(0, Field.id, declarator);
+					const init = site.field(0, Field.init, declarator);
+					if (
+						site.type(id) !== NodeType.Identifier ||
+						init === 0 ||
+						(site.type(init) !== NodeType.ArrowFunctionExpression &&
+							site.type(init) !== NodeType.FunctionExpression)
+					) {
+						return;
+					}
+					visit(
+						site,
+						init,
+						site.name(id),
+						docBefore(code, comments, site.start())
+					);
+				}
+			})
+			.process(code, { sourceType: "script" });
+	};
+
+	eachFunction((site, fn, name, doc) => {
+		signatures.set(name, signatureOf(site, fn, doc).signature);
+	});
+
+	eachFunction((site, fn, _name, doc) => {
+		const { names, signature } = signatureOf(site, fn, doc);
+		/** @type {Map<string, string | null>[]} */
+		const scopes = [
+			new Map(names.map((name, i) => [name, signature.parameters[i]]))
+		];
+
+		/**
+		 * @param {string} name a binding
+		 * @returns {string | null} its type
+		 */
+		const lookup = (name) => {
+			for (let i = scopes.length - 1; i >= 0; i--) {
+				const type = scopes[i].get(name);
+				if (type !== undefined) return type;
+			}
+			return null;
+		};
+
+		/**
+		 * @param {string | null} type a type
+		 * @returns {Typed} a value of it
+		 */
+		const of = (type) => ({ type, literal: null, float: false });
+
+		/**
+		 * @param {string | null} target the type a value is stored as
+		 * @param {Typed} value the value
+		 * @param {number} node where it is written
+		 */
+		const store = (target, value, node) => {
+			if (target === null || target === "void" || value.type === null) return;
+			if (fits(target, value)) return;
+			if (value.literal !== null && sameKind(target, value)) {
+				report(
+					"literal-out-of-range",
+					site.start(node),
+					`${describe(value)} does not fit in \`${target}\``
+				);
+				return;
+			}
+			report(
+				"mismatched-types",
+				site.start(node),
+				`expected \`${target}\`, found ${describe(value)}`
+			);
+		};
+
+		/**
+		 * @param {Typed} left one operand
+		 * @param {Typed} right the other
+		 * @param {number} node the expression
+		 * @returns {Typed} the type they share
+		 */
+		const unify = (left, right, node) => {
+			if (left.type === null || right.type === null) return UNKNOWN;
+			if (left.literal !== null && right.literal !== null) {
+				return {
+					type: left.float || right.float ? "f64" : left.type,
+					literal: null,
+					float: false
+				};
+			}
+			if (right.literal !== null && fits(left.type, right)) {
+				return left;
+			}
+			if (left.literal !== null && fits(right.type, left)) {
+				return right;
+			}
+			if (left.type === right.type) return { ...left, literal: null };
+			// An integer widens to a wider integer as it does when stored: same value.
+			for (const [narrow, wide] of [
+				[left, right],
+				[right, left]
+			]) {
+				if (
+					SMALL_INTEGERS.has(/** @type {string} */ (narrow.type)) &&
+					SMALL_INTEGERS.has(/** @type {string} */ (wide.type)) &&
+					fits(/** @type {string} */ (wide.type), narrow)
+				) {
+					return of(wide.type);
+				}
+			}
+			report(
+				"mixed-types",
+				site.start(node),
+				`${describe(left)} and ${describe(
+					right
+				)} in one expression; convert one first`
+			);
+			return UNKNOWN;
+		};
+
+		/**
+		 * @param {number} node a call
+		 * @returns {Typed} what it returns
+		 */
+		const typeOfCall = (node) => {
+			const callee = site.field(0, Field.callee, node);
+			const count = site.fieldCount(Field.arguments, node);
+			/** @type {Typed[]} */
+			const args = [];
+			for (let i = 0; i < count; i++) {
+				args.push(typeOf(site.field(i, Field.arguments, node)));
+			}
+			if (site.type(callee) === NodeType.Identifier) {
+				const name = site.name(callee);
+				const signature = signatures.get(name);
+				if (signature !== undefined) {
+					for (let i = 0; i < count; i++) {
+						store(
+							signature.parameters[i] === undefined
+								? null
+								: signature.parameters[i],
+							args[i],
+							site.field(i, Field.arguments, node)
+						);
+					}
+					return of(signature.returns);
+				}
+				if (name === "BigInt") return of("i64");
+				if (name === "Number") return of("f64");
+				return UNKNOWN;
+			}
+			if (
+				site.type(callee) !== NodeType.MemberExpression ||
+				site.flag(Flag.computed, callee)
+			) {
+				return UNKNOWN;
+			}
+			const object = site.field(0, Field.object, callee);
+			const property = site.name(site.field(0, Field.property, callee));
+			const owner =
+				site.type(object) === NodeType.Identifier ? site.name(object) : "";
+			if (owner === "Math") {
+				if (property === "imul") return of("i32");
+				if (property === "fround") return of("f32");
+				return of("f64");
+			}
+			if (owner === "BigInt") {
+				if (property === "asIntN") return of("i64");
+				if (property === "asUintN") return of("u64");
+			}
+			return UNKNOWN;
+		};
+
+		/**
+		 * @param {number} node an expression
+		 * @returns {Typed} its type
+		 */
+		const typeOf = (node) => {
+			switch (site.type(node)) {
+				case NodeType.Literal: {
+					const value = site.value(node);
+					if (typeof value === "boolean") return of("bool");
+					if (typeof value === "bigint") {
+						return { type: "i64", literal: value, float: false };
+					}
+					if (typeof value !== "number") return UNKNOWN;
+					const raw = /** @type {string} */ (site.textOf(Part.raw, node));
+					const float = !/^0[xXbBoO]/.test(raw) && /[.eE]/.test(raw);
+					return { type: float ? "f64" : "i32", literal: value, float };
+				}
+				case NodeType.Identifier:
+					return of(lookup(site.name(node)));
+				case NodeType.UnaryExpression: {
+					const operator = site.textOf(Part.operator, node);
+					const argument = typeOf(site.field(0, Field.argument, node));
+					if (operator === "!") return of("bool");
+					if (operator === "~") return of("i32");
+					if (operator === "+") return of("f64");
+					if (operator === "-") {
+						return argument.literal === null
+							? argument
+							: { ...argument, literal: -argument.literal };
+					}
+					return UNKNOWN;
+				}
+				case NodeType.UpdateExpression:
+					return of(typeOf(site.field(0, Field.argument, node)).type);
+				case NodeType.BinaryExpression:
+					return typeOfBinary(
+						/** @type {string} */ (site.textOf(Part.operator, node)),
+						typeOf(site.field(0, Field.left, node)),
+						typeOf(site.field(0, Field.right, node)),
+						node
+					);
+				case NodeType.LogicalExpression: {
+					const left = typeOf(site.field(0, Field.left, node));
+					const right = typeOf(site.field(0, Field.right, node));
+					return left.type === "bool" && right.type === "bool"
+						? of("bool")
+						: UNKNOWN;
+				}
+				case NodeType.AssignmentExpression: {
+					const left = site.field(0, Field.left, node);
+					const right = typeOf(site.field(0, Field.right, node));
+					if (site.type(left) !== NodeType.Identifier) return UNKNOWN;
+					const target = lookup(site.name(left));
+					const operator = /** @type {string} */ (
+						site.textOf(Part.operator, node)
+					);
+					store(
+						target,
+						operator === "="
+							? right
+							: typeOfBinary(operator.slice(0, -1), of(target), right, node),
+						site.field(0, Field.right, node)
+					);
+					return of(target);
+				}
+				case NodeType.ConditionalExpression:
+					condition(site.field(0, Field.test, node));
+					return unify(
+						typeOf(site.field(0, Field.consequent, node)),
+						typeOf(site.field(0, Field.alternate, node)),
+						node
+					);
+				case NodeType.CallExpression:
+					return typeOfCall(node);
+				case NodeType.SequenceExpression: {
+					const count = site.fieldCount(Field.expressions, node);
+					let last = UNKNOWN;
+					for (let i = 0; i < count; i++) {
+						last = typeOf(site.field(i, Field.expressions, node));
+					}
+					return last;
+				}
+				default:
+					return UNKNOWN;
+			}
+		};
+
+		/**
+		 * @param {string} operator a binary operator
+		 * @param {Typed} left its left operand
+		 * @param {Typed} right its right operand
+		 * @param {number} node where it is written
+		 * @returns {Typed} the result's type
+		 */
+		const typeOfBinary = (operator, left, right, node) => {
+			if (COMPARISONS.has(operator)) {
+				unify(left, right, node);
+				return of("bool");
+			}
+			if (operator === ">>>") return of("u32");
+			if (BITWISE.has(operator)) {
+				if (BIG_INTEGERS.has(/** @type {string} */ (left.type))) {
+					return unify(left, right, node);
+				}
+				const mask = operator === "&" ? right.literal : null;
+				if (typeof mask === "number" && mask >= 0) {
+					return of(mask <= 0xff ? "u8" : mask <= 0xffff ? "u16" : "i32");
+				}
+				return of("i32");
+			}
+			const shared = unify(left, right, node);
+			const type = shared.type;
+			if (type === null) return UNKNOWN;
+			// JavaScript divides integers to a fraction and computes `f32` in double.
+			if (operator === "/" && SMALL_INTEGERS.has(type)) return of("f64");
+			if (operator === "**" && !BIG_INTEGERS.has(type)) return of("f64");
+			if (type === "f32" && operator !== "%") return of("f64");
+			return shared;
+		};
+
+		/**
+		 * @param {number} node an expression used as a condition
+		 */
+		const condition = (node) => {
+			const value = typeOf(node);
+			if (value.type !== null && value.type !== "bool") {
+				report(
+					"condition-not-bool",
+					site.start(node),
+					`expected \`bool\`, found ${describe(value)}; compare explicitly`
+				);
+			}
+		};
+
+		/**
+		 * @param {number} node a list's owner
+		 * @param {number} field the list's `Field`
+		 */
+		const checkList = (node, field) => {
+			const count = site.fieldCount(field, node);
+			for (let i = 0; i < count; i++) check(site.field(i, field, node));
+		};
+
+		/**
+		 * @param {number} node a statement, or `0` for none
+		 */
+		const check = (node) => {
+			if (node === 0) return;
+			switch (site.type(node)) {
+				case NodeType.BlockStatement:
+					scopes.push(new Map());
+					checkList(node, Field.body);
+					scopes.pop();
+					break;
+				case NodeType.VariableDeclaration: {
+					const count = site.fieldCount(Field.declarations, node);
+					const declared =
+						count === 1
+							? valueType(
+									types.tagType(
+										docBefore(code, comments, site.start(node)),
+										"type"
+									),
+									filename
+								)
+							: null;
+					for (let i = 0; i < count; i++) {
+						const declarator = site.field(i, Field.declarations, node);
+						const id = site.field(0, Field.id, declarator);
+						const init = site.field(0, Field.init, declarator);
+						const value = init === 0 ? UNKNOWN : typeOf(init);
+						if (declared !== null) store(declared, value, init);
+						if (site.type(id) === NodeType.Identifier) {
+							scopes[scopes.length - 1].set(
+								site.name(id),
+								declared === null ? value.type : declared
+							);
+						}
+					}
+					break;
+				}
+				case NodeType.ExpressionStatement:
+				case NodeType.ThrowStatement:
+					typeOf(
+						site.field(
+							0,
+							site.type(node) === NodeType.ThrowStatement
+								? Field.argument
+								: Field.expression,
+							node
+						)
+					);
+					break;
+				case NodeType.ReturnStatement: {
+					const argument = site.field(0, Field.argument, node);
+					if (argument !== 0) {
+						store(signature.returns, typeOf(argument), argument);
+					}
+					break;
+				}
+				case NodeType.IfStatement:
+					condition(site.field(0, Field.test, node));
+					check(site.field(0, Field.consequent, node));
+					check(site.field(0, Field.alternate, node));
+					break;
+				case NodeType.WhileStatement:
+				case NodeType.DoWhileStatement:
+					condition(site.field(0, Field.test, node));
+					check(site.field(0, Field.body, node));
+					break;
+				case NodeType.ForStatement: {
+					scopes.push(new Map());
+					const init = site.field(0, Field.init, node);
+					if (init !== 0 && site.type(init) === NodeType.VariableDeclaration) {
+						check(init);
+					} else if (init !== 0) {
+						typeOf(init);
+					}
+					const test = site.field(0, Field.test, node);
+					if (test !== 0) condition(test);
+					const update = site.field(0, Field.update, node);
+					if (update !== 0) typeOf(update);
+					check(site.field(0, Field.body, node));
+					scopes.pop();
+					break;
+				}
+				case NodeType.SwitchStatement: {
+					const discriminant = typeOf(site.field(0, Field.discriminant, node));
+					const count = site.fieldCount(Field.cases, node);
+					for (let i = 0; i < count; i++) {
+						const switchCase = site.field(i, Field.cases, node);
+						const test = site.field(0, Field.test, switchCase);
+						if (test !== 0) unify(discriminant, typeOf(test), test);
+						checkList(switchCase, Field.consequent);
+					}
+					break;
+				}
+				case NodeType.LabeledStatement:
+					check(site.field(0, Field.body, node));
+					break;
+				default:
+					break;
+			}
+		};
+
+		const body = site.field(0, Field.body, fn);
+		if (site.type(body) === NodeType.BlockStatement) {
+			checkList(body, Field.body);
+		} else {
+			store(signature.returns, typeOf(body), body);
+		}
+	});
+	return problems;
 };
 
 /**
@@ -307,7 +932,8 @@ const checkSubset = (code, filename) => {
 			[NodeType.MethodDefinition]: checkAccessor
 		})
 		.process(code, { sourceType: "script" });
+	problems.push(...checkNumbers(code, filename));
 	return problems.sort((a, b) => a.line - b.line || a.column - b.column);
 };
 
-module.exports = { RULES, checkSubset, declarationTypes };
+module.exports = { RULES, checkNumbers, checkSubset, declarationTypes };
