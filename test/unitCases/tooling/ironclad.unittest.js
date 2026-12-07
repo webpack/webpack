@@ -923,7 +923,6 @@ describe("ironclad/compile", () => {
 			[
 				"refused.js:6:1: ExpressionStatement is not supported yet",
 				"refused.js:7:1: ExpressionStatement is not supported yet",
-				"refused.js:13:2: SwitchStatement is not supported yet",
 				"refused.js:22:9: `%` on `f64` is not supported yet",
 				"refused.js:30:9: `**` on `i32` is not supported yet",
 				"refused.js:37:2: LabeledStatement is not supported yet",
@@ -1094,6 +1093,67 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("shifted", [[BigInt(3)]])
 			])
 		).toEqual([]);
+	});
+
+	it("matches Node.js on switches: tables, fallthrough, nesting, continue and tests in order", async () => {
+		const characters = [
+			110, 114, 116, 98, 118, 102, 13, 10, 56, 57, 92, 120, 0, -5
+		];
+		expect(
+			await differences("switches", [
+				...callsOf(
+					"escaped",
+					characters.flatMap((ch) => [
+						[ch, 10],
+						[ch, 65]
+					])
+				),
+				...callsOf(
+					"punctuatorLength",
+					[46, 42, 37, 47, 40, 125, 65, 0].flatMap((code) =>
+						[
+							[46, 46],
+							[46, 1],
+							[50, 0],
+							[42, 61],
+							[61, 0]
+						].map(([next, after]) => [code, next, after])
+					)
+				),
+				...callsOf("countBlanks", [[0], [10], [33], [100]]),
+				...callsOf("sparse", [[-1000000], [0], [1000000], [5]]),
+				...callsOf("floats", [[0.5], [-1], [Number.NaN], [2]]),
+				...callsOf("wide", [
+					[BigInt(5), BigInt(5)],
+					[BigInt("9007199254740993"), BigInt(1)],
+					[BigInt(7), BigInt(1)]
+				]),
+				...callsOf("shadowed", [
+					[1, 7],
+					[2, 2],
+					[7, 7],
+					[9, 7]
+				])
+			])
+		).toEqual([]);
+	});
+
+	it("dispatches dense character switches through a br_table", async () => {
+		const fs = require("fs");
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/switches.js"
+		);
+		const { binary } = await compile(fs.readFileSync(file, "utf8"), file);
+		const { default: binaryen } = await import("binaryen");
+		const module = binaryen.readBinary(binary);
+		try {
+			// `escaped` and `punctuatorLength`; the two-case switches stay comparisons.
+			expect(module.emitText().match(/br_table/g)).toHaveLength(2);
+		} finally {
+			module.dispose();
+		}
 	});
 
 	it("differs from Node.js where an i32 overflows, as SUBSET.md says", async () => {
