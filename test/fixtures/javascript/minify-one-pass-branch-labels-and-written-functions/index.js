@@ -51,6 +51,16 @@ function leading(a) {
 		g(21);
 	} else g(22);
 }
+// A branch ending in a `return` joins the one expression a label holds.
+function exits(a) {
+	if (a) {
+		x: {
+			y: g(23);
+		}
+		return g(24);
+	}
+	return g(25);
+}
 function statement(a) {
 	if (a) {
 		g(11);
@@ -76,6 +86,7 @@ for (var a = 0; a < 2; a++) {
 	statement(a);
 	deep(a);
 	leading(a);
+	exits(a);
 	returned(a)();
 	try {
 		thrown(a);
