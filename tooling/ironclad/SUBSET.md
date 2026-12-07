@@ -171,6 +171,38 @@ fn sum_of_squares(count: i32) -> i32 {
 } // dropped here
 ```
 
+## Ownership
+
+Arrays and instances follow Rust's rules, written as ironclad writes them,
+and the compiler checks them on every path of each function's control-flow
+graph, with rustc's codes:
+
+| Written                           | Rust        | Means                                          |
+| --------------------------------- | ----------- | ---------------------------------------------- |
+| a parameter that says nothing     | `x: T`      | taken by move: the callee owns and releases it |
+| `@borrow x`                       | `x: &T`     | lent read-only                                 |
+| `@borrowMut x`                    | `x: &mut T` | lent writable                                  |
+| `@mut x` on a parameter           | `mut x: T`  | taken by move, writable                        |
+| `@mut this` on a method           | `&mut self` | the method writes `this`; else `&self`         |
+| `/** @mut */ const x = …`         | `let mut x` | what `x` owns can be written                   |
+| `const b = a`, `f(a)`, `return a` | a move      | `a` cannot be used after, on any path          |
+
+| Code  | Found when                                                                                                        |
+| ----- | ----------------------------------------------------------------------------------------------------------------- |
+| E0382 | a value is used, or moved again, after it moved on some path, loops included                                      |
+| E0505 | a call moves a value it also borrows, after the borrow                                                            |
+| E0499 | a call borrows a value mutably twice                                                                              |
+| E0502 | a call borrows a value mutably and shared                                                                         |
+| E0596 | a mutable borrow, or an element write, of an owner not `@mut`, or of a `@borrow`                                  |
+| E0594 | a write through a `@borrow`, through `this` in a method without `@mut this`, or to a field of an owner not `@mut` |
+| E0507 | moving out of a borrow                                                                                            |
+
+A value moved on one path only is released at its scope's end by a drop flag,
+as Rust does: the moved-from local is set to `0`. `test/fixtures/ironclad-borrows/`
+holds twins of ironclad's cases with a `main.rs` rustc rejects with the same 15
+errors, in the same order. A move inside one arm of `?:`, `&&` or `||` counts
+as made on every path, so it can be reported where Rust would not.
+
 ## Classes
 
 A top-level `class` has a fixed layout, as a Rust `struct`: its fields are what

@@ -3,6 +3,7 @@
 /** @import { i32, u8, u32 } from "../../../tooling/ironclad/numbers" */
 
 /**
+ * @borrow column
  * @param {Int32Array} column numbers to add, borrowed
  * @returns {i32} their sum
  */
@@ -17,6 +18,7 @@ function sum(column) {
  * @returns {i32} the sum of the first squares, built in a column
  */
 function sumOfSquares(count) {
+	/** @mut */
 	const column = new Int32Array(count);
 	for (let i = 0; i < count; i++) column[i] = i * i;
 	return sum(column);
@@ -28,8 +30,10 @@ function sumOfSquares(count) {
  * @returns {u32} a checksum of a histogram of the bytes' low nibbles
  */
 function histogram(seed, count) {
+	/** @mut */
 	const bytes = new Uint8Array(count);
 	for (let i = 0; i < count; i++) bytes[i] = (seed + i * 7) & 0xff;
+	/** @mut */
 	const buckets = new Uint32Array(16);
 	for (let i = 0; i < bytes.length; i++) buckets[bytes[i] & 15]++;
 	/** @type {u32} */
@@ -45,6 +49,7 @@ function histogram(seed, count) {
 function rows(count) {
 	let total = 0;
 	for (let row = 0; row < count; row++) {
+		/** @mut */
 		const cells = new Uint8Array(row + 1);
 		cells[row] = 200;
 		cells[0] += 100;
@@ -60,6 +65,7 @@ function rows(count) {
  * @returns {i32} where it is in a small table, `-1` when it is not
  */
 function find(value) {
+	/** @mut */
 	const table = new Int32Array(8);
 	for (let i = 0; i < table.length; i++) table[i] = i * 3 - 4;
 	for (let i = 0; i < table.length; i++) {
@@ -73,6 +79,7 @@ function find(value) {
  * @returns {i32} the element there, of a column of three
  */
 function at(index) {
+	/** @mut */
 	const column = new Int32Array(3);
 	column[1] = 5;
 	return column[index]++ + ++column[1];
@@ -101,6 +108,7 @@ function inSwitch(kind) {
  * @returns {u8} it, through an array of one
  */
 function through(value) {
+	/** @mut */
 	const one = new Uint8Array(1);
 	one[0] = value;
 	return one[0];

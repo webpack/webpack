@@ -15,6 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
+const { MARKER_REGEXP, NAMED_MARKER_REGEXP, marker } = require("./markers");
 const types = require("./types");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
@@ -241,7 +242,11 @@ const isPropertyName = (site) => {
  * @typedef {object} Signature
  * @property {(string | null)[]} parameters each parameter's type
  * @property {string | null} returns its return type
+ * @property {ParameterMode[]} modes how each parameter takes an array or object: by move unless `@borrow` or `@borrowMut` names it, mutable when `@mut` does
+ * @property {boolean} mutatesThis whether a method's `this` is a mutable borrow: `@mut this`, or a constructor
  */
+
+/** @typedef {"move" | "moveMut" | "borrow" | "borrowMut"} ParameterMode */
 
 /** @type {Typed} */
 const UNKNOWN = { type: null, literal: null, float: false };
@@ -457,7 +462,12 @@ const reading = new Set();
  */
 const signaturesOf = (filename) => {
 	/** @type {Facts} */
-	const facts = { types: new Map(), signatures: new Map(), classes: new Map() };
+	const facts = {
+		types: new Map(),
+		signatures: new Map(),
+		classes: new Map(),
+		mutable: new Set()
+	};
 	if (reading.has(filename)) return facts.signatures;
 	/** @type {string} */
 	let code;
@@ -480,6 +490,7 @@ const signaturesOf = (filename) => {
  * @property {Map<string, string | null>} types each expression's and declared binding's type, by its `start:end` range
  * @property {Map<string, Signature>} signatures each top-level function's signature by name, a method's as `Class.method`
  * @property {Map<string, Map<string, string | null>>} classes each top-level class's fields and their types, in the order its constructor sets them, by class name
+ * @property {Set<string>} mutable each binding declared `@mut`, by its `start:end` range
  */
 
 /**
@@ -561,7 +572,27 @@ const checkNumbers = (code, filename, facts) => {
 		const returns = typeIn(
 			types.tagType(doc, "returns") || types.tagType(doc, "return")
 		);
-		return { names, signature: { parameters, returns } };
+		/** @type {Map<string, string>} */
+		const marked = new Map();
+		const named = new RegExp(NAMED_MARKER_REGEXP.source, "g");
+		for (let match = named.exec(doc); match !== null; match = named.exec(doc)) {
+			marked.set(match[2], marker(match[1]));
+		}
+		/** @type {ParameterMode[]} */
+		const modes = names.map((name) => {
+			const mode = marked.get(name);
+			if (mode === "borrow" || mode === "borrowMut") return mode;
+			return mode === "mut" ? "moveMut" : "move";
+		});
+		return {
+			names,
+			signature: {
+				parameters,
+				returns,
+				modes,
+				mutatesThis: marked.get("this") === "mut"
+			}
+		};
 	};
 
 	/**
@@ -681,6 +712,7 @@ const checkNumbers = (code, filename, facts) => {
 		// A constructor returns nothing; `new` gives the instance.
 		if (thisType !== null && name === `${thisType}.constructor`) {
 			signature.returns = "void";
+			signature.mutatesThis = true;
 			readFields(site, fn, thisType, signature);
 		}
 		signatures.set(name, signature);
@@ -1144,7 +1176,14 @@ const checkNumbers = (code, filename, facts) => {
 						if (site.type(id) === NodeType.Identifier) {
 							const type = declared === null ? value.type : declared;
 							scopes[scopes.length - 1].set(site.name(id), type);
-							if (facts) facts.types.set(rangeKey(site, id), type);
+							if (facts) {
+								facts.types.set(rangeKey(site, id), type);
+								const doc = docBefore(code, comments, site.start(node));
+								const found = MARKER_REGEXP.exec(doc);
+								if (found !== null && marker(found[1]) === "mut") {
+									facts.mutable.add(rangeKey(site, id));
+								}
+							}
 						}
 					}
 					break;
