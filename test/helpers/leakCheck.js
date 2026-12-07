@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @import { Compiler, MultiCompiler } from "../../" */
+/** @import { Compilation, Compiler, MultiCompiler } from "../../" */
 
 /**
  * @param {[string, string[]][]} groups each reason, with the cases it explains
@@ -19,7 +19,7 @@ const byCase = (groups) => {
 };
 
 /**
- * @param {WeakRef<object>[]} refs what should be collected
+ * @param {WeakRef<Compiler | Compilation>[]} refs what should be collected
  * @returns {Promise<number>} how many are still alive after ten collections 50ms apart, once the job that read them ended
  */
 const collect = async (refs) => {
