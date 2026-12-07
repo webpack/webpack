@@ -40,6 +40,18 @@ fn lazy() -> i32 {
     cached.unwrap()
 }
 
+struct Entry {
+    trace: Option<String>,
+}
+
+fn traced(flag: bool) -> Option<String> {
+    let trace: Option<String> = None;
+    if flag {
+        trace = Some(String::from("here"));
+    }
+    Entry { trace }.trace
+}
+
 fn main() {
     kind(true);
     kind(false);
@@ -48,4 +60,6 @@ fn main() {
     count();
     twice();
     lazy();
+    traced(true);
+    traced(false);
 }

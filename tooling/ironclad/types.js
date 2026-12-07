@@ -1,0 +1,308 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
+"use strict";
+
+/**
+ * What a JSDoc type stands for, across files: the members of its union once
+ * every `@typedef`, `@import`, `import("…")` and indexed type `T["key"]` in it
+ * is followed. Only what the checks need: a member it cannot read stays as written.
+ */
+
+const fs = require("fs");
+const path = require("path");
+
+/**
+ * @typedef {object} Property
+ * @property {string} type its type
+ * @property {boolean} optional whether it may be left out, so read as `undefined`
+ */
+
+/**
+ * @typedef {object} FileTypes
+ * @property {string} filename the file's absolute path
+ * @property {Map<string, string>} aliases each `@typedef {T} Name`, by name
+ * @property {Map<string, Map<string, Property>>} properties each `@typedef {object}`'s `@property` tags, by name
+ * @property {Map<string, { request: string, name: string }>} imports each name an `@import` brings in, by its local name
+ */
+
+/** @type {Map<string, FileTypes | null>} */
+const cache = new Map();
+
+// Nested deeper than this, a type is left as written.
+const MAX_DEPTH = 16;
+
+/**
+ * @param {string} text text holding a `{` at `start`
+ * @param {number} start where the `{` is
+ * @returns {[string, number] | null} what the braces hold, and the offset past them
+ */
+const braced = (text, start) => {
+	let depth = 0;
+	for (let index = start; index < text.length; index++) {
+		const char = text[index];
+		if (char === "{") {
+			depth++;
+		} else if (char === "}" && --depth === 0) {
+			return [text.slice(start + 1, index).trim(), index + 1];
+		}
+	}
+	return null;
+};
+
+/**
+ * @param {string} text a JSDoc comment's text
+ * @param {string} tag the tag, such as `type`
+ * @returns {string | null} the type the first such tag writes
+ */
+const tagType = (text, tag) => {
+	const match = new RegExp(`@${tag}\\s*(?=\\{)`).exec(text);
+	if (match === null) return null;
+	const found = braced(text, match.index + match[0].length);
+	return found && found[0];
+};
+
+/**
+ * @param {string} type a type
+ * @param {string} separator `|` for a union
+ * @returns {string[]} its parts at the top level, outside every bracket and string
+ */
+const splitTopLevel = (type, separator) => {
+	/** @type {string[]} */
+	const parts = [];
+	let depth = 0;
+	/** @type {string | null} */
+	let quote = null;
+	let part = "";
+	for (const char of type) {
+		if (quote !== null) {
+			if (char === quote) quote = null;
+		} else if (char === '"' || char === "'" || char === "`") {
+			quote = char;
+		} else if ("{<([".includes(char)) {
+			depth++;
+		} else if ("}>)]".includes(char)) {
+			depth--;
+		} else if (depth === 0 && char === separator) {
+			parts.push(part.trim());
+			part = "";
+			continue;
+		}
+		part += char;
+	}
+	parts.push(part.trim());
+	return parts;
+};
+
+/**
+ * @param {string} filename a file's absolute path
+ * @returns {FileTypes | null} the types it declares and imports, `null` when unreadable
+ */
+const fileTypes = (filename) => {
+	const cached = cache.get(filename);
+	if (cached !== undefined) return cached;
+	/** @type {string} */
+	let text;
+	try {
+		text = fs.readFileSync(filename, "utf8");
+	} catch (_err) {
+		cache.set(filename, null);
+		return null;
+	}
+	/** @type {FileTypes} */
+	const types = {
+		filename,
+		aliases: new Map(),
+		properties: new Map(),
+		imports: new Map()
+	};
+	for (const comment of text.match(/\/\*\*[\s\S]*?\*\//g) || []) {
+		const importMatch =
+			/@import\s+(?:\{([^}]*)\}|([A-Za-z_$][\w$]*))(?:\s*,\s*\{([^}]*)\})?\s+from\s+["']([^"']+)["']/.exec(
+				comment
+			);
+		if (importMatch !== null) {
+			const request = importMatch[4];
+			if (importMatch[2]) {
+				types.imports.set(importMatch[2], { request, name: "default" });
+			}
+			for (const list of [importMatch[1], importMatch[3]]) {
+				if (!list) continue;
+				for (const entry of list.split(",")) {
+					// a multi-line import keeps each line's leading `*`
+					const [name, local = name] = entry
+						.replace(/[*\s]+/g, " ")
+						.trim()
+						.split(/\s+as\s+/, 2);
+					if (name) types.imports.set(local, { request, name });
+				}
+			}
+		}
+		const typedef = /@typedef\s*(?=\{)/.exec(comment);
+		if (typedef === null) continue;
+		const found = braced(comment, typedef.index + typedef[0].length);
+		if (found === null) continue;
+		const name = /^\s*([A-Za-z_$][\w$]*)/.exec(comment.slice(found[1]));
+		if (name === null) continue;
+		types.aliases.set(name[1], found[0]);
+		/** @type {Map<string, Property>} */
+		const properties = new Map();
+		const propertyRegexp = /@property\s*(?=\{)/g;
+		for (
+			let match = propertyRegexp.exec(comment);
+			match !== null;
+			match = propertyRegexp.exec(comment)
+		) {
+			const property = braced(comment, match.index + match[0].length);
+			if (property === null) continue;
+			const key = /^\s*(\[)?([A-Za-z_$][\w$]*)/.exec(
+				comment.slice(property[1])
+			);
+			if (key === null) continue;
+			properties.set(key[2], {
+				type: property[0].replace(/[=]$/, ""),
+				optional: Boolean(key[1]) || property[0].endsWith("=")
+			});
+		}
+		if (properties.size > 0) types.properties.set(name[1], properties);
+	}
+	cache.set(filename, types);
+	return types;
+};
+
+/**
+ * @param {string} from the importing file's absolute path
+ * @param {string} request what it imports, as written
+ * @returns {string | null} the imported file's absolute path, for a relative request
+ */
+const resolveRequest = (from, request) => {
+	if (!request.startsWith(".")) return null;
+	const base = path.resolve(path.dirname(from), request);
+	for (const candidate of [base, `${base}.js`, path.join(base, "index.js")]) {
+		if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+			return candidate;
+		}
+	}
+	return null;
+};
+
+/**
+ * @param {string} name a type name
+ * @param {string} filename the file it is written in
+ * @returns {{ type: string, filename: string } | null} what it is declared as, and where
+ */
+const lookup = (name, filename) => {
+	const types = fileTypes(filename);
+	if (types === null) return null;
+	const alias = types.aliases.get(name);
+	if (alias !== undefined) return { type: alias, filename };
+	const imported = types.imports.get(name);
+	if (imported === undefined) return null;
+	const target = resolveRequest(filename, imported.request);
+	if (target === null) return null;
+	return lookup(imported.name, target);
+};
+
+/**
+ * @param {string} name a type name
+ * @param {string} filename the file it is written in
+ * @returns {{ properties: Map<string, Property>, filename: string } | null} its declared properties, and where
+ */
+const lookupProperties = (name, filename) => {
+	const types = fileTypes(filename);
+	if (types === null) return null;
+	const properties = types.properties.get(name);
+	if (properties !== undefined) return { properties, filename };
+	const alias = types.aliases.get(name);
+	if (alias !== undefined && /^[A-Za-z_$][\w$]*$/.test(alias)) {
+		return lookupProperties(alias, filename);
+	}
+	const imported = types.imports.get(name);
+	if (imported === undefined) return null;
+	const target = resolveRequest(filename, imported.request);
+	return target === null ? null : lookupProperties(imported.name, target);
+};
+
+/**
+ * @param {string} type a JSDoc type
+ * @param {string} filename the absolute path of the file it is written in
+ * @param {number=} depth how many names were followed to reach it
+ * @returns {string[]} the members of its union, each name followed to what it stands for
+ */
+const members = (type, filename, depth = 0) => {
+	/** @type {string[]} */
+	const result = [];
+	for (let part of splitTopLevel(type, "|")) {
+		if (part.endsWith("=")) {
+			result.push("undefined");
+			part = part.slice(0, -1).trim();
+		}
+		while (part.startsWith("(") && part.endsWith(")")) {
+			part = part.slice(1, -1).trim();
+		}
+		if (depth >= MAX_DEPTH) {
+			result.push(part);
+			continue;
+		}
+		const indexed = /^(.+)\[\s*(["'])([^"']+)\2\s*\]$/.exec(part);
+		if (indexed !== null) {
+			const owner = indexed[1].trim();
+			const found = /^[A-Za-z_$][\w$]*$/.test(owner)
+				? lookupProperties(owner, filename)
+				: null;
+			const property = found && found.properties.get(indexed[3]);
+			if (found && property) {
+				if (property.optional) result.push("undefined");
+				result.push(...members(property.type, found.filename, depth + 1));
+				continue;
+			}
+		}
+		const imported =
+			/^import\(\s*["']([^"']+)["']\s*\)(?:\.([A-Za-z_$][\w$]*))?$/.exec(part);
+		if (imported !== null && imported[2]) {
+			const target = resolveRequest(filename, imported[1]);
+			const found = target && lookup(imported[2], target);
+			if (found) {
+				result.push(...members(found.type, found.filename, depth + 1));
+				continue;
+			}
+		}
+		if (/^[A-Za-z_$][\w$]*$/.test(part)) {
+			const found = lookup(part, filename);
+			if (found && found.type !== part) {
+				result.push(...members(found.type, found.filename, depth + 1));
+				continue;
+			}
+		}
+		result.push(part);
+	}
+	return result;
+};
+
+/**
+ * @param {string} type a JSDoc type
+ * @param {string} filename the absolute path of the file it is written in
+ * @returns {string[] | null} its members, when it is a union of two or more string literals only
+ */
+const literalUnion = (type, filename) => {
+	/** @type {string[]} */
+	const literals = [];
+	for (const member of members(type, filename)) {
+		const match = /^(["'])([^"']*)\1$/.exec(member);
+		if (match === null) return null;
+		if (!literals.includes(match[2])) literals.push(match[2]);
+	}
+	return literals.length > 1 ? literals : null;
+};
+
+/**
+ * @param {string} type a JSDoc type
+ * @param {string} filename the absolute path of the file it is written in
+ * @returns {boolean} whether it lets the value be `undefined`, Rust's `Option`
+ */
+const allowsUndefined = (type, filename) =>
+	members(type, filename).includes("undefined");
+
+module.exports = { allowsUndefined, literalUnion, members, tagType };

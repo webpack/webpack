@@ -552,7 +552,11 @@ describeOnNode("ironclad/lifetimes", () => {
 				: require(request);
 		// Named, so a stack frame maps back to the case as written.
 		const filename = path.join(CASES, file);
-		const { code: instrumented, plan } = instrument.instrument(code, file);
+		const { code: instrumented, plan } = instrument.instrument(
+			code,
+			file,
+			path.join(CASES, file)
+		);
 		ironcladRuntime.defineSource(
 			filename,
 			file,
@@ -803,5 +807,85 @@ describe("ironclad/private fields", () => {
 		expect(ironcladRuntime.privateField(shared, true)).toBe(object);
 		expect(ironcladRuntime.sites[id].sharedWrites).toBe(1);
 		expect([...ironcladRuntime.sites[id].sharedCodes]).toEqual(["E0594"]);
+	});
+});
+
+describe("ironclad/types", () => {
+	const fs = require("fs");
+	const os = require("os");
+	const path = require("path");
+	const types = require("../../../tooling/ironclad/types");
+
+	const directory = fs.mkdtempSync(path.join(os.tmpdir(), "ironclad-types-"));
+	const main = path.join(directory, "main.js");
+	fs.writeFileSync(
+		path.join(directory, "shared.js"),
+		[
+			'/** @typedef {"a" | "b"} Letter */',
+			"/** @typedef {Letter} Alias */",
+			"/**",
+			" * @typedef {object} Shape",
+			" * @property {Letter} letter required",
+			" * @property {number=} size optional by its type",
+			" * @property {string} [label] optional by its name",
+			" */",
+			"/** @typedef {Shape} Same */",
+			"/** @typedef {Second} First */",
+			"/** @typedef {First} Second */"
+		].join("\n")
+	);
+	fs.writeFileSync(
+		path.join(directory, "other.js"),
+		'/** @import Default, { Letter as Renamed } from "./shared" */'
+	);
+	fs.writeFileSync(
+		main,
+		[
+			'/** @import { Alias, Same } from "./shared" */',
+			'/** @import Missing from "./missing" */',
+			'/** @import { Renamed } from "./other" */'
+		].join("\n")
+	);
+	afterAll(() => {
+		fs.rmSync(directory, { recursive: true, force: true });
+	});
+
+	it("follows imports, aliases and import() to a union of literals", () => {
+		expect(types.literalUnion("Alias", main)).toEqual(["a", "b"]);
+		expect(types.literalUnion("Renamed", main)).toEqual(["a", "b"]);
+		expect(types.literalUnion('import("./shared").Letter', main)).toEqual([
+			"a",
+			"b"
+		]);
+		expect(types.literalUnion('("a" | "a")', main)).toBeNull();
+		expect(types.literalUnion('"a" | number', main)).toBeNull();
+	});
+
+	it("reads a property's type, optional when it may be left out", () => {
+		expect(types.literalUnion('Same["letter"]', main)).toEqual(["a", "b"]);
+		expect(types.allowsUndefined('Same["size"]', main)).toBe(true);
+		expect(types.allowsUndefined('Same["label"]', main)).toBe(true);
+		expect(types.allowsUndefined('Same["letter"]', main)).toBe(false);
+		expect(types.allowsUndefined("string=", main)).toBe(true);
+	});
+
+	it("leaves what it cannot follow as written", () => {
+		expect(types.members("Missing", main)).toEqual(["Missing"]);
+		expect(types.members('Missing["key"]', main)).toEqual(['Missing["key"]']);
+		expect(types.members('import("webpack").Thing', main)).toEqual([
+			'import("webpack").Thing'
+		]);
+		expect(types.members("Unknown", path.join(directory, "none.js"))).toEqual([
+			"Unknown"
+		]);
+		expect(types.tagType("/** @param {string} x */", "type")).toBeNull();
+		expect(types.tagType("/** @type {string */", "type")).toBeNull();
+		// two aliases naming each other end at the depth limit, not in a loop
+		expect(
+			types.members('import("./shared").First', main).length
+		).toBeGreaterThan(0);
+		expect(types.tagType("/** @type {{ a: string }} */", "type")).toBe(
+			"{ a: string }"
+		);
 	});
 });

@@ -2,15 +2,19 @@
 
 exports[`ironclad 1`] = `
 "non-exhaustive-switch/index.js
-  14:2  error[E0004]  \`switch (kind)\` handles no case for \`\\"asset\\"\` of the \`Kind\` its JSDoc declares, and has no \`default\`; Rust's \`match\` must cover every value — add the cases, or a \`default\`  non-exhaustive-switch
+  16:2  error[E0004]  \`switch (kind)\` handles no case for \`\\"asset\\"\` of the \`Kind\` its JSDoc declares, and has no \`default\`; Rust's \`match\` must cover every value — add the cases, or a \`default\`                  non-exhaustive-switch
+  57:2  error[E0004]  \`switch (operation)\` handles no case for \`\\"watch\\"\` of the \`Operation\` its JSDoc declares, and has no \`default\`; Rust's \`match\` must cover every value — add the cases, or a \`default\`        non-exhaustive-switch
+  71:2  error[E0004]  \`switch (operation)\` handles no case for \`\\"stat\\"\` of the \`Job[\\"operation\\"]\` its JSDoc declares, and has no \`default\`; Rust's \`match\` must cover every value — add the cases, or a \`default\`  non-exhaustive-switch
 
-✖ 1 problem (1 error, 0 warnings)
+✖ 3 problems (3 errors, 0 warnings)
 
 --details
-non-exhaustive switch [E0004]: 1 object at 1 switch
+non-exhaustive switch [E0004]: 3 objects at 3 switches
 
 function      parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-13:16 weigh   kind       move (default)  1      0       0          -        0          0                -                    released
-27:15 flag    mode       move (default)  1      0       0          -        0          0                -                    released
-41:17 isCode  kind       move (default)  1      0       0          -        0          0                -                    released"
+15:16 weigh   kind       move (default)  1      0       0          -        0          0                -                    released
+29:15 flag    mode       move (default)  1      0       0          -        0          0                -                    released
+43:17 isCode  kind       move (default)  1      0       0          -        0          0                -                    released
+56:15 cost    operation  move (default)  1      0       0          -        0          0                -                    released
+70:16 reads   operation  move (default)  1      0       0          -        0          0                -                    released"
 `;
