@@ -52,4 +52,55 @@ function property() {
 	return 0;
 }
 
-module.exports = { copies, first, made, moves, property, temporary };
+class Base {
+	constructor() {
+		this.value = 1;
+	}
+}
+
+class Derived extends Base {}
+
+class Holder {
+	constructor() {
+		this.column = new Int32Array(1);
+	}
+}
+
+class Counter {
+	constructor() {
+		this.count = 0;
+	}
+
+	/**
+	 * @returns {i32} a count shared by every counter
+	 */
+	static shared() {
+		return 1;
+	}
+}
+
+/**
+ * @param {Int32Array} column a borrowed column
+ * @returns {Int32Array} it, which it does not own
+ */
+function giveBack(column) {
+	return column;
+}
+
+/**
+ * @returns {i32} the length of a temporary column
+ */
+function temporaryLength() {
+	return made(2).length;
+}
+
+module.exports = {
+	copies,
+	first,
+	giveBack,
+	made,
+	moves,
+	property,
+	temporary,
+	temporaryLength
+};
