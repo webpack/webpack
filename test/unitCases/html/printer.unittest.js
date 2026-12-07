@@ -1039,6 +1039,109 @@ describe("htmlMinify — a srcdoc document", () => {
 	});
 });
 
+describe("htmlMinify — a page in another encoding", () => {
+	const htmlMinify = require("../../../lib/html/htmlMinify");
+	const util = require("util");
+
+	// Shift_JIS only where the runtime decodes it
+	const decodesShiftJis = (() => {
+		try {
+			return new util.TextDecoder("shift_jis").encoding === "shift_jis";
+		} catch (_err) {
+			return false;
+		}
+	})();
+	const itShiftJis = decodesShiftJis ? it : it.skip;
+
+	/**
+	 * @param {string} name the fixture's name past the shared prefix
+	 * @returns {string} its source
+	 */
+	const page = (name) =>
+		fixture(
+			"html",
+			`html-minify-writes-a-page-in-another-encoding-back-in-it${name}`
+		);
+
+	/**
+	 * @param {string} text characters
+	 * @returns {string} their Shift_JIS bytes, one character per byte
+	 */
+	const sjis = (text) =>
+		Buffer.from(
+			text.replace(/[^\0-\u007F]/g, (char) =>
+				Buffer.from(
+					/** @type {Record<string, number[]>} */ ({
+						日: [0x93, 0xfa],
+						本: [0x96, 0x7b],
+						ぜ: [0x82, 0xba],
+						ひ: [0x82, 0xd0]
+					})[char]
+				).toString("latin1")
+			),
+			"latin1"
+		).toString("latin1");
+
+	itShiftJis(
+		"minifies its characters and writes them back in its encoding",
+		async () => {
+			const result = await htmlMinify({ "page.html": page("") });
+			expect(result.warnings).toBeUndefined();
+			// a character Shift_JIS lacks is written as a reference
+			expect(result.code).toBe(
+				sjis("<meta charset=shift_jis><p title=日本>ぜひ & &#xa9; A")
+			);
+		}
+	);
+
+	itShiftJis(
+		"keeps a script body as written where its answer needs a character the encoding lacks",
+		async () => {
+			const result = await htmlMinify({ "page.html": page("-2") }, undefined, {
+				renderEmbeddedSource: (source) =>
+					source.replace("\\u00e9", "\u00E9").replace(/ = /g, "=")
+			});
+			expect(result.code).toBe(
+				sjis(
+					'<meta charset=shift_jis><script>var a = "\\u00e9", b = "日本"</script><script>var c="ぜひ"</script>'
+				)
+			);
+		}
+	);
+
+	it("leaves an ISO-2022-JP page as written", async () => {
+		const source = page("-3");
+		const result = await htmlMinify({ "page.html": source });
+		expect(result.code).toBe(source);
+		expect(result.warnings).toEqual([
+			expect.stringMatching(/^Left as written/)
+		]);
+	});
+
+	it.each([
+		// ASCII, so its bytes read back, but each reference to ESC would be an escape
+		["-5", "an ISO-2022-JP page referring to ESC"],
+		// a NUL is read as U+FFFD, which a script would hold as a reference
+		["-6", "a page holding a NUL"]
+	])("leaves %s, %s, as written", async (name) => {
+		const source = page(name);
+		const result = await htmlMinify({ "page.html": source });
+		expect(result.code).toBe(source);
+		expect(result.warnings).toEqual([
+			expect.stringMatching(/^Left as written/)
+		]);
+	});
+
+	it("leaves text that is not one character per byte as written", async () => {
+		const source = page("-4");
+		const result = await htmlMinify({ "page.html": source });
+		expect(result.code).toBe(source);
+		expect(result.warnings).toEqual([
+			expect.stringMatching(/^Left as written/)
+		]);
+	});
+});
+
 describe("htmlMinify export", () => {
 	it("is the minifier itself, reachable from the public entry", () => {
 		const webpack = require("../../..");
@@ -1464,16 +1567,18 @@ describe("htmlMinify — what it reads as written", () => {
 		expect(minified.warnings).toBeUndefined();
 	});
 
-	it("leaves character references in another encoding as written", async () => {
+	it("writes a character reference in another encoding as its byte", async () => {
 		const { htmlMinify } = require("../../..").html;
-		// Printed as its character, `&#233;` would be written in UTF-8.
+		// The page is held one character per byte, so `é` stands for its byte.
 		const source = fixture(
 			"html",
 			"html-minify-leaves-a-document-in-another-encoding-as-written-3"
 		);
 		const result = await htmlMinify({ "a.html": source });
-		expect(result.code).toBe(source);
-		expect(result.warnings).toHaveLength(1);
+		expect(result.code).toBe(
+			"<!doctype html><meta charset=iso-8859-1><p>é é</p>\n"
+		);
+		expect(result.warnings).toBeUndefined();
 	});
 
 	it("leaves a data: page in another encoding as written", async () => {

@@ -43275,6 +43275,13 @@ declare namespace exports {
 				some: (comment: string) => boolean
 			) => (comment: string) => boolean;
 		}
+		export namespace pageEncoding {
+			export let decodePage: (
+				text: string
+			) => undefined | { encoding: string; text: string };
+			export let encodePage: (text: string, encoding: string) => string;
+			export let lacksCharacter: (text: string, encoding: string) => boolean;
+		}
 		export { LazySet, SortableSet, RequestShortener };
 	}
 	export namespace sources {
