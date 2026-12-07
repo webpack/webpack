@@ -14,4 +14,4 @@ export class WithoutConstructor extends Base {}
 export const used = "used";
 
 // Keeps this module, and so the unused classes, in the output.
-globalThis.unusedSuperclassFallbackLoaded = Object;
+global.unusedSuperclassFallbackLoaded = Object;
