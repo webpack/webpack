@@ -9,6 +9,8 @@ const { fixture } = require("../../helpers/fixture");
 // snapshot; these hold the other entry points, accessors, skips and visitors.
 
 const { SourceProcessor } = require("../../../lib/css/syntax");
+
+/** @typedef {NonNullable<ReturnType<typeof import("../../../lib/css/syntax-parser").takeParsedTree>>} SyntaxTree */
 const {
 	A,
 	buildSkipSet,
@@ -24,6 +26,8 @@ const {
 	parseARule,
 	parseAStylesheet,
 	parseAStylesheetsContents,
+	readParsedTree,
+	takeParsedTree,
 	Tokenizer
 } = require("../../../lib/css/syntax-parser");
 
@@ -66,6 +70,124 @@ describe("CssSyntax — parser entry points", () => {
 				fixture("css", "css-syntax-parse-error-callback-reports-a")
 			)
 		).toBeDefined();
+	});
+
+	it("keeps a taken tree through later parses and runs until it is released", () => {
+		const empty = fixture(
+			"css",
+			"source-processor-merging-adjacent-style-drops-a-run-s-first-element-only-where-4"
+		);
+		const declared = fixture(
+			"css",
+			"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
+		);
+		const inFirst = parseAStylesheet(empty);
+		const firstTree = /** @type {SyntaxTree} */ (takeParsedTree());
+		expect(takeParsedTree()).toBeNull();
+		const inSecond = parseAStylesheet(declared);
+		const secondTree = /** @type {SyntaxTree} */ (takeParsedTree());
+		readParsedTree(secondTree);
+		// A run gives the lent tree back before it writes the shared one.
+		expect(
+			new SourceProcessor().process(declared, { mode: "minify" })
+		).toMatchObject({ code: declared });
+		expect(takeParsedTree()).toBeNull();
+		expect(A.source(parseAStylesheet(declared))).toBe(declared);
+		readParsedTree(firstTree);
+		expect(A.fieldCount(Field.rules, inFirst)).toBe(1);
+		expect(A.source(inFirst)).toBe(empty);
+		readParsedTree(secondTree);
+		expect(A.source(inSecond)).toBe(declared);
+		firstTree.release();
+		secondTree.release();
+		secondTree.release();
+		expect(() => readParsedTree(firstTree)).toThrow(/released tree/);
+		expect(takeParsedTree()).toBeNull();
+	});
+
+	it("takes the last parse's tree, and lets a large one go once released", () => {
+		const declared = fixture(
+			"css",
+			"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
+		);
+		const large = declared.repeat(20000);
+		const stylesheet = parseAStylesheet(large);
+		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
+		const small = parseAStylesheet(declared);
+		expect(A.source(small)).toBe(declared);
+		readParsedTree(tree);
+		expect(A.fieldCount(Field.rules, stylesheet)).toBe(20000);
+		tree.release();
+		expect(A.source(parseAStylesheet(declared))).toBe(declared);
+		expect(takeParsedTree()).not.toBeNull();
+	});
+
+	it("refuses to take or lend a tree while a parse reports its errors", () => {
+		const declared = fixture(
+			"css",
+			"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
+		);
+		parseAStylesheet(declared);
+		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
+		let refused = 0;
+		parseAStylesheet(
+			fixture("css", "css-syntax-parse-error-callback-reports-a-b-open"),
+			0,
+			{
+				parseError: () => {
+					for (const call of [
+						() => takeParsedTree(),
+						// A nested parse is allowed; the outer one still holds the tree.
+						() => {
+							parseAStylesheet(declared);
+							takeParsedTree();
+						},
+						() => new SourceProcessor().process(declared),
+						() => readParsedTree(tree)
+					]) {
+						try {
+							call();
+						} catch (err) {
+							expect(/** @type {Error} */ (err).message).toMatch(
+								/callback; call it once the parse returns$/
+							);
+							refused++;
+						}
+					}
+				}
+			}
+		);
+		expect(refused).toBeGreaterThan(3);
+		expect(takeParsedTree()).not.toBeNull();
+		tree.release();
+	});
+
+	it("refuses to take or lend a tree during a run", () => {
+		const declared = fixture(
+			"css",
+			"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
+		);
+		parseAStylesheet(declared);
+		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
+		let refused = 0;
+		new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: () => {
+					for (const call of [
+						() => takeParsedTree(),
+						() => readParsedTree(tree)
+					]) {
+						try {
+							call();
+						} catch {
+							refused++;
+						}
+					}
+				}
+			})
+			.process(declared);
+		expect(refused).toBe(2);
+		tree.release();
 	});
 
 	it("accepts a pre-built Tokenizer as input", () => {

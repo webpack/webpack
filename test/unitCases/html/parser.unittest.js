@@ -8,6 +8,7 @@ const { fixture } = require("../../helpers/fixture");
 // cspell:ignore malignmark menuitem noembed noframes optgroup reparent spacer
 
 /** @import { HtmlAttribute } from "../../../lib/html/syntax-parser" */
+/** @typedef {NonNullable<ReturnType<typeof import("../../../lib/html/syntax-parser").takeParsedTree>>} HtmlTree */
 /** @import { MatComment, MatDoctype, MatDocument, MatElement, MatFragment, MatNode, MatProcessingInstruction, MatText } from "../../helpers/materializeHtmlTree" */
 
 const {
@@ -141,6 +142,142 @@ describe("parseHtml — SourceProcessor", () => {
 		);
 		expect(a).toBe(b);
 		expect(a).toBeGreaterThan(0);
+	});
+
+	it("keeps a taken tree through later parses and runs until it is released", () => {
+		const {
+			readParsedTree,
+			takeParsedTree
+		} = require("../../../lib/html/syntax-parser");
+		const anchorSource = fixture(
+			"html",
+			"tokenize-coverage-state-machine-branches-after-attr-value-quoted-on-close-tag"
+		);
+		const iframeSource = fixture(
+			"html",
+			"source-processor-an-empty-value-is-the-bare-name-prints-any-empty-value-as-the-2"
+		);
+		/**
+		 * @param {number} node a node
+		 * @returns {string[]} the names of its elements, in document order
+		 */
+		const names = (node) =>
+			A.children(node).flatMap((child) =>
+				A.type(child) === NodeType.Element
+					? [A.name(child), ...names(child)]
+					: names(child)
+			);
+		const anchorDocument = parseHtmlRefs(anchorSource);
+		const firstTree = /** @type {HtmlTree} */ (takeParsedTree());
+		expect(takeParsedTree()).toBeNull();
+		const iframeDocument = parseHtmlRefs(iframeSource);
+		const secondTree = /** @type {HtmlTree} */ (takeParsedTree());
+		readParsedTree(secondTree);
+		// A run gives the lent tree back before it writes the shared one.
+		new SourceProcessor().process(iframeSource);
+		expect(takeParsedTree()).toBeNull();
+		expect(names(parseHtmlRefs(anchorSource))).toContain("a");
+		readParsedTree(firstTree);
+		expect(names(anchorDocument)).toContain("a");
+		readParsedTree(secondTree);
+		expect(names(iframeDocument)).toContain("iframe");
+		firstTree.release();
+		// The spare slot is taken, yet the second release still drops its text.
+		secondTree.release();
+		expect(secondTree._strings.every((text) => text === "")).toBe(true);
+		secondTree.release();
+		expect(() => readParsedTree(firstTree)).toThrow(/released tree/);
+		expect(takeParsedTree()).toBeNull();
+		parseHtmlRefs(iframeSource);
+		const last = /** @type {HtmlTree} */ (takeParsedTree());
+		let refused = 0;
+		new SourceProcessor()
+			.use({
+				[NodeType.Element]: () => {
+					for (const call of [
+						() => takeParsedTree(),
+						() => readParsedTree(last)
+					]) {
+						try {
+							call();
+						} catch {
+							refused++;
+						}
+					}
+				}
+			})
+			.process(anchorSource);
+		expect(refused).toBeGreaterThan(1);
+		last.release();
+	});
+
+	it("refuses to take or lend a tree while a parse reports its errors", () => {
+		const {
+			readParsedTree,
+			takeParsedTree
+		} = require("../../../lib/html/syntax-parser");
+		const source = fixture(
+			"html",
+			"parse-html-parse-error-forwards-the-option-to-the-tokenizer"
+		);
+		parseHtmlRefs(source);
+		const tree = /** @type {HtmlTree} */ (takeParsedTree());
+		let refused = 0;
+		parseHtmlRefs(source, 0, {
+			parseError: () => {
+				for (const call of [
+					() => takeParsedTree(),
+					() => parseHtmlRefs(source),
+					() => new SourceProcessor().process(source),
+					() => readParsedTree(tree)
+				]) {
+					try {
+						call();
+					} catch (err) {
+						expect(/** @type {Error} */ (err).message).toMatch(
+							/callback; call it once the parse returns$/
+						);
+						refused++;
+					}
+				}
+			}
+		});
+		expect(refused).toBeGreaterThan(3);
+		expect(takeParsedTree()).not.toBeNull();
+		tree.release();
+	});
+
+	it("drops the last token's text once its tree is released", () => {
+		const { takeParsedTree } = require("../../../lib/html/syntax-parser");
+		parseHtmlRefs(
+			fixture(
+				"html",
+				"html-minify-assets-webpack-only-passes-through-drops-the-comments-some-names-as"
+			)
+		);
+		const tree = /** @type {HtmlTree} */ (takeParsedTree());
+		const parser = /** @type {NonNullable<HtmlTree["_parser"]>} */ (
+			tree._parser
+		);
+		expect(parser._tok.data).not.toBe("");
+		tree.release();
+		expect(parser._tok.data).toBe("");
+	});
+
+	it("drops an XML document's entity text once its tree is released", () => {
+		const { takeParsedTree } = require("../../../lib/html/syntax-parser");
+		parseHtmlRefs(
+			fixture("xml", "invariants-extra-internal-subset-and-entities"),
+			0,
+			{ xml: true }
+		);
+		const tree = /** @type {HtmlTree} */ (takeParsedTree());
+		const parser = /** @type {NonNullable<HtmlTree["_parser"]>} */ (
+			tree._parser
+		);
+		expect(parser._xmlEntities).not.toBeNull();
+		tree.release();
+		expect(parser._xmlEntities).toBeNull();
 	});
 });
 
@@ -484,7 +621,9 @@ describe("SourceProcessor — streamed walk offsets", () => {
 								);
 							// The outer tree is the one read again once the nested walk is done.
 							outer.push(
-								`${path.source()} in ${A.name(/** @type {number} */ (path.parent))}`
+								`${path.source()} in ${A.name(
+									/** @type {number} */ (path.parent)
+								)}`
 							);
 						},
 						exit: (path) => {
