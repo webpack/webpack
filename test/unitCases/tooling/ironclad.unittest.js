@@ -889,3 +889,41 @@ describe("ironclad/types", () => {
 		);
 	});
 });
+
+describe("ironclad/compile", () => {
+	const { compile } = require("../../../tooling/ironclad/compile");
+
+	it("compiles a program with only directives and comments to a valid empty module", async () => {
+		const binary = await compile('"use strict";\n// nothing yet\n', "empty.js");
+		const instance = new WebAssembly.Instance(new WebAssembly.Module(binary));
+		expect(Object.keys(instance.exports)).toEqual([]);
+	});
+
+	it("refuses each statement it cannot compile yet, with its location", async () => {
+		await expect(
+			compile('"use strict";\nconst a = 1;\nfunction f() {}\n', "full.js")
+		).rejects.toThrow(
+			"full.js:2:1: VariableDeclaration is not supported yet\nfull.js:3:1: FunctionDeclaration is not supported yet"
+		);
+	});
+
+	it("writes the module from the command line", () => {
+		const fs = require("fs");
+		const os = require("os");
+		const path = require("path");
+		const { execFileSync } = require("child_process");
+
+		const directory = fs.mkdtempSync(path.join(os.tmpdir(), "ironclad-"));
+		const input = path.join(directory, "empty.js");
+		const output = path.join(directory, "empty.wasm");
+		fs.writeFileSync(input, "");
+		execFileSync(process.execPath, [
+			path.resolve(__dirname, "../../../tooling/ironclad/compile.js"),
+			input,
+			"-o",
+			output
+		]);
+		expect(WebAssembly.validate(fs.readFileSync(output))).toBe(true);
+		fs.rmSync(directory, { recursive: true });
+	});
+});

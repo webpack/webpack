@@ -194,6 +194,7 @@
     "assemblyscript": "^0.28.18",
     "axios": "1.22.0",
     "babel-loader": "^10.0.0",
+    "binaryen": "^132.0.0",
     "bundle-loader": "^0.5.6",
     "coffee-loader": "^5.0.0",
     "coffeescript": "2.7.1",
