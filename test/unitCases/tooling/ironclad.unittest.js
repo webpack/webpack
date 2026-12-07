@@ -1041,3 +1041,78 @@ describe("ironclad/number types", () => {
 		]);
 	});
 });
+
+describe("ironclad/compare", () => {
+	const path = require("path");
+	const {
+		compare,
+		formatMismatch
+	} = require("../../../tooling/ironclad/compare");
+
+	const GCD = path.join(__dirname, "../../fixtures/ironclad-programs/gcd.js");
+
+	/** @type {import("../../../tooling/ironclad/compare").Call[]} */
+	const CALLS = [
+		["gcd", [12, 18]],
+		["gcd", [7, 5]],
+		["gcd", [0, 9]]
+	];
+
+	/**
+	 * Stands in for the compiler until it compiles loops.
+	 * @param {string} body the `gcd` function's body, in WebAssembly text
+	 * @returns {import("../../../tooling/ironclad/compare").Compile} a compiler that ignores its input
+	 */
+	const compileTo = (body) => async () => {
+		const { default: binaryen } = await import("binaryen");
+		const module = binaryen.parseText(
+			`(module (func (export "gcd") (param $a i32) (param $b i32) (result i32) (local $t i32) ${body}))`
+		);
+		try {
+			return /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary());
+		} finally {
+			module.dispose();
+		}
+	};
+
+	it("finds no difference when the compiled program agrees", async () => {
+		const compile = compileTo(`
+			(block $done (loop $next
+				(br_if $done (i32.eqz (local.get $b)))
+				(local.set $t (local.get $b))
+				(local.set $b (i32.rem_s (local.get $a) (local.get $b)))
+				(local.set $a (local.get $t))
+				(br $next)))
+			(local.get $a)`);
+		expect(await compare(GCD, CALLS, { compile })).toEqual([]);
+	});
+
+	it("prints both sides of each call that differs", async () => {
+		const compile = compileTo("(i32.const 0)");
+		const mismatches = await compare(
+			GCD,
+			[...CALLS, ["missing", []], ["gcd", [1, 0]]],
+			{ compile }
+		);
+		expect(mismatches.map(formatMismatch)).toEqual([
+			"gcd(12, 18): JavaScript 6, compiled 0",
+			"gcd(7, 5): JavaScript 1, compiled 0",
+			"gcd(0, 9): JavaScript 9, compiled 0",
+			"gcd(1, 0): JavaScript 1, compiled 0"
+		]);
+	});
+
+	it("compares thrown errors", async () => {
+		const compile = compileTo("(unreachable)");
+		const [mismatch] = await compare(GCD, [["gcd", [4, 2]]], { compile });
+		expect(formatMismatch(mismatch)).toBe(
+			"gcd(4, 2): JavaScript 2, compiled threw 'unreachable'"
+		);
+	});
+
+	it("uses ironclad's compiler by default, which refuses gcd for now", async () => {
+		await expect(compare(GCD, CALLS)).rejects.toThrow(
+			"gcd.js:10:1: FunctionDeclaration is not supported yet"
+		);
+	});
+});
