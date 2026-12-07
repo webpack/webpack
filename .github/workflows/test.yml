@@ -259,6 +259,34 @@ jobs:
         env:
           TEST_CROSS_CHUNK_IMPORTS: 1
 
+  # every config case built twice and closed, checking nothing outlives it
+  leak:
+    needs: [lint, basic, unit]
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Use Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: yarn link --frozen-lockfile || true
+
+      - run: yarn link webpack --frozen-lockfile
+
+      - run: yarn test:leak --ci
+        env:
+          LEAK_SHARD: ${{ matrix.shard }}/4
+
   unit:
     runs-on: ubuntu-latest
     timeout-minutes: 30
