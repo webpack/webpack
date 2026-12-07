@@ -27,6 +27,18 @@ const runLoaders = async (context, data) => {
 /** @typedef {import("../../lib/worker/protocol").RpcContext} LoaderContext */
 /** @typedef {import("../../lib/worker/protocol").EncodedError} EncodedError */
 /** @typedef {import("../../lib/worker/protocol").CloneableValue} CloneableValue */
+/** @typedef {import("../../lib/loaders/LoaderThreadsPlugin").LoaderDiagnostic} LoaderDiagnostic */
+
+/**
+ * @param {LoaderDiagnostic[]} diagnostics what a job's loaders emitted
+ * @returns {[string, string, number | undefined][]} each one's kind, message and loader index
+ */
+const readDiagnostics = (diagnostics) =>
+	diagnostics.map(([kind, error, index]) => [
+		kind,
+		decodeError(error).message,
+		index
+	]);
 
 /**
  * @param {Partial<LoaderWorkerData>=} overrides data overrides
@@ -253,28 +265,26 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 		]);
 	});
 
-	it("forwards warnings and errors with the loader index", async () => {
+	it("returns warnings and errors with the loader index", async () => {
 		const { context, calls } = createContext();
-		await runLoaders(
-			context,
-			createData({
-				loaders: [{ loader: path.join(FIXTURE, "warn.js"), options: undefined }]
-			})
-		);
+		const result =
+			/** @type {import("../../lib/loaders/LoaderThreadsPlugin").WorkerLoaderResult} */ (
+				await runLoaders(
+					context,
+					createData({
+						loaders: [
+							{ loader: path.join(FIXTURE, "warn.js"), options: undefined }
+						]
+					})
+				)
+			);
 
-		const warning = firstCall(calls, "emitWarning");
-		if (warning === undefined) throw new Error("no warning forwarded");
-		expect(decodeError(/** @type {EncodedError} */ (warning[0])).message).toBe(
-			"worker warning"
-		);
-		expect(warning[1]).toBe(0);
-
-		const error = firstCall(calls, "emitError");
-		if (error === undefined) throw new Error("no error forwarded");
-		expect(decodeError(/** @type {EncodedError} */ (error[0])).message).toBe(
-			"worker error"
-		);
-		expect(error[1]).toBe(0);
+		expect(readDiagnostics(result.diagnostics)).toEqual([
+			["warning", "worker warning", 0],
+			["error", "worker error", 0]
+		]);
+		// sent with the outcome, so an attempt that falls back leaves none
+		expect(calls).toHaveLength(0);
 	});
 
 	it("bridges resolve, getResolve, loadModule, importModule and exec", async () => {
@@ -568,7 +578,7 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 	});
 
 	it("warns with the main-thread prefix when a source map cannot be read", async () => {
-		const { context, calls } = createContext({
+		const { context } = createContext({
 			readResource: () => {
 				throw new Error("missing.map not found");
 			}
@@ -587,13 +597,14 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 			})
 		);
 
-		const warning = firstCall(calls, "emitWarning");
-		if (warning === undefined) throw new Error("no warning forwarded");
-		expect(
-			decodeError(/** @type {EncodedError} */ (warning[0])).message
-		).toMatch(/^Failed to parse source map\./);
+		const [warning] = readDiagnostics(
+			/** @type {import("../../lib/loaders/LoaderThreadsPlugin").WorkerLoaderResult} */ (
+				result
+			).diagnostics
+		);
+		expect(warning[1]).toMatch(/^Failed to parse source map\./);
 		// no loader owns this warning; the main thread adds it module-level
-		expect(warning.length).toBe(1);
+		expect(warning).toEqual(["warning", warning[1], undefined]);
 		expect(firstValue(result)).toContain("sourceMappingURL");
 	});
 });
