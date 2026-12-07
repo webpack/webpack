@@ -149,6 +149,16 @@ function computedCall(a) {
 	Math["abs"](a);
 }
 
+let state = 0;
+const DOUBLE = state * 2;
+
+/**
+ * @returns {void} nothing
+ */
+function writesConstant() {
+	limit = 2;
+}
+
 module.exports = {
 	branches,
 	computedCall,
@@ -170,5 +180,6 @@ module.exports = {
 	uninitialized,
 	unknownCall,
 	voided,
+	writesConstant,
 	[limit]: limit
 };

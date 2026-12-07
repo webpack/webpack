@@ -112,6 +112,25 @@ The fixture `test/fixtures/ironclad-arithmetic/` breaks each rule, with a
 compiled, as Rust's release builds do. Comparison tests keep away from it; a
 checked mode that traps, as Rust's debug builds do, can follow.
 
+## Module-level constants
+
+A top-level `const` holding a number or boolean literal is a constant every
+function reads, as Rust's `const`; it takes its JSDoc type or the literal's.
+The compiler makes it an immutable WebAssembly global. Mutable module state
+(`let`, or a `const` holding anything else) waits for ownership rules, as Rust's
+`static`.
+
+```js
+/** @type {u8} */
+const BASE = 10;
+const SCALE = 0.5;
+```
+
+```rust
+const BASE: u8 = 10;
+const SCALE: f64 = 0.5;
+```
+
 ## Functions and control flow
 
 Allowed: `function` declarations, `const` and `let`, `if`, `while`, `do…while`,

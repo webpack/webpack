@@ -347,6 +347,36 @@ const describe = (value) =>
 	value.literal !== null ? `\`${value.literal}\`` : `\`${value.type}\``;
 
 /**
+ * @param {JavascriptPath} site the path
+ * @param {number} node an expression, or `0` for none
+ * @returns {Typed | null} its value when it is a number or boolean literal, negated or not
+ */
+const literalOf = (site, node) => {
+	if (node === 0) return null;
+	if (
+		site.type(node) === NodeType.UnaryExpression &&
+		site.textOf(Part.operator, node) === "-"
+	) {
+		const value = literalOf(site, site.field(0, Field.argument, node));
+		return value === null || value.literal === null
+			? null
+			: { ...value, literal: -value.literal };
+	}
+	if (site.type(node) !== NodeType.Literal) return null;
+	const value = site.value(node);
+	if (typeof value === "boolean") {
+		return { type: "bool", literal: null, float: false };
+	}
+	if (typeof value === "bigint") {
+		return { type: "i64", literal: value, float: false };
+	}
+	if (typeof value !== "number") return null;
+	const raw = /** @type {string} */ (site.textOf(Part.raw, node));
+	const float = !/^0[xXbBoO]/.test(raw) && /[.eE]/.test(raw);
+	return { type: float ? "f64" : "i32", literal: value, float };
+};
+
+/**
  * @typedef {object} Facts
  * @property {Map<string, string | null>} types each expression's and declared binding's type, by its `start:end` range
  * @property {Map<string, Signature>} signatures each top-level function's signature, by name
@@ -460,10 +490,63 @@ const checkNumbers = (code, filename, facts) => {
 		signatures.set(name, signatureOf(site, fn, doc).signature);
 	});
 
+	// Each top-level `const`, which every function sees; only a literal has a type.
+	/** @type {Map<string, string | null>} */
+	const constants = new Map();
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.Program]: (site) => {
+				const count = site.fieldCount(Field.body, site.node);
+				for (let i = 0; i < count; i++) {
+					const statement = site.field(i, Field.body, site.node);
+					if (
+						site.type(statement) !== NodeType.VariableDeclaration ||
+						site.textOf(Part.kind, statement) !== "const"
+					) {
+						continue;
+					}
+					const declared =
+						site.fieldCount(Field.declarations, statement) === 1
+							? valueType(
+									types.tagType(
+										docBefore(code, comments, site.start(statement)),
+										"type"
+									),
+									filename
+								)
+							: null;
+					const declarators = site.fieldCount(Field.declarations, statement);
+					for (let j = 0; j < declarators; j++) {
+						const declarator = site.field(j, Field.declarations, statement);
+						const id = site.field(0, Field.id, declarator);
+						const init = site.field(0, Field.init, declarator);
+						if (site.type(id) !== NodeType.Identifier) continue;
+						const value = literalOf(site, init);
+						const type =
+							declared !== null ? declared : value === null ? null : value.type;
+						if (value !== null && type !== null && !fits(type, value)) {
+							const range = value.literal !== null && sameKind(type, value);
+							report(
+								range ? "literal-out-of-range" : "mismatched-types",
+								site.start(init),
+								range
+									? `${describe(value)} does not fit in \`${type}\``
+									: `expected \`${type}\`, found ${describe(value)}`
+							);
+						}
+						constants.set(site.name(id), type);
+						if (facts) facts.types.set(rangeKey(site, id), type);
+					}
+				}
+			}
+		})
+		.process(code, { sourceType: "script" });
+
 	eachFunction((site, fn, _name, doc) => {
 		const { names, signature } = signatureOf(site, fn, doc);
 		/** @type {Map<string, string | null>[]} */
 		const scopes = [
+			constants,
 			new Map(names.map((name, i) => [name, signature.parameters[i]]))
 		];
 
@@ -622,17 +705,8 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const typeOfNode = (node) => {
 			switch (site.type(node)) {
-				case NodeType.Literal: {
-					const value = site.value(node);
-					if (typeof value === "boolean") return of("bool");
-					if (typeof value === "bigint") {
-						return { type: "i64", literal: value, float: false };
-					}
-					if (typeof value !== "number") return UNKNOWN;
-					const raw = /** @type {string} */ (site.textOf(Part.raw, node));
-					const float = !/^0[xXbBoO]/.test(raw) && /[.eE]/.test(raw);
-					return { type: float ? "f64" : "i32", literal: value, float };
-				}
+				case NodeType.Literal:
+					return literalOf(site, node) || UNKNOWN;
 				case NodeType.Identifier:
 					return of(lookup(site.name(node)));
 				case NodeType.UnaryExpression: {
