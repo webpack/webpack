@@ -771,6 +771,37 @@ describe("WorkerPool", () => {
 			}
 		);
 
+		it("frees a compiler that used the shared pool and was never closed", async () => {
+			if (!WorkerPool.isThreadingAvailable()) return;
+			const webpack = require("../../lib/webpack");
+			/**
+			 * @returns {Promise<WeakRef<import("../../lib/Compiler")>>} a reference to a compiler nothing else holds
+			 */
+			const useAndDrop = async () => {
+				const compiler = webpack({
+					entry: "data:text/javascript,1",
+					experiments: { threads: true }
+				});
+				const worker =
+					/** @type {import("../../lib/worker/Worker")<{ add: (a: number, b: number) => number }>} */ (
+						compiler.worker(TARGET)
+					);
+				expect(await worker.run({ method: "add", args: [1, 2] })).toBe(3);
+				return new WeakRef(compiler);
+			};
+			const ref = await useAndDrop();
+			for (let round = 0; round < 10 && ref.deref() !== undefined; round++) {
+				// a `WeakRef` keeps its target until the job that read it ends
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve) => {
+						setTimeout(resolve, 50);
+					})
+				);
+				/** @type {() => void} */ (global.gc)();
+			}
+			expect(ref.deref()).toBeUndefined();
+		});
+
 		it("keeps the factory after close and refuses new work", async () => {
 			const webpack = require("../../lib/webpack");
 			const compiler = webpack({
