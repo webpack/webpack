@@ -48,6 +48,70 @@ fn gcd(mut a: i32, mut b: i32) -> i32 {
 }
 ```
 
+## Numbers
+
+Each expression has one type, inferred from its operands, as in Rust. A
+literal takes the type of what it meets; on its own, `1` is an `i32`, `1.5` an
+`f64` and `1n` an `i64`.
+
+| Id                     | Rule                                                       | rustc                  |
+| ---------------------- | ---------------------------------------------------------- | ---------------------- |
+| `mixed-types`          | Both operands of an operator have one type                 | E0277                  |
+| `mismatched-types`     | A value assigned, passed or returned has its target's type | E0308                  |
+| `literal-out-of-range` | A literal fits in its type                                 | `overflowing_literals` |
+| `condition-not-bool`   | An `if`, loop or `?:` condition is a `bool`                | E0308                  |
+
+Two allowances, both lossless, so Node.js computes the same value:
+
+- **Widening when stored:** `i8`, `u8`, `i16`, `u16`, `i32`, `u32` and `f32`
+  are accepted where a wider type is expected (`u8` → `i32`, `i32` → `f64`), as
+  in AssemblyScript; Rust asks for `.into()`.
+- **Integers in one operator:** an integer meets a wider integer as that type
+  (`i32 + u8` is an `i32`); an integer and a float never mix.
+
+The result types follow what Node.js computes, so a compiled program gives the
+same answer:
+
+| Expression                          | Type        | Why                               |
+| ----------------------------------- | ----------- | --------------------------------- |
+| `i32 / i32`                         | `f64`       | JavaScript divides to a fraction  |
+| `f32 + f32`                         | `f64`       | JavaScript computes in double     |
+| `x \| 0`, `x & y`, `x << n`, `~x`   | `i32`       | bitwise operators work on 32 bits |
+| `x & 0xff`, `x & 0xffff`            | `u8`, `u16` | the mask bounds the value         |
+| `x >>> 0`                           | `u32`       |                                   |
+| `Math.imul(a, b)`                   | `i32`       | the low 32 bits of the product    |
+| `Math.fround(x)`                    | `f32`       |                                   |
+| `BigInt(x)`, `BigInt.asIntN(64, x)` | `i64`       |                                   |
+| `BigInt.asUintN(64, x)`             | `u64`       |                                   |
+| `Number(x)`, other `Math` calls     | `f64`       |                                   |
+
+```js
+/**
+ * @param {i32} count a count
+ * @param {number} ratio a ratio
+ * @returns {i32} the scaled half
+ */
+function scale(count, ratio) {
+	// rejected: `i32` and `f64` in one expression (mixed-types)
+	const scaled = count * ratio;
+	// rejected: expected `i32`, found `f64` (mismatched-types)
+	return count / 2;
+}
+
+// accepted, with the same JSDoc
+function scale(count, ratio) {
+	const scaled = count * (ratio | 0);
+	return (scaled / 2) | 0;
+}
+```
+
+The fixture `test/fixtures/ironclad-arithmetic/` breaks each rule, with a
+`main.rs` twin that rustc rejects on the same lines.
+
+**Overflow differs:** `i32 + i32` past 2³¹ grows on Node.js and wraps when
+compiled, as Rust's release builds do. Comparison tests keep away from it; a
+checked mode that traps, as Rust's debug builds do, can follow.
+
 ## Functions and control flow
 
 Allowed: `function` declarations, `const` and `let`, `if`, `while`, `do…while`,
@@ -106,5 +170,8 @@ if (count === 1) options.cache = undefined;
 ## Not checked yet
 
 - Class fields and methods are not read for types: classes join with step 2.3.
+- Numbers are checked inside functions declared at the top level; nested
+  functions and callbacks join with closures (step 4.2). Property reads and
+  calls to functions in other files have no type yet.
 - Which standard library calls are allowed: their mapping joins step by step,
   as in `COMPILER_PLAN.md`.
