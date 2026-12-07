@@ -1,0 +1,69 @@
+"use strict";
+
+const path = require("path");
+const fs = require("graceful-fs");
+/** @type {{ sync: (p: string) => void }} */
+const rimraf = require("rimraf");
+
+// A step's file lands whole: written in place, a watcher could read it truncated, or
+// see the truncation and the write as two changes and rebuild once more. Staged
+// beside the suites' sources, on their file system and outside what they watch.
+const STAGING_DIRECTORY = path.join(__dirname, "..", "js", ".watch-staging");
+let staged = 0;
+
+/**
+ * Replace a file with its next content in one rename, or write it in place where the
+ * file system refuses, as Windows does while the file is open.
+ * @param {string} file the file
+ * @param {Buffer} content its next content
+ */
+function writeWhole(file, content) {
+	fs.mkdirSync(STAGING_DIRECTORY, { recursive: true });
+	const staging = path.join(STAGING_DIRECTORY, `${process.pid}-${staged++}`);
+	fs.writeFileSync(staging, content);
+	try {
+		fs.renameSync(staging, file);
+	} catch (_err) {
+		fs.unlinkSync(staging);
+		fs.writeFileSync(file, content);
+	}
+}
+
+/**
+ * @param {string} src src
+ * @param {string} dest dest
+ * @param {boolean} initial is initial?
+ * @param {Set<string>=} changed collects the files written or deleted
+ */
+function copyDiff(src, dest, initial, changed) {
+	if (!fs.existsSync(dest)) fs.mkdirSync(dest);
+	const files = fs.readdirSync(src);
+	for (const filename of files) {
+		const srcFile = path.join(src, filename);
+		const destFile = path.join(dest, filename);
+		const directory = fs.statSync(srcFile).isDirectory();
+		if (directory) {
+			copyDiff(srcFile, destFile, initial, changed);
+		} else {
+			const content = fs.readFileSync(srcFile);
+			if (changed) changed.add(destFile);
+			if (/^DELETE\s*$/.test(content.toString("utf8"))) {
+				fs.unlinkSync(destFile);
+			} else if (/^DELETE_DIRECTORY\s*$/.test(content.toString("utf8"))) {
+				rimraf.sync(destFile);
+			} else if (initial) {
+				fs.writeFileSync(destFile, content);
+				const longTimeAgo = Date.now() - 1000 * 60 * 60 * 24;
+				fs.utimesSync(
+					destFile,
+					Date.now() - longTimeAgo,
+					Date.now() - longTimeAgo
+				);
+			} else {
+				writeWhole(destFile, content);
+			}
+		}
+	}
+}
+
+module.exports = copyDiff;
