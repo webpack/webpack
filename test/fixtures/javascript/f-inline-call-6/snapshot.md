@@ -107,5 +107,5 @@ function a(){var k=function(){if(p)q();r()}();x()}function b(){let k=function(){
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(){if(p)q();r(),x()}function b(){{let v=p();if(v)r(v)}x()}function c(){x(function(){if(p)q();r()}())}function d(){(function(){if(p)q();r()})();x(1)}
+function a(){p&&q(),r(),x()}function b(){{let v=p();v&&r(v)}x()}function c(){x(function(){p&&q(),r()}())}function d(){(function(){p&&q(),r()})();x(1)}
 ```

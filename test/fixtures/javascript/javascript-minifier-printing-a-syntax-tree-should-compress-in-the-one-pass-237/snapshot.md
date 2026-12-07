@@ -34,5 +34,5 @@ function f(a){for(a of b){}while(a()){}l:{}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){for(f of b);while(f());}
+function f(f){for(f of b);for(;f(););}
 ```

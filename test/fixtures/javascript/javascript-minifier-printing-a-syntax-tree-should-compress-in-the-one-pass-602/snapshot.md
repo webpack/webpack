@@ -53,5 +53,5 @@ if((a|b)!==0)f();if((a|b)!=0)g();x=(a&b)===0;x=(a&b)==0;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if((a|b)!==0)f();if(a|b)g();x=(a&b)===0,x=!(a&b);
+(a|b)!==0&&f(),a|b&&g(),x=(a&b)===0,x=!(a&b);
 ```

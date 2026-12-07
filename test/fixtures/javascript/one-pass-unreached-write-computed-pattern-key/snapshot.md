@@ -149,7 +149,7 @@ function member(o){return({["x"]:o.result}=o),o.result}function name(o){let valu
 ## prints {"mode":"minify","compress":{"computedProps":false,"deadCode":false},"mangle":true}: code
 
 ```
-function member(e){return({["x"]:e.result}=e),e.result;key=1}function name(e){let o=0;return({["x"]:o}=e),o;key=1}function forOf(e){for({["x"]:e.result}of[e]);return e.result;key=1}function shorthand(e){if(0)({a:a}=e);return 1}console.log(member({x:5}),name({x:7}),forOf({x:8}),shorthand({a:2}));
+function member(e){return({["x"]:e.result}=e),e.result;key=1}function name(e){let o=0;return({["x"]:o}=e),o;key=1}function forOf(e){for({["x"]:e.result}of[e]);return e.result;key=1}function shorthand(e){return 0&&({a:a}=e),1}console.log(member({x:5}),name({x:7}),forOf({x:8}),shorthand({a:2}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -166,5 +166,5 @@ function fresh(){var c={};!function(x){console.log(typeof x,x===x)}(c)}function 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function fresh(){!function(x){console.log(typeof x,x==x)}({})}function moved(){!function(x){console.log(typeof x)}(function(){})}function twice(y){if(y)!function(x){console.log(x,x==x)}([1]);return 1}function unread(y){y&&y.c,console.log(2)}var given={},other=2;console.log(typeof given,other),fresh(),moved(),twice(1),unread(0);
+function fresh(){!function(x){console.log(typeof x,x==x)}({})}function moved(){!function(x){console.log(typeof x)}(function(){})}function twice(y){return y&&!function(x){console.log(x,x==x)}([1]),1}function unread(y){y&&y.c,console.log(2)}var given={},other=2;console.log(typeof given,other),fresh(),moved(),twice(1),unread(0);
 ```

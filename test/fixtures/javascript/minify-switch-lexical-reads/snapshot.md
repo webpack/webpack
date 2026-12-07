@@ -95,11 +95,11 @@ function c(x){switch(x){case 1:let z=6;case 2:try{z}catch(e){console.log("tdz")}
 ## prints {"mode":"minify","compress":{"unused":false},"sourceType":"script","mangle":false}: code
 
 ```
-function c(x){switch(x){case 1:let z=6;case 2:try{z}catch(e){console.log("tdz")}}}c(2),c(1);function conditional(x){switch(x){case 1:let z=6;case 2:try{if(z)console.log("initialized")}catch(e){console.log("tdz")}}}conditional(2),conditional(1);
+function c(x){switch(x){case 1:let z=6;case 2:try{z}catch(e){console.log("tdz")}}}c(2),c(1);function conditional(x){switch(x){case 1:let z=6;case 2:try{z&&console.log("initialized")}catch(e){console.log("tdz")}}}conditional(2),conditional(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"sourceType":"script","mangle":false}: code
 
 ```
-function c(x){switch(x){case 1:let z=6;case 2:try{z}catch(e){console.log("tdz")}}}c(2),c(1);function conditional(x){switch(x){case 1:let z=6;case 2:try{if(z)console.log("initialized")}catch(e){console.log("tdz")}}}conditional(2),conditional(1);
+function c(x){switch(x){case 1:let z=6;case 2:try{z}catch(e){console.log("tdz")}}}c(2),c(1);function conditional(x){switch(x){case 1:let z=6;case 2:try{z&&console.log("initialized")}catch(e){console.log("tdz")}}}conditional(2),conditional(1);
 ```

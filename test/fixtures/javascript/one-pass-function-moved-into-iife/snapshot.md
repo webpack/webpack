@@ -166,11 +166,11 @@ Program[0,569] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-({p:"PASS",f:function(){console.log(this.p)}}).f();console.log([function(){return 1}][0]());var seen=[];!function(){function h(){}!function again(){seen.push(h);if(seen.length<2)again()}(),function(){seen.push(h);if(seen.length<4)arguments.callee()}();for(var i=0;i<2;i++)seen.push(h);console.log(seen.length,seen[0]===seen[5])}();
+({p:"PASS",f:function(){console.log(this.p)}}).f();console.log([function(){return 1}][0]());var seen=[];!function(){function h(){}!function again(){seen.push(h),seen.length<2&&again()}(),function(){seen.push(h),seen.length<4&&arguments.callee()}();for(var i=0;i<2;i++)seen.push(h);console.log(seen.length,seen[0]===seen[5])}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-({p:"PASS",f:function(){console.log(this.p)}}).f();console.log([function(){return 1}][0]());var seen=[];!function(){function h(){}!function again(){seen.push(h);if(seen.length<2)again()}(),function(){seen.push(h);if(seen.length<4)arguments.callee()}();for(var i=0;i<2;i++)seen.push(h);console.log(seen.length,seen[0]===seen[5])}();
+({p:"PASS",f:function(){console.log(this.p)}}).f();console.log([function(){return 1}][0]());var seen=[];!function(){function h(){}!function again(){seen.push(h),seen.length<2&&again()}(),function(){seen.push(h),seen.length<4&&arguments.callee()}();for(var i=0;i<2;i++)seen.push(h);console.log(seen.length,seen[0]===seen[5])}();
 ```

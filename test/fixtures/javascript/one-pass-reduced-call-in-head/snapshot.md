@@ -110,11 +110,11 @@ var log=[];function first(){log.push("first");return log.length}function second(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var o=[];switch(o.push("first"),o.length){case 2:o.push("two");break;case 3:o.push("three")}o.push("switch");if(o.push("second"),o.length>1)o.push("if",1);console.log(o.join());
+var o=[];switch(o.push("first"),o.length){case 2:o.push("two");break;case 3:o.push("three")}o.push("switch"),o.push("second"),o.length>1&&o.push("if",1),console.log(o.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function first(){return log.push("first"),log.length}function second(){return log.push("second"),log.length>1}function tested(){switch(first()){case 2:log.push("two");break;case 3:log.push("three")}log.push("switch")}function chosen(x){if(second())log.push("if",x)}tested(),chosen(1),console.log(log.join());
+var log=[];function first(){return log.push("first"),log.length}function second(){return log.push("second"),log.length>1}function tested(){switch(first()){case 2:log.push("two");break;case 3:log.push("three")}log.push("switch")}function chosen(x){second()&&log.push("if",x)}tested(),chosen(1),console.log(log.join());
 ```

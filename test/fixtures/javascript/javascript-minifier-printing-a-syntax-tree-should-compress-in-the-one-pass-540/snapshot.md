@@ -56,5 +56,5 @@ for(;;)if(1)a();while(x)if(0)a();else b();if(x)if(0)a();for(;;)if(0)var v=1;labe
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-for(;;)a();while(x)b();for(x;;)var v;a();
+for(;;)a();for(;x;)b();for(x;;)var v;a();
 ```

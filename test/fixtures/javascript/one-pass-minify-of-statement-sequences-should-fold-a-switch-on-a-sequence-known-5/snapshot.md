@@ -37,5 +37,5 @@ function s(w,x,y){switch(w(),42){case 42:if(x)y()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(c,i,s){c();if(i)s()}
+function s(c,i,s){c(),i&&s()}
 ```

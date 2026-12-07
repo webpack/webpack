@@ -156,17 +156,17 @@ var seen=[];function loose(value){if(value!=null&&value)seen.push("loose")}funct
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];function loose(value){if(value)seen.push("loose")}function strict(value){return value?"set":"unset"}function negated(value){return!value}function joined(value,other){return value&&other?1:2}function looped(node){for(var steps=0;node;)steps++,node=node.next;return steps}var values=[null,void 0,0,"","set",2];values.forEach(loose),console.log(seen,values.map(strict),values.map(negated),values.map(value=>joined(value,1)),looped({next:{next:null}}));
+var seen=[];function loose(value){value&&seen.push("loose")}function strict(value){return value?"set":"unset"}function negated(value){return!value}function joined(value,other){return value&&other?1:2}function looped(node){for(var steps=0;node;)steps++,node=node.next;return steps}var values=[null,void 0,0,"","set",2];values.forEach(loose),console.log(seen,values.map(strict),values.map(negated),values.map(value=>joined(value,1)),looped({next:{next:null}}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];function loose(e){if(e)seen.push("loose")}function strict(e){return e?"set":"unset"}function negated(e){return!e}function joined(e,n){return e&&n?1:2}function looped(e){for(var n=0;e;)n++,e=e.next;return n}var values=[null,void 0,0,"","set",2];values.forEach(loose),console.log(seen,values.map(strict),values.map(negated),values.map(e=>joined(e,1)),looped({next:{next:null}}));
+var seen=[];function loose(e){e&&seen.push("loose")}function strict(e){return e?"set":"unset"}function negated(e){return!e}function joined(e,n){return e&&n?1:2}function looped(e){for(var n=0;e;)n++,e=e.next;return n}var values=[null,void 0,0,"","set",2];values.forEach(loose),console.log(seen,values.map(strict),values.map(negated),values.map(e=>joined(e,1)),looped({next:{next:null}}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-var seen=[];function loose(value){if(value)seen.push(`loose`)}function strict(value){return value?`set`:`unset`}function negated(value){return!value}function joined(value,other){return value&&other?1:2}function looped(node){for(var steps=0;node;)steps++,node=node.next;return steps}var values=[null,void 0,0,``,`set`,2];values.forEach(loose),console.log(seen,values.map(strict),values.map(negated),values.map(value=>joined(value,1)),looped({next:{next:null}}));
+var seen=[];function loose(value){value&&seen.push(`loose`)}function strict(value){return value?`set`:`unset`}function negated(value){return!value}function joined(value,other){return value&&other?1:2}function looped(node){for(var steps=0;node;)steps++,node=node.next;return steps}var values=[null,void 0,0,``,`set`,2];values.forEach(loose),console.log(seen,values.map(strict),values.map(negated),values.map(value=>joined(value,1)),looped({next:{next:null}}));
 ```

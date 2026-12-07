@@ -86,11 +86,11 @@ Program[0,418] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-module.exports=function(fiber){var textNode=fiber.stateNode,text=fiber.memoizedProps;if(precache(fiber,textNode),textNode.nodeValue!==text)warn(textNode,text)};
+module.exports=function(fiber){var textNode=fiber.stateNode,text=fiber.memoizedProps;precache(fiber,textNode),textNode.nodeValue!==text&&warn(textNode,text)};
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-module.exports=function(fiber){var textNode=fiber.stateNode,text=fiber.memoizedProps;if(precache(fiber,textNode),textNode.nodeValue!==text)warn(textNode,text)};
+module.exports=function(fiber){var textNode=fiber.stateNode,text=fiber.memoizedProps;precache(fiber,textNode),textNode.nodeValue!==text&&warn(textNode,text)};
 ```

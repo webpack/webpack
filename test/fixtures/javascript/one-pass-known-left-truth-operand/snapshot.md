@@ -126,11 +126,11 @@ var count=0;var log=[];function effect(){log.push("effect");return 0}function st
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var e=0,o=[];function t(){return o.push("effect"),0}function c(){o.push("step");if(++e>2)throw Error("stop")}try{while(t(),1)c()}catch(e){}e=0;try{do{c()}while(t(),1)}catch(e){}o.push(!(t(),1)),o.push((t(),"no")),console.log(o.join());
+var e=0,o=[];function t(){return o.push("effect"),0}function c(){o.push("step");if(++e>2)throw Error("stop")}try{for(;t(),1;)c()}catch(e){}e=0;try{do{c()}while(t(),1)}catch(e){}o.push(!(t(),1)),o.push((t(),"no")),console.log(o.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=0,log=[];function effect(){return log.push("effect"),0}function step(){log.push("step");if(++count>2)throw Error("stop")}try{while(effect(),1)step()}catch(error){}count=0;try{do{step()}while(effect(),1)}catch(error){}log.push(!(effect(),1)),log.push((effect(),"no")),console.log(log.join());
+var count=0,log=[];function effect(){return log.push("effect"),0}function step(){log.push("step");if(++count>2)throw Error("stop")}try{for(;effect(),1;)step()}catch(error){}count=0;try{do{step()}while(effect(),1)}catch(error){}log.push(!(effect(),1)),log.push((effect(),"no")),console.log(log.join());
 ```

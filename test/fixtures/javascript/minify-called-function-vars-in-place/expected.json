@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var n;return function(){var n=f();g(n,n)}(),n}o10(),g(o11())",
+		"contains": "if(n)!function(){var n=f();g(n,n)}()}function o5(){var n=f(),n=f",
 		"presets": [
 			"default"
 		],

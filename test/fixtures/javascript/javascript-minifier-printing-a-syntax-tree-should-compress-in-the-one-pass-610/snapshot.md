@@ -48,5 +48,5 @@ if(a>>>b!==0)f();if(((a|1)&b)===0)g();if((a&b)===0)h();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(a>>>b)f();if(!((a|1)&b))g();if((a&b)===0)h();
+a>>>b&&f(),!((a|1)&b)&&g(),(a&b)===0&&h();
 ```

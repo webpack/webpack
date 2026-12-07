@@ -61,11 +61,11 @@ var Infinity=1;Infinity=0;if(Infinity)console.log("ran");var NaN;NaN=7;console.l
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"script"}: code
 
 ```
-var Infinity=1;Infinity=0;if(Infinity)console.log("ran");var NaN=7;console.log(NaN);var undefined=7;console.log(undefined);
+var Infinity=1;Infinity=0,Infinity&&console.log("ran");var NaN=7;console.log(NaN);var undefined=7;console.log(undefined);
 ```
 
 ## prints {"mode":"minify","compress":{"join_vars":false},"mangle":false,"sourceType":"script"}: code
 
 ```
-var Infinity=1,NaN,undefined;Infinity=0;if(Infinity)console.log("ran");NaN=7,console.log(NaN),undefined=7,console.log(undefined);
+var Infinity=1,NaN,undefined;Infinity=0,Infinity&&console.log("ran"),NaN=7,console.log(NaN),undefined=7,console.log(undefined);
 ```

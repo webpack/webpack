@@ -32,5 +32,5 @@ function f(){while(foo){x();y();continue}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){while(foo)x(),y()}
+function f(){for(;foo;)x(),y()}
 ```

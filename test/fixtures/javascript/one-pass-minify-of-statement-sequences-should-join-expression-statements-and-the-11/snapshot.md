@@ -34,11 +34,11 @@ f(()=>{if(q)y();a();return b});
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(()=>{if(q)y();return a(),b});
+f(()=>{q&&y(),a();return b});
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code
 
 ```
-f(()=>{if(q)y();return a(),b});
+f(()=>{q&&y(),a();return b});
 ```

@@ -85,5 +85,5 @@ Program[0,175] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
 
 ```
-!function(){function o(x){console.log("qux",x);if(x)!function(x){console.log("foo",x);if(x)!function(x){console.log("bar",x);if(x)o(x-1)}(x-1)}(x-1)}o(4)}();
+!function(){function o(x){console.log("qux",x),x&&function(x){console.log("foo",x),x&&function(x){console.log("bar",x),x&&o(x-1)}(x-1)}(x-1)}o(4)}();
 ```

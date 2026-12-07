@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(!({role:\"admin\"}.role===\"admin\"))console.log(\"denied\");co",
+		"contains": "!({role:\"admin\"}.role===\"admin\")&&console.log(\"denied\"),console.",
 		"presets": [
 			"default"
 		],

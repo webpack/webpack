@@ -132,11 +132,11 @@ var a=0;var b=3;var x;if(!--b)console.log("zero");x=!--b;console.log(x,b);x=a< !
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var b=3,x;if(!--b)console.log("zero");x=!--b,console.log(x,b),x=0< !--b,console.log(x,b),x=0<(++b?1:0),console.log(x,b),x=!!--b,console.log(x,b),x=[0< !--b,0<=!--b,- --b,+ ++b,!-b],console.log(x.join());
+var b=3,x;!--b&&console.log("zero"),x=!--b,console.log(x,b),x=0< !--b,console.log(x,b),x=0<(++b?1:0),console.log(x,b),x=!!--b,console.log(x,b),x=[0< !--b,0<=!--b,- --b,+ ++b,!-b],console.log(x.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=0,b=3,x;if(!--b)console.log("zero");x=!--b,console.log(x,b),x=a< !--b,console.log(x,b),x=a<(++b?1:0),console.log(x,b),x=!!--b,console.log(x,b),x=[a< !--b,a<=!--b,- --b,+ ++b,!-b],console.log(x.join());
+var a=0,b=3,x;!--b&&console.log("zero"),x=!--b,console.log(x,b),x=a< !--b,console.log(x,b),x=a<(++b?1:0),console.log(x,b),x=!!--b,console.log(x,b),x=[a< !--b,a<=!--b,- --b,+ ++b,!-b],console.log(x.join());
 ```

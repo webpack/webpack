@@ -33,5 +33,5 @@ export function f(o){if(!!("a"in o))g()}
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-export function f(o){if("a"in o)g()}
+export function f(o){"a"in o&&g()}
 ```

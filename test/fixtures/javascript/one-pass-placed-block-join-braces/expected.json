@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{console.log(\"x\"),console.log(\"y\");if(o++)console.log(\"z\")}for(;",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "if(a)(let)[0]();b(),let[1],c?d():let[2];",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

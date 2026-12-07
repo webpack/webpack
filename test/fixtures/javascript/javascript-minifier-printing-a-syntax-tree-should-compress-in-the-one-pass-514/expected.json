@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";(function(){g()})(),x;(function(){g()})(),x;x[0],x[-123],x[",
+		"contains": "!(b<c)&&d(),a=!b;(function(){g()})(),x;(function(){g()})(),x;x[0",
 		"presets": [
 			"default"
 		],
