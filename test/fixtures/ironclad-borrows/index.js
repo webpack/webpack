@@ -1,0 +1,254 @@
+"use strict";
+
+// Twins of ironclad's move and borrow cases in the compiled subset, each named
+// after its case in `test/ironcladCases/`; `main.rs` is their Rust twin.
+
+/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+
+class Chunk {
+	/**
+	 * @param {i32} size its size
+	 */
+	constructor(size) {
+		this.size = size;
+	}
+}
+
+class ChunkGroup {
+	constructor() {
+		this.total = 0;
+	}
+
+	/**
+	 * @mut this
+	 * @param {Chunk} chunk the chunk to add, taken by move
+	 * @returns {void}
+	 */
+	pushChunk(chunk) {
+		this.total += chunk.size;
+	}
+
+	/**
+	 * @returns {void}
+	 */
+	reset() {
+		this.total = 0;
+	}
+}
+
+/**
+ * @param {Chunk} chunk a chunk, taken by move
+ * @returns {i32} its size
+ */
+function consume(chunk) {
+	return chunk.size;
+}
+
+/**
+ * @borrow input
+ * @param {Chunk} input a chunk, lent read-only
+ * @returns {i32} its size, grown
+ */
+function grow(input) {
+	input.size += 1;
+	return input.size;
+}
+
+/**
+ * @borrowMut target
+ * @borrow source
+ * @param {Int32Array} target where to add
+ * @param {Int32Array} source what to add
+ * @returns {void}
+ */
+function merge(target, source) {
+	target[0] += source[0];
+}
+
+/**
+ * @borrowMut first
+ * @borrowMut second
+ * @param {Int32Array} first one array
+ * @param {Int32Array} second another
+ * @returns {void}
+ */
+function swap(first, second) {
+	const value = first[0];
+	first[0] = second[0];
+	second[0] = value;
+}
+
+/**
+ * @borrow view
+ * @param {Chunk} view a chunk, lent
+ * @param {Chunk} owner a chunk, taken by move
+ * @returns {i32} both sizes
+ */
+function viewThenTake(view, owner) {
+	return view.size + owner.size;
+}
+
+/**
+ * @borrow chunk
+ * @param {Chunk} chunk a chunk, lent
+ * @returns {Chunk} it, which is not this function's to give
+ */
+function giveBack(chunk) {
+	return chunk;
+}
+
+/**
+ * @returns {i32} rejected: E0382
+ */
+function moveBindingUsedAfter() {
+	const options = new Chunk(1);
+	const normalized = options;
+	return normalized.size + options.size;
+}
+
+/**
+ * @returns {i32} rejected: E0382
+ */
+function moveCallUsedAfter() {
+	/** @mut */
+	const group = new ChunkGroup();
+	const chunk = new Chunk(2);
+	group.pushChunk(chunk);
+	return chunk.size;
+}
+
+/**
+ * @returns {i32} rejected: E0382, the chunk moved in an earlier iteration
+ */
+function moveCallInLoop() {
+	const chunk = new Chunk(3);
+	let total = 0;
+	for (let i = 0; i < 3; i++) total += consume(chunk);
+	return total;
+}
+
+/**
+ * @param {i32} flag whether to move it
+ * @returns {i32} rejected: E0382, moved on one path
+ */
+function moveOnOnePath(flag) {
+	const chunk = new Chunk(4);
+	if (flag > 0) consume(chunk);
+	return chunk.size;
+}
+
+/**
+ * @returns {i32} rejected: E0594 through a shared borrow, in `grow`
+ */
+function borrowMutated() {
+	const input = new Chunk(5);
+	return grow(input);
+}
+
+/**
+ * @returns {void} rejected: E0502
+ */
+function borrowMutAliased() {
+	/** @mut */
+	const options = new Int32Array(1);
+	merge(options, options);
+}
+
+/**
+ * @returns {void} rejected: E0499
+ */
+function borrowMutTwice() {
+	/** @mut */
+	const pair = new Int32Array(1);
+	swap(pair, pair);
+}
+
+/**
+ * @returns {void} rejected: E0596 and E0594, `pair` not declared `@mut`
+ */
+function notDeclaredMutable() {
+	const pair = new Int32Array(1);
+	pair[0] = 1;
+	merge(pair, pair);
+}
+
+/**
+ * @returns {i32} rejected: E0505
+ */
+function movedWhileBorrowed() {
+	const chunk = new Chunk(6);
+	return viewThenTake(chunk, chunk);
+}
+
+/**
+ * @returns {void} rejected in `reset`: E0594, its `this` is a shared borrow
+ */
+function mutThroughShared() {
+	/** @mut */
+	const group = new ChunkGroup();
+	group.reset();
+	const chunk = new Chunk(1);
+	group.pushChunk(chunk);
+}
+
+/**
+ * @param {i32} size a size
+ * @returns {i32} accepted: each chunk moves once, on every path
+ */
+function movesHonoured(size) {
+	/** @mut */
+	const group = new ChunkGroup();
+	const first = new Chunk(size);
+	const second = first;
+	if (size > 2) {
+		group.pushChunk(second);
+	} else {
+		consume(second);
+	}
+	for (let i = 0; i < 3; i++) {
+		const chunk = new Chunk(i);
+		group.pushChunk(chunk);
+	}
+	return group.total;
+}
+
+/**
+ * @borrow chunk
+ * @param {Chunk} chunk a chunk, lent
+ * @returns {i32} rejected: E0507, a borrow moved into `consume`
+ */
+function passOnBorrowed(chunk) {
+	return consume(chunk);
+}
+
+/**
+ * @borrow column
+ * @param {Int32Array} column a column, lent read-only
+ * @returns {void} rejected: E0596, lent on mutably
+ */
+function lendBorrowedMutably(column) {
+	const other = new Int32Array(1);
+	merge(column, other);
+}
+
+/**
+ * @returns {void} rejected: E0594, `chunk` not declared `@mut`
+ */
+function writeNotMutable() {
+	const chunk = new Chunk(1);
+	chunk.size = 2;
+}
+
+module.exports = {
+	borrowMutAliased,
+	borrowMutTwice,
+	borrowMutated,
+	moveBindingUsedAfter,
+	moveCallInLoop,
+	moveCallUsedAfter,
+	moveOnOnePath,
+	movedWhileBorrowed,
+	movesHonoured,
+	mutThroughShared,
+	notDeclaredMutable
+};
