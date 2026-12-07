@@ -143,6 +143,38 @@ written with them in this subset, so it compiles and runs on Node.js alike.
 const { load32, store32 } = require("../../tooling/ironclad/memory");
 ```
 
+## Typed arrays
+
+`Uint8Array`, `Int32Array` and `Uint32Array` hold `u8`, `i32` and `u32`
+elements. An index is an `i32`, `length` is an `i32`, and a value stored has
+the element's type.
+
+A typed array is owned by the `const` its `new` initializes, as a Rust `Vec`
+is: it is released when that binding's scope ends, on every way out of it. A
+parameter only borrows one. Until the borrow checker, a typed array cannot
+move: returning one, assigning one to another binding, passing a `new` one
+straight to a call, or taking one from JavaScript is refused.
+
+```js
+function sumOfSquares(count) {
+	const column = new Int32Array(count);
+	for (let i = 0; i < count; i++) column[i] = i * i;
+	return sum(column); // borrowed
+} // released here
+```
+
+```rust
+fn sum_of_squares(count: i32) -> i32 {
+    let mut column = vec![0i32; count as usize];
+    for i in 0..count { column[i as usize] = i * i; }
+    sum(&column)
+} // dropped here
+```
+
+**Out of bounds differs:** an index past the end reads `undefined` on
+Node.js; compiled, it stops the program, as Rust panics. A stopped program
+releases nothing, as Rust's `panic=abort`.
+
 ## Functions and control flow
 
 Allowed: `function` declarations, `const` and `let`, `if`, `while`, `do…while`,
