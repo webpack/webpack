@@ -255,8 +255,9 @@ const buildTwice = async (testDirectory, outputDirectory, name) => {
 	/** @type {Compiler | MultiCompiler} */
 	let compiler;
 	try {
-		if (list.length === 1) compiler = webpack(list[0]);
-		else compiler = webpack(list);
+		// an array, even of one, is a `MultiCompiler`
+		if (Array.isArray(options)) compiler = webpack(list);
+		else compiler = webpack(list[0]);
 	} catch (_err) {
 		// an invalid configuration is the case's subject: nothing was built
 		return { heldPrevious: 0, all };
@@ -296,6 +297,8 @@ const buildTwice = async (testDirectory, outputDirectory, name) => {
  */
 const leaked = async (testDirectory, outputDirectory, name) => {
 	rimraf.sync(outputDirectory);
+	// as the config case runner does: a case's hook may write there first
+	fs.mkdirSync(outputDirectory, { recursive: true });
 	const { heldPrevious, all } = await buildTwice(
 		testDirectory,
 		outputDirectory,
