@@ -12,7 +12,9 @@
  */
 
 const fs = require("fs");
+const path = require("path");
 const util = require("util");
+const vm = require("vm");
 
 /** @typedef {[name: string, args: unknown[]]} Call */
 /** @import { CompiledModule } from "./compile.js" */
@@ -46,7 +48,7 @@ const run = (exports, [name, args]) => {
 	} catch (err) {
 		return {
 			threw: true,
-			value: err instanceof Error ? err.message : err
+			value: util.types.isNativeError(err) ? err.message : err
 		};
 	}
 };
@@ -68,6 +70,43 @@ const formatMismatch = ({ call: [name, args], javascript, compiled }) =>
 	)}, compiled ${show(compiled)}`;
 
 /**
+ * Loads a program as Node.js does, but with a module cache of its own, so the
+ * state of its modules (a heap, a counter) starts fresh for each comparison.
+ * @param {string} file a program's absolute path
+ * @returns {Record<string, unknown>} its exports
+ */
+const loadFresh = (file) => {
+	/** @type {Map<string, { exports: Record<string, unknown> }>} */
+	const cache = new Map();
+	/**
+	 * @param {string} filename a module's absolute path
+	 * @returns {Record<string, unknown>} its exports
+	 */
+	const load = (filename) => {
+		const cached = cache.get(filename);
+		if (cached !== undefined) return cached.exports;
+		const module = { exports: {} };
+		cache.set(filename, module);
+		/**
+		 * @param {string} request what the module requires
+		 * @returns {EXPECTED_ANY} its exports
+		 */
+		const requireFrom = (request) => {
+			if (!request.startsWith(".")) return require(request);
+			const base = path.resolve(path.dirname(filename), request);
+			return load(fs.existsSync(`${base}.js`) ? `${base}.js` : base);
+		};
+		vm.compileFunction(
+			fs.readFileSync(filename, "utf8"),
+			["module", "exports", "require"],
+			{ filename }
+		)(module, module.exports, requireFrom);
+		return module.exports;
+	};
+	return load(file);
+};
+
+/**
  * @param {string} file a program's absolute path; it exports the functions to call
  * @param {Call[]} calls the calls to compare
  * @param {{ compile?: Compile }=} options `compile` defaults to ironclad's compiler
@@ -78,7 +117,7 @@ const compare = async (file, calls, options = {}) => {
 
 	const { compile = compileProgram } = options;
 
-	const javascript = require(file);
+	const javascript = loadFresh(file);
 
 	const compiled = instantiate(
 		await compile(fs.readFileSync(file, "utf8"), file)

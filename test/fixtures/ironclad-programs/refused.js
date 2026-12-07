@@ -159,6 +159,17 @@ function writesConstant() {
 	limit = 2;
 }
 
+const { MAXIMUM_PAGES, load8 } = require("../../../tooling/ironclad/memory");
+const { gcd } = require("./gcd");
+
+/**
+ * @returns {i32} a byte
+ */
+function notIntrinsic() {
+	MAXIMUM_PAGES();
+	return load8(0);
+}
+
 module.exports = {
 	branches,
 	computedCall,
@@ -170,6 +181,7 @@ module.exports = {
 	labelled,
 	limit,
 	missing,
+	notIntrinsic,
 	nullish,
 	plus,
 	power,

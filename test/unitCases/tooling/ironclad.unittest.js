@@ -943,9 +943,11 @@ describe("ironclad/compile", () => {
 				"refused.js:152:1: VariableDeclaration is not supported yet",
 				"refused.js:153:7: a module-level constant needs a number type and a literal value",
 				"refused.js:159:2: `limit` is a module-level constant",
-				"refused.js:171:2: `limit` is not a function in this file",
-				"refused.js:172:2: `missing` is not a function in this file",
-				"refused.js:184:2: an export needs to name a function"
+				"refused.js:163:1: `require` of another file is not supported yet",
+				"refused.js:169:2: `MAXIMUM_PAGES` of memory.js is not supported yet",
+				"refused.js:182:2: `limit` is not a function in this file",
+				"refused.js:183:2: `missing` is not a function in this file",
+				"refused.js:196:2: an export needs to name a function"
 			].join("\n")
 		);
 	});
@@ -1460,6 +1462,30 @@ describe("ironclad/numbers", () => {
 		]);
 	});
 
+	it("reads the signatures of functions a file requires, and skips what it cannot read", () => {
+		expect(
+			check(
+				[
+					'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+					'const { converted, mixed: renamed } = require("./index");',
+					'const { missing } = require("./missing-file");',
+					"const { dynamic } = require(name);",
+					'const { fromPackage } = require("package");',
+					'const { nested: { deep } } = require("./index");',
+					'const { other } = load("./index");',
+					'const { doubled } = require("./cycle");',
+					"/**",
+					" * @param {i32} count a count",
+					" * @returns {i32} rejected: `converted` takes a number second",
+					" */",
+					"function uses(count) {",
+					"	return converted(count, 1) + renamed(count, 0.5) + doubled(1.5);",
+					"}"
+				].join("\n")
+			)
+		).toEqual(["14:61 mismatched-types: expected `i32`, found `1.5`"]);
+	});
+
 	it("types module-level constants and checks their literals", () => {
 		expect(
 			check(
@@ -1499,5 +1525,103 @@ describe("ironclad/numbers", () => {
 			"29:12 mixed-types: `i32` and `f64` in one expression; convert one first",
 			"36:9 mixed-types: `i32` and `f64` in one expression; convert one first"
 		]);
+	});
+});
+
+describe("ironclad/heap", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const {
+		compare,
+		formatMismatch
+	} = require("../../../tooling/ironclad/compare");
+	const { compile, instantiate } = require("../../../tooling/ironclad/compile");
+
+	const HEAP = path.join(__dirname, "../../../tooling/ironclad/heap.js");
+
+	/** @type {import("../../../tooling/ironclad/compare").Call[]} */
+	const SCENARIO = [
+		["allocate", [16]],
+		["allocate", [16]],
+		["release", [360]],
+		["allocate", [10]],
+		["release", [384]],
+		["release", [360]],
+		["liveBlocks", []],
+		["release", [360]],
+		["allocate", [0]],
+		["allocate", [1073741825]],
+		["allocate", [100000]],
+		["allocate", [2000]],
+		["liveBlocks", []],
+		["release", [0]],
+		["release", [408]],
+		["release", [131488]],
+		["liveBlocks", []]
+	];
+
+	it("compiles from ironclad's subset and gives the addresses Node.js gives", async () => {
+		expect((await compare(HEAP, SCENARIO)).map(formatMismatch)).toEqual([]);
+	});
+
+	it("reuses released blocks, grows memory, refuses a double release and ends with nothing live", async () => {
+		const heap = instantiate(
+			await compile(fs.readFileSync(HEAP, "utf8"), HEAP)
+		);
+		const first = heap.allocate(16);
+		const second = heap.allocate(16);
+		heap.release(first);
+		// The released block comes back for a size of the same class.
+		expect(heap.allocate(10)).toBe(first);
+		expect(heap.allocate(100000)).toBe(408);
+		expect(heap.allocate(2000)).toBe(131488);
+		expect(heap.liveBlocks()).toBe(4);
+		for (const address of [first, second, 408, 131488]) heap.release(address);
+		expect(() => heap.release(first)).toThrow("unreachable");
+		expect(heap.liveBlocks()).toBe(0);
+	});
+
+	it("runs the same scenario on Node.js, ending with nothing live", () => {
+		const heap = require("../../../tooling/ironclad/heap");
+		const outcomes = SCENARIO.map(([name, args]) => {
+			try {
+				return /** @type {(...args: unknown[]) => unknown} */ (
+					heap[/** @type {keyof typeof heap} */ (name)]
+				)(...args);
+			} catch (err) {
+				return /** @type {Error} */ (err).message;
+			}
+		});
+		expect(outcomes).toEqual([
+			360,
+			384,
+			undefined,
+			360,
+			undefined,
+			undefined,
+			0,
+			"unreachable",
+			0,
+			0,
+			408,
+			131488,
+			2,
+			undefined,
+			undefined,
+			undefined,
+			0
+		]);
+	});
+
+	it("runs memory.js on Node.js as the instructions it stands for", () => {
+		const memory = require("../../../tooling/ironclad/memory");
+		memory.store8(1, 0x1ff);
+		expect(memory.load8(1)).toBe(0xff);
+		memory.store32(4, -2);
+		expect(memory.load32(4)).toBe(-2);
+		const pages = memory.memoryPages();
+		expect(memory.growMemory(1)).toBe(pages);
+		expect(memory.growMemory(memory.MAXIMUM_PAGES)).toBe(-1);
+		expect(() => memory.trap()).toThrow("unreachable");
 	});
 });

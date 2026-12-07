@@ -11,6 +11,8 @@
  * `@typedef` and `@import`. Checking what the types allow comes next.
  */
 
+const fs = require("fs");
+const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const types = require("./types");
@@ -377,6 +379,92 @@ const literalOf = (site, node) => {
 };
 
 /**
+ * @typedef {object} Import
+ * @property {string} filename the absolute path of the file required
+ * @property {[string, string][]} names each `[exported name, local name]` taken from it
+ */
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} declarator a variable declarator
+ * @param {string} filename the absolute path of the file it is in
+ * @returns {Import | null} what it imports, when it is `{ a, b: c } = require("./file")`
+ */
+const importOf = (site, declarator, filename) => {
+	const id = site.field(0, Field.id, declarator);
+	const init = site.field(0, Field.init, declarator);
+	if (
+		site.type(id) !== NodeType.ObjectPattern ||
+		init === 0 ||
+		site.type(init) !== NodeType.CallExpression ||
+		site.fieldCount(Field.arguments, init) !== 1
+	) {
+		return null;
+	}
+	const callee = site.field(0, Field.callee, init);
+	const request = site.field(0, Field.arguments, init);
+	const value =
+		site.type(request) === NodeType.Literal ? site.value(request) : null;
+	if (
+		site.type(callee) !== NodeType.Identifier ||
+		site.name(callee) !== "require" ||
+		typeof value !== "string" ||
+		!value.startsWith(".")
+	) {
+		return null;
+	}
+	const base = path.resolve(path.dirname(filename), value);
+	/** @type {[string, string][]} */
+	const names = [];
+	const count = site.fieldCount(Field.properties, id);
+	for (let i = 0; i < count; i++) {
+		const property = site.field(i, Field.properties, id);
+		const key = site.field(0, Field.key, property);
+		const local = site.field(0, Field.value, property);
+		if (
+			site.type(property) !== NodeType.Property ||
+			site.type(key) !== NodeType.Identifier ||
+			site.type(local) !== NodeType.Identifier
+		) {
+			return null;
+		}
+		names.push([site.name(key), site.name(local)]);
+	}
+	return {
+		filename: fs.existsSync(`${base}.js`) ? `${base}.js` : base,
+		names
+	};
+};
+
+// Files whose signatures are being read, so an import cycle reads each once.
+/** @type {Set<string>} */
+const reading = new Set();
+
+/**
+ * @param {string} filename a JavaScript file's absolute path
+ * @returns {Map<string, Signature>} the signature of each function it declares at its top level, empty when it cannot be read
+ */
+const signaturesOf = (filename) => {
+	/** @type {Facts} */
+	const facts = { types: new Map(), signatures: new Map() };
+	if (reading.has(filename)) return facts.signatures;
+	/** @type {string} */
+	let code;
+	try {
+		code = fs.readFileSync(filename, "utf8");
+	} catch (_err) {
+		return facts.signatures;
+	}
+	reading.add(filename);
+	try {
+		checkNumbers(code, filename, facts);
+	} finally {
+		reading.delete(filename);
+	}
+	return facts.signatures;
+};
+
+/**
  * @typedef {object} Facts
  * @property {Map<string, string | null>} types each expression's and declared binding's type, by its `start:end` range
  * @property {Map<string, Signature>} signatures each top-level function's signature, by name
@@ -493,6 +581,8 @@ const checkNumbers = (code, filename, facts) => {
 	// Each top-level `const`, which every function sees; only a literal has a type.
 	/** @type {Map<string, string | null>} */
 	const constants = new Map();
+	/** @type {Import[]} */
+	const imports = [];
 	new JavascriptSourceProcessor()
 		.use({
 			[NodeType.Program]: (site) => {
@@ -518,6 +608,11 @@ const checkNumbers = (code, filename, facts) => {
 					const declarators = site.fieldCount(Field.declarations, statement);
 					for (let j = 0; j < declarators; j++) {
 						const declarator = site.field(j, Field.declarations, statement);
+						const imported = importOf(site, declarator, filename);
+						if (imported !== null) {
+							imports.push(imported);
+							continue;
+						}
 						const id = site.field(0, Field.id, declarator);
 						const init = site.field(0, Field.init, declarator);
 						if (site.type(id) !== NodeType.Identifier) continue;
@@ -541,6 +636,14 @@ const checkNumbers = (code, filename, facts) => {
 			}
 		})
 		.process(code, { sourceType: "script" });
+	// After the walk: reading another file parses it, which a walk cannot.
+	for (const imported of imports) {
+		const theirs = signaturesOf(imported.filename);
+		for (const [name, local] of imported.names) {
+			const signature = theirs.get(name);
+			if (signature !== undefined) signatures.set(local, signature);
+		}
+	}
 
 	eachFunction((site, fn, _name, doc) => {
 		const { names, signature } = signatureOf(site, fn, doc);
@@ -1033,4 +1136,10 @@ const checkSubset = (code, filename) => {
 	return problems.sort((a, b) => a.line - b.line || a.column - b.column);
 };
 
-module.exports = { RULES, checkNumbers, checkSubset, declarationTypes };
+module.exports = {
+	RULES,
+	checkNumbers,
+	checkSubset,
+	declarationTypes,
+	importOf
+};
