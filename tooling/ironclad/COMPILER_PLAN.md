@@ -228,7 +228,7 @@ proves it is done; a phase ends with a milestone that runs.
 | --- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | 1.1 | M    | Done: `checkNumbers` in `typecheck.js`: `mixed-types`, `mismatched-types`, `literal-out-of-range`, `condition-not-bool`; overflow left as a divergence                 | it rejects a mixed `i32`/`f64` expression with no conversion   |
 | 1.2 | M    | Done: `compile.js` lowers to basic blocks, Binaryen's Relooper structures them; `instantiate` converts `bool` and `u32` at the boundary; overflow differs, as recorded | `fib`, `gcd` and `isPrime` compile, validate and match Node.js |
-| 1.3 | S    | Calls between functions, recursion, constants at module level                                                                                                          | a multi-function file compiles and matches                     |
+| 1.3 | S    | Done: calls in both directions and recursion; a top-level `const` with a literal is a WebAssembly global; `let` and other values at the top wait for `static`          | a multi-function file compiles and matches                     |
 | 1.4 | S    | `switch` on numbers and string literals, compiled to a jump table                                                                                                      | the tokenizer's character switches compile                     |
 
 ### Phase 2: memory and ownership
