@@ -214,6 +214,34 @@ const KNOWN_LEAKS = byCase([
 		]
 	],
 	[
+		"a rebuild reuses a module's diagnostics, whose stacks keep the build before (#23863)",
+		[
+			"css/css-modules",
+			"css/css-modules-export-conflicts",
+			"css/css-modules-keep-boundaries",
+			"css/css-modules-value-at-rule-prelude",
+			"css/css-modules-value-nested",
+			"css/css-modules-value-resolved-idents",
+			"css/css-modules-value-url-import",
+			"css/custom-expansion-limit",
+			"css/custom-media-long-values",
+			"css/custom-media-type-use-limit",
+			"css/custom-media-warnings",
+			"css/custom-selector-keeps-rules",
+			"css/external-import-conditions",
+			"css/grid-area-scoping-implicit-import",
+			"css/grid-area-scoping-import",
+			"css/import-at-middle",
+			"css/import-invalid-media",
+			"css/import-media-invalid-query-escaped-space",
+			"css/namespace",
+			"css/parse-errors",
+			"css/postcss-modules-plugins",
+			"css/pure-parser-options",
+			"css/webpack-ignore"
+		]
+	],
+	[
 		"leaks only after other cases ran; cause not traced yet",
 		["lazy-barrel/bare-import", "parsing/hot-and-resolve-request-with-bang"]
 	]
@@ -252,6 +280,10 @@ const SKIPPED = byCase([
 		]
 	],
 	[
+		"its plugin adds a `done` tap per build, which keeps each compilation",
+		["code-generation/release-rendered-module-sources"]
+	],
+	[
 		"requests a local server only the config case runner starts",
 		["asset-modules/http-url", "asset-modules/http-url-userinfo"]
 	],
@@ -283,10 +315,11 @@ const SKIPPED = byCase([
 
 /**
  * @param {WeakRef<object>[]} refs what should be collected
- * @returns {Promise<void>} once each is collected, or after ten collections 50ms apart
+ * @returns {Promise<number>} how many are still alive after ten collections 50ms apart, once the job that read them ended
  */
 const collect = async (refs) => {
-	for (let round = 0; round < 10; round++) {
+	let alive = refs.length;
+	for (let round = 0; round < 10 && alive > 0; round++) {
 		// A `WeakRef` keeps its target alive until the job that made or read it ends,
 		// what a finalizer frees needs another collection, and file system work a
 		// build started but never waited for still holds it until it completes.
@@ -296,12 +329,28 @@ const collect = async (refs) => {
 			})
 		);
 		/** @type {() => void} */ (global.gc)();
-		if (refs.every((ref) => ref.deref() === undefined)) return;
+		alive = refs.filter((ref) => ref.deref() !== undefined).length;
 	}
+	// ends the job that read them, so a heap snapshot shows only real retainers
 	await /** @type {Promise<void>} */ (
 		new Promise((resolve) => {
 			setImmediate(resolve);
 		})
+	);
+	return alive;
+};
+
+/**
+ * `LEAK_SNAPSHOTS=<dir>` keeps a heap snapshot of each case that leaks.
+ * @param {string} name the snapshot's name
+ * @returns {void}
+ */
+const snapshot = (name) => {
+	const directory = process.env.LEAK_SNAPSHOTS;
+	if (!directory) return;
+	fs.mkdirSync(directory, { recursive: true });
+	require("v8").writeHeapSnapshot(
+		path.join(directory, `${name.replace("/", "-")}.heapsnapshot`)
 	);
 };
 
@@ -326,9 +375,10 @@ const close = (compiler) =>
 /**
  * @param {string} testDirectory the case
  * @param {string} outputDirectory where it emits
- * @returns {Promise<{ previous: WeakRef<Compilation>[], all: WeakRef<Compiler | Compilation>[] }>} what the first build made, and everything both builds made
+ * @param {string} name `category/name`, for its heap snapshot
+ * @returns {Promise<{ heldPrevious: number, all: WeakRef<Compiler | Compilation>[] }>} how many of the first build's compilations the open compiler kept after the second, and everything both builds made
  */
-const buildTwice = async (testDirectory, outputDirectory) => {
+const buildTwice = async (testDirectory, outputDirectory, name) => {
 	const webpack = require("..");
 
 	/** @type {ReturnType<typeof prepareOptions> | undefined} */
@@ -384,7 +434,7 @@ const buildTwice = async (testDirectory, outputDirectory) => {
 		else compiler = webpack(list);
 	} catch (_err) {
 		// an invalid configuration is the case's subject: nothing was built
-		return { previous, all };
+		return { heldPrevious: 0, all };
 	}
 	/**
 	 * @param {Compilation} compilation a build's compilation
@@ -403,8 +453,11 @@ const buildTwice = async (testDirectory, outputDirectory) => {
 	await run(compiler);
 	previous.push(...current.splice(0));
 	await run(compiler);
+	// a rebuild must free the build before it while the compiler is still open
+	const heldPrevious = await collect(previous);
+	if (heldPrevious > 0) snapshot(`${name}-rebuild`);
 	await close(compiler);
-	return { previous, all };
+	return { heldPrevious, all };
 };
 
 /**
@@ -415,22 +468,14 @@ const buildTwice = async (testDirectory, outputDirectory) => {
  */
 const leaked = async (testDirectory, outputDirectory, name) => {
 	rimraf.sync(outputDirectory);
-	const { previous, all } = await buildTwice(testDirectory, outputDirectory);
-	await collect(all);
-	// `LEAK_SNAPSHOTS=<dir>` keeps a heap snapshot of each case that leaks;
-	// it is taken before any `deref()`, which keeps its target for the job
-	const snapshot =
-		process.env.LEAK_SNAPSHOTS &&
-		require("v8").writeHeapSnapshot(
-			path.join(
-				process.env.LEAK_SNAPSHOTS,
-				`${name.replace("/", "-")}.heapsnapshot`
-			)
-		);
-	const alive = all.filter((ref) => ref.deref() !== undefined).length;
-	if (snapshot && alive === 0) fs.unlinkSync(snapshot);
-	// A rebuild must not keep the build before it: counted with the rest.
-	return alive + previous.filter((ref) => ref.deref() !== undefined).length;
+	const { heldPrevious, all } = await buildTwice(
+		testDirectory,
+		outputDirectory,
+		name
+	);
+	const alive = await collect(all);
+	if (alive > 0) snapshot(name);
+	return heldPrevious + alive;
 };
 
 describe("LeakConfigCases", () => {

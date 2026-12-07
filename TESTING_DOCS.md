@@ -467,9 +467,9 @@ One upstream corpus is vendored rather than pinned as a submodule:
 
 ### Leak cases
 
-`LeakConfigCases.leaktest.js` builds every `configCases/` case twice and closes the compiler. A rebuild must free the build before it, and a closed compiler must free every `Compiler` and `Compilation`, which a `WeakRef` checks after up to ten collections. It runs only through `yarn test:leak` and the `leak` CI job, never with the integration suites: it takes about an hour, so CI splits it by category with `LEAK_SHARD=<index>/<count>`.
+`LeakConfigCases.leaktest.js` builds every `configCases/` case twice and closes the compiler. A rebuild must free the build before it while the compiler is still open, and a closed compiler must free every `Compiler` and `Compilation`, which a `WeakRef` checks after up to ten collections. It runs only through `yarn test:leak` and the `leak` CI job, never with the integration suites: it takes about an hour, so CI deals the cases round-robin across shards with `LEAK_SHARD=<index>/<count>`.
 
-- **A case that fails leaks.** Rerun it alone with `LEAK_CASES` (a regexp over `category/name`) and `LEAK_SNAPSHOTS=<dir>`, which keeps a heap snapshot of each leaking case, then ask why it is alive: `node tooling/heap-retainers.js <dir>/<case>.heapsnapshot Compilation`. A case can leak only after another ran, so rerun its whole category when it passes alone.
+- **A case that fails leaks.** Rerun it alone with `LEAK_CASES` (a regexp over `category/name`) and `LEAK_SNAPSHOTS=<dir>`, which keeps a heap snapshot of each leaking case (`<case>-rebuild` when a rebuild kept the build before it), then ask why it is alive: `node tooling/heap-retainers.js <dir>/<case>.heapsnapshot Compilation`. A case can leak only after another ran, so rerun its whole category when it passes alone.
 - **`KNOWN_LEAKS`** skips a case that leaks today, with what keeps it; remove the entry with the fix. **`SKIPPED`** names a case whose own assertions assume the config case runner, so it fails before the leak check runs.
 
 ### Running one integration case

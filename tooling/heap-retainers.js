@@ -172,18 +172,17 @@ const retainers = (heap, target, count) => {
 
 if (require.main === module) {
 	const [file, target, count] = process.argv.slice(2);
-	if (!file || !target) {
+	const limit = count === undefined ? 1 : Number(count);
+	if (!file || !target || !Number.isInteger(limit) || limit < 1) {
 		process.stderr.write(
-			"usage: node tooling/heap-retainers.js <file.heapsnapshot> <ConstructorName | @id> [count]\n"
+			"usage: node tooling/heap-retainers.js <file.heapsnapshot> <ConstructorName | @id> [count >= 1]\n"
 		);
 		process.exitCode = 1;
 	} else {
 		const heap = /** @type {HeapSnapshot} */ (
 			JSON.parse(fs.readFileSync(file, "utf8"))
 		);
-		process.stdout.write(
-			`${retainers(heap, target, Number(count) || 1).join("\n")}\n`
-		);
+		process.stdout.write(`${retainers(heap, target, limit).join("\n")}\n`);
 	}
 }
 
