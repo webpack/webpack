@@ -40,6 +40,17 @@ function deep(a) {
 		}
 	} else g(18);
 }
+function leading(a) {
+	if (a) {
+		x: {
+			y: {
+				g(19);
+				g(20);
+			}
+		}
+		g(21);
+	} else g(22);
+}
 function statement(a) {
 	if (a) {
 		g(11);
@@ -64,6 +75,7 @@ for (var a = 0; a < 2; a++) {
 	nested(a);
 	statement(a);
 	deep(a);
+	leading(a);
 	returned(a)();
 	try {
 		thrown(a);
