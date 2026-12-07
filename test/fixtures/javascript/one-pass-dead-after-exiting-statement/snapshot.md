@@ -195,7 +195,7 @@ var e=[];function f1(x){do{e.push("a");return 1}while(0);e.push("dead");return 2
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var e=[];function f2(x){if(!x)return 1;return 2}function f3(x){if(!x)return 1;return 2}function f5(x){if(x===1)e.push("one");return 3}function f6(x){if(x!==1)return 3;return 4}function f7(x){if(x!==2)return 3;return 4}console.log(function(x){return e.push("a"),1}(),f2(1),f2(0),f3(1),f3(0),1,f5(1),f5(2),f6(1),f6(2)),console.log(f7(1),f7(2),"undefined",e.join());
+var e=[];function f2(x){if(!x)return 1;return 2}function f3(x){if(!x)return 1;return 2}function f5(x){if(x===1)e.push("one");return 3}function f6(x){if(x!==1)return 3;return 4}function f7(x){if(x!==2)return 3;return 4}console.log(function(){return e.push("a"),1}(),f2(1),f2(0),f3(1),f3(0),1,f5(1),f5(2),f6(1),f6(2)),console.log(f7(1),f7(2),"undefined",e.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

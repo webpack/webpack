@@ -186,7 +186,7 @@ function before(){a={};var a=[];return a}function parameter(a){var a=[1];return 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log([],[1],function(a){return[2]}(),function(a){return[3]}(),function(a){a=[4];return[a,arguments[0]]}(0),function(a){var a=[6];return a=5,a}(0),function(a){return console.log("effect"),7}());var updated=[],counted=1,counted={valueOf:function(){return updated.push("valueOf"),1}};counted++,console.log(updated);
+console.log([],[1],function(){return[2]}(),function(){return[3]}(),function(a){a=[4];return[a,arguments[0]]}(0),function(a){var a=[6];return a=5,a}(0),function(a){return console.log("effect"),7}());var updated=[],counted=1,counted={valueOf:function(){return updated.push("valueOf"),1}};counted++,console.log(updated);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -198,5 +198,5 @@ function before(){return[]}function parameter(a){return[1]}function deadParamete
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-console.log([],[1],function(a){return[2]}(),function(a){return[3]}(),function(a){a=[4];return[a,arguments[0]]}(0),function(a){var a=[6];return a=5,a}(0),function(a){return console.log("effect"),7}());var a=[],e=1,e={valueOf:function(){return a.push("valueOf"),1}};e++,console.log(a);
+console.log([],[1],function(){return[2]}(),function(){return[3]}(),function(a){a=[4];return[a,arguments[0]]}(0),function(a){var a=[6];return a=5,a}(0),function(a){return console.log("effect"),7}());var a=[],e=1,e={valueOf:function(){return a.push("valueOf"),1}};e++,console.log(a);
 ```

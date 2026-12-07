@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
-	},
-	{
-		"relation": "second pass",
-		"contains": ",o){return e.x?n(1):e}({x:1}),typeof function(e){return e.x?e=n(",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

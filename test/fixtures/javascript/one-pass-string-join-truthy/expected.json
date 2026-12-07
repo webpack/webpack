@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(n){console.log(\"yes\"),console.log(\"Yes\"),(o.push(\"",
+		"contains": "!function(){console.log(\"yes\"),console.log(\"Yes\"),(o.push(\"x\"),\"",
 		"presets": [
 			"default"
 		],

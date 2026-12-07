@@ -57,5 +57,5 @@ function k(a,p){function A(x,y){x.push(this);x.push(2)}if(p){a.push(3);A(a,p)}re
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function k(p,u){if(u)p.push(3),function(p,u){p.push(this),p.push(2)}(p);return p}
+function k(p,u){if(u)p.push(3),function(p){p.push(this),p.push(2)}(p);return p}
 ```
