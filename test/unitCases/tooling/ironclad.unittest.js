@@ -1182,3 +1182,53 @@ describe("ironclad/subset", () => {
 		}
 	});
 });
+
+describe("ironclad/numbers", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const { checkNumbers } = require("../../../tooling/ironclad/typecheck");
+
+	const FIXTURE = path.join(
+		__dirname,
+		"../../fixtures/ironclad-arithmetic/index.js"
+	);
+
+	/**
+	 * @param {string} code a source
+	 * @returns {string[]} each problem as `line:column rule: message`
+	 */
+	const check = (code) =>
+		checkNumbers(code, FIXTURE).map(
+			({ line, column, rule, message }) =>
+				`${line}:${column} ${rule}: ${message}`
+		);
+
+	it("reports each number rule the fixture breaks, and accepts each conversion", () => {
+		expect(check(fs.readFileSync(FIXTURE, "utf8"))).toEqual([
+			"11:17 mixed-types: `i32` and `f64` in one expression; convert one first",
+			"13:15 mismatched-types: expected `i32`, found `f64`",
+			"14:9 mismatched-types: expected `i32`, found `f64`",
+			"43:17 literal-out-of-range: `300` does not fit in `u8`",
+			"45:19 mismatched-types: expected `u8`, found `1.5`",
+			"47:17 mismatched-types: expected `i64`, found `1`",
+			"51:14 mismatched-types: expected `f32`, found `f64`",
+			"54:6 condition-not-bool: expected `bool`, found `u8`; compare explicitly",
+			"56:12 mismatched-types: expected `i32`, found `i64`",
+			"67:8 mixed-types: `i32` and `1.5` in one expression; convert one first"
+		]);
+	});
+
+	it("types loops, conversions, sequences and calls it cannot see into", () => {
+		const cases = path.join(path.dirname(FIXTURE), "cases.js");
+		expect(
+			checkNumbers(fs.readFileSync(cases, "utf8"), cases).map(
+				({ line, column, rule, message }) =>
+					`${line}:${column} ${rule}: ${message}`
+			)
+		).toEqual([
+			"26:13 mismatched-types: expected `i32`, found `2.5`",
+			"29:12 mixed-types: `i32` and `f64` in one expression; convert one first",
+			"36:9 mixed-types: `i32` and `f64` in one expression; convert one first"
+		]);
+	});
+});
