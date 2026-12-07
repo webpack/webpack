@@ -9790,9 +9790,9 @@ webpack-cli@^7.3.1:
     webpack-merge "^6.0.1"
 
 webpack-dev-middleware@^8.7.1:
-  version "8.7.1"
-  resolved "https://registry.yarnpkg.com/webpack-dev-middleware/-/webpack-dev-middleware-8.7.1.tgz#c100887a6dba7413b29589ab2a7570f1a43afb00"
-  integrity sha512-YAragnD6ShuWfgmwPZSi8pdajh4daVMRG6tBG13f7+s0Ql9JItfAV2BCERGRp9uOIMGrOlc9s2bPeCk1Mw4ypA==
+  version "8.7.2"
+  resolved "https://registry.yarnpkg.com/webpack-dev-middleware/-/webpack-dev-middleware-8.7.2.tgz#24c8cd9b9470b6076df35111eb48c7a166bd4518"
+  integrity sha512-dD9gQlZw903fgUkIhW5sQE/gdtqQVOIzCoywRhYrQ4B2cM2xnfAyM4uILWunDThIv7EQGm6JfVOMssWjXeEqtQ==
   dependencies:
     memfs "^4.68.2"
     mime-db "^1.54.0"
