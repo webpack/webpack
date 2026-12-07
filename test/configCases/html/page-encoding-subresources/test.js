@@ -56,6 +56,13 @@ it("should mark what an ISO-8859-1 page loads only where it holds non-ASCII", ()
 	);
 });
 
+it("should minify an ISO-8859-1 page in its own encoding", () => {
+	if (!decodesLatin1 || !__dirname.endsWith("min")) return;
+	const page = read("latin1.html").toString("latin1");
+	expect(page).toContain("<meta charset=iso-8859-1><title>café</title>");
+	expect(page).toContain("<p>café");
+});
+
 it("should mark everything a UTF-16 page loads", () => {
 	const bytes = read("utf16.html");
 	expect([bytes[0], bytes[1]]).toEqual([0xff, 0xfe]);
