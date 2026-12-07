@@ -13,10 +13,9 @@ module.exports = {
 			expect: [{ selector: "#app", text: "MESSAGE_V1" }]
 		},
 		{
-			// The broken build moved the hash on, so the client finds no update
-			// from the one it runs and reloads instead.
+			// The client hot-applies the fix after the broken build, no reload.
 			edit: { "message.js": 'module.exports = "MESSAGE_V2";\n' },
-			update: "reload",
+			update: "hot",
 			expect: [{ selector: "#app", text: "MESSAGE_V2" }]
 		}
 	]
