@@ -74,9 +74,25 @@ function repeated(a) {
 			g(12);
 	}
 }
-for (var a = 0; a < 4; a++) {
+// One printing its own statements, another case joining it, keeps its label.
+function merged(a) {
+	switch (a) {
+		case 1:
+			g(14);
+			break;
+		default:
+		case 3:
+			g(15);
+			break;
+		case 4:
+			g(14);
+			break;
+	}
+}
+for (var a = 0; a < 5; a++) {
 	log.push(joined(a), matched(a), running(a));
 	moved(a);
 	repeated(a);
+	merged(a);
 }
 console.log(log.join());

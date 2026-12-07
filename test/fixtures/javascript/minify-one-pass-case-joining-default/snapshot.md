@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] function[14,22] name[23,24] ([24,25] name[25,30] )[30,31] {[32,33] name[35,38] .[38,39] name[39,43] ([43,44] name[44,49] )[49,50] ;[50,51] return[53,59] name[60,65] ;[65,66] }[67,68] comment[69,144|71,144|69,71]// function[145,153] name[154,160] ([160,161] name[161,162] )[162,163] {[164,165] switch[167,173] ([174,175] name[175,176] )[176,177] {[178,179] case[182,186] num[187,188] :[188,189] return[193,199] name[200,201] ([201,202] num[202,203] )[203,204] ;[204,205] case[208,212] num[213,214] :[214,215] return[219,225] name[226,227] ([227,228] num[228,229] )[229,230] ;[230,231] case[234,238] num[239,240] :[240,241] return[245,251] name[252,253] ([253,254] num[254,255] )[255,256] ;[256,257] default[260,267] :[267,268] return[272,278] name[279,280] ([280,281] num[281,282] )[282,283] ;[283,284] }[286,287] }[288,289] comment[290,364|292,364|290,292]// function[365,373] name[374,381] ([381,382] name[382,383] )[383,384] {[385,386] switch[388,394] ([395,396] name[396,397] )[397,398] {[399,400] case[403,407] num[408,409] :[409,410] return[414,420] name[421,422] ([422,423] num[423,424] )[424,425] ;[425,426] case[429,433] num[434,435] :[435,436] return[440,446] name[447,448] ([448,449] num[449,450] )[450,451] ;[451,452] case[455,459] num[460,461] :[461,462] return[466,472] name[473,474] ([474,475] num[475,476] )[476,477] ;[477,478] default[481,488] :[488,489] return[493,499] name[500,501] ([501,502] num[502,503] )[503,504] ;[504,505] }[507,508] }[509,510] comment[511,578|513,578|511,513]// function[579,587] name[588,595] ([595,596] name[596,597] )[597,598] {[599,600] switch[602,608] ([609,610] name[610,611] )[611,612] {[613,614] case[617,621] num[622,623] :[623,624] return[628,634] name[635,636] ([636,637] num[637,638] )[638,639] ;[639,640] case[643,647] num[648,649] :[649,650] return[654,660] name[661,662] ([662,663] num[663,664] )[664,665] ;[665,666] case[669,673] name[674,675] ([675,676] num[676,677] )[677,678] :[678,679] return[683,689] name[690,691] ([691,692] num[692,693] )[693,694] ;[694,695] default[698,705] :[705,706] return[710,716] name[717,718] ([718,719] num[719,720] )[720,721] ;[721,722] }[724,725] }[726,727] comment[728,805|730,805|728,730]// function[806,814] name[815,820] ([820,821] name[821,822] )[822,823] {[824,825] switch[827,833] ([834,835] name[835,836] )[836,837] {[838,839] case[842,846] num[847,848] :[848,849] name[853,854] ([854,855] num[855,856] )[856,857] ;[857,858] break[862,867] ;[867,868] case[871,875] num[876,877] :[877,878] name[882,883] ([883,884] num[884,885] )[885,886] ;[886,887] break[891,896] ;[896,897] case[900,904] num[905,906] :[906,907] name[911,912] ([912,913] num[913,915] )[915,916] ;[916,917] break[921,926] ;[926,927] default[930,937] :[937,938] name[942,943] ([943,944] num[944,945] )[945,946] ;[946,947] }[949,950] }[951,952] comment[953,1006|955,1006|953,955]// function[1007,1015] name[1016,1024] ([1024,1025] name[1025,1026] )[1026,1027] {[1028,1029] switch[1031,1037] ([1038,1039] name[1039,1040] )[1040,1041] {[1042,1043] case[1046,1050] num[1051,1052] :[1052,1053] name[1057,1058] ([1058,1059] num[1059,1061] )[1061,1062] ;[1062,1063] break[1067,1072] ;[1072,1073] case[1076,1080] num[1081,1082] :[1082,1083] name[1087,1088] ([1088,1089] num[1089,1091] )[1091,1092] ;[1092,1093] break[1097,1102] ;[1102,1103] case[1106,1110] num[1111,1112] :[1112,1113] name[1117,1118] ([1118,1119] num[1119,1121] )[1121,1122] ;[1122,1123] break[1127,1132] ;[1132,1133] default[1136,1143] :[1143,1144] name[1148,1149] ([1149,1150] num[1150,1152] )[1152,1153] ;[1153,1154] }[1156,1157] }[1158,1159] for[1160,1163] ([1164,1165] var[1165,1168] name[1169,1170] =[1171,1172] num[1173,1174] ;[1174,1175] name[1176,1177] </>/<=/>=[1178,1179] num[1180,1181] ;[1181,1182] name[1183,1184] ++/--[1184,1186] )[1186,1187] {[1188,1189] name[1191,1194] .[1194,1195] name[1195,1199] ([1199,1200] name[1200,1206] ([1206,1207] name[1207,1208] )[1208,1209] ,[1209,1210] name[1211,1218] ([1218,1219] name[1219,1220] )[1220,1221] ,[1221,1222] name[1223,1230] ([1230,1231] name[1231,1232] )[1232,1233] )[1233,1234] ;[1234,1235] name[1237,1242] ([1242,1243] name[1243,1244] )[1244,1245] ;[1245,1246] name[1248,1256] ([1256,1257] name[1257,1258] )[1258,1259] ;[1259,1260] }[1261,1262] name[1263,1270] .[1270,1271] name[1271,1274] ([1274,1275] name[1275,1278] .[1278,1279] name[1279,1283] ([1283,1284] )[1284,1285] )[1285,1286] ;[1286,1287] end=1288
+var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] function[14,22] name[23,24] ([24,25] name[25,30] )[30,31] {[32,33] name[35,38] .[38,39] name[39,43] ([43,44] name[44,49] )[49,50] ;[50,51] return[53,59] name[60,65] ;[65,66] }[67,68] comment[69,144|71,144|69,71]// function[145,153] name[154,160] ([160,161] name[161,162] )[162,163] {[164,165] switch[167,173] ([174,175] name[175,176] )[176,177] {[178,179] case[182,186] num[187,188] :[188,189] return[193,199] name[200,201] ([201,202] num[202,203] )[203,204] ;[204,205] case[208,212] num[213,214] :[214,215] return[219,225] name[226,227] ([227,228] num[228,229] )[229,230] ;[230,231] case[234,238] num[239,240] :[240,241] return[245,251] name[252,253] ([253,254] num[254,255] )[255,256] ;[256,257] default[260,267] :[267,268] return[272,278] name[279,280] ([280,281] num[281,282] )[282,283] ;[283,284] }[286,287] }[288,289] comment[290,364|292,364|290,292]// function[365,373] name[374,381] ([381,382] name[382,383] )[383,384] {[385,386] switch[388,394] ([395,396] name[396,397] )[397,398] {[399,400] case[403,407] num[408,409] :[409,410] return[414,420] name[421,422] ([422,423] num[423,424] )[424,425] ;[425,426] case[429,433] num[434,435] :[435,436] return[440,446] name[447,448] ([448,449] num[449,450] )[450,451] ;[451,452] case[455,459] num[460,461] :[461,462] return[466,472] name[473,474] ([474,475] num[475,476] )[476,477] ;[477,478] default[481,488] :[488,489] return[493,499] name[500,501] ([501,502] num[502,503] )[503,504] ;[504,505] }[507,508] }[509,510] comment[511,578|513,578|511,513]// function[579,587] name[588,595] ([595,596] name[596,597] )[597,598] {[599,600] switch[602,608] ([609,610] name[610,611] )[611,612] {[613,614] case[617,621] num[622,623] :[623,624] return[628,634] name[635,636] ([636,637] num[637,638] )[638,639] ;[639,640] case[643,647] num[648,649] :[649,650] return[654,660] name[661,662] ([662,663] num[663,664] )[664,665] ;[665,666] case[669,673] name[674,675] ([675,676] num[676,677] )[677,678] :[678,679] return[683,689] name[690,691] ([691,692] num[692,693] )[693,694] ;[694,695] default[698,705] :[705,706] return[710,716] name[717,718] ([718,719] num[719,720] )[720,721] ;[721,722] }[724,725] }[726,727] comment[728,805|730,805|728,730]// function[806,814] name[815,820] ([820,821] name[821,822] )[822,823] {[824,825] switch[827,833] ([834,835] name[835,836] )[836,837] {[838,839] case[842,846] num[847,848] :[848,849] name[853,854] ([854,855] num[855,856] )[856,857] ;[857,858] break[862,867] ;[867,868] case[871,875] num[876,877] :[877,878] name[882,883] ([883,884] num[884,885] )[885,886] ;[886,887] break[891,896] ;[896,897] case[900,904] num[905,906] :[906,907] name[911,912] ([912,913] num[913,915] )[915,916] ;[916,917] break[921,926] ;[926,927] default[930,937] :[937,938] name[942,943] ([943,944] num[944,945] )[945,946] ;[946,947] }[949,950] }[951,952] comment[953,1006|955,1006|953,955]// function[1007,1015] name[1016,1024] ([1024,1025] name[1025,1026] )[1026,1027] {[1028,1029] switch[1031,1037] ([1038,1039] name[1039,1040] )[1040,1041] {[1042,1043] case[1046,1050] num[1051,1052] :[1052,1053] name[1057,1058] ([1058,1059] num[1059,1061] )[1061,1062] ;[1062,1063] break[1067,1072] ;[1072,1073] case[1076,1080] num[1081,1082] :[1082,1083] name[1087,1088] ([1088,1089] num[1089,1091] )[1091,1092] ;[1092,1093] break[1097,1102] ;[1102,1103] case[1106,1110] num[1111,1112] :[1112,1113] name[1117,1118] ([1118,1119] num[1119,1121] )[1121,1122] ;[1122,1123] break[1127,1132] ;[1132,1133] default[1136,1143] :[1143,1144] name[1148,1149] ([1149,1150] num[1150,1152] )[1152,1153] ;[1153,1154] }[1156,1157] }[1158,1159] comment[1160,1237|1162,1237|1160,1162]// function[1238,1246] name[1247,1253] ([1253,1254] name[1254,1255] )[1255,1256] {[1257,1258] switch[1260,1266] ([1267,1268] name[1268,1269] )[1269,1270] {[1271,1272] case[1275,1279] num[1280,1281] :[1281,1282] name[1286,1287] ([1287,1288] num[1288,1290] )[1290,1291] ;[1291,1292] break[1296,1301] ;[1301,1302] default[1305,1312] :[1312,1313] case[1316,1320] num[1321,1322] :[1322,1323] name[1327,1328] ([1328,1329] num[1329,1331] )[1331,1332] ;[1332,1333] break[1337,1342] ;[1342,1343] case[1346,1350] num[1351,1352] :[1352,1353] name[1357,1358] ([1358,1359] num[1359,1361] )[1361,1362] ;[1362,1363] break[1367,1372] ;[1372,1373] }[1375,1376] }[1377,1378] for[1379,1382] ([1383,1384] var[1384,1387] name[1388,1389] =[1390,1391] num[1392,1393] ;[1393,1394] name[1395,1396] </>/<=/>=[1397,1398] num[1399,1400] ;[1400,1401] name[1402,1403] ++/--[1403,1405] )[1405,1406] {[1407,1408] name[1410,1413] .[1413,1414] name[1414,1418] ([1418,1419] name[1419,1425] ([1425,1426] name[1426,1427] )[1427,1428] ,[1428,1429] name[1430,1437] ([1437,1438] name[1438,1439] )[1439,1440] ,[1440,1441] name[1442,1449] ([1449,1450] name[1450,1451] )[1451,1452] )[1452,1453] ;[1453,1454] name[1456,1461] ([1461,1462] name[1462,1463] )[1463,1464] ;[1464,1465] name[1467,1475] ([1475,1476] name[1476,1477] )[1477,1478] ;[1478,1479] name[1481,1487] ([1487,1488] name[1488,1489] )[1489,1490] ;[1490,1491] }[1492,1493] name[1494,1501] .[1501,1502] name[1502,1505] ([1505,1506] name[1506,1509] .[1509,1510] name[1510,1514] ([1514,1515] )[1515,1516] )[1516,1517] ;[1517,1518] end=1519
 ```
 
 ## parses: tree
 
 ```
-Program[0,1288] sourceType="module"
+Program[0,1519] sourceType="module"
   body[0]: VariableDeclaration[0,13] kind="var"
     declarations: VariableDeclarator[4,12]
       id: Identifier[4,7] name="log"
@@ -177,58 +177,90 @@ Program[0,1288] sourceType="module"
             expression: CallExpression[1148,1153]
               callee: Identifier[1148,1149] name="g"
               arguments: Literal[1150,1152] value=12 raw="12"
-  body[7]: ForStatement[1160,1262]
-    init: VariableDeclaration[1165,1174] kind="var"
-      declarations: VariableDeclarator[1169,1174]
-        id: Identifier[1169,1170] name="a"
-        init: Literal[1173,1174] value=0 raw="0"
-    test: BinaryExpression[1176,1181] operator="<"
-      left: Identifier[1176,1177] name="a"
-      right: Literal[1180,1181] value=4 raw="4"
-    update: UpdateExpression[1183,1186] operator="++"
-      argument: Identifier[1183,1184] name="a"
-    body: BlockStatement[1188,1262]
-      body[0]: ExpressionStatement[1191,1235]
-        expression: CallExpression[1191,1234]
-          callee: MemberExpression[1191,1199]
-            object: Identifier[1191,1194] name="log"
-            property: Identifier[1195,1199] name="push"
-          arguments[0]: CallExpression[1200,1209]
-            callee: Identifier[1200,1206] name="joined"
-            arguments: Identifier[1207,1208] name="a"
-          arguments[1]: CallExpression[1211,1221]
-            callee: Identifier[1211,1218] name="matched"
-            arguments: Identifier[1219,1220] name="a"
-          arguments[2]: CallExpression[1223,1233]
-            callee: Identifier[1223,1230] name="running"
-            arguments: Identifier[1231,1232] name="a"
-      body[1]: ExpressionStatement[1237,1246]
-        expression: CallExpression[1237,1245]
-          callee: Identifier[1237,1242] name="moved"
-          arguments: Identifier[1243,1244] name="a"
-      body[2]: ExpressionStatement[1248,1260]
-        expression: CallExpression[1248,1259]
-          callee: Identifier[1248,1256] name="repeated"
-          arguments: Identifier[1257,1258] name="a"
-  body[8]: ExpressionStatement[1263,1287]
-    expression: CallExpression[1263,1286]
-      callee: MemberExpression[1263,1274]
-        object: Identifier[1263,1270] name="console"
-        property: Identifier[1271,1274] name="log"
-      arguments: CallExpression[1275,1285]
-        callee: MemberExpression[1275,1283]
-          object: Identifier[1275,1278] name="log"
-          property: Identifier[1279,1283] name="join"
+  body[7]: FunctionDeclaration[1238,1378]
+    id: Identifier[1247,1253] name="merged"
+    params: Identifier[1254,1255] name="a"
+    body: BlockStatement[1257,1378]
+      body: SwitchStatement[1260,1376]
+        discriminant: Identifier[1268,1269] name="a"
+        cases[0]: SwitchCase[1275,1302]
+          test: Literal[1280,1281] value=1 raw="1"
+          consequent[0]: ExpressionStatement[1286,1292]
+            expression: CallExpression[1286,1291]
+              callee: Identifier[1286,1287] name="g"
+              arguments: Literal[1288,1290] value=14 raw="14"
+          consequent[1]: BreakStatement[1296,1302]
+        cases[1]: SwitchCase[1305,1313]
+        cases[2]: SwitchCase[1316,1343]
+          test: Literal[1321,1322] value=3 raw="3"
+          consequent[0]: ExpressionStatement[1327,1333]
+            expression: CallExpression[1327,1332]
+              callee: Identifier[1327,1328] name="g"
+              arguments: Literal[1329,1331] value=15 raw="15"
+          consequent[1]: BreakStatement[1337,1343]
+        cases[3]: SwitchCase[1346,1373]
+          test: Literal[1351,1352] value=4 raw="4"
+          consequent[0]: ExpressionStatement[1357,1363]
+            expression: CallExpression[1357,1362]
+              callee: Identifier[1357,1358] name="g"
+              arguments: Literal[1359,1361] value=14 raw="14"
+          consequent[1]: BreakStatement[1367,1373]
+  body[8]: ForStatement[1379,1493]
+    init: VariableDeclaration[1384,1393] kind="var"
+      declarations: VariableDeclarator[1388,1393]
+        id: Identifier[1388,1389] name="a"
+        init: Literal[1392,1393] value=0 raw="0"
+    test: BinaryExpression[1395,1400] operator="<"
+      left: Identifier[1395,1396] name="a"
+      right: Literal[1399,1400] value=5 raw="5"
+    update: UpdateExpression[1402,1405] operator="++"
+      argument: Identifier[1402,1403] name="a"
+    body: BlockStatement[1407,1493]
+      body[0]: ExpressionStatement[1410,1454]
+        expression: CallExpression[1410,1453]
+          callee: MemberExpression[1410,1418]
+            object: Identifier[1410,1413] name="log"
+            property: Identifier[1414,1418] name="push"
+          arguments[0]: CallExpression[1419,1428]
+            callee: Identifier[1419,1425] name="joined"
+            arguments: Identifier[1426,1427] name="a"
+          arguments[1]: CallExpression[1430,1440]
+            callee: Identifier[1430,1437] name="matched"
+            arguments: Identifier[1438,1439] name="a"
+          arguments[2]: CallExpression[1442,1452]
+            callee: Identifier[1442,1449] name="running"
+            arguments: Identifier[1450,1451] name="a"
+      body[1]: ExpressionStatement[1456,1465]
+        expression: CallExpression[1456,1464]
+          callee: Identifier[1456,1461] name="moved"
+          arguments: Identifier[1462,1463] name="a"
+      body[2]: ExpressionStatement[1467,1479]
+        expression: CallExpression[1467,1478]
+          callee: Identifier[1467,1475] name="repeated"
+          arguments: Identifier[1476,1477] name="a"
+      body[3]: ExpressionStatement[1481,1491]
+        expression: CallExpression[1481,1490]
+          callee: Identifier[1481,1487] name="merged"
+          arguments: Identifier[1488,1489] name="a"
+  body[9]: ExpressionStatement[1494,1518]
+    expression: CallExpression[1494,1517]
+      callee: MemberExpression[1494,1505]
+        object: Identifier[1494,1501] name="console"
+        property: Identifier[1502,1505] name="log"
+      arguments: CallExpression[1506,1516]
+        callee: MemberExpression[1506,1514]
+          object: Identifier[1506,1509] name="log"
+          property: Identifier[1510,1514] name="join"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-var log=[];function g(value){log.push(value);return value}function joined(a){switch(a){case 1:return g(1);case 2:return g(2);case 3:return g(0);default:return g(0)}}function matched(a){switch(a){case 1:return g(3);case 2:return g(0);case 2:return g(4);default:return g(0)}}function running(a){switch(a){case 1:return g(5);case 2:return g(0);case g(6):return g(7);default:return g(0)}}function moved(a){switch(a){case 1:g(8);break;case 2:g(9);break;case 3:g(10);break;default:g(9)}}function repeated(a){switch(a){case 1:g(11);break;case 2:g(12);break;case 2:g(13);break;default:g(12)}}for(var a=0;a<4;a++){log.push(joined(a),matched(a),running(a));moved(a);repeated(a)}console.log(log.join());
+var log=[];function g(value){log.push(value);return value}function joined(a){switch(a){case 1:return g(1);case 2:return g(2);case 3:return g(0);default:return g(0)}}function matched(a){switch(a){case 1:return g(3);case 2:return g(0);case 2:return g(4);default:return g(0)}}function running(a){switch(a){case 1:return g(5);case 2:return g(0);case g(6):return g(7);default:return g(0)}}function moved(a){switch(a){case 1:g(8);break;case 2:g(9);break;case 3:g(10);break;default:g(9)}}function repeated(a){switch(a){case 1:g(11);break;case 2:g(12);break;case 2:g(13);break;default:g(12)}}function merged(a){switch(a){case 1:g(14);break;default:case 3:g(15);break;case 4:g(14);break}}for(var a=0;a<5;a++){log.push(joined(a),matched(a),running(a));moved(a);repeated(a);merged(a)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function g(value){return log.push(value),value}function joined(a){switch(a){case 1:return g(1);case 2:return g(2);default:return g(0)}}function matched(a){switch(a){case 1:return g(3);case 2:default:return g(0);case 2:return g(4)}}function running(a){switch(a){case 1:return g(5);case 2:return g(0);case g(6):return g(7);default:return g(0)}}function moved(a){switch(a){case 1:g(8);break;default:g(9);break;case 3:g(10)}}function repeated(a){switch(a){case 1:g(11);break;case 2:default:g(12);break;case 2:g(13)}}for(var a=0;a<4;a++)log.push(joined(a),matched(a),running(a)),moved(a),repeated(a);console.log(log.join());
+var log=[];function g(value){return log.push(value),value}function joined(a){switch(a){case 1:return g(1);case 2:return g(2);default:return g(0)}}function matched(a){switch(a){case 1:return g(3);case 2:default:return g(0);case 2:return g(4)}}function running(a){switch(a){case 1:return g(5);case 2:return g(0);case g(6):return g(7);default:return g(0)}}function moved(a){switch(a){case 1:g(8);break;default:g(9);break;case 3:g(10)}}function repeated(a){switch(a){case 1:g(11);break;case 2:default:g(12);break;case 2:g(13)}}function merged(a){switch(a){case 1:case 4:g(14);break;default:case 3:g(15)}}for(var a=0;a<5;a++)log.push(joined(a),matched(a),running(a)),moved(a),repeated(a),merged(a);console.log(log.join());
 ```

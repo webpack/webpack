@@ -4,5 +4,11 @@
 		"contains": "rename-only",
 		"presets": ["default"],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "case 3:a(15)}}",
+		"presets": ["default"],
+		"why": "known bug: an empty `default` falling into the case after it drops that case's label only where no other cases merge, as `main` prints too, so the label of `merged`'s `case 3` waits for a second pass"
 	}
 ]
