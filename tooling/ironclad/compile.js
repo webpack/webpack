@@ -371,12 +371,39 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				);
 			}
 			/** @type {Facts} */
-			const facts = { types: new Map(), signatures: new Map() };
+			const facts = {
+				types: new Map(),
+				signatures: new Map(),
+				classes: new Map()
+			};
 			checkNumbers(code, filename, facts);
 			const usesArrays = [...facts.types.values()].some(
 				(type) => type !== null && ARRAY_ELEMENTS.has(type)
 			);
-			if (usesArrays) usesHeap = true;
+			if (usesArrays || facts.classes.size > 0) usesHeap = true;
+
+			/**
+			 * @param {string | null} type a type
+			 * @returns {boolean} whether a binding of it owns memory: a typed array or an instance
+			 */
+			const isOwned = (type) =>
+				type !== null && (ARRAY_ELEMENTS.has(type) || facts.classes.has(type));
+
+			// Each class's fields at their offsets, natural alignment, and its size.
+			/** @type {Map<string, { size: number, fields: Map<string, { offset: number, type: string | null }> }>} */
+			const layouts = new Map();
+			for (const [className, fields] of facts.classes) {
+				let size = 0;
+				/** @type {Map<string, { offset: number, type: string | null }>} */
+				const placed = new Map();
+				for (const [field, type] of fields) {
+					const bytes = type !== null && type.endsWith("64") ? 8 : 4;
+					size = Math.ceil(size / bytes) * bytes;
+					placed.set(field, { offset: size, type });
+					size += bytes;
+				}
+				layouts.set(className, { size: Math.max(size, 4), fields: placed });
+			}
 
 			/** @type {Refusal[]} */
 			const refused = [];
@@ -461,14 +488,64 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 
 			/**
 			 * @param {JavascriptPath} site the path
-			 * @param {number} fn a function declaration
-			 * @param {string} name its name
-			 * @param {Map<string, number>} functions every function the file declares
+			 * @param {number} node a class declaration
+			 * @param {Map<string, number>} functions where its methods go, as `Class.method`
+			 * @param {Map<string, string>} thisTypes where each method's class goes
 			 */
-			const lowerFunction = (site, fn, name, functions) => {
+			const addClass = (site, node, functions, thisTypes) => {
+				const className = site.name(site.field(0, Field.id, node));
+				if (site.field(0, Field.superClass, node) !== 0) {
+					throw new Refusal(
+						"a class that extends another is not supported yet",
+						site.start(node)
+					);
+				}
+				const layout =
+					/** @type {{ fields: Map<string, { type: string | null }> }} */ (
+						layouts.get(className)
+					);
+				for (const [field, { type }] of layout.fields) {
+					if (type === null || isOwned(type)) {
+						throw new Refusal(
+							`the field \`${field}\` needs a number type: a field owning an array or object waits for drops`,
+							site.start(node)
+						);
+					}
+				}
+				const body = site.field(0, Field.body, node);
+				const count = site.fieldCount(Field.body, body);
+				for (let i = 0; i < count; i++) {
+					const member = site.field(i, Field.body, body);
+					const key = site.field(0, Field.key, member);
+					if (
+						site.type(member) !== NodeType.MethodDefinition ||
+						site.flag(Flag.static, member) ||
+						site.flag(Flag.computed, member) ||
+						site.type(key) !== NodeType.Identifier
+					) {
+						throw new Refusal(
+							"only constructors and methods are supported in a class yet",
+							site.start(member)
+						);
+					}
+					const name = `${className}.${site.name(key)}`;
+					functions.set(name, site.field(0, Field.value, member));
+					thisTypes.set(name, className);
+				}
+			};
+
+			/**
+			 * @param {JavascriptPath} site the path
+			 * @param {number} fn a function declaration, or a method's function
+			 * @param {string} name its name, `Class.method` for a method
+			 * @param {Map<string, number>} functions every function the file declares
+			 * @param {string | null} thisType the class whose method it is, which it gets as `this` first
+			 */
+			const lowerFunction = (site, fn, name, functions, thisType) => {
 				const signature = /** @type {Signature} */ (facts.signatures.get(name));
 				/** @type {number[]} */
-				const parameterTypes = [];
+				const parameterTypes = thisType === null ? [] : [binaryen.i32];
+				const shift = parameterTypes.length;
 				/** @type {number[]} */
 				const localTypes = [];
 				/** @type {Map<string, Binding>[]} */
@@ -484,7 +561,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						);
 					}
 					scopes[0].set(site.name(parameter), {
-						index: i,
+						index: i + shift,
 						type,
 						global: null,
 						owned: false
@@ -492,12 +569,6 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					parameterTypes.push(wasmType(type, binaryen));
 				}
 				const returns = signature.returns;
-				if (returns !== null && ARRAY_ELEMENTS.has(returns)) {
-					throw new Refusal(
-						"returning a typed array moves it out, which waits for the borrow checker",
-						site.start(fn)
-					);
-				}
 				if (returns === null) {
 					throw new Refusal(
 						"a function needs a number type to return",
@@ -511,7 +582,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const addLocal = (type) => {
 					localTypes.push(type);
-					return parameterCount + localTypes.length - 1;
+					return shift + parameterCount + localTypes.length - 1;
 				};
 
 				/** @type {Block[]} */
@@ -728,10 +799,24 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								type
 							};
 						}
-						case NodeType.CallExpression:
-							return lowerCall(node);
+						case NodeType.CallExpression: {
+							const result = lowerCall(node);
+							if (isOwned(result.type)) {
+								throw new Refusal(
+									"a call's new array or object needs a `const` to own it",
+									site.start(node)
+								);
+							}
+							return result;
+						}
 						case NodeType.MemberExpression:
 							return lowerMember(node);
+						case NodeType.ThisExpression:
+							if (thisType === null) throw notSupported(node);
+							return {
+								expression: module.local.get(0, binaryen.i32),
+								type: thisType
+							};
 						default:
 							throw notSupported(node);
 					}
@@ -987,12 +1072,29 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				};
 
 				/**
-				 * @param {number} node `array[index]`
-				 * @returns {{ address: ExpressionRef, element: string }} the element's checked address and type
+				 * @param {number} node `array[index]` or `instance.field`
+				 * @returns {{ address: ExpressionRef, element: string, narrow: boolean }} where the value is, its type, and whether it is one byte
 				 */
-				const elementOf = (node) => {
+				const placeOf = (node) => {
 					const object = site.field(0, Field.object, node);
 					const type = typeAt(object);
+					const layout = layouts.get(type);
+					if (layout !== undefined && !site.flag(Flag.computed, node)) {
+						const field = layout.fields.get(
+							site.name(site.field(0, Field.property, node))
+						);
+						if (field === undefined || field.type === null) {
+							throw notSupported(node);
+						}
+						return {
+							address: module.i32.add(
+								valueAs(object, type),
+								module.i32.const(field.offset)
+							),
+							element: field.type,
+							narrow: false
+						};
+					}
 					const element = ARRAY_ELEMENTS.get(type);
 					if (element === undefined || !site.flag(Flag.computed, node)) {
 						throw notSupported(node);
@@ -1008,30 +1110,47 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							],
 							binaryen.i32
 						),
-						element
+						element,
+						narrow: element === "u8"
 					};
 				};
 
 				/**
-				 * @param {string} element an element type
+				 * @param {string} type the value's type
 				 * @param {ExpressionRef} address where it is
-				 * @returns {ExpressionRef} the element
+				 * @param {boolean} narrow whether it is one byte, a `Uint8Array` element
+				 * @returns {ExpressionRef} the value
 				 */
-				const loadElement = (element, address) =>
-					element === "u8"
-						? module.i32.load8_u(0, 0, address)
-						: module.i32.load(0, 4, address);
+				const loadAt = (type, address, narrow) => {
+					if (narrow) return module.i32.load8_u(0, 0, address);
+					const wasm = wasmType(type, binaryen);
+					if (wasm === binaryen.i64) return module.i64.load(0, 8, address);
+					if (wasm === binaryen.f64) return module.f64.load(0, 8, address);
+					if (wasm === binaryen.f32) return module.f32.load(0, 4, address);
+					return module.i32.load(0, 4, address);
+				};
 
 				/**
-				 * @param {string} element an element type
-				 * @param {ExpressionRef} address where it is
+				 * @param {string} type the value's type
+				 * @param {ExpressionRef} address where it goes
 				 * @param {ExpressionRef} value what to write
+				 * @param {boolean} narrow whether it is one byte, a `Uint8Array` element
 				 * @returns {ExpressionRef} the write
 				 */
-				const storeElement = (element, address, value) =>
-					element === "u8"
-						? module.i32.store8(0, 0, address, value)
-						: module.i32.store(0, 4, address, value);
+				const storeAt = (type, address, value, narrow) => {
+					if (narrow) return module.i32.store8(0, 0, address, value);
+					const wasm = wasmType(type, binaryen);
+					if (wasm === binaryen.i64) {
+						return module.i64.store(0, 8, address, value);
+					}
+					if (wasm === binaryen.f64) {
+						return module.f64.store(0, 8, address, value);
+					}
+					if (wasm === binaryen.f32) {
+						return module.f32.store(0, 4, address, value);
+					}
+					return module.i32.store(0, 4, address, value);
+				};
 
 				/**
 				 * @param {number} node `array[index]` or `array.length`
@@ -1054,8 +1173,11 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							type: "i32"
 						};
 					}
-					const { address, element } = elementOf(node);
-					return { expression: loadElement(element, address), type: element };
+					const { address, element, narrow } = placeOf(node);
+					return {
+						expression: loadAt(element, address, narrow),
+						type: element
+					};
 				};
 
 				/**
@@ -1066,14 +1188,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
 				 */
 				const lowerElementWrite = (target, compute, returnsOld) => {
-					const { address, element } = elementOf(target);
+					const { address, element, narrow } = placeOf(target);
+					const wasm = wasmType(element, binaryen);
 					const where = addLocal(binaryen.i32);
-					const old = addLocal(binaryen.i32);
-					const next = addLocal(binaryen.i32);
+					const old = addLocal(wasm);
+					const next = addLocal(wasm);
 					const result = compute({
 						type: element,
 						literal: false,
-						emit: () => module.local.get(old, binaryen.i32)
+						emit: () => module.local.get(old, wasm)
 					});
 					return {
 						expression: module.block(
@@ -1082,20 +1205,21 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								module.local.set(where, address),
 								module.local.set(
 									old,
-									loadElement(element, module.local.get(where, binaryen.i32))
+									loadAt(element, module.local.get(where, binaryen.i32), narrow)
 								),
 								module.local.set(
 									next,
 									convert(result.expression, result.type, element, target)
 								),
-								storeElement(
+								storeAt(
 									element,
 									module.local.get(where, binaryen.i32),
-									module.local.get(next, binaryen.i32)
+									module.local.get(next, wasm),
+									narrow
 								),
-								module.local.get(returnsOld ? old : next, binaryen.i32)
+								module.local.get(returnsOld ? old : next, wasm)
 							],
-							binaryen.i32
+							wasm
 						),
 						type: element
 					};
@@ -1183,9 +1307,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					}
 					if (site.type(left) !== NodeType.Identifier) throw notSupported(node);
 					const { index, type } = writable(left);
-					if (ARRAY_ELEMENTS.has(type)) {
+					if (isOwned(type)) {
 						throw new Refusal(
-							"assigning a typed array binding moves an array, which waits for the borrow checker",
+							"assigning an owning binding moves a value, which waits for the borrow checker",
 							site.start(node)
 						);
 					}
@@ -1334,6 +1458,31 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					const owner =
 						site.type(object) === NodeType.Identifier ? site.name(object) : "";
 					const property = site.name(site.field(0, Field.property, callee));
+					const receiver = facts.types.get(rangeKey(site, object));
+					if (
+						receiver !== undefined &&
+						receiver !== null &&
+						facts.classes.has(receiver)
+					) {
+						const method = facts.signatures.get(`${receiver}.${property}`);
+						if (method === undefined || count !== method.parameters.length) {
+							throw notSupported(node);
+						}
+						const returnType = /** @type {string} */ (method.returns);
+						return {
+							expression: module.call(
+								`${prefix}${receiver}.${property}`,
+								[
+									valueAs(object, receiver),
+									...args.map((arg, i) =>
+										valueAs(arg, /** @type {string} */ (method.parameters[i]))
+									)
+								],
+								wasmType(returnType, binaryen)
+							),
+							type: returnType
+						};
+					}
 					if (owner === "Math") {
 						if (property === "imul" && count === 2) {
 							return {
@@ -1561,11 +1710,12 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * Releases each typed array owned by the scopes from `depth` on, the
 				 * innermost first; a released local is set to `0`, which `release` skips.
 				 * @param {number} depth how many scopes stay
+				 * @param {number=} kept a local that moves out instead, as `return value` moves it
 				 */
-				const releaseDownTo = (depth) => {
+				const releaseDownTo = (depth, kept = -1) => {
 					for (let i = scopes.length - 1; i >= depth; i--) {
 						for (const { index, owned } of [...scopes[i].values()].reverse()) {
-							if (!owned) continue;
+							if (!owned || index === kept) continue;
 							current.code.push(
 								module.call(
 									`${HEAP_PREFIX}release`,
@@ -1579,14 +1729,18 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				};
 
 				/**
-				 * @param {number} init what a typed array binding is initialized with
-				 * @param {string} type the typed array's type
-				 * @returns {ExpressionRef} a new array, zero-filled
+				 * @param {number} node what an owning binding is initialized with, or a function returns
+				 * @param {string} type a typed array or class
+				 * @returns {ExpressionRef} a new array or instance, or one a call moves out
 				 */
-				const newArray = (init, type) => {
+				const ownedValue = (node, type) => {
+					if (site.type(node) === NodeType.CallExpression) {
+						const result = lowerCall(node);
+						if (result.type === type) return result.expression;
+					}
 					const callee =
-						site.type(init) === NodeType.NewExpression
-							? site.field(0, Field.callee, init)
+						site.type(node) === NodeType.NewExpression
+							? site.field(0, Field.callee, node)
 							: 0;
 					if (
 						callee === 0 ||
@@ -1594,19 +1748,63 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						site.name(callee) !== type
 					) {
 						throw new Refusal(
-							"a typed array binding needs a `new` array: moving one waits for the borrow checker",
-							site.start(init)
+							"an owning binding needs a `new` value or a call that returns one: moving one waits for the borrow checker",
+							site.start(node)
 						);
 					}
-					usesArrayHelpers = true;
-					return module.call(
-						NEW_ARRAY,
-						[
-							valueAs(site.field(0, Field.arguments, init), "i32"),
-							module.i32.const(shiftOf(type))
-						],
-						binaryen.i32
-					);
+					if (ARRAY_ELEMENTS.has(type)) {
+						usesArrayHelpers = true;
+						return module.call(
+							NEW_ARRAY,
+							[
+								valueAs(site.field(0, Field.arguments, node), "i32"),
+								module.i32.const(shiftOf(type))
+							],
+							binaryen.i32
+						);
+					}
+					const constructor = facts.signatures.get(`${type}.constructor`);
+					const count = site.fieldCount(Field.arguments, node);
+					const parameters =
+						constructor === undefined ? [] : constructor.parameters;
+					if (count !== parameters.length) throw notSupported(node);
+					const layout = /** @type {{ size: number }} */ (layouts.get(type));
+					const instance = addLocal(binaryen.i32);
+					const get = () => module.local.get(instance, binaryen.i32);
+					/** @type {ExpressionRef[]} */
+					const code = [
+						module.local.set(
+							instance,
+							module.call(
+								`${HEAP_PREFIX}allocate`,
+								[module.i32.const(layout.size)],
+								binaryen.i32
+							)
+						),
+						module.if(module.i32.eqz(get()), module.unreachable()),
+						module.memory.fill(
+							get(),
+							module.i32.const(0),
+							module.i32.const(layout.size)
+						)
+					];
+					if (constructor !== undefined) {
+						/** @type {ExpressionRef[]} */
+						const args = [get()];
+						for (let i = 0; i < count; i++) {
+							args.push(
+								valueAs(
+									site.field(i, Field.arguments, node),
+									/** @type {string} */ (parameters[i])
+								)
+							);
+						}
+						code.push(
+							module.call(`${prefix}${type}.constructor`, args, binaryen.none)
+						);
+					}
+					code.push(get());
+					return module.block(null, code, binaryen.i32);
 				};
 
 				/**
@@ -1639,11 +1837,11 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									);
 								}
 								const index = addLocal(wasmType(type, binaryen));
-								const owned = ARRAY_ELEMENTS.has(type);
+								const owned = isOwned(type);
 								current.code.push(
 									module.local.set(
 										index,
-										owned ? newArray(init, type) : valueAs(init, type)
+										owned ? ownedValue(init, type) : valueAs(init, type)
 									)
 								);
 								scopes[scopes.length - 1].set(site.name(id), {
@@ -1660,8 +1858,28 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							break;
 						case NodeType.ReturnStatement: {
 							const argument = site.field(0, Field.argument, node);
+							// Returning an owned local moves it out: it is not released.
+							const moved =
+								argument !== 0 &&
+								isOwned(returns) &&
+								site.type(argument) === NodeType.Identifier
+									? lookup(site.name(argument), argument)
+									: null;
+							if (moved !== null && !moved.owned) {
+								throw new Refusal(
+									"a borrowed array or object cannot move out",
+									site.start(argument)
+								);
+							}
 							/** @type {ExpressionRef | null} */
-							let value = argument === 0 ? null : valueAs(argument, returns);
+							let value =
+								argument === 0
+									? null
+									: moved !== null
+										? module.local.get(moved.index, binaryen.i32)
+										: isOwned(returns)
+											? ownedValue(argument, returns)
+											: valueAs(argument, returns);
 							if (value !== null && ownsAny(0)) {
 								// The value is computed before what it reads is released.
 								const wasm = wasmType(returns, binaryen);
@@ -1669,7 +1887,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								current.code.push(module.local.set(temporary, value));
 								value = module.local.get(temporary, wasm);
 							}
-							releaseDownTo(0);
+							releaseDownTo(0, moved === null ? -1 : moved.index);
 							current.terminator = { kind: "return", value };
 							current = newBlock();
 							break;
@@ -1906,10 +2124,17 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					[NodeType.Program]: (site) => {
 						/** @type {Map<string, number>} */
 						const functions = new Map();
+						// Each method's class, by its name `Class.method`.
+						/** @type {Map<string, string>} */
+						const thisTypes = new Map();
 						/** @type {[string, string | null, number][]} */
 						const exported = [];
 						for (const statement of statementsOf(site)) {
 							try {
+								if (site.type(statement) === NodeType.ClassDeclaration) {
+									addClass(site, statement, functions, thisTypes);
+									continue;
+								}
 								if (site.type(statement) === NodeType.FunctionDeclaration) {
 									const id = site.field(0, Field.id, statement);
 									functions.set(site.name(id), statement);
@@ -1948,10 +2173,18 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							}
 						}
 						// Before any function: a memory instruction needs the memory to exist.
-						if (intrinsics.size > 0 || usesArrays) ensureMemory();
+						if (intrinsics.size > 0 || usesArrays || facts.classes.size > 0) {
+							ensureMemory();
+						}
 						for (const [name, fn] of functions) {
 							try {
-								lowerFunction(site, fn, name, functions);
+								lowerFunction(
+									site,
+									fn,
+									name,
+									functions,
+									thisTypes.get(name) || null
+								);
 							} catch (err) {
 								if (!(err instanceof Refusal)) throw err;
 								refused.push(err);
@@ -1976,13 +2209,12 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							}
 							if (prefix !== "") continue;
 							if (
-								signature.parameters.some((type) =>
-									ARRAY_ELEMENTS.has(String(type))
-								)
+								isOwned(signature.returns) ||
+								signature.parameters.some((type) => isOwned(type))
 							) {
 								refused.push(
 									new Refusal(
-										"an exported function takes numbers only: a typed array from JavaScript is not in linear memory",
+										"an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
 										start
 									)
 								);

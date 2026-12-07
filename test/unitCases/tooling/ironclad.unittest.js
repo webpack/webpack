@@ -1202,7 +1202,7 @@ describe("ironclad/compiled programs", () => {
 		expect(exports["ironclad.liveBlocks"]()).toBe(1);
 	});
 
-	it("refuses moving typed arrays until the borrow checker", async () => {
+	it("refuses moving arrays and objects until the borrow checker, and what classes cannot have yet", async () => {
 		const fs = require("fs");
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const file = path.join(
@@ -1213,14 +1213,52 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(file, "utf8"), "refused-arrays.js", file)
 		).rejects.toThrow(
 			[
-				"refused-arrays.js:9:1: returning a typed array moves it out, which waits for the borrow checker",
-				"refused-arrays.js:26:2: assigning a typed array binding moves an array, which waits for the borrow checker",
-				"refused-arrays.js:35:16: a typed array binding needs a `new` array: moving one waits for the borrow checker",
+				"refused-arrays.js:26:2: assigning an owning binding moves a value, which waits for the borrow checker",
+				"refused-arrays.js:35:16: an owning binding needs a `new` value or a call that returns one: moving one waits for the borrow checker",
 				"refused-arrays.js:43:15: NewExpression is not supported yet",
 				"refused-arrays.js:51:2: CallExpression is not supported yet",
-				"refused-arrays.js:55:28: an exported function takes numbers only: a typed array from JavaScript is not in linear memory"
+				"refused-arrays.js:61:1: a class that extends another is not supported yet",
+				"refused-arrays.js:63:1: the field `column` needs a number type: a field owning an array or object waits for drops",
+				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
+				"refused-arrays.js:87:9: a borrowed array or object cannot move out",
+				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
+				"refused-arrays.js:99:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
+				"refused-arrays.js:100:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
+				"refused-arrays.js:101:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet"
 			].join("\n")
 		);
+	});
+
+	it("compiles the parser's small classes unchanged and matches Node.js, releasing each instance", async () => {
+		const fs = require("fs");
+		const { compile } = require("../../../tooling/ironclad/compile");
+		/** @type {Call[]} */
+		const calls = [
+			...callsOf("moved", [
+				[1, 2, 3],
+				[10, 0.5, -2]
+			]),
+			...callsOf("recorded", [
+				[-1, -1],
+				[4, 7],
+				[0, -1]
+			]),
+			...callsOf("walk", [[0], [10]])
+		];
+		expect(await differences("classes", calls)).toEqual([]);
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/classes.js"
+		);
+		const { binary } = await compile(fs.readFileSync(file, "utf8"), file);
+		const exports =
+			/** @type {Record<string, (...args: number[]) => number>} */ (
+				new WebAssembly.Instance(new WebAssembly.Module(binary)).exports
+			);
+		for (const [name, args] of calls) {
+			exports[name](.../** @type {number[]} */ (args));
+		}
+		expect(exports["ironclad.liveBlocks"]()).toBe(0);
 	});
 
 	it("differs from Node.js out of bounds: JavaScript reads undefined, compiled code traps", async () => {
@@ -1580,6 +1618,51 @@ describe("ironclad/numbers", () => {
 			"8:31 mismatched-types: expected `i32`, found `1.5`",
 			"9:13 mismatched-types: expected `u8`, found `i32`",
 			"11:9 mismatched-types: expected `i32`, found `0.5`"
+		]);
+	});
+
+	it("types classes: fields from the constructor, methods, `new` and `this`", () => {
+		expect(
+			check(
+				[
+					'/** @import { i32, u8 } from "../../../tooling/ironclad/numbers" */',
+					"class Point {",
+					"	/**",
+					"	 * @param {i32} x across",
+					"	 * @param {u8} y down",
+					"	 */",
+					"	constructor(x, y) {",
+					"		this.x = x;",
+					"		this.y = y;",
+					"		/** @type {number} */",
+					"		this.scale = 1;",
+					"		this.label = 'point';",
+					"		this.x = 2;",
+					"		this.computed();",
+					"	}",
+					"	/**",
+					"	 * @param {u8} by how far",
+					"	 * @returns {i32} the moved x",
+					"	 */",
+					"	moved(by) {",
+					"		return this.x + by + this.scale;",
+					"	}",
+					"}",
+					"/**",
+					" * @returns {i32} rejected three times",
+					" */",
+					"function use() {",
+					"	const point = new Point(1, 300);",
+					"	point.y = point.x;",
+					"	return point.moved(1.5) + point.missing + point.unknown();",
+					"}"
+				].join("\n")
+			)
+		).toEqual([
+			"21:10 mixed-types: `i32` and `f64` in one expression; convert one first",
+			"28:29 literal-out-of-range: `300` does not fit in `u8`",
+			"29:12 mismatched-types: expected `u8`, found `i32`",
+			"30:21 mismatched-types: expected `u8`, found `1.5`"
 		]);
 	});
 

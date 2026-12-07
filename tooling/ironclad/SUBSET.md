@@ -171,6 +171,21 @@ fn sum_of_squares(count: i32) -> i32 {
 } // dropped here
 ```
 
+## Classes
+
+A top-level `class` has a fixed layout, as a Rust `struct`: its fields are what
+its constructor sets with `this.field = value`, in that order, each typed by a
+`@type` tag or by the parameter or literal assigned. Methods take `this` as a
+borrow. An instance is owned like a typed array: by the `const` its `new`
+initializes, released when that scope ends.
+
+Returning a `new` value, or an owned local, moves it to the caller, whose
+`const` then owns it, as a Rust function returns a value. `extends`, `static`
+members, class fields and fields that own an array or object are refused for
+now; so is a call's new value used without a `const` to own it.
+
+The parser's `ParserPosition` and `DestructuringErrors` compile unchanged.
+
 **Out of bounds differs:** an index past the end reads `undefined` on
 Node.js; compiled, it stops the program, as Rust panics. A stopped program
 releases nothing, as Rust's `panic=abort`.
