@@ -32,5 +32,5 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(){g()})(),x;
+g(),x;
 ```
