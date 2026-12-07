@@ -19,10 +19,14 @@ files are instrumented; it defaults to the entry's directory.
 
 ## Compiling to WebAssembly
 
-`compile.js` is the start of a compiler from ironclad's subset to
-WebAssembly, with Binaryen as the backend. It reads a file with webpack's
-parser and, for now, accepts only a program with no statements; every other
-statement is refused with its location.
+`compile.js` compiles ironclad's subset to WebAssembly, with Binaryen as the
+backend. It refuses a file that breaks a rule of [`SUBSET.md`](./SUBSET.md),
+then lowers each top-level function to a control-flow graph of basic blocks,
+typed by `checkNumbers`, which Binaryen's Relooper turns into structured code.
+It compiles numbers, `boolean`, `if`, `while`, `do…while`, `for`, `break`,
+`continue`, `return`, `?:` and calls between the file's functions; anything
+else is refused with its location. `instantiate` returns the exports as
+JavaScript sees them: a `boolean` as `true` or `false`, a `u32` unsigned.
 
 ```sh
 node tooling/ironclad/compile.js <file> -o <module.wasm>

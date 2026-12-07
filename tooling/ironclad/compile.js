@@ -7,20 +7,48 @@
 
 /**
  * Compiles a JavaScript file in ironclad's subset to a WebAssembly module, with
- * Binaryen as the backend. It reads the file with webpack's own parser and, for
- * now, accepts only a program with no statements: each construct joins as the
- * compiler learns it, and anything else is refused with its location.
+ * Binaryen as the backend. Each top-level function is lowered to a control-flow
+ * graph of basic blocks, which Binaryen's Relooper turns into structured code;
+ * a construct the compiler does not handle yet is refused with its location.
  */
 
 const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
+const { checkNumbers, checkSubset } = require("./typecheck");
 
-const { Field, NodeType, Part } = syntax.parser;
+const { Field, Flag, NodeType, Part } = syntax.parser;
 const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /** @import { JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
+/** @import { Facts, Signature } from "./typecheck.js" */
+/** @typedef {typeof import("binaryen").default} Binaryen */
+/** @typedef {import("binaryen").default.Module} BinaryenModule */
+/** @typedef {number} ExpressionRef */
+
+/**
+ * @typedef {object} CompiledModule
+ * @property {Uint8Array<ArrayBuffer>} binary the WebAssembly module
+ * @property {Record<string, Signature>} exports each exported function's signature, by its exported name
+ */
+
+/**
+ * @typedef {object} Block
+ * @property {ExpressionRef[]} code what it runs, in order
+ * @property {Terminator | null} terminator how it ends, `null` while it is being filled
+ */
+
+/**
+ * @typedef {{ kind: "jump", target: Block } | { kind: "branch", condition: ExpressionRef, ifTrue: Block, ifFalse: Block } | { kind: "return", value: ExpressionRef | null } | { kind: "unreachable" }} Terminator
+ */
+
+/**
+ * @typedef {object} Operand
+ * @property {string} type its type
+ * @property {boolean} literal whether it is a number literal, which takes the other operand's type
+ * @property {(as: string) => ExpressionRef} emit its code, converted to a type
+ */
 
 /** @type {Map<number, string>} */
 const NODE_TYPE_NAMES = new Map(
@@ -29,6 +57,42 @@ const NODE_TYPE_NAMES = new Map(
 		name
 	])
 );
+
+// Each integer type that a WebAssembly `i32` holds, by its width.
+/** @type {Map<string, number>} */
+const SMALL_INTEGER_BITS = new Map([
+	["i8", 8],
+	["u8", 8],
+	["i16", 16],
+	["u16", 16],
+	["i32", 32],
+	["u32", 32]
+]);
+
+const UNSIGNED = new Set(["u8", "u16", "u32", "u64"]);
+
+const COMPARISONS = new Set(["<", ">", "<=", ">=", "===", "!=="]);
+
+const BITWISE = new Set(["|", "&", "^", "<<", ">>"]);
+
+// What a JavaScript `Math` function of one `f64` is, as a WebAssembly operator.
+const MATH_UNARY = new Set(["sqrt", "abs", "floor", "ceil", "trunc"]);
+
+const TO_INT32 = "ironclad.toInt32";
+
+/**
+ * A construct the compiler refuses, with where it is.
+ */
+class Refusal extends Error {
+	/**
+	 * @param {string} message what is refused
+	 * @param {number} start where
+	 */
+	constructor(message, start) {
+		super(message);
+		this.start = start;
+	}
+}
 
 /**
  * @param {JavascriptPath} site the path at the program
@@ -49,44 +113,1226 @@ const statementsOf = (site) => {
 };
 
 /**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a node
+ * @returns {string} the key `Facts` records it by
+ */
+const rangeKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a statement
+ * @returns {[string, string | null, number][] | null} each `[exported name, function name, start]` when it is `module.exports = { … }`, `null` for a value that is not a name
+ */
+const exportsOf = (site, node) => {
+	if (site.type(node) !== NodeType.ExpressionStatement) return null;
+	const expression = site.field(0, Field.expression, node);
+	if (site.type(expression) !== NodeType.AssignmentExpression) return null;
+	const left = site.field(0, Field.left, expression);
+	const right = site.field(0, Field.right, expression);
+	if (
+		site.type(left) !== NodeType.MemberExpression ||
+		site.source(site.start(left), site.end(left)) !== "module.exports" ||
+		site.type(right) !== NodeType.ObjectExpression
+	) {
+		return null;
+	}
+	/** @type {[string, string | null, number][]} */
+	const entries = [];
+	const count = site.fieldCount(Field.properties, right);
+	for (let i = 0; i < count; i++) {
+		const property = site.field(i, Field.properties, right);
+		const key = site.field(0, Field.key, property);
+		const value = site.field(0, Field.value, property);
+		const named =
+			site.type(property) === NodeType.Property &&
+			!site.flag(Flag.computed, property) &&
+			site.type(key) === NodeType.Identifier &&
+			site.type(value) === NodeType.Identifier;
+		entries.push([
+			named ? site.name(key) : "",
+			named ? site.name(value) : null,
+			site.start(property)
+		]);
+	}
+	return entries;
+};
+
+/**
+ * @param {string} type a checker type
+ * @param {Binaryen} binaryen Binaryen
+ * @returns {number} the WebAssembly type that holds it
+ */
+const wasmType = (type, binaryen) => {
+	if (type === "void") return binaryen.none;
+	if (type === "i64" || type === "u64") return binaryen.i64;
+	if (type === "f32") return binaryen.f32;
+	if (type === "f64") return binaryen.f64;
+	return binaryen.i32;
+};
+
+/**
+ * @param {BinaryenModule} module the module
+ * @param {Binaryen} binaryen Binaryen
+ */
+const addToInt32 = (module, binaryen) => {
+	const value = () => module.local.get(0, binaryen.f64);
+	const truncated = () => module.local.get(1, binaryen.f64);
+	const twoTo32 = () => module.f64.const(4294967296);
+	// JavaScript's ToInt32: 0 for NaN and the infinities, else modulo 2^32.
+	module.addFunction(
+		TO_INT32,
+		binaryen.f64,
+		binaryen.i32,
+		[binaryen.f64],
+		module.if(
+			module.f64.eq(module.f64.sub(value(), value()), module.f64.const(0)),
+			module.block(
+				null,
+				[
+					module.local.set(1, module.f64.trunc(value())),
+					module.i32.wrap(
+						module.i64.trunc_s_sat.f64(
+							module.f64.sub(
+								truncated(),
+								module.f64.mul(
+									module.f64.floor(module.f64.div(truncated(), twoTo32())),
+									twoTo32()
+								)
+							)
+						)
+					)
+				],
+				binaryen.i32
+			),
+			module.i32.const(0)
+		)
+	);
+};
+
+/**
  * @param {string} code the source
  * @param {string} file its name, for messages
- * @returns {Promise<Uint8Array<ArrayBuffer>>} the WebAssembly module
+ * @param {string=} filename its absolute path, to follow `@import` from
+ * @returns {Promise<CompiledModule>} the WebAssembly module and its exports
  */
-const compile = async (code, file) => {
-	/** @type {{ type: string, start: number }[]} */
-	const refused = [];
-	new JavascriptSourceProcessor()
-		.use({
-			[NodeType.Program]: (site) => {
-				for (const statement of statementsOf(site)) {
-					refused.push({
-						type: NODE_TYPE_NAMES.get(site.type(statement)) || "statement",
-						start: site.start(statement)
-					});
-				}
-			}
-		})
-		.process(code, { sourceType: "script" });
-	if (refused.length > 0) {
-		const locations = new LocConverter(code, "javascript");
-		throw new Error(
+const compile = async (code, file, filename = path.resolve(file)) => {
+	const locations = new LocConverter(code, "javascript");
+	/**
+	 * @param {{ start: number, message: string }[]} refused what is refused
+	 * @returns {Error} one error listing each, with its location
+	 */
+	const refusalError = (refused) =>
+		new Error(
 			refused
-				.map(({ type, start }) => {
+				.map(({ start, message }) => {
 					const { line, column } = locations.get(start);
-					return `${file}:${line}:${column + 1}: ${type} is not supported yet`;
+					return `${file}:${line}:${column + 1}: ${message}`;
 				})
 				.join("\n")
 		);
+	const problems = checkSubset(code, filename);
+	if (problems.length > 0) {
+		throw new Error(
+			problems
+				.map(
+					({ line, column, rule, message }) =>
+						`${file}:${line}:${column}: ${message} (${rule})`
+				)
+				.join("\n")
+		);
 	}
+	/** @type {Facts} */
+	const facts = { types: new Map(), signatures: new Map() };
+	checkNumbers(code, filename, facts);
+
 	const { default: binaryen } = await import("binaryen");
 	const module = new binaryen.Module();
+	module.setFeatures(
+		binaryen.Features.MVP | binaryen.Features.NontrappingFPToInt
+	);
 	try {
+		/** @type {Refusal[]} */
+		const refused = [];
+		/** @type {Record<string, Signature>} */
+		const exports = {};
+		let usesToInt32 = false;
+
+		/**
+		 * @param {JavascriptPath} site the path
+		 * @param {number} fn a function declaration
+		 * @param {string} name its name
+		 * @param {Map<string, number>} functions every function the file declares
+		 */
+		const lowerFunction = (site, fn, name, functions) => {
+			const signature = /** @type {Signature} */ (facts.signatures.get(name));
+			/** @type {number[]} */
+			const parameterTypes = [];
+			/** @type {number[]} */
+			const localTypes = [];
+			/** @type {Map<string, { index: number, type: string }>[]} */
+			const scopes = [new Map()];
+			const parameterCount = site.fieldCount(Field.params, fn);
+			for (let i = 0; i < parameterCount; i++) {
+				const parameter = site.field(i, Field.params, fn);
+				const type = signature.parameters[i];
+				if (site.type(parameter) !== NodeType.Identifier || type === null) {
+					throw new Refusal(
+						"a parameter needs a name and a number type",
+						site.start(parameter)
+					);
+				}
+				scopes[0].set(site.name(parameter), { index: i, type });
+				parameterTypes.push(wasmType(type, binaryen));
+			}
+			const returns = signature.returns;
+			if (returns === null) {
+				throw new Refusal(
+					"a function needs a number type to return",
+					site.start(fn)
+				);
+			}
+
+			/**
+			 * @param {number} type a WebAssembly type
+			 * @returns {number} a new local's index
+			 */
+			const addLocal = (type) => {
+				localTypes.push(type);
+				return parameterCount + localTypes.length - 1;
+			};
+
+			/** @type {Block[]} */
+			const blocks = [];
+			/**
+			 * @returns {Block} a new, empty block
+			 */
+			const newBlock = () => {
+				/** @type {Block} */
+				const block = { code: [], terminator: null };
+				blocks.push(block);
+				return block;
+			};
+			let current = newBlock();
+			/** @type {{ breakTo: Block, continueTo: Block }[]} */
+			const loops = [];
+
+			/**
+			 * @param {Block} target where to go
+			 */
+			const jump = (target) => {
+				if (current.terminator === null) {
+					current.terminator = { kind: "jump", target };
+				}
+			};
+
+			/**
+			 * @param {number} node a node the compiler does not handle
+			 * @returns {Refusal} the refusal
+			 */
+			const notSupported = (node) =>
+				new Refusal(
+					`${NODE_TYPE_NAMES.get(site.type(node))} is not supported yet`,
+					site.start(node)
+				);
+
+			/**
+			 * @param {string} name a binding's name
+			 * @param {number} node where it is used
+			 * @returns {{ index: number, type: string }} its local
+			 */
+			const lookup = (name, node) => {
+				for (let i = scopes.length - 1; i >= 0; i--) {
+					const binding = scopes[i].get(name);
+					if (binding !== undefined) return binding;
+				}
+				throw new Refusal(
+					`\`${name}\` is not a local of a number type`,
+					site.start(node)
+				);
+			};
+
+			/**
+			 * @param {number} node an expression
+			 * @returns {string} the type the checker gave it
+			 */
+			const typeAt = (node) => {
+				const type = facts.types.get(rangeKey(site, node));
+				if (type === undefined || type === null) {
+					throw new Refusal(
+						"an expression needs a number type",
+						site.start(node)
+					);
+				}
+				return type;
+			};
+
+			/**
+			 * @param {number} node an expression
+			 * @returns {boolean} whether it is a number literal, negated or not
+			 */
+			const isLiteral = (node) => {
+				const type = site.type(node);
+				if (type === NodeType.Literal) {
+					const value = site.value(node);
+					return typeof value === "number" || typeof value === "bigint";
+				}
+				return (
+					type === NodeType.UnaryExpression &&
+					site.textOf(Part.operator, node) === "-" &&
+					isLiteral(site.field(0, Field.argument, node))
+				);
+			};
+
+			/**
+			 * @param {ExpressionRef} expression code
+			 * @param {string} from its type
+			 * @param {string} to the type wanted
+			 * @param {number} node where it is written
+			 * @returns {ExpressionRef} the code converted
+			 */
+			const convert = (expression, from, to, node) => {
+				if (from === to) return expression;
+				if (SMALL_INTEGER_BITS.has(from) && SMALL_INTEGER_BITS.has(to)) {
+					return expression;
+				}
+				const unsigned = UNSIGNED.has(from);
+				if (SMALL_INTEGER_BITS.has(from) && to === "f64") {
+					return unsigned
+						? module.f64.convert_u.i32(expression)
+						: module.f64.convert_s.i32(expression);
+				}
+				if (SMALL_INTEGER_BITS.has(from) && to === "f32") {
+					return unsigned
+						? module.f32.convert_u.i32(expression)
+						: module.f32.convert_s.i32(expression);
+				}
+				if (from === "f32" && to === "f64") {
+					return module.f64.promote(expression);
+				}
+				throw new Refusal(
+					`a conversion from \`${from}\` to \`${to}\` is not supported yet`,
+					site.start(node)
+				);
+			};
+
+			/**
+			 * @param {string} type a number type
+			 * @param {number | bigint} value a literal's value
+			 * @returns {ExpressionRef} the constant
+			 */
+			const constant = (type, value) => {
+				if (type === "i64" || type === "u64") {
+					// Binaryen's `i64.const` takes a bigint; its declarations still say number.
+					const i64 = /** @type {{ const(value: bigint): ExpressionRef }} */ (
+						/** @type {unknown} */ (module.i64)
+					);
+					return i64.const(BigInt.asIntN(64, BigInt(value)));
+				}
+				if (type === "f32") return module.f32.const(Number(value));
+				if (type === "f64") return module.f64.const(Number(value));
+				return module.i32.const(Number(value) | 0);
+			};
+
+			/**
+			 * @param {number} node an expression
+			 * @param {string=} hint the type a literal is written as
+			 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+			 */
+			const lower = (node, hint) => {
+				switch (site.type(node)) {
+					case NodeType.Literal: {
+						const value = site.value(node);
+						if (typeof value === "boolean") {
+							return {
+								expression: module.i32.const(value ? 1 : 0),
+								type: "bool"
+							};
+						}
+						if (typeof value !== "number" && typeof value !== "bigint") {
+							throw notSupported(node);
+						}
+						const type = hint || typeAt(node);
+						return { expression: constant(type, value), type };
+					}
+					case NodeType.Identifier: {
+						const { index, type } = lookup(site.name(node), node);
+						return {
+							expression: module.local.get(index, wasmType(type, binaryen)),
+							type
+						};
+					}
+					case NodeType.UnaryExpression:
+						return lowerUnary(node, hint);
+					case NodeType.UpdateExpression:
+						return lowerUpdate(node);
+					case NodeType.BinaryExpression:
+						return lowerBinary(
+							/** @type {string} */ (site.textOf(Part.operator, node)),
+							operandOf(site.field(0, Field.left, node)),
+							operandOf(site.field(0, Field.right, node)),
+							node
+						);
+					case NodeType.LogicalExpression: {
+						const left = valueAs(site.field(0, Field.left, node), "bool");
+						const right = valueAs(site.field(0, Field.right, node), "bool");
+						const operator = site.textOf(Part.operator, node);
+						if (operator === "&&") {
+							return {
+								expression: module.if(left, right, module.i32.const(0)),
+								type: "bool"
+							};
+						}
+						if (operator === "||") {
+							return {
+								expression: module.if(left, module.i32.const(1), right),
+								type: "bool"
+							};
+						}
+						throw notSupported(node);
+					}
+					case NodeType.AssignmentExpression:
+						return lowerAssignment(node);
+					case NodeType.ConditionalExpression: {
+						const type = hint || typeAt(node);
+						return {
+							expression: module.if(
+								valueAs(site.field(0, Field.test, node), "bool"),
+								valueAs(site.field(0, Field.consequent, node), type),
+								valueAs(site.field(0, Field.alternate, node), type)
+							),
+							type
+						};
+					}
+					case NodeType.CallExpression:
+						return lowerCall(node);
+					default:
+						throw notSupported(node);
+				}
+			};
+
+			/**
+			 * @param {number} node an expression
+			 * @param {string} type the type wanted
+			 * @returns {ExpressionRef} its code, converted to that type
+			 */
+			const valueAs = (node, type) => {
+				const lowered = lower(node, type);
+				return convert(lowered.expression, lowered.type, type, node);
+			};
+
+			/**
+			 * @param {number} node an expression
+			 * @returns {Operand} it, as an operand
+			 */
+			const operandOf = (node) => ({
+				type: isLiteral(node) ? "" : typeAt(node),
+				literal: isLiteral(node),
+				emit: (as) => valueAs(node, as)
+			});
+
+			/**
+			 * @param {Operand} operand an operand of a bitwise operator
+			 * @param {number} node where it is written
+			 * @returns {ExpressionRef} its code, converted as JavaScript's ToInt32 does
+			 */
+			const toInt32 = (operand, node) => {
+				// A literal is converted here, as JavaScript would: `constant` applies `| 0`.
+				if (operand.literal) return operand.emit("i32");
+				if (SMALL_INTEGER_BITS.has(operand.type) || operand.type === "bool") {
+					return operand.emit(operand.type);
+				}
+				if (operand.type === "f64" || operand.type === "f32") {
+					return callToInt32(operand.emit("f64"));
+				}
+				throw new Refusal(
+					`a bitwise operator on \`${operand.type}\` is not supported yet`,
+					site.start(node)
+				);
+			};
+
+			/**
+			 * @param {ExpressionRef} value an `f64`
+			 * @returns {ExpressionRef} JavaScript's ToInt32 of it
+			 */
+			const callToInt32 = (value) => {
+				usesToInt32 = true;
+				return module.call(TO_INT32, [value], binaryen.i32);
+			};
+
+			/**
+			 * @param {Operand} left one operand
+			 * @param {Operand} right the other
+			 * @param {number} node the expression
+			 * @returns {string} the type both are computed in
+			 */
+			const operationType = (left, right, node) => {
+				if (left.literal && right.literal) {
+					const type = typeAt(node);
+					return type === "bool" ? "f64" : type;
+				}
+				if (left.literal) return right.type;
+				if (right.literal || left.type === right.type) return left.type;
+				const leftBits = SMALL_INTEGER_BITS.get(left.type);
+				const rightBits = SMALL_INTEGER_BITS.get(right.type);
+				if (leftBits !== undefined && rightBits !== undefined) {
+					return leftBits >= rightBits ? left.type : right.type;
+				}
+				throw new Refusal(
+					`\`${left.type}\` and \`${right.type}\` in one expression`,
+					site.start(node)
+				);
+			};
+
+			/**
+			 * @param {string} operator a binary operator
+			 * @param {Operand} left its left operand
+			 * @param {Operand} right its right operand
+			 * @param {number} node where it is written
+			 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+			 */
+			const lowerBinary = (operator, left, right, node) => {
+				if (operator === ">>>") {
+					return {
+						expression: module.i32.shr_u(
+							toInt32(left, node),
+							toInt32(right, node)
+						),
+						type: "u32"
+					};
+				}
+				const type = operationType(left, right, node);
+				const big = type === "i64" || type === "u64";
+				const unsigned = UNSIGNED.has(type);
+				const float = type === "f32" || type === "f64";
+				if (BITWISE.has(operator) && !big) {
+					const a = toInt32(left, node);
+					const b = toInt32(right, node);
+					/** @type {Record<string, (a: ExpressionRef, b: ExpressionRef) => ExpressionRef>} */
+					const ops = {
+						"|": module.i32.or,
+						"&": module.i32.and,
+						"^": module.i32.xor,
+						"<<": module.i32.shl,
+						">>": module.i32.shr_s
+					};
+					const result = typeAt(node);
+					return { expression: ops[operator](a, b), type: result };
+				}
+				// JavaScript computes `f32` in double and divides integers to a fraction.
+				const computeIn =
+					type === "f32" || (operator === "/" && SMALL_INTEGER_BITS.has(type))
+						? "f64"
+						: type;
+				const a = left.emit(type);
+				const b = right.emit(type);
+				const x = convert(a, type, computeIn, node);
+				const y = convert(b, type, computeIn, node);
+				const ops =
+					computeIn === "f64"
+						? module.f64
+						: computeIn === "f32"
+							? module.f32
+							: big
+								? module.i64
+								: module.i32;
+				if (COMPARISONS.has(operator)) {
+					/** @type {ExpressionRef} */
+					let expression;
+					if (float) {
+						const f = computeIn === "f32" ? module.f32 : module.f64;
+						/** @type {Record<string, (a: ExpressionRef, b: ExpressionRef) => ExpressionRef>} */
+						const floatComparisons = {
+							"<": f.lt,
+							">": f.gt,
+							"<=": f.le,
+							">=": f.ge,
+							"===": f.eq,
+							"!==": f.ne
+						};
+						expression = floatComparisons[operator](x, y);
+					} else {
+						const i = big ? module.i64 : module.i32;
+						/** @type {Record<string, (a: ExpressionRef, b: ExpressionRef) => ExpressionRef>} */
+						const integerComparisons = {
+							"<": unsigned ? i.lt_u : i.lt_s,
+							">": unsigned ? i.gt_u : i.gt_s,
+							"<=": unsigned ? i.le_u : i.le_s,
+							">=": unsigned ? i.ge_u : i.ge_s,
+							"===": i.eq,
+							"!==": i.ne
+						};
+						expression = integerComparisons[operator](x, y);
+					}
+					return { expression, type: "bool" };
+				}
+				if (computeIn === "f64") {
+					/** @type {Record<string, (a: ExpressionRef, b: ExpressionRef) => ExpressionRef>} */
+					const floatOps = {
+						"+": module.f64.add,
+						"-": module.f64.sub,
+						"*": module.f64.mul,
+						"/": module.f64.div
+					};
+					if (floatOps[operator] === undefined) {
+						throw new Refusal(
+							`\`${operator}\` on \`${type}\` is not supported yet`,
+							site.start(node)
+						);
+					}
+					return { expression: floatOps[operator](x, y), type: "f64" };
+				}
+				const integer = big ? module.i64 : module.i32;
+				/** @type {Record<string, (a: ExpressionRef, b: ExpressionRef) => ExpressionRef>} */
+				const integerOps = {
+					"+": integer.add,
+					"-": integer.sub,
+					"*": integer.mul,
+					"/": unsigned ? integer.div_u : integer.div_s,
+					"%": unsigned ? integer.rem_u : integer.rem_s,
+					"|": integer.or,
+					"&": integer.and,
+					"^": integer.xor,
+					"<<": integer.shl,
+					">>": integer.shr_s
+				};
+				if (integerOps[operator] === undefined || ops !== integer) {
+					throw new Refusal(
+						`\`${operator}\` on \`${type}\` is not supported yet`,
+						site.start(node)
+					);
+				}
+				return { expression: integerOps[operator](x, y), type };
+			};
+
+			/**
+			 * @param {number} node a unary expression
+			 * @param {string=} hint the type a literal is written as
+			 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+			 */
+			const lowerUnary = (node, hint) => {
+				const argument = site.field(0, Field.argument, node);
+				switch (site.textOf(Part.operator, node)) {
+					case "!":
+						return {
+							expression: module.i32.eqz(valueAs(argument, "bool")),
+							type: "bool"
+						};
+					case "-": {
+						if (isLiteral(argument)) {
+							const value = site.value(argument);
+							const type = hint || typeAt(node);
+							return {
+								expression: constant(
+									type,
+									typeof value === "bigint" ? -value : -Number(value)
+								),
+								type
+							};
+						}
+						const type = typeAt(argument);
+						const value = valueAs(argument, type);
+						if (type === "f64") {
+							return { expression: module.f64.neg(value), type };
+						}
+						if (type === "f32") {
+							return { expression: module.f32.neg(value), type };
+						}
+						const integer =
+							type === "i64" || type === "u64" ? module.i64 : module.i32;
+						return {
+							expression: integer.sub(constant(type, 0), value),
+							type
+						};
+					}
+					case "~":
+						return {
+							expression: module.i32.xor(
+								toInt32(operandOf(argument), node),
+								module.i32.const(-1)
+							),
+							type: "i32"
+						};
+					case "+":
+						return { expression: valueAs(argument, "f64"), type: "f64" };
+					default:
+						throw notSupported(node);
+				}
+			};
+
+			/**
+			 * @param {number} node `x++`, `x--`, `++x` or `--x`
+			 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+			 */
+			const lowerUpdate = (node) => {
+				const argument = site.field(0, Field.argument, node);
+				if (site.type(argument) !== NodeType.Identifier) {
+					throw notSupported(node);
+				}
+				const { index, type } = lookup(site.name(argument), argument);
+				const wasm = wasmType(type, binaryen);
+				const one = { type, literal: false, emit: () => constant(type, 1) };
+				const operator = site.textOf(Part.operator, node) === "++" ? "+" : "-";
+				const current = {
+					type,
+					literal: false,
+					emit: () => module.local.get(index, wasm)
+				};
+				const next = lowerBinary(operator, current, one, node).expression;
+				if (site.flag(Flag.prefix, node)) {
+					return { expression: module.local.tee(index, next, wasm), type };
+				}
+				const old = addLocal(wasm);
+				return {
+					expression: module.block(
+						null,
+						[
+							module.local.set(old, module.local.get(index, wasm)),
+							module.local.set(index, next),
+							module.local.get(old, wasm)
+						],
+						wasm
+					),
+					type
+				};
+			};
+
+			/**
+			 * @param {number} node an assignment
+			 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+			 */
+			const lowerAssignment = (node) => {
+				const left = site.field(0, Field.left, node);
+				const right = site.field(0, Field.right, node);
+				if (site.type(left) !== NodeType.Identifier) throw notSupported(node);
+				const { index, type } = lookup(site.name(left), left);
+				const wasm = wasmType(type, binaryen);
+				const operator = /** @type {string} */ (
+					site.textOf(Part.operator, node)
+				);
+				/** @type {ExpressionRef} */
+				let value;
+				if (operator === "=") {
+					value = valueAs(right, type);
+				} else {
+					const result = lowerBinary(
+						operator.slice(0, -1),
+						{ type, literal: false, emit: () => module.local.get(index, wasm) },
+						operandOf(right),
+						node
+					);
+					value = convert(result.expression, result.type, type, node);
+				}
+				return { expression: module.local.tee(index, value, wasm), type };
+			};
+
+			/**
+			 * @param {number} node a call
+			 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+			 */
+			const lowerCall = (node) => {
+				const callee = site.field(0, Field.callee, node);
+				const count = site.fieldCount(Field.arguments, node);
+				/** @type {number[]} */
+				const args = [];
+				for (let i = 0; i < count; i++) {
+					args.push(site.field(i, Field.arguments, node));
+				}
+				if (site.type(callee) === NodeType.Identifier) {
+					const name = site.name(callee);
+					const called = facts.signatures.get(name);
+					if (called !== undefined && functions.has(name)) {
+						if (count !== called.parameters.length) {
+							throw new Refusal(
+								`\`${name}\` takes ${called.parameters.length} argument${called.parameters.length === 1 ? "" : "s"}`,
+								site.start(node)
+							);
+						}
+						const returnType = /** @type {string} */ (called.returns);
+						return {
+							expression: module.call(
+								name,
+								args.map((arg, i) =>
+									valueAs(arg, /** @type {string} */ (called.parameters[i]))
+								),
+								wasmType(returnType, binaryen)
+							),
+							type: returnType
+						};
+					}
+					if (name === "BigInt" && count === 1) {
+						const operand = operandOf(args[0]);
+						if (operand.literal) {
+							return { expression: operand.emit("i64"), type: "i64" };
+						}
+						if (SMALL_INTEGER_BITS.has(operand.type)) {
+							const value = operand.emit(operand.type);
+							return {
+								expression: UNSIGNED.has(operand.type)
+									? module.i64.extend_u(value)
+									: module.i64.extend_s(value),
+								type: "i64"
+							};
+						}
+						if (operand.type === "i64" || operand.type === "u64") {
+							return { expression: operand.emit(operand.type), type: "i64" };
+						}
+					}
+					if (name === "Number" && count === 1) {
+						const type = typeAt(args[0]);
+						if (type === "i64" || type === "u64") {
+							const value = valueAs(args[0], type);
+							return {
+								expression:
+									type === "u64"
+										? module.f64.convert_u.i64(value)
+										: module.f64.convert_s.i64(value),
+								type: "f64"
+							};
+						}
+						return { expression: valueAs(args[0], "f64"), type: "f64" };
+					}
+					throw notSupported(node);
+				}
+				if (
+					site.type(callee) !== NodeType.MemberExpression ||
+					site.flag(Flag.computed, callee)
+				) {
+					throw notSupported(node);
+				}
+				const object = site.field(0, Field.object, callee);
+				const owner =
+					site.type(object) === NodeType.Identifier ? site.name(object) : "";
+				const property = site.name(site.field(0, Field.property, callee));
+				if (owner === "Math") {
+					if (property === "imul" && count === 2) {
+						return {
+							expression: module.i32.mul(
+								toInt32(operandOf(args[0]), node),
+								toInt32(operandOf(args[1]), node)
+							),
+							type: "i32"
+						};
+					}
+					if (property === "fround" && count === 1) {
+						const operand = operandOf(args[0]);
+						return {
+							expression:
+								operand.type === "f32"
+									? operand.emit("f32")
+									: module.f32.demote(operand.emit("f64")),
+							type: "f32"
+						};
+					}
+					if (MATH_UNARY.has(property) && count === 1) {
+						const value = valueAs(args[0], "f64");
+						/** @type {Record<string, (value: ExpressionRef) => ExpressionRef>} */
+						const unary = {
+							sqrt: module.f64.sqrt,
+							abs: module.f64.abs,
+							floor: module.f64.floor,
+							ceil: module.f64.ceil,
+							trunc: module.f64.trunc
+						};
+						return { expression: unary[property](value), type: "f64" };
+					}
+					if ((property === "min" || property === "max") && count === 2) {
+						const a = valueAs(args[0], "f64");
+						const b = valueAs(args[1], "f64");
+						return {
+							expression:
+								property === "min"
+									? module.f64.min(a, b)
+									: module.f64.max(a, b),
+							type: "f64"
+						};
+					}
+				}
+				if (
+					owner === "BigInt" &&
+					(property === "asIntN" || property === "asUintN") &&
+					count === 2 &&
+					site.type(args[0]) === NodeType.Literal &&
+					site.value(args[0]) === 64
+				) {
+					const type = property === "asIntN" ? "i64" : "u64";
+					const from = typeAt(args[1]);
+					return {
+						expression: valueAs(args[1], from === "u64" ? "u64" : "i64"),
+						type
+					};
+				}
+				throw notSupported(node);
+			};
+
+			/**
+			 * @param {number} node an expression whose value is not used
+			 */
+			const lowerEffect = (node) => {
+				const { expression, type } = lower(node);
+				current.code.push(
+					type === "void" ? expression : module.drop(expression)
+				);
+			};
+
+			/**
+			 * @param {number} node a list's owner
+			 * @param {number} field the list's `Field`
+			 */
+			const lowerList = (node, field) => {
+				const count = site.fieldCount(field, node);
+				for (let i = 0; i < count; i++) {
+					lowerStatement(site.field(i, field, node));
+				}
+			};
+
+			/**
+			 * @param {number} node a statement
+			 */
+			const lowerStatement = (node) => {
+				switch (site.type(node)) {
+					case NodeType.BlockStatement:
+						scopes.push(new Map());
+						lowerList(node, Field.body);
+						scopes.pop();
+						break;
+					case NodeType.EmptyStatement:
+						break;
+					case NodeType.VariableDeclaration: {
+						const count = site.fieldCount(Field.declarations, node);
+						for (let i = 0; i < count; i++) {
+							const declarator = site.field(i, Field.declarations, node);
+							const id = site.field(0, Field.id, declarator);
+							const init = site.field(0, Field.init, declarator);
+							if (site.type(id) !== NodeType.Identifier) throw notSupported(id);
+							const type = facts.types.get(rangeKey(site, id));
+							if (type === undefined || type === null || init === 0) {
+								throw new Refusal(
+									"a variable needs a number type and an initial value",
+									site.start(id)
+								);
+							}
+							const index = addLocal(wasmType(type, binaryen));
+							current.code.push(module.local.set(index, valueAs(init, type)));
+							scopes[scopes.length - 1].set(site.name(id), { index, type });
+						}
+						break;
+					}
+					case NodeType.ExpressionStatement:
+						lowerEffect(site.field(0, Field.expression, node));
+						break;
+					case NodeType.ReturnStatement: {
+						const argument = site.field(0, Field.argument, node);
+						current.terminator = {
+							kind: "return",
+							value: argument === 0 ? null : valueAs(argument, returns)
+						};
+						current = newBlock();
+						break;
+					}
+					case NodeType.IfStatement: {
+						const condition = valueAs(site.field(0, Field.test, node), "bool");
+						const alternate = site.field(0, Field.alternate, node);
+						const thenBlock = newBlock();
+						const joinBlock = newBlock();
+						const elseBlock = alternate === 0 ? joinBlock : newBlock();
+						current.terminator = {
+							kind: "branch",
+							condition,
+							ifTrue: thenBlock,
+							ifFalse: elseBlock
+						};
+						current = thenBlock;
+						lowerStatement(site.field(0, Field.consequent, node));
+						jump(joinBlock);
+						if (alternate !== 0) {
+							current = elseBlock;
+							lowerStatement(alternate);
+							jump(joinBlock);
+						}
+						current = joinBlock;
+						break;
+					}
+					case NodeType.WhileStatement: {
+						const header = newBlock();
+						const body = newBlock();
+						const exit = newBlock();
+						jump(header);
+						current = header;
+						current.terminator = {
+							kind: "branch",
+							condition: valueAs(site.field(0, Field.test, node), "bool"),
+							ifTrue: body,
+							ifFalse: exit
+						};
+						loops.push({ breakTo: exit, continueTo: header });
+						current = body;
+						lowerStatement(site.field(0, Field.body, node));
+						jump(header);
+						loops.pop();
+						current = exit;
+						break;
+					}
+					case NodeType.DoWhileStatement: {
+						const body = newBlock();
+						const test = newBlock();
+						const exit = newBlock();
+						jump(body);
+						loops.push({ breakTo: exit, continueTo: test });
+						current = body;
+						lowerStatement(site.field(0, Field.body, node));
+						jump(test);
+						loops.pop();
+						current = test;
+						current.terminator = {
+							kind: "branch",
+							condition: valueAs(site.field(0, Field.test, node), "bool"),
+							ifTrue: body,
+							ifFalse: exit
+						};
+						current = exit;
+						break;
+					}
+					case NodeType.ForStatement: {
+						scopes.push(new Map());
+						const init = site.field(0, Field.init, node);
+						if (
+							init !== 0 &&
+							site.type(init) === NodeType.VariableDeclaration
+						) {
+							lowerStatement(init);
+						} else if (init !== 0) {
+							lowerEffect(init);
+						}
+						const header = newBlock();
+						const body = newBlock();
+						const update = newBlock();
+						const exit = newBlock();
+						jump(header);
+						current = header;
+						const test = site.field(0, Field.test, node);
+						current.terminator =
+							test === 0
+								? { kind: "jump", target: body }
+								: {
+										kind: "branch",
+										condition: valueAs(test, "bool"),
+										ifTrue: body,
+										ifFalse: exit
+									};
+						loops.push({ breakTo: exit, continueTo: update });
+						current = body;
+						lowerStatement(site.field(0, Field.body, node));
+						jump(update);
+						loops.pop();
+						current = update;
+						const updateExpression = site.field(0, Field.update, node);
+						if (updateExpression !== 0) lowerEffect(updateExpression);
+						jump(header);
+						scopes.pop();
+						current = exit;
+						break;
+					}
+					case NodeType.BreakStatement:
+					case NodeType.ContinueStatement: {
+						// Labels and `switch` are refused before, so this is the innermost loop.
+						const loop = loops[loops.length - 1];
+						jump(
+							site.type(node) === NodeType.BreakStatement
+								? loop.breakTo
+								: loop.continueTo
+						);
+						current = newBlock();
+						break;
+					}
+					default:
+						throw notSupported(node);
+				}
+			};
+
+			const body = site.field(0, Field.body, fn);
+			lowerList(body, Field.body);
+			if (current.terminator === null) {
+				current.terminator =
+					returns === "void"
+						? { kind: "return", value: null }
+						: { kind: "unreachable" };
+			}
+
+			const relooper = new binaryen.Relooper(module);
+			const relooperBlocks = blocks.map((block) => {
+				const { terminator } = block;
+				const code = [...block.code];
+				if (terminator !== null && terminator.kind === "return") {
+					code.push(
+						module.return(
+							terminator.value === null ? undefined : terminator.value
+						)
+					);
+				} else if (terminator === null || terminator.kind === "unreachable") {
+					code.push(module.unreachable());
+				}
+				return relooper.addBlock(module.block(null, code));
+			});
+			for (const [index, block] of blocks.entries()) {
+				const { terminator } = block;
+				if (terminator === null) continue;
+				if (terminator.kind === "jump") {
+					relooper.addBranch(
+						relooperBlocks[index],
+						relooperBlocks[blocks.indexOf(terminator.target)],
+						0,
+						0
+					);
+				} else if (terminator.kind === "branch") {
+					relooper.addBranch(
+						relooperBlocks[index],
+						relooperBlocks[blocks.indexOf(terminator.ifTrue)],
+						terminator.condition,
+						0
+					);
+					relooper.addBranch(
+						relooperBlocks[index],
+						relooperBlocks[blocks.indexOf(terminator.ifFalse)],
+						0,
+						0
+					);
+				}
+			}
+			const labelHelper = addLocal(binaryen.i32);
+			const rendered = relooper.renderAndDispose(
+				relooperBlocks[0],
+				labelHelper
+			);
+			module.addFunction(
+				name,
+				binaryen.createType(parameterTypes),
+				wasmType(returns, binaryen),
+				localTypes,
+				returns === "void"
+					? rendered
+					: module.block(null, [rendered, module.unreachable()])
+			);
+		};
+
+		new JavascriptSourceProcessor()
+			.use({
+				[NodeType.Program]: (site) => {
+					/** @type {Map<string, number>} */
+					const functions = new Map();
+					/** @type {[string, string | null, number][]} */
+					const exported = [];
+					for (const statement of statementsOf(site)) {
+						try {
+							if (site.type(statement) === NodeType.FunctionDeclaration) {
+								const id = site.field(0, Field.id, statement);
+								functions.set(site.name(id), statement);
+								continue;
+							}
+							const entries = exportsOf(site, statement);
+							if (entries === null) throw notSupportedAt(site, statement);
+							exported.push(...entries);
+						} catch (err) {
+							if (!(err instanceof Refusal)) throw err;
+							refused.push(err);
+						}
+					}
+					for (const [name, fn] of functions) {
+						try {
+							lowerFunction(site, fn, name, functions);
+						} catch (err) {
+							if (!(err instanceof Refusal)) throw err;
+							refused.push(err);
+						}
+					}
+					for (const [exportName, functionName, start] of exported) {
+						if (functionName === null) {
+							refused.push(
+								new Refusal("an export needs to name a function", start)
+							);
+							continue;
+						}
+						const signature = facts.signatures.get(functionName);
+						if (!functions.has(functionName) || signature === undefined) {
+							refused.push(
+								new Refusal(
+									`\`${functionName}\` is not a function in this file`,
+									start
+								)
+							);
+							continue;
+						}
+						module.addFunctionExport(functionName, exportName);
+
+						exports[exportName] = signature;
+					}
+				}
+			})
+			.process(code, { sourceType: "script" });
+		if (refused.length > 0) {
+			throw refusalError(refused.sort((a, b) => a.start - b.start));
+		}
+		if (usesToInt32) addToInt32(module, binaryen);
+		if (!module.validate()) {
+			throw new Error(`${file}: the compiled module does not validate`);
+		}
 		// Binaryen copies the binary out of its own memory into a fresh buffer.
-		return /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary());
+		const binary = /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary());
+		return { binary, exports };
 	} finally {
 		module.dispose();
 	}
+};
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a node the compiler does not handle
+ * @returns {Refusal} the refusal
+ */
+const notSupportedAt = (site, node) =>
+	new Refusal(
+		`${NODE_TYPE_NAMES.get(site.type(node))} is not supported yet`,
+		site.start(node)
+	);
+
+/**
+ * @param {string} type a checker type
+ * @param {unknown} value what WebAssembly returned
+ * @returns {unknown} the value JavaScript gives for that type
+ */
+const fromWasm = (type, value) => {
+	switch (type) {
+		case "bool":
+			return value !== 0;
+		case "u32":
+			return /** @type {number} */ (value) >>> 0;
+		case "u64":
+			return BigInt.asUintN(64, /** @type {bigint} */ (value));
+		case "void":
+			return undefined;
+		default:
+			return value;
+	}
+};
+
+/**
+ * @param {CompiledModule} compiled a compiled module
+ * @returns {Record<string, (...args: unknown[]) => unknown>} its exported functions, returning what the JavaScript would
+ */
+const instantiate = (compiled) => {
+	const instance = new WebAssembly.Instance(
+		new WebAssembly.Module(compiled.binary)
+	);
+	/** @type {Record<string, (...args: unknown[]) => unknown>} */
+	const functions = {};
+	for (const name of Object.keys(compiled.exports)) {
+		const fn = /** @type {(...args: unknown[]) => unknown} */ (
+			instance.exports[name]
+		);
+		const returns = /** @type {string} */ (compiled.exports[name].returns);
+		functions[name] = (...args) => fromWasm(returns, fn(...args));
+	}
+	return functions;
 };
 
 /**
@@ -102,11 +1348,11 @@ const main = async (args) => {
 		throw new Error("usage: compile.js <file> -o <module.wasm>");
 	}
 	const file = path.resolve(input);
-	const binary = await compile(fs.readFileSync(file, "utf8"), input);
+	const { binary } = await compile(fs.readFileSync(file, "utf8"), input, file);
 	fs.writeFileSync(path.resolve(args[outputIndex + 1]), binary);
 };
 
-module.exports = { compile };
+module.exports = { compile, instantiate };
 
 if (require.main === module) {
 	main(process.argv.slice(2)).catch((err) => {
