@@ -1,0 +1,371 @@
+# A JavaScript compiler to native code, without a garbage collector
+
+<!-- cspell:ignore Binaryen isize Koka monomorphization monomorphized Perceus Polonius Porffor reborrows TLSF usize vtable Wasmer wasmtime -->
+
+A plan, by steps. Ironclad's rules become the compiler's borrow checker; what it
+checks today at run time has to be proven before the program runs.
+
+## Goal
+
+Compile a typed subset of JavaScript to native code that manages memory the
+way Rust does: every value has one owner, is freed when that owner goes away,
+and sharing is explicit. No tracing garbage collector at run time.
+
+Like AssemblyScript, the subset requires types and leaves some features out.
+Unlike AssemblyScript, which keeps a garbage collector, memory is managed by
+ownership, with reference counting only where code asks to share.
+
+**Target:** the whole of webpack, compiled. The JavaScript syntax parser
+(`lib/javascript/syntax-parser.js`) and printer (`syntax-printer.js`) come
+first: they are self-contained, already keep their tree in typed arrays, and
+have large fixture and spec suites to compare against.
+
+## Principles
+
+1. **Every check is static.** A program the checker accepts never fails an
+   ownership rule at run time; ironclad's run-time instrumentation stays only to
+   test the rules against real code.
+2. **Rust's rules, rustc's codes.** Each rule keeps a case whose `main.rs` rustc
+   rejects with the same error codes, as ironclad's cases do today.
+3. **Valid JavaScript stays valid JavaScript.** A program in the subset runs
+   unchanged on Node.js, so every compiled program can be compared with Node's
+   output.
+4. **Explicit over inferred where inference would guess.** Infer what rustc
+   infers (elided lifetimes, non-lexical borrows); ask for a marker otherwise.
+
+## The language subset
+
+### Types
+
+- Every binding, parameter, field and return has a type known at compile time,
+  from JSDoc (`@type`, `@param`, `@returns`, `@typedef`, `@property`, `@template`).
+- Numbers, as AssemblyScript types them but written in JSDoc so the code stays
+  JavaScript: `number` is `f64`; `i8` to `i64`, `u8` to `u64`, `f32`, `f64`,
+  `bool`, `isize` and `usize` by `@type {i32}`. An integer type wraps and
+  truncates as WebAssembly does; the type checker inserts no conversion silently.
+- Classes have a fixed layout: their fields are the ones the constructor and
+  the class body declare, each with a type, laid out once in linear memory.
+- Nullability is part of the type: `T | null` and `T | undefined` only where
+  written, as AssemblyScript's `T | null`.
+- Classes are structs with methods; `extends` is single inheritance with a
+  vtable; interfaces are `@typedef` object types, checked structurally.
+- Unions: a union of string literals is an enum (E0004 already checks a
+  `switch` over it); an object union with a literal `type` field is a tagged
+  enum; `T | undefined` is `Option<T>`.
+- Generics: `@template T`, monomorphized per use, as Rust and AssemblyScript do.
+- Type declarations for `i32` and the other number types ship in a `.d.ts`, so
+  `tsc --checkJs` and editors read them too.
+
+### Ownership
+
+- A binding owns its value; `b = a`, `x.f = a`, passing by value and storing
+  into a collection move it. Numbers, booleans and strings are `Copy`.
+- Borrows: `@borrow` / `@borrowMut` parameters (`&T` / `&mut T`), `/** @b */` and
+  `/** @bm */` bindings; most of them inferred (see the checker below).
+- Lifetimes: elided by Rust's rules; named with `'a` on `@returns` and
+  `@borrow p 'a` when a result or a struct keeps a borrow; `@outlives 'a 'b`.
+- Mutability: `@mut` on bindings and parameters, `@mut this` on methods.
+- Interior mutability: `@cell` fields (`RefCell`), module-level state behind
+  `@cell` (`Mutex` or a thread-local).
+- Sharing: `@shared` is `Rc<T>`; back-pointers (a child's `parent`) are
+  `@weak`, `Weak<T>`. No implicit cycles.
+- Destructors: `@drop` methods run when the owner goes away, in reverse
+  declaration order, as Rust drops.
+
+### Closures
+
+- A closure borrows what it captures and may not outlive it (E0373); a
+  `/** @move */` closure owns what it captures.
+- `@once` closures are `FnOnce`; a closure that writes what it captures is
+  `FnMut`.
+- Callbacks stored for later (hooks, event listeners) must be `@move`.
+
+### Standard library mapping
+
+| JavaScript                  | Native                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| `Array<T>`                  | `Vec<T>`                                                                      |
+| `Map<K, V>`                 | `HashMap<K, V>`, insertion-ordered                                            |
+| `ArrayBuffer`, typed arrays | a buffer in linear memory, as AssemblyScript's                                |
+| `Set<T>`                    | `HashSet<T>`, insertion-ordered                                               |
+| `string`                    | immutable, reference-counted UTF-16 buffer (`Rc<[u16]>`), so copying is cheap |
+| `number`                    | `f64`, or an integer type by marker                                           |
+| `Error`                     | a struct; `throw` is an unwinding return, `try` a landing pad                 |
+| `Promise`, `async`          | a state machine per `async` function, as Rust lowers `async fn`               |
+
+### Left out
+
+`eval`, `new Function`, `with`, `arguments`, changing a prototype after
+creation, adding properties to an object outside its type (a `Map` instead),
+`WeakMap`, `WeakRef`, `FinalizationRegistry`, `Proxy`, `delete` on typed
+objects, getters with side effects on shared data, `globalThis` writes.
+
+## The compiler
+
+1. **Parser:** webpack's own JavaScript parser, through the `javascript.syntax`
+   facade; comments kept for JSDoc.
+2. **Name resolution:** webpack's `analyzeScope`, as ironclad uses it.
+3. **Type checker: ours.** JSDoc types resolved across files
+   (`tooling/ironclad/types.js` is the start), then checked: assignability,
+   unions, number types (`i32`, `u8`, `f64`, …), integer arithmetic and
+   conversions. It grows feature by feature; the compiler owns its types and
+   does not depend on TypeScript in the end.
+   - **TypeScript as scaffolding:** until our checker covers a feature that
+     would cost much code (generics, narrowing, overloads, inline object
+     types), the compiler asks TypeScript's compiler API (`checkJs` program,
+     `checker.getTypeAtLocation`) for that answer, through one module. Each
+     such call is a listed gap; removing the last one removes TypeScript.
+   - **Cross-check:** while both exist, tests compare our checker's type with
+     TypeScript's on `lib/`; a disagreement is a bug in one of them.
+4. **Lowering to an intermediate representation:** a control-flow graph of
+   basic blocks with explicit moves, copies, borrows and drops, like Rust's MIR.
+5. **Borrow checker on that graph:** moves, borrows, lifetimes and drops on
+   every path (see below).
+6. **Optimizations:** drop elision, reference-count elision for `@shared`
+   values whose count provably does not change, inlining, escape analysis to
+   keep values on the stack.
+7. **Backend:** WebAssembly first, emitted and optimized with Binaryen; native
+   binaries from it through `wasm2c` or an ahead-of-time compiler (wasmtime,
+   Wasmer). See [WebAssembly first](#webassembly-first).
+8. **Runtime:** an allocator, strings, `Map`/`Set`, panics and unwinding, and
+   the small part of Node's API the subset keeps (files, processes, timers).
+
+## WebAssembly first
+
+Why it comes before C or LLVM:
+
+- **Simple to emit:** a stack machine with no registers to allocate; a module
+  that does not validate is a bug found at once.
+- **Runs inside Node.js:** a compiled program and the same program as
+  JavaScript run in one process, so their outputs compare directly.
+- **Binaryen** emits, validates and optimizes it, so no optimizer has to be
+  written first.
+- **Native code follows:** `wasm2c` turns a module into C, and wasmtime or
+  Wasmer compile it ahead of time to a binary.
+- **webpack already bundles `.wasm`,** so a compiled module is usable from a
+  real build.
+
+What to settle before the first module:
+
+| Question                        | Choice                                                                                                      |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Memory                          | linear memory with our own allocator, not the WebAssembly GC proposal: the point is no collector            |
+| Allocator                       | a size-class allocator in the runtime, as AssemblyScript's TLSF; arenas on top                              |
+| Strings                         | UTF-16 buffers in linear memory, reference counted; the JS String Builtins proposal at the boundary with JS |
+| Exceptions                      | the WebAssembly exception handling proposal, which Node.js runs                                             |
+| Input and output                | JavaScript imports on Node.js, WASI for a native binary                                                     |
+| `async`                         | lowered to a state machine per function; JS Promise Integration later, where available                      |
+| Calls between JS and the module | a generated binding layer, as AssemblyScript's, copying values across the boundary                          |
+
+Dependencies and code we take from others:
+
+- **Binaryen is a dependency:** it builds, validates and optimizes modules, so
+  we do not write our own emitter or optimizer.
+- **AssemblyScript is a reference, never a source to copy:** we read its
+  design, its choices and its tests, then write our own implementation, built
+  for this compiler's ownership model. Translating its code line by line would
+  still be its code; we take the ideas and make them better.
+
+What to learn from AssemblyScript:
+
+- **Its number types and their semantics**, written anew in JSDoc instead of
+  TypeScript syntax.
+- **Fixed class layouts** and how its standard library builds `Array`, `Map`,
+  `Set`, `String` and typed arrays on linear memory.
+- **Its loader and bindings** between a module and JavaScript.
+- **Not its garbage collector:** ownership and counted sharing take its place.
+
+## The borrow checker
+
+What it adds to ironclad, in order:
+
+1. **Control flow:** checks on the graph, not on source order, so branches,
+   loops, `break`, `continue`, `try`/`catch`/`finally` and early returns are
+   exact. Ironclad's static move check approximates this today.
+2. **Moves into calls:** a call's callee is known statically (types and
+   monomorphization), so moves into parameters taken by value are checked on
+   every path, not only where the code runs.
+3. **Non-lexical lifetimes:** a borrow lives until its last use, inferred, so
+   `const chunks = group.chunks` needs no marker.
+4. **Two-phase borrows** (`list.push(list.length)`) and reborrows, as rustc
+   accepts them.
+5. **Lifetime inference** for function results and struct fields, with the
+   explicit `'a` only where elision does not decide.
+6. **Drop checking:** a value is dropped once, on every path; a use after a
+   drop or a partial move is E0382; `@drop` order follows Rust's.
+
+Approach: follow rustc's NLL design (liveness, then region constraints), and
+keep Polonius in mind for the cases NLL rejects.
+
+## Memory management at run time
+
+- **Owned values:** freed at their drop point; no count.
+- **`@shared` values:** reference counted, with counts removed where the
+  checker proves them unneeded (Perceus, as in Lean and Koka).
+- **Cycles:** forbidden without `@weak`; a debug build checks for leaked
+  `@shared` cycles at exit.
+- **Arenas:** a `/** @arena */` scope frees everything allocated in it at once,
+  the natural fit for webpack's per-`Compilation` data.
+- **Strings:** immutable and reference counted, so a copy costs an increment.
+
+## Steps
+
+Sizes: **S** is days, **M** is one to three weeks. Each step ends with what
+proves it is done; a phase ends with a milestone that runs.
+
+### Phase 0: groundwork
+
+| #   | Size | Step                                                                                                                                 | Done when                                                                                |
+| --- | ---- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| 0.1 | S    | Done: `tooling/ironclad/compile.js`, named ironclad, `node tooling/ironclad/compile.js <file> -o <module.wasm>`, Binaryen 132        | an empty module builds and runs on Node.js                                               |
+| 0.2 | S    | Done: `tooling/ironclad/numbers.d.ts`, read by `tsc` and by `typecheck.js` through `@typedef` and `@import`; `number` reads as `f64` | a typed file checks clean in `tsc`, and our checker reads each declaration's number type |
+| 0.3 | S    | Done: `tooling/ironclad/compare.js`; results and thrown errors compared, printed output waits for a host import                      | a failing comparison prints both sides                                                   |
+| 0.4 | S    | Done: `tooling/ironclad/SUBSET.md`, 12 rules, each reported by `checkSubset` in `typecheck.js`                                       | each rule has an example and, where it applies, a rustc twin                             |
+
+### Phase 1: numbers and functions
+
+| #   | Size | Step                                                                                                                                                                   | Done when                                                      |
+| --- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 1.1 | M    | Done: `checkNumbers` in `typecheck.js`: `mixed-types`, `mismatched-types`, `literal-out-of-range`, `condition-not-bool`; overflow left as a divergence                 | it rejects a mixed `i32`/`f64` expression with no conversion   |
+| 1.2 | M    | Done: `compile.js` lowers to basic blocks, Binaryen's Relooper structures them; `instantiate` converts `bool` and `u32` at the boundary; overflow differs, as recorded | `fib`, `gcd` and `isPrime` compile, validate and match Node.js |
+| 1.3 | S    | Calls between functions, recursion, constants at module level                                                                                                          | a multi-function file compiles and matches                     |
+| 1.4 | S    | `switch` on numbers and string literals, compiled to a jump table                                                                                                      | the tokenizer's character switches compile                     |
+
+### Phase 2: memory and ownership
+
+| #   | Size | Step                                                                                          | Done when                                                                  |
+| --- | ---- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 2.1 | M    | Allocator in linear memory, written for this compiler, with a debug mode counting live blocks | every test ends with nothing allocated                                     |
+| 2.2 | M    | Typed arrays (`Uint8Array`, `Int32Array`, `Uint32Array`) with bounds checks, owned            | a program building a column of numbers matches Node.js                     |
+| 2.3 | M    | Plain objects and classes with a fixed layout: fields, methods, constructors                  | the parser's small classes compile                                         |
+| 2.4 | M    | Static borrow checker on the graph: moves, borrows, drops on every path                       | ironclad's move, borrow and drop cases give rustc's codes with nothing run |
+| 2.5 | S    | Drops inserted where the checker says; `@drop` methods called                                 | the allocator's count stays zero across the differential tests             |
+
+### Phase 3: strings and collections
+
+| #   | Size | Step                                                                                    | Done when                                                  |
+| --- | ---- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| 3.1 | M    | Strings: UTF-16 in linear memory, counted; `charCodeAt`, `slice`, `indexOf`, `===`, `+` | the parser's identifier and string scanning compiles       |
+| 3.2 | S    | Strings across the JavaScript boundary: copy in and out                                 | a compiled function takes and returns strings from Node.js |
+| 3.3 | M    | `Array<T>` with `push`, `pop`, indexing, iteration, as owner of its items               | array-heavy tests match Node.js                            |
+| 3.4 | M    | `Map` and `Set`, insertion-ordered, keys by value or by identity                        | the parser's keyword and option tables compile             |
+| 3.5 | S    | `for…of` over arrays, `Map`, `Set` and strings                                          | iteration tests match                                      |
+
+### Phase 4: what the parser needs
+
+| #   | Size | Step                                                                                                   | Done when                                                                             |
+| --- | ---- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| 4.1 | S    | Audit `syntax-parser.js` against the subset: list every construct it uses that the compiler lacks      | a table of constructs, counts and the step that covers each                           |
+| 4.2 | M    | Closures: captures by borrow or `@move`, `FnOnce`/`FnMut`, passed as callbacks                         | the parser's visitor callbacks compile                                                |
+| 4.3 | M    | Exceptions: `throw`, `try`/`catch`/`finally`, error objects, with WebAssembly exception handling       | the parser's syntax errors are thrown and caught as on Node.js                        |
+| 4.4 | M    | Regular expressions: a compiler from webpack's own regexp parser to WebAssembly code                   | every regexp the parser uses matches as on Node.js                                    |
+| 4.5 | S    | `require` between compiled files: one module per file, or the files linked into one                    | the parser and `data.js` compile together                                             |
+| 4.6 | M    | Annotate `syntax-parser.js` for the subset: types, ownership markers; rewrite what the subset excludes | the file passes the type and borrow checkers, and its own tests still pass on Node.js |
+
+### Milestone A: the syntax parser compiled
+
+| #   | Size | Step                                                                               | Done when                                                         |
+| --- | ---- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| A.1 | M    | Compile `syntax-parser.js` to one module, with a JavaScript facade of the same API | `test/fixtures/javascript` parses to the same trees as on Node.js |
+| A.2 | S    | Run its unit tests and the test262 parser corpus against the compiled module       | the same pass list as on Node.js                                  |
+| A.3 | S    | Benchmark against the JavaScript parser                                            | parse time and peak memory measured on the benchmark corpus       |
+
+### Phase 5: what the printer needs
+
+| #   | Size | Step                                                                                                      | Done when                                                 |
+| --- | ---- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 5.1 | S    | Audit `syntax-printer.js`: about 2,000 arrow functions, 450 `Map`/`Set`, 350 regexp uses, 400 `arguments` | the same table as 4.1                                     |
+| 5.2 | M    | Rest parameters for every `arguments` use; generators lowered to state machines                           | the printer's helpers that used them compile              |
+| 5.3 | M    | Number formatting and parsing (`toString`, `Number()`), `Math`                                            | the printer's number output matches Node.js byte for byte |
+| 5.4 | M    | Annotate `syntax-printer.js` for the subset, in parts, with its tests passing on Node.js after each       | every part passes the type and borrow checkers            |
+
+### Milestone B: the syntax printer compiled
+
+| #   | Size | Step                                                        | Done when                                                              |
+| --- | ---- | ----------------------------------------------------------- | ---------------------------------------------------------------------- |
+| B.1 | M    | Compile `syntax-printer.js` with the parser into one module | every printer and minifier fixture prints the same bytes as on Node.js |
+| B.2 | S    | Run the minify corpora against the compiled printer         | the same output as the JavaScript printer, file for file               |
+| B.3 | S    | Benchmark the parse and print round trip                    | time and peak memory measured against Node.js                          |
+
+### Phase 6: the rest of webpack
+
+| #   | Size | Step                                                                                                                       | Done when                                                         |
+| --- | ---- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 6.1 | M    | CSS and HTML syntax layers, the same way as JavaScript's                                                                   | their fixtures match Node.js                                      |
+| 6.2 | M    | `lib/util/`: hashing, identifiers, comparators, `LazySet` and the other helpers                                            | their unit tests pass compiled                                    |
+| 6.3 | M    | Host API for what webpack reads and writes: files, paths, processes, timers, through imports or WASI                       | a compiled program reads and writes files on Node.js and natively |
+| 6.4 | M    | `async`, Promises and callbacks lowered to state machines                                                                  | the async parts of `util/` pass                                   |
+| 6.5 | M    | Dependencies webpack runs: `tapable`, `webpack-sources`, `enhanced-resolve`, `watchpack` — annotated in a fork or replaced | each passes its own tests compiled                                |
+| 6.6 | M    | The module graph: `Module`, `Dependency`, `ModuleGraph`, `ChunkGraph` with `@shared`, `@weak` and per-compilation arenas   | the cyclic graph frees all at once when a compilation ends        |
+| 6.7 | M    | `Compiler` and `Compilation`, one subsystem at a time (entry, resolve, build, seal, emit)                                  | each subsystem's tests pass with the rest still on Node.js        |
+| 6.8 | M    | Plugins under `lib/`, a directory at a time                                                                                | `configCases/` for that directory pass compiled                   |
+| 6.9 | M    | Replace each remaining TypeScript call with our checker; drop the dependency                                               | the compiler builds `lib/` with TypeScript uninstalled            |
+
+### Milestone C: webpack compiled
+
+| #   | Size | Step                                                               | Done when                                                             |
+| --- | ---- | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| C.1 | M    | The whole of `lib/` as one module, run through a thin Node.js shim | `test:basic` and `configCases/` pass with the compiled webpack        |
+| C.2 | M    | A native binary through `wasm2c` or ahead-of-time compilation      | the binary builds the benchmark projects to the same bytes as Node.js |
+| C.3 | S    | Benchmarks: build time and peak memory against webpack on Node.js  | the results published with the method                                 |
+
+## Testing
+
+- **rustc twins:** every rule, as ironclad's cases.
+- **Differential testing:** every compiled program also runs on Node; outputs
+  must match.
+- **Fuzzing:** generated programs in the subset; the checker must never accept
+  a program whose compiled form crashes or leaks.
+- **test262:** the parts of the spec the subset keeps.
+- **Sanitizers:** the `wasm2c` output under AddressSanitizer and LeakSanitizer
+  in CI, and the allocator counting what is still allocated when a test ends.
+- **Validation:** every emitted module passes Binaryen's validator.
+
+## What we have today
+
+- **Ironclad's rules**, each with a rustc twin: moves (E0382), mutability
+  (E0384, E0594, E0596), borrows (E0499, E0502, E0506), lifetimes (E0106, E0597,
+  E0621, E0700), closures (E0373), `static mut` (E0133), reads before
+  assignment (E0381), privacy (E0616, E0624), overrides (E0053), exhaustiveness
+  (E0004).
+- **Static checks already:** mutability, moves by `b = a` and `x.f = a`,
+  overrides, exhaustive `switch`.
+- **`types.js`:** JSDoc types followed across files; the start of our type
+  checker.
+- **Measurements on `lib/`:** 730 uses after move, 1,315 bindings that would
+  need `mut`, 385 closures outliving what they borrow. `lib/` is far from the
+  subset, so each file is annotated, and rewritten where it must be, before it
+  compiles; the parser first.
+
+## Prior art
+
+- **AssemblyScript:** a typed TypeScript subset to WebAssembly, with a garbage
+  collector; the model for our number types, class layouts, standard library
+  on linear memory and JavaScript bindings.
+- **Static Hermes:** typed JavaScript to native code, with a garbage collector.
+- **Porffor:** ahead-of-time JavaScript to WebAssembly and C.
+- **Rust:** MIR, NLL and Polonius for the borrow checker; drop order.
+- **Swift ARC, Lean and Koka (Perceus):** reference counting with most counts
+  removed statically.
+- **Cyclone, Vale:** regions and generational references, other ways to avoid
+  a collector.
+
+## Risks
+
+- **Closures and callbacks:** webpack's style (hooks holding closures for the
+  whole build) needs `@move` and `@shared` almost everywhere; real code may need
+  more marking than people accept.
+- **Strings:** UTF-16, immutable and shared; reference counting them costs on
+  hot paths, and copying them across the JavaScript boundary costs on every call.
+- **WebAssembly proposals:** exception handling, JS String Builtins and JS
+  Promise Integration differ in support between Node.js versions and native
+  runtimes; each one used needs a fallback.
+- **Cycles:** graphs (modules, chunks) are cyclic by nature; `@weak` and arenas
+  must be enough, or a cycle collector comes back in.
+- **Scope:** a type checker, a borrow checker, a backend and a runtime are each
+  a large project; TypeScript fills the type checker's gaps meanwhile. Phases 0
+  to 2 alone are worth having, as an ownership checker for JavaScript, even if
+  no compiler follows.
+- **TypeScript as scaffolding:** its API changes between major versions, and
+  the native TypeScript port changes how it is called; it sits behind one
+  module, and the list of features still asked of it must shrink, never grow.
