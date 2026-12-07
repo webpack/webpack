@@ -10,6 +10,10 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
+// Bun's collector scans the stack conservatively, so it does not promise to
+// clear a `WeakRef` on demand; V8, under Node.js and Deno, does.
+const isV8 = !process.versions.bun;
+
 /** @import { Compilation, Configuration } from "../../" */
 
 /**
@@ -77,18 +81,21 @@ const build = async (files, configure) => {
 };
 
 describe("ignored modules", () => {
-	it("an ignored CSS url() keeps no compilation once its build is done", async () => {
-		const ref = await build(
-			{
-				"index.js": 'import "./style.css";\n',
-				"style.css": 'a { background: url("./ignored.png"); }\n'
-			},
-			(directory) => ({
-				entry: "./index.js",
-				experiments: { css: true },
-				resolve: { alias: { [path.join(directory, "ignored.png")]: false } }
-			})
-		);
-		expect(await collected(ref)).toBe(true);
-	});
+	(isV8 ? it : it.skip)(
+		"an ignored CSS url() keeps no compilation once its build is done",
+		async () => {
+			const ref = await build(
+				{
+					"index.js": 'import "./style.css";\n',
+					"style.css": 'a { background: url("./ignored.png"); }\n'
+				},
+				(directory) => ({
+					entry: "./index.js",
+					experiments: { css: true },
+					resolve: { alias: { [path.join(directory, "ignored.png")]: false } }
+				})
+			);
+			expect(await collected(ref)).toBe(true);
+		}
+	);
 });
