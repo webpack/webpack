@@ -29,7 +29,11 @@ included) and top-level constants holding a literal; anything
 else is refused with its location. A file can `require` the memory
 intrinsics of `memory.js`; `heap.js`, the allocator, is written with them in
 the subset: size-class free lists over a bump pointer, an 8-byte header per
-block, a live count `liveBlocks()` reports, and a trap on a double release. `instantiate` returns the exports as
+block, a live count `liveBlocks()` reports, and a trap on a double release.
+A program that uses typed arrays (`Uint8Array`, `Int32Array`, `Uint32Array`)
+gets `heap.js` compiled in under `ironclad.heap.*` names, and exports
+`ironclad.liveBlocks`: each array is bounds-checked and released when its
+owner's scope ends. `instantiate` returns the exports as
 JavaScript sees them: a `boolean` as `true` or `false`, a `u32` unsigned.
 
 ```sh
