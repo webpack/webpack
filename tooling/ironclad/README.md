@@ -33,7 +33,9 @@ block, a live count `liveBlocks()` reports, and a trap on a double release.
 A program that uses typed arrays (`Uint8Array`, `Int32Array`, `Uint32Array`)
 gets `heap.js` compiled in under `ironclad.heap.*` names, and exports
 `ironclad.liveBlocks`: each array is bounds-checked and released when its
-owner's scope ends. `instantiate` returns the exports as
+owner's scope ends. A top-level `class` compiles to a fixed layout: fields from
+its constructor, methods taking `this` first; an instance is owned like an
+array, and returning one moves it to the caller. `instantiate` returns the exports as
 JavaScript sees them: a `boolean` as `true` or `false`, a `u32` unsigned.
 
 ```sh

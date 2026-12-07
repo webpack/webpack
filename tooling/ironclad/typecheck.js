@@ -457,7 +457,7 @@ const reading = new Set();
  */
 const signaturesOf = (filename) => {
 	/** @type {Facts} */
-	const facts = { types: new Map(), signatures: new Map() };
+	const facts = { types: new Map(), signatures: new Map(), classes: new Map() };
 	if (reading.has(filename)) return facts.signatures;
 	/** @type {string} */
 	let code;
@@ -478,7 +478,8 @@ const signaturesOf = (filename) => {
 /**
  * @typedef {object} Facts
  * @property {Map<string, string | null>} types each expression's and declared binding's type, by its `start:end` range
- * @property {Map<string, Signature>} signatures each top-level function's signature, by name
+ * @property {Map<string, Signature>} signatures each top-level function's signature by name, a method's as `Class.method`
+ * @property {Map<string, Map<string, string | null>>} classes each top-level class's fields and their types, in the order its constructor sets them, by class name
  */
 
 /**
@@ -505,6 +506,26 @@ const checkNumbers = (code, filename, facts) => {
 	const problems = [];
 	/** @type {Map<string, Signature>} */
 	const signatures = facts ? facts.signatures : new Map();
+	/** @type {Map<string, Map<string, string | null>>} */
+	const classes = facts ? facts.classes : new Map();
+	// Classes first, so a JSDoc type can name one.
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.ClassDeclaration]: (site) => {
+				const id = site.field(0, Field.id, site.node);
+				if (id !== 0) classes.set(site.name(id), new Map());
+			}
+		})
+		.process(code, { sourceType: "script" });
+
+	/**
+	 * @param {string | null} written a JSDoc type
+	 * @returns {string | null} the type the checker reads it as, a class of this file included
+	 */
+	const typeIn = (written) =>
+		written !== null && classes.has(written.trim())
+			? written.trim()
+			: valueType(written, filename);
 
 	/**
 	 * @param {Rule} rule the broken rule
@@ -535,30 +556,53 @@ const checkNumbers = (code, filename, facts) => {
 					? site.name(parameter)
 					: "";
 			names.push(name);
-			parameters.push(
-				name ? valueType(parameterType(doc, name), filename) : null
-			);
+			parameters.push(name ? typeIn(parameterType(doc, name)) : null);
 		}
-		const returns = valueType(
-			types.tagType(doc, "returns") || types.tagType(doc, "return"),
-			filename
+		const returns = typeIn(
+			types.tagType(doc, "returns") || types.tagType(doc, "return")
 		);
 		return { names, signature: { parameters, returns } };
 	};
 
 	/**
-	 * @param {(site: JavascriptPath, fn: number, name: string, doc: string) => void} visit called with each function a file declares at its top level
+	 * @param {(site: JavascriptPath, fn: number, name: string, doc: string, thisType: string | null) => void} visit called with each function a file declares, and each class method as `Class.method`
 	 */
 	const eachFunction = (visit) => {
 		new JavascriptSourceProcessor()
 			.use({
+				[NodeType.ClassDeclaration]: (site) => {
+					const id = site.field(0, Field.id, site.node);
+					if (id === 0) return;
+					const className = site.name(id);
+					const body = site.field(0, Field.body, site.node);
+					const count = site.fieldCount(Field.body, body);
+					for (let i = 0; i < count; i++) {
+						const method = site.field(i, Field.body, body);
+						const key = site.field(0, Field.key, method);
+						if (
+							site.type(method) !== NodeType.MethodDefinition ||
+							site.flag(Flag.static, method) ||
+							site.type(key) !== NodeType.Identifier
+						) {
+							continue;
+						}
+						visit(
+							site,
+							site.field(0, Field.value, method),
+							`${className}.${site.name(key)}`,
+							docBefore(code, comments, site.start(method)),
+							className
+						);
+					}
+				},
 				[NodeType.FunctionDeclaration]: (site) => {
 					const id = site.field(0, Field.id, site.node);
 					visit(
 						site,
 						site.node,
 						site.name(id),
-						docBefore(code, comments, site.start())
+						docBefore(code, comments, site.start()),
+						null
 					);
 				},
 				[NodeType.VariableDeclaration]: (site) => {
@@ -578,15 +622,68 @@ const checkNumbers = (code, filename, facts) => {
 						site,
 						init,
 						site.name(id),
-						docBefore(code, comments, site.start())
+						docBefore(code, comments, site.start()),
+						null
 					);
 				}
 			})
 			.process(code, { sourceType: "script" });
 	};
 
-	eachFunction((site, fn, name, doc) => {
-		signatures.set(name, signatureOf(site, fn, doc).signature);
+	/**
+	 * Reads a class's fields from its constructor's `this.field = value`, in
+	 * order: typed by a `@type` tag, else by the parameter or literal assigned.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} fn the constructor
+	 * @param {string} className its class
+	 * @param {Signature} signature its signature
+	 */
+	const readFields = (site, fn, className, signature) => {
+		const fields = /** @type {Map<string, string | null>} */ (
+			classes.get(className)
+		);
+		const { names } = signatureOf(site, fn, "");
+		const body = site.field(0, Field.body, fn);
+		const count = site.fieldCount(Field.body, body);
+		for (let i = 0; i < count; i++) {
+			const statement = site.field(i, Field.body, body);
+			if (site.type(statement) !== NodeType.ExpressionStatement) continue;
+			const assignment = site.field(0, Field.expression, statement);
+			if (site.type(assignment) !== NodeType.AssignmentExpression) continue;
+			const left = site.field(0, Field.left, assignment);
+			const right = site.field(0, Field.right, assignment);
+			if (
+				site.type(left) !== NodeType.MemberExpression ||
+				site.flag(Flag.computed, left) ||
+				site.type(site.field(0, Field.object, left)) !== NodeType.ThisExpression
+			) {
+				continue;
+			}
+			const field = site.name(site.field(0, Field.property, left));
+			if (fields.has(field)) continue;
+			let type = typeIn(
+				types.tagType(docBefore(code, comments, site.start(statement)), "type")
+			);
+			if (type === null && site.type(right) === NodeType.Identifier) {
+				const index = names.indexOf(site.name(right));
+				type = index === -1 ? null : signature.parameters[index];
+			}
+			if (type === null) {
+				const literal = literalOf(site, right);
+				type = literal === null ? null : literal.type;
+			}
+			fields.set(field, type);
+		}
+	};
+
+	eachFunction((site, fn, name, doc, thisType) => {
+		const { signature } = signatureOf(site, fn, doc);
+		// A constructor returns nothing; `new` gives the instance.
+		if (thisType !== null && name === `${thisType}.constructor`) {
+			signature.returns = "void";
+			readFields(site, fn, thisType, signature);
+		}
+		signatures.set(name, signature);
 	});
 
 	// Each top-level `const`, which every function sees; only a literal has a type.
@@ -608,12 +705,11 @@ const checkNumbers = (code, filename, facts) => {
 					}
 					const declared =
 						site.fieldCount(Field.declarations, statement) === 1
-							? valueType(
+							? typeIn(
 									types.tagType(
 										docBefore(code, comments, site.start(statement)),
 										"type"
-									),
-									filename
+									)
 								)
 							: null;
 					const declarators = site.fieldCount(Field.declarations, statement);
@@ -656,8 +752,9 @@ const checkNumbers = (code, filename, facts) => {
 		}
 	}
 
-	eachFunction((site, fn, _name, doc) => {
-		const { names, signature } = signatureOf(site, fn, doc);
+	eachFunction((site, fn, name, doc, thisType) => {
+		const { names } = signatureOf(site, fn, doc);
+		const signature = /** @type {Signature} */ (signatures.get(name));
 		/** @type {Map<string, string | null>[]} */
 		const scopes = [
 			constants,
@@ -751,6 +848,37 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * @param {number} node a call or `new`
+		 * @param {Typed[]} args its arguments' types
+		 * @param {Signature} signature what it calls
+		 */
+		const storeArguments = (node, args, signature) => {
+			for (let i = 0; i < args.length; i++) {
+				store(
+					signature.parameters[i] === undefined
+						? null
+						: signature.parameters[i],
+					args[i],
+					site.field(i, Field.arguments, node)
+				);
+			}
+		};
+
+		/**
+		 * @param {number} node a `new`
+		 * @param {Signature | undefined} signature its class's constructor, when it has one
+		 */
+		const checkArguments = (node, signature) => {
+			const count = site.fieldCount(Field.arguments, node);
+			/** @type {Typed[]} */
+			const args = [];
+			for (let i = 0; i < count; i++) {
+				args.push(typeOf(site.field(i, Field.arguments, node)));
+			}
+			if (signature !== undefined) storeArguments(node, args, signature);
+		};
+
+		/**
 		 * @param {number} node a call
 		 * @returns {Typed} what it returns
 		 */
@@ -766,15 +894,7 @@ const checkNumbers = (code, filename, facts) => {
 				const name = site.name(callee);
 				const signature = signatures.get(name);
 				if (signature !== undefined) {
-					for (let i = 0; i < count; i++) {
-						store(
-							signature.parameters[i] === undefined
-								? null
-								: signature.parameters[i],
-							args[i],
-							site.field(i, Field.arguments, node)
-						);
-					}
+					storeArguments(node, args, signature);
 					return of(signature.returns);
 				}
 				if (name === "BigInt") return of("i64");
@@ -791,6 +911,13 @@ const checkNumbers = (code, filename, facts) => {
 			const property = site.name(site.field(0, Field.property, callee));
 			const owner =
 				site.type(object) === NodeType.Identifier ? site.name(object) : "";
+			const receiver = typeOf(object).type;
+			if (receiver !== null && classes.has(receiver)) {
+				const method = signatures.get(`${receiver}.${property}`);
+				if (method === undefined) return UNKNOWN;
+				storeArguments(node, args, method);
+				return of(method.returns);
+			}
 			if (owner === "Math") {
 				if (property === "imul") return of("i32");
 				if (property === "fround") return of("f32");
@@ -876,6 +1003,10 @@ const checkNumbers = (code, filename, facts) => {
 					const callee = site.field(0, Field.callee, node);
 					const name =
 						site.type(callee) === NodeType.Identifier ? site.name(callee) : "";
+					if (classes.has(name)) {
+						checkArguments(node, signatures.get(`${name}.constructor`));
+						return of(name);
+					}
 					if (
 						!ARRAY_ELEMENTS.has(name) ||
 						site.fieldCount(Field.arguments, node) !== 1
@@ -888,15 +1019,22 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				case NodeType.MemberExpression: {
 					const array = typeOf(site.field(0, Field.object, node)).type;
+					const property = site.field(0, Field.property, node);
+					const fields = classes.get(/** @type {string} */ (array));
+					if (fields !== undefined && !site.flag(Flag.computed, node)) {
+						const field = fields.get(site.name(property));
+						return of(field === undefined ? null : field);
+					}
 					const element = ARRAY_ELEMENTS.get(/** @type {string} */ (array));
 					if (element === undefined) return UNKNOWN;
-					const property = site.field(0, Field.property, node);
 					if (site.flag(Flag.computed, node)) {
 						store("i32", typeOf(property), property);
 						return of(element);
 					}
 					return site.name(property) === "length" ? of("i32") : UNKNOWN;
 				}
+				case NodeType.ThisExpression:
+					return of(thisType);
 				case NodeType.ConditionalExpression:
 					condition(site.field(0, Field.test, node));
 					return unify(
@@ -990,12 +1128,11 @@ const checkNumbers = (code, filename, facts) => {
 					const count = site.fieldCount(Field.declarations, node);
 					const declared =
 						count === 1
-							? valueType(
+							? typeIn(
 									types.tagType(
 										docBefore(code, comments, site.start(node)),
 										"type"
-									),
-									filename
+									)
 								)
 							: null;
 					for (let i = 0; i < count; i++) {
