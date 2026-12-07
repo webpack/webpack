@@ -891,26 +891,66 @@ describe("ironclad/types", () => {
 });
 
 describe("ironclad/compile", () => {
-	const { compile } = require("../../../tooling/ironclad/compile");
+	const fs = require("fs");
+	const path = require("path");
+	const { compile, instantiate } = require("../../../tooling/ironclad/compile");
 
 	it("compiles a program with only directives and comments to a valid empty module", async () => {
-		const binary = await compile('"use strict";\n// nothing yet\n', "empty.js");
-		const instance = new WebAssembly.Instance(new WebAssembly.Module(binary));
-		expect(Object.keys(instance.exports)).toEqual([]);
+		const compiled = await compile(
+			'"use strict";\n// nothing yet\n',
+			"empty.js"
+		);
+		expect(compiled.exports).toEqual({});
+		expect(instantiate(compiled)).toEqual({});
 	});
 
-	it("refuses each statement it cannot compile yet, with its location", async () => {
+	it("refuses a program that breaks a rule of the subset", async () => {
 		await expect(
-			compile('"use strict";\nconst a = 1;\nfunction f() {}\n', "full.js")
+			compile('"use strict";\nfunction f(a) {}\n', "untyped.js")
 		).rejects.toThrow(
-			"full.js:2:1: VariableDeclaration is not supported yet\nfull.js:3:1: FunctionDeclaration is not supported yet"
+			"untyped.js:2:10: a function needs a `@returns` type, `void` when it returns nothing (typed-return)\nuntyped.js:2:12: a parameter needs a `@param` type (typed-parameter)"
+		);
+	});
+
+	it("refuses each construct it cannot compile yet, with its location", async () => {
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused.js"
+		);
+		await expect(
+			compile(fs.readFileSync(file, "utf8"), "refused.js", file)
+		).rejects.toThrow(
+			[
+				"refused.js:5:1: VariableDeclaration is not supported yet",
+				"refused.js:6:1: ExpressionStatement is not supported yet",
+				"refused.js:7:1: ExpressionStatement is not supported yet",
+				"refused.js:13:2: SwitchStatement is not supported yet",
+				"refused.js:22:9: `%` on `f64` is not supported yet",
+				"refused.js:30:9: `**` on `i32` is not supported yet",
+				"refused.js:37:2: LabeledStatement is not supported yet",
+				"refused.js:46:2: `count` is not a local of a number type",
+				"refused.js:54:9: CallExpression is not supported yet",
+				"refused.js:62:6: a variable needs a number type and an initial value",
+				"refused.js:70:20: a parameter needs a name and a number type",
+				"refused.js:77:1: a function needs a number type to return",
+				"refused.js:86:13: an expression needs a number type",
+				"refused.js:94:10: a conversion from `i64` to `f64` is not supported yet",
+				"refused.js:101:9: Literal is not supported yet",
+				"refused.js:110:9: LogicalExpression is not supported yet",
+				"refused.js:118:9: a bitwise operator on `i64` is not supported yet",
+				"refused.js:126:2: UnaryExpression is not supported yet",
+				"refused.js:133:2: `defaulted` takes 1 argument",
+				"refused.js:141:2: CallExpression is not supported yet",
+				"refused.js:149:2: CallExpression is not supported yet",
+				"refused.js:161:2: `limit` is not a function in this file",
+				"refused.js:162:2: `missing` is not a function in this file",
+				"refused.js:173:2: an export needs to name a function"
+			].join("\n")
 		);
 	});
 
 	it("writes the module from the command line", () => {
-		const fs = require("fs");
 		const os = require("os");
-		const path = require("path");
 		const { execFileSync } = require("child_process");
 
 		const directory = fs.mkdtempSync(path.join(os.tmpdir(), "ironclad-"));
@@ -925,6 +965,132 @@ describe("ironclad/compile", () => {
 		]);
 		expect(WebAssembly.validate(fs.readFileSync(output))).toBe(true);
 		fs.rmSync(directory, { recursive: true });
+	});
+});
+
+describe("ironclad/compiled programs", () => {
+	const path = require("path");
+	const {
+		compare,
+		formatMismatch
+	} = require("../../../tooling/ironclad/compare");
+
+	/** @typedef {import("../../../tooling/ironclad/compare").Call} Call */
+
+	/**
+	 * @param {string} name a program in the fixtures
+	 * @param {Call[]} calls what to call
+	 * @returns {Promise<string[]>} each call whose result differs, both sides printed
+	 */
+	const differences = async (name, calls) =>
+		(
+			await compare(
+				path.join(__dirname, `../../fixtures/ironclad-programs/${name}.js`),
+				calls
+			)
+		).map(formatMismatch);
+
+	/**
+	 * @param {string} name a function
+	 * @param {unknown[][]} inputs each call's arguments
+	 * @returns {Call[]} the calls
+	 */
+	const callsOf = (name, inputs) => inputs.map((args) => [name, args]);
+
+	it("matches Node.js on loops, branches and early returns", async () => {
+		expect(
+			await differences("loops", [
+				...callsOf("fib", [[0], [1], [2], [10], [30], [46], [-3]]),
+				...callsOf("isPrime", [
+					[-1],
+					[0],
+					[1],
+					[2],
+					[3],
+					[4],
+					[9],
+					[17],
+					[97],
+					[7919]
+				]),
+				...callsOf("sumOdd", [[0], [1], [2], [9], [10], [100]]),
+				...callsOf("quotient", [
+					[7, 2],
+					[-7, 2],
+					[1, 0],
+					[-2147483648, -1]
+				]),
+				...callsOf("mean", [
+					[1, 4],
+					[0.5, -3]
+				]),
+				...callsOf("unsigned", [[-1], [5]]),
+				...callsOf("sign", [[5], [-5], [0]])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on conversions, 64-bit integers and f32", async () => {
+		const big = BigInt("9223372036854775807");
+		expect(
+			await differences("conversions", [
+				...callsOf(
+					"toInt32",
+					[
+						0,
+						1.9,
+						-1.9,
+						Number.NaN,
+						Infinity,
+						-Infinity,
+						4294967301,
+						-12884901895,
+						2147483648,
+						1e20,
+						-1e300
+					].map((value) => [value])
+				),
+				...callsOf("integers", [
+					[3, 5],
+					[-7, 2],
+					[1234, -5678]
+				]),
+				...callsOf("below", [
+					[1, 2],
+					[2, 4294967295],
+					[4294967295, 2]
+				]),
+				...callsOf("wide", [
+					[BigInt(10), BigInt(3)],
+					[BigInt(-10), BigInt(3)],
+					[big, BigInt(2)]
+				]),
+				...callsOf("wideUnsigned", [[BigInt(5)]]),
+				...callsOf("toNumber", [[-3, 4000000000, BigInt(-5)]]),
+				...callsOf("maths", [
+					[2.5, -1.25],
+					[-9, 0.5]
+				]),
+				...callsOf("single", [
+					[1.1, 3],
+					[-2.5, 200]
+				]),
+				...callsOf("callsNothing", [[5], [-1]]),
+				...callsOf("nothing", [[3]])
+			])
+		).toEqual([]);
+	});
+
+	it("differs from Node.js where an i32 overflows, as SUBSET.md says", async () => {
+		expect(
+			await differences("loops", [
+				["fib", [47]],
+				["isPrime", [2147483647]]
+			])
+		).toEqual([
+			"fib(47): JavaScript 2971215073, compiled -1323752223",
+			"isPrime(2147483647): JavaScript true, compiled false"
+		]);
 	});
 });
 
@@ -1069,7 +1235,10 @@ describe("ironclad/compare", () => {
 			`(module (func (export "gcd") (param $a i32) (param $b i32) (result i32) (local $t i32) ${body}))`
 		);
 		try {
-			return /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary());
+			return {
+				binary: /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary()),
+				exports: { gcd: { parameters: ["i32", "i32"], returns: "i32" } }
+			};
 		} finally {
 			module.dispose();
 		}
@@ -1110,10 +1279,8 @@ describe("ironclad/compare", () => {
 		);
 	});
 
-	it("uses ironclad's compiler by default, which refuses gcd for now", async () => {
-		await expect(compare(GCD, CALLS)).rejects.toThrow(
-			"gcd.js:10:1: FunctionDeclaration is not supported yet"
-		);
+	it("uses ironclad's compiler by default", async () => {
+		expect(await compare(GCD, CALLS)).toEqual([]);
 	});
 });
 
