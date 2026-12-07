@@ -1,5 +1,7 @@
 "use strict";
 
+// cspell:ignore evals
+
 require("../helpers/warmup-webpack");
 
 const fs = require("fs");
@@ -7,25 +9,57 @@ const os = require("os");
 const path = require("path");
 
 // Bun's collector scans the stack conservatively, so it does not promise to
-// clear a `WeakRef` on demand; V8, under Node.js and Deno, does.
-const isV8 = !process.versions.bun;
+// collect an object on demand. Deno keeps an error's call sites on the error
+// (`deno_core::call_site_evals`) after its stack is formatted.
+const releasesStackFrames = !process.versions.bun && !process.versions.deno;
 
 /** @import { Compilation, Compiler } from "../../" */
 
+// A finalizer, unlike `WeakRef#deref()`, never keeps its target alive: Deno
+// keeps a target read through a `WeakRef` beyond the job that read it. A
+// registry that is itself collected never calls back, so it lives here.
+/** @type {FinalizationRegistry<() => void>} */
+const registry = new FinalizationRegistry((resolve) => resolve());
+
 /**
- * @param {WeakRef<Compilation>} ref the compilation to wait for
+ * Built apart from the compilation, so the callback's scope cannot keep it.
+ * @returns {{ freed: Promise<true>, onFree: () => void }} a promise and the callback that settles it
+ */
+const createWatch = () => {
+	/** @type {() => void} */
+	let onFree = () => {};
+	/** @type {Promise<true>} */
+	const freed = new Promise((resolve) => {
+		onFree = () => resolve(true);
+	});
+	return { freed, onFree };
+};
+
+/**
+ * @param {Compilation} compilation the compilation to watch
+ * @returns {{ freed: Promise<true> }} settled once it is collected
+ */
+const watchFree = (compilation) => {
+	const { freed, onFree } = createWatch();
+	registry.register(compilation, onFree);
+	return { freed };
+};
+
+/**
+ * @param {{ freed: Promise<true> }} watched what `watchFree` returned
  * @returns {Promise<boolean>} whether it was collected within ten collections
  */
-const collected = async (ref) => {
+const collected = async ({ freed }) => {
 	for (let round = 0; round < 10; round++) {
-		// A `WeakRef` keeps its target alive until the job that made or read it ends.
-		await /** @type {Promise<void>} */ (
-			new Promise((resolve) => {
-				setImmediate(resolve);
-			})
-		);
 		/** @type {() => void} */ (global.gc)();
-		if (ref.deref() === undefined) return true;
+		// the finalizer runs in a later task, so give it 50ms before collecting again
+		const result = await Promise.race([
+			freed,
+			new Promise((resolve) => {
+				setTimeout(() => resolve(false), 50);
+			})
+		]);
+		if (result) return true;
 	}
 	return false;
 };
@@ -46,7 +80,7 @@ const run = (compiler) =>
 	});
 
 describe("Module diagnostics", () => {
-	(isV8 ? it : it.skip)(
+	(releasesStackFrames ? it : it.skip)(
 		"keep no earlier build once a rebuild reuses the module",
 		async () => {
 			const directory = fs.mkdtempSync(
@@ -68,8 +102,8 @@ describe("Module diagnostics", () => {
 			}
 			const webpack = require("../../");
 
-			/** @type {WeakRef<Compilation>[]} */
-			const refs = [];
+			/** @type {{ freed: Promise<true> }[]} */
+			const watched = [];
 			const compiler = webpack({
 				mode: "development",
 				devtool: false,
@@ -81,13 +115,13 @@ describe("Module diagnostics", () => {
 				infrastructureLogging: { level: "none" }
 			});
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
-				refs.push(new WeakRef(compilation));
+				watched.push(watchFree(compilation));
 			});
 			try {
 				expect(await run(compiler)).toBeGreaterThan(0);
 				// the rebuild takes the module and its warning from the memory cache
 				expect(await run(compiler)).toBeGreaterThan(0);
-				expect(await collected(refs[0])).toBe(true);
+				expect(await collected(watched[0])).toBe(true);
 			} finally {
 				await /** @type {Promise<void>} */ (
 					new Promise((resolve) => {
