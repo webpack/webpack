@@ -9,9 +9,14 @@ const readDir = require("../enabled/readdir");
 
 const PLUGIN_NAME = "CleanDotFilesPlugin";
 
-// no dot-file is removed, wherever it is
+// no dot-file is removed, wherever it is, but a file the emit wrote aside
+// and a stopped build left
 const PLANTED = [
 	".gitkeep",
+	".webpack-0123456789abcdef.tmp",
+	".webpack-0123.tmp",
+	"js/.webpack-fedcba9876543210.tmp",
+	"left/.webpack-00000000ffffffff.tmp",
 	".cache/file.txt",
 	"js/.hidden",
 	"js/stale.txt",
@@ -56,6 +61,7 @@ module.exports = {
 			  "files": Array [
 			    ".cache/file.txt",
 			    ".gitkeep",
+			    ".webpack-0123.tmp",
 			    "bundle0.js",
 			    "js/.hidden",
 			    "js/main.txt",
