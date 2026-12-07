@@ -39931,6 +39931,11 @@ declare namespace exports {
 		url: { javascript?: string; "asset-url"?: string };
 
 		/**
+		 * URL expression when the JavaScript export is a file path
+		 */
+		assetUrlForFilePath: string;
+
+		/**
 		 * a filename for asset modules
 		 */
 		filename: string;

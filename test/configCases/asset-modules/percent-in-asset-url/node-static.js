@@ -1,10 +1,11 @@
-import asset from "./asset.txt";
-import custom from "./override.txt";
+import fs from "fs";
 
-it("escapes the file name under an absolute public path", () => {
-	expect(asset).toBe("/static/asset%2550.txt");
-});
+const asset = require("./asset.txt");
+const custom = require("./override.txt");
 
-it("escapes the file name under an absolute generator public path", () => {
-	expect(custom).toBe("/custom%20files/override%2550.txt");
+it("reads the files through absolute Node public paths", () => {
+	expect(asset).toMatch(/^\/.*\/asset%50\.txt$/);
+	expect(custom).toMatch(/^\/.*\/override%50\.txt$/);
+	expect(fs.readFileSync(asset, "utf8").trim()).toBe("asset content");
+	expect(fs.readFileSync(custom, "utf8").trim()).toBe("override content");
 });

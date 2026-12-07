@@ -1,5 +1,9 @@
 "use strict";
 
+const assert = require("assert");
+const path = require("path");
+
+let absolutePublicPath = "";
 const assetModuleFilename = "[name]%50[ext][query][fragment]";
 
 module.exports = /** @type {import("../../../../").Configuration[]} */ ([
@@ -11,6 +15,16 @@ module.exports = /** @type {import("../../../../").Configuration[]} */ ([
 			parser: { javascript: { importMeta: { resolve: true } } },
 			rules: [{ test: /\.txt$/, type: "asset/resource" }]
 		}
+	},
+	{
+		target: "node",
+		entry: "./node-unc.js",
+		output: {
+			module: true,
+			publicPath: "//server/share/",
+			assetModuleFilename
+		},
+		module: { rules: [{ test: /\.txt$/, type: "asset/resource" }] }
 	},
 	{
 		target: "node",
@@ -150,16 +164,32 @@ module.exports = /** @type {import("../../../../").Configuration[]} */ ([
 	{
 		target: "node",
 		entry: "./node-static.js",
-		output: { publicPath: "/static/", assetModuleFilename },
+		output: { assetModuleFilename },
+		plugins: [
+			{
+				apply(compiler) {
+					const outputPath = compiler.options.output.path;
+					assert(outputPath);
+					absolutePublicPath = `/${outputPath.split(path.sep).slice(1).join("/")}/`;
+					compiler.options.output.publicPath = absolutePublicPath;
+				}
+			}
+		],
 		module: {
 			rules: [
 				{ test: /\.txt$/, type: "asset/resource" },
 				{
 					test: /override\.txt$/,
-					generator: { publicPath: "/custom%20files/" }
+					generator: { publicPath: () => absolutePublicPath }
 				}
 			]
 		}
+	},
+	{
+		target: "node",
+		entry: "./node-runtime.js",
+		output: { publicPath: "", assetModuleFilename },
+		module: { rules: [{ test: /\.txt$/, type: "asset/resource" }] }
 	},
 	{
 		target: "web",
