@@ -3316,6 +3316,42 @@ describe("WorkerPool", () => {
 			await close(inline);
 		});
 
+		it("fails a MultiCompiler run whose compilers ask for different memory options", async () => {
+			if (!WorkerPool.isThreadingAvailable()) return;
+			const { createFsFromVolume, Volume } = require("memfs");
+			const webpack = require("../../lib/webpack");
+			const multiCompiler = webpack([
+				{
+					name: "limited",
+					entry: "data:text/javascript,1",
+					experiments: {
+						threads: { resourceLimits: { maxOldGenerationSizeMb: 512 } }
+					}
+				},
+				{
+					name: "default",
+					entry: "data:text/javascript,1",
+					experiments: { threads: true }
+				}
+			]);
+			for (const compiler of multiCompiler.compilers) {
+				compiler.outputFileSystem =
+					/** @type {import("../../").OutputFileSystem & import("memfs").IFs} */ (
+						createFsFromVolume(new Volume())
+					);
+			}
+			const error = await new Promise((resolve) => {
+				multiCompiler.run((err) => resolve(err));
+			});
+			await new Promise((resolve) => {
+				multiCompiler.close(resolve);
+			});
+			expect(error).toBeInstanceOf(Error);
+			expect(/** @type {Error} */ (error).message).toMatch(
+				/different memory options/
+			);
+		});
+
 		it("runs a MultiCompiler on at most max threads in total", async () => {
 			const { createFsFromVolume, Volume } = require("memfs");
 			const webpack = require("../../lib/webpack");
