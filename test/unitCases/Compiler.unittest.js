@@ -322,6 +322,46 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should leave no immutable asset cut short when writing it fails", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: path.join(testDirectory, "fixtures"),
+			mode: "production",
+			entry: "./a",
+			output: { path: "/directory", filename: "bundle.js" },
+			plugins: [emitAssetWithFileAttributes({ immutable: true })]
+		});
+		const outputFileSystem = createFsFromVolume(new Volume());
+		const writeFile =
+			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
+				/** @type {unknown} */ (outputFileSystem.writeFile)
+			);
+		compiler.outputFileSystem =
+			/** @type {import("../../").OutputFileSystem} */ (
+				/** @type {unknown} */ ({
+					...outputFileSystem,
+					/** @type {typeof writeFile} */
+					writeFile: (file, data, callback) => {
+						if (file !== "/directory/stamped.txt") {
+							return writeFile(file, data, callback);
+						}
+						// as a full disk does: part of it is written, then it fails
+						writeFile(file, "stamp", () => {
+							callback(new Error("no space left on device"));
+						});
+					}
+				})
+			);
+		compiler.run((err) => {
+			expect(/** @type {Error} */ (err).message).toBe(
+				"no space left on device"
+			);
+			expect(outputFileSystem.existsSync("/directory/stamped.txt")).toBe(false);
+			done();
+		});
+	});
+
 	it("should keep an immutable asset whose file is on disk", (done) => {
 		const webpack = require("../..");
 
