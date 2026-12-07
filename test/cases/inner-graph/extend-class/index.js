@@ -37,9 +37,13 @@ if (process.env.NODE_ENV === "production") {
 		expect(exportsInfoForW).toBe(false);
 	});
 
-	it("Keep extends with constructor", () => {
-		expect(exportsInfoForBaseError).toBe(true);
-		expect(exportsInfoForBaseError1).toBe(true);
+	it("B should be unused, only unused classes reference it", () => {
+		expect(exportsInfoForB).toBe(false);
+	});
+
+	it("Unused derived classes should not keep their superclass", () => {
+		expect(exportsInfoForBaseError).toBe(false);
+		expect(exportsInfoForBaseError1).toBe(false);
 		expect(exportsInfoForBaseError2).toBe(false);
 		expect(exportsInfoForBaseError3).toBe(false);
 	});
@@ -47,10 +51,6 @@ if (process.env.NODE_ENV === "production") {
 
 it("A should be used", () => {
 	expect(exportsInfoForA).toBe(true);
-});
-
-it("B should be used", () => {
-	expect(exportsInfoForB).toBe(true);
 });
 
 it("K should be used", () => {
@@ -67,11 +67,11 @@ it("SuperClass should be used", () => {
 
 it("Pure super expression should be unused, another used", () => {
 	if (process.env.NODE_ENV === "production") {
+		expect(exportsInfoForMixin1).toBe(false);
 		expect(exportsInfoForMixin4).toBe(false);
 		expect(exportsInfoForMixin5).toBe(false);
 	}
 
-	expect(exportsInfoForMixin1).toBe(true);
 	expect(exportsInfoForMixin2).toBe(true);
 	expect(exportsInfoForMixin3).toBe(true);
 	expect(exportsInfoForC).toBe(true);
