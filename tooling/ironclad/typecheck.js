@@ -347,13 +347,27 @@ const describe = (value) =>
 	value.literal !== null ? `\`${value.literal}\`` : `\`${value.type}\``;
 
 /**
+ * @typedef {object} Facts
+ * @property {Map<string, string | null>} types each expression's and declared binding's type, by its `start:end` range
+ * @property {Map<string, Signature>} signatures each top-level function's signature, by name
+ */
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a node
+ * @returns {string} the key `Facts` records it by
+ */
+const rangeKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
+
+/**
  * Checks the number rules in every typed function: each expression's type is
  * inferred and checked where operands meet and where a value is stored.
  * @param {string} code a JavaScript file's source
  * @param {string} filename its absolute path, to follow `@import` from
+ * @param {Facts=} facts filled with each type the check infers, for the compiler
  * @returns {Problem[]} each place it breaks a number rule
  */
-const checkNumbers = (code, filename) => {
+const checkNumbers = (code, filename, facts) => {
 	/** @type {Comment[]} */
 	const comments = [];
 	parseProgram(code, 0, { sourceType: "script", comments });
@@ -361,7 +375,7 @@ const checkNumbers = (code, filename) => {
 	/** @type {Problem[]} */
 	const problems = [];
 	/** @type {Map<string, Signature>} */
-	const signatures = new Map();
+	const signatures = facts ? facts.signatures : new Map();
 
 	/**
 	 * @param {Rule} rule the broken rule
@@ -594,9 +608,19 @@ const checkNumbers = (code, filename) => {
 
 		/**
 		 * @param {number} node an expression
-		 * @returns {Typed} its type
+		 * @returns {Typed} its type, recorded in the facts
 		 */
 		const typeOf = (node) => {
+			const value = typeOfNode(node);
+			if (facts) facts.types.set(rangeKey(site, node), value.type);
+			return value;
+		};
+
+		/**
+		 * @param {number} node an expression
+		 * @returns {Typed} its type
+		 */
+		const typeOfNode = (node) => {
 			switch (site.type(node)) {
 				case NodeType.Literal: {
 					const value = site.value(node);
@@ -765,10 +789,9 @@ const checkNumbers = (code, filename) => {
 						const value = init === 0 ? UNKNOWN : typeOf(init);
 						if (declared !== null) store(declared, value, init);
 						if (site.type(id) === NodeType.Identifier) {
-							scopes[scopes.length - 1].set(
-								site.name(id),
-								declared === null ? value.type : declared
-							);
+							const type = declared === null ? value.type : declared;
+							scopes[scopes.length - 1].set(site.name(id), type);
+							if (facts) facts.types.set(rangeKey(site, id), type);
 						}
 					}
 					break;

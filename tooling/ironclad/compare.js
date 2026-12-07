@@ -15,7 +15,8 @@ const fs = require("fs");
 const util = require("util");
 
 /** @typedef {[name: string, args: unknown[]]} Call */
-/** @typedef {(code: string, file: string) => Promise<Uint8Array<ArrayBuffer>>} Compile */
+/** @import { CompiledModule } from "./compile.js" */
+/** @typedef {(code: string, file: string) => Promise<CompiledModule>} Compile */
 
 /**
  * @typedef {object} Outcome
@@ -73,13 +74,14 @@ const formatMismatch = ({ call: [name, args], javascript, compiled }) =>
  * @returns {Promise<Mismatch[]>} each call whose outcomes differ
  */
 const compare = async (file, calls, options = {}) => {
-	const { compile = require("./compile").compile } = options;
+	const { compile: compileProgram, instantiate } = require("./compile");
+
+	const { compile = compileProgram } = options;
 
 	const javascript = require(file);
 
-	const binary = await compile(fs.readFileSync(file, "utf8"), file);
-	const compiled = /** @type {Record<string, unknown>} */ (
-		new WebAssembly.Instance(new WebAssembly.Module(binary)).exports
+	const compiled = instantiate(
+		await compile(fs.readFileSync(file, "utf8"), file)
 	);
 	/** @type {Mismatch[]} */
 	const mismatches = [];
