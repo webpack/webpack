@@ -35,6 +35,11 @@ each as `number` (`bigint` for the 64-bit integers); `typecheck.js` reads the
 name each declaration is written with, through `@typedef` and `@import`, and
 reads a plain `number` as `f64`.
 
+`compare.js` tests the compiler against Node.js: `compare(file, calls)` runs
+each call on the program loaded as JavaScript and compiled, and returns every
+call whose result or thrown error differs; `formatMismatch` prints both sides,
+such as `gcd(12, 18): JavaScript 6, compiled 0`.
+
 ## What it reports
 
 Problems, one per line, the way ESLint prints them — exit code `1` when there
