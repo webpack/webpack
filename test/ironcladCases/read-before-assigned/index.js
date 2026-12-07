@@ -58,6 +58,23 @@ const lazy = () => {
 	return cached;
 };
 
+/**
+ * @typedef {object} Entry
+ * @property {string=} trace where it was logged, when known
+ */
+
+/**
+ * @param {boolean} flag whether a trace is known
+ * @returns {string | undefined} an optional property's type allows `undefined`,
+ * so it starts as `None`, and setting it is E0384, not E0381
+ */
+const traced = (flag) => {
+	/** @type {Entry["trace"]} */
+	let trace;
+	if (flag) trace = "here";
+	return trace;
+};
+
 module.exports.run = () => {
 	kind(true);
 	kind(false);
@@ -66,4 +83,6 @@ module.exports.run = () => {
 	count();
 	twice();
 	lazy();
+	traced(true);
+	traced(false);
 };

@@ -31,6 +31,7 @@ const {
 	marker
 } = require("./markers");
 const runtime = require("./runtime");
+const types = require("./types");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
 const { analyzeScope } = syntax.scopes;
@@ -152,46 +153,6 @@ const jsdocType = (text, tag, name) => {
 			: new RegExp(`@param\\s+\\{([^{}]*)\\}\\s+\\[?${name}\\b`);
 	const match = regexp.exec(text);
 	return match ? match[1].trim() : null;
-};
-
-/**
- * @param {string} text a JSDoc comment's text
- * @returns {boolean} whether its `@type` lets the value be `undefined`, Rust's `Option`
- */
-const typeAllowsUndefined = (text) => {
-	const tag = /@type\s+\{/.exec(text);
-	if (tag === null) return false;
-	let depth = 0;
-	let member = "";
-	for (let index = tag.index + tag[0].length; index < text.length; index++) {
-		const char = text[index];
-		if (depth === 0 && (char === "|" || char === "}")) {
-			if (member.trim() === "undefined") return true;
-			if (char === "}") return false;
-			member = "";
-			continue;
-		}
-		if ("{<([".includes(char)) depth++;
-		else if ("}>)]".includes(char)) depth--;
-		member += char;
-	}
-	return false;
-};
-
-/**
- * @param {string} type a JSDoc type
- * @param {Map<string, string>} typedefs the file's `@typedef`s, by name
- * @returns {string[] | null} its members, when it is a union of string literals only
- */
-const literalUnion = (type, typedefs) => {
-	const resolved = typedefs.get(type) || type;
-	const members = [];
-	for (const part of resolved.split("|")) {
-		const match = /^\s*(["'])([^"']*)\1\s*$/.exec(part);
-		if (!match) return null;
-		members.push(match[2]);
-	}
-	return members.length > 1 ? members : null;
 };
 
 /**
@@ -1196,8 +1157,6 @@ const resolveDeclaredTypes = (analysis, facts) => {
 	return byReference;
 };
 
-const TYPEDEF_REGEXP = /@typedef\s+\{([^{}]*)\}\s+([A-Za-z_$][\w$]*)/g;
-
 // A callback's first parameter by these names is the error it is handed.
 const ERROR_PARAMETER_NAMES = new Set(["err", "error"]);
 
@@ -1579,9 +1538,10 @@ const instrumentationError = (file, err) =>
 /**
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
+ * @param {string=} filename its absolute path, which the JSDoc types it imports resolve from
  * @returns {{ code: string, plan: CoveragePlan | null }} the same program, with each allocation registered, and what was instrumented in it, `null` when it was left as written
  */
-const instrument = (code, file) => {
+const instrument = (code, file, filename = path.resolve(file)) => {
 	/** @type {CoveragePlan} */
 	const plan = {
 		statements: [],
@@ -1593,6 +1553,14 @@ const instrument = (code, file) => {
 	};
 	/** @type {Comment[]} */
 	const comments = [];
+	/**
+	 * @param {string} text a declaration's JSDoc
+	 * @returns {boolean} whether its `@type` lets the value be `undefined`, Rust's `Option`
+	 */
+	const declaredOption = (text) => {
+		const type = types.tagType(text, "type");
+		return type !== null && types.allowsUndefined(type, filename);
+	};
 	/** @type {ProgramFacts} */
 	const facts = {
 		declared: new Map(),
@@ -2068,7 +2036,7 @@ const instrument = (code, file) => {
 						init === 0 &&
 						!destructured &&
 						site.textOf(Part.kind, declaration) === "let" &&
-						!typeAllowsUndefined(
+						!declaredOption(
 							commentsBefore(code, comments, site.start(declaration))
 						) &&
 						!(
@@ -3561,8 +3529,6 @@ const instrument = (code, file) => {
 		);
 	};
 
-	/** @type {Map<string, string> | undefined} */
-	let typedefs;
 	/**
 	 * A `switch` over a union of string literals its JSDoc declares, with no
 	 * `default`, is Rust's `match`: a member it misses is E0004.
@@ -3573,15 +3539,7 @@ const instrument = (code, file) => {
 		const discriminant = child(site, site.node, Field.discriminant);
 		const type = declaredTypeOf.get(site.start(discriminant));
 		if (type === undefined) return;
-		if (typedefs === undefined) {
-			typedefs = new Map();
-			for (const comment of comments) {
-				for (const match of allMatches(TYPEDEF_REGEXP, comment.value)) {
-					typedefs.set(match[2], match[1].trim());
-				}
-			}
-		}
-		const members = literalUnion(type, typedefs);
+		const members = types.literalUnion(type, filename);
 		if (members === null) return;
 		const handled = new Set(
 			listOf(site, site.node, Field.cases).map((switchCase) =>
@@ -4378,7 +4336,7 @@ const install = (directory) => {
 		}
 		const code = fs.readFileSync(filename, "utf8");
 		const relative = path.relative(root, filename);
-		const { code: instrumented, plan } = instrument(code, relative);
+		const { code: instrumented, plan } = instrument(code, relative, filename);
 		if (plan !== null) {
 			coverage.defineScript(relative, filename, code, plan);
 			runtime.defineSource(filename, relative, code, instrumented, plan);
