@@ -52,6 +52,7 @@ class DestructuringErrors {
  */
 function moved(line, column, by) {
 	const position = new ParserPosition(line, column);
+	/** @mut */
 	const next = position.offset(by);
 	const after = next.offset(by);
 	next.column += 0.5;
@@ -64,6 +65,7 @@ function moved(line, column, by) {
  * @returns {i32} a summary of what was recorded
  */
 function recorded(comma, shorthand) {
+	/** @mut */
 	const errors = new DestructuringErrors();
 	if (comma >= 0) errors.trailingComma = comma;
 	if (shorthand >= 0) errors.shorthandAssign = shorthand;

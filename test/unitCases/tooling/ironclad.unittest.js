@@ -1202,7 +1202,7 @@ describe("ironclad/compiled programs", () => {
 		expect(exports["ironclad.liveBlocks"]()).toBe(1);
 	});
 
-	it("refuses moving arrays and objects until the borrow checker, and what classes cannot have yet", async () => {
+	it("refuses what arrays and classes cannot do yet", async () => {
 		const fs = require("fs");
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const file = path.join(
@@ -1213,14 +1213,11 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(file, "utf8"), "refused-arrays.js", file)
 		).rejects.toThrow(
 			[
-				"refused-arrays.js:26:2: assigning an owning binding moves a value, which waits for the borrow checker",
-				"refused-arrays.js:35:16: an owning binding needs a `new` value or a call that returns one: moving one waits for the borrow checker",
-				"refused-arrays.js:43:15: NewExpression is not supported yet",
+				"refused-arrays.js:26:2: reassigning an owning binding is not supported yet: declare a new `const`",
 				"refused-arrays.js:51:2: CallExpression is not supported yet",
 				"refused-arrays.js:61:1: a class that extends another is not supported yet",
 				"refused-arrays.js:63:1: the field `column` needs a number type: a field owning an array or object waits for drops",
 				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
-				"refused-arrays.js:87:9: a borrowed array or object cannot move out",
 				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
 				"refused-arrays.js:99:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
 				"refused-arrays.js:100:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
@@ -1258,6 +1255,31 @@ describe("ironclad/compiled programs", () => {
 		for (const [name, args] of calls) {
 			exports[name](.../** @type {number[]} */ (args));
 		}
+		expect(exports["ironclad.liveBlocks"]()).toBe(0);
+	});
+
+	it("moves values into functions, out of them and between bindings, releasing each once", async () => {
+		const fs = require("fs");
+		const { compile } = require("../../../tooling/ironclad/compile");
+		/** @type {Call[]} */
+		const calls = [
+			...callsOf("movesHonoured", [[1], [5]]),
+			...callsOf("roundTrip", [[4]])
+		];
+		expect(await differences("moves", calls)).toEqual([]);
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/moves.js"
+		);
+		const { binary } = await compile(fs.readFileSync(file, "utf8"), file);
+		const exports =
+			/** @type {Record<string, (...args: number[]) => number>} */ (
+				new WebAssembly.Instance(new WebAssembly.Module(binary)).exports
+			);
+		for (const [name, args] of calls) {
+			exports[name](.../** @type {number[]} */ (args));
+		}
+		// A value moved on one path only is released by its drop flag, once.
 		expect(exports["ironclad.liveBlocks"]()).toBe(0);
 	});
 
@@ -1423,7 +1445,14 @@ describe("ironclad/compare", () => {
 		try {
 			return {
 				binary: /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary()),
-				exports: { gcd: { parameters: ["i32", "i32"], returns: "i32" } }
+				exports: {
+					gcd: {
+						parameters: ["i32", "i32"],
+						returns: "i32",
+						modes: ["move", "move"],
+						mutatesThis: false
+					}
+				}
 			};
 		} finally {
 			module.dispose();
@@ -1803,5 +1832,40 @@ describe("ironclad/heap", () => {
 		expect(memory.growMemory(1)).toBe(pages);
 		expect(memory.growMemory(memory.MAXIMUM_PAGES)).toBe(-1);
 		expect(() => memory.trap()).toThrow("unreachable");
+	});
+});
+
+describe("ironclad/borrow check", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const { compile } = require("../../../tooling/ironclad/compile");
+
+	it("gives rustc's codes for ironclad's move and borrow cases, at compile time", async () => {
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-borrows/index.js"
+		);
+		// The same 15 errors `rustc main.rs` gives, beside it, in the same order.
+		await expect(
+			compile(fs.readFileSync(file, "utf8"), "index.js", file)
+		).rejects.toThrow(
+			[
+				"index.js:35:3: error[E0594]: cannot assign to `this.total`, which is behind a `&` reference",
+				"index.js:53:2: error[E0594]: cannot assign to `input.size`, which is behind a `&` reference",
+				"index.js:97:9: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
+				"index.js:106:27: error[E0382]: use of moved value: `options`",
+				"index.js:117:9: error[E0382]: use of moved value: `chunk`",
+				"index.js:126:47: error[E0382]: use of moved value: `chunk`",
+				"index.js:137:9: error[E0382]: use of moved value: `chunk`",
+				"index.js:154:17: error[E0502]: cannot borrow `options` as immutable because it is also borrowed as mutable",
+				"index.js:163:13: error[E0499]: cannot borrow `pair` as mutable more than once at a time",
+				"index.js:171:2: error[E0596]: cannot borrow `pair` as mutable, as it is not declared as mutable",
+				"index.js:172:14: error[E0502]: cannot borrow `pair` as immutable because it is also borrowed as mutable",
+				"index.js:180:29: error[E0505]: cannot move out of `chunk` because it is borrowed",
+				"index.js:221:17: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
+				"index.js:231:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
+				"index.js:239:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable"
+			].join("\n")
+		);
 	});
 });

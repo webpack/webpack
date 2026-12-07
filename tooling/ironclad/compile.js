@@ -43,6 +43,15 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} Block
  * @property {ExpressionRef[]} code what it runs, in order
  * @property {Terminator | null} terminator how it ends, `null` while it is being filled
+ * @property {OwnershipEvent[]} events what it does with owning bindings, in order, for the borrow check
+ */
+
+/**
+ * @typedef {object} OwnershipEvent
+ * @property {"use" | "move" | "init"} kind whether the binding is read or lent, moved out, or given a new value
+ * @property {number} index its local
+ * @property {string} name its name, for messages
+ * @property {number} start where
  */
 
 /**
@@ -54,7 +63,10 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {number} index its local's index, `-1` for a global
  * @property {string} type its type
  * @property {string | null} global its global's name, `null` for a local
- * @property {boolean} owned whether it owns a typed array, released when its scope ends
+ * @property {boolean} owned whether it owns a typed array or instance, released when its scope ends
+ * @property {"value" | "own" | "borrow" | "borrowMut"} mode a number or boolean, an owner, or a shared or mutable borrow
+ * @property {boolean} mutable whether it is declared `@mut`, so what it owns can be written
+ * @property {string} name its name, for messages
  */
 
 /**
@@ -310,6 +322,76 @@ const addToInt32 = (module, binaryen) => {
 };
 
 /**
+ * @param {Block} block a block
+ * @returns {Block[]} the blocks it can go to next
+ */
+const successorsOf = (block) => {
+	const { terminator } = block;
+	if (terminator === null) return [];
+	switch (terminator.kind) {
+		case "jump":
+			return [terminator.target];
+		case "branch":
+			return [terminator.ifTrue, terminator.ifFalse];
+		case "switch":
+			return [...terminator.targets.keys(), terminator.fallback];
+		default:
+			return [];
+	}
+};
+
+/**
+ * Rust's move check on a function's control-flow graph: a forward dataflow of
+ * the bindings that may have moved, so a use on any path after a move is found.
+ * @param {Block[]} blocks the function's blocks, the entry first
+ * @returns {OwnershipEvent[]} each use or move of a value that may have moved already
+ */
+const movedUses = (blocks) => {
+	/** @type {Map<Block, Set<number>>} */
+	const entering = new Map(blocks.map((block) => [block, new Set()]));
+	/**
+	 * @param {Block} block a block
+	 * @param {Set<number>} moved what may have moved when it starts
+	 * @param {OwnershipEvent[] | null} found where to put each use of a moved value
+	 * @returns {Set<number>} what may have moved when it ends
+	 */
+	const through = (block, moved, found) => {
+		const state = new Set(moved);
+		for (const event of block.events) {
+			if (event.kind === "init") {
+				state.delete(event.index);
+				continue;
+			}
+			if (found !== null && state.has(event.index)) found.push(event);
+			if (event.kind === "move") state.add(event.index);
+		}
+		return state;
+	};
+	// Every block once, then again whenever what enters it grows.
+	const work = [...blocks].reverse();
+	while (work.length > 0) {
+		const block = /** @type {Block} */ (work.pop());
+		const leaving = through(
+			block,
+			/** @type {Set<number>} */ (entering.get(block)),
+			null
+		);
+		for (const next of successorsOf(block)) {
+			const known = /** @type {Set<number>} */ (entering.get(next));
+			const size = known.size;
+			for (const index of leaving) known.add(index);
+			if (known.size !== size) work.push(next);
+		}
+	}
+	/** @type {OwnershipEvent[]} */
+	const found = [];
+	for (const block of blocks) {
+		through(block, /** @type {Set<number>} */ (entering.get(block)), found);
+	}
+	return found;
+};
+
+/**
  * @param {string} code the source
  * @param {string} file its name, for messages
  * @param {string=} filename its absolute path, to follow `@import` from
@@ -374,7 +456,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			const facts = {
 				types: new Map(),
 				signatures: new Map(),
-				classes: new Map()
+				classes: new Map(),
+				mutable: new Set()
 			};
 			checkNumbers(code, filename, facts);
 			const usesArrays = [...facts.types.values()].some(
@@ -560,11 +643,20 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							site.start(parameter)
 						);
 					}
+					const mode = signature.modes[i];
+					const owning = isOwned(type);
 					scopes[0].set(site.name(parameter), {
 						index: i + shift,
 						type,
 						global: null,
-						owned: false
+						owned: owning && (mode === "move" || mode === "moveMut"),
+						mode: !owning
+							? "value"
+							: mode === "borrow" || mode === "borrowMut"
+								? mode
+								: "own",
+						mutable: mode === "moveMut" || mode === "borrowMut",
+						name: site.name(parameter)
 					});
 					parameterTypes.push(wasmType(type, binaryen));
 				}
@@ -592,7 +684,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const newBlock = () => {
 					/** @type {Block} */
-					const block = { code: [], terminator: null };
+					const block = { code: [], terminator: null, events: [] };
 					blocks.push(block);
 					return block;
 				};
@@ -632,7 +724,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					}
 					const type = globals.get(name);
 					if (type !== undefined) {
-						return { index: -1, type, global: prefix + name, owned: false };
+						return {
+							index: -1,
+							type,
+							global: prefix + name,
+							owned: false,
+							mode: "value",
+							mutable: false,
+							name
+						};
 					}
 					throw new Refusal(
 						`\`${name}\` is not a local of a number type`,
@@ -747,7 +847,16 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							return { expression: constant(type, value), type };
 						}
 						case NodeType.Identifier: {
-							const { index, type, global } = lookup(site.name(node), node);
+							const binding = lookup(site.name(node), node);
+							const { index, type, global } = binding;
+							if (binding.mode !== "value") {
+								current.events.push({
+									kind: "use",
+									index,
+									name: binding.name,
+									start: site.start(node)
+								});
+							}
 							const wasm = wasmType(type, binaryen);
 							return {
 								expression:
@@ -1188,6 +1297,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
 				 */
 				const lowerElementWrite = (target, compute, returnsOld) => {
+					checkWritable(target);
 					const { address, element, narrow } = placeOf(target);
 					const wasm = wasmType(element, binaryen);
 					const where = addLocal(binaryen.i32);
@@ -1309,7 +1419,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					const { index, type } = writable(left);
 					if (isOwned(type)) {
 						throw new Refusal(
-							"assigning an owning binding moves a value, which waits for the borrow checker",
+							"reassigning an owning binding is not supported yet: declare a new `const`",
 							site.start(node)
 						);
 					}
@@ -1406,9 +1516,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							return {
 								expression: module.call(
 									prefix + name,
-									args.map((arg, i) =>
-										valueAs(arg, /** @type {string} */ (called.parameters[i]))
-									),
+									argumentsOf(args, called, []),
 									wasmType(returnType, binaryen)
 								),
 								type: returnType
@@ -1472,12 +1580,17 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						return {
 							expression: module.call(
 								`${prefix}${receiver}.${property}`,
-								[
-									valueAs(object, receiver),
-									...args.map((arg, i) =>
-										valueAs(arg, /** @type {string} */ (method.parameters[i]))
-									)
-								],
+								(() => {
+									/** @type {{ index: number, kind: string }[]} */
+									const lent = [];
+									const self = lendValue(
+										object,
+										receiver,
+										method.mutatesThis ? "borrowMut" : "borrow",
+										lent
+									);
+									return [self, ...argumentsOf(args, method, lent)];
+								})(),
 								wasmType(returnType, binaryen)
 							),
 							type: returnType
@@ -1729,11 +1842,242 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				};
 
 				/**
+				 * @param {string} code rustc's error code
+				 * @param {string} message what is wrong, as rustc says it
+				 * @param {number} node where
+				 */
+				const borrowError = (code, message, node) => {
+					refused.push(
+						new Refusal(`error[${code}]: ${message}`, site.start(node))
+					);
+				};
+
+				/**
+				 * Reports each use of a value after it moved, on any path, as rustc does.
+				 * @param {Block[]} graph the function's blocks
+				 */
+				const checkMoves = (graph) => {
+					/** @type {Set<number>} */
+					const reported = new Set();
+					for (const event of movedUses(graph)) {
+						if (reported.has(event.start)) continue;
+						reported.add(event.start);
+						refused.push(
+							new Refusal(
+								`error[E0382]: use of moved value: \`${event.name}\``,
+								event.start
+							)
+						);
+					}
+				};
+
+				// rustc says once per binding that it is not declared mutable.
+				/** @type {Set<number>} */
+				const notMutable = new Set();
+
+				/**
+				 * @param {Binding} binding an owner borrowed mutably, or written to as a `Vec` is
+				 * @param {number} node where
+				 */
+				const notDeclaredMutable = (binding, node) => {
+					if (notMutable.has(binding.index)) return;
+					notMutable.add(binding.index);
+					borrowError(
+						"E0596",
+						`cannot borrow \`${binding.name}\` as mutable, as it is not declared as mutable`,
+						node
+					);
+				};
+
+				// `this` in a method: a borrow, mutable in a constructor or `@mut this` method.
+				/** @type {Binding} */
+				const thisBinding = {
+					index: 0,
+					type: thisType === null ? "" : thisType,
+					global: null,
+					owned: false,
+					mode: signature.mutatesThis ? "borrowMut" : "borrow",
+					mutable: signature.mutatesThis,
+					name: "this"
+				};
+
+				/**
+				 * @param {number} node an identifier or `this`
+				 * @returns {Binding | null} its binding, `null` for anything else
+				 */
+				const bindingOf = (node) => {
+					if (
+						site.type(node) === NodeType.ThisExpression &&
+						thisType !== null
+					) {
+						return thisBinding;
+					}
+					return site.type(node) === NodeType.Identifier
+						? lookup(site.name(node), node)
+						: null;
+				};
+
+				/**
+				 * Moves an owned value out of where it is: a binding, set to `0` as
+				 * Rust's drop flag, so its scope's end releases nothing; or a new value.
+				 * @param {number} node what moves
+				 * @param {{ index: number, kind: string }[]} lent what the same call borrows before it
+				 * @returns {ExpressionRef} the value
+				 */
+				const moveValue = (node, lent) => {
+					const binding = bindingOf(node);
+					if (binding === null) return ownedValue(node, typeAt(node));
+					if (binding.mode === "borrow" || binding.mode === "borrowMut") {
+						borrowError(
+							"E0507",
+							`cannot move out of \`${binding.name}\`, which is behind a ${
+								binding.mode === "borrow" ? "shared" : "mutable"
+							} reference`,
+							node
+						);
+						return module.local.get(binding.index, binaryen.i32);
+					}
+					if (lent.some(({ index }) => index === binding.index)) {
+						borrowError(
+							"E0505",
+							`cannot move out of \`${binding.name}\` because it is borrowed`,
+							node
+						);
+					}
+					current.events.push({
+						kind: "move",
+						index: binding.index,
+						name: binding.name,
+						start: site.start(node)
+					});
+					const moved = addLocal(binaryen.i32);
+					return module.block(
+						null,
+						[
+							module.local.set(
+								moved,
+								module.local.get(binding.index, binaryen.i32)
+							),
+							module.local.set(binding.index, module.i32.const(0)),
+							module.local.get(moved, binaryen.i32)
+						],
+						binaryen.i32
+					);
+				};
+
+				/**
+				 * Lends a binding to a call, checking the borrow against the binding
+				 * and against what the same call borrows already.
+				 * @param {number} node what is lent
+				 * @param {string} type its type
+				 * @param {"borrow" | "borrowMut"} kind a shared or a mutable borrow
+				 * @param {{ index: number, kind: string }[]} lent what the call borrows so far
+				 * @returns {ExpressionRef} the value lent
+				 */
+				const lendValue = (node, type, kind, lent) => {
+					const binding = bindingOf(node);
+					if (binding === null || binding.global !== null) {
+						throw new Refusal(
+							"a borrowed array or object needs a binding: a temporary waits for drops",
+							site.start(node)
+						);
+					}
+					if (kind === "borrowMut" && binding.mode === "borrow") {
+						borrowError(
+							"E0596",
+							`cannot borrow \`${binding.name}\` as mutable, as it is behind a \`&\` reference`,
+							node
+						);
+					} else if (
+						kind === "borrowMut" &&
+						binding.mode === "own" &&
+						!binding.mutable
+					) {
+						notDeclaredMutable(binding, node);
+					}
+					for (const other of lent) {
+						if (other.index !== binding.index) continue;
+						if (kind === "borrowMut" && other.kind === "borrowMut") {
+							borrowError(
+								"E0499",
+								`cannot borrow \`${binding.name}\` as mutable more than once at a time`,
+								node
+							);
+						} else if (kind === "borrowMut" || other.kind === "borrowMut") {
+							borrowError(
+								"E0502",
+								`cannot borrow \`${binding.name}\` as ${
+									kind === "borrowMut" ? "mutable" : "immutable"
+								} because it is also borrowed as ${
+									kind === "borrowMut" ? "immutable" : "mutable"
+								}`,
+								node
+							);
+						}
+					}
+					lent.push({ index: binding.index, kind });
+					if (binding === thisBinding) return module.local.get(0, binaryen.i32);
+					return valueAs(node, type);
+				};
+
+				/**
+				 * @param {number[]} args a call's arguments
+				 * @param {Signature} called what it calls
+				 * @param {{ index: number, kind: string }[]} lent what the call borrows already, its receiver's borrow
+				 * @returns {ExpressionRef[]} each argument, moved, lent or copied as its parameter takes it
+				 */
+				const argumentsOf = (args, called, lent) =>
+					args.map((arg, i) => {
+						const type = /** @type {string} */ (called.parameters[i]);
+						const mode = called.modes[i];
+						if (!isOwned(type)) return valueAs(arg, type);
+						if (mode === "borrow" || mode === "borrowMut") {
+							return lendValue(arg, type, mode, lent);
+						}
+						return moveValue(arg, lent);
+					});
+
+				/**
+				 * @param {number} target `binding.field` or `binding[index]` written to
+				 */
+				const checkWritable = (target) => {
+					const object = site.field(0, Field.object, target);
+					const binding = bindingOf(object);
+					if (binding === null) return;
+					const place = `${binding.name}${
+						site.flag(Flag.computed, target)
+							? "[_]"
+							: `.${site.name(site.field(0, Field.property, target))}`
+					}`;
+					if (binding.mode === "borrow") {
+						borrowError(
+							"E0594",
+							`cannot assign to \`${place}\`, which is behind a \`&\` reference`,
+							target
+						);
+					} else if (binding.mode === "own" && !binding.mutable) {
+						// Writing an element borrows the whole array mutably, as `IndexMut` does.
+						if (site.flag(Flag.computed, target)) {
+							notDeclaredMutable(binding, target);
+							return;
+						}
+						borrowError(
+							"E0594",
+							`cannot assign to \`${place}\`, as \`${binding.name}\` is not declared as mutable`,
+							target
+						);
+					}
+				};
+
+				/**
 				 * @param {number} node what an owning binding is initialized with, or a function returns
 				 * @param {string} type a typed array or class
 				 * @returns {ExpressionRef} a new array or instance, or one a call moves out
 				 */
 				const ownedValue = (node, type) => {
+					if (site.type(node) === NodeType.Identifier) {
+						return moveValue(node, []);
+					}
 					if (site.type(node) === NodeType.CallExpression) {
 						const result = lowerCall(node);
 						if (result.type === type) return result.expression;
@@ -1748,7 +2092,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						site.name(callee) !== type
 					) {
 						throw new Refusal(
-							"an owning binding needs a `new` value or a call that returns one: moving one waits for the borrow checker",
+							"an owning binding needs a `new` value, a call that returns one, or a binding to move",
 							site.start(node)
 						);
 					}
@@ -1848,8 +2192,19 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									index,
 									type,
 									global: null,
-									owned
+									owned,
+									mode: owned ? "own" : "value",
+									mutable: facts.mutable.has(rangeKey(site, id)),
+									name: site.name(id)
 								});
+								if (owned) {
+									current.events.push({
+										kind: "init",
+										index,
+										name: site.name(id),
+										start: site.start(id)
+									});
+								}
 							}
 							break;
 						}
@@ -1866,10 +2221,20 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									? lookup(site.name(argument), argument)
 									: null;
 							if (moved !== null && !moved.owned) {
-								throw new Refusal(
-									"a borrowed array or object cannot move out",
-									site.start(argument)
+								borrowError(
+									"E0507",
+									`cannot move out of \`${moved.name}\`, which is behind a ${
+										moved.mode === "borrow" ? "shared" : "mutable"
+									} reference`,
+									argument
 								);
+							} else if (moved !== null) {
+								current.events.push({
+									kind: "move",
+									index: moved.index,
+									name: moved.name,
+									start: site.start(argument)
+								});
 							}
 							/** @type {ExpressionRef | null} */
 							let value =
@@ -2045,6 +2410,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							: { kind: "unreachable" };
 				}
 
+				checkMoves(blocks);
 				const relooper = new binaryen.Relooper(module);
 				const relooperBlocks = blocks.map((block) => {
 					const { terminator } = block;
