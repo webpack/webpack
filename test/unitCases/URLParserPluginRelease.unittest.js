@@ -6,6 +6,10 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
+// Bun's collector scans the stack conservatively, so it does not promise to
+// clear a `WeakRef` on demand; V8, under Node.js and Deno, does.
+const isV8 = !process.versions.bun;
+
 /** @import { Compilation } from "../../" */
 
 /**
@@ -27,40 +31,43 @@ const collected = async (ref) => {
 };
 
 describe("URLParserPlugin", () => {
-	it("keeps no compilation once its build is done", async () => {
-		const directory = fs.mkdtempSync(path.join(os.tmpdir(), "url-release-"));
-		fs.writeFileSync(
-			path.join(directory, "index.js"),
-			'export default new URL("./file.txt", import.meta.url);\n'
-		);
-		fs.writeFileSync(path.join(directory, "file.txt"), "text\n");
-		const webpack = require("../../");
+	(isV8 ? it : it.skip)(
+		"keeps no compilation once its build is done",
+		async () => {
+			const directory = fs.mkdtempSync(path.join(os.tmpdir(), "url-release-"));
+			fs.writeFileSync(
+				path.join(directory, "index.js"),
+				'export default new URL("./file.txt", import.meta.url);\n'
+			);
+			fs.writeFileSync(path.join(directory, "file.txt"), "text\n");
+			const webpack = require("../../");
 
-		/** @type {WeakRef<Compilation> | undefined} */
-		let ref;
-		await /** @type {Promise<void>} */ (
-			new Promise((resolve, reject) => {
-				const compiler = webpack({
-					mode: "development",
-					devtool: false,
-					context: directory,
-					entry: "./index.js",
-					output: { path: path.join(directory, "dist") },
-					infrastructureLogging: { level: "none" }
-				});
-				compiler.hooks.thisCompilation.tap("Test", (compilation) => {
-					ref = new WeakRef(compilation);
-				});
-				compiler.run((err) => {
-					compiler.close((closeErr) =>
-						err || closeErr ? reject(err || closeErr) : resolve()
-					);
-				});
-			})
-		);
-		fs.rmSync(directory, { recursive: true, force: true });
-		expect(await collected(/** @type {WeakRef<Compilation>} */ (ref))).toBe(
-			true
-		);
-	});
+			/** @type {WeakRef<Compilation> | undefined} */
+			let ref;
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					const compiler = webpack({
+						mode: "development",
+						devtool: false,
+						context: directory,
+						entry: "./index.js",
+						output: { path: path.join(directory, "dist") },
+						infrastructureLogging: { level: "none" }
+					});
+					compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+						ref = new WeakRef(compilation);
+					});
+					compiler.run((err) => {
+						compiler.close((closeErr) =>
+							err || closeErr ? reject(err || closeErr) : resolve()
+						);
+					});
+				})
+			);
+			fs.rmSync(directory, { recursive: true, force: true });
+			expect(await collected(/** @type {WeakRef<Compilation>} */ (ref))).toBe(
+				true
+			);
+		}
+	);
 });
