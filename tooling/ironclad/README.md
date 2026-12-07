@@ -24,7 +24,7 @@ backend. It refuses a file that breaks a rule of [`SUBSET.md`](./SUBSET.md),
 then lowers each top-level function to a control-flow graph of basic blocks,
 typed by `checkNumbers`, which Binaryen's Relooper turns into structured code.
 It compiles numbers, `boolean`, `if`, `while`, `do…while`, `for`, `break`,
-`continue`, `return`, `?:`, calls between the file's functions (recursion
+`continue`, `return`, `switch` (a `br_table` for dense integer cases), `?:`, calls between the file's functions (recursion
 included) and top-level constants holding a literal; anything
 else is refused with its location. `instantiate` returns the exports as
 JavaScript sees them: a `boolean` as `true` or `false`, a `u32` unsigned.
