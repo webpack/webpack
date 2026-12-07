@@ -111,4 +111,20 @@ describe("Module diagnostics", () => {
 		expect(module.getWarnings()).toEqual([error]);
 		expect(module.getErrors()).toEqual([error]);
 	});
+
+	it("stores a diagnostic whose stack getter throws", () => {
+		const { Module } = require("../../");
+
+		const module = new Module("javascript/auto");
+		const error = new Error("stack throws");
+		Object.defineProperty(error, "stack", {
+			get() {
+				throw new Error("no stack");
+			}
+		});
+		module.addWarning(error);
+		module.addError(error);
+		expect(module.getWarnings()).toEqual([error]);
+		expect(module.getErrors()).toEqual([error]);
+	});
 });
