@@ -40,7 +40,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  */
 
 /**
- * @typedef {{ kind: "jump", target: Block } | { kind: "branch", condition: ExpressionRef, ifTrue: Block, ifFalse: Block } | { kind: "return", value: ExpressionRef | null } | { kind: "unreachable" }} Terminator
+ * @typedef {{ kind: "jump", target: Block } | { kind: "branch", condition: ExpressionRef, ifTrue: Block, ifFalse: Block } | { kind: "switch", index: ExpressionRef, targets: Map<Block, number[]>, fallback: Block } | { kind: "return", value: ExpressionRef | null } | { kind: "unreachable" }} Terminator
  */
 
 /**
@@ -267,6 +267,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		// Each module-level constant's type, by name; each is a WebAssembly global.
 		/** @type {Map<string, string>} */
 		const globals = new Map();
+		// Each module-level constant's value, by name, for `case` tests.
+		/** @type {Map<string, number | bigint>} */
+		const globalValues = new Map();
 
 		/**
 		 * @param {string} type a number type
@@ -325,6 +328,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const literal = typeof value === "boolean" ? Number(value) : value;
 				const number = negated ? -literal : literal;
 				globals.set(site.name(id), type);
+				globalValues.set(site.name(id), number);
 				module.addGlobal(
 					site.name(id),
 					wasmType(type, binaryen),
@@ -390,7 +394,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				return block;
 			};
 			let current = newBlock();
-			/** @type {{ breakTo: Block, continueTo: Block }[]} */
+			// The innermost last; a `switch` has no `continueTo`.
+			/** @type {{ breakTo: Block, continueTo: Block | null }[]} */
 			const loops = [];
 
 			/**
@@ -429,6 +434,12 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					site.start(node)
 				);
 			};
+
+			/**
+			 * @param {string} name a binding's name
+			 * @returns {boolean} whether a local or parameter has it, hiding any global
+			 */
+			const lookupLocal = (name) => scopes.some((scope) => scope.has(name));
 
 			/**
 			 * @param {number} node an identifier written to
@@ -1066,6 +1077,135 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			};
 
 			/**
+			 * @param {number} node a `case` test
+			 * @returns {number | bigint | null} its value, when it is a literal or a module-level constant
+			 */
+			const constantOf = (node) => {
+				const type = site.type(node);
+				if (type === NodeType.Literal) {
+					const value = site.value(node);
+					return typeof value === "number" || typeof value === "bigint"
+						? value
+						: null;
+				}
+				if (type === NodeType.Identifier) {
+					const value = globalValues.get(site.name(node));
+					return value === undefined || lookupLocal(site.name(node))
+						? null
+						: value;
+				}
+				if (
+					type === NodeType.UnaryExpression &&
+					site.textOf(Part.operator, node) === "-"
+				) {
+					const value = constantOf(site.field(0, Field.argument, node));
+					return value === null ? null : -value;
+				}
+				return null;
+			};
+
+			/**
+			 * Lowers a `switch`: its cases are blocks in source order, so one
+			 * falls through to the next. Dense integer cases dispatch through
+			 * one `br_table`; others are tested with `===` in order.
+			 * @param {number} node a `switch` statement
+			 */
+			const lowerSwitch = (node) => {
+				const discriminant = site.field(0, Field.discriminant, node);
+				const type = typeAt(discriminant);
+				const count = site.fieldCount(Field.cases, node);
+				/** @type {number[]} */
+				const cases = [];
+				for (let i = 0; i < count; i++) {
+					cases.push(site.field(i, Field.cases, node));
+				}
+				const exit = newBlock();
+				const bodies = cases.map(() => newBlock());
+				const defaultIndex = cases.findIndex(
+					(switchCase) => site.field(0, Field.test, switchCase) === 0
+				);
+				const fallback = defaultIndex === -1 ? exit : bodies[defaultIndex];
+				/** @type {[number, Block][]} */
+				const table = [];
+				let dense = SMALL_INTEGER_BITS.has(type);
+				for (const [i, switchCase] of cases.entries()) {
+					const test = site.field(0, Field.test, switchCase);
+					if (test === 0) continue;
+					const value = constantOf(test);
+					if (typeof value !== "number" || !Number.isInteger(value)) {
+						dense = false;
+						break;
+					}
+					table.push([value | 0, bodies[i]]);
+				}
+				const low = Math.min(...table.map(([value]) => value));
+				const span = Math.max(...table.map(([value]) => value)) - low + 1;
+				// Three cases or more over up to 128 values, character codes for one, take a `br_table`.
+				if (
+					dense &&
+					table.length >= 3 &&
+					span <= Math.max(128, 4 * table.length)
+				) {
+					/** @type {Map<Block, number[]>} */
+					const targets = new Map();
+					/** @type {Set<number>} */
+					const seen = new Set();
+					for (const [value, block] of table) {
+						// JavaScript takes the first case that matches.
+						if (seen.has(value)) continue;
+						seen.add(value);
+						const indexes = targets.get(block) || [];
+						indexes.push(value - low);
+						targets.set(block, indexes);
+					}
+					targets.delete(fallback);
+					current.terminator = {
+						kind: "switch",
+						index: module.i32.sub(
+							valueAs(discriminant, type),
+							module.i32.const(low)
+						),
+						targets,
+						fallback
+					};
+				} else {
+					const wasm = wasmType(type, binaryen);
+					const temporary = addLocal(wasm);
+					current.code.push(
+						module.local.set(temporary, valueAs(discriminant, type))
+					);
+					/** @type {Operand} */
+					const value = {
+						type,
+						literal: false,
+						emit: () => module.local.get(temporary, wasm)
+					};
+					for (const [i, switchCase] of cases.entries()) {
+						const test = site.field(0, Field.test, switchCase);
+						if (test === 0) continue;
+						const next = newBlock();
+						current.terminator = {
+							kind: "branch",
+							condition: lowerBinary("===", value, operandOf(test), test)
+								.expression,
+							ifTrue: bodies[i],
+							ifFalse: next
+						};
+						current = next;
+					}
+					jump(fallback);
+				}
+				loops.push({ breakTo: exit, continueTo: null });
+				for (const [i, switchCase] of cases.entries()) {
+					current = bodies[i];
+					lowerList(switchCase, Field.consequent);
+					jump(i + 1 < bodies.length ? bodies[i + 1] : exit);
+				}
+				loops.pop();
+				current = exit;
+			};
+
+			/**
 			 * @param {number} node a statement
 			 */
 			const lowerStatement = (node) => {
@@ -1216,15 +1356,19 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						current = exit;
 						break;
 					}
+					case NodeType.SwitchStatement:
+						lowerSwitch(node);
+						break;
 					case NodeType.BreakStatement:
 					case NodeType.ContinueStatement: {
-						// Labels and `switch` are refused before, so this is the innermost loop.
-						const loop = loops[loops.length - 1];
-						jump(
-							site.type(node) === NodeType.BreakStatement
-								? loop.breakTo
-								: loop.continueTo
-						);
+						// Labels are refused before, so the target is the innermost one.
+						if (site.type(node) === NodeType.BreakStatement) {
+							jump(loops[loops.length - 1].breakTo);
+						} else {
+							let i = loops.length - 1;
+							while (loops[i].continueTo === null) i--;
+							jump(/** @type {Block} */ (loops[i].continueTo));
+						}
 						current = newBlock();
 						break;
 					}
@@ -1255,7 +1399,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				} else if (terminator === null || terminator.kind === "unreachable") {
 					code.push(module.unreachable());
 				}
-				return relooper.addBlock(module.block(null, code));
+				const contents = module.block(null, code);
+				return terminator !== null && terminator.kind === "switch"
+					? relooper.addBlockWithSwitch(contents, terminator.index)
+					: relooper.addBlock(contents);
 			});
 			for (const [index, block] of blocks.entries()) {
 				const { terminator } = block;
@@ -1265,6 +1412,21 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						relooperBlocks[index],
 						relooperBlocks[blocks.indexOf(terminator.target)],
 						0,
+						0
+					);
+				} else if (terminator.kind === "switch") {
+					for (const [target, indexes] of terminator.targets) {
+						relooper.addBranchForSwitch(
+							relooperBlocks[index],
+							relooperBlocks[blocks.indexOf(target)],
+							indexes,
+							0
+						);
+					}
+					relooper.addBranchForSwitch(
+						relooperBlocks[index],
+						relooperBlocks[blocks.indexOf(terminator.fallback)],
+						[],
 						0
 					);
 				} else if (terminator.kind === "branch") {
