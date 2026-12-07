@@ -15,6 +15,10 @@ var log = [];
 	var paramAlias = param;
 	log.push(paramAlias.name, paramAlias === param, param.name);
 })(make("param"));
+(function (once) {
+	var onceAlias = once;
+	log.push(onceAlias.name, onceAlias.name.length);
+})(make("once"));
 (function () {
 	log.push(typeof early);
 	var early = later;

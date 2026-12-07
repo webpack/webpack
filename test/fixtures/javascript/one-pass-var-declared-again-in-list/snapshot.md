@@ -103,11 +103,11 @@ function again(x){var a,b=x,a=b+1;return[a,b]}function head(x){for(var i,i=0;i<x
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function again(x){var b=x;return[b+1,b]}function head(x){for(var i=0;i<x;i++)console.log(i)}function kept(x){console.log(void 0,x)}console.log(again(1),again(2)),kept(3),kept(4),head(2),head(1);
+function again(x){return[x+1,x]}function head(x){for(var i=0;i<x;i++)console.log(i)}function kept(x){console.log(void 0,x)}console.log(again(1),again(2)),kept(3),kept(4),head(2),head(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function again(x){var b=x;return[b+1,b]}function head(x){for(var i=0;i<x;i++)console.log(i)}function kept(x){console.log(void 0,x)}console.log(again(1),again(2)),kept(3),kept(4),head(2),head(1);
+function again(x){return[x+1,x]}function head(x){for(var i=0;i<x;i++)console.log(i)}function kept(x){console.log(void 0,x)}console.log(again(1),again(2)),kept(3),kept(4),head(2),head(1);
 ```
