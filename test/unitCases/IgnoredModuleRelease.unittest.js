@@ -19,9 +19,11 @@ const path = require("path");
 const collected = async (ref) => {
 	for (let round = 0; round < 10; round++) {
 		// A `WeakRef` keeps its target alive until the job that made or read it ends.
-		await new Promise((resolve) => {
-			setImmediate(resolve);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setImmediate(resolve);
+			})
+		);
 		/** @type {() => void} */ (global.gc)();
 		if (ref.deref() === undefined) return true;
 	}
@@ -43,29 +45,31 @@ const build = async (files, configure) => {
 	/** @type {WeakRef<Compilation> | undefined} */
 	let ref;
 	try {
-		await new Promise((resolve, reject) => {
-			const compiler = webpack({
-				mode: "development",
-				devtool: false,
-				context: directory,
-				output: { path: path.join(directory, "dist") },
-				infrastructureLogging: { level: "none" },
-				...configure(directory)
-			});
-			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
-				ref = new WeakRef(compilation);
-			});
-			compiler.run((err, stats) => {
-				compiler.close((closeErr) => {
-					const error =
-						err ||
-						closeErr ||
-						(stats && stats.hasErrors() ? new Error(stats.toString()) : null);
-					if (error) reject(error);
-					else resolve(undefined);
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				const compiler = webpack({
+					mode: "development",
+					devtool: false,
+					context: directory,
+					output: { path: path.join(directory, "dist") },
+					infrastructureLogging: { level: "none" },
+					...configure(directory)
 				});
-			});
-		});
+				compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+					ref = new WeakRef(compilation);
+				});
+				compiler.run((err, stats) => {
+					compiler.close((closeErr) => {
+						const error =
+							err ||
+							closeErr ||
+							(stats && stats.hasErrors() ? new Error(stats.toString()) : null);
+						if (error) reject(error);
+						else resolve();
+					});
+				});
+			})
+		);
 	} finally {
 		fs.rmSync(directory, { recursive: true, force: true });
 	}
