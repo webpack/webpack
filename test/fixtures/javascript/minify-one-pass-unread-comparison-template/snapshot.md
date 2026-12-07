@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] function[14,22] name[23,24] ([24,25] name[25,30] )[30,31] {[32,33] name[35,38] .[38,39] name[39,43] ([43,44] name[44,49] )[49,50] ;[50,51] return[53,59] name[60,65] ;[65,66] }[67,68] var[69,72] name[73,74] =[75,76] num[77,78] ;[78,79] comment[80,155|82,155|80,82]// name[156,157] ==/!=/===/!==[158,160] `[161,162] template[162,163] ${[163,165] name[165,166] ([166,167] num[167,168] )[168,169] }[169,170] template[170,170] `[170,171] ;[171,172] `[173,174] template[174,175] ${[175,177] name[177,178] ([178,179] num[179,180] )[180,181] }[181,182] template[182,183] `[183,184] ==/!=/===/!==[185,188] name[189,190] ;[190,191] num[192,193] </>/<=/>=[194,195] `[196,197] template[197,198] ${[198,200] name[200,201] ([201,202] num[202,203] )[203,204] }[204,205] template[205,206] ${[206,208] name[208,209] ([209,210] num[210,211] )[211,212] }[212,213] template[213,213] `[213,214] ;[214,215] comment[216,250|218,250|216,218]// ([251,252] name[252,253] ==/!=/===/!==[254,256] `[257,258] template[258,259] ${[259,261] name[261,262] ([262,263] num[263,264] )[264,265] }[265,266] template[266,266] `[266,267] ,[267,268] name[269,270] ([270,271] num[271,272] )[272,273] )[273,274] ;[274,275] name[276,283] .[283,284] name[284,287] ([287,288] name[288,291] .[291,292] name[292,296] ([296,297] )[297,298] )[298,299] ;[299,300] end=301
+var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] function[14,22] name[23,24] ([24,25] name[25,30] )[30,31] {[32,33] name[35,38] .[38,39] name[39,43] ([43,44] name[44,49] )[49,50] ;[50,51] return[53,59] name[60,65] ;[65,66] }[67,68] var[69,72] name[73,74] =[75,76] num[77,78] ;[78,79] comment[80,155|82,155|80,82]// name[156,157] ==/!=/===/!==[158,160] `[161,162] template[162,163] ${[163,165] name[165,166] ([166,167] num[167,168] )[168,169] }[169,170] template[170,170] `[170,171] ;[171,172] `[173,174] template[174,175] ${[175,177] name[177,178] ([178,179] num[179,180] )[180,181] }[181,182] template[182,183] `[183,184] ==/!=/===/!==[185,188] name[189,190] ;[190,191] num[192,193] </>/<=/>=[194,195] `[196,197] template[197,198] ${[198,200] name[200,201] ([201,202] num[202,203] )[203,204] }[204,205] template[205,206] ${[206,208] name[208,209] ([209,210] num[210,211] )[211,212] }[212,213] template[213,213] `[213,214] ;[214,215] comment[216,250|218,250|216,218]// ([251,252] name[252,253] ==/!=/===/!==[254,256] `[257,258] template[258,259] ${[259,261] name[261,262] ([262,263] num[263,264] )[264,265] }[265,266] template[266,266] `[266,267] ,[267,268] name[269,270] ([270,271] num[271,272] )[272,273] )[273,274] ;[274,275] comment[276,358|278,358|276,278]// delete[359,365] !/~[366,367] name[367,368] ([368,369] num[369,370] )[370,371] ;[371,372] delete[373,379] void[380,384] name[385,386] ([386,387] num[387,388] )[388,389] ;[389,390] name[391,398] .[398,399] name[399,402] ([402,403] name[403,406] .[406,407] name[407,411] ([411,412] )[412,413] )[413,414] ;[414,415] end=416
 ```
 
 ## parses: tree
 
 ```
-Program[0,301] sourceType="module"
+Program[0,416] sourceType="module"
   body[0]: VariableDeclaration[0,13] kind="var"
     declarations: VariableDeclarator[4,12]
       id: Identifier[4,7] name="log"
@@ -72,25 +72,37 @@ Program[0,301] sourceType="module"
       expressions[1]: CallExpression[269,273]
         callee: Identifier[269,270] name="g"
         arguments: Literal[271,272] value=7 raw="7"
-  body[7]: ExpressionStatement[276,300]
-    expression: CallExpression[276,299]
-      callee: MemberExpression[276,287]
-        object: Identifier[276,283] name="console"
-        property: Identifier[284,287] name="log"
-      arguments: CallExpression[288,298]
-        callee: MemberExpression[288,296]
-          object: Identifier[288,291] name="log"
-          property: Identifier[292,296] name="join"
+  body[7]: ExpressionStatement[359,372]
+    expression: UnaryExpression[359,371] prefix operator="delete"
+      argument: UnaryExpression[366,371] prefix operator="!"
+        argument: CallExpression[367,371]
+          callee: Identifier[367,368] name="g"
+          arguments: Literal[369,370] value=8 raw="8"
+  body[8]: ExpressionStatement[373,390]
+    expression: UnaryExpression[373,389] prefix operator="delete"
+      argument: UnaryExpression[380,389] prefix operator="void"
+        argument: CallExpression[385,389]
+          callee: Identifier[385,386] name="g"
+          arguments: Literal[387,388] value=9 raw="9"
+  body[9]: ExpressionStatement[391,415]
+    expression: CallExpression[391,414]
+      callee: MemberExpression[391,402]
+        object: Identifier[391,398] name="console"
+        property: Identifier[399,402] name="log"
+      arguments: CallExpression[403,413]
+        callee: MemberExpression[403,411]
+          object: Identifier[403,406] name="log"
+          property: Identifier[407,411] name="join"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-var log=[];function g(value){log.push(value);return value}var a=1;a==`x${g(2)}`;`y${g(3)}z`===a;1<`x${g(4)}y${g(5)}`;a==`x${g(6)}`,g(7);console.log(log.join());
+var log=[];function g(value){log.push(value);return value}var a=1;a==`x${g(2)}`;`y${g(3)}z`===a;1<`x${g(4)}y${g(5)}`;a==`x${g(6)}`,g(7);delete!g(8);delete void g(9);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function g(value){return log.push(value),value}var a=1;`${g(2)}`,`${g(3)}`,`${g(4)}${g(5)}`,`${g(6)}`,g(7),console.log(log.join());
+var log=[];function g(value){return log.push(value),value}var a=1;`${g(2)}`,`${g(3)}`,`${g(4)}${g(5)}`,`${g(6)}`,g(7),g(8),g(9),console.log(log.join());
 ```
