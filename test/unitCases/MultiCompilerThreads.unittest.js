@@ -4,6 +4,7 @@ require("../helpers/warmup-webpack");
 
 const fs = require("fs");
 const path = require("path");
+const { threadId: threadIdOfTest } = require("worker_threads");
 const { Volume, createFsFromVolume } = require("memfs");
 const webpack = require("../..");
 
@@ -27,12 +28,23 @@ const createConfigs = require(configFile);
  * @returns {MultiCompiler} the compiler
  */
 const createCompiler = (out, options, flags) => {
+	return createCompilerFrom(configFile, out, options, flags);
+};
+
+/**
+ * @param {string} file configuration file the threads load
+ * @param {string} out output directory of the test
+ * @param {MultiCompilerOptions} options multi-compiler options
+ * @param {Omit<Env, "out">=} flags how the configurations differ
+ * @returns {MultiCompiler} the compiler
+ */
+const createCompilerFrom = (file, out, options, flags) => {
 	// The configuration file is evaluated again in each thread, with `args`
 	const env = { out, ...flags };
 	fs.rmSync(path.join(outputRoot, out), { recursive: true, force: true });
 	return webpack(
 		Object.assign(createConfigs(env), {
-			threads: { config: configFile, args: [env] },
+			threads: { config: file, args: [env] },
 			...options
 		})
 	);
@@ -62,10 +74,20 @@ const close = (compiler) =>
 /**
  * @param {string} out output directory of the test
  * @param {string} name name of the compiler
- * @returns {string} where it ran: "thread" or "main"
+ * @returns {"thread" | "main"} whether it ran in a thread of its own or the test's thread
  */
 const readThread = (out, name) =>
-	fs.readFileSync(path.join(outputRoot, out, name, "thread.txt"), "utf8");
+	whereRan(
+		fs.readFileSync(path.join(outputRoot, out, name, "thread.txt"), "utf8")
+	);
+
+/**
+ * Jest may run a test in a worker thread itself, so compare thread ids.
+ * @param {string} threadId the id the compiler emitted
+ * @returns {"thread" | "main"} whether it ran in a thread of its own or the test's thread
+ */
+const whereRan = (threadId) =>
+	threadId === String(threadIdOfTest) ? "main" : "thread";
 
 /**
  * @param {Stats} stats stats of one compiler
@@ -95,6 +117,20 @@ describe("MultiCompiler threads", () => {
 		expect(stats.toString({ all: false, assets: true })).toMatch(
 			/a:\n {2}asset main\.js/
 		);
+	}, 60000);
+
+	it("should load an ES module configuration file in each thread", async () => {
+		const compiler = createCompilerFrom(
+			configFile.replace(/\.js$/, ".mjs"),
+			"esm",
+			{}
+		);
+		const stats = await run(compiler);
+		await close(compiler);
+		expect(stats.hasErrors()).toBe(false);
+		for (const name of ["a", "b", "c"]) {
+			expect(readThread("esm", name)).toBe("thread");
+		}
 	}, 60000);
 
 	it("should start a compiler after the compilers it depends on", async () => {
@@ -167,15 +203,26 @@ describe("MultiCompiler threads", () => {
 			);
 		/** @type {string[]} */
 		const warnings = [];
-		compiler.hooks.infrastructureLog.tap("test", (origin, type, args) => {
-			if (type === "warn") warnings.push(`${origin}: ${args}`);
-			return true;
-		});
+		// The first compiler logs the warning; MultiHook's tap leaves arguments untyped
+		compiler.compilers[0].hooks.infrastructureLog.tap(
+			"test",
+			(origin, type, args) => {
+				if (type === "warn") warnings.push(`${origin}: ${args}`);
+				return true;
+			}
+		);
 		const stats = await run(compiler);
 		await close(compiler);
 		expect(stats.hasErrors()).toBe(false);
 		expect(
-			volume.readFileSync(path.join(outputRoot, "main/a/thread.txt"), "utf8")
+			whereRan(
+				/** @type {string} */ (
+					volume.readFileSync(
+						path.join(outputRoot, "main/a/thread.txt"),
+						"utf8"
+					)
+				)
+			)
 		).toBe("main");
 		expect(warnings).toEqual([
 			"webpack.MultiCompiler: Compilers run in the main thread: a compiler has a custom file system."

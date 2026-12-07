@@ -5,16 +5,16 @@ const path = require("path");
 /** @import { Compiler, Configuration } from "../../../" */
 
 /**
- * Emits where the compiler ran, so a test can tell a thread from the main thread.
+ * Emits the thread the compiler ran in, so a test can tell it from its own.
  * @param {Compiler} compiler compiler
  */
 const recordThread = (compiler) => {
 	compiler.hooks.thisCompilation.tap("recordThread", (compilation) => {
 		compilation.hooks.processAssets.tap("recordThread", () => {
-			const { isMainThread } = require("worker_threads");
+			const { threadId } = require("worker_threads");
 			compilation.emitAsset(
 				"thread.txt",
-				new compiler.webpack.sources.RawSource(isMainThread ? "main" : "thread")
+				new compiler.webpack.sources.RawSource(String(threadId))
 			);
 		});
 	});
