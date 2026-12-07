@@ -233,13 +233,13 @@ proves it is done; a phase ends with a milestone that runs.
 
 ### Phase 2: memory and ownership
 
-| #   | Size | Step                                                                                          | Done when                                                                  |
-| --- | ---- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 2.1 | M    | Allocator in linear memory, written for this compiler, with a debug mode counting live blocks | every test ends with nothing allocated                                     |
-| 2.2 | M    | Typed arrays (`Uint8Array`, `Int32Array`, `Uint32Array`) with bounds checks, owned            | a program building a column of numbers matches Node.js                     |
-| 2.3 | M    | Plain objects and classes with a fixed layout: fields, methods, constructors                  | the parser's small classes compile                                         |
-| 2.4 | M    | Static borrow checker on the graph: moves, borrows, drops on every path                       | ironclad's move, borrow and drop cases give rustc's codes with nothing run |
-| 2.5 | S    | Drops inserted where the checker says; `@drop` methods called                                 | the allocator's count stays zero across the differential tests             |
+| #   | Size | Step                                                                                                                                                                                   | Done when                                                                  |
+| --- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 2.1 | M    | Done: `heap.js`, written in the subset over the intrinsics of `memory.js` and compiled by ironclad; size-class free lists, a live count, a trap on a double release; no coalescing yet | every test ends with nothing allocated                                     |
+| 2.2 | M    | Typed arrays (`Uint8Array`, `Int32Array`, `Uint32Array`) with bounds checks, owned                                                                                                     | a program building a column of numbers matches Node.js                     |
+| 2.3 | M    | Plain objects and classes with a fixed layout: fields, methods, constructors                                                                                                           | the parser's small classes compile                                         |
+| 2.4 | M    | Static borrow checker on the graph: moves, borrows, drops on every path                                                                                                                | ironclad's move, borrow and drop cases give rustc's codes with nothing run |
+| 2.5 | S    | Drops inserted where the checker says; `@drop` methods called                                                                                                                          | the allocator's count stays zero across the differential tests             |
 
 ### Phase 3: strings and collections
 
