@@ -439,7 +439,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/underscore/16/input.js",
 			"swc minifier: fixture/projects/underscore/17/input.js",
 			"swc minifier: fixture/projects/underscore/8/input.js",
-			"swc minifier: fixture/projects/yui/10/input.js",
 			"swc minifier: fixture/projects/yui/13/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js",
 			"swc minifier: fixture/projects/yui/8/input.js",

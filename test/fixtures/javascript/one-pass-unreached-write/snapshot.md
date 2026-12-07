@@ -157,5 +157,5 @@ function afterReturn(){console.log(1)}function deadAnd(){console.log(void 0)}fun
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false}: code
 
 ```
-function afterReturn(){console.log(1)}function deadAnd(){console.log(void 0)}function deadBranch(){var a="kept";return 0?a="never":console.log(a),1?a:"never"}function keptTarget(){if(0)a++;return 3}function liveWrite(){var a=1;if(Math.random()<2)a=2;return a}afterReturn(),deadAnd(),console.log(deadBranch(),keptTarget(),liveWrite());
+function afterReturn(){console.log(1)}function deadAnd(){console.log(void 0)}function deadBranch(){var a="kept";return 0?a="never":console.log(a),1?a:"never"}function keptTarget(){return 0&&a++,3}function liveWrite(){var a=1;if(Math.random()<2)a=2;return a}afterReturn(),deadAnd(),console.log(deadBranch(),keptTarget(),liveWrite());
 ```

@@ -339,7 +339,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:83707411",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:a2352bc2",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:814e3fca",
-			"oxc minifier: peephole/minimize_conditions.rs:test_not_cond:aec2e3ef",
 			"oxc minifier: peephole/minimize_conditions.rs:test_not_cond:b935bd2a",
 			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan_remove_leading_not:0ced3207",
 			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan_remove_leading_not:65780d77",
@@ -481,8 +480,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc goes further than webpack on what terser's `reduce_vars` tests cover",
 		[
 			"terser compress: reduce_vars/inner_var_if",
-			"terser compress: reduce_vars/var_if",
-			"terser compress: reduce_vars/issue_639"
+			"terser compress: reduce_vars/var_if"
 		]
 	],
 	[
@@ -853,14 +851,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `labels` tests cover",
 		["terser compress: labels/labels_3", "terser compress: labels/labels_4"]
-	],
-	[
-		"oxc goes further than webpack on what terser's `issue-1482` tests cover",
-		[
-			"terser input: issue-1482/braces.js",
-			"terser input: issue-1482/default.js",
-			"terser input: issue-1482/input.js"
-		]
 	],
 	[
 		"oxc goes further than webpack on what swc's `fixture/pr` tests cover",

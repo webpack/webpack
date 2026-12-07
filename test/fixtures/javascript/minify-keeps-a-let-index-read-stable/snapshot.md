@@ -54,11 +54,11 @@ throws: The keyword 'let' is reserved (1:5)
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"}: code
 
 ```
-(let)[0];if(a)(let)[0]();b(),let[1],c?d():let[2];
+(let)[0];a&&let[0](),b(),let[1],c?d():let[2];
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"format":{"comments":false},"sourceType":"script"}: code
 
 ```
-(let)[0];if(a)(let)[0]();b(),let[1],c?d():let[2];
+(let)[0];a&&let[0](),b(),let[1],c?d():let[2];
 ```

@@ -89,17 +89,17 @@ var a=1;for(var v of[]){console.log("x");if(true){console.log("y");if(a++)consol
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=1;for(var v of[]){console.log("x"),console.log("y");if(a++)console.log("z")}for(;a>5;){console.log("w"),console.log("v"),a--;if(a)console.log("u")}console.log("end",a);
+var a=1;for(var v of[])console.log("x"),console.log("y"),a++&&console.log("z");for(;a>5;)console.log("w"),console.log("v"),a--,a&&console.log("u");console.log("end",a);
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false},"mangle":false}: code
 
 ```
-var a=1;for(var v of[]){console.log("x"),console.log("y");if(a++)console.log("z")}for(;a>5;){console.log("w"),console.log("v"),a--;if(a)console.log("u")}console.log("end",a);
+var a=1;for(var v of[])console.log("x"),console.log("y"),a++&&console.log("z");for(;a>5;)console.log("w"),console.log("v"),a--,a&&console.log("u");console.log("end",a);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true}: code
 
 ```
-var a=1;for(var v of[]){console.log("x"),console.log("y");if(a++)console.log("z")}for(;a>5;){console.log("w"),console.log("v"),a--;if(a)console.log("u")}console.log("end",a);
+var a=1;for(var v of[])console.log("x"),console.log("y"),a++&&console.log("z");for(;a>5;)console.log("w"),console.log("v"),a--,a&&console.log("u");console.log("end",a);
 ```
