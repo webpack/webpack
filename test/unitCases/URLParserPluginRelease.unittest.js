@@ -15,9 +15,11 @@ const path = require("path");
 const collected = async (ref) => {
 	for (let round = 0; round < 10; round++) {
 		// A `WeakRef` keeps its target alive until the job that made or read it ends.
-		await new Promise((resolve) => {
-			setImmediate(resolve);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setImmediate(resolve);
+			})
+		);
 		/** @type {() => void} */ (global.gc)();
 		if (ref.deref() === undefined) return true;
 	}
@@ -36,24 +38,26 @@ describe("URLParserPlugin", () => {
 
 		/** @type {WeakRef<Compilation> | undefined} */
 		let ref;
-		await new Promise((resolve, reject) => {
-			const compiler = webpack({
-				mode: "development",
-				devtool: false,
-				context: directory,
-				entry: "./index.js",
-				output: { path: path.join(directory, "dist") },
-				infrastructureLogging: { level: "none" }
-			});
-			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
-				ref = new WeakRef(compilation);
-			});
-			compiler.run((err) => {
-				compiler.close((closeErr) =>
-					err || closeErr ? reject(err || closeErr) : resolve(undefined)
-				);
-			});
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				const compiler = webpack({
+					mode: "development",
+					devtool: false,
+					context: directory,
+					entry: "./index.js",
+					output: { path: path.join(directory, "dist") },
+					infrastructureLogging: { level: "none" }
+				});
+				compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+					ref = new WeakRef(compilation);
+				});
+				compiler.run((err) => {
+					compiler.close((closeErr) =>
+						err || closeErr ? reject(err || closeErr) : resolve()
+					);
+				});
+			})
+		);
 		fs.rmSync(directory, { recursive: true, force: true });
 		expect(await collected(/** @type {WeakRef<Compilation>} */ (ref))).toBe(
 			true
