@@ -726,6 +726,51 @@ describe("WorkerPool", () => {
 			);
 		});
 
+		it.each([false, true])(
+			"runs worker calls again when a build reopens the compiler after close (threads: %s)",
+			async (threads) => {
+				const webpack = require("../../lib/webpack");
+				const compiler = webpack({
+					entry: "data:text/javascript,1",
+					experiments: { threads }
+				});
+				/** @type {number[]} */
+				const results = [];
+				compiler.hooks.make.tapPromise("Test", async () => {
+					const worker =
+						/** @type {import("../../lib/worker/Worker")<{ add: (a: number, b: number) => number }>} */ (
+							compiler.worker(TARGET)
+						);
+					results.push(await worker.run({ method: "add", args: [1, 2] }));
+				});
+				/** @returns {Promise<void>} settled once the build finished */
+				const run = () =>
+					new Promise((resolve, reject) => {
+						compiler.run((err, stats) => {
+							if (err) return reject(err);
+							const errors = /** @type {import("../../lib/stats/Stats")} */ (
+								stats
+							).toJson({ all: false, errors: true }).errors;
+							if (errors && errors.length > 0) {
+								return reject(new Error(errors[0].message));
+							}
+							resolve();
+						});
+					});
+				/** @returns {Promise<void>} settled once the compiler closed */
+				const close = () =>
+					new Promise((resolve, reject) => {
+						compiler.close((err) => (err ? reject(err) : resolve()));
+					});
+
+				await run();
+				await close();
+				await run();
+				await close();
+				expect(results).toEqual([3, 3]);
+			}
+		);
+
 		it("keeps the factory after close and refuses new work", async () => {
 			const webpack = require("../../lib/webpack");
 			const compiler = webpack({
