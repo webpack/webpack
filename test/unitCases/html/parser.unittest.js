@@ -210,6 +210,53 @@ describe("parseHtml — SourceProcessor", () => {
 		expect(refused).toBeGreaterThan(1);
 		last.release();
 	});
+
+	it("refuses to take or lend a tree while a parse reports its errors", () => {
+		const {
+			readParsedTree,
+			takeParsedTree
+		} = require("../../../lib/html/syntax-parser");
+		const source = fixture(
+			"html",
+			"parse-html-parse-error-forwards-the-option-to-the-tokenizer"
+		);
+		parseHtmlRefs(source);
+		const tree = /** @type {HtmlTree} */ (takeParsedTree());
+		let refused = 0;
+		parseHtmlRefs(source, 0, {
+			parseError: () => {
+				for (const call of [
+					() => takeParsedTree(),
+					() => readParsedTree(tree)
+				]) {
+					try {
+						call();
+					} catch {
+						refused++;
+					}
+				}
+			}
+		});
+		expect(refused).toBeGreaterThan(1);
+		expect(takeParsedTree()).not.toBeNull();
+		tree.release();
+	});
+
+	it("drops an XML document's entity text once its tree is released", () => {
+		const { takeParsedTree } = require("../../../lib/html/syntax-parser");
+		parseHtmlRefs(
+			fixture("xml", "invariants-extra-internal-subset-and-entities"),
+			0,
+			{ xml: true }
+		);
+		const tree = /** @type {HtmlTree} */ (takeParsedTree());
+		const parser = /** @type {NonNullable<HtmlTree["_parser"]>} */ (
+			tree._parser
+		);
+		expect(parser._xmlEntities).not.toBeNull();
+		tree.release();
+		expect(parser._xmlEntities).toBeNull();
+	});
 });
 
 // The `skip` options only reduce output: tree construction and quirks detection
@@ -874,7 +921,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		const alone = run(false);
 		const tried = run(true);
 		expect(tried.errors).toEqual([
-			"html syntax: parseHtml was called during an HTML process run; nest the work with a SourceProcessor process instead"
+			"html syntax: parseHtml was called during an HTML parse or process run; nest the work with a SourceProcessor process instead"
 		]);
 		expect(tried.seen).toEqual(alone.seen);
 		// Outside a run it parses as ever.

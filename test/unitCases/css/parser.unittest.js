@@ -122,6 +122,37 @@ describe("CssSyntax — parser entry points", () => {
 		expect(takeParsedTree()).not.toBeNull();
 	});
 
+	it("refuses to take or lend a tree while a parse reports its errors", () => {
+		const declared = fixture(
+			"css",
+			"css-syntax-parser-entry-points-accepts-a-pre-built-token-stream-as-input"
+		);
+		parseAStylesheet(declared);
+		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
+		let refused = 0;
+		parseAStylesheet(
+			fixture("css", "css-syntax-parse-error-callback-reports-a-b-open"),
+			0,
+			{
+				parseError: () => {
+					for (const call of [
+						() => takeParsedTree(),
+						() => readParsedTree(tree)
+					]) {
+						try {
+							call();
+						} catch {
+							refused++;
+						}
+					}
+				}
+			}
+		);
+		expect(refused).toBeGreaterThan(1);
+		expect(takeParsedTree()).not.toBeNull();
+		tree.release();
+	});
+
 	it("refuses to take or lend a tree during a run", () => {
 		const declared = fixture(
 			"css",
