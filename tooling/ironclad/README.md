@@ -126,8 +126,17 @@ So `/** @mut */ const b = a;` may write what `a` cannot, as `let mut b = a;`
 does. `const b = a;` and `b = a;` **move** `a`'s value, as
 Rust's `let b = a;` does: reading `a` afterwards is a use after move, until `a`
 is given a value of its own again; `x.f = a;` moves it into the field, and
-`f(a)` into `f` when `f` takes that parameter by value — a built-in such as
-`Array.prototype.push` is not instrumented, so it takes nothing.
+`f(a)` into `f` when `f` takes that parameter by value. A collection owns what
+it keeps, as `Vec::push`, `HashSet::insert` and `HashMap::insert` do:
+`list.push(a)`, `unshift`, `splice`'s new items, `set.add(a)` and
+`map.set(key, a)` move `a` when the receiver is an `Array`, `Set` or `Map`; a
+key stays its caller's, and any other class's method of that name decides by
+its own JSDoc. A move by `b = a` or `x.f = a` is checked on every path, as
+rustc does: a use it reaches, in the same function, not on another side of a
+branch, before any `return` or `throw` ends its path and before `a` is given a
+new value, is E0382 whether that path ran or not — for a binding holding an
+object, from `{…}`, `[…]` or `new`, or by its JSDoc type; a `@template` one
+may be anything, and `@shared` clones.
 `const b = x.f;` moves `f` out of `x`: `x.f` and `x` itself are then unusable,
 `x.g` is not, and `x.f = …` fills it again — Rust's partial move. Out of `this`
 or a borrowed `x` nothing may move (Rust's E0507); `/** @b */ const b = x.f;`

@@ -614,6 +614,9 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Set<number>} arguments where each identifier passed as a call's argument starts
  * @property {Map<number, BorrowDeclaration>} borrowDeclarations each `const b = x.path` marked `@b`, and each `b = f(x)`, by where `b` starts
  * @property {[number, number][]} loops where each loop starts and ends
+ * @property {[number, number, number, number][]} arms each branch arm, `[group, arm, start, end]`: an `if`'s or `?:`'s two sides, a `switch`'s cases
+ * @property {[number, number][]} exits where each `return` and `throw` starts and ends
+ * @property {[number, number][]} functions where each function starts and ends
  * @property {Map<number, number>} blockEnds where each node that can open a scope ends, by where it starts
  * @property {Map<number, number[]>} thisExpressions where each `this` starts, by the method it belongs to
  * @property {Map<number, string>} callbacks each function passed straight to a built-in callback method, to that call's range
@@ -683,6 +686,7 @@ const scopesOf = (scope, scopes = []) => {
  * @param {ProgramFacts} facts what the first pass read off the tree
  * @param {string} file name to report bindings under
  * @param {Map<Variable, [number, number][]>} movedIntoClosures each binding a `move` closure captures, with where those closures are
+ * @param {string} filename its absolute path, which the JSDoc types it imports resolve from
  * @returns {{ byReference: Map<number, number>, moves: MoveRoles, byMutable: Map<number, number> }} reference offset to binding id, where values move, and reference offset to each `@mut` binding whose need for it only a run tells
  */
 const resolveBindings = (
@@ -691,7 +695,8 @@ const resolveBindings = (
 	analysis,
 	facts,
 	file,
-	movedIntoClosures
+	movedIntoClosures,
+	filename
 ) => {
 	const { declared, writes, loopUpdates, contracts, moveSources } = facts;
 	const passed = facts.arguments;
@@ -769,6 +774,160 @@ const resolveBindings = (
 			fieldBases.set(source.baseStart, [key, source]);
 		}
 	}
+	/** @type {Set<string> | undefined} */
+	let templates;
+	/**
+	 * @returns {Set<string>} every type parameter a `@template` in the file names
+	 */
+	const templateNames = () => {
+		if (templates === undefined) {
+			templates = new Set();
+			for (const comment of comments) {
+				const regexp =
+					/@template\s+(?:\{[^}]*\}\s*)?([A-Za-z_$][\w$]*(?:\s*,\s*[A-Za-z_$][\w$]*)*)/g;
+				for (
+					let match = regexp.exec(comment.value);
+					match !== null;
+					match = regexp.exec(comment.value)
+				) {
+					for (const name of match[1].split(",")) templates.add(name.trim());
+				}
+			}
+		}
+		return templates;
+	};
+	/**
+	 * @param {number} position an offset
+	 * @returns {number} where the innermost function holding it starts, `-1` at the top level
+	 */
+	const functionOf = (position) => {
+		let found = -1;
+		let size = Infinity;
+		for (const [start, end] of facts.functions) {
+			if (start <= position && position < end && end - start < size) {
+				found = start;
+				size = end - start;
+			}
+		}
+		return found;
+	};
+	/**
+	 * @param {number} position an offset
+	 * @returns {string[]} each branch arm holding it, as `group:arm`
+	 */
+	const armsOf = (position) =>
+		facts.arms
+			.filter(([, , start, end]) => start <= position && position < end)
+			.map(([group, arm]) => `${group}:${arm}`);
+	/**
+	 * @param {number} from where a value moves
+	 * @param {number} to a later offset in the same function
+	 * @returns {boolean} whether a `return` or `throw` the move always reaches ends its path before `to`
+	 */
+	const cutBetween = (from, to) => {
+		const fromArms = new Set(armsOf(from));
+		const home = functionOf(from);
+		// A `return` or `throw` holding the use runs the use first.
+		return facts.exits.some(
+			([start, end]) =>
+				start > from &&
+				end <= to &&
+				functionOf(start) === home &&
+				armsOf(start).every((arm) => fromArms.has(arm))
+		);
+	};
+	/**
+	 * @param {number} a an offset
+	 * @param {number} b another
+	 * @returns {boolean} whether they sit on different sides of one branch
+	 */
+	const exclusive = (a, b) => {
+		const armsOfA = armsOf(a);
+		return armsOf(b).some((armOfB) => {
+			const group = armOfB.slice(0, armOfB.indexOf(":"));
+			return armsOfA.some(
+				(armOfA) => armOfA !== armOfB && armOfA.startsWith(`${group}:`)
+			);
+		});
+	};
+	/**
+	 * @param {Variable} variable a binding
+	 * @param {Declared} declaration how it is declared
+	 * @returns {boolean} whether it holds an object, which moves, rather than a value Rust copies
+	 */
+	const holdsObject = (variable, declaration) => {
+		if (declaration.kind === "variable" && declaration.init !== null) {
+			return /^(?:\{|\[|new\s)/.test(
+				code.slice(declaration.init, declaration.init + 4)
+			);
+		}
+		const type = facts.declaredTypes.get(variable.identifiers[0].start);
+		if (type === undefined) return false;
+		const members = types.members(type, filename);
+		// a `@template` type may be anything, a function or a number included
+		if (members.some((member) => templateNames().has(member))) return false;
+		return members.every(
+			(member) =>
+				member === "undefined" ||
+				member === "null" ||
+				(!COPY_TYPES.has(member) &&
+					!/^(?:["'`\d-]|true$|false$|\()/.test(member) &&
+					!member.includes("=>"))
+		);
+	};
+	/**
+	 * Rust's move check covers every path: a value moved by `b = a` or
+	 * `x.f = a`, then used on a path the move reaches, without a new value in
+	 * between, is E0382 whether that path ran or not.
+	 * @param {Variable} variable a binding
+	 * @param {Declared} declaration how it is declared
+	 * @returns {{ line: number, column: number, destination: string } | null} the first use a move reaches
+	 */
+	const staticUseAfterMove = (variable, declaration) => {
+		if (!holdsObject(variable, declaration)) return null;
+		// `@shared` is Rust's `Rc`: handing it on clones it.
+		const annotation =
+			declaration.kind === "variable"
+				? annotationAt(code, comments, declaration.declaration)
+				: null;
+		if (annotation && annotation.declared === "shared") return null;
+		const home = variable.scope.variableScope;
+		const own = variable.references.filter(
+			(reference) => reference.from.variableScope === home
+		);
+		const starts = own.map((reference) => reference.identifier.start);
+		const writeStarts = starts.filter(
+			(start) => writes.has(start) && !moveSources.has(start)
+		);
+		const declaredAt = variable.identifiers[0].start;
+		for (const from of starts) {
+			const destination = moveSources.get(from);
+			if (destination === undefined) continue;
+			for (const to of starts) {
+				if (to === from || moveSources.has(to) || writes.has(to)) continue;
+				let reached = false;
+				if (to > from) {
+					reached =
+						!exclusive(from, to) &&
+						!cutBetween(from, to) &&
+						writeStarts.every((write) => !(write > from && write < to));
+				} else {
+					// moved on one turn of a loop, used again on the next
+					const loop = facts.loops.find(
+						([start, end]) => start <= to && from < end && declaredAt < start
+					);
+					reached =
+						loop !== undefined &&
+						!cutBetween(from, loop[1]) &&
+						writeStarts.every(
+							(write) => !(write >= loop[0] && write < loop[1])
+						);
+				}
+				if (reached) return { ...locate(to), destination };
+			}
+		}
+		return null;
+	};
 	for (const scope of scopesOf(analysis.globalScope)) {
 		for (const variable of scope.variables) {
 			if (variable.identifiers.length === 0) continue;
@@ -824,6 +983,8 @@ const resolveBindings = (
 						moves.uses.set(start, id);
 					}
 				}
+				const after = staticUseAfterMove(variable, declaration);
+				if (after !== null) runtime.defineStaticMove(id, after);
 			}
 
 			// The binding itself: written only with `@mut`, as Rust's `let mut`.
@@ -1523,6 +1684,67 @@ const reportMisplacedMarkers = (code, comments, anchors, file) => {
 	}
 };
 
+// JSDoc types whose values Rust copies rather than moves.
+const COPY_TYPES = new Set([
+	"string",
+	"number",
+	"boolean",
+	"bigint",
+	"symbol",
+	"any",
+	"unknown",
+	"*",
+	"EXPECTED_ANY",
+	"Function",
+	"EXPECTED_FUNCTION"
+]);
+
+/**
+ * What a collection keeps of the arguments its methods take, Rust's
+ * `Vec::push`, `HashSet::insert` and `HashMap::insert`.
+ * @param {string} method the method called
+ * @param {number} index which argument
+ * @param {number} count how many it is given
+ * @returns {boolean} whether that argument is kept; a `set`'s key stays its caller's
+ */
+const keepsArgument = (method, index, count) => {
+	switch (method) {
+		case "push":
+		case "unshift":
+			return true;
+		case "splice":
+			return index >= 2;
+		case "add":
+			return index === 0;
+		case "set":
+			return count === 2 && index === 1;
+		default:
+			return false;
+	}
+};
+
+/**
+ * @param {JavascriptPath} site path at an identifier
+ * @param {number} identifier the identifier
+ * @returns {string | undefined} the method, when it is an argument a collection's method keeps
+ */
+const storingMethod = (site, identifier) => {
+	const call = site.parent;
+	if (call === null || site.type(call) !== NodeType.CallExpression) return;
+	const args = listOf(site, call, Field.arguments);
+	const index = args.indexOf(identifier);
+	if (index === -1) return;
+	const callee = child(site, call, Field.callee);
+	if (
+		site.type(callee) !== NodeType.MemberExpression ||
+		site.flag(Flag.computed, callee)
+	) {
+		return;
+	}
+	const method = site.name(child(site, callee, Field.property));
+	return keepsArgument(method, index, args.length) ? method : undefined;
+};
+
 /**
  * @param {string} file the file being instrumented
  * @param {unknown} err what was thrown
@@ -1572,6 +1794,9 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		arguments: new Set(),
 		borrowDeclarations: new Map(),
 		loops: [],
+		arms: [],
+		exits: [],
+		functions: [],
 		blockEnds: new Map(),
 		thisExpressions: new Map(),
 		callbacks: new Map(),
@@ -1720,6 +1945,18 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		const base = baseOf(site, target);
 		if (site.type(base) === NodeType.Identifier) {
 			facts.writtenThrough.add(site.start(base));
+		}
+	};
+	/**
+	 * @param {JavascriptPath} site path at an `if` or a `?:`
+	 * @param {number[]} fields the fields holding its sides
+	 */
+	const recordArms = (site, fields) => {
+		for (const [arm, field] of fields.entries()) {
+			const side = child(site, site.node, field);
+			if (side !== 0) {
+				facts.arms.push([site.start(), arm, site.start(side), site.end(side)]);
+			}
 		}
 	};
 	/**
@@ -1986,16 +2223,19 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				},
 				[NodeType.FunctionDeclaration]: (site) => {
 					recordBlock(site);
+					facts.functions.push([site.start(), site.end()]);
 					readFunction(site);
 				},
 				[NodeType.FunctionExpression]: (site) => {
 					recordBlock(site);
+					facts.functions.push([site.start(), site.end()]);
 					readFunction(site);
 				},
 				[NodeType.CallExpression]: readArguments,
 				[NodeType.NewExpression]: readArguments,
 				[NodeType.ArrowFunctionExpression]: (site) => {
 					recordBlock(site);
+					facts.functions.push([site.start(), site.end()]);
 					readFunction(site);
 				},
 				// `const b = a`, `b = a` and `x.f = a` move `a`'s value; `const b = x.f`
@@ -2204,12 +2444,34 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 						}
 					}
 				},
+				// What the static move check needs of the control flow: the branches
+				// a value takes one side of, and where a path ends.
+				[NodeType.IfStatement]: (site) => {
+					recordArms(site, [Field.consequent, Field.alternate]);
+				},
+				[NodeType.ConditionalExpression]: (site) => {
+					recordArms(site, [Field.consequent, Field.alternate]);
+				},
+				[NodeType.ReturnStatement]: (site) => {
+					facts.exits.push([site.start(), site.end()]);
+				},
+				[NodeType.ThrowStatement]: (site) => {
+					facts.exits.push([site.start(), site.end()]);
+				},
 				[NodeType.WhileStatement]: recordLoop,
 				[NodeType.DoWhileStatement]: recordLoop,
 				[NodeType.BlockStatement]: recordBlock,
 				[NodeType.SwitchStatement]: (site) => {
 					recordBlock(site);
 					const cases = listOf(site, site.node, Field.cases);
+					for (const [arm, switchCase] of cases.entries()) {
+						facts.arms.push([
+							site.start(),
+							arm,
+							site.start(switchCase),
+							site.end(switchCase)
+						]);
+					}
 					if (
 						site.type(child(site, site.node, Field.discriminant)) ===
 							NodeType.Identifier &&
@@ -2308,7 +2570,8 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			/** @type {ScopeAnalysis} */ (analysis),
 			facts,
 			file,
-			movedIntoClosures
+			movedIntoClosures,
+			filename
 		));
 		unassigned = resolveUnassigned(
 			code,
@@ -3793,6 +4056,11 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			} else if (passes !== undefined) {
 				open = "pass";
 				after = `, ${passes}))`;
+				const method = storingMethod(site, identifier);
+				if (method !== undefined) {
+					open = `into(${RUNTIME_GLOBAL}.pass`;
+					after = `, ${passes}), ${passes}, ${JSON.stringify(method)}))`;
+				}
 			} else {
 				const { segments, write } = memberUse(site);
 				after = `, ${use}, ${JSON.stringify(segments.join("."))}, ${write}))`;

@@ -1162,6 +1162,15 @@ const sharedReceivers = [];
  * @property {number} moves values moved out of it
  * @property {number} usesAfterMove reads, and moves, of a value it no longer owns
  * @property {Set<string>} destinations the bindings its values moved to
+ * @property {StaticUse | null} staticUse the first use a move reaches on some path, read off the source
+ */
+
+/**
+ * A use of a moved binding the source shows a move reaching, run or not.
+ * @typedef {object} StaticUse
+ * @property {number} line 1-based line of the use
+ * @property {number} column 1-based column of the use
+ * @property {string} destination where the value moved
  */
 
 /** @type {Movable[]} */
@@ -1187,9 +1196,19 @@ const defineMovable = (descriptor) => {
 		name: descriptor.name,
 		moves: 0,
 		usesAfterMove: 0,
-		destinations: new Set()
+		destinations: new Set(),
+		staticUse: null
 	});
 	return movables.length - 1;
+};
+
+/**
+ * @param {number} id the binding, as `defineMovable` returned it
+ * @param {StaticUse} use the first use a move reaches on some path
+ * @returns {void}
+ */
+const defineStaticMove = (id, use) => {
+	movables[id].staticUse = use;
 };
 
 /**
@@ -1270,6 +1289,55 @@ const moveOut = (value, id, destination) => {
 const pass = (value, id) => {
 	use(value, id);
 	if (isMoved(value)) callArguments.push({ value, id, kind: "pass", what: "" });
+	return value;
+};
+
+// The methods of each collection that keep the argument they are given.
+/** @type {Record<"array" | "map" | "set", Set<string>>} */
+const STORING_METHODS = {
+	array: new Set(["push", "unshift", "splice"]),
+	map: new Set(["set"]),
+	set: new Set(["add"])
+};
+
+/**
+ * `list.push(a)`, `set.add(a)`, `map.set(key, a)`: a collection owns what it
+ * keeps, as Rust's `Vec::push` does, so `a`'s value moves into it. A method of
+ * anything else is left to the callee, as `take` settles it.
+ * @template T
+ * @param {T} value what `a` holds, already passed
+ * @param {number} id the binding `a`
+ * @param {string} method the method it is handed to
+ * @returns {T} `value` itself
+ */
+const into = (value, id, method) => {
+	if (!isMoved(value)) return value;
+	let receiver;
+	for (let index = callArguments.length - 1; index >= 0; index--) {
+		const { kind } = callArguments[index];
+		if (kind === "receiver" || kind === "mutableReceiver") {
+			receiver = callArguments[index];
+			break;
+		}
+	}
+	if (receiver === undefined || receiver.what !== method) return value;
+	const target = unwrap(receiver.value);
+	const kind = Array.isArray(target) ? "array" : lendKind(target);
+	if (kind !== "array" && kind !== "map" && kind !== "set") return value;
+	if (!STORING_METHODS[kind].has(method)) return value;
+	for (let index = callArguments.length - 1; index >= 0; index--) {
+		const entry = callArguments[index];
+		if (entry.kind !== "pass" || entry.value !== value) continue;
+		callArguments.splice(index, 1);
+		break;
+	}
+	const object = /** @type {EXPECTED_OBJECT} */ (
+		/** @type {unknown} */ (value)
+	);
+	movables[id].moves++;
+	const description = `its value moved into \`${method}\``;
+	owners.set(object, description);
+	movedInto.set(object, description);
 	return value;
 };
 
@@ -3237,7 +3305,8 @@ const violations = (baseline, stage) => {
 		}
 		for (const [id, movable] of movables.entries()) {
 			const uses = movable.usesAfterMove - (baseline.usesAfterMove[id] || 0);
-			if (uses > 0) {
+			// What no run caught the source still shows, as Rust checks every path.
+			if (uses > 0 || (movable.usesAfterMove === 0 && movable.staticUse)) {
 				found.push({
 					site: null,
 					binding: null,
@@ -4159,11 +4228,17 @@ const describeViolation = ({
 		}\` — as Rust's \`&${fieldMove.text.replace(/^this\./, "self.")}\``;
 	}
 	if (movable) {
+		const advice =
+			"a moved value cannot be used — use its new owner, or borrow with `/** @b */` instead of moving";
+		if (objects === 0 && movable.staticUse) {
+			const { line, column, destination } = movable.staticUse;
+			return `\`${movable.name}\` is used at ${line}:${column} after its value moved to \`${destination}\`, on a path no run reached; ${advice}`;
+		}
 		const what = [...movable.destinations].join("; ");
 		return `\`${movable.name}\` was used ${plural(
 			objects,
 			"time"
-		)} after ${what}; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving`;
+		)} after ${what}; ${advice}`;
 	}
 	if (binding) return describeBinding(binding, rule, objects);
 	if (loan) {
@@ -4513,6 +4588,7 @@ module.exports = {
 	defineReturn,
 	defineSite,
 	defineSource,
+	defineStaticMove,
 	defineUnassigned,
 	defineUnsafe,
 	dropRan,
@@ -4525,6 +4601,7 @@ module.exports = {
 	formatProblems,
 	frame,
 	initialized,
+	into,
 	isCell,
 	isStaticMut,
 	isWarning,
