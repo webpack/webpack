@@ -450,21 +450,24 @@ const buildTwice = async (testDirectory, outputDirectory, name) => {
 		all.push(new WeakRef(each));
 		each.hooks.thisCompilation.tap("LeakConfigCases", track);
 	}
-	await run(compiler);
-	previous.push(...current.splice(0));
-	await run(compiler);
-	// a rebuild must free the build before it while the compiler is still open
-	const heldPrevious = await collect(previous);
-	if (heldPrevious > 0) snapshot(`${name}-rebuild`);
-	await close(compiler);
-	return { heldPrevious, all };
+	try {
+		await run(compiler);
+		previous.push(...current.splice(0));
+		await run(compiler);
+		// a rebuild must free the build before it while the compiler is still open
+		const heldPrevious = await collect(previous);
+		if (heldPrevious > 0) snapshot(`${name}-rebuild`);
+		return { heldPrevious, all };
+	} finally {
+		await close(compiler);
+	}
 };
 
 /**
  * @param {string} testDirectory the case
  * @param {string} outputDirectory where it emits
  * @param {string} name `category/name`, for its heap snapshot
- * @returns {Promise<number>} how many compilers and compilations it left alive
+ * @returns {Promise<{ heldPrevious: number, alive: number }>} how many of the first build's compilations the rebuild kept, and how many compilers and compilations outlived closing
  */
 const leaked = async (testDirectory, outputDirectory, name) => {
 	rimraf.sync(outputDirectory);
@@ -475,7 +478,7 @@ const leaked = async (testDirectory, outputDirectory, name) => {
 	);
 	const alive = await collect(all);
 	if (alive > 0) snapshot(name);
-	return heldPrevious + alive;
+	return { heldPrevious, alive };
 };
 
 describe("LeakConfigCases", () => {
@@ -523,7 +526,10 @@ describe("LeakConfigCases", () => {
 						? `${testName} frees every compiler and compilation`
 						: `${testName} leaks: ${known}`,
 					async () => {
-						expect(await leaked(testDirectory, outputDirectory, name)).toBe(0);
+						expect(await leaked(testDirectory, outputDirectory, name)).toEqual({
+							heldPrevious: 0,
+							alive: 0
+						});
 					},
 					120000
 				);
