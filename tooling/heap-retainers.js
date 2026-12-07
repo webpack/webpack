@@ -101,30 +101,40 @@ const retainers = (heap, target, count) => {
 	 * @returns {void}
 	 */
 	const follow = (from, edge) => {
-		const to = edges[edge * edgeFieldCount + toField] / nodeFieldCount;
-		if (reached[to]) return;
-		const { key, table } = ephemeronOf(edge);
-		for (const needed of [key, table]) {
-			if (needed !== undefined && !reached[needed]) {
+		// a node reached releases the entries waiting on it at once; a list, not
+		// recursion, as chains run long
+		const pending = [{ from, edge }];
+		while (pending.length > 0) {
+			const current = /** @type {{ from: number, edge: number }} */ (
+				pending.pop()
+			);
+			const to =
+				edges[current.edge * edgeFieldCount + toField] / nodeFieldCount;
+			if (reached[to]) continue;
+			const { key, table } = ephemeronOf(current.edge);
+			const needed = [key, table].find(
+				(node) => node !== undefined && !reached[node]
+			);
+			if (needed !== undefined) {
 				const list = waiting.get(needed) || [];
-				list.push({ from, edge });
+				list.push(current);
 				waiting.set(needed, list);
-				return;
+				continue;
+			}
+			reached[to] = 1;
+			parent[to] = current.from;
+			parentEdge[to] = current.edge;
+			next.push(to);
+			const released = waiting.get(to);
+			if (released !== undefined) {
+				waiting.delete(to);
+				pending.push(...released);
 			}
 		}
-		reached[to] = 1;
-		parent[to] = from;
-		parentEdge[to] = edge;
-		next.push(to);
 	};
 	while (queue.length > 0) {
 		next = [];
 		for (const node of queue) {
-			const released = waiting.get(node);
-			if (released !== undefined) {
-				waiting.delete(node);
-				for (const { from, edge } of released) follow(from, edge);
-			}
 			for (let edge = firstEdge[node]; edge < firstEdge[node + 1]; edge++) {
 				if (isStrong(edge)) follow(node, edge);
 			}

@@ -194,27 +194,36 @@ const watchSteps = async (
 	/**
 	 * @param {number} before builds started before the step
 	 * @param {number} timeout how long to wait for a build to start
-	 * @returns {Promise<boolean>} whether a build started and every build since ended
+	 * @returns {Promise<boolean>} whether a build started, every build since ended and none followed; false when none started in time
 	 */
 	const settled = async (before, timeout) => {
-		const limit = Date.now() + timeout;
-		while (Date.now() < limit) {
-			if (
-				builds.started > before &&
+		const startLimit = Date.now() + timeout;
+		// a build that started gets `BUILD_TIMEOUT` more to end before the case fails
+		const buildLimit = startLimit + BUILD_TIMEOUT;
+		for (;;) {
+			const now = Date.now();
+			if (builds.started === before) {
+				if (now >= startLimit) return false;
+			} else if (
 				builds.started === builds.finished &&
-				Date.now() - builds.changed >= SETTLE_DELAY
+				now - builds.changed >= SETTLE_DELAY
 			) {
 				return true;
+			} else if (now >= buildLimit) {
+				throw new Error(`A build did not end within ${BUILD_TIMEOUT}ms`);
 			}
 			await delay(10);
 		}
-		return builds.started > before;
 	};
 
 	try {
 		// a hook that throws ends the build, the case's subject in some steps
 		const watching = compiler.watch({ aggregateTimeout: 50 }, () => {});
-		await settled(0, BUILD_TIMEOUT);
+		if (!(await settled(0, BUILD_TIMEOUT))) {
+			throw new Error(
+				`The first build did not start within ${BUILD_TIMEOUT}ms`
+			);
+		}
 		for (const step of steps.slice(1)) {
 			await delay(STEP_DELAY);
 			/** @type {{ step: string | undefined }} */ (currentWatchStep).step =
@@ -224,7 +233,9 @@ const watchSteps = async (
 			// a step the watcher misses, or one changing nothing watched, still rebuilds
 			if (!(await settled(before, EVENT_TIMEOUT))) {
 				watching.invalidate();
-				await settled(before, BUILD_TIMEOUT);
+				if (!(await settled(before, BUILD_TIMEOUT))) {
+					throw new Error(`Step ${step} started no build`);
+				}
 			}
 		}
 		// the watching may keep each child's last build, and nothing before it
