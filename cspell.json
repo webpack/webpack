@@ -44,6 +44,7 @@
     "bgsound",
     "bigint",
     "bindgen",
+    "binaryen",
     "Biró",
     "bitfield",
     "bomfile",
