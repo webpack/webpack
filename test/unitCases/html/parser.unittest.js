@@ -227,17 +227,22 @@ describe("parseHtml — SourceProcessor", () => {
 			parseError: () => {
 				for (const call of [
 					() => takeParsedTree(),
+					() => parseHtmlRefs(source),
+					() => new SourceProcessor().process(source),
 					() => readParsedTree(tree)
 				]) {
 					try {
 						call();
-					} catch {
+					} catch (err) {
+						expect(/** @type {Error} */ (err).message).toMatch(
+							/callback; call it once the parse returns$/
+						);
 						refused++;
 					}
 				}
 			}
 		});
-		expect(refused).toBeGreaterThan(1);
+		expect(refused).toBeGreaterThan(3);
 		expect(takeParsedTree()).not.toBeNull();
 		tree.release();
 	});
@@ -921,7 +926,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		const alone = run(false);
 		const tried = run(true);
 		expect(tried.errors).toEqual([
-			"html syntax: parseHtml was called during an HTML parse or process run; nest the work with a SourceProcessor process instead"
+			"html syntax: parseHtml was called during an HTML process run; nest the work with a SourceProcessor process instead"
 		]);
 		expect(tried.seen).toEqual(alone.seen);
 		// Outside a run it parses as ever.

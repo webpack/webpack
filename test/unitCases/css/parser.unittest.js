@@ -137,18 +137,27 @@ describe("CssSyntax — parser entry points", () => {
 				parseError: () => {
 					for (const call of [
 						() => takeParsedTree(),
+						// A nested parse is allowed; the outer one still holds the tree.
+						() => {
+							parseAStylesheet(declared);
+							takeParsedTree();
+						},
+						() => new SourceProcessor().process(declared),
 						() => readParsedTree(tree)
 					]) {
 						try {
 							call();
-						} catch {
+						} catch (err) {
+							expect(/** @type {Error} */ (err).message).toMatch(
+								/callback; call it once the parse returns$/
+							);
 							refused++;
 						}
 					}
 				}
 			}
 		);
-		expect(refused).toBeGreaterThan(1);
+		expect(refused).toBeGreaterThan(3);
 		expect(takeParsedTree()).not.toBeNull();
 		tree.release();
 	});

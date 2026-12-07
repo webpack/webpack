@@ -4905,7 +4905,7 @@ describe("SourceProcessor — a run inside a run", () => {
 		expect(tried.errors).toHaveLength(8);
 		for (const message of tried.errors) {
 			expect(message).toMatch(
-				/^css syntax: parseA\w+ was called during a CSS parse or process run; nest the work with a SourceProcessor process instead$/
+				/^css syntax: parseA\w+ was called during a CSS process run; nest the work with a SourceProcessor process instead$/
 			);
 		}
 		expect(tried.seen).toEqual(alone.seen);
