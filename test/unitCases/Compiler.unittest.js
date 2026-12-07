@@ -12,7 +12,9 @@ const deprecationTracking = require("../helpers/deprecationTracking");
 /** @import { Compiler, InputFileSystem, OutputFileSystem } from "../../" */
 
 /** @typedef {OutputFileSystem & IFs} MemoryOutputFileSystem */
-/** @typedef {(file: string, data: string | Buffer, callback: (err: NodeJS.ErrnoException | null) => void) => void} WriteFileCallback */
+/** @typedef {import("../../lib/fs/fs").NoParamCallback} NoParamCallback */
+/** @typedef {import("../../lib/fs/fs").PathOrFileDescriptor} PathOrFileDescriptor */
+/** @typedef {import("../../lib/fs/fs").WriteFileOptions} WriteFileOptions */
 
 /**
  * @param {IFs=} fs a memfs file system, a new empty one when omitted
@@ -333,26 +335,34 @@ describe("Compiler", () => {
 			plugins: [emitAssetWithFileAttributes({ immutable: true })]
 		});
 		const outputFileSystem = createFsFromVolume(new Volume());
-		const writeFile =
-			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-				/** @type {unknown} */ (outputFileSystem.writeFile)
-			);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...outputFileSystem,
-					/** @type {typeof writeFile} */
-					writeFile: (file, data, callback) => {
-						if (file !== "/directory/stamped.txt") {
-							return writeFile(file, data, callback);
-						}
-						// as a full disk does: part of it is written, then it fails
-						writeFile(file, "stamp", () => {
-							callback(new Error("no space left on device"));
-						});
-					}
-				})
-			);
+		/**
+		 * Writes the stamped file in part, then fails, as a full disk does.
+		 * @param {PathOrFileDescriptor} file the file
+		 * @param {string | NodeJS.ArrayBufferView} data its content
+		 * @param {WriteFileOptions | NoParamCallback} options options, or the callback
+		 * @param {NoParamCallback=} callback the callback, after options
+		 * @returns {void}
+		 */
+		const writeFile = (file, data, options, callback) => {
+			const done = typeof options === "function" ? options : callback;
+			if (done === undefined) throw new Error("no callback");
+			if (file !== "/directory/stamped.txt") {
+				return outputFileSystem.writeFile(file, data, (err) =>
+					done(err || null)
+				);
+			}
+			outputFileSystem.writeFile(file, "stamp", () => {
+				done(
+					Object.assign(new Error("no space left on device"), {
+						code: "ENOSPC"
+					})
+				);
+			});
+		};
+		compiler.outputFileSystem = {
+			...asOutputFileSystem(outputFileSystem),
+			writeFile
+		};
 		compiler.run((err) => {
 			expect(/** @type {Error} */ (err).message).toBe(
 				"no space left on device"
@@ -379,28 +389,11 @@ describe("Compiler", () => {
 		const volume = new Volume();
 		const outputFileSystem = createFsFromVolume(volume);
 		volume.fromJSON({ "/directory/stamped.txt": "stamped" });
-		const writeFile =
-			/** @type {(file: string, data: string | Buffer, callback: (err?: Error | null) => void) => void} */ (
-				/** @type {unknown} */ (outputFileSystem.writeFile)
-			);
-		compiler.outputFileSystem =
-			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ ({
-					...outputFileSystem,
-					/** @type {typeof writeFile} */
-					writeFile: (file, data, callback) => {
-						if (file !== "/directory/stamped.txt") {
-							return writeFile(file, data, callback);
-						}
-						// as a read-only file does: it fails before anything is written
-						callback(
-							Object.assign(new Error("permission denied"), { code: "EACCES" })
-						);
-					}
-				})
-			);
+		// a read-only file: the write fails before anything is written
+		outputFileSystem.chmodSync("/directory/stamped.txt", 0o444);
+		compiler.outputFileSystem = asOutputFileSystem(outputFileSystem);
 		compiler.run((err) => {
-			expect(/** @type {Error} */ (err).message).toBe("permission denied");
+			expect(/** @type {NodeJS.ErrnoException} */ (err).code).toBe("EACCES");
 			expect(
 				outputFileSystem.readFileSync("/directory/stamped.txt", "utf8")
 			).toBe("stamped");
