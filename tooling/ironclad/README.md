@@ -17,6 +17,17 @@ node tooling/ironclad/instrument.js --emit <file>     # just show the transform
 function, then collects and prints the table. `--include <dir>` widens which
 files are instrumented; it defaults to the entry's directory.
 
+## Compiling to WebAssembly
+
+`compile.js` is the start of a compiler from ironclad's subset to
+WebAssembly, with Binaryen as the backend. It reads a file with webpack's
+parser and, for now, accepts only a program with no statements; every other
+statement is refused with its location.
+
+```sh
+node tooling/ironclad/compile.js <file> -o <module.wasm>
+```
+
 ## What it reports
 
 Problems, one per line, the way ESLint prints them — exit code `1` when there

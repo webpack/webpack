@@ -3664,6 +3664,11 @@ binaryen@131.0.0-nightly.20260721:
   resolved "https://registry.yarnpkg.com/binaryen/-/binaryen-131.0.0-nightly.20260721.tgz#2c2a196a57e5995acd76d8b3b8b7d170935a39a3"
   integrity sha512-AAQIkhfbYXh4FBObwBrlO+5L+6Rp6OOMOjh6AdT0M+GLNLyrwKWgtW+EzmizNgx9CWDfTJPfDtKoZi62QESbtg==
 
+binaryen@^132.0.0:
+  version "132.0.0"
+  resolved "https://registry.yarnpkg.com/binaryen/-/binaryen-132.0.0.tgz#7d8e2d3a501bfc2d93e6e906c2460e551a84d927"
+  integrity sha512-4Usg7yEvwO3FMso3Oov6qkOOHSod1IEv+boKkh77kTljM+eNBouqCTbqWswGzbG+vDNO/b/v2C4gfEh1WgB9Lg==
+
 body-parser@^2.3.0:
   version "2.4.0"
   resolved "https://registry.yarnpkg.com/body-parser/-/body-parser-2.4.0.tgz#337a76249270f83e450ad385a9606ca3b4a75c06"
