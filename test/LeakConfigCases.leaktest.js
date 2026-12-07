@@ -238,8 +238,24 @@ const KNOWN_LEAKS = byCase([
 			"css/parse-errors",
 			"css/postcss-modules-plugins",
 			"css/pure-parser-options",
-			"css/webpack-ignore"
+			"css/webpack-ignore",
+			"errors/assign-to-namespace-import",
+			"loader-threads/emit-error",
+			"loader-threads/warning-index",
+			"parsing/import-meta-webpack-context-errors",
+			"parsing/import-options-side-effects",
+			"parsing/import-worker-entry-option-warning",
+			"parsing/no-estree-objects",
+			"parsing/strict-mode-module-output-bindings",
+			"parsing/strict-mode-module-output-future-defaults",
+			"parsing/strict-mode-module-output-semantics",
+			"parsing/strict-mode-module-output-severity",
+			"parsing/strict-mode-module-output-severity-error"
 		]
+	],
+	[
+		"ts-loader keeps the first build's loader context in its per-compiler instance",
+		["library/module-reexport-type", "require/cjs-and-mjs"]
 	],
 	[
 		"leaks only after other cases ran; cause not traced yet",
@@ -264,6 +280,7 @@ const SKIPPED = byCase([
 			"concatenate-modules/commonjs-wrapped-new-expression-output-module",
 			"concatenate-modules/commonjs-wrapped-reference-asi-position",
 			"concatenate-modules/commonjs-wrapped-strict-esm-new-expression",
+			"externals/side-effects-library-types",
 			"lazy-barrel/import-and-reexport-order",
 			"lazy-barrel/nested-default-reexport",
 			"lazy-barrel/resolved-group-resend",
@@ -292,8 +309,18 @@ const SKIPPED = byCase([
 		["chunk-graph/available-modules"]
 	],
 	[
-		"reads a manifest an earlier `dll-plugin` case writes",
-		["dll-plugin/3-use-dll-with-hashid"]
+		"reads a manifest another case writes, which may run on another shard",
+		[
+			"dll-plugin-entry/1-use-dll",
+			"dll-plugin-entry/2-error-non-entry",
+			"dll-plugin-side-effects/1-use-dll",
+			"dll-plugin/1-issue-10475",
+			"dll-plugin/1-use-dll",
+			"dll-plugin/2-use-dll-without-scope",
+			"dll-plugin/3-use-dll-with-hashid",
+			"dll-plugin/4-use-dll-with-contenthash",
+			"dll-plugin/5-use-dll-scope-index"
+		]
 	],
 	[
 		"its plugin throws inside a tap on purpose, which leaves the build unfinished",
@@ -309,7 +336,11 @@ const SKIPPED = byCase([
 	],
 	[
 		"a loader waits on a 2s timer on purpose, which holds the build until it fires",
-		["race-conditions/import-module"]
+		["race-conditions/import-module", "race-conditions/load-module"]
+	],
+	[
+		"its plugin wraps a cached source in a closure over the compilation, which the memory cache keeps",
+		["source-map/eval-shared-module-namespace"]
 	]
 ]);
 
