@@ -37,5 +37,5 @@ function f(){d();function c(){x()}function d(){c()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){n();function n(){x()}}
+function f(){x()}
 ```

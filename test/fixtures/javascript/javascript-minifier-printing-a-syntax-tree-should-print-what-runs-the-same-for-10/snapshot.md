@@ -66,5 +66,5 @@ Program[0,134] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
 
 ```
-!function(){var n=function(n){return o(n)?1:2};function o(n){return n&&n>1}console.log(n(0),n(3))}();
+!function(){var n=function(n){return n&&n>1?1:2};console.log(n(0),n(3))}();
 ```
