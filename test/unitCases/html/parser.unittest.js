@@ -247,6 +247,23 @@ describe("parseHtml — SourceProcessor", () => {
 		tree.release();
 	});
 
+	it("drops the last token's text once its tree is released", () => {
+		const { takeParsedTree } = require("../../../lib/html/syntax-parser");
+		parseHtmlRefs(
+			fixture(
+				"html",
+				"html-minify-assets-webpack-only-passes-through-drops-the-comments-some-names-as"
+			)
+		);
+		const tree = /** @type {HtmlTree} */ (takeParsedTree());
+		const parser = /** @type {NonNullable<HtmlTree["_parser"]>} */ (
+			tree._parser
+		);
+		expect(parser._tok.data).not.toBe("");
+		tree.release();
+		expect(parser._tok.data).toBe("");
+	});
+
 	it("drops an XML document's entity text once its tree is released", () => {
 		const { takeParsedTree } = require("../../../lib/html/syntax-parser");
 		parseHtmlRefs(
