@@ -101,13 +101,11 @@ const retainers = (heap, target, count) => {
 	 * @returns {void}
 	 */
 	const follow = (from, edge) => {
-		// a node reached releases the entries waiting on it at once; a list, not
-		// recursion, as chains run long
+		// a node reached releases the entries waiting on it at once, in the order
+		// they waited; a list, not recursion, as chains run long
 		const pending = [{ from, edge }];
-		while (pending.length > 0) {
-			const current = /** @type {{ from: number, edge: number }} */ (
-				pending.pop()
-			);
+		for (let index = 0; index < pending.length; index++) {
+			const current = pending[index];
 			const to =
 				edges[current.edge * edgeFieldCount + toField] / nodeFieldCount;
 			if (reached[to]) continue;
@@ -128,7 +126,7 @@ const retainers = (heap, target, count) => {
 			const released = waiting.get(to);
 			if (released !== undefined) {
 				waiting.delete(to);
-				pending.push(...released);
+				for (const entry of released) pending.push(entry);
 			}
 		}
 	};

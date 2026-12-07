@@ -246,7 +246,9 @@ const watchSteps = async (
 		if (heldPrevious > 0) snapshot(`${name}-rebuild`);
 		return { heldPrevious, all };
 	} finally {
-		await close(compiler);
+		// closing waits for a running build, so one that never ends fails the case
+		// with its own error rather than Jest's timeout
+		await Promise.race([close(compiler), delay(BUILD_TIMEOUT)]);
 	}
 };
 
