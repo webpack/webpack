@@ -44,6 +44,13 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  */
 
 /**
+ * @typedef {object} Binding
+ * @property {number} index its local's index, `-1` for a global
+ * @property {string} type its type
+ * @property {string | null} global its global's name, `null` for a local
+ */
+
+/**
  * @typedef {object} Operand
  * @property {string} type its type
  * @property {boolean} literal whether it is a number literal, which takes the other operand's type
@@ -257,6 +264,75 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		/** @type {Record<string, Signature>} */
 		const exports = {};
 		let usesToInt32 = false;
+		// Each module-level constant's type, by name; each is a WebAssembly global.
+		/** @type {Map<string, string>} */
+		const globals = new Map();
+
+		/**
+		 * @param {string} type a number type
+		 * @param {number | bigint} value a literal's value
+		 * @returns {ExpressionRef} the constant
+		 */
+		const constant = (type, value) => {
+			if (type === "i64" || type === "u64") {
+				// Binaryen's `i64.const` takes a bigint; its declarations still say number.
+				const i64 = /** @type {{ const(value: bigint): ExpressionRef }} */ (
+					/** @type {unknown} */ (module.i64)
+				);
+				return i64.const(BigInt.asIntN(64, BigInt(value)));
+			}
+			if (type === "f32") return module.f32.const(Number(value));
+			if (type === "f64") return module.f64.const(Number(value));
+			return module.i32.const(Number(value) | 0);
+		};
+
+		/**
+		 * @param {JavascriptPath} site the path
+		 * @param {number} statement a top-level `const` declaration
+		 */
+		const addConstants = (site, statement) => {
+			const count = site.fieldCount(Field.declarations, statement);
+			for (let i = 0; i < count; i++) {
+				const declarator = site.field(i, Field.declarations, statement);
+				const id = site.field(0, Field.id, declarator);
+				let init = site.field(0, Field.init, declarator);
+				let negated = false;
+				if (
+					site.type(init) === NodeType.UnaryExpression &&
+					site.textOf(Part.operator, init) === "-"
+				) {
+					init = site.field(0, Field.argument, init);
+					negated = true;
+				}
+				const type =
+					site.type(id) === NodeType.Identifier
+						? facts.types.get(rangeKey(site, id))
+						: null;
+				const value =
+					site.type(init) === NodeType.Literal ? site.value(init) : null;
+				if (
+					type === undefined ||
+					type === null ||
+					(typeof value !== "number" &&
+						typeof value !== "bigint" &&
+						typeof value !== "boolean")
+				) {
+					throw new Refusal(
+						"a module-level constant needs a number type and a literal value",
+						site.start(declarator)
+					);
+				}
+				const literal = typeof value === "boolean" ? Number(value) : value;
+				const number = negated ? -literal : literal;
+				globals.set(site.name(id), type);
+				module.addGlobal(
+					site.name(id),
+					wasmType(type, binaryen),
+					false,
+					constant(type, number)
+				);
+			}
+		};
 
 		/**
 		 * @param {JavascriptPath} site the path
@@ -270,7 +346,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			const parameterTypes = [];
 			/** @type {number[]} */
 			const localTypes = [];
-			/** @type {Map<string, { index: number, type: string }>[]} */
+			/** @type {Map<string, Binding>[]} */
 			const scopes = [new Map()];
 			const parameterCount = site.fieldCount(Field.params, fn);
 			for (let i = 0; i < parameterCount; i++) {
@@ -282,7 +358,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						site.start(parameter)
 					);
 				}
-				scopes[0].set(site.name(parameter), { index: i, type });
+				scopes[0].set(site.name(parameter), { index: i, type, global: null });
 				parameterTypes.push(wasmType(type, binaryen));
 			}
 			const returns = signature.returns;
@@ -339,17 +415,34 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			/**
 			 * @param {string} name a binding's name
 			 * @param {number} node where it is used
-			 * @returns {{ index: number, type: string }} its local
+			 * @returns {Binding} its local or global
 			 */
 			const lookup = (name, node) => {
 				for (let i = scopes.length - 1; i >= 0; i--) {
 					const binding = scopes[i].get(name);
 					if (binding !== undefined) return binding;
 				}
+				const type = globals.get(name);
+				if (type !== undefined) return { index: -1, type, global: name };
 				throw new Refusal(
 					`\`${name}\` is not a local of a number type`,
 					site.start(node)
 				);
+			};
+
+			/**
+			 * @param {number} node an identifier written to
+			 * @returns {Binding} its local
+			 */
+			const writable = (node) => {
+				const binding = lookup(site.name(node), node);
+				if (binding.global !== null) {
+					throw new Refusal(
+						`\`${binding.global}\` is a module-level constant`,
+						site.start(node)
+					);
+				}
+				return binding;
 			};
 
 			/**
@@ -417,24 +510,6 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			};
 
 			/**
-			 * @param {string} type a number type
-			 * @param {number | bigint} value a literal's value
-			 * @returns {ExpressionRef} the constant
-			 */
-			const constant = (type, value) => {
-				if (type === "i64" || type === "u64") {
-					// Binaryen's `i64.const` takes a bigint; its declarations still say number.
-					const i64 = /** @type {{ const(value: bigint): ExpressionRef }} */ (
-						/** @type {unknown} */ (module.i64)
-					);
-					return i64.const(BigInt.asIntN(64, BigInt(value)));
-				}
-				if (type === "f32") return module.f32.const(Number(value));
-				if (type === "f64") return module.f64.const(Number(value));
-				return module.i32.const(Number(value) | 0);
-			};
-
-			/**
 			 * @param {number} node an expression
 			 * @param {string=} hint the type a literal is written as
 			 * @returns {{ expression: ExpressionRef, type: string }} its code and type
@@ -456,9 +531,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						return { expression: constant(type, value), type };
 					}
 					case NodeType.Identifier: {
-						const { index, type } = lookup(site.name(node), node);
+						const { index, type, global } = lookup(site.name(node), node);
+						const wasm = wasmType(type, binaryen);
 						return {
-							expression: module.local.get(index, wasmType(type, binaryen)),
+							expression:
+								global === null
+									? module.local.get(index, wasm)
+									: module.global.get(global, wasm),
 							type
 						};
 					}
@@ -769,7 +848,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				if (site.type(argument) !== NodeType.Identifier) {
 					throw notSupported(node);
 				}
-				const { index, type } = lookup(site.name(argument), argument);
+				const { index, type } = writable(argument);
 				const wasm = wasmType(type, binaryen);
 				const one = { type, literal: false, emit: () => constant(type, 1) };
 				const operator = site.textOf(Part.operator, node) === "++" ? "+" : "-";
@@ -805,7 +884,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const left = site.field(0, Field.left, node);
 				const right = site.field(0, Field.right, node);
 				if (site.type(left) !== NodeType.Identifier) throw notSupported(node);
-				const { index, type } = lookup(site.name(left), left);
+				const { index, type } = writable(left);
 				const wasm = wasmType(type, binaryen);
 				const operator = /** @type {string} */ (
 					site.textOf(Part.operator, node)
@@ -1014,7 +1093,11 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							}
 							const index = addLocal(wasmType(type, binaryen));
 							current.code.push(module.local.set(index, valueAs(init, type)));
-							scopes[scopes.length - 1].set(site.name(id), { index, type });
+							scopes[scopes.length - 1].set(site.name(id), {
+								index,
+								type,
+								global: null
+							});
 						}
 						break;
 					}
@@ -1227,6 +1310,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							if (site.type(statement) === NodeType.FunctionDeclaration) {
 								const id = site.field(0, Field.id, statement);
 								functions.set(site.name(id), statement);
+								continue;
+							}
+							if (
+								site.type(statement) === NodeType.VariableDeclaration &&
+								site.textOf(Part.kind, statement) === "const"
+							) {
+								addConstants(site, statement);
 								continue;
 							}
 							const entries = exportsOf(site, statement);

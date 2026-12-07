@@ -921,7 +921,6 @@ describe("ironclad/compile", () => {
 			compile(fs.readFileSync(file, "utf8"), "refused.js", file)
 		).rejects.toThrow(
 			[
-				"refused.js:5:1: VariableDeclaration is not supported yet",
 				"refused.js:6:1: ExpressionStatement is not supported yet",
 				"refused.js:7:1: ExpressionStatement is not supported yet",
 				"refused.js:13:2: SwitchStatement is not supported yet",
@@ -942,9 +941,12 @@ describe("ironclad/compile", () => {
 				"refused.js:133:2: `defaulted` takes 1 argument",
 				"refused.js:141:2: CallExpression is not supported yet",
 				"refused.js:149:2: CallExpression is not supported yet",
-				"refused.js:161:2: `limit` is not a function in this file",
-				"refused.js:162:2: `missing` is not a function in this file",
-				"refused.js:173:2: an export needs to name a function"
+				"refused.js:152:1: VariableDeclaration is not supported yet",
+				"refused.js:153:7: a module-level constant needs a number type and a literal value",
+				"refused.js:159:2: `limit` is a module-level constant",
+				"refused.js:171:2: `limit` is not a function in this file",
+				"refused.js:172:2: `missing` is not a function in this file",
+				"refused.js:184:2: an export needs to name a function"
 			].join("\n")
 		);
 	});
@@ -1077,6 +1079,19 @@ describe("ironclad/compiled programs", () => {
 				]),
 				...callsOf("callsNothing", [[5], [-1]]),
 				...callsOf("nothing", [[3]])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on recursion, calls in both directions and module-level constants", async () => {
+		expect(
+			await differences("calls", [
+				...callsOf("fib", [[0], [1], [2], [10], [20]]),
+				...callsOf("isEven", [[0], [1], [7], [100]]),
+				...callsOf("isOdd", [[0], [3], [8]]),
+				...callsOf("digits", [[0], [9], [10], [-12345], [2147483647]]),
+				...callsOf("report", [[0], [10], [25], [60]]),
+				...callsOf("shifted", [[BigInt(3)]])
 			])
 		).toEqual([]);
 	});
@@ -1382,6 +1397,33 @@ describe("ironclad/numbers", () => {
 			"54:6 condition-not-bool: expected `bool`, found `u8`; compare explicitly",
 			"56:12 mismatched-types: expected `i32`, found `i64`",
 			"67:8 mixed-types: `i32` and `1.5` in one expression; convert one first"
+		]);
+	});
+
+	it("types module-level constants and checks their literals", () => {
+		expect(
+			check(
+				[
+					'/** @import { u8 } from "../../../tooling/ironclad/numbers" */',
+					"/** @type {u8} */",
+					"const TOO_BIG = 300;",
+					"/** @type {u8} */",
+					"const FRACTION = 1.5;",
+					"const SCALE = 0.5, COUNT = 2, NAME = 'x', FLAG = true;",
+					"let state = 1;",
+					"/**",
+					" * @param {u8} byte a byte",
+					" * @returns {boolean} whether it is past the limits",
+					" */",
+					"function past(byte) {",
+					"	return byte > TOO_BIG && byte * SCALE > 1 && FLAG;",
+					"}"
+				].join("\n")
+			)
+		).toEqual([
+			"3:17 literal-out-of-range: `300` does not fit in `u8`",
+			"5:18 mismatched-types: expected `u8`, found `1.5`",
+			"13:27 mixed-types: `u8` and `f64` in one expression; convert one first"
 		]);
 	});
 
