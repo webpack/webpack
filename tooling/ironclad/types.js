@@ -34,6 +34,9 @@ const cache = new Map();
 // Nested deeper than this, a type is left as written.
 const MAX_DEPTH = 16;
 
+// Where the compiler's number types (`i32`, `u8`, `f64`, …) are declared.
+const NUMBERS_FILE = path.join(__dirname, "numbers.d.ts");
+
 /**
  * @param {string} text text holding a `{` at `start`
  * @param {number} start where the `{` is
@@ -118,6 +121,16 @@ const fileTypes = (filename) => {
 		properties: new Map(),
 		imports: new Map()
 	};
+	if (filename.endsWith(".d.ts")) {
+		const aliasRegexp = /^export type ([A-Za-z_$][\w$]*) = ([^;]+);/gm;
+		for (
+			let match = aliasRegexp.exec(text);
+			match !== null;
+			match = aliasRegexp.exec(text)
+		) {
+			types.aliases.set(match[1], match[2].trim());
+		}
+	}
 	for (const comment of text.match(/\/\*\*[\s\S]*?\*\//g) || []) {
 		const importMatch =
 			/@import\s+(?:\{([^}]*)\}|([A-Za-z_$][\w$]*))(?:\s*,\s*\{([^}]*)\})?\s+from\s+["']([^"']+)["']/.exec(
@@ -180,7 +193,12 @@ const fileTypes = (filename) => {
 const resolveRequest = (from, request) => {
 	if (!request.startsWith(".")) return null;
 	const base = path.resolve(path.dirname(from), request);
-	for (const candidate of [base, `${base}.js`, path.join(base, "index.js")]) {
+	for (const candidate of [
+		base,
+		`${base}.js`,
+		`${base}.d.ts`,
+		path.join(base, "index.js")
+	]) {
 		if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
 			return candidate;
 		}
@@ -305,4 +323,34 @@ const literalUnion = (type, filename) => {
 const allowsUndefined = (type, filename) =>
 	members(type, filename).includes("undefined");
 
-module.exports = { allowsUndefined, literalUnion, members, tagType };
+/**
+ * @param {string} type a JSDoc type
+ * @param {string} filename the absolute path of the file it is written in
+ * @param {number=} depth how many names were followed to reach it
+ * @returns {string | null} the compiler's number type it names (`i32`, `u8`, …), `f64` for `number`, or `null` for any other type
+ */
+const numberType = (type, filename, depth = 0) => {
+	const written = type.trim();
+	if (written === "number") return "f64";
+	if (depth > MAX_DEPTH || !/^[A-Za-z_$][\w$]*$/.test(written)) return null;
+	const types = fileTypes(filename);
+	if (types === null) return null;
+	const alias = types.aliases.get(written);
+	if (alias !== undefined) {
+		return filename === NUMBERS_FILE
+			? written
+			: numberType(alias, filename, depth + 1);
+	}
+	const imported = types.imports.get(written);
+	if (imported === undefined) return null;
+	const target = resolveRequest(filename, imported.request);
+	return target === null ? null : numberType(imported.name, target, depth + 1);
+};
+
+module.exports = {
+	allowsUndefined,
+	literalUnion,
+	members,
+	numberType,
+	tagType
+};
