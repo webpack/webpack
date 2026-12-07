@@ -98,4 +98,17 @@ describe("Module diagnostics", () => {
 			}
 		}
 	);
+
+	it("stores a diagnostic that wraps itself", () => {
+		const { Module } = require("../../");
+
+		const module = new Module("javascript/auto");
+		/** @type {Error & { error?: Error }} */
+		const error = new Error("wraps itself");
+		error.error = error;
+		module.addWarning(error);
+		module.addError(error);
+		expect(module.getWarnings()).toEqual([error]);
+		expect(module.getErrors()).toEqual([error]);
+	});
 });
