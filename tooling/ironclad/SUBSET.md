@@ -131,6 +131,18 @@ const BASE: u8 = 10;
 const SCALE: f64 = 0.5;
 ```
 
+## Memory
+
+`memory.js` gives a program linear memory: `load8`, `load32`, `store8`,
+`store32`, `memoryPages`, `growMemory` and `trap`. On Node.js they work on a
+`WebAssembly.Memory`; the compiler turns each call into the one WebAssembly
+instruction it stands for. `heap.js`, the allocator compiled programs use, is
+written with them in this subset, so it compiles and runs on Node.js alike.
+
+```js
+const { load32, store32 } = require("../../tooling/ironclad/memory");
+```
+
 ## Functions and control flow
 
 Allowed: `function` declarations, `const` and `let`, `if`, `while`, `do…while`,
