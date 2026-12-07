@@ -40,6 +40,9 @@ each call on the program loaded as JavaScript and compiled, and returns every
 call whose result or thrown error differs; `formatMismatch` prints both sides,
 such as `gcd(12, 18): JavaScript 6, compiled 0`.
 
+[`SUBSET.md`](./SUBSET.md) lists the subset's rules; `checkSubset` in
+`typecheck.js` reports each place a file breaks one, by its id.
+
 ## What it reports
 
 Problems, one per line, the way ESLint prints them — exit code `1` when there
