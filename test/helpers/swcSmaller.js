@@ -64,7 +64,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: pass-1/compute/1/input.js",
 			"swc minifier: pass-1/joda/2/input.js",
 			"swc minifier: pass-default/compute/1/input.js",
-			"swc minifier: projects/files/react-dom-17.0.2.js",
 			"terser compress: block-scope/switch_block_scope_mangler",
 			"terser compress: collapse_vars/collapse_vars_lvalues_drop_assign",
 			"terser compress: collapse_vars/issue_2364_5",
