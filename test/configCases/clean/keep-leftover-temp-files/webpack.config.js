@@ -20,8 +20,11 @@ module.exports = {
 		 * @param {Compiler} compiler compiler
 		 */
 		(compiler) => {
+			let planted = false;
 			compiler.hooks.thisCompilation.tap(PLUGIN_NAME, (compilation) => {
 				compilation.hooks.processAssets.tap(PLUGIN_NAME, () => {
+					if (planted) return;
+					planted = true;
 					const outputPath = compilation.getPath(compiler.outputPath, {});
 					// a leftover is kept like any file `keep` matches
 					for (const file of [
