@@ -246,16 +246,22 @@ const KNOWN_LEAKS = byCase([
 			"parsing/import-options-side-effects",
 			"parsing/import-worker-entry-option-warning",
 			"parsing/no-estree-objects",
+			"parsing/strict-mode-module-output",
 			"parsing/strict-mode-module-output-bindings",
 			"parsing/strict-mode-module-output-future-defaults",
 			"parsing/strict-mode-module-output-semantics",
+			"parsing/strict-mode-module-output-semantics-future-defaults",
 			"parsing/strict-mode-module-output-severity",
 			"parsing/strict-mode-module-output-severity-error"
 		]
 	],
 	[
 		"ts-loader keeps the first build's loader context in its per-compiler instance",
-		["library/module-reexport-type", "require/cjs-and-mjs"]
+		[
+			"library/module-reexport-type",
+			"require/cjs-and-mjs",
+			"typescript/experiments-auto-and-scoped-ts-loader"
+		]
 	],
 	[
 		"leaks only after other cases ran; cause not traced yet",
