@@ -28758,11 +28758,6 @@ declare interface OutputFileSystem {
 		pathLike: PathLikeFs,
 		callback: (err: null | NodeJS.ErrnoException) => void
 	) => void;
-	rename?: (
-		a: PathLikeFs,
-		b: PathLikeFs,
-		callback: (err: null | NodeJS.ErrnoException) => void
-	) => void;
 	symlink?: (
 		target: PathLikeFs,
 		path: PathLikeFs,
