@@ -465,6 +465,13 @@ One upstream corpus is vendored rather than pinned as a submodule:
 
 - `test/fixtures/acorn-corpus.json` — acorn's test suite — the one upstream corpus vendored rather than pinned, because acorn's npm tarball ships no tests. `unitCases/javascript/parser.unittest.js` holds both webpack parser entry points to it and owns recording it (no generator script or `package.json` entry): it replays acorn's `test/tests*.js` against a recording driver, keeping sources and options but never expected trees, which come from acorn itself. Bumping the `acorn` devDependency moves the corpus; to refresh, clone acorn at the new version into `node_modules/.cache/acorn-<version>` and re-run with `WEBPACK_UPDATE_ACORN_CORPUS=1`. With that checkout present the run checks the vendored corpus against it; without it (CI, most machines) the corpus stands on the version it names, which the run pins to the installed acorn.
 
+### Leak cases
+
+`LeakConfigCases.leaktest.js` builds every `configCases/` case twice and closes the compiler. A rebuild must free the build before it while the compiler is still open, and a closed compiler must free every `Compiler` and `Compilation`, which a `WeakRef` checks after up to ten collections. It runs only through `yarn test:leak` and the `leak` CI job, never with the integration suites.
+
+- **A case that fails leaks.** Rerun it alone with `LEAK_CASES` (a regexp over `category/name`) and `LEAK_SNAPSHOTS=<dir>`, which keeps a heap snapshot of each leaking case (`<case>-rebuild` when a rebuild kept the build before it), then ask why it is alive: `node tooling/heap-retainers.js <dir>/<case>.heapsnapshot Compilation`. A case can leak only after another ran, so rerun its whole category when it passes alone.
+- **`KNOWN_LEAKS`** skips a case that leaks today, with what keeps it; remove the entry with the fix. **`SKIPPED`** names a case whose own assertions assume the config case runner, so it fails before the leak check runs.
+
 ### Running one integration case
 
 **Run one integration case** by name (`<category> <case-name>`, e.g. `css basic`):
@@ -488,6 +495,7 @@ Every command is a `package.json` script; `AGENTS.md` lists the few whose use is
 - `yarn validate:changeset` — Validate pending `.changeset/` files.
 - `yarn test:unit` — All `*.unittest.js`.
 - `yarn test:integration` — Integration suites (`basictest`/`longtest`/`test`).
+- `yarn test:leak` — Every config case built twice and closed, checking nothing outlives it ([details](#leak-cases)).
 - `yarn test:test262` / `test:html5lib` / `test:css-parsing` / `test:xmlconf` — Spec-conformance suites.
 - `yarn test:minify-corpora` — webpack's one-pass JS minifier vs the published one it replaces, run for run and size for size, over every JS corpus ([details](./docs/syntax.md#javascript)).
 - `yarn test:syntax-equivalence` — HTML/CSS printers vs a real browser's reading of their output (`configCases`, `wpt`).

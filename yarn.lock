@@ -6802,10 +6802,10 @@ launch-editor@^2.14.2:
     picocolors "^1.1.1"
     shell-quote "^1.10.0"
 
-less-loader@^13.0.0:
-  version "13.1.1"
-  resolved "https://registry.yarnpkg.com/less-loader/-/less-loader-13.1.1.tgz#b0ad20837890495c38086223aa3d9de2c5f98260"
-  integrity sha512-v/jsUf6w3TC6nBNVf11W7iROz7PCeMOPAy+HMjM2LZ1RLKnUlStJpyd1ev4EpUzulUvtUVzYSOlq9sPQSpDB6A==
+less-loader@^13.1.2:
+  version "13.1.2"
+  resolved "https://registry.yarnpkg.com/less-loader/-/less-loader-13.1.2.tgz#ffb43a5bb8071676f2ee94cf027d70b738f280ca"
+  integrity sha512-Xx81yLwWHy/rK0+VuJDGUaxc4BLcuWQ94ECSxkoy990KDvQ5p1Z0QiJGY/gv3Nf220R8YOrSoJxvPKRWh8fSFw==
   dependencies:
     "@types/less" "^3.0.8"
 
