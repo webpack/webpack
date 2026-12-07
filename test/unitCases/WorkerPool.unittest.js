@@ -338,6 +338,20 @@ describe("WorkerPool", () => {
 			await pool.end();
 		});
 
+		it("calls an export with the webpack that owns the pool as this", async () => {
+			const pool = createPool({ max: 0 });
+			const expected = {
+				version: require("../../package.json").version,
+				sourceMapSource: "function"
+			};
+
+			expect(await pool.run(TARGET, "webpackInfo", [])).toEqual(expected);
+			expect(
+				await pool.runJob(TARGET, "webpackInfo", [], { rpc: () => undefined })
+			).toEqual(expected);
+			await pool.end();
+		});
+
 		it("wraps an inline clone failure like the remote path", async () => {
 			const WorkerJobCloneError = require("../../lib/errors/WorkerJobCloneError");
 			const pool = createPool({ max: 0 });
@@ -383,6 +397,20 @@ describe("WorkerPool", () => {
 				})
 			);
 			expect(compiler.worker(TARGET)).toBe(worker);
+		});
+
+		it("gives each call the compiler's webpack as this.webpack", async () => {
+			const webpack = require("../../lib/webpack");
+			const compiler = webpack({ entry: "data:text/javascript,1" });
+			const worker =
+				/** @type {import("../../lib/worker/Worker")<{ ownWebpack: () => typeof compiler.webpack }>} */ (
+					compiler.worker(TARGET)
+				);
+
+			expect(await worker.run("ownWebpack")).toBe(compiler.webpack);
+			await new Promise((resolve, reject) => {
+				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+			});
 		});
 
 		it("refuses a first worker after close while experiments.threads is off", async () => {
@@ -991,6 +1019,19 @@ describe("WorkerPool", () => {
 				maxOldGenerationSizeMb: 64
 			});
 			await pool.end();
+		});
+
+		it("calls an export with the webpack that owns the pool as this", async () => {
+			const pool = createThreadPool();
+			const expected = {
+				version: require("../../package.json").version,
+				sourceMapSource: "function"
+			};
+
+			expect(await pool.run(TARGET, "webpackInfo", [])).toEqual(expected);
+			expect(
+				await pool.runJob(TARGET, "webpackInfo", [], { rpc: () => undefined })
+			).toEqual(expected);
 		});
 
 		it("uses call id zero for no-wait RPC and reports RPC errors", async () => {

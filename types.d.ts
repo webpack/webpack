@@ -39600,7 +39600,7 @@ declare interface WithOptions {
 }
 
 /**
- * A module path bound to the compiler's worker pool. Calls run on a thread when available, inline otherwise.
+ * A module path bound to the compiler's worker pool. Calls run on a thread when available, inline otherwise, with `this.webpack` set to the webpack that owns the pool.
  * @since 5.113.0
  * @experimental
  */

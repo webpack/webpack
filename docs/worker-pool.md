@@ -32,14 +32,14 @@ This file is the spec. When code and spec disagree, fix one of them in the same 
 
 ## Files
 
-| File              | Holds                                                                        |
-| ----------------- | ---------------------------------------------------------------------------- |
-| `WorkerPlugin.js` | Sets up the farm for `experiments.threads`; warns without `worker_threads`.  |
-| `WorkerFarm.js`   | The compiler's farm: lazily creates the pool and one facade per module path. |
-| `WorkerPool.js`   | `WorkerPool`, the queue, scheduling, lifecycle and the inline path.          |
-| `Worker.js`       | `Worker`: the module-bound facade.                                           |
-| `WorkerChild.js`  | The thread entry. Never loaded on the main thread.                           |
-| `protocol.js`     | Message typedefs, `WORKER_DATA_KIND`, `encodeError` / `decodeError`.         |
+| File              | Holds                                                                                  |
+| ----------------- | -------------------------------------------------------------------------------------- |
+| `WorkerPlugin.js` | Sets up the farm for `experiments.threads`; warns without `worker_threads`.            |
+| `WorkerFarm.js`   | The compiler's farm: lazily creates the pool and one facade per module path.           |
+| `WorkerPool.js`   | `WorkerPool`, the queue, scheduling, lifecycle and the inline path.                    |
+| `Worker.js`       | `Worker`: the module-bound facade.                                                     |
+| `WorkerChild.js`  | The thread entry. Never loaded on the main thread.                                     |
+| `protocol.js`     | Message typedefs, `WORKER_DATA_KIND`, `WORKER_CONTEXT`, `encodeError` / `decodeError`. |
 
 ## Public API
 
@@ -236,6 +236,7 @@ Reuse:
 A target module is CommonJS. Each export called through the pool has the shape `(...args) => result | Promise<result>`.
 An export named `then` is an ordinary method; loading or preloading the module does not call it.
 
+- `this.webpack` is the webpack that owns the pool. Use `this.webpack.sources`, not `require("webpack")`, which may find another copy or none. Arrow functions don't get `this`.
 - Arguments and results cross by structured clone: no functions, no class prototypes, no symbols.
 - Each thread caches the module with `require`. Module-level caches may exist, but a result must not depend on which calls ran before it.
 - A failed load stays failed on that thread for the pool's lifetime; a transient filesystem error is not retried.

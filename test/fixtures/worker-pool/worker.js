@@ -189,6 +189,25 @@ module.exports.returnFunction = () => () => {};
 module.exports.echo = (...args) => args;
 
 /**
+ * @this {import("../../../lib/worker/protocol").WorkerContext}
+ * @returns {{ version: string, sourceMapSource: string }} what the call reads from the webpack that owns the pool
+ */
+module.exports.webpackInfo = function webpackInfo() {
+	return {
+		version: this.webpack.version,
+		sourceMapSource: typeof this.webpack.sources.SourceMapSource
+	};
+};
+
+/**
+ * @this {import("../../../lib/worker/protocol").WorkerContext}
+ * @returns {import("../../../lib/worker/protocol").WorkerContext["webpack"]} the webpack that owns the pool
+ */
+module.exports.ownWebpack = function ownWebpack() {
+	return this.webpack;
+};
+
+/**
  * @param {ArrayBuffer} buffer backing buffer
  * @param {Uint8Array} view typed view
  * @param {DataView} dataView data view
