@@ -1158,6 +1158,77 @@ describe("ironclad/compiled programs", () => {
 		}
 	});
 
+	it("matches Node.js on typed arrays: a column of numbers, histograms, loops and switches", async () => {
+		expect(
+			await differences("columns", [
+				...callsOf("sumOfSquares", [[0], [10], [1000]]),
+				...callsOf("histogram", [
+					[3, 100],
+					[250, 5000]
+				]),
+				...callsOf("rows", [[0], [10]]),
+				...callsOf("find", [[5], [6], [-4]]),
+				...callsOf("at", [[0], [1], [2]]),
+				...callsOf("inSwitch", [[1], [2], [3]]),
+				...callsOf("through", [[200]])
+			])
+		).toEqual([]);
+	});
+
+	it("releases every typed array it allocates, on each way out of its scope", async () => {
+		const fs = require("fs");
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/columns.js"
+		);
+		const { binary } = await compile(fs.readFileSync(file, "utf8"), file);
+		const exports =
+			/** @type {Record<string, (...args: number[]) => number>} */ (
+				new WebAssembly.Instance(new WebAssembly.Module(binary)).exports
+			);
+		exports.sumOfSquares(1000);
+		exports.histogram(250, 5000);
+		exports.rows(10);
+		exports.find(5);
+		exports.find(6);
+		exports.at(1);
+		exports.inSwitch(1);
+		exports.inSwitch(2);
+		exports.through(7);
+		expect(exports["ironclad.liveBlocks"]()).toBe(0);
+		// A trap ends the program, as Rust's `panic=abort`: what it held stays.
+		expect(() => exports.at(3)).toThrow("unreachable");
+		expect(exports["ironclad.liveBlocks"]()).toBe(1);
+	});
+
+	it("refuses moving typed arrays until the borrow checker", async () => {
+		const fs = require("fs");
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-arrays.js"
+		);
+		await expect(
+			compile(fs.readFileSync(file, "utf8"), "refused-arrays.js", file)
+		).rejects.toThrow(
+			[
+				"refused-arrays.js:9:1: returning a typed array moves it out, which waits for the borrow checker",
+				"refused-arrays.js:26:2: assigning a typed array binding moves an array, which waits for the borrow checker",
+				"refused-arrays.js:35:16: a typed array binding needs a `new` array: moving one waits for the borrow checker",
+				"refused-arrays.js:43:15: NewExpression is not supported yet",
+				"refused-arrays.js:51:2: CallExpression is not supported yet",
+				"refused-arrays.js:55:28: an exported function takes numbers only: a typed array from JavaScript is not in linear memory"
+			].join("\n")
+		);
+	});
+
+	it("differs from Node.js out of bounds: JavaScript reads undefined, compiled code traps", async () => {
+		expect(await differences("columns", [["at", [3]]])).toEqual([
+			"at(3): JavaScript NaN, compiled threw 'unreachable'"
+		]);
+	});
+
 	it("differs from Node.js where an i32 overflows, as SUBSET.md says", async () => {
 		expect(
 			await differences("loops", [
@@ -1484,6 +1555,32 @@ describe("ironclad/numbers", () => {
 				].join("\n")
 			)
 		).toEqual(["14:61 mismatched-types: expected `i32`, found `1.5`"]);
+	});
+
+	it("types typed arrays: elements, indexes, lengths and what is stored", () => {
+		expect(
+			check(
+				[
+					'/** @import { i32, u8 } from "../../../tooling/ironclad/numbers" */',
+					"/**",
+					" * @param {Int32Array} column a column",
+					" * @param {u8} byte a byte",
+					" * @returns {i32} rejected three times",
+					" */",
+					"function arrays(column, byte) {",
+					"	const bytes = new Uint8Array(1.5);",
+					"	bytes[0] = column[0];",
+					"	bytes[byte] = byte;",
+					"	column[0.5] = column.length;",
+					"	return bytes.length + column.size + bytes[0] + Math.PI;",
+					"}"
+				].join("\n")
+			)
+		).toEqual([
+			"8:31 mismatched-types: expected `i32`, found `1.5`",
+			"9:13 mismatched-types: expected `u8`, found `i32`",
+			"11:9 mismatched-types: expected `i32`, found `0.5`"
+		]);
 	});
 
 	it("types module-level constants and checks their literals", () => {

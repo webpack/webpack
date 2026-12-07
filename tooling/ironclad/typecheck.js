@@ -283,6 +283,16 @@ const COMPARISONS = new Set(["<", ">", "<=", ">=", "===", "!==", "==", "!="]);
 const BITWISE = new Set(["|", "&", "^", "<<", ">>"]);
 
 /**
+ * Each typed array the subset has, by its name, with the type of its elements.
+ * @type {Map<string, string>}
+ */
+const ARRAY_ELEMENTS = new Map([
+	["Uint8Array", "u8"],
+	["Int32Array", "i32"],
+	["Uint32Array", "u32"]
+]);
+
+/**
  * @param {string | null} written a JSDoc type
  * @param {string} filename the file it is written in
  * @returns {string | null} the type the checker reads it as
@@ -294,6 +304,7 @@ const valueType = (written, filename) => {
 	if (type === "usize") return "u32";
 	if (type !== null) return type;
 	const trimmed = written.trim();
+	if (ARRAY_ELEMENTS.has(trimmed)) return trimmed;
 	return trimmed === "boolean" ? "bool" : trimmed === "void" ? "void" : null;
 };
 
@@ -844,8 +855,11 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.AssignmentExpression: {
 					const left = site.field(0, Field.left, node);
 					const right = typeOf(site.field(0, Field.right, node));
-					if (site.type(left) !== NodeType.Identifier) return UNKNOWN;
-					const target = lookup(site.name(left));
+					// A typed array's element is written like a variable of its type.
+					const target =
+						site.type(left) === NodeType.Identifier
+							? lookup(site.name(left))
+							: typeOf(left).type;
 					const operator = /** @type {string} */ (
 						site.textOf(Part.operator, node)
 					);
@@ -857,6 +871,31 @@ const checkNumbers = (code, filename, facts) => {
 						site.field(0, Field.right, node)
 					);
 					return of(target);
+				}
+				case NodeType.NewExpression: {
+					const callee = site.field(0, Field.callee, node);
+					const name =
+						site.type(callee) === NodeType.Identifier ? site.name(callee) : "";
+					if (
+						!ARRAY_ELEMENTS.has(name) ||
+						site.fieldCount(Field.arguments, node) !== 1
+					) {
+						return UNKNOWN;
+					}
+					const length = site.field(0, Field.arguments, node);
+					store("i32", typeOf(length), length);
+					return of(name);
+				}
+				case NodeType.MemberExpression: {
+					const array = typeOf(site.field(0, Field.object, node)).type;
+					const element = ARRAY_ELEMENTS.get(/** @type {string} */ (array));
+					if (element === undefined) return UNKNOWN;
+					const property = site.field(0, Field.property, node);
+					if (site.flag(Flag.computed, node)) {
+						store("i32", typeOf(property), property);
+						return of(element);
+					}
+					return site.name(property) === "length" ? of("i32") : UNKNOWN;
 				}
 				case NodeType.ConditionalExpression:
 					condition(site.field(0, Field.test, node));
@@ -1137,6 +1176,7 @@ const checkSubset = (code, filename) => {
 };
 
 module.exports = {
+	ARRAY_ELEMENTS,
 	RULES,
 	checkNumbers,
 	checkSubset,
