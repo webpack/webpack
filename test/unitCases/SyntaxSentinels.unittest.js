@@ -7,7 +7,9 @@ const path = require("path");
 // function of every frame on its stack alive, and with it that frame's closure,
 // so whatever loaded the parser, a whole build, would never be freed.
 
-// Run in a plain Node.js process: Jest's module loader does not reproduce it.
+// Run in a plain Node.js process: Jest's module loader does not reproduce it,
+// and `process.execPath` under Bun or Deno is no Node.js to run it with.
+const isNode = !process.versions.bun && !process.versions.deno;
 const SCRIPT = `
 "use strict";
 Error.stackTraceLimit = Infinity;
@@ -30,17 +32,20 @@ setImmediate(() => {
 
 describe("syntax parser sentinels", () => {
 	for (const language of ["css", "html", "javascript"]) {
-		it(`${language}: loading the parser keeps nothing that loaded it alive`, () => {
-			const parser = path.resolve(
-				__dirname,
-				`../../lib/${language}/syntax-parser.js`
-			);
-			const result = execFileSync(
-				process.execPath,
-				["--expose-gc", "-e", SCRIPT, parser],
-				{ encoding: "utf8" }
-			);
-			expect(result).toBe("freed");
-		});
+		(isNode ? it : it.skip)(
+			`${language}: loading the parser keeps nothing that loaded it alive`,
+			() => {
+				const parser = path.resolve(
+					__dirname,
+					`../../lib/${language}/syntax-parser.js`
+				);
+				const result = execFileSync(
+					process.execPath,
+					["--expose-gc", "-e", SCRIPT, parser],
+					{ encoding: "utf8" }
+				);
+				expect(result).toBe("freed");
+			}
+		);
 	}
 });
