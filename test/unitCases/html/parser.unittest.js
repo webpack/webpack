@@ -182,7 +182,9 @@ describe("parseHtml — SourceProcessor", () => {
 		readParsedTree(secondTree);
 		expect(names(iframeDocument)).toContain("iframe");
 		firstTree.release();
+		// The spare slot is taken, yet the second release still drops its text.
 		secondTree.release();
+		expect(secondTree._strings.every((text) => text === "")).toBe(true);
 		secondTree.release();
 		expect(() => readParsedTree(firstTree)).toThrow(/released tree/);
 		expect(takeParsedTree()).toBeNull();
