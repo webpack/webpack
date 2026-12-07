@@ -1,0 +1,84 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
+"use strict";
+
+/**
+ * Linear memory for code in ironclad's subset. On Node.js these functions work
+ * on a `WebAssembly.Memory`; the compiler turns each call into the one
+ * WebAssembly instruction it stands for, so both run the same program.
+ */
+
+/** @import { i32 } from "./numbers.d.ts" */
+
+// Pages of 64 KiB; the most an `i32` address reaches, as the compiler's memory.
+const MAXIMUM_PAGES = 32767;
+
+const memory = new WebAssembly.Memory({ initial: 1, maximum: MAXIMUM_PAGES });
+let view = new DataView(memory.buffer);
+
+/**
+ * @param {i32} address where to read
+ * @returns {i32} the byte there, unsigned
+ */
+const load8 = (address) => view.getUint8(address);
+
+/**
+ * @param {i32} address where to read, a multiple of 4 for speed
+ * @returns {i32} the 32-bit integer there, little-endian
+ */
+const load32 = (address) => view.getInt32(address, true);
+
+/**
+ * @param {i32} address where to write
+ * @param {i32} value the byte to write, its low 8 bits
+ * @returns {void}
+ */
+const store8 = (address, value) => view.setUint8(address, value);
+
+/**
+ * @param {i32} address where to write, a multiple of 4 for speed
+ * @param {i32} value the 32-bit integer to write, little-endian
+ * @returns {void}
+ */
+const store32 = (address, value) => view.setInt32(address, value, true);
+
+/**
+ * @returns {i32} how many 64 KiB pages the memory has
+ */
+const memoryPages = () => memory.buffer.byteLength >> 16;
+
+/**
+ * @param {i32} pages how many 64 KiB pages to add
+ * @returns {i32} how many it had before, `-1` when it cannot grow
+ */
+const growMemory = (pages) => {
+	try {
+		const previous = memory.grow(pages);
+		view = new DataView(memory.buffer);
+		return previous;
+	} catch (_err) {
+		return -1;
+	}
+};
+
+/**
+ * Stops the program, as WebAssembly's `unreachable` does.
+ * @returns {void}
+ */
+const trap = () => {
+	throw new WebAssembly.RuntimeError("unreachable");
+};
+
+module.exports = {
+	MAXIMUM_PAGES,
+	growMemory,
+	load32,
+	load8,
+	memoryPages,
+	store32,
+	store8,
+	trap
+};

@@ -16,7 +16,8 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
-const { checkNumbers, checkSubset } = require("./typecheck");
+const { MAXIMUM_PAGES } = require("./memory");
+const { checkNumbers, checkSubset, importOf } = require("./typecheck");
 
 const { Field, Flag, NodeType, Part } = syntax.parser;
 const JavascriptSourceProcessor = syntax.SourceProcessor;
@@ -86,6 +87,9 @@ const BITWISE = new Set(["|", "&", "^", "<<", ">>"]);
 const MATH_UNARY = new Set(["sqrt", "abs", "floor", "ceil", "trunc"]);
 
 const TO_INT32 = "ironclad.toInt32";
+
+// The file whose functions compile to memory instructions.
+const MEMORY_FILE = path.join(__dirname, "memory.js");
 
 /**
  * A construct the compiler refuses, with where it is.
@@ -270,6 +274,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		// Each module-level constant's value, by name, for `case` tests.
 		/** @type {Map<string, number | bigint>} */
 		const globalValues = new Map();
+		// Each function of `memory.js` in scope, by its local name.
+		/** @type {Map<string, string>} */
+		const intrinsics = new Map();
 
 		/**
 		 * @param {string} type a number type
@@ -917,6 +924,46 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			};
 
 			/**
+			 * @param {string} name a function of `memory.js`
+			 * @param {number[]} args its arguments
+			 * @param {number} node the call
+			 * @returns {{ expression: ExpressionRef, type: string }} the instruction it stands for
+			 */
+			const lowerIntrinsic = (name, args, node) => {
+				const arg = (/** @type {number} */ i) => valueAs(args[i], "i32");
+				switch (name) {
+					case "load8":
+						return {
+							expression: module.i32.load8_u(0, 0, arg(0)),
+							type: "i32"
+						};
+					case "load32":
+						return { expression: module.i32.load(0, 4, arg(0)), type: "i32" };
+					case "store8":
+						return {
+							expression: module.i32.store8(0, 0, arg(0), arg(1)),
+							type: "void"
+						};
+					case "store32":
+						return {
+							expression: module.i32.store(0, 4, arg(0), arg(1)),
+							type: "void"
+						};
+					case "memoryPages":
+						return { expression: module.memory.size(), type: "i32" };
+					case "growMemory":
+						return { expression: module.memory.grow(arg(0)), type: "i32" };
+					case "trap":
+						return { expression: module.unreachable(), type: "void" };
+					default:
+						throw new Refusal(
+							`\`${name}\` of memory.js is not supported yet`,
+							site.start(node)
+						);
+				}
+			};
+
+			/**
 			 * @param {number} node a call
 			 * @returns {{ expression: ExpressionRef, type: string }} its code and type
 			 */
@@ -930,6 +977,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				}
 				if (site.type(callee) === NodeType.Identifier) {
 					const name = site.name(callee);
+					const intrinsic = intrinsics.get(name);
+					if (intrinsic !== undefined && !lookupLocal(name)) {
+						return lowerIntrinsic(intrinsic, args, node);
+					}
 					const called = facts.signatures.get(name);
 					if (called !== undefined && functions.has(name)) {
 						if (count !== called.parameters.length) {
@@ -1478,7 +1529,20 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								site.type(statement) === NodeType.VariableDeclaration &&
 								site.textOf(Part.kind, statement) === "const"
 							) {
-								addConstants(site, statement);
+								const declarator = site.field(0, Field.declarations, statement);
+								const imported = importOf(site, declarator, filename);
+								if (imported === null) {
+									addConstants(site, statement);
+								} else if (imported.filename === MEMORY_FILE) {
+									for (const [name, local] of imported.names) {
+										intrinsics.set(local, name);
+									}
+								} else {
+									throw new Refusal(
+										"`require` of another file is not supported yet",
+										site.start(statement)
+									);
+								}
 								continue;
 							}
 							const entries = exportsOf(site, statement);
@@ -1488,6 +1552,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							if (!(err instanceof Refusal)) throw err;
 							refused.push(err);
 						}
+					}
+					// Before any function: a memory instruction needs the memory to exist.
+					if (intrinsics.size > 0) {
+						module.setMemory(1, MAXIMUM_PAGES, "memory");
 					}
 					for (const [name, fn] of functions) {
 						try {
@@ -1525,6 +1593,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			throw refusalError(refused.sort((a, b) => a.start - b.start));
 		}
 		if (usesToInt32) addToInt32(module, binaryen);
+
 		if (!module.validate()) {
 			throw new Error(`${file}: the compiled module does not validate`);
 		}
