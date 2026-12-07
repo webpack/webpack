@@ -927,3 +927,117 @@ describe("ironclad/compile", () => {
 		fs.rmSync(directory, { recursive: true });
 	});
 });
+
+describe("ironclad/number types", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const ts = require("typescript");
+	const { declarationTypes } = require("../../../tooling/ironclad/typecheck");
+	const types = require("../../../tooling/ironclad/types");
+
+	const FIXTURE = path.join(
+		__dirname,
+		"../../fixtures/ironclad-numbers/index.js"
+	);
+
+	it("checks clean in tsc", () => {
+		const program = ts.createProgram([FIXTURE], {
+			allowJs: true,
+			checkJs: true,
+			noEmit: true,
+			strict: true,
+			target: ts.ScriptTarget.ES2020,
+			types: []
+		});
+		const diagnostics = ts
+			.getPreEmitDiagnostics(program)
+			.map((diagnostic) =>
+				ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n")
+			);
+		expect(diagnostics).toEqual([]);
+	});
+
+	it("reads each declaration's number type", () => {
+		const read = declarationTypes(fs.readFileSync(FIXTURE, "utf8"), FIXTURE);
+		expect(
+			read.map(
+				({ kind, name, line, column, written, type }) =>
+					`${line}:${column} ${kind} ${name}: ${written} → ${type}`
+			)
+		).toEqual([
+			"12:10 return add: f32 → f32",
+			"12:14 parameter index: Index → i32",
+			"12:21 parameter byte: u8 → u8",
+			"12:27 parameter scale: number → f64",
+			"20:7 return next: i64 → i64",
+			"20:15 parameter big: i64 → i64",
+			"23:7 variable zero: i32 → i32",
+			"26:7 variable label: string → null",
+			"28:7 variable untyped: null → null"
+		]);
+	});
+
+	it("reads no number type where a name leads nowhere", () => {
+		const file = path.join(path.dirname(FIXTURE), "names.js");
+		fs.writeFileSync(
+			file,
+			[
+				'/** @import { Missing } from "./missing" */',
+				'/** @import { Package } from "package" */',
+				"/** @typedef {Loop} Loop */",
+				"/** @typedef {number} i32 */"
+			].join("\n")
+		);
+		try {
+			expect(types.numberType("Missing", file)).toBeNull();
+			expect(types.numberType("Package", file)).toBeNull();
+			expect(types.numberType("Unknown", file)).toBeNull();
+			expect(types.numberType("Loop", file)).toBeNull();
+			expect(types.numberType("i32 | u8", file)).toBeNull();
+			// Not the compiler's `i32`: a local alias of `number` is an `f64`.
+			expect(types.numberType("i32", file)).toBe("f64");
+			expect(types.numberType("i32", `${file}.unreadable`)).toBeNull();
+		} finally {
+			fs.unlinkSync(file);
+		}
+	});
+
+	it("reads parameters written as patterns and functions with no JSDoc", () => {
+		const file = FIXTURE;
+		const read = declarationTypes(
+			[
+				'/** @import { u8 } from "../../../tooling/ironclad/numbers" */',
+				"/**",
+				" * @param {u8} [first] the first",
+				" * @param {...u8} rest the rest",
+				" */",
+				"const f = function (first = 1, { a }, ...rest) {};",
+				"// not JSDoc",
+				"function g(x) {}",
+				"let [y] = [1];"
+			].join("\n"),
+			file
+		);
+		expect(
+			read.map(({ kind, name, written, type }) =>
+				[kind, name, written, type].join(" ")
+			)
+		).toEqual([
+			"return f  ",
+			"parameter first u8 u8",
+			"parameter rest ...u8 ",
+			"return g  ",
+			"parameter x  "
+		]);
+		expect(declarationTypes("var z;", file)).toEqual([
+			{
+				kind: "variable",
+				name: "z",
+				line: 1,
+				column: 5,
+				written: null,
+				type: null
+			}
+		]);
+	});
+});
