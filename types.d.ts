@@ -12189,6 +12189,16 @@ declare interface ExternalModuleInfo {
 	specNamespaceObjectUsed: boolean;
 
 	/**
+	 * a `require()` call reaches the wrapped accessor, which then skips its cache
+	 */
+	uncachedAccessUsed: boolean;
+
+	/**
+	 * any other reference reaches the wrapped accessor, which then caches the module's exports
+	 */
+	cachedAccessUsed: boolean;
+
+	/**
 	 * "default-with-named" namespace
 	 */
 	interopNamespaceObjectUsed: boolean;
@@ -25278,6 +25288,11 @@ declare interface ModuleReferenceOptions {
 	 * true, when the reference resolves to the module's own exports value with plain property access, skipping ESM interop (how `require()` and a wrapped module's side-effect init see it)
 	 */
 	moduleExportsAccess: boolean;
+
+	/**
+	 * true, when the reference is a `require()` call, which runs a module that deleted its cache entry again
+	 */
+	requireCall: boolean;
 
 	/**
 	 * if the position is ASI safe or unknown
