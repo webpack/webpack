@@ -378,8 +378,15 @@ describe("kept tree", () => {
 			mode: "beautify",
 			tree: true
 		});
+		const columns =
+			/** @type {NonNullable<ReturnType<typeof import("../../lib/css/syntax-parser").takeParsedTree>>} */ (
+				tree
+			);
+		const nodeCount = columns._nodeCount;
 		processor.process(tree, {});
+		expect(columns._nodeCount).toBe(nodeCount);
 		processor.process(tree, {});
+		expect(columns._nodeCount).toBe(nodeCount);
 		expect(comments).toEqual(["/*x*/", "/*x*/"]);
 		expect(processor.process(tree, { mode: "beautify" }).code).toBe(code);
 		tree.release();
@@ -428,7 +435,11 @@ describe("kept tree", () => {
 		/** @type {(import("../../lib/javascript/syntax-parser").JavascriptProcessOptions & { mode: "minify" })[]} */
 		const sets = [
 			{ mode: "minify", compress: { global_defs: { X: BigInt(1) } } },
-			{ mode: "minify", mangle: { properties: { keepQuoted: true } } }
+			{ mode: "minify", mangle: { properties: { keepQuoted: true } } },
+			{
+				mode: "minify",
+				mangle: { properties: { cache: { props: { $a: "x" } } } }
+			}
 		];
 		for (const set of sets) {
 			const processor = new webpack.javascript.syntax.SourceProcessor();
@@ -440,6 +451,66 @@ describe("kept tree", () => {
 			expect(processor.process(tree, set).code).toBe(code);
 			tree.release();
 		}
+	});
+
+	it("refuses a JavaScript tree printed with a BigInt option written as a string", () => {
+		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const { tree } = processor.process(SMALL.javascript, {
+			mode: "minify",
+			compress: { global_defs: { X: BigInt(1) } },
+			tree: true
+		});
+		expect(() =>
+			processor.process(tree, {
+				mode: "minify",
+				compress: { global_defs: { X: "1n" } }
+			})
+		).toThrow(/only as the print it was kept for/);
+		tree.release();
+	});
+
+	it("refuses to release a tree a run is still reading", () => {
+		const { css, html, javascript } = webpack;
+		/** @type {KeptTree[]} */
+		const trees = [];
+		/** @type {string[]} */
+		const refused = [];
+		const release = () => {
+			try {
+				trees[trees.length - 1].release();
+			} catch (err) {
+				refused.push(/** @type {Error} */ (err).message);
+			}
+		};
+		/**
+		 * @param {Processor} processor a processor whose visitors release the tree
+		 * @param {string} source the source it keeps
+		 */
+		const walk = (processor, source) => {
+			trees.push(processor.keep(source, { mode: "minify" }));
+			processor.print(trees[trees.length - 1], { mode: "minify" });
+			trees[trees.length - 1].release();
+		};
+		const cssProcessor = new css.syntax.SourceProcessor().use({
+			[css.syntax.parser.NodeType.Ident]: release
+		});
+		walk(processorOf(cssProcessor, cssProcessor), SMALL.css);
+		const htmlProcessor = new html.syntax.SourceProcessor().use({
+			[html.syntax.parser.NodeType.Document]: release
+		});
+		walk(processorOf(htmlProcessor, htmlProcessor), SMALL.html);
+		const javascriptProcessor = new javascript.syntax.SourceProcessor().use({
+			[javascript.syntax.parser.NodeType.Program]: release
+		});
+		walk(
+			processorOf(javascriptProcessor, javascriptProcessor),
+			SMALL.javascript
+		);
+		expect(refused).toEqual([
+			"css syntax: release() was called on a tree a run is still reading",
+			"html syntax: release() was called on a tree a run is still reading",
+			"javascript syntax: release() was called on a tree a run is still reading"
+		]);
 	});
 
 	it("refuses to keep a tree from processAsync", async () => {
