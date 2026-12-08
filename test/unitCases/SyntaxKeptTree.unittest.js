@@ -513,6 +513,73 @@ describe("kept tree", () => {
 		]);
 	});
 
+	it("keeps a CSS tree's list storage when an insert is refused", () => {
+		const { css } = webpack;
+		const { Field, NodeType } = css.syntax.parser;
+		const processor = new css.syntax.SourceProcessor().use({
+			[NodeType.Declaration]: (path) => {
+				expect(() => path.insert(Field.value, ["f(x)", 0])).toThrow(
+					/hold no hole/
+				);
+			}
+		});
+		const { tree } = processor.process(SMALL.css, {
+			mode: "minify",
+			tree: true
+		});
+		const columns =
+			/** @type {NonNullable<ReturnType<typeof import("../../lib/css/syntax-parser").takeParsedTree>>} */ (
+				tree
+			);
+		const listItemTop = columns._listItemTop;
+		expect(processor.process(tree, { mode: "minify" }).code).toBe(
+			"a{color:red}"
+		);
+		expect(processor.process(tree, { mode: "minify" }).code).toBe(
+			"a{color:red}"
+		);
+		expect(columns._listItemTop).toBe(listItemTop);
+		tree.release();
+	});
+
+	it("refuses to insert a JavaScript node beside itself, leaving the tree", () => {
+		const { javascript } = webpack;
+		const processor = new javascript.syntax.SourceProcessor().use({
+			[javascript.syntax.parser.NodeType.ClassDeclaration]: (path) => {
+				expect(() => path.insert("after", path.node)).toThrow(
+					/cannot be inserted after itself/
+				);
+			}
+		});
+		const { code } = new javascript.syntax.SourceProcessor().process(
+			SMALL.javascript,
+			{ mode: "minify" }
+		);
+		const { tree } = processor.process(SMALL.javascript, {
+			mode: "minify",
+			tree: true
+		});
+		expect(processor.process(tree, { mode: "minify" }).code).toBe(code);
+		expect(processor.process(tree, { mode: "minify" }).code).toBe(code);
+		tree.release();
+	});
+
+	it("refuses a JavaScript tree printed with another global named cache", () => {
+		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const { tree } = processor.process(SMALL.javascript, {
+			mode: "minify",
+			compress: { global_defs: { cache: true } },
+			tree: true
+		});
+		expect(() =>
+			processor.process(tree, {
+				mode: "minify",
+				compress: { global_defs: { cache: false } }
+			})
+		).toThrow(/only as the print it was kept for/);
+		tree.release();
+	});
+
 	it("refuses to keep a tree from processAsync", async () => {
 		await expect(
 			new webpack.css.syntax.SourceProcessor().processAsync(SMALL.css, {
