@@ -28,12 +28,7 @@ const filter = process.env.LEAK_CASES
 
 // Cases that leak today, by what keeps them, skipped until the fix lands;
 // remove the entry with the fix, or the case goes unchecked.
-const KNOWN_LEAKS = byCase([
-	[
-		"a concatenation's root module, out of the compilation's modules, keeps its parser",
-		["cache/retained-entry-context"]
-	]
-]);
+const KNOWN_LEAKS = byCase([]);
 
 // Cases only the watch case runner builds as meant, or that hold their build
 // on purpose; what keeps them is no leak of webpack's.
