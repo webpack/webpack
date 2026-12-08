@@ -62,5 +62,5 @@ x=[([]?1:0)||2,(1?1:0)||2,(1?"a":0).length,[f()]?1:0,`${[]?"a":"b"}`];y=typeof(1
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[1,1,"a".length,(f(),1),"a"],y=typeof(0,a);
+x=[1,1,1,(f(),1),"a"],y=typeof(0,a);
 ```

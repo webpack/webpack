@@ -131,5 +131,5 @@ throws: Deleting local variable in strict mode (1:4)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a=delete b,a=b==c,a=(b==c)+1,a=!(b<c),!(b<c)&&d(),a=!b;(function(){g()})(),x;(function(){g()})(),x;x[0],x[-123],x["-0"],x["01"],x?.[5];class P{foo}class Q{}class R{static{g()}}
+a=delete b,a=b==c,a=(b==c)+1,a=!(b<c),!(b<c)&&d(),a=!b,g(),x,g(),x,x[0],x[-123],x["-0"],x["01"],x?.[5];class P{foo}class Q{}class R{static{g()}}
 ```

@@ -149,11 +149,11 @@ function missing(){var value=(0,42);return value["missingProperty"]}console.log(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(42..missingProperty),console.log("42.0"),console.log("101010"),console.log(42[0]+42["a b"]),console.log("7.00"),console.log("s".length);
+console.log(42..missingProperty),console.log("42.0"),console.log("101010"),console.log(42[0]+42["a b"]),console.log("7.00"),console.log(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function missing(){return 42..missingProperty}console.log(missing());function called(){return"42.0"}console.log(called());function dotted(){return"101010"}console.log(dotted());function indexed(){return 42[0]+42["a b"]}console.log(indexed());function seven(){return"7.00"}console.log(seven());function text(){return"s".length}console.log(text());
+function missing(){return 42..missingProperty}console.log(missing());function called(){return"42.0"}console.log(called());function dotted(){return"101010"}console.log(dotted());function indexed(){return 42[0]+42["a b"]}console.log(indexed());function seven(){return"7.00"}console.log(seven());function text(){return 1}console.log(text());
 ```
