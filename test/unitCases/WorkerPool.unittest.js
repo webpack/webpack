@@ -726,6 +726,82 @@ describe("WorkerPool", () => {
 			);
 		});
 
+		it.each([false, true])(
+			"runs worker calls again when a build reopens the compiler after close (threads: %s)",
+			async (threads) => {
+				const webpack = require("../../lib/webpack");
+				const compiler = webpack({
+					entry: "data:text/javascript,1",
+					experiments: { threads }
+				});
+				/** @type {number[]} */
+				const results = [];
+				compiler.hooks.make.tapPromise("Test", async () => {
+					const worker =
+						/** @type {import("../../lib/worker/Worker")<{ add: (a: number, b: number) => number }>} */ (
+							compiler.worker(TARGET)
+						);
+					results.push(await worker.run({ method: "add", args: [1, 2] }));
+				});
+				/** @returns {Promise<void>} settled once the build finished */
+				const run = () =>
+					new Promise((resolve, reject) => {
+						compiler.run((err, stats) => {
+							if (err) return reject(err);
+							const errors = /** @type {import("../../lib/stats/Stats")} */ (
+								stats
+							).toJson({ all: false, errors: true }).errors;
+							if (errors && errors.length > 0) {
+								return reject(new Error(errors[0].message));
+							}
+							resolve();
+						});
+					});
+				/** @returns {Promise<void>} settled once the compiler closed */
+				const close = () =>
+					new Promise((resolve, reject) => {
+						compiler.close((err) => (err ? reject(err) : resolve()));
+					});
+
+				await run();
+				await close();
+				await run();
+				await close();
+				expect(results).toEqual([3, 3]);
+			}
+		);
+
+		it("frees a compiler that used the shared pool and was never closed", async () => {
+			if (!WorkerPool.isThreadingAvailable()) return;
+			const webpack = require("../../lib/webpack");
+			/**
+			 * @returns {Promise<WeakRef<import("../../lib/Compiler")>>} a reference to a compiler nothing else holds
+			 */
+			const useAndDrop = async () => {
+				const compiler = webpack({
+					entry: "data:text/javascript,1",
+					experiments: { threads: true }
+				});
+				const worker =
+					/** @type {import("../../lib/worker/Worker")<{ add: (a: number, b: number) => number }>} */ (
+						compiler.worker(TARGET)
+					);
+				expect(await worker.run({ method: "add", args: [1, 2] })).toBe(3);
+				return new WeakRef(compiler);
+			};
+			const ref = await useAndDrop();
+			for (let round = 0; round < 10 && ref.deref() !== undefined; round++) {
+				// a `WeakRef` keeps its target until the job that read it ends
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve) => {
+						setTimeout(resolve, 50);
+					})
+				);
+				/** @type {() => void} */ (global.gc)();
+			}
+			expect(ref.deref()).toBeUndefined();
+		});
+
 		it("keeps the factory after close and refuses new work", async () => {
 			const webpack = require("../../lib/webpack");
 			const compiler = webpack({
@@ -3238,6 +3314,42 @@ describe("WorkerPool", () => {
 			expect(inline.worker(TARGET)._pool.options.max).toBe(0);
 			await close(a);
 			await close(inline);
+		});
+
+		it("fails a MultiCompiler run whose compilers ask for different memory options", async () => {
+			if (!WorkerPool.isThreadingAvailable()) return;
+			const { createFsFromVolume, Volume } = require("memfs");
+			const webpack = require("../../lib/webpack");
+			const multiCompiler = webpack([
+				{
+					name: "limited",
+					entry: "data:text/javascript,1",
+					experiments: {
+						threads: { resourceLimits: { maxOldGenerationSizeMb: 512 } }
+					}
+				},
+				{
+					name: "default",
+					entry: "data:text/javascript,1",
+					experiments: { threads: true }
+				}
+			]);
+			for (const compiler of multiCompiler.compilers) {
+				compiler.outputFileSystem =
+					/** @type {import("../../").OutputFileSystem & import("memfs").IFs} */ (
+						createFsFromVolume(new Volume())
+					);
+			}
+			const error = await new Promise((resolve) => {
+				multiCompiler.run((err) => resolve(err));
+			});
+			await new Promise((resolve) => {
+				multiCompiler.close(resolve);
+			});
+			expect(error).toBeInstanceOf(Error);
+			expect(/** @type {Error} */ (error).message).toMatch(
+				/different memory options/
+			);
 		});
 
 		it("runs a MultiCompiler on at most max threads in total", async () => {
