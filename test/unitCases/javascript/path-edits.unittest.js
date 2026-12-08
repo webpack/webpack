@@ -2652,3 +2652,57 @@ describe("JavaScript node path edits — an edit an early error refuses", () => 
 		).toThrow(/does not parse/);
 	});
 });
+
+describe("JavaScript node path edits — a function minify moves to its read", () => {
+	const options = /** @type {const} */ ({
+		mode: "minify",
+		sourceType: "script",
+		compress: {},
+		mangle: false
+	});
+
+	it.each(["", "-2"])(
+		"prints it where it is read with a visitor walking (%s)",
+		(suffix) => {
+			const source = fixture(
+				"javascript",
+				`java-script-node-path-edits-a-function-minify-moves-to-its-read${suffix}`
+			);
+			/** @type {number[]} */
+			const visited = [];
+			const { code } = /** @type {{ code: string }} */ (
+				new SourceProcessor()
+					.use([NodeType.FunctionDeclaration], (path) => {
+						visited.push(path.node);
+					})
+					.process(source, options)
+			);
+			const { code: unvisited } = /** @type {{ code: string }} */ (
+				new SourceProcessor().process(source, options)
+			);
+			expect(code).toBe(unvisited);
+			expect(code).toContain("function(o");
+			expect(visited).toHaveLength(1);
+		}
+	);
+
+	it("refuses an edit inside it once it printed", () => {
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (path.name() === "o" && path.source() === "o") {
+						path.setName("p");
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-function-minify-moves-to-its-read"
+					),
+					options
+				)
+		).toThrow(
+			"javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read"
+		);
+	});
+});
