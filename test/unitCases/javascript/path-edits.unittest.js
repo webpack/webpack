@@ -2584,3 +2584,71 @@ describe("JavaScript node path edits — a let an edit opens a statement with", 
 		).toBe("(let)[0]=1;");
 	});
 });
+
+describe("JavaScript node path edits — an edit an early error refuses", () => {
+	it.each([
+		[
+			"a name declared twice",
+			"",
+			[NodeType.VariableDeclaration],
+			(/** @type {VisitorPath} */ path) => {
+				if (path.source() === "let a;") path.insert("after", "let a;");
+			}
+		],
+		[
+			"a parameter named twice",
+			"-2",
+			[NodeType.Identifier],
+			(/** @type {VisitorPath} */ path) => {
+				if (named(path, "b")) path.setName("a");
+			}
+		],
+		[
+			"arguments in a class field",
+			"-3",
+			[NodeType.Identifier],
+			(/** @type {VisitorPath} */ path) => {
+				if (named(path, "y")) path.setName("arguments");
+			}
+		],
+		[
+			"a name exported twice",
+			"-4",
+			[NodeType.ExportNamedDeclaration],
+			(/** @type {VisitorPath} */ path) => {
+				if (path.source() === "export const a = 1;") {
+					path.insert("after", "export const a = 2;");
+				}
+			}
+		]
+	])("refuses %s", (_name, suffix, types, visitor) => {
+		expect(() =>
+			edited(
+				fixture(
+					"javascript",
+					`java-script-node-path-edits-an-edit-an-early-error-refuses${suffix}`
+				),
+				types,
+				visitor
+			)
+		).toThrow(
+			/^javascript syntax: the tree the visitors edited prints as code that does not parse: /
+		);
+	});
+
+	it("checks a plain print too", () => {
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.VariableDeclaration], (path) => {
+					if (path.source() === "let a;") path.insert("after", "let a;");
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-an-edit-an-early-error-refuses"
+					),
+					{ mode: "beautify", sourceType: "module" }
+				)
+		).toThrow(/does not parse/);
+	});
+});
