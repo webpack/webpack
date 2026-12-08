@@ -123,7 +123,14 @@ const describeCases = (config) => {
 				const tests = category.tests.filter((test) => {
 					const testDirectory = path.join(casesPath, category.name, test);
 					const filterPath = path.join(testDirectory, "test.filter.js");
-					if (fs.existsSync(filterPath) && !require(filterPath)(config)) {
+					if (
+						fs.existsSync(filterPath) &&
+						!require(filterPath)(
+							process.env.WEBPACK_TEST_MINIMIZE
+								? { ...config, minimize: true }
+								: config
+						)
+					) {
 						// eslint-disable-next-line jest/no-disabled-tests
 						describe.skip(test, () => {
 							it("filtered", () => {});
@@ -182,6 +189,14 @@ const describeCases = (config) => {
 
 						const minimizerForTesting = new MinimizerPlugin({
 							minify: require("../../lib/javascript/jsMinify"),
+							// cases read `Function#name`, which only a production build may change
+							// cspell:ignore fnames, classnames
+							...(process.env.WEBPACK_TEST_MINIMIZE && {
+								minimizerOptions: {
+									compress: { keep_fnames: true, keep_classnames: true },
+									mangle: { keep_fnames: true, keep_classnames: true }
+								}
+							}),
 							parallel: false
 						});
 						/** @type {Configuration} */
