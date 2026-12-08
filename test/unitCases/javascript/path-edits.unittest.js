@@ -2443,6 +2443,21 @@ describe("JavaScript node path edits — an else keeps its if", () => {
 		).toBe("if(a){if(b)c}else e;");
 	});
 
+	it("braces an if with an empty body an edit puts before an else", () => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-an-else-keeps-its-if"
+				),
+				[NodeType.ExpressionStatement],
+				(path) => {
+					if (path.source() === "x();") path.replaceWith("if (b) {}");
+				}
+			)
+		).toBe("if(a){if(b){}}else e;");
+	});
+
 	it("braces an if whose own else an edit removes", () => {
 		expect(
 			edited(
