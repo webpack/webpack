@@ -2075,7 +2075,7 @@ describe("WorkerPool", () => {
 				const size = /** @type {number} */ (
 					await pool.run(TARGET, "youngGenerationMB", [])
 				);
-				expect(size).toBeLessThanOrEqual(8);
+				expect(size).toBe(8);
 			} finally {
 				await pool.end();
 			}
