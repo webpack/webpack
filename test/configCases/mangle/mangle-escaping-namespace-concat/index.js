@@ -1,5 +1,4 @@
-import { getEnums } from "./provider";
-import { enumsNs } from "./reexport";
+import { getEnums, getReexportedEnums } from "./provider";
 import { getCjs } from "./cjs-provider";
 import { direct } from "./consumer";
 import { read } from "./destr";
@@ -17,8 +16,8 @@ it("should keep escaped namespace access working while mangling the exports", ()
 });
 
 it("should keep an escaped re-exported (export * as) namespace working", () => {
-	const get = () => enumsNs;
-	const ns = get();
+	const ns = getReexportedEnums();
+	expect(ns).toBe(getEnums());
 	expect(ns.ENUM_A).toBe("a-value");
 	expect(ns.default).toBe("default-value");
 });
