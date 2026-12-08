@@ -11,6 +11,12 @@ function grouped(a, b) {
 	log.push("grouped");
 	log.push(b);
 }
+function* yielded(value, b) {
+	if (!(yield value) || !b) return;
+	log.push("yielded");
+	log.push(b);
+}
+log.push(yielded(9, false).next().value);
 wiggle([[7, 8]], [0]);
 wiggle([], [0]);
 grouped({ c: 1 }, 2);
