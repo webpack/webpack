@@ -432,23 +432,25 @@ describe("kept tree", () => {
 	});
 
 	it("prints a JavaScript tree kept with options a print reads or changes", () => {
-		/** @type {(import("../../lib/javascript/syntax-parser").JavascriptProcessOptions & { mode: "minify" })[]} */
+		// Each run reads fresh options: a print fills the caches it is given.
+		/** @type {(() => import("../../lib/javascript/syntax-parser").JavascriptProcessOptions & { mode: "minify" })[]} */
 		const sets = [
-			{ mode: "minify", compress: { global_defs: { X: BigInt(1) } } },
-			{ mode: "minify", mangle: { properties: { keepQuoted: true } } },
-			{
+			() => ({ mode: "minify", compress: { global_defs: { X: BigInt(1) } } }),
+			() => ({ mode: "minify", mangle: { properties: { keepQuoted: true } } }),
+			() => ({
 				mode: "minify",
 				mangle: { properties: { cache: { props: { $a: "x" } } } }
-			}
+			})
 		];
 		for (const set of sets) {
 			const processor = new webpack.javascript.syntax.SourceProcessor();
-			const { code } = processor.process(SMALL.javascript, { ...set });
+			const { code } = processor.process(SMALL.javascript, set());
+			const kept = set();
 			const { tree } = processor.process(SMALL.javascript, {
-				...set,
+				...kept,
 				tree: true
 			});
-			expect(processor.process(tree, set).code).toBe(code);
+			expect(processor.process(tree, kept).code).toBe(code);
 			tree.release();
 		}
 	});
@@ -561,6 +563,22 @@ describe("kept tree", () => {
 		});
 		expect(processor.process(tree, { mode: "minify" }).code).toBe(code);
 		expect(processor.process(tree, { mode: "minify" }).code).toBe(code);
+		tree.release();
+	});
+
+	it("refuses a JavaScript tree printed with a BigInt option written as an object", () => {
+		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const { tree } = processor.process(SMALL.javascript, {
+			mode: "minify",
+			compress: { global_defs: { X: BigInt(1) } },
+			tree: true
+		});
+		expect(() =>
+			processor.process(tree, {
+				mode: "minify",
+				compress: { global_defs: { X: { bigint: "1" } } }
+			})
+		).toThrow(/only as the print it was kept for/);
 		tree.release();
 	});
 
