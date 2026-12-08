@@ -5,7 +5,11 @@
 const errors = [
 	[/Can't resolve '(?:\\x00)?!(?:\\x00)?!\.\.\/\.\.\/\.\.\/changer\.js/],
 	[/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!value'/],
-	[/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!value'/]
+	[/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!value'/],
+	// A context request from a remote module keeps its inline loaders as a path.
+	[
+		/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!\.\.\/\.\.\/\.\.\/ctx-local'/
+	]
 ];
 
 module.exports = [...errors, ...errors, ...errors];
