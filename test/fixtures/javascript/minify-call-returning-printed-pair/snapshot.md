@@ -123,11 +123,11 @@ Program[0,565] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var substitutes=(/./.replace?/./.replace("a","$0")==="":!1);function plusOne(target,fallback){return(target.key?target.value:fallback)+1}console.log(substitutes,plusOne({key:1,value:2},3),plusOne({},4),function(){return this&&this.key?1:2}())}();
+!function(){var substitutes=/./.replace?/./.replace("a","$0")==="":!1;function plusOne(target,fallback){return(target.key?target.value:fallback)+1}console.log(substitutes,plusOne({key:1,value:2},3),plusOne({},4),function(){return this&&this.key?1:2}())}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-!function(){var substitutes=(/./.replace?/./.replace(`a`,`$0`)===``:!1);function plusOne(target,fallback){return(target.key?target.value:fallback)+1}console.log(substitutes,plusOne({key:1,value:2},3),plusOne({},4),function(){return this&&this.key?1:2}())}();
+!function(){var substitutes=/./.replace?/./.replace(`a`,`$0`)===``:!1;function plusOne(target,fallback){return(target.key?target.value:fallback)+1}console.log(substitutes,plusOne({key:1,value:2},3),plusOne({},4),function(){return this&&this.key?1:2}())}();
 ```
