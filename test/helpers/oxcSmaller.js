@@ -142,7 +142,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:test_flatten_values:06f6d234",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr_other:d7a1df5d",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:1a1f3881",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:bda41da2",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:b1d060c6",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:4eba2b0a",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:29c061b4",
@@ -359,15 +358,12 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:655d338f",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:c76f1218",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:65455001",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:89835515",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:3d67082e",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:4ab5032f",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:5b763795",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:2b375463",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:fa7b014e",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:34ac02f3",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_test_block_scoped_variables:bc33072e"
 		]
 	],

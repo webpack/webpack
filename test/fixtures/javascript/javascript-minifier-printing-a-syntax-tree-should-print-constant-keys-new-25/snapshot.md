@@ -35,5 +35,5 @@ Program[0,37] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-if(x)h(g());
+x&&h(g());
 ```

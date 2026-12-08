@@ -198,17 +198,17 @@ Program[0,1054] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!function(){"use strict";if(Math)console.log("once");if(Math)console.log("inner"),console.log("outer");console.log("hoisted in its block");for(var i=0;i<2;i++)console.log("each",i);try{{console.log(zone);let zone=1}}catch(error){console.log(error.name)}function shadowed(){console.log("outer")}console.log("inner"),shadowed();{function viaEval(){return eval("1 + 1")}console.log(viaEval())}}(),function(){{function annex(){console.log("annex")}annex()}console.log(typeof annex)}();
+!function(){"use strict";Math&&console.log("once");if(Math)console.log("inner"),console.log("outer");console.log("hoisted in its block");for(var i=0;i<2;i++)console.log("each",i);try{{console.log(zone);let zone=1}}catch(error){console.log(error.name)}function shadowed(){console.log("outer")}console.log("inner"),shadowed();{function viaEval(){return eval("1 + 1")}console.log(viaEval())}}(),function(){{function annex(){console.log("annex")}annex()}console.log(typeof annex)}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){"use strict";if(Math)console.log("once");if(Math)console.log("inner"),console.log("outer");console.log("hoisted in its block");for(var i=0;i<2;i++)console.log("each",i);try{{console.log(zone);let zone=1}}catch(error){console.log(error.name)}function shadowed(){console.log("outer")}console.log("inner"),shadowed();{function viaEval(){return eval("1 + 1")}console.log(viaEval())}}(),function(){{function annex(){console.log("annex")}annex()}console.log(typeof annex)}();
+!function(){"use strict";Math&&console.log("once");if(Math)console.log("inner"),console.log("outer");console.log("hoisted in its block");for(var i=0;i<2;i++)console.log("each",i);try{{console.log(zone);let zone=1}}catch(error){console.log(error.name)}function shadowed(){console.log("outer")}console.log("inner"),shadowed();{function viaEval(){return eval("1 + 1")}console.log(viaEval())}}(),function(){{function annex(){console.log("annex")}annex()}console.log(typeof annex)}();
 ```
 
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-!function(){if(Math)console.log("once");if(Math)console.log("inner"),console.log("outer");console.log("hoisted in its block");for(var i=0;i<2;i++)console.log("each",i);try{{console.log(o);let o=1}}catch(n){console.log(n.name)}function shadowed(){console.log("outer")}console.log("inner"),shadowed();{function viaEval(){return eval("1 + 1")}console.log(viaEval())}}(),console.log("annex"),console.log(typeof annex);
+!function(){Math&&console.log("once");if(Math)console.log("inner"),console.log("outer");console.log("hoisted in its block");for(var i=0;i<2;i++)console.log("each",i);try{{console.log(o);let o=1}}catch(n){console.log(n.name)}function shadowed(){console.log("outer")}console.log("inner"),shadowed();{function viaEval(){return eval("1 + 1")}console.log(viaEval())}}(),console.log("annex"),console.log(typeof annex);
 ```

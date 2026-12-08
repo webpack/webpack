@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "}${import(\"./c\")}`,t&&/\"/.test(c);export{d}from\"./d\"with{type:\"j",
+		"contains": "}${import(\"./c\")}`;if(t)/\"/.test(c);export{d}from\"./d\"with{type:",
 		"presets": [
 			"default"
 		],
