@@ -56,6 +56,15 @@ describe("Watching async iterator", () => {
 		return compiler;
 	};
 
+	/**
+	 * @param {import("../../").Watching} watching watching to close
+	 * @returns {Promise<void>} resolves once it is closed
+	 */
+	const closeWatching = (watching) =>
+		new Promise((resolve, reject) => {
+			watching.close((err) => (err ? reject(err) : resolve()));
+		});
+
 	it("should yield stats for every build and close on break", async () => {
 		const compiler = createCompiler();
 		const watching = compiler.watch({ aggregateTimeout: 50 });
@@ -175,9 +184,7 @@ describe("Watching async iterator", () => {
 		});
 		const watching = compiler.watch({ aggregateTimeout: 50 });
 		await built;
-		await new Promise((resolve) => {
-			watching.close(resolve);
-		});
+		await closeWatching(watching);
 		expect(await watching[Symbol.asyncIterator]().next()).toEqual({
 			done: true,
 			value: undefined
@@ -190,18 +197,14 @@ describe("Watching async iterator", () => {
 		/** @type {import("../../").Watching | undefined} */
 		let next;
 		for await (const _stats of watching) {
-			await new Promise((resolve) => {
-				watching.close(resolve);
-			});
+			await closeWatching(watching);
 			next = compiler.watch({ aggregateTimeout: 50 });
 			break;
 		}
 		const newer = /** @type {import("../../").Watching} */ (next);
 		expect(compiler.watching).toBe(newer);
 		expect(compiler.running).toBe(true);
-		await new Promise((resolve) => {
-			newer.close(resolve);
-		});
+		await closeWatching(newer);
 	});
 
 	it("should not keep a build that ends after the watching closed", async () => {
@@ -227,12 +230,10 @@ describe("Watching async iterator", () => {
 		});
 		const watching = compiler.watch({ aggregateTimeout: 50 });
 		await inDoneHook;
-		await new Promise((resolve) => {
-			watching.close(resolve);
-		});
+		await closeWatching(watching);
 		release();
 		await built;
-		expect(Reflect.get(watching, "_latestResult")).toBeUndefined();
+		expect(Reflect.get(watching, "_latestResult") === undefined).toBe(true);
 		expect(await watching[Symbol.asyncIterator]().next()).toEqual({
 			done: true,
 			value: undefined
