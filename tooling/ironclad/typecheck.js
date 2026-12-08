@@ -244,6 +244,7 @@ const isPropertyName = (site) => {
  * @property {string | null} returns its return type
  * @property {ParameterMode[]} modes how each parameter takes an array or object: by move unless `@borrow` or `@borrowMut` names it, mutable when `@mut` does
  * @property {boolean} mutatesThis whether a method's `this` is a mutable borrow: `@mut this`, or a constructor
+ * @property {boolean} drops whether a method is its class's `@drop`, which consumes the instance
  */
 
 /** @typedef {"move" | "moveMut" | "borrow" | "borrowMut"} ParameterMode */
@@ -584,13 +585,16 @@ const checkNumbers = (code, filename, facts) => {
 			if (mode === "borrow" || mode === "borrowMut") return mode;
 			return mode === "mut" ? "moveMut" : "move";
 		});
+		const drops = /(?:^|[\s*])@drop\b/.test(doc);
 		return {
 			names,
 			signature: {
 				parameters,
-				returns,
+				// A `@drop` method returns nothing, as Rust's `drop` does.
+				returns: returns === null && drops ? "void" : returns,
 				modes,
-				mutatesThis: marked.get("this") === "mut"
+				mutatesThis: marked.get("this") === "mut",
+				drops
 			}
 		};
 	};
@@ -698,6 +702,12 @@ const checkNumbers = (code, filename, facts) => {
 			if (type === null && site.type(right) === NodeType.Identifier) {
 				const index = names.indexOf(site.name(right));
 				type = index === -1 ? null : signature.parameters[index];
+			}
+			if (type === null && site.type(right) === NodeType.NewExpression) {
+				const callee = site.field(0, Field.callee, right);
+				const name =
+					site.type(callee) === NodeType.Identifier ? site.name(callee) : "";
+				if (ARRAY_ELEMENTS.has(name) || classes.has(name)) type = name;
 			}
 			if (type === null) {
 				const literal = literalOf(site, right);
