@@ -83,77 +83,58 @@ const retainers = (heap, target, count) => {
 		return type !== "weak" && type !== "shortcut";
 	};
 
-	// First which nodes are alive: a `WeakMap` entry holds its value only once
-	// its key and map are, so an entry waits on them; a stack, not recursion, as chains run long.
-	const live = new Uint8Array(nodeCount);
-	/** @type {Map<number, { to: number, key: number | undefined, table: number | undefined }[]>} */
-	const waiting = new Map();
-	/** @type {number[]} */
-	const stack = [0];
-	live[0] = 1;
-	/**
-	 * @param {number} to the node an edge holds
-	 * @param {number | undefined} key for a `WeakMap` entry, its key
-	 * @param {number | undefined} table for a `WeakMap` entry, its map
-	 * @returns {void}
-	 */
-	const reach = (to, key, table) => {
-		if (live[to]) return;
-		for (const needed of [key, table]) {
-			if (needed !== undefined && !live[needed]) {
-				const list = waiting.get(needed) || [];
-				list.push({ to, key, table });
-				waiting.set(needed, list);
-				return;
-			}
-		}
-		live[to] = 1;
-		stack.push(to);
-	};
-	while (stack.length > 0) {
-		const node = /** @type {number} */ (stack.pop());
-		const released = waiting.get(node);
-		if (released !== undefined) {
-			waiting.delete(node);
-			for (const entry of released) reach(entry.to, entry.key, entry.table);
-		}
-		for (let edge = firstEdge[node]; edge < firstEdge[node + 1]; edge++) {
-			if (!isStrong(edge)) continue;
-			const { key, table } = ephemeronOf(edge);
-			reach(
-				edges[edge * edgeFieldCount + toField] / nodeFieldCount,
-				key,
-				table
-			);
-		}
-	}
-
-	// Then the shortest path to each, over the edges that hold: a `WeakMap`
-	// entry counts only when its key and map are alive.
+	// The shortest path to each node over the edges that hold it. A `WeakMap`
+	// entry holds its value only once its key and map are reached, so it waits
+	// on them; a path then never runs through the map it explains.
 	const parent = new Int32Array(nodeCount).fill(-1);
 	const parentEdge = new Int32Array(nodeCount).fill(-1);
 	const reached = new Uint8Array(nodeCount);
+	/** @type {Map<number, { from: number, edge: number }[]>} */
+	const waiting = new Map();
 	reached[0] = 1;
 	let queue = [0];
+	/** @type {number[]} */
+	let next = [];
+	/**
+	 * @param {number} from the node holding the edge
+	 * @param {number} edge an edge that holds
+	 * @returns {void}
+	 */
+	const follow = (from, edge) => {
+		// a node reached releases the entries waiting on it at once, in the order
+		// they waited; a list, not recursion, as chains run long
+		const pending = [{ from, edge }];
+		for (let index = 0; index < pending.length; index++) {
+			const current = pending[index];
+			const to =
+				edges[current.edge * edgeFieldCount + toField] / nodeFieldCount;
+			if (reached[to]) continue;
+			const { key, table } = ephemeronOf(current.edge);
+			const needed = [key, table].find(
+				(node) => node !== undefined && !reached[node]
+			);
+			if (needed !== undefined) {
+				const list = waiting.get(needed) || [];
+				list.push(current);
+				waiting.set(needed, list);
+				continue;
+			}
+			reached[to] = 1;
+			parent[to] = current.from;
+			parentEdge[to] = current.edge;
+			next.push(to);
+			const released = waiting.get(to);
+			if (released !== undefined) {
+				waiting.delete(to);
+				for (const entry of released) pending.push(entry);
+			}
+		}
+	};
 	while (queue.length > 0) {
-		/** @type {number[]} */
-		const next = [];
+		next = [];
 		for (const node of queue) {
 			for (let edge = firstEdge[node]; edge < firstEdge[node + 1]; edge++) {
-				if (!isStrong(edge)) continue;
-				const to = edges[edge * edgeFieldCount + toField] / nodeFieldCount;
-				if (reached[to]) continue;
-				const { key, table } = ephemeronOf(edge);
-				if (
-					(key !== undefined && !live[key]) ||
-					(table !== undefined && !live[table])
-				) {
-					continue;
-				}
-				reached[to] = 1;
-				parent[to] = node;
-				parentEdge[to] = edge;
-				next.push(to);
+				if (isStrong(edge)) follow(node, edge);
 			}
 		}
 		queue = next;
