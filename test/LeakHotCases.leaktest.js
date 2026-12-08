@@ -5,11 +5,13 @@ require("./helpers/warmup-webpack");
 const fs = require("fs");
 const path = require("path");
 const rimraf = require("rimraf");
-const { byCase, close, collect, snapshot } = require("./helpers/leakCheck");
+const { byCase, collect, snapshot } = require("./helpers/leakCheck");
+const loadWatchConfig = require("./helpers/loadWatchConfig");
 const supportsObjectHasOwn = require("./helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("./helpers/supportsOptionalChaining");
 
 /** @import { Compilation, Compiler, Configuration } from ".." */
+/** @typedef {Configuration | ((env: { config: typeof suite }) => Configuration)} HotConfig */
 
 // Every hot case built through its updates, then closed: each update must free
 // the build before it, and closing must free everything. How to read a failure:
@@ -56,11 +58,20 @@ const countUpdates = (directory) => {
 
 /**
  * @param {Compiler} compiler what to run
- * @returns {Promise<void>} resolves once it ran, whether the build failed or not
+ * @returns {Promise<void>} resolves once it ran, with or without build errors; rejects when the run itself fails
  */
 const run = (compiler) =>
-	new Promise((resolve) => {
-		compiler.run(() => resolve());
+	new Promise((resolve, reject) => {
+		compiler.run((err) => (err ? reject(err) : resolve()));
+	});
+
+/**
+ * @param {Compiler} compiler what to close
+ * @returns {Promise<void>} resolves once it closed; rejects when closing fails
+ */
+const closeOrFail = (compiler) =>
+	new Promise((resolve, reject) => {
+		compiler.close((err) => (err ? reject(err) : resolve()));
 	});
 
 /**
@@ -73,12 +84,14 @@ const buildUpdates = async (testDirectory, outputDirectory, name) => {
 	const webpack = require("..");
 
 	const configPath = path.join(testDirectory, "webpack.config.js");
-	/** @type {Configuration | ((env: { config: typeof suite }) => Configuration)} */
-	let loaded = {};
-	// each case gets fresh modules, so nothing of its config outlives the test
-	jest.isolateModules(() => {
-		if (fs.existsSync(configPath)) loaded = require(configPath);
-	});
+	// fresh fixture modules that share webpack itself, so a plugin a fixture
+	// takes from `require("webpack")` taps the same hooks as the compiler
+	/** @type {HotConfig} */
+	const loaded = fs.existsSync(configPath)
+		? /** @type {HotConfig} */ (
+				loadWatchConfig(configPath, `${casesPath}${path.sep}`)
+			)
+		: {};
 	/** @type {Configuration} */
 	const options =
 		typeof loaded === "function" ? loaded({ config: suite }) : loaded;
@@ -140,14 +153,7 @@ const buildUpdates = async (testDirectory, outputDirectory, name) => {
 	const all = [];
 	/** @type {WeakRef<Compilation>[]} */
 	const compilations = [];
-	/** @type {Compiler} */
-	let compiler;
-	try {
-		compiler = webpack(options);
-	} catch (_err) {
-		// an invalid configuration is the case's subject: nothing was built
-		return { heldPrevious: 0, all };
-	}
+	const compiler = webpack(options);
 	all.push(new WeakRef(compiler));
 	compiler.hooks.thisCompilation.tap("LeakHotCases", (compilation) => {
 		const ref = new WeakRef(compilation);
@@ -165,7 +171,7 @@ const buildUpdates = async (testDirectory, outputDirectory, name) => {
 		if (heldPrevious > 0) snapshot("LeakHotCases", `${name}-rebuild`);
 		return { heldPrevious, all };
 	} finally {
-		await close(compiler);
+		await closeOrFail(compiler);
 	}
 };
 
