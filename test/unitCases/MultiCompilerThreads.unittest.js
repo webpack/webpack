@@ -375,6 +375,15 @@ describe("MultiCompiler threads", () => {
 		}
 	}, 60000);
 
+	it("should close from a done hook while the threads run", async () => {
+		const compiler = createCompiler("close-in-done", {});
+		compiler.hooks.done.tapAsync("test", (stats, changed, callback) => {
+			compiler.close((err) => callback(err));
+		});
+		const stats = await run(compiler);
+		expect(stats.hasErrors()).toBe(false);
+	}, 60000);
+
 	it("should retry closing a thread that failed to close", async () => {
 		const compiler = createCompiler("close-retry", {}, { failClose: true });
 		await run(compiler);
