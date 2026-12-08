@@ -35688,7 +35688,8 @@ declare abstract class SourceProcessor<
 	 */
 	process(
 		input: string,
-		options: TProcessOptions & RunState<TState> & { tree: true }
+		options: TProcessOptions &
+			RunState<TState> & { mode?: "beautify" | "minify"; tree: true }
 	): { tree: KeptTree };
 	process(
 		input: string | KeptTree,
@@ -41906,7 +41907,7 @@ declare namespace exports {
 					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
 					options: JavascriptProcessOptions,
 					path?: JavascriptSyntaxPath
-				) => undefined | JavascriptSyntaxTree;
+				) => undefined | { release: () => void };
 				export let hasOctalEscape: (raw: string) => boolean;
 				export let isIdentifierChar: (
 					code: number,
@@ -42197,6 +42198,9 @@ declare namespace exports {
 				export let getNodePrinter: () => (
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
+				) => string;
+				export let minifyOptionsKey: (
+					options: JavascriptProcessOptions
 				) => string;
 				export let prepareMinify: (
 					text: string,
