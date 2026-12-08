@@ -17,7 +17,7 @@ const DELAY = 20;
  * @param {Compiler} compiler the compiler of the test build
  * @param {Configuration} options the configuration, without test plugins
  * @param {string | undefined} delayed file read late, if any
- * @returns {Promise<Record<string, string>>} provided exports of each module and each emitted asset
+ * @returns {Promise<Record<string, string>>} provided exports of each module, each emitted asset and the errors
  */
 const build = (compiler, options, delayed) =>
 	new Promise((resolve, reject) => {
@@ -75,13 +75,16 @@ const build = (compiler, options, delayed) =>
 						volume.readFileSync(file, "utf8")
 					);
 				}
+				result.errors = compilation.errors
+					.map((error) => error.message)
+					.join("\n");
 				resolve(result);
 			});
 		});
 	});
 
 /**
- * Creates a plugin rebuilding the configuration once per source file with that file read late; each build must provide the same exports and emit the same assets.
+ * Creates a plugin rebuilding the configuration once per source file with that file read late; each build must provide the same exports, emit the same assets and report the same errors.
  * Lazy barrel decides what to build from the order requests arrive in, so this guards its output against build timing.
  * @param {Configuration} options the configuration, without test plugins
  * @returns {(compiler: Compiler) => void} plugin
