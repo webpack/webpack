@@ -745,7 +745,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what terser's `labels` tests cover",
-		["terser compress: labels/labels_3", "terser compress: labels/labels_4"]
+		["terser compress: labels/labels_4"]
 	],
 	[
 		"oxc goes further than webpack on what swc's `fixture/pr` tests cover",
