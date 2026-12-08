@@ -2530,3 +2530,36 @@ describe("JavaScript node path edits — a body of one statement", () => {
 		}
 	);
 });
+
+describe("JavaScript node path edits — a declaration's kind where it stands", () => {
+	/**
+	 * @param {string} name the fixture's name after the describe's
+	 * @param {string} kind the kind to set
+	 * @returns {string} the printed text
+	 */
+	const setKind = (name, kind) =>
+		edited(
+			fixture(
+				"javascript",
+				`java-script-node-path-edits-a-declaration-s-kind-where-it-stands${name}`
+			),
+			[NodeType.VariableDeclaration],
+			(path) => {
+				path.setText(Part.kind, kind);
+			},
+			"script"
+		);
+
+	it.each([
+		["", "let"],
+		["", "const"],
+		["-2", "let"],
+		["-4", "let"]
+	])("refuses one no declaration there takes (%s, %s)", (name, kind) => {
+		expect(() => setKind(name, kind)).toThrow(/cannot be "\w+"/);
+	});
+
+	it("takes one the declaration there takes", () => {
+		expect(setKind("-3", "let")).toBe("for(let a in b);");
+	});
+});
