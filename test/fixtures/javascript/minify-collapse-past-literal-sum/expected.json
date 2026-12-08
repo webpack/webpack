@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(e.size>0)error(\"Using UNSAFE_componentWillMount in strict mod",
+		"contains": "var s=sortNames(e);error(3n,s)},keepsRegExpSum:function(e){var s",
 		"presets": [
 			"default"
 		],

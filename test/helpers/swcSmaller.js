@@ -377,7 +377,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: conditionals/ifs_1",
 			"terser compress: conditionals/ifs_2",
 			"terser compress: conditionals/cond_4",
-			"terser compress: conditionals/cond_5",
 			"terser compress: conditionals/cond_8",
 			"terser compress: conditionals/cond_8b",
 			"terser compress: conditionals/delete_conditional_1",
@@ -435,7 +434,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/yui/13/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js",
 			"swc minifier: fixture/projects/yui/8/input.js",
-			"terser compress: issue-640/cond_5",
 			"terser compress: issue-640/conditional",
 			"swc minifier: fixture/projects/jquery/2/input.js"
 		]
@@ -445,8 +443,7 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/simple/if/var/input.js",
 			"swc minifier: fixture/simple/inline/4/input.js",
-			"swc minifier: fixture/simple/inline/6/input.js",
-			"swc minifier: fixture/simple/switch/const/call/input.js"
+			"swc minifier: fixture/simple/inline/6/input.js"
 		]
 	],
 	[
@@ -464,11 +461,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what terser's `labels` tests cover",
-		[
-			"terser compress: labels/labels_1",
-			"terser compress: labels/labels_3",
-			"terser compress: labels/labels_4"
-		]
+		["terser compress: labels/labels_1", "terser compress: labels/labels_4"]
 	],
 	[
 		"swc evaluates reads on literals at build time: an index into an array or string, a missing property as `void 0`, `typeof` a class, `delete` of a binding",

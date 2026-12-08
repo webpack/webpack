@@ -92,11 +92,11 @@ function warnUnsafe(names){if(names.size>0){var sorted=sortNames(names);error("U
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function warnUnsafe(names){if(names.size>0)error("Using UNSAFE_componentWillMount in strict mode is not recommended. Please update the following components: %s",sortNames(names))}function keepsBigIntSum(names){var sorted=sortNames(names);error(3n,sorted)}function keepsRegExpSum(names){var sorted=sortNames(names);error("/a/b",sorted)}module.exports={warnUnsafe:warnUnsafe,keepsBigIntSum:keepsBigIntSum,keepsRegExpSum:keepsRegExpSum};
+function warnUnsafe(names){names.size>0&&error("Using UNSAFE_componentWillMount in strict mode is not recommended. Please update the following components: %s",sortNames(names))}function keepsBigIntSum(names){var sorted=sortNames(names);error(3n,sorted)}function keepsRegExpSum(names){var sorted=sortNames(names);error("/a/b",sorted)}module.exports={warnUnsafe:warnUnsafe,keepsBigIntSum:keepsBigIntSum,keepsRegExpSum:keepsRegExpSum};
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function warnUnsafe(names){if(names.size>0)error(`Using UNSAFE_componentWillMount in strict mode is not recommended. Please update the following components: %s`,sortNames(names))}function keepsBigIntSum(names){var sorted=sortNames(names);error(3n,sorted)}function keepsRegExpSum(names){var sorted=sortNames(names);error(`/a/b`,sorted)}module.exports={warnUnsafe,keepsBigIntSum,keepsRegExpSum};
+function warnUnsafe(names){names.size>0&&error(`Using UNSAFE_componentWillMount in strict mode is not recommended. Please update the following components: %s`,sortNames(names))}function keepsBigIntSum(names){var sorted=sortNames(names);error(3n,sorted)}function keepsRegExpSum(names){var sorted=sortNames(names);error(`/a/b`,sorted)}module.exports={warnUnsafe,keepsBigIntSum,keepsRegExpSum};
 ```

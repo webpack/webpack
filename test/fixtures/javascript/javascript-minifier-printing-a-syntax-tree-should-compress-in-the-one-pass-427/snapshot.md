@@ -29,5 +29,5 @@ function f(){switch(foo){case"bar":baz()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(foo==="bar")baz()}
+function f(){foo==="bar"&&baz()}
 ```

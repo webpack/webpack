@@ -159,5 +159,5 @@ console.log("a"),console.log("b"),console.log("c"),console.log("d"),console.log(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var t=1,u=0;if(t)console.log("a");console.log("b");if(!u)console.log("c");if(t&&!u)console.log("d");!function(){u?console.log("e"):console.log("f")}(),function(){for(var i=0;i<2;i++){console.log("g",i);return}}(),console.log("PASS");
+var t=1,u=0;t&&console.log("a"),console.log("b"),u||console.log("c"),t&&!u&&console.log("d"),function(){u?console.log("e"):console.log("f")}(),function(){for(var i=0;i<2;i++){console.log("g",i);return}}(),console.log("PASS");
 ```

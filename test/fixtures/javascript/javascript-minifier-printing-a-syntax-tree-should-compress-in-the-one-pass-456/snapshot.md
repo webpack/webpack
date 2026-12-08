@@ -32,5 +32,5 @@ function f(x){switch(x){case 1:g()}return x}
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(c){if(c===1)g();return c}
+function f(c){return c===1&&g(),c}
 ```

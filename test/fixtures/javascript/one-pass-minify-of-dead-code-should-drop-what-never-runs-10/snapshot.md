@@ -35,5 +35,5 @@ switch(id(1)){case 1:console.log("PASS");case 2:"no side effect"}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-if(id(1)===1)console.log("PASS");
+id(1)===1&&console.log("PASS");
 ```

@@ -33,5 +33,5 @@ function f(){l:switch(d){case 1:x();break l}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(d===1)x()}
+function f(){d===1&&x()}
 ```

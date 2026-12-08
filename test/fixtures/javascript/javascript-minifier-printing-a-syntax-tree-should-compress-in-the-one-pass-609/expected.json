@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";if(!x)c();g();",
+		"contains": ";g();",
 		"presets": [
 			"default"
 		],

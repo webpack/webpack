@@ -147,11 +147,11 @@ var a,c,b=(a=42,c=42,42);console.log(a===c,c===b,b===a);function test(x){var p,q
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(!0,!0,!0);function test(x){var q=x;if(q)console.log(2,q);return 2}console.log(test(1),test(0),function(){var p,q=(p=1,p+4);return[p,q]}(),function(){var p,q=(p=1,function(v){console.log("log",v)}(p),p);return[p,q,5]}());
+console.log(!0,!0,!0);function test(x){var q=x;return q&&console.log(2,q),2}console.log(test(1),test(0),function(){var p,q=(p=1,p+4);return[p,q]}(),function(){var p,q=(p=1,function(v){console.log("log",v)}(p),p);return[p,q,5]}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a,c,b=(a=42,c=42,42);console.log(a===c,c===b,b===a);function test(x){var q=x;if(q)console.log(2,q);return 2}function kept(x){var p,q=(p=1,p+x);return[p,q]}function called(x){var p,q=(p=1,log(p),p);return[p,q,x]}function log(v){console.log("log",v)}console.log(test(1),test(0),kept(4),called(5));
+var a,c,b=(a=42,c=42,42);console.log(a===c,c===b,b===a);function test(x){var q=x;return q&&console.log(2,q),2}function kept(x){var p,q=(p=1,p+x);return[p,q]}function called(x){var p,q=(p=1,log(p),p);return[p,q,x]}function log(v){console.log("log",v)}console.log(test(1),test(0),kept(4),called(5));
 ```

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ")if(a===2)foo();",
+		"contains": "if(b===2)a===2&&foo();",
 		"presets": [
 			"default"
 		],

@@ -61,5 +61,5 @@ for(;;){if(b){x();continue}y()}do{if(b){x();continue}y()}while(t);for(;;){if(b)c
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-for(;;)b?x():y();do{b?x():y()}while(t);for(;;)if(!b)y();for(;c;)if(!b)y();
+for(;;)b?x():y();do{b?x():y()}while(t);for(;;)b||y();for(;c;)b||y();
 ```

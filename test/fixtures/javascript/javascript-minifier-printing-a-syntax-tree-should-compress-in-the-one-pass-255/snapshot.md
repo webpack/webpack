@@ -29,5 +29,5 @@ function f(a){if(a)return;g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){if(!f)g()}
+function f(f){f||g()}
 ```

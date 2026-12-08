@@ -91,5 +91,5 @@ var b=1;var seen=[];function run(x,y){if(x)if(delete(b=0))seen.push("a");if(x)if
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var b=1,seen=[];function run(x,y){if(x&&(b=0,!0))seen.push("a");if(x&&y&&(b=2,!0))seen.push("b");if((b+=3,!0)&&x)seen.push("c");return b}console.log(run(!0,!0),run(!1,!0),seen);
+var b=1,seen=[];function run(x,y){return x&&(b=0,!0)&&seen.push("a"),x&&y&&(b=2,!0)&&seen.push("b"),(b+=3,!0)&&x&&seen.push("c"),b}console.log(run(!0,!0),run(!1,!0),seen);
 ```

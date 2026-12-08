@@ -10,7 +10,7 @@ exports[`JavaScript minifier mangling a SyntaxTree should name every private nam
 
 exports[`JavaScript minifier mangling a SyntaxTree should read its own tree after a name counter starts another parse 1`] = `"class K{#a=1;#b=2;get(){return this.#a+this.#b}}console.log((new K).get());"`;
 
-exports[`JavaScript minifier printing a SyntaxTree should compress in the one pass what a long input, the engine or the map decides 1`] = `"function f(a,b){if(a!=b)g(c?2:1,a!==b||x)}"`;
+exports[`JavaScript minifier printing a SyntaxTree should compress in the one pass what a long input, the engine or the map decides 1`] = `"function f(a,b){a==b||g(c?2:1,a!==b||x)}"`;
 
 exports[`JavaScript minifier printing a SyntaxTree should compress in the one pass what a long input, the engine or the map decides 2`] = `"function f(){for(;;)if(!xx)yy(),zz()}"`;
 
@@ -498,7 +498,7 @@ exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returni
 
 exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 1`] = `"function f(){if(!x){for(;;)g();w()}}"`;
 
-exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 2`] = `"function f(){if(!x){z(),w();if(q)v()}}"`;
+exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 2`] = `"function f(){if(!x)z(),w(),q&&v()}"`;
 
 exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`else\` where the block would not print as one expression 3`] = `"function f(){if(!x)return z(),w(),5}"`;
 

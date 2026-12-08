@@ -142,39 +142,21 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:test_flatten_values:06f6d234",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr_other:d7a1df5d",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:1a1f3881",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:bda41da2",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:b1d060c6",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:4eba2b0a",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:29c061b4",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:2ea0dcd4",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:1ce3c96b",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:7275e313",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:df2f02a8",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:65503def",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:dcf7e224",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:5e2516e5",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:39a5a487",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:a6ab8b4f",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:d4e00d4f",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:0e76d903",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:d3fc755c",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:a2a44baa",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:407e35e1",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:553d313c",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:c7bed8bb",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:5440968f",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:9f7cab5d",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:30dc929b",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:f040b443",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:aabd9f60",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:ca2de2ad",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:26693540",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1",
-			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952",
-			"oxc minifier: peephole/esbuild.rs:prune_empty_case_before_default:7699a257"
+			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952"
 		]
 	],
 	[
@@ -289,7 +271,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
 		[
 			"oxc minifier: peephole/remove_unused_expression.rs:test_de_morgan_for_unused_expr:16fa2395",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_de_morgan_for_unused_expr:1c43f55a",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_array_spread_drop_walks_argument_refs:d0ea7ca1",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:8afc5079",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
@@ -324,8 +305,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/normalize.rs:pure_constructors:b1b6b588",
 			"oxc minifier: peephole/normalize.rs:pure_constructors:19674926",
-			"oxc minifier: peephole/normalize.rs:drop_debugger:11cd868a",
-			"oxc minifier: peephole/normalize.rs:drop_debugger:b8c4bfb1",
 			"oxc minifier: peephole/normalize.rs:preserve_legal_comment_above_removed_inner_function_use_strict:857ff5b5"
 		]
 	],
@@ -334,7 +313,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_conditions.rs:test_dont_remove_duplicate_statements_without_normalization:aba12567",
 			"oxc minifier: peephole/minimize_conditions.rs:test_compress_conditional_expression_inside:3cdfe4ac",
-			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:803ee121",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:bd27c609",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:83707411",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:a2352bc2",
@@ -348,13 +326,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_conditions.rs:test_dangling_else:28d992b9",
 			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_and_or1:e27b69d0",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_if_with_lower_operators_inside:0ff85c5e",
-			"oxc minifier: peephole/minimize_conditions.rs:test_remove_else_cause2:08860a8c",
-			"oxc minifier: peephole/minimize_conditions.rs:test_remove_else_cause2:874a2997",
-			"oxc minifier: peephole/minimize_conditions.rs:test_remove_else_cause3:15efa855",
-			"oxc minifier: peephole/minimize_conditions.rs:test_remove_else_cause3:d5aac136",
-			"oxc minifier: peephole/minimize_conditions.rs:test_negate_empty_if_stmt_consequent:874025e2",
-			"oxc minifier: peephole/minimize_conditions.rs:test_negate_empty_if_stmt_consequent:e5900512",
-			"oxc minifier: peephole/minimize_conditions.rs:test_negate_empty_if_stmt_consequent:e5e8114f",
 			"oxc minifier: peephole/minimize_conditions.rs:test_derived_constructor_this_captured_by_arrow:7be56e2e"
 		]
 	],
@@ -365,8 +336,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: emotion_react_1",
 			"swc exec: terser_drop_unused_issue_t161_top_retain_15",
 			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
-			"swc exec: terser_issue_1447_conditional_false_stray_else_in_loop",
-			"swc exec: terser_labels_labels_3",
 			"swc exec: terser_issue_1639_issue_1639_1",
 			"swc exec: terser_arrays_for_loop",
 			"swc exec: terser_functions_issue_2898",
@@ -380,17 +349,12 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:655d338f",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:ffab34ae",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:c76f1218",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:65455001",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:89835515",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:3d67082e",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:4ab5032f",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:5b763795",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:2b375463",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:fa7b014e",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:34ac02f3",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_switch_exit_points1:ebe0a496",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_test_block_scoped_variables:bc33072e"
 		]
 	],
@@ -402,7 +366,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12299/input.js",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:097786dc",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:1e8b08b2",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:48e1a076",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:bd15f134",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ee9ac22d"
 		]
@@ -419,8 +382,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:8026e914",
 			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:b3f37918",
 			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:5419038f",
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_if_statement:32add5f1",
-			"oxc minifier: peephole/dead_code_elimination.rs:dce_if_statement:3c5765e5",
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:2d581bea",
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:7229043b"
 		]
@@ -435,17 +396,8 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what oxc's `peephole/minimize_statements.rs` tests cover",
 		[
-			"oxc minifier: peephole/minimize_statements.rs:test_for_continue_in_for:dc9c96bc",
-			"oxc minifier: peephole/minimize_statements.rs:test_for_continue_in_for:613806a5",
-			"oxc minifier: peephole/minimize_statements.rs:test_for_continue_in_for:675440da",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:3b945dbb",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:cfe1e0d2",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:19599956",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:585caa24",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:2384ca92",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:6aea9bef",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:2b9b0f1a",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:5464b165",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:76b7c300",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:22ed18bd",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:14732ddb",
@@ -546,20 +498,8 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `switch` tests cover",
 		[
-			"terser compress: switch/drop_default_1",
-			"terser compress: switch/drop_default_2",
-			"terser compress: switch/remove_switch_9",
-			"terser compress: switch/drop_case",
 			"terser compress: switch/collapse_same_branches_not_in_a_row_ensure_no_evaluate_elad",
-			"terser compress: switch/trim_empty_last_branches",
-			"terser compress: switch/trim_empty_last_branches_3"
-		]
-	],
-	[
-		"oxc goes further than webpack on what oxc's `peephole/merge_assignments_to_declarations.rs` tests cover",
-		[
-			"oxc minifier: peephole/merge_assignments_to_declarations.rs:take_leading_assignments_from_statements:fdadcf79",
-			"oxc minifier: peephole/merge_assignments_to_declarations.rs:take_leading_assignments_from_statements:f9d77d0b"
+			"terser compress: switch/trim_empty_last_branches"
 		]
 	],
 	[
@@ -588,23 +528,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `mangleprops-computed` tests cover",
 		[
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_1",
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_3",
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_4",
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_5",
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_6",
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_7",
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_8",
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_9",
 			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_10",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_1",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_3",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_4",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_5",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_6",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_7",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_8",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_9",
 			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_10",
 			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_property_access_sub",
 			"terser compress: mangleprops-computed/computed_props_keep_quoted_property_access_sub",
@@ -615,23 +539,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `mangleprops-strict-computed` tests cover",
 		[
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_1",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_3",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_4",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_5",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_6",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_7",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_8",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_9",
 			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_10",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_1",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_3",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_4",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_5",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_6",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_7",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_8",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_9",
 			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_10",
 			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_property_access_sub",
 			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_property_access_sub",
@@ -645,7 +553,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: conditionals/ifs_1",
 			"terser compress: conditionals/ifs_2",
 			"terser compress: conditionals/ifs_5",
-			"terser compress: conditionals/cond_5",
 			"terser compress: conditionals/cond_7",
 			"terser compress: conditionals/issue_2535_1",
 			"terser compress: conditionals/ifs_same_consequent"
@@ -759,10 +666,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc goes further than webpack on what terser's `issue-640` tests cover",
-		["terser compress: issue-640/cond_5"]
-	],
-	[
 		"oxc goes further than webpack on what terser's `transform` tests cover",
 		["terser compress: transform/while_if_break"]
 	],
@@ -837,20 +740,12 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc goes further than webpack on what terser's `issue-1447` tests cover",
-		[
-			"terser compress: issue-1447/else_with_empty_block",
-			"terser compress: issue-1447/else_with_empty_statement",
-			"terser compress: issue-1447/conditional_false_stray_else_in_loop"
-		]
-	],
-	[
 		"oxc goes further than webpack on what terser's `issue-1639` tests cover",
 		["terser compress: issue-1639/issue_1639_1"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `labels` tests cover",
-		["terser compress: labels/labels_3", "terser compress: labels/labels_4"]
+		["terser compress: labels/labels_4"]
 	],
 	[
 		"oxc goes further than webpack on what swc's `fixture/pr` tests cover",
@@ -868,7 +763,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
 		[
-			"swc minifier: fixture/issues/12565/if_generator_alt/input.js",
 			"swc minifier: fixture/issues/7784/3/input.js",
 			"swc minifier: fixture/issues/7847/input.js",
 			"swc minifier: fixture/issues/d3-color/1/input.js",

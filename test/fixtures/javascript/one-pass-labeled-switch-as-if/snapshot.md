@@ -98,11 +98,11 @@ var log=[];function next(){log.push("next");return log.length}function single(){
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function next(){return log.push("next"),log.length}function single(){if(next()===1)log.push("one");log.push("single")}function jumped(){next()===7?log.push("seven"):log.push("default")}single(),jumped(),console.log(log.join());
+var log=[];function next(){return log.push("next"),log.length}function single(){next()===1&&log.push("one");log.push("single")}function jumped(){next()===7?log.push("seven"):log.push("default")}single(),jumped(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"passes":1},"mangle":{}}: code
 
 ```
-var log=[];function next(){return log.push("next"),log.length}function single(){if(next()===1)log.push("one");log.push("single")}function jumped(){next()===7?log.push("seven"):log.push("default")}single(),jumped(),console.log(log.join());
+var log=[];function next(){return log.push("next"),log.length}function single(){next()===1&&log.push("one");log.push("single")}function jumped(){next()===7?log.push("seven"):log.push("default")}single(),jumped(),console.log(log.join());
 ```

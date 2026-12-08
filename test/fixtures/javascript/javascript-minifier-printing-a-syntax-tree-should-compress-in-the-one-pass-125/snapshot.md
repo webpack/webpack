@@ -91,5 +91,5 @@ function f(c){switch(c){case-1:c=1;break;case 0:c=2;break;default:break}switch(c
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(c){switch(c){case-1:c=1;break;case 0:c=2}if(c===1)x();if(c===1)y();if(c===1)z();switch(c){case 1:y();/*! c */break}return import(r(c))}
+function f(c){switch(c){case-1:c=1;break;case 0:c=2}c===1&&x(),c===1&&y();c===1&&z();switch(c){case 1:y();/*! c */break}return import(r(c))}
 ```

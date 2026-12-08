@@ -170,5 +170,5 @@ function f(){var a;return a=1}function g(b){let a;return a=c(),b}function h(){va
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(){return 1}function g(b){return c(),b}function h(){x(1);if(k())l()}function i(){x(k())}function j(){var a;return x(a=k()),a}function k(){x(a=g());let a}function l(a){return x(a=g()),arguments}function m(c){for(;c;)c()}function n(a){return 1}function o(){p(),q()}
+function f(){return 1}function g(b){return c(),b}function h(){x(1),k()&&l()}function i(){x(k())}function j(){var a;return x(a=k()),a}function k(){x(a=g());let a}function l(a){return x(a=g()),arguments}function m(c){for(;c;)c()}function n(a){return 1}function o(){p(),q()}
 ```

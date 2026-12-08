@@ -89,17 +89,17 @@ function run(label){console.log(label);return label}function first(value){switch
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function run(label){return console.log(label),label}function first(value){if(run("lead"),value===1)run("one")}function assigned(value){if(value===run("test"))run("matched");return"assigned"}first(1),first(2),console.log(assigned("test"),assigned("other"));
+function run(label){return console.log(label),label}function first(value){run("lead"),value===1&&run("one")}function assigned(value){value===run("test")&&run("matched");return"assigned"}first(1),first(2),console.log(assigned("test"),assigned("other"));
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function run(e){return console.log(e),e}function first(e){if(run("lead"),e===1)run("one")}function assigned(e){if(e===run("test"))run("matched");return"assigned"}first(1),first(2),console.log(assigned("test"),assigned("other"));
+function run(e){return console.log(e),e}function first(e){run("lead"),e===1&&run("one")}function assigned(e){e===run("test")&&run("matched");return"assigned"}first(1),first(2),console.log(assigned("test"),assigned("other"));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function run(label){return console.log(label),label}function first(value){if(run("lead"),value===1)run("one")}function assigned(value){if(value===run("test"))run("matched");return"assigned"}first(1),first(2),console.log(assigned("test"),assigned("other"));
+function run(label){return console.log(label),label}function first(value){run("lead"),value===1&&run("one")}function assigned(value){value===run("test")&&run("matched");return"assigned"}first(1),first(2),console.log(assigned("test"),assigned("other"));
 ```

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(l)o.push(\"one\");if(!l)o.push(\"empty\")}l(!0),l(0),o.push(\"ran\"",
+		"contains": "!l&&o.push(\"empty\")}l(!0),l(0),o.push(\"ran\")&&o.push(\"after\"),co",
 		"presets": [
 			"default"
 		],

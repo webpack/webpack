@@ -37,5 +37,5 @@ function f(x,g){if(x){void function(){0}();g()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f,i){if(f)i()}
+function f(f,i){f&&i()}
 ```
