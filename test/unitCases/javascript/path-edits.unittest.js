@@ -2514,6 +2514,15 @@ describe("JavaScript node path edits — a body of one statement", () => {
 		}
 	);
 
+	it.each(["", "-2", "-4", "-5"])(
+		"refuses two statements as its body (%s)",
+		(name) => {
+			expect(() => replacingA(name, "b(); c();", "script")).toThrow(
+				/holds one node, not 2/
+			);
+		}
+	);
+
 	it.each([
 		["", "var y = 1;", "module", "if(x)var y=1;"],
 		["", "function g(){}", "script", "if(x)function g(){}"],
