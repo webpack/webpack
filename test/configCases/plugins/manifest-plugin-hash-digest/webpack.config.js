@@ -12,7 +12,8 @@ const {
 const cases = [
 	{ hashDigest: "hex" },
 	{ hashDigest: "base64url" },
-	{ hashDigest: "base64url", sourceMapFilename: "[file].[contenthash].map" }
+	{ hashDigest: "base64url", sourceMapFilename: "[file].[contenthash].map" },
+	{ hashDigest: "hex", sourceMapFilename: "[file].[fullhash].map" }
 ];
 
 /** @type {Configuration[]} */
