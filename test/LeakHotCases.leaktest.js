@@ -1,0 +1,236 @@
+"use strict";
+
+require("./helpers/warmup-webpack");
+
+const fs = require("fs");
+const path = require("path");
+const rimraf = require("rimraf");
+const { byCase, close, collect, snapshot } = require("./helpers/leakCheck");
+const supportsObjectHasOwn = require("./helpers/supportsObjectHasOwn");
+const supportsOptionalChaining = require("./helpers/supportsOptionalChaining");
+
+/** @import { Compilation, Compiler, Configuration } from ".." */
+
+// Every hot case built through its updates, then closed: each update must free
+// the build before it, and closing must free everything. How to read a failure:
+// TESTING_DOCS.md#leak-cases.
+
+const casesPath = path.join(__dirname, "hotCases");
+const fakeUpdateLoader = path.join(casesPath, "fake-update-loader.js");
+// the hot case runner's node variant, which every case but the universal ones runs under
+const suite = { name: "node", target: "node" };
+
+// Cases matching `LEAK_CASES` (`category/name`), to check a few by hand.
+const filter = process.env.LEAK_CASES
+	? new RegExp(process.env.LEAK_CASES)
+	: null;
+
+// Cases that leak today, by what keeps them, skipped until the fix lands;
+// remove the entry with the fix, or the case goes unchecked.
+const KNOWN_LEAKS = byCase([]);
+
+// Cases only the hot case runner builds as meant, or that hold their build on
+// purpose; what keeps them is no leak of webpack's.
+const SKIPPED = byCase([]);
+
+const UPDATE_SEPARATOR = /---+\r?\n/g;
+
+/**
+ * @param {string} directory a case or one of its directories
+ * @returns {number} the most updates any of its files lists, as the fake update loader splits them
+ */
+const countUpdates = (directory) => {
+	let updates = 1;
+	for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+		const file = path.join(directory, entry.name);
+		if (entry.isDirectory()) {
+			if (entry.name !== "node_modules") {
+				updates = Math.max(updates, countUpdates(file));
+			}
+		} else if (entry.isFile()) {
+			const parts = fs.readFileSync(file, "utf8").split(UPDATE_SEPARATOR);
+			updates = Math.max(updates, parts.length);
+		}
+	}
+	return updates;
+};
+
+/**
+ * @param {Compiler} compiler what to run
+ * @returns {Promise<void>} resolves once it ran, whether the build failed or not
+ */
+const run = (compiler) =>
+	new Promise((resolve) => {
+		compiler.run(() => resolve());
+	});
+
+/**
+ * @param {string} testDirectory the case
+ * @param {string} outputDirectory where it emits
+ * @param {string} name `category/name`, for its heap snapshot
+ * @returns {Promise<{ heldPrevious: number, all: WeakRef<Compiler | Compilation>[] }>} how many earlier builds' compilations the open compiler kept after the last update, and everything the builds made
+ */
+const buildUpdates = async (testDirectory, outputDirectory, name) => {
+	const webpack = require("..");
+
+	const configPath = path.join(testDirectory, "webpack.config.js");
+	/** @type {Configuration | ((env: { config: typeof suite }) => Configuration)} */
+	let loaded = {};
+	// each case gets fresh modules, so nothing of its config outlives the test
+	jest.isolateModules(() => {
+		if (fs.existsSync(configPath)) loaded = require(configPath);
+	});
+	/** @type {Configuration} */
+	const options =
+		typeof loaded === "function" ? loaded({ config: suite }) : loaded;
+	const updateOptions = { updateIndex: 0 };
+	// the hot case runner's defaults, which a case's own configuration expects
+	if (!options.mode) options.mode = "development";
+	if (!options.devtool) options.devtool = false;
+	if (!options.context) options.context = testDirectory;
+	if (!options.entry) options.entry = "./index.js";
+	if (!options.output) options.output = {};
+	if (!options.output.environment) options.output.environment = {};
+	if (
+		options.output.environment.optionalChaining === undefined &&
+		!supportsOptionalChaining()
+	) {
+		options.output.environment.optionalChaining = false;
+	}
+	if (
+		options.output.environment.hasOwn === undefined &&
+		!supportsObjectHasOwn()
+	) {
+		options.output.environment.hasOwn = false;
+	}
+	if (!options.output.path) options.output.path = outputDirectory;
+	if (!options.output.filename) {
+		options.output.filename = `bundle${options.output.module ? ".mjs" : ".js"}`;
+	}
+	if (!options.output.chunkFilename) {
+		options.output.chunkFilename = `[name].chunk.[fullhash]${
+			options.output.module ? ".mjs" : ".js"
+		}`;
+	}
+	if (options.output.pathinfo === undefined) options.output.pathinfo = true;
+	if (options.output.publicPath === undefined) {
+		options.output.publicPath = "https://test.cases/path/";
+	}
+	if (options.output.library === undefined) {
+		options.output.library = {
+			type: options.output.module ? "module" : "commonjs2"
+		};
+	}
+	if (!options.optimization) options.optimization = {};
+	if (!options.optimization.moduleIds) options.optimization.moduleIds = "named";
+	if (!options.module) options.module = {};
+	if (!options.module.rules) options.module.rules = [];
+	options.module.rules.push({ loader: fakeUpdateLoader, enforce: "pre" });
+	if (!options.target) options.target = suite.target;
+	if (!options.plugins) options.plugins = [];
+	options.plugins.push(
+		new webpack.HotModuleReplacementPlugin(),
+		new webpack.LoaderOptionsPlugin(updateOptions)
+	);
+	if (!options.recordsPath) {
+		options.recordsPath = path.join(outputDirectory, "records.json");
+	}
+	options.infrastructureLogging = { level: "none" };
+
+	/** @type {WeakRef<Compiler | Compilation>[]} */
+	const all = [];
+	/** @type {WeakRef<Compilation>[]} */
+	const compilations = [];
+	/** @type {Compiler} */
+	let compiler;
+	try {
+		compiler = webpack(options);
+	} catch (_err) {
+		// an invalid configuration is the case's subject: nothing was built
+		return { heldPrevious: 0, all };
+	}
+	all.push(new WeakRef(compiler));
+	compiler.hooks.thisCompilation.tap("LeakHotCases", (compilation) => {
+		const ref = new WeakRef(compilation);
+		all.push(ref);
+		compilations.push(ref);
+	});
+	try {
+		const updates = countUpdates(testDirectory);
+		for (let index = 0; index < updates; index++) {
+			updateOptions.updateIndex = index;
+			await run(compiler);
+		}
+		// the compiler may keep its last build, and nothing before it
+		const heldPrevious = await collect(compilations.slice(0, -1));
+		if (heldPrevious > 0) snapshot("LeakHotCases", `${name}-rebuild`);
+		return { heldPrevious, all };
+	} finally {
+		await close(compiler);
+	}
+};
+
+/**
+ * @param {string} testDirectory the case
+ * @param {string} name `category/name`
+ * @returns {Promise<{ heldPrevious: number, alive: number }>} how many earlier builds' compilations an update kept, and how many compilers and compilations outlived closing
+ */
+const leaked = async (testDirectory, name) => {
+	const outputDirectory = path.join(__dirname, "js", "LeakHotCases", name);
+	rimraf.sync(outputDirectory);
+	fs.mkdirSync(outputDirectory, { recursive: true });
+	const { heldPrevious, all } = await buildUpdates(
+		testDirectory,
+		outputDirectory,
+		name
+	);
+	const alive = await collect(all);
+	if (alive > 0) snapshot("LeakHotCases", name);
+	return { heldPrevious, alive };
+};
+
+describe("LeakHotCases", () => {
+	if (typeof global.gc !== "function") {
+		it("needs --expose-gc", () => {
+			throw new Error("run with node --expose-gc, as `yarn test:leak` does");
+		});
+
+		return;
+	}
+	for (const category of fs.readdirSync(casesPath).sort()) {
+		const categoryDirectory = path.join(casesPath, category);
+		// the universal cases run under a target of their own
+		if (category === "universal") continue;
+		if (!fs.statSync(categoryDirectory).isDirectory()) continue;
+
+		describe(category, () => {
+			for (const testName of fs.readdirSync(categoryDirectory).sort()) {
+				// the hot case runner skips these too
+				if (testName.includes("_")) continue;
+				const name = `${category}/${testName}`;
+				const testDirectory = path.join(categoryDirectory, testName);
+				if (!fs.statSync(testDirectory).isDirectory()) continue;
+				if (filter && !filter.test(name)) continue;
+				if (SKIPPED.has(name)) continue;
+				const filterPath = path.join(testDirectory, "test.filter.js");
+				if (fs.existsSync(filterPath) && !require(filterPath)(suite)) {
+					continue;
+				}
+				const known = KNOWN_LEAKS.get(name);
+
+				(known === undefined ? it : it.skip)(
+					known === undefined
+						? `${testName} frees every build but the last, then everything`
+						: `${testName} leaks: ${known}`,
+					async () => {
+						expect(await leaked(testDirectory, name)).toEqual({
+							heldPrevious: 0,
+							alive: 0
+						});
+					},
+					120000
+				);
+			}
+		});
+	}
+});
