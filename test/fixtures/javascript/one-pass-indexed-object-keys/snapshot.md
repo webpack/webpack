@@ -91,7 +91,7 @@ Program[0,369] sourceType="module"
             properties: Property[240,250] kind="init"
               key: Identifier[240,243] name="foo"
               value: Literal[245,250] value="bar" raw="\"bar\""
-        property: Literal[254,255] value=1 raw="1"
+        property: Literal[254,255] value=2 raw="2"
   body[5]: ExpressionStatement[259,291]
     expression: CallExpression[259,290]
       callee: MemberExpression[259,270]
@@ -132,17 +132,17 @@ Program[0,369] sourceType="module"
 ## prints {"mode":"minify"}: code
 
 ```
-console.log(Object.keys({foo:"bar"})[0]);console.log(Object.keys({2:true,1:true})[0]);console.log(Object.keys({key:console.log("value")})[0]);console.log(Object.keys({key:true})[0]="changed");console.log(Object.keys({foo:"bar"})[1]);console.log(Object.keys({})[0]);Array.prototype[1]="patched";console.log(Object.keys({foo:"bar"})[1]);
+console.log(Object.keys({foo:"bar"})[0]);console.log(Object.keys({2:true,1:true})[0]);console.log(Object.keys({key:console.log("value")})[0]);console.log(Object.keys({key:true})[0]="changed");console.log(Object.keys({foo:"bar"})[2]);console.log(Object.keys({})[0]);Array.prototype[1]="patched";console.log(Object.keys({foo:"bar"})[1]);
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"evaluate":true,"unsafe":true,"builtins_ecma":2015},"mangle":false}: code
 
 ```
-console.log("foo"),console.log("1"),console.log(Object.keys({key:console.log("value")})[0]),console.log(["key"][0]="changed"),console.log(["foo"][1]),console.log([][0]),Array.prototype[1]="patched",console.log(["foo"][1]);
+console.log("foo"),console.log("1"),console.log(Object.keys({key:console.log("value")})[0]),console.log(["key"][0]="changed"),console.log(void 0),console.log([][0]),Array.prototype[1]="patched",console.log(["foo"][1]);
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"evaluate":true,"unsafe":true,"builtins_ecma":2015},"mangle":true}: code
 
 ```
-console.log("foo"),console.log("1"),console.log(Object.keys({key:console.log("value")})[0]),console.log(["key"][0]="changed"),console.log(["foo"][1]),console.log([][0]),Array.prototype[1]="patched",console.log(["foo"][1]);
+console.log("foo"),console.log("1"),console.log(Object.keys({key:console.log("value")})[0]),console.log(["key"][0]="changed"),console.log(void 0),console.log([][0]),Array.prototype[1]="patched",console.log(["foo"][1]);
 ```
