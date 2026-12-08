@@ -47,13 +47,15 @@ const collect = async (refs) => {
 };
 
 /**
- * `LEAK_SNAPSHOTS=<dir>` keeps a heap snapshot of each case that leaks.
+ * `LEAK_SNAPSHOTS=<dir>` keeps a heap snapshot of each case that leaks, in a directory per suite.
+ * @param {string} suite the suite, whose cases may share names with another's
  * @param {string} name the snapshot's name
  * @returns {void}
  */
-const snapshot = (name) => {
-	const directory = process.env.LEAK_SNAPSHOTS;
-	if (!directory) return;
+const snapshot = (suite, name) => {
+	const root = process.env.LEAK_SNAPSHOTS;
+	if (!root) return;
+	const directory = path.join(root, suite);
 	fs.mkdirSync(directory, { recursive: true });
 	require("v8").writeHeapSnapshot(
 		path.join(directory, `${name.replace("/", "-")}.heapsnapshot`)

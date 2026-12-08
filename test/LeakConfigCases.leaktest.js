@@ -214,7 +214,7 @@ const buildTwice = async (testDirectory, outputDirectory, name) => {
 		await run(compiler);
 		// a rebuild must free the build before it while the compiler is still open
 		const heldPrevious = await collect(previous);
-		if (heldPrevious > 0) snapshot(`${name}-rebuild`);
+		if (heldPrevious > 0) snapshot("LeakConfigCases", `${name}-rebuild`);
 		return { heldPrevious, all };
 	} finally {
 		await close(compiler);
@@ -237,7 +237,7 @@ const leaked = async (testDirectory, outputDirectory, name) => {
 		name
 	);
 	const alive = await collect(all);
-	if (alive > 0) snapshot(name);
+	if (alive > 0) snapshot("LeakConfigCases", name);
 	return { heldPrevious, alive };
 };
 

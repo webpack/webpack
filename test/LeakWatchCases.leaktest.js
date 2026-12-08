@@ -240,7 +240,7 @@ const watchSteps = async (
 			compilations.slice(0, -1)
 		);
 		heldPrevious = await collect(previous);
-		if (heldPrevious > 0) snapshot(`${name}-rebuild`);
+		if (heldPrevious > 0) snapshot("LeakWatchCases", `${name}-rebuild`);
 	} finally {
 		// closing waits for a running build, so one that never ends fails the case
 		// with its own error rather than Jest's timeout
@@ -287,7 +287,7 @@ const leaked = async (testDirectory, name) => {
 		name
 	);
 	const alive = await collect(all);
-	if (alive > 0) snapshot(name);
+	if (alive > 0) snapshot("LeakWatchCases", name);
 	return { heldPrevious, alive };
 };
 
