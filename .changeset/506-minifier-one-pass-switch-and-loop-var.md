@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fold a minified switch or never-looping for testing a call in one pass.
+Fold more minified code in one pass, such as a switch or loop testing a call.
