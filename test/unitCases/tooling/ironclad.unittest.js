@@ -1216,12 +1216,13 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:26:2: reassigning an owning binding is not supported yet: declare a new `const`",
 				"refused-arrays.js:51:2: CallExpression is not supported yet",
 				"refused-arrays.js:61:1: a class that extends another is not supported yet",
-				"refused-arrays.js:63:1: the field `column` needs a number type: a field owning an array or object waits for drops",
 				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
-				"refused-arrays.js:99:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
-				"refused-arrays.js:100:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
-				"refused-arrays.js:101:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet"
+				"refused-arrays.js:97:1: the field `label` needs a type: a number, a typed array or a class",
+				"refused-arrays.js:112:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
+				"refused-arrays.js:120:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
+				"refused-arrays.js:121:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
+				"refused-arrays.js:122:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet"
 			].join("\n")
 		);
 	});
@@ -1450,7 +1451,8 @@ describe("ironclad/compare", () => {
 						parameters: ["i32", "i32"],
 						returns: "i32",
 						modes: ["move", "move"],
-						mutatesThis: false
+						mutatesThis: false,
+						drops: false
 					}
 				}
 			};
@@ -1492,6 +1494,47 @@ describe("ironclad/compare", () => {
 		expect(formatMismatch(mismatch)).toBe(
 			"gcd(4, 2): JavaScript 2, compiled threw 'unreachable'"
 		);
+	});
+
+	it("reports blocks a compiled program leaves live, unless a call trapped", async () => {
+		/**
+		 * @param {string} body the `gcd` function's body
+		 * @returns {import("../../../tooling/ironclad/compare").Compile} a compiler whose module reports two live blocks
+		 */
+		const leaking = (body) => async () => {
+			const { default: binaryen } = await import("binaryen");
+			const module = binaryen.parseText(
+				`(module (func (export "gcd") (param i32 i32) (result i32) ${body}) (func (export "ironclad.liveBlocks") (result i32) (i32.const 2)))`
+			);
+			try {
+				return {
+					binary: /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary()),
+					exports: {
+						gcd: {
+							parameters: ["i32", "i32"],
+							returns: "i32",
+							modes: ["move", "move"],
+							mutatesThis: false,
+							drops: false
+						}
+					}
+				};
+			} finally {
+				module.dispose();
+			}
+		};
+		expect(
+			(
+				await compare(GCD, [["gcd", [4, 2]]], {
+					compile: leaking("(i32.const 2)")
+				})
+			).map(formatMismatch)
+		).toEqual(["ironclad.liveBlocks(): JavaScript 0, compiled 2"]);
+		expect(
+			await compare(GCD, [["gcd", [4, 2]]], {
+				compile: leaking("(unreachable)")
+			})
+		).toHaveLength(1);
 	});
 
 	it("uses ironclad's compiler by default", async () => {
@@ -1840,32 +1883,77 @@ describe("ironclad/borrow check", () => {
 	const path = require("path");
 	const { compile } = require("../../../tooling/ironclad/compile");
 
-	it("gives rustc's codes for ironclad's move and borrow cases, at compile time", async () => {
+	it("gives rustc's codes for ironclad's move, borrow and drop cases, at compile time", async () => {
 		const file = path.join(
 			__dirname,
 			"../../fixtures/ironclad-borrows/index.js"
 		);
-		// The same 15 errors `rustc main.rs` gives, beside it, in the same order.
+		// The same 17 errors `rustc main.rs` gives, beside it, in the same order.
 		await expect(
 			compile(fs.readFileSync(file, "utf8"), "index.js", file)
 		).rejects.toThrow(
 			[
 				"index.js:35:3: error[E0594]: cannot assign to `this.total`, which is behind a `&` reference",
-				"index.js:53:2: error[E0594]: cannot assign to `input.size`, which is behind a `&` reference",
-				"index.js:97:9: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
-				"index.js:106:27: error[E0382]: use of moved value: `options`",
-				"index.js:117:9: error[E0382]: use of moved value: `chunk`",
-				"index.js:126:47: error[E0382]: use of moved value: `chunk`",
-				"index.js:137:9: error[E0382]: use of moved value: `chunk`",
-				"index.js:154:17: error[E0502]: cannot borrow `options` as immutable because it is also borrowed as mutable",
-				"index.js:163:13: error[E0499]: cannot borrow `pair` as mutable more than once at a time",
-				"index.js:171:2: error[E0596]: cannot borrow `pair` as mutable, as it is not declared as mutable",
-				"index.js:172:14: error[E0502]: cannot borrow `pair` as immutable because it is also borrowed as mutable",
-				"index.js:180:29: error[E0505]: cannot move out of `chunk` because it is borrowed",
-				"index.js:221:17: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
-				"index.js:231:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
-				"index.js:239:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable"
+				"index.js:72:2: error[E0594]: cannot assign to `input.size`, which is behind a `&` reference",
+				"index.js:116:9: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
+				"index.js:125:27: error[E0382]: use of moved value: `options`",
+				"index.js:136:9: error[E0382]: use of moved value: `chunk`",
+				"index.js:145:47: error[E0382]: use of moved value: `chunk`",
+				"index.js:156:9: error[E0382]: use of moved value: `chunk`",
+				"index.js:173:17: error[E0502]: cannot borrow `options` as immutable because it is also borrowed as mutable",
+				"index.js:182:13: error[E0499]: cannot borrow `pair` as mutable more than once at a time",
+				"index.js:190:2: error[E0596]: cannot borrow `pair` as mutable, as it is not declared as mutable",
+				"index.js:191:14: error[E0502]: cannot borrow `pair` as immutable because it is also borrowed as mutable",
+				"index.js:199:29: error[E0505]: cannot move out of `chunk` because it is borrowed",
+				"index.js:240:17: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
+				"index.js:250:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
+				"index.js:258:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable",
+				"index.js:267:2: error[E0382]: use of moved value: `watcher`",
+				"index.js:276:9: error[E0382]: use of moved value: `watcher`"
 			].join("\n")
 		);
+	});
+});
+
+describe("ironclad/drops", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const { compile } = require("../../../tooling/ironclad/compile");
+	const {
+		compare,
+		formatMismatch
+	} = require("../../../tooling/ironclad/compare");
+
+	it("asks for each `@drop` JavaScript would never run, on every path", async () => {
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-borrows/missed.js"
+		);
+		await expect(
+			compile(fs.readFileSync(file, "utf8"), "missed.js", file)
+		).rejects.toThrow(
+			[
+				"missed.js:26:8: error[drop-missed]: `watcher` is let go on some path without `close()`: JavaScript never runs a `@drop` method itself, so call it",
+				"missed.js:35:8: error[drop-missed]: `watcher` is let go on some path without `close()`: JavaScript never runs a `@drop` method itself, so call it",
+				"missed.js:43:27: error[drop-missed]: `watcher` is let go on some path without `close()`: JavaScript never runs a `@drop` method itself, so call it"
+			].join("\n")
+		);
+	});
+
+	it("runs `@drop` methods where the program calls them, frees owning fields, and leaks nothing", async () => {
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/drops.js"
+		);
+		expect(
+			(
+				await compare(file, [
+					["watch", [0]],
+					["watch", [5]],
+					["compilation", [3]],
+					["compilation", [0]]
+				])
+			).map(formatMismatch)
+		).toEqual([]);
 	});
 });

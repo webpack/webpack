@@ -94,6 +94,27 @@ function temporaryLength() {
 	return made(2).length;
 }
 
+class Untyped {
+	constructor() {
+		this.label = "name";
+	}
+}
+
+class Closer {
+	constructor() {
+		this.open = 1;
+	}
+
+	/** @drop */
+	close() {}
+}
+
+class HoldsCloser {
+	constructor() {
+		this.closer = new Closer();
+	}
+}
+
 module.exports = {
 	copies,
 	first,

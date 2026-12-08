@@ -19,6 +19,20 @@ impl ChunkGroup {
     }
 }
 
+struct Watcher {
+    path: i32,
+}
+
+impl Watcher {
+    fn poll(&self) -> i32 {
+        self.path
+    }
+}
+
+impl Drop for Watcher {
+    fn drop(&mut self) {}
+}
+
 fn consume(chunk: Chunk) -> i32 {
     chunk.size
 }
@@ -137,6 +151,18 @@ fn lend_borrowed_mutably(column: &[i32]) {
 fn write_not_mutable() {
     let chunk = Chunk { size: 1 };
     chunk.size = 2;
+}
+
+fn drop_twice() {
+    let watcher = Watcher { path: 1 };
+    drop(watcher);
+    drop(watcher);
+}
+
+fn drop_used_after() -> i32 {
+    let watcher = Watcher { path: 2 };
+    drop(watcher);
+    watcher.poll()
 }
 
 fn main() {}

@@ -36,6 +36,25 @@ class ChunkGroup {
 	}
 }
 
+class Watcher {
+	/**
+	 * @param {i32} path what it watches, as a number
+	 */
+	constructor(path) {
+		this.path = path;
+	}
+
+	/**
+	 * @returns {i32} what it watches
+	 */
+	poll() {
+		return this.path;
+	}
+
+	/** @drop */
+	close() {}
+}
+
 /**
  * @param {Chunk} chunk a chunk, taken by move
  * @returns {i32} its size
@@ -237,6 +256,24 @@ function lendBorrowedMutably(column) {
 function writeNotMutable() {
 	const chunk = new Chunk(1);
 	chunk.size = 2;
+}
+
+/**
+ * @returns {void} rejected: E0382, dropped twice
+ */
+function dropTwice() {
+	const watcher = new Watcher(1);
+	watcher.close();
+	watcher.close();
+}
+
+/**
+ * @returns {i32} rejected: E0382, used after its drop
+ */
+function dropUsedAfter() {
+	const watcher = new Watcher(2);
+	watcher.close();
+	return watcher.poll();
 }
 
 module.exports = {
