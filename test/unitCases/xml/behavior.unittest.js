@@ -294,4 +294,22 @@ describe("XML DOM equivalence", () => {
 			)
 		).toBe("3 4");
 	});
+
+	it("prints the normalized value once a visitor removes the DTD", async () => {
+		const before = fixture("xml", "xml-attribute-normalized-by-a-removed-dtd");
+		const processor = new SourceProcessor();
+		processor.use({
+			[parser.NodeType.Doctype]: (path) => path.remove()
+		});
+		const { code } = processor.process(before, { xml: true, mode: "minify" });
+		expect(
+			await page.evaluate(
+				(xml) =>
+					new DOMParser()
+						.parseFromString(xml, "application/xml")
+						.documentElement.getAttribute("a"),
+				code
+			)
+		).toBe("1 2");
+	});
 });
