@@ -72,5 +72,5 @@ function b(){console.log("b");return 1}function c(){console.log("c")}function k(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function b(){return console.log("b"),1}function c(){console.log("c")}function k(a){b();if(!a)c();for(;a;);}k(0);
+function b(){return console.log("b"),1}function c(){console.log("c")}function k(a){for(b(),a||c();a;);}k(0);
 ```

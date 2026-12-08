@@ -33,5 +33,5 @@ function f(){switch(foo){case 1:baz();break}h()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(foo===1)baz();h()}
+function f(){foo===1&&baz(),h()}
 ```

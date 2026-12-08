@@ -31,5 +31,5 @@ function f(){switch(-x){case typeof y:g()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(-x===typeof y)g()}
+function f(){-x===typeof y&&g()}
 ```

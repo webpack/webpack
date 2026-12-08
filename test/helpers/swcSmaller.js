@@ -453,8 +453,7 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/simple/if/var/input.js",
 			"swc minifier: fixture/simple/inline/4/input.js",
-			"swc minifier: fixture/simple/inline/6/input.js",
-			"swc minifier: fixture/simple/switch/const/call/input.js"
+			"swc minifier: fixture/simple/inline/6/input.js"
 		]
 	],
 	[

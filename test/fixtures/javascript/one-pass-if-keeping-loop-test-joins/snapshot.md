@@ -120,11 +120,11 @@ var log=[];function check(){log.push("check");return log.length>1}function kept(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function check(){return log.push("check"),log.length>1}function kept(y){log.push("kept"),y.z,log.push("after")}function tested(y){log.push("tested");if(!check())log.push("else");log.push("after")}kept({z:1}),kept({z:0}),tested(),tested(),console.log(log.join());
+var log=[];function check(){return log.push("check"),log.length>1}function kept(y){log.push("kept"),y.z,log.push("after")}function tested(y){log.push("tested"),check()||log.push("else"),log.push("after")}kept({z:1}),kept({z:0}),tested(),tested(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"passes":1},"mangle":{}}: code
 
 ```
-var log=[];function check(){return log.push("check"),log.length>1}function kept(e){log.push("kept"),e.z,log.push("after")}function tested(e){log.push("tested");if(!check())log.push("else");log.push("after")}kept({z:1}),kept({z:0}),tested(),tested(),console.log(log.join());
+var log=[];function check(){return log.push("check"),log.length>1}function kept(e){log.push("kept"),e.z,log.push("after")}function tested(e){log.push("tested"),check()||log.push("else"),log.push("after")}kept({z:1}),kept({z:0}),tested(),tested(),console.log(log.join());
 ```

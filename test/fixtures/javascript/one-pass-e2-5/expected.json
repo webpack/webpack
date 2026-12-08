@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(1===(e(\"a\"),1))e(\"one\");e(\"c\");e(function(){e(\"b\")}());",
+		"contains": "1===(e(\"a\"),1)&&e(\"one\");e(\"c\");e(function(){e(\"b\")}());",
 		"presets": [
 			"default"
 		],

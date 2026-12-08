@@ -105,11 +105,11 @@ var log=[];function picked(flag){if(flag?1:0)log.push("one");if(flag?"":"set")lo
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function picked(flag){if(flag)log.push("one");if(!flag)log.push("empty")}function looped(count){for(;count>0;)count--;return count}function called(flag){if(flag&&log.push("ran"))log.push("after")}picked(!0),picked(0),called(!0),console.log(looped(3),log);
+var log=[];function picked(flag){flag&&log.push("one"),!flag&&log.push("empty")}function looped(count){for(;count>0;)count--;return count}function called(flag){flag&&log.push("ran")&&log.push("after")}picked(!0),picked(0),called(!0),console.log(looped(3),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function picked(o){if(o)log.push("one");if(!o)log.push("empty")}function looped(o){for(;o>0;)o--;return o}function called(o){if(o&&log.push("ran"))log.push("after")}picked(!0),picked(0),called(!0),console.log(looped(3),log);
+var log=[];function picked(o){o&&log.push("one"),!o&&log.push("empty")}function looped(o){for(;o>0;)o--;return o}function called(o){o&&log.push("ran")&&log.push("after")}picked(!0),picked(0),called(!0),console.log(looped(3),log);
 ```

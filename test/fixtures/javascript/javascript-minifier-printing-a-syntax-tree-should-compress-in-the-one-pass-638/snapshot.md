@@ -74,5 +74,5 @@ x=()=>{function nested(){}nested()};y=()=>{var n=function(){};n();g()};function 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=()=>{},y=()=>{g()};function f(){if(!a)b()}function k(){h(function(){}(g()))}
+x=()=>{},y=()=>{g()};function f(){a||b()}function k(){h(function(){}(g()))}
 ```

@@ -33,5 +33,5 @@ function f(a){switch(a){case 1:while(a)break;g()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){if(a===1)g()}
+function f(a){a===1&&g()}
 ```

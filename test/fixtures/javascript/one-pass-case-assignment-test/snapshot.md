@@ -197,11 +197,11 @@ var a;function one(x){switch(x){case a=1:console.log("one",a);break;default:cons
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var a;function one(x){x===(a=1)?console.log("one",a):console.log("other",a)}one(1),one(2),console.log(1);var o={set v(value){console.log("set",value)}};function member(x){x===(o.v=2)?console.log("matched"):console.log("missed")}member(2),member(3);var count=0;function counted(x){return x===(count+=1)?"hit"+count:"miss"+count}console.log(counted(1),counted(1),counted(3));function alone(x){if(x===(a=x&&2))console.log("alone",a)}alone(5),alone(0);
+var a;function one(x){x===(a=1)?console.log("one",a):console.log("other",a)}one(1),one(2),console.log(1);var o={set v(value){console.log("set",value)}};function member(x){x===(o.v=2)?console.log("matched"):console.log("missed")}member(2),member(3);var count=0;function counted(x){return x===(count+=1)?"hit"+count:"miss"+count}console.log(counted(1),counted(1),counted(3));function alone(x){x===(a=x&&2)&&console.log("alone",a)}alone(5),alone(0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a;function one(x){x===(a=1)?console.log("one",a):console.log("other",a)}one(1),one(2),console.log(1);var o={set v(value){console.log("set",value)}};function member(x){x===(o.v=2)?console.log("matched"):console.log("missed")}member(2),member(3);var count=0;function counted(x){return x===(count+=1)?"hit"+count:"miss"+count}console.log(counted(1),counted(1),counted(3));function alone(x){if(x===(a=x&&2))console.log("alone",a)}alone(5),alone(0);
+var a;function one(x){x===(a=1)?console.log("one",a):console.log("other",a)}one(1),one(2),console.log(1);var o={set v(value){console.log("set",value)}};function member(x){x===(o.v=2)?console.log("matched"):console.log("missed")}member(2),member(3);var count=0;function counted(x){return x===(count+=1)?"hit"+count:"miss"+count}console.log(counted(1),counted(1),counted(3));function alone(x){x===(a=x&&2)&&console.log("alone",a)}alone(5),alone(0);
 ```

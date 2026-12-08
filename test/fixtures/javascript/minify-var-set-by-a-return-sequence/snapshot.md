@@ -141,11 +141,11 @@ var log=[];function make(){log.push("make");return{x:()=>1,y:()=>2}}function ret
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function make(){log.push("make");return{x:()=>1,y:()=>2}}function returned(build){var alias=build();return alias.x()+alias.y()}function thrown(build){try{throw build().x()}catch(error){return error}}function tested(build){var made;if((made=build()).y()>1)log.push("tested");return made.x()}console.log(returned(make),thrown(make),tested(make),log.join());
+var log=[];function make(){log.push("make");return{x:()=>1,y:()=>2}}function returned(build){var alias=build();return alias.x()+alias.y()}function thrown(build){try{throw build().x()}catch(error){return error}}function tested(build){var made;return(made=build()).y()>1&&log.push("tested"),made.x()}console.log(returned(make),thrown(make),tested(make),log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function make(){log.push(`make`);return{x:()=>1,y:()=>2}}function returned(build){var alias=build();return alias.x()+alias.y()}function thrown(build){try{throw build().x()}catch(error){return error}}function tested(build){var made;if((made=build()).y()>1)log.push(`tested`);return made.x()}console.log(returned(make),thrown(make),tested(make),log.join());
+var log=[];function make(){log.push(`make`);return{x:()=>1,y:()=>2}}function returned(build){var alias=build();return alias.x()+alias.y()}function thrown(build){try{throw build().x()}catch(error){return error}}function tested(build){var made;return(made=build()).y()>1&&log.push(`tested`),made.x()}console.log(returned(make),thrown(make),tested(make),log.join());
 ```

@@ -80,5 +80,5 @@ export function f(a,l){return a?false:l(1)}export function g(a,l,b,c){if(a?true:
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function f(l,a){return!l&&a(1)}export function g(l,a,e,r){if(l||a(1))a(2);if(l&&a(3))a(4);if(!l||a(5))a(6);return l?!1:e||r}
+export function f(l,a){return!l&&a(1)}export function g(l,a,e,r){if(l||a(1))a(2);l&&a(3)&&a(4);if(!l||a(5))a(6);return l?!1:e||r}
 ```

@@ -39,5 +39,5 @@ function f(a){function k(){return}if(a)g();else k();g(a)}
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){if(n)g();g(n)}
+function f(n){n&&g(),g(n)}
 ```

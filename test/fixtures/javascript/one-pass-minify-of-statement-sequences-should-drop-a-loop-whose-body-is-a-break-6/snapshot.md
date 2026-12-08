@@ -30,5 +30,5 @@ function f(a){if(a)for(;;)break;else g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){if(!f)g()}
+function f(f){f||g()}
 ```

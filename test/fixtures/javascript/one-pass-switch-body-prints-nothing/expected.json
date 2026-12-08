@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e(){o.push(\"effect\")}function f(c){if(c)e();o.push(\"chosen\")",
+		"contains": "e(){o.push(\"effect\")}function f(c){c&&e(),o.push(\"chosen\")}f(0),",
 		"presets": [
 			"default"
 		],

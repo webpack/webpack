@@ -148,11 +148,11 @@ var log=[];function parse(n){return n%2}function walk(count){var type;var i=coun
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function parse(n){return n%2}function walk(count){for(var i=count;i>0;){if(parse(i)===1)log.push("odd");i--}for(;i<count;){if(parse(i)===0)log.push("even");i++}}function kept(count){for(var type,i=count;i>0;){switch(type=parse(i)){case 1:log.push("odd")}i--}return type}walk(3),log.push(kept(2)),console.log(log.join());
+var log=[];function parse(n){return n%2}function walk(count){for(var i=count;i>0;)parse(i)===1&&log.push("odd"),i--;for(;i<count;)parse(i)===0&&log.push("even"),i++}function kept(count){for(var type,i=count;i>0;){switch(type=parse(i)){case 1:log.push("odd")}i--}return type}walk(3),log.push(kept(2)),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-var log=[];function parse(e){return e%2}function walk(e){for(var i=e;i>0;){if(parse(i)===1)log.push("odd");i--}for(;i<e;){if(parse(i)===0)log.push("even");i++}}function kept(e){for(var t,i=e;i>0;){switch(t=parse(i)){case 1:log.push("odd")}i--}return t}walk(3),log.push(kept(2)),console.log(log.join());
+var log=[];function parse(e){return e%2}function walk(e){for(var i=e;i>0;)parse(i)===1&&log.push("odd"),i--;for(;i<e;)parse(i)===0&&log.push("even"),i++}function kept(e){for(var t,i=e;i>0;){switch(t=parse(i)){case 1:log.push("odd")}i--}return t}walk(3),log.push(kept(2)),console.log(log.join());
 ```

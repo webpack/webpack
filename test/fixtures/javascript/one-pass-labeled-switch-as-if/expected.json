@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(n()===1)e.push(\"one\");e.push(\"single\");n()===7?e.push(\"seven\"",
+		"contains": ";e.push(\"single\");n()===7?e.push(\"seven\"):e.push(\"default\");cons",
 		"presets": [
 			"default"
 		],

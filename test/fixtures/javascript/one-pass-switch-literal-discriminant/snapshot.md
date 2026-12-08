@@ -98,11 +98,11 @@ var seen=[];function log(value){seen.push(value);return value}var b=log;switch(f
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var seen=[];function log(value){return seen.push(value),value}if(function(){return 1}===log)console.log("FAIL function");if({}===log("object"))console.log("FAIL object");if([]===log("array"))console.log("FAIL array");if(class{}===log("class"))for(;log("never"););console.log(seen.join());
+var seen=[];function log(value){return seen.push(value),value}if(function(){return 1}===log)console.log("FAIL function");if({}===log("object"))console.log("FAIL object");[]===log("array")&&console.log("FAIL array");if(class{}===log("class"))for(;log("never"););console.log(seen.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];function log(value){return seen.push(value),value}var b=log;if(function(){return 1}===b)console.log("FAIL function");if({}===log("object"))console.log("FAIL object");if([]===log("array"))console.log("FAIL array");if(class{}===log("class"))for(;log("never"););console.log(seen.join());
+var seen=[];function log(value){return seen.push(value),value}var b=log;if(function(){return 1}===b)console.log("FAIL function");if({}===log("object"))console.log("FAIL object");[]===log("array")&&console.log("FAIL array");if(class{}===log("class"))for(;log("never"););console.log(seen.join());
 ```

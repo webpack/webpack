@@ -35,5 +35,5 @@ function s(w,y){switch(w(),y()){case 13:y()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(c,s){if(c(),s()===13)s()}
+function s(c,s){c(),s()===13&&s()}
 ```
