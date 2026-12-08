@@ -84,5 +84,5 @@ function f(e,t){if(e===7)t+="a";else if(e===8)t+="b";else t+=e;if(e())t+=1;else 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e,t){t+=e===7?"a":e===8?"b":e,e()?t+=1:t+=2;return[t,t=e?1:2,e?t=1:t+=2,e?t=1:o.t=2]}
+function f(e,t){t+=e===7?"a":e===8?"b":e,e()?t+=1:t+=2;return[t,t=e?1:2,e?t=1:t+=2,e?1:o.t=2]}
 ```

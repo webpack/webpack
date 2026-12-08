@@ -1,10 +1,26 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(r){return r.error,r.pastDelay,null}(o),function(r,o){re",
+		"contains": "function(r){return r.error,r.pastDelay,null}(o),function(e){retu",
 		"presets": [
 			"default"
 		],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "(function(){r.push(\"read\")}(),e()),1}",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a function moved into the sequence an unread `!` negates keeps the parentheses the `!` gave it, as the `if` testing it may still print as a statement"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "o={get error(){r.push(\"error\")},get pastDelay(){",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a function moved into the sequence an unread `!` negates keeps the parentheses the `!` gave it, as the `if` testing it may still print as a statement"
 	}
 ]

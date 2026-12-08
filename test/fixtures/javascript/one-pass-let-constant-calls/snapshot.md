@@ -146,7 +146,7 @@ let none=()=>{};const label=()=>"label";const ignore=function(a){};console.log(n
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(void 0,void 0,"label","label","label",void 0,void 0);let later=()=>{};later=()=>"written",console.log(later(),later());try{console.log(kept())}catch(e){console.log(e.name)}let kept=()=>"kept";console.log("kept","kept");let read=()=>{};console.log(read(),read(),"function"),console.log(void 0,void 0);
+console.log(void 0,void 0,"label","label","label",void 0,void 0),console.log("written","written");try{console.log(kept())}catch(e){console.log(e.name)}let kept=()=>"kept";console.log("kept","kept");let read=()=>{};console.log(read(),read(),"function"),console.log(void 0,void 0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

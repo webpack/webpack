@@ -247,11 +247,11 @@ function tick(){console.log("tick")}function run(name,fn){try{fn()}catch(e){cons
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function tick(){console.log("tick")}function run(name,fn){try{fn()}catch(e){console.log(name,e.name)}}run("write",function(){x=1,tick(),console.log(x,x);let x}),run("read",function(){tick(),console.log(y,y);let y=2;y=3,console.log(y,y)}),run("update",function(){z++,tick(),console.log(z,z);let z=0}),run("closure",function(){tick(),console.log(w);let w=1;w=2,console.log(w,w)}),run("init",function(){let v=(tick(),v);console.log(v,v)}),run("const",function(){tick(),console.log(c,c);let c="c";console.log(c,c)}),run("after",function(){tick(),tick(),console.log(1,1),console.log(2,2)});
+function tick(){console.log("tick")}function run(name,fn){try{fn()}catch(e){console.log(name,e.name)}}run("write",function(){x=1,tick(),console.log(x,x);let x}),run("read",function(){tick(),console.log(y,y);let y=3;console.log(y,y)}),run("update",function(){z++,tick(),console.log(z,z);let z=0}),run("closure",function(){tick(),console.log(w);let w=2;console.log(w,w)}),run("init",function(){let v=(tick(),v);console.log(v,v)}),run("const",function(){tick(),console.log(c,c);let c="c";console.log(c,c)}),run("after",function(){tick(),tick(),console.log(1,1),console.log(2,2)});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function tick(){console.log("tick")}function run(name,fn){try{fn()}catch(e){console.log(name,e.name)}}run("write",function(){x=1,tick(),console.log(x,x);let x}),run("read",function(){tick(),console.log(y,y);let y=2;y=3,console.log(y,y)}),run("update",function(){z++,tick(),console.log(z,z);let z=0}),run("closure",function(){tick(),console.log(w);let w=1;w=2,console.log(w,w)}),run("init",function(){let v=(tick(),v);console.log(v,v)}),run("const",function(){tick(),console.log(c,c);let c="c";console.log(c,c)}),run("after",function(){tick(),tick(),console.log(1,1),console.log(2,2)});
+function tick(){console.log("tick")}function run(name,fn){try{fn()}catch(e){console.log(name,e.name)}}run("write",function(){x=1,tick(),console.log(x,x);let x}),run("read",function(){tick(),console.log(y,y);let y=3;console.log(y,y)}),run("update",function(){z++,tick(),console.log(z,z);let z=0}),run("closure",function(){tick(),console.log(w);let w=2;console.log(w,w)}),run("init",function(){let v=(tick(),v);console.log(v,v)}),run("const",function(){tick(),console.log(c,c);let c="c";console.log(c,c)}),run("after",function(){tick(),tick(),console.log(1,1),console.log(2,2)});
 ```

@@ -2718,7 +2718,7 @@ describe("one-pass minify of reads and calls on literals", () => {
 		expect(
 			minifyOnePass(source, { compress: {}, mangle: false }).code
 		).toMatchSnapshot();
-		// A static block, `extends` or key that may name `prototype`, or a key reading the class's own name, keeps it; a static value prints after the keys.
+		// `extends`, a key that may name `prototype`, or a key reading the class's own name, keeps it; a static value or block prints after the keys.
 		expect(
 			minifyOnePass(
 				fixture(
@@ -5010,7 +5010,7 @@ describe("moving a value made of names", () => {
 					"javascript",
 					"moving-a-value-made-of-names-should-move-a-value-of-names-nothing-writes-to-its-10"
 				),
-				"function f(o,t){var w=o;return o=2,t.w=w,t}",
+				"function f(o,t){var w=o;return t.w=w,t}",
 				CALL_F
 			],
 			// A name a value moved into already prints that value, run where it is read; a boolean prints as `!0`, which a member read would take in.

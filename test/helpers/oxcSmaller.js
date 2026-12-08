@@ -258,8 +258,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
 		[
 			"oxc minifier: peephole/remove_unused_expression.rs:test_de_morgan_for_unused_expr:16fa2395",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_array_spread_drop_walks_argument_refs:d0ea7ca1",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_de_morgan_for_unused_expr:1c43f55a",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:8afc5079",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f",

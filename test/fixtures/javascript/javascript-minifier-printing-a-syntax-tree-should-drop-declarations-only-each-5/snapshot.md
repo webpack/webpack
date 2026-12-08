@@ -41,5 +41,5 @@ Program[0,59] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-{class A{static{h()}}h(),g()}
+{h(),h(),g()}
 ```

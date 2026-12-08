@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(0,j/*! d */)(F.Z);",
+		"contains": "(class{static{b}});",
 		"presets": [
 			"default"
 		],
