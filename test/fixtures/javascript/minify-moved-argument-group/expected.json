@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(n,o){!function(n,o){e(\"swapped\",o,n)}(n.container,o.typ",
+		"contains": "function(n,o){!function(n,o){e(\"swapped\",o,n)}(n.container,o.type)}(o,",
 		"presets": [
 			"default"
 		],

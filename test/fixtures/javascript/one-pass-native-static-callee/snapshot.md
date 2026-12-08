@@ -204,7 +204,7 @@ function square(a){var b=Math.abs(a);return Math.pow(b,2)}function larger(a,g){v
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var twice=function(v){return v*2};console.log(function(a){return Math.pow(Math.abs(a),2)}(-3),Math.max(twice(5),2),String.fromCharCode(twice(33)),function(g){var b=g(1);return"local"}(twice)),console.log(function(g){var b=g(4);return Math.unknown?Math.unknown(b):b}(twice)),console.log(function(a){var b=Math.abs(a);return Math.round(b)}({valueOf:function(){return Math.round=function(){return"replaced"},2}}));
+var twice=function(v){return v*2};console.log(function(a){return Math.pow(Math.abs(a),2)}(-3),Math.max(twice(5),2),String.fromCharCode(twice(33)),function(g){var b=g(1);return"local"}(twice)),console.log(function(g){var b=g(4);return Math.unknown?Math.unknown(b):b}(twice)),console.log(function(){var b=Math.abs({valueOf:function(){return Math.round=function(){return"replaced"},2}});return Math.round(b)}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -204,7 +204,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2737_1",
 			"terser compress: functions/issue_2783",
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
-			"swc minifier: fixture/issues/12538/input.js",
 			"swc minifier: fixture/issues/10328/input.js",
 			"swc minifier: fixture/issues/11007/input.js",
 			"swc minifier: fixture/issues/11158/input.js",

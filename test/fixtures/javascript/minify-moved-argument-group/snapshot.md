@@ -138,5 +138,5 @@ Program[0,622] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){function report(){console.log.apply(console,arguments)}var log=[],fiber={get container(){log.push("container");return"root"}},node={get type(){log.push("type");return"div"}};report("inserted",fiber.container,node.type),function(fiber,node){!function(container,type){report("swapped",type,container)}(fiber.container,node.type)}(fiber,node),console.log(log.join())}();
+!function(){function report(){console.log.apply(console,arguments)}var log=[],fiber={get container(){log.push("container");return"root"}},node={get type(){log.push("type");return"div"}};report("inserted",fiber.container,node.type),function(fiber,node){!function(container){report("swapped",node.type,container)}(fiber.container)}(fiber,node),console.log(log.join())}();
 ```
