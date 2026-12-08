@@ -7,7 +7,9 @@ const SourceProcessor = require("../../lib/util/SourceProcessor");
 /** @typedef {import("../helpers/fixture").FixtureLanguage} FixtureLanguage */
 /** @typedef {import("../helpers/fixture").PrintOptionSet} PrintOptionSet */
 /** @typedef {import("../../lib/util/SourceProcessor").KeptTree} KeptTree */
-/** @typedef {{ code: string, map?: unknown }} Printed */
+/** @typedef {import("../../lib/util/SourceProcessor").SourceMap} SourceMap */
+/** @typedef {import("../../lib/util/SourceProcessor").NodePath<number, string>} TestPath */
+/** @typedef {{ code: string, map: SourceMap | undefined }} Printed */
 
 const BIG_CSS = fixture(
 	"css",
@@ -35,28 +37,41 @@ const SMALL = {
 };
 
 /**
+ * One language's processor, read the same way in every language.
  * @typedef {object} Processor
- * @property {(input: string | KeptTree, options: PrintOptionSet & { tree?: true, compress?: Record<string, never> }) => { code: string, map?: unknown, tree: KeptTree }} process runs the language's grammar
+ * @property {(input: string | KeptTree, options: PrintOptionSet) => Printed} print prints a source or a kept tree
+ * @property {(input: string, options: PrintOptionSet) => KeptTree} keep keeps a source's tree for these print options
  */
+
+/**
+ * @param {{ process: (input: string | KeptTree, options: PrintOptionSet) => Printed }} printer a language's processor, read for its prints
+ * @param {{ process: (input: string, options: PrintOptionSet & { tree: true }) => { tree: KeptTree } }} keeper the same processor, read for its keeps
+ * @returns {Processor} the processor, read the same way in every language
+ */
+const processorOf = (printer, keeper) => ({
+	print: (input, options) => printer.process(input, options),
+	keep: (input, options) =>
+		keeper.process(input, { ...options, tree: true }).tree
+});
 
 /** @type {Record<"css" | "html" | "xml" | "javascript", () => Processor>} */
 const PROCESSORS = {
-	css: () =>
-		/** @type {Processor} */ (
-			/** @type {unknown} */ (new webpack.css.syntax.SourceProcessor())
-		),
-	html: () =>
-		/** @type {Processor} */ (
-			/** @type {unknown} */ (new webpack.html.syntax.SourceProcessor())
-		),
-	xml: () =>
-		/** @type {Processor} */ (
-			/** @type {unknown} */ (new webpack.html.syntax.SourceProcessor())
-		),
-	javascript: () =>
-		/** @type {Processor} */ (
-			/** @type {unknown} */ (new webpack.javascript.syntax.SourceProcessor())
-		)
+	css: () => {
+		const processor = new webpack.css.syntax.SourceProcessor();
+		return processorOf(processor, processor);
+	},
+	html: () => {
+		const processor = new webpack.html.syntax.SourceProcessor();
+		return processorOf(processor, processor);
+	},
+	xml: () => {
+		const processor = new webpack.html.syntax.SourceProcessor();
+		return processorOf(processor, processor);
+	},
+	javascript: () => {
+		const processor = new webpack.javascript.syntax.SourceProcessor();
+		return processorOf(processor, processor);
+	}
 };
 
 /**
@@ -83,17 +98,13 @@ for (const lang of /** @type {(keyof typeof PROCESSORS)[]} */ (
 				for (const set of options) {
 					const xml = lang === "xml" ? { xml: true } : {};
 					const direct = answerOf(() =>
-						textOf(PROCESSORS[lang]().process(source, { ...copy(set), ...xml }))
+						textOf(PROCESSORS[lang]().print(source, { ...copy(set), ...xml }))
 					);
 					const kept = answerOf(() => {
 						const processor = PROCESSORS[lang]();
-						const { tree } = processor.process(source, {
-							...copy(set),
-							...xml,
-							tree: true
-						});
+						const tree = processor.keep(source, { ...copy(set), ...xml });
 						try {
-							return textOf(processor.process(tree, { ...copy(set), ...xml }));
+							return textOf(processor.print(tree, { ...copy(set), ...xml }));
 						} finally {
 							tree.release();
 						}
@@ -113,10 +124,10 @@ describe("kept tree", () => {
 			{ mode: "beautify" }
 		])) {
 			const processor = PROCESSORS.css();
-			const { code } = processor.process(BIG_CSS, copy(set));
-			const { tree } = processor.process(BIG_CSS, { ...copy(set), tree: true });
-			expect(processor.process(tree, copy(set)).code).toBe(code);
-			expect(processor.process(tree, copy(set)).code).toBe(code);
+			const { code } = processor.print(BIG_CSS, copy(set));
+			const tree = processor.keep(BIG_CSS, copy(set));
+			expect(processor.print(tree, copy(set)).code).toBe(code);
+			expect(processor.print(tree, copy(set)).code).toBe(code);
 			tree.release();
 		}
 	});
@@ -124,33 +135,37 @@ describe("kept tree", () => {
 	it("refuses a released tree", () => {
 		for (const lang of /** @type {const} */ (["css", "html", "javascript"])) {
 			const processor = PROCESSORS[lang]();
-			const { tree } = processor.process(SMALL[lang], {
-				mode: "minify",
-				tree: true
-			});
+			const tree = processor.keep(SMALL[lang], { mode: "minify" });
 			tree.release();
-			expect(() => processor.process(tree, { mode: "minify" })).toThrow(
+			expect(() => processor.print(tree, { mode: "minify" })).toThrow(
 				lang === "javascript" ? /did not keep/ : /released tree/
 			);
 		}
 	});
 
 	it("refuses an HTML tree or a compressed JavaScript tree a print consumed", () => {
-		for (const lang of /** @type {const} */ (["html", "javascript"])) {
-			const processor = PROCESSORS[lang]();
-			const set =
-				lang === "javascript"
-					? { mode: /** @type {const} */ ("minify"), compress: {} }
-					: { mode: /** @type {const} */ ("minify") };
-			const { tree } = processor.process(SMALL[lang], { ...set, tree: true });
-			processor.process(tree, set);
-			expect(() => processor.process(tree, set)).toThrow(/a print consumed/);
-			tree.release();
-		}
+		const html = PROCESSORS.html();
+		const htmlTree = html.keep(SMALL.html, { mode: "minify" });
+		html.print(htmlTree, { mode: "minify" });
+		expect(() => html.print(htmlTree, { mode: "minify" })).toThrow(
+			/a print consumed/
+		);
+		htmlTree.release();
+		const javascript = new webpack.javascript.syntax.SourceProcessor();
+		const { tree } = javascript.process(SMALL.javascript, {
+			mode: "minify",
+			compress: {},
+			tree: true
+		});
+		javascript.process(tree, { mode: "minify", compress: {} });
+		expect(() =>
+			javascript.process(tree, { mode: "minify", compress: {} })
+		).toThrow(/a print consumed/);
+		tree.release();
 	});
 
 	it("refuses a JavaScript tree printed as another print", () => {
-		const processor = PROCESSORS.javascript();
+		const processor = new webpack.javascript.syntax.SourceProcessor();
 		const { tree } = processor.process(SMALL.javascript, {
 			mode: "minify",
 			compress: {},
@@ -164,14 +179,15 @@ describe("kept tree", () => {
 
 	it("refuses a CSS tree printed with other BOM handling", () => {
 		const processor = PROCESSORS.css();
-		const { tree } = processor.process(BOM_CSS, { mode: "minify", tree: true });
-		expect(() => processor.process(tree, { mode: "beautify" })).toThrow(
+		const tree = processor.keep(BOM_CSS, { mode: "minify" });
+		expect(() => processor.print(tree, { mode: "beautify" })).toThrow(
 			/BOM handling/
 		);
 		tree.release();
 	});
 
 	it("refuses to keep a tree a grammar cannot keep", () => {
+		/** @type {SourceProcessor<TestPath, number, string>} */
 		const processor = new SourceProcessor(() => {});
 		expect(() => processor.process(SMALL.css, { tree: true })).toThrow(
 			/keeps no tree/
@@ -310,16 +326,10 @@ describe("kept tree", () => {
 
 	it("refuses a released JavaScript handle once its tree is kept again", () => {
 		const processor = PROCESSORS.javascript();
-		const { tree: released } = processor.process(SMALL.javascript, {
-			mode: "minify",
-			tree: true
-		});
+		const released = processor.keep(SMALL.javascript, { mode: "minify" });
 		released.release();
-		const { tree } = processor.process(SMALL.javascript, {
-			mode: "minify",
-			tree: true
-		});
-		expect(() => processor.process(released, { mode: "minify" })).toThrow(
+		const tree = processor.keep(SMALL.javascript, { mode: "minify" });
+		expect(() => processor.print(released, { mode: "minify" })).toThrow(
 			/did not keep/
 		);
 		tree.release();

@@ -30119,6 +30119,18 @@ declare class PrefixSource extends Source {
 		onName: (nameIndex: number, name: string) => void
 	): GeneratedSourceInfo;
 }
+
+/**
+ * the tree, its program, the text it was read from, the print options, the nodes printed inside their parents and what to run once it is printed
+ */
+declare interface PreparedMinify {
+	tree: JavascriptSyntaxTree;
+	program: number;
+	text: string;
+	options: NodePrintOptions;
+	inlined?: Uint8Array;
+	finish?: () => void;
+}
 type PreprocessedAsset = Asset & {
 	type: string;
 	related?: PreprocessedAsset[];
@@ -39903,6 +39915,18 @@ declare interface _functionSyntaxParserFunction_2 {
 		withMap: true
 	): DecodedEntitiesWithMap;
 }
+declare interface _functionSyntaxPrinter {
+	/**
+	 * Reads, and where asked mangles, the source a JavaScript `SourceProcessor`
+	 * minifies, which the node printer then compresses as it prints.
+	 */
+	(text: string, options: JavascriptProcessOptions, kept: true): KeptRead;
+	(
+		text: string,
+		options: JavascriptProcessOptions,
+		kept?: KeptRead
+	): PreparedMinify;
+}
 
 /**
  * Returns compiler or MultiCompiler.
@@ -42202,18 +42226,7 @@ declare namespace exports {
 				export let minifyOptionsKey: (
 					options: JavascriptProcessOptions
 				) => string;
-				export let prepareMinify: (
-					text: string,
-					options: JavascriptProcessOptions,
-					kept?: true | KeptRead
-				) => {
-					tree: JavascriptSyntaxTree;
-					program: number;
-					text: string;
-					options: NodePrintOptions;
-					inlined?: Uint8Array;
-					finish?: () => void;
-				};
+				export let prepareMinify: _functionSyntaxPrinter;
 				export let printer: (
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
