@@ -47,6 +47,20 @@ const stopOnStats = (compiler) => {
 };
 
 /**
+ * Records in which thread the compiler closed.
+ * @param {Compiler} compiler compiler
+ */
+const recordClose = (compiler) => {
+	compiler.hooks.shutdown.tap("recordClose", () => {
+		const fs = require("fs");
+		const { threadId } = require("worker_threads");
+		const out = /** @type {string} */ (compiler.outputPath);
+		fs.mkdirSync(out, { recursive: true });
+		fs.writeFileSync(path.join(out, `closed-${threadId}.txt`), "");
+	});
+};
+
+/**
  * Fails the first close, and records in which thread a later one succeeded.
  * @param {Compiler} compiler compiler
  */
@@ -97,7 +111,7 @@ const config = (name, entry, dependencies, out, plugins = []) => ({
 });
 
 /**
- * @param {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean }} env environment, as webpack-cli passes it
+ * @param {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean, recordClose?: boolean }} env environment, as webpack-cli passes it
  * @returns {Configuration[]} the configurations
  */
 module.exports = (env) => {
@@ -112,5 +126,11 @@ module.exports = (env) => {
 		config("c", env.missing ? "./missing.js" : "./c.js", ["a"], env.out)
 	];
 	if (env.diamond) configs.push(config("d", "./a.js", ["b", "c"], env.out));
+	if (env.recordClose) {
+		for (const config of configs) {
+			/** @type {NonNullable<Configuration["plugins"]>} */
+			(config.plugins).push(recordClose);
+		}
+	}
 	return configs;
 };

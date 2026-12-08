@@ -16,7 +16,7 @@ const configFile = path.resolve(
 );
 const outputRoot = path.resolve(__dirname, "../js/multi-compiler-threads");
 
-/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean }} Env */
+/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean, recordClose?: boolean }} Env */
 
 /** @type {(env: Env) => import("../../").Configuration[]} */
 const createConfigs = require(configFile);
@@ -351,10 +351,10 @@ describe("MultiCompiler threads", () => {
 		expect(closed.sort()).toEqual(["a", "b", "c"]);
 	}, 60000);
 
-	it("should close a thread once its run is done", async () => {
-		const compiler = createCompiler("close-running", {});
+	it("should close the threads a run creates once it ends", async () => {
+		const compiler = createCompiler("close-running", {}, { recordClose: true });
 		const running = run(compiler);
-		// The first compiler is building in its thread
+		// The first compiler is building; the others start after it
 		await /** @type {Promise<void>} */ (
 			new Promise((resolve) => {
 				setImmediate(resolve);
@@ -363,10 +363,16 @@ describe("MultiCompiler threads", () => {
 		const closedAt = await close(compiler).then(() => Date.now());
 		const stats = await running;
 		expect(stats.hasErrors()).toBe(false);
-		expect(/** @type {number} */ (stats.stats[0].endTime)).toBeLessThanOrEqual(
-			closedAt
-		);
-		await close(compiler);
+		for (const [index, name] of ["a", "b", "c"].entries()) {
+			expect(
+				/** @type {number} */ (stats.stats[index].endTime)
+			).toBeLessThanOrEqual(closedAt);
+			const closedIn = fs
+				.readdirSync(path.join(outputRoot, "close-running", name))
+				.filter((file) => file.startsWith("closed-"))
+				.map((file) => whereRan(file.slice(7, -4)));
+			expect(closedIn).toContain("thread");
+		}
 	}, 60000);
 
 	it("should retry closing a thread that failed to close", async () => {
