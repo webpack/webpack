@@ -119,19 +119,26 @@ describe("MultiCompiler threads", () => {
 		);
 	}, 60000);
 
-	it("should load an ES module configuration file in each thread", async () => {
-		const compiler = createCompilerFrom(
-			configFile.replace(/\.js$/, ".mjs"),
-			"esm",
-			{}
-		);
-		const stats = await run(compiler);
-		await close(compiler);
-		expect(stats.hasErrors()).toBe(false);
-		for (const name of ["a", "b", "c"]) {
-			expect(readThread("esm", name)).toBe("thread");
-		}
-	}, 60000);
+	it.each([
+		["an ES module", "webpack.config.mjs", "esm"],
+		["a transpiled ES module", "transpiled.config.js", "transpiled"]
+	])(
+		"should load %s configuration file in each thread",
+		async (_kind, file, out) => {
+			const compiler = createCompilerFrom(
+				path.resolve(path.dirname(configFile), file),
+				out,
+				{}
+			);
+			const stats = await run(compiler);
+			await close(compiler);
+			expect(stats.hasErrors()).toBe(false);
+			for (const name of ["a", "b", "c"]) {
+				expect(readThread(out, name)).toBe("thread");
+			}
+		},
+		60000
+	);
 
 	it("should start a compiler after the compilers it depends on", async () => {
 		const compiler = createCompiler("dependencies", {});
