@@ -168,14 +168,9 @@ module.exports = /** @type {import("../../../../").Configuration[]} */ ([
 		plugins: [
 			{
 				apply(compiler) {
-					const outputPath = /** @type {string} */ (
-						compiler.options.output.path
-					);
+					const outputPath = compiler.options.output.path;
 					assert(outputPath);
-					absolutePublicPath = `/${outputPath
-						.split(path.sep)
-						.slice(1)
-						.join("/")}/`;
+					absolutePublicPath = `/${outputPath.split(path.sep).slice(1).join("/")}/`;
 					compiler.options.output.publicPath = absolutePublicPath;
 				}
 			}
