@@ -13,7 +13,7 @@ module.exports = {
 		expect(code).toContain("(void 0)()");
 		expect(code).toContain('"false",throws(()=>new(!0))');
 		expect(code).toContain(
-			'if(u)log.push("or");if(u)log.push("and");if(u)log.push("nullish")'
+			'u&&log.push("or"),u&&log.push("and"),u&&log.push("nullish")'
 		);
 		expect(code).toContain("return[1/0,-1/0,{[1/0]:1}[Infinity],Infinity]");
 		expect(code).toContain("return[1/0,-1/0,NaN,a/(1/0),1/0]");
