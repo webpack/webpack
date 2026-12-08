@@ -151,7 +151,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:7275e313",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:df2f02a8",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:a6ab8b4f",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:d4e00d4f",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:5440968f",
@@ -320,7 +319,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_conditions.rs:test_dont_remove_duplicate_statements_without_normalization:aba12567",
 			"oxc minifier: peephole/minimize_conditions.rs:test_compress_conditional_expression_inside:3cdfe4ac",
-			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:803ee121",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:bd27c609",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:83707411",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:a2352bc2",
@@ -361,7 +359,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:655d338f",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:ffab34ae",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:c76f1218",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:65455001",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:89835515",
@@ -572,7 +569,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: conditionals/ifs_1",
 			"terser compress: conditionals/ifs_2",
 			"terser compress: conditionals/ifs_5",
-			"terser compress: conditionals/cond_5",
 			"terser compress: conditionals/cond_7",
 			"terser compress: conditionals/issue_2535_1",
 			"terser compress: conditionals/ifs_same_consequent"
@@ -684,10 +680,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: destructuring/destructuring_decl_of_computed_key",
 			"terser compress: destructuring/destructuring_assign_of_computed_key"
 		]
-	],
-	[
-		"oxc goes further than webpack on what terser's `issue-640` tests cover",
-		["terser compress: issue-640/cond_5"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `transform` tests cover",

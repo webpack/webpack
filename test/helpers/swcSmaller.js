@@ -385,7 +385,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: conditionals/ifs_1",
 			"terser compress: conditionals/ifs_2",
 			"terser compress: conditionals/cond_4",
-			"terser compress: conditionals/cond_5",
 			"terser compress: conditionals/cond_8",
 			"terser compress: conditionals/cond_8b",
 			"terser compress: conditionals/delete_conditional_1",
@@ -443,7 +442,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/yui/13/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js",
 			"swc minifier: fixture/projects/yui/8/input.js",
-			"terser compress: issue-640/cond_5",
 			"terser compress: issue-640/conditional",
 			"swc minifier: fixture/projects/jquery/2/input.js"
 		]

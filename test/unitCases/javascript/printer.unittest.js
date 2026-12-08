@@ -323,7 +323,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		).toBe(
 			`x=${"a+".repeat(depth)}1,y=${terms("||")}?b:c,z=a${".b".repeat(
 				depth
-			)};if(${terms("&&")})g();g();`
+			)},${terms("&&")}&&g(),g();`
 		);
 	});
 
