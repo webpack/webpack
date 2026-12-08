@@ -141,6 +141,69 @@ describe("Watching async iterator", () => {
 		expect(watching.closed).toBe(true);
 	});
 
+	it("should keep an unread build error when a later build succeeds", async () => {
+		const error = new Error("watchRun failed");
+		let runs = 0;
+		const compiler = createCompiler([
+			(c) => {
+				c.hooks.watchRun.tapAsync("test", (_compiler, callback) =>
+					callback(runs++ === 0 ? error : null)
+				);
+			}
+		]);
+		/** @type {Promise<void>} */
+		const failed = new Promise((resolve) => {
+			compiler.hooks.failed.tap("test", () => resolve());
+		});
+		const watching = compiler.watch({ aggregateTimeout: 50 });
+		await failed;
+		/** @type {Promise<void>} */
+		const built = new Promise((resolve) => {
+			compiler.hooks.afterDone.tap("test", () => resolve());
+		});
+		watching.invalidate();
+		await built;
+		await expect(watching[Symbol.asyncIterator]().next()).rejects.toBe(error);
+		expect(watching.closed).toBe(true);
+	});
+
+	it("should drop a buffered result once the watching is closed", async () => {
+		const compiler = createCompiler();
+		/** @type {Promise<void>} */
+		const built = new Promise((resolve) => {
+			compiler.hooks.afterDone.tap("test", () => resolve());
+		});
+		const watching = compiler.watch({ aggregateTimeout: 50 });
+		await built;
+		await new Promise((resolve) => {
+			watching.close(resolve);
+		});
+		expect(await watching[Symbol.asyncIterator]().next()).toEqual({
+			done: true,
+			value: undefined
+		});
+	});
+
+	it("should not close a newer watching when leaving the loop", async () => {
+		const compiler = createCompiler();
+		const watching = compiler.watch({ aggregateTimeout: 50 });
+		/** @type {import("../../").Watching | undefined} */
+		let next;
+		for await (const _stats of watching) {
+			await new Promise((resolve) => {
+				watching.close(resolve);
+			});
+			next = compiler.watch({ aggregateTimeout: 50 });
+			break;
+		}
+		const newer = /** @type {import("../../").Watching} */ (next);
+		expect(compiler.watching).toBe(newer);
+		expect(compiler.running).toBe(true);
+		await new Promise((resolve) => {
+			newer.close(resolve);
+		});
+	});
+
 	it("should refuse to iterate a watching with a handler", (done) => {
 		const compiler = createCompiler();
 		const watching = /** @type {import("../../").Watching} */ (
