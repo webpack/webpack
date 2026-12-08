@@ -51,7 +51,7 @@ describe("Watching async iterator", () => {
 		});
 		compiler.outputFileSystem =
 			/** @type {import("../../").OutputFileSystem} */ (
-				/** @type {unknown} */ (createFsFromVolume(new Volume()))
+				createFsFromVolume(new Volume())
 			);
 		return compiler;
 	};
