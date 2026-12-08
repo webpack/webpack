@@ -44,9 +44,8 @@ const countUpdates = (directory) => {
 	for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
 		const file = path.join(directory, entry.name);
 		if (entry.isDirectory()) {
-			if (entry.name !== "node_modules") {
-				updates = Math.max(updates, countUpdates(file));
-			}
+			// a case's own `node_modules` holds fixtures with updates too
+			updates = Math.max(updates, countUpdates(file));
 		} else if (entry.isFile()) {
 			const parts = fs.readFileSync(file, "utf8").split(UPDATE_SEPARATOR);
 			updates = Math.max(updates, parts.length);
