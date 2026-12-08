@@ -6,10 +6,11 @@ it("should remove the hash from a source map key whatever the hash digest", () =
 		fs.readFileSync(path.resolve(__dirname, MANIFEST), "utf-8")
 	);
 
-	expect(Object.keys(manifest.assets).sort()).toEqual([
-		`${NAME}.js`,
-		`${NAME}.js.map`
-	]);
+	expect(Object.keys(manifest.assets).sort()).toEqual(
+		SHARED
+			? ["extra.js", `${NAME}.js`, `${NAME}.js.map`, `${NAME}.txt`]
+			: [`${NAME}.js`, `${NAME}.js.map`]
+	);
 	expect(manifest.assets[`${NAME}.js.map`].file).toMatch(
 		manifest.assets[`${NAME}.js`].file
 	);
