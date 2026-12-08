@@ -5,8 +5,8 @@ it("should keep every asset whose hash-free key is shared", () => {
 	const manifest = JSON.parse(
 		fs.readFileSync(path.resolve(__dirname, MANIFEST), "utf-8")
 	);
-	const maps = Object.keys(manifest.assets).filter((key) =>
-		key.endsWith(".map")
+	const maps = Object.keys(manifest.assets).filter(
+		(key) => key.endsWith(".map") && key !== `${NAME}.map`
 	);
 
 	expect(maps).toHaveLength(2);
@@ -26,4 +26,5 @@ it("should keep the key of an asset named like a chunk file without its hash", (
 	);
 
 	expect(manifest.assets[NAME]).toEqual({ file: NAME });
+	expect(manifest.assets[`${NAME}.map`]).toEqual({ file: `${NAME}.map` });
 });

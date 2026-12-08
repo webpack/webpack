@@ -26,6 +26,11 @@ module.exports = /** @type {("hex" | "base64url")[]} */ ([
 							`bundle${index}.js`,
 							new compiler.webpack.sources.RawSource("plain")
 						);
+						// shares its key with the maps, but is already named by it
+						compilation.emitAsset(
+							`bundle${index}.js.map`,
+							new compiler.webpack.sources.RawSource("{}")
+						);
 					}
 				);
 			});
