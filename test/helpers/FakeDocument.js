@@ -690,7 +690,7 @@ class FakeSheet {
 			const colon = str.indexOf(":");
 			if (colon > 0) {
 				const property = str.slice(0, colon).trim();
-				const value = str.slice(colon + 1);
+				const value = str.slice(colon + 1).trim();
 				currentRule[property] = value;
 			}
 		};

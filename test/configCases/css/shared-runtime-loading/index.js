@@ -19,7 +19,7 @@ it("should load an async stylesheet that is initial for another entry", async ()
 	if (typeof document !== "undefined") {
 		expect(stylesheetLoaded).toBe(true);
 		expect(getComputedStyle(document.body).getPropertyValue("color")).toBe(
-			" red"
+			"red"
 		);
 		await import("./feature.js");
 		expect(document.getElementsByTagName("link")).toHaveLength(1);
