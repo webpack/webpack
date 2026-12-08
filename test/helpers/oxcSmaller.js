@@ -54,7 +54,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_collapse_vars_may_throw_2",
 			"swc exec: terser_hoist_props_issue_3046",
 			"swc minifier: benches-full/moment.js",
-			"swc minifier: benches-full/react.js",
 			"swc minifier: benches-full/victory.js",
 			"swc minifier: fixture/issues/11082/input.js",
 			"swc minifier: fixture/issues/12223/nested-function-control/input.js",
@@ -242,7 +241,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12189/input.js",
 			"swc minifier: fixture/issues/12565/while_body/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
-			"swc minifier: fixture/next/target-es2015/static/chunks/main-04b5934c26266542/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/framework-054ead69ea8124b4cb27/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/projects/underscore/16/input.js",
@@ -756,7 +754,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/10807/input.js",
 			"swc minifier: fixture/issues/firebase/dist/1/input.js",
-			"swc minifier: fixture/issues/react-instancesearch/004/input.js",
 			"terser compress: harmony/module_enabled"
 		]
 	],
