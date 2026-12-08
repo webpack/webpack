@@ -34,4 +34,23 @@ function joined(a, b) {
 		return 3;
 	})();
 }
-console.log(declared({ p: 1 }), assigned({}), joined(1, 0), joined(0, 1));
+var used = 0;
+function use() {
+	used++;
+}
+function tested(target, fallback) {
+	var picked = (function () {
+		if (target.key) return target.value;
+		return fallback;
+	})();
+	if (picked) use();
+	return used;
+}
+console.log(
+	declared({ p: 1 }),
+	assigned({}),
+	joined(1, 0),
+	joined(0, 1),
+	tested({ key: 1, value: 1 }, 0),
+	tested({}, 0)
+);
