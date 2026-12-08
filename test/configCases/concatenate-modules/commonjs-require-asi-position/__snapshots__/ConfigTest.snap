@@ -103,14 +103,14 @@ module.exports = [];
 
 // EXTERNAL MODULE: ./a.js
 let a;
-const a_namespaceFn = () => {
-	return a || (a = __webpack_require__(\\"./a.js\\"));
+const a_namespaceFn = (a_uncached) => {
+	return a_uncached ? __webpack_require__(\\"./a.js\\") : a || (a = __webpack_require__(\\"./a.js\\"));
 };
 
 // EXTERNAL MODULE: ./b.js
 let b;
-const b_namespaceFn = () => {
-	return b || (b = __webpack_require__(\\"./b.js\\"));
+const b_namespaceFn = (b_uncached) => {
+	return b_uncached ? __webpack_require__(\\"./b.js\\") : b || (b = __webpack_require__(\\"./b.js\\"));
 };
 
 // EXTERNAL MODULE: ./order.js
@@ -121,8 +121,8 @@ var order_default = /*#__PURE__*/__webpack_require__.n(order);
 // the previous one
 
 
-(a_namespaceFn())
-;(b_namespaceFn())
+(a_namespaceFn(1))
+;(b_namespaceFn(1))
 
 ;
 
