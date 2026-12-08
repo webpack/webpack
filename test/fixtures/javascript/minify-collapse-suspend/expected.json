@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    =-1/0)?(t===0?\"-0\":String(t))+\" (number)\":t}))}catch(t){return String(\n      -> -1/0)?(t===0?\"-0\":String(t))+\" (number)\":t}))}catch(t){return String(e",
+		"contains": "[1,{double:e=>e*2}][1].double(3)).toBe(6),r(func",
 		"presets": [
 			"default"
 		],

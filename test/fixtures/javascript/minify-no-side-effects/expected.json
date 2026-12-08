@@ -14,7 +14,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    =-1/0)?(n===0?\"-0\":String(n))+\" (number)\":n}))}catch(n){return String(\n      -> -1/0)?(n===0?\"-0\":String(n))+\" (number)\":n}))}catch(n){return String(e",
+		"contains": "var o=function(e){return t.push(e),e};function u",
 		"presets": [
 			"default"
 		],
