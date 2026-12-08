@@ -170,7 +170,7 @@ const tokenLine = (source, options) => {
 					"error",
 					pos,
 					raisedAt,
-					parser.parseErrorCode(message, source, pos)
+					parser.parseErrorCode(message, source, pos, tokenizer.strict)
 				)
 			);
 			out.push(`end=${pos}`);

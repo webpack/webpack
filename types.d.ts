@@ -42063,7 +42063,8 @@ declare namespace exports {
 				export let parseErrorCode: (
 					message: string,
 					input?: string,
-					pos?: number
+					pos?: number,
+					strict?: boolean
 				) => string;
 				export let parseProgram: _functionSyntaxParserFunction_1;
 				export let parsedTree: () => null | JavascriptSyntaxTree;

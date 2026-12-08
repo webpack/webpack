@@ -2027,6 +2027,7 @@ const BABEL_PARSER = require.resolve("@babel/parser", {
  * @property {string=} babel Babel's code, where no probe reaches the message
  * @property {string=} own a code of webpack's own, where Babel has none
  * @property {string=} at where one message names two errors, the regular expression the source matches at the error's position for this one
+ * @property {true=} strict whether only strict code raises this one, where sloppy code at the same text raises the other
  */
 
 // cspell:ignore rget
@@ -2343,6 +2344,7 @@ const PARSE_ERRORS = [
 	{
 		template: "Invalid number",
 		at: "0\\d",
+		strict: true,
 		probe: "'use strict'; 010",
 		sourceType: "script"
 	},
@@ -2680,7 +2682,7 @@ const collectRaisedMessages = () => {
  * @property {(code: string, options: { errorRecovery: boolean, sourceType: "script" | "module", plugins: string[] }) => { errors: { pos: number, reasonCode: string }[] }} parse
  */
 
-/** @typedef {[string, string] | [string, string, string]} ParseErrorCode a message's template, its code and, where one message names two errors, what the source matches at the error */
+/** @typedef {[string, string] | [string, string, string] | [string, string, string, true]} ParseErrorCode a message's template, its code and, where one message names two errors, what the source matches at the error and whether only strict code raises it */
 
 /**
  * Each parse error message the parser raises paired with its code: Babel's
@@ -2778,8 +2780,9 @@ const collectParseErrorCodes = () => {
 			throw new Error(`Babel raises no error for ${JSON.stringify(probe)}`);
 		}
 		const code = kebabCase(reasonCode);
-		return entry.at === undefined
-			? [entry.template, code]
+		if (entry.at === undefined) return [entry.template, code];
+		return entry.strict
+			? [entry.template, code, entry.at, true]
 			: [entry.template, code, entry.at];
 	});
 	// Last, for a message built at run time that no template above names.
@@ -2944,7 +2947,7 @@ const renderParseErrorCodes = () => `${renderHeader(
 // Each parse error message, \`*\` for its variable parts, with its code: Babel's
 // \`reasonCode\` for the same error kebab-cased, where Babel has one, and
 // where one message names two errors, what the source matches at the error.
-/** @type {([string, string] | [string, string, string])[]} */
+/** @type {([string, string] | [string, string, string] | [string, string, string, true])[]} */
 const PARSE_ERROR_CODES = ${JSON.stringify(collectParseErrorCodes(), null, 1)};
 
 module.exports = PARSE_ERROR_CODES;

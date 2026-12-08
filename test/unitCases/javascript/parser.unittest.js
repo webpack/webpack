@@ -9316,25 +9316,29 @@ describe("parse error codes — one message naming two errors", () => {
 	} = require("../../../lib/javascript/syntax-parser");
 
 	it.each([
-		["", "strict-octal-literal"],
-		["-2", "invalid-or-missing-exponent"],
-		["-3", "await-binding-identifier-in-static-block"],
-		["-4", "arguments-in-class"]
-	])("reports the code of the error raised (%s)", (suffix, expected) => {
-		const source = fixture(
-			"javascript",
-			`parser-error-codes-one-message-names-two-errors${suffix}`
-		);
-		/** @type {string[]} */
-		const codes = [];
-		parseProgram(source, 0, {
-			sourceType: "module",
-			parseError: (input, code) => {
-				codes.push(code);
-			}
-		});
-		expect(codes[0]).toBe(expected);
-	});
+		["", "strict-octal-literal", "module"],
+		["-2", "invalid-or-missing-exponent", "module"],
+		["-3", "await-binding-identifier-in-static-block", "module"],
+		["-4", "arguments-in-class", "module"],
+		["-5", "invalid-or-missing-exponent", "script"]
+	])(
+		"reports the code of the error raised (%s)",
+		(suffix, expected, sourceType) => {
+			const source = fixture(
+				"javascript",
+				`parser-error-codes-one-message-names-two-errors${suffix}`
+			);
+			/** @type {string[]} */
+			const codes = [];
+			parseProgram(source, 0, {
+				sourceType: /** @type {"module" | "script"} */ (sourceType),
+				parseError: (input, code) => {
+					codes.push(code);
+				}
+			});
+			expect(codes[0]).toBe(expected);
+		}
+	);
 
 	it("reads a message alone as the error its position cannot tell apart", () => {
 		expect(parseErrorCode("Invalid number (1:0)")).toBe(
