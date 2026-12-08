@@ -6,6 +6,6 @@ const rebuilt = require("./rebuilt");
 module.exports = function consumerLoader(source) {
 	const compilation = this._compilation;
 	return compilation !== undefined && rebuilt.has(compilation)
-		? 'import { c, d } from "./other";\n\nexport const value = c + d;\n'
+		? 'import { c, d } from "./other";\nimport { s, e, f } from "./star";\n\nexport const value = c + d + s + e + f;\n'
 		: source;
 };

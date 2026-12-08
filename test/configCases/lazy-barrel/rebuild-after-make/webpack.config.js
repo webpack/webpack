@@ -44,7 +44,10 @@ module.exports = checkBuildOrder(
 		},
 		module: {
 			rules: [
-				{ test: /(barrel|other|[abd])\.js$/, sideEffects: false },
+				{
+					test: /(barrel|other|star|inner|[abdf])\.js$/,
+					sideEffects: false
+				},
 				{ test: /consumer\.js$/, loader: require.resolve("./consumer-loader") }
 			]
 		}
@@ -56,6 +59,7 @@ module.exports = checkBuildOrder(
 					// make deferred the unrequested re-exports
 					expect(findModule(compilation, "b.js")).toBeUndefined();
 					expect(findModule(compilation, "d.js")).toBeUndefined();
+					expect(findModule(compilation, "f.js")).toBeUndefined();
 				});
 				// the forced rebuilds rewrite cache entries on every build,
 				// and lazy barrel acts the same with or without the persistent cache
@@ -69,6 +73,8 @@ module.exports = checkBuildOrder(
 					rebuilt.add(compilation);
 					await rebuild(compilation, "consumer.js");
 					expect(findModule(compilation, "d.js")).toBeDefined();
+					// `f` comes from `inner.js`, behind the resolved star re-export
+					expect(findModule(compilation, "f.js")).toBeDefined();
 				});
 			});
 		}
