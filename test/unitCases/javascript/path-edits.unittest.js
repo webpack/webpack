@@ -2475,3 +2475,58 @@ describe("JavaScript node path edits — an else keeps its if", () => {
 		).toBe("if(a){for(;;)if(b)c}else e;");
 	});
 });
+
+describe("JavaScript node path edits — a body of one statement", () => {
+	/**
+	 * @param {string} name the fixture's name after the describe's
+	 * @param {string} text what replaces the `a();` statement
+	 * @param {JavascriptSourceType=} sourceType what the source is read as
+	 * @returns {string} the printed text
+	 */
+	const replacingA = (name, text, sourceType = "module") =>
+		edited(
+			fixture(
+				"javascript",
+				`java-script-node-path-edits-a-body-of-one-statement${name}`
+			),
+			[NodeType.ExpressionStatement],
+			(path) => {
+				if (path.source() === "a();") path.replaceWith(text);
+			},
+			sourceType
+		);
+
+	it.each([
+		["", "let y = 1;", "module"],
+		["", "function g(){}", "module"],
+		["", "class C{}", "script"],
+		["-2", "function f(){}", "script"],
+		["-3", "const b = 1;", "script"],
+		["-4", "class C{}", "script"],
+		["-5", "let y = 1;", "script"],
+		["-6", "const y = 1;", "script"]
+	])(
+		"refuses a declaration no statement position holds (%s, %j, %s)",
+		(name, text, sourceType) => {
+			expect(() =>
+				replacingA(name, text, /** @type {JavascriptSourceType} */ (sourceType))
+			).toThrow(/does not read as an? \w+'s \w+/);
+		}
+	);
+
+	it.each([
+		["", "var y = 1;", "module", "if(x)var y=1;"],
+		["", "function g(){}", "script", "if(x)function g(){}"],
+		["-4", "function g(){}", "script", "l:function g(){}"],
+		["-2", "if (b) break;", "module", "while(x)if(b)break;"],
+		["-3", "continue;", "module", "for(;;)continue;"],
+		["-6", "if (b) c();", "module", "if(x){if(b)c()}else b();"]
+	])(
+		"takes a statement there (%s, %j, %s)",
+		(name, text, sourceType, expected) => {
+			expect(
+				replacingA(name, text, /** @type {JavascriptSourceType} */ (sourceType))
+			).toBe(expected);
+		}
+	);
+});
