@@ -2645,6 +2645,25 @@ describe("JavaScript node path edits — an edit an early error refuses", () => 
 		);
 	});
 
+	it.each([
+		["a script", "-5", {}],
+		["bare returns", "-6", { parse: { bare_returns: true } }]
+	])("reads the print as the source was read, %s", (_name, suffix, options) => {
+		expect(
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (named(path, "x")) path.setName("y");
+				})
+				.process(
+					fixture(
+						"javascript",
+						`java-script-node-path-edits-an-edit-an-early-error-refuses${suffix}`
+					),
+					{ mode: "minify", compress: false, mangle: false, ...options }
+				).code
+		).toMatch(/y\b/);
+	});
+
 	it("checks a plain print too", () => {
 		expect(() =>
 			new SourceProcessor()
