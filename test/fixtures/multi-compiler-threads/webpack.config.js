@@ -33,6 +33,20 @@ const exitOnStats = (compiler) => {
 };
 
 /**
+ * Stops the thread as soon as stats are read without running its exit
+ * handlers, as running out of memory would.
+ * @param {Compiler} compiler compiler
+ */
+const stopOnStats = (compiler) => {
+	compiler.hooks.thisCompilation.tap("stopOnStats", (compilation) => {
+		compilation.hooks.statsNormalize.tap("stopOnStats", () => {
+			/** @type {NodeJS.Process & { reallyExit: (code: number) => void }} */
+			(process).reallyExit(1);
+		});
+	});
+};
+
+/**
  * Fails the first close, and records in which thread a later one succeeded.
  * @param {Compiler} compiler compiler
  */
@@ -83,7 +97,7 @@ const config = (name, entry, dependencies, out, plugins = []) => ({
 });
 
 /**
- * @param {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean }} env environment, as webpack-cli passes it
+ * @param {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean }} env environment, as webpack-cli passes it
  * @returns {Configuration[]} the configurations
  */
 module.exports = (env) => {
@@ -91,7 +105,8 @@ module.exports = (env) => {
 		config("a", "./a.js", env.cycle ? ["c"] : undefined, env.out, [
 			...(env.exitOnStats ? [exitOnStats] : []),
 			...(env.memoryOutput ? [memoryOutput] : []),
-			...(env.failClose ? [failClose] : [])
+			...(env.failClose ? [failClose] : []),
+			...(env.stopOnStats ? [stopOnStats] : [])
 		]),
 		config("b", "./b.js", ["a"], env.out),
 		config("c", env.missing ? "./missing.js" : "./c.js", ["a"], env.out)

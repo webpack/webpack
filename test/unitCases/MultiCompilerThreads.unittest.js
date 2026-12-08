@@ -16,7 +16,7 @@ const configFile = path.resolve(
 );
 const outputRoot = path.resolve(__dirname, "../js/multi-compiler-threads");
 
-/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean }} Env */
+/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean }} Env */
 
 /** @type {(env: Env) => import("../../").Configuration[]} */
 const createConfigs = require(configFile);
@@ -321,6 +321,15 @@ describe("MultiCompiler threads", () => {
 
 	it("should throw when a thread exits while it reads stats", async () => {
 		const compiler = createCompiler("exit", {}, { exitOnStats: true });
+		const stats = await run(compiler);
+		expect(() => stats.stats[0].toJson()).toThrow(
+			/The thread of compiler a exited before answering/
+		);
+		await close(compiler);
+	}, 60000);
+
+	it("should throw when a thread stops without its exit handlers while it reads stats", async () => {
+		const compiler = createCompiler("stop", {}, { stopOnStats: true });
 		const stats = await run(compiler);
 		expect(() => stats.stats[0].toJson()).toThrow(
 			/The thread of compiler a exited before answering/
