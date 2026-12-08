@@ -8,7 +8,7 @@ const { threadId: threadIdOfTest } = require("worker_threads");
 const { Volume, createFsFromVolume } = require("memfs");
 const webpack = require("../..");
 
-/** @import { MultiCompiler, MultiCompilerOptions, MultiStats, Stats } from "../../" */
+/** @import { Compiler, MultiCompiler, MultiCompilerOptions, MultiStats, Stats } from "../../" */
 
 const configFile = path.resolve(
 	__dirname,
@@ -16,7 +16,7 @@ const configFile = path.resolve(
 );
 const outputRoot = path.resolve(__dirname, "../js/multi-compiler-threads");
 
-/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean }} Env */
+/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean }} Env */
 
 /** @type {(env: Env) => import("../../").Configuration[]} */
 const createConfigs = require(configFile);
@@ -234,5 +234,111 @@ describe("MultiCompiler threads", () => {
 		expect(warnings).toEqual([
 			"webpack.MultiCompiler: Compilers run in the main thread: a compiler has a custom file system."
 		]);
+	}, 60000);
+
+	/**
+	 * @param {MultiCompiler} compiler the compiler
+	 * @returns {string[]} the warnings it will log
+	 */
+	const collectWarnings = (compiler) => {
+		/** @type {string[]} */
+		const warnings = [];
+		compiler.compilers[0].hooks.infrastructureLog.tap(
+			"test",
+			(origin, type, args) => {
+				if (type === "warn") warnings.push(`${origin}: ${args}`);
+				return true;
+			}
+		);
+		return warnings;
+	};
+
+	it("should build in the main thread when a plugin gives a compiler another file system", async () => {
+		const compiler = createCompiler("memory", {}, { memoryOutput: true });
+		const warnings = collectWarnings(compiler);
+		const stats = await run(compiler);
+		await close(compiler);
+		expect(stats.hasErrors()).toBe(false);
+		expect(fs.existsSync(path.join(outputRoot, "memory/a"))).toBe(false);
+		expect(warnings).toEqual([
+			"webpack.MultiCompiler: Compilers run in the main thread: a compiler has a custom file system."
+		]);
+	}, 60000);
+
+	it("should build in the main thread when a compiler is tapped after it was created", async () => {
+		const compiler = createCompiler("tapped", {});
+		const warnings = collectWarnings(compiler);
+		/** @type {string[]} */
+		const ran = [];
+		// MultiHook's tap leaves arguments untyped
+		compiler.hooks.run.tap("test", (/** @type {Compiler} */ child) => {
+			ran.push(/** @type {string} */ (child.name));
+		});
+		const stats = await run(compiler);
+		await close(compiler);
+		expect(stats.hasErrors()).toBe(false);
+		expect(ran.sort()).toEqual(["a", "b", "c"]);
+		expect(readThread("tapped", "a")).toBe("main");
+		expect(warnings).toEqual([
+			"webpack.MultiCompiler: Compilers run in the main thread: a compiler was tapped after it was created."
+		]);
+	}, 60000);
+
+	it("should say that the compilation of a compiler built in a thread stays there", async () => {
+		const compiler = createCompiler("compilation", {});
+		const stats = await run(compiler);
+		await close(compiler);
+		const { compilation } = stats.stats[0];
+		expect(compilation.name).toBe("a");
+		expect(() => compilation.getAssets()).toThrow(
+			/stats\.compilation\.getAssets isn't available: compiler a was built in a thread/
+		);
+	}, 60000);
+
+	it("should refuse stats of an earlier run", async () => {
+		const compiler = createCompiler("earlier", {});
+		const first = await run(compiler);
+		const second = await run(compiler);
+		await close(compiler);
+		expect(second.stats[0].toJson({ all: false, hash: true }).hash).toBe(
+			second.stats[0].hash
+		);
+		expect(() => first.stats[0].toJson()).toThrow(
+			/Stats of compiler a are from an earlier run/
+		);
+	}, 60000);
+
+	it("should refuse stats options it can't send to a thread", async () => {
+		const compiler = createCompiler("functions", {});
+		const stats = await run(compiler);
+		await close(compiler);
+		expect(() =>
+			stats.toJson({ assets: true, excludeAssets: () => false })
+		).toThrow(
+			/Stats options of compiler a, built in a thread, must be cloneable/
+		);
+	}, 60000);
+
+	it("should throw when a thread exits while it reads stats", async () => {
+		const compiler = createCompiler("exit", {}, { exitOnStats: true });
+		const stats = await run(compiler);
+		expect(() => stats.stats[0].toJson()).toThrow(
+			/The thread of compiler a exited before answering/
+		);
+		await close(compiler);
+	}, 60000);
+
+	it("should wait for the threads when closed twice at once", async () => {
+		const compiler = createCompiler("close", {});
+		await run(compiler);
+		/** @type {string[]} */
+		const closed = [];
+		for (const compilerChild of compiler.compilers) {
+			compilerChild.hooks.shutdown.tap("test", () => {
+				closed.push(/** @type {string} */ (compilerChild.name));
+			});
+		}
+		await Promise.all([close(compiler), close(compiler)]);
+		expect(closed.sort()).toEqual(["a", "b", "c"]);
 	}, 60000);
 });
