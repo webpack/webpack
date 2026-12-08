@@ -20,7 +20,7 @@ module.exports = {
 			// output.path is known once the options are applied
 			compiler.hooks.initialize.tap("Test", () => {
 				const outside = path.join(
-					compiler.outputPath,
+					/** @type {string} */ (compiler.options.output.path),
 					"..",
 					"copy-clean-outside-dry"
 				);

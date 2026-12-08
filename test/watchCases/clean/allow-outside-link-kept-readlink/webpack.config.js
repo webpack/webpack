@@ -38,7 +38,7 @@ module.exports = {
 			// output.path is known once the options are applied
 			compiler.hooks.initialize.tap(PLUGIN_NAME, () => {
 				outside = path.join(
-					compiler.outputPath,
+					/** @type {string} */ (compiler.options.output.path),
 					"..",
 					"outside-link-kept-readlink"
 				);

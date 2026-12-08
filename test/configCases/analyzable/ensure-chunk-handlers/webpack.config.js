@@ -32,7 +32,7 @@ const base = (index, entry) => ({
 		(compiler) => {
 			compiler.hooks.done.tap("Test", (stats) => {
 				const outputPath = /** @type {string} */ (
-					stats.compilation.outputOptions.path
+					stats.compilation.options.output.path
 				);
 				const bundle = fs.readFileSync(
 					path.join(outputPath, `bundle${index}.mjs`),

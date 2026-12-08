@@ -23,15 +23,24 @@ module.exports = {
 			let outside;
 			// output.path is known once the options are applied
 			compiler.hooks.initialize.tap(PLUGIN_NAME, () => {
-				outside = path.join(compiler.outputPath, "..", "outside-linked-unset");
+				outside = path.join(
+					/** @type {string} */ (compiler.options.output.path),
+					"..",
+					"outside-linked-unset"
+				);
 				rimraf.sync(outside);
 				fs.mkdirSync(outside, { recursive: true });
 				// written by someone else, never by this build
 				fs.writeFileSync(path.join(outside, "foreign.txt"), "");
 				// "linked" leads out of output.path, so assets below it land outside,
 				// written and removed with a warning while output.allowOutside is unset
-				const link = path.join(compiler.outputPath, "linked");
-				fs.mkdirSync(compiler.outputPath, { recursive: true });
+				const link = path.join(
+					/** @type {string} */ (compiler.options.output.path),
+					"linked"
+				);
+				fs.mkdirSync(/** @type {string} */ (compiler.options.output.path), {
+					recursive: true
+				});
 				try {
 					fs.unlinkSync(link);
 				} catch (_err) {

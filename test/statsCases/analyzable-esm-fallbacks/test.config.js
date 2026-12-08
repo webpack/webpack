@@ -137,7 +137,9 @@ module.exports = {
 			const { compilation } = child;
 			const name = /** @type {string} */ (compilation.name);
 			const testCase = CASES[name];
-			const outputPath = /** @type {string} */ (compilation.outputOptions.path);
+			const outputPath = /** @type {string} */ (
+				compilation.options.output.path
+			);
 			// Found rather than named where the chunk carries a content hash.
 			const file =
 				typeof testCase.file === "string"

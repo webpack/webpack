@@ -3922,8 +3922,23 @@ declare class Compilation {
 	compilerPath: string;
 	logger: Logger;
 	options: WebpackOptionsNormalizedWithDefaults;
+
+	/**
+	 * use `compilation.options.output` instead
+	 * @deprecated
+	 */
 	outputOptions: OutputNormalizedWithDefaults;
+
+	/**
+	 * use `compilation.options.bail` instead
+	 * @deprecated
+	 */
 	bail: boolean;
+
+	/**
+	 * use `compilation.options.profile` instead
+	 * @deprecated
+	 */
 	profile: boolean;
 	params: CompilationParams;
 	mainTemplate: MainTemplate;
@@ -4590,13 +4605,28 @@ declare class Compiler {
 	name?: string;
 	parentCompilation?: Compilation;
 	root: Compiler;
+
+	/**
+	 * use `compiler.root.options.output.path` instead
+	 * @deprecated
+	 */
 	outputPath: string;
 	watching?: Watching;
 	outputFileSystem: null | OutputFileSystem;
 	intermediateFileSystem: null | IntermediateFileSystem;
 	inputFileSystem: null | InputFileSystem;
 	watchFileSystem: null | WatchFileSystem;
+
+	/**
+	 * use `compiler.options.recordsInputPath` instead
+	 * @deprecated
+	 */
 	recordsInputPath: null | string;
+
+	/**
+	 * use `compiler.options.recordsOutputPath` instead
+	 * @deprecated
+	 */
 	recordsOutputPath: null | string;
 	records: Records;
 	managedPaths: Set<string | RegExp>;
@@ -6801,8 +6831,8 @@ declare class CssModulesPlugin {
 }
 type CssNodePath<T = number, S = undefined> = Omit<
 	CssSyntaxPath,
-	| "flag"
 	| "node"
+	| "flag"
 	| "fieldCount"
 	| "field"
 	| "textOf"
@@ -13994,8 +14024,8 @@ declare interface HtmlMutableTag {
 }
 type HtmlNodePath<T = number, S = undefined> = Omit<
 	HtmlSyntaxPath,
-	| "flag"
 	| "node"
+	| "flag"
 	| "fieldCount"
 	| "field"
 	| "textOf"
@@ -22892,8 +22922,8 @@ declare interface LogEntry {
 		| "warn"
 		| "info"
 		| "log"
-		| "debug"
 		| "profile"
+		| "debug"
 		| "clear"
 		| "trace"
 		| "group"
@@ -22911,8 +22941,8 @@ type LogTypeEnum =
 	| "warn"
 	| "info"
 	| "log"
-	| "debug"
 	| "profile"
+	| "debug"
 	| "clear"
 	| "trace"
 	| "group"
@@ -33536,6 +33566,11 @@ declare class RuntimeSpecSet {
 }
 declare abstract class RuntimeTemplate {
 	compilation: Compilation;
+
+	/**
+	 * use `runtimeTemplate.compilation.options.output` instead
+	 * @deprecated
+	 */
 	outputOptions: OutputNormalizedWithDefaults;
 	requestShortener: RequestShortener;
 	globalObject: string;
@@ -38248,8 +38283,8 @@ type TupleElement =
 type TypedNode<TNode, T> = TNode & { readonly __nodeType: T };
 type TypedNodePath<TPath, TNode, P extends NodeParts, T, S = undefined> = Omit<
 	TPath,
-	| "flag"
 	| "node"
+	| "flag"
 	| "fieldCount"
 	| "field"
 	| "textOf"

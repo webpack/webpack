@@ -19,7 +19,7 @@ const checkUnchangedSourceCache = {
 					(source, module) => {
 						const name = module.nameForCondition();
 						if (
-							compilation.outputOptions.devtoolNamespace === "library-fixed" &&
+							compilation.options.output.devtoolNamespace === "library-fixed" &&
 							name &&
 							name.endsWith("shared.js")
 						) {

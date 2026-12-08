@@ -27,29 +27,30 @@ module.exports = (env, { testPath }) =>
 			 * @param {Compiler} compiler compiler
 			 */
 			(compiler) => {
+				const outputPath = /** @type {string} */ (compiler.options.output.path);
 				compiler.hooks.initialize.tap(PLUGIN_NAME, () => {
-					const previousTarget = `${compiler.outputPath}-old`;
+					const previousTarget = `${outputPath}-old`;
 					for (const directory of [
 						previousTarget,
-						`${compiler.outputPath}-new`,
-						`${compiler.outputPath}-next`
+						`${outputPath}-new`,
+						`${outputPath}-next`
 					]) {
 						rimraf.sync(directory);
 						fs.mkdirSync(directory, { recursive: true });
 					}
 					fs.writeFileSync(path.join(previousTarget, "step.0.txt"), "foreign");
-					fs.mkdirSync(compiler.outputPath, { recursive: true });
-					rimraf.sync(path.join(compiler.outputPath, "linked"));
+					fs.mkdirSync(outputPath, { recursive: true });
+					rimraf.sync(path.join(outputPath, "linked"));
 					fs.symlinkSync(
 						previousTarget,
-						path.join(compiler.outputPath, "linked"),
+						path.join(outputPath, "linked"),
 						"junction"
 					);
 				});
 				compiler.hooks.thisCompilation.tap(PLUGIN_NAME, (compilation) => {
 					compilation.hooks.processAssets.tap(PLUGIN_NAME, () => {
 						const { RawSource } = compiler.webpack.sources;
-						const target = `${compiler.outputPath}-${
+						const target = `${outputPath}-${
 							Number(currentWatchStep.step) < 2 ? "new" : "next"
 						}`;
 						compilation.emitAsset("linked", new RawSource(""), {

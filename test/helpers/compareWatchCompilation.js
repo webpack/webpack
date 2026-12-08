@@ -60,7 +60,7 @@ const getWatchDependencies = (compilation, outputPath) => {
 	 * @returns {string} path in the common output directory
 	 */
 	const normalize = (dependency) => {
-		const relative = path.relative(compilation.compiler.outputPath, dependency);
+		const relative = path.relative(compilation.options.output.path, dependency);
 		return relative === ".." ||
 			relative.startsWith(`..${path.sep}`) ||
 			path.isAbsolute(relative)
@@ -178,11 +178,11 @@ const compareWatchCompilation = (
 								assert(freshStats, "Fresh compiler did not return stats");
 								const actualDependencies = getWatchDependencies(
 									result.compilation,
-									compilers[index].outputPath
+									/** @type {string} */ (compilers[index].options.output.path)
 								);
 								const expectedDependencies = getWatchDependencies(
 									freshStats.compilation,
-									compilers[index].outputPath
+									/** @type {string} */ (compilers[index].options.output.path)
 								);
 								assertWatchDependencies(
 									actualDependencies,
