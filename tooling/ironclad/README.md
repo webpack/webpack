@@ -37,7 +37,10 @@ owner's scope ends. A top-level `class` compiles to a fixed layout: fields from
 its constructor, methods taking `this` first; an instance is owned like an
 array, and returning one moves it to the caller. Moves and borrows are checked on every
 path of each function's control-flow graph, with rustc's codes (E0382, E0499,
-E0502, E0505, E0507, E0594, E0596): see [`SUBSET.md`](./SUBSET.md#ownership). `instantiate` returns the exports as
+E0502, E0505, E0507, E0594, E0596): see [`SUBSET.md`](./SUBSET.md#ownership). A
+`@drop` method runs where the program calls it, as Rust's `drop(x)`; one never
+called on some path is `drop-missed`. `compare` reports any block a compiled
+program leaves live. `instantiate` returns the exports as
 JavaScript sees them: a `boolean` as `true` or `false`, a `u32` unsigned.
 
 ```sh

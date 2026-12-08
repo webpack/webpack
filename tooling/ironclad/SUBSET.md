@@ -203,6 +203,17 @@ holds twins of ironclad's cases with a `main.rs` rustc rejects with the same 15
 errors, in the same order. A move inside one arm of `?:`, `&&` or `||` counts
 as made on every path, so it can be reported where Rust would not.
 
+## Drops
+
+A class's `@drop` method is Rust's `drop(x)`: calling it moves the instance
+in, runs the method, then frees it, so a second call or a later use is E0382.
+JavaScript never runs a `@drop` method itself, so the compiler asks for the
+call: an owner that reaches the end of its scope on some path without it, or
+without having moved, is `drop-missed`, ironclad's rule. What JavaScript's
+collector reclaims, compiled code frees itself: a field that owns an array or
+instance is freed with its holder, and replacing it frees the old value.
+`compare` checks that nothing is live once the calls end.
+
 ## Classes
 
 A top-level `class` has a fixed layout, as a Rust `struct`: its fields are what
@@ -213,8 +224,8 @@ initializes, released when that scope ends.
 
 Returning a `new` value, or an owned local, moves it to the caller, whose
 `const` then owns it, as a Rust function returns a value. `extends`, `static`
-members, class fields and fields that own an array or object are refused for
-now; so is a call's new value used without a `const` to own it.
+members and class fields are refused for now; so is a call's new value used without a `const` to own it. A field may
+own a typed array or an instance, unless its class has a `@drop` method.
 
 The parser's `ParserPosition` and `DestructuringErrors` compile unchanged.
 

@@ -65,9 +65,9 @@ const show = (outcome) =>
  * @returns {string} one line showing both sides
  */
 const formatMismatch = ({ call: [name, args], javascript, compiled }) =>
-	`${name}(${args.map((arg) => util.inspect(arg)).join(", ")}): JavaScript ${show(
-		javascript
-	)}, compiled ${show(compiled)}`;
+	`${name}(${args
+		.map((arg) => util.inspect(arg))
+		.join(", ")}): JavaScript ${show(javascript)}, compiled ${show(compiled)}`;
 
 /**
  * Loads a program as Node.js does, but with a module cache of its own, so the
@@ -124,14 +124,30 @@ const compare = async (file, calls, options = {}) => {
 	);
 	/** @type {Mismatch[]} */
 	const mismatches = [];
+	let trapped = false;
 	for (const call of calls) {
 		const expected = run(javascript, call);
 		const actual = run(compiled, call);
+		trapped = trapped || actual.threw;
 		if (
 			expected.threw !== actual.threw ||
 			!util.isDeepStrictEqual(expected.value, actual.value)
 		) {
 			mismatches.push({ call, javascript: expected, compiled: actual });
+		}
+	}
+	// What JavaScript's collector would reclaim, compiled code frees itself:
+	// once the calls end, nothing is live, unless a trap stopped one midway.
+	/** @type {Call} */
+	const live = ["ironclad.liveBlocks", []];
+	if (typeof compiled[live[0]] === "function" && !trapped) {
+		const outcome = run(compiled, live);
+		if (outcome.value !== 0) {
+			mismatches.push({
+				call: live,
+				javascript: { threw: false, value: 0 },
+				compiled: outcome
+			});
 		}
 	}
 	return mismatches;
