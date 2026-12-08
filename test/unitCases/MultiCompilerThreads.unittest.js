@@ -18,6 +18,7 @@ const configFile = path.resolve(
 const outputRoot = path.resolve(__dirname, "../js/multi-compiler-threads");
 
 /** @typedef {import("../../").Configuration} Configuration */
+/** @typedef {import("../../").StatsError} StatsError */
 /** @typedef {import("../../lib/worker/protocol").EncodedError} EncodedError */
 /** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean, recordClose?: boolean, largeWarning?: boolean }} Env */
 
@@ -478,9 +479,11 @@ describe("MultiCompiler threads", () => {
 		const stats = await run(compiler);
 		expect(() => stats.stats[0].toJson()).toThrow(/exited before answering/);
 		// The `exit` event reaches this thread once it stops waiting
-		await new Promise((resolve) => {
-			setTimeout(resolve, 100);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setTimeout(resolve, 100);
+			})
+		);
 		expect(() => stats.stats[0].toJson()).toThrow(/exited with code 1/);
 		await expect(run(compiler)).rejects.toThrow(/exited with code 1/);
 		await close(compiler);
@@ -492,7 +495,7 @@ describe("MultiCompiler threads", () => {
 		const json = stats.stats[0].toJson({ all: false, warnings: true });
 		await close(compiler);
 		expect(JSON.stringify(json).length).toBeGreaterThan(64 * 1024);
-		expect(/** @type {EXPECTED_ANY[]} */ (json.warnings)).toHaveLength(1);
+		expect(/** @type {StatsError[]} */ (json.warnings)).toHaveLength(1);
 	}, 60000);
 
 	describe("thread side, run in this thread", () => {
@@ -512,12 +515,17 @@ describe("MultiCompiler threads", () => {
 		const itImport = process.versions.bun ? it.skip : it;
 
 		/** @typedef {import("worker_threads").MessagePort} MessagePort */
+		/** @typedef {import("../../lib/MultiCompilerThreads").FromThreadReply} FromThreadReply */
+		/** @typedef {import("../../lib/MultiCompilerThreads").StatsSummary} StatsSummary */
+		/** @typedef {import("../../lib/MultiCompilerThreads").CallMessage} CallMessage */
+		/** @typedef {import("../../lib/MultiCompilerThreads").ResendMessage} ResendMessage */
+		/** @typedef {import("../../lib/MultiCompilerThreads").CallAnswer} CallAnswer */
 
 		/**
 		 * @param {string} file the configuration file
 		 * @param {{ out: string, renamed?: boolean, failClose?: boolean }} env its environment
 		 * @param {{ count?: number }=} data what differs from the thread's data
-		 * @returns {{ port: MessagePort, next: () => Promise<EXPECTED_ANY[]> }} the port to the thread
+		 * @returns {{ port: MessagePort, next: () => Promise<FromThreadReply> }} the port to the thread
 		 */
 		const startThread = (file, env, data = {}) => {
 			const { MessageChannel } = require("worker_threads");
@@ -538,27 +546,33 @@ describe("MultiCompiler threads", () => {
 			return {
 				port: port2,
 				next: () =>
-					new Promise((resolve) => {
-						port2.once("message", resolve);
-					})
+					/** @type {Promise<FromThreadReply>} */ (
+						new Promise((resolve) => {
+							port2.once("message", resolve);
+						})
+					)
 			};
 		};
 
 		/**
 		 * @param {MessagePort} port the port to the thread
-		 * @param {EXPECTED_ANY[]} message a call or resend message
+		 * @param {CallMessage | ResendMessage} message a call or resend message
 		 * @returns {Promise<Int32Array>} the header, once answered
 		 */
 		const answer = async (port, message) => {
-			const header = new Int32Array(message[1], 0, 2);
+			const header = /** @type {Int32Array} */ (
+				new Int32Array(message[1], 0, 2)
+			);
 			Atomics.store(header, protocol.SYNC_STATE, protocol.SYNC_PENDING);
 			port.postMessage(message);
 			while (
 				Atomics.load(header, protocol.SYNC_STATE) === protocol.SYNC_PENDING
 			) {
-				await new Promise((resolve) => {
-					setImmediate(resolve);
-				});
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve) => {
+						setImmediate(resolve);
+					})
+				);
 			}
 			return header;
 		};
@@ -566,15 +580,17 @@ describe("MultiCompiler threads", () => {
 		/**
 		 * @param {SharedArrayBuffer} buffer the buffer answered in
 		 * @param {Int32Array} header its header
-		 * @returns {EXPECTED_ANY[]} the answer
+		 * @returns {CallAnswer} the answer
 		 */
 		const read = (buffer, header) =>
-			require("v8").deserialize(
-				Buffer.from(
-					new Uint8Array(
-						buffer,
-						protocol.SYNC_HEADER_BYTES,
-						header[protocol.SYNC_LENGTH]
+			/** @type {CallAnswer} */ (
+				require("v8").deserialize(
+					Buffer.from(
+						new Uint8Array(
+							buffer,
+							protocol.SYNC_HEADER_BYTES,
+							header[protocol.SYNC_LENGTH]
+						)
 					)
 				)
 			);
@@ -586,7 +602,8 @@ describe("MultiCompiler threads", () => {
 				port.postMessage([MESSAGE_RUN]);
 				const done = await next();
 				expect(done[0]).toBe(REPLY_DONE);
-				expect(done[1].run).toBe(1);
+				const summary = /** @type {StatsSummary} */ (done[1]);
+				expect(summary.run).toBe(1);
 
 				// Too small for the answer: the thread asks for a larger buffer
 				const small = new SharedArrayBuffer(protocol.SYNC_HEADER_BYTES + 8);
@@ -605,7 +622,7 @@ describe("MultiCompiler threads", () => {
 				header = await answer(port, [MESSAGE_RESEND, large]);
 				expect(read(large, header)).toEqual([
 					true,
-					{ name: "a", hash: done[1].hash }
+					{ name: "a", hash: summary.hash }
 				]);
 
 				const buffer = new SharedArrayBuffer(64 * 1024);
