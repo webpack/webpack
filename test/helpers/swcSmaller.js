@@ -15,6 +15,7 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/10721/input.js",
 			"swc minifier: fixture/issues/11083/input.js",
 			"swc minifier: fixture/issues/11102/input.js",
+			"swc minifier: fixture/issues/11103/input.js",
 			"swc minifier: fixture/issues/11512/input.js",
 			"swc minifier: fixture/issues/11977/input.js",
 			"swc minifier: fixture/issues/12032/input.js",
@@ -24,7 +25,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/2558/1/input.js",
 			"swc minifier: fixture/issues/5280/input.js",
 			"swc minifier: fixture/issues/6422/1/input.js",
-			"swc minifier: fixture/issues/6492/1/input.js",
 			"swc minifier: fixture/issues/6492/2/input.js",
 			"swc minifier: fixture/issues/6492/3/input.js",
 			"swc minifier: fixture/issues/6492/4/input.js",
@@ -70,7 +70,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2620_2",
 			"terser compress: functions/issue_2657",
 			"terser compress: hoist_props/direct_access_2",
-			"terser compress: hoist_props/issue_2519",
 			"terser compress: hoist_props/issue_851_hoist_to_conflicting_name",
 			"terser compress: identity/inline_identity_inline_function",
 			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope",
@@ -116,7 +115,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/drop-console-value-refs/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
 			"swc minifier: fixture/projects/yui/3/input.js",
-			"swc minifier: projects/files/yui-3.12.0.js",
 			"swc minifier: fixture/issues/6957/exponential/input.js",
 			"swc minifier: fixture/issues/6957/number-tostring/input.js",
 			"swc minifier: fixture/issues/8465/input.js",
@@ -156,7 +154,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12305/input.js",
 			"swc minifier: fixture/issues/5588/input.js",
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/side-effects/input.js",
-			"swc minifier: fixture/projects/mootools/.11/input.js",
 			"swc minifier: fixture/terser/issue-2535-2/2-1/input.js",
 			"swc minifier: fixture/issues/11368/input.js",
 			"swc minifier: fixture/issues/6957/2/input.js",
@@ -242,7 +239,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/next/archive-2/pages/.development-logs-2ac9e724502f3ba1f1de/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/.dynamic-098d0d54bd014f190920/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/.hmr-ce649615cbc9a3b4c1ce/input.js",
-			"swc minifier: fixture/projects/next/archive-2/pages/hmr/.counter-c6a48518c4a56e4d9ce5/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/hmr/.error-in-gip-bd210c03b443f903b86d/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/hmr/.style-stateful-component-6cd7bdfa37b75acb9d04/input.js",
 			"swc minifier: fixture/projects/react/10/input.js",
@@ -415,15 +411,11 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/15/input.js",
 			"swc minifier: fixture/projects/jquery/18/input.js",
 			"swc minifier: fixture/projects/jquery/21/input.js",
-			"swc minifier: fixture/projects/jquery/24/input.js",
 			"swc minifier: fixture/projects/jquery/27/input.js",
 			"swc minifier: fixture/projects/jquery/28/input.js",
 			"swc minifier: fixture/projects/jquery/4/input.js",
 			"swc minifier: fixture/projects/mootools/8/input.js",
 			"swc minifier: fixture/projects/next/extra/if_return/1/input.js",
-			"swc minifier: fixture/projects/react/.6/input.js",
-			"swc minifier: fixture/projects/underscore/16/input.js",
-			"swc minifier: fixture/projects/underscore/17/input.js",
 			"swc minifier: fixture/projects/underscore/8/input.js",
 			"swc minifier: fixture/projects/yui/13/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js",
@@ -532,8 +524,7 @@ const SWC_SMALLER_BY_REASON = [
 		"inlining: a function, a call in place or a single-use value written where it is used by one side and kept apart by the other",
 		[
 			"swc minifier: fixture/issues/6279/1/input.js",
-			"swc minifier: fixture/issues/6279/2/input.js",
-			"swc minifier: fixture/projects/next/.archive-4/main-2953d6142ff4a439dbc0/input.js"
+			"swc minifier: fixture/issues/6279/2/input.js"
 		]
 	],
 	[
@@ -576,7 +567,10 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/reduced` tests cover",
-		["swc minifier: fixture/reduced/2/input.js"]
+		[
+			"swc minifier: fixture/reduced/1/input.js",
+			"swc minifier: fixture/reduced/2/input.js"
+		]
 	],
 	[
 		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",
@@ -589,7 +583,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
 		[
-			"swc minifier: fixture/projects/react/9/input.js",
 			"swc minifier: fixture/issues/9650/input.js",
 			"swc minifier: fixture/issues/10041/input.js",
 			"swc minifier: fixture/issues/4386/2/input.js",

@@ -224,11 +224,11 @@ function read(){var o={a:1,b:2};return{x:o.a,y:o.b}}console.log(JSON.stringify(r
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(JSON.stringify(function(){return{x:1,y:2}}())),console.log(function(){var r={k:1};return JSON.stringify(r)}()),console.log(function(){var o={a:1,b:2},r={x:o.a};return({y:o.a}={y:5}),r.x+o.a}()),console.log(function(){var o={a:1};return({x:{y:o.a}}={x:{y:7}}),o.a}()),console.log(function(list){var o={a:1};for({x:o.a}of list);return o.a}([{x:3},{x:4}]));
+console.log(JSON.stringify(function(){return{x:1,y:2}}())),console.log(function(){return JSON.stringify({k:1})}()),console.log(function(){var o={a:1,b:2},r={x:o.a};return({y:o.a}={y:5}),r.x+o.a}()),console.log(function(){var o={a:1};return({x:{y:o.a}}={x:{y:7}}),o.a}()),console.log(function(list){var o={a:1};for({x:o.a}of list);return o.a}([{x:3},{x:4}]));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function read(){return{x:1,y:2}}console.log(JSON.stringify(read()));function computed(){var r={k:1};return JSON.stringify(r)}console.log(computed());function set(v){var o={a:1,b:2},r={x:o.a};return({y:o.a}=v),r.x+o.a}console.log(set({y:5}));function nested(v){var o={a:1};return({x:{y:o.a}}=v),o.a}console.log(nested({x:{y:7}}));function looped(list){var o={a:1};for({x:o.a}of list);return o.a}console.log(looped([{x:3},{x:4}]));
+function read(){return{x:1,y:2}}console.log(JSON.stringify(read()));function computed(){return JSON.stringify({k:1})}console.log(computed());function set(v){var o={a:1,b:2},r={x:o.a};return({y:o.a}=v),r.x+o.a}console.log(set({y:5}));function nested(v){var o={a:1};return({x:{y:o.a}}=v),o.a}console.log(nested({x:{y:7}}));function looped(list){var o={a:1};for({x:o.a}of list);return o.a}console.log(looped([{x:3},{x:4}]));
 ```

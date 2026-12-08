@@ -138,5 +138,5 @@ var text="1/;console.log('text ran');//";(function(px,mk){[mk(),px][0]/text;cons
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var text="1/;console.log('text ran');//";({v:1}/text,console.log("array read"));({v:1}/text>60&&console.log("compared"));console.log("or fold"),function(e){({x:1}.x===1&&e===1||console.log("swapped"));console.log("after")}(Math.random()>2);({a:1}.a&&console.log("member"));
+var text="1/;console.log('text ran');//";({v:1}/text,console.log("array read"));({v:1}/text>60&&console.log("compared"));console.log("or fold"),function(e){(e!==1)&&console.log("swapped"),console.log("after")}(Math.random()>2),console.log("member");
 ```

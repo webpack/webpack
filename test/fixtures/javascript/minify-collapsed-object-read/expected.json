@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "=void 0;return[t,t]}());",
+		"presets": ["default"],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

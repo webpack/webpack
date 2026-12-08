@@ -133,5 +133,5 @@ Program[0,429] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!({role:"admin"}.role==="admin")&&console.log("denied"),console.log("checked"),function(n){!(n!==1)&&console.log("in",n),console.log("called")}(Math.random()>2);function chain(n,o){(n===1||o===2)&&console.log("chain",n,o)}chain(1),chain(0,0),chain(0,2);
+0&&console.log("denied"),console.log("checked"),function(n){!(n!==1)&&console.log("in",n),console.log("called")}(Math.random()>2);function chain(n,o){(n===1||o===2)&&console.log("chain",n,o)}chain(1),chain(0,0),chain(0,2);
 ```
