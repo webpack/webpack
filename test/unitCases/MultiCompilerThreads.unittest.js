@@ -16,7 +16,7 @@ const configFile = path.resolve(
 );
 const outputRoot = path.resolve(__dirname, "../js/multi-compiler-threads");
 
-/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean }} Env */
+/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean }} Env */
 
 /** @type {(env: Env) => import("../../").Configuration[]} */
 const createConfigs = require(configFile);
@@ -341,4 +341,49 @@ describe("MultiCompiler threads", () => {
 		await Promise.all([close(compiler), close(compiler)]);
 		expect(closed.sort()).toEqual(["a", "b", "c"]);
 	}, 60000);
+
+	it("should close a thread once its run is done", async () => {
+		const compiler = createCompiler("close-running", {});
+		const running = run(compiler);
+		// The first compiler is building in its thread
+		await new Promise((resolve) => {
+			setImmediate(resolve);
+		});
+		const closedAt = await close(compiler).then(() => Date.now());
+		const stats = await running;
+		expect(stats.hasErrors()).toBe(false);
+		expect(/** @type {number} */ (stats.stats[0].endTime)).toBeLessThanOrEqual(
+			closedAt
+		);
+		await close(compiler);
+	}, 60000);
+
+	it("should retry closing a thread that failed to close", async () => {
+		const compiler = createCompiler("close-retry", {}, { failClose: true });
+		await run(compiler);
+		await expect(close(compiler)).rejects.toThrow(/close failed/);
+		await close(compiler);
+		const closedIn = fs
+			.readdirSync(path.join(outputRoot, "close-retry", "a"))
+			.filter((file) => file.startsWith("closed-"))
+			.map((file) => whereRan(file.slice(7, -4)));
+		expect(closedIn).toContain("thread");
+	}, 60000);
+
+	it("should keep the default progress when no compiler runs in a thread", () => {
+		const out = "progress";
+		const [config] = createConfigs({ out });
+		/** @type {MultiCompiler} */
+		const compiler = webpack(
+			Object.assign(
+				[{ ...config, infrastructureLogging: { progress: true } }],
+				{ threads: { config: configFile, args: [{ out }] } }
+			)
+		);
+		expect(
+			compiler.compilers[0].hooks.compilation.taps.some(
+				(tap) => tap.name === "ProgressPlugin"
+			)
+		).toBe(true);
+	});
 });

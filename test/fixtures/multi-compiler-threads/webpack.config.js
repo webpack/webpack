@@ -33,6 +33,23 @@ const exitOnStats = (compiler) => {
 };
 
 /**
+ * Fails the first close, and records in which thread a later one succeeded.
+ * @param {Compiler} compiler compiler
+ */
+const failClose = (compiler) => {
+	let closes = 0;
+	compiler.hooks.shutdown.tapAsync("failClose", (callback) => {
+		if (closes++ === 0) return callback(new Error("close failed"));
+		const fs = require("fs");
+		const { threadId } = require("worker_threads");
+		const out = /** @type {string} */ (compiler.outputPath);
+		fs.mkdirSync(out, { recursive: true });
+		fs.writeFileSync(path.join(out, `closed-${threadId}.txt`), "");
+		callback();
+	});
+};
+
+/**
  * Writes the output to memory, a file system the main thread can't read.
  * @param {Compiler} compiler compiler
  */
@@ -66,14 +83,15 @@ const config = (name, entry, dependencies, out, plugins = []) => ({
 });
 
 /**
- * @param {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean }} env environment, as webpack-cli passes it
+ * @param {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean }} env environment, as webpack-cli passes it
  * @returns {Configuration[]} the configurations
  */
 module.exports = (env) => {
 	const configs = [
 		config("a", "./a.js", env.cycle ? ["c"] : undefined, env.out, [
 			...(env.exitOnStats ? [exitOnStats] : []),
-			...(env.memoryOutput ? [memoryOutput] : [])
+			...(env.memoryOutput ? [memoryOutput] : []),
+			...(env.failClose ? [failClose] : [])
 		]),
 		config("b", "./b.js", ["a"], env.out),
 		config("c", env.missing ? "./missing.js" : "./c.js", ["a"], env.out)
