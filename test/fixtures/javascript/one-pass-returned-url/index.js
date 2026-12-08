@@ -2,7 +2,7 @@ const miniDynamics = () => {
     if (true) {
         let url = "api";
         url += "/";
-        return new URL(url, "https://example.com").toString();
+        return new String(url).concat("https://example.com/".length);
     }
 };
 let url = miniDynamics();
