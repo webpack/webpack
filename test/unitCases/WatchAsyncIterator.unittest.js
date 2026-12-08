@@ -204,6 +204,41 @@ describe("Watching async iterator", () => {
 		});
 	});
 
+	it("should not keep a build that ends after the watching closed", async () => {
+		/** @type {() => void} */
+		let release = () => {};
+		/** @type {() => void} */
+		let compilerHookReady = () => {};
+		/** @type {Promise<void>} */
+		const inDoneHook = new Promise((resolve) => {
+			compilerHookReady = resolve;
+		});
+		const compiler = createCompiler([
+			(c) => {
+				c.hooks.done.tapAsync("test", (_stats, callback) => {
+					release = callback;
+					compilerHookReady();
+				});
+			}
+		]);
+		/** @type {Promise<void>} */
+		const built = new Promise((resolve) => {
+			compiler.hooks.afterDone.tap("test", () => resolve());
+		});
+		const watching = compiler.watch({ aggregateTimeout: 50 });
+		await inDoneHook;
+		await new Promise((resolve) => {
+			watching.close(resolve);
+		});
+		release();
+		await built;
+		expect(Reflect.get(watching, "_latestResult")).toBeUndefined();
+		expect(await watching[Symbol.asyncIterator]().next()).toEqual({
+			done: true,
+			value: undefined
+		});
+	});
+
 	it("should refuse to iterate a watching with a handler", (done) => {
 		const compiler = createCompiler();
 		const watching = /** @type {import("../../").Watching} */ (
