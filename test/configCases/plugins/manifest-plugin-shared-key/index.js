@@ -19,3 +19,11 @@ it("should keep every asset whose hash-free key is shared", () => {
 			.sort()
 	);
 });
+
+it("should keep the key of an asset named like a chunk file without its hash", () => {
+	const manifest = JSON.parse(
+		fs.readFileSync(path.resolve(__dirname, MANIFEST), "utf-8")
+	);
+
+	expect(manifest.assets[NAME]).toEqual({ file: NAME });
+});

@@ -1,6 +1,6 @@
 "use strict";
 
-const { DefinePlugin, ManifestPlugin } = require("../../../../");
+const { Compilation, DefinePlugin, ManifestPlugin } = require("../../../../");
 
 /** @import { Configuration } from "../../../../" */
 
@@ -16,7 +16,24 @@ module.exports = /** @type {("hex" | "base64url")[]} */ ([
 		hashDigest
 	},
 	plugins: [
+		(compiler) => {
+			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
+				compilation.hooks.processAssets.tap(
+					{ name: "Test", stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL },
+					() => {
+						// keyed like the chunk files once their hash is removed
+						compilation.emitAsset(
+							`bundle${index}.js`,
+							new compiler.webpack.sources.RawSource("plain")
+						);
+					}
+				);
+			});
+		},
 		new ManifestPlugin({ filename: `manifest${index}.json`, prefix: "" }),
-		new DefinePlugin({ MANIFEST: JSON.stringify(`manifest${index}.json`) })
+		new DefinePlugin({
+			MANIFEST: JSON.stringify(`manifest${index}.json`),
+			NAME: JSON.stringify(`bundle${index}.js`)
+		})
 	]
 }));
