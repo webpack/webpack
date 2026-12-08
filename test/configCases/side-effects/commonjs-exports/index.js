@@ -54,6 +54,16 @@ import "./define-property-shadowed-object";
 import "./commonjs-disabled";
 import "./commonjs-disabled-declaration";
 import "./conditional";
+import "./module-exports-computed-property";
+import "./function-replace-then-write";
+import "./plain-object-then-write";
+import "./proto-setter-then-write";
+import "./module-shadowed";
+import "./module-exports-property-call";
+import "./module-exports-proto";
+import "./module-exports-dynamic-key";
+import "./define-property-setter-then-member-write";
+import "./define-property-then-member-write";
 
 require("./required-bare");
 
@@ -78,7 +88,12 @@ it("should drop a CommonJS module that only assigns pure values to its exports",
 		"define-property-fresh-object",
 		"define-property-babel",
 		"conditional",
-		"required-bare"
+		"required-bare",
+		"module-exports-property",
+		"module-exports-computed-property",
+		"owned-then-write",
+		"function-replace-then-write",
+		"plain-object-then-write"
 	];
 	expect(dropped.filter(bundled)).toEqual([]);
 });
@@ -102,10 +117,8 @@ it("should keep a CommonJS module whose export assignment has other effects", ()
 		"pure-call-then-write",
 		"getter-then-read",
 		"module-other-property",
-		"module-exports-property",
 		"this-property",
 		"two-target",
-		"owned-then-write",
 		"alias-no-write",
 		"left-resolved-first",
 		"var-chain-impure",
@@ -122,7 +135,14 @@ it("should keep a CommonJS module whose export assignment has other effects", ()
 		"define-property-string-proto-descriptor",
 		"define-property-shadowed-object",
 		"commonjs-disabled",
-		"commonjs-disabled-declaration"
+		"commonjs-disabled-declaration",
+		"proto-setter-then-write",
+		"module-shadowed",
+		"module-exports-property-call",
+		"module-exports-proto",
+		"module-exports-dynamic-key",
+		"define-property-setter-then-member-write",
+		"define-property-then-member-write"
 	];
 	expect(kept.filter((name) => !bundled(name))).toEqual([]);
 	expect(global.cjsForeignMarker).toBe(1);
