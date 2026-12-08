@@ -191,15 +191,22 @@ const describeCases = (config) => {
 								if (!options.context) options.context = testDirectory;
 								if (!options.mode) options.mode = "production";
 								if (!options.optimization) options.optimization = {};
-								if (options.optimization.minimize === undefined) {
-									options.optimization.minimize = false;
-								}
-								if (options.optimization.minimizer === undefined) {
-									options.optimization.minimizer = [
-										new (require("minimizer-webpack-plugin"))({
-											parallel: false
-										})
-									];
+								if (process.env.WEBPACK_TEST_MINIMIZE) {
+									// webpack's default minimizer prints with its own JavaScript printer
+									if (!options.optimization.minimize) {
+										options.optimization.minimize = true;
+									}
+								} else {
+									if (options.optimization.minimize === undefined) {
+										options.optimization.minimize = false;
+									}
+									if (options.optimization.minimizer === undefined) {
+										options.optimization.minimizer = [
+											new (require("minimizer-webpack-plugin"))({
+												parallel: false
+											})
+										];
+									}
 								}
 								if (!options.entry) options.entry = "./index.js";
 								if (!options.target) options.target = "async-node";

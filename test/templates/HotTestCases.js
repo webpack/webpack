@@ -170,6 +170,12 @@ const describeCases = (config) => {
 							if (!options.optimization.moduleIds) {
 								options.optimization.moduleIds = "named";
 							}
+							if (
+								process.env.WEBPACK_TEST_MINIMIZE &&
+								!options.optimization.minimize
+							) {
+								options.optimization.minimize = true;
+							}
 							if (!options.module) options.module = {};
 							if (!options.module.rules) options.module.rules = [];
 							options.module.rules.push({

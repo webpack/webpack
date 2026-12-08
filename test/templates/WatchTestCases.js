@@ -228,6 +228,12 @@ const describeCases = (config) => {
 								/** @type {number} */ idx
 							) => {
 								if (!options.mode) options.mode = "development";
+								if (process.env.WEBPACK_TEST_MINIMIZE) {
+									if (!options.optimization) options.optimization = {};
+									if (!options.optimization.minimize) {
+										options.optimization.minimize = true;
+									}
+								}
 								if (!options.context) options.context = tempDirectory;
 								if (!options.entry) options.entry = "./index.js";
 								if (!options.target) options.target = "async-node";

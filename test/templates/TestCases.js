@@ -195,7 +195,8 @@ const describeCases = (config) => {
 								? {
 										emitOnErrors: true,
 										minimizer: [minimizerForTesting],
-										...config.optimization
+										...config.optimization,
+										...(process.env.WEBPACK_TEST_MINIMIZE && { minimize: true })
 									}
 								: {
 										removeAvailableModules: true,
@@ -211,7 +212,8 @@ const describeCases = (config) => {
 										moduleIds: "size",
 										chunkIds: "size",
 										minimizer: [minimizerForTesting],
-										...config.optimization
+										...config.optimization,
+										...(process.env.WEBPACK_TEST_MINIMIZE && { minimize: true })
 									},
 							performance: {
 								hints: false
