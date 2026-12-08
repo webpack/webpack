@@ -408,9 +408,11 @@ describe("WorkerPool", () => {
 				);
 
 			expect(await worker.run("ownWebpack")).toBe(compiler.webpack);
-			await new Promise((resolve, reject) => {
-				compiler.close((err) => (err ? reject(err) : resolve(undefined)));
-			});
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+				})
+			);
 		});
 
 		it("refuses a first worker after close while experiments.threads is off", async () => {
