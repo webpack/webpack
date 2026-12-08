@@ -2,20 +2,38 @@
 
 const path = require("path");
 const checkBuildOrder = require("../_helpers/checkBuildOrder");
+const rebuilt = require("./rebuilt");
 
 /** @import { Compilation, Module, NormalModule } from "../../../../" */
 
 /**
  * Returns the module of the compilation built from the file, if any.
  * @param {Compilation} compilation the compilation
- * @param {string} file absolute path of the file
+ * @param {string} file the file, relative to the case
  * @returns {Module | undefined} the module
  */
 const findModule = (compilation, file) => {
+	const resource = path.join(__dirname, file);
 	for (const module of compilation.modules) {
-		if (/** @type {NormalModule} */ (module).resource === file) return module;
+		if (/** @type {NormalModule} */ (module).resource === resource) {
+			return module;
+		}
 	}
 };
+
+/**
+ * Rebuilds the module of the compilation built from the file.
+ * @param {Compilation} compilation the compilation
+ * @param {string} file the file, relative to the case
+ * @returns {Promise<void>} resolves once rebuilt
+ */
+const rebuild = (compilation, file) =>
+	new Promise((resolve, reject) => {
+		compilation.rebuildModule(
+			/** @type {Module} */ (findModule(compilation, file)),
+			(err) => (err ? reject(err) : resolve())
+		);
+	});
 
 module.exports = checkBuildOrder(
 	{
@@ -23,38 +41,35 @@ module.exports = checkBuildOrder(
 		optimization: {
 			sideEffects: true,
 			providedExports: true
+		},
+		module: {
+			rules: [
+				{ test: /(barrel|other|[abd])\.js$/, sideEffects: false },
+				{ test: /consumer\.js$/, loader: require.resolve("./consumer-loader") }
+			]
 		}
 	},
 	[
 		(compiler) => {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				compilation.hooks.finishModules.tap("Test", () => {
-					// make deferred the unrequested re-export
-					expect(
-						findModule(compilation, path.join(__dirname, "b.js"))
-					).toBeUndefined();
+					// make deferred the unrequested re-exports
+					expect(findModule(compilation, "b.js")).toBeUndefined();
+					expect(findModule(compilation, "d.js")).toBeUndefined();
 				});
-				// the forced rebuild rewrites the barrel's cache entry on every build,
+				// the forced rebuilds rewrite cache entries on every build,
 				// and lazy barrel acts the same with or without the persistent cache
 				const { cache } = compiler.options;
 				if (cache && cache.type === "filesystem") return;
-				// WHY: make has finished, so a rebuilt barrel builds every dependency
-				// rather than deferring one no request can activate anymore.
-				compilation.hooks.optimizeTree.tapAsync(
-					"Test",
-					(chunks, modules, callback) => {
-						const barrel = /** @type {Module} */ (
-							findModule(compilation, path.join(__dirname, "barrel.js"))
-						);
-						compilation.rebuildModule(barrel, (err) => {
-							if (err) return callback(err);
-							expect(
-								findModule(compilation, path.join(__dirname, "b.js"))
-							).toBeDefined();
-							callback();
-						});
-					}
-				);
+				// WHY: make has finished and released the requested names, so a rebuilt
+				// barrel builds every dependency and a late request activates them all.
+				compilation.hooks.optimizeTree.tapPromise("Test", async () => {
+					await rebuild(compilation, "barrel.js");
+					expect(findModule(compilation, "b.js")).toBeDefined();
+					rebuilt.add(compilation);
+					await rebuild(compilation, "consumer.js");
+					expect(findModule(compilation, "d.js")).toBeDefined();
+				});
 			});
 		}
 	]
