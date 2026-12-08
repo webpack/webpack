@@ -26,3 +26,11 @@ it("should throw the build error when a failed module is executed", function () 
 		"Module build failed (from ./async-error-loader.js):\nError: passed to the async callback"
 	);
 });
+
+it("should support Symbol and null-prototype error and warning values", function () {
+	if (never) {
+		require("./null-prototype-callback-loader!./file.js");
+		require("./symbol-throw-loader!./file.js");
+	}
+	expect(require("./non-error-values-loader!./file.js")).toBe(1);
+});

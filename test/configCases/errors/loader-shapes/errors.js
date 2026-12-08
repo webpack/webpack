@@ -57,5 +57,21 @@ module.exports = [
 	// a third-party loader's own error keeps its class name
 	[
 		/^Module build failed \(from [^)]*[\\/]json-loader[\\/]index\.js\):\nSyntaxError: /
+	],
+	[
+		/^Module Error \(from \.\/non-error-values-loader\.js\):\n\(Emitted value instead of an instance of Error\) Symbol\(symbol error\)$/
+	],
+	[
+		/^Module Error \(from \.\/non-error-values-loader\.js\):\n\(Emitted value instead of an instance of Error\) \[object Object\]$/
+	],
+	[
+		failed(
+			" \\(from \\./null-prototype-callback-loader\\.js\\):\\nNonErrorEmittedError: \\(Emitted value instead of an instance of Error\\) \\[object Object\\]"
+		)
+	],
+	[
+		failed(
+			" \\(from \\./symbol-throw-loader\\.js\\):\\nNonErrorEmittedError: \\(Emitted value instead of an instance of Error\\) Symbol\\(symbol failure\\)"
+		)
 	]
 ];

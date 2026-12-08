@@ -11,5 +11,11 @@ module.exports = [
 	[
 		/^Module Warning \(from \.\/irregular-error-loader\.js\):\n\(Emitted value instead of an instance of Error\) null$/
 	],
-	[/^Module Warning \(from \.\/irregular-error-loader\.js\):\nError$/]
+	[/^Module Warning \(from \.\/irregular-error-loader\.js\):\nError$/],
+	[
+		/^Module Warning \(from \.\/non-error-values-loader\.js\):\n\(Emitted value instead of an instance of Error\) Symbol\(symbol warning\)$/
+	],
+	[
+		/^Module Warning \(from \.\/non-error-values-loader\.js\):\n\(Emitted value instead of an instance of Error\) \[object Object\]$/
+	]
 ];

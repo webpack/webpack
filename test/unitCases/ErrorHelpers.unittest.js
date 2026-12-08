@@ -4,6 +4,9 @@ const fs = require("fs");
 const path = require("path");
 const RequestShortener = require("../../lib/util/RequestShortener");
 const ErrorHelpers = require("../../lib/errors/ErrorHelpers");
+const ModuleBuildError = require("../../lib/errors/ModuleBuildError");
+const ModuleError = require("../../lib/errors/ModuleError");
+const ModuleWarning = require("../../lib/errors/ModuleWarning");
 const NonErrorEmittedError = require("../../lib/errors/NonErrorEmittedError");
 
 const { toError } = ErrorHelpers;
@@ -44,6 +47,66 @@ describe("ErrorHelpers.toError", () => {
 		// an engine that hands back no frames at all still must not name this one
 		expect(toError("the tap gave up").stack || "").not.toContain(
 			"ErrorHelpers.js"
+		);
+	});
+
+	it("should safely wrap Symbol and null-prototype object values", () => {
+		const symError = toError(Symbol("loader boom"));
+
+		expect(symError).toBeInstanceOf(NonErrorEmittedError);
+		expect(symError.message).toBe(
+			"(Emitted value instead of an instance of Error) Symbol(loader boom)"
+		);
+
+		const nullProtoEmpty = toError(Object.create(null));
+
+		expect(nullProtoEmpty).toBeInstanceOf(NonErrorEmittedError);
+		expect(nullProtoEmpty.message).toBe(
+			"(Emitted value instead of an instance of Error) [object Object]"
+		);
+
+		const nullProtoWithFields = Object.assign(Object.create(null), {
+			message: "ignored non-Error message",
+			stack: "ignored non-Error stack"
+		});
+		const wrappedNullProto = toError(nullProtoWithFields);
+
+		expect(wrappedNullProto).toBeInstanceOf(NonErrorEmittedError);
+		expect(wrappedNullProto.message).toBe(
+			"(Emitted value instead of an instance of Error) [object Object]"
+		);
+	});
+});
+
+describe("ModuleBuildError, ModuleError and ModuleWarning", () => {
+	it("should safely format Symbol and null-prototype objects", () => {
+		expect(
+			new ModuleBuildError(/** @type {any} */ (Symbol("build sym"))).message
+		).toBe("Module build failed: Symbol(build sym)");
+		expect(new ModuleBuildError(Object.create(null)).message).toBe(
+			"Module build failed: [object Object]"
+		);
+
+		const hideStackNullProto = Object.assign(Object.create(null), {
+			hideStack: true,
+			stack: "Error: detail\n    at file.js:1:1"
+		});
+		expect(new ModuleBuildError(hideStackNullProto).message).toBe(
+			"Module build failed: [object Object]"
+		);
+
+		const withFields = Object.assign(Object.create(null), {
+			message: "null-proto message",
+			stack: "Error: null-proto message\n    at file.js:1:1"
+		});
+		const withFieldsErr = new ModuleBuildError(withFields);
+		expect(withFieldsErr.message).toContain("null-proto message");
+
+		expect(
+			new ModuleError(/** @type {any} */ (Symbol("mod sym"))).message
+		).toBe("Module Error: Symbol(mod sym)");
+		expect(new ModuleWarning(Object.create(null)).message).toBe(
+			"Module Warning: [object Object]"
 		);
 	});
 });
