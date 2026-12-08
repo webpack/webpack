@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+name[0,1] [[1,2] num[2,3] ][3,4] =[5,6] num[7,8] ;[8,9] end=10
+```
+
+## parses: tree
+
+```
+Program[0,10] sourceType="module"
+  body: ExpressionStatement[0,9]
+    expression: AssignmentExpression[0,8] operator="="
+      left: MemberExpression[0,4] computed
+        object: Identifier[0,1] name="a"
+        property: Literal[2,3] value=0 raw="0"
+      right: Literal[7,8] value=1 raw="1"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a[0]=1;
+```

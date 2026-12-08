@@ -2563,3 +2563,24 @@ describe("JavaScript node path edits — a declaration's kind where it stands", 
 		expect(setKind("-3", "let")).toBe("for(let a in b);");
 	});
 });
+
+describe("JavaScript node path edits — a let an edit opens a statement with", () => {
+	it.each([
+		["replaced", (/** @type {VisitorPath} */ path) => path.replaceWith("let")],
+		["renamed", (/** @type {VisitorPath} */ path) => path.setName("let")]
+	])("parenthesizes one %s before a bracket", (_kind, edit) => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-a-let-an-edit-opens-a-statement-with"
+				),
+				[NodeType.Identifier],
+				(path) => {
+					if (named(path, "a")) edit(path);
+				},
+				"script"
+			)
+		).toBe("(let)[0]=1;");
+	});
+});
