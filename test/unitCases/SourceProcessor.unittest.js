@@ -66,10 +66,11 @@ describe("SourceProcessor", () => {
 		let received;
 		/** @type {TestProcessor} */
 		const processor = new GenericSourceProcessor(
-			(input, visitors, writer) =>
+			(input, visitors, writer) => {
 				/** @type {TestWriter} */ (writer).printPiece(
 					/** @type {TestPath} */ (NO_PATH)
-				),
+				);
+			},
 			(path, writer) => {
 				received = writer.options;
 				return "";
