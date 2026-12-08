@@ -13,5 +13,13 @@ function parse(a, b) {
 function read(value) {
 	return value;
 }
+function chained(a, o) {
+	var parts = [a.x, o.x];
+	a = o = null;
+	return function () {
+		return parts.join();
+	};
+}
 parse(0, hosts);
+console.log(chained({ x: 1 }, { x: 2 })());
 console.log(hosts.host === hosts);
