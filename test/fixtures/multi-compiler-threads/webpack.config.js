@@ -61,6 +61,18 @@ const recordClose = (compiler) => {
 };
 
 /**
+ * Adds a warning larger than the first buffer a stats answer is written to.
+ * @param {Compiler} compiler compiler
+ */
+const largeWarning = (compiler) => {
+	compiler.hooks.thisCompilation.tap("largeWarning", (compilation) => {
+		compilation.warnings.push(
+			new compiler.webpack.WebpackError("x".repeat(70 * 1024))
+		);
+	});
+};
+
+/**
  * Fails the first close, and records in which thread a later one succeeded.
  * @param {Compiler} compiler compiler
  */
@@ -111,7 +123,7 @@ const config = (name, entry, dependencies, out, plugins = []) => ({
 });
 
 /**
- * @param {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean, recordClose?: boolean }} env environment, as webpack-cli passes it
+ * @param {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean, recordClose?: boolean, renamed?: boolean, largeWarning?: boolean }} env environment, as webpack-cli passes it
  * @returns {Configuration[]} the configurations
  */
 module.exports = (env) => {
@@ -120,9 +132,10 @@ module.exports = (env) => {
 			...(env.exitOnStats ? [exitOnStats] : []),
 			...(env.memoryOutput ? [memoryOutput] : []),
 			...(env.failClose ? [failClose] : []),
-			...(env.stopOnStats ? [stopOnStats] : [])
+			...(env.stopOnStats ? [stopOnStats] : []),
+			...(env.largeWarning ? [largeWarning] : [])
 		]),
-		config("b", "./b.js", ["a"], env.out),
+		config(env.renamed ? "renamed" : "b", "./b.js", ["a"], env.out),
 		config("c", env.missing ? "./missing.js" : "./c.js", ["a"], env.out)
 	];
 	if (env.diamond) configs.push(config("d", "./a.js", ["b", "c"], env.out));

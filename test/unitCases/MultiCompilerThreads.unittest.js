@@ -4,6 +4,7 @@ require("../helpers/warmup-webpack");
 
 const fs = require("fs");
 const path = require("path");
+const { pathToFileURL } = require("url");
 const { threadId: threadIdOfTest } = require("worker_threads");
 const { Volume, createFsFromVolume } = require("memfs");
 const webpack = require("../..");
@@ -16,7 +17,9 @@ const configFile = path.resolve(
 );
 const outputRoot = path.resolve(__dirname, "../js/multi-compiler-threads");
 
-/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean, recordClose?: boolean }} Env */
+/** @typedef {import("../../").Configuration} Configuration */
+/** @typedef {import("../../lib/worker/protocol").EncodedError} EncodedError */
+/** @typedef {{ out: string, missing?: boolean, diamond?: boolean, cycle?: boolean, exitOnStats?: boolean, memoryOutput?: boolean, failClose?: boolean, stopOnStats?: boolean, recordClose?: boolean, largeWarning?: boolean }} Env */
 
 /** @type {(env: Env) => import("../../").Configuration[]} */
 const createConfigs = require(configFile);
@@ -411,5 +414,323 @@ describe("MultiCompiler threads", () => {
 				(tap) => tap.name === "ProgressPlugin"
 			)
 		).toBe(true);
+	});
+
+	it("should find the configuration file in the require cache", async () => {
+		const file = path.resolve(
+			__dirname,
+			"../fixtures/multi-compiler-threads/array.config.js"
+		);
+		fs.rmSync(path.join(outputRoot, "find"), { recursive: true, force: true });
+		/** @type {MultiCompiler} */
+		const compiler = webpack(
+			/** @type {Configuration[]} */ (
+				Object.assign(require(file), { threads: true })
+			)
+		);
+		const stats = await run(compiler);
+		await close(compiler);
+		expect(stats.hasErrors()).toBe(false);
+		expect(readThread("find", "a")).toBe("thread");
+	}, 60000);
+
+	it("should accept the configuration file as a file URL", async () => {
+		const out = "file-url";
+		fs.rmSync(path.join(outputRoot, out), { recursive: true, force: true });
+		/** @type {MultiCompiler} */
+		const compiler = webpack(
+			Object.assign(createConfigs({ out }), {
+				threads: { config: pathToFileURL(configFile).href, args: [{ out }] }
+			})
+		);
+		const stats = await run(compiler);
+		await close(compiler);
+		expect(stats.stats[0].hasWarnings()).toBe(false);
+		expect(readThread(out, "a")).toBe("thread");
+	}, 60000);
+
+	it("should fail a run when a thread's configuration differs", async () => {
+		const out = "renamed";
+		fs.rmSync(path.join(outputRoot, out), { recursive: true, force: true });
+		/** @type {MultiCompiler} */
+		const compiler = webpack(
+			Object.assign(createConfigs({ out }), {
+				threads: { config: configFile, args: [{ out, renamed: true }] }
+			})
+		);
+		await expect(run(compiler)).rejects.toThrow(
+			/exported configuration 1 named "renamed" in a thread, not "b"/
+		);
+		await close(compiler);
+	}, 60000);
+
+	it("should report a failing done hook of a compiler built in a thread", async () => {
+		const compiler = createCompiler("done-error", {});
+		compiler.hooks.done.tapAsync("test", (stats, changed, callback) => {
+			callback(new Error("done failed"));
+		});
+		await expect(run(compiler)).rejects.toThrow(/done failed/);
+		await close(compiler);
+	}, 60000);
+
+	it("should refuse a run and stats once the thread has exited", async () => {
+		const compiler = createCompiler("exited", {}, { exitOnStats: true });
+		const stats = await run(compiler);
+		expect(() => stats.stats[0].toJson()).toThrow(/exited before answering/);
+		// The `exit` event reaches this thread once it stops waiting
+		await new Promise((resolve) => {
+			setTimeout(resolve, 100);
+		});
+		expect(() => stats.stats[0].toJson()).toThrow(/exited with code 1/);
+		await expect(run(compiler)).rejects.toThrow(/exited with code 1/);
+		await close(compiler);
+	}, 60000);
+
+	it("should resend a stats answer larger than its buffer", async () => {
+		const compiler = createCompiler("large", {}, { largeWarning: true });
+		const stats = await run(compiler);
+		const json = stats.stats[0].toJson({ all: false, warnings: true });
+		await close(compiler);
+		expect(JSON.stringify(json).length).toBeGreaterThan(64 * 1024);
+		expect(/** @type {EXPECTED_ANY[]} */ (json.warnings)).toHaveLength(1);
+	}, 60000);
+
+	describe("thread side, run in this thread", () => {
+		const MultiCompilerThreads = require("../../lib/MultiCompilerThreads");
+		const protocol = require("../../lib/worker/protocol");
+
+		// Mirrors the message and reply types of lib/MultiCompilerThreads.js
+		const MESSAGE_RUN = 0;
+		const MESSAGE_CALL = 1;
+		const MESSAGE_RESEND = 2;
+		const MESSAGE_CLOSE = 3;
+		const MESSAGE_WATCH = 4;
+		const REPLY_DONE = 0;
+		const REPLY_CLOSED = 1;
+
+		// Bun's Jest gives `import()` of a CommonJS file a vm module in this thread
+		const itImport = process.versions.bun ? it.skip : it;
+
+		/** @typedef {import("worker_threads").MessagePort} MessagePort */
+
+		/**
+		 * @param {string} file the configuration file
+		 * @param {{ out: string, renamed?: boolean, failClose?: boolean }} env its environment
+		 * @param {{ count?: number }=} data what differs from the thread's data
+		 * @returns {{ port: MessagePort, next: () => Promise<EXPECTED_ANY[]> }} the port to the thread
+		 */
+		const startThread = (file, env, data = {}) => {
+			const { MessageChannel } = require("worker_threads");
+
+			fs.rmSync(path.join(outputRoot, env.out), {
+				recursive: true,
+				force: true
+			});
+			const { port1, port2 } = new MessageChannel();
+			MultiCompilerThreads.runThread(port1, {
+				config: file,
+				args: [env],
+				index: 0,
+				count: data.count === undefined ? 3 : data.count,
+				name: "a",
+				alive: new SharedArrayBuffer(4)
+			});
+			return {
+				port: port2,
+				next: () =>
+					new Promise((resolve) => {
+						port2.once("message", resolve);
+					})
+			};
+		};
+
+		/**
+		 * @param {MessagePort} port the port to the thread
+		 * @param {EXPECTED_ANY[]} message a call or resend message
+		 * @returns {Promise<Int32Array>} the header, once answered
+		 */
+		const answer = async (port, message) => {
+			const header = new Int32Array(message[1], 0, 2);
+			Atomics.store(header, protocol.SYNC_STATE, protocol.SYNC_PENDING);
+			port.postMessage(message);
+			while (
+				Atomics.load(header, protocol.SYNC_STATE) === protocol.SYNC_PENDING
+			) {
+				await new Promise((resolve) => {
+					setImmediate(resolve);
+				});
+			}
+			return header;
+		};
+
+		/**
+		 * @param {SharedArrayBuffer} buffer the buffer answered in
+		 * @param {Int32Array} header its header
+		 * @returns {EXPECTED_ANY[]} the answer
+		 */
+		const read = (buffer, header) =>
+			require("v8").deserialize(
+				Buffer.from(
+					new Uint8Array(
+						buffer,
+						protocol.SYNC_HEADER_BYTES,
+						header[protocol.SYNC_LENGTH]
+					)
+				)
+			);
+
+		itImport(
+			"should run, answer stats calls and close",
+			async () => {
+				const { port, next } = startThread(configFile, { out: "in-thread" });
+				port.postMessage([MESSAGE_RUN]);
+				const done = await next();
+				expect(done[0]).toBe(REPLY_DONE);
+				expect(done[1].run).toBe(1);
+
+				// Too small for the answer: the thread asks for a larger buffer
+				const small = new SharedArrayBuffer(protocol.SYNC_HEADER_BYTES + 8);
+				let header = await answer(port, [
+					MESSAGE_CALL,
+					small,
+					1,
+					"toJson",
+					{ all: false, hash: true },
+					null
+				]);
+				expect(header[protocol.SYNC_STATE]).toBe(protocol.SYNC_TOO_LARGE);
+				const large = new SharedArrayBuffer(
+					protocol.SYNC_HEADER_BYTES + header[protocol.SYNC_LENGTH]
+				);
+				header = await answer(port, [MESSAGE_RESEND, large]);
+				expect(read(large, header)).toEqual([
+					true,
+					{ name: "a", hash: done[1].hash }
+				]);
+
+				const buffer = new SharedArrayBuffer(64 * 1024);
+				header = await answer(port, [
+					MESSAGE_CALL,
+					buffer,
+					1,
+					"toString",
+					"none",
+					null
+				]);
+				expect(read(buffer, header)).toEqual([true, ""]);
+				header = await answer(port, [
+					MESSAGE_CALL,
+					buffer,
+					1,
+					"createStatsOptions",
+					"errors-only",
+					null
+				]);
+				expect(read(buffer, header)[1]).toMatchObject({
+					errors: true,
+					warnings: false
+				});
+				header = await answer(port, [
+					MESSAGE_CALL,
+					buffer,
+					0,
+					"toJson",
+					{},
+					null
+				]);
+				const earlier = read(buffer, header);
+				expect(earlier[0]).toBe(false);
+				expect(
+					protocol.decodeError(/** @type {EncodedError} */ (earlier.slice(1)))
+						.message
+				).toMatch(/from an earlier run/);
+
+				const { MessageChannel } = require("worker_threads");
+				const watch = new MessageChannel();
+				port.postMessage([MESSAGE_WATCH, watch.port1], [watch.port1]);
+				port.postMessage([MESSAGE_CLOSE]);
+				expect(await next()).toEqual([REPLY_CLOSED]);
+				watch.port2.close();
+				port.close();
+			},
+			60000
+		);
+
+		it("should answer a stats call before the first run with an error", async () => {
+			const { port } = startThread(configFile, { out: "in-thread-early" });
+			const buffer = new SharedArrayBuffer(64 * 1024);
+			const header = await answer(port, [
+				MESSAGE_CALL,
+				buffer,
+				1,
+				"toJson",
+				{},
+				null
+			]);
+			const result = read(buffer, header);
+			expect(result[0]).toBe(false);
+			expect(
+				protocol.decodeError(/** @type {EncodedError} */ (result.slice(1)))
+					.message
+			).toMatch(/has not run/);
+			port.close();
+		});
+
+		itImport(
+			"should load an ES module configuration",
+			async () => {
+				const { port, next } = startThread(
+					path.resolve(
+						__dirname,
+						"../fixtures/multi-compiler-threads/webpack.config.mjs"
+					),
+					{ out: "in-thread-esm" }
+				);
+				port.postMessage([MESSAGE_RUN]);
+				const done = await next();
+				expect(done[0]).toBe(REPLY_DONE);
+				expect(done[1]).not.toBeNull();
+				port.postMessage([MESSAGE_CLOSE]);
+				expect(await next()).toEqual([REPLY_CLOSED]);
+				port.close();
+			},
+			60000
+		);
+
+		itImport(
+			"should reply with the error when the compiler can't be created",
+			async () => {
+				const { port, next } = startThread(
+					configFile,
+					{ out: "in-thread-count" },
+					{ count: 2 }
+				);
+				port.postMessage([MESSAGE_RUN]);
+				const done = await next();
+				expect(done[1]).toBeNull();
+				expect(
+					protocol.decodeError(/** @type {EncodedError} */ (done.slice(2)))
+						.message
+				).toMatch(/must export the same 2 configurations in every thread/);
+				port.postMessage([MESSAGE_CLOSE]);
+				expect(await next()).toEqual([REPLY_CLOSED]);
+				port.close();
+			}
+		);
+
+		itImport("should reply with the error a close failed with", async () => {
+			const { port, next } = startThread(configFile, {
+				out: "in-thread-close",
+				failClose: true
+			});
+			port.postMessage([MESSAGE_CLOSE]);
+			const closed = await next();
+			expect(closed[0]).toBe(REPLY_CLOSED);
+			expect(
+				protocol.decodeError(/** @type {EncodedError} */ (closed.slice(1)))
+					.message
+			).toBe("close failed");
+			port.close();
+		});
 	});
 });
