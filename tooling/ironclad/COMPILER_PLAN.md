@@ -371,6 +371,26 @@ depends on it.
 | C.2 | M    | A native binary through `wasm2c` or ahead-of-time compilation      | the binary builds the benchmark projects to the same bytes as Node.js |
 | C.3 | S    | Benchmarks: build time and peak memory against webpack on Node.js  | the results published with the method                                 |
 
+### Phase F: the full specification, last
+
+After webpack compiles, dynamic mode grows to all of ECMAScript, so any
+JavaScript compiles, as Porffor aims to. Strict mode's rules do not change:
+full coverage is dynamic mode's, and strict code never pays for it.
+
+| #   | Size | Step                                                                                                                                                                    | Done when                                                          |
+| --- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| F.1 | M    | The rest of the language: prototypes and `Object.setPrototypeOf`, getters and setters, `Proxy` and `Reflect`, `with`, `arguments`, `eval` through a bundled interpreter | test262's `language/` passes in dynamic mode                       |
+| F.2 | M    | The rest of the built-ins: `Date`, `Intl`, `WeakMap`, `WeakRef`, `FinalizationRegistry`, `Atomics`, `SharedArrayBuffer`, `Temporal`                                     | test262's `built-ins/` passes in dynamic mode                      |
+| F.3 | M    | Async to the end: generators, async generators, top-level `await`, modules with cycles                                                                                  | test262's async and module tests pass                              |
+| F.4 | S    | Every test262 failure triaged: fixed, or listed with its reason, the list shrinking release by release                                                                  | the pass rate history reaches the full suite, less the listed ones |
+
+### Milestone D: any JavaScript compiled
+
+| #   | Size | Step                                                                                       | Done when                                                        |
+| --- | ---- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| D.6 | M    | Popular packages compiled unchanged in dynamic mode, with their own tests                  | their test suites pass compiled                                  |
+| D.7 | S    | The migration path measured: how much of each package's code the report can move to strict | the report's suggestions, applied, compile strict and still pass |
+
 ## Testing
 
 - **rustc twins:** every rule, as ironclad's cases.
@@ -379,7 +399,8 @@ depends on it.
 - **Fuzzing:** generated programs in the subset; the checker must never accept
   a program whose compiled form crashes or leaks.
 - **test262:** the parts of the spec the subset keeps, and in dynamic mode
-  more; the pass rate per mode tracked over time (step X.1).
+  more, up to all of it in Phase F; the pass rate per mode tracked over time
+  (step X.1).
 - **Benchmarks:** time and peak memory against Node.js (step X.2).
 - **Sanitizers:** the `wasm2c` output under AddressSanitizer and LeakSanitizer
   in CI, and the allocator counting what is still allocated when a test ends.
@@ -432,9 +453,9 @@ depends on it.
 - **Cycles:** graphs (modules, chunks) are cyclic by nature; `@weak` and arenas
   must be enough, or a cycle collector comes back in.
 - **Dynamic mode growing into a JavaScript engine:** full semantics is a
-  project of its own; it stays behind its flag, covers what the migration
-  report meets in webpack rather than the whole specification, and test262's
-  dynamic pass rate is tracked, not chased.
+  project of its own. It stays behind its flag; until webpack compiles, it
+  covers what the migration report meets, and only then does Phase F take it to
+  the whole specification, so the engine never delays the compiler.
 - **Scope:** a type checker, a borrow checker, a backend and a runtime are each
   a large project; TypeScript fills the type checker's gaps meanwhile. Phases 0
   to 2 alone are worth having, as an ownership checker for JavaScript, even if
