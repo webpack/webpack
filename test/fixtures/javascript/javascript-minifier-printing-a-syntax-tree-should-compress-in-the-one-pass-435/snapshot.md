@@ -31,5 +31,5 @@ function f(){switch(a){case 1:b();break;default:}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(a===1)b()}
+function f(){a===1&&b()}
 ```

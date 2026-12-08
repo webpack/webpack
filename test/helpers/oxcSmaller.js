@@ -153,10 +153,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:a6ab8b4f",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:d4e00d4f",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:a2a44baa",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:407e35e1",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:553d313c",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:c7bed8bb",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:5440968f",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:9f7cab5d",
@@ -167,8 +163,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:26693540",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1",
-			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952",
-			"oxc minifier: peephole/esbuild.rs:prune_empty_case_before_default:7699a257"
+			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952"
 		]
 	],
 	[
@@ -422,10 +417,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_statements.rs:test_for_continue_in_for:675440da",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:3b945dbb",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:cfe1e0d2",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:2384ca92",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:6aea9bef",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:2b9b0f1a",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:5464b165",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:76b7c300",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:22ed18bd",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:14732ddb",
@@ -526,13 +517,8 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `switch` tests cover",
 		[
-			"terser compress: switch/drop_default_1",
-			"terser compress: switch/drop_default_2",
-			"terser compress: switch/remove_switch_9",
-			"terser compress: switch/drop_case",
 			"terser compress: switch/collapse_same_branches_not_in_a_row_ensure_no_evaluate_elad",
-			"terser compress: switch/trim_empty_last_branches",
-			"terser compress: switch/trim_empty_last_branches_3"
+			"terser compress: switch/trim_empty_last_branches"
 		]
 	],
 	[

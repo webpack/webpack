@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(!0===a)c(1)}function t(a){switch(1){case a:c(4);break;default",
+		"contains": "switch(1){case a:c(4);break;default:c(6)}}e(!0),e(!1),t(1),t(2),",
 		"presets": [
 			"default"
 		],
