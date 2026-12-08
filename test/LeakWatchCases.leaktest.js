@@ -244,10 +244,17 @@ const watchSteps = async (
 	} finally {
 		// closing waits for a running build, so one that never ends fails the case
 		// with its own error rather than Jest's timeout
+		/** @type {ReturnType<typeof setTimeout> | undefined} */
+		let deadline;
 		closed = await Promise.race([
 			close(compiler).then(() => true),
-			delay(BUILD_TIMEOUT).then(() => false)
+			/** @type {Promise<boolean>} */ (
+				new Promise((resolve) => {
+					deadline = setTimeout(resolve, BUILD_TIMEOUT, false);
+				})
+			)
 		]);
+		clearTimeout(deadline);
 	}
 	// reached only without a build error, which would explain the close instead
 	if (!closed) {
