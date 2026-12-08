@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-var[0,3] name[4,9] =[10,11] num[12,13] ;[13,14] function[15,23] name[24,26] ([26,27] name[27,30] )[30,31] {[32,33] name[35,40] ++/--[40,42] ;[42,43] return[45,51] name[52,55] ;[55,56] }[57,58] name[59,62] name[63,67] =[68,69] string[70,76|71,75]="_foo" ,[76,77] name[79,85] =[86,87] {[88,89] [[90,91] name[91,95] ][95,96] :[96,97] string[98,103|99,102]="bar" }[104,105] ;[105,106] name[107,110] name[111,115] =[116,117] string[118,124|119,123]="_foo" ,[124,125] name[127,131] =[132,133] new[134,137] ([138,139] class[139,144] {[145,146] name[149,152] [[153,154] name[154,158] ][158,159] ([159,160] )[160,161] {[162,163] return[167,173] string[174,179|175,178]="got" ;[179,180] }[183,184] }[186,187] )[187,188] ([188,189] )[189,190] ;[190,191] name[192,195] name[196,201] =[202,203] string[204,210|205,209]="_foo" ,[210,211] name[213,217] =[218,219] class[220,225] {[226,227] name[230,236] [[237,238] name[238,243] ][243,244] =[245,246] string[247,255|248,254]="static" ;[255,256] }[258,259] ;[259,260] name[261,264] name[265,269] =[270,271] string[272,278|273,277]="_foo" ,[278,279] name[281,286] =[287,288] {[289,290] name[291,296] :[296,297] name[298,300] ([300,301] string[301,304|302,303]="x" )[304,305] ,[305,306] [[307,308] name[308,312] ][312,313] :[313,314] string[315,321|316,320]="kept" }[322,323] ;[323,324] name[325,328] name[329,333] =[334,335] string[336,342|337,341]="_foo" ,[342,343] name[345,353] =[354,355] class[356,361] extends[362,369] name[370,376] {[377,378] [[381,382] name[382,386] ][386,387] ([387,388] )[388,389] {[390,391] }[391,392] }[394,395] ;[395,396] name[397,404] .[404,405] name[405,408] ([408,409] name[411,417] [[417,418] name[418,420] ([420,421] string[421,427|422,426]="_foo" )[427,428] ][428,429] ,[429,430] name[432,436] .[436,437] name[437,441] ,[441,442] name[444,448] .[448,449] name[449,453] ,[453,454] name[456,461] .[461,462] name[462,466] ,[466,467] typeof[469,475] name[476,484] .[484,485] name[485,494] .[494,495] name[495,499] ,[499,500] name[502,507] )[508,509] ;[509,510] end=511
+var[0,3] name[4,9] =[10,11] num[12,13] ;[13,14] function[15,23] name[24,26] ([26,27] name[27,30] )[30,31] {[32,33] name[35,40] ++/--[40,42] ;[42,43] return[45,51] name[52,55] ;[55,56] }[57,58] name[59,62] name[63,67] =[68,69] string[70,76|71,75]="_foo" ,[76,77] name[79,85] =[86,87] {[88,89] [[90,91] name[91,95] ][95,96] :[96,97] string[98,103|99,102]="bar" }[104,105] ;[105,106] name[107,110] name[111,115] =[116,117] string[118,124|119,123]="_foo" ,[124,125] name[127,131] =[132,133] new[134,137] ([138,139] class[139,144] {[145,146] name[149,152] [[153,154] name[154,158] ][158,159] ([159,160] )[160,161] {[162,163] return[167,173] string[174,179|175,178]="got" ;[179,180] }[183,184] }[186,187] )[187,188] ([188,189] )[189,190] ;[190,191] name[192,195] name[196,201] =[202,203] string[204,210|205,209]="_foo" ,[210,211] name[213,217] =[218,219] class[220,225] {[226,227] name[230,236] [[237,238] name[238,243] ][243,244] =[245,246] string[247,255|248,254]="static" ;[255,256] }[258,259] ;[259,260] name[261,264] name[265,269] =[270,271] string[272,278|273,277]="_foo" ,[278,279] name[281,286] =[287,288] {[289,290] name[291,296] :[296,297] name[298,300] ([300,301] string[301,304|302,303]="x" )[304,305] ,[305,306] [[307,308] name[308,312] ][312,313] :[313,314] string[315,321|316,320]="kept" }[322,323] ;[323,324] var[325,328] name[329,336] =[337,338] string[339,345|340,344]="_foo" ,[345,346] name[348,356] =[357,358] {[359,360] [[361,362] name[362,369] ][369,370] :[370,371] string[372,377|373,376]="var" }[378,379] ;[379,380] name[381,384] name[385,389] =[390,391] string[392,398|393,397]="_foo" ,[398,399] name[401,409] =[410,411] class[412,417] extends[418,425] name[426,432] {[433,434] [[437,438] name[438,442] ][442,443] ([443,444] )[444,445] {[446,447] }[447,448] }[450,451] ;[451,452] name[453,460] .[460,461] name[461,464] ([464,465] name[467,473] [[473,474] name[474,476] ([476,477] string[477,483|478,482]="_foo" )[483,484] ][484,485] ,[485,486] name[488,492] .[492,493] name[493,497] ,[497,498] name[500,504] .[504,505] name[505,509] ,[509,510] name[512,517] .[517,518] name[518,522] ,[522,523] name[525,533] .[533,534] name[534,538] ,[538,539] typeof[541,547] name[548,556] .[556,557] name[557,566] .[566,567] name[567,571] ,[571,572] name[574,579] )[580,581] ;[581,582] end=583
 ```
 
 ## parses: tree
 
 ```
-Program[0,511] sourceType="module"
+Program[0,583] sourceType="module"
   body[0]: VariableDeclaration[0,14] kind="var"
     declarations: VariableDeclarator[4,13]
       id: Identifier[4,9] name="calls"
@@ -72,61 +72,74 @@ Program[0,511] sourceType="module"
         properties[1]: Property[307,321] computed kind="init"
           key: Identifier[308,312] name="late"
           value: Literal[315,321] value="kept" raw="\"kept\""
-  body[6]: VariableDeclaration[325,396] kind="let"
-    declarations[0]: VariableDeclarator[329,342]
-      id: Identifier[329,333] name="base"
-      init: Literal[336,342] value="_foo" raw="\"_foo\""
-    declarations[1]: VariableDeclarator[345,395]
-      id: Identifier[345,353] name="heritage"
-      init: ClassExpression[356,395]
-        superClass: Identifier[370,376] name="Object"
-        body: ClassBody[377,395]
-          body: MethodDefinition[381,392] computed kind="method"
-            key: Identifier[382,386] name="base"
-            value: FunctionExpression[387,392]
-              body: BlockStatement[390,392]
-  body[7]: ExpressionStatement[397,510]
-    expression: CallExpression[397,509]
-      callee: MemberExpression[397,408]
-        object: Identifier[397,404] name="console"
-        property: Identifier[405,408] name="log"
-      arguments[0]: MemberExpression[411,429] computed
-        object: Identifier[411,417] name="object"
-        property: CallExpression[418,428]
-          callee: Identifier[418,420] name="id"
-          arguments: Literal[421,427] value="_foo" raw="\"_foo\""
-      arguments[1]: MemberExpression[432,441]
-        object: Identifier[432,436] name="made"
-        property: Identifier[437,441] name="_foo"
-      arguments[2]: MemberExpression[444,453]
-        object: Identifier[444,448] name="held"
-        property: Identifier[449,453] name="_foo"
-      arguments[3]: MemberExpression[456,466]
-        object: Identifier[456,461] name="later"
-        property: Identifier[462,466] name="_foo"
-      arguments[4]: UnaryExpression[469,499] prefix operator="typeof"
-        argument: MemberExpression[476,499]
-          object: MemberExpression[476,494]
-            object: Identifier[476,484] name="heritage"
-            property: Identifier[485,494] name="prototype"
-          property: Identifier[495,499] name="_foo"
-      arguments[5]: Identifier[502,507] name="calls"
+  body[6]: VariableDeclaration[325,380] kind="var"
+    declarations[0]: VariableDeclarator[329,345]
+      id: Identifier[329,336] name="hoisted"
+      init: Literal[339,345] value="_foo" raw="\"_foo\""
+    declarations[1]: VariableDeclarator[348,379]
+      id: Identifier[348,356] name="accessed"
+      init: ObjectExpression[359,379]
+        properties: Property[361,377] computed kind="init"
+          key: Identifier[362,369] name="hoisted"
+          value: Literal[372,377] value="var" raw="\"var\""
+  body[7]: VariableDeclaration[381,452] kind="let"
+    declarations[0]: VariableDeclarator[385,398]
+      id: Identifier[385,389] name="base"
+      init: Literal[392,398] value="_foo" raw="\"_foo\""
+    declarations[1]: VariableDeclarator[401,451]
+      id: Identifier[401,409] name="heritage"
+      init: ClassExpression[412,451]
+        superClass: Identifier[426,432] name="Object"
+        body: ClassBody[433,451]
+          body: MethodDefinition[437,448] computed kind="method"
+            key: Identifier[438,442] name="base"
+            value: FunctionExpression[443,448]
+              body: BlockStatement[446,448]
+  body[8]: ExpressionStatement[453,582]
+    expression: CallExpression[453,581]
+      callee: MemberExpression[453,464]
+        object: Identifier[453,460] name="console"
+        property: Identifier[461,464] name="log"
+      arguments[0]: MemberExpression[467,485] computed
+        object: Identifier[467,473] name="object"
+        property: CallExpression[474,484]
+          callee: Identifier[474,476] name="id"
+          arguments: Literal[477,483] value="_foo" raw="\"_foo\""
+      arguments[1]: MemberExpression[488,497]
+        object: Identifier[488,492] name="made"
+        property: Identifier[493,497] name="_foo"
+      arguments[2]: MemberExpression[500,509]
+        object: Identifier[500,504] name="held"
+        property: Identifier[505,509] name="_foo"
+      arguments[3]: MemberExpression[512,522]
+        object: Identifier[512,517] name="later"
+        property: Identifier[518,522] name="_foo"
+      arguments[4]: MemberExpression[525,538]
+        object: Identifier[525,533] name="accessed"
+        property: Identifier[534,538] name="_foo"
+      arguments[5]: UnaryExpression[541,571] prefix operator="typeof"
+        argument: MemberExpression[548,571]
+          object: MemberExpression[548,566]
+            object: Identifier[548,556] name="heritage"
+            property: Identifier[557,566] name="prototype"
+          property: Identifier[567,571] name="_foo"
+      arguments[6]: Identifier[574,579] name="calls"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-var calls=0;function id(key){calls++;return key}let prop="_foo",object={[prop]:"bar"};let name="_foo",made=new class{get[name](){return"got"}};let field="_foo",held=class{static[field]="static"};let late="_foo",later={first:id("x"),[late]:"kept"};let base="_foo",heritage=class extends Object{[base](){}};console.log(object[id("_foo")],made._foo,held._foo,later._foo,typeof heritage.prototype._foo,calls);
+var calls=0;function id(key){calls++;return key}let prop="_foo",object={[prop]:"bar"};let name="_foo",made=new class{get[name](){return"got"}};let field="_foo",held=class{static[field]="static"};let late="_foo",later={first:id("x"),[late]:"kept"};var hoisted="_foo",accessed={[hoisted]:"var"};let base="_foo",heritage=class extends Object{[base](){}};console.log(object[id("_foo")],made._foo,held._foo,later._foo,accessed._foo,typeof heritage.prototype._foo,calls);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
 
 ```
-var calls=0;function id(key){return calls++,key}let prop="_foo",object={_foo:"bar"},name="_foo",made=new class{get _foo(){return"got"}},field="_foo",held=class{static _foo="static"},late="_foo",later={first:id("x"),[late]:"kept"},base="_foo",heritage=class extends Object{[base](){}};console.log(object[id("_foo")],made._foo,held._foo,later._foo,typeof heritage.prototype._foo,calls);
+var calls=0;function id(key){return calls++,key}let prop="_foo",object={_foo:"bar"},name="_foo",made=new class{get _foo(){return"got"}},field="_foo",held=class{static _foo="static"},late="_foo",later={first:id("x"),[late]:"kept"};var hoisted="_foo",accessed={[hoisted]:"var"};let base="_foo",heritage=class extends Object{[base](){}};console.log(object[id("_foo")],made._foo,held._foo,later._foo,accessed._foo,typeof heritage.prototype._foo,calls);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{}}: code
 
 ```
-var calls=0;function id(e){return calls++,e}let prop="_foo",object={_foo:"bar"},name="_foo",made=new class{get _foo(){return"got"}},field="_foo",held=class{static _foo="static"},late="_foo",later={first:id("x"),[late]:"kept"},base="_foo",heritage=class extends Object{[base](){}};console.log(object[id("_foo")],made._foo,held._foo,later._foo,typeof heritage.prototype._foo,calls);
+var calls=0;function id(e){return calls++,e}let prop="_foo",object={_foo:"bar"},name="_foo",made=new class{get _foo(){return"got"}},field="_foo",held=class{static _foo="static"},late="_foo",later={first:id("x"),[late]:"kept"};var hoisted="_foo",accessed={[hoisted]:"var"};let base="_foo",heritage=class extends Object{[base](){}};console.log(object[id("_foo")],made._foo,held._foo,later._foo,accessed._foo,typeof heritage.prototype._foo,calls);
 ```

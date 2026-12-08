@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "t={_foo:\"bar\"},l=new class{get _foo(){return\"got\"}},a=class{stat",
+		"contains": "t={_foo:\"bar\"},a=new class{get _foo(){return\"got\"}},l=class{stat",
 		"presets": [
 			"default"
 		],

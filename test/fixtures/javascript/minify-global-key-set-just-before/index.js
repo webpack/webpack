@@ -17,6 +17,8 @@ let field = "_foo",
 	};
 let late = "_foo",
 	later = { first: id("x"), [late]: "kept" };
+var hoisted = "_foo",
+	accessed = { [hoisted]: "var" };
 let base = "_foo",
 	heritage = class extends Object {
 		[base]() {}
@@ -26,6 +28,7 @@ console.log(
 	made._foo,
 	held._foo,
 	later._foo,
+	accessed._foo,
 	typeof heritage.prototype._foo,
 	calls
 );

@@ -16,8 +16,18 @@ function cased(x) {
 			both();
 	}
 }
+function returned(x) {
+	function both() {
+		log.push("three");
+		log.push("four");
+	}
+	if (!x) return;
+	both();
+}
 guarded(0);
 guarded(1);
+returned(0);
+returned(1);
 cased(0);
 cased(1);
 console.log(log.join());
