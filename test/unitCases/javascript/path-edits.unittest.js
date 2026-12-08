@@ -2424,3 +2424,54 @@ describe("JavaScript node path edits", () => {
 		});
 	});
 });
+
+describe("JavaScript node path edits — an else keeps its if", () => {
+	it("braces an if an edit puts before an else", () => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-an-else-keeps-its-if"
+				),
+				[NodeType.IfStatement],
+				(path) => {
+					if (path.source() === "if (a) x(); else e;") {
+						path.replaceWith("if (b) c;", path.field(0, Field.consequent));
+					}
+				}
+			)
+		).toBe("if(a){if(b)c}else e;");
+	});
+
+	it("braces an if whose own else an edit removes", () => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-an-else-keeps-its-if-2"
+				),
+				[NodeType.IfStatement],
+				(path) => {
+					if (path.source() === "if (b) c; else d;") {
+						path.remove(path.field(0, Field.alternate));
+					}
+				}
+			)
+		).toBe("if(a){if(b)c}else e;");
+	});
+
+	it("braces an if an edit puts at the end of a loop before an else", () => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-an-else-keeps-its-if-3"
+				),
+				[NodeType.ExpressionStatement],
+				(path) => {
+					if (path.source() === "x();") path.replaceWith("if (b) c;");
+				}
+			)
+		).toBe("if(a){for(;;)if(b)c}else e;");
+	});
+});
