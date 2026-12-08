@@ -48,7 +48,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /**
  * @typedef {object} OwnershipEvent
- * @property {"use" | "move" | "init"} kind whether the binding is read or lent, moved out, or given a new value
+ * @property {"use" | "move" | "init" | "release"} kind whether the binding is read or lent, moved out, given a new value, or let go at its scope's end
  * @property {number} index its local
  * @property {string} name its name, for messages
  * @property {number} start where
@@ -67,6 +67,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {"value" | "own" | "borrow" | "borrowMut"} mode a number or boolean, an owner, or a shared or mutable borrow
  * @property {boolean} mutable whether it is declared `@mut`, so what it owns can be written
  * @property {string} name its name, for messages
+ * @property {number} start where it is declared, where a missed drop is reported
  */
 
 /**
@@ -362,6 +363,7 @@ const movedUses = (blocks) => {
 				state.delete(event.index);
 				continue;
 			}
+			if (event.kind === "release") continue;
 			if (found !== null && state.has(event.index)) found.push(event);
 			if (event.kind === "move") state.add(event.index);
 		}
@@ -387,6 +389,69 @@ const movedUses = (blocks) => {
 	const found = [];
 	for (const block of blocks) {
 		through(block, /** @type {Set<number>} */ (entering.get(block)), found);
+	}
+	return found;
+};
+
+/**
+ * The other side of the move check: the bindings moved on every path, so an
+ * owner let go at its scope's end without its `@drop` having run is found.
+ * @param {Block[]} blocks the function's blocks, the entry first
+ * @returns {OwnershipEvent[]} each `release` of a binding not moved or dropped on some path to it
+ */
+const missedDrops = (blocks) => {
+	// `null` until a path reaches the block: the meet of no paths moves everything.
+	/** @type {Map<Block, Set<number> | null>} */
+	const entering = new Map(blocks.map((block) => [block, null]));
+	entering.set(blocks[0], new Set());
+	/**
+	 * @param {Block} block a block
+	 * @param {Set<number>} moved what moved on every path when it starts
+	 * @param {OwnershipEvent[] | null} found where to put each release of what may not have moved
+	 * @returns {Set<number>} what moved on every path when it ends
+	 */
+	const through = (block, moved, found) => {
+		const state = new Set(moved);
+		for (const event of block.events) {
+			if (event.kind === "move") {
+				state.add(event.index);
+			} else if (event.kind === "init") {
+				state.delete(event.index);
+			} else if (
+				event.kind === "release" &&
+				found !== null &&
+				!state.has(event.index)
+			) {
+				found.push(event);
+			}
+		}
+		return state;
+	};
+	const work = [blocks[0]];
+	while (work.length > 0) {
+		const block = /** @type {Block} */ (work.pop());
+		const leaving = through(
+			block,
+			/** @type {Set<number>} */ (entering.get(block)),
+			null
+		);
+		for (const next of successorsOf(block)) {
+			const known = entering.get(next);
+			if (known === null || known === undefined) {
+				entering.set(next, new Set(leaving));
+				work.push(next);
+				continue;
+			}
+			const size = known.size;
+			for (const index of known) if (!leaving.has(index)) known.delete(index);
+			if (known.size !== size) work.push(next);
+		}
+	}
+	/** @type {OwnershipEvent[]} */
+	const found = [];
+	for (const block of blocks) {
+		const moved = entering.get(block);
+		if (moved !== null && moved !== undefined) through(block, moved, found);
 	}
 	return found;
 };
@@ -463,7 +528,11 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			const usesArrays = [...facts.types.values()].some(
 				(type) => type !== null && ARRAY_ELEMENTS.has(type)
 			);
-			if (usesArrays || facts.classes.size > 0) usesHeap = true;
+			if (usesArrays || facts.classes.size > 0) {
+				usesHeap = true;
+				// Before any code: a memory instruction needs the memory to exist.
+				ensureMemory();
+			}
 
 			/**
 			 * @param {string | null} type a type
@@ -487,6 +556,36 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				}
 				layouts.set(className, { size: Math.max(size, 4), fields: placed });
 			}
+
+			// Each class's `@drop` method, by class name.
+			/** @type {Map<string, string>} */
+			const dropMethods = new Map();
+			for (const [name, signature] of facts.signatures) {
+				const dot = name.indexOf(".");
+				if (signature.drops && dot !== -1) {
+					dropMethods.set(name.slice(0, dot), name.slice(dot + 1));
+				}
+			}
+
+			/**
+			 * @param {string} className a class
+			 * @returns {string} its drop glue: frees what its fields own, then the instance
+			 */
+			const glueOf = (className) => `${prefix}ironclad.drop.${className}`;
+
+			/**
+			 * Frees an owned value: an array's block, or an instance through its
+			 * class's drop glue. A `@drop` method is the program's to call.
+			 * @param {string} type a typed array or class
+			 * @param {ExpressionRef} value its address, `0` for none
+			 * @returns {ExpressionRef} the call
+			 */
+			const releaseValue = (type, value) =>
+				module.call(
+					facts.classes.has(type) ? glueOf(type) : `${HEAP_PREFIX}release`,
+					[value],
+					binaryen.none
+				);
 
 			/** @type {Refusal[]} */
 			const refused = [];
@@ -570,6 +669,35 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			};
 
 			/**
+			 * @param {string} className a class
+			 * @param {Map<string, { offset: number, type: string | null }>} fields its fields
+			 */
+			const addDropGlue = (className, fields) => {
+				const instance = () => module.local.get(0, binaryen.i32);
+				/** @type {ExpressionRef[]} */
+				const code = [module.if(module.i32.eqz(instance()), module.return())];
+				for (const { offset, type } of fields.values()) {
+					if (!isOwned(type)) continue;
+					code.push(
+						releaseValue(
+							/** @type {string} */ (type),
+							module.i32.load(offset, 4, instance())
+						)
+					);
+				}
+				code.push(
+					module.call(`${HEAP_PREFIX}release`, [instance()], binaryen.none)
+				);
+				module.addFunction(
+					glueOf(className),
+					binaryen.i32,
+					binaryen.none,
+					[],
+					module.block(null, code)
+				);
+			};
+
+			/**
 			 * @param {JavascriptPath} site the path
 			 * @param {number} node a class declaration
 			 * @param {Map<string, number>} functions where its methods go, as `Class.method`
@@ -584,17 +712,24 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					);
 				}
 				const layout =
-					/** @type {{ fields: Map<string, { type: string | null }> }} */ (
+					/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
 						layouts.get(className)
 					);
 				for (const [field, { type }] of layout.fields) {
-					if (type === null || isOwned(type)) {
+					if (type === null) {
 						throw new Refusal(
-							`the field \`${field}\` needs a number type: a field owning an array or object waits for drops`,
+							`the field \`${field}\` needs a type: a number, a typed array or a class`,
+							site.start(node)
+						);
+					}
+					if (dropMethods.has(type)) {
+						throw new Refusal(
+							`the field \`${field}\` holds a value with \`@drop\`, which only its holder's \`@drop\` could run: not supported yet`,
 							site.start(node)
 						);
 					}
 				}
+				addDropGlue(className, layout.fields);
 				const body = site.field(0, Field.body, node);
 				const count = site.fieldCount(Field.body, body);
 				for (let i = 0; i < count; i++) {
@@ -656,7 +791,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								? mode
 								: "own",
 						mutable: mode === "moveMut" || mode === "borrowMut",
-						name: site.name(parameter)
+						name: site.name(parameter),
+						start: site.start(parameter)
 					});
 					parameterTypes.push(wasmType(type, binaryen));
 				}
@@ -731,7 +867,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							owned: false,
 							mode: "value",
 							mutable: false,
-							name
+							name,
+							start: -1
 						};
 					}
 					throw new Refusal(
@@ -1336,6 +1473,38 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				};
 
 				/**
+				 * Writes an owning field: the new value moves in, then the old one,
+				 * if any, is freed, as Rust drops a field's value when it is replaced.
+				 * @param {number} target `instance.field`
+				 * @param {number} right the value
+				 * @returns {{ expression: ExpressionRef, type: string }} its code, a statement
+				 */
+				const lowerOwnedFieldWrite = (target, right) => {
+					checkWritable(target);
+					const type = typeAt(target);
+					const { address } = placeOf(target);
+					const where = addLocal(binaryen.i32);
+					const value = addLocal(binaryen.i32);
+					return {
+						expression: module.block(null, [
+							module.local.set(where, address),
+							module.local.set(value, ownedValue(right, type)),
+							releaseValue(
+								type,
+								module.i32.load(0, 4, module.local.get(where, binaryen.i32))
+							),
+							module.i32.store(
+								0,
+								4,
+								module.local.get(where, binaryen.i32),
+								module.local.get(value, binaryen.i32)
+							)
+						]),
+						type: "void"
+					};
+				};
+
+				/**
 				 * @param {number} node `x++`, `x--`, `++x` or `--x`
 				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
 				 */
@@ -1400,6 +1569,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					const operator = /** @type {string} */ (
 						site.textOf(Part.operator, node)
 					);
+					if (
+						site.type(left) === NodeType.MemberExpression &&
+						isOwned(typeAt(left))
+					) {
+						if (operator !== "=") throw notSupported(node);
+						return lowerOwnedFieldWrite(left, right);
+					}
 					if (site.type(left) === NodeType.MemberExpression) {
 						return lowerElementWrite(
 							left,
@@ -1577,6 +1753,26 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							throw notSupported(node);
 						}
 						const returnType = /** @type {string} */ (method.returns);
+						if (method.drops) {
+							// Rust's `drop(x)`: the instance moves in, the method runs, then it is freed.
+							const dropped = addLocal(binaryen.i32);
+							const instance = () => module.local.get(dropped, binaryen.i32);
+							return {
+								expression: module.block(null, [
+									module.local.set(dropped, moveValue(object, [])),
+									(() => {
+										const call = module.call(
+											`${prefix}${receiver}.${property}`,
+											[instance(), ...argumentsOf(args, method, [])],
+											wasmType(returnType, binaryen)
+										);
+										return returnType === "void" ? call : module.drop(call);
+									})(),
+									releaseValue(receiver, instance())
+								]),
+								type: "void"
+							};
+						}
 						return {
 							expression: module.call(
 								`${prefix}${receiver}.${property}`,
@@ -1819,6 +2015,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						.slice(depth)
 						.some((scope) => [...scope.values()].some(({ owned }) => owned));
 
+				// The `@drop` method of each local whose scope's end lets it go, for messages.
+				/** @type {Map<number, string>} */
+				const dropNames = new Map();
+
 				/**
 				 * Releases each typed array owned by the scopes from `depth` on, the
 				 * innermost first; a released local is set to `0`, which `release` skips.
@@ -1827,14 +2027,23 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const releaseDownTo = (depth, kept = -1) => {
 					for (let i = scopes.length - 1; i >= depth; i--) {
-						for (const { index, owned } of [...scopes[i].values()].reverse()) {
+						for (const binding of [...scopes[i].values()].reverse()) {
+							const { index, owned, type } = binding;
 							if (!owned || index === kept) continue;
+							if (dropMethods.has(type)) {
+								dropNames.set(
+									index,
+									/** @type {string} */ (dropMethods.get(type))
+								);
+								current.events.push({
+									kind: "release",
+									index,
+									name: binding.name,
+									start: binding.start
+								});
+							}
 							current.code.push(
-								module.call(
-									`${HEAP_PREFIX}release`,
-									[module.local.get(index, binaryen.i32)],
-									binaryen.none
-								),
+								releaseValue(type, module.local.get(index, binaryen.i32)),
 								module.local.set(index, module.i32.const(0))
 							);
 						}
@@ -1857,6 +2066,22 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @param {Block[]} graph the function's blocks
 				 */
 				const checkMoves = (graph) => {
+					/** @type {Set<number>} */
+					const missed = new Set();
+					for (const event of missedDrops(graph)) {
+						if (missed.has(event.index)) continue;
+						missed.add(event.index);
+						refused.push(
+							new Refusal(
+								`error[drop-missed]: \`${
+									event.name
+								}\` is let go on some path without \`${dropNames.get(
+									event.index
+								)}()\`: JavaScript never runs a \`@drop\` method itself, so call it`,
+								event.start
+							)
+						);
+					}
 					/** @type {Set<number>} */
 					const reported = new Set();
 					for (const event of movedUses(graph)) {
@@ -1898,7 +2123,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					owned: false,
 					mode: signature.mutatesThis ? "borrowMut" : "borrow",
 					mutable: signature.mutatesThis,
-					name: "this"
+					name: "this",
+					start: site.start(fn)
 				};
 
 				/**
@@ -1975,7 +2201,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @returns {ExpressionRef} the value lent
 				 */
 				const lendValue = (node, type, kind, lent) => {
-					const binding = bindingOf(node);
+					// A field is lent through what holds it, as Rust borrows `x.field` from `x`.
+					const holder =
+						site.type(node) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, node)
+							? site.field(0, Field.object, node)
+							: node;
+					const binding = bindingOf(holder);
 					if (binding === null || binding.global !== null) {
 						throw new Refusal(
 							"a borrowed array or object needs a binding: a temporary waits for drops",
@@ -2016,7 +2248,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						}
 					}
 					lent.push({ index: binding.index, kind });
-					if (binding === thisBinding) return module.local.get(0, binaryen.i32);
+					if (binding === thisBinding && holder === node) {
+						return module.local.get(0, binaryen.i32);
+					}
 					return valueAs(node, type);
 				};
 
@@ -2195,7 +2429,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									owned,
 									mode: owned ? "own" : "value",
 									mutable: facts.mutable.has(rangeKey(site, id)),
-									name: site.name(id)
+									name: site.name(id),
+									start: site.start(id)
 								});
 								if (owned) {
 									current.events.push({
@@ -2673,6 +2908,11 @@ const instantiate = (compiled) => {
 		);
 		const returns = /** @type {string} */ (compiled.exports[name].returns);
 		functions[name] = (...args) => fromWasm(returns, fn(...args));
+	}
+	// The allocator's live count, in a program that allocates, for leak checks.
+	const live = instance.exports["ironclad.liveBlocks"];
+	if (typeof live === "function") {
+		functions["ironclad.liveBlocks"] = /** @type {() => number} */ (live);
 	}
 	return functions;
 };
