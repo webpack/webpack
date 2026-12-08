@@ -280,6 +280,19 @@ jobs:
       - run: yarn link webpack --frozen-lockfile
 
       - run: yarn test:leak --ci
+        env:
+          LEAK_SNAPSHOTS: ${{ runner.temp }}/leak-snapshots
+
+      # A leak that shows only on CI can be traced from its snapshots with
+      # `node tooling/heap-retainers.js`; a green run writes none.
+      - name: Upload the heap snapshots of leaking cases
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: leak-snapshots
+          path: ${{ runner.temp }}/leak-snapshots
+          if-no-files-found: ignore
+          retention-days: 7
 
   unit:
     runs-on: ubuntu-latest
