@@ -346,9 +346,11 @@ describe("MultiCompiler threads", () => {
 		const compiler = createCompiler("close-running", {});
 		const running = run(compiler);
 		// The first compiler is building in its thread
-		await new Promise((resolve) => {
-			setImmediate(resolve);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setImmediate(resolve);
+			})
+		);
 		const closedAt = await close(compiler).then(() => Date.now());
 		const stats = await running;
 		expect(stats.hasErrors()).toBe(false);
