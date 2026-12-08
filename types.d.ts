@@ -7586,6 +7586,11 @@ declare interface CssProcessOptions {
 	as?: "stylesheet" | "block-contents";
 
 	/**
+	 * parse once and hand back the whole tree, which `process` then walks or prints in place of a source; parsed as the print these options name would parse it, so print it with the same `mode` and `declareCharset`. The caller releases it
+	 */
+	tree?: boolean;
+
+	/**
 	 * what the grammar may leave un-materialized to go faster - safe only for parts nothing reads in the active parse; default skip nothing. Ignored while printing (`mode`), which needs every node
 	 */
 	skip?: SkipOptions;
@@ -14408,6 +14413,11 @@ declare interface HtmlProcessOptions {
 	xml?: boolean;
 
 	/**
+	 * parse once and hand back the whole tree, which `process` then walks or prints in place of a source; parsed as a print parses (scripting on), and a print consumes it. The caller releases it
+	 */
+	tree?: boolean;
+
+	/**
 	 * omit SVG metadata elements and their contents when minifying XML (default false)
 	 */
 	removeSvgMetadata?: boolean;
@@ -20093,6 +20103,11 @@ declare interface JavascriptReadOptions {
 	 * terser's older name for `format`, never given beside it
 	 */
 	output?: GivenFormatOptions;
+
+	/**
+	 * parse once and hand back the whole tree, which `process` then walks or prints in place of a source; read as the print these options name reads it, and a minifying print consumes it. The caller releases it
+	 */
+	tree?: boolean;
 }
 
 /**
@@ -21187,6 +21202,43 @@ declare interface KeptComment {
 	col: number;
 	nlb: boolean;
 	file?: string;
+}
+
+/**
+ * A minify's read of its source, which `tree: true` keeps for a later print.
+ */
+declare interface KeptRead {
+	/**
+	 * what the parse wrote
+	 */
+	parsed: {
+		tree: JavascriptSyntaxTree;
+		program: number;
+		tables: TokenTables;
+		read: null | TreeTokens;
+		module: boolean;
+	};
+
+	/**
+	 * where only comments before its first token print, that token
+	 */
+	leadingToken: number;
+
+	/**
+	 * the source it was read from, a wrapper included
+	 */
+	text: string;
+}
+
+/**
+ * A whole parsed tree `process` kept for `tree: true`, which a later `process`
+ * walks or prints in place of the source; its caller releases it.
+ */
+declare interface KeptTree {
+	/**
+	 * hand the tree's storage back
+	 */
+	release: () => void;
 }
 declare interface KnownContext {
 	/**
@@ -30067,6 +30119,18 @@ declare class PrefixSource extends Source {
 		onName: (nameIndex: number, name: string) => void
 	): GeneratedSourceInfo;
 }
+
+/**
+ * the tree, its program, the text it was read from, the print options, the nodes printed inside their parents and what to run once it is printed
+ */
+declare interface PreparedMinify {
+	tree: JavascriptSyntaxTree;
+	program: number;
+	text: string;
+	options: NodePrintOptions;
+	inlined?: Uint8Array;
+	finish?: () => void;
+}
 type PreprocessedAsset = Asset & {
 	type: string;
 	related?: PreprocessedAsset[];
@@ -35637,18 +35701,23 @@ declare abstract class SourceProcessor<
 	process(
 		input: string,
 		options: TProcessOptions &
+			RunState<TState> & { mode?: "beautify" | "minify"; tree: true }
+	): { tree: KeptTree };
+	process(
+		input: string | KeptTree,
+		options: TProcessOptions &
 			RunState<TState> & { mode: "beautify" | "minify" } & {
 				source: string;
 				content?: string;
 			}
 	): { code: string; map: SourceMap };
 	process(
-		input: string,
+		input: string | KeptTree,
 		options: TProcessOptions &
 			RunState<TState> & { mode: "beautify" | "minify" }
 	): { code: string; map: undefined };
 	process(
-		input: string,
+		input: string | KeptTree,
 		options?: TProcessOptions & RunState<TState>
 	): undefined;
 
@@ -39846,6 +39915,18 @@ declare interface _functionSyntaxParserFunction_2 {
 		withMap: true
 	): DecodedEntitiesWithMap;
 }
+declare interface _functionSyntaxPrinter {
+	/**
+	 * Reads, and where asked mangles, the source a JavaScript `SourceProcessor`
+	 * minifies, which the node printer then compresses as it prints.
+	 */
+	(text: string, options: JavascriptProcessOptions, kept: true): KeptRead;
+	(
+		text: string,
+		options: JavascriptProcessOptions,
+		kept?: KeptRead
+	): PreparedMinify;
+}
 
 /**
  * Returns compiler or MultiCompiler.
@@ -41845,12 +41926,12 @@ declare namespace exports {
 					opts?: null | Partial<OptionsSyntaxParser>
 				) => ResolvedOptionsSyntaxParser;
 				export let grammar: (
-					input: string,
+					input: string | KeptTree,
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
 					options: JavascriptProcessOptions,
 					path?: JavascriptSyntaxPath
-				) => void;
+				) => undefined | { release: () => void };
 				export let hasOctalEscape: (raw: string) => boolean;
 				export let isIdentifierChar: (
 					code: number,
@@ -42142,17 +42223,10 @@ declare namespace exports {
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
 				) => string;
-				export let prepareMinify: (
-					text: string,
+				export let minifyOptionsKey: (
 					options: JavascriptProcessOptions
-				) => {
-					tree: JavascriptSyntaxTree;
-					program: number;
-					text: string;
-					options: NodePrintOptions;
-					inlined?: Uint8Array;
-					finish?: () => void;
-				};
+				) => string;
+				export let prepareMinify: _functionSyntaxPrinter;
 				export let printer: (
 					path: JavascriptSyntaxPath,
 					writer: PrintContext<JavascriptSyntaxPath, number>
@@ -42626,13 +42700,13 @@ declare namespace exports {
 				};
 				export let escapeName: (name: string) => string;
 				export let grammar: (
-					input: string,
+					input: string | KeptTree,
 					visitors: CompiledVisitorBucket<CssSyntaxPath>[],
 					writer:
 						undefined | PrintContext<CssSyntaxPath, number, CssPrintOptions>,
 					options: CssProcessOptions,
 					path?: CssSyntaxPath
-				) => void;
+				) => undefined | CssSyntaxTree;
 				export let isAsciiWhitespace: (cc: number) => boolean;
 				export let isDashedIdentifier: (identifier: string) => boolean;
 				export let isDigit: (cc: number) => boolean;
@@ -42874,13 +42948,13 @@ declare namespace exports {
 				export let escapeXmlAttribute: (value: string, quote: string) => string;
 				export let escapeXmlText: (data: string) => string;
 				export let grammar: (
-					input: string,
+					input: string | KeptTree,
 					visitors: CompiledVisitorBucket<HtmlSyntaxPath>[],
 					writer:
 						undefined | PrintContext<HtmlSyntaxPath, number, HtmlPrintOptions>,
 					options: HtmlProcessOptions,
 					path?: HtmlSyntaxPath
-				) => void;
+				) => undefined | HtmlSyntaxTree;
 				export let isAllAsciiWhitespace: (s: string) => boolean;
 				export let isAsciiAlphanumeric: (cc: number) => boolean;
 				export let isAsciiWhitespace: (cc: number) => boolean;
