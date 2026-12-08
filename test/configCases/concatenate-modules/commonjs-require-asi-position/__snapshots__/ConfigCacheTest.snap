@@ -102,14 +102,14 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-var a;
-var a_namespaceFn = () => {
+let a;
+const a_namespaceFn = () => {
 	return a || (a = __webpack_require__(\\"./a.js\\"));
 };
 
 // EXTERNAL MODULE: ./b.js
-var b;
-var b_namespaceFn = () => {
+let b;
+const b_namespaceFn = () => {
 	return b || (b = __webpack_require__(\\"./b.js\\"));
 };
 
@@ -241,14 +241,14 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-var a;
-var a_namespaceFn = () => {
+let a;
+const a_namespaceFn = () => {
 	return a || (a = __webpack_require__(\\"./a.js\\"));
 };
 
 // EXTERNAL MODULE: ./b.js
-var b;
-var b_namespaceFn = () => {
+let b;
+const b_namespaceFn = () => {
 	return b || (b = __webpack_require__(\\"./b.js\\"));
 };
 
@@ -380,14 +380,14 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-var a;
-var a_namespaceFn = () => {
+let a;
+const a_namespaceFn = () => {
 	return a || (a = __webpack_require__(\\"./a.js\\"));
 };
 
 // EXTERNAL MODULE: ./b.js
-var b;
-var b_namespaceFn = () => {
+let b;
+const b_namespaceFn = () => {
 	return b || (b = __webpack_require__(\\"./b.js\\"));
 };
 
@@ -519,14 +519,14 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-var a;
-var a_namespaceFn = () => {
+let a;
+const a_namespaceFn = () => {
 	return a || (a = __webpack_require__(\\"./a.js\\"));
 };
 
 // EXTERNAL MODULE: ./b.js
-var b;
-var b_namespaceFn = () => {
+let b;
+const b_namespaceFn = () => {
 	return b || (b = __webpack_require__(\\"./b.js\\"));
 };
 
