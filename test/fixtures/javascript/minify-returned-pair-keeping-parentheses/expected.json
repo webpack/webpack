@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function e(n,r){return n||(r?2:3)}console.log(function(n){for(va",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]
