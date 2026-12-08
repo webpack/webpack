@@ -18,9 +18,10 @@ const casesDirectory = `${path.join(__dirname, "../watchCases")}${path.sep}`;
 /**
  * Re-evaluates fixture modules while sharing webpack and the watch-step helper.
  * @param {string} filename configuration path
+ * @param {string=} fixturesDirectory the directory whose modules are evaluated afresh, `watchCases/` by default
  * @returns {ConfigModule} independent configuration
  */
-const loadWatchConfig = (filename) => {
+const loadWatchConfig = (filename, fixturesDirectory = casesDirectory) => {
 	/** @type {Map<string, FixtureModule>} */
 	const modules = new Map();
 	/**
@@ -28,7 +29,7 @@ const loadWatchConfig = (filename) => {
 	 * @returns {ModuleExports} module exports
 	 */
 	const load = (filename) => {
-		if (!filename.startsWith(casesDirectory)) return require(filename);
+		if (!filename.startsWith(fixturesDirectory)) return require(filename);
 		const cached = modules.get(filename);
 		if (cached) return cached.exports;
 		/** @type {FixtureModule} */
