@@ -1,0 +1,24 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"evaluate": true,
+			"unsafe": true,
+			"builtins_ecma": 2015
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"evaluate": true,
+			"unsafe": true,
+			"builtins_ecma": 2015
+		},
+		"mangle": true,
+		"behavior": true
+	}
+]

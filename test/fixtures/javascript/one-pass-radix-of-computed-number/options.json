@@ -1,0 +1,34 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"evaluate": true,
+			"inline": true,
+			"reduce_vars": true,
+			"sequences": true,
+			"side_effects": true,
+			"toplevel": true,
+			"unsafe": true,
+			"unused": true
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"evaluate": true,
+			"inline": true,
+			"reduce_vars": true,
+			"sequences": true,
+			"side_effects": true,
+			"toplevel": true,
+			"unsafe": true,
+			"unused": true
+		},
+		"mangle": true,
+		"behavior": true
+	}
+]
