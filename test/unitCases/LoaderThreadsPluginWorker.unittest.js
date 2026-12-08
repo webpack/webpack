@@ -204,6 +204,19 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 		expect(result.cacheable).toBe(true);
 	});
 
+	it("lets compiler.options.loader set fs", async () => {
+		const { context } = createContext();
+		const result = await runLoaders(
+			context,
+			createData({
+				loader: { fs: "custom" },
+				loaders: [{ loader: path.join(FIXTURE, "fs.js"), options: undefined }]
+			})
+		);
+
+		expect(firstValue(result)).toBe('module.exports = "custom";');
+	});
+
 	it("parses JSON and query-string loader options", async () => {
 		const { context } = createContext();
 		const json = await runLoaders(
