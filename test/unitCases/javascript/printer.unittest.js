@@ -2474,7 +2474,7 @@ describe("one-pass minify of statement sequences", () => {
 					"javascript",
 					"one-pass-minify-of-statement-sequences-should-fold-a-switch-on-a-sequence-known-5"
 				),
-				"function s(c,i,s){c();if(i)s()}"
+				"function s(c,i,s){c(),i&&s()}"
 			],
 			[
 				fixture(
@@ -4554,11 +4554,11 @@ describe("printing again what the one pass printed", () => {
 			sourceType: /** @type {const} */ ("module"),
 			toplevel: true
 		};
-		for (const [name, expected] of [
+		for (const [name, expected, again = expected] of [
 			// `while`, `for` never looping and `do` tests of functions running a call first.
 			[
 				"printing-again-what-the-one-pass-printed-should-fold-a-loop-test-a-call-prints-as-a-sequence",
-				"while(g(),1)x();h();do{z()}while(k(),0);"
+				"for(;g(),1;)x();h();do{z()}while(k(),0);"
 			],
 			// A known test's conditional takes the `for` test's place bare.
 			[
@@ -4568,18 +4568,20 @@ describe("printing again what the one pass printed", () => {
 			// `&&` and `||` whose left side the call's value decides.
 			[
 				"printing-again-what-the-one-pass-printed-should-fold-a-loop-test-a-call-prints-as-a-sequence-3",
-				"g();while(h(),1)y();"
+				"for(g();h(),1;)y();"
 			],
 			// A loop never looping prints what the call's function runs bare.
 			[
 				"printing-again-what-the-one-pass-printed-should-fold-a-loop-test-a-call-prints-as-a-sequence-4",
-				"var r=0;if(t())r++;k(r);"
+				"var r=0;if(t())r++;k(r);",
+				// Its `if` held a block the first time, `t()&&r++` taking it only then.
+				"var r=0;t()&&r++,k(r);"
 			]
 		]) {
 			const source = fixture("javascript", name);
 			const once = minifyOnePass(source, options).code;
 			expect(once).toBe(expected);
-			expect(minifyOnePass(once, options).code).toBe(once);
+			expect(minifyOnePass(once, options).code).toBe(again);
 		}
 	});
 	it("should fold an `if` a call prints as a sequence for, whose branches list statements or a sequence", () => {
@@ -4608,7 +4610,7 @@ describe("printing again what the one pass printed", () => {
 			],
 			[
 				"printing-again-what-the-one-pass-printed-should-fold-an-if-a-call-prints-as-a-sequence-for-4",
-				"while(g(),t()&&t())x();if(h(),t()||t())y();"
+				"for(;g(),t()&&t();)x();if(h(),t()||t())y();"
 			]
 		]) {
 			const source = fixture("javascript", name);

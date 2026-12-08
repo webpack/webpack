@@ -31,5 +31,5 @@ function f(){while(x){if(y)throw a;throw b}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(){while(x)throw y?a:b}
+function f(){for(;x;)throw y?a:b}
 ```

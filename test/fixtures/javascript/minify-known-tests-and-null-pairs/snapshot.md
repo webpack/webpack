@@ -277,11 +277,11 @@ function k1(c){if(c){if([])a();else b()}else b()}function k2(c){if(c){if(x(),[])
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function k1(n){n?a():b()}function k2(n){n?(x(),a()):b()}function k3(){({}).p=a()}function k4(){a()}function k5(){x(),a()}function n1(n){return n==null}function n2(n){return n!=null}function n3(){var n;return(n=g())==null?0:n.p}function n4(n){return c()||n==null}function n5(n){return(n.p=g())===null||n===void 0}function n6(n){return(n+=g())===null||n===void 0}function n7(n,e){return n===null||e===void 0}function e1(n,e){if(n){if(e)a()}else b()}function e2(n,t){if(n){while(x())if(t)a()}else e()}function e3(n,t){n?t||t()?a():b():e()}
+function k1(n){n?a():b()}function k2(n){n?(x(),a()):b()}function k3(){({}).p=a()}function k4(){a()}function k5(){x(),a()}function n1(n){return n==null}function n2(n){return n!=null}function n3(){var n;return(n=g())==null?0:n.p}function n4(n){return c()||n==null}function n5(n){return(n.p=g())===null||n===void 0}function n6(n){return(n+=g())===null||n===void 0}function n7(n,e){return n===null||e===void 0}function e1(n,e){if(n){if(e)a()}else b()}function e2(n,t){if(n){for(;x();)if(t)a()}else e()}function e3(n,t){n?t||t()?a():b():e()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function k1(c){c?a():b()}function k2(c){c?(x(),a()):b()}function k3(){({}).p=a()}function k4(){a()}function k5(){x(),a()}function n1(t){return t==null}function n2(t){return t!=null}function n3(){var t;return(t=g())==null?0:t.p}function n4(t){return c()||t==null}function n5(t){return(t.p=g())===null||t===void 0}function n6(t){return(t+=g())===null||t===void 0}function n7(t,u){return t===null||u===void 0}function e1(c,d){if(c){if(d)a()}else b()}function e2(c,d){if(c){while(x())if(d)a()}else e()}function e3(c,d){c?d||d()?a():b():e()}
+function k1(c){c?a():b()}function k2(c){c?(x(),a()):b()}function k3(){({}).p=a()}function k4(){a()}function k5(){x(),a()}function n1(t){return t==null}function n2(t){return t!=null}function n3(){var t;return(t=g())==null?0:t.p}function n4(t){return c()||t==null}function n5(t){return(t.p=g())===null||t===void 0}function n6(t){return(t+=g())===null||t===void 0}function n7(t,u){return t===null||u===void 0}function e1(c,d){if(c){if(d)a()}else b()}function e2(c,d){if(c){for(;x();)if(d)a()}else e()}function e3(c,d){c?d||d()?a():b():e()}
 ```

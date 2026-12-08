@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "t){e.push(arguments.length)}(1),e.push(t.length),console.log",
+		"contains": "if(a)b;a++/2,++/re/.lastIndex;",
 		"presets": [
 			"default"
 		],

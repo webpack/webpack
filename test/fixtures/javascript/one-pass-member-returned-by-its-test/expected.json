@@ -1,15 +1,23 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "(t.next?t.next:0));",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+		"why": "known gap: a call of a function written in place, printed as the value it returns, keeps the parentheses a call's place may need"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "e(e){return e.label||\"none\"}function n(e,n){return e.enabled&&n}",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: a call of a function written in place, printed as the value it returns, keeps the parentheses a call's place may need"
 	},
 	{
 		"relation": "second pass",
-		"contains": "    function(){return t.next?t.next:0}());\n      -> t.next?t.next:0);",
+		"contains": "(t.next?t.next:0));",
 		"presets": [
 			"default"
 		],

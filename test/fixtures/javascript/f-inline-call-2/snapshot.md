@@ -211,5 +211,5 @@ function a(){return function(v){return function(){return v}}("x")()}function b()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(){return"x"}function b(){return 1}function c(){return 10}function d(){return function(){return"y"}}function e(){if(p)q();r(),x()}function f(){return(()=>y)()}function g(){return(0,a.b)()}function h(){return(k(),a.b)()}const i=()=>{if(p)q();r()},j=()=>{x(),r(p())};
+function a(){return"x"}function b(){return 1}function c(){return 10}function d(){return function(){return"y"}}function e(){p&&q(),r(),x()}function f(){return(()=>y)()}function g(){return(0,a.b)()}function h(){return(k(),a.b)()}const i=()=>{p&&q(),r()},j=()=>{x(),r(p())};
 ```

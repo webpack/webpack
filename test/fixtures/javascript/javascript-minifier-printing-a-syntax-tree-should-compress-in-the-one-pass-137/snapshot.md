@@ -49,5 +49,5 @@ function f(){function w(){return b()}function a(){return x()}function b(){return
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){function n(){return x()}return n()}
+function f(){return x()}
 ```

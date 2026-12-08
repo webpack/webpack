@@ -111,5 +111,5 @@ throws: Deleting local variable in strict mode (1:81)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=a instanceof b,x=!!a,x=a in b,x=y===!0,x=!(a<b),x=!delete y;while(x)f();x=!y(),x=!(a<b);if(a??!0)b();x=a&&!0;if(a&&b())c();
+x=a instanceof b,x=!!a,x=a in b,x=y===!0,x=!(a<b),x=!delete y;for(;x;)f();x=!y(),x=!(a<b);if(a??!0)b();x=a&&!0,a&&b()&&c();
 ```

@@ -30,5 +30,5 @@ throws: 'with' in strict mode (1:0)
 ## prints {"mode":"minify","compress":{"toplevel":false,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-with(o)if(a!=null)a.b();
+with(o)a!=null&&a.b();
 ```

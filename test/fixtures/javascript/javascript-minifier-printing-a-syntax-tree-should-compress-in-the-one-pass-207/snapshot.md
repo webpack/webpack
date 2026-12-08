@@ -23,5 +23,5 @@ while(a){}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-while(a);
+for(;a;);
 ```

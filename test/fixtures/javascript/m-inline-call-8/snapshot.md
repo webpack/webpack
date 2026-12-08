@@ -80,5 +80,5 @@ function a(){(function f(){if(p)x();y()})();z()}function b(){(function f(){if(p)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(){if(p)x();y(),z()}function b(){!function f(){if(p)f();y()}(),z()}function c(){if(p)x();y(),z()}
+function a(){p&&x(),y(),z()}function b(){!function f(){p&&f(),y()}(),z()}function c(){p&&x(),y(),z()}
 ```

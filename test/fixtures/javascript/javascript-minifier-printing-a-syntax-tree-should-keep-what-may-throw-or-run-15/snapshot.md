@@ -27,3 +27,9 @@ Program[0,39] sourceType="module"
 ```
 Infinity=0;if(!(1<Infinity))t();
 ```
+
+## prints {"mode":"minify","compress":{},"mangle":{}}: code
+
+```
+Infinity=0,!(1<Infinity)&&t();
+```

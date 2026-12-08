@@ -139,11 +139,11 @@ var log=[];function note(value){log.push(value);return value}function run(){note
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function note(value){return log.push(value),value}function run(){return note("a"),note("b"),note("c"),function(){if(log.length)note("d");for(var i=0;i<2;i++)note(i)}(),note("e")}for(run(),run(),note("f"),note("g");;){note("h"),note("i");break}console.log(log.join());
+var log=[];function note(value){return log.push(value),value}function run(){return note("a"),note("b"),note("c"),function(){log.length&&note("d");for(var i=0;i<2;i++)note(i)}(),note("e")}for(run(),run(),note("f"),note("g");;){note("h"),note("i");break}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function note(value){return log.push(value),value}function run(){return note("a"),note("b"),note("c"),function(){if(log.length)note("d");for(var i=0;i<2;i++)note(i)}(),note("e")}for(run(),run(),note("f"),note("g");;){note("h"),note("i");break}console.log(log.join());
+var log=[];function note(value){return log.push(value),value}function run(){return note("a"),note("b"),note("c"),function(){log.length&&note("d");for(var i=0;i<2;i++)note(i)}(),note("e")}for(run(),run(),note("f"),note("g");;){note("h"),note("i");break}console.log(log.join());
 ```

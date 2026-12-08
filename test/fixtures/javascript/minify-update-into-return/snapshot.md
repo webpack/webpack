@@ -63,5 +63,5 @@ function path(dir,type,minified){var result=dir+"/";if(!minified)result+="min";r
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function path(dir,type,minified){var result=dir+"/";if(!minified)result+="min";return result+="."+(type||"css")}console.log(path("a","js",!1),path("b","",!0));
+function path(dir,type,minified){var result=dir+"/";return minified||(result+="min"),result+="."+(type||"css")}console.log(path("a","js",!1),path("b","",!0));
 ```

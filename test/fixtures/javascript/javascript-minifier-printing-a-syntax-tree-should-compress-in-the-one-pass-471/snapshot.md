@@ -55,5 +55,5 @@ if(n?1:1)f();while(n?x:x);do{}while(n?x:x);switch(n?x:x){case 1:f();break;case 2
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-n,f();while(n,x);do{}while(n,x);switch(n,x){case 1:f();break;case 2:g()}
+for(n,f();n,x;);do{}while(n,x);switch(n,x){case 1:f();break;case 2:g()}
 ```

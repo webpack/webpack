@@ -96,7 +96,7 @@ const first=(a,b)=>a+"!";const both=function(a,b){return a+b};const counted=func
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let counted=function(){return arguments.length};function run(value){return[((a,b)=>a+"!")(value),value+"b",counted(1,2),value*2]}console.log(run("x")),console.log(run(1));
+let counted=function(){return arguments.length};function run(value){return[(a=>a+"!")(value),value+"b",counted(1,2),value*2]}console.log(run("x")),console.log(run(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

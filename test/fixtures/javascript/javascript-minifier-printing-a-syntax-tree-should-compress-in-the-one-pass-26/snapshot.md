@@ -117,5 +117,5 @@ function f(e,t,s){var i;i=e.indexOf("x",t);if(i===-1||i>s)return 1;let n=g(e);r(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(i,e,n){var t=i.indexOf("x",e);if(t===-1||t>n)return 1;g(i),r(),t=2;while(t)t--;var a=h();q+=a;var u=h();w(u),w=1;return[h(),2]}function r(){}var q,w;
+function f(i,e,n){var t=i.indexOf("x",e);if(t===-1||t>n)return 1;for(g(i),r(),t=2;t;)t--;var a=h();q+=a;var u=h();w(u),w=1;return[h(),2]}function r(){}var q,w;
 ```

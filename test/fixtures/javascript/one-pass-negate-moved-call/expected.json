@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";(function(){!function(o){if(!o.x)console.log(o)}(\"Hello Wor",
+		"contains": ";(function(){!function(o){o.x||console.log(o)}(\"Hello World!\")})",
 		"presets": [
 			"default"
 		],

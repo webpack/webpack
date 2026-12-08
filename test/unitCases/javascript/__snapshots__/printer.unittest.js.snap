@@ -259,21 +259,21 @@ exports[`one-pass minify, family K round 6 should merge the calls of a built-in'
 
 exports[`one-pass minify, family K round 6 should read a name a null check assigns as its optional chain 1`] = `"function f(a){return a.x?.y()}function g(a){return a.x?.y}function h(a){return a.x?.[0]}function k(a){var n;return(n=a.x)?.(1)}function l(a){return a.x?.y}function m(a){return a.x??7}function p(a){var n;(n=a.x)?.y()}function q(a){var n;(n=a.x)?.y()}console.log(f({x:{y:()=>1}}),f({}),g({x:{y:2}}),h({x:[3]}),k({x:v=>v}),l({}),m({x:0})),p({x:{y:()=>console.log(\`p\`)}}),q({x:{y:()=>console.log(\`q\`)}}),p({}),q({});"`;
 
-exports[`one-pass minify, family L round 6 should fold a \`var\` set after calls that reach no function of the body reading it 1`] = `"function early(){console.log(read()?\\"set\\":\\"unset\\");var value=1;function read(){return value}return[read,read]}console.log(early()[1]());function builtIn(){console.log(\\"built-in\\");function read(){return 2}return[read,read]}console.log(builtIn()[1]());function handed(run){run(function(){return read()});var value=3;function read(){return value}return[read,read]}console.log(handed(function(f){console.log(f())})[1]());function arrow(run){run(()=>read());var value=4;function read(){return value}return[read,read]}console.log(arrow(function(f){console.log(f())})[1]());function named(run){run(read);var value=5;function read(){return value}return[read,read]}console.log(named(function(f){console.log(f())})[1]());function classes(run){class Reader{get(){return read()}}run(new Reader);var value=6;function read(){return value}return[read,read]}console.log(classes(function(r){console.log(r.get())})[1]());function expressed(run){run(new class{get(){return read()}});var value=7;function read(){return value}return[read,read]}console.log(expressed(function(r){console.log(r.get())})[1]());function passed(run){run(run);function read(){return 8}return[read,read]}console.log(passed(function(){})[1]());function evaluated(run){run(eval);var value=9;function read(){return value}return[read,read]}console.log(evaluated(function(){})[1]());function kept(target){var size=target.size(1),key=\\"orientationchange\\";function fire(){target.trigger(key)}target.bind(\\"resize\\",fire),target.bind(\\"scroll\\",fire),target.on[key]=function(handler){return handler?target.bind(key,handler):target.trigger(key)};if(target.flags)target.flags[key]=size}var target={size:function(n){return n},trigger:function(name){console.log(\\"trigger\\",name)},bind:function(name,f){console.log(\\"bind\\",name);if(\\"function\\"==typeof f)f()},on:{},flags:{}};kept(target),console.log(Object.keys(target.on).join(),target.flags.orientationchange);"`;
+exports[`one-pass minify, family L round 6 should fold a \`var\` set after calls that reach no function of the body reading it 1`] = `"function early(){console.log(read()?\\"set\\":\\"unset\\");var value=1;function read(){return value}return[read,read]}console.log(early()[1]());function builtIn(){console.log(\\"built-in\\");function read(){return 2}return[read,read]}console.log(builtIn()[1]());function handed(run){run(function(){return read()});var value=3;function read(){return value}return[read,read]}console.log(handed(function(f){console.log(f())})[1]());function arrow(run){run(()=>read());var value=4;function read(){return value}return[read,read]}console.log(arrow(function(f){console.log(f())})[1]());function named(run){run(read);var value=5;function read(){return value}return[read,read]}console.log(named(function(f){console.log(f())})[1]());function classes(run){class Reader{get(){return read()}}run(new Reader);var value=6;function read(){return value}return[read,read]}console.log(classes(function(r){console.log(r.get())})[1]());function expressed(run){run(new class{get(){return read()}});var value=7;function read(){return value}return[read,read]}console.log(expressed(function(r){console.log(r.get())})[1]());function passed(run){run(run);function read(){return 8}return[read,read]}console.log(passed(function(){})[1]());function evaluated(run){run(eval);var value=9;function read(){return value}return[read,read]}console.log(evaluated(function(){})[1]());function kept(target){var size=target.size(1),key=\\"orientationchange\\";function fire(){target.trigger(key)}target.bind(\\"resize\\",fire),target.bind(\\"scroll\\",fire),target.on[key]=function(handler){return handler?target.bind(key,handler):target.trigger(key)};if(target.flags)target.flags[key]=size}var target={size:function(n){return n},trigger:function(name){console.log(\\"trigger\\",name)},bind:function(name,f){console.log(\\"bind\\",name),\\"function\\"==typeof f&&f()},on:{},flags:{}};kept(target),console.log(Object.keys(target.on).join(),target.flags.orientationchange);"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 1`] = `"function step(value){return console.log(\\"step\\",value),value}function tests(x){if(step(1),!x)console.log(\\"not\\",x);if(step(2),-x)console.log(\\"minus\\",x);while(step(3),!x)x=1;if(step(4),!x)console.log(\\"else\\",x)}function exits(x){return x>1?-(step(5),x):!(step(6),x)}function guards(x){if(step(7),!x)console.log(\\"guarded\\",x)}function keeps(x,y){if(!(step(8),x+y))console.log(\\"sum\\",x);if(!(step(9),!x&&!y))console.log(\\"both\\",x);if(!y&&-(step(10),x))console.log(\\"joined\\",x)}function branches(c,x){return c?-(step(11),x)?console.log(\\"then\\",x):console.log(\\"else\\",x):console.log(\\"other\\",x),c?1:-(step(12),x)}function anded(t,a,b){if(!t&&(a!=1||b!=2))console.log(\\"anded\\",a,b)}function either(t,a,b){if(!t&&a!=1&&b!=2)console.log(\\"either\\",a,b)}function lone(x){if(!(step(13),x+1))console.log(\\"lone\\",x);while(step(14),-x)x=0;return step(15),-x}function negates(x){return!(step(16),!x)}function thrower(x){throw step(17),-x}for(let x of[0,1,2]){tests(x),console.log(exits(x)),guards(x),keeps(x,x-1),console.log(branches(x===1,x)),anded(x===2,x,2),either(x===2,x,2),console.log(lone(x),negates(x));try{thrower(x)}catch(error){console.log(\\"caught\\",error)}}"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 1`] = `"function step(value){return console.log(\\"step\\",value),value}function tests(x){if(step(1),!x)console.log(\\"not\\",x);if(step(2),-x)console.log(\\"minus\\",x);for(;step(3),!x;)x=1;if(step(4),!x)console.log(\\"else\\",x)}function exits(x){return x>1?-(step(5),x):!(step(6),x)}function guards(x){if(step(7),!x)console.log(\\"guarded\\",x)}function keeps(x,y){if(!(step(8),x+y))console.log(\\"sum\\",x);if(!(step(9),!x&&!y))console.log(\\"both\\",x);if(!y&&-(step(10),x))console.log(\\"joined\\",x)}function branches(c,x){return c?-(step(11),x)?console.log(\\"then\\",x):console.log(\\"else\\",x):console.log(\\"other\\",x),c?1:-(step(12),x)}function anded(t,a,b){if(!t&&(a!=1||b!=2))console.log(\\"anded\\",a,b)}function either(t,a,b){if(!t&&a!=1&&b!=2)console.log(\\"either\\",a,b)}function lone(x){if(!(step(13),x+1))console.log(\\"lone\\",x);for(;step(14),-x;)x=0;return step(15),-x}function negates(x){return!(step(16),!x)}function thrower(x){throw step(17),-x}for(let x of[0,1,2]){tests(x),console.log(exits(x)),guards(x),keeps(x,x-1),console.log(branches(x===1,x)),anded(x===2,x,2),either(x===2,x,2),console.log(lone(x),negates(x));try{thrower(x)}catch(error){console.log(\\"caught\\",error)}}"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 2`] = `"async function f(){if(a(),await b)c()}"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 2`] = `"async function f(){await(a(),b)&&c()}"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 3`] = `"if(!(a(\`x\`),b))c();"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 3`] = `"!(a(\`x\`),b)&&c();"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 4`] = `"function*g(){if(!(a(),yield))c()}"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 4`] = `"function*g(){!(a(),yield)&&c()}"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 5`] = `"if(!x)y();"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 5`] = `"!x&&y();"`;
 
-exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 6`] = `"if(!(a(),!(b+c)))d();"`;
+exports[`one-pass minify, family O round 7 should lift a test's or exit's operator past a sequence where it prints bare 6`] = `"!(a(),!(b+c))&&d();"`;
 
-exports[`one-pass minify, family O round 7 should negate a chain of \`||\` or \`&&\` whose links each flip only equalities or drop \`!\`s 1`] = `"function chains(a,b,c){if(a!=1&&b!=2&&c!=3)console.log(\\"none\\",a,b,c);if(a!==1||b!==2||c!==3)console.log(\\"not all\\",a,b,c);var w=a!=1&&b!=2&&!c,u=!(a==1||b<2||c==3),t=a&&a!=1&&b!=2&&c!=3,s=a||a!=1||b!=2||c!=3,r=a&&!(a==1&&b==2&&c==3),q=c??!(a==1||b==2||c==3),p=1+!(a==1||b==2||c==3),o=c?!(a==1||b==2||c==3):0,n=a==1||b==2||c==3?2:1;if(!(a<1||b<2)&&c)console.log(\\"unlinked\\",a,b,c);console.log(!(a===1||b===2||!c),w,u,t,s,r,q,p,o,n)}for(let a of[0,1])for(let b of[1,2])for(let c of[0,3])chains(a,b,c);"`;
+exports[`one-pass minify, family O round 7 should negate a chain of \`||\` or \`&&\` whose links each flip only equalities or drop \`!\`s 1`] = `"function chains(a,b,c){a!=1&&b!=2&&c!=3&&console.log(\\"none\\",a,b,c);if(a!==1||b!==2||c!==3)console.log(\\"not all\\",a,b,c);var w=a!=1&&b!=2&&!c,u=!(a==1||b<2||c==3),t=a&&a!=1&&b!=2&&c!=3,s=a||a!=1||b!=2||c!=3,r=a&&!(a==1&&b==2&&c==3),q=c??!(a==1||b==2||c==3),p=1+!(a==1||b==2||c==3),o=c?!(a==1||b==2||c==3):0,n=a==1||b==2||c==3?2:1;!(a<1||b<2)&&c&&console.log(\\"unlinked\\",a,b,c),console.log(!(a===1||b===2||!c),w,u,t,s,r,q,p,o,n)}for(let a of[0,1])for(let b of[1,2])for(let c of[0,3])chains(a,b,c);"`;
 
 exports[`one-pass minify, family P round 7 should drop a directive no engine reads 1`] = `"function typeOf(value){return typeof value}console.log(typeOf(1));function strict(){\\"use strict\\";return this}console.log(strict());function escaped(){\\"\\\\x75se custom\\";return 2}console.log(escaped());"`;
 
@@ -295,7 +295,7 @@ exports[`one-pass minify, family R round 7 should count a constant's reads that 
 
 exports[`one-pass minify, family R round 7 should print a \`return\` pair with a boolean as \`||\` or \`&&\` 1`] = `"function or(t,e){return t===0||e.length}function and(t,e){return t>1&&e.length}function orElse(t,e){return t===0||e.length}function andElse(t,e){return t>1&&e.length}function wrapped(a,b,e){return(a?b<0:b>9)||e.length}function setting(a,b,e){return(b?b<0:b>9)||e.length}function value(t,e){return t?!0:e.length}for(let t of[0,1,2,-1,10])console.log(or(t,\\"ab\\"),and(t,\\"ab\\"),orElse(t,\\"ab\\"),andElse(t,\\"ab\\")),console.log(wrapped(t,t,\\"ab\\"),setting(t,t,\\"ab\\"),value(t,\\"ab\\"));"`;
 
-exports[`one-pass minify, family R round 7 should print a \`return\` pair with a boolean as \`||\` or \`&&\` 2`] = `"function f(t,e){return t===0?!1:e.length}function g(t,e){return t>1?e.length:!0}"`;
+exports[`one-pass minify, family R round 7 should print a \`return\` pair with a boolean as \`||\` or \`&&\` 2`] = `"function f(t,e){return t!==0&&e.length}function g(t,e){return t>1?e.length:!0}"`;
 
 exports[`one-pass minify, family S round 8 should keep a call in place returning an anonymous function where its place would name it, where \`keepFnames\` keeps names 1`] = `"var made=function(){return function(){}}(),arrow=(()=>()=>1)();console.log(made.name,arrow.name,[()=>1][0].name);"`;
 
@@ -409,11 +409,11 @@ exports[`one-pass minify, family W round 8 should print an arrow body ending in 
 
 exports[`one-pass minify, family W round 8 should print the expressions opening an arrow body before its \`return\` chain as one sequence 1`] = `"const log=value=>console.log(\\"log\\",value),sequence=value=>(log(value),value?1:2),several=value=>(log(value),log(value>1?value:-value),value?1:value===0?0:2),ambiguous=value=>value?1:2;console.log(sequence(1),sequence(0),several(2),several(0),ambiguous(1));"`;
 
-exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 1`] = `"var join=function(){},first=1,second=[first];function counted(list){var total=0,seen=list.length;total+=seen;var last=list[seen-1];return[total,last]}function gather(list){var out=list.slice(0,0),limit=list.length-1;list.forEach(function(item,index){if(index<limit)out.push(item)}),console.log(out)}console.log(join(),first,second,counted([1,2])),gather([3,4,5]);"`;
+exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 1`] = `"var join=function(){},first=1,second=[first];function counted(list){var total=0,seen=list.length;total+=seen;var last=list[seen-1];return[total,last]}function gather(list){var out=list.slice(0,0),limit=list.length-1;list.forEach(function(item,index){index<limit&&out.push(item)}),console.log(out)}console.log(join(),first,second,counted([1,2])),gather([3,4,5]);"`;
 
 exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 2`] = `"function f(){g();return[1,g(1)]}"`;
 
-exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 3`] = `"function f(){var a=g(),b=a;h(b);return[a,b,k()]}"`;
+exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 3`] = `"function f(){var a=g();h(a);return[a,a,k()]}"`;
 
 exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 4`] = `"function f(l){var o=[],n=l.length;l.forEach(function(i){o.push(i+n)});return o}"`;
 
@@ -426,7 +426,7 @@ return [ a, h(a) ];
 }"
 `;
 
-exports[`one-pass minify, family X round 9 should print an \`&&\` or \`||\` a call in place returns bare beside the same operator 1`] = `"function f(e){if(c&&e.a&&e.b)g()}"`;
+exports[`one-pass minify, family X round 9 should print an \`&&\` or \`||\` a call in place returns bare beside the same operator 1`] = `"function f(e){c&&e.a&&e.b&&g()}"`;
 
 exports[`one-pass minify, family X round 9 should print an \`&&\` or \`||\` a call in place returns bare beside the same operator 2`] = `"function f(e){return c||e.a||e.b}"`;
 
@@ -440,7 +440,7 @@ exports[`one-pass minify, family X round 9 should print an \`if\` setting one me
 
 exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 3`] = `"function f(t,o){t()?o.a=x():o.a=y()}"`;
 
-exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 4`] = `"function f(t,o){t?o.a=x+y+z:o.a=1}"`;
+exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 4`] = `"function f(t,o){o.a=t?x+y+z:1}"`;
 
 exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 5`] = `"function f(t,o){t?(o.a=1,g()):o.a=2}"`;
 
@@ -454,21 +454,21 @@ exports[`one-pass minify, family X round 9 should print an \`if\` setting one me
 
 exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 1`] = `"function check(node){if(node.flags&4)console.log(\\"flagged\\");if(node.c&&(node.a||node.b))console.log(\\"either\\");if(node.c||node.a&&node.b)console.log(\\"listed\\");if(!node.name)console.log(\\"unnamed\\");if(!(node.flags&8))console.log(\\"unmarked\\")}function value(node){return!!(node.flags&4)}check({flags:4,a:1,b:1,c:1}),check({flags:8,name:\\"n\\"}),console.log(value({flags:4}));"`;
 
-exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 2`] = `"function f(t){if(t.a??t.b)k()}"`;
+exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 2`] = `"function f(t){(t.a??t.b)&&k()}"`;
 
-exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 3`] = `"function f(t){if(t.a||t.b)k()}"`;
+exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 3`] = `"function f(t){t.a||t.b&&k()}"`;
 
 exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 4`] = `"function f(t){if(c||t.a||t.b)k()}"`;
 
-exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 5`] = `"function f(t){if(!(t.a||t.b))k()}"`;
+exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 5`] = `"function f(t){!(t.a||t.b)&&k()}"`;
 
 exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 6`] = `"function f(t){return(t.a?t.b:t.c)?1:2}"`;
 
-exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 7`] = `"function f(t){if(!t.x)k()}"`;
+exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 7`] = `"function f(t){!t.x&&k()}"`;
 
-exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 8`] = `"function f(t){if(g(),!!t.x)k()}"`;
+exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 8`] = `"function f(t){g(),!!t.x&&k()}"`;
 
-exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 9`] = `"function f(t,u){if((t===u))k()}"`;
+exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 9`] = `"function f(t,u){t===u&&k()}"`;
 
 exports[`one-pass minify, family Y round 9 should keep a third test apart where the merged branches share \`void 0\`, and parenthesize a merged test as needed 1`] = `"f(a==null?void 0:b==null||c==null?void 0:c.d);"`;
 

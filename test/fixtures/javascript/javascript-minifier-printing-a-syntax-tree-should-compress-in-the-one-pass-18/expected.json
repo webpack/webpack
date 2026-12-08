@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "[n.t==r,r,200,200..x,1,{C:1},\"d\",Error(\"e\"),new Map]}(functi",
+		"contains": "if(n)h(2,2);[n.t==r,r,200,200..x,1,{C:1},\"d\",Error(\"e\"),new Map]",
 		"presets": [
 			"default"
 		],

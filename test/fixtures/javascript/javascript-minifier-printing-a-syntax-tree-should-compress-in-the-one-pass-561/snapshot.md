@@ -48,5 +48,5 @@ throws: Unexpected token (1:25)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-for(;a&&!x;){function f(){}}for(;a&&!x;){y(),z()}/*! c */l:while(0)f();
+for(;a&&!x;){function f(){}}for(;a&&!x;){y(),z()}/*! c */l:for(;0;)f();
 ```

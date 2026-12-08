@@ -47,5 +47,5 @@ function f(t){t.e=a;function c(){h();return g(1)}function a(){return c()}return 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){n.e=t;function t(){return h(),g(1)}return n}
+function f(n){return n.e=function(){return h(),g(1)},n}
 ```

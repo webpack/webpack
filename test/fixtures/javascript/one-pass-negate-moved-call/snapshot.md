@@ -164,11 +164,11 @@ var o={a:"PASS"};(function(){function f(){var x=o;console.log(x.a)}f()})();(func
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={a:"PASS"};console.log(o.a),!function(){var{a:x}=o;console.log(x)}(),console.log("after"),o.a?console.log("truthy"):console.log("falsy"),function(){function named(){console.log(named.name)}named()}();(function(){!function(A){if(!A.x)console.log(A)}("Hello World!")})();
+var o={a:"PASS"};console.log(o.a),!function(){var{a:x}=o;console.log(x)}(),console.log("after"),o.a?console.log("truthy"):console.log("falsy"),function(){function named(){console.log(named.name)}named()}();(function(){!function(A){A.x||console.log(A)}("Hello World!")})();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={a:"PASS"};console.log(o.a),!function(){var{a:x}=o;console.log(x)}(),console.log("after"),o.a?console.log("truthy"):console.log("falsy"),function(){function named(){console.log(named.name)}named()}(),print("Hello World!");function print(A){if(!A.x)console.log(A)}
+var o={a:"PASS"};console.log(o.a),!function(){var{a:x}=o;console.log(x)}(),console.log("after"),o.a?console.log("truthy"):console.log("falsy"),function(){function named(){console.log(named.name)}named()}(),print("Hello World!");function print(A){A.x||console.log(A)}
 ```

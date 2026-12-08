@@ -67,5 +67,5 @@ Program[0,119] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-!function(){var a="[^\\.]",r="(W)".replace("W",a);g(RegExp("^"+r+n+"$"),a,"\\.")}();
+!function(){var a="[^\\.]";g(RegExp("^"+"(W)".replace("W",a)+n+"$"),a,"\\.")}();
 ```

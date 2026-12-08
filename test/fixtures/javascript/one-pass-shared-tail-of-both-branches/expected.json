@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    \"function\"==typeof Symbol&&\"symbol\"==typeof Symbol.iterator?e.helper=l\n      -> e.helper=\"function\"==typeof Symbol&&\"symbol\"==typeof Symbol.iterator?",
+		"contains": "\"function\"==typeof Symbol&&\"symbol\"==typeof Symbol.iterator?l=fu",
 		"presets": [
 			"default"
 		],

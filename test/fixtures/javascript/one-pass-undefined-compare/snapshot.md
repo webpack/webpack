@@ -178,11 +178,11 @@ var log=[];function f(v){log.push(v);return v}const leak=()=>{};function scan(){
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];console.log("PASS"),console.log(function(a){let c;a();return[c===void 0,c!==null,c==null]}(function(){}).join()),console.log(!0),console.log(function(){var c=void 0;return c=1,c===void 0}()),console.log(function(x){}((log.push(2),2))===void 0,log.join());
+var log=[];console.log("PASS"),console.log(function(a){let c;a();return[c===void 0,c!==null,c==null]}(function(){}).join()),console.log(!0),console.log(function(){var c=void 0;return c=1,c===void 0}()),console.log(function(){}((log.push(2),2))===void 0,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function f(v){return log.push(v),v}const leak=()=>{};function scan(){return leak()===123?"FAIL":"PASS"}console.log(scan());function unset(a){let c;a();return[c===void 0,c!==null,c==null]}console.log(unset(function(){}).join());function moved(){return!0}console.log(moved());function written(){var c=void 0;return c=1,c===void 0}console.log(written());function passed(){return function(x){}(f(2))===void 0}console.log(passed(),log.join());
+var log=[];function f(v){return log.push(v),v}const leak=()=>{};function scan(){return leak()===123?"FAIL":"PASS"}console.log(scan());function unset(a){let c;a();return[c===void 0,c!==null,c==null]}console.log(unset(function(){}).join());function moved(){return!0}console.log(moved());function written(){var c=void 0;return c=1,c===void 0}console.log(written());function passed(){return function(){}(f(2))===void 0}console.log(passed(),log.join());
 ```

@@ -162,7 +162,7 @@ function counts(value,callback){var value=0;callback&&callback(value);return val
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(value,callback){value=0;return value++}());function branches(value){if(value>0)value=value*2;else value=-value;return value}console.log(branches(2),branches(-3)),console.log(function(value,read=()=>value){var value=2;return[value,read()].join()}(1)),console.log(function(value){value=2;return arguments[0]}(1)),console.log(function(value){var other=value+1,value=other*2;return[value,other,value].join()}(1));
+console.log(function(value){value=0;return value++}());function branches(value){if(value>0)value=value*2;else value=-value;return value}console.log(branches(2),branches(-3)),console.log(function(value,read=()=>value){var value=2;return[value,read()].join()}(1)),console.log(function(value){value=2;return arguments[0]}(1)),console.log(function(value){var other=value+1,value=other*2;return[value,other,value].join()}(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

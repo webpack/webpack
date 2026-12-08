@@ -32,5 +32,5 @@ function f(){l:while(a){x();continue l}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){while(a)x()}
+function f(){for(;a;)x()}
 ```

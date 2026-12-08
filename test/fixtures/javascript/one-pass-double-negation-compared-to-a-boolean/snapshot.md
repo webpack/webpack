@@ -137,11 +137,11 @@ var log=[];function same(value){return!!value===true}function loose(value){retur
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function same(value){return!!value}function loose(value){return!!value}function opposite(value){return!value}function tested(value){if(value)log.push("truthy");if(!value.length)log.push("empty")}function grouped(a,b){if(!!(a||b)===!0)log.push("either")}tested(""),tested([1]),grouped(0,1),console.log(same(0),same("a"),loose(1),opposite(null),opposite({}),log);
+var log=[];function same(value){return!!value}function loose(value){return!!value}function opposite(value){return!value}function tested(value){value&&log.push("truthy"),!value.length&&log.push("empty")}function grouped(a,b){!!(a||b)===!0&&log.push("either")}tested(""),tested([1]),grouped(0,1),console.log(same(0),same("a"),loose(1),opposite(null),opposite({}),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function same(e){return!!e}function loose(e){return!!e}function opposite(e){return!e}function tested(e){if(e)log.push("truthy");if(!e.length)log.push("empty")}function grouped(e,u){if(!!(e||u)===!0)log.push("either")}tested(""),tested([1]),grouped(0,1),console.log(same(0),same("a"),loose(1),opposite(null),opposite({}),log);
+var log=[];function same(e){return!!e}function loose(e){return!!e}function opposite(e){return!e}function tested(e){e&&log.push("truthy"),!e.length&&log.push("empty")}function grouped(e,u){!!(e||u)===!0&&log.push("either")}tested(""),tested([1]),grouped(0,1),console.log(same(0),same("a"),loose(1),opposite(null),opposite({}),log);
 ```

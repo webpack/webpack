@@ -34,5 +34,5 @@ function f(o,p){var x=p;x.f(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f,x){var n=x;n.f(n)}
+function f(f,x){x.f(x)}
 ```

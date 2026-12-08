@@ -87,7 +87,7 @@ function moved(){return x}function keep(){return x}function read(){return y}var 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(2,2,3);function n(){return 4}console.log(n(),n());function e(){return 1}console.log((e=function(){return 5})());
+console.log(2,2,3);function n(){return 4}console.log(n(),n()),console.log(function(){return 5}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -99,11 +99,11 @@ function moved(){return x}function keep(){return x}function read(){return y}var 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-function moved(){return 2}function keep(){return 2}function read(){return 3}console.log(moved(),keep(),read());function twice(){return 4}console.log(twice(),twice());function written(){return 1}console.log((written=function(){return 5})());
+function moved(){return 2}function keep(){return 2}function read(){return 3}console.log(moved(),keep(),read());function twice(){return 4}console.log(twice(),twice()),console.log(function(){return 5}());
 ```
 
 ## prints {"mode":"minify","compress":{"top_retain":"y,keep","passes":2},"mangle":false}: code
 
 ```
-function keep(){return 2}var y=3;console.log(2,keep(),y);function twice(){return 4}console.log(twice(),twice());function written(){return 1}console.log((written=function(){return 5})());
+function keep(){return 2}var y=3;console.log(2,keep(),y);function twice(){return 4}console.log(twice(),twice()),console.log(function(){return 5}());
 ```

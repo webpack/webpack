@@ -28,5 +28,5 @@ if(0!==(x&4))g();
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-if(x&4)g();
+x&4&&g();
 ```

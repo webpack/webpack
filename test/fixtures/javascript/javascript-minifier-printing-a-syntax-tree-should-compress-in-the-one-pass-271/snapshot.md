@@ -31,5 +31,5 @@ function f(a){if(a)return;while(a)g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){if(!a)while(a)g()}
+function f(a){if(!a)for(;a;)g()}
 ```

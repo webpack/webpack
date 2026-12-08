@@ -86,5 +86,5 @@ export class A extends B{constructor(){super();foo();this}}export class C extend
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
 
 ```
-export class A extends B{constructor(){super(),foo()}}export class C extends B{constructor(){super(),this.a=1}}export class D extends B{constructor(){this,super()}}export class E extends B{constructor(){if(x)super();this}}
+export class A extends B{constructor(){super(),foo()}}export class C extends B{constructor(){super(),this.a=1}}export class D extends B{constructor(){this,super()}}export class E extends B{constructor(){x&&super(),this}}
 ```

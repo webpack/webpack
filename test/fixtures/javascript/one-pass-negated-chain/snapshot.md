@@ -222,11 +222,11 @@ var n=0;(function(){for(var key in{a:1})n++;return function(k){console.log("call
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var n=0;!function(){for(var key in{a:1})n++;return function(k){console.log("called",k,n)}}()(5),function(){for(var key in{a:1})n++;return{get x(){return console.log("getter"),1}}}().x,function(){for(var key in{a:1})n++;return[function(){console.log("element")}]}()[0](),function(){for(var key in{a:1})n++;return{m:function(){console.log("method",this.v)},v:7}}().m();if(n)(function(){console.log("if")})();(function(){for(var key in{a:1})n++;return console.log}).call(0)("call");(function(){for(var key in{a:1})n++;return function(){console.log("optional")}})()?.();console.log(n);
+var n=0;!function(){for(var key in{a:1})n++;return function(k){console.log("called",k,n)}}()(5),function(){for(var key in{a:1})n++;return{get x(){return console.log("getter"),1}}}().x,function(){for(var key in{a:1})n++;return[function(){console.log("element")}]}()[0](),function(){for(var key in{a:1})n++;return{m:function(){console.log("method",this.v)},v:7}}().m(),n&&(function(){console.log("if")})(),function(){for(var key in{a:1})n++;return console.log}.call(0)("call"),function(){for(var key in{a:1})n++;return function(){console.log("optional")}}()?.(),console.log(n);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var n=0;!function(){for(var key in{a:1})n++;return function(k){console.log("called",k,n)}}()(5),function(){for(var key in{a:1})n++;return{get x(){return console.log("getter"),1}}}().x,function(){for(var key in{a:1})n++;return[function(){console.log("element")}]}()[0](),function(){for(var key in{a:1})n++;return{m:function(){console.log("method",this.v)},v:7}}().m();if(n)(function(){console.log("if")})();(function(){for(var key in{a:1})n++;return console.log}).call(0)("call");(function(){for(var key in{a:1})n++;return function(){console.log("optional")}})()?.();console.log(n);
+var n=0;!function(){for(var key in{a:1})n++;return function(k){console.log("called",k,n)}}()(5),function(){for(var key in{a:1})n++;return{get x(){return console.log("getter"),1}}}().x,function(){for(var key in{a:1})n++;return[function(){console.log("element")}]}()[0](),function(){for(var key in{a:1})n++;return{m:function(){console.log("method",this.v)},v:7}}().m(),n&&(function(){console.log("if")})(),function(){for(var key in{a:1})n++;return console.log}.call(0)("call"),function(){for(var key in{a:1})n++;return function(){console.log("optional")}}()?.(),console.log(n);
 ```

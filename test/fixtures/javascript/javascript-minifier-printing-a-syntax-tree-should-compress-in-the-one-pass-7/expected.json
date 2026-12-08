@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(x){b(),c()}else d();if(x){c(),e()}else d();while(x){b(),c",
+		"contains": "if(x){b(),c()}else d();if(x){c(),e()}else d();for(;x;){b(),c()}",
 		"presets": [
 			"default"
 		],
