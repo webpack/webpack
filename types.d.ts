@@ -4607,7 +4607,7 @@ declare class Compiler {
 	root: Compiler;
 
 	/**
-	 * use `compiler.options.output.path` instead
+	 * use `compiler.root.options.output.path` instead
 	 * @deprecated
 	 */
 	outputPath: string;
