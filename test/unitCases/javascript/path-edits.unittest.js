@@ -2785,3 +2785,40 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 		);
 	});
 });
+
+describe("JavaScript node path edits — a name an edit sets while mangling", () => {
+	/**
+	 * @param {string} suffix the fixture's name after the describe's
+	 * @param {string} from the name to set
+	 * @param {string} to what to set it to
+	 * @param {boolean | object} compress whether and how it compresses
+	 * @returns {string} the printed text
+	 */
+	const renaming = (suffix, from, to, compress) =>
+		/** @type {{ code: string }} */ (
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (named(path, from)) path.setName(to);
+				})
+				.process(
+					fixture(
+						"javascript",
+						`java-script-node-path-edits-a-name-an-edit-sets-while-mangling${suffix}`
+					),
+					{ mode: "minify", sourceType: "script", compress, mangle: {} }
+				)
+		).code;
+
+	it.each([false, {}])(
+		"prints the name a global reference is given (compress %j)",
+		(compress) => {
+			expect(renaming("", "x", "z", compress)).toBe("z();");
+		}
+	);
+
+	it("prints the name every reference of a local is given", () => {
+		expect(renaming("-2", "b", "z", false)).toBe(
+			"(function(a){var z=a;return z})(1);"
+		);
+	});
+});
