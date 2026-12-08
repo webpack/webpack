@@ -4651,6 +4651,15 @@ declare class Compiler {
 	/**
 	 * Returns a compiler watcher.
 	 */
+
+	/**
+	 * Returns a compiler watcher whose build results are read with `for await (const stats of watching)`.
+	 */
+	watch(watchOptions: WatchOptions): Watching;
+
+	/**
+	 * Returns a compiler watcher.
+	 */
 	watch(
 		watchOptions: WatchOptions,
 		handler: CallbackWebpack<Stats, void>
@@ -38761,6 +38770,12 @@ declare abstract class Watching {
 	 * Processes the provided error callback.
 	 */
 	close(callback: (err: null | Error, result?: void) => void): void;
+
+	/**
+	 * Yields the stats of every build; a build error is thrown and closes the watching.
+	 * Leaving the loop (`break`, `return`, a thrown error) closes the watching too.
+	 */
+	[Symbol.asyncIterator](): AsyncIterator<Stats, undefined>;
 }
 
 /**
