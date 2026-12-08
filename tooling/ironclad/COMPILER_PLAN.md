@@ -1,6 +1,6 @@
 # A JavaScript compiler to native code, without a garbage collector
 
-<!-- cspell:ignore Binaryen isize Koka monomorphization monomorphized Perceus Polonius Porffor reborrows TLSF usize vtable Wasmer wasmtime -->
+<!-- cspell:ignore Binaryen bytestring bytestrings isize Koka monomorphization monomorphized Perceus Polonius Porffor reborrows TLSF usize vtable Wasmer wasmtime -->
 
 A plan, by steps. Ironclad's rules become the compiler's borrow checker; what it
 checks today at run time has to be proven before the program runs.
@@ -9,7 +9,9 @@ checks today at run time has to be proven before the program runs.
 
 Compile a typed subset of JavaScript to native code that manages memory the
 way Rust does: every value has one owner, is freed when that owner goes away,
-and sharing is explicit. No tracing garbage collector at run time.
+and sharing is explicit. No tracing garbage collector at run time; only the
+optional [dynamic mode](#two-modes-strict-and-dynamic), for migrations, keeps
+one for the values it boxes.
 
 Like AssemblyScript, the subset requires types and leaves some features out.
 Unlike AssemblyScript, which keeps a garbage collector, memory is managed by
@@ -20,11 +22,33 @@ ownership, with reference counting only where code asks to share.
 first: they are self-contained, already keep their tree in typed arrays, and
 have large fixture and spec suites to compare against.
 
+## Two modes: strict and dynamic
+
+- **Strict, the default:** the typed subset below, ownership checked before the
+  program runs, no collector. Everything in [Steps](#steps) builds this mode.
+- **Dynamic, behind a flag** (`--dynamic`, or `/** @ironclad dynamic */` at the
+  top of a file): JavaScript's own semantics for code that is not typed or not
+  in the subset yet, as Porffor compiles it. It exists for migrations: a whole
+  file, or project, compiles as it is today, then moves to strict one function
+  at a time, guided by a report of what still blocks it.
+  - **Values:** an untyped value is one 64-bit slot, a NaN-boxed number or a
+    tagged pointer; `typeof`, `===`, truthiness and `+` dispatch on the tag.
+  - **Objects:** shapes (hidden classes) with a hash table fallback, so a
+    dynamic object can gain properties.
+  - **Memory:** dynamic values are reference counted with a cycle collector, or
+    live in an arena freed when a run ends; strict values never are.
+  - **Boundary:** a strict value entering dynamic code is boxed; a dynamic value
+    entering strict code is checked against the strict type, and a mismatch
+    throws a `TypeError`, as a failed cast would.
+  - **Cost:** dynamic code is slower and keeps a collector, so the report counts
+    it, and a build can forbid it (`--strict-only`).
+
 ## Principles
 
 1. **Every check is static.** A program the checker accepts never fails an
    ownership rule at run time; ironclad's run-time instrumentation stays only to
-   test the rules against real code.
+   test the rules against real code. Dynamic mode is the exception, by choice,
+   and is checked at run time instead.
 2. **Rust's rules, rustc's codes.** Each rule keeps a case whose `main.rs` rustc
    rejects with the same error codes, as ironclad's cases do today.
 3. **Valid JavaScript stays valid JavaScript.** A program in the subset runs
@@ -119,6 +143,9 @@ objects, getters with side effects on shared data, `globalThis` writes.
      TypeScript's on `lib/`; a disagreement is a bug in one of them.
 4. **Lowering to an intermediate representation:** a control-flow graph of
    basic blocks with explicit moves, copies, borrows and drops, like Rust's MIR.
+   Each expression node carries effect bits (reads memory, writes memory,
+   calls, writes a local), set as the node is built, as Porffor's IR does, so
+   the optimizations know what they may reorder, merge or remove.
 5. **Borrow checker on that graph:** moves, borrows, lifetimes and drops on
    every path (see below).
 6. **Optimizations:** drop elision, reference-count elision for `@shared`
@@ -126,9 +153,15 @@ objects, getters with side effects on shared data, `globalThis` writes.
    keep values on the stack.
 7. **Backend:** WebAssembly first, emitted and optimized with Binaryen; native
    binaries from it through `wasm2c` or an ahead-of-time compiler (wasmtime,
-   Wasmer). See [WebAssembly first](#webassembly-first).
+   Wasmer). See [WebAssembly first](#webassembly-first). A second backend
+   renders the same IR to C, as Porffor does, for native code without a
+   WebAssembly runtime in between.
 8. **Runtime:** an allocator, strings, `Map`/`Set`, panics and unwinding, and
    the small part of Node's API the subset keeps (files, processes, timers).
+   It is written in the subset itself over the memory intrinsics of
+   `memory.js`, as `heap.js` is and as Porffor writes its built-ins, so it runs
+   on Node.js too and is tested like any program. It is precompiled once, and a
+   program links only the functions it calls.
 
 ## WebAssembly first
 
@@ -207,6 +240,11 @@ keep Polonius in mind for the cases NLL rejects.
 - **Arenas:** a `/** @arena */` scope frees everything allocated in it at once,
   the natural fit for webpack's per-`Compilation` data.
 - **Strings:** immutable and reference counted, so a copy costs an increment.
+  A string whose characters all fit in one byte is stored one byte per
+  character (Porffor's bytestring); UTF-16 only when a character needs it.
+  Most of what webpack reads is ASCII, so most strings take half the memory.
+- **Dynamic values:** only in dynamic mode; see
+  [Two modes](#two-modes-strict-and-dynamic).
 
 ## Steps
 
@@ -243,13 +281,37 @@ proves it is done; a phase ends with a milestone that runs.
 
 ### Phase 3: strings and collections
 
-| #   | Size | Step                                                                                                                 | Done when                                                  |
-| --- | ---- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| 3.1 | M    | Strings: UTF-16 in linear memory, counted; `charCodeAt`, `slice`, `indexOf`, `===`, `+`; `switch` on string literals | the parser's identifier and string scanning compiles       |
-| 3.2 | S    | Strings across the JavaScript boundary: copy in and out                                                              | a compiled function takes and returns strings from Node.js |
-| 3.3 | M    | `Array<T>` with `push`, `pop`, indexing, iteration, as owner of its items                                            | array-heavy tests match Node.js                            |
-| 3.4 | M    | `Map` and `Set`, insertion-ordered, keys by value or by identity                                                     | the parser's keyword and option tables compile             |
-| 3.5 | S    | `for…of` over arrays, `Map`, `Set` and strings                                                                       | iteration tests match                                      |
+| #   | Size | Step                                                                                                                                                                                                                               | Done when                                                                                            |
+| --- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 3.1 | M    | Strings in linear memory, counted, one byte per character when every character fits (a bytestring), else UTF-16; `charCodeAt`, `slice`, `indexOf`, `===`, `+`; `switch` on string literals; written in the subset over `memory.js` | the parser's identifier and string scanning compiles                                                 |
+| 3.2 | S    | Strings across the JavaScript boundary: copy in and out                                                                                                                                                                            | a compiled function takes and returns strings from Node.js                                           |
+| 3.3 | M    | `Array<T>` with `push`, `pop`, indexing, iteration, as owner of its items                                                                                                                                                          | array-heavy tests match Node.js                                                                      |
+| 3.4 | M    | `Map` and `Set`, insertion-ordered, keys by value or by identity                                                                                                                                                                   | the parser's keyword and option tables compile                                                       |
+| 3.5 | S    | `for…of` over arrays, `Map`, `Set` and strings                                                                                                                                                                                     | iteration tests match                                                                                |
+| 3.6 | S    | Precompiled built-ins: the runtime (`heap.js`, strings, `Array`, `Map`, `Set`) compiled once and cached; a program links only what it calls                                                                                        | a program using one string method links only that method; the cache rebuilds when a built-in changes |
+
+### Phase D: dynamic mode, behind a flag
+
+For migrations; it can run beside Phases 4 to 6, and strict code never
+depends on it.
+
+| #   | Size | Step                                                                                                                                        | Done when                                                                     |
+| --- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| D.1 | M    | The flag and the pragma; untyped values as NaN-boxed slots with type tags; `typeof`, `===`, truthiness, arithmetic and `+` dispatch on tags | an untyped `gcd` and string concatenation compile under `--dynamic` and match |
+| D.2 | M    | Dynamic objects: shapes with a hash-table fallback, property reads and writes, `in`, `delete`                                               | an object built property by property matches Node.js                          |
+| D.3 | M    | Memory for dynamic values: reference counting with a cycle collector, or an arena freed when a run ends                                     | a cyclic dynamic graph leaves nothing live after the run                      |
+| D.4 | S    | The boundary: strict values boxed into dynamic code; dynamic values checked against the strict type on the way back, a `TypeError` when not | a mismatch throws as a failed cast would; a match costs one tag check         |
+| D.5 | S    | The migration report: per file and function, what compiles strict, what dynamic, and the annotation or rewrite each dynamic part needs      | run on `lib/javascript/`, it lists what blocks Milestone A                    |
+
+### Across the phases
+
+| #   | Size | Step                                                                                                                            | Done when                                                             |
+| --- | ---- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| X.1 | S    | test262 through `compare`: each test compiled strict, else dynamic, else refused; the pass rate per mode kept in a history file | CI records the rates on every push and shows what moved               |
+| X.2 | S    | Benchmarks against Node.js: string concatenation and comparison, a linked list, small and large allocations, a parser loop      | each reports time and peak memory beside Node's                       |
+| X.3 | M    | Effect bits on IR nodes, then the optimizations that need them: dead code, common subexpressions, loop-invariant loads          | a benchmark improves, and the comparison tests still match            |
+| X.4 | M    | A C backend: the same IR rendered to C, as Porffor does                                                                         | the comparison tests pass through a C compiler as through WebAssembly |
+| X.5 | M    | Self-hosting: ironclad compiles its own compiler                                                                                | the compiled compiler compiles the comparison tests to the same bytes |
 
 ### Phase 4: what the parser needs
 
@@ -316,7 +378,9 @@ proves it is done; a phase ends with a milestone that runs.
   must match.
 - **Fuzzing:** generated programs in the subset; the checker must never accept
   a program whose compiled form crashes or leaks.
-- **test262:** the parts of the spec the subset keeps.
+- **test262:** the parts of the spec the subset keeps, and in dynamic mode
+  more; the pass rate per mode tracked over time (step X.1).
+- **Benchmarks:** time and peak memory against Node.js (step X.2).
 - **Sanitizers:** the `wasm2c` output under AddressSanitizer and LeakSanitizer
   in CI, and the allocator counting what is still allocated when a test ends.
 - **Validation:** every emitted module passes Binaryen's validator.
@@ -343,7 +407,12 @@ proves it is done; a phase ends with a milestone that runs.
   collector; the model for our number types, class layouts, standard library
   on linear memory and JavaScript bindings.
 - **Static Hermes:** typed JavaScript to native code, with a garbage collector.
-- **Porffor:** ahead-of-time JavaScript to WebAssembly and C.
+- **Porffor:** ahead-of-time JavaScript to C through its own IR, keeping
+  JavaScript's dynamic semantics (NaN-boxed values, a collector). The model for
+  dynamic mode, built-ins written in the language over memory intrinsics and
+  precompiled, bytestrings, effect bits on IR nodes, a C backend, a test262
+  pass rate tracked over time, and self-hosting. MIT-licensed: a reference,
+  never copied.
 - **Rust:** MIR, NLL and Polonius for the borrow checker; drop order.
 - **Swift ARC, Lean and Koka (Perceus):** reference counting with most counts
   removed statically.
@@ -362,6 +431,10 @@ proves it is done; a phase ends with a milestone that runs.
   runtimes; each one used needs a fallback.
 - **Cycles:** graphs (modules, chunks) are cyclic by nature; `@weak` and arenas
   must be enough, or a cycle collector comes back in.
+- **Dynamic mode growing into a JavaScript engine:** full semantics is a
+  project of its own; it stays behind its flag, covers what the migration
+  report meets in webpack rather than the whole specification, and test262's
+  dynamic pass rate is tracked, not chased.
 - **Scope:** a type checker, a borrow checker, a backend and a runtime are each
   a large project; TypeScript fills the type checker's gaps meanwhile. Phases 0
   to 2 alone are worth having, as an ownership checker for JavaScript, even if
