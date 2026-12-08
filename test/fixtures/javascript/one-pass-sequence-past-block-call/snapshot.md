@@ -235,17 +235,17 @@ function ends(n){(function(m){var v=m+1;console.log("ends",v)})(n);console.log("
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function ends(n){console.log("ends",n+1),console.log("after")}function opens(n){console.log("before"),function(m){console.log("opens",m),console.log(m+1)}(n)}function both(n){console.log("before"),function(m){console.log("first",m),console.log("last",m*2)}(n),console.log("after")}function guarded(n){!function(m){var v=m+1;if(!(v>2))console.log("small",v)}(n),console.log("after")}function block(n){console.log("before"),console.log("in",n),console.log(n+2),console.log("after")}block(1),block(2),ends(1),ends(2),opens(1),opens(2),both(3),both(4),guarded(1),guarded(5);
+function ends(n){console.log("ends",n+1),console.log("after")}function opens(n){console.log("before"),function(m){console.log("opens",m),console.log(m+1)}(n)}function both(n){console.log("before"),function(m){console.log("first",m),console.log("last",m*2)}(n),console.log("after")}function guarded(n){!function(m){var v=m+1;v>2||console.log("small",v)}(n),console.log("after")}function block(n){console.log("before"),console.log("in",n),console.log(n+2),console.log("after")}block(1),block(2),ends(1),ends(2),opens(1),opens(2),both(3),both(4),guarded(1),guarded(5);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function ends(n){console.log("ends",n+1),console.log("after")}function opens(n){console.log("before"),function(m){console.log("opens",m),console.log(m+1)}(n)}function both(n){console.log("before"),function(m){console.log("first",m),console.log("last",m*2)}(n),console.log("after")}function guarded(n){!function(m){var v=m+1;if(!(v>2))console.log("small",v)}(n),console.log("after")}function block(n){console.log("before"),console.log("in",n),console.log(n+2),console.log("after")}block(1),block(2),ends(1),ends(2),opens(1),opens(2),both(3),both(4),guarded(1),guarded(5);
+function ends(n){console.log("ends",n+1),console.log("after")}function opens(n){console.log("before"),function(m){console.log("opens",m),console.log(m+1)}(n)}function both(n){console.log("before"),function(m){console.log("first",m),console.log("last",m*2)}(n),console.log("after")}function guarded(n){!function(m){var v=m+1;v>2||console.log("small",v)}(n),console.log("after")}function block(n){console.log("before"),console.log("in",n),console.log(n+2),console.log("after")}block(1),block(2),ends(1),ends(2),opens(1),opens(2),both(3),both(4),guarded(1),guarded(5);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true}: code
 
 ```
-function ends(o){console.log("ends",o+1),console.log("after")}function opens(o){console.log("before"),function(o){console.log("opens",o),console.log(o+1)}(o)}function both(o){console.log("before"),function(o){console.log("first",o),console.log("last",o*2)}(o),console.log("after")}function guarded(o){!function(o){var n=o+1;if(!(n>2))console.log("small",n)}(o),console.log("after")}function block(o){console.log("before"),console.log("in",o),console.log(o+2),console.log("after")}block(1),block(2),ends(1),ends(2),opens(1),opens(2),both(3),both(4),guarded(1),guarded(5);
+function ends(o){console.log("ends",o+1),console.log("after")}function opens(o){console.log("before"),function(o){console.log("opens",o),console.log(o+1)}(o)}function both(o){console.log("before"),function(o){console.log("first",o),console.log("last",o*2)}(o),console.log("after")}function guarded(o){!function(o){var n=o+1;n>2||console.log("small",n)}(o),console.log("after")}function block(o){console.log("before"),console.log("in",o),console.log(o+2),console.log("after")}block(1),block(2),ends(1),ends(2),opens(1),opens(2),both(3),both(4),guarded(1),guarded(5);
 ```

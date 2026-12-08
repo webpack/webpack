@@ -57,5 +57,5 @@ function f(){if(t?.has(x))return;y()}for(;;){if(t?.has(x))continue;y()}x=t?.a?!1
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(!t?.has(x))y()}for(;;)if(!t?.has(x))y();x=!t?.a&&y;
+function f(){t?.has(x)||y()}for(;;)t?.has(x)||y();x=!t?.a&&y;
 ```

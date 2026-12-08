@@ -469,11 +469,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what terser's `labels` tests cover",
-		[
-			"terser compress: labels/labels_1",
-			"terser compress: labels/labels_3",
-			"terser compress: labels/labels_4"
-		]
+		["terser compress: labels/labels_1", "terser compress: labels/labels_4"]
 	],
 	[
 		"swc evaluates reads on literals at build time: an index into an array or string, a missing property as `void 0`, `typeof` a class, `delete` of a binding",

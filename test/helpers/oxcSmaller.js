@@ -142,21 +142,16 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:test_flatten_values:06f6d234",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr_other:d7a1df5d",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:1a1f3881",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:b1d060c6",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:4eba2b0a",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:29c061b4",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:2ea0dcd4",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:1ce3c96b",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:7275e313",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:df2f02a8",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:d4e00d4f",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:5440968f",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:9f7cab5d",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:30dc929b",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:f040b443",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:aabd9f60",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:ca2de2ad",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:26693540",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
@@ -331,8 +326,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_conditions.rs:test_dangling_else:28d992b9",
 			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_and_or1:e27b69d0",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_if_with_lower_operators_inside:0ff85c5e",
-			"oxc minifier: peephole/minimize_conditions.rs:test_remove_else_cause2:08860a8c",
-			"oxc minifier: peephole/minimize_conditions.rs:test_remove_else_cause2:874a2997",
 			"oxc minifier: peephole/minimize_conditions.rs:test_derived_constructor_this_captured_by_arrow:7be56e2e"
 		]
 	],
@@ -343,8 +336,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: emotion_react_1",
 			"swc exec: terser_drop_unused_issue_t161_top_retain_15",
 			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
-			"swc exec: terser_issue_1447_conditional_false_stray_else_in_loop",
-			"swc exec: terser_labels_labels_3",
 			"swc exec: terser_issue_1639_issue_1639_1",
 			"swc exec: terser_arrays_for_loop",
 			"swc exec: terser_functions_issue_2898",
@@ -405,9 +396,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what oxc's `peephole/minimize_statements.rs` tests cover",
 		[
-			"oxc minifier: peephole/minimize_statements.rs:test_for_continue_in_for:dc9c96bc",
-			"oxc minifier: peephole/minimize_statements.rs:test_for_continue_in_for:613806a5",
-			"oxc minifier: peephole/minimize_statements.rs:test_for_continue_in_for:675440da",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:3b945dbb",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:cfe1e0d2",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:76b7c300",
@@ -750,10 +738,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/oxc.rs:tagged_template:9c57704f",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:daa71f8e"
 		]
-	],
-	[
-		"oxc goes further than webpack on what terser's `issue-1447` tests cover",
-		["terser compress: issue-1447/conditional_false_stray_else_in_loop"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `issue-1639` tests cover",
