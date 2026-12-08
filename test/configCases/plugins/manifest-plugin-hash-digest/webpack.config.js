@@ -12,7 +12,8 @@ const {
 const EXTRA_HASH = "Xy_9-AbCdEfGhIjKlMn0";
 
 /**
- * Emits a file related to two hashed assets, listed as an array on both
+ * Emits a file related to two hashed assets, listed as an array on both,
+ * next to another file related to one of them
  * @param {Compiler} compiler compiler
  */
 const emitSharedAsset = (compiler) => {
@@ -30,10 +31,12 @@ const emitSharedAsset = (compiler) => {
 				const name = main.name.slice(0, main.name.indexOf("."));
 				const shared = `${name}.${hash}.${EXTRA_HASH}.txt`;
 				const { RawSource } = compiler.webpack.sources;
+				const license = `extra.${EXTRA_HASH}.js.LICENSE.txt`;
 				compilation.emitAsset(shared, new RawSource("shared"));
+				compilation.emitAsset(license, new RawSource("license"));
 				compilation.emitAsset(`extra.${EXTRA_HASH}.js`, new RawSource(""), {
 					contenthash: EXTRA_HASH,
-					related: { shared: [shared] }
+					related: { shared: [shared, license] }
 				});
 				compilation.updateAsset(main.name, (source) => source, {
 					related: { shared: [shared] }
