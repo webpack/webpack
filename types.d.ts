@@ -12194,6 +12194,11 @@ declare interface ExternalModuleInfo {
 	uncachedAccessUsed: boolean;
 
 	/**
+	 * any other reference reaches the wrapped accessor, which then caches the module's exports
+	 */
+	cachedAccessUsed: boolean;
+
+	/**
 	 * "default-with-named" namespace
 	 */
 	interopNamespaceObjectUsed: boolean;

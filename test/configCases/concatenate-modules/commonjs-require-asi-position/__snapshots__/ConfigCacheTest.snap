@@ -102,15 +102,13 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-let a;
-const a_namespaceFn = (a_uncached) => {
-	return a_uncached ? __webpack_require__(\\"./a.js\\") : a || (a = __webpack_require__(\\"./a.js\\"));
+const a_namespaceFn = () => {
+	return __webpack_require__(\\"./a.js\\");
 };
 
 // EXTERNAL MODULE: ./b.js
-let b;
-const b_namespaceFn = (b_uncached) => {
-	return b_uncached ? __webpack_require__(\\"./b.js\\") : b || (b = __webpack_require__(\\"./b.js\\"));
+const b_namespaceFn = () => {
+	return __webpack_require__(\\"./b.js\\");
 };
 
 // EXTERNAL MODULE: ./order.js
@@ -241,15 +239,13 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-let a;
-const a_namespaceFn = (a_uncached) => {
-	return a_uncached ? __webpack_require__(\\"./a.js\\") : a || (a = __webpack_require__(\\"./a.js\\"));
+const a_namespaceFn = () => {
+	return __webpack_require__(\\"./a.js\\");
 };
 
 // EXTERNAL MODULE: ./b.js
-let b;
-const b_namespaceFn = (b_uncached) => {
-	return b_uncached ? __webpack_require__(\\"./b.js\\") : b || (b = __webpack_require__(\\"./b.js\\"));
+const b_namespaceFn = () => {
+	return __webpack_require__(\\"./b.js\\");
 };
 
 // EXTERNAL MODULE: ./order.js
@@ -380,15 +376,13 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-let a;
-const a_namespaceFn = (a_uncached) => {
-	return a_uncached ? __webpack_require__(\\"./a.js\\") : a || (a = __webpack_require__(\\"./a.js\\"));
+const a_namespaceFn = () => {
+	return __webpack_require__(\\"./a.js\\");
 };
 
 // EXTERNAL MODULE: ./b.js
-let b;
-const b_namespaceFn = (b_uncached) => {
-	return b_uncached ? __webpack_require__(\\"./b.js\\") : b || (b = __webpack_require__(\\"./b.js\\"));
+const b_namespaceFn = () => {
+	return __webpack_require__(\\"./b.js\\");
 };
 
 // EXTERNAL MODULE: ./order.js
@@ -519,15 +513,13 @@ module.exports = [];
   \\\\******************************/
 
 // EXTERNAL MODULE: ./a.js
-let a;
-const a_namespaceFn = (a_uncached) => {
-	return a_uncached ? __webpack_require__(\\"./a.js\\") : a || (a = __webpack_require__(\\"./a.js\\"));
+const a_namespaceFn = () => {
+	return __webpack_require__(\\"./a.js\\");
 };
 
 // EXTERNAL MODULE: ./b.js
-let b;
-const b_namespaceFn = (b_uncached) => {
-	return b_uncached ? __webpack_require__(\\"./b.js\\") : b || (b = __webpack_require__(\\"./b.js\\"));
+const b_namespaceFn = () => {
+	return __webpack_require__(\\"./b.js\\");
 };
 
 // EXTERNAL MODULE: ./order.js
