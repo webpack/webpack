@@ -293,7 +293,7 @@ const emittedCode = (compilation, root, name) => {
  * @returns {string[]} findings, each already readable on its own
  */
 const checkAnalyzableConformance = (compilation) => {
-	const { outputOptions } = compilation;
+	const outputOptions = compilation.options.output;
 	// Only ESM output claims to be analyzable, and a build that errored emits
 	// whatever it got to rather than what it would have written out.
 	if (!outputOptions.module || compilation.errors.length > 0) return [];

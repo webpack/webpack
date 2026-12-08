@@ -24,7 +24,11 @@ module.exports = {
 			let failed = false;
 			// output.path is known once the options are applied
 			compiler.hooks.initialize.tap(PLUGIN_NAME, () => {
-				outside = path.join(compiler.outputPath, "..", "outside-write-failure");
+				outside = path.join(
+					/** @type {string} */ (compiler.options.output.path),
+					"..",
+					"outside-write-failure"
+				);
 				compiler.options.output.allowOutside = [outside];
 				rimraf.sync(outside);
 			});

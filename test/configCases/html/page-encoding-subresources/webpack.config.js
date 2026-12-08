@@ -29,7 +29,7 @@ const copyTest = {
 				},
 				() => {
 					compilation.emitAsset(
-						`${compilation.outputOptions.htmlFilename}`.startsWith("min/")
+						`${compilation.options.output.htmlFilename}`.startsWith("min/")
 							? "min/test.js"
 							: "test.js",
 						new webpack.sources.RawSource(

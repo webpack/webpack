@@ -76,7 +76,7 @@ class HtmlPlugin {
 					stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL
 				},
 				() => {
-					const publicPath = compilation.outputOptions.publicPath;
+					const publicPath = compilation.options.output.publicPath;
 					/** @type {string[]} */
 					const files = [];
 					for (const name of this.entrypoints) {
@@ -154,7 +154,7 @@ class HtmlInlinePlugin {
 				(assets) => {
 					const publicPath =
 						/** @type {string} */
-						(compilation.outputOptions.publicPath);
+						(compilation.options.output.publicPath);
 					for (const name of Object.keys(assets)) {
 						if (/\.html$/.test(name)) {
 							const asset = /** @type {Asset} */ (compilation.getAsset(name));

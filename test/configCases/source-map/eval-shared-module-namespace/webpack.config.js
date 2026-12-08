@@ -45,7 +45,7 @@ const checkSharedSourceCache = {
 				(source, module, { chunk }) => {
 					if (module.nameForCondition() === path.join(__dirname, "shared.js")) {
 						const namespace = compilation.getPath(
-							compilation.outputOptions.devtoolNamespace,
+							compilation.options.output.devtoolNamespace,
 							{ chunk }
 						);
 						let namespaces = results.get(originalSource);
@@ -71,7 +71,7 @@ const checkSharedSourceCache = {
 				}
 				if (
 					results.size > 0 &&
-					compilation.outputOptions.devtoolNamespace === "library-fixed"
+					compilation.options.output.devtoolNamespace === "library-fixed"
 				) {
 					expect(cacheHits).toBe(2);
 				}

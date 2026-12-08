@@ -17,7 +17,7 @@ const copyTest = {
 				},
 				() => {
 					compilation.emitAsset(
-						`${compilation.outputOptions.htmlFilename}`.startsWith("utf16/")
+						`${compilation.options.output.htmlFilename}`.startsWith("utf16/")
 							? "utf16/test.js"
 							: "test.js",
 						new webpack.sources.RawSource(

@@ -33,7 +33,7 @@ class NameOtherChunkPlugin {
 				if (chunk.name !== "main") return source;
 				const other = byName("other");
 				const file = compilation.getPath(
-					/** @type {string} */ (compilation.outputOptions.filename),
+					/** @type {string} */ (compilation.options.output.filename),
 					{ chunk: other, contentHashType: "javascript" }
 				);
 				return new ConcatSource(source, `\n// other: "./${file}"\n`);

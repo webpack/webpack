@@ -15,7 +15,7 @@ module.exports = {
 		expect(/** @type {NodeJS.ErrnoException} */ (error).code).toBe("EISDIR");
 		if ("compilers" in compiler) throw error;
 		const outside = path.join(
-			compiler.outputPath,
+			compiler.options.output.path,
 			"..",
 			"outside-write-failure"
 		);

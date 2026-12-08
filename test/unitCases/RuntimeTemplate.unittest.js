@@ -9,19 +9,23 @@ const testDirectory = path.resolve(__dirname, "..");
  * @import {
  * 	OutputNormalizedWithDefaults as OutputOptions
  * } from "../../lib/config/defaults"
+ * @import Compilation from "../../lib/Compilation"
  */
 
 /**
  * @param {{ environment: Partial<OutputOptions["environment"]>, globalObject?: string }} outputOptions the output options the tested methods read
- * @returns {RuntimeTemplate} a runtime template without a compilation, which these methods do not use
+ * @returns {RuntimeTemplate} a runtime template over a compilation that holds only these options
  */
-const createRuntimeTemplate = (outputOptions) =>
-	new RuntimeTemplate(
-		// @ts-expect-error typed as required, undefined on purpose: the constructor handles a missing compilation
-		undefined,
-		/** @type {OutputOptions} */ (outputOptions),
+const createRuntimeTemplate = (outputOptions) => {
+	const compilation = /** @type {Compilation} */ ({
+		options: { output: outputOptions, optimization: {} }
+	});
+	return new RuntimeTemplate(
+		compilation,
+		compilation.options.output,
 		new RequestShortener(testDirectory)
 	);
+};
 
 describe("RuntimeTemplate.concatenation", () => {
 	it("no args", () => {

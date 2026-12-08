@@ -14,14 +14,20 @@ module.exports = {
 	plugins: [
 		(compiler) => {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
-				const outputPath = compilation.getPath(compiler.outputPath, {});
+				const outputPath = compilation.getPath(
+					compilation.options.output.path,
+					{}
+				);
 				new webpack.DllPlugin({
 					name: "[name]_dll",
 					path: path.resolve(outputPath, "manifest.json")
 				}).apply(compiler);
 			});
 			compiler.hooks.afterEmit.tap("Test", (compilation) => {
-				const outputPath = compilation.getPath(compiler.outputPath, {});
+				const outputPath = compilation.getPath(
+					compilation.options.output.path,
+					{}
+				);
 				expect(readDir(outputPath)).toMatchInlineSnapshot(`
 			Object {
 			  "directories": Array [],

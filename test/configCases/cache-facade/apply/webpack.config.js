@@ -17,7 +17,7 @@ module.exports = {
 						compiler.webpack.util
 							.createHash(
 								/** @type {Parameters<typeof compiler.webpack.util.createHash>[0]} */ (
-									compilation.outputOptions.hashFunction
+									compilation.options.output.hashFunction
 								)
 							)
 							.update("a")

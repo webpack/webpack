@@ -35,7 +35,10 @@ module.exports = {
 				});
 			});
 			compiler.hooks.afterEmit.tap(PLUGIN_NAME, (compilation) => {
-				const outputPath = compilation.getPath(compiler.outputPath, {});
+				const outputPath = compilation.getPath(
+					compilation.options.output.path,
+					{}
+				);
 				/**
 				 * @param {string} file file relative to the output path
 				 * @returns {boolean} true when the file is there

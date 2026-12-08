@@ -13,8 +13,8 @@ function expectModuleOutput() {
 	 * @param {Compilation} compilation compilation
 	 */
 	const handler = (compilation) => {
-		expect(compilation.outputOptions.module).toBe(true);
-		expect(compilation.outputOptions.iife).toBe(false);
+		expect(compilation.options.output.module).toBe(true);
+		expect(compilation.options.output.iife).toBe(false);
 	};
 	this.hooks.compilation.tap("testcase", handler);
 }

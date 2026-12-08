@@ -30,7 +30,7 @@ module.exports = createLazyMakeTest(["lib/Button.js"], {
 			compiler.hooks.done.tap("Test", (stats) => {
 				const css = fs.readFileSync(
 					path.join(
-						/** @type {string} */ (stats.compilation.outputOptions.path),
+						/** @type {string} */ (stats.compilation.options.output.path),
 						"bundle0.css"
 					),
 					"utf8"

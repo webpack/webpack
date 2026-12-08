@@ -329,10 +329,10 @@ const collectGeneratedCode = (optionsArr, options = {}) => {
 						// After processing: the hash is final, so a runtime module that
 						// embeds it has generated its real code by now.
 						compilation.hooks.afterProcessAssets.tap("EcmaConformance", () => {
-							const { module } = compilation.outputOptions;
+							const { module } = compilation.options.output;
 							// Read by flag name, as `getTargetProperties` lists them.
 							const environment = /** @type {Environment} */ (
-								compilation.outputOptions.environment
+								compilation.options.output.environment
 							);
 							const sourceType = module === true ? "module" : "script";
 							// Read here rather than from the stats: `name` is a property

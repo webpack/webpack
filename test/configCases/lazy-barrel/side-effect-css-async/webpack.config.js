@@ -17,7 +17,7 @@ module.exports = createLazyMakeTest(["lib/Unused.js"], {
 			compiler.hooks.done.tap("Test", (stats) => {
 				// read the emitted assets from disk (assets are size-only in `done`)
 				const outputPath = /** @type {string} */ (
-					stats.compilation.outputOptions.path
+					stats.compilation.options.output.path
 				);
 				let css = "";
 				for (const name of fs.readdirSync(outputPath)) {

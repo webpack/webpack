@@ -32,7 +32,10 @@ module.exports = {
 				}
 			});
 			compiler.hooks.afterEmit.tap("Test", (compilation) => {
-				const outputPath = compilation.getPath(compiler.outputPath, {});
+				const outputPath = compilation.getPath(
+					compilation.options.output.path,
+					{}
+				);
 				expect(readDir(outputPath)).toMatchInlineSnapshot(`
 			Object {
 			  "directories": Array [],

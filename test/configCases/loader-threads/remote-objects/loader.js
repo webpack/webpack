@@ -32,7 +32,7 @@ module.exports = function () {
 		rulesIsArray: Array.isArray(rules),
 		// A callback stays on the thread: `map` is a generic built-in
 		ruleTests: rules.map((rule) => String(rule.test)),
-		hashFunction: compilation.outputOptions.hashFunction,
+		hashFunction: compilation.options.output.hashFunction,
 		compilerName: compiler.name,
 		plugins: compiler.options.plugins.length > 0
 	})};`;

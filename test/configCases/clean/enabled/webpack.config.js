@@ -18,7 +18,10 @@ module.exports = {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				compilation.hooks.processAssets.tap("Test", (assets) => {
 					if (once) {
-						const outputPath = compilation.getPath(compiler.outputPath, {});
+						const outputPath = compilation.getPath(
+							compilation.options.output.path,
+							{}
+						);
 						const customDir = path.join(
 							outputPath,
 							"this/dir/should/be/removed"
@@ -31,7 +34,10 @@ module.exports = {
 				});
 			});
 			compiler.hooks.afterEmit.tap("Test", (compilation) => {
-				const outputPath = compilation.getPath(compiler.outputPath, {});
+				const outputPath = compilation.getPath(
+					compilation.options.output.path,
+					{}
+				);
 				expect(readDir(outputPath)).toMatchInlineSnapshot(`
 			Object {
 			  "directories": Array [

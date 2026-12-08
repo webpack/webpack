@@ -28,7 +28,7 @@ module.exports = {
 		(compiler) => {
 			compiler.hooks.done.tap("Test", (stats) => {
 				const outputPath = /** @type {string} */ (
-					stats.compilation.outputOptions.path
+					stats.compilation.options.output.path
 				);
 				const source = fs.readFileSync(
 					path.join(outputPath, "bundle0.mjs"),
