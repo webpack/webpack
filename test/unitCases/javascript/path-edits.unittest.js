@@ -2714,4 +2714,40 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 			"javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read"
 		);
 	});
+
+	it("refuses an edit inside it from a visitor outside it once it printed", () => {
+		/** @type {number} */
+		let callee = 0;
+		let references = 0;
+		/**
+		 * @param {VisitorPath} path the path
+		 * @param {number} node a node under which to find the last `o`
+		 * @returns {void}
+		 */
+		const findCallee = (path, node) => {
+			if (path.type(node) === NodeType.Identifier && path.name(node) === "o") {
+				callee = node;
+			}
+			for (const child of path.children(node)) findCallee(path, child);
+		};
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Program, NodeType.Identifier], (path) => {
+					if (path.type() === NodeType.Program) {
+						findCallee(path, path.node);
+					} else if (named(path, "h") && references++ === 0) {
+						path.setName("p", callee);
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-function-minify-moves-to-its-read"
+					),
+					options
+				)
+		).toThrow(
+			"javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read"
+		);
+	});
 });
