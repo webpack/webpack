@@ -308,31 +308,138 @@ describe("kept tree", () => {
 		tree.release();
 	});
 
-	it("refuses edits to a JavaScript tree kept for a minify outside its print", () => {
+	it("edits a JavaScript tree only in a print, which consumes it", () => {
 		const { javascript } = webpack;
+		let calls = 0;
 		const processor = new javascript.syntax.SourceProcessor().use({
 			[javascript.syntax.parser.NodeType.CallExpression]: (path) => {
-				path.replaceWith("bar()");
+				if (calls++ === 0) path.replaceWith("bar()");
 			}
 		});
 		const { tree } = processor.process(SMALL.javascript, {
 			mode: "minify",
-			mangle: true,
 			tree: true
 		});
-		expect(() => processor.process(tree, {})).toThrow(/only during its print/);
+		expect(() => processor.process(tree, {})).toThrow(/only during a print/);
+		calls = 0;
+		expect(processor.process(tree, { mode: "minify" }).code).toContain("bar()");
+		expect(() => processor.process(tree, { mode: "minify" })).toThrow(
+			/a print consumed/
+		);
 		tree.release();
 	});
 
-	it("refuses a released JavaScript handle once its tree is kept again", () => {
-		const processor = PROCESSORS.javascript();
-		const released = processor.keep(SMALL.javascript, { mode: "minify" });
-		released.release();
-		const tree = processor.keep(SMALL.javascript, { mode: "minify" });
-		expect(() => processor.print(released, { mode: "minify" })).toThrow(
-			/did not keep/
+	it("refuses a released handle once its tree is kept again", () => {
+		for (const lang of /** @type {const} */ (["css", "html", "javascript"])) {
+			const processor = PROCESSORS[lang]();
+			const released = processor.keep(SMALL[lang], { mode: "minify" });
+			released.release();
+			const tree = processor.keep(SMALL[lang], { mode: "minify" });
+			expect(() => processor.print(released, { mode: "minify" })).toThrow(
+				lang === "javascript" ? /did not keep/ : /released tree/
+			);
+			tree.release();
+		}
+	});
+
+	it("keeps a CSS tree for the next print when an edit is refused", () => {
+		const { css } = webpack;
+		const processor = new css.syntax.SourceProcessor().use({
+			[css.syntax.parser.NodeType.Ident]: (path) => {
+				expect(() => path.setValue("")).toThrow(/holds no/);
+			}
+		});
+		const { tree } = processor.process(SMALL.css, {
+			mode: "minify",
+			tree: true
+		});
+		expect(processor.process(tree, { mode: "minify" }).code).toBe(
+			"a{color:red}"
+		);
+		expect(processor.process(tree, { mode: "minify" }).code).toBe(
+			"a{color:red}"
 		);
 		tree.release();
+	});
+
+	it("walks a CSS tree's comments again and again", () => {
+		const { css } = webpack;
+		const { code } = new css.syntax.SourceProcessor().process(COMMENTED_CSS, {
+			mode: "beautify"
+		});
+		/** @type {string[]} */
+		const comments = [];
+		const processor = new css.syntax.SourceProcessor().use({
+			[css.syntax.parser.NodeType.Comment]: (path) => {
+				comments.push(path.source());
+			}
+		});
+		const { tree } = processor.process(COMMENTED_CSS, {
+			mode: "beautify",
+			tree: true
+		});
+		processor.process(tree, {});
+		processor.process(tree, {});
+		expect(comments).toEqual(["/*x*/", "/*x*/"]);
+		expect(processor.process(tree, { mode: "beautify" }).code).toBe(code);
+		tree.release();
+	});
+
+	it("refuses a run of a kept tree inside a run of it", () => {
+		const { css, html } = webpack;
+		/** @type {KeptTree | undefined} */
+		let cssTree;
+		const cssInner = new css.syntax.SourceProcessor();
+		const cssOuter = new css.syntax.SourceProcessor().use({
+			[css.syntax.parser.NodeType.Ident]: () => {
+				cssInner.process(/** @type {KeptTree} */ (cssTree), {});
+			}
+		});
+		cssTree = cssOuter.process(SMALL.css, { tree: true }).tree;
+		expect(() => cssOuter.process(cssTree, {})).toThrow(/still reading/);
+		cssTree.release();
+		/** @type {KeptTree | undefined} */
+		let htmlTree;
+		const htmlInner = new html.syntax.SourceProcessor();
+		const htmlOuter = new html.syntax.SourceProcessor().use({
+			[html.syntax.parser.NodeType.Element]: () => {
+				htmlInner.process(/** @type {KeptTree} */ (htmlTree), {});
+			}
+		});
+		htmlTree = htmlOuter.process(SMALL.html, { tree: true }).tree;
+		expect(() => htmlOuter.process(htmlTree, {})).toThrow(/still reading/);
+		htmlTree.release();
+	});
+
+	it("refuses an HTML tree printed as other markup than it was kept as", () => {
+		const processor = PROCESSORS.html();
+		const { code } = processor.print(SMALL.html, { mode: "minify", xml: true });
+		const tree = processor.keep(SMALL.html, { mode: "minify", xml: true });
+		expect(() => processor.print(tree, { mode: "minify" })).toThrow(
+			/`xml` and `fragmentContext` it was kept with/
+		);
+		expect(processor.print(tree, { mode: "minify", xml: true }).code).toBe(
+			code
+		);
+		tree.release();
+	});
+
+	it("prints a JavaScript tree kept with options a print reads or changes", () => {
+		/** @type {(import("../../lib/javascript/syntax-parser").JavascriptProcessOptions & { mode: "minify" })[]} */
+		const sets = [
+			{ mode: "minify", compress: { global_defs: { X: BigInt(1) } } },
+			{ mode: "minify", mangle: { properties: { keepQuoted: true } } }
+		];
+		for (const set of sets) {
+			const processor = new webpack.javascript.syntax.SourceProcessor();
+			const { code } = processor.process(SMALL.javascript, { ...set });
+			const { tree } = processor.process(SMALL.javascript, {
+				...set,
+				tree: true
+			});
+			expect(processor.process(tree, set).code).toBe(code);
+			tree.release();
+		}
 	});
 
 	it("refuses to keep a tree from processAsync", async () => {
