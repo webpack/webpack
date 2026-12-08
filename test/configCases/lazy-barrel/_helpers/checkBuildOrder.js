@@ -5,6 +5,7 @@ const { Volume, createFsFromVolume } = require("memfs");
 
 /** @import { Compiler, Configuration, Compilation, InputFileSystem, OutputFileSystem } from "../../../../" */
 
+/** @typedef {NonNullable<Configuration["plugins"]>} Plugins */
 /** @typedef {undefined | null | BufferEncoding | { encoding?: BufferEncoding | null, flag?: string }} ReadFileOptions */
 /** @typedef {(err: null | NodeJS.ErrnoException, result?: string | Buffer) => void} ReadFileCallback */
 /** @typedef {(file: string, ...args: (ReadFileOptions | ReadFileCallback)[]) => void} ReadFile `readFile` with its options and callback passed through */
@@ -16,17 +17,18 @@ const DELAY = 20;
  * Builds the configuration in memory, answering reads of `delayed` late.
  * @param {Compiler} compiler the compiler of the test build
  * @param {Configuration} options the configuration, without test plugins
+ * @param {Plugins} plugins plugins the case's scenario needs in every build
  * @param {string | undefined} delayed file read late, if any
  * @returns {Promise<Record<string, string>>} provided exports of each module, each emitted asset and the errors
  */
-const build = (compiler, options, delayed) =>
+const build = (compiler, options, plugins, delayed) =>
 	new Promise((resolve, reject) => {
 		const child = compiler.webpack({
 			...options,
 			context: compiler.context,
 			output: { ...options.output, path: "/" },
 			infrastructureLogging: { level: "none" },
-			plugins: []
+			plugins
 		});
 		const volume = new Volume();
 		child.outputFileSystem = /** @type {OutputFileSystem} */ (
@@ -87,9 +89,10 @@ const build = (compiler, options, delayed) =>
  * Creates a plugin rebuilding the configuration once per source file with that file read late; each build must provide the same exports, emit the same assets and report the same errors.
  * Lazy barrel decides what to build from the order requests arrive in, so this guards its output against build timing.
  * @param {Configuration} options the configuration, without test plugins
+ * @param {Plugins} plugins plugins the case's scenario needs in every build
  * @returns {(compiler: Compiler) => void} plugin
  */
-const createBuildOrderPlugin = (options) => (compiler) => {
+const createBuildOrderPlugin = (options, plugins) => (compiler) => {
 	compiler.hooks.done.tapPromise("checkBuildOrder", async (stats) => {
 		// timing does not depend on the cache, so the cache suite skips the rebuilds
 		if (compiler.options.cache && compiler.options.cache.type === "filesystem") {
@@ -103,9 +106,9 @@ const createBuildOrderPlugin = (options) => (compiler) => {
 					!/\.json$/.test(file)
 			)
 			.sort();
-		const expected = await build(compiler, options, undefined);
+		const expected = await build(compiler, options, plugins, undefined);
 		for (const file of sources) {
-			const actual = await build(compiler, options, file);
+			const actual = await build(compiler, options, plugins, file);
 			const changed = Object.keys({ ...expected, ...actual }).filter(
 				(key) => actual[key] !== expected[key]
 			);
@@ -119,12 +122,17 @@ const createBuildOrderPlugin = (options) => (compiler) => {
  * Adds the build order check to a configuration.
  * @template {Configuration} T
  * @param {T} options the configuration
+ * @param {Plugins=} plugins plugins the case's scenario needs, applied to the test build and every rebuild
  * @returns {T} the configuration with the check applied
  */
-const checkBuildOrder = (options) =>
+const checkBuildOrder = (options, plugins = []) =>
 	/** @type {T} */ ({
 		...options,
-		plugins: [...(options.plugins || []), createBuildOrderPlugin(options)]
+		plugins: [
+			...(options.plugins || []),
+			...plugins,
+			createBuildOrderPlugin(options, plugins)
+		]
 	});
 
 module.exports = checkBuildOrder;

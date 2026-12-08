@@ -2,6 +2,7 @@
 
 const path = require("path");
 const webpack = require("../../../../");
+const checkBuildOrder = require("../_helpers/checkBuildOrder");
 
 /** @import { Compilation, Module, NormalModule } from "../../../../" */
 
@@ -20,16 +21,18 @@ const getModule = (compilation, file) => {
 	throw new Error(`${file} was not built`);
 };
 
-/** @type {import("../../../../").Configuration} */
-module.exports = {
-	optimization: {
-		sideEffects: true,
-		providedExports: true
+module.exports = checkBuildOrder(
+	{
+		entry: "./index.js",
+		optimization: {
+			sideEffects: true,
+			providedExports: true
+		},
+		module: {
+			rules: [{ test: /barrel\.js$/, sideEffects: false }]
+		}
 	},
-	module: {
-		rules: [{ test: /barrel\.js$/, sideEffects: false }]
-	},
-	plugins: [
+	[
 		(compiler) => {
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				// WHY: a connection added after make, as a webpack bug could add one,
@@ -62,4 +65,4 @@ module.exports = {
 			});
 		}
 	]
-};
+);
