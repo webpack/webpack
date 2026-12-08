@@ -32,5 +32,5 @@ function f(){switch(g()){case 2:debugger;h();default:}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){g()===2&&h()}
+function f(){if(g()===2)h()}
 ```

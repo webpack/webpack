@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){g()}(),a,b();switch(a){case 1:b();bre",
+		"contains": ";if(a===3)b();if(a===3)b();a,function(){g()}(),a",
 		"presets": [
 			"default"
 		],

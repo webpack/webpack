@@ -30,5 +30,5 @@ switch(a){case 3:while(x)if(y)z()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-if(a===3)for(;x;)if(y)z();
+if(a===3)for(;x;)y&&z();
 ```
