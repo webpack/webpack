@@ -454,7 +454,7 @@ exports[`one-pass minify, family X round 9 should print an \`if\` setting one me
 
 exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 1`] = `"function check(node){if(node.flags&4)console.log(\\"flagged\\");if(node.c&&(node.a||node.b))console.log(\\"either\\");if(node.c||node.a&&node.b)console.log(\\"listed\\");if(!node.name)console.log(\\"unnamed\\");if(!(node.flags&8))console.log(\\"unmarked\\")}function value(node){return!!(node.flags&4)}check({flags:4,a:1,b:1,c:1}),check({flags:8,name:\\"n\\"}),console.log(value({flags:4}));"`;
 
-exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 2`] = `"function f(t){t.a??t.b&&k()}"`;
+exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 2`] = `"function f(t){(t.a??t.b)&&k()}"`;
 
 exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 3`] = `"function f(t){t.a||t.b&&k()}"`;
 

@@ -1,3 +1,4 @@
+var out = {};
 (function () {
 	function getSize(value) {
 		var parsed = parseFloat(value);
@@ -11,6 +12,6 @@
 		var parsed = parseFloat(value);
 		return parsed + parsed;
 	}
-	module.exports = { createCircle, readsTwice };
+	out.exports = { createCircle, readsTwice };
 })();
-console.log(module.exports.createCircle({ radius: 3 }), module.exports.readsTwice("4"));
+console.log(out.exports.createCircle({ radius: 3 }), out.exports.readsTwice("4"));

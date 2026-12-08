@@ -39,5 +39,5 @@ function h(e){const s=e;arguments[0]=2;return s}h(1);
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function h(n){return arguments[0]=2,n}h(1);
+function h(n){let e=n;return arguments[0]=2,e}h(1);
 ```

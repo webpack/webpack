@@ -8,4 +8,12 @@ function looseKeys(actual, expected, keys, check) {
 	if (keys.length == expected.length) return false;
 	return check(actual, expected, keys) || expected;
 }
-module.exports = { sameKeys, looseKeys };
+var checks = [() => true, () => 0];
+for (var check of checks) {
+	console.log(
+		sameKeys(1, [1, 2], ["a", "b"], check),
+		sameKeys(1, [1], ["a", "b"], check),
+		looseKeys(1, { length: "2" }, ["a", "b"], check),
+		looseKeys(1, [1], ["a", "b"], check)
+	);
+}

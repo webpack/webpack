@@ -1,3 +1,4 @@
+var out = {};
 (function (exports) {
 	function settle(value, unused) {
 		var copy = value.slice();
@@ -18,5 +19,5 @@
 	exports.counts = function (value) {
 		return counts(value);
 	};
-})(exports);
-console.log(exports.settle([0]), exports.counts([0]));
+})(out);
+console.log(out.settle([0]), out.counts([0]));
