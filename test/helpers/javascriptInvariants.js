@@ -166,7 +166,12 @@ const tokenLine = (source, options) => {
 			out.push(`throws: ${message}`);
 		} else {
 			out.push(
-				errorText("error", pos, raisedAt, parser.parseErrorCode(message))
+				errorText(
+					"error",
+					pos,
+					raisedAt,
+					parser.parseErrorCode(message, source, pos)
+				)
 			);
 			out.push(`end=${pos}`);
 		}

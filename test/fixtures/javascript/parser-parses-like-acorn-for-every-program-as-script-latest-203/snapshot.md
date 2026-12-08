@@ -13,7 +13,7 @@ undefined
 ## parses: errors
 
 ```
-error[19,24]:arguments-in-class
+error[19,24]:await-binding-identifier-in-static-block
 ```
 
 ## prints {"mode":"minify"}: code

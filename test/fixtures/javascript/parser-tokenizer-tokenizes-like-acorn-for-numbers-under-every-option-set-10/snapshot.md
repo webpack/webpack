@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-error[0,4]:invalid-or-missing-exponent end=0
+error[0,4]:strict-octal-literal end=0
 ```
 
 ## parses: tree
@@ -13,7 +13,7 @@ undefined
 ## parses: errors
 
 ```
-error[0,4]:invalid-or-missing-exponent
+error[0,4]:strict-octal-literal
 ```
 
 ## prints {"mode":"minify"}: code

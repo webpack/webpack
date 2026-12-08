@@ -9308,3 +9308,40 @@ describe("parseProgram and parse beside the fast paths", () => {
 		).toThrow("Identifier 'a' has already been declared");
 	});
 });
+
+describe("parse error codes — one message naming two errors", () => {
+	const {
+		parseErrorCode,
+		parseProgram
+	} = require("../../../lib/javascript/syntax-parser");
+
+	it.each([
+		["", "strict-octal-literal"],
+		["-2", "invalid-or-missing-exponent"],
+		["-3", "await-binding-identifier-in-static-block"],
+		["-4", "arguments-in-class"]
+	])("reports the code of the error raised (%s)", (suffix, expected) => {
+		const source = fixture(
+			"javascript",
+			`parser-error-codes-one-message-names-two-errors${suffix}`
+		);
+		/** @type {string[]} */
+		const codes = [];
+		parseProgram(source, 0, {
+			sourceType: "module",
+			parseError: (input, code) => {
+				codes.push(code);
+			}
+		});
+		expect(codes[0]).toBe(expected);
+	});
+
+	it("reads a message alone as the error its position cannot tell apart", () => {
+		expect(parseErrorCode("Invalid number (1:0)")).toBe(
+			"invalid-or-missing-exponent"
+		);
+		expect(parseErrorCode("Invalid number (1:0)", "010", 0)).toBe(
+			"strict-octal-literal"
+		);
+	});
+});

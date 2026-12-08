@@ -42060,7 +42060,11 @@ declare namespace exports {
 					end?: number
 				) => number;
 				export let nonASCIIwhitespace: RegExp;
-				export let parseErrorCode: (message: string) => string;
+				export let parseErrorCode: (
+					message: string,
+					input?: string,
+					pos?: number
+				) => string;
 				export let parseProgram: _functionSyntaxParserFunction_1;
 				export let parsedTree: () => null | JavascriptSyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;

@@ -2026,6 +2026,7 @@ const BABEL_PARSER = require.resolve("@babel/parser", {
  * @property {boolean=} importPhases whether the probe needs import phases
  * @property {string=} babel Babel's code, where no probe reaches the message
  * @property {string=} own a code of webpack's own, where Babel has none
+ * @property {string=} at where one message names two errors, the regular expression the source matches at the error's position for this one
  */
 
 // cspell:ignore rget
@@ -2184,8 +2185,13 @@ const PARSE_ERRORS = [
 		sourceType: "script"
 	},
 	{
-		template: "Cannot use * in class static initialization block",
+		template: "Cannot use arguments in class static initialization block",
 		probe: "class A { static { arguments } }",
+		sourceType: "script"
+	},
+	{
+		template: "Cannot use await in class static initialization block",
+		probe: "class A { static { await } }",
 		sourceType: "script"
 	},
 	{
@@ -2333,6 +2339,12 @@ const PARSE_ERRORS = [
 	{
 		template: "Octal literal in template string",
 		babel: "InvalidEscapeSequenceTemplate"
+	},
+	{
+		template: "Invalid number",
+		at: "0\\d",
+		probe: "'use strict'; 010",
+		sourceType: "script"
 	},
 	{ template: "Invalid number", probe: "1e", sourceType: "script" },
 	{
@@ -2668,10 +2680,12 @@ const collectRaisedMessages = () => {
  * @property {(code: string, options: { errorRecovery: boolean, sourceType: "script" | "module", plugins: string[] }) => { errors: { pos: number, reasonCode: string }[] }} parse
  */
 
+/** @typedef {[string, string] | [string, string, string]} ParseErrorCode a message's template, its code and, where one message names two errors, what the source matches at the error */
+
 /**
  * Each parse error message the parser raises paired with its code: Babel's
  * for the same error, read off a probe both parsers reject.
- * @returns {[string, string][]} the templates and their codes, in match order
+ * @returns {ParseErrorCode[]} the templates and their codes, in match order
  */
 const collectParseErrorCodes = () => {
 	/** @type {BabelParser} */
@@ -2694,7 +2708,7 @@ const collectParseErrorCodes = () => {
 			throw new Error(`no PARSE_ERRORS template matches "${message}"`);
 		}
 	}
-	/** @type {[string, string][]} */
+	/** @type {ParseErrorCode[]} */
 	const codes = PARSE_ERRORS.map((entry, index) => {
 		if (entry.own !== undefined) return [entry.template, entry.own];
 		if (entry.babel !== undefined) {
@@ -2722,7 +2736,14 @@ const collectParseErrorCodes = () => {
 		const matched =
 			raised === undefined
 				? -1
-				: patterns.findIndex((pattern) => pattern.test(raised.message));
+				: patterns.findIndex(
+						(pattern, i) =>
+							pattern.test(raised.message) &&
+							(PARSE_ERRORS[i].at === undefined ||
+								new RegExp(PARSE_ERRORS[i].at, "y").exec(
+									probe.slice(raised.pos)
+								) !== null)
+					);
 		if (matched !== index) {
 			throw new Error(
 				`probe ${JSON.stringify(probe)} raises ${
@@ -2756,7 +2777,10 @@ const collectParseErrorCodes = () => {
 		if (reasonCode === undefined) {
 			throw new Error(`Babel raises no error for ${JSON.stringify(probe)}`);
 		}
-		return [entry.template, kebabCase(reasonCode)];
+		const code = kebabCase(reasonCode);
+		return entry.at === undefined
+			? [entry.template, code]
+			: [entry.template, code, entry.at];
 	});
 	// Last, for a message built at run time that no template above names.
 	codes.push(["*", "syntax-error"]);
@@ -2918,8 +2942,9 @@ const renderParseErrorCodes = () => `${renderHeader(
 	}`
 )}
 // Each parse error message, \`*\` for its variable parts, with its code: Babel's
-// \`reasonCode\` for the same error kebab-cased, where Babel has one.
-/** @type {[string, string][]} */
+// \`reasonCode\` for the same error kebab-cased, where Babel has one, and
+// where one message names two errors, what the source matches at the error.
+/** @type {([string, string] | [string, string, string])[]} */
 const PARSE_ERROR_CODES = ${JSON.stringify(collectParseErrorCodes(), null, 1)};
 
 module.exports = PARSE_ERROR_CODES;

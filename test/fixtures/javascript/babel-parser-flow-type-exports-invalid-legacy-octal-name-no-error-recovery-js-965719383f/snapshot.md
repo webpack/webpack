@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-export[0,6] name[7,11] error[12,15]:invalid-or-missing-exponent end=12
+export[0,6] name[7,11] error[12,15]:strict-octal-literal end=12
 ```
 
 ## parses: tree
