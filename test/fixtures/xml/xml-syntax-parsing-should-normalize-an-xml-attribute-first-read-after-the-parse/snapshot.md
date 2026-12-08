@@ -21,5 +21,5 @@ Document[0,94]
 ## prints {"mode":"minify"}: code
 
 ```
-<!DOCTYPE r [<!ENTITY e "x	y">]><r a="1 2 3" b="x yA" c="4 5"><s d="6 7" e="&amp;"/></r>
+<!DOCTYPE r [<!ENTITY e "x	y">]><r a="1 2 3" b="&e;A" c="4 5"><s d="6 7" e="&amp;"/></r>
 ```

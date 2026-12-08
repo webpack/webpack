@@ -380,7 +380,11 @@ effects, never CSSOM text: a stylesheet by the styles elements built from its
 selectors compute, and where each one's `1lh` lands on the 1/64px layout grid
 (a computed `line-height` serializes at six digits, which hides a rounded one),
 at the widths its queries switch on; a page by its DOM and
-its render, with the dark color scheme read through each frame's own. Media is
+its render, with the dark color scheme read through each frame's own. For XML
+fixtures, the default print must build the same browser DOM, ignoring comments, attribute
+order and the distinction between adjacent text and CDATA. The suite reports
+how many XML sources the browser cannot parse; those are not compared. SVG
+geometry rewrites are checked by the separate rendering relation. Media is
 emulated on Chromium only, the engine the filed defects were measured on, so only
 there is a stylesheet naming print also read under it. A defect only one
 engine has is filed against it with a reason opening `<engine> only:` rather
@@ -498,7 +502,7 @@ Every command is a `package.json` script; `AGENTS.md` lists the few whose use is
 - `yarn test:leak` — Every config case built twice, every watch case watched through its steps and every node hot case built through its updates, then closed, checking nothing outlives them ([details](#leak-cases)).
 - `yarn test:test262` / `test:html5lib` / `test:css-parsing` / `test:xmlconf` — Spec-conformance suites.
 - `yarn test:minify-corpora` — webpack's one-pass JS minifier vs the published one it replaces, run for run and size for size, over every JS corpus ([details](./docs/syntax.md#javascript)).
-- `yarn test:syntax-equivalence` — HTML/CSS printers vs a real browser's reading of their output (`configCases`, `wpt`).
+- `yarn test:syntax-equivalence` — HTML/CSS/XML prints vs browser DOM and styles (`configCases`, XML fixtures, `wpt`).
 - `yarn test:size` — Generated-code size over all `configCases/` (per asset, plus runtime modules per runtime).
 - `yarn cover:unit` — Unit-test coverage.
 - `yarn types:cover` — Share of `lib/` that is precisely typed.
