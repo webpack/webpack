@@ -37,5 +37,5 @@ Program[0,71] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-class x{}console.log(typeof x,typeof x);
+console.log("function","function");
 ```

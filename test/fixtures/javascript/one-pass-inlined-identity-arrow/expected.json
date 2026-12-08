@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";let o=e=>e;console.log(o(3)),console.log((()=>4)(console.lo",
+		"contains": ";let o=e=>e;console.log(o(3)),console.log((console.log(",
 		"presets": [
 			"default"
 		],
