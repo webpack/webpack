@@ -2926,4 +2926,67 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 			'javascript syntax: path.setName() sets "z", which mangling already gave another binding'
 		);
 	});
+
+	it("leaves the name unchanged when that refusal throws", () => {
+		/** @type {string | undefined} */
+		let after;
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (named(path, "x")) {
+						try {
+							path.setName("z");
+						} catch (error) {
+							after = path.name();
+							throw error;
+						}
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-name-an-edit-sets-while-mangling-3"
+					),
+					{
+						mode: "minify",
+						sourceType: "script",
+						compress: false,
+						mangle: { nthIdentifier: { get: () => "z" } }
+					}
+				)
+		).toThrow(
+			'javascript syntax: path.setName() sets "z", which mangling already gave another binding'
+		);
+		expect(after).toBe("x");
+	});
+
+	it("takes a property name that matches a mangled binding", () => {
+		expect(
+			/** @type {{ code: string }} */ (
+				new SourceProcessor()
+					.use([NodeType.Identifier], (path) => {
+						const parent = /** @type {number} */ (path.parent);
+						if (
+							named(path, "x") &&
+							path.type(parent) === NodeType.MemberExpression &&
+							path.field(0, Field.property, parent) === path.node
+						) {
+							path.setName("z");
+						}
+					})
+					.process(
+						fixture(
+							"javascript",
+							"java-script-node-path-edits-a-name-an-edit-sets-while-mangling-4"
+						),
+						{
+							mode: "minify",
+							sourceType: "script",
+							compress: false,
+							mangle: { nthIdentifier: { get: () => "z" } }
+						}
+					)
+			).code
+		).toBe("(function(z){return obj.z(z)})(1);");
+	});
 });
