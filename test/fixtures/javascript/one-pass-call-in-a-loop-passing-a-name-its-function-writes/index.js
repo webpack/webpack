@@ -26,6 +26,25 @@
 	for (i in { a: 1, b: 2 }) fn(i);
 	console.log(log.join());
 })();
+!(function () {
+	var i;
+	var log = [];
+	function fn(j) {
+		[1].forEach(function () {
+			log.push(j, typeof eval);
+		});
+	}
+	for (i in { a: 1, b: 2 }) fn(i);
+	console.log(log.join());
+})();
+!(function () {
+	var i;
+	function fn(j) {
+		[1].forEach(function () {});
+		with ({}) console.log(j);
+	}
+	for (i in { a: 1, b: 2 }) fn(i);
+})();
 function aliased(bytes) {
 	var args = arguments;
 	function change() {

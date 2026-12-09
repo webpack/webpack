@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(a)u();a,a.b,b(),x=1,c||(x=1),d,e|+f,g,h(),i,j(),k(),o=l(),m(!",
+		"contains": "[4,5,2].slice(1)[0]),console.log([1,[2],3].slice(1)[0],[1,null,3].slic",
 		"presets": [
 			"default"
 		],

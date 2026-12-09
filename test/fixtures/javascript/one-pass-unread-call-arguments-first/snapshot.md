@@ -165,11 +165,11 @@ var c=0;function log(value){console.log("log",value);return value}(function(){c=
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var c=0;function log(value){return console.log("log",value),value}c+=1,c=1+c,console.log(c),log(c),log("extra"),c++,console.log(c),function(){c+=3;if(!(c>10))c*=2}(log(1),log(2)),console.log(c),function(){console.log(arguments.length)}(log(4));for(var i=0;i<2;log(i),i++);log("before"),log("first"),log("second"),log("body"),log("after");
+var c=0;function log(value){return console.log("log",value),value}c+=1,c=1+c,console.log(c),log(c),log("extra"),c++,console.log(c),function(){c+=3;c>10||(c*=2)}(log(1),log(2)),console.log(c),function(){console.log(arguments.length)}(log(4));for(var i=0;i<2;log(i),i++);log("before"),log("first"),log("second"),log("body"),log("after");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var c=0;function log(value){return console.log("log",value),value}c+=1,c=1+c,console.log(c),log(c),log("extra"),c++,console.log(c),function(){c+=3;if(!(c>10))c*=2}(log(1),log(2)),console.log(c),function(){console.log(arguments.length)}(log(4));for(var i=0;i<2;log(i),i++);log("before"),log("first"),log("second"),log("body"),log("after");
+var c=0;function log(value){return console.log("log",value),value}c+=1,c=1+c,console.log(c),log(c),log("extra"),c++,console.log(c),function(){c+=3;c>10||(c*=2)}(log(1),log(2)),console.log(c),function(){console.log(arguments.length)}(log(4));for(var i=0;i<2;log(i),i++);log("before"),log("first"),log("second"),log("body"),log("after");
 ```
