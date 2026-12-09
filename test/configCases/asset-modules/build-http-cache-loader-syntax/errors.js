@@ -9,7 +9,9 @@ const errors = [
 	// A context request from a remote module keeps its inline loaders as a path.
 	[
 		/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!\.\.\/\.\.\/\.\.\/ctx-local'/
-	]
+	],
+	// The same from a module fetched over http, whose context carries a scheme.
+	[/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!\.\/ctx-remote'/]
 ];
 
 module.exports = [...errors, ...errors, ...errors];
