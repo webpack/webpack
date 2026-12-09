@@ -204,6 +204,22 @@ describe("TemplatedPathPlugin.interpolate", () => {
 		expect(assetInfo2.contenthashDigest).toBeUndefined();
 	});
 
+	it("records every inline digest on the asset info", () => {
+		const data = {
+			module: { id: "1", hash: "h" },
+			contentHash: "0123456789abcdef"
+		};
+		const assetInfo = /** @type {AssetInfo} */ ({});
+		interpolate("[contenthash:base64:8].[contenthash:hex:8]", data, assetInfo);
+		expect(assetInfo.hashDigests).toEqual(["base64", "hex"]);
+		const safeAssetInfo = /** @type {AssetInfo} */ ({});
+		interpolate("[contenthash:base64safe]", data, safeAssetInfo);
+		expect(safeAssetInfo.hashDigests).toEqual(["base64url"]);
+		const plainAssetInfo = /** @type {AssetInfo} */ ({});
+		interpolate("[contenthash:8]", data, plainAssetInfo);
+		expect(plainAssetInfo.hashDigests).toBeUndefined();
+	});
+
 	it("throws on an unknown inline digest", () => {
 		expect(() =>
 			interpolate("[fullhash:base40]", { hash: "0123456789abcdef" })

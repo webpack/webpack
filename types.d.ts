@@ -40197,6 +40197,7 @@ declare namespace exports {
 		 * maps a `[contenthash:<digest>]` value to its digest, so `RealContentHashPlugin` re-encodes the recomputed hash in it
 		 */
 		contenthashDigest?: Record<string, string>;
+		hashDigests?: string[];
 
 		/**
 		 * when asset was created from a source file (potentially transformed), the original filename relative to compilation context
