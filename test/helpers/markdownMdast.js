@@ -197,6 +197,43 @@ const toMdast = (source) => {
 };
 
 /**
+ * CommonMark code-span value: line endings become spaces; one leading and
+ * trailing space drop when the span is not all spaces. mdast keeps the raw
+ * newlines; normalize so both sides compare on meaning.
+ * @param {string} raw an inlineCode value
+ * @returns {string} the CommonMark value
+ */
+const normalizeInlineCodeValue = (raw) => {
+	let out = "";
+	for (let i = 0; i < raw.length; i++) {
+		const cc = raw.charCodeAt(i);
+		if (cc === 13) {
+			if (raw.charCodeAt(i + 1) === 10) i++;
+			out += " ";
+		} else if (cc === 10) {
+			out += " ";
+		} else {
+			out += raw.charAt(i);
+		}
+	}
+	if (
+		out.length >= 2 &&
+		out.charCodeAt(0) === 32 &&
+		out.charCodeAt(out.length - 1) === 32
+	) {
+		let spaces = true;
+		for (let i = 0; i < out.length; i++) {
+			if (out.charCodeAt(i) !== 32) {
+				spaces = false;
+				break;
+			}
+		}
+		if (!spaces) out = out.slice(1, -1);
+	}
+	return out;
+};
+
+/**
  * Drop `position` and rebuild objects with sorted keys so two trees compare
  * on meaning, not key insertion order.
  * @param {unknown} value any JSON-like value
@@ -215,12 +252,18 @@ const stripPositions = (value) => {
 	const keys = Object.keys(
 		/** @type {Record<string, unknown>} */ (value)
 	).sort();
+	const record = /** @type {Record<string, unknown>} */ (value);
 	for (let i = 0; i < keys.length; i++) {
 		const key = keys[i];
 		if (key === "position") continue;
-		const next = stripPositions(
-			/** @type {Record<string, unknown>} */ (value)[key]
-		);
+		let next = stripPositions(record[key]);
+		if (
+			key === "value" &&
+			record.type === "inlineCode" &&
+			typeof next === "string"
+		) {
+			next = normalizeInlineCodeValue(next);
+		}
 		if (next !== undefined) out[key] = next;
 	}
 	return out;
