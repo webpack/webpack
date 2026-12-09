@@ -136,7 +136,7 @@ var log=[];function a(v){return{x:function(){return this},y:v}}function b(){log.
 
 ```
 var log=[];function a(v){return{x:function(){return this},y:v}}function b(){return log.push("b"),2}function K(){}a(3),a(5).x();
-/*@__PURE__*/a(6).y;b();if(log.length>100)/*@__PURE__*/a(8);
+/*@__PURE__*/a(6).y;b();if(log.length>100)/*@__PURE__*/;
 /*! kept */var kept=/*@__PURE__*/a(10);console.log(log.join(),kept.y,b());
 ```
 
@@ -144,7 +144,7 @@ var log=[];function a(v){return{x:function(){return this},y:v}}function b(){retu
 
 ```
 var log=[];function a(v){return{x:function(){return this},y:v}}function b(){return log.push("b"),2}function K(){}a(3),a(5).x();
-/*@__PURE__*/a(6).y;b();if(log.length>100)/*@__PURE__*/a(8);
+/*@__PURE__*/a(6).y;b();if(log.length>100)/*@__PURE__*/;
 /*! kept */var kept=/*@__PURE__*/a(10);console.log(log.join(),kept.y,b());
 ```
 
@@ -152,6 +152,6 @@ var log=[];function a(v){return{x:function(){return this},y:v}}function b(){retu
 
 ```
 var a=[];function n(a){return{x:function(){return this},y:a}}function o(){return a.push("b"),2}n(5).x();
-/*@__PURE__*/n(6).y;o();if(a.length>100)/*@__PURE__*/n(8);
+/*@__PURE__*/n(6).y;o();if(a.length>100)/*@__PURE__*/;
 /*! kept */var t=/*@__PURE__*/n(10);console.log(a.join(),t.y,o());
 ```

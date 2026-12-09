@@ -77,11 +77,11 @@ function outer(x){function inner(){L:{console.log("PASS",x);break L}}inner()}out
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("PASS",0);for(var i=0;i<3;i++)if(i!==1)console.log("i",i);
+console.log("PASS",0);for(var i=0;i<3;i++)i===1||console.log("i",i);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function outer(x){console.log("PASS",x)}outer(0);function loop(){for(var i=0;i<3;i++)if(i!==1)console.log("i",i)}loop();
+function outer(x){console.log("PASS",x)}outer(0);function loop(){for(var i=0;i<3;i++)i===1||console.log("i",i)}loop();
 ```

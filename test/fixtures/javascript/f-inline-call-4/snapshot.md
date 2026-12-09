@@ -105,5 +105,5 @@ function a(){return function(){var unused}()}function b(){x(function(){var unuse
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(){}function b(){x(void 0)}function c(){g()}function d(){}function e(){return function(){}(y)}function f(){x(async function(){}())}function g(){if(!y)z()}
+function a(){}function b(){x(void 0)}function c(){g()}function d(){}function e(){return function(){}(y)}function f(){x(async function(){}())}function g(){y||z()}
 ```

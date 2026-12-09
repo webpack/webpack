@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "e:{break e;effect()}",
+		"presets": ["default"],
+		"why": "known bug: the one pass leaves a pure initializer after a break a second compressing pass of its output still drops"
+	}
+]

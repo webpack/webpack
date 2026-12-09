@@ -77,5 +77,5 @@ function nothing(flag){return flag?void 5:void 0}function early(flag,log){if(fla
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function nothing(flag){}function early(flag,log){if(!flag)log.push("late")}var log=[];console.log(nothing(1),nothing(0),early(1,log),early(0,log),log.join());
+function nothing(flag){}function early(flag,log){flag||log.push("late")}var log=[];console.log(nothing(1),nothing(0),early(1,log),early(0,log),log.join());
 ```

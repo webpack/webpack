@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "f(i!=1)console.log(i);",
+		"contains": "(class{static{E}});",
 		"presets": [
 			"default"
 		],

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "while(void 0)var e=1;console.log(\"hoisting\",e);",
+		"contains": ";var seen;console.log(\"hoisting\",seen);",
 		"presets": [
 			"default"
 		],

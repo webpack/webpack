@@ -86,5 +86,5 @@ function f(a){if(a){x();throw e}y()}for(;;){if(b){x();break}y()}function g(a){if
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){if(f){x();throw e}y()}for(;;){if(b){x();break}y()}function g(f){if(!f)y()}function h(f){if(f)x()}for(;;){if(b){x();continue}y()}
+function f(f){if(f){x();throw e}y()}for(;;){if(b){x();break}y()}function g(f){f||y()}function h(f){if(f)x()}for(;;){if(b){x();continue}y()}
 ```

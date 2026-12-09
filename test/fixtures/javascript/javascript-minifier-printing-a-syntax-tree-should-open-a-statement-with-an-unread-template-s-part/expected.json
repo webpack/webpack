@@ -1,15 +1,15 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "(function(){if(!h())g()}",
+		"contains": "(function(){h()||g()})(),`${g()}`),g()||(void g(",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: under `toplevel`, a call printing as the value its moved function returns keeps parentheses the value took where it was written, which a second pass leaves out"
+		"why": "known bug: the one pass prints a form a second compressing pass of its output still changes"
 	},
 	{
 		"relation": "second pass",
-		"contains": "(function(){if(!h())g()})()}}new n,g()||((function(){if(!h()",
+		"contains": "(function(){h()||g()})()}}new n,g()||((function(",
 		"presets": [
 			"default"
 		],

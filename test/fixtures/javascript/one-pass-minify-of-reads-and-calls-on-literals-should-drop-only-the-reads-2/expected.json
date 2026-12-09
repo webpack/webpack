@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(!(i<3))console.log(i);",
+		"contains": "void f(),{...w}.v,(i||j).k,(i||j).k,f(x().y);",
 		"presets": [
 			"default"
 		],

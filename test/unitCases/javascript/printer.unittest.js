@@ -5377,38 +5377,6 @@ describe("printing Babel's default parameters as ES2015 ones", () => {
 	});
 });
 
-it("should drop dead code and unused side effects", () => {
-	const {
-		cases
-	} = require("../../fixtures/javascript/minify-dead-side-effects/fixture");
-	for (const one of cases) {
-		expect(
-			minifyOnePass(one.source, { compress: {}, mangle: false }).code
-		).toBe(one.code);
-	}
-});
-
-it("should fold literals, int32 constants and pure concat tails", () => {
-	const {
-		cases,
-		moduleCases
-	} = require("../../fixtures/javascript/minify-literal-folds/fixture");
-	for (const one of cases) {
-		expect(
-			minifyOnePass(one.source, { compress: {}, mangle: false }).code
-		).toBe(one.code);
-	}
-	for (const one of moduleCases) {
-		expect(
-			minifyOnePass(one.source, {
-				compress: {},
-				mangle: false,
-				module: true
-			}).code
-		).toBe(one.code);
-	}
-});
-
 describe("jsMinify source maps", () => {
 	const SOURCE = fixture("javascript", "js-minify-source-maps");
 

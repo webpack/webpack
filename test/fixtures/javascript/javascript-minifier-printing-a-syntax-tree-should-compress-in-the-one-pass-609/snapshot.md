@@ -78,5 +78,5 @@ Program[0,148] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f({a:g()}.b),x=+{}/2,+function(){},a(),b(),x||c();g();
+f(void g()),x=+{}/2,+function(){},a(),b(),x||c();g();
 ```

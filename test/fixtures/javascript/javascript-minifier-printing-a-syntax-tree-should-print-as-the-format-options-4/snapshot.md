@@ -28,5 +28,5 @@ f();g();h();
 ## prints {"mode":"minify","compress":{},"format":{"preserve_annotations":true}}: code
 
 ```
-/*#__PURE__*/f();/* @__NOINLINE__ */g();
+/*#__PURE__*/ /* @__NOINLINE__ */g();
 ```
