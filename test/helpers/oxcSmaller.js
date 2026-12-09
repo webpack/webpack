@@ -480,7 +480,8 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `switch` tests cover",
 		[
-			"terser compress: switch/collapse_same_branches_not_in_a_row_ensure_no_evaluate_elad"
+			"terser compress: switch/collapse_same_branches_not_in_a_row_ensure_no_evaluate_elad",
+			"terser compress: switch/trim_empty_last_branches"
 		]
 	],
 	[
