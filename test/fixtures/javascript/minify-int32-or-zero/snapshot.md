@@ -69,5 +69,5 @@ function bytes(value){return[value>>8|0,0|value&255,~(value>>1)|0,value<<2^0]}fu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function bytes(value){return[value>>8,value&255,~(value>>1)|0,value<<2]}function unknown(value,shift){return value>>shift|0}console.log(bytes(1e3),unknown(1e3,2));
+function bytes(value){return[value>>8,value&255,~(value>>1),value<<2]}function unknown(value,shift){return value>>shift|0}console.log(bytes(1e3),unknown(1e3,2));
 ```
