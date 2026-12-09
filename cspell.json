@@ -91,6 +91,7 @@
     "commithash",
     "commonmark",
     "compat",
+    "footnotes",
     "concated",
     "containedfile",
     "containedpath",

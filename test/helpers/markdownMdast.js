@@ -246,6 +246,23 @@ const toMdastNode = (n) => {
 		}
 		case NodeType.Break:
 			return { type: "break" };
+		case NodeType.FootnoteReference: {
+			const label = String(A.value(n));
+			return {
+				type: "footnoteReference",
+				identifier: A.name(n),
+				label
+			};
+		}
+		case NodeType.FootnoteDefinition: {
+			const label = String(A.value(n));
+			return {
+				type: "footnoteDefinition",
+				identifier: A.name(n),
+				label,
+				children: mdastChildren(n)
+			};
+		}
 		case NodeType.Html: {
 			let value = String(A.value(n));
 			if (value.endsWith("\n")) value = value.slice(0, -1);

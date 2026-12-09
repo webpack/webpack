@@ -23326,7 +23326,9 @@ type MarkdownChildType =
 	| 20
 	| 21
 	| 23
-	| 24;
+	| 24
+	| 25
+	| 26;
 type MarkdownFrontmatterKind = "yaml" | "toml";
 type MarkdownNodePath<T = number, S = undefined> = Omit<
 	MarkdownSyntaxPath,
@@ -23375,6 +23377,8 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 					"22": 1;
 					"23": 1;
 					"24": 1;
+					"25": 1;
+					"26": never;
 				},
 				1
 			>,
@@ -23408,6 +23412,8 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"22": 1;
 				"23": 1;
 				"24": 1;
+				"25": 1;
+				"26": never;
 			},
 			1
 		>,
@@ -23445,6 +23451,8 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 					"22": 1;
 					"23": 1;
 					"24": 1;
+					"25": 1;
+					"26": never;
 				},
 				1
 			>,
@@ -23479,6 +23487,8 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"22": never;
 				"23": never;
 				"24": never;
+				"25": never;
+				"26": never;
 			},
 			1 | 4 | 2 | 8 | 16 | 128 | 32 | 64
 		>,
@@ -23512,6 +23522,8 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"22": never;
 				"23": never;
 				"24": never;
+				"25": never;
+				"26": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23545,6 +23557,8 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"22": never;
 				"23": never;
 				"24": never;
+				"25": never;
+				"26": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23578,6 +23592,8 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"22": never;
 				"23": never;
 				"24": never;
+				"25": never;
+				"26": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23611,6 +23627,8 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"22": never;
 				"23": never;
 				"24": never;
+				"25": never;
+				"26": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23641,7 +23659,9 @@ type MarkdownNodeType =
 	| 20
 	| 21
 	| 23
-	| 24;
+	| 24
+	| 25
+	| 26;
 declare interface MarkdownParseOptions {
 	/**
 	 * `"commonmark"` (default) or `"gfm"`
@@ -23699,6 +23719,8 @@ declare interface MarkdownParts {
 		"22": 1;
 		"23": 1;
 		"24": 1;
+		"25": 1;
+		"26": never;
 	};
 	flags: {
 		"1": never;
@@ -23725,6 +23747,8 @@ declare interface MarkdownParts {
 		"22": never;
 		"23": never;
 		"24": never;
+		"25": never;
+		"26": never;
 	};
 	parts: {
 		"1": never;
@@ -23751,6 +23775,8 @@ declare interface MarkdownParts {
 		"22": never;
 		"23": never;
 		"24": never;
+		"25": never;
+		"26": never;
 	};
 	texts: {
 		"1": never;
@@ -23777,6 +23803,8 @@ declare interface MarkdownParts {
 		"22": never;
 		"23": never;
 		"24": never;
+		"25": never;
+		"26": never;
 	};
 	items: { [index: number]: number; "1": MarkdownChildType };
 }
@@ -43899,6 +43927,8 @@ declare namespace exports {
 					export let Table: 22;
 					export let TableRow: 23;
 					export let TableCell: 24;
+					export let FootnoteDefinition: 25;
+					export let FootnoteReference: 26;
 				}
 				export namespace Part {
 					export let url: 1;
