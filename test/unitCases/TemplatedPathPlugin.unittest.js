@@ -204,20 +204,22 @@ describe("TemplatedPathPlugin.interpolate", () => {
 		expect(assetInfo2.contenthashDigest).toBeUndefined();
 	});
 
-	it("records every inline digest on the asset info", () => {
+	it("records the interpolated Base64 values on the asset info", () => {
 		const data = {
 			module: { id: "1", hash: "h" },
 			contentHash: "0123456789abcdef"
 		};
 		const assetInfo = /** @type {AssetInfo} */ ({});
 		interpolate("[contenthash:base64:8].[contenthash:hex:8]", data, assetInfo);
-		expect(assetInfo.hashDigests).toEqual(["base64", "hex"]);
+		expect(assetInfo.filenameBase64Hashes).toEqual([
+			Buffer.from(data.contentHash, "hex").toString("base64").slice(0, 8)
+		]);
 		const safeAssetInfo = /** @type {AssetInfo} */ ({});
 		interpolate("[contenthash:base64safe]", data, safeAssetInfo);
-		expect(safeAssetInfo.hashDigests).toEqual(["base64url"]);
+		expect(safeAssetInfo.filenameBase64Hashes).toBeUndefined();
 		const plainAssetInfo = /** @type {AssetInfo} */ ({});
 		interpolate("[contenthash:8]", data, plainAssetInfo);
-		expect(plainAssetInfo.hashDigests).toBeUndefined();
+		expect(plainAssetInfo.filenameBase64Hashes).toBeUndefined();
 	});
 
 	it("throws on an unknown inline digest", () => {

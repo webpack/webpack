@@ -20,5 +20,13 @@ module.exports = [
 			filename: "bundle2.[contenthash:base64safe].js",
 			chunkFilename: "[id]-plain.[chunkhash].js"
 		}
+	},
+	{
+		name: "real content hash in a template",
+		mode: "production",
+		output: {
+			filename: "bundle3.js",
+			chunkFilename: "rehash.[contenthash:base64].js"
+		}
 	}
 ];
