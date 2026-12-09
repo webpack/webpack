@@ -180,7 +180,7 @@ function upper(text){const head=text.toUpperCase();const tail="line 2".toUpperCa
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var t=[];console.log(`${"a".toUpperCase()}\nLINE 2`,`${" b ".trim()}k`,`<${" c ".trim()}|2>`,function(){let n=1..toString(),o="de".length;return`${n}${o}`}()),console.log(function(e){let n=t.length;return`${e}${n}`}({toString:()=>(t.push("toString"),"counted")}),t.join());
+var t=[];console.log("A\nLINE 2","bk","<c|2>",function(){let n="1",o="de".length;return`${n}${o}`}()),console.log(function(e){let n=t.length;return`${e}${n}`}({toString:()=>(t.push("toString"),"counted")}),t.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

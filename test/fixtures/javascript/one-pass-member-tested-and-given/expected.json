@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "-> {a:{b:2}}.a.b,\"none\",function(){try{return null.name?null.name:\"anonym",
+		"contains": "function(n){return n.a.b||0}({a:{b:2}}),function(n){return n",
 		"presets": [
 			"default"
 		],

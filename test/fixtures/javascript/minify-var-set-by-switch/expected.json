@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if({tag:5}.tag===5)n=\"five\";n=\"other\";return n}());",
+		"contains": "if(5===5)n=\"five\";n=\"other\";return n}());",
 		"presets": [
 			"default"
 		],

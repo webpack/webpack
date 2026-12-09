@@ -103,5 +103,5 @@ var log=[];function g(a){switch(a){case 1:switch(1){case 1:switch(a){case 2:log.
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function g(a){if(a===1){a===2&&log.push("h");return}log.push("k")}function h(a){if(a===1){if(a!==2)log.push("d");return}log.push("e")}g(1),g(2),h(1),h(2),console.log(log.join());
+var log=[];function g(a){if(a===1){a===2&&log.push("h");return}log.push("k")}function h(a){if(a===1){a!==2&&log.push("d");return}log.push("e")}g(1),g(2),h(1),h(2),console.log(log.join());
 ```

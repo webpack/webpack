@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var o=0;for(;!(o++>3);)console.log(o);while(!(o++>6))console",
+		"contains": "var o=0;for(;!(o++>3);)console.log(o);for(;!(o++>6);)console",
 		"presets": [
 			"default"
 		],

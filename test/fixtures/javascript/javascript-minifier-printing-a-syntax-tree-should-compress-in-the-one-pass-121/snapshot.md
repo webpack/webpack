@@ -115,5 +115,5 @@ function f(a,b){if(a)return 1;else b();if(b){x();return 2}else{y();z()}if(a)thro
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e,a){if(e)return 1;a();if(a)return x(),2;y(),z();if(e)throw 1;h(g());while(e&&!a)w();for(;;)if(!e){/*! c */v()}if(!a)e?v():u()}for(;!a;)b();if(!a)b();switch(a){case 1:if(b)break;c()}
+function f(e,a){if(e)return 1;a();if(a)return x(),2;y(),z();if(e)throw 1;h(g());for(;e&&!a;)w();for(;;)if(!e){/*! c */v()}if(!a)e?v():u()}for(;!a;)b();if(!a)b();switch(a){case 1:if(b)break;c()}
 ```
