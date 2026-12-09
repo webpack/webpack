@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "if(!e||!r||!n)return;a(\"chained\")}function t(e,r,n){!e||!n||!r||",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	}
+]

@@ -155,11 +155,11 @@ function toBytes(bytes){if(!function(value){return ArrayBuffer.isView(value)}(by
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function toBytes(bytes){return ArrayBuffer.isView(bytes)||(bytes=[bytes]),bytes}function before(bytes){return 3}function writes(bytes){return function(value){return bytes=3,value}(bytes)}function closure(bytes){var later=function(value){return()=>value}(bytes);return bytes=4,later()}function aliased(bytes){var args=arguments,result=function(value){return args[0]=2,value}(bytes);return bytes=3,result}console.log(toBytes(1),before(),writes(1),closure(1),aliased(1));
+function toBytes(bytes){return ArrayBuffer.isView(bytes)||(bytes=[bytes]),bytes}function before(bytes){return 3}function writes(bytes){return function(value){return bytes=3,value}(bytes)}function closure(bytes){var later=function(value){return()=>value}(bytes);return later()}function aliased(bytes){var args=arguments,result=function(value){return args[0]=2,value}(bytes);return bytes=3,result}console.log(toBytes(1),before(),writes(1),closure(1),aliased(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function toBytes(e){return ArrayBuffer.isView(e)||(e=[e]),e}function before(e){return 3}function writes(e){return function(t){return e=3,t}(e)}function closure(e){var t=function(e){return()=>e}(e);return e=4,t()}function aliased(e){var t=arguments,r=function(e){return t[0]=2,e}(e);return e=3,r}console.log(toBytes(1),before(),writes(1),closure(1),aliased(1));
+function toBytes(e){return ArrayBuffer.isView(e)||(e=[e]),e}function before(e){return 3}function writes(e){return function(t){return e=3,t}(e)}function closure(e){var t=function(e){return()=>e}(e);return t()}function aliased(e){var t=arguments,r=function(e){return t[0]=2,e}(e);return e=3,r}console.log(toBytes(1),before(),writes(1),closure(1),aliased(1));
 ```

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{name:\"xyz\"}.name.length);",
+		"contains": "o){\"phrase // with a quote\"===o.v&&console.log(\"matched\")}({v:String(M",
 		"presets": [
 			"default"
 		],

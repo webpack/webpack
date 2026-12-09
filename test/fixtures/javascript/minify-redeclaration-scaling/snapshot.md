@@ -33,5 +33,5 @@ Program[0,248] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!function(){var u,a,l,v;!function(e){e(1)}(function(e){u=e+0,a=e+1,l=e+2,v=e+3}),console.log(u,a,l,v)}();
+!function(){var u,a,l,v;u=1,a=2,l=3,v=4,console.log(u,a,l,v)}();
 ```

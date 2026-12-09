@@ -187,11 +187,11 @@ var n=0;function next(){return++n}function log(value){console.log(value)}functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var n=0;function next(){return++n}function log(value){console.log(value)}next()!==next()?log("changed"):log("same");var value=next();log(value),value=next(),console.log([].concat(Array.from(function*(){var value=next();yield value,value=next()}())),n),function(){var value=next();log(value),value++}(),log(function(){var value=next();return log(value),value=next()}()),function(){var value=next();return log(value),function(){value=7}}()(),console.log(n);
+var n=0;function next(){return++n}function log(value){console.log(value)}next()!==next()?log("changed"):log("same");var value=next();log(value),next(),console.log([].concat(Array.from(function*(){var value=next();yield value,next()}())),n),function(){var value=next();log(value),value++}(),log(function(){var value=next();return log(value),value=next()}()),function(){var value=next();return log(value),function(){value=7}}()(),console.log(n);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var n=0;function next(){return++n}function log(value){console.log(value)}function compared(){next()!==next()?log("changed"):log("same")}compared();function setAfter(){var value=next();log(value),value=next()}setAfter();function*yielded(){var value=next();yield value,value=next()}console.log([].concat(Array.from(yielded())),n);function updated(){var value=next();log(value),value++}updated();function readAgain(){var value=next();return log(value),value=next()}log(readAgain());function closure(){var value=next();return log(value),function(){value=7}}closure()(),console.log(n);
+var n=0;function next(){return++n}function log(value){console.log(value)}function compared(){next()!==next()?log("changed"):log("same")}compared();function setAfter(){var value=next();log(value),next()}setAfter();function*yielded(){var value=next();yield value,next()}console.log([].concat(Array.from(yielded())),n);function updated(){var value=next();log(value),value++}updated();function readAgain(){var value=next();return log(value),value=next()}log(readAgain());function closure(){var value=next();return log(value),function(){value=7}}closure()(),console.log(n);
 ```

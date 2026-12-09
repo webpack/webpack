@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(0,j/*! d */)(F.Z);",
+		"contains": "!function(e){if(e)new(import(\"./a\").y),new(import(\"./b\").y),new(import",
 		"presets": [
 			"default"
 		],

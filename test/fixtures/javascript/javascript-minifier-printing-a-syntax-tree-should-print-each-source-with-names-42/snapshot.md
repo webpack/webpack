@@ -50,37 +50,37 @@ x=b+c;y=(c,d).e;z=f`t`;w=(0,j)(F.Z);
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=(0,j/*! d */)(F.Z);
+x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=j(F/*! d */.Z);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=(0,j/*! d */)(F.Z);
+x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=j(F/*! d */.Z);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
-x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=(0,j/*! d */)(F.Z);
+x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=j(F/*! d */.Z);
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
 /* p */
-x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=(0,j/*! d */)(F.Z)
+x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=j(F/*! d */.Z)
 
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=(0,j/*! d */)(F.Z);
+x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=j(F/*! d */.Z);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=(0,j/*! d */)(F.Z);
+x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=j(F/*! d */.Z);
 ```
