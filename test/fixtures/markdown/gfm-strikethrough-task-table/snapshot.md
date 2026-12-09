@@ -34,6 +34,20 @@ Root[0,54]
 |1|2|
 ```
 
+## prints {"mode":"minify","dialect":"gfm"}: code
+
+```
+~~gone~~
+
+- done
+- todo
+
+|a|b|
+|:-|:-:|
+|1|2|
+
+```
+
 ## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree
 
 ```

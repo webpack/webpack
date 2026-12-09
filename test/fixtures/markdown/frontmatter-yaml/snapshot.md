@@ -26,6 +26,16 @@ title: hi
 # After
 ```
 
+## prints {"mode":"minify","frontmatter":true}: code
+
+```
+---
+title: hi
+---
+
+# After
+```
+
 ## parses {"entry":"parseMarkdown","options":{"frontmatter":true}}: tree
 
 ```
