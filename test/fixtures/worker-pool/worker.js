@@ -275,17 +275,6 @@ module.exports.rpcHold = (context) => {
 module.exports.rpcTwo = (context) =>
 	Promise.all([context.callMain("fast", []), context.callMain("nested", [])]);
 
-module.exports.youngGenerationMB = () => {
-	// V8 grows the young generation up to its limit while short-lived objects churn
-	let keep = [];
-	for (let i = 0; i < 2e6; i++) {
-		keep.push({ i, s: String(i) });
-		if (keep.length > 2e4) keep = [];
-	}
-	return (
-		require("v8")
-			.getHeapSpaceStatistics()
-			.filter((space) => space.space_name === "new_space")
-			.reduce((size, space) => size + space.space_size, 0) / 1048576
-	);
-};
+// the limit V8 runs this thread with; the space it grows to varies by V8 version
+module.exports.youngGenerationMB = () =>
+	require("worker_threads").resourceLimits.maxYoungGenerationSizeMb;

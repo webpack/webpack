@@ -2069,13 +2069,13 @@ describe("WorkerPool", () => {
 			await pool.end();
 		});
 
-		it("gives threads a small young generation", async () => {
+		itWithResourceLimits("gives threads a small young generation", async () => {
 			const pool = createThreadPool({ max: 1 });
 			try {
 				const size = /** @type {number} */ (
 					await pool.run(TARGET, "youngGenerationMB", [])
 				);
-				expect(size).toBeLessThanOrEqual(8);
+				expect(size).toBe(8);
 			} finally {
 				await pool.end();
 			}
