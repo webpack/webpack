@@ -6,7 +6,7 @@ Read this before touching the CSS, HTML or JavaScript parser, printer or minifie
 
 ## Shared by every language
 
-`lib/css/`, `lib/html/` and `lib/javascript/` each hold the same six pieces:
+`lib/css/`, `lib/html/`, `lib/javascript/` and `lib/markdown/` each hold the same six pieces (markdown has no minifier or generated `data.js` yet):
 
 - `syntax.js` — a facade reaching `syntax-parser.js` (reads) and `syntax-printer.js` (writes) through getters, so a walk that never prints never loads the printer. It is neither parser nor printer.
 - Every export of a `syntax.js` facade, and of the JavaScript parser's `{ path: true }` taps (`PathTaps`, `nodeOfPath`, the `…ByPath` helpers), is experimental: its JSDoc carries `@experimental <where it is exposed>; unstable API`, and so does each public name added to it.
@@ -43,7 +43,7 @@ No module-level name carries a `_` (`nodeGrowHint`, `SHRINK_CAPACITY`, `CHAR_CLA
 
 ## The node path
 
-Every visitor and node printer receives one argument, the language's `path`: `webpack.css.syntax`, `webpack.html.syntax` and `webpack.javascript.syntax` hand over an object with the same members under the same names, named after ESTree where ESTree has the concept. `NodePath<TNode>` in `lib/util/SourceProcessor.js` is that contract, and `SourceProcessor` takes only a path satisfying it, so a missing or misnamed member fails `lint:types`.
+Every visitor and node printer receives one argument, the language's `path`: `webpack.css.syntax`, `webpack.html.syntax`, `webpack.javascript.syntax` and `webpack.markdown.syntax` hand over an object with the same members under the same names, named after ESTree where ESTree has the concept. `NodePath<TNode>` in `lib/util/SourceProcessor.js` is that contract, and `SourceProcessor` takes only a path satisfying it, so a missing or misnamed member fails `lint:types`.
 
 ```js
 const links = [];
@@ -214,3 +214,10 @@ Checks for `eval` first scan the tree's identifier names once. Trees without tha
 - **Depth the minifier reaches.** Input nested 1000 deep minifies wherever the parser reads it: `collectDroppable` walks the tree from an explicit stack, not by recursion. Past about 2000 levels of a chain such as `a+a+…`, `?:` or `a.b.b…`, the minifier still runs out of stack in two walks that recurse once per level: `MinifierTreeScopeAnalyzer._visit` (`ScopeAnalyzer.js`) and the printer's `read`, the second with compression off too. Making both iterative, as `collectDroppable` is, is the next step; `test/fixtures/javascript/minify-nested-1000-deep/` holds the depth reached.
 - **Built-ins are taken as native.** The minifier assumes a program does not replace the built-ins it folds, calls without `new` or drops as pure, as oxc always and swc by default (`pristine_globals`) do; terser assumes it only under `unsafe`. It honours a write it can name: `Math.abs = f`, `globalThis.RegExp = C`, `window["Error"] = C`, `Array.prototype.join = f`. A replacement reached otherwise (an alias of the global object, a computed key, `Object.defineProperty` or `Object.assign` on it, a script's `this`, `Object.getPrototypeOf(x).m = f`) is taken as native. `compress.pristineGlobals: false` takes every built-in as possibly replaced, for a program or polyfill that patches them so.
 - `yarn test:minify-corpora` — webpack's one-pass JS minifier vs the published one it replaces over every JS corpus: terser's own `test/compress` and `test/input`, test262, swc's minifier tests and oxc's; where a test states what its input prints, the output is run and must print it, webpack must refuse a source where terser does, and each corpus's outputs must gzip no bigger than terser's in total, or than its `TERSER_TOTAL_BUDGET` ratio to terser's while it still is. Each output must also be no bigger than swc's recorded one unless `SWC_SMALLER` lists why, and every output outside test262 no bigger than `oxc-minify`'s unless `OXC_SMALLER` does; `JS_MINIFY_REPORT=<file>` tallies worse, the same and better, and `JS_PASSES=<n>` measures what `n` passes would close.
+
+## Markdown
+
+- `syntax.js` publishes the parser, the printer and `SourceProcessor` only.
+- Token names follow micromark's `TokenTypeMap` (enter/exit events); the tree uses mdast-like `NodeType` names (`Root`, `Heading`, `Paragraph`, …) in SoA columns shared with CSS/HTML/JavaScript.
+- `parseMarkdown` / `tokenize` cover a CommonMark subset first (ATX headings, thematic breaks, fenced code, paragraphs, block quotes, basic lists, and inline emphasis/strong/code/links/images/breaks). Full CommonMark/GFM and a minifier come later.
+- Fixtures live under `test/fixtures/markdown/`; `test/unitCases/markdown/invariants.unittest.js` snapshots tokens and trees.

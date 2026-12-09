@@ -16,7 +16,8 @@ const LIB_ROOT = path.resolve(__dirname, "../lib");
 const CLASS_DECLARATION_REGEXP = /^class ([A-Za-z_$][\w$]*)/gm;
 // A language's syntax layer, the only place a class name may repeat: its
 // namespace (`webpack.css.syntax.parser`) already names the language.
-const SYNTAX_LAYER_REGEXP = /^(?:css|html|javascript)\/syntax[^/]*\.js$/;
+const SYNTAX_LAYER_REGEXP =
+	/^(?:css|html|javascript|markdown)\/syntax[^/]*\.js$/;
 
 /**
  * Maps every top-level class declared under a directory to the files declaring it.
@@ -89,7 +90,9 @@ if (collisions.length > 0) {
 	}
 
 	console.error(
-		`Rename ${collisions.length === 1 ? "it" : "each"}: only a syntax layer's classes (lib/{css,html,javascript}/syntax*.js) may share a name, one per directory, and none may be another class's name with the directory in front (see "Naming" in docs/code-style.md).`
+		`Rename ${
+			collisions.length === 1 ? "it" : "each"
+		}: only a syntax layer's classes (lib/{css,html,javascript,markdown}/syntax*.js) may share a name, one per directory, and none may be another class's name with the directory in front (see "Naming" in docs/code-style.md).`
 	);
 	process.exitCode = 1;
 } else {
