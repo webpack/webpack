@@ -1,4 +1,8 @@
 {
+  "http://localhost:9990/context-http.js": {
+    "integrity": "sha512-ElkQY1aNHdXqpVw3/WiHFJXCc4qW2+8+/dR3JRhWbKoD5mV+e/CBG0jEc2o8wVE9WB+amfi77UEJik+FLycX9A==",
+    "contentType": "application/javascript"
+  },
   "http://localhost:9990/create-require.js": {
     "integrity": "sha512-s0IYWOEvChLKjb8roJR+BOmRYg4mEbCIM/9NXuPV3IlQPEn1Tx/44tzm5qQeFeRTqiNp/WvZY28x08M9mZKKag==",
     "contentType": "application/javascript"
