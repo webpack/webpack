@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "String(null),{[\"__proto__\"]:7}.__proto__]));",
+		"contains": "{[\"__proto__\"]:7}.__proto__]));",
 		"presets": [
 			"default"
 		],

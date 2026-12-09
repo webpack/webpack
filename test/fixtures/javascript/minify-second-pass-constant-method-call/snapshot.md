@@ -43,5 +43,5 @@ const obj={key:42};const val=obj?.key.toString();console.log("val",val);
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-let val=42..toString();console.log("val",val);
+console.log("val","42");
 ```

@@ -141,23 +141,23 @@ function quoted(){const o={__proto__:null};return[String(o.__proto__),String(o["
 ## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
 
 ```
-function quoted(){let o={__proto__:null};return[o.__proto__+"",o.__proto__+""]}function single(){let o={__proto__:null,x:1};return[o.__proto__+"",o.x]}function last(){let o={x:2,__proto__:null};return[o.x,o.__proto__+""]}function computed(){return null+""}function shorthand(){return{["__proto__"]:7}.__proto__}console.log(JSON.stringify([quoted(),single(),last(),computed(),shorthand()]));
+function quoted(){let o={__proto__:null};return[o.__proto__+"",o.__proto__+""]}function single(){let o={__proto__:null,x:1};return[o.__proto__+"",o.x]}function last(){let o={x:2,__proto__:null};return[o.x,o.__proto__+""]}function computed(){return"null"}function shorthand(){return{["__proto__"]:7}.__proto__}console.log(JSON.stringify([quoted(),single(),last(),computed(),shorthand()]));
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true,"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(JSON.stringify([function(){let o={__proto__:null};return[o.__proto__+"",o.__proto__+""]}(),function(){let o={__proto__:null,x:1};return[o.__proto__+"",o.x]}(),function(){let o={x:2,__proto__:null};return[o.x,o.__proto__+""]}(),(null+""),{["__proto__"]:7}.__proto__]));
+console.log(JSON.stringify([function(){let o={__proto__:null};return[o.__proto__+"",o.__proto__+""]}(),function(){let o={__proto__:null,x:1};return[o.__proto__+"",o.x]}(),function(){let o={x:2,__proto__:null};return[o.x,o.__proto__+""]}(),"null",{["__proto__"]:7}.__proto__]));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function quoted(){let o={__proto__:null};return[String(o.__proto__),String(o.__proto__)]}function single(){let o={__proto__:null,x:1};return[String(o.__proto__),o.x]}function last(){let o={x:2,__proto__:null};return[o.x,String(o.__proto__)]}function computed(){return String(null)}function shorthand(){return{["__proto__"]:7}.__proto__}console.log(JSON.stringify([quoted(),single(),last(),computed(),shorthand()]));
+function quoted(){let o={__proto__:null};return[String(o.__proto__),String(o.__proto__)]}function single(){let o={__proto__:null,x:1};return[String(o.__proto__),o.x]}function last(){let o={x:2,__proto__:null};return[o.x,String(o.__proto__)]}function computed(){return"null"}function shorthand(){return{["__proto__"]:7}.__proto__}console.log(JSON.stringify([quoted(),single(),last(),computed(),shorthand()]));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(JSON.stringify([function(){let o={__proto__:null};return[String(o.__proto__),String(o.__proto__)]}(),function(){let o={__proto__:null,x:1};return[String(o.__proto__),o.x]}(),function(){let o={x:2,__proto__:null};return[o.x,String(o.__proto__)]}(),String(null),{["__proto__"]:7}.__proto__]));
+console.log(JSON.stringify([function(){let o={__proto__:null};return[String(o.__proto__),String(o.__proto__)]}(),function(){let o={__proto__:null,x:1};return[String(o.__proto__),o.x]}(),function(){let o={x:2,__proto__:null};return[o.x,String(o.__proto__)]}(),"null",{["__proto__"]:7}.__proto__]));
 ```
