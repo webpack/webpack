@@ -2718,7 +2718,7 @@ describe("one-pass minify of reads and calls on literals", () => {
 		expect(
 			minifyOnePass(source, { compress: {}, mangle: false }).code
 		).toMatchSnapshot();
-		// `extends`, a key that may name `prototype`, or a key reading the class's own name, keeps it; a static value or block prints after the keys.
+		// An unknown `extends` prints, as does a computed key. A key naming `prototype`, or one reading the class's name, keeps the class.
 		expect(
 			minifyOnePass(
 				fixture(
@@ -5375,6 +5375,17 @@ describe("printing Babel's default parameters as ES2015 ones", () => {
 			).toBe(expected);
 		}
 	});
+});
+
+it("should drop dead code and unused side effects", () => {
+	const {
+		cases
+	} = require("../../fixtures/javascript/minify-dead-side-effects/fixture");
+	for (const one of cases) {
+		expect(
+			minifyOnePass(one.source, { compress: {}, mangle: false }).code
+		).toBe(one.code);
+	}
 });
 
 describe("jsMinify source maps", () => {

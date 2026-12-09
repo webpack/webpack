@@ -209,7 +209,7 @@ exports[`one-pass minify of reads and calls on literals should keep only what th
 
 exports[`one-pass minify of reads and calls on literals should keep only what the computed keys of an unread class run 1`] = `"a,c,x=(e,1);"`;
 
-exports[`one-pass minify of reads and calls on literals should keep only what the computed keys of an unread class run 2`] = `"a,f(),a,f(),class extends B{[a]},class{static[f()]=1},class{static[\\"prototype\\"](){}},class C{[r(()=>C)](){}};"`;
+exports[`one-pass minify of reads and calls on literals should keep only what the computed keys of an unread class run 2`] = `"a,f(),a,f(),B,a,class{static[f()]=1},class{static[\\"prototype\\"](){}},class C{[r(()=>C)](){}};"`;
 
 exports[`one-pass minify of reads and calls on literals should keep only what the computed keys of an unread class run 3`] = `"(class C{[r(()=>eval(\\"C\\"))](){}});"`;
 

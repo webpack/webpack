@@ -584,14 +584,9 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/simple/sequences/.0001/input.js",
 			"swc minifier: fixture/issues/12566/defaults/input.js",
 			"swc minifier: fixture/issues/12566/without-reduce-vars/input.js",
-			"swc minifier: fixture/issues/11684/identifier-side-effects/input.js",
-			"swc minifier: fixture/issues/11684/side-effects/input.js",
 			"swc minifier: fixture/issues/11730/input.js",
-			"swc minifier: fixture/issues/11730_class_expr/input.js",
 			"swc minifier: fixture/issues/12204/empty-controls/input.js",
-			"swc minifier: fixture/issues/12204/nullish-arguments/input.js",
-			"swc minifier: fixture/issues/9741_global_objects/input.js",
-			"swc minifier: fixture/projects/jquery/5/input.js"
+			"swc minifier: fixture/issues/12204/nullish-arguments/input.js"
 		]
 	],
 	[

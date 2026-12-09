@@ -157,14 +157,8 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_proxy_sensitive_object_methods:7e4b6bf9",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_throwing_global_calls:2ecf7f15",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_array_expression:2e79a050",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_known_global_identifiers:e7d3799e",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:647ab395",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:6b2ace17",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:322c59dc",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:8bf3ec35",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:dc49b3e8",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_throwing_global_calls:252e9263",
-			"swc minifier: fixture/issues/9460/side-effects/input.js"
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_throwing_global_calls:252e9263"
 		]
 	],
 	[
@@ -257,10 +251,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
 		[
 			"oxc minifier: peephole/remove_unused_expression.rs:test_de_morgan_for_unused_expr:16fa2395",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:8afc5079",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:78c9bc9b"
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:8afc5079"
 		]
 	],
 	[
@@ -339,11 +330,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops more unreachable code, as oxc's `peephole/remove_dead_code.rs` tests show",
 		[
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_no_op_labelled_statement:0b6582b2",
-			"swc minifier: fixture/issues/12299/input.js",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:097786dc",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:1e8b08b2",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:bd15f134",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ee9ac22d"
+			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:097786dc"
 		]
 	],
 	[
@@ -461,11 +448,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc drops more unused declarations, as oxc's `peephole/remove_unused_declaration.rs` tests show",
 		[
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_pure_iife_init:ef075c57",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:0eed9e73",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_class_identifier_heritage_under_assumptions:f76f0549",
 			"oxc minifier: peephole/remove_unused_declaration.rs:keep_class_cycle_with_wrapped_arrow_heritage:289c61a1",
-			"oxc minifier: peephole/remove_unused_declaration.rs:catch_var_preserves_enclosing_binding:55aa1e93",
 			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_links_enclosing_catch:6442c2c3",
 			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_preserves_surviving_catch_binding:ab4d900a"
 		]
@@ -685,13 +668,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc drops what nothing reads or what has no effect: unused variables, functions, parameters and pure expressions",
-		[
-			"terser compress: reduce_vars/issue_t1382",
-			"terser compress: typescript/typescript_disabled_interface",
-			"swc minifier: fixture/issues/11730_class_expr/input.js",
-			"swc minifier: fixture/issues/cycle-1/input.js",
-			"swc minifier: fixture/issues/cycle-2/input.js"
-		]
+		["terser compress: typescript/typescript_disabled_interface"]
 	],
 	[
 		"oxc writes `const` as `let` and joins neighboring declarations",
