@@ -53,6 +53,7 @@ jobs:
 
       # Renders the report too: overall typed lines, the escape hatches, `any` and
       # untyped identifiers this pull request adds or removes, and the files that still have some.
+      # Fails when the pull request adds an untyped identifier.
       - name: Collect types coverage
         run: node tooling/type-coverage.js --base "$BASE_SHA" --base-counts "$RUNNER_TEMP/base/coverage/type-counts.json"
         env:

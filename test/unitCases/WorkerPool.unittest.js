@@ -3342,12 +3342,18 @@ describe("WorkerPool", () => {
 						createFsFromVolume(new Volume())
 					);
 			}
-			const error = await new Promise((resolve) => {
-				multiCompiler.run((err) => resolve(err));
-			});
-			await new Promise((resolve) => {
-				multiCompiler.close(resolve);
-			});
+			const error = await /** @type {Promise<Error | null | undefined>} */ (
+				new Promise((resolve) => {
+					multiCompiler.run((err) => resolve(err));
+				})
+			);
+			await /** @type {Promise<void>} */ (
+				new Promise((resolve, reject) => {
+					multiCompiler.close((err) =>
+						err ? reject(err) : resolve(undefined)
+					);
+				})
+			);
 			expect(error).toBeInstanceOf(Error);
 			expect(/** @type {Error} */ (error).message).toMatch(
 				/different memory options/

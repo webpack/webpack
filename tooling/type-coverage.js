@@ -1506,3 +1506,17 @@ fs.writeFileSync(
 	"utf8"
 );
 console.log(report);
+
+// Untyped identifiers are never justified: write a type. A pull request that
+// adds any fails the Types Coverage job. A base-only run (`--root` without
+// `--base`) only writes counts for the comparison, so it stays green.
+if (baseCounts) {
+	const headUntyped = totalOf(headCounts, "untyped");
+	const baseUntyped = totalOf(baseCounts, "untyped");
+	if (headUntyped > baseUntyped) {
+		console.error(
+			`This pull request adds ${headUntyped - baseUntyped} untyped identifier(s) (${baseUntyped} → ${headUntyped}). Write a type for each; see coverage/types-coverage-spots.md.`
+		);
+		process.exitCode = 1;
+	}
+}
