@@ -221,7 +221,7 @@ var seen=[];function remember(strings){seen.push(strings);return strings}functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var seen=[];function remember(strings){return seen.push(strings),strings}function check(name,run){seen=[],run(1,0),run(0,1),console.log(name,seen.length,seen[0]===seen[1])}check("joined",function(a,b){if(a)remember`x`;else if(b)remember`x`}),check("alike",function(a){a?remember`x`:remember`x`}),check("droppedHeads",function(a){a?remember`x`:remember`x`}),check("exits",function(a,b){return a?remember`x`:b?remember`x`:0}),check("alikeExits",function(a){return a?remember`x`:remember`x`}),check("branches",function(a,b){return a?remember`x`:b?remember`x`:0});
+var seen=[];function remember(strings){return seen.push(strings),strings}function check(name,run){seen=[],run(1,0),run(0,1),console.log(name,seen.length,seen[0]===seen[1])}check("joined",function(a,b){if(a)remember`x`;else b&&remember`x`}),check("alike",function(a){a?remember`x`:remember`x`}),check("droppedHeads",function(a){a?remember`x`:remember`x`}),check("exits",function(a,b){return a?remember`x`:b?remember`x`:0}),check("alikeExits",function(a){return a?remember`x`:remember`x`}),check("branches",function(a,b){return a?remember`x`:b?remember`x`:0});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
