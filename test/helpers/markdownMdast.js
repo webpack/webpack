@@ -197,11 +197,10 @@ const toMdast = (source) => {
 };
 
 /**
- * CommonMark code-span value: line endings become spaces; one leading and
- * trailing space drop when the span is not all spaces. mdast keeps the raw
- * newlines; normalize so both sides compare on meaning.
+ * mdast keeps raw newlines inside inlineCode; our SoA already ran
+ * `decodeCodeSpan`. Convert only line endings to spaces so padding stays.
  * @param {string} raw an inlineCode value
- * @returns {string} the CommonMark value
+ * @returns {string} newlines as spaces
  */
 const normalizeInlineCodeValue = (raw) => {
 	let out = "";
@@ -215,20 +214,6 @@ const normalizeInlineCodeValue = (raw) => {
 		} else {
 			out += raw.charAt(i);
 		}
-	}
-	if (
-		out.length >= 2 &&
-		out.charCodeAt(0) === 32 &&
-		out.charCodeAt(out.length - 1) === 32
-	) {
-		let spaces = true;
-		for (let i = 0; i < out.length; i++) {
-			if (out.charCodeAt(i) !== 32) {
-				spaces = false;
-				break;
-			}
-		}
-		if (!spaces) out = out.slice(1, -1);
 	}
 	return out;
 };
@@ -347,6 +332,7 @@ module.exports = {
 	mdastDigest,
 	mdastEqual,
 	mdastFirstDiff,
+	normalizeInlineCodeValue,
 	stripPositions,
 	toMdast,
 	toMdastNode
