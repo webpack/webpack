@@ -106,7 +106,11 @@ const toMdastNode = (n) => {
 			return {
 				type: "list",
 				ordered,
-				start: ordered ? /** @type {number} */ (A.value(n)) || 1 : null,
+				start: ordered
+					? typeof A.value(n) === "number"
+						? /** @type {number} */ (A.value(n))
+						: 1
+					: null,
 				spread: A.flag(Flag.spread, n),
 				children: mdastChildren(n)
 			};

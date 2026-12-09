@@ -23417,15 +23417,15 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"7": 4;
 				"8": 8;
 				"9": never;
-				"10": never;
-				"11": never;
+				"10": 64;
+				"11": 64;
 				"12": never;
 				"13": 16 | 32;
 				"14": never;
 				"15": never;
 				"16": never;
 			},
-			1 | 4 | 2 | 8 | 16 | 32
+			1 | 4 | 2 | 8 | 16 | 32 | 64
 		>,
 		n?: R
 	): boolean;
@@ -23551,7 +23551,7 @@ declare interface MarkdownParseOptions {
 declare interface MarkdownParts {
 	types: MarkdownNodeType;
 	field: 1;
-	flag: 1 | 4 | 2 | 8 | 16 | 32;
+	flag: 1 | 4 | 2 | 8 | 16 | 32 | 64;
 	part: 1 | 4 | 3 | 2;
 	text: 1 | 4 | 3 | 2;
 	fields: {
@@ -23582,8 +23582,8 @@ declare interface MarkdownParts {
 		"7": 4;
 		"8": 8;
 		"9": never;
-		"10": never;
-		"11": never;
+		"10": 64;
+		"11": 64;
 		"12": never;
 		"13": 16 | 32;
 		"14": never;
@@ -43709,6 +43709,7 @@ declare namespace exports {
 					export let indented: 8;
 					export let autolink: 16;
 					export let email: 32;
+					export let underscore: 64;
 				}
 				export namespace NodeType {
 					export let Root: 1;

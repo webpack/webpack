@@ -16,7 +16,7 @@ Root[0,47]
     children[1]: Text[29,35] value="not em"
     children[2]: Text[35,37] value="*"
     children[3]: Text[37,42] value=" and "
-    children[4]: Emphasis[42,46]
+    children[4]: Emphasis[42,46] underscore
       children: Text[43,45] value="em"
 ```
 
@@ -25,5 +25,5 @@ Root[0,47]
 ```
 ![alt](./img.png "Title")
 
-\*not em\* and *em*
+\*not em\* and _em_
 ```
