@@ -82,11 +82,11 @@ var seen=[];function run(x){var n=3;switch(x){case seen.push("a"):case 0:{{var k
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];function run(x){var n=3;switch(x){case seen.push("a"):case 0:var k=3;for(;--k>0;);}if(x===1){for(;--n>0;);}return[k,n]}console.log(run(0),run(1),seen);
+var seen=[];function run(x){var n=3;switch(x){case seen.push("a"):case 0:for(var k=3;--k>0;);}if(x===1){for(;--n>0;);}return[k,n]}console.log(run(0),run(1),seen);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];function run(e){var n=3;switch(e){case seen.push("a"):case 0:var r=3;for(;--r>0;);}if(e===1){for(;--n>0;);}return[r,n]}console.log(run(0),run(1),seen);
+var seen=[];function run(e){var n=3;switch(e){case seen.push("a"):case 0:for(var r=3;--r>0;);}if(e===1){for(;--n>0;);}return[r,n]}console.log(run(0),run(1),seen);
 ```

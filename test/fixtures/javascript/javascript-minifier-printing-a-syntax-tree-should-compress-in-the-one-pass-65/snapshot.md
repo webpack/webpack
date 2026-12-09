@@ -54,5 +54,5 @@ function f(){var m=function(){};h(m)}function i(){function k(){}h(k)}function j(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var n=/*! lic */function(){};h(n)}function i(){h(function(){})}function j(){var n=function(){};for(;;)h(n)}
+function f(){var n=/*! lic */function(){};h(n)}function i(){h(function(){})}function j(){for(var n=function(){};;)h(n)}
 ```

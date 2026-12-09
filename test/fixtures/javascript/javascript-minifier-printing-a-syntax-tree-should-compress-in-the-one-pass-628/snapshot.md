@@ -102,5 +102,5 @@ function f(){var b=use();use(b);var a;for(a in c)use(a)}function g(){var b=use()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){use(use());var a;for(a in c)use(a)}function g(){use(use());for(var a=0;a<9;a++)use(a)}function h(){for(use(use()),use();;)use()}function k(){var[a]=use();for(;;a++)use(a)}
+function f(){use(use());var a;for(a in c)use(a)}function g(){use(use());for(var a=0;a<9;a++)use(a)}function h(){for(use(use()),use();;)use()}function k(){for(var [a]=use();;a++)use(a)}
 ```
