@@ -1,0 +1,306 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
+"use strict";
+
+/**
+ * Project webpack's markdown SoA tree into a plain mdast-shaped object, so a
+ * local run can compare it with `mdast-util-from-markdown` (micromark's tree).
+ * Not used by CI tests: tooling/compare-markdown-mdast.js drives it.
+ */
+
+const {
+	A,
+	Field,
+	Flag,
+	NodeType,
+	Part,
+	parseMarkdown
+} = require("../../lib/markdown/syntax-parser");
+
+/**
+ * A plain mdast node this helper emits (no `position`).
+ * @typedef {{
+ * type: string,
+ * value?: string,
+ * depth?: number,
+ * ordered?: boolean,
+ * start?: number | null,
+ * spread?: boolean,
+ * checked?: boolean | null,
+ * lang?: string | null,
+ * meta?: string | null,
+ * url?: string,
+ * title?: string | null,
+ * alt?: string | null,
+ * children?: MdastNode[],
+ * }} MdastNode
+ */
+
+/**
+ * @param {number} n a SoA node id
+ * @returns {MdastNode[]} its children as mdast nodes
+ */
+const mdastChildren = (n) => {
+	/** @type {MdastNode[]} */
+	const out = [];
+	const count = A.fieldCount(Field.children, n);
+	for (let i = 0; i < count; i++) {
+		out.push(toMdastNode(A.field(i, Field.children, n)));
+	}
+	return mergeAdjacentText(out);
+};
+
+/**
+ * Join adjacent `text` nodes (mdast collapses soft line breaks that way).
+ * @param {MdastNode[]} nodes children
+ * @returns {MdastNode[]} the same list with adjacent text merged
+ */
+const mergeAdjacentText = (nodes) => {
+	/** @type {MdastNode[]} */
+	const out = [];
+	for (let i = 0; i < nodes.length; i++) {
+		const node = nodes[i];
+		const prev = out[out.length - 1];
+		if (
+			node.type === "text" &&
+			prev !== undefined &&
+			prev.type === "text" &&
+			typeof prev.value === "string" &&
+			typeof node.value === "string"
+		) {
+			prev.value += node.value;
+			continue;
+		}
+		out.push(node);
+	}
+	return out;
+};
+
+/**
+ * One SoA node as a plain mdast node.
+ * @param {number} n SoA node id
+ * @returns {MdastNode} the mdast projection
+ */
+const toMdastNode = (n) => {
+	const type = A.type(n);
+	switch (type) {
+		case NodeType.Root:
+			return { type: "root", children: mdastChildren(n) };
+		case NodeType.Paragraph:
+			return { type: "paragraph", children: mdastChildren(n) };
+		case NodeType.Heading:
+			return {
+				type: "heading",
+				depth: /** @type {number} */ (A.value(n)),
+				children: mdastChildren(n)
+			};
+		case NodeType.ThematicBreak:
+			return { type: "thematicBreak" };
+		case NodeType.Blockquote:
+			return { type: "blockquote", children: mdastChildren(n) };
+		case NodeType.List: {
+			const ordered = A.flag(Flag.ordered, n);
+			return {
+				type: "list",
+				ordered,
+				start: ordered ? /** @type {number} */ (A.value(n)) || 1 : null,
+				spread: A.flag(Flag.spread, n),
+				children: mdastChildren(n)
+			};
+		}
+		case NodeType.ListItem:
+			return {
+				type: "listItem",
+				spread: A.flag(Flag.spread, n),
+				checked: null,
+				children: mdastChildren(n)
+			};
+		case NodeType.Code: {
+			const lang = A.name(n);
+			const meta = A.textOf(Part.meta, n);
+			let value = String(A.value(n));
+			// mdast drops the final newline of a fenced/indented body.
+			if (value.endsWith("\n")) value = value.slice(0, -1);
+			return {
+				type: "code",
+				lang: lang === "" ? null : lang,
+				meta: meta === null || meta === "" ? null : meta,
+				value
+			};
+		}
+		case NodeType.Text:
+			return { type: "text", value: String(A.value(n)) };
+		case NodeType.Emphasis:
+			return { type: "emphasis", children: mdastChildren(n) };
+		case NodeType.Strong:
+			return { type: "strong", children: mdastChildren(n) };
+		case NodeType.InlineCode:
+			return { type: "inlineCode", value: String(A.value(n)) };
+		case NodeType.Link: {
+			const title = A.textOf(Part.title, n);
+			const raw = A.textOf(Part.url, n) || "";
+			const url = A.flag(Flag.email, n) ? `mailto:${raw}` : raw;
+			return {
+				type: "link",
+				title: title === null || title === "" ? null : title,
+				url,
+				children: mdastChildren(n)
+			};
+		}
+		case NodeType.Image: {
+			const title = A.textOf(Part.title, n);
+			const altParts = mdastChildren(n);
+			let alt = "";
+			for (let i = 0; i < altParts.length; i++) {
+				const child = altParts[i];
+				if (child.type === "text" && typeof child.value === "string") {
+					alt += child.value;
+				}
+			}
+			return {
+				type: "image",
+				title: title === null || title === "" ? null : title,
+				url: A.textOf(Part.url, n) || "",
+				alt
+			};
+		}
+		case NodeType.Break:
+			return { type: "break" };
+		case NodeType.Html: {
+			let value = String(A.value(n));
+			if (value.endsWith("\n")) value = value.slice(0, -1);
+			return { type: "html", value };
+		}
+		default:
+			return {
+				type: `unknown:${type}`,
+				value: A.source(n)
+			};
+	}
+};
+
+/**
+ * Parse `source` with webpack's markdown parser and project the tree to mdast.
+ * @param {string} source a markdown document
+ * @returns {MdastNode} the root
+ */
+const toMdast = (source) => {
+	const root = parseMarkdown(source);
+	return toMdastNode(root);
+};
+
+/**
+ * Drop `position` and rebuild objects with sorted keys so two trees compare
+ * on meaning, not key insertion order.
+ * @param {unknown} value any JSON-like value
+ * @returns {unknown} a clone without positions
+ */
+const stripPositions = (value) => {
+	if (value === null || typeof value !== "object") return value;
+	if (Array.isArray(value)) {
+		/** @type {unknown[]} */
+		const out = [];
+		for (let i = 0; i < value.length; i++) out.push(stripPositions(value[i]));
+		return out;
+	}
+	/** @type {Record<string, unknown>} */
+	const out = {};
+	const keys = Object.keys(
+		/** @type {Record<string, unknown>} */ (value)
+	).sort();
+	for (let i = 0; i < keys.length; i++) {
+		const key = keys[i];
+		if (key === "position") continue;
+		const next = stripPositions(
+			/** @type {Record<string, unknown>} */ (value)[key]
+		);
+		if (next !== undefined) out[key] = next;
+	}
+	return out;
+};
+
+/**
+ * Stable JSON for a mdast tree (no positions, sorted keys).
+ * @param {unknown} tree a mdast tree
+ * @returns {string} the digest
+ */
+const mdastDigest = (tree) =>
+	`${JSON.stringify(stripPositions(tree), null, 2)}\n`;
+
+/**
+ * Deep equality for plain mdast objects after stripping positions.
+ * @param {unknown} a left
+ * @param {unknown} b right
+ * @returns {boolean} whether they match
+ */
+const mdastEqual = (a, b) =>
+	JSON.stringify(stripPositions(a)) === JSON.stringify(stripPositions(b));
+
+/**
+ * A short path through a mdast tree where `a` and `b` first disagree.
+ * @param {unknown} a left
+ * @param {unknown} b right
+ * @param {string=} path current path
+ * @returns {string | null} a path, or null when equal
+ */
+const mdastFirstDiff = (a, b, path = "$") => {
+	const left = stripPositions(a);
+	const right = stripPositions(b);
+	if (JSON.stringify(left) === JSON.stringify(right)) return null;
+	return mdastFirstDiffRaw(left, right, path);
+};
+
+/**
+ * @param {unknown} a left (already stripped)
+ * @param {unknown} b right (already stripped)
+ * @param {string} path current path
+ * @returns {string | null} a path, or null when equal
+ */
+const mdastFirstDiffRaw = (a, b, path) => {
+	if (JSON.stringify(a) === JSON.stringify(b)) return null;
+	if (
+		a === null ||
+		b === null ||
+		typeof a !== "object" ||
+		typeof b !== "object"
+	) {
+		return `${path}: ${JSON.stringify(a)} !== ${JSON.stringify(b)}`;
+	}
+	if (Array.isArray(a) || Array.isArray(b)) {
+		if (!Array.isArray(a) || !Array.isArray(b)) {
+			return `${path}: array mismatch`;
+		}
+		const n = Math.max(a.length, b.length);
+		for (let i = 0; i < n; i++) {
+			const diff = mdastFirstDiffRaw(a[i], b[i], `${path}[${i}]`);
+			if (diff !== null) return diff;
+		}
+		return `${path}: array contents differ`;
+	}
+	const leftObj = /** @type {Record<string, unknown>} */ (a);
+	const rightObj = /** @type {Record<string, unknown>} */ (b);
+	const ak = Object.keys(leftObj);
+	const bk = Object.keys(rightObj);
+	const keys = new Set([...ak, ...bk]);
+	for (const key of keys) {
+		const diff = mdastFirstDiffRaw(
+			leftObj[key],
+			rightObj[key],
+			`${path}.${key}`
+		);
+		if (diff !== null) return diff;
+	}
+	return `${path}: object contents differ`;
+};
+
+module.exports = {
+	mdastDigest,
+	mdastEqual,
+	mdastFirstDiff,
+	stripPositions,
+	toMdast,
+	toMdastNode
+};

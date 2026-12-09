@@ -23413,19 +23413,19 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"3": 2;
 				"4": never;
 				"5": never;
-				"6": 1;
-				"7": never;
-				"8": never;
+				"6": 1 | 4;
+				"7": 4;
+				"8": 8;
 				"9": never;
 				"10": never;
 				"11": never;
 				"12": never;
-				"13": never;
+				"13": 16 | 32;
 				"14": never;
 				"15": never;
 				"16": never;
 			},
-			1 | 2
+			1 | 4 | 2 | 8 | 16 | 32
 		>,
 		n?: R
 	): boolean;
@@ -23440,7 +23440,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"5": never;
 				"6": never;
 				"7": never;
-				"8": 3;
+				"8": 4 | 3;
 				"9": never;
 				"10": never;
 				"11": never;
@@ -23450,7 +23450,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"15": never;
 				"16": never;
 			},
-			1 | 3 | 2
+			1 | 4 | 3 | 2
 		>,
 		n?: R
 	): null | [number, number];
@@ -23465,7 +23465,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"5": never;
 				"6": never;
 				"7": never;
-				"8": 3;
+				"8": 4 | 3;
 				"9": never;
 				"10": never;
 				"11": never;
@@ -23475,7 +23475,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"15": never;
 				"16": never;
 			},
-			1 | 3 | 2
+			1 | 4 | 3 | 2
 		>,
 		n?: R
 	): number;
@@ -23490,7 +23490,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"5": never;
 				"6": never;
 				"7": never;
-				"8": 3;
+				"8": 4 | 3;
 				"9": never;
 				"10": never;
 				"11": never;
@@ -23500,7 +23500,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"15": never;
 				"16": never;
 			},
-			1 | 3 | 2
+			1 | 4 | 3 | 2
 		>,
 		n?: R
 	): number;
@@ -23515,7 +23515,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"5": never;
 				"6": never;
 				"7": never;
-				"8": 3;
+				"8": 4 | 3;
 				"9": never;
 				"10": never;
 				"11": never;
@@ -23525,7 +23525,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"15": never;
 				"16": never;
 			},
-			1 | 3 | 2
+			1 | 4 | 3 | 2
 		>,
 		n?: R
 	): null | string;
@@ -23551,9 +23551,9 @@ declare interface MarkdownParseOptions {
 declare interface MarkdownParts {
 	types: MarkdownNodeType;
 	field: 1;
-	flag: 1 | 2;
-	part: 1 | 3 | 2;
-	text: 1 | 3 | 2;
+	flag: 1 | 4 | 2 | 8 | 16 | 32;
+	part: 1 | 4 | 3 | 2;
+	text: 1 | 4 | 3 | 2;
 	fields: {
 		"1": 1;
 		"2": 1;
@@ -23578,14 +23578,14 @@ declare interface MarkdownParts {
 		"3": 2;
 		"4": never;
 		"5": never;
-		"6": 1;
-		"7": never;
-		"8": never;
+		"6": 1 | 4;
+		"7": 4;
+		"8": 8;
 		"9": never;
 		"10": never;
 		"11": never;
 		"12": never;
-		"13": never;
+		"13": 16 | 32;
 		"14": never;
 		"15": never;
 		"16": never;
@@ -23598,7 +23598,7 @@ declare interface MarkdownParts {
 		"5": never;
 		"6": never;
 		"7": never;
-		"8": 3;
+		"8": 4 | 3;
 		"9": never;
 		"10": never;
 		"11": never;
@@ -23616,7 +23616,7 @@ declare interface MarkdownParts {
 		"5": never;
 		"6": never;
 		"7": never;
-		"8": 3;
+		"8": 4 | 3;
 		"9": never;
 		"10": never;
 		"11": never;
@@ -43705,6 +43705,10 @@ declare namespace exports {
 				export namespace Flag {
 					export let ordered: 1;
 					export let setext: 2;
+					export let spread: 4;
+					export let indented: 8;
+					export let autolink: 16;
+					export let email: 32;
 				}
 				export namespace NodeType {
 					export let Root: 1;
@@ -43728,6 +43732,7 @@ declare namespace exports {
 					export let url: 1;
 					export let title: 2;
 					export let lang: 3;
+					export let meta: 4;
 				}
 				export let TOKEN_NAME: Map<number, string>;
 				export namespace TokenType {
@@ -43774,6 +43779,10 @@ declare namespace exports {
 					export let setextHeadingLine: 41;
 					export let htmlFlow: 42;
 					export let htmlText: 43;
+					export let codeIndented: 44;
+					export let autolink: 45;
+					export let autolinkProtocol: 46;
+					export let autolinkEmail: 47;
 				}
 				export let grammar: (
 					input: string | KeptTree,
