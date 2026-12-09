@@ -1,8 +1,10 @@
 "use strict";
 
+const createHash = require("../../lib/util/createHash");
 const {
 	canEncode,
 	decode,
+	digest,
 	encode
 } = require("../../lib/util/hash/hash-digest");
 
@@ -79,6 +81,19 @@ describe("hash-digest canEncode", () => {
 			"base__proto__"
 		]) {
 			expect(canEncode(encoding)).toBe(false);
+		}
+	});
+});
+
+describe("hash-digest digest", () => {
+	it('encodes "binary" as latin1 for every built-in hash', () => {
+		for (const algorithm of ["md4", "xxhash64", "sha256"]) {
+			const latin1 = createHash(algorithm);
+			latin1.update("abc");
+			const binary = createHash(algorithm);
+			binary.update("abc");
+
+			expect(digest(binary, "binary")).toBe(digest(latin1, "latin1"));
 		}
 	});
 });
