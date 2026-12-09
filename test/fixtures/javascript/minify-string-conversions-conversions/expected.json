@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    =-1/0)?(t===0?\"-0\":String(t))+\" (number)\":t}))}catch(t){return String(\n      -> -1/0)?(t===0?\"-0\":String(t))+\" (number)\":t}))}catch(t){return String(e",
+		"contains": "void 0,e),o(0,e),n(e).toEqual([\"branch\",\"branch\"",
 		"presets": [
 			"default"
 		],

@@ -22,7 +22,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    =-1/0)?(n===0?\"-0\":String(n))+\" (number)\":n}))}catch(n){return String(\n      -> -1/0)?(n===0?\"-0\":String(n))+\" (number)\":n}))}catch(n){return String(e",
+		"contains": "function e(){return 1}class n{}t(1).toBe(1),t(e.",
 		"presets": [
 			"default"
 		],

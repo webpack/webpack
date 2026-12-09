@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";if(a===3)b();if(a===3)b();a,function(){g()}(),a,b();switch(a){c",
+		"contains": ";if(a===3)b();if(a===3)b();a,function(){g()}(),a",
 		"presets": [
 			"default"
 		],

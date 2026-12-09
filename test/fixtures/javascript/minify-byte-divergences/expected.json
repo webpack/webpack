@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    =-1/0)?(t===0?\"-0\":String(t))+\" (number)\":t}))}catch(t){return String(\n      -> -1/0)?(t===0?\"-0\":String(t))+\" (number)\":t}))}catch(t){return String(e",
+		"contains": ",a=()=>4;return[o.k,r,typeof a]}({c:1},e)).toEqu",
 		"presets": [
 			"default"
 		],

@@ -91,5 +91,5 @@ console.log((Infinity||3).toString(),(Infinity||a||3).toFixed(),(1?Number.NEGATI
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log((1/0).toString(),(1/0).toFixed(),(-1/0).toString(),new(1/0),(1/0).x,[1/0][0].toFixed(),{a:1/0}.a.toFixed(),"number",0,1/0);
+console.log("Infinity","Infinity",(-1/0).toString(),new(1/0),(1/0).x,[1/0][0].toFixed(),{a:1/0}.a.toFixed(),"number",0,1/0);
 ```

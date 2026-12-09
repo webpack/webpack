@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    =-1/0)?(n===0?\"-0\":String(n))+\" (number)\":n}))}catch(n){return String(\n      -> -1/0)?(n===0?\"-0\":String(n))+\" (number)\":n}))}catch(n){return String(e",
+		"contains": "n=7,t=function e(n){return n?e(n-1)*3:2}(1),r=[1",
 		"presets": [
 			"default"
 		],

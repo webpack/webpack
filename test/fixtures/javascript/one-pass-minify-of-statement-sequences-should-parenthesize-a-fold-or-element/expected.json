@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(1/0).toString(),(1/0).toFixed(),(-1/0).toString(),new(1/0),",
+		"contains": "(-1/0).toString(),new(1/0),(1/0).x,[1/0][0].toFi",
 		"presets": [
 			"default"
 		],

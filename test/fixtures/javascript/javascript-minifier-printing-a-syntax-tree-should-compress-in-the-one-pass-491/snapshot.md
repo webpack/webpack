@@ -39,5 +39,5 @@ x=(Infinity||a||3).toString();y=(1?Infinity:a).b;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=(1/0).toString(),y=(1/0).b;
+x="Infinity",y=(1/0).b;
 ```
