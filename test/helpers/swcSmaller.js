@@ -443,9 +443,7 @@ const SWC_SMALLER_BY_REASON = [
 		"swc evaluates reads on literals at build time: an index into an array or string, a missing property as `void 0`, `typeof` a class, `delete` of a binding",
 		[
 			"swc minifier: fixture/member_expr/array_side_effects/input.js",
-			"swc minifier: fixture/member_expr/object_side_effects/input.js",
-			"terser compress: collapse_vars/collapse_vars_unary",
-			"swc minifier: fixture/issues/12224/input.js"
+			"terser compress: collapse_vars/collapse_vars_unary"
 		]
 	],
 	[

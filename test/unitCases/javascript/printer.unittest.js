@@ -1398,7 +1398,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript",
 					"javascript-minifier-printing-a-syntax-tree-should-print-a-part-a-node-prints-as"
 				),
-				"x,{a:g()}.b;"
+				"x,void g();"
 			],
 			[
 				fixture(
@@ -5384,6 +5384,27 @@ it("should drop dead code and unused side effects", () => {
 	for (const one of cases) {
 		expect(
 			minifyOnePass(one.source, { compress: {}, mangle: false }).code
+		).toBe(one.code);
+	}
+});
+
+it("should fold literals, int32 constants and pure concat tails", () => {
+	const {
+		cases,
+		moduleCases
+	} = require("../../fixtures/javascript/minify-literal-folds/fixture");
+	for (const one of cases) {
+		expect(
+			minifyOnePass(one.source, { compress: {}, mangle: false }).code
+		).toBe(one.code);
+	}
+	for (const one of moduleCases) {
+		expect(
+			minifyOnePass(one.source, {
+				compress: {},
+				mangle: false,
+				module: true
+			}).code
 		).toBe(one.code);
 	}
 });

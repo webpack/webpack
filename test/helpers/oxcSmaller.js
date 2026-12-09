@@ -123,7 +123,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:efa535b2",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:8dd4465c",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:da69683e",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_concat_chaining:efc18e6d",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:381d0bbf"
 		]
 	],
@@ -421,12 +420,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:9457a854",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:b1a58ea3",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:265af62b"
-		]
-	],
-	[
-		"oxc goes further than webpack on what oxc's `ecmascript/is_literal_value.rs` tests cover",
-		[
-			"oxc minifier: ecmascript/is_literal_value.rs:test_unary_expressions:4122c393"
 		]
 	],
 	[
@@ -879,8 +872,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc simplifies numeric coercions and arithmetic constants",
 		[
 			"swc minifier: fixture/issues/12634/input.js",
-			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1",
-			"oxc minifier: peephole/fold_constants.rs:test_fold_int32_add_sub:4f2d04d3"
+			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1"
 		]
 	],
 	[

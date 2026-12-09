@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Drop unused class heritage, pure calls and unreachable code when minifying.
+Drop unused code, and fold int32 constants, bigint truth and literal reads.
