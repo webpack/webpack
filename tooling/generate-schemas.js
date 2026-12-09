@@ -1077,17 +1077,40 @@ const fromTypeNode = (node, known, spoken = 0) => {
 			named.every(
 				(branch) => Array.isArray(branch.enum) && !branch.description
 			);
-		const union = plain
-			? {
-					// Every branch of a `plain` union states an `enum`.
-					enum: named.flatMap(
-						(branch) => /** @type {JSONSchema7Type[]} */ (branch.enum)
-					)
-				}
-			: { anyOf: named };
-		return absent
-			? { ...union, undefinedAsNull: true, tsType: toTsType(node, known) }
-			: union;
+		if (!absent) {
+			return plain
+				? {
+						// Every branch of a `plain` union states an `enum`.
+						enum: named.flatMap(
+							(branch) => /** @type {JSONSchema7Type[]} */ (branch.enum)
+						)
+					}
+				: { anyOf: named };
+		}
+		// WHY: schema-utils writes `null` for `undefined` only when the schema
+		// that carries `undefinedAsNull` is an `enum` with `null` and annotation
+		// keys alone. A definition also states `cli` / `tsType` / a description,
+		// so the keyword sits on a nested `{ enum: [null] }` and the other
+		// literals stay a sibling `enum` the parent `anyOf` still names.
+		const literals = plain
+			? named.flatMap(
+					(branch) => /** @type {JSONSchema7Type[]} */ (branch.enum)
+				)
+			: undefined;
+		const withoutNull = literals
+			? literals.filter((value) => value !== null)
+			: undefined;
+		return {
+			anyOf: plain
+				? [
+						{ enum: [null], undefinedAsNull: true },
+						...(withoutNull && withoutNull.length > 0
+							? [{ enum: withoutNull }]
+							: [])
+					]
+				: named,
+			tsType: toTsType(node, known)
+		};
 	}
 	if (ts.isArrayTypeNode(node)) {
 		// WHY: an array and its item share one comment position, so what the array

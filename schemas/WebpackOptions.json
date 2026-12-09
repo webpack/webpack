@@ -2160,8 +2160,15 @@
       "cli": {
         "exclude": true
       },
-      "enum": [false, 0, "", null],
-      "undefinedAsNull": true,
+      "anyOf": [
+        {
+          "enum": [null],
+          "undefinedAsNull": true
+        },
+        {
+          "enum": [false, 0, ""]
+        }
+      ],
       "tsType": "false | 0 | '' | null | undefined"
     },
     "FileCacheOptions": {

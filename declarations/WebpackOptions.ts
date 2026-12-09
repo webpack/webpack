@@ -1732,7 +1732,6 @@ export type ExternalsType =
 
 /**
  * These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
- * @undefinedAsNull
  * @cliExclude
  */
 export type Falsy = false | 0 | "" | null | undefined;
