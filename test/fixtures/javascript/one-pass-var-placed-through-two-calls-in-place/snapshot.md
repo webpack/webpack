@@ -76,5 +76,5 @@ var b=10;function outer(){function middle(){function inner(){var count=2;while(c
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-!function(){var e=2;for(;console.log(e)&&--e>0;);function n(){return--o}var o=n();console.log(o)}();
+!function(){for(var e=2;console.log(e)&&--e>0;);function n(){return--o}var o=n();console.log(o)}();
 ```

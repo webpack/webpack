@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Print thirty more minify folds in one pass instead of two.
+Print more minify folds in one pass, including joining a preceding `var` into `for(;`.

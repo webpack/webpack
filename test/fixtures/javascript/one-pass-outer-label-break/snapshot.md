@@ -109,7 +109,7 @@ var count=0;function twice(){outer:inner:for(;;){if(count++>3)break outer;consol
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;for(;!(count++>3);)console.log(count);for(;!(count++>6);)console.log(count);kept:for(;;)for(;;){if(count++>9)break kept;console.log(count);break}console.log("end",count);
+for(var count=0;!(count++>3);)console.log(count);for(;!(count++>6);)console.log(count);kept:for(;;)for(;;){if(count++>9)break kept;console.log(count);break}console.log("end",count);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

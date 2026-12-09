@@ -61,11 +61,11 @@ var a=1;function h(){return 1}function g(){return 2}if(h())while(0){var x;0;var 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var a=1;for(;0;){var x,y=2;a++}console.log(a,x,y);
+for(var a=1;0;){var x,y=2;a++}console.log(a,x,y);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var n=1;for(;0;){var r,a=2;n++}console.log(n,r,a);
+for(var n=1;0;){var r,a=2;n++}console.log(n,r,a);
 ```
