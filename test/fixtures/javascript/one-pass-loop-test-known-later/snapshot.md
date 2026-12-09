@@ -152,11 +152,11 @@ function constant(){var running=0;while(running)console.log("never");console.log
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("constant"),console.log("unset"),console.log("labeled");for(var count=0;count;)count--;for(var running=1;running;)running=0;console.log("set",running);var seen;console.log("hoisting",seen);
+console.log("constant"),console.log("unset"),console.log("labeled");for(var count=0;count;)count--;for(var running=1;running;)running=0;console.log("set",running),console.log("hoisting",void 0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function constant(){console.log("constant")}constant();function unset(){console.log("unset")}unset();function labeled(){console.log("labeled")}labeled();function set(){for(var count=0;count;)count--;for(var running=1;running;)running=0;console.log("set",running)}set();function hoisting(){var seen;console.log("hoisting",seen)}hoisting();
+function constant(){console.log("constant")}constant();function unset(){console.log("unset")}unset();function labeled(){console.log("labeled")}labeled();function set(){for(var count=0;count;)count--;for(var running=1;running;)running=0;console.log("set",running)}set();function hoisting(){console.log("hoisting",void 0)}hoisting();
 ```

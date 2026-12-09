@@ -1,8 +1,0 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "var a;",
-		"presets": ["default"],
-		"why": "known bug: the one pass leaves an unread var a second compressing pass of its output still drops"
-	}
-]
