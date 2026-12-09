@@ -5026,7 +5026,7 @@ describe("moving a value made of names", () => {
 					"javascript",
 					"moving-a-value-made-of-names-should-move-a-value-of-names-nothing-writes-to-its-12"
 				),
-				"function f(){middle();return(!0).toString()}function middle(){}console.log(f());"
+				'function f(){middle();return"true"}function middle(){}console.log(f());'
 			],
 			// An outer `var` read before an `await` or a `yield` may be set while the function, or the generator owning it, waits.
 			[
