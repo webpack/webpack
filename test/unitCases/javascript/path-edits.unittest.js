@@ -2538,6 +2538,12 @@ describe("JavaScript node path edits — a body of one statement", () => {
 		}
 	);
 
+	it("refuses an else the probe would take as the if's alternate", () => {
+		expect(() => replacingA("", "b(); else c();", "script")).toThrow(
+			/holds one node, not 2/
+		);
+	});
+
 	it.each([
 		["", "var y = 1;", "module", "if(x)var y=1;"],
 		["", "function g(){}", "script", "if(x)function g(){}"],
@@ -2679,6 +2685,42 @@ describe("JavaScript node path edits — an edit an early error refuses", () => 
 		).toMatch(/y\b/);
 	});
 
+	it("refuses a return moved to the top of a module", () => {
+		/** @type {number} */
+		let returned = 0;
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Program, NodeType.ExpressionStatement], (path) => {
+					if (path.type() === NodeType.Program) {
+						const find = (/** @type {number} */ node) => {
+							if (path.type(node) === NodeType.ReturnStatement) {
+								returned = node;
+							}
+							for (const child of path.children(node)) find(child);
+						};
+						find(path.node);
+					} else if (path.source() === "x();" && returned !== 0) {
+						path.insert("before", returned);
+						path.remove();
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-an-edit-an-early-error-refuses-7"
+					),
+					{
+						mode: "minify",
+						compress: false,
+						mangle: false,
+						sourceType: "module"
+					}
+				)
+		).toThrow(
+			/^javascript syntax: the tree the visitors edited prints as code that does not parse: /
+		);
+	});
+
 	it("checks a plain print too", () => {
 		expect(() =>
 			new SourceProcessor()
@@ -2784,6 +2826,46 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 			"javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read"
 		);
 	});
+
+	it("refuses a move of a statement inside it once it printed", () => {
+		/** @type {number} */
+		let bodyStatement = 0;
+		/** @type {number} */
+		let callStatement = 0;
+		let references = 0;
+		/**
+		 * @param {VisitorPath} path the path
+		 * @param {number} node a node under which to find the statements
+		 * @returns {void}
+		 */
+		const findStatements = (path, node) => {
+			if (path.type(node) === NodeType.ExpressionStatement) {
+				const source = path.source(node);
+				if (source.includes("g(h)")) bodyStatement = node;
+				if (source.trim() === "o();") callStatement = node;
+			}
+			for (const child of path.children(node)) findStatements(path, child);
+		};
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Program, NodeType.Identifier], (path) => {
+					if (path.type() === NodeType.Program) {
+						findStatements(path, path.node);
+					} else if (named(path, "h") && references++ === 0) {
+						path.insert("after", callStatement, bodyStatement);
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-function-minify-moves-to-its-read"
+					),
+					options
+				)
+		).toThrow(
+			"javascript syntax: path.insert() edits a node the print already wrote, inside a function moved to where it is read"
+		);
+	});
 });
 
 describe("JavaScript node path edits — a name an edit sets while mangling", () => {
@@ -2819,6 +2901,29 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 	it("prints the name every reference of a local is given", () => {
 		expect(renaming("-2", "b", "z", false)).toBe(
 			"(function(a){var z=a;return z})(1);"
+		);
+	});
+
+	it("refuses a name mangling already gave another binding", () => {
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (named(path, "x")) path.setName("z");
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-name-an-edit-sets-while-mangling-3"
+					),
+					{
+						mode: "minify",
+						sourceType: "script",
+						compress: false,
+						mangle: { nthIdentifier: { get: () => "z" } }
+					}
+				)
+		).toThrow(
+			'javascript syntax: path.setName() sets "z", which mangling already gave another binding'
 		);
 	});
 });

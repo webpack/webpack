@@ -38144,6 +38144,11 @@ declare interface TreeNames {
 	 * for the one pass, the string literals renamed as property names
 	 */
 	propertyStrings: null | Set<number>;
+
+	/**
+	 * the names mangling must not give, which an edit that sets a name adds to
+	 */
+	reserved: null | Set<string>;
 }
 type TreeNode<T extends string> = number & { readonly treeNode?: T };
 
