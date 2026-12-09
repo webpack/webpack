@@ -4,6 +4,7 @@
 		"compress": {
 			"toplevel": false
 		},
-		"mangle": false
+		"mangle": false,
+		"behavior": true
 	}
 ]

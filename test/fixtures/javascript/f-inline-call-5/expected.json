@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!function(n){if(n)g(n)}(2)",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass folds the assignment into the argument; the second folds the call with its constant argument."
+	}
+]

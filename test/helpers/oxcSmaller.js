@@ -221,7 +221,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/yui/13/input.js",
 			"terser compress: asm/asm_mixed",
 			"terser compress: collapse_vars/collapse_rhs_conditional_2",
-			"terser compress: evaluate/unsafe_array",
 			"terser compress: export/name_cache_import_star_as_name_from_module",
 			"terser compress: collapse_vars/collapse_vars_while",
 			"terser compress: collapse_vars/cond_branch_2",
@@ -249,7 +248,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_object_and_not_null:bf30ca6e",
 			"terser compress: conditionals/cond_9",
 			"terser compress: transform/if_return",
-			"swc minifier: fixture/issues/7412/input.js",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:65b22dd2",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ce98c659"
 		]
@@ -331,20 +329,14 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops a redundant last `return`, `break` or `continue`, as oxc's `peephole/minimize_exit_points.rs` tests show",
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:655d338f",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:65455001",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:89835515",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:3d67082e",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:5b763795",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:2b375463",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_for_continue_optimization:fa7b014e",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_test_block_scoped_variables:bc33072e"
 		]
 	],
 	[
 		"oxc drops more unreachable code, as oxc's `peephole/remove_dead_code.rs` tests show",
 		[
-			"oxc minifier: peephole/remove_dead_code.rs:test_fold_block:655d338f",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_no_op_labelled_statement:0b6582b2",
 			"swc minifier: fixture/issues/12299/input.js",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:097786dc",
@@ -531,11 +523,9 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
 		[
-			"terser compress: conditionals/ifs_1",
 			"terser compress: conditionals/ifs_2",
 			"terser compress: conditionals/ifs_5",
 			"terser compress: conditionals/cond_7",
-			"terser compress: conditionals/issue_2535_1",
 			"terser compress: conditionals/ifs_same_consequent"
 		]
 	],
