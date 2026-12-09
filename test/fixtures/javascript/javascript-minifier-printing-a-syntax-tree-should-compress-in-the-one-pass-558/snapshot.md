@@ -50,5 +50,5 @@ for(;;){if(x)break;else y();z()}for(;;){if(x)y();else break;z()}while(1){if(x)br
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-for(;!x;)y(),z();for(;x;)y(),z();while(!x)y();
+for(;!x;)y(),z();for(;x;)y(),z();for(;!x;)y();
 ```

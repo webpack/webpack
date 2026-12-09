@@ -30,5 +30,5 @@ switch(b){case 2:switch(a){case 2:foo()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(b===2)a===2&&foo();
+b===2&&a===2&&foo();
 ```
