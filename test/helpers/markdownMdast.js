@@ -17,7 +17,8 @@ const {
 	Flag,
 	NodeType,
 	Part,
-	parseMarkdown
+	parseMarkdown,
+	referenceTypeOf
 } = require("../../lib/markdown/syntax-parser");
 
 /**
@@ -35,6 +36,9 @@ const {
  * url?: string,
  * title?: string | null,
  * alt?: string | null,
+ * identifier?: string,
+ * label?: string | null,
+ * referenceType?: string,
  * children?: MdastNode[],
  * }} MdastNode
  */
@@ -168,6 +172,45 @@ const toMdastNode = (n) => {
 				type: "image",
 				title: title === null || title === "" ? null : title,
 				url: A.textOf(Part.url, n) || "",
+				alt
+			};
+		}
+		case NodeType.Definition: {
+			const title = A.textOf(Part.title, n);
+			const label = String(A.value(n));
+			return {
+				type: "definition",
+				identifier: A.name(n),
+				label,
+				title: title === null || title === "" ? null : title,
+				url: A.textOf(Part.url, n) || ""
+			};
+		}
+		case NodeType.LinkReference: {
+			const label = String(A.value(n));
+			return {
+				type: "linkReference",
+				identifier: A.name(n),
+				label,
+				referenceType: referenceTypeOf(n),
+				children: mdastChildren(n)
+			};
+		}
+		case NodeType.ImageReference: {
+			const label = String(A.value(n));
+			const altParts = mdastChildren(n);
+			let alt = "";
+			for (let i = 0; i < altParts.length; i++) {
+				const child = altParts[i];
+				if (child.type === "text" && typeof child.value === "string") {
+					alt += child.value;
+				}
+			}
+			return {
+				type: "imageReference",
+				identifier: A.name(n),
+				label,
+				referenceType: referenceTypeOf(n),
 				alt
 			};
 		}

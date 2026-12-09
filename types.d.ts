@@ -23304,7 +23304,24 @@ declare interface MapOptions {
 	scopes?: boolean;
 }
 type MarkdownChildType =
-	4 | 3 | 2 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16;
+	| 4
+	| 3
+	| 2
+	| 5
+	| 6
+	| 7
+	| 8
+	| 9
+	| 10
+	| 11
+	| 12
+	| 13
+	| 14
+	| 15
+	| 16
+	| 17
+	| 18
+	| 19;
 type MarkdownNodePath<T = number, S = undefined> = Omit<
 	MarkdownSyntaxPath,
 	| "node"
@@ -23344,6 +23361,9 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 					"14": 1;
 					"15": never;
 					"16": never;
+					"17": never;
+					"18": 1;
+					"19": 1;
 				},
 				1
 			>,
@@ -23369,6 +23389,9 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"14": 1;
 				"15": never;
 				"16": never;
+				"17": never;
+				"18": 1;
+				"19": 1;
 			},
 			1
 		>,
@@ -23398,6 +23421,9 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 					"14": 1;
 					"15": never;
 					"16": never;
+					"17": never;
+					"18": 1;
+					"19": 1;
 				},
 				1
 			>,
@@ -23424,6 +23450,9 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"14": never;
 				"15": never;
 				"16": never;
+				"17": never;
+				"18": never;
+				"19": never;
 			},
 			1 | 4 | 2 | 8 | 16 | 32 | 64
 		>,
@@ -23449,6 +23478,9 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"14": 1 | 2;
 				"15": never;
 				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23474,6 +23506,9 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"14": 1 | 2;
 				"15": never;
 				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23499,6 +23534,9 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"14": 1 | 2;
 				"15": never;
 				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23524,6 +23562,9 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"14": 1 | 2;
 				"15": never;
 				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23531,7 +23572,25 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 	): null | string;
 };
 type MarkdownNodeType =
-	1 | 4 | 3 | 2 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16;
+	| 1
+	| 4
+	| 3
+	| 2
+	| 5
+	| 6
+	| 7
+	| 8
+	| 9
+	| 10
+	| 11
+	| 12
+	| 13
+	| 14
+	| 15
+	| 16
+	| 17
+	| 18
+	| 19;
 declare interface MarkdownParseOptions {
 	/**
 	 * each parse problem
@@ -23571,6 +23630,9 @@ declare interface MarkdownParts {
 		"14": 1;
 		"15": never;
 		"16": never;
+		"17": never;
+		"18": 1;
+		"19": 1;
 	};
 	flags: {
 		"1": never;
@@ -23589,6 +23651,9 @@ declare interface MarkdownParts {
 		"14": never;
 		"15": never;
 		"16": never;
+		"17": never;
+		"18": never;
+		"19": never;
 	};
 	parts: {
 		"1": never;
@@ -23607,6 +23672,9 @@ declare interface MarkdownParts {
 		"14": 1 | 2;
 		"15": never;
 		"16": never;
+		"17": 1 | 2;
+		"18": never;
+		"19": never;
 	};
 	texts: {
 		"1": never;
@@ -23625,6 +23693,9 @@ declare interface MarkdownParts {
 		"14": 1 | 2;
 		"15": never;
 		"16": never;
+		"17": 1 | 2;
+		"18": never;
+		"19": never;
 	};
 	items: { [index: number]: number; "1": MarkdownChildType };
 }
@@ -43728,12 +43799,20 @@ declare namespace exports {
 					export let Image: 14;
 					export let Break: 15;
 					export let Html: 16;
+					export let Definition: 17;
+					export let LinkReference: 18;
+					export let ImageReference: 19;
 				}
 				export namespace Part {
 					export let url: 1;
 					export let title: 2;
 					export let lang: 3;
 					export let meta: 4;
+				}
+				export namespace ReferenceType {
+					export let full: 0;
+					export let collapsed: 1;
+					export let shortcut: 2;
 				}
 				export let TOKEN_NAME: Map<number, string>;
 				export namespace TokenType {
@@ -43800,6 +43879,9 @@ declare namespace exports {
 					options?: MarkdownParseOptions
 				) => number;
 				export let readParsedTree: (tree: MarkdownSyntaxTree) => void;
+				export let referenceTypeOf: (
+					n: number
+				) => "full" | "collapsed" | "shortcut";
 				export let takeParsedTree: () => MarkdownSyntaxTree;
 				export let tokenize: (
 					input: string,

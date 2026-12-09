@@ -701,6 +701,7 @@
     "lib/javascript/syntax-printer-data.js",
     "lib/javascript/parse-error-codes.js",
     "tooling/html-entities.json",
+    "lib/markdown/named-entities.js",
     "test/external/test262-cases/**",
     "test/external/wpt/**",
     "test/external/css-parsing-tests/**",
