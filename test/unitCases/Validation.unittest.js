@@ -980,6 +980,48 @@ describe("Validation", () => {
 		).not.toThrow();
 	});
 
+	it("rejects an output.hashDigest that no hash can encode", () => {
+		const webpack = require("../..");
+
+		expect(() => webpack({ output: { hashDigest: "base99" } })).toThrow(
+			'Unsupported hash digest "base99" in output.hashDigest (use hex, base64, base64url, or base26/32/36/49/52/58/62)'
+		);
+	});
+
+	it("accepts each digest output.hashDigest supports", () => {
+		const webpack = require("../..");
+
+		for (const hashDigest of [
+			"hex",
+			"base64",
+			"base64url",
+			"base26",
+			"base32",
+			"base36",
+			"base49",
+			"base52",
+			"base58",
+			"base62"
+		]) {
+			expect(() => webpack({ output: { hashDigest } })).not.toThrow();
+		}
+	});
+
+	it("leaves output.hashDigest to a custom hash function", () => {
+		const webpack = require("../..");
+		const Hash = require("../../lib/util/Hash");
+
+		class CustomHash extends Hash {
+			update() {
+				return this;
+			}
+		}
+
+		expect(() =>
+			webpack({ output: { hashFunction: CustomHash, hashDigest: "custom" } })
+		).not.toThrow();
+	});
+
 	for (const [name, sourceTest] of [
 		["object with include", { include: /marker/ }],
 		["number", 42],
