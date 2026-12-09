@@ -234,6 +234,7 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/framework-054ead69ea8124b4cb27/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
+			"swc minifier: fixture/projects/underscore/10/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
 			"swc exec: terser_collapse_vars_cond_branch_2",
 			"oxc minifier: peephole/dead_code_elimination.rs:preserve_legal_comment_when_dce_removes_anchor:f30f12bc",
@@ -561,6 +562,10 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:72b63932",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:17cf343e"
 		]
+	],
+	[
+		"oxc goes further than webpack on what terser's `if_return` tests cover",
+		["terser compress: if_return/issue_2747"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `functions` tests cover",

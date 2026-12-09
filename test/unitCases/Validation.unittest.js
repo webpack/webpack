@@ -388,12 +388,16 @@ describe("Validation", () => {
 			expect(msg).toMatchInlineSnapshot(`
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.plugins[0] should be one of these:
-			   false | 0 | \\"\\" | null | undefined | object { apply: function, … } | function
+			   null | undefined | false | 0 | \\"\\" | object { apply: function, … } | function
 			   -> Plugin of type object or instanceof Function.
 			   Details:
 			    * configuration.plugins[0] should be one of these:
-			      false | 0 | \\"\\" | null | undefined
+			      null | undefined | false | 0 | \\"\\"
 			      -> These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
+			      Details:
+			       * configuration.plugins[0] should be null | undefined.
+			       * configuration.plugins[0] should be one of these:
+			         false | 0 | \\"\\"
 			    * configuration.plugins[0] should be an object:
 			      object { apply: function, … }
 			      -> Plugin instance.
@@ -412,12 +416,16 @@ describe("Validation", () => {
 			expect(msg).toMatchInlineSnapshot(`
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.plugins[0] should be one of these:
-			   false | 0 | \\"\\" | null | undefined | object { apply: function, … } | function
+			   null | undefined | false | 0 | \\"\\" | object { apply: function, … } | function
 			   -> Plugin of type object or instanceof Function.
 			   Details:
 			    * configuration.plugins[0] should be one of these:
-			      false | 0 | \\"\\" | null | undefined
+			      null | undefined | false | 0 | \\"\\"
 			      -> These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
+			      Details:
+			       * configuration.plugins[0] should be null | undefined.
+			       * configuration.plugins[0] should be one of these:
+			         false | 0 | \\"\\"
 			    * configuration.plugins[0] should be an object:
 			      object { apply: function, … }
 			      -> Plugin instance.
@@ -436,12 +444,16 @@ describe("Validation", () => {
 			expect(msg).toMatchInlineSnapshot(`
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.plugins[0] should be one of these:
-			   false | 0 | \\"\\" | null | undefined | object { apply: function, … } | function
+			   null | undefined | false | 0 | \\"\\" | object { apply: function, … } | function
 			   -> Plugin of type object or instanceof Function.
 			   Details:
 			    * configuration.plugins[0] should be one of these:
-			      false | 0 | \\"\\" | null | undefined
+			      null | undefined | false | 0 | \\"\\"
 			      -> These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
+			      Details:
+			       * configuration.plugins[0] should be null | undefined.
+			       * configuration.plugins[0] should be one of these:
+			         false | 0 | \\"\\"
 			    * configuration.plugins[0] should be an object:
 			      object { apply: function, … }
 			      -> Plugin instance.
@@ -460,12 +472,16 @@ describe("Validation", () => {
 			expect(msg).toMatchInlineSnapshot(`
 			"Invalid configuration object. Webpack has been initialized using a configuration object that does not match the API schema.
 			 - configuration.plugins[0] should be one of these:
-			   false | 0 | \\"\\" | null | undefined | object { apply: function, … } | function
+			   null | undefined | false | 0 | \\"\\" | object { apply: function, … } | function
 			   -> Plugin of type object or instanceof Function.
 			   Details:
 			    * configuration.plugins[0] should be one of these:
-			      false | 0 | \\"\\" | null | undefined
+			      null | undefined | false | 0 | \\"\\"
 			      -> These values will be ignored by webpack and created to be used with '&&' or '||' to improve readability of configurations.
+			      Details:
+			       * configuration.plugins[0] should be null | undefined.
+			       * configuration.plugins[0] should be one of these:
+			         false | 0 | \\"\\"
 			    * configuration.plugins[0] should be an object:
 			      object { apply: function, … }
 			      -> Plugin instance.
