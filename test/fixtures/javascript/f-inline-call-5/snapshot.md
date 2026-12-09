@@ -139,5 +139,5 @@ function a(x){(function(y){if(y===1)throw Error()})(x)}function b(x,z){function 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(x){if(x===1)throw Error()}function b(x,z){if(x)g(z);h()}function c(x){!function(y){if(y)g(()=>y)}(x)}function d(x){!function(y){let q=y();g(q,q)}(x)}function e(x){!function(y){if(y)g(y)}(2)}function f(x){!function(y){if(y)g();h(),k(y)}(x)}
+function a(x){if(x===1)throw Error()}function b(x,z){if(x)g(z);h()}function c(x){!function(y){if(y)g(()=>y)}(x)}function d(x){!function(y){let q=y();g(q,q)}(x)}function e(x){if(x)g(x)}function f(x){!function(y){if(y)g();h(),k(y)}(x)}
 ```

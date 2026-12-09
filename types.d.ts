@@ -23512,6 +23512,7 @@ declare abstract class MinifierVariable extends Variable {
 	written: boolean;
 	writes: number;
 	unreachedWrites: number;
+	writtenInClosure: boolean;
 }
 
 /**
