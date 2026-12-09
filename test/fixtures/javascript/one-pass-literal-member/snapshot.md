@@ -128,17 +128,17 @@ console.log([[1,2],[3,4]][1][1]+1);console.log([1,,3,4][6-5]+1);console.log("ab"
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(5),console.log(NaN),console.log(NaN);var o=function(){return console.log("x"),0};console.log([[1,o()],[3,4]][1][1]+1),console.log([1,,o()][1]+1),console.log([[1,2],,[3,4]][1][1]+1);
+console.log(5),console.log(NaN),console.log(NaN);var o=function(){return console.log("x"),0};console.log([[1,o()],[3,4]][1][1]+1),console.log([1,,o()][1]+1),console.log((void 0)[1]+1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(5),console.log(NaN),console.log(NaN);var x=function(){return console.log("x"),0};console.log([[1,x()],[3,4]][1][1]+1),console.log([1,,x()][1]+1),console.log([[1,2],,[3,4]][1][1]+1);
+console.log(5),console.log(NaN),console.log(NaN);var x=function(){return console.log("x"),0};console.log([[1,x()],[3,4]][1][1]+1),console.log([1,,x()][1]+1),console.log((void 0)[1]+1);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-console.log(5),console.log(NaN),console.log(NaN);var x=function(){return console.log("x"),0};console.log([[1,x()],[3,4]][1][1]+1),console.log([1,,x()][1]+1),console.log([[1,2],,[3,4]][1][1]+1);
+console.log(5),console.log(NaN),console.log(NaN);var x=function(){return console.log("x"),0};console.log([[1,x()],[3,4]][1][1]+1),console.log([1,,x()][1]+1),console.log((void 0)[1]+1);
 ```

@@ -32,5 +32,5 @@ if(a)switch(typeof b){}if(c)switch(typeof d){}else e();
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-a;if(!c)e();
+a,c||e();
 ```

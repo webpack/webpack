@@ -110,7 +110,6 @@ const BY_DESIGN = [
 			"terser compress: issue-973/this_binding_side_effects",
 			"terser compress: issue-782/remove_redundant_sequence_items",
 			"swc minifier: fixture/issues/12221/input.js",
-			"swc minifier: fixture/projects/mootools/4/input.js",
 			"swc minifier: fixture/projects/react/2/input.js"
 		]
 	]

@@ -147,7 +147,7 @@ var a,c,b=(a=42,c=42,42);console.log(a===c,c===b,b===a);function test(x){var p,q
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(!0,!0,!0);function test(x){var q=x;return q&&console.log(2,q),2}console.log(test(1),test(0),function(){var p,q=(p=1,p+4);return[p,q]}(),function(){var p,q=(p=1,function(v){console.log("log",v)}(p),p);return[p,q,5]}());
+console.log(!0,!0,!0);function test(x){var q=x;return q&&console.log(2,q),2}console.log(test(1),test(0),function(){var p,q=(p=1,p+4);return[p,q]}(),function(){var p,q=(p=1,console.log("log",p),p);return[p,q,5]}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

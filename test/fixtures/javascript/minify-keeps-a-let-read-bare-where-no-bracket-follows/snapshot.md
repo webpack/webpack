@@ -49,5 +49,5 @@ throws: The keyword 'let' is reserved (1:12)
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"}: code
 
 ```
-if(a)let;if(b)let.c;let,let?d():e();(let)[0];
+a&&let,b&&let.c,let,let?d():e();(let)[0];
 ```

@@ -287,8 +287,7 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/66237/input.js",
 			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.ddc4110d/input.js",
-			"swc minifier: full/size/6d52ebcc72a64f1f1ef2594baecb5dcab49b1a32/input.js",
-			"swc minifier: fixture/issues/12118/input.js"
+			"swc minifier: full/size/6d52ebcc72a64f1f1ef2594baecb5dcab49b1a32/input.js"
 		]
 	],
 	[
@@ -322,16 +321,13 @@ const SWC_SMALLER_BY_REASON = [
 		"swc goes further than webpack on what terser's `evaluate` tests cover",
 		[
 			"terser compress: evaluate/prop_function",
-			"terser compress: evaluate/unsafe_array",
 			"terser compress: evaluate/unsafe_array_bad_index",
 			"terser compress: evaluate/unsafe_string_bad_index",
-			"terser compress: evaluate/in_boolean_context",
 			"terser compress: evaluate/delete_expr_1",
 			"terser compress: evaluate/delete_expr_2",
 			"terser compress: evaluate/delete_binary_1",
 			"terser compress: evaluate/delete_binary_2",
 			"terser compress: evaluate/issue_1964_2",
-			"terser compress: evaluate/array_slice_index",
 			"terser compress: evaluate/issue_2919"
 		]
 	],
@@ -360,14 +356,12 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc goes further than webpack on what terser's `conditionals` tests cover",
 		[
-			"terser compress: conditionals/ifs_1",
 			"terser compress: conditionals/ifs_2",
 			"terser compress: conditionals/cond_4",
 			"terser compress: conditionals/cond_8",
 			"terser compress: conditionals/cond_8b",
 			"terser compress: conditionals/delete_conditional_1",
 			"terser compress: conditionals/delete_conditional_2",
-			"terser compress: conditionals/issue_2535_1",
 			"terser compress: conditionals/issue_2560"
 		]
 	],
@@ -460,10 +454,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what terser's `issue-281` tests cover",
-		[
-			"terser compress: issue-281/safe_undefined",
-			"terser compress: issue-281/issue_1288_side_effects"
-		]
+		["terser compress: issue-281/safe_undefined"]
 	],
 	[
 		"swc goes further than webpack on what terser's `sequences` tests cover",

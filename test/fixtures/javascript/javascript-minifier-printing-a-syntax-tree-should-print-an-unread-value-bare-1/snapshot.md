@@ -105,5 +105,5 @@ if(!!!!a)u();!!!!a;!!!a.b;b(),!!!(x=1);c||!!(x=1);if(!!!d);if(!(e|+f));Boolean(!
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-if(a)u();a,a.b,b(),x=1,c||(x=1),d,e|+f,g,h(),i,j(),k(),o=l(),m(!!n);
+a&&u(),a,a.b,b(),x=1,c||(x=1),d,e|+f,g,h(),i,j(),k(),o=l(),m(!!n);
 ```
