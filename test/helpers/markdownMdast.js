@@ -17,6 +17,7 @@ const {
 	Flag,
 	NodeType,
 	Part,
+	checkedOf,
 	parseMarkdown,
 	referenceTypeOf
 } = require("../../lib/markdown/syntax-parser");
@@ -39,6 +40,7 @@ const {
  * identifier?: string,
  * label?: string | null,
  * referenceType?: string,
+ * align?: (string | null)[],
  * children?: MdastNode[],
  * }} MdastNode
  */
@@ -123,7 +125,7 @@ const toMdastNode = (n) => {
 			return {
 				type: "listItem",
 				spread: A.flag(Flag.spread, n),
-				checked: null,
+				checked: checkedOf(n),
 				children: mdastChildren(n)
 			};
 		case NodeType.Code: {
@@ -150,7 +152,10 @@ const toMdastNode = (n) => {
 		case NodeType.Link: {
 			const title = A.textOf(Part.title, n);
 			const raw = A.textOf(Part.url, n) || "";
-			const url = A.flag(Flag.email, n) ? `mailto:${raw}` : raw;
+			const url =
+				A.flag(Flag.email, n) && raw.indexOf("mailto:") !== 0
+					? `mailto:${raw}`
+					: raw;
 			return {
 				type: "link",
 				title: title === null || title === "" ? null : title,
@@ -158,6 +163,31 @@ const toMdastNode = (n) => {
 				children: mdastChildren(n)
 			};
 		}
+		case NodeType.Frontmatter:
+			return {
+				type: A.name(n) === "toml" ? "toml" : "yaml",
+				value: String(A.value(n))
+			};
+		case NodeType.Delete:
+			return { type: "delete", children: mdastChildren(n) };
+		case NodeType.Table: {
+			const alignRaw = String(A.value(n) || "");
+			const align = alignRaw.split(",").map((part) => {
+				if (part === "left" || part === "right" || part === "center") {
+					return part;
+				}
+				return null;
+			});
+			return {
+				type: "table",
+				align,
+				children: mdastChildren(n)
+			};
+		}
+		case NodeType.TableRow:
+			return { type: "tableRow", children: mdastChildren(n) };
+		case NodeType.TableCell:
+			return { type: "tableCell", children: mdastChildren(n) };
 		case NodeType.Image: {
 			const title = A.textOf(Part.title, n);
 			const altParts = mdastChildren(n);
@@ -232,10 +262,11 @@ const toMdastNode = (n) => {
 /**
  * Parse `source` with webpack's markdown parser and project the tree to mdast.
  * @param {string} source a markdown document
+ * @param {import("../../lib/markdown/syntax-parser").MarkdownParseOptions=} options parse options
  * @returns {MdastNode} the root
  */
-const toMdast = (source) => {
-	const root = parseMarkdown(source);
+const toMdast = (source, options) => {
+	const root = parseMarkdown(source, 0, options);
 	return toMdastNode(root);
 };
 

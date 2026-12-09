@@ -23312,6 +23312,7 @@ type MarkdownChildType =
 	| 7
 	| 8
 	| 9
+	| 22
 	| 10
 	| 11
 	| 12
@@ -23321,7 +23322,12 @@ type MarkdownChildType =
 	| 16
 	| 17
 	| 18
-	| 19;
+	| 19
+	| 20
+	| 21
+	| 23
+	| 24;
+type MarkdownFrontmatterKind = "yaml" | "toml";
 type MarkdownNodePath<T = number, S = undefined> = Omit<
 	MarkdownSyntaxPath,
 	| "node"
@@ -23364,6 +23370,11 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 					"17": never;
 					"18": 1;
 					"19": 1;
+					"20": never;
+					"21": 1;
+					"22": 1;
+					"23": 1;
+					"24": 1;
 				},
 				1
 			>,
@@ -23392,6 +23403,11 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"17": never;
 				"18": 1;
 				"19": 1;
+				"20": never;
+				"21": 1;
+				"22": 1;
+				"23": 1;
+				"24": 1;
 			},
 			1
 		>,
@@ -23424,6 +23440,11 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 					"17": never;
 					"18": 1;
 					"19": 1;
+					"20": never;
+					"21": 1;
+					"22": 1;
+					"23": 1;
+					"24": 1;
 				},
 				1
 			>,
@@ -23440,7 +23461,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"4": never;
 				"5": never;
 				"6": 1 | 4;
-				"7": 4;
+				"7": 4 | 128;
 				"8": 8;
 				"9": never;
 				"10": 64;
@@ -23453,8 +23474,13 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"17": never;
 				"18": never;
 				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
 			},
-			1 | 4 | 2 | 8 | 16 | 32 | 64
+			1 | 4 | 2 | 8 | 16 | 128 | 32 | 64
 		>,
 		n?: R
 	): boolean;
@@ -23481,6 +23507,11 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"17": 1 | 2;
 				"18": never;
 				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23509,6 +23540,11 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"17": 1 | 2;
 				"18": never;
 				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23537,6 +23573,11 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"17": 1 | 2;
 				"18": never;
 				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23565,6 +23606,11 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"17": 1 | 2;
 				"18": never;
 				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
 			},
 			1 | 4 | 3 | 2
 		>,
@@ -23581,6 +23627,7 @@ type MarkdownNodeType =
 	| 7
 	| 8
 	| 9
+	| 22
 	| 10
 	| 11
 	| 12
@@ -23590,8 +23637,22 @@ type MarkdownNodeType =
 	| 16
 	| 17
 	| 18
-	| 19;
+	| 19
+	| 20
+	| 21
+	| 23
+	| 24;
 declare interface MarkdownParseOptions {
+	/**
+	 * `"commonmark"` (default) or `"gfm"`
+	 */
+	dialect?: "commonmark" | "gfm";
+
+	/**
+	 * recognize YAML/TOML at the document start
+	 */
+	frontmatter?: boolean | "yaml" | "toml" | MarkdownFrontmatterKind[];
+
 	/**
 	 * each parse problem
 	 */
@@ -23610,7 +23671,7 @@ declare interface MarkdownParseOptions {
 declare interface MarkdownParts {
 	types: MarkdownNodeType;
 	field: 1;
-	flag: 1 | 4 | 2 | 8 | 16 | 32 | 64;
+	flag: 1 | 4 | 2 | 8 | 16 | 128 | 32 | 64;
 	part: 1 | 4 | 3 | 2;
 	text: 1 | 4 | 3 | 2;
 	fields: {
@@ -23633,6 +23694,11 @@ declare interface MarkdownParts {
 		"17": never;
 		"18": 1;
 		"19": 1;
+		"20": never;
+		"21": 1;
+		"22": 1;
+		"23": 1;
+		"24": 1;
 	};
 	flags: {
 		"1": never;
@@ -23641,7 +23707,7 @@ declare interface MarkdownParts {
 		"4": never;
 		"5": never;
 		"6": 1 | 4;
-		"7": 4;
+		"7": 4 | 128;
 		"8": 8;
 		"9": never;
 		"10": 64;
@@ -23654,6 +23720,11 @@ declare interface MarkdownParts {
 		"17": never;
 		"18": never;
 		"19": never;
+		"20": never;
+		"21": never;
+		"22": never;
+		"23": never;
+		"24": never;
 	};
 	parts: {
 		"1": never;
@@ -23675,6 +23746,11 @@ declare interface MarkdownParts {
 		"17": 1 | 2;
 		"18": never;
 		"19": never;
+		"20": never;
+		"21": never;
+		"22": never;
+		"23": never;
+		"24": never;
 	};
 	texts: {
 		"1": never;
@@ -23696,6 +23772,11 @@ declare interface MarkdownParts {
 		"17": 1 | 2;
 		"18": never;
 		"19": never;
+		"20": never;
+		"21": never;
+		"22": never;
+		"23": never;
+		"24": never;
 	};
 	items: { [index: number]: number; "1": MarkdownChildType };
 }
@@ -23710,6 +23791,16 @@ declare interface MarkdownProcessOptions {
 	 * keep the parsed tree
 	 */
 	tree?: boolean;
+
+	/**
+	 * `"commonmark"` (default) or `"gfm"`
+	 */
+	dialect?: "commonmark" | "gfm";
+
+	/**
+	 * recognize YAML/TOML at the document start
+	 */
+	frontmatter?: boolean | "yaml" | "toml" | MarkdownFrontmatterKind[];
 
 	/**
 	 * each parse problem
@@ -43781,6 +43872,7 @@ declare namespace exports {
 					export let autolink: 16;
 					export let email: 32;
 					export let underscore: 64;
+					export let task: 128;
 				}
 				export namespace NodeType {
 					export let Root: 1;
@@ -43802,6 +43894,11 @@ declare namespace exports {
 					export let Definition: 17;
 					export let LinkReference: 18;
 					export let ImageReference: 19;
+					export let Frontmatter: 20;
+					export let Delete: 21;
+					export let Table: 22;
+					export let TableRow: 23;
+					export let TableCell: 24;
 				}
 				export namespace Part {
 					export let url: 1;
@@ -43864,6 +43961,7 @@ declare namespace exports {
 					export let autolinkProtocol: 46;
 					export let autolinkEmail: 47;
 				}
+				export let checkedOf: (n: number) => null | boolean;
 				export let grammar: (
 					input: string | KeptTree,
 					visitors: CompiledVisitorBucket<MarkdownSyntaxPath>[],
