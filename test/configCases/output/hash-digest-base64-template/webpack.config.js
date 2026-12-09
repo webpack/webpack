@@ -1,5 +1,8 @@
 "use strict";
 
+/** @import { Configuration } from "../../../../" */
+
+/** @type {Configuration[]} */
 module.exports = [
 	{
 		name: "base64 in a template",
@@ -28,5 +31,25 @@ module.exports = [
 			filename: "bundle3.js",
 			chunkFilename: "rehash.[contenthash:base64].js"
 		}
+	},
+	{
+		name: "deleted asset with a base64 digest",
+		output: {
+			filename: "bundle4.js",
+			chunkFilename: "deleted.[chunkhash:base64].js"
+		},
+		plugins: [
+			function apply() {
+				this.hooks.compilation.tap("Test", (compilation) => {
+					compilation.hooks.processAssets.tap("Test", () => {
+						const name = Object.keys(compilation.assets).find((name) =>
+							name.startsWith("deleted.")
+						);
+						expect(name).toBeDefined();
+						delete compilation.assets[/** @type {string} */ (name)];
+					});
+				});
+			}
+		]
 	}
 ];
