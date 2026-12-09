@@ -59,8 +59,12 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
 
+      # Still publish when collection failed on an untyped increase: the script
+      # already wrote the reports, and the commenter needs them.
       - name: Mark the report for the commenter
+        if: success() || failure()
         run: |
+          test -f coverage/types-coverage.md || exit 0
           {
             echo "<!-- types-coverage-report -->"
             cat coverage/types-coverage.md
@@ -70,6 +74,7 @@ jobs:
       # `pr-reports.yml` puts this in the pull request's one report comment,
       # from the base repository's context: a fork's token is read-only.
       - name: Upload the report for the pull request comment
+        if: (success() || failure()) && hashFiles('types-coverage-report.md') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pr-report-types-coverage

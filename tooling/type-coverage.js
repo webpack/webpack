@@ -1508,9 +1508,9 @@ fs.writeFileSync(
 console.log(report);
 
 // Untyped identifiers are never justified: write a type. A pull request that
-// adds any fails the Types Coverage job. A base-only run (`--root` without
-// `--base`) only writes counts for the comparison, so it stays green.
-if (baseCounts) {
+// adds any fails the Types Coverage job. Needs `--base-counts`: `--base` alone
+// has no untyped column, so a real spot would look like growth from zero.
+if (baseCounts && baseCountsFile) {
 	const headUntyped = totalOf(headCounts, "untyped");
 	const baseUntyped = totalOf(baseCounts, "untyped");
 	if (headUntyped > baseUntyped) {
