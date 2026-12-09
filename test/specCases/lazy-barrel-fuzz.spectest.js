@@ -10,13 +10,14 @@ const path = require("path");
 const vm = require("vm");
 const { Volume, createFsFromVolume } = require("memfs");
 const webpack = require("../../");
+const describeModuleGraph = require("../helpers/describeModuleGraph");
 const { createRandom } = require("../helpers/jsFuzzProgram");
 const { generateProject } = require("../helpers/lazyBarrelFuzzProject");
 const { isInPart } = require("../helpers/testParts");
 
 /** @import { InputFileSystem } from "../../" */
 /** @import { LazyBarrelProject } from "../helpers/lazyBarrelFuzzProject.js" */
-/** @typedef {{ provided: Record<string, string>, bundle: string, errors: string[] }} Result */
+/** @typedef {{ graph: Record<string, string>, provided: Record<string, string>, bundle: string, errors: string[] }} Result */
 
 const SEED_COUNT = Number(process.env.LAZY_BARREL_FUZZ_SEEDS) || 40;
 const SEED_TIMEOUT = 120000;
@@ -37,10 +38,12 @@ const SEEDS = (() => {
  * @param {string} root project root
  * @param {boolean} concatenateModules whether to concatenate modules
  * @param {Map<string, number>} delays milliseconds to delay each file's read
- * @returns {Promise<Result>} provided exports of each module, the bundle and the errors
+ * @returns {Promise<Result>} the make graph, provided exports of each module, the bundle and the errors
  */
 const build = (root, concatenateModules, delays) =>
 	new Promise((resolve, reject) => {
+		/** @type {Record<string, string>} */
+		let graph = {};
 		const compiler = webpack({
 			context: root,
 			entry: "./index.js",
@@ -49,6 +52,12 @@ const build = (root, concatenateModules, delays) =>
 			output: { path: "/", filename: "main.js" },
 			optimization: { minimize: false, concatenateModules },
 			infrastructureLogging: { level: "none" }
+		});
+		compiler.hooks.thisCompilation.tap("lazy-barrel-fuzz", (compilation) => {
+			// seal follows make and comes before concatenation hides modules
+			compilation.hooks.seal.tap("lazy-barrel-fuzz", () => {
+				graph = describeModuleGraph(compilation);
+			});
 		});
 		const volume = new Volume();
 		compiler.outputFileSystem = /** @type {EXPECTED_ANY} */ (
@@ -92,6 +101,7 @@ const build = (root, concatenateModules, delays) =>
 						);
 				}
 				resolve({
+					graph,
 					provided,
 					// production mode emits nothing when the build has errors
 					bundle: volume.existsSync("/main.js")
@@ -128,6 +138,14 @@ const run = (bundle) => {
  * @returns {string | undefined} the difference
  */
 const compare = (actual, expected) => {
+	for (const name of new Set([
+		...Object.keys(expected.graph),
+		...Object.keys(actual.graph)
+	])) {
+		if (actual.graph[name] !== expected.graph[name]) {
+			return `graph of ${name}:\n${expected.graph[name]}\nbecame:\n${actual.graph[name]}`;
+		}
+	}
 	for (const name of new Set([
 		...Object.keys(expected.provided),
 		...Object.keys(actual.provided)

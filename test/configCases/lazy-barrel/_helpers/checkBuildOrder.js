@@ -2,6 +2,7 @@
 
 const path = require("path");
 const { Volume, createFsFromVolume } = require("memfs");
+const describeModuleGraph = require("../../../helpers/describeModuleGraph");
 
 /** @import { Compiler, Configuration, Compilation, InputFileSystem, OutputFileSystem } from "../../../../" */
 
@@ -19,16 +20,28 @@ const DELAY = 20;
  * @param {Configuration} options the configuration, without test plugins
  * @param {Plugins} plugins plugins the case's scenario needs in every build
  * @param {string | undefined} delayed file read late, if any
- * @returns {Promise<Record<string, string>>} provided exports of each module, each emitted asset and the errors
+ * @returns {Promise<Record<string, string>>} the make graph and provided exports of each module, each emitted asset and the errors
  */
 const build = (compiler, options, plugins, delayed) =>
 	new Promise((resolve, reject) => {
+		/** @type {Record<string, string>} */
+		let graph = {};
 		const child = compiler.webpack({
 			...options,
 			context: compiler.context,
 			output: { ...options.output, path: "/" },
 			infrastructureLogging: { level: "none" },
-			plugins
+			plugins: [
+				...plugins,
+				(graphCompiler) => {
+					graphCompiler.hooks.thisCompilation.tap("checkBuildOrder", (compilation) => {
+						// seal follows make and comes before concatenation hides modules
+						compilation.hooks.seal.tap("checkBuildOrder", () => {
+							graph = describeModuleGraph(compilation);
+						});
+					});
+				}
+			]
 		});
 		const volume = new Volume();
 		child.outputFileSystem = /** @type {OutputFileSystem} */ (
@@ -66,6 +79,9 @@ const build = (compiler, options, plugins, delayed) =>
 				const { compilation } = stats;
 				/** @type {Record<string, string>} */
 				const result = {};
+				for (const name of Object.keys(graph)) {
+					result[`graph of ${name}`] = graph[name];
+				}
 				for (const module of compilation.modules) {
 					const name = module.readableIdentifier(compilation.requestShortener);
 					result[`exports of ${name}`] = JSON.stringify(
@@ -86,7 +102,7 @@ const build = (compiler, options, plugins, delayed) =>
 	});
 
 /**
- * Creates a plugin rebuilding the configuration once per source file with that file read late; each build must provide the same exports, emit the same assets and report the same errors.
+ * Creates a plugin rebuilding the configuration once per source file with that file read late; each build must make the same module graph, provide the same exports, emit the same assets and report the same errors.
  * Lazy barrel decides what to build from the order requests arrive in, so this guards its output against build timing.
  * @param {Configuration} options the configuration, without test plugins
  * @param {Plugins} plugins plugins the case's scenario needs in every build
