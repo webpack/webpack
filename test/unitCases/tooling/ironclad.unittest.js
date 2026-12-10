@@ -1389,6 +1389,19 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("reads strings out after the memory grows, past the view it kept", async () => {
+		const long = "w".repeat(200000);
+		expect(
+			await differences("strings", [
+				...callsOf("readWord", [
+					["let a", 0],
+					[long, 0],
+					["caf\u00e9 b", 0]
+				])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on one-unit indexOf: 16 bytes or 8 units a step, then the rest", async () => {
 		const narrow = `${"a".repeat(40)}<${"b".repeat(5)}<`;
 		const wide = `\u2192${"a".repeat(20)}<\u2192`;
