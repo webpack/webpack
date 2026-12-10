@@ -326,11 +326,22 @@ H.10's results, `node tooling/ironclad/measure-html.js 21` (Node.js 22, one core
   nothing and grew the module to 836 KB.
 - **Where the time went:** before the one-unit `stringIndexOf` scan,
   `stringIndexOf` and `unitAt` took 48% of the optimized run (31.0 ms HTML).
-- **Next:** H.11 below.
+- **After profiling** (V8's tick log, 100 µs samples, mapped to TurboFan's
+  machine code): a SIMD scan for one-unit `indexOf` (`find8`, `find16` of
+  `memory.js`) and one unsigned compare for `charCodeAt`'s bounds bring the
+  optimized build to 6.8 ms on HTML and 2.8 ms on SVG, 1.3 and 1.7 times
+  Node.js; 363,445 bytes, 80,567 gzipped.
+- **What is left:** `tokenize`, one function of 23k lines after inlining, is
+  43% of the run, spilling locals at its loop head. Inlined `this.mix()`
+  calls write and read the same field through memory, which V8 does not
+  forward in linear memory: `_emitOpenTag` is 15% here, 1.4% on Node.js.
+  Reading a string's length and width once per function gained nothing.
+- **Next:** H.11 and H.12 below.
 
-| #    | Size | Step                                                                                                                                                                                                                                     | Done when                                                                              |
-| ---- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| H.11 | S    | Strings returned to JavaScript through JS String Builtins (`wasm:js-string`, Node.js 22 without a flag) instead of a copy out; reading 1.6 M units cost 1.07 ms that way against 0.61 ms from linear memory, so only the way out changes | a returned string reaches Node.js without `Buffer#toString`, and H.10's table is rerun |
+| #    | Size | Step                                                                                                                                                                                                                                                                    | Done when                                                                              |
+| ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| H.11 | S    | Strings returned to JavaScript through JS String Builtins (`wasm:js-string`, Node.js 22 without a flag) instead of a copy out; reading 1.6 M units cost 1.07 ms that way against 0.61 ms from linear memory, so only the way out changes                                | a returned string reaches Node.js without `Buffer#toString`, and H.10's table is rerun |
+| H.12 | S    | Store-to-load forwarding after Binaryen's inlining: within a block, a load of `local + offset` right after a full-width store there, with no call or other store between, takes the stored value. A prototype forwards 50 loads: HTML 6.6 to 6.4 ms, SVG 2.7 to 2.35 ms | the prototype's gains, with each fixture's checksum unchanged                          |
 
 ### Phase D: dynamic mode, behind a flag
 
