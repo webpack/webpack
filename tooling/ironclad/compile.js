@@ -177,6 +177,9 @@ const RUNTIME_FILES = new Map([
 
 // The helpers a typed array compiles to: allocating one, and an element's address.
 const NEW_ARRAY = "ironclad.newArray";
+// `find8` and `find16` of `memory.js`, as SIMD scans.
+const FIND8 = "ironclad.find8";
+const FIND16 = "ironclad.find16";
 const ELEMENT = "ironclad.element";
 
 /**
@@ -490,6 +493,86 @@ const wasmType = (type, binaryen) => {
 };
 
 /**
+ * Adds `find8` and `find16` of `memory.js`: 16 bytes compared per step, then
+ * the units left one at a time.
+ * @param {BinaryenModule} module the module
+ * @param {Binaryen} binaryen Binaryen
+ */
+const addFindHelpers = (module, binaryen) => {
+	const { i32 } = binaryen;
+	const get = (/** @type {number} */ index) => module.local.get(index, i32);
+	for (const [name, shift] of /** @type {const} */ ([
+		[FIND8, 0],
+		[FIND16, 1]
+	])) {
+		const lanes = 16 >> shift;
+		// Locals: address, count, unit, then the index and the match mask.
+		const at = () =>
+			module.i32.add(get(0), module.i32.shl(get(3), module.i32.const(shift)));
+		const vector = module.v128.load(0, 1, at());
+		const matches =
+			shift === 0
+				? module.i8x16.bitmask(
+						module.i8x16.eq(vector, module.i8x16.splat(get(2)))
+					)
+				: module.i16x8.bitmask(
+						module.i16x8.eq(vector, module.i16x8.splat(get(2)))
+					);
+		const unit =
+			shift === 0
+				? module.i32.load8_u(0, 1, at())
+				: module.i32.load16_u(0, 1, at());
+		const next = () =>
+			module.local.set(3, module.i32.add(get(3), module.i32.const(1)));
+		module.addFunction(
+			name,
+			binaryen.createType([i32, i32, i32]),
+			i32,
+			[i32, i32],
+			module.block(
+				null,
+				[
+					module.loop(
+						"vector",
+						module.if(
+							module.i32.le_s(
+								module.i32.add(get(3), module.i32.const(lanes)),
+								get(1)
+							),
+							module.block(null, [
+								module.local.set(4, matches),
+								module.if(
+									get(4),
+									module.return(module.i32.add(get(3), module.i32.ctz(get(4))))
+								),
+								module.local.set(
+									3,
+									module.i32.add(get(3), module.i32.const(lanes))
+								),
+								module.br("vector")
+							])
+						)
+					),
+					module.loop(
+						"unit",
+						module.if(
+							module.i32.lt_s(get(3), get(1)),
+							module.block(null, [
+								module.if(module.i32.eq(unit, get(2)), module.return(get(3))),
+								next(),
+								module.br("unit")
+							])
+						)
+					),
+					module.i32.const(-1)
+				],
+				i32
+			)
+		);
+	}
+};
+
+/**
  * @param {BinaryenModule} module the module
  * @param {Binaryen} binaryen Binaryen
  */
@@ -718,11 +801,13 @@ const compile = async (
 		binaryen.Features.MVP |
 			binaryen.Features.NontrappingFPToInt |
 			binaryen.Features.BulkMemory |
-			binaryen.Features.BulkMemoryOpt
+			binaryen.Features.BulkMemoryOpt |
+			binaryen.Features.SIMD128
 	);
 	try {
 		let usesToInt32 = false;
 		let usesArrayHelpers = false;
+		let usesFind = false;
 		// Whether a program allocates, so `heap.js` is compiled in with it.
 		let usesHeap = false;
 		// Whether a program uses strings, so `strings.js` is compiled in with it.
@@ -2905,6 +2990,17 @@ const compile = async (
 							return {
 								expression: module.i32.store(0, 4, arg(0), arg(1)),
 								type: "void"
+							};
+						case "find8":
+						case "find16":
+							usesFind = true;
+							return {
+								expression: module.call(
+									name === "find8" ? FIND8 : FIND16,
+									[arg(0), arg(1), arg(2)],
+									binaryen.i32
+								),
+								type: "i32"
 							};
 						case "memoryPages":
 							return { expression: module.memory.size(), type: "i32" };
@@ -5589,6 +5685,7 @@ const compile = async (
 		}
 		if (usesToInt32) addToInt32(module, binaryen);
 		if (usesArrayHelpers) addArrayHelpers(module, binaryen);
+		if (usesFind) addFindHelpers(module, binaryen);
 		// Only what the exports and the start function reach stays: a program links what it calls.
 		module.runPasses(["remove-unused-module-elements"]);
 		// Binaryen's optimizer and the engines assume a valid module; Binaryen prints what is wrong.

@@ -15,6 +15,8 @@
 
 const { allocate, release } = require("./heap");
 const {
+	find16,
+	find8,
 	load16,
 	load32,
 	load8,
@@ -94,7 +96,7 @@ function unitAt(text, index) {
  * @returns {i32} the UTF-16 unit there; out of range stops the program
  */
 function stringCharCodeAt(text, index) {
-	if (index < 0 || index >= load32(text + LENGTH)) trap();
+	if (index >>> 0 >= load32(text + LENGTH) >>> 0) trap();
 	return unitAt(text, index);
 }
 
@@ -214,19 +216,17 @@ function stringIndexOf(text, search, from) {
 	const length = load32(text + LENGTH);
 	const searchLength = load32(search + LENGTH);
 	const start = from < 0 ? 0 : from;
-	// One unit, as a scan to the next `<` or `&` looks for: a loop of loads.
+	// One unit, as a scan to the next `<` or `&` looks for: a vector scan.
 	if (searchLength === 1) {
+		if (start >= length) return -1;
 		const unit = unitAt(search, 0);
-		if (load32(text + WIDTH) === 1) {
-			for (let i = start; i < length; i++) {
-				if (load8(text + CHARACTERS + i) === unit) return i;
-			}
-			return -1;
-		}
-		for (let i = start; i < length; i++) {
-			if (load16(text + CHARACTERS + i * 2) === unit) return i;
-		}
-		return -1;
+		const narrow = load32(text + WIDTH) === 1;
+		// A unit past one byte is in no one-byte string; the vector compares bytes.
+		if (narrow && unit > 0xff) return -1;
+		const found = narrow
+			? find8(text + CHARACTERS + start, length - start, unit)
+			: find16(text + CHARACTERS + start * 2, length - start, unit);
+		return found < 0 ? -1 : start + found;
 	}
 	for (let i = start; i + searchLength <= length; i++) {
 		let matched = true;

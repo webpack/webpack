@@ -1389,6 +1389,25 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on one-unit indexOf: 16 bytes or 8 units a step, then the rest", async () => {
+		const narrow = `${"a".repeat(40)}<${"b".repeat(5)}<`;
+		const wide = `\u2192${"a".repeat(20)}<\u2192`;
+		expect(
+			await differences("strings", [
+				...callsOf("find", [
+					[narrow, "<", 0],
+					[narrow, "<", 41],
+					[narrow, "<", 47],
+					[narrow, "\u2192", 0],
+					[narrow, "<", -3],
+					[wide, "<", 0],
+					[wide, "\u2192", 1],
+					[wide, "z", 0]
+				])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on arrays: numbers, strings, instances, nested arrays and array fields", async () => {
 		expect(
 			await differences("lists", [
@@ -2645,8 +2664,10 @@ describe("ironclad/strings", () => {
 			strings.stringIndexOf(joined, arrow, 0),
 			strings.stringIndexOf(slice, arrow, 1),
 			strings.stringIndexOf(narrow, letter, 0),
-			strings.stringIndexOf(narrow, letter, 3)
-		]).toEqual([4, -1, 2, -1]);
+			strings.stringIndexOf(narrow, letter, 3),
+			strings.stringIndexOf(narrow, arrow, 0),
+			strings.stringIndexOf(narrow, letter, 9)
+		]).toEqual([4, -1, 2, -1, -1, -1]);
 		strings.stringRelease(arrow);
 		strings.stringRelease(letter);
 		expect(strings.stringIndexOf(joined, narrow, 1)).toBe(-1);
