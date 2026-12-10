@@ -35,13 +35,9 @@ Root[0,83]
 
 [b]: /url "title"
 
-
 [c]: /c
-
 
 [d]: /d
 
-
 [e]: /img.png
-
 ```

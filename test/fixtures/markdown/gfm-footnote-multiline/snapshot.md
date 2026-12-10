@@ -23,17 +23,6 @@ See[^1]
 
 [^1]: first
 
-
-    second paragraph
-```
-
-## prints {"mode":"minify","dialect":"gfm"}: code
-
-```
-See[^1]
-
-[^1]: first
-
     second paragraph
 ```
 

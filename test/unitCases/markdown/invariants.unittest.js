@@ -1,10 +1,16 @@
 "use strict";
 
-const { SourceProcessor, parser } = require("../../../lib/markdown/syntax");
+const fs = require("fs");
+const path = require("path");
+
+const { markdown } = require("webpack");
+const { SourceProcessor, parser } = markdown.syntax;
 const {
-	parseMarkdown,
-	tokenize
-} = require("../../../lib/markdown/syntax-parser");
+	toMdast,
+	mdastEqual,
+	mdastFirstDiff
+} = require("../../helpers/markdownMdast");
+const { parseMarkdown, tokenize } = parser;
 const {
 	declaresPrint,
 	fixtures,
@@ -105,6 +111,22 @@ describe("Markdown syntax — invariants", () => {
 
 	for (const { name, dir, source, options, parses } of all) {
 		describe(name, () => {
+			it("preserves semantics when printed", () => {
+				const file = path.join(dir, "compare.json");
+				const options =
+					/** @type {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} */ (
+						fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {}
+					);
+				const before = toMdast(source, options);
+				const { code } = new SourceProcessor().process(source, {
+					...options,
+					mode: "beautify"
+				});
+				const after = toMdast(code, options);
+				expect(
+					mdastEqual(before, after) ? null : mdastFirstDiff(before, after)
+				).toBeNull();
+			});
 			it("tokenizes", () => {
 				snapshotEntries(dir, [
 					["tokens", snapshotOf(source, tokenLine(source))]

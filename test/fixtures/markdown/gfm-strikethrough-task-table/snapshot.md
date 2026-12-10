@@ -39,13 +39,12 @@ Root[0,54]
 ```
 ~~gone~~
 
-- done
-- todo
+- [x] done
+- [ ] todo
 
-|a|b|
-|:-|:-:|
-|1|2|
-
+| a | b |
+| :--- | :---: |
+| 1 | 2 |
 ```
 
 ## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree

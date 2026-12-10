@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:list-unordered[0,22] enter:list-item[0,18] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[2,3] enter:data[2,3] exit:data[2,3] exit:chunk-text[2,3] enter:list-unordered[4,18] enter:list-item[4,11] enter:list-item-prefix[6,7] enter:list-item-marker[6,7] exit:list-item-marker[6,7] exit:list-item-prefix[6,7] enter:chunk-text[8,10] enter:data[8,10] exit:data[8,10] exit:chunk-text[8,10] exit:list-item[4,11] enter:list-item[11,18] enter:list-item-prefix[13,14] enter:list-item-marker[13,14] exit:list-item-marker[13,14] exit:list-item-prefix[13,14] enter:chunk-text[15,17] enter:data[15,17] exit:data[15,17] exit:chunk-text[15,17] exit:list-item[11,18] exit:list-unordered[4,18] exit:list-item[0,18] enter:list-item[18,22] enter:list-item-prefix[18,19] enter:list-item-marker[18,19] exit:list-item-marker[18,19] exit:list-item-prefix[18,19] enter:chunk-text[20,21] enter:data[20,21] exit:data[20,21] exit:chunk-text[20,21] exit:list-item[18,22] exit:list-unordered[0,22] end=22
+enter:list-unordered[0,22] enter:list-item[0,18] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[2,3] enter:data[2,3] exit:data[2,3] exit:chunk-text[2,3] enter:list-unordered[6,18] enter:list-item[6,11] enter:list-item-prefix[6,7] enter:list-item-marker[6,7] exit:list-item-marker[6,7] exit:list-item-prefix[6,7] enter:chunk-text[8,10] enter:data[8,10] exit:data[8,10] exit:chunk-text[8,10] exit:list-item[6,11] enter:list-item[13,18] enter:list-item-prefix[13,14] enter:list-item-marker[13,14] exit:list-item-marker[13,14] exit:list-item-prefix[13,14] enter:chunk-text[15,17] enter:data[15,17] exit:data[15,17] exit:chunk-text[15,17] exit:list-item[13,18] exit:list-unordered[6,18] exit:list-item[0,18] enter:list-item[18,22] enter:list-item-prefix[18,19] enter:list-item-marker[18,19] exit:list-item-marker[18,19] exit:list-item-prefix[18,19] enter:chunk-text[20,21] enter:data[20,21] exit:data[20,21] exit:chunk-text[20,21] exit:list-item[18,22] exit:list-unordered[0,22] end=22
 ```
 
 ## parses: tree
@@ -27,8 +27,8 @@ Root[0,22]
 ## prints {"mode":"minify"}: code
 
 ```
-- a
-  - n1
-  - n2
-- b
+* a
+  * n1
+  * n2
+* b
 ```

@@ -25,5 +25,5 @@ Root[0,47]
 ## prints {"mode":"minify"}: code
 
 ```
-AT&T and <tag> and ü and #.
+AT&amp;T and &lt;tag&gt; and &#xFC; and &#35;.
 ```

@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:list-unordered[0,19] enter:list-item[0,15] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[2,3] enter:data[2,3] exit:data[2,3] exit:chunk-text[2,3] enter:list-unordered[4,15] enter:list-item[4,15] enter:list-item-prefix[6,7] enter:list-item-marker[6,7] exit:list-item-marker[6,7] exit:list-item-prefix[6,7] enter:chunk-text[8,14] enter:data[8,14] exit:data[8,14] exit:chunk-text[8,14] exit:list-item[4,15] exit:list-unordered[4,15] exit:list-item[0,15] enter:list-item[15,19] enter:list-item-prefix[15,16] enter:list-item-marker[15,16] exit:list-item-marker[15,16] exit:list-item-prefix[15,16] enter:chunk-text[17,18] enter:data[17,18] exit:data[17,18] exit:chunk-text[17,18] exit:list-item[15,19] exit:list-unordered[0,19] end=19
+enter:list-unordered[0,19] enter:list-item[0,15] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[2,3] enter:data[2,3] exit:data[2,3] exit:chunk-text[2,3] enter:list-unordered[6,15] enter:list-item[6,15] enter:list-item-prefix[6,7] enter:list-item-marker[6,7] exit:list-item-marker[6,7] exit:list-item-prefix[6,7] enter:chunk-text[8,14] enter:data[8,14] exit:data[8,14] exit:chunk-text[8,14] exit:list-item[6,15] exit:list-unordered[6,15] exit:list-item[0,15] enter:list-item[15,19] enter:list-item-prefix[15,16] enter:list-item-marker[15,16] exit:list-item-marker[15,16] exit:list-item-prefix[15,16] enter:chunk-text[17,18] enter:data[17,18] exit:data[17,18] exit:chunk-text[17,18] exit:list-item[15,19] exit:list-unordered[0,19] end=19
 ```
 
 ## parses: tree
@@ -24,7 +24,7 @@ Root[0,19]
 ## prints {"mode":"minify"}: code
 
 ```
-- a
-  - nested
-- b
+* a
+  * nested
+* b
 ```

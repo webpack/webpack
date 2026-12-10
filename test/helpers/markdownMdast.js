@@ -8,7 +8,7 @@
 /**
  * Project webpack's markdown SoA tree into a plain mdast-shaped object, so a
  * local run can compare it with `mdast-util-from-markdown` (micromark's tree).
- * Not used by CI tests: tooling/compare-markdown-mdast.js drives it.
+ * Used by round-trip tests and tooling/compare-markdown-mdast.js.
  */
 
 const {
@@ -20,7 +20,7 @@ const {
 	checkedOf,
 	parseMarkdown,
 	referenceTypeOf
-} = require("../../lib/markdown/syntax-parser");
+} = require("../../lib/markdown/syntax").parser;
 
 /**
  * A plain mdast node this helper emits (no `position`).
@@ -84,6 +84,17 @@ const mergeAdjacentText = (nodes) => {
 	}
 	return out;
 };
+
+/**
+ * @param {MdastNode[]} nodes inline image content
+ * @returns {string} the plain alternative text
+ */
+const plainText = (nodes) =>
+	nodes
+		.map((node) =>
+			node.value === undefined ? plainText(node.children || []) : node.value
+		)
+		.join("");
 
 /**
  * One SoA node as a plain mdast node.
@@ -190,14 +201,7 @@ const toMdastNode = (n) => {
 			return { type: "tableCell", children: mdastChildren(n) };
 		case NodeType.Image: {
 			const title = A.textOf(Part.title, n);
-			const altParts = mdastChildren(n);
-			let alt = "";
-			for (let i = 0; i < altParts.length; i++) {
-				const child = altParts[i];
-				if (child.type === "text" && typeof child.value === "string") {
-					alt += child.value;
-				}
-			}
+			const alt = plainText(mdastChildren(n));
 			return {
 				type: "image",
 				title: title === null || title === "" ? null : title,
@@ -228,14 +232,7 @@ const toMdastNode = (n) => {
 		}
 		case NodeType.ImageReference: {
 			const label = String(A.value(n));
-			const altParts = mdastChildren(n);
-			let alt = "";
-			for (let i = 0; i < altParts.length; i++) {
-				const child = altParts[i];
-				if (child.type === "text" && typeof child.value === "string") {
-					alt += child.value;
-				}
-			}
+			const alt = plainText(mdastChildren(n));
 			return {
 				type: "imageReference",
 				identifier: A.name(n),

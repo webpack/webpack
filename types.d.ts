@@ -23912,19 +23912,20 @@ declare abstract class MarkdownSyntaxPath {
 	startOf(part: number, n?: number): number;
 	endOf(part: number, n?: number): number;
 	textOf(part: number, n?: number): null | string;
-
-	/**
-	 * Tree edits are not implemented in this CommonMark scaffold yet.
-	 */
 	replaceWith(
-		_replacement: string | number | (string | number)[],
-		_n?: number
+		replacement: string | number | (string | number)[],
+		n?: number
 	): number[];
-
-	/**
-	 * Tree edits are not implemented in this CommonMark scaffold yet.
-	 */
-	remove(_n?: number): void;
+	insert(
+		where: number | "before" | "after",
+		nodes: string | number | (string | number)[],
+		n?: number
+	): number[];
+	remove(n?: number): void;
+	setValue(value: string | number, n?: number): void;
+	setFlag(flag: number, on: boolean, n?: number): void;
+	setText(part: number, text: string, n?: number): void;
+	setName(name: string, n?: number): void;
 }
 
 /**
@@ -24060,6 +24061,66 @@ declare interface MarkdownVisitorMap<S = undefined> {
 		| {
 				enter?: VisitorFn<MarkdownNodePath<16, S>>;
 				exit?: VisitorFn<MarkdownNodePath<16, S>>;
+		  };
+	"17"?:
+		| VisitorFn<MarkdownNodePath<17, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<17, S>>;
+				exit?: VisitorFn<MarkdownNodePath<17, S>>;
+		  };
+	"18"?:
+		| VisitorFn<MarkdownNodePath<18, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<18, S>>;
+				exit?: VisitorFn<MarkdownNodePath<18, S>>;
+		  };
+	"19"?:
+		| VisitorFn<MarkdownNodePath<19, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<19, S>>;
+				exit?: VisitorFn<MarkdownNodePath<19, S>>;
+		  };
+	"20"?:
+		| VisitorFn<MarkdownNodePath<20, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<20, S>>;
+				exit?: VisitorFn<MarkdownNodePath<20, S>>;
+		  };
+	"21"?:
+		| VisitorFn<MarkdownNodePath<21, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<21, S>>;
+				exit?: VisitorFn<MarkdownNodePath<21, S>>;
+		  };
+	"22"?:
+		| VisitorFn<MarkdownNodePath<22, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<22, S>>;
+				exit?: VisitorFn<MarkdownNodePath<22, S>>;
+		  };
+	"23"?:
+		| VisitorFn<MarkdownNodePath<23, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<23, S>>;
+				exit?: VisitorFn<MarkdownNodePath<23, S>>;
+		  };
+	"24"?:
+		| VisitorFn<MarkdownNodePath<24, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<24, S>>;
+				exit?: VisitorFn<MarkdownNodePath<24, S>>;
+		  };
+	"25"?:
+		| VisitorFn<MarkdownNodePath<25, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<25, S>>;
+				exit?: VisitorFn<MarkdownNodePath<25, S>>;
+		  };
+	"26"?:
+		| VisitorFn<MarkdownNodePath<26, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<26, S>>;
+				exit?: VisitorFn<MarkdownNodePath<26, S>>;
 		  };
 }
 declare interface MatchObject {

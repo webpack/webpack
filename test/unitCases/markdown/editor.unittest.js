@@ -1,0 +1,512 @@
+"use strict";
+
+const { fixture } = require("../../helpers/fixture");
+const { markdown } = require("webpack");
+const { SourceProcessor, parser } = markdown.syntax;
+const { A, Field, NodeType, parseMarkdown } = parser;
+
+describe("Markdown syntax editor", () => {
+	it("replaces inline nodes and visits the replacement", () => {
+		/** @type {(string | number)[]} */
+		const seen = [];
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					seen.push(path.value());
+					if (path.value() === "old") path.replaceWith("**new**");
+				}
+			})
+			.process(fixture("markdown", "editor-old").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("**new**");
+		expect(seen).toEqual(["old", "new"]);
+	});
+
+	it("removes blocks and inserts siblings and children", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Heading]: (path) => path.remove(),
+				[NodeType.Paragraph]: (path) => {
+					if (path.source().trim() === "body") {
+						path.insert("before", "# before");
+						path.insert("after", "after");
+						path.insert(Field.children, " **end**");
+					}
+				}
+			})
+			.process(fixture("markdown", "editor-remove-heading").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("body **end**\n\nafter");
+	});
+
+	it("sets decoded values without turning text into markup", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => path.setValue("*literal* &amp;")
+			})
+			.process(fixture("markdown", "editor-old").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("\\*literal\\* &amp;amp;");
+	});
+
+	it("rejects editing outside a processor", () => {
+		const root = parseMarkdown(fixture("markdown", "editor-old").trimEnd());
+		expect(() => A.remove(A.child(0, root))).toThrow(/SourceProcessor/);
+	});
+});
+
+describe("Markdown editor traversal and ownership", () => {
+	it("edits in exit visitors and walks added descendants", () => {
+		/** @type {[string | number, number, boolean][]} */
+		const seen = [];
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Paragraph]: {
+					exit: (path) => {
+						if (path.source() === "first")
+							path.insert(Field.children, " **tail**");
+					}
+				},
+				[NodeType.Text]: (path) =>
+					seen.push([
+						path.value(),
+						path.type(/** @type {number} */ (path.parent)),
+						path.within(NodeType.Root)
+					])
+			})
+			.process(fixture("markdown", "editor-first").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("first **tail**");
+		expect(seen).toEqual([
+			["first", NodeType.Paragraph, true],
+			[" ", NodeType.Paragraph, true],
+			["tail", NodeType.Strong, true]
+		]);
+	});
+
+	it("edits during walk only and honors skipChildren while printing", () => {
+		/** @type {(string | number)[]} */
+		const seen = [];
+		const processor = new SourceProcessor().use({
+			[NodeType.Paragraph]: (path) => {
+				path.insert(Field.children, " **tail**");
+				path.skipChildren();
+			},
+			[NodeType.Text]: (path) => seen.push(path.value())
+		});
+		expect(
+			processor.process(fixture("markdown", "editor-first").trimEnd(), {
+				mode: "beautify"
+			}).code
+		).toBe("first **tail**");
+		expect(seen).toEqual([]);
+		expect(
+			processor.process(fixture("markdown", "editor-first").trimEnd())
+		).toBeUndefined();
+		expect(seen).toEqual([]);
+	});
+
+	it("moves existing nodes without visiting them twice", () => {
+		/** @type {(string | number)[]} */
+		const seen = [];
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Root]: (path) => path.insert(Field.children, path.child(0)),
+				[NodeType.Text]: (path) => seen.push(path.value())
+			})
+			.process(fixture("markdown", "editor-move-blocks").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("second\n\nfirst");
+		expect(seen).toEqual(["second", "first"]);
+	});
+
+	it("keeps GFM options for fragments when replaying a kept tree", () => {
+		const tree = new SourceProcessor().process(
+			fixture("markdown", "editor-body").trimEnd(),
+			{
+				dialect: "gfm",
+				tree: true
+			}
+		).tree;
+		new SourceProcessor().process(
+			fixture("markdown", "editor-unrelated").trimEnd()
+		);
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					if (path.value() === "body") path.replaceWith("~~new~~");
+				}
+			})
+			.process(tree, { mode: "beautify" });
+		expect(result.code).toBe("~~new~~");
+		expect(() => new SourceProcessor().process(tree)).toThrow(/consumed/);
+		tree.release();
+	});
+
+	it("rejects kept walk edits without consuming the tree", () => {
+		const tree = new SourceProcessor().process(
+			fixture("markdown", "editor-body").trimEnd(),
+			{ tree: true }
+		).tree;
+		expect(() =>
+			new SourceProcessor()
+				.use({ [NodeType.Text]: (path) => path.remove() })
+				.process(tree)
+		).toThrow(/during its print/);
+		expect(new SourceProcessor().process(tree, { mode: "beautify" }).code).toBe(
+			"body"
+		);
+		tree.release();
+	});
+
+	it("restores the outer edited walk after a nested processor", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					path.setValue("outer");
+					expect(
+						new SourceProcessor()
+							.use({ [NodeType.Text]: (inner) => inner.setValue("inner") })
+							.process(fixture("markdown", "editor-nested").trimEnd(), {
+								mode: "beautify"
+							}).code
+					).toBe("inner");
+					expect(path.value()).toBe("outer");
+				}
+			})
+			.process(fixture("markdown", "editor-original").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("outer");
+	});
+
+	it("sets heading depth, code language and link parts", () => {
+		const { Part } = parser;
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Heading]: (path) => path.setValue(3),
+				[NodeType.Code]: (path) => {
+					path.setName("js");
+					path.setText(Part.meta, "title");
+					path.setValue("body\n");
+				},
+				[NodeType.Link]: (path) => {
+					path.setText(Part.url, "a b&c");
+					path.setText(Part.title, 'a"b');
+				}
+			})
+			.process(fixture("markdown", "editor-set-parts").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe(
+			"### old\n\n```js title\nbody\n```\n\n[x](<a b&amp;c> 'a\"b')"
+		);
+	});
+
+	it("rejects invalid values and child types, then remains reusable", () => {
+		const processor = new SourceProcessor().use({
+			[NodeType.Heading]: (path) => {
+				expect(() => path.setValue(7)).toThrow(/invalid/);
+				expect(() => path.setName("bad")).toThrow(/invalid/);
+				expect(() => path.insert(999, "bad")).toThrow(/field/);
+				expect(() =>
+					path.insert(Field.children, /** @type {number} */ (path.parent))
+				).toThrow();
+				path.setValue(2);
+			}
+		});
+		expect(
+			processor.process(fixture("markdown", "editor-heading").trimEnd(), {
+				mode: "beautify"
+			}).code
+		).toBe("## body");
+		expect(
+			processor.process(fixture("markdown", "editor-plain").trimEnd(), {
+				mode: "beautify"
+			}).code
+		).toBe("plain");
+	});
+});
+
+describe("Markdown editor validation", () => {
+	it("changes serialization flags and rejects derived flags", () => {
+		const { Flag } = parser;
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Emphasis]: (path) => {
+					path.setFlag(Flag.underscore, true);
+					path.setFlag(Flag.underscore, false);
+				},
+				[NodeType.Heading]: (path) => path.setFlag(Flag.setext, true),
+				[NodeType.Text]: (path) =>
+					expect(() => path.setFlag(Flag.task, true)).toThrow(
+						/follows from syntax/
+					)
+			})
+			.process(fixture("markdown", "editor-flags").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("title\n===\n\n*x*");
+	});
+
+	it("inserts list items and rejects incompatible replacements", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.List]: (path) => {
+					expect(() => path.insert(Field.children, "plain")).toThrow(/list/);
+					path.insert(Field.children, "- new");
+				},
+				[NodeType.Text]: (path) => {
+					expect(() => path.setText(parser.Part.url, "bad")).toThrow(/invalid/);
+					if (path.value() === "new") path.setValue("added");
+				}
+			})
+			.process(fixture("markdown", "editor-list").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("- old\n- added");
+	});
+});
+
+describe("Markdown parser regression assertions", () => {
+	it.each(["\n", "\r\n", "\r"])(
+		"ends a hard break before the next quote prefix (%j)",
+		(ending) => {
+			const source = `> a  ${ending}> b\\${ending}> c`;
+			const root = parseMarkdown(source);
+			const quote = A.child(0, root);
+			const paragraph = A.child(0, quote);
+			const breaks = A.children(paragraph).filter(
+				(n) => A.type(n) === NodeType.Break
+			);
+			expect(breaks.map((n) => A.source(n))).toEqual([
+				`  ${ending}`,
+				`\\${ending}`
+			]);
+		}
+	);
+
+	it("tokenizes every depth of a nested list", () => {
+		let lists = 0;
+		parser.tokenize(fixture("markdown", "nested-token-lists"), 0, {
+			enter: (input, type) => {
+				if (type === parser.TokenType.listUnordered) lists++;
+			}
+		});
+		expect(lists).toBe(4);
+	});
+});
+
+describe("Markdown editor references", () => {
+	it("retains a shortcut's target after its display text changes", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					if (path.within(NodeType.LinkReference)) path.setValue("new");
+				}
+			})
+			.process(fixture("markdown", "editor-shortcut").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("[new][old]\n\n[old]: /target");
+	});
+
+	it("uses kept definitions while parsing an inserted reference", () => {
+		const tree = new SourceProcessor().process(
+			fixture("markdown", "editor-reference").trimEnd(),
+			{
+				tree: true
+			}
+		).tree;
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					if (path.value() === "body") path.replaceWith("[label][target]");
+				}
+			})
+			.process(tree, { mode: "beautify" });
+		expect(result.code).toBe("[label][target]\n\n[target]: /url");
+		tree.release();
+	});
+});
+
+describe("Markdown heading edits", () => {
+	it("clears setext spelling when a heading grows beyond depth two", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Heading]: (path) => {
+					path.setFlag(parser.Flag.setext, true);
+					path.setValue(3);
+					expect(() => path.setFlag(parser.Flag.setext, true)).toThrow();
+				}
+			})
+			.process(fixture("markdown", "editor-heading").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("### body");
+	});
+});
+
+describe("Markdown printed nodes", () => {
+	it("rejects changing a node the printer already consumed", () => {
+		let first = 0;
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					if (first === 0) first = path.node;
+					else
+						expect(() => path.setValue("changed", first)).toThrow(
+							/printed already/
+						);
+				}
+			})
+			.process(fixture("markdown", "editor-move-blocks").trimEnd(), {
+				mode: "beautify"
+			});
+		expect(result.code).toBe("first\n\nsecond");
+	});
+});
+
+describe("Markdown literal text edits", () => {
+	it.each(["    code", "text  \nnext", "\n\nnext", "text   ", "\ttext\r\n"])(
+		"keeps %j as decoded text",
+		(value) => {
+			const { toMdast } = require("../../helpers/markdownMdast");
+			const result = new SourceProcessor()
+				.use({ [NodeType.Text]: (path) => path.setValue(value) })
+				.process(fixture("markdown", "editor-old").trimEnd(), {
+					mode: "beautify"
+				});
+			expect(toMdast(result.code)).toEqual({
+				type: "root",
+				children: [{ type: "paragraph", children: [{ type: "text", value }] }]
+			});
+		}
+	);
+});
+
+describe("Markdown table edits", () => {
+	it("escapes inserted pipes without changing the column count", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.TableCell]: (path) => path.insert(Field.children, " a|b")
+			})
+			.process(fixture("markdown", "quoted-gfm-table"), {
+				mode: "beautify",
+				dialect: "gfm"
+			});
+		expect(result.code).toContain("a\\|b");
+		const root = parseMarkdown(result.code, 0, { dialect: "gfm" });
+		const table = A.child(0, A.child(0, root));
+		expect(A.type(table)).toBe(NodeType.Table);
+		expect(A.childCount(A.child(0, table))).toBe(2);
+	});
+});
+
+describe("Markdown code info edits", () => {
+	it("keeps literal entities in edited language and metadata", () => {
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Code]: (path) => {
+					path.setName("a&copy;");
+					path.setText(parser.Part.meta, "b&copy;");
+				}
+			})
+			.process(fixture("markdown", "editor-set-parts"), { mode: "beautify" });
+		const root = parseMarkdown(result.code);
+		const code = A.children(root).find((n) => A.type(n) === NodeType.Code);
+		expect(A.name(code)).toBe("a&copy;");
+		expect(A.textOf(parser.Part.meta, code)).toBe("b&copy;");
+	});
+});
+
+describe("Markdown editor failed acquisition", () => {
+	it("keeps a direct lend reusable after a released-tree replay fails", () => {
+		const live = new SourceProcessor().process(
+			fixture("markdown", "editor-body").trimEnd(),
+			{ tree: true }
+		).tree;
+		const dead = new SourceProcessor().process(
+			fixture("markdown", "editor-plain").trimEnd(),
+			{ tree: true }
+		).tree;
+		dead.release();
+		new SourceProcessor()
+			.use({ [NodeType.Text]: (path) => path.setValue("changed") })
+			.process(fixture("markdown", "editor-old").trimEnd(), {
+				mode: "beautify"
+			});
+		parser.readParsedTree(live);
+		expect(() =>
+			new SourceProcessor().process(dead, { mode: "beautify" })
+		).toThrow(/released/);
+		expect(new SourceProcessor().process(live, { mode: "beautify" }).code).toBe(
+			"body"
+		);
+		live.release();
+	});
+});
+
+describe("Markdown editor error and walk paths", () => {
+	it("restores a walk-only visitor after visiting children added to an earlier block", () => {
+		let first = 0;
+		/** @type {(string | number)[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Paragraph]: (path) => {
+					if (first === 0) first = path.node;
+				},
+				[NodeType.Text]: (path) => {
+					seen.push(path.value());
+					if (path.value() === "second") {
+						path.insert(Field.children, " **late**", first);
+						expect(path.value()).toBe("second");
+					}
+				}
+			})
+			.process(fixture("markdown", "editor-move-blocks").trimEnd());
+		expect(seen).toEqual(["first", "second", " ", "late"]);
+	});
+
+	it("rejects unsupported leaf values and row edits", () => {
+		new SourceProcessor()
+			.use({
+				[NodeType.Root]: (path) =>
+					expect(() => path.setValue("bad")).toThrow(/no editable value/),
+				[NodeType.InlineCode]: (path) =>
+					expect(() => path.setValue("")).toThrow(/nonempty/)
+			})
+			.process(fixture("markdown", "code-span-across-lines"));
+		new SourceProcessor()
+			.use({
+				[NodeType.TableRow]: (path) =>
+					expect(() => path.insert(Field.children, "bad")).toThrow(
+						/replace the table/
+					)
+			})
+			.process(fixture("markdown", "quoted-gfm-table"), { dialect: "gfm" });
+	});
+
+	it("rejects moving a block into inline content", () => {
+		let second = 0;
+		new SourceProcessor()
+			.use({
+				[NodeType.Root]: (path) => {
+					second = path.child(1);
+				},
+				[NodeType.Text]: (path) => {
+					if (path.value() === "first")
+						expect(() => path.replaceWith(second)).toThrow(
+							/incompatible child/
+						);
+				}
+			})
+			.process(fixture("markdown", "editor-move-blocks").trimEnd());
+	});
+});
