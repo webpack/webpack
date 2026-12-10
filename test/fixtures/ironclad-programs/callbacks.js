@@ -209,6 +209,29 @@ const textOnly = (input, callbacks) => {
 const scan = (input, pos = 0, callbacks = {}) =>
 	new CallbackScanner(callbacks).scan(input, pos, callbacks.context);
 
+/**
+ * @param {string} input the input
+ * @param {i32[]=} extra more numbers, perhaps left out
+ * @param {ScanCallbacks=} callbacks what to call, perhaps left out
+ * @returns {i32} what is there
+ */
+function measured(input, extra, callbacks) {
+	return (
+		input.length +
+		(extra === undefined ? 0 : extra.length * 10) +
+		(callbacks === undefined ? 0 : 100)
+	);
+}
+
+/**
+ * @param {string} input the input
+ * @returns {i32} what a call leaving the optional parameters out gives
+ */
+function short(input) {
+	return measured(input) + measured(input, [1, 2]) * 1000;
+}
+
 module.exports.label = label;
+module.exports.short = short;
 module.exports.scan = scan;
 module.exports.textOnly = textOnly;

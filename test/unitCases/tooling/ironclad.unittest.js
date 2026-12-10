@@ -1682,6 +1682,9 @@ describe("ironclad/compiled programs", () => {
 				javascript.scan(input, pos, { context: undefined })
 			);
 		}
+		for (const input of ["", "abc"]) {
+			expect(compiled.short(input)).toBe(javascript.short(input));
+		}
 		for (const callbacks of [
 			{},
 			{ label: (/** @type {string} */ name) => `<${name}>` }
@@ -1876,7 +1879,8 @@ describe("ironclad/compare", () => {
 						returns: "i32",
 						modes: ["move", "move"],
 						mutatesThis: false,
-						drops: false
+						drops: false,
+						required: 2
 					}
 				},
 				functions: ["gcd"],
@@ -1944,7 +1948,8 @@ describe("ironclad/compare", () => {
 							returns: "i32",
 							modes: ["move", "move"],
 							mutatesThis: false,
-							drops: false
+							drops: false,
+							required: 2
 						}
 					},
 					functions: ["gcd", "ironclad.liveBlocks"],
@@ -2906,6 +2911,37 @@ describe("ironclad/HTML tokenizer", () => {
 						[ended, expected]
 					)
 				) {
+					differing.push(`${lang}/${name}`);
+				}
+			}
+		}
+		expect(differing).toEqual([]);
+		expect(wasm["ironclad.liveBlocks"]()).toBe(live);
+	});
+
+	it("gives every HTML and XML fixture Node.js's checksum, tokenizing it inside WebAssembly with a consumer in the subset", async () => {
+		const consumer = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/html-checksum.js"
+		);
+		// Until a compiled program links another file, the consumer follows the tokenizer.
+		const source = `${fs.readFileSync(FILE, "utf8")}\n${fs
+			.readFileSync(consumer, "utf8")
+			.replace(/^const \{ Tokenizer \} = require\([^)]*\);$/m, "")}`;
+		const wasm = instantiate(await compile(source, "html-checksum.js", FILE));
+		const javascript = require(consumer);
+		const live = wasm["ironclad.liveBlocks"]();
+		/** @type {string[]} */
+		const differing = [];
+		for (const [lang, run] of /** @type {const} */ ([
+			["html", "checksum"],
+			["xml", "checksumXml"]
+		])) {
+			const root = path.join(__dirname, "../../fixtures", lang);
+			for (const name of fs.readdirSync(root)) {
+				if (!fs.existsSync(path.join(root, name, `index.${lang}`))) continue;
+				const source = fixture(lang, name);
+				if (wasm[run](source) !== javascript[run](source)) {
 					differing.push(`${lang}/${name}`);
 				}
 			}
