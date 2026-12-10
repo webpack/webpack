@@ -3156,16 +3156,48 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							};
 							return { expression: unary[property](value), type: "f64" };
 						}
-						if ((property === "min" || property === "max") && count === 2) {
-							const a = valueAs(args[0], "f64");
-							const b = valueAs(args[1], "f64");
-							return {
-								expression:
+						if ((property === "min" || property === "max") && count > 1) {
+							const type = typeAt(node);
+							if (type === "f64") {
+								let result = valueAs(args[0], "f64");
+								for (const arg of args.slice(1)) {
+									const next = valueAs(arg, "f64");
+									result =
+										property === "min"
+											? module.f64.min(result, next)
+											: module.f64.max(result, next);
+								}
+								return { expression: result, type };
+							}
+							// Integers: each next one replaces the result when it is less, or greater.
+							const wasm = binaryen.i32;
+							const ops = module.i32;
+							const unsigned = UNSIGNED.has(type);
+							const result = addLocal(wasm);
+							const next = addLocal(wasm);
+							const get = (/** @type {number} */ local) =>
+								module.local.get(local, wasm);
+							/** @type {ExpressionRef[]} */
+							const code = [module.local.set(result, valueAs(args[0], type))];
+							for (const arg of args.slice(1)) {
+								const better =
 									property === "min"
-										? module.f64.min(a, b)
-										: module.f64.max(a, b),
-								type: "f64"
-							};
+										? unsigned
+											? ops.lt_u(get(next), get(result))
+											: ops.lt_s(get(next), get(result))
+										: unsigned
+											? ops.gt_u(get(next), get(result))
+											: ops.gt_s(get(next), get(result));
+								code.push(
+									module.local.set(next, valueAs(arg, type)),
+									module.local.set(
+										result,
+										module.select(better, get(next), get(result))
+									)
+								);
+							}
+							code.push(get(result));
+							return { expression: module.block(null, code, wasm), type };
 						}
 					}
 					if (

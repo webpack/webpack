@@ -415,6 +415,8 @@ const valueType = (written, filename) => {
 	if (type !== null) return type;
 	const trimmed = written.trim();
 	if (ARRAY_ELEMENTS.has(trimmed) || trimmed === "string") return trimmed;
+	// A union of string literals is a string, until such unions are enums.
+	if (types.literalUnion(trimmed, filename) !== null) return "string";
 	return trimmed === "boolean" ? "bool" : trimmed === "void" ? "void" : null;
 };
 
@@ -1167,7 +1169,17 @@ const checkNumbers = (code, filename, facts) => {
 			return own;
 		}
 		merged.add(className);
-		const all = new Map([...fieldsOf(parent), ...own]);
+		const inherited = fieldsOf(parent);
+		const all = new Map(inherited);
+		// A field the subclass sets again keeps its base's type when this one has none.
+		for (const [field, type] of own) {
+			all.set(
+				field,
+				type === null && inherited.has(field)
+					? /** @type {string | null} */ (inherited.get(field))
+					: type
+			);
+		}
 		own.clear();
 		for (const [field, type] of all) own.set(field, type);
 		return own;
@@ -1499,6 +1511,20 @@ const checkNumbers = (code, filename, facts) => {
 			}
 			if (owner === "Math") {
 				if (property === "imul") return of("i32");
+				// The least or greatest of integers is one of them, so it keeps their type;
+				// a `bigint` throws in `Math.min`, so `i64` stays out.
+				if ((property === "min" || property === "max") && args.length > 1) {
+					const named = args.find(
+						({ type, literal }) =>
+							literal === null && type !== null && SMALL_INTEGERS.has(type)
+					);
+					if (
+						named !== undefined &&
+						args.every((arg) => fits(/** @type {string} */ (named.type), arg))
+					) {
+						return of(named.type);
+					}
+				}
 				if (property === "fround") return of("f32");
 				return of("f64");
 			}
