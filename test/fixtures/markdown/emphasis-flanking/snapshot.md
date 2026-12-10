@@ -19,3 +19,9 @@ Root[0,25]
 ```
 ** not strong ** and *a*
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+** not strong ** and *a*
+```

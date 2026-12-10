@@ -27,3 +27,15 @@ old
 
 [x](url)
 ````
+
+## prints {"mode":"beautify"}: code
+
+````
+# old
+
+```
+old
+```
+
+[x](url)
+````

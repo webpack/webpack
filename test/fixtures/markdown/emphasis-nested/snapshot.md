@@ -26,3 +26,9 @@ Root[0,48]
 ```
 ***foo*** and *bar **baz** qux* and foo_bar_baz
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+***foo*** and *bar **baz** qux* and foo_bar_baz
+```

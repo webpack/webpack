@@ -22,3 +22,9 @@ Root[0,27]
 ```
 ![*bold* `code` text](url)
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+![*bold* `code` text](url)
+```

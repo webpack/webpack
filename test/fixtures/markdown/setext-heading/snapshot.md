@@ -23,3 +23,13 @@ Heading
 Sub
 ---
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+Heading
+===
+
+Sub
+---
+```

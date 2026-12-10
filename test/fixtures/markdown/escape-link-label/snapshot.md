@@ -20,3 +20,9 @@ Root[0,14]
 ```
 [\[x\]](/url)
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[\[x\]](/url)
+```

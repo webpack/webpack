@@ -21,3 +21,11 @@ first
 
 second
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+first
+
+second
+```

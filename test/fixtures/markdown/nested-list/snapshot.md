@@ -28,3 +28,11 @@ Root[0,19]
   * nested
 * b
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+* a
+  * nested
+* b
+```

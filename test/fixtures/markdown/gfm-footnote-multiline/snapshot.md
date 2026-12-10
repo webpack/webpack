@@ -39,3 +39,13 @@ Root[0,43]
     children[1]: Paragraph[26,43]
       children: Text[26,42] value="second paragraph"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+See[^1]
+
+[^1]: first
+
+    second paragraph
+```

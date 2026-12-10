@@ -24,3 +24,13 @@ Root[0,27]
 
 after
 ````
+
+## prints {"mode":"beautify"}: code
+
+````
+- ```js
+  code
+  ```
+
+after
+````

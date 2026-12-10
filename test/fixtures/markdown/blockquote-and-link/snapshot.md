@@ -26,3 +26,11 @@ Root[0,75]
 
 ![alt](./img.png)
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+> A quote with a [link](https://example.com "Example").
+
+![alt](./img.png)
+```

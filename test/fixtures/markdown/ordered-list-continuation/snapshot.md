@@ -24,3 +24,11 @@ Root[0,17]
 2. b
    c
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+1. a
+2. b
+   c
+```

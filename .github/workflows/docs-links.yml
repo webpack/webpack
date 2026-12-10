@@ -1,0 +1,60 @@
+name: Documentation Links
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "*.md"
+      - "*.markdown"
+      - "docs/**"
+      - "tooling/**"
+      - "examples/**/README.md"
+      - "examples/**/README.markdown"
+      - "lib/markdown/**"
+      - "lib/html/**"
+      - "lib/util/SourceProcessor.js"
+      - "package.json"
+      - "yarn.lock"
+      - ".github/workflows/docs-links.yml"
+  push:
+    branches: [main]
+    paths:
+      - "*.md"
+      - "*.markdown"
+      - "docs/**"
+      - "tooling/check-doc-links.js"
+      - "examples/**/README.md"
+      - "examples/**/README.markdown"
+      - ".github/workflows/docs-links.yml"
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  docs-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: yarn setup
+
+      - name: Check documentation links
+        run: yarn lint:docs-links

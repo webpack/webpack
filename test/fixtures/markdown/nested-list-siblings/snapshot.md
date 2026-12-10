@@ -32,3 +32,12 @@ Root[0,22]
   * n2
 * b
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+* a
+  * n1
+  * n2
+* b
+```

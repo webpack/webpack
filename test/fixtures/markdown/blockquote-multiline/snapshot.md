@@ -19,3 +19,10 @@ Root[0,8]
 > a
 > b
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+> a
+> b
+```

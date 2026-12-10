@@ -25,3 +25,13 @@ world
 Hard\
 break
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+Hello
+world
+
+Hard\
+break
+```

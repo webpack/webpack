@@ -36,3 +36,15 @@ Root[0,37]
 1. first
 2. second
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+---
+
+- one
+- two
+
+1. first
+2. second
+```

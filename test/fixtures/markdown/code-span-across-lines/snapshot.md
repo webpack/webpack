@@ -17,3 +17,9 @@ Root[0,10]
 ```
 `one two`
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+`one two`
+```

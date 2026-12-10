@@ -17,3 +17,9 @@ Root[0,10]
 ```
 unrelated
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+unrelated
+```

@@ -27,3 +27,11 @@ Root[0,22]
 
 **a `**` b**
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+*a\* b*
+
+**a `**` b**
+```

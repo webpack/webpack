@@ -22,3 +22,11 @@ Root[0,13]
 
 *x*
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+# title
+
+*x*
+```

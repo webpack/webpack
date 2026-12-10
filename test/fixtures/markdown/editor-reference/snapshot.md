@@ -20,3 +20,11 @@ body
 
 [target]: /url
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+body
+
+[target]: /url
+```

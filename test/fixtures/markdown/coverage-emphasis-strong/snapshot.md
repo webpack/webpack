@@ -21,3 +21,9 @@ Root[0,14]
 ```
 *a* and **b**
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+*a* and **b**
+```

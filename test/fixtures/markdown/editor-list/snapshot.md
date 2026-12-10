@@ -19,3 +19,9 @@ Root[0,6]
 ```
 - old
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+- old
+```

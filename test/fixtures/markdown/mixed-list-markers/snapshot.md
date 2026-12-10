@@ -31,3 +31,13 @@ Root[0,12]
 
 * c
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+- a
+
++ b
+
+* c
+```

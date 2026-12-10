@@ -20,3 +20,10 @@ Root[0,7]
 a\
 b
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a\
+b
+```

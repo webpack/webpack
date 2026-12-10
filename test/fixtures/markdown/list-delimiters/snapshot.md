@@ -37,3 +37,15 @@ Root[0,21]
 
 1. d
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+- a
+
++ b
+
+1) c
+
+1. d
+```

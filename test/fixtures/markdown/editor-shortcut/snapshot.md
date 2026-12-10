@@ -21,3 +21,11 @@ Root[0,22]
 
 [old]: /target
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[old]
+
+[old]: /target
+```

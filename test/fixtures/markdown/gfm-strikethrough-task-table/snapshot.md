@@ -73,3 +73,16 @@ Root[0,54]
       children[1]: TableCell[48,54]
         children: Text[48,53] value="2"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+~~gone~~
+
+- [x] done
+- [ ] todo
+
+|a|b|
+|:-|:-:|
+|1|2|
+```

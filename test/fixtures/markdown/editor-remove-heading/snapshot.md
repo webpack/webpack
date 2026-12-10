@@ -21,3 +21,11 @@ Root[0,15]
 
 body
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+# remove
+
+body
+```

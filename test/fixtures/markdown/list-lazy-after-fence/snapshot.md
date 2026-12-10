@@ -27,3 +27,15 @@ outside
 ```
 ```
 ````
+
+## prints {"mode":"beautify"}: code
+
+````
+- ```
+  ```
+
+outside
+
+```
+```
+````

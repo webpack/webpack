@@ -17,3 +17,10 @@ Root[0,28]
     indented
     still code
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+    indented
+    still code
+```

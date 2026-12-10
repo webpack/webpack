@@ -41,3 +41,19 @@ Root[0,83]
 
 [e]: /img.png
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[a][b] and [c][] and [d]
+
+![e][b]
+
+[b]: /url "title"
+
+[c]: /c
+
+[d]: /d
+
+[e]: /img.png
+```

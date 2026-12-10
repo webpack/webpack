@@ -18,3 +18,11 @@ Root[0,18]
      
     b
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+    a
+     
+    b
+```

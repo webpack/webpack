@@ -17,3 +17,9 @@ Root[0,7]
 ```
 nested
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+nested
+```

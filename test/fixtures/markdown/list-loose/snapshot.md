@@ -33,3 +33,15 @@ Root[0,27]
   
   continued
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+- a
+
+- b
+
+- c
+  
+  continued
+```

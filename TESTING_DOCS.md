@@ -550,3 +550,13 @@ yarn test:basic --testPathPatterns="ConfigTestCases" --testNamePattern="css basi
 - Add new test cases in the appropriate folder.
 - Use Jest assertions and mocks for consistency.
 - Run `yarn test` before pushing changes to validate functionality.
+
+## Documentation links
+
+Run `yarn lint:docs-links` with Node.js 24.5 or later to check maintained Markdown at the root and under `docs/`, `tooling/`, and example READMEs. Pass file names to narrow the check, for example `yarn lint:docs-links README.md docs/syntax.md`. Generated changelogs, example templates, changesets, and test fixtures are excluded from the default scan.
+
+The checker collects Markdown links, images, definitions and table links with `webpack.markdown.syntax.SourceProcessor`. It reads embedded HTML attributes with the HTML syntax processor and prints diagnostic excerpts with the Markdown printer. Code and comments are ignored. Relative destinations are checked against the document directory; root-relative paths resolve from the checkout root. Fragments are excluded from HTTP checks; anchor names and non-HTTP schemes are not validated.
+
+HTTP destinations are deduplicated across documents and checked by eight workers. Each HEAD or GET attempt follows at most eight redirects within a shared 15-second deadline per URL. HEAD responses indicating a missing resource or unsupported method are confirmed with GET. Response bodies are discarded. Confirmed 404/410 responses and missing local files fail the command. Timeouts, access denials, rate limits and other unexpected HTTP responses are reported as unverified warnings, never as verified links. The checker honors proxy environment variables on Node.js 24.
+
+The separate `Documentation Links` workflow runs for documentation and checker changes, weekly, and on manual dispatch. Network requests are excluded from `yarn lint`; deterministic local HTTP tests live in `test/unitCases/tooling/check-doc-links.unittest.js`.

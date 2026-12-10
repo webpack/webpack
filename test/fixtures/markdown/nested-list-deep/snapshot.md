@@ -29,3 +29,11 @@ Root[0,18]
   - b
     - c
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+- a
+  - b
+    - c
+```

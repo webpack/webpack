@@ -37,3 +37,19 @@ outside
 > a
 > lazy
 ````
+
+## prints {"mode":"beautify"}: code
+
+````
+> # Title
+
+outside
+
+> ```
+> ```
+
+outside
+
+> a
+> lazy
+````

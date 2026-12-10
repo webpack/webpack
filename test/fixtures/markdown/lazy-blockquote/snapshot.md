@@ -19,3 +19,10 @@ Root[0,10]
 > foo
 > bar
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+> foo
+> bar
+```

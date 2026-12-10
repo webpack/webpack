@@ -23332,8 +23332,8 @@ type MarkdownChildType =
 type MarkdownFrontmatterKind = "yaml" | "toml";
 type MarkdownNodePath<T = number, S = undefined> = Omit<
 	MarkdownSyntaxPath,
-	| "node"
 	| "flag"
+	| "node"
 	| "fieldCount"
 	| "field"
 	| "textOf"
