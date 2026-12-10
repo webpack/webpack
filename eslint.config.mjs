@@ -1,5 +1,7 @@
+import path from "path";
+import { fileURLToPath } from "url";
 import { defineConfig, globalIgnores } from "eslint/config";
-import config from "eslint-config-webpack";
+import config, { monomorphicCache } from "eslint-config-webpack";
 import configs from "eslint-config-webpack/configs.js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
@@ -327,6 +329,7 @@ export default defineConfig([
 	{
 		files: [
 			".changeset/**/*.mjs",
+			"eslint.config.mjs",
 			".github/scripts/**/*.mjs",
 			"examples/**/*.js",
 			"setup/**/*.js",
@@ -381,5 +384,15 @@ export default defineConfig([
 			// The spellings are the ones the option takes, not ones to choose from
 			"unicorn/text-encoding-identifier-case": "off"
 		}
-	}
+	},
+	{
+		// Instances of one class share a hidden class, so property reads stay monomorphic
+		files: ["lib/**/*.js"],
+		ignores: ["lib/**/*.runtime.js"],
+		rules: {
+			"performance/monomorphic-class-shape": "error"
+		}
+	},
+	// Last: `eslint --cache` lints a subclass again when a parent class changes
+	...monomorphicCache({ cwd: path.dirname(fileURLToPath(import.meta.url)) })
 ]);
