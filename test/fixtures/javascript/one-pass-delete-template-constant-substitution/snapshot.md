@@ -16,6 +16,12 @@ Program[0,14] sourceType="module"
         expressions: Literal[10,11] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+delete `x${1}`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
