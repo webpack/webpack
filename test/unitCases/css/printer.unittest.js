@@ -1912,6 +1912,19 @@ describe("cssMinify export", () => {
 		expect((await cssMinify({ "a.css": css })).code).toBe("a{color:red}");
 	});
 
+	it("writes one `@charset` over the source's, with `removeDeadRules` off", async () => {
+		const { cssMinify } = require("../../..").css;
+		const css = fixture(
+			"css",
+			"css-minify-writes-one-charset-over-the-sources"
+		);
+
+		expect(
+			(await cssMinify({ "a.css": css }, undefined, { removeDeadRules: false }))
+				.code
+		).toBe('@charset "UTF-8";a:after{content:"caf\u00E9"}');
+	});
+
 	it("keeps escapes and writes no `@charset` for CSS another document embeds", async () => {
 		const { cssMinify } = require("../../..").css;
 		const css = fixture(

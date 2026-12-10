@@ -6776,16 +6776,6 @@ declare class CssModulesPlugin {
 	): null | Source;
 
 	/**
-	 * Marks an entrypoint as loaded by a page not in UTF-8, so its stylesheets
-	 * say they are UTF-8 where that page would read them otherwise.
-	 */
-	static markNonUtf8PageEntrypoint(
-		compilation: Compilation,
-		name: string,
-		utf16: boolean
-	): void;
-
-	/**
 	 * Gets chunk filename template.
 	 */
 	static getChunkFilenameTemplate(
@@ -7513,9 +7503,9 @@ declare interface CssParts {
  */
 declare interface CssPrintOptions {
 	/**
-	 * `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
+	 * `"always"` when it is read in UTF-16 unless told, so `@charset "UTF-8"` is written whatever it holds; `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
 	 */
-	charset?: false | "auto";
+	charset?: false | "auto" | "always";
 
 	/**
 	 * what the target can read (the CSS entries of `output.environment`), so a spelling it would not understand is never reached for; only read while printing, and an absent entry means the modern spelling is available
@@ -7655,9 +7645,9 @@ declare interface CssProcessOptions {
 	declareCharset?: boolean;
 
 	/**
-	 * `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
+	 * `"always"` when it is read in UTF-16 unless told, so `@charset "UTF-8"` is written whatever it holds; `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
 	 */
-	charset?: false | "auto";
+	charset?: false | "auto" | "always";
 
 	/**
 	 * rewrite a length into a shorter unit it is exactly equal in (`16px` -> `1pc`); off by default because it earns nothing once the asset is compressed, and only read while printing. A time is always rewritten
@@ -31860,11 +31850,6 @@ declare interface RenderContextCssModulesPlugin {
 	 * modules
 	 */
 	modules: CssModule[];
-
-	/**
-	 * the encoding of a page not in UTF-8 loading the chunk, where one does
-	 */
-	nonUtf8Page?: "other" | "utf-16";
 }
 
 /**
@@ -40260,6 +40245,11 @@ declare namespace exports {
 		manifest?: boolean;
 
 		/**
+		 * the charset the asset is read in, lowercase: what its page declares, for a file a page loads (a minimizer writes no `@charset` where `utf-8`)
+		 */
+		charset?: string;
+
+		/**
 		 * the name a content-hashed HTML page was emitted as, kept until `RealContentHashPlugin` has renamed it
 		 */
 		htmlPageEmittedName?: string;
@@ -40341,6 +40331,11 @@ declare namespace exports {
 		 * what the build recorded for stats and the performance hints to report
 		 */
 		diagnostics?: BuildDiagnostics;
+
+		/**
+		 * the charset the source declares, lowercase (`utf-8`, `iso-8859-1`): a byte order mark, `@charset`, `<meta charset>`
+		 */
+		charset?: string;
 	}
 
 	/**
@@ -40402,11 +40397,6 @@ declare namespace exports {
 	 */
 	export interface KnownCssModuleBuildInfo {
 		cssData?: CssData;
-
-		/**
-		 * charset at-rule
-		 */
-		charset?: string;
 
 		/**
 		 * the source ends inside a comment, string or block
@@ -40494,11 +40484,6 @@ declare namespace exports {
 		 * entries collected from the document, grouped by kind
 		 */
 		htmlEntries?: Record<string, HtmlEntryInfo[]>;
-
-		/**
-		 * the page's encoding when not UTF-8, which its emitted file is written in (see `documentEncoding`)
-		 */
-		encoding?: string;
 
 		/**
 		 * true when the page's source starts with a UTF-8 byte order mark, which its emitted file keeps
@@ -42633,7 +42618,7 @@ declare namespace exports {
 			minimizerOptions?: {
 				as?: "stylesheet" | "block-contents" | "embedded-stylesheet";
 				environment?: CssEnvironment;
-				charset?: false | "auto";
+				charset?: false | "auto" | "always";
 				convertLengthUnits?: boolean;
 				convertApproximateColors?: boolean;
 				dropOverriddenDeclarations?: boolean;
@@ -42668,7 +42653,8 @@ declare namespace exports {
 				| {
 						condition?:
 							string | boolean | RegExp | ((...args: never[]) => boolean);
-				  }
+				  },
+			info?: AssetInfo
 		): Promise<{
 			code: string;
 			map?: SourceMap;

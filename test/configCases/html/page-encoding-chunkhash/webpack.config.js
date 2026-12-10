@@ -46,7 +46,7 @@ const config = (utf16) => {
 			filename: `${dir}[name].js`,
 			cssFilename: `${dir}[name].[chunkhash].css`
 		},
-		// the same stylesheet, so only the page's encoding can change its name
+		// the same stylesheet, so only the page's encoding differs
 		module: {
 			rules: utf16
 				? [
