@@ -116,9 +116,22 @@ checked mode that traps, as Rust's debug builds do, can follow.
 
 A top-level `const` holding a number or boolean literal is a constant every
 function reads, as Rust's `const`; it takes its JSDoc type or the literal's.
-The compiler makes it an immutable WebAssembly global. Mutable module state
-(`let`, or a `const` holding anything else) waits for ownership rules, as Rust's
-`static`.
+The compiler makes it an immutable WebAssembly global.
+
+A top-level `const` holding an array of literals, a `Set` of literals or of
+such an array, or a `Map` of literal pairs is a table, as Rust's `static`: the
+program builds it once when it starts and keeps it while it runs. Functions
+only lend it: writing one is E0596, moving one E0507. Mutable module state
+(`let`) waits for interior mutability.
+
+```js
+const ACCESSIBILITY = new Set(["private", "protected", "public"]);
+```
+
+```rust
+static ACCESSIBILITY: LazyLock<HashSet<&str>> =
+    LazyLock::new(|| HashSet::from(["private", "protected", "public"]));
+```
 
 ```js
 /** @type {u8} */
@@ -180,6 +193,25 @@ subset, grows the data block by doubling it.
 **Out of range differs:** an index past the end reads `undefined` on Node.js,
 and a write there grows a sparse array; `pop` on an empty array gives
 `undefined`. Compiled, each stops the program, as Rust panics.
+
+## Maps and sets
+
+`Map<K, V>` and `Set<T>` keep their entries in insertion order. Numbers and
+booleans are keys by value, `-0` as `0` and every NaN as one, as
+SameValueZero compares; strings by their characters; instances, arrays and
+tables by identity. The subset has `new Map(…)`, `new Set(…)` from a literal,
+`get`, `set`, `has`, `delete`, `add`, `clear` and `size`; `set` and `add` give
+nothing to chain.
+
+A table owns its keys and values as `HashMap` does: `set` and `add` move them
+in; replacing a value releases the old one and the new key; `delete`, `clear`
+and freeing the table release what they take out. `get` lends the value. Writes
+need the table `@mut`. `maps.js`, written in this subset, chains entries by
+hash and doubles them as they fill.
+
+**A missing key differs:** `get` of a key the map does not have gives
+`undefined` on Node.js. Compiled, it stops the program, as Rust's `m[&k]`
+panics; check with `has` first until `T | undefined` lands.
 
 ## Typed arrays
 

@@ -122,6 +122,11 @@ const compare = async (file, calls, options = {}) => {
 	const compiled = instantiate(
 		await compile(fs.readFileSync(file, "utf8"), file)
 	);
+	/** @type {Call} */
+	const live = ["ironclad.liveBlocks", []];
+	const counts = typeof compiled[live[0]] === "function";
+	// What the program's tables hold from its start on, not a leak.
+	const kept = counts ? run(compiled, live).value : 0;
 	/** @type {Mismatch[]} */
 	const mismatches = [];
 	let trapped = false;
@@ -137,15 +142,13 @@ const compare = async (file, calls, options = {}) => {
 		}
 	}
 	// What JavaScript's collector would reclaim, compiled code frees itself:
-	// once the calls end, nothing is live, unless a trap stopped one midway.
-	/** @type {Call} */
-	const live = ["ironclad.liveBlocks", []];
-	if (typeof compiled[live[0]] === "function" && !trapped) {
+	// once the calls end, nothing more is live, unless a trap stopped one midway.
+	if (counts && !trapped) {
 		const outcome = run(compiled, live);
-		if (outcome.value !== 0) {
+		if (outcome.value !== kept) {
 			mismatches.push({
 				call: live,
-				javascript: { threw: false, value: 0 },
+				javascript: { threw: false, value: kept },
 				compiled: outcome
 			});
 		}

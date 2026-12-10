@@ -327,6 +327,52 @@ const listElement = (type) =>
 		: null;
 
 /**
+ * @param {string} inner what is between a generic type's angle brackets
+ * @returns {string[]} its type arguments, split at the commas outside brackets
+ */
+const typeArguments = (inner) => {
+	/** @type {string[]} */
+	const parts = [];
+	let depth = 0;
+	let from = 0;
+	for (let i = 0; i < inner.length; i++) {
+		const character = inner[i];
+		if (character === "<" || character === "[" || character === "(") {
+			depth++;
+		} else if (character === ">" || character === "]" || character === ")") {
+			depth--;
+		} else if (character === "," && depth === 0) {
+			parts.push(inner.slice(from, i).trim());
+			from = i + 1;
+		}
+	}
+	parts.push(inner.slice(from).trim());
+	return parts;
+};
+
+/**
+ * @param {string | null} type a type
+ * @returns {{ key: string, value: string } | null} its key and value types when it is a `Map<K, V>`, else `null`
+ */
+const mapTypes = (type) => {
+	if (type === null || !type.startsWith("Map<") || !type.endsWith(">")) {
+		return null;
+	}
+	// `typeIn` writes every map type with two arguments.
+	const [key, value] = typeArguments(type.slice(4, -1));
+	return { key, value };
+};
+
+/**
+ * @param {string | null} type a type
+ * @returns {string | null} its element type when it is a `Set<T>`, else `null`
+ */
+const setElement = (type) =>
+	type !== null && type.startsWith("Set<") && type.endsWith(">")
+		? type.slice(4, -1)
+		: null;
+
+/**
  * @param {string | null} written a JSDoc type
  * @param {string} filename the file it is written in
  * @returns {string | null} the type the checker reads it as
@@ -569,6 +615,15 @@ const checkNumbers = (code, filename, facts) => {
 		if (written === null) return null;
 		const trimmed = written.trim();
 		if (classes.has(trimmed)) return trimmed;
+		const generic = /^(Map|Set)<(.+)>$/.exec(trimmed);
+		if (generic !== null) {
+			const parts = typeArguments(generic[2]).map(typeIn);
+			if (parts.includes(null)) return null;
+			if (generic[1] === "Set") {
+				return parts.length === 1 ? `Set<${parts[0]}>` : null;
+			}
+			return parts.length === 2 ? `Map<${parts[0]}, ${parts[1]}>` : null;
+		}
 		// `T[]` and `Array<T>` are one type, written the second way.
 		const list = /^Array<(.+)>$/.exec(trimmed) || /^(.+)\[\]$/.exec(trimmed);
 		if (list !== null) {
@@ -770,6 +825,91 @@ const checkNumbers = (code, filename, facts) => {
 	// Each top-level `const`, which every function sees; only a literal has a type.
 	/** @type {Map<string, string | null>} */
 	const constants = new Map();
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number[]} items literals
+	 * @param {string | null} declared their declared type
+	 * @returns {string | null} that type, each item checked against it; else the items' one literal type
+	 */
+	const literalsType = (site, items, declared) => {
+		/** @type {string | null} */
+		let found = null;
+		for (const item of items) {
+			const value = literalOf(site, item);
+			if (value === null) return declared;
+			if (declared !== null && !fits(declared, value)) {
+				report(
+					"mismatched-types",
+					site.start(item),
+					`expected \`${declared}\`, found ${describe(value)}`
+				);
+			}
+			if (found !== null && found !== value.type) return declared;
+			found = value.type;
+		}
+		return declared !== null ? declared : found;
+	};
+
+	/**
+	 * A module-level table of literals: an array, a `Set` of literals or of a
+	 * constant array, or a `Map` of literal pairs.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} init its initializer
+	 * @param {string | null} declared its declared type
+	 * @returns {string | null} its type, `null` when it is none of these
+	 */
+	const tableType = (site, init, declared) => {
+		/**
+		 * @param {number} node an array literal
+		 * @returns {number[]} its items
+		 */
+		const itemsOf = (node) => {
+			/** @type {number[]} */
+			const items = [];
+			const count = site.fieldCount(Field.elements, node);
+			for (let i = 0; i < count; i++) {
+				items.push(site.field(i, Field.elements, node));
+			}
+			return items;
+		};
+		if (site.type(init) === NodeType.ArrayExpression) {
+			const element = literalsType(site, itemsOf(init), listElement(declared));
+			return element === null ? null : `Array<${element}>`;
+		}
+		if (site.type(init) !== NodeType.NewExpression) return null;
+		const callee = site.field(0, Field.callee, init);
+		const name =
+			site.type(callee) === NodeType.Identifier ? site.name(callee) : "";
+		const count = site.fieldCount(Field.arguments, init);
+		const items = count === 1 ? site.field(0, Field.arguments, init) : 0;
+		if (name === "Set") {
+			const element =
+				items === 0
+					? setElement(declared)
+					: site.type(items) === NodeType.Identifier
+						? listElement(constants.get(site.name(items)) || null)
+						: site.type(items) === NodeType.ArrayExpression
+							? literalsType(site, itemsOf(items), setElement(declared))
+							: null;
+			return element === null ? null : `Set<${element}>`;
+		}
+		const mapped = mapTypes(declared);
+		if (name !== "Map" || mapped === null) return null;
+		if (items !== 0 && site.type(items) === NodeType.ArrayExpression) {
+			for (const pair of itemsOf(items)) {
+				if (
+					site.type(pair) !== NodeType.ArrayExpression ||
+					site.fieldCount(Field.elements, pair) !== 2
+				) {
+					return null;
+				}
+				literalsType(site, [site.field(0, Field.elements, pair)], mapped.key);
+				literalsType(site, [site.field(1, Field.elements, pair)], mapped.value);
+			}
+		}
+		return declared;
+	};
+
 	/** @type {Import[]} */
 	const imports = [];
 	new JavascriptSourceProcessor()
@@ -805,8 +945,15 @@ const checkNumbers = (code, filename, facts) => {
 						const init = site.field(0, Field.init, declarator);
 						if (site.type(id) !== NodeType.Identifier) continue;
 						const value = literalOf(site, init);
+						const table = tableType(site, init, declared);
 						const type =
-							declared !== null ? declared : value === null ? null : value.type;
+							table !== null
+								? table
+								: declared !== null
+									? declared
+									: value === null
+										? null
+										: value.type;
 						if (value !== null && type !== null && !fits(type, value)) {
 							const range = value.literal !== null && sameKind(type, value);
 							report(
@@ -976,6 +1123,41 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * @param {number} node `new Map(entries)` or `new Set(items)` with an array literal, or none
+		 * @param {string} type the map or set type it is declared as
+		 * @returns {Typed} that type, each key, value and item checked against it
+		 */
+		const collectionLiteral = (node, type) => {
+			const mapped = mapTypes(type);
+			const items =
+				site.fieldCount(Field.arguments, node) === 1
+					? site.field(0, Field.arguments, node)
+					: 0;
+			if (items !== 0 && site.type(items) === NodeType.ArrayExpression) {
+				const count = site.fieldCount(Field.elements, items);
+				for (let i = 0; i < count; i++) {
+					const item = site.field(i, Field.elements, items);
+					if (item === 0) continue;
+					if (mapped === null) {
+						store(setElement(type), typeOf(item), item);
+					} else if (
+						site.type(item) === NodeType.ArrayExpression &&
+						site.fieldCount(Field.elements, item) === 2
+					) {
+						const key = site.field(0, Field.elements, item);
+						const value = site.field(1, Field.elements, item);
+						store(mapped.key, typeOf(key), key);
+						store(mapped.value, typeOf(value), value);
+					}
+				}
+			} else if (items !== 0) {
+				typeOf(items);
+			}
+			if (facts) facts.types.set(rangeKey(site, node), type);
+			return of(type);
+		};
+
+		/**
 		 * @param {number} node a call
 		 * @returns {Typed} what it returns
 		 */
@@ -1016,6 +1198,30 @@ const checkNumbers = (code, filename, facts) => {
 					return of("i32");
 				}
 				return property === "pop" && args.length === 0 ? of(listed) : UNKNOWN;
+			}
+			const mapped = mapTypes(receiver);
+			const key = mapped === null ? setElement(receiver) : mapped.key;
+			if (key !== null) {
+				if (args.length > 0) {
+					store(key, args[0], site.field(0, Field.arguments, node));
+				}
+				if (
+					args.length === 1 &&
+					(property === "has" || property === "delete")
+				) {
+					return of("bool");
+				}
+				if (mapped !== null && property === "get" && args.length === 1) {
+					return of(mapped.value);
+				}
+				if (mapped !== null && property === "set" && args.length === 2) {
+					store(mapped.value, args[1], site.field(1, Field.arguments, node));
+					return of("void");
+				}
+				if (mapped === null && property === "add" && args.length === 1) {
+					return of("void");
+				}
+				return property === "clear" && args.length === 0 ? of("void") : UNKNOWN;
 			}
 			if (receiver === "string") {
 				const method = STRING_METHODS.get(property);
@@ -1118,6 +1324,15 @@ const checkNumbers = (code, filename, facts) => {
 						checkArguments(node, signatures.get(`${name}.constructor`));
 						return of(name);
 					}
+					if (name === "Set" && site.fieldCount(Field.arguments, node) === 1) {
+						// Without a declared type, its items' type, as `HashSet::from` infers it.
+						const element = listElement(
+							typeOf(site.field(0, Field.arguments, node)).type
+						);
+						return element === null
+							? UNKNOWN
+							: collectionLiteral(node, `Set<${element}>`);
+					}
 					if (
 						!ARRAY_ELEMENTS.has(name) ||
 						site.fieldCount(Field.arguments, node) !== 1
@@ -1141,6 +1356,12 @@ const checkNumbers = (code, filename, facts) => {
 					}
 					if (array === "string" && !site.flag(Flag.computed, node)) {
 						return site.name(property) === "length" ? of("i32") : UNKNOWN;
+					}
+					if (
+						(mapTypes(array) !== null || setElement(array) !== null) &&
+						!site.flag(Flag.computed, node)
+					) {
+						return site.name(property) === "size" ? of("i32") : UNKNOWN;
 					}
 					const fields = classes.get(/** @type {string} */ (array));
 					if (fields !== undefined && !site.flag(Flag.computed, node)) {
@@ -1283,7 +1504,12 @@ const checkNumbers = (code, filename, facts) => {
 									  listElement(declared) !== null &&
 									  site.type(init) === NodeType.ArrayExpression
 									? arrayLiteral(init, declared)
-									: typeOf(init);
+									: declared !== null &&
+										  (mapTypes(declared) !== null ||
+												setElement(declared) !== null) &&
+										  site.type(init) === NodeType.NewExpression
+										? collectionLiteral(init, declared)
+										: typeOf(init);
 						if (declared !== null) store(declared, value, init);
 						if (site.type(id) === NodeType.Identifier) {
 							const type = declared === null ? value.type : declared;
@@ -1471,5 +1697,7 @@ module.exports = {
 	checkSubset,
 	declarationTypes,
 	importOf,
-	listElement
+	listElement,
+	mapTypes,
+	setElement
 };

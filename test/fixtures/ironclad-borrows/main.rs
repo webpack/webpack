@@ -1,6 +1,8 @@
 // The Rust twin of index.js: rustc rejects the same lines with the same codes.
 #![allow(unused)]
 
+use std::collections::HashMap;
+
 struct Chunk {
     size: i32,
 }
@@ -174,6 +176,22 @@ fn list_used_after_move() -> usize {
     let list = vec![1];
     let moved = list;
     moved.len() + list.len()
+}
+
+fn insert_not_mutable() {
+    let counts: HashMap<i32, i32> = HashMap::new();
+    counts.insert(1, 2);
+}
+
+static LIMITS: Vec<i32> = Vec::new();
+
+fn static_not_mutable() {
+    LIMITS.push(3);
+}
+
+fn static_moved() -> usize {
+    let limits = LIMITS;
+    limits.len()
 }
 
 fn main() {}

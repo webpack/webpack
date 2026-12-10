@@ -17,6 +17,7 @@ const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const { HEAP_START } = require("./heap");
+const { BITS, LOW, STRING, VALUE } = require("./maps");
 const { MAXIMUM_PAGES } = require("./memory");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
@@ -24,7 +25,9 @@ const {
 	checkNumbers,
 	checkSubset,
 	importOf,
-	listElement
+	listElement,
+	mapTypes,
+	setElement
 } = require("./typecheck");
 
 const { Field, Flag, NodeType, Part } = syntax.parser;
@@ -132,12 +135,17 @@ const STRINGS_PREFIX = "ironclad.strings.";
 const ARRAYS_FILE = path.join(__dirname, "arrays.js");
 const ARRAYS_PREFIX = "ironclad.arrays.";
 
+// The hash tables runtime, compiled into each program that uses `Map` or `Set`.
+const MAPS_FILE = path.join(__dirname, "maps.js");
+const MAPS_PREFIX = "ironclad.maps.";
+
 // Each runtime file a compiled file may `require`, by the prefix of its names.
 /** @type {Map<string, string>} */
 const RUNTIME_FILES = new Map([
 	[HEAP_FILE, HEAP_PREFIX],
 	[STRINGS_FILE, STRINGS_PREFIX],
-	[ARRAYS_FILE, ARRAYS_PREFIX]
+	[ARRAYS_FILE, ARRAYS_PREFIX],
+	[MAPS_FILE, MAPS_PREFIX]
 ]);
 
 // The helpers a typed array compiles to: allocating one, and an element's address.
@@ -149,6 +157,24 @@ const ELEMENT = "ironclad.element";
  * @returns {number} the bytes each item takes: 8 for 64-bit values, 4 for the rest
  */
 const slotOf = (element) => (element.endsWith("64") ? 8 : 4);
+
+/**
+ * @param {string | null} type a type
+ * @returns {string | null} its key type when it is a `Map<K, V>`, its element type when a `Set<T>`, else `null`
+ */
+const keyOf = (type) => {
+	const mapped = mapTypes(type);
+	return mapped === null ? setElement(type) : mapped.key;
+};
+
+/**
+ * @param {string} type a map or set type
+ * @returns {string | null} its value type, `null` for a set
+ */
+const tableValueOf = (type) => {
+	const mapped = mapTypes(type);
+	return mapped === null ? null : mapped.value;
+};
 
 /**
  * @param {string} type a typed array's type
@@ -514,6 +540,11 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		let usesLists = false;
 		/** @type {Set<string>} */
 		const listGlues = new Set();
+		// Whether a program uses `Map` or `Set`, so `maps.js` is compiled in with it.
+		let usesTables = false;
+		// The table functions added: drop glue and releasing every entry, by name.
+		/** @type {Set<string>} */
+		const tableFunctions = new Set();
 		let hasMemory = false;
 		// Once, before any load or store: Binaryen ties each to the memory that exists.
 		const ensureMemory = () => {
@@ -646,7 +677,16 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				(type) => listElement(type) !== null
 			);
 			if (usesListTypes) usesLists = true;
-			if (usesArrays || usesListTypes || facts.classes.size > 0) {
+			const usesTableTypes = [...facts.types.values()].some(
+				(type) => keyOf(type) !== null
+			);
+			if (usesTableTypes) usesTables = true;
+			if (
+				usesArrays ||
+				usesListTypes ||
+				usesTableTypes ||
+				facts.classes.size > 0
+			) {
 				usesHeap = true;
 			}
 
@@ -658,7 +698,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				type !== null &&
 				(ARRAY_ELEMENTS.has(type) ||
 					facts.classes.has(type) ||
-					listElement(type) !== null);
+					listElement(type) !== null ||
+					keyOf(type) !== null);
 
 			// Each class's fields at their offsets, natural alignment, and its size.
 			/** @type {Map<string, { size: number, fields: Map<string, { offset: number, type: string | null }> }>} */
@@ -708,7 +749,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							? glueOf(type)
 							: listElement(type) !== null
 								? listGlue(type)
-								: `${HEAP_PREFIX}release`,
+								: keyOf(type) !== null
+									? tableGlue(type)
+									: `${HEAP_PREFIX}release`,
 					[value],
 					binaryen.none
 				);
@@ -781,6 +824,100 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				return name;
 			};
 
+			/**
+			 * A table type's function releasing each live entry's key and value, by their types.
+			 * @param {string} type a map or set type
+			 * @returns {string | null} its name, the function added the first time; `null` when they own nothing
+			 */
+			const tableEmpty = (type) => {
+				const key = /** @type {string} */ (keyOf(type));
+				const value = tableValueOf(type);
+				/** @type {[number, string][]} */
+				const owned = [];
+				if (isOwned(key) || key === "string") owned.push([LOW, key]);
+				if (value !== null && (isOwned(value) || value === "string")) {
+					owned.push([VALUE, value]);
+				}
+				if (owned.length === 0) return null;
+				const name = `${prefix}ironclad.empty.${type}`;
+				if (tableFunctions.has(name)) return name;
+				tableFunctions.add(name);
+				const table = () => module.local.get(0, binaryen.i32);
+				const index = () => module.local.get(1, binaryen.i32);
+				const entry = () => module.local.get(2, binaryen.i32);
+				const body = module.block("done", [
+					module.loop(
+						"next",
+						module.block(null, [
+							module.br(
+								"done",
+								module.i32.ge_s(
+									index(),
+									module.call(`${MAPS_PREFIX}mapUsed`, [table()], binaryen.i32)
+								)
+							),
+							module.local.set(
+								2,
+								module.call(
+									`${MAPS_PREFIX}mapEntryAt`,
+									[table(), index()],
+									binaryen.i32
+								)
+							),
+							module.if(
+								entry(),
+								module.block(
+									null,
+									owned.map(([offset, owner]) =>
+										releaseValue(owner, module.i32.load(offset, 4, entry()))
+									)
+								)
+							),
+							module.local.set(1, module.i32.add(index(), module.i32.const(1))),
+							module.br("next")
+						])
+					)
+				]);
+				module.addFunction(
+					name,
+					binaryen.i32,
+					binaryen.none,
+					[binaryen.i32, binaryen.i32],
+					body
+				);
+				return name;
+			};
+
+			/**
+			 * Each map and set type's drop glue: its entries released by their types, then its blocks.
+			 * @param {string} type a map or set type
+			 * @returns {string} the glue's name, the glue added the first time
+			 */
+			const tableGlue = (type) => {
+				const name = `${prefix}ironclad.drop.${type}`;
+				if (tableFunctions.has(name)) return name;
+				tableFunctions.add(name);
+				usesTables = true;
+				const table = () => module.local.get(0, binaryen.i32);
+				const empty = tableEmpty(type);
+				/** @type {ExpressionRef[]} */
+				const code = [module.if(module.i32.eqz(table()), module.return())];
+				if (empty !== null) {
+					code.push(module.call(empty, [table()], binaryen.none));
+				}
+				code.push(
+					module.call(`${MAPS_PREFIX}mapFree`, [table()], binaryen.none)
+				);
+				module.addFunction(
+					name,
+					binaryen.i32,
+					binaryen.none,
+					[],
+					module.block(null, code)
+				);
+				return name;
+			};
+
 			/** @type {Refusal[]} */
 			const refused = [];
 			/** @type {Record<string, Signature>} */
@@ -788,6 +925,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			// Each module-level constant's type, by name; each is a WebAssembly global.
 			/** @type {Map<string, string>} */
 			const globals = new Map();
+			// Each module-level table's declarator, by name, in order: built when the program starts.
+			/** @type {Map<string, number>} */
+			const statics = new Map();
 			// Each module-level constant's value, by name, for `case` tests.
 			/** @type {Map<string, number | bigint>} */
 			const globalValues = new Map();
@@ -838,6 +978,23 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						site.type(id) === NodeType.Identifier
 							? facts.types.get(rangeKey(site, id))
 							: null;
+					if (
+						type !== undefined &&
+						type !== null &&
+						isOwned(type) &&
+						!negated &&
+						prefix === ""
+					) {
+						globals.set(site.name(id), type);
+						statics.set(site.name(id), declarator);
+						module.addGlobal(
+							prefix + site.name(id),
+							binaryen.i32,
+							true,
+							module.i32.const(0)
+						);
+						continue;
+					}
 					const value =
 						site.type(init) === NodeType.Literal ? site.value(init) : null;
 					if (
@@ -963,7 +1120,17 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			 * @param {string | null} thisType the class whose method it is, which it gets as `this` first
 			 */
 			const lowerFunction = (site, fn, name, functions, thisType) => {
-				const signature = /** @type {Signature} */ (facts.signatures.get(name));
+				// A module-level table's initializer: no parameters, its value returned.
+				const initializer = site.type(fn) === NodeType.VariableDeclarator;
+				const signature = initializer
+					? {
+							parameters: [],
+							returns: /** @type {string} */ (globals.get(name)),
+							modes: [],
+							mutatesThis: false,
+							drops: false
+						}
+					: /** @type {Signature} */ (facts.signatures.get(name));
 				/** @type {number[]} */
 				const parameterTypes = thisType === null ? [] : [binaryen.i32];
 				const shift = parameterTypes.length;
@@ -971,7 +1138,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const localTypes = [];
 				/** @type {Map<string, Binding>[]} */
 				const scopes = [new Map()];
-				const parameterCount = site.fieldCount(Field.params, fn);
+				const parameterCount = initializer
+					? 0
+					: site.fieldCount(Field.params, fn);
 				for (let i = 0; i < parameterCount; i++) {
 					const parameter = site.field(i, Field.params, fn);
 					const type = signature.parameters[i];
@@ -1082,12 +1251,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					}
 					const type = globals.get(name);
 					if (type !== undefined) {
+						// A table is a static: lent, never moved or written, as Rust's `static`.
 						return {
 							index: -1,
 							type,
 							global: prefix + name,
 							owned: false,
-							mode: "value",
+							mode: isOwned(type) ? "borrow" : "value",
 							mutable: false,
 							name,
 							start: -1
@@ -1275,7 +1445,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						}
 						case NodeType.CallExpression: {
 							const result = lowerCall(node);
-							if (isOwned(result.type)) {
+							// `map.get(key)` lends the map's value; any other call makes one.
+							if (isOwned(result.type) && tableReceiver(node) === node) {
 								throw new Refusal(
 									"a call's new array or object needs a `const` to own it",
 									site.start(node)
@@ -1737,6 +1908,21 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						return {
 							expression: module.call(
 								`${ARRAYS_PREFIX}arrayLength`,
+								[valueAs(object, typeAt(object))],
+								binaryen.i32
+							),
+							type: "i32"
+						};
+					}
+					if (
+						!site.flag(Flag.computed, node) &&
+						site.name(property) === "size" &&
+						keyOf(typeAt(object)) !== null
+					) {
+						usesTables = true;
+						return {
+							expression: module.call(
+								`${MAPS_PREFIX}mapSize`,
 								[valueAs(object, typeAt(object))],
 								binaryen.i32
 							),
@@ -2212,6 +2398,16 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						}
 						throw notSupported(node);
 					}
+					const tableKey = receiver === undefined ? null : keyOf(receiver);
+					if (tableKey !== null) {
+						return lowerTableCall(
+							node,
+							object,
+							/** @type {string} */ (receiver),
+							property,
+							args
+						);
+					}
 					if (receiver === "string") {
 						const text = valueAs(object, "string");
 						const argument = (
@@ -2658,6 +2854,27 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				};
 
 				/**
+				 * @param {number} node an expression
+				 * @returns {number} the map when it is `map.get(key)`, else itself
+				 */
+				const tableReceiver = (node) => {
+					if (site.type(node) !== NodeType.CallExpression) return node;
+					const callee = site.field(0, Field.callee, node);
+					if (
+						site.type(callee) !== NodeType.MemberExpression ||
+						site.flag(Flag.computed, callee) ||
+						site.name(site.field(0, Field.property, callee)) !== "get"
+					) {
+						return node;
+					}
+					const object = site.field(0, Field.object, callee);
+					const type = facts.types.get(rangeKey(site, object));
+					return mapTypes(type === undefined ? null : type) === null
+						? node
+						: object;
+				};
+
+				/**
 				 * @param {number} node an identifier or `this`
 				 * @returns {Binding | null} its binding, `null` for anything else
 				 */
@@ -2686,9 +2903,11 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					if (binding.mode === "borrow" || binding.mode === "borrowMut") {
 						borrowError(
 							"E0507",
-							`cannot move out of \`${binding.name}\`, which is behind a ${
-								binding.mode === "borrow" ? "shared" : "mutable"
-							} reference`,
+							binding.global !== null
+								? `cannot move out of static item \`${binding.name}\``
+								: `cannot move out of \`${binding.name}\`, which is behind a ${
+										binding.mode === "borrow" ? "shared" : "mutable"
+									} reference`,
 							node
 						);
 						return module.local.get(binding.index, binaryen.i32);
@@ -2733,12 +2952,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const lendValue = (node, type, kind, lent) => {
 					// A field is lent through what holds it, as Rust borrows `x.field` from `x`.
 					// An item is lent through its array, as Rust borrows `a[i]` from `a`.
+					// A map's value is lent through its map, as Rust borrows `m[&k]` from `m`.
 					const holder =
 						site.type(node) === NodeType.MemberExpression
 							? site.field(0, Field.object, node)
-							: node;
+							: tableReceiver(node);
 					const binding = bindingOf(holder);
-					if (binding === null || binding.global !== null) {
+					if (binding === null) {
 						throw new Refusal(
 							"a borrowed array or object needs a binding: a temporary waits for drops",
 							site.start(node)
@@ -2747,7 +2967,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					if (kind === "borrowMut" && binding.mode === "borrow") {
 						borrowError(
 							"E0596",
-							`cannot borrow \`${binding.name}\` as mutable, as it is behind a \`&\` reference`,
+							binding.global === null
+								? `cannot borrow \`${binding.name}\` as mutable, as it is behind a \`&\` reference`
+								: `cannot borrow immutable static item \`${binding.name}\` as mutable`,
 							node
 						);
 					} else if (
@@ -2834,6 +3056,260 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				};
 
 				/**
+				 * A key as a table's two words: a number by its bits, `-0` as `0` and
+				 * one NaN, as SameValueZero compares; anything else by its address.
+				 * @param {ExpressionRef} computed the key, lent or owned as the table takes it
+				 * @param {string} type its type
+				 * @returns {{ code: ExpressionRef, value: () => ExpressionRef, low: () => ExpressionRef, high: () => ExpressionRef }} the code computing it once, then its parts
+				 */
+				const keyWords = (computed, type) => {
+					const wasm = wasmType(type, binaryen);
+					const key = addLocal(wasm);
+					const value = () => module.local.get(key, wasm);
+					const zero = () => module.i32.const(0);
+					if (wasm === binaryen.i32) {
+						return {
+							code: module.local.set(key, computed),
+							value,
+							low: value,
+							high: zero
+						};
+					}
+					const float = wasm === binaryen.f64 || wasm === binaryen.f32;
+					const kind = wasm === binaryen.f32 ? module.f32 : module.f64;
+					/** @type {ExpressionRef[]} */
+					const code = [module.local.set(key, computed)];
+					if (float) {
+						code.push(
+							module.local.set(
+								key,
+								module.select(
+									kind.ne(value(), value()),
+									kind.const(NaN),
+									kind.add(value(), kind.const(0))
+								)
+							)
+						);
+					}
+					if (wasm === binaryen.f32) {
+						return {
+							code: module.block(null, code),
+							value,
+							low: () => module.i32.reinterpret(value()),
+							high: zero
+						};
+					}
+					const bits = addLocal(binaryen.i64);
+					const word = () => module.local.get(bits, binaryen.i64);
+					code.push(
+						module.local.set(
+							bits,
+							float ? module.i64.reinterpret(value()) : value()
+						)
+					);
+					return {
+						code: module.block(null, code),
+						value,
+						low: () => module.i32.wrap(word()),
+						high: () =>
+							module.i32.wrap(module.i64.shr_u(word(), constant("i64", 32)))
+					};
+				};
+
+				/**
+				 * Puts a key, and for a map its value, into a table: a new key is added;
+				 * for one it has, the new key is released and the value replaced.
+				 * @param {() => ExpressionRef} table the table
+				 * @param {string} type its type
+				 * @param {ExpressionRef} owned the key, owned
+				 * @param {number} valueNode the value, `0` for a set
+				 * @returns {ExpressionRef} the insertion
+				 */
+				const insertEntry = (table, type, owned, valueNode) => {
+					const keyType = /** @type {string} */ (keyOf(type));
+					const valueType = tableValueOf(type);
+					const key = keyWords(owned, keyType);
+					/** @type {ExpressionRef[]} */
+					const code = [key.code];
+					/** @type {(() => ExpressionRef) | null} */
+					let value = null;
+					if (valueType !== null) {
+						const wasm = wasmType(valueType, binaryen);
+						const local = addLocal(wasm);
+						code.push(module.local.set(local, ownedItem(valueNode, valueType)));
+						value = () => module.local.get(local, wasm);
+					}
+					const entry = addLocal(binaryen.i32);
+					const at = () => module.local.get(entry, binaryen.i32);
+					/** @type {ExpressionRef[]} */
+					const existing = [];
+					if (isOwned(keyType) || keyType === "string") {
+						existing.push(releaseValue(keyType, key.value()));
+					}
+					if (
+						valueType !== null &&
+						(isOwned(valueType) || valueType === "string")
+					) {
+						existing.push(
+							releaseValue(valueType, module.i32.load(VALUE, 4, at()))
+						);
+					}
+					code.push(
+						module.local.set(
+							entry,
+							module.call(
+								`${MAPS_PREFIX}mapFind`,
+								[table(), key.low(), key.high()],
+								binaryen.i32
+							)
+						),
+						module.if(
+							module.i32.eqz(at()),
+							module.local.set(
+								entry,
+								module.call(
+									`${MAPS_PREFIX}mapAdd`,
+									[table(), key.low(), key.high()],
+									binaryen.i32
+								)
+							),
+							existing.length === 0 ? undefined : module.block(null, existing)
+						)
+					);
+					if (valueType !== null && value !== null) {
+						code.push(
+							storeAt(
+								valueType,
+								module.i32.add(at(), module.i32.const(VALUE)),
+								value(),
+								false
+							)
+						);
+					}
+					return module.block(null, code);
+				};
+
+				/**
+				 * @param {number} node a call of a map's or set's method
+				 * @param {number} object its receiver
+				 * @param {string} type the receiver's type
+				 * @param {string} property the method
+				 * @param {number[]} args the arguments
+				 * @returns {Lowered} its code and type
+				 */
+				const lowerTableCall = (node, object, type, property, args) => {
+					usesTables = true;
+					const keyType = /** @type {string} */ (keyOf(type));
+					const valueType = tableValueOf(type);
+					const local = addLocal(binaryen.i32);
+					const table = () => module.local.get(local, binaryen.i32);
+					const writes =
+						property === "set" ||
+						property === "add" ||
+						property === "delete" ||
+						property === "clear";
+					/** @type {ExpressionRef[]} */
+					const code = [
+						module.local.set(
+							local,
+							lendValue(object, type, writes ? "borrowMut" : "borrow", [])
+						)
+					];
+					if (property === "clear" && args.length === 0) {
+						const empty = tableEmpty(type);
+						if (empty !== null) {
+							code.push(module.call(empty, [table()], binaryen.none));
+						}
+						code.push(
+							module.call(`${MAPS_PREFIX}mapClear`, [table()], binaryen.none)
+						);
+						return { expression: module.block(null, code), type: "void" };
+					}
+					if (
+						(property === "set" && valueType !== null && args.length === 2) ||
+						(property === "add" && valueType === null && args.length === 1)
+					) {
+						code.push(
+							insertEntry(
+								table,
+								type,
+								ownedItem(args[0], keyType),
+								property === "set" ? args[1] : 0
+							)
+						);
+						return { expression: module.block(null, code), type: "void" };
+					}
+					if (args.length !== 1) throw notSupported(node);
+					const key = keyWords(valueAs(args[0], keyType), keyType);
+					code.push(key.code);
+					const words = () => [table(), key.low(), key.high()];
+					if (property === "has") {
+						code.push(
+							module.i32.ne(
+								module.call(`${MAPS_PREFIX}mapFind`, words(), binaryen.i32),
+								module.i32.const(0)
+							)
+						);
+						return {
+							expression: module.block(null, code, binaryen.i32),
+							type: "bool"
+						};
+					}
+					if (property === "get" && valueType !== null) {
+						// The value stays the table's: a missing key stops the program.
+						code.push(
+							loadAt(
+								valueType,
+								module.call(`${MAPS_PREFIX}mapGet`, words(), binaryen.i32),
+								false
+							)
+						);
+						return {
+							expression: module.block(
+								null,
+								code,
+								wasmType(valueType, binaryen)
+							),
+							type: valueType
+						};
+					}
+					if (property === "delete") {
+						const entry = addLocal(binaryen.i32);
+						const at = () => module.local.get(entry, binaryen.i32);
+						/** @type {ExpressionRef[]} */
+						const released = [];
+						for (const [
+							offset,
+							owner
+						] of /** @type {[number, string | null][]} */ ([
+							[LOW, keyType],
+							[VALUE, valueType]
+						])) {
+							if (owner !== null && (isOwned(owner) || owner === "string")) {
+								released.push(
+									releaseValue(owner, module.i32.load(offset, 4, at()))
+								);
+							}
+						}
+						code.push(
+							module.local.set(
+								entry,
+								module.call(`${MAPS_PREFIX}mapRemove`, words(), binaryen.i32)
+							)
+						);
+						if (released.length > 0) {
+							code.push(module.if(at(), module.block(null, released)));
+						}
+						code.push(module.i32.ne(at(), module.i32.const(0)));
+						return {
+							expression: module.block(null, code, binaryen.i32),
+							type: "bool"
+						};
+					}
+					throw notSupported(node);
+				};
+
+				/**
 				 * @param {number} node a value an array, field or binding keeps
 				 * @param {string} type its type
 				 * @returns {ExpressionRef} it, owned: moved, new, a counted reference, or a copied number
@@ -2898,6 +3374,134 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							);
 						}
 						code.push(module.local.get(array, binaryen.i32));
+						return module.block(null, code, binaryen.i32);
+					}
+					const tableKey = keyOf(type);
+					if (tableKey !== null && site.type(node) === NodeType.NewExpression) {
+						usesTables = true;
+						const valueType = tableValueOf(type);
+						const table = addLocal(binaryen.i32);
+						const get = () => module.local.get(table, binaryen.i32);
+						/** @type {ExpressionRef[]} */
+						const code = [
+							module.local.set(
+								table,
+								module.call(
+									`${MAPS_PREFIX}mapNew`,
+									[
+										module.i32.const(
+											valueType === null ? 0 : slotOf(valueType)
+										),
+										module.i32.const(tableKey === "string" ? STRING : BITS)
+									],
+									binaryen.i32
+								)
+							)
+						];
+						const count = site.fieldCount(Field.arguments, node);
+						const items =
+							count === 1 ? site.field(0, Field.arguments, node) : 0;
+						// A module-level array is a binding the checker typed, not an expression.
+						const source =
+							items !== 0 && site.type(items) === NodeType.Identifier
+								? /** @type {Binding} */ (bindingOf(items)).type
+								: null;
+						const copied = listElement(source);
+						// A set of an array's numbers or strings, each string one more reference.
+						if (copied === tableKey && valueType === null && !isOwned(copied)) {
+							usesLists = true;
+							const array = addLocal(binaryen.i32);
+							const index = addLocal(binaryen.i32);
+							const at = () => module.local.get(index, binaryen.i32);
+							const item = loadAt(
+								copied,
+								module.call(
+									`${ARRAYS_PREFIX}arraySlot`,
+									[module.local.get(array, binaryen.i32), at()],
+									binaryen.i32
+								),
+								false
+							);
+							/** @type {ExpressionRef} */
+							let owned = item;
+							if (copied === "string") {
+								const text = addLocal(binaryen.i32);
+								owned = module.block(
+									null,
+									[
+										module.local.set(text, item),
+										stringCall("stringRetain", [
+											module.local.get(text, binaryen.i32)
+										]),
+										module.local.get(text, binaryen.i32)
+									],
+									binaryen.i32
+								);
+							}
+							code.push(
+								module.local.set(
+									array,
+									valueAs(items, /** @type {string} */ (source))
+								),
+								module.local.set(index, module.i32.const(0)),
+								module.block("copied", [
+									module.loop(
+										"copy",
+										module.block(null, [
+											module.br(
+												"copied",
+												module.i32.ge_s(
+													at(),
+													module.call(
+														`${ARRAYS_PREFIX}arrayLength`,
+														[module.local.get(array, binaryen.i32)],
+														binaryen.i32
+													)
+												)
+											),
+											insertEntry(get, type, owned, 0),
+											module.local.set(
+												index,
+												module.i32.add(at(), module.i32.const(1))
+											),
+											module.br("copy")
+										])
+									)
+								]),
+								get()
+							);
+							return module.block(null, code, binaryen.i32);
+						}
+						if (
+							count > 1 ||
+							(items !== 0 && site.type(items) !== NodeType.ArrayExpression)
+						) {
+							throw notSupported(node);
+						}
+						const length =
+							items === 0 ? 0 : site.fieldCount(Field.elements, items);
+						for (let i = 0; i < length; i++) {
+							const item = site.field(i, Field.elements, items);
+							if (valueType === null) {
+								code.push(insertEntry(get, type, ownedItem(item, tableKey), 0));
+								continue;
+							}
+							if (
+								site.type(item) !== NodeType.ArrayExpression ||
+								site.fieldCount(Field.elements, item) !== 2
+							) {
+								throw notSupported(item);
+							}
+							code.push(
+								insertEntry(
+									get,
+									type,
+									ownedItem(site.field(0, Field.elements, item), tableKey),
+									site.field(1, Field.elements, item)
+								)
+							);
+						}
+						code.push(get());
 						return module.block(null, code, binaryen.i32);
 					}
 					if (site.type(node) === NodeType.CallExpression) {
@@ -3232,8 +3836,22 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					}
 				};
 
-				const body = site.field(0, Field.body, fn);
-				lowerList(body, Field.body);
+				if (initializer) {
+					const value = addLocal(binaryen.i32);
+					current.code.push(
+						module.local.set(
+							value,
+							ownedValue(site.field(0, Field.init, fn), returns)
+						)
+					);
+					flushTemps();
+					current.terminator = {
+						kind: "return",
+						value: module.local.get(value, binaryen.i32)
+					};
+				} else {
+					lowerList(site.field(0, Field.body, fn), Field.body);
+				}
 				if (current.terminator === null) releaseDownTo(0);
 				if (current.terminator === null) {
 					current.terminator =
@@ -3331,6 +3949,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						let readsMemory =
 							usesArrays ||
 							usesListTypes ||
+							usesTableTypes ||
 							facts.classes.size > 0 ||
 							[...facts.signatures.values()].some(
 								({ parameters, returns }) =>
@@ -3356,6 +3975,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								) {
 									readsMemory = true;
 								}
+								// A module-level table's string literals.
+								if (imported === null) placeLiterals(site, statement);
 							}
 						}
 						if (readsMemory || literals.size > 0) ensureMemory();
@@ -3425,6 +4046,34 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								refused.push(err);
 							}
 						}
+						// The tables, built in order when the program starts and kept while it runs.
+						for (const [name, declarator] of statics) {
+							try {
+								lowerFunction(site, declarator, name, functions, null);
+							} catch (err) {
+								if (!(err instanceof Refusal)) throw err;
+								refused.push(err);
+							}
+						}
+						if (statics.size > 0) {
+							module.setStart(
+								module.addFunction(
+									`${prefix}ironclad.start`,
+									binaryen.none,
+									binaryen.none,
+									[],
+									module.block(
+										null,
+										[...statics.keys()].map((name) =>
+											module.global.set(
+												prefix + name,
+												module.call(prefix + name, [], binaryen.i32)
+											)
+										)
+									)
+								)
+							);
+						}
 						// A runtime file's exports are reached through its prefixed names.
 						for (const [exportName, functionName, start] of prefix === ""
 							? exported
@@ -3432,6 +4081,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							if (functionName === null) {
 								refused.push(
 									new Refusal("an export needs to name a function", start)
+								);
+								continue;
+							}
+							if (statics.has(functionName)) {
+								refused.push(
+									new Refusal(
+										"an exported constant needs a number type: a table is not shared with JavaScript yet",
+										start
+									)
 								);
 								continue;
 							}
@@ -3489,6 +4147,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				"arrays.js",
 				ARRAYS_FILE,
 				ARRAYS_PREFIX
+			);
+			usesHeap = true;
+		}
+		if (usesTables) {
+			lowerFile(
+				fs.readFileSync(MAPS_FILE, "utf8"),
+				"maps.js",
+				MAPS_FILE,
+				MAPS_PREFIX
 			);
 			usesHeap = true;
 		}

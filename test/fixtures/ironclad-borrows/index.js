@@ -293,6 +293,32 @@ function listUsedAfterMove() {
 	return moved.length + list.length;
 }
 
+/**
+ * @returns {void} rejected: E0596, an insert needs `@mut`
+ */
+function insertNotMutable() {
+	/** @type {Map<i32, i32>} */
+	const counts = new Map();
+	counts.set(1, 2);
+}
+
+const LIMITS = [1, 2];
+
+/**
+ * @returns {void} rejected: E0596, a module-level table is never written
+ */
+function staticNotMutable() {
+	LIMITS.push(3);
+}
+
+/**
+ * @returns {i32} rejected: E0507, a module-level table is lent, never moved
+ */
+function staticMoved() {
+	const limits = LIMITS;
+	return limits.length;
+}
+
 module.exports = {
 	borrowMutAliased,
 	borrowMutTwice,
