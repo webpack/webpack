@@ -1,26 +1,31 @@
 "use strict";
 
+/** @import { Configuration } from "../../../../" */
+
+/** @type {Configuration} */
 const common = {
-	mode: "production",
 	target: "web",
-	experiments: { asyncWebAssembly: true },
+	experiments: { asyncWebAssembly: true, sourceImport: true },
 	module: {
+		parser: { javascript: { classicWorker: "preserve" } },
 		rules: [
 			{ test: /\.wat$/, loader: "wast-loader", type: "webassembly/async" }
 		]
 	},
-	output: { module: true, workerWasmLoading: "universal" }
+	output: {
+		module: true,
+		workerChunkFilename: "workers/[id].mjs",
+		workerWasmLoading: "universal"
+	}
 };
 
+/** @type {Configuration[]} */
 module.exports = [
+	{ ...common, entry: "./classic.js" },
+	{ ...common, entry: "./source.js" },
 	{
 		...common,
-		name: "classic",
-		entry: "./classic.js",
-		module: {
-			...common.module,
-			parser: { javascript: { classicWorker: "preserve" } }
-		}
-	},
-	{ ...common, name: "module", entry: "./classic.js" }
+		entry: "./shared.js",
+		output: { ...common.output, module: false }
+	}
 ];

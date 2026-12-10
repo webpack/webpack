@@ -10629,6 +10629,7 @@ type EntryOptions = {
 	name?: string;
 	worklet?: boolean;
 	classicWorker?: boolean;
+	classicWebWorker?: boolean;
 } & Omit<EntryDescriptionNormalized, "import">;
 declare class EntryPlugin {
 	/**

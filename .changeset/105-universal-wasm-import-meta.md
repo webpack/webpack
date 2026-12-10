@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Error for universal wasm loading in classic workers, warn for other scripts.
+Report universal wasm loading in classic web workers.

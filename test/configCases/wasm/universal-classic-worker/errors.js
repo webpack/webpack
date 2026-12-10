@@ -1,5 +1,5 @@
 "use strict";
 
-module.exports = [
-	/Universal wasm loading reads `import\.meta\.url`, which a worker with `type: "classic"` can't parse/
-];
+module.exports = require("./webpack.config").map(() => [
+	/Universal wasm loading reads `import\.meta\.url`, which a classic web worker can't parse/
+]);
