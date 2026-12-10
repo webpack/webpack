@@ -388,7 +388,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/backbone/13/input.js",
 			"swc minifier: fixture/projects/backbone/17/input.js",
 			"swc minifier: fixture/projects/backbone/20/input.js",
-			"swc minifier: fixture/projects/backbone/3/input.js",
 			"swc minifier: fixture/projects/jquery/.17/input.js",
 			"swc minifier: fixture/projects/jquery/10/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
