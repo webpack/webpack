@@ -43,5 +43,5 @@ function s(e,t){if(t)return;switch(1){case 1:e.push(1);e.push(2)}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(e,s){if(!s)e.push(1),e.push(2)}
+function s(e,s){s||(e.push(1),e.push(2))}
 ```

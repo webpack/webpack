@@ -88,7 +88,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: full/size/54531ba076299b43c00a0d234240369f93371a41/input.js",
 			"terser compress: properties/join_object_assignments_undefined_1",
 			"swc minifier: fixture/terser/issue-2535-2/4/input.js",
-			"swc minifier: fixture/issues/react-instancesearch/001/input.js",
 			"swc minifier: fixture/issues/12213/shadowed-object/input.js",
 			"swc minifier: fixture/issues/12187/input.js",
 			"terser compress: harmony/export_default_object_expression",
@@ -150,7 +149,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/11368/input.js",
 			"swc minifier: fixture/issues/6957/2/input.js",
 			"swc minifier: fixture/issues/react/hooks/1/input.js",
-			"swc minifier: fixture/projects/jquery/20/input.js",
 			"swc minifier: fixture/terser/issue-2435-1/2/input.js",
 			"swc minifier: fixture/terser/issue-2535-2/1/input.js",
 			"swc minifier: fixture/projects/react/15/input.js"
@@ -385,18 +383,15 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/2926/1/input.js",
 			"swc minifier: fixture/issues/7412/input.js",
-			"swc minifier: fixture/issues/7784/3/input.js",
 			"swc minifier: fixture/projects/angular/5/input.js",
 			"swc minifier: fixture/projects/backbone/13/input.js",
 			"swc minifier: fixture/projects/backbone/17/input.js",
 			"swc minifier: fixture/projects/backbone/20/input.js",
-			"swc minifier: fixture/projects/backbone/3/input.js",
 			"swc minifier: fixture/projects/jquery/.17/input.js",
 			"swc minifier: fixture/projects/jquery/10/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
 			"swc minifier: fixture/projects/jquery/15/input.js",
 			"swc minifier: fixture/projects/jquery/21/input.js",
-			"swc minifier: fixture/projects/jquery/27/input.js",
 			"swc minifier: fixture/projects/jquery/28/input.js",
 			"swc minifier: fixture/projects/jquery/4/input.js",
 			"swc minifier: fixture/projects/mootools/8/input.js",
@@ -486,13 +481,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: arrow/async_identifiers",
 			"terser compress: arrow/issue_27",
 			"terser compress: arrow/async_object_literal"
-		]
-	],
-	[
-		"swc goes further than webpack on what terser's `pure_funcs` tests cover",
-		[
-			"terser compress: pure_funcs/issue_3065_3",
-			"terser compress: pure_funcs/issue_3065_4"
 		]
 	],
 	[
