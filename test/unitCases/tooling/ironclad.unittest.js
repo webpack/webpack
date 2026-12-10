@@ -1512,6 +1512,11 @@ describe("ironclad/compiled programs", () => {
 					])
 				),
 				...callsOf("nextQuote", [[0], [1], [2]]),
+				...callsOf("nearest", [
+					[5, 3, 9],
+					[1, 2, 3],
+					[7, 7, -1]
+				]),
 				...callsOf(
 					"xmlNameEnd",
 					[0, 1, 2, 5, 9, 11, xml.length, xml.length + 5].map((pos) => [
@@ -1542,6 +1547,11 @@ describe("ironclad/compiled programs", () => {
 				["unsigned", []],
 				["squared", []],
 				["doubleRate", []],
+				...callsOf("extremes", [
+					[1, 4000000000, 0.25, -5],
+					[4000000000, 1, -2.5, 7],
+					[0, 0, 0, 1]
+				]),
 				["wide", []],
 				...callsOf("mode", [[0], [6], [7], [1]]),
 				...callsOf("narrow", [[0], [127], [128], [-129], [40000], [-40000]])
@@ -1559,7 +1569,8 @@ describe("ironclad/compiled programs", () => {
 					["x y z x y z"]
 				]),
 				...callsOf("resetTwice", [[""], ["hello"]]),
-				["holder", []]
+				["holder", []],
+				...callsOf("weight", [["error"], ["warning"]])
 			])
 		).toEqual([]);
 	});
@@ -1655,7 +1666,9 @@ describe("ironclad/number types", () => {
 				'/** @import { Missing } from "./missing" */',
 				'/** @import { Package } from "package" */',
 				"/** @typedef {Loop} Loop */",
-				"/** @typedef {number} i32 */"
+				"/** @typedef {number} i32 */",
+				"/** @typedef {number} Offset */",
+				"/** @typedef {number} i64 */"
 			].join("\n")
 		);
 		try {
@@ -1664,8 +1677,11 @@ describe("ironclad/number types", () => {
 			expect(types.numberType("Unknown", file)).toBeNull();
 			expect(types.numberType("Loop", file)).toBeNull();
 			expect(types.numberType("i32 | u8", file)).toBeNull();
-			// Not the compiler's `i32`: a local alias of `number` is an `f64`.
-			expect(types.numberType("i32", file)).toBe("f64");
+			// A local alias holding what `numbers.d.ts` gives the name is that number type.
+			expect(types.numberType("i32", file)).toBe("i32");
+			// Any other alias of `number` is an `f64`, even one named like another number type.
+			expect(types.numberType("Offset", file)).toBe("f64");
+			expect(types.numberType("i64", file)).toBe("f64");
 			expect(types.numberType("i32", `${file}.unreadable`)).toBeNull();
 		} finally {
 			fs.unlinkSync(file);
