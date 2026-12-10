@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";)if(a||b)break;",
+		"contains": "(a||b););",
 		"presets": [
 			"default"
 		],
