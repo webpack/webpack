@@ -21,6 +21,8 @@ module.exports = [
 	// WorkerPool and WorkerChild load their target module by a dynamic require
 	/Critical dependency: the request of a dependency is an expression/,
 	/Critical dependency: the request of a dependency is an expression/,
+	// MultiCompiler loads a configuration file by `require()` on Node.js 10
+	/Critical dependency: the request of a dependency is an expression/,
 	// minimizer-webpack-plugin/minify.js
 	/Critical dependency: require function is used in a way in which dependencies cannot be statically extracted/,
 	// Optional dependencies of minimizer-webpack-plugin

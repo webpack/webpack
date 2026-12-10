@@ -25626,6 +25626,11 @@ declare interface MultiCompilerOptions {
 	parallelism?: number;
 
 	/**
+	 * run each compiler in a thread of its own, created from the configuration file; `parallelism` limits how many run at once
+	 */
+	threads?: boolean | MultiCompilerThreadsOptions;
+
+	/**
 	 * plugins applied once to the MultiCompiler when it is created
 	 */
 	plugins?: (
@@ -25647,6 +25652,21 @@ declare interface MultiCompilerPluginInstance {
 	 * called once with the MultiCompiler
 	 */
 	apply: (compiler: MultiCompiler) => void;
+}
+
+/**
+ * Where a compiler's thread finds its configuration.
+ */
+declare interface MultiCompilerThreadsOptions {
+	/**
+	 * the configuration file, an absolute path or a file URL; by default the file that exported the configuration array
+	 */
+	config?: string;
+
+	/**
+	 * arguments the file's exported function is called with, as `webpack-cli` passes `env` and `argv`
+	 */
+	args?: CloneableValue[];
 }
 type MultiConfiguration = ReadonlyArray<Configuration> & MultiCompilerOptions;
 declare abstract class MultiStats {
