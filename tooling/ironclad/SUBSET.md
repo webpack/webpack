@@ -327,10 +327,20 @@ borrow. An instance is owned like a typed array: by the `const` its `new`
 initializes, released when that scope ends.
 
 Returning a `new` value, or an owned local, moves it to the caller, whose
-`const` then owns it, as a Rust function returns a value. `extends`, `static`
-members and class fields are refused for now; so is a call's new value used without a `const` to own it. A field may
+`const` then owns it, as a Rust function returns a value. `static` members and
+class fields are refused for now; so is a call's new value used without a `const` to own it. A field may
 own a typed array, an array, a map, a set or an instance, unless its class has
 a `@drop` method, or a string.
+
+A class may extend another class of its file. The subclass keeps its base's
+fields at the same offsets and adds its own; every class that extends or is
+extended keeps its class's id in its first word. A method a subclass overrides
+is called through a dispatch function that chooses by that id, as a vtable
+does; any other call stays direct. An override takes and returns what it
+overrides and borrows `this` alike, as a trait method must. `super(…)` runs the
+base's constructor and `super.method()` the base's own method. A subclass
+instance goes where its base is expected, and an owner typed as the base frees
+the subclass's own fields too, as `Box<dyn Trait>` does.
 
 A field typed `T | undefined`, for an owned `T`, is Rust's `Option<Box<T>>`: a
 pointer that is null for `undefined`. `=== undefined` and `!== undefined` test
