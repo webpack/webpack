@@ -2,9 +2,9 @@ import fs from "fs";
 import path from "path";
 
 // Referenced so the worker chunk exists, never started — the harness cannot fetch an
-// absolute CDN url.
-const spawn = () =>
-	new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+// absolute CDN url. Kept on a global, or a minimizer drops it as never called.
+const spawn = (globalThis.spawnWorker = () =>
+	new Worker(new URL("./worker.js", import.meta.url), { type: "module" }));
 
 it("should bake a worker's own templated public path", () => {
 	expect(typeof spawn).toBe("function");
@@ -13,8 +13,11 @@ it("should bake a worker's own templated public path", () => {
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
+	// The minimizer drops the marker comment and may requote the specifier.
 	const specifier = bundle.match(
-		/\/\* worker import \*\/ "(https:\/\/cdn\.example\.com\/[^"]+)"/
+		process.env.WEBPACK_TEST_MINIMIZE
+			? /new URL\(["'`](https:\/\/cdn\.example\.com\/[^"'`]+)["'`],\s*import\.meta\.url\)/
+			: /\/\* worker import \*\/ "(https:\/\/cdn\.example\.com\/[^"]+)"/
 	);
 
 	expect(specifier).not.toBe(null);

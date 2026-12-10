@@ -8,6 +8,9 @@ import "./styles-6.style.css";
 import textInherited from "./styles-7.text.css";
 import textInheritedDirect from "./inherit-charset.text.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 it("should handle `@charset` at-rule", () => {
 	const links = document.getElementsByTagName("link");
 	const css1 = [];
@@ -16,19 +19,28 @@ it("should handle `@charset` at-rule", () => {
 		css1.push(link.sheet.css);
 	}
 
-	expect(css1).toMatchSnapshot();
-	expect(text).toMatchSnapshot();
-	expect(textImport).toMatchSnapshot();
-	expect(styleSheet._cssText).toMatchSnapshot();
-	expect(textInherited).toMatchSnapshot();
-	expect(textInheritedDirect).toMatchSnapshot();
+	// The snapshots are of unminified output.
+	if (!MINIMIZE) {
+		expect(css1).toMatchSnapshot();
+		expect(text).toMatchSnapshot();
+		expect(textImport).toMatchSnapshot();
+		expect(styleSheet._cssText).toMatchSnapshot();
+		expect(textInherited).toMatchSnapshot();
+		expect(textInheritedDirect).toMatchSnapshot();
+	}
 	// styles-7 has its own @charset and imports a module that inherits its @charset.
 	// inherit-charset has no own @charset but imports one with @charset.
 	// In both, the final text must contain exactly one `@charset` directive at byte 0.
-	expect(textInherited.match(/@charset/g)).toEqual(["@charset"]);
-	expect(textInheritedDirect.match(/@charset/g)).toEqual(["@charset"]);
-	expect(textInherited.startsWith('@charset "UTF-8";\n')).toBe(true);
-	expect(textInheritedDirect.startsWith('@charset "UTF-8";\n')).toBe(true);
+	if (MINIMIZE) {
+		// The minimizer declares one only where the text needs it, and these are ASCII.
+		expect(textInherited).not.toContain("@charset");
+		expect(textInheritedDirect).not.toContain("@charset");
+	} else {
+		expect(textInherited.match(/@charset/g)).toEqual(["@charset"]);
+		expect(textInheritedDirect.match(/@charset/g)).toEqual(["@charset"]);
+		expect(textInherited.startsWith('@charset "UTF-8";\n')).toBe(true);
+		expect(textInheritedDirect.startsWith('@charset "UTF-8";\n')).toBe(true);
+	}
 
 	const styles = window.document.getElementsByTagName("style");
 	const css2 = [];
@@ -37,5 +49,5 @@ it("should handle `@charset` at-rule", () => {
 		css2.push(style.textContent);
 	}
 
-	expect(css2).toMatchSnapshot();
+	if (!MINIMIZE) expect(css2).toMatchSnapshot();
 });

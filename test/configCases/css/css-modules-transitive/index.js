@@ -2,11 +2,30 @@ import composes from "./composes.module.css";
 import values from "./values.module.css";
 import icss from "./icss.module.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const css = () =>
 	document
 		.getElementsByTagName("link")
 		.find((link) => link.href.endsWith("bundle0.css"))
-		.sheet.css.replace(/\s+/g, "");
+		.sheet.css.replace(/\/\*[\s\S]*?\*\//g, "")
+		.replace(/\s+/g, "");
+
+/**
+ * Whether the whitespace-free stylesheet holds a rule for the selector with this
+ * body, also where the minimizer dropped the last `;` or merged equal rules.
+ * @param {string} text stylesheet text without whitespace
+ * @param {string} selector the rule's selector
+ * @param {string} body the declarations, each ending in `;`
+ * @returns {boolean} whether such a rule is there
+ */
+const hasRule = (text, selector, body) => {
+	const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	return new RegExp(
+		`(?:^|[{};])(?:[^{}]*,)?${escape(selector)}(?:,[^{}]*)?\\{${escape(body.replace(/;$/, ""))};?\\}`
+	).test(text);
+};
 
 it("follows composes chains at any depth", () => {
 	expect({ ...composes }).toEqual({
@@ -45,14 +64,21 @@ it("follows @value aliases and re-exports at any depth", () => {
 		animated: "animated"
 	});
 	const text = css();
-	expect(text).toContain(".local{color:red;}");
-	expect(text).toContain(".via-import{color:blue;background:blue;}");
+	expect(hasRule(text, ".local", "color:red;")).toBe(true);
+	expect(hasRule(text, ".via-import", "color:blue;background:blue;")).toBe(true);
 	expect(text).toContain("@keyframesspin{");
-	expect(text).toContain(".animated{animation:spin1s;}");
-	expect(text).toContain(".picked{color:black;}");
+	expect(hasRule(text, ".animated", "animation:spin1s;")).toBe(true);
+	// The minimizer spells a color its shortest way.
+	expect(
+		hasRule(
+			text,
+			".picked",
+			MINIMIZE ? "color:#000;" : "color:black;"
+		)
+	).toBe(true);
 });
 
 it("follows ICSS :import/:export re-exports at any depth", () => {
 	expect({ ...icss }).toEqual({ tone: "purple", icss: "icss" });
-	expect(css()).toContain(".icss{color:purple;}");
+	expect(hasRule(css(), ".icss", "color:purple;")).toBe(true);
 });

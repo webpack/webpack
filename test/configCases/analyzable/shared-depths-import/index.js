@@ -24,13 +24,19 @@ it("should name the shared chunk once, whatever depths reach it", () => {
 
 	// One specifier per chunk, spelled from where the loader sits.
 	const bundle = read("bundle0.mjs");
-	const referenced = bundle.match(CHUNK_REFERENCE) || [];
+	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
+	const importMap = process.env.WEBPACK_TEST_MINIMIZE
+		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
+		: /\bchunkImports = \{/;
+	const start = bundle.search(importMap);
 
-	// Needles built here so they are not source string literals this file reads back.
+	expect(start).not.toBe(-1);
+	// Read inside the map: the minimizer folds the needles below into literals.
+	const region = bundle.slice(start, bundle.indexOf("}", start));
+	const referenced = region.match(CHUNK_REFERENCE) || [];
 	const shared = `"./${"lazy"}.mjs"`;
 	const deepChunk = `"./nested/${"deep"}.mjs"`;
 
-	expect(bundle).toContain(`${"chunkImports"} = {`);
 	expect(referenced.filter((ref) => ref === shared)).toHaveLength(1);
 	expect(referenced).toContain(deepChunk);
 });

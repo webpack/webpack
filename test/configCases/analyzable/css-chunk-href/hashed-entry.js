@@ -19,13 +19,17 @@ it("should fill the reserved name in with the hash the file was emitted under", 
 
 	// Every config shares this directory, so the name has to be this one's shape as
 	// well as a file that exists — a stand-in never filled in is neither.
-	const baked = bundle.match(/new URL\("\.\/([^"]+\.css)"/g) || [];
+	// The minimizer may requote the specifier.
+	const baked = [...bundle.matchAll(/new URL\(["'`]\.\/([^"'`]+\.css)["'`]/g)];
 
 	expect(baked).toHaveLength(1);
-	const name = baked[0].slice('new URL("./'.length, -1);
+	const name = baked[0][1];
 
 	expect(name).toMatch(/^hashed-lazy_css\.[\da-f]+\.css$/);
 	expect(emitted).toContain(name);
-	expect(bundle).not.toContain(`${"__webpack_require__"}.k = `);
-	expect(bundle).not.toContain(`${"__webpack_require__"}.p = `);
+	// The minimizer mangles runtime names and folds these needles into literals.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(bundle).not.toContain(`${"__webpack_require__"}.k = `);
+		expect(bundle).not.toContain(`${"__webpack_require__"}.p = `);
+	}
 });

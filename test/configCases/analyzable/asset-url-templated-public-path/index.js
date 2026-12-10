@@ -13,8 +13,11 @@ it("should keep the asset referenced", () => {
 });
 
 it("should bake the public path's compilation hash into the specifier", () => {
+	// The minimizer drops the marker comment and may requote the specifier.
 	const specifier = bundle().match(
-		/\/\* asset import \*\/ "(https:\/\/cdn\.example\.com\/[^"]+)"/
+		process.env.WEBPACK_TEST_MINIMIZE
+			? /new URL\(["'`](https:\/\/cdn\.example\.com\/[^"'`]+)["'`],\s*import\.meta\.url\)/
+			: /\/\* asset import \*\/ "(https:\/\/cdn\.example\.com\/[^"]+)"/
 	);
 
 	expect(specifier).not.toBe(null);
@@ -37,5 +40,7 @@ it("should bake the public path's compilation hash into the specifier", () => {
 });
 
 it("should not fall back to the runtime asset url", () => {
+	// The minimizer mangles the runtime name and folds this needle into a literal.
+	if (process.env.WEBPACK_TEST_MINIMIZE) return;
 	expect(bundle()).not.toContain(`${"__webpack_require__"}.b`);
 });

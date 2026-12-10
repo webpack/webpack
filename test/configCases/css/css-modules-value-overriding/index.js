@@ -1,5 +1,8 @@
 import * as style from "./style.module.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -47,7 +50,12 @@ it("should let a later @value import override an earlier local @value with the s
 it("should let a later local @value override an earlier @value import with the same name", () => {
 	const cssContent = readBundle();
 	matchClassDecl(cssContent, "import-only-a", "lime");
-	matchClassDecl(cssContent, "local-after-import", "black");
+	// The minimizer spells a color its shortest way.
+	matchClassDecl(
+		cssContent,
+		"local-after-import",
+		MINIMIZE ? "#000" : "black"
+	);
 });
 
 it("should re-resolve a chained @value alias after the source name is re-defined", () => {

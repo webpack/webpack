@@ -16,13 +16,13 @@ it("should collect concurrent stylesheets in request order", async () => {
 		expect(links[1].href).toContain("/second.css");
 	} else {
 		if (previous) expect(pendingCss).toBe(previous);
-		expect(pendingCss).toContain("color: blue");
+		expect(pendingCss).toMatch(/color:\s*blue/);
 		expect(pendingCss).not.toContain("undefined");
 		const css = __webpack_css_server_styles__;
-		expect(css).toContain("color: red");
-		expect(css).toContain("color: green");
-		expect(css.indexOf("color: red")).toBeLessThan(css.indexOf("color: blue"));
-		expect(css.indexOf("color: blue")).toBeLessThan(css.indexOf("color: green"));
+		expect(css).toMatch(/color:\s*red/);
+		expect(css).toMatch(/color:\s*green/);
+		expect(css.search(/color:\s*red/)).toBeLessThan(css.search(/color:\s*blue/));
+		expect(css.search(/color:\s*blue/)).toBeLessThan(css.search(/color:\s*green/));
 		await import("./first.css");
 		expect(__webpack_css_server_styles__).toBe(css);
 	}

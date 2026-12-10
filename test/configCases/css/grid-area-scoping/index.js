@@ -1,5 +1,8 @@
 import * as styles from "./style.module.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -13,7 +16,7 @@ const css = () =>
  */
 const cellsOf = (rule) => {
 	const declared = new RegExp(
-		`\\.${rule}\\s*\\{[^}]*grid-template(?:-areas)?:\\s*([^;}]+)`
+		`\\.${rule}(?:,[^{}]*)?\\s*\\{[^}]*grid-template(?:-areas)?:\\s*([^;}]+)`
 	).exec(css());
 	const cells = [];
 	// No `flatMap` — this bundle also runs on the Node 10 CI job.
@@ -26,13 +29,15 @@ const cellsOf = (rule) => {
 };
 
 /**
+ * The minifier drops the spaces around `/`; put them back to match either way.
  * @param {string} rule scoped class of the rule
  * @returns {string} its emitted `grid-area` value
  */
 const gridAreaOf = (rule) =>
-	new RegExp(`\\.${rule}\\s*\\{[^}]*grid-area:\\s*([^;}]+)`)
+	new RegExp(`\\.${rule}(?:,[^{}]*)?\\s*\\{[^}]*grid-area:\\s*([^;}]+)`)
 		.exec(css())[1]
-		.trim();
+		.trim()
+		.replace(/\s*\/\s*/g, " / ");
 
 it("should bind a hyphenated area name to its grid-area", () => {
 	expect(cellsOf(styles["hyphen-grid"])).toEqual([
@@ -68,7 +73,8 @@ it("should read an escape as part of the cell it opens", () => {
 
 it("should leave a null cell alone", () => {
 	expect(css()).toContain(`"${styles.head} ."`);
-	expect(css()).toContain(`"... ${styles.foot}"`);
+	// The minifier shortens a run of dots, which is one null cell, to `.`.
+	expect(css()).toContain(`"${MINIMIZE ? "." : "..."} ${styles.foot}"`);
 });
 
 it("should not read padding as a cell", () => {
@@ -93,8 +99,10 @@ it("should keep implicit -start / -end line names paired with their area", () =>
 	expect(cellsOf(styles["implicit-grid"])).toEqual([styles.side, styles.main]);
 	expect(styles["main-start"]).toBe(`${styles.main}-start`);
 	expect(styles["main-end"]).toBe(`${styles.main}-end`);
-	expect(css()).toContain(
-		`grid-column: ${styles["main-start"]} / ${styles["main-end"]}`
+	expect(css()).toMatch(
+		new RegExp(
+			`grid-column:\\s*${styles["main-start"]}\\s*/\\s*${styles["main-end"]}`
+		)
 	);
 	expect(styles["y-start"]).toBe(`${styles.y}-start`);
 	expect(styles["y-end"]).toBe(`${styles.y}-end`);
@@ -121,5 +129,8 @@ it("should strip a whole run of -start / -end suffixes, case-sensitively", () =>
 });
 
 it("should emit the stylesheet", () => {
-	expect(css()).toMatchSnapshot();
+	// The snapshot is of unminified output.
+	if (!MINIMIZE) {
+		expect(css()).toMatchSnapshot();
+	}
 });

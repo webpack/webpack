@@ -32,10 +32,11 @@ const getCss = (root) => {
 export default (root) => {
 	it(`should build a wide acyclic chain of conditional imports once per sheet (${CASE.exportType})`, () => {
 		const css = getCss(root);
-		expect(css.match(/\.root \{/g)).toHaveLength(1);
-		expect(css.match(/\.l1-a \{/g)).toHaveLength(1);
-		expect(css).toMatch(/\.l10-a \{/);
-		expect(css).toMatch(/\.l10-b \{/);
-		expect(css).toMatch(/(@media screen \{\s*){10}\.l10-b \{/);
+		expect(css.match(/\.root\s*\{/g)).toHaveLength(1);
+		// The minifier merges rules with one body into a selector list.
+		expect(css.match(/\.l1-a\s*[,{]/g)).toHaveLength(1);
+		expect(css).toMatch(/\.l10-a\s*[,{]/);
+		expect(css).toMatch(/\.l10-b\s*\{/);
+		expect(css).toMatch(/(@media screen\s*\{\s*){10}(?:\.l10-a,)?\.l10-b\s*\{/);
 	});
 };

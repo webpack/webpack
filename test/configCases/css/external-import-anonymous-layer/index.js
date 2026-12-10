@@ -3,10 +3,19 @@ import "./style.css";
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
+/**
+ * The minifier drops the quotes of a `url()`; put them back to match either way.
+ * @param {string} css CSS text
+ * @returns {string} CSS text with every `url()` quoted
+ */
+const quoteUrls = (css) => css.replace(/url\(([^"')\s]+)\)/g, 'url("$1")');
+
 const readCss = (name) =>
-	fs
-		.readFileSync(path.join(__dirname, `${name}.css`), "utf-8")
-		.replace(/\/\*[^]*?\*\//g, "");
+	quoteUrls(
+		fs
+			.readFileSync(path.join(__dirname, `${name}.css`), "utf-8")
+			.replace(/\/\*[^]*?\*\//g, "")
+	);
 
 const name = path.basename(__filename, ".js");
 

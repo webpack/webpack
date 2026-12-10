@@ -29,12 +29,12 @@ it("drops CSS from a side-effect-only import through a sideEffects:false package
 	const fs = __non_webpack_require__("fs");
 	const path = __non_webpack_require__("path");
 	const css = fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
-	expect(css).not.toMatch(/rebeccapurple/);
+	expect(css).not.toMatch(/rebeccapurple|#639(?![\da-f])/i);
 });
 
 it("emits CSS imported through a sideEffects:true package", () => {
 	const fs = __non_webpack_require__("fs");
 	const path = __non_webpack_require__("path");
 	const css = fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
-	expect(css).toMatch(/papayawhip/);
+	expect(css).toMatch(/papayawhip|#ffefd5/);
 });

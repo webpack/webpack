@@ -36,7 +36,11 @@ class NameOtherChunkPlugin {
 					/** @type {string} */ (compilation.options.output.filename),
 					{ chunk: other, contentHashType: "javascript" }
 				);
-				return new ConcatSource(source, `\n// other: "./${file}"\n`);
+				// a statement, not a comment, so a minimized build keeps it
+				return new ConcatSource(
+					source,
+					`\nglobalThis.otherChunk = "./${file}";\n`
+				);
 			});
 		});
 	}

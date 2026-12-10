@@ -11,5 +11,15 @@ it("should re-emit only the asset whose chunk changed", () => {
 		path.join(STATS_JSON.outputPath, "bundle.js"),
 		"utf8"
 	);
-	expect(bundle.split("\n")[0]).toBe("/*! banner is a string */");
+	if (process.env.WEBPACK_TEST_MINIMIZE) {
+		// a minimized build extracts the banner, a `/*!` comment, beside the bundle
+		const license = fs.readFileSync(
+			path.join(STATS_JSON.outputPath, "bundle.js.LICENSE.txt"),
+			"utf8"
+		);
+		expect(license).toContain("/*! banner is a string */");
+		expect(bundle).toContain("bundle.js.LICENSE.txt");
+	} else {
+		expect(bundle.split("\n")[0]).toBe("/*! banner is a string */");
+	}
 });

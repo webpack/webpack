@@ -25,9 +25,7 @@ it("should refresh the node SSR style registry on CSS hot update", (done) => {
 						// node: the re-emitted CSS file is read back into the SSR registry
 						const registry = collectedCss();
 						expect(registry).toBeTruthy();
-						expect(Object.values(registry).join("\n")).toContain(
-							"color: green"
-						);
+						expect(Object.values(registry).join("\n")).toMatch(/color:\s*green\b/);
 					}
 					done();
 				})

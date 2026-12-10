@@ -18,10 +18,13 @@ for (const [name, load] of [
 it("should follow new URL() of a deleted and restored module", () => {
 	expect(require("./url-entry").a).toBe(1);
 	const source = __non_webpack_require__("fs").readFileSync(__filename, "utf-8");
-	// two targets, so only the count of inactive ones tells the steps apart
-	expect(source.includes(["Cannot find module", "'./url-dep.js'"].join(" "))).toBe(
-		WATCH_STEP === "1" || WATCH_STEP === "2"
-	);
+	// two targets, so only the count of inactive ones tells the steps apart; a
+	// minimized build drops the unused `f` holding the error of a missing one
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(source.includes(["Cannot find module", "'./url-dep.js'"].join(" "))).toBe(
+			WATCH_STEP === "1" || WATCH_STEP === "2"
+		);
+	}
 });
 
 it("should follow new URL() targets that swap which one is missing", () => {
@@ -36,8 +39,11 @@ it("should follow new URL() targets that swap which one is missing", () => {
 	const swapped = WATCH_STEP === "1" || WATCH_STEP === "2";
 	const both = WATCH_STEP === "3";
 	// a and b have module ids (other.js uses them), swap-unnamed's c and d none
-	expect(missing("swap-a.js")).toBe(swapped);
-	expect(missing("swap-b.js")).toBe(!swapped && !both);
-	expect(missing("swap-c.js")).toBe(swapped);
-	expect(missing("swap-d.js")).toBe(!swapped && !both);
+	// a minimized build drops the unused `f` holding the errors of missing ones
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(missing("swap-a.js")).toBe(swapped);
+		expect(missing("swap-b.js")).toBe(!swapped && !both);
+		expect(missing("swap-c.js")).toBe(swapped);
+		expect(missing("swap-d.js")).toBe(!swapped && !both);
+	}
 });

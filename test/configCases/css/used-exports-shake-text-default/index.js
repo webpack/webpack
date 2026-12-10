@@ -1,5 +1,8 @@
 import text from "./text-shake.module.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 /**
  * @param {string} js bundle source
  * @returns {string} generated code for the text CSS module
@@ -25,6 +28,14 @@ it("should not emit unused named exports for default-only text import", () => {
 		path.join(__dirname, `bundle${__STATS_I__}.js`),
 		"utf-8"
 	);
+
+	if (MINIMIZE) {
+		// Minified, the module comments are gone and the keys lose their quotes.
+		expect(js).toMatch(
+			/"\.\/text-shake\.module\.css"\([^)]*\)\{[^{]*?exports=\{default:"(?:[^"\\]|\\.)*"\}/
+		);
+		return;
+	}
 
 	const shown = "sh" + "own";
 	const hidden = "hi" + "dden";

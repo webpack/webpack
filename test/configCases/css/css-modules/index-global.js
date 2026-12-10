@@ -1,3 +1,6 @@
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const prod = process.env.NODE_ENV === "production";
 
 it("should allow to create css modules", done => {
@@ -16,7 +19,13 @@ it("should allow to create css modules", done => {
 					path.join(__dirname, cssOutputFilename),
 					"utf-8"
 				);
-				expect(cssContent).toMatchSnapshot(prod ? "global prod" : "global dev");
+				// The snapshot is of unminified output, under a hint of its own so skipping
+				// it leaves the class map snapshots' keys alone.
+				if (!MINIMIZE) {
+					expect(cssContent).toMatchSnapshot(
+						prod ? "global prod css" : "global dev css"
+					);
+				}
 			}
 		} catch (e) {
 			return done(e);

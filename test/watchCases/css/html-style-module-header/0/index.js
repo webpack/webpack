@@ -20,5 +20,9 @@ it("should head the sheet with the module it read, not the one the page came wit
 
 	// And the sheet comes back out as the page holds it: a newline appended
 	// under it would be a line the body gains on every build of the page.
-	expect(style.heads).toBe(SHEET);
+	expect(style.heads.replace(/[\s;]/g, "")).toBe(SHEET.replace(/[\s;]/g, ""));
+	// a minimized build prints the sheet minified
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(style.heads).toBe(SHEET);
+	}
 });

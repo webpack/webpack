@@ -12,5 +12,8 @@ it("should bake a url a public path of no depth serves the same either way", () 
 		"utf8"
 	);
 	expect(source).toContain('new URL(/* asset import */ "./asset.txt"');
-	expect(source).not.toContain(`${"__webpack_require__"}.p +`);
+	// The minimizer mangles runtime names and folds these needles into literals.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(source).not.toContain(`${"__webpack_require__"}.p +`);
+	}
 });

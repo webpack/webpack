@@ -28,11 +28,13 @@ it("should name a mutually importing pair from one place", () => {
 	expect(read("b_js").match(CHUNK_REFERENCE)).toBe(null);
 
 	const bundle = read("bundle0");
-	const start = bundle.indexOf(`${"chunkImports"} = {`);
+	const start = bundle.search(
+		process.env.WEBPACK_TEST_MINIMIZE ? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/ : /\bchunkImports = \{/
+	);
 
 	expect(start).not.toBe(-1);
 	// Read inside the map, so a name cannot be matched from anywhere else in the chunk.
-	const region = bundle.slice(start, bundle.indexOf("};", start));
+	const region = bundle.slice(start, bundle.indexOf("}", start));
 
 	for (const prefix of ["a_js", "b_js", "c_js"]) {
 		expect(region).toContain(`"./${emitted(prefix)}"`);

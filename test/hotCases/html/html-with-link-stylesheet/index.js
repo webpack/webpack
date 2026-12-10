@@ -9,7 +9,7 @@ it("should hot-update an HTML module with a <link rel=stylesheet> reference", (d
 	// the HTML string.
 	expect(html).toContain("link stylesheet v1");
 	expect(html).not.toContain("./style.css");
-	expect(html).toMatch(/<link[^>]+rel="stylesheet"[^>]+href="[^"]+\.css"/);
+	expect(html).toMatch(/<link[^>]+rel="?stylesheet"?[^>]+href="?[^"\s>]+\.css"?/);
 
 	NEXT(
 		require("../../update")(done, true, () => {
@@ -19,7 +19,7 @@ it("should hot-update an HTML module with a <link rel=stylesheet> reference", (d
 			const updated = require("./page.html");
 			expect(updated).toContain("link stylesheet v2");
 			expect(updated).not.toContain("link stylesheet v1");
-			expect(updated).toMatch(/<link[^>]+rel="stylesheet"[^>]+href="[^"]+\.css"/);
+			expect(updated).toMatch(/<link[^>]+rel="?stylesheet"?[^>]+href="?[^"\s>]+\.css"?/);
 			done();
 		})
 	);

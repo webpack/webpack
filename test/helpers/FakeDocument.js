@@ -4,6 +4,9 @@ const fs = require("fs");
 const path = require("path");
 const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 
+// A minifier drops the quotes around a url where it can.
+const IMPORT_URL = /@import url\((["']?)([^"')]+)\1\);/g;
+
 /** @import { MutableToken } from "../../lib/css/syntax-tokenizer.js" */
 /** @import syntax from "../../lib/html/syntax.js" */
 /** @typedef {(property: string) => string | undefined} GetPropertyValue */
@@ -235,7 +238,10 @@ class FakeDocument {
 		for (const link of links) {
 			if (!link.sheet) continue;
 			for (const rule of link.sheet.cssRules) {
-				if (rule.selectorText === element._type) {
+				if (
+					rule.selectorText !== undefined &&
+					rule.selectorText.split(",").some((s) => s.trim() === element._type)
+				) {
 					Object.assign(style, rule.style);
 				}
 			}
@@ -652,7 +658,7 @@ class FakeSheet {
 			"utf8"
 		);
 
-		css = css.replace(/@import url\("([^"]+)"\);/g, (match, url) => {
+		css = css.replace(IMPORT_URL, (match, quote, url) => {
 			if (!/^https:\/\/test\.cases\/path\//.test(url)) {
 				return `@import url("${url}");`;
 			}
@@ -710,7 +716,7 @@ class FakeSheet {
 		css = css
 			// Remove comments
 			.replace(/\/\*[\s\S]*?\*\//g, "")
-			.replace(/@import url\("([^"]+)"\);/g, (match, url) => {
+			.replace(IMPORT_URL, (match, quote, url) => {
 				if (!/^https:\/\/test\.cases\/path\//.test(url)) {
 					return url;
 				}

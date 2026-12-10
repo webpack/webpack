@@ -9,7 +9,12 @@ it("should spell the one base the shared runtime actually sets", () => {
 
 	const dir = __STATS__.outputPath;
 	const read = (name) => fs.readFileSync(path.join(dir, name), "utf8");
-	expect(read("side.mjs")).toContain('"https://first.example/asset.txt"');
+	expect(read("side.mjs")).toMatch(
+		/new URL\((?:\/\* asset import \*\/ )?["'`]https:\/\/first\.example\/asset\.txt["'`]/
+	);
 	// Nothing reads the base any more, so the runtime module that set it is gone.
-	expect(read("runtime.mjs")).not.toContain(`${"__webpack_require__"}.b =`);
+	// The minimizer mangles runtime names and folds these needles into literals.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(read("runtime.mjs")).not.toContain(`${"__webpack_require__"}.b =`);
+	}
 });

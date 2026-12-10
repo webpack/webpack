@@ -25,10 +25,21 @@ it("should bake both stylesheet urls into the runtime chunk", () => {
 		).name;
 	const source = fs.readFileSync(path.join(dir, runtime), "utf8");
 
-	const map = /cssUrls = \{[^}]*\}/.exec(source);
+	// The minimizer renames the map and may requote, so it is found by its first
+	// `id: () => new URL(` entry there.
+	const map = (
+		process.env.WEBPACK_TEST_MINIMIZE
+			? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>new URL\([^}]*\}/
+			: /cssUrls = \{[^}]*\}/
+	).exec(source);
+	const quoted = (name) =>
+		new RegExp(`["'\`]\\./${name.replace(/\./g, "\\.")}["'\`]`);
 	expect(map).not.toBe(null);
-	expect(map[0]).toContain(`"./${css("lazy_css.")}"`);
-	expect(map[0]).toContain(`"./${css("main.")}"`);
+	expect(map[0]).toMatch(quoted(css("lazy_css.")));
+	expect(map[0]).toMatch(quoted(css("main.")));
 	// Nothing reads the id-keyed lookup any more, so it does not ship.
-	expect(source).not.toContain(`${"__webpack_require__"}.k(`);
+	// The minimizer mangles runtime names and folds these needles into literals.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(source).not.toContain(`${"__webpack_require__"}.k(`);
+	}
 });

@@ -11,6 +11,6 @@ it("should not ship the global polyfill without chunk loading", () => {
 		path.join(outputPath, "no-loading/main.mjs"),
 		"utf-8"
 	);
-	expect(source).not.toContain(GLOBAL_MODULE);
-	expect(source).not.toContain(GLOBAL_HELPER);
+	expect(source).not.toMatch(GLOBAL_MODULE);
+	expect(source).not.toMatch(GLOBAL_HELPER);
 });

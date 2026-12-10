@@ -25,13 +25,19 @@ it("should keep every form of exported binding live across a hot update", (done)
 		]);
 		expect([library.left, library.right]).toEqual(["L", "R"]);
 		expect([library.looped, library.each, library.start]).toEqual([2, "b", 7]);
+		const { Shape } = library;
 		library.swap();
 		expect([library.plain, library.left, library.right]).toEqual([
 			"set",
 			"R",
 			"L"
 		]);
-		expect(library.Shape.name).toBe("Square");
+		const Square = library.Shape;
+		expect(Square).not.toBe(Shape);
+		// a minimized build mangles class names
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(Square.name).toBe("Square");
+		}
 		expect(library.Url).toBe(URL);
 		expect(library.stale).toBe("set");
 		NEXT(
@@ -47,7 +53,10 @@ it("should keep every form of exported binding live across a hot update", (done)
 					"c",
 					8
 				]);
-				expect(library.Shape.name).toBe("Shape");
+				expect([Shape, Square]).not.toContain(library.Shape);
+				if (!process.env.WEBPACK_TEST_MINIMIZE) {
+					expect(library.Shape.name).toBe("Shape");
+				}
 				expect(library.stale).toBe(undefined);
 				done();
 			})

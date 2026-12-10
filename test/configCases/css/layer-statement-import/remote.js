@@ -10,7 +10,7 @@ const css = fs
 
 it("should write a layer statement ahead of the remote import it precedes", () => {
 	expect(css).toMatch(
-		/^@layer r1, r2;\s*@import url\("https:\/\/example\.com\/remote\.css"\);/
+		/^@layer r1,\s*r2;\s*@import url\("?https:\/\/example\.com\/remote\.css"?\);/
 	);
 	expect(css.lastIndexOf("@import")).toBeLessThan(css.indexOf("{"));
 });

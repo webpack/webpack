@@ -59,6 +59,64 @@ Object {
 `;
 
 exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: dev 2`] = `
+Object {
+  "UsedClassName": "my-app-identifiers_module_css-UsedClassName",
+  "VARS": "--my-app-style_module_css-LOCAL-COLOR my-app-style_module_css-VARS undefined my-app-style_module_css-globalVarsUpperCase",
+  "__webpack_modules__": 6,
+  "animation": "my-app-style_module_css-animation",
+  "animationName": "my-app-style_module_css-animationName",
+  "class": "my-app-style_module_css-class",
+  "classInContainer": "my-app-style_module_css-class-in-container",
+  "classLocalScope": "my-app-style_module_css-class-local-scope",
+  "classNameAfterBrokenKeyframes": "my-app-style_module_css-class-name-after-broken-keyframes",
+  "cssModuleWithCustomFileExtension": "my-app-style_module_my-css-myCssClass",
+  "currentWmultiParams": "my-app-style_module_css-local12",
+  "deepClassInContainer": "my-app-style_module_css-deep-class-in-container",
+  "displayFlexInSupportsInMediaUpperCase": "my-app-style_module_css-displayFlexInSupportsInMediaUpperCase",
+  "exportLocalVarsShouldCleanup": "false false",
+  "exportName": "my-app-style_module_css-exportName my-app-classes_modules_css-className beforeName my-app-style_module_css-className my-app-style_module_css-classNameLocal importName secondImport my-app-classes_modules_css-otherClassName my-app-classes_modules_css-otherClassNameToo my-app-style_module_css-classNameLocal my-app-style_module_css-classNameLocal my-app-style_module_css-classNameLocalOther my-app-style_module_css-classNameLocal my-app-style_module_css-classNameLocalOther className className classNameOther className classNameOther my-app-classes_modules_css-className my-app-classes_modules_css-className my-app-classes_modules_css-otherClassName my-app-classes_modules_css-className my-app-classes_modules_css-otherClassName",
+  "exportNameMixedLocalGlobalFunctions": "my-app-style_module_css-exportNameMixedLocalGlobalFunctions my-app-style_module_css-local-class-name global-class-name my-app-style_module_css-other-local-class-name",
+  "exportNameOtherFromKeyword": "my-app-style_module_css-exportNameOtherFromKeyword my-app-style_module_css-from",
+  "exportNameOtherFromKeywordWithFrom1": "my-app-style_module_css-exportNameOtherFromKeywordWithFrom1 from",
+  "exportNameOtherFromKeywordWithFrom2": "my-app-style_module_css-exportNameOtherFromKeywordWithFrom2 my-app-classes_modules_css-from",
+  "exportNameOtherNoSpaces": "my-app-style_module_css-exportNameOtherNoSpaces my-app-classes_modules_css-className beforeName my-app-style_module_css-className",
+  "exportNameWeirdCharacters": "my-app-style_module_css-exportNameWeirdCharacters my-app-classes_modules_css-a my-app-classes_modules_css--b my-app-classes_modules_css-b- my-app-classes_modules_css---c my-app-classes_modules_css-c-- my-app-classes_modules_css-_d my-app-classes_modules_css-d%",
+  "futureWmultiParams": "my-app-style_module_css-local14",
+  "global": undefined,
+  "hasWmultiParams": "my-app-style_module_css-local11",
+  "ident": "my-app-style_module_css-ident",
+  "inLocalGlobalScope": "my-app-style_module_css-in-local-global-scope",
+  "inSupportScope": "my-app-style_module_css-inSupportScope",
+  "isWmultiParams": "my-app-style_module_css-local8",
+  "keyframes": "my-app-style_module_css-localkeyframes",
+  "keyframesUPPERCASE": "my-app-style_module_css-localkeyframesUPPERCASE",
+  "local": "my-app-style_module_css-local1 my-app-style_module_css-local2 my-app-style_module_css-local3 my-app-style_module_css-local4",
+  "local2": "my-app-style_module_css-local5 my-app-style_module_css-local6",
+  "localkeyframes2UPPPERCASE": "my-app-style_module_css-localkeyframes2UPPPERCASE",
+  "matchesWmultiParams": "my-app-style_module_css-local9",
+  "media": "my-app-style_module_css-wideScreenClass",
+  "mediaInSupports": "my-app-style_module_css-displayFlexInMediaInSupports",
+  "mediaWithOperator": "my-app-style_module_css-narrowScreenClass",
+  "mozAnimationName": "my-app-style_module_css-mozAnimationName",
+  "mozAnyWmultiParams": "my-app-style_module_css-local15",
+  "myColor": "--my-app-style_module_css-my-color",
+  "nested": "my-app-style_module_css-nested1 undefined my-app-style_module_css-nested3",
+  "notAValidCssModuleExtension": true,
+  "notWmultiParams": "my-app-style_module_css-local7",
+  "paddingLg": "my-app-style_module_css-padding-lg",
+  "paddingSm": "my-app-style_module_css-padding-sm",
+  "pastWmultiParams": "my-app-style_module_css-local13",
+  "supports": "my-app-style_module_css-displayGridInSupports",
+  "supportsInMedia": "my-app-style_module_css-displayFlexInSupportsInMedia",
+  "supportsWithOperator": "my-app-style_module_css-floatRightInNegativeSupports",
+  "textColor": "--my-app-style_module_css-text-color",
+  "vars": "--my-app-style_module_css-local-color my-app-style_module_css-vars undefined my-app-style_module_css-globalVars",
+  "webkitAnyWmultiParams": "my-app-style_module_css-local16",
+  "whereWmultiParams": "my-app-style_module_css-local10",
+}
+`;
+
+exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: dev css 1`] = `
 "/*!*******************************!*\\\\
   !*** css ./colors.module.css ***!
   \\\\*******************************/
@@ -2811,64 +2869,6 @@ p:not(#my-app-style_module_css-main-paragraph) {
 /*# sourceMappingURL=use-style_js.bundle0.css.map*/"
 `;
 
-exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: dev 3`] = `
-Object {
-  "UsedClassName": "my-app-identifiers_module_css-UsedClassName",
-  "VARS": "--my-app-style_module_css-LOCAL-COLOR my-app-style_module_css-VARS undefined my-app-style_module_css-globalVarsUpperCase",
-  "__webpack_modules__": 6,
-  "animation": "my-app-style_module_css-animation",
-  "animationName": "my-app-style_module_css-animationName",
-  "class": "my-app-style_module_css-class",
-  "classInContainer": "my-app-style_module_css-class-in-container",
-  "classLocalScope": "my-app-style_module_css-class-local-scope",
-  "classNameAfterBrokenKeyframes": "my-app-style_module_css-class-name-after-broken-keyframes",
-  "cssModuleWithCustomFileExtension": "my-app-style_module_my-css-myCssClass",
-  "currentWmultiParams": "my-app-style_module_css-local12",
-  "deepClassInContainer": "my-app-style_module_css-deep-class-in-container",
-  "displayFlexInSupportsInMediaUpperCase": "my-app-style_module_css-displayFlexInSupportsInMediaUpperCase",
-  "exportLocalVarsShouldCleanup": "false false",
-  "exportName": "my-app-style_module_css-exportName my-app-classes_modules_css-className beforeName my-app-style_module_css-className my-app-style_module_css-classNameLocal importName secondImport my-app-classes_modules_css-otherClassName my-app-classes_modules_css-otherClassNameToo my-app-style_module_css-classNameLocal my-app-style_module_css-classNameLocal my-app-style_module_css-classNameLocalOther my-app-style_module_css-classNameLocal my-app-style_module_css-classNameLocalOther className className classNameOther className classNameOther my-app-classes_modules_css-className my-app-classes_modules_css-className my-app-classes_modules_css-otherClassName my-app-classes_modules_css-className my-app-classes_modules_css-otherClassName",
-  "exportNameMixedLocalGlobalFunctions": "my-app-style_module_css-exportNameMixedLocalGlobalFunctions my-app-style_module_css-local-class-name global-class-name my-app-style_module_css-other-local-class-name",
-  "exportNameOtherFromKeyword": "my-app-style_module_css-exportNameOtherFromKeyword my-app-style_module_css-from",
-  "exportNameOtherFromKeywordWithFrom1": "my-app-style_module_css-exportNameOtherFromKeywordWithFrom1 from",
-  "exportNameOtherFromKeywordWithFrom2": "my-app-style_module_css-exportNameOtherFromKeywordWithFrom2 my-app-classes_modules_css-from",
-  "exportNameOtherNoSpaces": "my-app-style_module_css-exportNameOtherNoSpaces my-app-classes_modules_css-className beforeName my-app-style_module_css-className",
-  "exportNameWeirdCharacters": "my-app-style_module_css-exportNameWeirdCharacters my-app-classes_modules_css-a my-app-classes_modules_css--b my-app-classes_modules_css-b- my-app-classes_modules_css---c my-app-classes_modules_css-c-- my-app-classes_modules_css-_d my-app-classes_modules_css-d%",
-  "futureWmultiParams": "my-app-style_module_css-local14",
-  "global": undefined,
-  "hasWmultiParams": "my-app-style_module_css-local11",
-  "ident": "my-app-style_module_css-ident",
-  "inLocalGlobalScope": "my-app-style_module_css-in-local-global-scope",
-  "inSupportScope": "my-app-style_module_css-inSupportScope",
-  "isWmultiParams": "my-app-style_module_css-local8",
-  "keyframes": "my-app-style_module_css-localkeyframes",
-  "keyframesUPPERCASE": "my-app-style_module_css-localkeyframesUPPERCASE",
-  "local": "my-app-style_module_css-local1 my-app-style_module_css-local2 my-app-style_module_css-local3 my-app-style_module_css-local4",
-  "local2": "my-app-style_module_css-local5 my-app-style_module_css-local6",
-  "localkeyframes2UPPPERCASE": "my-app-style_module_css-localkeyframes2UPPPERCASE",
-  "matchesWmultiParams": "my-app-style_module_css-local9",
-  "media": "my-app-style_module_css-wideScreenClass",
-  "mediaInSupports": "my-app-style_module_css-displayFlexInMediaInSupports",
-  "mediaWithOperator": "my-app-style_module_css-narrowScreenClass",
-  "mozAnimationName": "my-app-style_module_css-mozAnimationName",
-  "mozAnyWmultiParams": "my-app-style_module_css-local15",
-  "myColor": "--my-app-style_module_css-my-color",
-  "nested": "my-app-style_module_css-nested1 undefined my-app-style_module_css-nested3",
-  "notAValidCssModuleExtension": true,
-  "notWmultiParams": "my-app-style_module_css-local7",
-  "paddingLg": "my-app-style_module_css-padding-lg",
-  "paddingSm": "my-app-style_module_css-padding-sm",
-  "pastWmultiParams": "my-app-style_module_css-local13",
-  "supports": "my-app-style_module_css-displayGridInSupports",
-  "supportsInMedia": "my-app-style_module_css-displayFlexInSupportsInMedia",
-  "supportsWithOperator": "my-app-style_module_css-floatRightInNegativeSupports",
-  "textColor": "--my-app-style_module_css-text-color",
-  "vars": "--my-app-style_module_css-local-color my-app-style_module_css-vars undefined my-app-style_module_css-globalVars",
-  "webkitAnyWmultiParams": "my-app-style_module_css-local16",
-  "whereWmultiParams": "my-app-style_module_css-local10",
-}
-`;
-
 exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: global dev 1`] = `
 Object {
   "active": "my-app-style_module_css-active",
@@ -2917,7 +2917,7 @@ Object {
 }
 `;
 
-exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: global dev 2`] = `
+exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: global dev css 1`] = `
 "/*!*******************************!*\\\\
   !*** css ./colors.module.css ***!
   \\\\*******************************/
@@ -5649,7 +5649,7 @@ Object {
 }
 `;
 
-exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: global prod 2`] = `
+exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: global prod css 1`] = `
 "/*!*******************************!*\\\\
   !*** css ./colors.module.css ***!
   \\\\*******************************/
@@ -8391,6 +8391,64 @@ Object {
 `;
 
 exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: prod 2`] = `
+Object {
+  "UsedClassName": "_7t7sag",
+  "VARS": "--vZ1yis ZREh1J undefined BOGpjq",
+  "__webpack_modules__": 2,
+  "animation": "I7H8FK",
+  "animationName": "bvLAsC",
+  "class": "Vx2ADA",
+  "classInContainer": "_73-7in",
+  "classLocalScope": "XlQsKD",
+  "classNameAfterBrokenKeyframes": "l-59kN",
+  "cssModuleWithCustomFileExtension": "Kp-Qk2",
+  "currentWmultiParams": "RwyLnw",
+  "deepClassInContainer": "cVCisO",
+  "displayFlexInSupportsInMediaUpperCase": "xtny9t",
+  "exportLocalVarsShouldCleanup": "false false",
+  "exportName": "_276lNI qoIJa_ beforeName A8YDR8 _0xrNKu importName secondImport u-Iyhp eHk-1R _0xrNKu _0xrNKu RYh5jd _0xrNKu RYh5jd className className classNameOther className classNameOther qoIJa_ qoIJa_ u-Iyhp qoIJa_ u-Iyhp",
+  "exportNameMixedLocalGlobalFunctions": "V0CwQl -bicf2 global-class-name hsBq9m",
+  "exportNameOtherFromKeyword": "SVt4hC xjD3LP",
+  "exportNameOtherFromKeywordWithFrom1": "y7Ml6Q from",
+  "exportNameOtherFromKeywordWithFrom2": "Ns9ysL FVDuEC",
+  "exportNameOtherNoSpaces": "atrg9z qoIJa_ beforeName A8YDR8",
+  "exportNameWeirdCharacters": "i-n39D Ohvj7e XEiQF- dsEYX4 _2sUimK Jsveeg q8W_qY Vfq5Q9",
+  "futureWmultiParams": "dUydqb",
+  "global": undefined,
+  "hasWmultiParams": "ZU5UXg",
+  "ident": "_9V9u7I",
+  "inLocalGlobalScope": "MoUXzC",
+  "inSupportScope": "cFKjtQ",
+  "isWmultiParams": "n_QmMs",
+  "keyframes": "_5UlNeX",
+  "keyframesUPPERCASE": "i6YAqp",
+  "local": "ejgZjv oNuIA5 Zi-p0y HEwyXh",
+  "local2": "P7cOan qIVXrl",
+  "localkeyframes2UPPPERCASE": "qQhAdK",
+  "matchesWmultiParams": "lQoz4m",
+  "media": "n5pxIL",
+  "mediaInSupports": "xwpz-g",
+  "mediaWithOperator": "geZgE8",
+  "mozAnimationName": "PrCJhD",
+  "mozAnyWmultiParams": "r8_i3a",
+  "myColor": "--_14zVD_",
+  "nested": "kbu2T9 undefined znU9p0",
+  "notAValidCssModuleExtension": true,
+  "notWmultiParams": "_2oRg10",
+  "paddingLg": "_4VO-a4",
+  "paddingSm": "_9lyW8s",
+  "pastWmultiParams": "yO1Vkb",
+  "supports": "WqxrhC",
+  "supportsInMedia": "vLQT6D",
+  "supportsWithOperator": "x_zgIp",
+  "textColor": "--pQy7h-",
+  "vars": "--QrLdlL g-7LxA undefined OnsqKz",
+  "webkitAnyWmultiParams": "QlaHVq",
+  "whereWmultiParams": "YmjIRz",
+}
+`;
+
+exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: prod css 1`] = `
 "/*!*******************************!*\\\\
   !*** css ./colors.module.css ***!
   \\\\*******************************/
@@ -11140,64 +11198,6 @@ p:not(#dBVRDQ) {
 }
 
 "
-`;
-
-exports[`ConfigTestCases css css-modules exported tests should allow to create css modules: prod 3`] = `
-Object {
-  "UsedClassName": "_7t7sag",
-  "VARS": "--vZ1yis ZREh1J undefined BOGpjq",
-  "__webpack_modules__": 2,
-  "animation": "I7H8FK",
-  "animationName": "bvLAsC",
-  "class": "Vx2ADA",
-  "classInContainer": "_73-7in",
-  "classLocalScope": "XlQsKD",
-  "classNameAfterBrokenKeyframes": "l-59kN",
-  "cssModuleWithCustomFileExtension": "Kp-Qk2",
-  "currentWmultiParams": "RwyLnw",
-  "deepClassInContainer": "cVCisO",
-  "displayFlexInSupportsInMediaUpperCase": "xtny9t",
-  "exportLocalVarsShouldCleanup": "false false",
-  "exportName": "_276lNI qoIJa_ beforeName A8YDR8 _0xrNKu importName secondImport u-Iyhp eHk-1R _0xrNKu _0xrNKu RYh5jd _0xrNKu RYh5jd className className classNameOther className classNameOther qoIJa_ qoIJa_ u-Iyhp qoIJa_ u-Iyhp",
-  "exportNameMixedLocalGlobalFunctions": "V0CwQl -bicf2 global-class-name hsBq9m",
-  "exportNameOtherFromKeyword": "SVt4hC xjD3LP",
-  "exportNameOtherFromKeywordWithFrom1": "y7Ml6Q from",
-  "exportNameOtherFromKeywordWithFrom2": "Ns9ysL FVDuEC",
-  "exportNameOtherNoSpaces": "atrg9z qoIJa_ beforeName A8YDR8",
-  "exportNameWeirdCharacters": "i-n39D Ohvj7e XEiQF- dsEYX4 _2sUimK Jsveeg q8W_qY Vfq5Q9",
-  "futureWmultiParams": "dUydqb",
-  "global": undefined,
-  "hasWmultiParams": "ZU5UXg",
-  "ident": "_9V9u7I",
-  "inLocalGlobalScope": "MoUXzC",
-  "inSupportScope": "cFKjtQ",
-  "isWmultiParams": "n_QmMs",
-  "keyframes": "_5UlNeX",
-  "keyframesUPPERCASE": "i6YAqp",
-  "local": "ejgZjv oNuIA5 Zi-p0y HEwyXh",
-  "local2": "P7cOan qIVXrl",
-  "localkeyframes2UPPPERCASE": "qQhAdK",
-  "matchesWmultiParams": "lQoz4m",
-  "media": "n5pxIL",
-  "mediaInSupports": "xwpz-g",
-  "mediaWithOperator": "geZgE8",
-  "mozAnimationName": "PrCJhD",
-  "mozAnyWmultiParams": "r8_i3a",
-  "myColor": "--_14zVD_",
-  "nested": "kbu2T9 undefined znU9p0",
-  "notAValidCssModuleExtension": true,
-  "notWmultiParams": "_2oRg10",
-  "paddingLg": "_4VO-a4",
-  "paddingSm": "_9lyW8s",
-  "pastWmultiParams": "yO1Vkb",
-  "supports": "WqxrhC",
-  "supportsInMedia": "vLQT6D",
-  "supportsWithOperator": "x_zgIp",
-  "textColor": "--pQy7h-",
-  "vars": "--QrLdlL g-7LxA undefined OnsqKz",
-  "webkitAnyWmultiParams": "QlaHVq",
-  "whereWmultiParams": "YmjIRz",
-}
 `;
 
 exports[`ConfigTestCases css css-modules exported tests should allow to disable options: options classes 1`] = `

@@ -16,5 +16,8 @@ it("should keep the base protocol-relative and let the load settle it", () => {
 	);
 	expect(source).toContain('"//cdn.example/asset.txt"');
 	// Nothing reads the base any more, so the runtime module that set it is gone.
-	expect(source).not.toContain(`${"__webpack_require__"}.b =`);
+	// The minimizer mangles runtime names and folds these needles into literals.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(source).not.toContain(`${"__webpack_require__"}.b =`);
+	}
 });
