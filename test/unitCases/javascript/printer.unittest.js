@@ -5441,8 +5441,13 @@ describe("one-pass minify of a deleted template", () => {
 		expect(code).toBe("`${a}`;");
 		expect(again).toBe(code);
 
+		/** @type {string[]} */
 		const hints = [];
 		const a = {
+			/**
+			 * @param {string} hint what the conversion asks for
+			 * @returns {string} an empty string
+			 */
 			[Symbol.toPrimitive](hint) {
 				hints.push(hint);
 				return "";
@@ -5457,6 +5462,10 @@ describe("one-pass minify of a deleted template", () => {
 
 	it("should preserve neighboring delete and template behavior", () => {
 		const options = { compress: {}, mangle: true };
+		/**
+		 * @param {string} source the code to minify
+		 * @returns {string} its minified code
+		 */
 		const minify = (source) => minifyOnePass(source, options).code;
 
 		expect(
