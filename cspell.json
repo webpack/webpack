@@ -364,6 +364,7 @@
     "noembed",
     "nohref",
     "noimport",
+    "noncharacter",
     "nonexistentfile",
     "nonrecursive",
     "nontrapping",
