@@ -102,6 +102,8 @@ Rules from the map that apply everywhere:
 
 > [!REQUIRED] > **Never hand-edit what `yarn fix:special` generates**, even when it also reformats files you didn't touch. That churn means your toolchain resolved differently from CI's: commit only your own hunks, then **verify them against the generator** (re-run and diff), never hand-write what you think it would emit. A hand-written JSDoc block missing the `@since` line the schema's `added` keyword produces, or a `types.d.ts` member the JSDoc implies, fails `lint` with only `… need to be updated`.
 
+**A new user-facing feature goes into `README.md` in the same PR**: a row in its [Features](./README.md#features) tables, and one in [Replaced by built-in features](./README.md#replaced-by-built-in-features) when it replaces a package. Leave out the experimental `syntax` facades and minifier functions.
+
 **A nested minifier gets the outer one's options.** When one language is minified inside another (CSS or SVG inside HTML, SVG inside CSS), pass the inner minifier every outer option it supports that affects its output, or the same code minifies differently inline and on its own.
 
 **Adding a dependency type or runtime requirement** wires three pieces together (a `makeSerializable` registration among them): read [docs/architecture.md](./docs/architecture.md#adding-a-dependency-type-or-runtime-requirement) first.
@@ -260,7 +262,8 @@ Read [docs/performance.md](./docs/performance.md) before claiming or measuring a
 - **Stack a PR on the open PR it depends on** (needs it or changes the same code): branch from that PR's branch and use it as the base; branch from `main` only when the two are unrelated and merge cleanly in either order. Two PRs each green against `main` can still turn `main` red together ([details](./docs/pull-requests.md#stacked-prs)).
 - **PR body**: paste the org template yourself with every section, bold labels spelled exactly and `n/a` where one doesn't apply, including **Use of AI** and a **What kind of change…** answer matching the branch prefix. Keep it brief; for a fix or improvement, show a real before/after (code, output, size, memory or CPU) under **Summary**.
 - **Subscribe to every PR you open**; unsubscribe once CI is green and every automated review is handled, or the requester says stop. A PR waiting only on human review needs no live session.
-- **Never post to GitHub on your own initiative**: comments, review replies, PR body edits after opening (except installing the template over an auto-created body), replies to bots other than CodeRabbit. Bring the finding and your draft reply into the session.
+- **Keep the PR title and body current, without asking**: when the work changes after opening, update them to match the diff.
+- **Never post to GitHub on your own initiative**: comments, review replies, replies to bots other than CodeRabbit. Bring the finding and your draft reply into the session.
 - **Resolve CodeRabbit threads yourself** ([how](./docs/pull-requests.md#after-opening-the-pr--wait-for-the-automated-reviews)).
 - **Don't rebase or merge the base branch into an open PR unasked.**
 - **A question is not a go-ahead**: asked what happened, why, or whether you changed something, answer and propose the change, then push only once the requester agrees, even to fix your own mistake. A request phrased as a question ("could you…?") is still a request.

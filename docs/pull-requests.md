@@ -204,6 +204,8 @@ Note: on Node.js 20 the new test is skipped, as its windows-1252 decoder reads b
 
 After every `git push` of a new branch, check whether a PR was auto-created (webpack has this webhook); if so, `update_pull_request` to install the full template: the auto-created body never matches.
 
+**Keep the title and body current, without asking.** When a push changes what the PR does (a section added or dropped, an approach changed, a review finding fixed), update the title and every affected section of the body (**Summary** above all) to describe the diff as it now stands, then say in the session what you changed. Describe the end state, not the history of commits.
+
 ## Watching a PR, and updating its branch
 
 > [!REQUIRED]
@@ -220,7 +222,7 @@ Don't, unasked, **rebase or merge the base branch into the PR**: maintainers usu
 
 > [!REQUIRED]
 
-**Never post to GitHub on your own initiative.** Pushing to your own branch is fine; publishing text others read is not: PR comments, review replies, issue comments, PR body edits after opening (except [installing the template](#after-push--verify-pr-body) over an auto-created body), and every reply to any bot. The one exception is CodeRabbit: resolve its threads yourself ([below](#after-opening-the-pr--wait-for-the-automated-reviews)).
+**Never post to GitHub on your own initiative.** Pushing to your own branch is fine; publishing text others read is not: PR comments, review replies, issue comments and every reply to any bot. Editing the PR's own title and body is not posting: [keep them current](#after-push--verify-pr-body). The one exception is CodeRabbit: resolve its threads yourself ([below](#after-opening-the-pr--wait-for-the-automated-reviews)).
 
 Reading is never banned. Bot noise may be skipped: status checks, a benchmark that swings on re-run, a coverage report still waiting on uploads, changeset/preview echoes; replying to those costs maintainers more attention than the finding.
 

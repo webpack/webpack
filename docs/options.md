@@ -17,7 +17,7 @@ Every option touches every layer, in order — skipping one silently breaks the 
    - `test/unitCases/Defaults.unittest.js` — **inline** snapshots of the whole resolved config (base defaults plus once per browserslist fixture), so an `output.environment` property adds a line to each. Runs in the `unit` flag, which no `configCases` or `basic` run reaches.
    - `test/unitCases/Validation.unittest.js` — **inline** snapshots quote the "these properties are valid" list, so a new `module.rules` property changes one. Runs in the `unit` matrix, not `basic`.
 
-Consider updating `examples/` and running `yarn build:examples` after adding or modifying options.
+Add a user-facing option to the [Features](../README.md#features) tables in `README.md`; an `experiments.*` option goes in its Experiments table. Consider updating `examples/` and running `yarn build:examples` after adding or modifying options.
 
 **`normalization.js`** canonicalizes the user's config shape (shorthand → full form); **`defaults.js`** fills values (often mode/target-dependent). Edit whichever matches.
 
