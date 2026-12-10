@@ -164,7 +164,7 @@ var log=[];function a(v){return{x:function(){return this},y:v}}function b(){log.
 ## prints {"mode":"minify","compress":{"defaults":false,"side_effects":true},"mangle":false,"format":{"preserve_annotations":true}}: code
 
 ```
-var log=[];function a(v){return{x:function(){return this},y:v}}function b(){return log.push("b"),2}function K(){}a(3),a(5).x();
+var log=[];function a(v){return{x:function(){return this},y:v}}function b(){log.push("b");return 2}function K(){}a(3);a(5).x();
 /*@__PURE__*/a(6).y;b();if(log.length>100)/*@__PURE__*/;
 /*! kept */var kept=/*@__PURE__*/a(10);console.log(log.join(),kept.y,b());
 ```
