@@ -579,6 +579,7 @@ const signaturesOf = (filename) => {
 		signatures: new Map(),
 		classes: new Map(),
 		parents: new Map(),
+		hosts: new Map(),
 		mutable: new Set()
 	};
 	if (reading.has(filename)) return facts.signatures;
@@ -604,8 +605,50 @@ const signaturesOf = (filename) => {
  * @property {Map<string, Signature>} signatures each top-level function's signature by name, a method's as `Class.method`
  * @property {Map<string, Map<string, string | null>>} classes each top-level class's fields and their types, its base's first, then in the order its constructor sets them, by class name
  * @property {Map<string, string>} parents each class that extends another, with the class it extends
+ * @property {Map<string, Map<string, HostMember>>} hosts each object type a host passes in, a `@typedef {object}`, with each property code reads, by type name
  * @property {Set<string>} mutable each binding declared `@mut`, by its `start:end` range
  */
+
+/**
+ * A property of an object a host passes in: a value, or a function it may leave out.
+ * @typedef {object} HostMember
+ * @property {string | null} type a value's type; `null` for a function
+ * @property {(string | null)[] | null} parameters a function's parameter types; `null` for a value
+ * @property {string | null} returns a function's return type
+ */
+
+/**
+ * @param {string} written a JSDoc function type, `(a: T, b?: U) => R`, perhaps in parentheses
+ * @returns {{ parameters: string[], returns: string } | null} its parameter and return types as written, `null` when it is no function type
+ */
+const functionType = (written) => {
+	const type = written.trim();
+	if (!type.startsWith("(")) return null;
+	let depth = 0;
+	let close = -1;
+	for (let i = 0; i < type.length; i++) {
+		if (type[i] === "(") {
+			depth++;
+		} else if (type[i] === ")" && --depth === 0) {
+			close = i;
+			break;
+		}
+	}
+	const rest = type.slice(close + 1).trim();
+	if (!rest.startsWith("=>")) {
+		return close === type.length - 1 ? functionType(type.slice(1, -1)) : null;
+	}
+	const inner = type.slice(1, close).trim();
+	return {
+		parameters:
+			inner === ""
+				? []
+				: typeArguments(inner).map((parameter) =>
+						parameter.replace(/^[A-Za-z_$][\w$]*\??\s*:\s*/, "")
+					),
+		returns: rest.slice(2).trim()
+	};
+};
 
 /**
  * @param {JavascriptPath} site the path
@@ -635,6 +678,34 @@ const checkNumbers = (code, filename, facts) => {
 	const classes = facts ? facts.classes : new Map();
 	/** @type {Map<string, string>} */
 	const parents = facts ? facts.parents : new Map();
+	/** @type {Map<string, Map<string, HostMember>>} */
+	const hosts = facts ? facts.hosts : new Map();
+	// Each `@typedef {object}`'s properties as written: an object a host passes in.
+	/** @type {Map<string, Map<string, string>>} */
+	const hostTypes = new Map();
+	for (const comment of comments) {
+		const text = code.slice(comment.start, comment.end);
+		const named = /@typedef\s*\{object\}\s*([A-Za-z_$][\w$]*)/.exec(text);
+		if (named === null) continue;
+		/** @type {Map<string, string>} */
+		const properties = new Map();
+		const tag = /@property\s*\{/g;
+		for (let found = tag.exec(text); found !== null; found = tag.exec(text)) {
+			let depth = 1;
+			let end = tag.lastIndex;
+			while (depth > 0 && end < text.length) {
+				if (text[end] === "{") depth++;
+				else if (text[end] === "}") depth--;
+				end++;
+			}
+			const name = /^\s*\[?([A-Za-z_$][\w$]*)/.exec(text.slice(end));
+			if (name !== null) {
+				properties.set(name[1], text.slice(tag.lastIndex, end - 1));
+			}
+		}
+		hostTypes.set(named[1], properties);
+		if (!hosts.has(named[1])) hosts.set(named[1], new Map());
+	}
 	// Classes first, so a JSDoc type can name one.
 	new JavascriptSourceProcessor()
 		.use({
@@ -694,7 +765,7 @@ const checkNumbers = (code, filename, facts) => {
 	const typeIn = (written) => {
 		if (written === null) return null;
 		const trimmed = written.trim();
-		if (classes.has(trimmed)) return trimmed;
+		if (classes.has(trimmed) || hostTypes.has(trimmed)) return trimmed;
 		// `T | undefined` of something owned: a pointer that may be null, Rust's `Option<Box<T>>`.
 		const optional = /^(.+?)\s*\|\s*undefined$/.exec(trimmed);
 		if (optional !== null) {
@@ -727,6 +798,44 @@ const checkNumbers = (code, filename, facts) => {
 	};
 
 	/**
+	 * @param {string} typeName an object type a host passes in
+	 * @param {string} property one of its properties
+	 * @returns {HostMember | null} what code reads it as, recorded for the compiler; `null` when it has no such property
+	 */
+	const hostMember = (typeName, property) => {
+		const written = /** @type {Map<string, string>} */ (
+			hostTypes.get(typeName)
+		).get(property);
+		if (written === undefined) return null;
+		const optional = written.trim().replace(/[=]$/, "");
+		const fn = functionType(optional);
+		const type = fn === null ? typeIn(optional) : null;
+		// A number the host may leave out would be `undefined`, which no number type holds.
+		const leftOut =
+			optional !== written.trim() &&
+			type !== null &&
+			(SMALL_INTEGERS.has(type) ||
+				BIG_INTEGERS.has(type) ||
+				type === "f32" ||
+				type === "f64");
+		/** @type {HostMember} */
+		const member =
+			fn === null
+				? { type: leftOut ? null : type, parameters: null, returns: null }
+				: {
+						type: null,
+						parameters: fn.parameters.map(typeIn),
+						returns: typeIn(fn.returns)
+					};
+		// Every `@typedef {object}` has its map from the start.
+		/** @type {Map<string, HostMember>} */ (hosts.get(typeName)).set(
+			property,
+			member
+		);
+		return member;
+	};
+
+	/**
 	 * @param {Rule} rule the broken rule
 	 * @param {number} start where
 	 * @param {string} message what is wrong
@@ -749,7 +858,12 @@ const checkNumbers = (code, filename, facts) => {
 		const parameters = [];
 		const count = site.fieldCount(Field.params, fn);
 		for (let i = 0; i < count; i++) {
-			const parameter = site.field(i, Field.params, fn);
+			const written = site.field(i, Field.params, fn);
+			// A parameter with a default is typed as its name is.
+			const parameter =
+				site.type(written) === NodeType.AssignmentPattern
+					? site.field(0, Field.left, written)
+					: written;
 			const name =
 				site.type(parameter) === NodeType.Identifier
 					? site.name(parameter)
@@ -1494,6 +1608,18 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				return property === "clear" && args.length === 0 ? of("void") : UNKNOWN;
 			}
+			if (receiver !== null && hostTypes.has(receiver)) {
+				const called = hostMember(receiver, property);
+				if (called === null || called.parameters === null) return UNKNOWN;
+				storeArguments(node, args, {
+					parameters: called.parameters,
+					returns: called.returns,
+					modes: called.parameters.map(() => "borrow"),
+					mutatesThis: false,
+					drops: false
+				});
+				return of(called.returns);
+			}
 			if (receiver === "RegExp") {
 				if (property !== "test" || args.length !== 1) return UNKNOWN;
 				store("string", args[0], site.field(0, Field.arguments, node));
@@ -1664,6 +1790,20 @@ const checkNumbers = (code, filename, facts) => {
 					if (member !== undefined) return of(member);
 					// Using a `T | undefined` reads its `T`; `undefined` stops the program there.
 					const array = unwrapped(typeOf(object).type);
+					if (
+						array !== null &&
+						hostTypes.has(array) &&
+						!site.flag(Flag.computed, node)
+					) {
+						// A host's function is only called or tested against `undefined`.
+						const read = hostMember(
+							array,
+							site.name(site.field(0, Field.property, node))
+						);
+						return read === null
+							? UNKNOWN
+							: of(read.parameters === null ? read.type : "Function");
+					}
 					const property = site.field(0, Field.property, node);
 					const listed = listElement(array);
 					if (listed !== null) {
