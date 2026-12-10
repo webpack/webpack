@@ -46,6 +46,15 @@ const base = (index, name, hashPart, inlined, overridePublicPath = true) => ({
 	]
 });
 
+const debug = base(3, "debug", "[fullhash:base64safe:24]", true);
+
+debug.output = {
+	...debug.output,
+	hashFunction: "debug",
+	hashDigest: "base99",
+	webassemblyModuleFilename: "debug.[fullhash:base64safe:24].[id].module.wasm"
+};
+
 /** @type {Configuration[]} */
 module.exports = [
 	// Left on the analyzable path, where the whole name is a literal in the chunk.
@@ -53,5 +62,6 @@ module.exports = [
 	base(1, "digest", "[fullhash:base64safe:8]", true),
 	// A plain read still goes through the runtime helper, which is the other half of
 	// what a re-encoded digest cannot do.
-	base(2, "plain", "[fullhash]", false)
+	base(2, "plain", "[fullhash]", false),
+	debug
 ];

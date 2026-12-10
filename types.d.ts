@@ -40205,6 +40205,11 @@ declare namespace exports {
 		contenthashDigest?: Record<string, string>;
 
 		/**
+		 * interpolated Base64 hashes used in the asset filename
+		 */
+		filenameBase64Hashes?: string[];
+
+		/**
 		 * when asset was created from a source file (potentially transformed), the original filename relative to compilation context
 		 */
 		sourceFilename?: string;
