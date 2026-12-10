@@ -710,6 +710,41 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should run again after a tap throws synchronously during run", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: testDirectory,
+			mode: "production",
+			entry: "./fixtures/a",
+			output: {
+				path: "/directory",
+				filename: "bundle.js"
+			}
+		});
+		compiler.outputFileSystem = asOutputFileSystem();
+		let throws = true;
+		compiler.hooks.compilation.tap("ThrowOnce", () => {
+			if (throws) throw new Error("thrown from a compilation tap");
+		});
+		expect(() =>
+			/** @type {Compiler} */ (compiler).run(() => {
+				done(new Error("the run that threw must not call back"));
+			})
+		).toThrow("thrown from a compilation tap");
+		throws = false;
+		/** @type {Compiler} */ (compiler).run((err, stats) => {
+			if (err) return done(err);
+			expect(
+				/** @type {import("../../").Stats} */ (stats).toJson({
+					all: false,
+					errors: true
+				}).errors
+			).toEqual([]);
+			done();
+		});
+	});
+
 	it("should set idle state once when run finishes", (done) => {
 		const webpack = require("../..");
 
