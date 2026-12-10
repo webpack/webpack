@@ -1,6 +1,6 @@
 # A JavaScript compiler to native code, without a garbage collector
 
-<!-- cspell:ignore Binaryen bytestring bytestrings isize Koka monomorphization monomorphized Perceus Polonius Porffor reborrows TLSF usize vtable Wasmer wasmtime -->
+<!-- cspell:ignore Binaryen DWARF libc bytestring bytestrings isize Koka monomorphization monomorphized Perceus Polonius Porffor reborrows TLSF usize vtable Wasmer wasmtime -->
 
 A plan, by steps. Ironclad's rules become the compiler's borrow checker; what it
 checks today at run time has to be proven before the program runs.
@@ -155,7 +155,10 @@ objects, getters with side effects on shared data, `globalThis` writes.
    binaries from it through `wasm2c` or an ahead-of-time compiler (wasmtime,
    Wasmer). See [WebAssembly first](#webassembly-first). A second backend
    renders the same IR to C, as Porffor does, for native code without a
-   WebAssembly runtime in between.
+   WebAssembly runtime in between. Last, an LLVM backend emits LLVM IR from the
+   same IR, for every target LLVM supports; `zig cc` and `zig build-exe`
+   compile and link it, and the C backend's output, for any platform from one
+   machine. See [Native backends, last](#phase-n-native-backends-last).
 8. **Runtime:** an allocator, strings, `Map`/`Set`, panics and unwinding, and
    the small part of Node's API the subset keeps (files, processes, timers).
    It is written in the subset itself over the memory intrinsics of
@@ -365,11 +368,25 @@ depends on it.
 
 ### Milestone C: webpack compiled
 
-| #   | Size | Step                                                               | Done when                                                             |
-| --- | ---- | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| C.1 | M    | The whole of `lib/` as one module, run through a thin Node.js shim | `test:basic` and `configCases/` pass with the compiled webpack        |
-| C.2 | M    | A native binary through `wasm2c` or ahead-of-time compilation      | the binary builds the benchmark projects to the same bytes as Node.js |
-| C.3 | S    | Benchmarks: build time and peak memory against webpack on Node.js  | the results published with the method                                 |
+| #   | Size | Step                                                                                    | Done when                                                             |
+| --- | ---- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| C.1 | M    | The whole of `lib/` as one module, run through a thin Node.js shim                      | `test:basic` and `configCases/` pass with the compiled webpack        |
+| C.2 | M    | A native binary through `wasm2c` or ahead-of-time compilation, until Phase N's backends | the binary builds the benchmark projects to the same bytes as Node.js |
+| C.3 | S    | Benchmarks: build time and peak memory against webpack on Node.js                       | the results published with the method                                 |
+
+### Phase N: native backends, last
+
+WebAssembly stays the first goal and the reference: every native backend must
+give the bytes and results the WebAssembly build gives. This phase decides how
+to reach LLVM IR, then builds on it.
+
+| #   | Size | Step                                                                                                                                                                                                                                                                                                                                                   | Done when                                                                                              |
+| --- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| N.1 | S    | Decide how to reach LLVM IR, by a prototype of each on `gcd` and a parser loop: **`llvm-bindings`** (LLVM's C++ API from Node.js: in-process, typed builders, but a native addon pinned to one LLVM version), or **textual `.ll`** emitted by ironclad and compiled by `zig cc` (no addon, the LLVM inside zig), or **the C backend** through `zig cc` | a written decision: targets reached, install size, compile time, debug info, how an LLVM upgrade lands |
+| N.2 | M    | The LLVM backend, by the route N.1 chose: the IR's blocks, locals and calls to LLVM IR; the runtime (`heap.js`, strings, collections) compiled the same way                                                                                                                                                                                            | the comparison tests pass through LLVM as through WebAssembly                                          |
+| N.3 | S    | `zig cc` and `zig build-exe` as the toolchain: compile and link LLVM IR or C, with libc for each target, cross-compiling from one machine                                                                                                                                                                                                              | one Linux machine builds Linux, macOS and Windows binaries of the benchmark program                    |
+| N.4 | S    | A target matrix in CI: x86-64 and arm64 on Linux, macOS and Windows, plus `wasm32-wasi`, each running the comparison tests                                                                                                                                                                                                                             | every target passes, or is listed with its reason                                                      |
+| N.5 | S    | Debug information (DWARF) and source maps back to the JavaScript, so a native crash names the line it came from                                                                                                                                                                                                                                        | a trap in a native build prints the JavaScript file and line                                           |
 
 ### Phase F: the full specification, last
 
@@ -434,13 +451,23 @@ full coverage is dynamic mode's, and strict code never pays for it.
   precompiled, bytestrings, effect bits on IR nodes, a C backend, a test262
   pass rate tracked over time, and self-hosting. MIT-licensed: a reference,
   never copied.
-- **Rust:** MIR, NLL and Polonius for the borrow checker; drop order.
+- **Rust:** MIR, NLL and Polonius for the borrow checker; drop order; and how
+  a front end reaches every LLVM target.
+- **Zig:** `zig cc` as a cross-compiling C and LLVM IR toolchain with each
+  target's libc bundled, the model for building native binaries everywhere.
+- **`llvm-bindings`:** LLVM's C++ API from Node.js, one candidate route to
+  LLVM IR.
 - **Swift ARC, Lean and Koka (Perceus):** reference counting with most counts
   removed statically.
 - **Cyclone, Vale:** regions and generational references, other ways to avoid
   a collector.
 
 ## Risks
+
+- **LLVM's moving API:** a native addon such as `llvm-bindings` follows one
+  LLVM version, and LLVM changes its API every release; textual IR changes less
+  but still changes. Step N.1 weighs this before any backend depends on it, and
+  zig, which pins its own LLVM, is one way to keep the version in one place.
 
 - **Closures and callbacks:** webpack's style (hooks holding closures for the
   whole build) needs `@move` and `@shared` almost everywhere; real code may need
