@@ -1398,7 +1398,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript",
 					"javascript-minifier-printing-a-syntax-tree-should-print-a-part-a-node-prints-as"
 				),
-				"x,{a:g()}.b;"
+				"x,void g();"
 			],
 			[
 				fixture(
@@ -2718,7 +2718,7 @@ describe("one-pass minify of reads and calls on literals", () => {
 		expect(
 			minifyOnePass(source, { compress: {}, mangle: false }).code
 		).toMatchSnapshot();
-		// `extends`, a key that may name `prototype`, or a key reading the class's own name, keeps it; a static value or block prints after the keys.
+		// An unknown `extends` prints, as does a computed key. A key naming `prototype`, or one reading the class's name, keeps the class.
 		expect(
 			minifyOnePass(
 				fixture(

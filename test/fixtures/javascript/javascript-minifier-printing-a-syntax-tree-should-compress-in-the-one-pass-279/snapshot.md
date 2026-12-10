@@ -33,3 +33,9 @@ Program[0,65] sourceType="module"
 ```
 function f(){return[[1].source,"ab".source,/a/.length,1..length]}
 ```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
+
+```
+function f(){return[void 0,"ab".source,/a/.length,1..length]}
+```

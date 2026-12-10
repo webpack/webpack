@@ -101,5 +101,5 @@ function x(){console.log("x")}function y(){console.log("y")}function f(a){O:{x()
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function x(){console.log("x")}function y(){console.log("y")}function f(c){x(),x();if(!c)y();x();if(c)return;y();if(c){x();if(c)return;y()}}f(0),f(1);
+function x(){console.log("x")}function y(){console.log("y")}function f(c){x(),x();c||y();x();if(c)return;y();if(c){x();if(c)return;y()}}f(0),f(1);
 ```

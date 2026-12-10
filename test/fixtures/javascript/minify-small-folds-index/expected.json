@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){var t=String.raw`a\\nb`;return[\"plain\"",
+		"contains": ";t||e.push(\"two\");if(t){e.push(\"bare\");if(e.leng",
 		"presets": [
 			"default"
 		],

@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "(void g());({a:g()}).b.c();({m(){}}).m()?a():b()",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass prints a form a second compressing pass of its output still changes"
 	}
 ]

@@ -46,5 +46,5 @@ A:B:for(var i=0;i<3;i++){if(i==1)continue A;console.log(i)}
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-for(var i=0;i<3;i++)if(i!=1)console.log(i);
+for(var i=0;i<3;i++)i==1||console.log(i);
 ```

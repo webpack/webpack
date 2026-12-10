@@ -50,5 +50,5 @@ void{a:g()}.b;typeof function(){return g()}().x;delete{a:g()}.b.c();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-({a:g()}).b;g().x;({a:g()}).b.c();
+(void g());g().x;({a:g()}).b.c();
 ```

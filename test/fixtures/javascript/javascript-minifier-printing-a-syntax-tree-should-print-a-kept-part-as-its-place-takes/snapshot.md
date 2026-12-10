@@ -374,11 +374,11 @@ const s=(g(),h());!f(g(),h());f((g(),h()));[(a,b)];f(0||([a]=[1]),1&&({b}={b:2})
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g``,(a,b)``,(x={}.y)(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c;if(!b&&c)f();a(),- -b;({a:g()}).b;({a:g()}).b.c();({m(){}}).m()?a():b();g(),x,x=function(){g()}()==x,a=c;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c);if(x=a?c:(g()+1,c))c(),y();x=new F(1);
+const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g``,(a,b)``,(x={}.y)(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c;if(!b&&c)f();a(),- -b;(void g());({a:g()}).b.c();({m(){}}).m()?a():b();g(),x,x=function(){g()}()==x,a=c;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c);if(x=a?c:(g()+1,c))c(),y();x=new F(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"source":"a.js"}: code
 
 ```
-const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g``,(a,b)``,(x={}.y)(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c;if(!b&&c)f();a(),- -b;({a:g()}).b;({a:g()}).b.c();({m(){}}).m()?a():b();g(),x,x=function(){g()}()==x,a=c;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c);if(x=a?c:(g()+1,c))c(),y();x=new F(1);
+const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g``,(a,b)``,(x={}.y)(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c;if(!b&&c)f();a(),- -b;(void g());({a:g()}).b.c();({m(){}}).m()?a():b();g(),x,x=function(){g()}()==x,a=c;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c);if(x=a?c:(g()+1,c))c(),y();x=new F(1);
 ```

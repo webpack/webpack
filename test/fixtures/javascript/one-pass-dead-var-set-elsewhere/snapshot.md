@@ -158,17 +158,17 @@ function loop(list){if(0)for(var item of list);item=1;while(0)for(var key in lis
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function loop(list){return"loop"}function value(list){if(0)for(;;);return console.log("value")===void 0}function read(list){if(0)for(var item of list);return 1}function compound(){if(0)for(var count of[]);return count+=1}function pattern(){if(0)for(var first of[]);return[first]=[2],typeof first}function run(label){console.log(label)}console.log(loop(),value(),read([]),compound(),pattern());
+function loop(list){var key;return"loop"}function value(list){if(0)for(;;);return console.log("value")===void 0}function read(list){if(0)for(var item of list);return 1}function compound(){if(0)for(var count of[]);return count+=1}function pattern(){if(0)for(var first of[]);return[first]=[2],typeof first}function run(label){console.log(label)}console.log(loop(),value(),read([]),compound(),pattern());
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function loop(o){return"loop"}function value(o){if(0)for(;;);return console.log("value")===void 0}function read(o){if(0)for(var t of o);return 1}function compound(){if(0)for(var o of[]);return o+=1}function pattern(){if(0)for(var o of[]);return[o]=[2],typeof o}function run(o){console.log(o)}console.log(loop(),value(),read([]),compound(),pattern());
+function loop(o){var n;return"loop"}function value(o){if(0)for(;;);return console.log("value")===void 0}function read(o){if(0)for(var t of o);return 1}function compound(){if(0)for(var o of[]);return o+=1}function pattern(){if(0)for(var o of[]);return[o]=[2],typeof o}function run(o){console.log(o)}console.log(loop(),value(),read([]),compound(),pattern());
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function loop(list){return"loop"}function value(list){if(0)for(;;);return console.log("value")===void 0}function read(list){if(0)for(var item of list);return 1}function compound(){if(0)for(var count of[]);return count+=1}function pattern(){if(0)for(var first of[]);return[first]=[2],typeof first}function run(label){console.log(label)}console.log(loop(),value(),read([]),compound(),pattern());
+function loop(list){var key;return"loop"}function value(list){if(0)for(;;);return console.log("value")===void 0}function read(list){if(0)for(var item of list);return 1}function compound(){if(0)for(var count of[]);return count+=1}function pattern(){if(0)for(var first of[]);return[first]=[2],typeof first}function run(label){console.log(label)}console.log(loop(),value(),read([]),compound(),pattern());
 ```

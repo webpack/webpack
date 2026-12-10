@@ -95,5 +95,5 @@ f(g());f(1,g(),h());new F(g());f({a:g()}.b);x=(f(g(),h()),1);x=void f(g(),h());a
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-g(),g(),h(),g(),f({a:g()}.b),x=(g(),h(),1),x=void f(g(),h()),g(),h(),k(),[...g()],f(g())?.(h());
+g(),g(),h(),g(),f(void g()),x=(g(),h(),1),x=void f(g(),h()),g(),h(),k(),[...g()],f(g())?.(h());
 ```

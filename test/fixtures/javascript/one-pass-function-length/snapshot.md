@@ -163,11 +163,11 @@ console.log(function(a,b){}.length);console.log((()=>{}).length,function(a,b=1,c
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(2),console.log(0,1),console.log(1,2),console.log(3),console.log(0);function twice(a){}console.log(twice.length,twice.length);function defined(a){}Object.defineProperty(defined,"length",{value:7}),console.log(defined.length),console.log(class{constructor(a){}}.length),console.log(delete function(){}.length);
+console.log(2),console.log(0,1),console.log(1,2),console.log(3),console.log(0);function twice(a){}console.log(1,1);function defined(a){}Object.defineProperty(defined,"length",{value:7}),console.log(defined.length),console.log(class{constructor(a){}}.length),console.log(delete function(){}.length);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(2),console.log(0,1),console.log(1,2);function once(a,b,c){}console.log(once.length),console.log(0);function twice(a){}console.log(twice.length,twice.length);function defined(a){}Object.defineProperty(defined,"length",{value:7}),console.log(defined.length),console.log(class{constructor(a){}}.length),console.log(delete function(){}.length);
+console.log(2),console.log(0,1),console.log(1,2);function once(a,b,c){}console.log(3),console.log(0);function twice(a){}console.log(1,1);function defined(a){}Object.defineProperty(defined,"length",{value:7}),console.log(defined.length),console.log(class{constructor(a){}}.length),console.log(delete function(){}.length);
 ```

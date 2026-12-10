@@ -238,11 +238,11 @@ function guard(flag){var out=[];done:{out.push("start");if(flag)break done;out.p
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function guard(flag){var out=[];out.push("start");if(!flag)out.push("rest"),out.push("end");return out.join(",")}console.log(guard(!0),guard(!1));function twice(a,b){var out=[];if(!a){out.push("a");if(!b)out.push("b")}return out.join(",")}console.log(twice(!1,!1),twice(!1,!0),twice(!0,!1));function nested(a,b){var out=[];done:if(!a){for(var i=0;i<3;i++){if(b&&i===1)break done;out.push(i)}out.push("after")}return out.join(",")}console.log(nested(!1,!1),nested(!1,!0),nested(!0,!0));function quoted(a){var out=[];if(!a)out.push("break done"),out.x={};return out.join(",")}console.log(quoted(!1),quoted(!0));
+function guard(flag){var out=[];out.push("start");if(!flag)out.push("rest"),out.push("end");return out.join(",")}console.log(guard(!0),guard(!1));function twice(a,b){var out=[];if(!a){out.push("a");b||out.push("b")}return out.join(",")}console.log(twice(!1,!1),twice(!1,!0),twice(!0,!1));function nested(a,b){var out=[];done:if(!a){for(var i=0;i<3;i++){if(b&&i===1)break done;out.push(i)}out.push("after")}return out.join(",")}console.log(nested(!1,!1),nested(!1,!0),nested(!0,!0));function quoted(a){var out=[];if(!a)out.push("break done"),out.x={};return out.join(",")}console.log(quoted(!1),quoted(!0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function guard(flag){var out=[];out.push("start");if(!flag)out.push("rest"),out.push("end");return out.join(",")}console.log(guard(!0),guard(!1));function twice(a,b){var out=[];if(!a){out.push("a");if(!b)out.push("b")}return out.join(",")}console.log(twice(!1,!1),twice(!1,!0),twice(!0,!1));function nested(a,b){var out=[];done:if(!a){for(var i=0;i<3;i++){if(b&&i===1)break done;out.push(i)}out.push("after")}return out.join(",")}console.log(nested(!1,!1),nested(!1,!0),nested(!0,!0));function quoted(a){var out=[];if(!a)out.push("break done"),out.x={};return out.join(",")}console.log(quoted(!1),quoted(!0));
+function guard(flag){var out=[];out.push("start");if(!flag)out.push("rest"),out.push("end");return out.join(",")}console.log(guard(!0),guard(!1));function twice(a,b){var out=[];if(!a){out.push("a");b||out.push("b")}return out.join(",")}console.log(twice(!1,!1),twice(!1,!0),twice(!0,!1));function nested(a,b){var out=[];done:if(!a){for(var i=0;i<3;i++){if(b&&i===1)break done;out.push(i)}out.push("after")}return out.join(",")}console.log(nested(!1,!1),nested(!1,!0),nested(!0,!0));function quoted(a){var out=[];if(!a)out.push("break done"),out.x={};return out.join(",")}console.log(quoted(!1),quoted(!0));
 ```

@@ -185,13 +185,14 @@ const collectUnicodeProperties = () => {
 // edition TypeScript's lib files declare it in; the host's timers and
 // `console`, which no edition declares, are gated on nothing.
 const PURE_ACCESS_GLOBALS =
-	"Array Boolean clearInterval clearTimeout console Date decodeURI decodeURIComponent encodeURI encodeURIComponent Error escape eval EvalError Function globalThis isFinite isNaN JSON Math Number parseFloat parseInt RangeError ReferenceError RegExp Object setInterval setTimeout String SyntaxError TypeError unescape URIError".split(
+	"Array Boolean clearInterval clearTimeout console Date decodeURI decodeURIComponent encodeURI encodeURIComponent Error escape eval EvalError fetch Function globalThis isFinite isNaN JSON Math Number parseFloat parseInt RangeError ReferenceError RegExp Object setInterval setTimeout String SyntaxError TypeError unescape URIError".split(
 		" "
 	);
 const HOST_PURE_ACCESS_GLOBALS = [
 	"clearInterval",
 	"clearTimeout",
 	"console",
+	"fetch",
 	"setInterval",
 	"setTimeout"
 ];

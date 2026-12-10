@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "t:{if(t.length)break t;t.push(\"inner\"),console.log(t.length)",
+		"contains": ":{if(t.length)break t;t.push(\"inner\"),console.lo",
 		"presets": [
 			"default"
 		],

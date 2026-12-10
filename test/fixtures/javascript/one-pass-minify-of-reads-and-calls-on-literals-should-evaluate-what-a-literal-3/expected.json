@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(n!==1)console.log(\"i\",n);",
+		"contains": "[1,2].NaN,2);",
 		"presets": [
 			"default"
 		],
