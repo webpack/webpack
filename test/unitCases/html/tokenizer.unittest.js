@@ -305,7 +305,7 @@ describe("tokenize", () => {
 		it("should not match inherited Object.prototype keys as entities", () => {
 			// Regression: from a plain object literal `HTML_ENTITIES["toString"]`
 			// returns `Object.prototype.toString` and the lookup reads the entity as
-			// matched. The generated table has a null prototype, so it does not.
+			// matched. The generated table is a `Map`, so it does not.
 			expect(
 				decodeEntities(
 					fixture(

@@ -955,9 +955,11 @@ describe("ironclad/compile", () => {
 				"refused.js:188:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:190:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:191:20: an object at module level needs constant members, as an enum",
-				"refused.js:193:1: an export needs to name a function",
-				"refused.js:205:2: `missing` is not a function in this file",
-				"refused.js:218:2: an export needs to name a function"
+				"refused.js:193:15: a regular expression needs to be one character class of ASCII, `/[…]/` to test with or `/[…]*/y` to scan a run with",
+				"refused.js:201:2: CallExpression is not supported yet",
+				"refused.js:205:1: an export needs to name a function",
+				"refused.js:217:2: `missing` is not a function in this file",
+				"refused.js:230:2: an export needs to name a function"
 			].join("\n")
 		);
 	});
@@ -1467,7 +1469,7 @@ describe("ironclad/compiled programs", () => {
 			""
 		];
 		const tags =
-			"<SCRIPT><xmp><Title><StYlE><iframe><noEmbed><textarea><noframes><noscript><plaintext><div>";
+			"<SCRIPT><xmp><Title><StYlE><iframe><noEmbed><textarea><Textarea><noframes><noscript><plaintext><div>";
 		/** @type {[number, number][]} */
 		const ranges = [];
 		for (
@@ -1512,7 +1514,10 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("nextQuote", [[0], [1], [2]]),
 				...callsOf(
 					"xmlNameEnd",
-					[0, 1, 2, 5, 9, 11].map((pos) => [xml, pos])
+					[0, 1, 2, 5, 9, 11, xml.length, xml.length + 5].map((pos) => [
+						xml,
+						pos
+					])
 				),
 				...callsOf(
 					"skipXmlWhitespace",
@@ -2433,6 +2438,29 @@ describe("ironclad/strings", () => {
 		for (const string of [text, search, close, short]) {
 			strings.stringRelease(string);
 		}
+		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("runs on Node.js: scans for a unit in or out of a character class, as a regular expression would", () => {
+		const live = heap.liveBlocks();
+		const text = make("ab1 \tC\u00e9z");
+		/** @type {[number, number, number, number]} */
+		const digits = [0, (1 << (0x31 - 32)) | (1 << (0x30 - 32)), 0, 0];
+		/**
+		 * @param {number} from where to start
+		 * @param {boolean} beyond whether units past ASCII are in the class
+		 * @param {boolean} stop the membership to stop at
+		 * @returns {number} where the scan stops
+		 */
+		const scan = (from, beyond, stop) =>
+			strings.stringScanClass(text, from, ...digits, beyond, stop);
+		expect([
+			scan(0, false, true),
+			scan(2, false, false),
+			scan(3, true, true),
+			scan(9, false, true)
+		]).toEqual([2, 3, 6, 8]);
+		strings.stringRelease(text);
 		expect(heap.liveBlocks()).toBe(live);
 	});
 
