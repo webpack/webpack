@@ -105,12 +105,20 @@ function source(which) {
 }
 
 /**
- * Scans a source: words, keywords and strings, as the parser's tokenizer reads them.
  * @param {i32} which which source
- * @returns {i32} a checksum of what was read
+ * @returns {i32} a checksum of what scanning it read
  */
 function scan(which) {
 	const input = source(which);
+	return scanSource(input);
+}
+
+/**
+ * Scans a source: words, keywords and strings, as the parser's tokenizer reads them.
+ * @param {string} input the source, borrowed
+ * @returns {i32} a checksum of what was read
+ */
+function scanSource(input) {
 	let checksum = 0;
 	let pos = 0;
 	while (pos < input.length) {
@@ -121,7 +129,8 @@ function scan(which) {
 			pos += word.length;
 		} else if (code === 39 || code === 34) {
 			const value = readString(input, pos);
-			checksum = checksum * 31 + value.length + value.charCodeAt(0);
+			checksum =
+				checksum * 31 + value.length + (value.length > 0 ? value.charCodeAt(0) : 0);
 			const end = input.indexOf(input.slice(pos, pos + 1), pos + 1);
 			pos = end < 0 ? input.length : end + 1;
 		} else {
@@ -167,4 +176,12 @@ function starts(rounds) {
 	return total;
 }
 
-module.exports = { joined, scan, starts };
+module.exports = {
+	joined,
+	keywordKind,
+	readString,
+	readWord,
+	scan,
+	scanSource,
+	starts
+};

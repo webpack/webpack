@@ -157,7 +157,9 @@ and `heap.js`, does the work.
 The subset has `+` between strings, `===` and `!==`, `length`, `charCodeAt`,
 `slice` and `indexOf`, and `switch` on string literals. `+` between a string
 and a number is `mixed-types`: convert explicitly. A string cannot be a class
-field yet, nor cross the JavaScript boundary (step 3.2).
+field yet. An exported function may take and return strings: `instantiate`
+copies each argument into linear memory and releases it after the call, and
+copies a returned string out, then releases it.
 
 **Out of range differs:** `charCodeAt` past the end gives `NaN` on Node.js;
 compiled, it stops the program, as an array index does.
