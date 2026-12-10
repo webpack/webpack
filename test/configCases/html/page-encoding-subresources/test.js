@@ -107,6 +107,14 @@ it("should mark a stylesheet pages in different encodings share", () => {
 	expect(css).toMatch(/^@charset "UTF-8";/);
 });
 
+it("should mark a stylesheet a page declaring no charset loads", () => {
+	// such a page is read in a charset of the browser's choosing
+	const css = read("undeclared.css").toString();
+	expect(css).toContain("café");
+	expect(css.match(/@charset/g)).toEqual(["@charset"]);
+	expect(css).toMatch(/^@charset "UTF-8";/);
+});
+
 it("should name in the asset info the charset the pages read a file in", () => {
 	const charsets = JSON.parse(read("charsets.json").toString());
 	expect(charsets["utf8.html"]).toBe("utf-8");

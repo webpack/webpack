@@ -91,7 +91,8 @@ const config = (minimize) => {
 			bom: "./bom.html",
 			latin1: "./latin1.html",
 			utf16: "./utf16.html",
-			utf8: "./utf8.html"
+			utf8: "./utf8.html",
+			undeclared: "./undeclared.html"
 		},
 		output: {
 			htmlFilename: `${dir}[name].html`,
