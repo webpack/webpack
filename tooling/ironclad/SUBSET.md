@@ -164,6 +164,23 @@ copies a returned string out, then releases it.
 **Out of range differs:** `charCodeAt` past the end gives `NaN` on Node.js;
 compiled, it stops the program, as an array index does.
 
+## Arrays
+
+`Array<T>`, also written `T[]`, holds numbers, booleans, strings, instances,
+typed arrays or other arrays. Without a declared type, a literal takes its
+items' one type, as `vec![…]` does; an empty one needs `@type`. The subset has
+`[…]`, `a[i]`, `a[i] = v`, `length`, `push` and `pop`.
+
+An array is owned like a typed array, and owns its items, as a Rust `Vec`
+does: freeing it releases each string, drops each instance and frees each
+nested array; `a[i] = v` releases the item it replaces; `pop` moves the last
+item out. `push` and writes need the array `@mut`. `arrays.js`, written in this
+subset, grows the data block by doubling it.
+
+**Out of range differs:** an index past the end reads `undefined` on Node.js,
+and a write there grows a sparse array; `pop` on an empty array gives
+`undefined`. Compiled, each stops the program, as Rust panics.
+
 ## Typed arrays
 
 `Uint8Array`, `Int32Array` and `Uint32Array` hold `u8`, `i32` and `u32`

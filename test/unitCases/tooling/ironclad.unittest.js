@@ -1321,6 +1321,22 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on arrays: numbers, strings, instances, nested arrays and array fields", async () => {
+		expect(
+			await differences("lists", [
+				...callsOf("sorted", [
+					[0, 5],
+					[20, 9],
+					[200, 13]
+				]),
+				...callsOf("names", [[0], [5], [12]]),
+				...callsOf("chunk", [[0], [10]]),
+				...callsOf("triangle", [[1], [20]]),
+				...callsOf("mean", [[0], [50]])
+			])
+		).toEqual([]);
+	});
+
 	it("differs from Node.js where an i32 overflows, as SUBSET.md says", async () => {
 		expect(
 			await differences("loops", [
@@ -1943,7 +1959,7 @@ describe("ironclad/borrow check", () => {
 			__dirname,
 			"../../fixtures/ironclad-borrows/index.js"
 		);
-		// The same 17 errors `rustc main.rs` gives, beside it, in the same order.
+		// The same 19 errors `rustc main.rs` gives, beside it, in the same order.
 		await expect(
 			compile(fs.readFileSync(file, "utf8"), "index.js", file)
 		).rejects.toThrow(
@@ -1964,7 +1980,9 @@ describe("ironclad/borrow check", () => {
 				"index.js:250:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
 				"index.js:258:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable",
 				"index.js:267:2: error[E0382]: use of moved value: `watcher`",
-				"index.js:276:9: error[E0382]: use of moved value: `watcher`"
+				"index.js:276:9: error[E0382]: use of moved value: `watcher`",
+				"index.js:284:2: error[E0596]: cannot borrow `list` as mutable, as it is not declared as mutable",
+				"index.js:293:24: error[E0382]: use of moved value: `list`"
 			].join("\n")
 		);
 	});
@@ -2080,5 +2098,29 @@ describe("ironclad/strings", () => {
 		}
 		// The two strings made only to compare are left; everything released is gone.
 		expect(heap.liveBlocks() - live).toBe(2);
+	});
+});
+
+describe("ironclad/arrays", () => {
+	const arrays = require("../../../tooling/ironclad/arrays");
+	const memory = require("../../../tooling/ironclad/memory");
+	const heap = require("../../../tooling/ironclad/heap");
+
+	it("runs on Node.js: grows by doubling, checks bounds, pops, and frees its blocks", () => {
+		const live = heap.liveBlocks();
+		const list = arrays.arrayNew(4);
+		for (let i = 0; i < 10; i++) memory.store32(arrays.arrayPush(list), i * i);
+		expect(arrays.arrayLength(list)).toBe(10);
+		expect(memory.load32(arrays.arraySlot(list, 7))).toBe(49);
+		expect(() => arrays.arraySlot(list, 10)).toThrow("unreachable");
+		expect(() => arrays.arraySlot(list, -1)).toThrow("unreachable");
+		expect(memory.load32(arrays.arrayPop(list))).toBe(81);
+		expect(arrays.arrayLength(list)).toBe(9);
+		const empty = arrays.arrayNew(8);
+		expect(() => arrays.arrayPop(empty)).toThrow("unreachable");
+		arrays.arrayFree(list);
+		arrays.arrayFree(empty);
+		arrays.arrayFree(0);
+		expect(heap.liveBlocks()).toBe(live);
 	});
 });

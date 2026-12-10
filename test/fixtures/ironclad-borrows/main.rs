@@ -165,4 +165,15 @@ fn drop_used_after() -> i32 {
     watcher.poll()
 }
 
+fn push_not_mutable() {
+    let list = vec![1];
+    list.push(2);
+}
+
+fn list_used_after_move() -> usize {
+    let list = vec![1];
+    let moved = list;
+    moved.len() + list.len()
+}
+
 fn main() {}
