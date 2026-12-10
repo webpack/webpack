@@ -77,3 +77,9 @@ it("should rewrite a grid line name once inside a function", () => {
 		"repeat(3, 1fr)"
 	);
 });
+
+it("should substitute a @value in a [...] block of a later at-rule", () => {
+	expect(css).toContain(
+		"@container style(--value-in-function-style_module_css-tracks: [query-token])"
+	);
+});

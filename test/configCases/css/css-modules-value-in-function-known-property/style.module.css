@@ -3,6 +3,7 @@
 @value anim: fade;
 @value trackLine: grid-line;
 @value count: 3;
+@value token: query-token;
 @value importedDuration from "./values.module.css";
 
 .bare {
@@ -47,6 +48,16 @@
 
 .repeat-count {
 	grid-template-columns: repeat(count, 1fr);
+}
+
+.style-query-target {
+	animation: fade 1s;
+}
+
+@container style(--tracks: [token]) {
+	.style-query {
+		color: red;
+	}
 }
 
 @keyframes fade {
