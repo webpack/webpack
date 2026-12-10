@@ -276,6 +276,23 @@ function dropUsedAfter() {
 	return watcher.poll();
 }
 
+/**
+ * @returns {void} rejected: E0596, a push needs `@mut`
+ */
+function pushNotMutable() {
+	const list = [1];
+	list.push(2);
+}
+
+/**
+ * @returns {i32} rejected: E0382, the array moved
+ */
+function listUsedAfterMove() {
+	const list = [1];
+	const moved = list;
+	return moved.length + list.length;
+}
+
 module.exports = {
 	borrowMutAliased,
 	borrowMutTwice,
