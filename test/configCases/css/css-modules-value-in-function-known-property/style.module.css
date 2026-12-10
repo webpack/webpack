@@ -1,0 +1,44 @@
+@value duration: 300ms;
+@value delay: 100ms;
+@value importedDuration from "./values.module.css";
+
+.bare {
+	animation: fade duration ease-out delay both;
+}
+
+.calc-in-shorthand {
+	animation: fade calc(duration * 2) ease-out calc(delay * 3) both;
+}
+
+.nested-calc {
+	animation: fade calc((duration + min(delay, 50ms)) * 2) ease-out;
+}
+
+.imported-in-calc {
+	animation: fade calc(importedDuration * 2) ease-out;
+}
+
+.calc-in-longhands {
+	animation-duration: calc(duration * 2);
+}
+
+.calc-in-transition {
+	transition: opacity calc(duration * 2) ease-out calc(delay * 3);
+}
+
+.counter-reversed {
+	counter-reset: reversed(duration);
+}
+
+.grid-repeat {
+	grid-template-columns: repeat(2, [line] calc(duration / 1ms * 1px));
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
