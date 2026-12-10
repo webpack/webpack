@@ -23,6 +23,7 @@ const { fileURLToPath, pathToFileURL } = require("url");
 
 /** @typedef {{ requester: string, file: string, reached: number, reachesIndex: boolean }} OutsideLoad */
 /** @typedef {{ webpack: string[], packages: string[], outsideLoads: OutsideLoad[] }} ScenarioResult */
+/** @typedef {{ hooks: { done: { tap: (name: string, fn: () => void) => void } }, close: (callback: (err?: Error | null) => void) => void }} WatchingCompiler */
 
 /**
  * @param {string} name the option's name, without `--`
@@ -119,6 +120,138 @@ const build = (mode, watch) => async () => {
  */
 const webpack = () => require(INDEX);
 
+/**
+ * @param {string} request a package's file
+ * @returns {string} its path, resolved from the checkout being measured
+ */
+const resolvePackage = (request) => require.resolve(request, { paths: [ROOT] });
+
+/**
+ * @param {WatchingCompiler} compiler a compiler, from webpack or webpack-cli
+ * @param {() => Promise<void>=} afterBuild what to do once the first build is done
+ * @returns {Promise<void>} resolves once the compiler has closed
+ */
+const closeAfterFirstBuild = (compiler, afterBuild) =>
+	new Promise((resolve, reject) => {
+		let closing = false;
+		compiler.hooks.done.tap("check-module-loading", () => {
+			if (closing) return;
+			closing = true;
+			// After the taps before ours, the dev server's listen among them.
+			setImmediate(() => {
+				Promise.resolve(afterBuild && afterBuild()).then(
+					() => compiler.close((err) => (err ? reject(err) : resolve())),
+					reject
+				);
+			});
+		});
+	});
+
+/**
+ * @param {number} port the dev server's port
+ * @returns {Promise<void>} resolves once the page and its script are served
+ */
+const fetchPage = async (port) => {
+	for (const file of ["index.html", "main.js"]) {
+		const response = await fetch(`http://localhost:${port}/${file}`);
+		if (!response.ok) throw new Error(`${file}: ${response.status}`);
+		await response.text();
+	}
+};
+
+/**
+ * @param {"build" | "serve"} command the webpack-cli command
+ * @returns {() => Promise<void>} a scenario running it in this process
+ */
+const cli = (command) => async () => {
+	const context = fs.mkdtempSync(path.join(os.tmpdir(), "webpack-loading-"));
+	writeProject(context);
+	const config = path.join(context, "webpack.config.js");
+	fs.writeFileSync(
+		config,
+		`module.exports = ${JSON.stringify({
+			mode: "development",
+			context,
+			entry: "./index.html",
+			output: { path: path.join(context, "dist") },
+			experiments: { css: true, html: true },
+			devServer: { port: 0, hot: true, open: false }
+		})};`
+	);
+
+	/** @type {typeof import("webpack-cli/lib/webpack-cli")} */
+	const { default: WebpackCLI } = require(
+		resolvePackage("webpack-cli/lib/webpack-cli")
+	);
+
+	const instance = new WebpackCLI();
+	/** @type {Promise<void> | undefined} */
+	let finished;
+	const createCompiler = instance.createCompiler.bind(instance);
+	/**
+	 * @param {Parameters<typeof createCompiler>} args what webpack-cli passes
+	 * @returns {ReturnType<typeof createCompiler>} its compiler
+	 */
+	instance.createCompiler = async (...args) => {
+		const compiler = await createCompiler(...args);
+		finished =
+			command === "serve"
+				? closeAfterFirstBuild(compiler)
+				: new Promise((resolve) => {
+						compiler.hooks.shutdown.tap("check-module-loading", resolve);
+					});
+		return compiler;
+	};
+	try {
+		await instance.run(["node", "webpack", command, "--config", config]);
+		await finished;
+	} finally {
+		fs.rmSync(context, { recursive: true, force: true });
+	}
+};
+
+/**
+ * @returns {Promise<void>} resolves once webpack-dev-server, driven through
+ * its Node.js API, has served a build and stopped
+ */
+const devServer = async () => {
+	const context = fs.mkdtempSync(path.join(os.tmpdir(), "webpack-loading-"));
+	writeProject(context);
+
+	/** @type {typeof import("webpack-dev-server").default} */
+	const DevServer = require(resolvePackage("webpack-dev-server"));
+
+	const server = new DevServer({ port: 0, hot: true, open: false });
+
+	// The dev server's types name webpack's public ones, not `lib/`'s.
+	/** @type {typeof import("webpack")} */
+	const publicWebpack = require(INDEX);
+
+	const compiler = publicWebpack({
+		mode: "development",
+		context,
+		entry: "./index.html",
+		output: { path: path.join(context, "dist") },
+		experiments: { css: true, html: true },
+		plugins: [server]
+	});
+	try {
+		const closed = closeAfterFirstBuild(compiler, () => {
+			const address = server.server && server.server.address();
+			if (!address || typeof address === "string") {
+				throw new Error("The dev server isn't listening on a port");
+			}
+			return fetchPage(address.port);
+		});
+		compiler.watch({}, (err) => {
+			if (err) throw err;
+		});
+		await closed;
+	} finally {
+		fs.rmSync(context, { recursive: true, force: true });
+	}
+};
+
 // Using one language's syntax or minifier must not start the compiler: what
 // these load is what a tool parsing or printing that language pays.
 /** @type {Record<string, () => Promise<void>>} */
@@ -176,7 +309,10 @@ const SCENARIOS = {
 	...LANGUAGE_SCENARIOS,
 	"development build": build("development", false),
 	"production build": build("production", false),
-	"watch with HMR, one rebuild": build("development", true)
+	"watch with HMR, one rebuild": build("development", true),
+	"webpack-cli build": cli("build"),
+	"webpack-dev-server": devServer,
+	"webpack-cli serve": cli("serve")
 };
 
 /**
@@ -221,10 +357,14 @@ const runScenario = async (name) => {
 
 	/**
 	 * @param {string} url a loaded module
-	 * @returns {string | undefined} its real path, for a file
+	 * @returns {string | undefined} its real path, for a file that still
+	 * exists: a scenario deletes the configuration it wrote
 	 */
-	const toFile = (url) =>
-		url.startsWith("file:") ? fs.realpathSync(fileURLToPath(url)) : undefined;
+	const toFile = (url) => {
+		if (!url.startsWith("file:")) return undefined;
+		const file = fileURLToPath(url);
+		return fs.existsSync(file) ? fs.realpathSync(file) : undefined;
+	};
 	/**
 	 * @param {string | undefined} file a real path
 	 * @returns {boolean} whether it is webpack's own, not this script
@@ -284,7 +424,7 @@ const measure = (name, root) =>
 		/** @type {ScenarioResult | undefined} */
 		let result;
 		const child = fork(__filename, ["--scenario", name, "--root", root], {
-			stdio: "inherit"
+			stdio: ["inherit", "ignore", "inherit", "ipc"]
 		});
 		child.on("message", (message) => {
 			result = /** @type {ScenarioResult} */ (message);
