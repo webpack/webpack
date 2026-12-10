@@ -341,6 +341,22 @@ const listElement = (type) =>
 		: null;
 
 /**
+ * @param {string | null} type a type
+ * @returns {string | null} what it holds when it is `T | undefined`, else `null`
+ */
+const optionalBase = (type) =>
+	type !== null && type.endsWith(" | undefined") ? type.slice(0, -12) : null;
+
+/**
+ * @param {string | null} type a type
+ * @returns {string | null} it, or what it holds when it is `T | undefined`
+ */
+const unwrapped = (type) => {
+	const base = optionalBase(type);
+	return base === null ? type : base;
+};
+
+/**
  * @param {string} inner what is between a generic type's angle brackets
  * @returns {string[]} its type arguments, split at the commas outside brackets
  */
@@ -429,7 +445,7 @@ const fits = (target, value) => {
 		if (target === "f32") return Math.fround(literal) === literal;
 		return target === "f64";
 	}
-	if (value.type === target) return true;
+	if (value.type === target || value.type === optionalBase(target)) return true;
 	const wider = WIDENS_TO.get(/** @type {string} */ (value.type));
 	return wider !== undefined && wider.includes(target);
 };
@@ -629,6 +645,19 @@ const checkNumbers = (code, filename, facts) => {
 		if (written === null) return null;
 		const trimmed = written.trim();
 		if (classes.has(trimmed)) return trimmed;
+		// `T | undefined` of something owned: a pointer that may be null, Rust's `Option<Box<T>>`.
+		const optional = /^(.+?)\s*\|\s*undefined$/.exec(trimmed);
+		if (optional !== null) {
+			const base = typeIn(optional[1]);
+			return base !== null &&
+				(classes.has(base) ||
+					ARRAY_ELEMENTS.has(base) ||
+					listElement(base) !== null ||
+					mapTypes(base) !== null ||
+					setElement(base) !== null)
+				? `${base} | undefined`
+				: null;
+		}
 		const generic = /^(Map|Set)<(.+)>$/.exec(trimmed);
 		if (generic !== null) {
 			const parts = typeArguments(generic[2]).map(typeIn);
@@ -1329,7 +1358,7 @@ const checkNumbers = (code, filename, facts) => {
 			const property = site.name(site.field(0, Field.property, callee));
 			const owner =
 				site.type(object) === NodeType.Identifier ? site.name(object) : "";
-			const receiver = typeOf(object).type;
+			const receiver = unwrapped(typeOf(object).type);
 			const listed = listElement(receiver);
 			if (listed !== null) {
 				if (property === "push" && args.length === 1) {
@@ -1511,7 +1540,8 @@ const checkNumbers = (code, filename, facts) => {
 								)
 							: undefined;
 					if (member !== undefined) return of(member);
-					const array = typeOf(object).type;
+					// Using a `T | undefined` reads its `T`; `undefined` stops the program there.
+					const array = unwrapped(typeOf(object).type);
 					const property = site.field(0, Field.property, node);
 					const listed = listElement(array);
 					if (listed !== null) {
@@ -1920,5 +1950,6 @@ module.exports = {
 	importOf,
 	listElement,
 	mapTypes,
+	optionalBase,
 	setElement
 };

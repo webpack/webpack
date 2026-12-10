@@ -96,7 +96,7 @@ function temporaryLength() {
 
 class Untyped {
 	constructor() {
-		this.label = "name";
+		this.label = null;
 	}
 }
 

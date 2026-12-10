@@ -177,8 +177,9 @@ and `heap.js`, does the work.
 
 The subset has `+` between strings, `===` and `!==`, `length`, `charCodeAt`,
 `slice`, `indexOf` and `startsWith`, and `switch` on string literals. `+` between a string
-and a number is `mixed-types`: convert explicitly. A string cannot be a class
-field yet. An exported function may take and return strings: `instantiate`
+and a number is `mixed-types`: convert explicitly. A class field may hold a
+string: it keeps one reference, released when the field is written or its
+instance freed. An exported function may take and return strings: `instantiate`
 copies each argument into linear memory and releases it after the call, and
 copies a returned string out, then releases it.
 
@@ -328,7 +329,15 @@ initializes, released when that scope ends.
 Returning a `new` value, or an owned local, moves it to the caller, whose
 `const` then owns it, as a Rust function returns a value. `extends`, `static`
 members and class fields are refused for now; so is a call's new value used without a `const` to own it. A field may
-own a typed array or an instance, unless its class has a `@drop` method.
+own a typed array, an array, a map, a set or an instance, unless its class has
+a `@drop` method, or a string.
+
+A field typed `T | undefined`, for an owned `T`, is Rust's `Option<Box<T>>`: a
+pointer that is null for `undefined`. `=== undefined` and `!== undefined` test
+it; writing `undefined` releases what it held. Using it as its `T`, as
+`this.seen[slot]`, needs no narrowing: an `undefined` one stops the program, as
+`unwrap` panics, where Node.js throws a `TypeError`. A number that may be
+`undefined` is not a type yet.
 
 The parser's `ParserPosition` and `DestructuringErrors` compile unchanged.
 

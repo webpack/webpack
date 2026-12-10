@@ -1228,7 +1228,7 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:61:1: a class that extends another is not supported yet",
 				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
-				"refused-arrays.js:97:1: the field `label` holds a string, which a class cannot hold yet",
+				"refused-arrays.js:97:1: the field `label` needs a type: a number, a typed array or a class",
 				"refused-arrays.js:112:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
 				"refused-arrays.js:120:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
 				"refused-arrays.js:121:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
@@ -1538,6 +1538,21 @@ describe("ironclad/compiled programs", () => {
 				["wide", []],
 				...callsOf("mode", [[0], [6], [7], [1]]),
 				...callsOf("narrow", [[0], [127], [128], [-129], [40000], [-40000]])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on string fields and a `T | undefined` table made on first use, releasing both", async () => {
+		expect(
+			await differences("fields", [
+				...callsOf("readWords", [
+					[""],
+					["a"],
+					["ab cd ab ef ab"],
+					["x y z x y z"]
+				]),
+				...callsOf("resetTwice", [[""], ["hello"]]),
+				["holder", []]
 			])
 		).toEqual([]);
 	});
@@ -2074,6 +2089,14 @@ describe("ironclad/numbers", () => {
 					"	const size = KINDS.size + FROM_LIST.size + holes.size;",
 					"	const left = KINDS.keys;",
 					"	return KINDS.get(key) + size + inferred.size;",
+					"}",
+					"/**",
+					" * @returns {i32} a number that may be `undefined` is not a type yet",
+					" */",
+					"function maybe() {",
+					"	/** @type {i32 | undefined} */",
+					"	const value = 1;",
+					"	return value;",
 					"}"
 				].join("\n")
 			)
