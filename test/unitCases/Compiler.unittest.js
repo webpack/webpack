@@ -745,6 +745,39 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should keep a newer run running when the callback of a failed run throws", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: testDirectory,
+			mode: "production",
+			entry: "./fixtures/a",
+			output: {
+				path: "/directory",
+				filename: "bundle.js"
+			}
+		});
+		compiler.outputFileSystem = asOutputFileSystem();
+		let fails = true;
+		compiler.hooks.beforeRun.tapAsync("FailOnce", (_compiler, callback) => {
+			if (fails) {
+				fails = false;
+				return callback(new Error("failed before the run"));
+			}
+			callback();
+		});
+		expect(() =>
+			/** @type {Compiler} */ (compiler).run(() => {
+				/** @type {Compiler} */ (compiler).run((err) => {
+					if (err) return done(err);
+					done();
+				});
+				throw new Error("thrown from the callback");
+			})
+		).toThrow("thrown from the callback");
+		expect(/** @type {Compiler} */ (compiler).running).toBe(true);
+	});
+
 	it("should set idle state once when run finishes", (done) => {
 		const webpack = require("../..");
 
