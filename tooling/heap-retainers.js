@@ -195,9 +195,8 @@ if (require.main === module) {
 		);
 		process.exitCode = 1;
 	} else {
-		const heap = /** @type {HeapSnapshot} */ (
-			JSON.parse(fs.readFileSync(file, "utf8"))
-		);
+		/** @type {HeapSnapshot} */
+		const heap = JSON.parse(fs.readFileSync(file, "utf8"));
 		process.stdout.write(`${retainers(heap, target, limit).join("\n")}\n`);
 	}
 }

@@ -2799,10 +2799,8 @@ const byElementLiteral = (entries, asSet = false) => {
 		const space = key.indexOf(" ");
 		const element = key.slice(0, space);
 		const existing = grouped.get(element);
-		const attribute = /** @type {[string, string]} */ ([
-			key.slice(space + 1),
-			mapped
-		]);
+		/** @type {[string, string]} */
+		const attribute = [key.slice(space + 1), mapped];
 		if (existing === undefined) grouped.set(element, [attribute]);
 		else existing.push(attribute);
 	}
@@ -3140,11 +3138,12 @@ const renderEntities = (entities) => {
 // Null-prototype, so \`&toString;\` cannot reach an inherited \`Object.prototype\`
 // key and read back as a matched reference.
 
+/** @type {Readonly<Record<string, string>>} */
 // prettier-ignore
 // cspell:disable-next-line
-const HTML_ENTITIES = /** @type {Readonly<Record<string, string>>} */ (Object.freeze(Object.assign(Object.create(null), ${entityLiteral(
+const HTML_ENTITIES = Object.freeze(Object.assign(Object.create(null), ${entityLiteral(
 		map
-	)})));
+	)}));
 // #endregion
 `;
 };

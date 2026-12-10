@@ -2231,7 +2231,8 @@ const compareStyles = async ({ pairs, types }) => {
 						}
 					}
 					for (const key of lengths) addAll(out.atLength, key, own);
-					const style = /** @type {CSSStyleDeclaration} */ (styled.style);
+					/** @type {CSSStyleDeclaration} */
+					const style = styled.style;
 					const where = `${context}\u0001${listed}`;
 					// A shorthand holding a `var()` leaves each longhand empty until it is
 					// substituted, so what the rule says there is its whole text.
@@ -2348,7 +2349,8 @@ const compareStyles = async ({ pairs, types }) => {
 					const keyframes = /** @type {CSSKeyframesRule} */ (rule);
 					for (const frame of keyframes.cssRules) {
 						const keyframe = /** @type {CSSKeyframeRule} */ (frame);
-						const style = /** @type {CSSStyleDeclaration} */ (keyframe.style);
+						/** @type {CSSStyleDeclaration} */
+						const style = keyframe.style;
 						for (const offset of keyframe.keyText.split(",")) {
 							for (let i = 0; i < style.length; i++) {
 								const name = style.item(i);
@@ -2493,7 +2495,8 @@ const compareStyles = async ({ pairs, types }) => {
 	};
 
 	// What an absolute length unit is in CSS pixels (CSS Values 4 §6.2).
-	const PX_PER_UNIT = /** @type {Record<string, number>} */ ({
+	/** @type {Record<string, number>} */
+	const PX_PER_UNIT = {
 		px: 1,
 		pt: 4 / 3,
 		pc: 16,
@@ -2501,7 +2504,7 @@ const compareStyles = async ({ pairs, types }) => {
 		cm: 96 / 2.54,
 		mm: 96 / 25.4,
 		q: 96 / 101.6
-	});
+	};
 	const ABSOLUTE_LENGTH =
 		/(-?\d*\.?\d+(?:e[+-]?\d+)?)(px|pt|pc|in|cm|mm|q)\b/gi;
 	const COLOR_LITERAL =
@@ -3087,7 +3090,8 @@ const compareStyles = async ({ pairs, types }) => {
 						)
 					) {
 						for (const doc of docs) {
-							const root = /** @type {HTMLElement} */ (doc.documentElement);
+							/** @type {HTMLElement} */
+							const root = doc.documentElement;
 							const original = root.getAttribute("style");
 							root.style.setProperty("display", "none", "important");
 							root.getBoundingClientRect();

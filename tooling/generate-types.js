@@ -368,9 +368,8 @@ const getRootPackage = (program, sourceFile) => {
 	);
 	if (!match) return undefined;
 
-	const pkg = /** @type {PackageJson} */ (
-		require(`${ROOT_PATH}/${match[1]}/package.json`)
-	);
+	/** @type {PackageJson} */
+	const pkg = require(`${ROOT_PATH}/${match[1]}/package.json`);
 
 	const types = pkg.types || "index.d.ts";
 	return program.getSourceFile(`${ROOT_PATH}/${match[1]}/${types}`);
@@ -1087,9 +1086,8 @@ const collectTypes = ({ program, checker, options }) => {
 		}
 		// Expand references
 		for (const [symbol, name] of map) {
-			const decl = /** @type {DeclarationWithExpression | undefined} */ (
-				getDeclaration(symbol)
-			);
+			/** @type {DeclarationWithExpression | undefined} */
+			const decl = getDeclaration(symbol);
 			if (decl && decl.expression) {
 				const type = checker.getTypeAtLocation(decl.expression);
 				if (type && type.symbol && !map.has(type.symbol)) {
@@ -1734,7 +1732,8 @@ const collectTypes = ({ program, checker, options }) => {
 			}
 
 			// `keyof` an augmentable interface stays `keyof`, so it takes merged keys
-			const keyofOrigin = /** @type {ts.Type | undefined} */ (origin);
+			/** @type {ts.Type | undefined} */
+			const keyofOrigin = origin;
 			if (keyofOrigin && keyofOrigin.flags & ts.TypeFlags.Index) {
 				const target = /** @type {ts.IndexType} */ (keyofOrigin).type;
 				if (isAugmentable(target.getSymbol() || target.aliasSymbol)) {
@@ -1962,9 +1961,8 @@ const collectTypes = ({ program, checker, options }) => {
 					} else {
 						let from = match[2] + match[3];
 						try {
-							const pkg = /** @type {PackageJson} */ (
-								require(`${match[1] + match[2]}/package.json`)
-							);
+							/** @type {PackageJson} */
+							const pkg = require(`${match[1] + match[2]}/package.json`);
 
 							const regExp = new RegExp(
 								`^(\\.\\/)?${quoteMeta(match[3].slice(1))}(\\.d\\.ts)?$`
