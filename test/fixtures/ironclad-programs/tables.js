@@ -1,0 +1,213 @@
+"use strict";
+
+/** @import { f32, i32, i64 } from "../../../tooling/ironclad/numbers" */
+
+// Modifiers TypeScript wants before `static`, as the parser keeps them.
+const ACCESSIBILITY = new Set(["private", "protected", "public"]);
+
+// Words that modify a member before its name.
+const MEMBER_MODIFIER_LIST = [
+	"abstract",
+	"accessor",
+	"async",
+	"declare",
+	"get",
+	"override",
+	"private",
+	"protected",
+	"public",
+	"readonly",
+	"set",
+	"static"
+];
+const MEMBER_MODIFIERS = new Set(MEMBER_MODIFIER_LIST);
+
+class Module {
+	/**
+	 * @param {i32} id its identifier
+	 * @param {i32} size its size
+	 */
+	constructor(id, size) {
+		this.id = id;
+		this.size = size;
+	}
+}
+
+class Chunk {
+	constructor() {
+		/** @type {Map<i32, Module>} */
+		this.modules = new Map();
+	}
+
+	/**
+	 * @mut this
+	 * @param {Module} module a module, kept by its identifier
+	 * @returns {void}
+	 */
+	add(module) {
+		this.modules.set(module.id, module);
+	}
+}
+
+/**
+ * @param {string} text words split by spaces
+ * @returns {i32} how many distinct words, after counting each
+ */
+function distinct(text) {
+	/** @mut @type {Map<string, i32>} */
+	const counts = new Map();
+	let from = 0;
+	for (let i = 0; i <= text.length; i++) {
+		if (i === text.length || text.charCodeAt(i) === 32) {
+			const word = text.slice(from, i);
+			counts.set(word, counts.has(word) ? counts.get(word) + 1 : 1);
+			from = i + 1;
+		}
+	}
+	return counts.size * 100 + counts.get("a");
+}
+
+/**
+ * @param {i32} count how many numbers
+ * @returns {i32} what stays after adding and deleting
+ */
+function churn(count) {
+	/** @mut @type {Set<i32>} */
+	const seen = new Set([1, 2, 3, 2, 1]);
+	for (let i = 0; i < count; i++) seen.add(i * 3);
+	for (let i = 0; i < count; i += 2) seen.delete(i * 3);
+	let found = 0;
+	for (let i = 0; i < count * 3; i++) if (seen.has(i)) found++;
+	return found * 1000 + seen.size;
+}
+
+/**
+ * @param {number} value a number
+ * @returns {boolean} whether `-0`, `0` and `NaN` are found as `Set` finds them
+ */
+function zeros(value) {
+	/** @mut @type {Set<number>} */
+	const values = new Set([0, 0 / 0]);
+	values.add(value);
+	return values.has(-0) && values.has(0 / 0) && values.size === 3;
+}
+
+/**
+ * @param {f32} value a number
+ * @returns {i32} how many distinct values, `-0` and `0` as one
+ */
+function narrow(value) {
+	/** @mut @type {Set<f32>} */
+	const values = new Set([Math.fround(0), Math.fround(-0)]);
+	values.add(value);
+	return values.size;
+}
+
+/**
+ * @param {string} text a word
+ * @returns {i32} the entries left after clearing a map of strings and adding one back
+ */
+function cleared(text) {
+	/** @mut @type {Map<string, string>} */
+	const names = new Map([["a", text]]);
+	names.set(text, "b");
+	names.clear();
+	names.set("c", text);
+	return names.size + names.get("c").length;
+}
+
+/**
+ * @param {i32} count how many keys
+ * @returns {i64} the sum of the values of the kept ones
+ */
+function wide(count) {
+	/** @mut @type {Map<i64, i64>} */
+	const squares = new Map();
+	let total = 0n;
+	for (let i = 0; i < count; i++) {
+		const key = BigInt(i) * 4294967296n;
+		squares.set(key, BigInt(i) * BigInt(i));
+	}
+	for (let i = 0; i < count; i++) total += squares.get(BigInt(i) * 4294967296n);
+	squares.clear();
+	return total + BigInt(squares.size);
+}
+
+/**
+ * @param {i32} count how many modules
+ * @returns {i32} the total size of the modules a chunk keeps, replacing and deleting some
+ */
+function chunk(count) {
+	/** @mut */
+	const chunk = new Chunk();
+	for (let i = 0; i < count; i++) {
+		const module = new Module(i % 7, i);
+		chunk.add(module);
+	}
+	chunk.modules.delete(3);
+	let total = 0;
+	for (let i = 0; i < 7; i++) {
+		if (chunk.modules.has(i)) total += chunk.modules.get(i).size;
+	}
+	return total * 10 + chunk.modules.size;
+}
+
+/**
+ * @param {string} word a word
+ * @returns {i32} its kind: 1 for a keyword, 2 for a reserved word, else 0
+ */
+function kind(word) {
+	/** @type {Map<string, i32>} */
+	const kinds = new Map([
+		["if", 1],
+		["return", 1],
+		["enum", 2],
+		["await", 2]
+	]);
+	/** @type {Set<string>} */
+	const names = new Set(["if", "return", "enum", "await"]);
+	return names.has(word) ? kinds.get(word) : 0;
+}
+
+/**
+ * @param {i32} count how many lists
+ * @returns {i32} the total length of the lists a map keeps
+ */
+function nested(count) {
+	/** @mut @type {Map<i32, string[]>} */
+	const lists = new Map();
+	/** @type {string[]} */
+	const words = ["one", "two", "three"];
+	for (let i = 0; i < count; i++) lists.set(i % 3, ["a", words[i % 3]]);
+	return lists.get(0).length + lists.get(1)[1].length + lists.size;
+}
+
+/**
+ * @param {string} word a word before a member's name
+ * @returns {i32} 2 for an accessibility modifier, 1 for another modifier, else 0
+ */
+function modifier(word) {
+	if (ACCESSIBILITY.has(word)) return 2;
+	return MEMBER_MODIFIERS.has(word) ? 1 : 0;
+}
+
+/**
+ * @returns {i32} how many modifiers, read from the list the set was built from
+ */
+function modifierCount() {
+	return MEMBER_MODIFIER_LIST.length * 100 + MEMBER_MODIFIERS.size;
+}
+
+module.exports = {
+	chunk,
+	churn,
+	cleared,
+	distinct,
+	kind,
+	modifier,
+	modifierCount,
+	narrow,
+	nested,
+	wide,
+	zeros
+};

@@ -1225,6 +1225,29 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("refuses what maps and sets leave out yet, each with where and why", async () => {
+		const fs = require("fs");
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-tables.js"
+		);
+		await expect(
+			compile(fs.readFileSync(file, "utf8"), "refused-tables.js", file)
+		).rejects.toThrow(
+			[
+				"refused-tables.js:6:24: ArrayExpression is not supported yet",
+				"refused-tables.js:16:9: CallExpression is not supported yet",
+				"refused-tables.js:25:2: CallExpression is not supported yet",
+				"refused-tables.js:35:16: NewExpression is not supported yet",
+				"refused-tables.js:44:26: ArrayExpression is not supported yet",
+				"refused-tables.js:59:9: a borrowed array or object needs a binding: a temporary waits for drops",
+				"refused-tables.js:62:20: an exported constant needs a number type: a table is not shared with JavaScript yet",
+				"refused-tables.js:62:64: an exported constant needs a number type: a table is not shared with JavaScript yet"
+			].join("\n")
+		);
+	});
+
 	it("compiles the parser's small classes unchanged and matches Node.js, releasing each instance", async () => {
 		const fs = require("fs");
 		const { compile } = require("../../../tooling/ironclad/compile");
@@ -1333,6 +1356,34 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("chunk", [[0], [10]]),
 				...callsOf("triangle", [[1], [20]]),
 				...callsOf("mean", [[0], [50]])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on maps and sets: string, number and 64-bit keys, owned values, replacing, deleting, clearing and module-level tables", async () => {
+		expect(
+			await differences("tables", [
+				...callsOf("distinct", [
+					["a b a c b a"],
+					["a"],
+					["a a a a a a a a a a a a"]
+				]),
+				...callsOf("churn", [[0], [10], [100]]),
+				...callsOf("zeros", [[0], [-0], [0 / 0], [1.5]]),
+				...callsOf("wide", [[0], [3], [40]]),
+				...callsOf("chunk", [[0], [7], [30]]),
+				...callsOf("kind", [["if"], ["enum"], ["x"], [""]]),
+				...callsOf("nested", [[2], [3], [10]]),
+				...callsOf("modifier", [
+					["public"],
+					["static"],
+					["get"],
+					["name"],
+					[""]
+				]),
+				...callsOf("narrow", [[0], [-0], [2.5]]),
+				...callsOf("cleared", [["a"], ["xyz"]]),
+				["modifierCount", []]
 			])
 		).toEqual([]);
 	});
@@ -1546,12 +1597,12 @@ describe("ironclad/compare", () => {
 	it("reports blocks a compiled program leaves live, unless a call trapped", async () => {
 		/**
 		 * @param {string} body the `gcd` function's body
-		 * @returns {import("../../../tooling/ironclad/compare").Compile} a compiler whose module reports two live blocks
+		 * @returns {import("../../../tooling/ironclad/compare").Compile} a compiler whose module reports two live blocks once `gcd` runs
 		 */
 		const leaking = (body) => async () => {
 			const { default: binaryen } = await import("binaryen");
 			const module = binaryen.parseText(
-				`(module (func (export "gcd") (param i32 i32) (result i32) ${body}) (func (export "ironclad.liveBlocks") (result i32) (i32.const 2)))`
+				`(module (global $live (mut i32) (i32.const 0)) (func (export "gcd") (param i32 i32) (result i32) (global.set $live (i32.const 2)) ${body}) (func (export "ironclad.liveBlocks") (result i32) (global.get $live)))`
 			);
 			try {
 				return {
@@ -1835,6 +1886,49 @@ describe("ironclad/numbers", () => {
 		]);
 	});
 
+	it("types maps, sets and module-level tables, checking their keys, values and items", () => {
+		expect(
+			check(
+				[
+					'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+					'/** @type {Map<string, i32>} */ const KINDS = new Map([["a", "x"], [1, 2]]);',
+					'const MIXED = [1, "a"];',
+					"const CALLED = [Math.random()];",
+					"/** @type {i32[]} */ const LIST = [1, 2.5];",
+					"/** @type {Set<i32>} */ const EMPTY = new Set();",
+					"const UNTYPED = new Set();",
+					"const FROM_LIST = new Set(LIST);",
+					"const FROM_CALL = new Set(Math.random());",
+					"const NO_MAP = new Map();",
+					"/** @type {Map<i32, i32>} */ const NOT_PAIRS = new Map([1]);",
+					"/** @type {Map<i32, i32>} */ const NONE = new Map();",
+					"/** @type {Map<string>} */ const ONE = new Map();",
+					"/** @type {Set<i32, i32>} */ const TWO = new Set();",
+					"/** @type {Map<i32, i32, i32>} */ const THREE = new Map();",
+					"/** @type {Map<i32, Unknown>} */ const UNKNOWN = new Map();",
+					"/**",
+					" * @param {i32} key a key",
+					" * @returns {i32} a value",
+					" */",
+					"function f(key) {",
+					"	/** @type {Set<i32>} */",
+					"	const holes = new Set([1, , 2]);",
+					"	const inferred = new Set([1, 2]);",
+					"	const refused = new Set(1);",
+					"	const size = KINDS.size + FROM_LIST.size + holes.size;",
+					"	const left = KINDS.keys;",
+					"	return KINDS.get(key) + size + inferred.size;",
+					"}"
+				].join("\n")
+			)
+		).toEqual([
+			"2:62 mismatched-types: expected `i32`, found `string`",
+			"2:69 mismatched-types: expected `string`, found `1`",
+			"5:39 mismatched-types: expected `i32`, found `2.5`",
+			"28:19 mismatched-types: expected `string`, found `i32`"
+		]);
+	});
+
 	it("types loops, conversions, sequences and calls it cannot see into", () => {
 		const cases = path.join(path.dirname(FIXTURE), "cases.js");
 		expect(
@@ -1959,7 +2053,7 @@ describe("ironclad/borrow check", () => {
 			__dirname,
 			"../../fixtures/ironclad-borrows/index.js"
 		);
-		// The same 19 errors `rustc main.rs` gives, beside it, in the same order.
+		// The same 22 errors `rustc main.rs` gives, beside it, in the same order.
 		await expect(
 			compile(fs.readFileSync(file, "utf8"), "index.js", file)
 		).rejects.toThrow(
@@ -1982,7 +2076,10 @@ describe("ironclad/borrow check", () => {
 				"index.js:267:2: error[E0382]: use of moved value: `watcher`",
 				"index.js:276:9: error[E0382]: use of moved value: `watcher`",
 				"index.js:284:2: error[E0596]: cannot borrow `list` as mutable, as it is not declared as mutable",
-				"index.js:293:24: error[E0382]: use of moved value: `list`"
+				"index.js:293:24: error[E0382]: use of moved value: `list`",
+				"index.js:302:2: error[E0596]: cannot borrow `counts` as mutable, as it is not declared as mutable",
+				"index.js:311:2: error[E0596]: cannot borrow immutable static item `LIMITS` as mutable",
+				"index.js:318:17: error[E0507]: cannot move out of static item `LIMITS`"
 			].join("\n")
 		);
 	});
@@ -2121,6 +2218,81 @@ describe("ironclad/arrays", () => {
 		arrays.arrayFree(list);
 		arrays.arrayFree(empty);
 		arrays.arrayFree(0);
+		expect(heap.liveBlocks()).toBe(live);
+	});
+});
+
+describe("ironclad/maps", () => {
+	const maps = require("../../../tooling/ironclad/maps");
+	const strings = require("../../../tooling/ironclad/strings");
+	const memory = require("../../../tooling/ironclad/memory");
+	const heap = require("../../../tooling/ironclad/heap");
+
+	/**
+	 * @param {string} text the characters
+	 * @param {number} width bytes per character, 1 or 2
+	 * @returns {number} a new string of that width
+	 */
+	const stringOf = (text, width) => {
+		const address = strings.stringNew(text.length, width);
+		for (let i = 0; i < text.length; i++) {
+			if (width === 1) {
+				memory.store8(address + strings.CHARACTERS + i, text.charCodeAt(i));
+			} else {
+				memory.store16(
+					address + strings.CHARACTERS + i * 2,
+					text.charCodeAt(i)
+				);
+			}
+		}
+		return address;
+	};
+
+	it("runs on Node.js: keeps insertion order across growth and removals, and frees its blocks", () => {
+		const live = heap.liveBlocks();
+		const map = maps.mapNew(4, maps.BITS);
+		expect(maps.mapFind(map, 1, 0)).toBe(0);
+		maps.mapFree(maps.mapNew(0, maps.BITS));
+		maps.mapFree(0);
+		for (let i = 0; i < 20; i++) {
+			memory.store32(maps.mapAdd(map, i, i & 1) + maps.VALUE, i * 10);
+		}
+		for (let i = 0; i < 20; i += 3)
+			expect(maps.mapRemove(map, i, i & 1)).not.toBe(0);
+		expect(maps.mapRemove(map, 0, 0)).toBe(0);
+		expect(maps.mapFind(map, 1, 0)).toBe(0);
+		memory.store32(maps.mapAdd(map, 100, 0) + maps.VALUE, 1000);
+		/** @type {number[]} */
+		const order = [];
+		for (let i = 0; i < maps.mapUsed(map); i++) {
+			const entry = maps.mapEntryAt(map, i);
+			if (entry !== 0) order.push(memory.load32(entry + maps.VALUE));
+		}
+		expect(order).toEqual([
+			10, 20, 40, 50, 70, 80, 100, 110, 130, 140, 160, 170, 190, 1000
+		]);
+		expect(maps.mapSize(map)).toBe(14);
+		expect(memory.load32(maps.mapGet(map, 5, 1))).toBe(50);
+		expect(() => maps.mapGet(map, 3, 1)).toThrow("unreachable");
+		maps.mapClear(map);
+		expect(maps.mapSize(map)).toBe(0);
+		expect(maps.mapFind(map, 5, 1)).toBe(0);
+		maps.mapFree(map);
+		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("runs on Node.js: finds a string key by its characters, whatever its width", () => {
+		const live = heap.liveBlocks();
+		const narrow = stringOf("key", 1);
+		const wide = stringOf("key", 2);
+		const other = stringOf("kez", 1);
+		expect(strings.stringHash(narrow)).toBe(strings.stringHash(wide));
+		const map = maps.mapNew(0, maps.STRING);
+		maps.mapAdd(map, narrow, 0);
+		expect(maps.mapFind(map, wide, 0)).not.toBe(0);
+		expect(maps.mapFind(map, other, 0)).toBe(0);
+		maps.mapFree(map);
+		for (const text of [narrow, wide, other]) strings.stringRelease(text);
 		expect(heap.liveBlocks()).toBe(live);
 	});
 });
