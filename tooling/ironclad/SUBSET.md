@@ -139,7 +139,10 @@ Exports are `module.exports = { … }` or one `module.exports.name = name` each.
 An exported table, enum or class stays inside the module, listed in the
 compile result's `unexported`: a facade over the module gives them to
 JavaScript. An exported function's parameter may default to a number or `{}`,
-which the host gives when a call leaves it out.
+which the host gives when a call leaves it out. A call inside the program may leave out
+trailing parameters written `{T=}` when each is a string, an owned value or an
+object a host passes in: it is `undefined`, held as a null pointer. A number
+left out is refused, as no number type holds `undefined`.
 
 ## Objects a host passes in
 
