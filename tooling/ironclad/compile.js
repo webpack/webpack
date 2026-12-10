@@ -5792,11 +5792,17 @@ const instantiate = (compiled) => {
 	};
 	/** @type {WebAssembly.Exports} */
 	let raw = {};
+	/** @type {Buffer} */
+	let bytes = Buffer.alloc(0);
 	/**
-	 * @returns {DataView} the memory as it is now, past any growth
+	 * One view per memory, made again only after growth replaces its buffer: a view per string costs more than a short string's copy.
+	 * @returns {Buffer} the memory as it is now
 	 */
-	const view = () =>
-		new DataView(/** @type {WebAssembly.Memory} */ (raw.memory).buffer);
+	const memoryBytes = () => {
+		const { buffer } = /** @type {WebAssembly.Memory} */ (raw.memory);
+		if (bytes.buffer !== buffer) bytes = Buffer.from(buffer);
+		return bytes;
+	};
 	/**
 	 * @param {string} text a JavaScript string
 	 * @returns {number} a copy in linear memory, one byte per character when every one fits
@@ -5807,12 +5813,12 @@ const instantiate = (compiled) => {
 		const address = /** @type {(length: number, width: number) => number} */ (
 			raw["ironclad.stringNew"]
 		)(text.length, width);
-		const characters = Buffer.from(
-			/** @type {WebAssembly.Memory} */ (raw.memory).buffer,
+		memoryBytes().write(
+			text,
 			address + CHARACTERS,
-			text.length * width
+			text.length * width,
+			width === 1 ? "latin1" : "ucs2"
 		);
-		characters.write(text, width === 1 ? "latin1" : "ucs2");
 		return address;
 	};
 	/**
@@ -5822,14 +5828,15 @@ const instantiate = (compiled) => {
 	const read = (address) => {
 		const known = pinned.get(address);
 		if (known !== undefined) return known;
-		const memory = view();
-		const length = memory.getInt32(address + 4, true);
-		const width = memory.getInt32(address + 8, true);
-		return Buffer.from(
-			memory.buffer,
-			address + CHARACTERS,
-			length * width
-		).toString(width === 1 ? "latin1" : "ucs2");
+		const memory = memoryBytes();
+		const length = memory.readInt32LE(address + 4);
+		const width = memory.readInt32LE(address + 8);
+		const start = address + CHARACTERS;
+		return memory.toString(
+			width === 1 ? "latin1" : "ucs2",
+			start,
+			start + length * width
+		);
 	};
 	/**
 	 * @param {number} text a string

@@ -36,7 +36,7 @@ gets `heap.js` compiled in under `ironclad.heap.*` names, and exports
 owner's scope ends. Strings are reference counted, one byte per character when
 they fit, with `strings.js` compiled in as `heap.js` is; literals sit in a data
 segment before the heap. An exported function may take and return strings;
-`instantiate` copies them in and out with `Buffer`'s native writes and reads. `Array<T>` owns its items, with `arrays.js` compiled
+`instantiate` copies them in and out through one `Buffer` over memory, made again after it grows. `Array<T>` owns its items, with `arrays.js` compiled
 in: per element type drop glue releases strings, drops instances and frees
 nested arrays. `Map<K, V>` and `Set<T>` are insertion-ordered hash tables
 from `maps.js`, owning their keys and values the same way; a top-level table of
