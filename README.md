@@ -28,15 +28,37 @@
 
   <h1>webpack</h1>
   <p>
-    Webpack is a module bundler. Its main purpose is to bundle JavaScript files for usage in a browser, yet it is also capable of transforming, bundling, or packaging just about any resource or asset.
+    The module bundler for the web platform. Bundle JavaScript, TypeScript, CSS, HTML, WebAssembly and any other asset into optimized output for browsers, Node.js, Deno, Bun or all of them at once.
+  </p>
+  <p>
+    <a href="https://webpack.js.org/guides/getting-started">Get Started</a> ·
+    <a href="https://webpack.js.org/concepts/">Documentation</a> ·
+    <a href="./examples">Examples</a> ·
+    <a href="https://github.com/webpack/webpack/discussions">Discussions</a> ·
+    <a href="https://discord.gg/webpack">Discord</a>
   </p>
 </div>
 
 ## Table of Contents
 
+- [Highlights](#highlights)
 - [Install](#install)
-- [Introduction](#introduction)
-- [Concepts](#concepts)
+- [Quick start](#quick-start)
+- [Features](#features)
+  - [Built in, no loader needed](#built-in-no-loader-needed)
+  - [Bundling and optimization](#bundling-and-optimization)
+  - [Development experience](#development-experience)
+  - [Targets and output formats](#targets-and-output-formats)
+  - [HTML pages](#html-pages)
+  - [Experiments](#experiments)
+  - [Syntax API](#syntax-api)
+- [Examples](#examples)
+- [Ecosystem](#ecosystem)
+  - [Plugins](#plugins)
+  - [Loaders](#loaders)
+  - [Developer Tools](#developer-tools)
+- [Browser Compatibility](#browser-compatibility)
+- [Learn webpack](#learn-webpack)
 - [Contributing](#contributing)
 - [Support](#support)
 - [Current project members](#current-project-members)
@@ -50,66 +72,185 @@
   - [Backers](#backers)
 - [Special Thanks](#special-thanks-to)
 
+## Highlights
+
+- **Every module format**: [ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), [CommonJS](https://wiki.commonjs.org/) and [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD), even mixed in one project.
+- **Batteries included**: TypeScript, CSS, CSS Modules, HTML, JSON, WebAssembly, assets and `.env` files work without a loader.
+- **Production ready by default**: tree shaking, scope hoisting, code splitting, content hashes and built-in minifiers for JavaScript, CSS, HTML and SVG.
+- **Runs everywhere**: targets for browsers, web workers, Node.js, Electron, NW.js, Deno, Bun and a `universal` target for all of them.
+- **Fast rebuilds**: persistent filesystem cache, lazy compilation, hot module replacement and worker threads for heavy work.
+- **Extensible**: almost every feature is a plugin on the same [plugin interface](https://webpack.js.org/plugins/) you can use.
+
 ## Install
 
-Install with npm:
-
 ```bash
-npm install --save-dev webpack
+npm install --save-dev webpack webpack-cli
+# or
+yarn add --dev webpack webpack-cli
+# or
+pnpm add --save-dev webpack webpack-cli
+# or
+bun add --dev webpack webpack-cli
 ```
 
-Install with yarn:
+webpack runs on Node.js 10.13 or later. Built-in TypeScript support needs Node.js 22.6 or later.
 
-```bash
-yarn add webpack --dev
+## Quick start
+
+Point an entry at an HTML page. webpack follows its `<script>`, `<link>` and `<img>` tags and bundles everything they reference:
+
+```html
+<!-- src/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Hello webpack</title>
+		<link rel="stylesheet" href="./style.css" />
+	</head>
+	<body>
+		<script type="module" src="./main.ts"></script>
+	</body>
+</html>
 ```
 
-## Introduction
+```js
+// webpack.config.js
+const { defineConfig } = require("webpack");
 
-Webpack is a bundler for modules. The main purpose is to bundle JavaScript
-files for usage in a browser, yet it is also capable of transforming, bundling,
-or packaging just about any resource or asset.
+module.exports = defineConfig({
+	mode: "production",
+	entry: "./src/index.html"
+});
+```
 
-**TL;DR**
+```bash
+npx webpack
+```
 
-- Bundles [ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), [CommonJS](https://wiki.commonjs.org/), and [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD) modules (even combined).
-- Can create a single bundle or multiple chunks that are asynchronously loaded at runtime (to reduce initial loading time).
-- Dependencies are resolved during compilation, reducing the runtime size.
-- Loaders can preprocess files while compiling, e.g. TypeScript to JavaScript, Handlebars strings to compiled functions, images to Base64, etc.
-- Highly modular plugin system to do whatever else your application requires.
+`dist/` now holds a minified `index.html` that links the minified `main.js` and `style.css`. No loader or extra plugin is involved. A JavaScript entry works too: set `output.html: true` to generate its page.
 
-### Learn about webpack through videos!
+## Features
 
-- [Understanding Webpack - Video 1](https://www.youtube.com/watch?v=xj93pvQIsRo)
-- [Understanding Webpack - Video 2](https://www.youtube.com/watch?v=4tQiJaFzuJ8)
+### Built in, no loader needed
 
-### Get Started
+| Feature                                                                             | How to enable                                                                           |
+| :---------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| JavaScript: ESM, CommonJS, AMD, `import()`, top-level `await`, workers, worklets    | Always on                                                                               |
+| JSON                                                                                | Always on                                                                               |
+| [Assets](https://webpack.js.org/guides/asset-modules/): images, fonts, any file     | `type: "asset"` in a rule, or `new URL("./file.png", import.meta.url)`                  |
+| TypeScript, including non-erasable syntax such as `enum`                            | On by default when no TypeScript loader is registered (`experiments.typescript`)        |
+| [CSS and CSS Modules](https://webpack.js.org/guides/native-css/#whats-built-in)     | On by default when no CSS loader is registered (`experiments.css`)                      |
+| [HTML entries and pages](https://webpack.js.org/guides/native-html/#whats-built-in) | On by default when no HTML loader is registered (`experiments.html`)                    |
+| WebAssembly as ES modules, including source phase imports                           | On by default when no WebAssembly loader is registered (`experiments.asyncWebAssembly`) |
+| `.env` files                                                                        | `dotenv: true`                                                                          |
+| Minification of JavaScript, CSS, HTML, SVG, XML and JSON                            | `optimization.minimize`, on in `production` mode                                        |
+| Build progress in the terminal                                                      | `infrastructureLogging.progress`                                                        |
 
-Check out webpack's quick [**Get Started**](https://webpack.js.org/guides/getting-started) guide and the [other guides](https://webpack.js.org/guides/).
+Preprocessors and template engines (Sass, Less, PostCSS, Pug, Markdown, …) keep their [loaders](#loaders).
 
-### Browser Compatibility
+### Bundling and optimization
 
-Webpack supports all browsers that are [ES5-compliant](https://compat-table.github.io/compat-table/es5/) (IE8 and below are not supported).
-Webpack also needs `Promise` for `import()` and `require.ensure()`. If you want to support older browsers, you will need to [load a polyfill](https://webpack.js.org/guides/shimming/) before using these expressions.
+- **[Code splitting](https://webpack.js.org/guides/code-splitting/)**: split by entry, by `import()` or by shared dependencies with `optimization.splitChunks`, and load chunks on demand.
+- **[Tree shaking](https://webpack.js.org/guides/tree-shaking/)**: drop unused exports across ES modules and pure CommonJS modules, guided by `sideEffects`.
+- **Scope hoisting**: concatenate modules into one scope for smaller, faster code.
+- **[Long-term caching](https://webpack.js.org/guides/caching/)**: deterministic module and chunk ids with `[contenthash]` file names.
+- **Built-in minifiers**: webpack's own JavaScript minifier (`webpack.javascript.jsMinify`) accepts terser's option names; CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each one with `optimization.minimizeOptions`.
+- **Inlining**: inline small chunks into HTML with `output.html.inline` or a `webpackInline` magic comment.
+- **Resource hints**: `webpackPrefetch` and `webpackPreload` magic comments emit `prefetch` and `preload` hints.
 
-## Concepts
+### Development experience
+
+- **[Hot module replacement](https://webpack.js.org/guides/hot-module-replacement/)** for JavaScript, CSS and HTML; an HTML update patches the page's `<head>` and `<body>` in place.
+- **[Persistent caching](https://webpack.js.org/configuration/cache/)**: `cache: { type: "filesystem" }` reuses work across runs.
+- **[Lazy compilation](https://webpack.js.org/configuration/experiments/#experimentslazycompilation)**: build entries and `import()` targets only when the app requests them.
+- **[Source maps](https://webpack.js.org/configuration/devtool/)** through every built-in transform, minifiers included.
+- **Typed configuration**: `defineConfig` gives editor completion in `webpack.config.js`.
+- **Helpful diagnostics**: hints for source maps, assets, bailouts and Module Federation.
+
+### Targets and output formats
+
+| Target                                       | Output                                                                 |
+| :------------------------------------------- | :--------------------------------------------------------------------- |
+| `web`, `webworker`, `browserslist`           | Browser bundles, classic scripts or ES modules                         |
+| `node`, `async-node`                         | Node.js bundles; Node.js built-ins stay external                       |
+| `electron-main`, `electron-renderer`, `nwjs` | Desktop app bundles                                                    |
+| `deno`, `deno2`, …                           | ES modules with `node:` built-ins                                      |
+| `bun`, `bun1`, …                             | ES modules with `bun:*` and Node.js built-ins                          |
+| `universal`                                  | One ES module build for browsers, workers, Node.js, Electron and NW.js |
+
+Build libraries as ES modules, CommonJS, UMD, AMD, SystemJS and more with [`output.library`](https://webpack.js.org/configuration/output/#outputlibrary). Share code between independent builds at runtime with [Module Federation](https://webpack.js.org/concepts/module-federation/). Render on the server and collect its CSS with `SSRManifestPlugin`.
+
+### HTML pages
+
+webpack generates HTML pages itself, replacing `html-webpack-plugin` and `mini-css-extract-plugin`:
+
+```js
+module.exports = {
+	entry: "./src/index.js",
+	output: {
+		html: {
+			title: "My app",
+			favicon: "./src/favicon.png",
+			csp: true
+		}
+	}
+};
+```
+
+- `output.html` generates one page per entry and injects its JavaScript and CSS chunks, `dependOn` chunks included.
+- `title`, `meta`, `base`, `favicon` and `manifest` fill the `<head>`, with hashed icons and a web app manifest.
+- `csp` adds a Content-Security-Policy `<meta>` with hashes of the inline content and an optional nonce.
+- `inject` and `inline` choose where chunk tags go and which chunks go inline.
+- Scripts, styles, images, `srcset`, `<iframe srcdoc>`, linked pages and manifest icons in the HTML are resolved and bundled.
+- `<style module>` and linked CSS Modules scope the page's `class` and `id` names.
+- The `injectTags`, `transformTags`, `transformHtml` and `htmlEmitted` hooks of `webpack.html.HtmlModulesPlugin` let plugins change a page.
+
+If a rule of your own already handles `.html` files, also set `experiments.html: true`; that also resolves an ESM import without an extension, such as `./page`, to `page.html` before `page.js`.
+
+### Experiments
+
+Opt-in features under [`experiments`](https://webpack.js.org/configuration/experiments/). Their options may change in a minor release.
+
+| Option                        | What it does                                                                                                         |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------------- |
+| `experiments.threads`         | Runs CPU-heavy plugin work, such as minification, and loader chains of rules with `threads: true` on worker threads. |
+| `experiments.deferImport`     | Supports the TC39 [`import defer`](https://github.com/tc39/proposal-defer-import-eval) proposal.                     |
+| `experiments.sourceImport`    | Supports the TC39 [`import source`](https://github.com/tc39/proposal-source-phase-imports) proposal.                 |
+| `experiments.buildHttp`       | Bundles `http(s):` imports with a lockfile and a content cache.                                                      |
+| `experiments.cacheUnaffected` | Caches unchanged modules in memory between rebuilds.                                                                 |
+| `experiments.lazyCompilation` | Compiles entries and `import()` targets on first use.                                                                |
+| `experiments.futureDefaults`  | Applies the defaults of the next major release.                                                                      |
+
+### Syntax API
+
+webpack exposes the parsers, printers and minifiers it uses for each language, so tools can reuse them without another dependency:
+
+```js
+const webpack = require("webpack");
+
+webpack.javascript.jsMinify; // JavaScript minifier
+webpack.css.cssMinify; // CSS minifier
+webpack.html.htmlMinify; // HTML minifier
+webpack.html.xmlMinify; // SVG and XML minifier
+webpack.css.syntax.parser; // CSS parser
+```
+
+The `syntax` facades are experimental; their API may change in a minor release.
+
+## Examples
+
+The [`examples`](./examples) directory holds more than 90 runnable examples, each with its configuration and generated output. A few to start with:
+
+- [HTML](./examples/html), [HTML template](./examples/html-template) and [many pages](./examples/many-pages)
+- [CSS](./examples/css) and [TypeScript](./examples/typescript)
+- [Code splitting](./examples/code-splitting), [scope hoisting](./examples/scope-hoisting) and [side effects](./examples/side-effects)
+- [Module Federation](./examples/module-federation), [server-side rendering](./examples/ssr) and [universal target](./examples/universal)
+- [Persistent caching](./examples/persistent-caching), [lazy compilation](./examples/lazy-compilation) and [hot module replacement](./examples/hot-module-replacement)
+- [WebAssembly](./examples/wasm-simple), [workers](./examples/worker) and [`.env` files](./examples/dotenv)
+
+## Ecosystem
 
 ### [Plugins](https://webpack.js.org/plugins/)
-
-Webpack has a [rich plugin
-interface](https://webpack.js.org/plugins/). Most of the features
-within webpack itself use this plugin interface. This makes webpack very
-**flexible**.
-
-Webpack generates HTML pages and extracts CSS files itself — stable and on by
-default since 5.109.0, replacing the deprecated `html-webpack-plugin` and
-`mini-css-extract-plugin`. Point an entry at an `.html` file, or set
-`output.html: true` to generate a page for a JavaScript entry (if a rule of your
-own already handles `.html` files, also set `experiments.html: true`; that
-also resolves an ESM import without an extension, such as `./page`, to `page.html`
-before `page.js`). See what that covers for
-[CSS](https://webpack.js.org/guides/native-css/#whats-built-in) and
-[HTML](https://webpack.js.org/guides/native-html/#whats-built-in).
 
 |                   Name                    |       Status       |    Install Size     | Description                                                                             |
 | :---------------------------------------: | :----------------: | :-----------------: | :-------------------------------------------------------------------------------------- |
@@ -129,18 +270,7 @@ before `page.js`). See what that covers for
 
 ### [Loaders](https://webpack.js.org/loaders/)
 
-Webpack enables the use of loaders to preprocess files. This allows you to bundle
-**any static resource** way beyond JavaScript. You can easily [write your own
-loaders](https://webpack.js.org/api/loaders/) using Node.js.
-
-Loaders are activated by using `loadername!` prefixes in `require()` statements,
-or are automatically applied via regex from your webpack configuration.
-
-JavaScript, JSON and [assets](https://webpack.js.org/guides/asset-modules/) need no
-loader, and [CSS](https://webpack.js.org/guides/native-css/#whats-built-in) and
-[HTML](https://webpack.js.org/guides/native-html/#whats-built-in) have built-in
-support, so `css-loader`, `style-loader` and `html-loader` are no longer needed —
-but preprocessors and template engines keep their loaders.
+Loaders transform a file before webpack bundles it, so you can import **any resource** beyond what webpack supports out of the box. Apply them with `module.rules` in your configuration, or with a `loadername!` prefix in an import. You can [write your own loader](https://webpack.js.org/api/loaders/) in Node.js.
 
 #### JSON
 
@@ -223,30 +353,6 @@ but preprocessors and template engines keep their loaders.
 [svelte-npm]: https://img.shields.io/npm/v/svelte-loader.svg
 [svelte-size]: https://packagephobia.com/badge?p=svelte-loader
 
-### Performance
-
-Webpack uses async I/O and has multiple caching levels. This makes webpack fast
-and incredibly **fast** on incremental compilations.
-
-### Module Formats
-
-Webpack supports ES2015+, CommonJS and AMD modules **out of the box**. It performs clever static
-analysis on the AST of your code. It even has an evaluation engine to evaluate
-simple expressions. This allows you to **support most existing libraries** out of the box.
-
-### [Code Splitting](https://webpack.js.org/guides/code-splitting/)
-
-Webpack allows you to split your codebase into multiple chunks. Chunks are
-loaded asynchronously at runtime. This reduces the initial loading time.
-
-### [Optimizations](https://webpack.js.org/guides/production-build/)
-
-Webpack can do many optimizations to **reduce the output size of your
-JavaScript** by deduplicating frequently used modules, minifying, and giving
-you full control of what is loaded initially and what is loaded at runtime
-through code splitting. It can also make your code chunks **cache
-friendly** by using hashes.
-
 ### Developer Tools
 
 If you're working on webpack itself, or building advanced plugins or integrations, the tools below can help you explore internal mechanics, debug plugin life-cycles, and build custom tooling.
@@ -259,24 +365,33 @@ If you're working on webpack itself, or building advanced plugins or integration
 
 [tapable-tracer-npm]: https://img.shields.io/npm/v/tapable-tracer.svg
 
+## Browser Compatibility
+
+webpack supports all browsers that are [ES5-compliant](https://compat-table.github.io/compat-table/es5/) (IE8 and below are not supported).
+webpack also needs `Promise` for `import()` and `require.ensure()`. If you want to support older browsers, you will need to [load a polyfill](https://webpack.js.org/guides/shimming/) before using these expressions.
+
+## Learn webpack
+
+- [Getting Started](https://webpack.js.org/guides/getting-started) and the other [guides](https://webpack.js.org/guides/)
+- [Concepts](https://webpack.js.org/concepts/): a high-level overview for beginners
+- [Configuration reference](https://webpack.js.org/configuration/)
+- Videos: [Understanding Webpack - Video 1](https://www.youtube.com/watch?v=xj93pvQIsRo) and [Video 2](https://www.youtube.com/watch?v=4tQiJaFzuJ8)
+
 ## Contributing
 
-**We want contributing to webpack to be fun, enjoyable, and educational for anyone, and everyone.** We have a [vibrant ecosystem](https://medium.com/webpack/contributors-guide/home) that spans beyond this single repo. We welcome you to check out any of the repositories in [our organization](https://github.com/webpack) or [webpack-contrib organization](https://github.com/webpack-contrib) which houses all of our loaders and plugins.
+**We want contributing to webpack to be fun, enjoyable, and educational for anyone, and everyone.** We welcome you to check out any of the repositories in [our organization](https://github.com/webpack) or the [webpack-contrib organization](https://github.com/webpack-contrib), which houses our loaders and plugins.
 
-Contributions go far beyond pull requests and commits. Although we love giving you the opportunity to put your stamp on webpack, we also are thrilled to receive a variety of other contributions including:
+Contributions go far beyond pull requests and commits. We are also thrilled to receive:
 
-- [Documentation](https://github.com/webpack/webpack.js.org) updates, enhancements, designs, or bugfixes
+- [Documentation](https://github.com/webpack/webpack.js.org) updates, enhancements, designs, or bug fixes
 - Spelling or grammar fixes
 - README.md corrections or redesigns
-- Adding unit, or functional tests
-- Triaging GitHub issues -- especially determining whether an issue still persists or is reproducible.
-- [Searching #webpack on twitter](https://twitter.com/search?q=webpack) and helping someone else who needs help
-- Teaching others how to contribute to one of the many webpack's repos!
-- [Blogging, speaking about, or creating tutorials](https://github.com/webpack-contrib/awesome-webpack) about one of webpack's many features.
-- Helping others in our webpack [gitter channel](https://gitter.im/webpack/webpack).
-- [The Contributor's Guide to webpack](https://medium.com/webpack/contributors-guide/home)
+- Unit or integration tests
+- Triage of GitHub issues, especially checking whether an issue still reproduces
+- Answers for other users in [GitHub Discussions](https://github.com/webpack/webpack/discussions) and on [Discord](https://discord.gg/webpack)
+- [Blog posts, talks or tutorials](https://github.com/webpack-contrib/awesome-webpack) about one of webpack's many features
 
-To get started have a look at our [documentation on contributing](https://github.com/webpack/webpack/blob/main/CONTRIBUTING.md).
+To get started, read our [contributing guide](./CONTRIBUTING.md) and [testing guide](./TESTING_DOCS.md).
 
 For when your change reaches npm, see [RELEASE_SCHEDULE.md](./RELEASE_SCHEDULE.md) — patch releases go out as soon as possible, minor releases every 4 weeks on Thursday.
 
@@ -288,9 +403,8 @@ If you create a loader or plugin, we would <3 for you to open source it, and put
 
 We consider webpack to be a low-level tool used not only individually but also layered beneath other awesome tools. Because of its flexibility, webpack isn't always the _easiest_ entry-level solution, however we do believe it is the most powerful. That said, we're always looking for ways to improve and simplify the tool without compromising functionality. If you have any ideas on ways to accomplish this, we're all ears!
 
-If you're just getting started, take a look at [our new docs and concepts page](https://webpack.js.org/concepts/). This has a high level overview that is great for beginners!!
-
-If you have discovered a 🐜 or have a feature suggestion, feel free to create an issue on GitHub.
+- Questions: [GitHub Discussions](https://github.com/webpack/webpack/discussions) or [Discord](https://discord.gg/webpack)
+- Bugs and feature requests: [GitHub issues](https://github.com/webpack/webpack/issues)
 
 ## Current project members
 
