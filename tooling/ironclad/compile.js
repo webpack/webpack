@@ -3062,6 +3062,24 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									]),
 									type: "bool"
 								};
+							case "includes":
+								return {
+									expression: module.i32.ne(
+										stringCall("stringIndexOf", [
+											text,
+											argument(0, "string", 0),
+											argument(1, "i32", 0)
+										]),
+										module.i32.const(-1)
+									),
+									type: "bool"
+								};
+							case "toLowerCase":
+								return {
+									expression: stringCall("stringToLowerCase", [text]),
+									type: "string",
+									fresh: true
+								};
 							default:
 								throw notSupported(node);
 						}
@@ -3546,6 +3564,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						node
 					);
 				};
+
+				// Each enclosing `finally` block, with how many loops were open around its `try`.
+				/** @type {{ node: number, loops: number }[]} */
+				const finalizers = [];
 
 				// What each enclosing `for…of` lends while its body runs, as places: `list`, `this.items`.
 				/** @type {string[]} */
@@ -4660,7 +4682,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									: returns === "string"
 										? ownedString(argument)
 										: valueAs(argument, returns);
-					if (value !== null && (ownsAny(0) || pendingTemps.length > 0)) {
+					if (
+						value !== null &&
+						(ownsAny(0) || pendingTemps.length > 0 || finalizers.length > 0)
+					) {
 						// The value is computed before what it reads is released.
 						const wasm = wasmType(returns, binaryen);
 						const temporary = addLocal(wasm);
@@ -4668,6 +4693,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						value = module.local.get(temporary, wasm);
 					}
 					flushTemps();
+					// Each enclosing `finally` runs, innermost first, once the value is computed.
+					const enclosing = finalizers.splice(0);
+					for (const { node: finalizer } of [...enclosing].reverse()) {
+						lowerStatement(finalizer);
+						flushTemps();
+					}
+					finalizers.push(...enclosing);
 					releaseDownTo(0, moved === null ? -1 : moved.index);
 					current.terminator = { kind: "return", value };
 					current = newBlock();
@@ -4868,9 +4900,31 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						case NodeType.SwitchStatement:
 							lowerSwitch(node);
 							break;
+						case NodeType.TryStatement: {
+							// A trap cannot be caught, so `finally` runs on the ways out a program takes.
+							if (site.field(0, Field.handler, node) !== 0) {
+								throw notSupported(node);
+							}
+							const finalizer = site.field(0, Field.finalizer, node);
+							finalizers.push({ node: finalizer, loops: loops.length });
+							lowerStatement(site.field(0, Field.block, node));
+							finalizers.pop();
+							lowerStatement(finalizer);
+							break;
+						}
 						case NodeType.BreakStatement:
 						case NodeType.ContinueStatement: {
 							// Labels are refused before, so the target is the innermost one.
+							let target = loops.length - 1;
+							if (site.type(node) === NodeType.ContinueStatement) {
+								while (loops[target].continueTo === null) target--;
+							}
+							if (finalizers.some(({ loops: depth }) => depth > target)) {
+								throw new Refusal(
+									"leaving a `try` by `break` or `continue` is not supported yet",
+									site.start(node)
+								);
+							}
 							if (site.type(node) === NodeType.BreakStatement) {
 								const target = loops[loops.length - 1];
 								releaseDownTo(target.depth);

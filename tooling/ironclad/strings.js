@@ -244,6 +244,26 @@ function stringStartsWith(text, search, position) {
 }
 
 /**
+ * Lowercases ASCII letters; a unit past ASCII stops the program, where
+ * `String.prototype.toLowerCase` would map it by Unicode's tables.
+ * @param {i32} text a string
+ * @returns {i32} a new string, ASCII lowercased
+ */
+function stringToLowerCase(text) {
+	const length = load32(text + LENGTH);
+	const lowered = stringNew(length, 1);
+	for (let i = 0; i < length; i++) {
+		const unit = unitAt(text, i);
+		if (unit > 127) trap();
+		store8(
+			lowered + CHARACTERS + i,
+			unit >= 0x41 && unit <= 0x5a ? unit + 0x20 : unit
+		);
+	}
+	return lowered;
+}
+
+/**
  * Scans for the first unit whose membership in a class is `stop`: a class of
  * ASCII units as four 32-bit words of bits, and whether units past ASCII are in it.
  * @param {i32} text a string
@@ -287,5 +307,6 @@ module.exports = {
 	stringRetain,
 	stringScanClass,
 	stringSlice,
-	stringStartsWith
+	stringStartsWith,
+	stringToLowerCase
 };
