@@ -145,19 +145,19 @@ npx webpack
 
 ### Built in, no loader needed
 
-| Feature                                                                             | How to enable                                                                           |
-| :---------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
-| JavaScript: ESM, CommonJS, AMD, `import()`, top-level `await`, workers, worklets    | Always on                                                                               |
-| JSON                                                                                | Always on                                                                               |
-| [Assets](https://webpack.js.org/guides/asset-modules/): images, fonts, any file     | `type: "asset"` in a rule, or `new URL("./file.png", import.meta.url)`                  |
-| TypeScript type annotations (`enum` and other non-erasable syntax need a loader)    | On by default when no TypeScript loader is registered (`experiments.typescript`)        |
-| [CSS and CSS Modules](https://webpack.js.org/guides/native-css/#whats-built-in)     | On by default when no CSS loader is registered (`experiments.css`)                      |
-| [HTML entries and pages](https://webpack.js.org/guides/native-html/#whats-built-in) | On by default when no HTML loader is registered (`experiments.html`)                    |
-| WebAssembly as ES modules, including source phase imports                           | On by default when no WebAssembly loader is registered (`experiments.asyncWebAssembly`) |
-| `.env` files                                                                        | `dotenv: true`                                                                          |
-| Minification of JavaScript, CSS and HTML                                            | `optimization.minimize`, on in `production` mode                                        |
-| Minification of SVG, XML and JSON                                                   | `optimization.minimizeOptions.xml: {}` and `optimization.minimizeOptions.json: true`    |
-| Build progress in the terminal                                                      | `infrastructureLogging.progress`                                                        |
+| Feature                                                                                                                     | How to enable                                                                                                         |
+| :-------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+| JavaScript: ESM, CommonJS, AMD, `import()`, top-level `await`, workers, worklets                                            | Always on                                                                                                             |
+| JSON                                                                                                                        | Always on                                                                                                             |
+| [Assets](https://webpack.js.org/guides/asset-modules/): images, fonts, any file                                             | `type: "asset"` in a rule, or `new URL("./file.png", import.meta.url)`                                                |
+| TypeScript type annotations in `.ts`, `.mts` and `.cts` files (`.tsx` and non-erasable syntax such as `enum` need a loader) | On by default when no TypeScript loader is registered (`experiments.typescript`)                                      |
+| [CSS and CSS Modules](https://webpack.js.org/guides/native-css/#whats-built-in)                                             | On by default when no CSS loader is registered (`experiments.css`)                                                    |
+| [HTML entries and pages](https://webpack.js.org/guides/native-html/#whats-built-in)                                         | On by default when no HTML loader is registered (`experiments.html`)                                                  |
+| WebAssembly as ES modules, including source phase imports                                                                   | On by default when no WebAssembly loader is registered (`experiments.asyncWebAssembly`)                               |
+| `.env` files                                                                                                                | `dotenv: true`                                                                                                        |
+| Minification of JavaScript, CSS and HTML                                                                                    | `optimization.minimize`, on in `production` mode                                                                      |
+| Minification of SVG, XML and JSON                                                                                           | `optimization.minimizeOptions.xml: {}` and `optimization.minimizeOptions.json: true`, with `optimization.minimize` on |
+| Build progress in the terminal                                                                                              | `infrastructureLogging.progress`                                                                                      |
 
 Preprocessors and template engines (Sass, Less, PostCSS, Pug, Markdown, …) keep their [loaders](#loaders).
 
@@ -167,7 +167,7 @@ Preprocessors and template engines (Sass, Less, PostCSS, Pug, Markdown, …) kee
 - **[Tree shaking](https://webpack.js.org/guides/tree-shaking/)**: drop unused exports across ES modules and pure CommonJS modules, guided by `sideEffects`.
 - **Scope hoisting**: concatenate modules into one scope for smaller, faster code.
 - **[Long-term caching](https://webpack.js.org/guides/caching/)**: deterministic module and chunk ids with `[contenthash]` file names.
-- **Built-in minifiers**: webpack's own JavaScript minifier accepts terser's option names; CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each one with `optimization.minimizeOptions`.
+- **Built-in minifiers**: webpack minifies JavaScript with its own minifier; CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each one with `optimization.minimizeOptions`.
 - **Inlining**: inline small chunks into HTML with `output.html.inline` or a `webpackInline` magic comment.
 - **Resource hints**: `webpackPrefetch` and `webpackPreload` magic comments emit `prefetch` and `preload` hints.
 
