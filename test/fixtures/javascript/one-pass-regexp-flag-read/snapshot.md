@@ -92,17 +92,17 @@ console.log(/a/g.global,/a/i.ignoreCase,/a/m.multiline,/a/.global);console.log(/
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(!0,!0,!0,!1),console.log(!0,!0,1),console.log((!0).toString(),typeof!0),console.log(/a/y.sticky,/a/g.flags),console.log(!0);
+console.log(!0,!0,!0,!1),console.log(!0,!0,1),console.log("true",typeof!0),console.log(/a/y.sticky,/a/g.flags),console.log(!0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(!0,!0,!0,!1),console.log(!0,!0,1),console.log((!0).toString(),typeof!0),console.log(/a/y.sticky,/a/g.flags);var re=/a/g;console.log(re.global);
+console.log(!0,!0,!0,!1),console.log(!0,!0,1),console.log("true",typeof!0),console.log(/a/y.sticky,/a/g.flags);var re=/a/g;console.log(re.global);
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
 
 ```
-console.log(!0,!0,!0,!1),console.log(!0,!0,1),console.log((!0).toString(),typeof!0),console.log(!0,"g");var re=/a/g;console.log(re.global);
+console.log(!0,!0,!0,!1),console.log(!0,!0,1),console.log("true",typeof!0),console.log(!0,"g");var re=/a/g;console.log(re.global);
 ```

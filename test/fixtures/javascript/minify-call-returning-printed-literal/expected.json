@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var n=6,r=function(){return 1};console.log(24237..toString(16),n",
+		"contains": "var n=6,r=function(){return 1};console.log(\"5ead\",n,r());",
 		"presets": [
 			"default"
 		],

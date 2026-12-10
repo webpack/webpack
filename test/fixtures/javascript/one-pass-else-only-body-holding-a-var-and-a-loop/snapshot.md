@@ -65,5 +65,5 @@ var calls=0;function step(){calls++;return true}function run(t){if(t)return;else
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var calls=0;function step(){calls++;return!0}function run(l){if(!l){var e=2;for(;step()&&--e>0;)calls+=10}}run(!0),console.log(calls);
+var calls=0;function step(){calls++;return!0}function run(l){if(!l)for(var e=2;step()&&--e>0;)calls+=10}run(!0),console.log(calls);
 ```

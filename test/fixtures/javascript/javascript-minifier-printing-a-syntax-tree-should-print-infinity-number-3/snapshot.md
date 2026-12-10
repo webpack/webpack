@@ -70,5 +70,5 @@ try{Number.POSITIVE_INFINITY()}catch(e){console.log(e.name)}try{new Number.NEGAT
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-try{Number.POSITIVE_INFINITY()}catch(I){console.log(I.name)}try{new(-1/0)}catch(I){console.log(I.name)}console.log((1/0).toString(),-(-1/0));
+try{Number.POSITIVE_INFINITY()}catch(I){console.log(I.name)}try{new(-1/0)}catch(I){console.log(I.name)}console.log("Infinity",-(-1/0));
 ```

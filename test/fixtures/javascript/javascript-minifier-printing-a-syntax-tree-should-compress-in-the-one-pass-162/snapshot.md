@@ -45,5 +45,5 @@ throws: Unexpected token (1:34)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-g(function(){g(typeof f);if(1)function f(){}if(!0)function n(){}g(f,n)});
+g(function(){g(typeof f);if(1)function f(){}if(1)function n(){}g(f,n)});
 ```

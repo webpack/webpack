@@ -2,7 +2,9 @@
 	{
 		"relation": "second pass",
 		"contains": "var a=1,c,c;console.log(a);",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

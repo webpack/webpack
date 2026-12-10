@@ -151,7 +151,7 @@ function kind(a){return typeof a}console.log(kind([]));function first(list){var 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("object"),console.log(2),console.log(2),console.log(42),console.log(function(fn){return fn()}(function(){return"outer"}));var n=0;console.log(function(b){return b+{x:1}.x}(n++),n);
+console.log("object"),console.log(2),console.log(2),console.log(42),console.log(function(fn){return fn()}(function(){return"outer"}));var n=0;console.log(function(b){return b+1}(n++),n);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

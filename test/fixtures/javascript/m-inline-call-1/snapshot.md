@@ -168,5 +168,5 @@ function a(r){var e=function(m){return r(r.s=m)};r.O(0,[2],function(){return e(8
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(r){r.O(0,[2],function(){return r(r.s=8484)})}function b(r){var e=function(m){return r(m)};return function(){return e(1)}}function c(r){if(r)var e=function(m){return r(m)};return function(){return e(1)}}function d(r){var e=function(m){return g(),r(m)};return function(){return e(1)}}function f(r){var e=function(m){return r(m)};for(;;)g(function(){return e(1)})}function k(r){g(function(){return e(1)});var e=function(m){return r(m)}}
+function a(r){r.O(0,[2],function(){return r(r.s=8484)})}function b(r){var e=function(m){return r(m)};return function(){return e(1)}}function c(r){if(r)var e=function(m){return r(m)};return function(){return e(1)}}function d(r){var e=function(m){return g(),r(m)};return function(){return e(1)}}function f(r){for(var e=function(m){return r(m)};;)g(function(){return e(1)})}function k(r){g(function(){return e(1)});var e=function(m){return r(m)}}
 ```

@@ -1,10 +1,8 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{NaN:1}.NaN);",
-		"presets": [
-			"default"
-		],
+		"contains": "if(x)y;else z();a===3&&b(),a===3&&b();",
+		"presets": ["default"],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

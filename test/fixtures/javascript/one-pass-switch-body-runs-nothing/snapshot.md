@@ -150,11 +150,11 @@ function loop(a){for(var i=0;i<2;i++)switch(a){case 1:}var j=0;while(j++<2)switc
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function loop(a){for(var i=0;i<2;i++);var j=0;for(;j++<2;);do{}while(j++<4);return[i,j]}console.log(loop(),loop());function branch(a,b){b||console.log("else"),b||console.log("then")}branch(1,0),branch(1,1),function(o){for(var i=0;i<1;i++)o.x}({get x(){return console.log("get"),1}});
+function loop(a){for(var i=0;i<2;i++);for(var j=0;j++<2;);do{}while(j++<4);return[i,j]}console.log(loop(),loop());function branch(a,b){b||console.log("else"),b||console.log("then")}branch(1,0),branch(1,1),function(o){for(var i=0;i<1;i++)o.x}({get x(){return console.log("get"),1}});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function loop(a){for(var i=0;i<2;i++);var j=0;for(;j++<2;);do{}while(j++<4);return[i,j]}console.log(loop(),loop());function branch(a,b){b||console.log("else"),b||console.log("then")}branch(1,0),branch(1,1);function kept(o){for(var i=0;i<1;i++)o.x}kept({get x(){return console.log("get"),1}});
+function loop(a){for(var i=0;i<2;i++);for(var j=0;j++<2;);do{}while(j++<4);return[i,j]}console.log(loop(),loop());function branch(a,b){b||console.log("else"),b||console.log("then")}branch(1,0),branch(1,1);function kept(o){for(var i=0;i<1;i++)o.x}kept({get x(){return console.log("get"),1}});
 ```

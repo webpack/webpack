@@ -90,5 +90,5 @@ switch(x){case 0:f();break;case 1:case 2:default:g()}switch(x){case 1:default:g(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x===0?f():g();if(x!==2)g();h();switch(x){case 1:default:g();case f():h()}switch(x){case 1:default:g();break;case 1:h()}switch(x){case 1:default:g();break;case y:h()}
+x===0?f():g(),x!==2&&g(),h();switch(x){case 1:default:g();case f():h()}switch(x){case 1:default:g();break;case 1:h()}switch(x){case 1:default:g();break;case y:h()}
 ```

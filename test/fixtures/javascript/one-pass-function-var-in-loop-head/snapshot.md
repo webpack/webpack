@@ -228,7 +228,7 @@ function last(node){var next=function(item){var data=item.data;return data&&data
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function last(node){for(var next=function(item){var data=item.data;return data&&data.a!=data.b};next(node);)node=node.data;return node}console.log(last({a:1,b:2,data:{a:"hello"}}).a,last({a:"world"}).a),console.log(function(list){var i=0;while(i<list.length)i++;return i}([1,2,3])),console.log(function(list){for(;list.length<3;)list.push(list.length);return list.join()}([])),console.log(function(n){while(n<5)n++;return n}(1)),function(list){var show=function(item){console.log("item",item)};for(var i=0;i<list.length;i++)show(list[i])}([1,2]);
+function last(node){for(var next=function(item){var data=item.data;return data&&data.a!=data.b};next(node);)node=node.data;return node}console.log(last({a:1,b:2,data:{a:"hello"}}).a,last({a:"world"}).a),console.log(function(list){for(var i=0;i<list.length;)i++;return i}([1,2,3])),console.log(function(list){for(;list.length<3;)list.push(list.length);return list.join()}([])),console.log(function(n){for(;n<5;)n++;return n}(1)),function(list){var show=function(item){console.log("item",item)};for(var i=0;i<list.length;i++)show(list[i])}([1,2]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

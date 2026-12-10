@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "residue",
-		"contains": "(0,-5)",
+		"contains": "(0,-3)",
 		"presets": [
 			"default"
 		],
@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(0,-3),4:(o=1,4)};console.log(a[3],a[4],[(0,-5)][0],o);",
+		"contains": "(0,-3),4:(o=1,4)};console.log(a[3],a[4],-5,o);",
 		"presets": [
 			"default"
 		],

@@ -185,7 +185,7 @@ var seen=[];var n=0;for(;;)if(n++<3)1;else break;console.log(n);n=0;for(;;)if(n+
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var n=[],e=0;for(;e++<3;);for(console.log(e),e=0;e++<2;)n.push(e);console.log(n.join()),n.push("test"),e=5,n.push("init"),console.log(e,n.join()),console.log(2,typeof 3n),[n.push("element"),2],[1,n.push("argument")],[1].concat(n),console.log(n.join());
+for(var n=[],e=0;e++<3;);for(console.log(e),e=0;e++<2;)n.push(e);console.log(n.join()),n.push("test"),e=5,n.push("init"),console.log(e,n.join()),console.log(2,typeof 3n),[n.push("element"),2],[1,n.push("argument")],[1].concat(n),console.log(n.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -197,5 +197,5 @@ for(var seen=[],n=0;n++<3;);for(console.log(n),n=0;n++<2;)seen.push(n);console.l
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var seen=[],n=0;for(;n++<3;);for(console.log(n),n=0;n++<2;)seen.push(n);console.log(seen.join()),seen.push("test"),n=5,seen.push("init"),console.log(n,seen.join()),console.log(2,typeof 3n),[seen.push("element"),2],[1,seen.push("argument")],[1].concat(seen),console.log(seen.join());
+for(var seen=[],n=0;n++<3;);for(console.log(n),n=0;n++<2;)seen.push(n);console.log(seen.join()),seen.push("test"),n=5,seen.push("init"),console.log(n,seen.join()),console.log(2,typeof 3n),[seen.push("element"),2],[1,seen.push("argument")],[1].concat(seen),console.log(seen.join());
 ```

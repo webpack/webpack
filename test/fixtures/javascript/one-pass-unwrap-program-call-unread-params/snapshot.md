@@ -60,11 +60,11 @@ Program[0,351] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-"use strict";{let shown=String(2);console.log(shown,shown)}
+"use strict";{let shown="2";console.log(shown,shown)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-"use strict";{let shown=String(2);console.log(shown,shown)}
+"use strict";{let shown="2";console.log(shown,shown)}
 ```

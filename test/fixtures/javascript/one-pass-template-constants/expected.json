@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "`${\"a\".toUpperCase()}\\nLINE 2`,`${\" b \".trim()}k`,`<${\" c \".",
+		"contains": "function(){let n=\"1\",o=\"de\".length;return`${n}${o}`}()),cons",
 		"presets": [
 			"default"
 		],

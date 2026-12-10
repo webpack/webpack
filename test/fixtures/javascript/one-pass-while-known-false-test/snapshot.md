@@ -157,5 +157,5 @@ var calls=0;function count(){return calls++,1}count();function declares(){var ho
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var calls=0;function count(){return calls++,1}count();function branch(e){if(e)while(count()&&0)count();else count();return calls}console.log(calls,function(){var e;count();return e}(),function(){return count(),calls}(),function(e){var r;e.x;return[1,r,2]}({get x(){return calls+=10,1}}),branch(1),branch(0),calls);
+var calls=0;function count(){return calls++,1}count();function branch(e){if(e)for(;count()&&0;)count();else count();return calls}console.log(calls,function(){var e;count();return e}(),function(){return count(),calls}(),function(e){var r;e.x;return[1,r,2]}({get x(){return calls+=10,1}}),branch(1),branch(0),calls);
 ```

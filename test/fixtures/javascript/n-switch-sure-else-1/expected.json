@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(1===t)e(\"t\");e(\"one\")}function f(t,c){e(!0===c?\"u\":\"d\")}funct",
+		"contains": "!0,!1),f(!1,!0),s(1,1),s(2,1),console.log(t.join());",
 		"presets": [
 			"default"
 		],

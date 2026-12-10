@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "\"abc\"[5]);",
+		"contains": "[console.log(\"side\"),2][5],delete\"abc\"[5]);",
 		"presets": [
 			"default"
 		],

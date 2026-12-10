@@ -23,7 +23,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/2558/1/input.js",
 			"swc minifier: fixture/issues/5280/input.js",
 			"swc minifier: fixture/issues/6422/1/input.js",
-			"swc minifier: fixture/issues/6492/2/input.js",
 			"swc minifier: fixture/issues/6492/3/input.js",
 			"swc minifier: fixture/issues/6492/4/input.js",
 			"swc minifier: fixture/issues/7287/1/input.js",
@@ -105,11 +104,8 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: pure_getters/set_immutable_5",
 			"terser compress: functions/issue_2476",
 			"terser compress: global_defs/mixed",
-			"terser compress: loops/keep_collapse_const_in_own_block_scope_2",
-			"swc minifier: fixture/issues/12565/while_body/input.js",
 			"swc minifier: fixture/issues/8228/input.js",
 			"swc minifier: fixture/issues/drop-console-value-refs/input.js",
-			"swc minifier: fixture/projects/underscore/18/input.js",
 			"swc minifier: fixture/projects/yui/3/input.js",
 			"swc minifier: fixture/issues/6957/exponential/input.js",
 			"swc minifier: fixture/issues/6957/number-tostring/input.js",
@@ -399,7 +395,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/10/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
 			"swc minifier: fixture/projects/jquery/15/input.js",
-			"swc minifier: fixture/projects/jquery/18/input.js",
 			"swc minifier: fixture/projects/jquery/21/input.js",
 			"swc minifier: fixture/projects/jquery/27/input.js",
 			"swc minifier: fixture/projects/jquery/28/input.js",
@@ -472,7 +467,6 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/12182/receiver-sensitive/input.js",
 			"swc minifier: fixture/member_expr/callee/input.js",
-			"swc minifier: fixture/issues/12208/non-optional-continuation/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.bf24abaa/input.js"
 		]
 	],
@@ -530,7 +524,6 @@ const SWC_SMALLER_BY_REASON = [
 		"boolean and conditional forms: `!a&&b` vs `a?!1:b`, `!!a` vs `a&&!0`, `x||void 0` vs `if(x)`, an `if` with or without braces, a test's branches swapped",
 		[
 			"terser compress: conditionals/ternary_boolean_consequent",
-			"swc minifier: fixture/projects/react/13/input.js",
 			"terser compress: conditionals/ternary_boolean_alternative",
 			"swc minifier: fixture/issues/12565/if_plain_cons/input.js"
 		]
@@ -557,8 +550,7 @@ const SWC_SMALLER_BY_REASON = [
 		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",
 		[
 			"swc minifier: fixture/issues/12192/input.js",
-			"swc minifier: fixture/projects/mootools/7/input.js",
-			"swc minifier: fixture/projects/yui/7/input.js"
+			"swc minifier: fixture/projects/mootools/7/input.js"
 		]
 	],
 	[

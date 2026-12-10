@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(a!==0)b();switch(a){case 0:break;default:b();case 1:}a===1||b",
+		"contains": "3..toFixed(1));",
 		"presets": [
 			"default"
 		],

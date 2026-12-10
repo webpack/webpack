@@ -51,5 +51,5 @@ function f(){var t=g();var e,h=0;for(;h<1;++h)e=k(e);return t+e+t}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var e=g(),r,t=0;for(;t<1;++t)r=k(r);return e+r+e}
+function f(){for(var e=g(),r,t=0;t<1;++t)r=k(r);return e+r+e}
 ```
