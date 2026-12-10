@@ -285,8 +285,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:a2352bc2",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:814e3fca",
 			"oxc minifier: peephole/minimize_conditions.rs:test_not_cond:b935bd2a",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan_remove_leading_not:0ced3207",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan_remove_leading_not:65780d77",
 			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan3:b95e2095",
 			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan5:91f8b374",
 			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan11:4f44734d",
