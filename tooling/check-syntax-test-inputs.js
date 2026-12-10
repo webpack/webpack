@@ -512,12 +512,13 @@ const inlineInputs = (code) => {
 				if (object.type !== "ObjectExpression") return undefined;
 				for (const property of object.properties) {
 					if (property.type !== "Property") return undefined;
-					const key = /** @type {Node} */ (
+					/** @type {Node} */
+					const key =
 						property.computed || property.key.type !== "Identifier"
 							? property.key
-							: { type: "Literal", value: property.key.name }
-					);
-					const value = /** @type {Node} */ (property.value);
+							: { type: "Literal", value: property.key.name };
+					/** @type {Node} */
+					const value = property.value;
 					if (method === "entries") {
 						rows.push(
 							/** @type {Node} */ ({

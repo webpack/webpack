@@ -243,42 +243,66 @@ const blame = (rewrittenChecker, file, position, byStart) => {
 };
 
 /**
- * Prints what a module exports, one level into each export's members, so a
- * moved cast that retypes something another file reads shows up as a change.
+ * Prints the types a moved cast can reach beyond its own function: the return
+ * type of every function around it, the members of every class around it and,
+ * for one at the top level, what the module exports.
  * @param {ts.TypeChecker} typeChecker the checker of the file's program
  * @param {ts.SourceFile & { symbol?: ts.Symbol }} file the module, with the symbol TypeScript binds a CommonJS one to
- * @returns {string} its exported types
+ * @param {number[]} starts where the moved statements start in this file
+ * @returns {string} those types, in a fixed order
  */
-const exportedTypes = (typeChecker, file) => {
-	const moduleSymbol = file.symbol;
-	if (!moduleSymbol || !moduleSymbol.exports) return "";
+const reachableTypes = (typeChecker, file, starts) => {
 	/** @type {string[]} */
 	const lines = [];
 	/**
-	 * @param {string} prefix the path to the symbol
-	 * @param {ts.Symbol} symbol a symbol
-	 * @returns {ts.Type} its type
+	 * @param {ts.Type} type a type
+	 * @returns {string} the type, printed in full
 	 */
-	const print = (prefix, symbol) => {
-		const type = typeChecker.getTypeOfSymbolAtLocation(symbol, file);
-		lines.push(
-			`${prefix}${symbol.name}: ${typeChecker.typeToString(type, undefined, ts.TypeFormatFlags.NoTruncation)}`
-		);
-		return type;
+	const print = (type) =>
+		typeChecker.typeToString(type, undefined, ts.TypeFormatFlags.NoTruncation);
+	/**
+	 * @param {string} prefix what the members belong to
+	 * @param {ts.Type} type a type
+	 * @returns {void}
+	 */
+	const printMembers = (prefix, type) => {
+		for (const property of type.getProperties()) {
+			lines.push(
+				`${prefix}.${property.name}: ${print(typeChecker.getTypeOfSymbolAtLocation(property, file))}`
+			);
+		}
 	};
-	// `exports` holds `export=` too, which `getExportsOfModule` leaves out
-	for (const symbol of moduleSymbol.exports.values()) {
-		const type = print("", symbol);
-		const members = [
-			type,
-			...type
-				.getConstructSignatures()
-				.map((signature) => signature.getReturnType())
-		];
-		for (const member of members) {
-			for (const property of member.getProperties()) {
-				print(`${symbol.name}.`, property);
+	for (const start of starts) {
+		/** @type {ts.Node} */
+		let node = file;
+		/** @type {ts.Node[]} */
+		const ancestors = [];
+		for (;;) {
+			const child = ts.forEachChild(node, (child) =>
+				child.getStart(file) <= start && start < child.end ? child : undefined
+			);
+			if (!child) break;
+			ancestors.push(child);
+			node = child;
+		}
+		let topLevel = true;
+		for (const ancestor of ancestors) {
+			if (ts.isFunctionLike(ancestor)) {
+				topLevel = false;
+				const signature = typeChecker.getSignatureFromDeclaration(ancestor);
+				if (signature) lines.push(`() => ${print(signature.getReturnType())}`);
+			} else if (ts.isClassLike(ancestor)) {
+				topLevel = false;
+				printMembers("class", typeChecker.getTypeAtLocation(ancestor));
 			}
+		}
+		const moduleSymbol = file.symbol;
+		if (!topLevel || !moduleSymbol || !moduleSymbol.exports) continue;
+		// `exports` holds `export=` too, which `getExportsOfModule` leaves out
+		for (const symbol of moduleSymbol.exports.values()) {
+			const type = typeChecker.getTypeOfSymbolAtLocation(symbol, file);
+			lines.push(`${symbol.name}: ${print(type)}`);
+			printMembers(symbol.name, type);
 		}
 	}
 	return lines.join("\n");
@@ -361,9 +385,19 @@ for (;;) {
 			rewrittenProgram.getSyntacticDiagnostics(file).length > 0 ? casts : []
 		);
 		// Only a union narrows, so only its move can retype what another file reads
+		const unions = casts.filter((cast) => cast.union);
 		if (
-			exportedTypes(rewrittenChecker, file) !==
-			exportedTypes(checker, sourceFile)
+			unions.length > 0 &&
+			reachableTypes(
+				rewrittenChecker,
+				file,
+				unions.map((cast) => cast.newStart)
+			) !==
+				reachableTypes(
+					checker,
+					sourceFile,
+					unions.map((cast) => cast.statement.getStart(sourceFile))
+				)
 		) {
 			for (const cast of casts) if (cast.union) kept.add(cast);
 		}
