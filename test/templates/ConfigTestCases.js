@@ -463,7 +463,7 @@ const describeCases = (config) => {
 											infrastructureLogErrors.length &&
 											checkArrayExpectation(
 												testDirectory,
-												{ infrastructureLogs: infrastructureLogErrors },
+												{ infrastructureLogs: infrastructureLogErrors, run: 1 },
 												"infrastructureLog",
 												"infrastructure-log",
 												"InfrastructureLog",
@@ -564,7 +564,7 @@ const describeCases = (config) => {
 											infrastructureLogErrors.length &&
 											checkArrayExpectation(
 												testDirectory,
-												{ infrastructureLogs: infrastructureLogErrors },
+												{ infrastructureLogs: infrastructureLogErrors, run: 2 },
 												"infrastructureLog",
 												"infrastructure-log",
 												"InfrastructureLog",
@@ -669,7 +669,7 @@ const describeCases = (config) => {
 									infrastructureLogErrors.length &&
 									checkArrayExpectation(
 										testDirectory,
-										{ infrastructureLogs: infrastructureLogErrors },
+										{ infrastructureLogs: infrastructureLogErrors, run: 3 },
 										"infrastructureLog",
 										"infrastructure-log",
 										"InfrastructureLog",

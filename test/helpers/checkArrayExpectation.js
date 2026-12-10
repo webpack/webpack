@@ -19,10 +19,10 @@ const { matchKindSnapshot } = require("../harness/snapshot");
  */
 /** @typedef {Expected[]} ExpectedArray */
 /** @typedef {Configuration | Configuration[]} Options */
-/** @typedef {Expected[] | ((options: Options) => Expected[])} ExpectationModule */
+/** @typedef {Expected[] | ((options: Options, run?: number) => Expected[])} ExpectationModule */
 /** @typedef {(error: Error) => void} Done */
 /** @typedef {"error" | "warning" | "deprecation" | "infrastructureLog"} Kind */
-/** @typedef {{ errors?: Item[], warnings?: Item[], deprecations?: Item[], infrastructureLogs?: Item[] }} Items */
+/** @typedef {{ errors?: Item[], warnings?: Item[], deprecations?: Item[], infrastructureLogs?: Item[], run?: number }} Items */
 
 /**
  * @param {string} str string to escape for use in a RegExp
@@ -250,7 +250,9 @@ module.exports = function checkArrayExpectation(
 		const expectation = require(expectedFilename);
 
 		const expected =
-			typeof expectation === "function" ? expectation(opts) : expectation;
+			typeof expectation === "function"
+				? expectation(opts, object.run)
+				: expectation;
 		const diff = diffItems(array, expected, kind);
 		if (diff) {
 			return (
