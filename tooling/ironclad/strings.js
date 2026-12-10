@@ -213,7 +213,22 @@ function stringSlice(text, start, end) {
 function stringIndexOf(text, search, from) {
 	const length = load32(text + LENGTH);
 	const searchLength = load32(search + LENGTH);
-	for (let i = from < 0 ? 0 : from; i + searchLength <= length; i++) {
+	const start = from < 0 ? 0 : from;
+	// One unit, as a scan to the next `<` or `&` looks for: a loop of loads.
+	if (searchLength === 1) {
+		const unit = unitAt(search, 0);
+		if (load32(text + WIDTH) === 1) {
+			for (let i = start; i < length; i++) {
+				if (load8(text + CHARACTERS + i) === unit) return i;
+			}
+			return -1;
+		}
+		for (let i = start; i < length; i++) {
+			if (load16(text + CHARACTERS + i * 2) === unit) return i;
+		}
+		return -1;
+	}
+	for (let i = start; i + searchLength <= length; i++) {
 		let matched = true;
 		for (let j = 0; j < searchLength; j++) {
 			if (unitAt(text, i + j) !== unitAt(search, j)) {
