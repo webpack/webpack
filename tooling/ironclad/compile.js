@@ -180,7 +180,14 @@ const tableValueOf = (type) => {
  * @param {string} type a typed array's type
  * @returns {number} the shift from an index to its byte offset
  */
-const shiftOf = (type) => (ARRAY_ELEMENTS.get(type) === "u8" ? 0 : 2);
+const shiftOf = (type) => {
+	const element = ARRAY_ELEMENTS.get(type);
+	return element === "u8" || element === "i8"
+		? 0
+		: element === "u16" || element === "i16"
+			? 1
+			: 2;
+};
 
 /**
  * @param {BinaryenModule} module the module
@@ -292,7 +299,7 @@ const rangeKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
 /**
  * @param {JavascriptPath} site the path
  * @param {number} node a statement
- * @returns {[string, string | null, number][] | null} each `[exported name, function name, start]` when it is `module.exports = { … }`, `null` for a value that is not a name
+ * @returns {[string, string | null, number][] | null} each `[exported name, function name, start]` when it is `module.exports = { … }` or `module.exports.name = value`, `null` for a value that is not a name
  */
 const exportsOf = (site, node) => {
 	if (site.type(node) !== NodeType.ExpressionStatement) return null;
@@ -300,6 +307,23 @@ const exportsOf = (site, node) => {
 	if (site.type(expression) !== NodeType.AssignmentExpression) return null;
 	const left = site.field(0, Field.left, expression);
 	const right = site.field(0, Field.right, expression);
+	if (
+		site.type(left) === NodeType.MemberExpression &&
+		!site.flag(Flag.computed, left)
+	) {
+		const object = site.field(0, Field.object, left);
+		if (
+			site.source(site.start(object), site.end(object)) === "module.exports"
+		) {
+			return [
+				[
+					site.name(site.field(0, Field.property, left)),
+					site.type(right) === NodeType.Identifier ? site.name(right) : null,
+					site.start(left)
+				]
+			];
+		}
+	}
 	if (
 		site.type(left) !== NodeType.MemberExpression ||
 		site.source(site.start(left), site.end(left)) !== "module.exports" ||
@@ -326,6 +350,66 @@ const exportsOf = (site, node) => {
 		]);
 	}
 	return entries;
+};
+
+/**
+ * @param {string} operator a binary operator
+ * @param {number} left its left operand
+ * @param {number} right its right one
+ * @returns {number | null} what JavaScript computes, `null` for an operator constants do not use
+ */
+const foldNumbers = (operator, left, right) => {
+	switch (operator) {
+		case "|":
+			return left | right;
+		case "&":
+			return left & right;
+		case "^":
+			return left ^ right;
+		case "<<":
+			return left << right;
+		case ">>":
+			return left >> right;
+		case ">>>":
+			return left >>> right;
+		case "+":
+			return left + right;
+		case "-":
+			return left - right;
+		case "*":
+			return left * right;
+		default:
+			return null;
+	}
+};
+
+/**
+ * @param {string} operator a binary operator
+ * @param {bigint} left its left operand
+ * @param {bigint} right its right one
+ * @returns {bigint | null} what JavaScript computes, `null` for an operator constants do not use
+ */
+const foldBigints = (operator, left, right) => {
+	switch (operator) {
+		case "|":
+			return left | right;
+		case "&":
+			return left & right;
+		case "^":
+			return left ^ right;
+		case "<<":
+			return left << right;
+		case ">>":
+			return left >> right;
+		case "+":
+			return left + right;
+		case "-":
+			return left - right;
+		case "*":
+			return left * right;
+		default:
+			return null;
+	}
 };
 
 /**
@@ -955,6 +1039,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			// Each module-level table's declarator, by name, in order: built when the program starts.
 			/** @type {Map<string, number>} */
 			const statics = new Map();
+			// The top-level statements the start function runs, tables' declarations among them.
+			/** @type {Set<number>} */
+			const topLevel = new Set();
 			// Each module-level constant's value, by name, for `case` tests.
 			/** @type {Map<string, number | bigint>} */
 			const globalValues = new Map();
@@ -984,22 +1071,85 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			};
 
 			/**
+			 * A module-level constant's value, folded as JavaScript computes it: a literal,
+			 * an earlier constant, or an operator over them; `null` when it is none.
+			 * @param {JavascriptPath} site the path
+			 * @param {number} node the value
+			 * @param {string} type the constant's type
+			 * @returns {number | bigint | null} its value
+			 */
+			const foldConstant = (site, node, type) => {
+				switch (site.type(node)) {
+					case NodeType.Literal: {
+						const value = site.value(node);
+						if (typeof value === "boolean") return Number(value);
+						return typeof value === "number" || typeof value === "bigint"
+							? value
+							: null;
+					}
+					case NodeType.Identifier: {
+						const value = globalValues.get(site.name(node));
+						return value === undefined ? null : value;
+					}
+					case NodeType.UnaryExpression: {
+						const value = foldConstant(
+							site,
+							site.field(0, Field.argument, node),
+							type
+						);
+						if (value === null) return null;
+						const operator = site.textOf(Part.operator, node);
+						if (operator === "-") return -value;
+						if (operator !== "~") return null;
+						return ~value;
+					}
+					case NodeType.BinaryExpression: {
+						const left = foldConstant(
+							site,
+							site.field(0, Field.left, node),
+							type
+						);
+						const right = foldConstant(
+							site,
+							site.field(0, Field.right, node),
+							type
+						);
+						const operator = /** @type {string} */ (
+							site.textOf(Part.operator, node)
+						);
+						if (typeof left === "number" && typeof right === "number") {
+							return foldNumbers(operator, left, right);
+						}
+						return typeof left === "bigint" && typeof right === "bigint"
+							? foldBigints(operator, left, right)
+							: null;
+					}
+					default:
+						return null;
+				}
+			};
+
+			/**
 			 * @param {JavascriptPath} site the path
 			 * @param {number} statement a top-level `const` declaration
+			 * @param {Map<string, number>} functions where an arrow function or function expression goes
 			 */
-			const addConstants = (site, statement) => {
+			const addConstants = (site, statement, functions) => {
 				const count = site.fieldCount(Field.declarations, statement);
 				for (let i = 0; i < count; i++) {
 					const declarator = site.field(i, Field.declarations, statement);
 					const id = site.field(0, Field.id, declarator);
-					let init = site.field(0, Field.init, declarator);
-					let negated = false;
+					const init = site.field(0, Field.init, declarator);
 					if (
-						site.type(init) === NodeType.UnaryExpression &&
-						site.textOf(Part.operator, init) === "-"
+						site.type(init) === NodeType.ArrowFunctionExpression ||
+						site.type(init) === NodeType.FunctionExpression
 					) {
-						init = site.field(0, Field.argument, init);
-						negated = true;
+						functions.set(site.name(id), init);
+						continue;
+					}
+					if (site.type(init) === NodeType.ObjectExpression) {
+						addEnum(site, site.name(id), init);
+						continue;
 					}
 					const type =
 						site.type(id) === NodeType.Identifier
@@ -1009,11 +1159,11 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						type !== undefined &&
 						type !== null &&
 						isOwned(type) &&
-						!negated &&
 						prefix === ""
 					) {
 						globals.set(site.name(id), type);
 						statics.set(site.name(id), declarator);
+						topLevel.add(statement);
 						module.addGlobal(
 							prefix + site.name(id),
 							binaryen.i32,
@@ -1022,29 +1172,62 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						);
 						continue;
 					}
-					const value =
-						site.type(init) === NodeType.Literal ? site.value(init) : null;
-					if (
-						type === undefined ||
-						type === null ||
-						(typeof value !== "number" &&
-							typeof value !== "bigint" &&
-							typeof value !== "boolean")
-					) {
+					const number =
+						type === undefined || type === null
+							? null
+							: foldConstant(site, init, type);
+					if (type === undefined || type === null || number === null) {
 						throw new Refusal(
-							"a module-level constant needs a number type and a literal value",
+							"a module-level constant needs a number type and a value computed from literals and constants",
 							site.start(declarator)
 						);
 					}
-					const literal = typeof value === "boolean" ? Number(value) : value;
-					const number = negated ? -literal : literal;
-					globals.set(site.name(id), type);
-					globalValues.set(site.name(id), number);
-					module.addGlobal(
-						prefix + site.name(id),
-						wasmType(type, binaryen),
-						false,
-						constant(type, number)
+					addConstant(site.name(id), type, number);
+				}
+			};
+
+			/**
+			 * @param {string} name a module-level constant, `Enum.member` for an enum's
+			 * @param {string} type its number type
+			 * @param {number | bigint} value its value
+			 */
+			const addConstant = (name, type, value) => {
+				globals.set(name, type);
+				globalValues.set(name, value);
+				module.addGlobal(
+					prefix + name,
+					wasmType(type, binaryen),
+					false,
+					constant(type, value)
+				);
+			};
+
+			/**
+			 * An object literal of constants as an enum: each member a constant, `Quote.Double`.
+			 * @param {JavascriptPath} site the path
+			 * @param {string} name the object's binding
+			 * @param {number} init the object literal
+			 */
+			const addEnum = (site, name, init) => {
+				const count = site.fieldCount(Field.properties, init);
+				for (let i = 0; i < count; i++) {
+					const property = site.field(i, Field.properties, init);
+					const value = site.field(0, Field.value, property);
+					const type = facts.types.get(rangeKey(site, value));
+					const number =
+						type === undefined || type === null
+							? null
+							: foldConstant(site, value, type);
+					if (type === undefined || type === null || number === null) {
+						throw new Refusal(
+							"an object at module level needs constant members, as an enum",
+							site.start(property)
+						);
+					}
+					addConstant(
+						`${name}.${site.name(site.field(0, Field.key, property))}`,
+						type,
+						number
 					);
 				}
 			};
@@ -1147,12 +1330,12 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			 * @param {string | null} thisType the class whose method it is, which it gets as `this` first
 			 */
 			const lowerFunction = (site, fn, name, functions, thisType) => {
-				// A module-level table's initializer: no parameters, its value returned.
-				const initializer = site.type(fn) === NodeType.VariableDeclarator;
-				const signature = initializer
+				// The module's top-level code: a function of nothing, run once at start.
+				const startup = site.type(fn) === NodeType.Program;
+				const signature = startup
 					? {
 							parameters: [],
-							returns: /** @type {string} */ (globals.get(name)),
+							returns: "void",
 							modes: [],
 							mutatesThis: false,
 							drops: false
@@ -1165,9 +1348,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const localTypes = [];
 				/** @type {Map<string, Binding>[]} */
 				const scopes = [new Map()];
-				const parameterCount = initializer
-					? 0
-					: site.fieldCount(Field.params, fn);
+				const parameterCount = startup ? 0 : site.fieldCount(Field.params, fn);
 				for (let i = 0; i < parameterCount; i++) {
 					const parameter = site.field(i, Field.params, fn);
 					const type = signature.parameters[i];
@@ -1824,7 +2005,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 
 				/**
 				 * @param {number} node `array[index]` or `instance.field`
-				 * @returns {{ address: ExpressionRef, element: string, narrow: boolean }} where the value is, its type, and whether it is one byte
+				 * @returns {{ address: ExpressionRef, element: string }} where the value is, and its type
 				 */
 				const placeOf = (node) => {
 					const object = site.field(0, Field.object, node);
@@ -1841,8 +2022,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								],
 								binaryen.i32
 							),
-							element: listed,
-							narrow: false
+							element: listed
 						};
 					}
 					const layout = layouts.get(type);
@@ -1858,8 +2038,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								valueAs(object, type),
 								module.i32.const(field.offset)
 							),
-							element: field.type,
-							narrow: false
+							element: field.type
 						};
 					}
 					const element = ARRAY_ELEMENTS.get(type);
@@ -1877,19 +2056,21 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							],
 							binaryen.i32
 						),
-						element,
-						narrow: element === "u8"
+						element
 					};
 				};
 
 				/**
+				 * A value as wide as its type: an 8- or 16-bit integer, as a typed array keeps it, sign- or zero-extended.
 				 * @param {string} type the value's type
 				 * @param {ExpressionRef} address where it is
-				 * @param {boolean} narrow whether it is one byte, a `Uint8Array` element
 				 * @returns {ExpressionRef} the value
 				 */
-				const loadAt = (type, address, narrow) => {
-					if (narrow) return module.i32.load8_u(0, 0, address);
+				const loadAt = (type, address) => {
+					if (type === "u8") return module.i32.load8_u(0, 1, address);
+					if (type === "i8") return module.i32.load8_s(0, 1, address);
+					if (type === "u16") return module.i32.load16_u(0, 2, address);
+					if (type === "i16") return module.i32.load16_s(0, 2, address);
 					const wasm = wasmType(type, binaryen);
 					if (wasm === binaryen.i64) return module.i64.load(0, 8, address);
 					if (wasm === binaryen.f64) return module.f64.load(0, 8, address);
@@ -1901,11 +2082,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @param {string} type the value's type
 				 * @param {ExpressionRef} address where it goes
 				 * @param {ExpressionRef} value what to write
-				 * @param {boolean} narrow whether it is one byte, a `Uint8Array` element
 				 * @returns {ExpressionRef} the write
 				 */
-				const storeAt = (type, address, value, narrow) => {
-					if (narrow) return module.i32.store8(0, 0, address, value);
+				const storeAt = (type, address, value) => {
+					if (type === "u8" || type === "i8") {
+						return module.i32.store8(0, 1, address, value);
+					}
+					if (type === "u16" || type === "i16") {
+						return module.i32.store16(0, 2, address, value);
+					}
 					const wasm = wasmType(type, binaryen);
 					if (wasm === binaryen.i64) {
 						return module.i64.store(0, 8, address, value);
@@ -1926,6 +2111,16 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const lowerMember = (node) => {
 					const object = site.field(0, Field.object, node);
 					const property = site.field(0, Field.property, node);
+					const member = enumMember(node);
+					if (member !== null) {
+						return {
+							expression: module.global.get(
+								prefix + member,
+								wasmType(/** @type {string} */ (globals.get(member)), binaryen)
+							),
+							type: /** @type {string} */ (globals.get(member))
+						};
+					}
 					if (
 						!site.flag(Flag.computed, node) &&
 						site.name(property) === "length" &&
@@ -1982,9 +2177,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							type: "i32"
 						};
 					}
-					const { address, element, narrow } = placeOf(node);
+					const { address, element } = placeOf(node);
 					return {
-						expression: loadAt(element, address, narrow),
+						expression: loadAt(element, address),
 						type: element
 					};
 				};
@@ -1998,7 +2193,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const lowerElementWrite = (target, compute, returnsOld) => {
 					checkWritable(target);
-					const { address, element, narrow } = placeOf(target);
+					const { address, element } = placeOf(target);
 					const wasm = wasmType(element, binaryen);
 					const where = addLocal(binaryen.i32);
 					const old = addLocal(wasm);
@@ -2015,7 +2210,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								module.local.set(where, address),
 								module.local.set(
 									old,
-									loadAt(element, module.local.get(where, binaryen.i32), narrow)
+									loadAt(element, module.local.get(where, binaryen.i32))
 								),
 								module.local.set(
 									next,
@@ -2024,8 +2219,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								storeAt(
 									element,
 									module.local.get(where, binaryen.i32),
-									module.local.get(next, wasm),
-									narrow
+									module.local.get(next, wasm)
 								),
 								module.local.get(returnsOld ? old : next, wasm)
 							],
@@ -2413,8 +2607,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 												`${ARRAYS_PREFIX}arrayPop`,
 												[get()],
 												binaryen.i32
-											),
-											false
+											)
 										)
 									],
 									wasmType(listed, binaryen)
@@ -2470,6 +2663,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 										argument(1, "i32", 0)
 									]),
 									type: "i32"
+								};
+							case "startsWith":
+								return {
+									expression: stringCall("stringStartsWith", [
+										text,
+										argument(0, "string", 0),
+										argument(1, "i32", 0)
+									]),
+									type: "bool"
 								};
 							default:
 								throw notSupported(node);
@@ -2608,6 +2810,30 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				};
 
 				/**
+				 * @param {number} node an expression
+				 * @returns {string | null} the constant it names when it is a member of an enum no local hides, as `Quote.Double`
+				 */
+				const enumMember = (node) => {
+					if (
+						site.type(node) !== NodeType.MemberExpression ||
+						site.flag(Flag.computed, node)
+					) {
+						return null;
+					}
+					const object = site.field(0, Field.object, node);
+					if (
+						site.type(object) !== NodeType.Identifier ||
+						lookupLocal(site.name(object))
+					) {
+						return null;
+					}
+					const member = `${site.name(object)}.${site.name(
+						site.field(0, Field.property, node)
+					)}`;
+					return globals.has(member) ? member : null;
+				};
+
+				/**
 				 * @param {number} node a `case` test
 				 * @returns {number | bigint | null} its value, when it is a literal or a module-level constant
 				 */
@@ -2624,6 +2850,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						return value === undefined || lookupLocal(site.name(node))
 							? null
 							: value;
+					}
+					const member = enumMember(node);
+					if (member !== null) {
+						return /** @type {number | bigint} */ (globalValues.get(member));
 					}
 					if (
 						type === NodeType.UnaryExpression &&
@@ -3263,8 +3493,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							storeAt(
 								valueType,
 								module.i32.add(at(), module.i32.const(VALUE)),
-								value(),
-								false
+								value()
 							)
 						);
 					}
@@ -3342,8 +3571,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						code.push(
 							loadAt(
 								valueType,
-								module.call(`${MAPS_PREFIX}mapGet`, words(), binaryen.i32),
-								false
+								module.call(`${MAPS_PREFIX}mapGet`, words(), binaryen.i32)
 							)
 						);
 						return {
@@ -3417,8 +3645,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						storeAt(
 							element,
 							module.call(`${ARRAYS_PREFIX}arrayPush`, [array], binaryen.i32),
-							module.local.get(value, wasm),
-							false
+							module.local.get(value, wasm)
 						)
 					]);
 				};
@@ -3501,8 +3728,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									`${ARRAYS_PREFIX}arraySlot`,
 									[module.local.get(array, binaryen.i32), at()],
 									binaryen.i32
-								),
-								false
+								)
 							);
 							/** @type {ExpressionRef} */
 							let owned = item;
@@ -3852,8 +4078,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									`${ARRAYS_PREFIX}arraySlot`,
 									[items(), at()],
 									binaryen.i32
-								),
-								false
+								)
 							),
 							false
 						);
@@ -3897,8 +4122,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								itemType,
 								loadAt(
 									itemType,
-									module.i32.add(entryAt(), module.i32.const(offset)),
-									false
+									module.i32.add(entryAt(), module.i32.const(offset))
 								),
 								false
 							);
@@ -3921,6 +4145,57 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					current = exit;
 					releaseDownTo(scopes.length - 1);
 					scopes.pop();
+				};
+
+				/**
+				 * Returns a value, or nothing: a returned owned local moves out, and is not released.
+				 * @param {number} argument what is returned, `0` for nothing
+				 */
+				const lowerReturn = (argument) => {
+					const moved =
+						argument !== 0 &&
+						isOwned(returns) &&
+						site.type(argument) === NodeType.Identifier
+							? lookup(site.name(argument), argument)
+							: null;
+					if (moved !== null && !moved.owned) {
+						borrowError(
+							"E0507",
+							`cannot move out of \`${moved.name}\`, which is behind a ${
+								moved.mode === "borrow" ? "shared" : "mutable"
+							} reference`,
+							argument
+						);
+					} else if (moved !== null) {
+						current.events.push({
+							kind: "move",
+							index: moved.index,
+							name: moved.name,
+							start: site.start(argument)
+						});
+					}
+					/** @type {ExpressionRef | null} */
+					let value =
+						argument === 0
+							? null
+							: moved !== null
+								? module.local.get(moved.index, binaryen.i32)
+								: isOwned(returns)
+									? ownedValue(argument, returns)
+									: returns === "string"
+										? ownedString(argument)
+										: valueAs(argument, returns);
+					if (value !== null && (ownsAny(0) || pendingTemps.length > 0)) {
+						// The value is computed before what it reads is released.
+						const wasm = wasmType(returns, binaryen);
+						const temporary = addLocal(wasm);
+						current.code.push(module.local.set(temporary, value));
+						value = module.local.get(temporary, wasm);
+					}
+					flushTemps();
+					releaseDownTo(0, moved === null ? -1 : moved.index);
+					current.terminator = { kind: "return", value };
+					current = newBlock();
 				};
 
 				/**
@@ -3990,55 +4265,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						case NodeType.ExpressionStatement:
 							lowerEffect(site.field(0, Field.expression, node));
 							break;
-						case NodeType.ReturnStatement: {
-							const argument = site.field(0, Field.argument, node);
-							// Returning an owned local moves it out: it is not released.
-							const moved =
-								argument !== 0 &&
-								isOwned(returns) &&
-								site.type(argument) === NodeType.Identifier
-									? lookup(site.name(argument), argument)
-									: null;
-							if (moved !== null && !moved.owned) {
-								borrowError(
-									"E0507",
-									`cannot move out of \`${moved.name}\`, which is behind a ${
-										moved.mode === "borrow" ? "shared" : "mutable"
-									} reference`,
-									argument
-								);
-							} else if (moved !== null) {
-								current.events.push({
-									kind: "move",
-									index: moved.index,
-									name: moved.name,
-									start: site.start(argument)
-								});
-							}
-							/** @type {ExpressionRef | null} */
-							let value =
-								argument === 0
-									? null
-									: moved !== null
-										? module.local.get(moved.index, binaryen.i32)
-										: isOwned(returns)
-											? ownedValue(argument, returns)
-											: returns === "string"
-												? ownedString(argument)
-												: valueAs(argument, returns);
-							if (value !== null && (ownsAny(0) || pendingTemps.length > 0)) {
-								// The value is computed before what it reads is released.
-								const wasm = wasmType(returns, binaryen);
-								const temporary = addLocal(wasm);
-								current.code.push(module.local.set(temporary, value));
-								value = module.local.get(temporary, wasm);
-							}
-							flushTemps();
-							releaseDownTo(0, moved === null ? -1 : moved.index);
-							current.terminator = { kind: "return", value };
-							current = newBlock();
+						case NodeType.ReturnStatement:
+							lowerReturn(site.field(0, Field.argument, node));
 							break;
-						}
 						case NodeType.IfStatement: {
 							const condition = conditionOf(site.field(0, Field.test, node));
 							const alternate = site.field(0, Field.alternate, node);
@@ -4185,21 +4414,32 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					}
 				};
 
-				if (initializer) {
-					const value = addLocal(binaryen.i32);
-					current.code.push(
-						module.local.set(
-							value,
-							ownedValue(site.field(0, Field.init, fn), returns)
-						)
-					);
-					flushTemps();
-					current.terminator = {
-						kind: "return",
-						value: module.local.get(value, binaryen.i32)
-					};
+				const body = startup ? 0 : site.field(0, Field.body, fn);
+				if (startup) {
+					// The tables are owned and writable while top-level code runs, then kept for good.
+					for (const statement of statementsOf(site)) {
+						if (!topLevel.has(statement)) continue;
+						lowerStatement(statement);
+						flushTemps();
+						for (const tableName of statics.keys()) {
+							const table = scopes[0].get(tableName);
+							if (table !== undefined) table.mutable = true;
+						}
+					}
+					for (const tableName of statics.keys()) {
+						const table = /** @type {Binding} */ (scopes[0].get(tableName));
+						current.code.push(
+							module.global.set(
+								prefix + tableName,
+								module.local.get(table.index, binaryen.i32)
+							)
+						);
+						table.owned = false;
+					}
+				} else if (site.type(body) === NodeType.BlockStatement) {
+					lowerList(body, Field.body);
 				} else {
-					lowerList(site.field(0, Field.body, fn), Field.body);
+					lowerReturn(body);
 				}
 				if (current.terminator === null) releaseDownTo(0);
 				if (current.terminator === null) {
@@ -4306,12 +4546,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							);
 						for (const statement of statementsOf(site)) {
 							const type = site.type(statement);
-							if (
-								type === NodeType.FunctionDeclaration ||
-								type === NodeType.ClassDeclaration
-							) {
+							if (type !== NodeType.VariableDeclaration) {
 								placeLiterals(site, statement);
-							} else if (type === NodeType.VariableDeclaration) {
+							} else {
 								const imported = importOf(
 									site,
 									site.field(0, Field.declarations, statement),
@@ -4351,7 +4588,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									);
 									const imported = importOf(site, declarator, filename);
 									if (imported === null) {
-										addConstants(site, statement);
+										addConstants(site, statement, functions);
 									} else if (imported.filename === MEMORY_FILE) {
 										for (const [name, local] of imported.names) {
 											intrinsics.set(local, name);
@@ -4373,9 +4610,20 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									}
 									continue;
 								}
+								if (site.type(statement) === NodeType.VariableDeclaration) {
+									throw new Refusal(
+										"module state in a `let` is not supported yet: a `const` table is built once, at start",
+										site.start(statement)
+									);
+								}
 								const entries = exportsOf(site, statement);
-								if (entries === null) throw notSupportedAt(site, statement);
-								exported.push(...entries);
+								if (entries !== null) {
+									exported.push(...entries);
+								} else if (prefix === "") {
+									topLevel.add(statement);
+								} else {
+									throw notSupportedAt(site, statement);
+								}
 							} catch (err) {
 								if (!(err instanceof Refusal)) throw err;
 								refused.push(err);
@@ -4395,33 +4643,21 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								refused.push(err);
 							}
 						}
-						// The tables, built in order when the program starts and kept while it runs.
-						for (const [name, declarator] of statics) {
+						// The tables and the code between declarations, run once when the program starts.
+						if (topLevel.size > 0) {
 							try {
-								lowerFunction(site, declarator, name, functions, null);
+								lowerFunction(
+									site,
+									site.node,
+									"ironclad.start",
+									functions,
+									null
+								);
+								module.setStart(module.getFunction(`${prefix}ironclad.start`));
 							} catch (err) {
 								if (!(err instanceof Refusal)) throw err;
 								refused.push(err);
 							}
-						}
-						if (statics.size > 0) {
-							module.setStart(
-								module.addFunction(
-									`${prefix}ironclad.start`,
-									binaryen.none,
-									binaryen.none,
-									[],
-									module.block(
-										null,
-										[...statics.keys()].map((name) =>
-											module.global.set(
-												prefix + name,
-												module.call(prefix + name, [], binaryen.i32)
-											)
-										)
-									)
-								)
-							);
 						}
 						// A runtime file's exports are reached through its prefixed names.
 						for (const [exportName, functionName, start] of prefix === ""

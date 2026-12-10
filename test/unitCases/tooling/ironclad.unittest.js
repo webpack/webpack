@@ -921,8 +921,7 @@ describe("ironclad/compile", () => {
 			compile(fs.readFileSync(file, "utf8"), "refused.js", file)
 		).rejects.toThrow(
 			[
-				"refused.js:6:1: ExpressionStatement is not supported yet",
-				"refused.js:7:1: ExpressionStatement is not supported yet",
+				"refused.js:6:1: CallExpression is not supported yet",
 				"refused.js:22:9: `%` on `f64` is not supported yet",
 				"refused.js:30:9: `**` on `i32` is not supported yet",
 				"refused.js:37:2: LabeledStatement is not supported yet",
@@ -939,13 +938,26 @@ describe("ironclad/compile", () => {
 				"refused.js:133:2: `defaulted` takes 1 argument",
 				"refused.js:141:2: CallExpression is not supported yet",
 				"refused.js:149:2: CallExpression is not supported yet",
-				"refused.js:152:1: VariableDeclaration is not supported yet",
-				"refused.js:153:7: a module-level constant needs a number type and a literal value",
+				"refused.js:152:1: module state in a `let` is not supported yet: a `const` table is built once, at start",
+				"refused.js:153:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:159:2: `limit` is a module-level constant",
 				"refused.js:163:1: `require` of another file is not supported yet",
 				"refused.js:169:2: `MAXIMUM_PAGES` of memory.js is not supported yet",
-				"refused.js:183:2: `missing` is not a function in this file",
-				"refused.js:196:2: an export needs to name a function"
+				"refused.js:173:18: an object at module level needs constant members, as an enum",
+				"refused.js:175:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:177:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:179:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:181:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:183:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:185:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:186:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:187:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:188:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:190:7: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:191:20: an object at module level needs constant members, as an enum",
+				"refused.js:193:1: an export needs to name a function",
+				"refused.js:205:2: `missing` is not a function in this file",
+				"refused.js:218:2: an export needs to name a function"
 			].join("\n")
 		);
 	});
@@ -1433,6 +1445,103 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on the HTML tokenizer's helpers: a table filled at start, enums, constants and arrow functions", async () => {
+		/** @type {number[]} */
+		const units = [];
+		for (let unit = 0; unit < 0xa0; unit++) units.push(unit);
+		units.push(0xfdd0, 0xfdef, 0xfdf0, 0xfffe, 0xffff, 0x1fffe, 0x10ffff);
+		const names = [
+			"textarea",
+			"title",
+			"style",
+			"xmp",
+			"iframe",
+			"noembed",
+			"noframes",
+			"script",
+			"plaintext",
+			"noscript",
+			"div",
+			""
+		];
+		const tags =
+			"<SCRIPT><xmp><Title><StYlE><iframe><noEmbed><textarea><noframes><noscript><plaintext><div>";
+		/** @type {[number, number][]} */
+		const ranges = [];
+		for (
+			let start = tags.indexOf("<");
+			start !== -1;
+			start = tags.indexOf("<", start + 1)
+		) {
+			ranges.push([start + 1, tags.indexOf(">", start)]);
+		}
+		const xml = ' a:b="c" <!DOCTYPE x [ <!-- ] --> <?p ] ?> "]" \'q\' ] ?>';
+		expect(
+			await differences("html-helpers", [
+				...[
+					"isAsciiAlpha",
+					"isAsciiAlphanumeric",
+					"isAsciiHexDigit",
+					"isAsciiWhitespace",
+					"classesOf",
+					"isNoncharacter",
+					"isControlReference",
+					"isXmlNameStart"
+				].flatMap((name) =>
+					callsOf(
+						name,
+						units.map((unit) => [unit])
+					)
+				),
+				...callsOf(
+					"getContentModeForTag",
+					names.flatMap((name) => [
+						[name, true],
+						[name, false]
+					])
+				),
+				...callsOf(
+					"getContentModeForRange",
+					ranges.flatMap(([start, end]) => [
+						[tags, start, end, true],
+						[tags, start, end, false]
+					])
+				),
+				...callsOf("nextQuote", [[0], [1], [2]]),
+				...callsOf(
+					"xmlNameEnd",
+					[0, 1, 2, 5, 9, 11].map((pos) => [xml, pos])
+				),
+				...callsOf(
+					"skipXmlWhitespace",
+					[0, 4, 8, 9, xml.length].map((pos) => [xml, pos])
+				),
+				...callsOf(
+					"xmlInternalSubsetEnd",
+					[21, 25, 34, 45].map((pos) => [xml, pos])
+				),
+				...callsOf(
+					"xmlQuotedEnd",
+					[3, 4, 44, 48, 0].map((pos) => [xml, pos])
+				)
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on folded constants, 64-bit ones, an enum in `case` tests and signed narrow typed arrays", async () => {
+		expect(
+			await differences("constants", [
+				["folded", []],
+				["unsigned", []],
+				["squared", []],
+				["doubleRate", []],
+				["wide", []],
+				...callsOf("mode", [[0], [6], [7], [1]]),
+				...callsOf("narrow", [[0], [127], [128], [-129], [40000], [-40000]])
+			])
+		).toEqual([]);
+	});
+
 	it("differs from Node.js where an i32 overflows, as SUBSET.md says", async () => {
 		expect(
 			await differences("loops", [
@@ -1824,8 +1933,8 @@ describe("ironclad/numbers", () => {
 					" */",
 					"function arrays(column, byte) {",
 					"	const bytes = new Uint8Array(1.5);",
-					"	bytes[0] = column[0];",
-					"	bytes[byte] = byte;",
+					"	bytes[0] = 1.5;",
+					"	bytes[byte] = column[0];",
 					"	column[0.5] = column.length;",
 					"	return bytes.length + column.size + bytes[0] + Math.PI;",
 					"}"
@@ -1833,7 +1942,7 @@ describe("ironclad/numbers", () => {
 			)
 		).toEqual([
 			"8:31 mismatched-types: expected `i32`, found `1.5`",
-			"9:13 mismatched-types: expected `u8`, found `i32`",
+			"9:13 mismatched-types: expected `u8`, found `1.5`",
 			"11:9 mismatched-types: expected `i32`, found `0.5`"
 		]);
 	});
@@ -2218,6 +2327,29 @@ describe("ironclad/strings", () => {
 		return text;
 	};
 
+	it("runs on Node.js: tells whether a string starts with another at a position, as String.prototype.startsWith does", () => {
+		const live = heap.liveBlocks();
+		const text = make("<!-- x -->");
+		const search = make("<!--");
+		expect(
+			[-5, 0, 1, 7, 100].map((position) =>
+				strings.stringStartsWith(text, search, position)
+			)
+		).toEqual(
+			[-5, 0, 1, 7, 100].map((position) =>
+				"<!-- x -->".startsWith("<!--", position)
+			)
+		);
+		const close = make("-->");
+		const short = make("->");
+		expect(strings.stringStartsWith(text, close, 7)).toBe(true);
+		expect(strings.stringStartsWith(text, short, 7)).toBe(false);
+		for (const string of [text, search, close, short]) {
+			strings.stringRelease(string);
+		}
+		expect(heap.liveBlocks()).toBe(live);
+	});
+
 	it("runs on Node.js: measures each code point as for…of steps over it", () => {
 		const live = heap.liveBlocks();
 		const text = make("a\u{1f600}\ud800x\udc00\ud800");
@@ -2396,6 +2528,26 @@ describe("ironclad/runtime linking", () => {
 		]);
 		expect(functions.some((name) => name.startsWith("ironclad.maps."))).toBe(
 			false
+		);
+	});
+
+	it("refuses top-level code in a runtime file", async () => {
+		const ARRAYS = path.join(__dirname, "../../../tooling/ironclad/arrays.js");
+		const LISTS = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/lists.js"
+		);
+		const readFileSync = fs.readFileSync;
+		const changed = `${readFileSync(ARRAYS, "utf8")}\narrayNew(4);\n`;
+		jest
+			.spyOn(fs, "readFileSync")
+			.mockImplementation((file, options) =>
+				file === ARRAYS ? changed : readFileSync(file, options)
+			);
+		await expect(
+			compile(readFileSync(LISTS, "utf8"), "lists.js", LISTS)
+		).rejects.toThrow(
+			"arrays.js:118:1: ExpressionStatement is not supported yet"
 		);
 	});
 

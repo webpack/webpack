@@ -226,6 +226,23 @@ function stringIndexOf(text, search, from) {
 	return -1;
 }
 
+/**
+ * @param {i32} text a string
+ * @param {i32} search what it may start with
+ * @param {i32} position where to look, clamped to the string
+ * @returns {boolean} whether `search` is there, as `String.prototype.startsWith` gives
+ */
+function stringStartsWith(text, search, position) {
+	const length = load32(text + LENGTH);
+	const searchLength = load32(search + LENGTH);
+	const start = position < 0 ? 0 : position > length ? length : position;
+	if (start + searchLength > length) return false;
+	for (let i = 0; i < searchLength; i++) {
+		if (unitAt(text, start + i) !== unitAt(search, i)) return false;
+	}
+	return true;
+}
+
 module.exports = {
 	CHARACTERS,
 	LITERAL,
@@ -240,5 +257,6 @@ module.exports = {
 	stringPointLength,
 	stringRelease,
 	stringRetain,
-	stringSlice
+	stringSlice,
+	stringStartsWith
 };
