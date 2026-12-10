@@ -57,9 +57,8 @@ const updateFile = (path, expected) => {
 const precompileSchema = async (schemaPath) => {
 	if (path.basename(schemaPath).startsWith("_")) return true;
 	try {
-		const schema = /** @type {JSONSchema7 & ExtendedSchema} */ (
-			JSON.parse(fs.readFileSync(schemaPath, "utf8"))
-		);
+		/** @type {JSONSchema7 & ExtendedSchema} */
+		const schema = JSON.parse(fs.readFileSync(schemaPath, "utf8"));
 		// A relative `$ref` to another schema resolves against this one
 		schema.$id = pathToFileURL(schemaPath).href;
 		const code = await precompile(schema, { minify: true });

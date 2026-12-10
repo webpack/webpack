@@ -43,39 +43,37 @@ switch(a){case 1:b();default:c()}switch(x){}try{a}catch{b}finally{c}
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-if(a===1)b();c();x;try{a}catch{b}finally{c}
+a===1&&b(),c(),x;try{a}catch{b}finally{c}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-if(a===1)b();c();x;try{a}catch{b}finally{c}
+a===1&&b(),c(),x;try{a}catch{b}finally{c}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
-if(a===1)b();c();x;try{a}catch{b}finally{c}
+a===1&&b(),c(),x;try{a}catch{b}finally{c}
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
 /* p */
-if(a===1)b()
-c()
-x
+a===1&&b(),c(),x
 try{a}catch{b}finally{c}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-if(a===1)b();c();x;try{a}catch{b}finally{c}
+a===1&&b(),c(),x;try{a}catch{b}finally{c}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-if(a===1)b();c();x;try{a}catch{b}finally{c}
+a===1&&b(),c(),x;try{a}catch{b}finally{c}
 ```

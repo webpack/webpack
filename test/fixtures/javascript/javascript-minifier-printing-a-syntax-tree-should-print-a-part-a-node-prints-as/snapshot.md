@@ -30,5 +30,5 @@ x,void{a:g()}.b;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-x,{a:g()}.b;
+x,void g();
 ```

@@ -39,5 +39,5 @@ function f(){for(k in o){{var b=5;while(--b>0)g()}}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){for(k in o){var f=5;for(;--f>0;)g()}}
+function f(){for(k in o)for(var f=5;--f>0;)g()}
 ```

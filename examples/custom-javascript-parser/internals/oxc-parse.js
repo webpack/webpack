@@ -27,9 +27,8 @@ const oxcParse = (sourceCode, options) => {
 		experimentalRawTransfer: true
 	});
 
-	const comments =
-		/** @type {(Comment & { start: number, end: number })[]} */
-		(result.comments);
+	/** @type {(Comment & { start: number, end: number })[]} */
+	const comments = result.comments;
 
 	// webpack's magic-comment lookup reads `comment.range`
 	for (const comment of comments) {

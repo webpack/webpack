@@ -50,5 +50,5 @@ function skipSmall(){rows:for(var index=0;index<5;++index){if(index<3)continue r
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-function skipSmall(){for(var index=0;index<5;++index)if(!(index<3))console.log(index)}skipSmall();
+function skipSmall(){for(var index=0;index<5;++index)index<3||console.log(index)}skipSmall();
 ```

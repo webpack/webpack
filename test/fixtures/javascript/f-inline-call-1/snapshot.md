@@ -180,5 +180,5 @@ function a(){function log(n){console.log(n)}log(1);x()}function b(){function t()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(){console.log(1),x()}function b(){if(p)q();r(),x()}function c(){if(p)q();r()}function d(){{let v=p();if(v)q();r(v)}x()}function e(){if(p)q();r()}function f(){if(p)q();r(),x()}function g(){q(),r(2),x()}function h(){!function(){if(p)q();r()}(y)}
+function a(){console.log(1),x()}function b(){p&&q(),r(),x()}function c(){p&&q(),r()}function d(){{let v=p();v&&q(),r(v)}x()}function e(){p&&q(),r()}function f(){p&&q(),r(),x()}function g(){q(),r(2),x()}function h(){!function(){p&&q(),r()}(y)}
 ```

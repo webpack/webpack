@@ -77,7 +77,7 @@ var a;console.log(delete(a=NaN));console.log(delete(a=0/0));console.log(0/0,NaN,
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(!0),console.log(!0),console.log(NaN,NaN,"number","NaN"),console.log({NaN:1}.NaN);
+console.log(!0),console.log(!0),console.log(NaN,NaN,"number","NaN"),console.log(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

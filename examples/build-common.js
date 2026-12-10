@@ -23,7 +23,8 @@ const extraArgs = "";
  * @property {boolean=} STATS_COLORS no stats color flag
  */
 
-const globalObj = /** @type {typeof globalThis & GlobalObj} */ (global);
+/** @type {typeof globalThis & GlobalObj} */
+const globalObj = global;
 
 const targetArgs = globalObj.NO_TARGET_ARGS
 	? ""

@@ -28,7 +28,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/9238/input.js",
 			"swc minifier: fixture/next/30498/1/input.js",
 			"swc minifier: fixture/projects/react/12/input.js",
-			"swc minifier: fixture/projects/yui/7/input.js",
 			"swc minifier: full/next-30498/1/input.js",
 			"swc minifier: mangle/issue-9542/input.js",
 			"swc minifier: pass-1/seq/1/input.js",
@@ -110,7 +109,11 @@ const BY_DESIGN = [
 			"terser compress: issue-973/this_binding_side_effects",
 			"terser compress: issue-782/remove_redundant_sequence_items",
 			"swc minifier: fixture/issues/12221/input.js",
-			"swc minifier: fixture/projects/react/2/input.js"
+			"swc minifier: fixture/projects/react/2/input.js",
+			"swc minifier: projects/files/yui-3.12.0.js",
+			"terser compress: switch/if_else2",
+			"terser compress: switch/if_else4",
+			"terser compress: switch/if_else6"
 		]
 	]
 ];

@@ -84,5 +84,5 @@ function outer(){function first(){function inner(){var count=2;while(console.log
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var n=2;for(;console.log(n)&&--n>0;);var n=2;for(;console.log(n)&&--n>0;);
+for(var n=2;console.log(n)&&--n>0;);for(var n=2;console.log(n)&&--n>0;);
 ```

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{let o=String(2);console.log(o,o)}",
+		"contains": "{let o=\"2\";console.log(o,o)}",
 		"presets": [
 			"default"
 		],

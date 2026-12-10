@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "while(!foo){/import(\"a\")/.test(bar)||baz();if(!foo){/import(\"b\")",
+		"contains": ";foo||(/import(\"d\")/.test(bar)||baz())}}",
 		"presets": [
 			"default"
 		],

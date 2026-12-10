@@ -34,5 +34,5 @@ function f(x,g){return[{a:true}.a**x]}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(x,g){return[{a:!0}.a**x]}
+function f(x,g){return[(!0)**x]}
 ```

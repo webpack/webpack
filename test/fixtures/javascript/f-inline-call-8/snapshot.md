@@ -112,5 +112,5 @@ export function a(){(function(){if(p)q();return r(),s})();x()}export function b(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"module":true}: code
 
 ```
-export function a(){if(p)q();r(),s;x()}export function b(){if(p)q();x()}export function c(){return function(){if(p)q();return r()}()}export function d(){if(p)q();r();x()}var v=f();if(v)g(v);x();
+export function a(){p&&q();r(),s;x()}export function b(){p&&q(),x()}export function c(){return function(){return p&&q(),r()}()}export function d(){p&&q();r();x()}var v=f();v&&g(v),x();
 ```

@@ -132,11 +132,11 @@ Program[0,362] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("GOOD!!"),console.log(5);var a={y:"Y"}.y;console.log(a+"!");function two(n){return n+1}console.log(two(4),two("4"));
+console.log("GOOD!!"),console.log(5);var a="Y";console.log(a+"!");function two(n){return n+1}console.log(two(4),two("4"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("GOOD!!"),console.log(5),function(){var a={y:"Y"}.y;console.log(a+"!")}();function two(n){return n+1}console.log(two(4),two("4"));
+console.log("GOOD!!"),console.log(5),function(){var a="Y";console.log(a+"!")}();function two(n){return n+1}console.log(two(4),two("4"));
 ```

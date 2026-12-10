@@ -90,11 +90,11 @@ var seen=[];do{try{}catch(e){var a}}while(a&&0);while(0){try{}catch(e){var b}}fu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];do{var a}while(a&&0);for(;0;)var b;function run(x){if(x)var c;else seen.push(c);return typeof c}seen.push(a,b,run(0),run(1)),console.log(seen);
+var seen=[],b;do{var a}while(a&&0);function run(x){if(x)var c;else seen.push(c);return typeof c}seen.push(a,b,run(0),run(1)),console.log(seen);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];do{var a}while(a&&0);for(;0;)var b;function run(e){if(e)var r;else seen.push(r);return typeof r}seen.push(a,b,run(0),run(1)),console.log(seen);
+var seen=[],b;do{var a}while(a&&0);function run(e){if(e)var r;else seen.push(r);return typeof r}seen.push(a,b,run(0),run(1)),console.log(seen);
 ```

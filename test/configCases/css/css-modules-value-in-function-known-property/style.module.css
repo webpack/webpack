@@ -1,0 +1,74 @@
+@value duration: 300ms;
+@value delay: 100ms;
+@value anim: fade;
+@value trackLine: grid-line;
+@value count: 3;
+@value token: query-token;
+@value importedDuration from "./values.module.css";
+
+.bare {
+	animation: fade duration ease-out delay both;
+}
+
+.calc-in-shorthand {
+	animation: fade calc(duration * 2) ease-out calc(delay * 3) both;
+}
+
+.nested-calc {
+	animation: fade calc((duration + min(delay, 50ms)) * 2) ease-out;
+}
+
+.imported-in-calc {
+	animation: fade calc(importedDuration * 2) ease-out;
+}
+
+.calc-in-longhands {
+	animation-duration: calc(duration * 2);
+}
+
+.calc-in-transition {
+	transition: opacity calc(duration * 2) ease-out calc(delay * 3);
+}
+
+.counter-reversed {
+	counter-reset: reversed(duration);
+}
+
+.grid-repeat {
+	grid-template-columns: repeat(2, [line] calc(duration / 1ms * 1px));
+}
+
+.local-in-var {
+	animation: var(--animation, local(anim)) 1s;
+}
+
+.grid-line-in-var {
+	grid-template-columns: var(--tracks, [trackLine] 1fr);
+}
+
+.repeat-count {
+	grid-template-columns: repeat(count, 1fr);
+}
+
+.if-style-query {
+	animation: if(style(--tracks: [token]): fade 1s; else: fade 2s);
+}
+
+.style-query-target {
+	animation: fade 1s;
+}
+
+@container style(--tracks: [token]) {
+	.style-query {
+		color: red;
+	}
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}

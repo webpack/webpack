@@ -37,5 +37,5 @@ function f(){(function(o){g(o.a)})({a:1})}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){g({a:1}.a)}
+function f(){g(1)}
 ```

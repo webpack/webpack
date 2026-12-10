@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!(c&&d););for(;!r;)y();for(;;)if(!r)y();for(;(a=b)&&!r;);for",
+		"contains": "!(c&&d););for(;!r;)y();for(;;)r||y();for(;(a=b)&",
 		"presets": [
 			"default"
 		],

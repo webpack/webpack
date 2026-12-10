@@ -77,5 +77,5 @@ for(;;){if(x)break;let y=foo();bar(y);bar(y)}while(t){if(x(i))break;class C{}bar
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-for(;!x;){let y=foo();bar(y),bar(y)}while(t&&!x(i)){class C{}bar(C),bar(C)}for(;x;){q();let y=foo();bar(y),bar(y)}
+for(;!x;){let y=foo();bar(y),bar(y)}for(;t&&!x(i);){class C{}bar(C),bar(C)}for(;x;){q();let y=foo();bar(y),bar(y)}
 ```

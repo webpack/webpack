@@ -71,5 +71,5 @@ export function f(r){var t;t={d:x=>x*2,e:[function(){return 1}]};r.add(t)}export
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function f(r){r.add({d:r=>r*2,e:[function(){return 1}]})}export function g(r){var t={a:()=>1};for(;;)r.add(t)}
+export function f(r){r.add({d:r=>r*2,e:[function(){return 1}]})}export function g(r){for(var t={a:()=>1};;)r.add(t)}
 ```

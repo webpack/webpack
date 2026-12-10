@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "[4,5,2].slice(1)[0]),console.log([1,[2],3].slice(1)[0],[1,null,3].slic",
+		"contains": "[4,5,2].slice(1)[0]),console.log([1,[2],3].slice(1)[0],[1,null,3",
 		"presets": [
 			"default"
 		],

@@ -58,11 +58,11 @@ var log=[];a:while(1){b:{break a}}c:for(;;){d:{break d}log.push("after");break}c
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];for(;;){log.push("after");break}console.log(log.join());
+for(var log=[];;){log.push("after");break}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];for(;;){log.push("after");break}console.log(log.join());
+for(var log=[];;){log.push("after");break}console.log(log.join());
 ```

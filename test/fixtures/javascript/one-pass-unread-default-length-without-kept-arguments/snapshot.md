@@ -64,11 +64,11 @@ Program[0,162] sourceType="module"
 ## prints {"mode":"minify","compress":{"keep_fargs":false},"mangle":false}: code
 
 ```
-!function f(a){console.log(f.name.length,f.length)}();function g(a){console.log(g.length,a)}g(1);
+!function f(a){console.log(f.name.length,f.length)}();function g(a){console.log(1,a)}g(1);
 ```
 
 ## prints {"mode":"minify","compress":{"keep_fargs":false,"toplevel":true},"mangle":false}: code
 
 ```
-!function f(a){console.log(f.name.length,f.length)}();function g(a){console.log(g.length,a)}g(1);
+!function f(a){console.log(f.name.length,f.length)}();function g(a){console.log(1,a)}g(1);
 ```

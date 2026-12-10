@@ -170,7 +170,8 @@ const spansEitherGoal = (source) => {
 };
 
 // Both goals a build reads a file under, in the order it tries them.
-const GOALS = /** @type {("module" | "script")[]} */ (["module", "script"]);
+/** @type {("module" | "script")[]} */
+const GOALS = ["module", "script"];
 
 /**
  * The options one source parses under, as a build would read it: a module where

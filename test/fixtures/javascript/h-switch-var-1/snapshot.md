@@ -74,5 +74,5 @@ switch(1){case 0:var x=1;case 1:console.log(x)}if(z)switch(1){case 0:var y=1;cas
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-var x,w;console.log(x);if(z){g(y);var y}function h(){k()}
+var x,w;console.log(x),z&&g(y);var y;function h(){k()}
 ```

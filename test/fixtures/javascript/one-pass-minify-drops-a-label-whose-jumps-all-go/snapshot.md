@@ -201,5 +201,5 @@ if(0)break a;log.push("commented",1)}log.push("kept",0),console.log(log.join());
 ```
 var log=[];function dead(x){log.push("dead",x)}function last(x){if(x===1)log.push("last",x)}function prefixed(x){ab:for(;;)for(;;){if(x)break ab;log.push("prefixed"),x=1}log.push("after",x)}function quoted(x){a:log.push("break a"),log.push("quoted",x)}function commented(x){a:{
 /*! kept */
-if(0)break a;log.push("commented",x)}}function kept(x){if(!x)log.push("kept",x)}dead(1),last(1),prefixed(0),quoted(1),commented(1),kept(0),console.log(log.join());
+if(0)break a;log.push("commented",x)}}function kept(x){x||log.push("kept",x)}dead(1),last(1),prefixed(0),quoted(1),commented(1),kept(0),console.log(log.join());
 ```

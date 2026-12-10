@@ -32,5 +32,5 @@ function f(x,g){return[[true][0].x]}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(x,g){return[[!0][0].x]}
+function f(x,g){return[(!0).x]}
 ```

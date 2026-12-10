@@ -32,5 +32,5 @@ function f(a){if(a)return;g();h()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){if(!f)g(),h()}
+function f(f){f||(g(),h())}
 ```

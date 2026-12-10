@@ -48,5 +48,5 @@ console.log([1][0].toString(),[this][0]===this,[function(){return 2}()][0].toFix
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-console.log([1][0].toString(),this===this,[2][0].toFixed());
+console.log("1",this===this,2..toFixed());
 ```

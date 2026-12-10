@@ -75,5 +75,5 @@ x=[new Array,Array(),Array(0),Array(1),Array(5),Array("a"),Array(7n),Array(a,b),
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[[],[],[],[,],[,,,,,],["a"],[7n],[a,b],[...a,"b"],[[1,"2"]],[a,...b,c],[1,2],[1,2].length];
+x=[[],[],[],[,],[,,,,,],["a"],[7n],[a,b],[...a,"b"],[[1,"2"]],[a,...b,c],[1,2],2];
 ```

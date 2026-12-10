@@ -30,5 +30,5 @@ if(c)switch(d){case 1:if(a)b()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(c)if(d===1)if(a)b();
+c&&d===1&&a&&b();
 ```

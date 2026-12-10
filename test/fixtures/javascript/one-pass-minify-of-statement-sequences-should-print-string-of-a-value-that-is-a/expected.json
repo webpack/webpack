@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ",t=\"1str\",n=[\"str\"+r,\"a1\",\"q\"];console.log(t,n,2,\"1\",String(",
+		"contains": ",t=[\"str\"+r,\"a1\",\"q\"];console.log(\"1str\",t,2,\"1\",String(r+\"!",
 		"presets": [
 			"default"
 		],

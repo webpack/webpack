@@ -82,11 +82,11 @@ Program[0,309] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-{class C extends class{[console.log("kept")](){}}{}try{class D extends function*(){}{}}catch(e){console.log(e.name)}try{class E extends(()=>1){}}catch(e){console.log(e.name)}}
+{(class{[console.log("kept")](){}});try{class D extends function*(){}{}}catch(e){console.log(e.name)}try{class E extends(()=>1){}}catch(e){console.log(e.name)}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-{class C extends class{[console.log("kept")](){}}{}try{class D extends function*(){}{}}catch(e){console.log(e.name)}try{class E extends(()=>1){}}catch(e){console.log(e.name)}}
+{(class{[console.log("kept")](){}});try{class D extends function*(){}{}}catch(e){console.log(e.name)}try{class E extends(()=>1){}}catch(e){console.log(e.name)}}
 ```

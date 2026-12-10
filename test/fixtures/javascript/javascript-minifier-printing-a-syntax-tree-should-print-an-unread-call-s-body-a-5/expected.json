@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "=this,[2][0].toFixed());",
+		"contains": "=this,2..toFixed());",
 		"presets": [
 			"default"
 		],

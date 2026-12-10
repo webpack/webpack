@@ -1398,7 +1398,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript",
 					"javascript-minifier-printing-a-syntax-tree-should-print-a-part-a-node-prints-as"
 				),
-				"x,{a:g()}.b;"
+				"x,void g();"
 			],
 			[
 				fixture(
@@ -2718,7 +2718,7 @@ describe("one-pass minify of reads and calls on literals", () => {
 		expect(
 			minifyOnePass(source, { compress: {}, mangle: false }).code
 		).toMatchSnapshot();
-		// `extends`, a key that may name `prototype`, or a key reading the class's own name, keeps it; a static value or block prints after the keys.
+		// An unknown `extends` prints, as does a computed key. A key naming `prototype`, or one reading the class's name, keeps the class.
 		expect(
 			minifyOnePass(
 				fixture(
@@ -5026,7 +5026,7 @@ describe("moving a value made of names", () => {
 					"javascript",
 					"moving-a-value-made-of-names-should-move-a-value-of-names-nothing-writes-to-its-12"
 				),
-				"function f(){middle();return(!0).toString()}function middle(){}console.log(f());"
+				'function f(){middle();return"true"}function middle(){}console.log(f());'
 			],
 			// An outer `var` read before an `await` or a `yield` may be set while the function, or the generator owning it, waits.
 			[
@@ -5429,5 +5429,75 @@ describe("one-pass minify of joined templates", () => {
 		);
 		expect(code).not.toMatch(/<\/script|<!--/i);
 		expect(code).toContain("`${x}ab`");
+	});
+});
+
+describe("one-pass minify of a deleted template", () => {
+	it("should drop unread template text on the first pass and keep conversions", () => {
+		const source = fixture("javascript", "one-pass-delete-template-unread");
+		const { code } = minifyOnePass(source, { compress: {}, mangle: true });
+		const again = minifyOnePass(code, { compress: {}, mangle: true }).code;
+
+		expect(code).toBe("`${a}`;");
+		expect(again).toBe(code);
+
+		/** @type {string[]} */
+		const hints = [];
+		const a = {
+			/**
+			 * @param {string} hint what the conversion asks for
+			 * @returns {string} an empty string
+			 */
+			[Symbol.toPrimitive](hint) {
+				hints.push(hint);
+				return "";
+			}
+		};
+		vm.runInNewContext(source, { a });
+		expect(hints).toEqual(["string"]);
+		hints.length = 0;
+		vm.runInNewContext(code, { a });
+		expect(hints).toEqual(["string"]);
+	});
+
+	it("should preserve neighboring delete and template behavior", () => {
+		const options = { compress: {}, mangle: true };
+		/**
+		 * @param {string} source the code to minify
+		 * @returns {string} its minified code
+		 */
+		const minify = (source) => minifyOnePass(source, options).code;
+
+		expect(
+			minify(
+				fixture("javascript", "one-pass-delete-template-constant-substitution")
+			)
+		).toBe("");
+		expect(
+			minify(fixture("javascript", "one-pass-delete-member-expression"))
+		).toBe("delete obj.x;");
+		expect(
+			minify(fixture("javascript", "one-pass-template-literal-unread"))
+		).toBe("`${a}`;");
+
+		let calls = 0;
+		const source = fixture(
+			"javascript",
+			"one-pass-delete-template-call-substitution"
+		);
+		const code = minify(source);
+		expect(code).toBe("`${f()}`;");
+		expect(minify(code)).toBe(code);
+		new Function("f", source)(() => {
+			calls++;
+			return "";
+		});
+		expect(calls).toBe(1);
+		calls = 0;
+		new Function("f", code)(() => {
+			calls++;
+			return "";
+		});
+		expect(calls).toBe(1);
 	});
 });

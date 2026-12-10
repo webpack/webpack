@@ -12,9 +12,9 @@ exports[`JavaScript minifier mangling a SyntaxTree should read its own tree afte
 
 exports[`JavaScript minifier printing a SyntaxTree should compress in the one pass what a long input, the engine or the map decides 1`] = `"function f(a,b){a==b||g(c?2:1,a!==b||x)}"`;
 
-exports[`JavaScript minifier printing a SyntaxTree should compress in the one pass what a long input, the engine or the map decides 2`] = `"function f(){for(;;)if(!xx)yy(),zz()}"`;
+exports[`JavaScript minifier printing a SyntaxTree should compress in the one pass what a long input, the engine or the map decides 2`] = `"function f(){for(;;)xx||(yy(),zz())}"`;
 
-exports[`JavaScript minifier printing a SyntaxTree should compress in the one pass what a long input, the engine or the map decides 3`] = `"AAAA,SAASA,IAAI,OAAQ,IAAGC,GAAYC,KAAKC"`;
+exports[`JavaScript minifier printing a SyntaxTree should compress in the one pass what a long input, the engine or the map decides 3`] = `"AAAA,SAASA,IAAI,OAAWC,KAAYC,KAAKC"`;
 
 exports[`JavaScript minifier printing a SyntaxTree should compress in the one pass what a long input, the engine or the map decides 4`] = `"function f(x){switch(x){case zero:case one:return g();case two:h()}}"`;
 
@@ -47,7 +47,7 @@ exports[`JavaScript minifier printing a SyntaxTree should map what the one pass 
 
 exports[`JavaScript minifier printing a SyntaxTree should map what the one pass joins of templates and of alike branches 2`] = `"function f(c){g(),h()}"`;
 
-exports[`JavaScript minifier printing a SyntaxTree should print a part a node prints as without the parentheses it took as that node's operand 1`] = `"const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g\`\`,(a,b)\`\`,(x={}.y)(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c;if(!b&&c)f();a(),- -b;({a:g()}).b;({a:g()}).b.c();({m(){}}).m()?a():b();g(),x,x=function(){g()}()==x,a=c;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c);if(x=a?c:(g()+1,c))c(),y();x=new F(1);"`;
+exports[`JavaScript minifier printing a SyntaxTree should print a part a node prints as without the parentheses it took as that node's operand 1`] = `"const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g\`\`,(a,b)\`\`,(x={}.y)(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c;if(!b&&c)f();a(),- -b;(void g());({a:g()}).b.c();({m(){}}).m()?a():b();g(),x,x=function(){g()}()==x,a=c;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c);if(x=a?c:(g()+1,c))c(),y();x=new F(1);"`;
 
 exports[`JavaScript minifier printing a SyntaxTree should print alone the comments it keeps, however they are chosen 1`] = `"/*! a */f();g();"`;
 
@@ -177,9 +177,9 @@ exports[`one-pass minify of reads and calls on literals should drop only the rea
 
 exports[`one-pass minify of reads and calls on literals should drop only the reads \`pure_getters\` takes as running nothing 9`] = `"var log=[],unset,held,flag=log.length>5;function record(){log.push(\\"record\\")}try{(record(),null).a}catch(e){log.push(e.name)}try{(flag?record():null).b}catch(e){log.push(e.name)}try{(flag||null).c}catch(e){log.push(e.name)}try{(record(),unset).d}catch(e){log.push(e.name)}try{(held=null).e}catch(e){log.push(e.name)}console.log(log.join());"`;
 
-exports[`one-pass minify of reads and calls on literals should drop the trailing parameters nothing reads under \`keep_fargs: false\` 1`] = `"function f(a){return a}var g=a=>a,o={set x(v){},m(){}};function h(a){return arguments}function k(a){eval(\\"a\\")}console.log(f.length,g.length,o.m.length,h.length,k.length);"`;
+exports[`one-pass minify of reads and calls on literals should drop the trailing parameters nothing reads under \`keep_fargs: false\` 1`] = `"function f(a){return a}var g=a=>a,o={set x(v){},m(){}};function h(a){return arguments}function k(a){eval(\\"a\\")}console.log(f.length,g.length,o.m.length,1,1);"`;
 
-exports[`one-pass minify of reads and calls on literals should drop the trailing parameters nothing reads under \`keep_fargs: false\` 2`] = `"function f(a,b){return a}console.log(f.length);"`;
+exports[`one-pass minify of reads and calls on literals should drop the trailing parameters nothing reads under \`keep_fargs: false\` 2`] = `"function f(a,b){return a}console.log(2);"`;
 
 exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 1`] = `"function f(){return g()?.b}function h(){return g()?.b.c[d](e)}function k(a){return a?.b}function l(){let a=o.m;return a?.()}function n(){return g()?.(1)}function p(){return o.m?.x()}"`;
 
@@ -229,7 +229,7 @@ exports[`one-pass minify of reads and calls on literals should print a kept glob
 
 exports[`one-pass minify of reads and calls on literals should print a number constant where a member reads it, as a name would print 1`] = `"var zero=0,early=0,log=[];1..foo+=\\"\\",log.push(1..foo,1..bar,\\"0.5\\",\\"0.0\\",0,1e21.foo,early.toFixed(1)),log.push((1..foo,1)),console.log(log.join());"`;
 
-exports[`one-pass minify of statement sequences should parenthesize a fold or element read keeping an infinity, which prints as a division 1`] = `"console.log(\\"Infinity\\",\\"Infinity\\",(-1/0).toString(),new(1/0),(1/0).x,[1/0][0].toFixed(),{a:1/0}.a.toFixed(),\\"number\\",0,1/0);"`;
+exports[`one-pass minify of statement sequences should parenthesize a fold or element read keeping an infinity, which prints as a division 1`] = `"console.log(\\"Infinity\\",\\"Infinity\\",\\"-Infinity\\",new(1/0),(1/0).x,\\"Infinity\\",\\"Infinity\\",\\"number\\",0,1/0);"`;
 
 exports[`one-pass minify of statement sequences should print a binary expression folding to an infinity or \`NaN\` as \`1/0\`, \`-1/0\` or \`NaN\` 1`] = `"var a=2;console.log(1/0,2/0,1/0,-1/0,NaN,NaN,a/(2/0),a- -2/0,-2/0,(2/0).toLocaleString(),1/0,a**(2/0),f()/0,a/(1/0),a- -1/0,-(1/0),(1/0).toLocaleString(),a**(1/0));"`;
 
@@ -460,7 +460,7 @@ exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in pl
 
 exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 4`] = `"function f(t){if(c||t.a||t.b)k()}"`;
 
-exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 5`] = `"function f(t){!(t.a||t.b)&&k()}"`;
+exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 5`] = `"function f(t){t.a||t.b||k()}"`;
 
 exports[`one-pass minify, family X round 9 should print the \`!!x\` a call in place returns as \`x\` where only its truth is read 6`] = `"function f(t){return(t.a?t.b:t.c)?1:2}"`;
 
@@ -478,7 +478,7 @@ exports[`one-pass minify, family Y round 9 should keep a third test apart where 
 
 exports[`one-pass minify, family Y round 9 should merge the tests of a chain of conditionals sharing a branch in one pass 1`] = `"function kind(a,b,c){return a||b||c?\\"small\\":\\"large\\"}function all(a,b,c){return a&&b&&c?\\"yes\\":\\"no\\"}function mixed(a,b,c){return a&&(b||c)?1:2}function other(a,b,c){return a||b&&c?1:2}function x(){console.log(\\"x\\")}function y(){console.log(\\"y\\")}function run(a,b,c){a||b||c?x():y()}for(let a of[0,1])for(let b of[0,1])for(let c of[0,1])console.log(kind(a,b,c),all(a,b,c),mixed(a,b,c),other(a,b,c)),run(a,b,c);"`;
 
-exports[`one-pass minify, family Y round 9 should merge the tests of nested \`if\`s printing as a conditional sharing a branch 1`] = `"function x(){console.log(\\"x\\")}function y(){console.log(\\"y\\")}function nested(a,b,c){a&&(b||c)?x():y()}nested(1,0,1),nested(0,1,1),nested.length||nested?x():y();"`;
+exports[`one-pass minify, family Y round 9 should merge the tests of nested \`if\`s printing as a conditional sharing a branch 1`] = `"function x(){console.log(\\"x\\")}function y(){console.log(\\"y\\")}function nested(a,b,c){a&&(b||c)?x():y()}nested(1,0,1),nested(0,1,1),3||nested?x():y();"`;
 
 exports[`one-pass minify, family Z round 9 should join the tests of \`if\`s returning or throwing the same before a last exit with \`||\` 1`] = `"function label(node){return node.type===\\"a\\"||node.type===\\"b\\"&&node.flag||!node.type?node.value.name:\\"other\\"}function check(node){throw node.bad||node.type==null?Error(\\"invalid \\"+node.type):TypeError(\\"unknown \\"+node.type)}function pick(a,b,c){return(a??b)||(b??c)||(a=b)?String(c):String(a)}const nodes=[{type:\\"a\\",value:{name:\\"x\\"}},{type:\\"b\\",flag:!0,value:{name:\\"y\\"}},{type:\\"b\\",value:{name:\\"z\\"}},{value:{name:\\"w\\"}}];for(let node of nodes)console.log(label(node));for(let node of[{bad:!0,type:\\"q\\"},{},{type:\\"r\\"}])try{check(node)}catch(error){console.log(error.message)}console.log(pick(null,0,1),pick(null,null,2),pick(null,null,null));"`;
 
@@ -506,9 +506,9 @@ exports[`one-pass minify, family Z round 9 should keep \`return;\` before an \`e
 
 exports[`one-pass minify, family Z round 9 should print an \`else\` after an \`if\` leaving its function or loop bare inside the negated \`if\`, the expressions after joining it 1`] = `"const log=[];function track(event){if(event)log.push(\\"event\\"),log.push(event)}function flush(queue){if(queue.length!==0)log.push(\\"flush\\"),log.push(queue.length),queue.length=0,log.push(\\"done\\")}function each(items){for(let item of items)if(item!==0)log.push(\\"item\\"),log.push(item)}track(\\"a\\"),track(\\"\\"),flush([1,2]),flush([]),each([1,0,2]),console.log(log.join());"`;
 
-exports[`one-pass minify, family Z round 9 should print an \`else\` after an \`if\` leaving its function or loop bare inside the negated \`if\`, the expressions after joining it 2`] = `"function f(){if(!x)g(),w()}"`;
+exports[`one-pass minify, family Z round 9 should print an \`else\` after an \`if\` leaving its function or loop bare inside the negated \`if\`, the expressions after joining it 2`] = `"function f(){x||(g(),w())}"`;
 
-exports[`one-pass minify, family Z round 9 should print an \`else\` after an \`if\` leaving its function or loop bare inside the negated \`if\`, the expressions after joining it 3`] = `"function f(){if(!x)z(),w()}"`;
+exports[`one-pass minify, family Z round 9 should print an \`else\` after an \`if\` leaving its function or loop bare inside the negated \`if\`, the expressions after joining it 3`] = `"function f(){x||(z(),w())}"`;
 
 exports[`one-pass minify, round 6 review should keep a null check assigning a function expression's own name 1`] = `"h(function f(v){return(f=v)!=null?f.answer:void 0},function(v){var n;return(n=v)?.answer});"`;
 
