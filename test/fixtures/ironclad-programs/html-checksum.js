@@ -290,5 +290,12 @@ const checksumXml = (input) => {
 	return tokenizer.sum;
 };
 
+/**
+ * @param {string} input a document
+ * @returns {i32} its length: a call doing nothing but take the input, to time the copy in
+ */
+const inputLength = (input) => input.length;
+
 module.exports.checksum = checksum;
+module.exports.inputLength = inputLength;
 module.exports.checksumXml = checksumXml;

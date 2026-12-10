@@ -57,6 +57,11 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  */
 
 /**
+ * @typedef {object} CompileOptions
+ * @property {boolean=} optimize whether to run Binaryen's optimizer at its third level, for speed over size
+ */
+
+/**
  * A function the host gives a compiled program: whether an object's callback is
  * there, a value it holds, or a call of the callback.
  * @typedef {object} HostImport
@@ -698,9 +703,15 @@ const checkFile = (code, filename, runtime) => {
  * @param {string} code the source
  * @param {string} file its name, for messages
  * @param {string=} filename its absolute path, to follow `@import` from
+ * @param {CompileOptions=} options how to build it
  * @returns {Promise<CompiledModule>} the WebAssembly module and its exports
  */
-const compile = async (code, file, filename = path.resolve(file)) => {
+const compile = async (
+	code,
+	file,
+	filename = path.resolve(file),
+	options = {}
+) => {
 	const { default: binaryen } = await import("binaryen");
 	const module = new binaryen.Module();
 	module.setFeatures(
@@ -1513,13 +1524,14 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									id(),
 									module.i32.const(/** @type {number} */ (classIds.get(member)))
 								),
-								module.return(
+								module.block(null, [
 									module.call(
 										`${prefix}ironclad.free.${member}`,
 										[instance()],
 										binaryen.none
-									)
-								)
+									),
+									module.return()
+								])
 							)
 						),
 						module.unreachable()
@@ -1585,9 +1597,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									module.i32.load(0, 4, module.local.get(0, binaryen.i32)),
 									module.i32.const(/** @type {number} */ (classIds.get(member)))
 								),
-								module.return(
-									module.call(prefix + runs[index], args(), returns)
-								)
+								// A `return` takes no value from a call returning nothing.
+								returns === binaryen.none
+									? module.block(null, [
+											module.call(prefix + runs[index], args(), returns),
+											module.return()
+										])
+									: module.return(
+											module.call(prefix + runs[index], args(), returns)
+										)
 							)
 						),
 						module.unreachable()
@@ -5573,6 +5591,30 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		if (usesArrayHelpers) addArrayHelpers(module, binaryen);
 		// Only what the exports and the start function reach stays: a program links what it calls.
 		module.runPasses(["remove-unused-module-elements"]);
+		// Binaryen's optimizer and the engines assume a valid module; Binaryen prints what is wrong.
+		if (!module.validate()) {
+			throw new Error(`${file}: ironclad built an invalid module`);
+		}
+		if (options.optimize === true) {
+			// Binaryen's settings are global: set for this module, then put back.
+			const optimizeLevel = binaryen.getOptimizeLevel();
+			const shrinkLevel = binaryen.getShrinkLevel();
+			const alwaysInline = binaryen.getAlwaysInlineMaxSize();
+			const flexibleInline = binaryen.getFlexibleInlineMaxSize();
+			binaryen.setOptimizeLevel(3);
+			binaryen.setShrinkLevel(0);
+			// Small string helpers inlined: measured on the HTML tokenizer, larger limits gain nothing.
+			binaryen.setAlwaysInlineMaxSize(10);
+			binaryen.setFlexibleInlineMaxSize(40);
+			try {
+				module.optimize();
+			} finally {
+				binaryen.setOptimizeLevel(optimizeLevel);
+				binaryen.setShrinkLevel(shrinkLevel);
+				binaryen.setAlwaysInlineMaxSize(alwaysInline);
+				binaryen.setFlexibleInlineMaxSize(flexibleInline);
+			}
+		}
 		/** @type {string[]} */
 		const functions = [];
 		for (let i = 0; i < module.getNumFunctions(); i++) {
@@ -5627,6 +5669,9 @@ const fromWasm = (type, value) => {
 	}
 };
 
+// A code unit past one byte, which makes a string two bytes a character.
+const WIDE_REGEXP = /[^\0-\xFF]/;
+
 /**
  * @param {CompiledModule} compiled a compiled module
  * @returns {Record<string, (...args: unknown[]) => unknown>} its exported functions, returning what the JavaScript would
@@ -5660,25 +5705,17 @@ const instantiate = (compiled) => {
 	 * @returns {number} a copy in linear memory, one byte per character when every one fits
 	 */
 	const copyIn = (text) => {
-		let width = 1;
-		for (let i = 0; i < text.length; i++) {
-			if (text.charCodeAt(i) > 0xff) width = 2;
-		}
+		// Native writes: one pass of the engine's, not a call per character.
+		const width = WIDE_REGEXP.test(text) ? 2 : 1;
 		const address = /** @type {(length: number, width: number) => number} */ (
 			raw["ironclad.stringNew"]
 		)(text.length, width);
-		const memory = view();
-		for (let i = 0; i < text.length; i++) {
-			if (width === 1) {
-				memory.setUint8(address + CHARACTERS + i, text.charCodeAt(i));
-			} else {
-				memory.setUint16(
-					address + CHARACTERS + i * 2,
-					text.charCodeAt(i),
-					true
-				);
-			}
-		}
+		const characters = Buffer.from(
+			/** @type {WebAssembly.Memory} */ (raw.memory).buffer,
+			address + CHARACTERS,
+			text.length * width
+		);
+		characters.write(text, width === 1 ? "latin1" : "ucs2");
 		return address;
 	};
 	/**
@@ -5691,15 +5728,11 @@ const instantiate = (compiled) => {
 		const memory = view();
 		const length = memory.getInt32(address + 4, true);
 		const width = memory.getInt32(address + 8, true);
-		let text = "";
-		for (let i = 0; i < length; i++) {
-			text += String.fromCharCode(
-				width === 1
-					? memory.getUint8(address + CHARACTERS + i)
-					: memory.getUint16(address + CHARACTERS + i * 2, true)
-			);
-		}
-		return text;
+		return Buffer.from(
+			memory.buffer,
+			address + CHARACTERS,
+			length * width
+		).toString(width === 1 ? "latin1" : "ucs2");
 	};
 	/**
 	 * @param {number} text a string
