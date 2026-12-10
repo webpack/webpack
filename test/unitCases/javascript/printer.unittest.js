@@ -85,6 +85,15 @@ const decodeLine = (mappings) => {
 };
 
 describe("syntax-printer", () => {
+	it("should keep delete template literals stable across compression passes", () => {
+		const source = "delete`x${a}`";
+		const options = { compress: {}, mangle: false };
+		const first = minifyOnePass(source, options).code;
+		const second = minifyOnePass(first, options).code;
+
+		expect(second).toBe(first);
+	});
+
 	it("should scan each function for eval once per print", () => {
 		const findNode = SyntaxTree.prototype.findNode;
 		const find = jest.spyOn(SyntaxTree.prototype, "findNode");
