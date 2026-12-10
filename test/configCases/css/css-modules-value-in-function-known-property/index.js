@@ -62,3 +62,18 @@ it("should substitute a @value in the function a known property walks", () => {
 		"repeat(2, [value-in-function-style_module_css-line] calc(300ms / 1ms * 1px))"
 	);
 });
+
+it("should rewrite a @value once inside local() nested in another function", () => {
+	expect(declarationValue("local-in-var", "animation")).toBe(
+		`var(--value-in-function-style_module_css-animation, ${fade}) 1s`
+	);
+});
+
+it("should rewrite a grid line name once inside a function", () => {
+	expect(declarationValue("grid-line-in-var", "grid-template-columns")).toBe(
+		"var(--value-in-function-style_module_css-tracks, [value-in-function-style_module_css-grid-line] 1fr)"
+	);
+	expect(declarationValue("repeat-count", "grid-template-columns")).toBe(
+		"repeat(3, 1fr)"
+	);
+});
