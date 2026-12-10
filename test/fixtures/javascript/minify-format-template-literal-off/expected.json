@@ -1,8 +1,0 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "\"prefix-\".concat(\"plain\")",
-		"presets": ["default"],
-		"why": "known bug: below ECMAScript 2015 the one pass leaves a constant `concat` a second pass folds"
-	}
-]
