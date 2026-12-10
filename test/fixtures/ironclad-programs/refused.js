@@ -190,6 +190,18 @@ const AGAIN = UNDECLARED;
 const DECLARED_UNDECLARED = nowhere;
 const Computed = { ["a"]: 1 };
 
+const WORDS = /\w+/g;
+const LOWER = /[a-z]/;
+
+/**
+ * @param {string} text a text
+ * @returns {i32} what a regular expression method other than `test` gives
+ */
+function regexpExec(text) {
+	LOWER.exec(text);
+	return LOWER.source.length;
+}
+
 module.exports.wrong = 1;
 
 module.exports = {
