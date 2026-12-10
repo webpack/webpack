@@ -4,7 +4,8 @@
 // from constants, an enum object, a table filled by top-level code, arrow
 // functions, regular expressions of one class and `module.exports.X = X`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+// As `lib/html/syntax-tokenizer.js` declares it: `number` to TypeScript.
+/** @typedef {number} i32 */
 
 const STATE_DATA = 0;
 const STATE_RCDATA = 44;
@@ -354,7 +355,16 @@ const nextQuote = (quote) =>
 			? Quote.Single
 			: Quote.None;
 
+/**
+ * @param {i32} a an offset
+ * @param {i32} b another
+ * @param {i32} c a third
+ * @returns {i32} the nearest, as the tokenizer picks its next stop
+ */
+const nearest = (a, b, c) => Math.min(a, b, c);
+
 module.exports.CCLS_ALNUM = CCLS_ALNUM;
+module.exports.nearest = nearest;
 module.exports.getContentModeForRange = getContentModeForRange;
 module.exports.getContentModeForTag = getContentModeForTag;
 module.exports.classesOf = classesOf;

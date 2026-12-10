@@ -123,4 +123,12 @@ function resetTwice(input) {
 	return first * 100 + reader.last();
 }
 
-module.exports = { holder, readWords, resetTwice };
+/**
+ * @param {"warning" | "error"} severity how bad a problem is
+ * @returns {i32} its weight
+ */
+function weight(severity) {
+	return severity === "error" ? 2 : 1;
+}
+
+module.exports = { holder, readWords, resetTwice, weight };

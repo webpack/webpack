@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { f32, i32, i64 } from "../../../tooling/ironclad/numbers" */
+/** @import { f32, i32, i64, u32 } from "../../../tooling/ironclad/numbers" */
 
 const BASE = 6;
 const SHIFT = 2;
@@ -117,4 +117,22 @@ function narrow(value) {
 	return bytes[0] * 100000 + shorts[0];
 }
 
-module.exports = { doubleRate, folded, mode, narrow, squared, unsigned, wide };
+/**
+ * @param {u32} a an unsigned number
+ * @param {u32} b another
+ * @param {number} c a float
+ * @param {i32} d a signed number
+ * @returns {number} the greatest and least unsigned, the least float and the greatest signed, together
+ */
+function extremes(a, b, c, d) {
+	return (
+		Number(Math.max(a, b)) +
+		Number(Math.min(a, b)) +
+		Math.min(c, 0.5, -c) +
+		Number(Math.max(d, -d, 3))
+	);
+}
+
+module.exports = {
+	doubleRate,
+	extremes, folded, mode, narrow, squared, unsigned, wide };

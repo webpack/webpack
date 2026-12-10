@@ -337,7 +337,11 @@ const numberType = (type, filename, depth = 0) => {
 	if (types === null) return null;
 	const alias = types.aliases.get(written);
 	if (alias !== undefined) {
-		return filename === NUMBERS_FILE
+		// A file's own `@typedef {number} i32` is `i32`, as `numbers.d.ts` declares
+		// it, so code outside `tooling/` needs no import from there.
+		const numbers = filename === NUMBERS_FILE ? null : fileTypes(NUMBERS_FILE);
+		return filename === NUMBERS_FILE ||
+			(numbers !== null && numbers.aliases.get(written) === alias.trim())
 			? written
 			: numberType(alias, filename, depth + 1);
 	}
