@@ -5459,12 +5459,23 @@ describe("one-pass minify of a deleted template", () => {
 		const options = { compress: {}, mangle: true };
 		const minify = (source) => minifyOnePass(source, options).code;
 
-		expect(minify("delete`x${1}`")).toBe("");
-		expect(minify("delete obj.x")).toBe("delete obj.x;");
-		expect(minify("`x${a}`")).toBe("`${a}`;");
+		expect(
+			minify(
+				fixture("javascript", "one-pass-delete-template-constant-substitution")
+			)
+		).toBe("");
+		expect(
+			minify(fixture("javascript", "one-pass-delete-member-expression"))
+		).toBe("delete obj.x;");
+		expect(
+			minify(fixture("javascript", "one-pass-template-literal-unread"))
+		).toBe("`${a}`;");
 
 		let calls = 0;
-		const source = "delete`x${f()}`";
+		const source = fixture(
+			"javascript",
+			"one-pass-delete-template-call-substitution"
+		);
 		const code = minify(source);
 		expect(code).toBe("`${f()}`;");
 		expect(minify(code)).toBe(code);

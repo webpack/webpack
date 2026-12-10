@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-delete[0,6] `[6,7] template[7,8] ${[8,10] name[10,11] }[11,12] template[12,12] `[12,13] end=15
+delete[0,6] `[6,7] template[7,8] ${[8,10] name[10,11] }[11,12] template[12,12] `[12,13] end=14
 ```
 
 ## parses: tree
 
 ```
-Program[0,15] sourceType="module"
+Program[0,14] sourceType="module"
   body: ExpressionStatement[0,13]
     expression: UnaryExpression[0,13] prefix operator="delete"
       argument: TemplateLiteral[6,13]
