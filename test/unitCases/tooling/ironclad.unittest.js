@@ -945,7 +945,6 @@ describe("ironclad/compile", () => {
 				"refused.js:163:1: `require` of another file is not supported yet",
 				"refused.js:169:2: `MAXIMUM_PAGES` of memory.js is not supported yet",
 				"refused.js:183:2: `missing` is not a function in this file",
-				"refused.js:190:2: an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet",
 				"refused.js:196:2: an export needs to name a function"
 			].join("\n")
 		);
@@ -1219,9 +1218,9 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
 				"refused-arrays.js:97:1: the field `label` holds a string, which a class cannot hold yet",
 				"refused-arrays.js:112:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
-				"refused-arrays.js:120:2: an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet",
-				"refused-arrays.js:121:2: an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet",
-				"refused-arrays.js:122:2: an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet"
+				"refused-arrays.js:120:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
+				"refused-arrays.js:121:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
+				"refused-arrays.js:122:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet"
 			].join("\n")
 		);
 	});
@@ -1295,6 +1294,29 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("scan", [[0], [1], [2]]),
 				...callsOf("joined", [[0], [1], [2], [3], [6]]),
 				...callsOf("starts", [[0], [3], [5], [9]])
+			])
+		).toEqual([]);
+	});
+
+	it("takes and returns strings across the JavaScript boundary, scanning the parser's own source", async () => {
+		const fs = require("fs");
+		const parser = fs.readFileSync(
+			path.join(__dirname, "../../../lib/javascript/syntax-parser.js"),
+			"utf8"
+		);
+		expect(
+			await differences("strings", [
+				...callsOf("readWord", [
+					["const answer = 42;", 6],
+					["caf\u00e9", 0],
+					["", 0]
+				]),
+				...callsOf("readString", [
+					["x = 'a\\tb\\nc' + 1", 4],
+					['"\u2192 arrow"', 0]
+				]),
+				...callsOf("keywordKind", [["function"], ["let"], ["\u2192"]]),
+				...callsOf("scanSource", [[parser], ["let x = 'caf\u00e9 \u2192';"]])
 			])
 		).toEqual([]);
 	});

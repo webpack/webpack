@@ -3091,7 +3091,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						/** @type {[string, string | null, number][]} */
 						const exported = [];
 						// Before any code: the literals, then the memory, then what reads it.
-						let readsMemory = usesArrays || facts.classes.size > 0;
+						let readsMemory =
+							usesArrays ||
+							facts.classes.size > 0 ||
+							[...facts.signatures.values()].some(
+								({ parameters, returns }) =>
+									returns === "string" || parameters.includes("string")
+							);
 						for (const statement of statementsOf(site)) {
 							const type = site.type(statement);
 							if (
@@ -3208,18 +3214,22 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							}
 							if (
 								isOwned(signature.returns) ||
-								signature.returns === "string" ||
-								signature.parameters.some(
-									(type) => isOwned(type) || type === "string"
-								)
+								signature.parameters.some((type) => isOwned(type))
 							) {
 								refused.push(
 									new Refusal(
-										"an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet",
+										"an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
 										start
 									)
 								);
 								continue;
+							}
+							// A string crosses the boundary as a copy `instantiate` makes.
+							if (
+								signature.returns === "string" ||
+								signature.parameters.includes("string")
+							) {
+								usesStrings = true;
 							}
 							module.addFunctionExport(functionName, exportName);
 
@@ -3241,6 +3251,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				"strings.js",
 				STRINGS_FILE,
 				STRINGS_PREFIX
+			);
+			// What `instantiate` copies strings in and out with.
+			module.addFunctionExport(
+				`${STRINGS_PREFIX}stringNew`,
+				"ironclad.stringNew"
+			);
+			module.addFunctionExport(
+				`${STRINGS_PREFIX}stringRelease`,
+				"ironclad.stringRelease"
 			);
 		}
 		if (usesHeap) {
@@ -3304,14 +3323,85 @@ const instantiate = (compiled) => {
 	const instance = new WebAssembly.Instance(
 		new WebAssembly.Module(compiled.binary)
 	);
+	const raw = instance.exports;
+	const stringNew = /** @type {(length: number, width: number) => number} */ (
+		raw["ironclad.stringNew"]
+	);
+	const stringRelease = /** @type {(text: number) => void} */ (
+		raw["ironclad.stringRelease"]
+	);
+	/**
+	 * @returns {DataView} the memory as it is now, past any growth
+	 */
+	const view = () =>
+		new DataView(/** @type {WebAssembly.Memory} */ (raw.memory).buffer);
+	/**
+	 * @param {string} text a JavaScript string
+	 * @returns {number} a copy in linear memory, one byte per character when every one fits
+	 */
+	const copyIn = (text) => {
+		let width = 1;
+		for (let i = 0; i < text.length; i++) {
+			if (text.charCodeAt(i) > 0xff) width = 2;
+		}
+		const address = stringNew(text.length, width);
+		const memory = view();
+		for (let i = 0; i < text.length; i++) {
+			if (width === 1) {
+				memory.setUint8(address + CHARACTERS + i, text.charCodeAt(i));
+			} else {
+				memory.setUint16(
+					address + CHARACTERS + i * 2,
+					text.charCodeAt(i),
+					true
+				);
+			}
+		}
+		return address;
+	};
+	/**
+	 * @param {number} address a string a function returned, with the reference it hands over
+	 * @returns {string} it, as a JavaScript string; the reference is let go
+	 */
+	const copyOut = (address) => {
+		const memory = view();
+		const length = memory.getInt32(address + 4, true);
+		const width = memory.getInt32(address + 8, true);
+		let text = "";
+		for (let i = 0; i < length; i++) {
+			text += String.fromCharCode(
+				width === 1
+					? memory.getUint8(address + CHARACTERS + i)
+					: memory.getUint16(address + CHARACTERS + i * 2, true)
+			);
+		}
+		stringRelease(address);
+		return text;
+	};
 	/** @type {Record<string, (...args: unknown[]) => unknown>} */
 	const functions = {};
 	for (const name of Object.keys(compiled.exports)) {
-		const fn = /** @type {(...args: unknown[]) => unknown} */ (
-			instance.exports[name]
-		);
-		const returns = /** @type {string} */ (compiled.exports[name].returns);
-		functions[name] = (...args) => fromWasm(returns, fn(...args));
+		const fn = /** @type {(...args: unknown[]) => unknown} */ (raw[name]);
+		const { parameters, returns } = compiled.exports[name];
+		functions[name] = (...args) => {
+			// The copies are the caller's: the function only borrows them.
+			/** @type {number[]} */
+			const copies = [];
+			const values = args.map((arg, i) => {
+				if (parameters[i] !== "string") return arg;
+				const copy = copyIn(String(arg));
+				copies.push(copy);
+				return copy;
+			});
+			try {
+				const result = fn(...values);
+				return returns === "string"
+					? copyOut(/** @type {number} */ (result))
+					: fromWasm(/** @type {string} */ (returns), result);
+			} finally {
+				for (const copy of copies) stringRelease(copy);
+			}
+		};
 	}
 	// The allocator's live count, in a program that allocates, for leak checks.
 	const live = instance.exports["ironclad.liveBlocks"];
