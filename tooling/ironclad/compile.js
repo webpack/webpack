@@ -1671,7 +1671,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							returns: "void",
 							modes: [],
 							mutatesThis: false,
-							drops: false
+							drops: false,
+							required: 0
 						}
 					: /** @type {Signature} */ (facts.signatures.get(name));
 				/** @type {number[]} */
@@ -3047,7 +3048,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						}
 						const called = facts.signatures.get(name);
 						if (called !== undefined && functions.has(name)) {
-							if (count !== called.parameters.length) {
+							if (!passes(count, called)) {
 								throw new Refusal(
 									`\`${name}\` takes ${called.parameters.length} argument${
 										called.parameters.length === 1 ? "" : "s"
@@ -3294,7 +3295,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							implementation === null
 								? undefined
 								: facts.signatures.get(implementation);
-						if (method === undefined || count !== method.parameters.length) {
+						if (method === undefined || !passes(count, method)) {
 							throw notSupported(node);
 						}
 						// `super.method()` runs the base's own; any other call, what the instance runs.
@@ -4015,8 +4016,11 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @returns {ExpressionRef[]} each argument, moved, lent or copied as its parameter takes it
 				 */
 				const argumentsOf = (args, called, lent) =>
-					args.map((arg, i) => {
-						const type = /** @type {string} */ (called.parameters[i]);
+					called.parameters.map((written, i) => {
+						const type = /** @type {string} */ (written);
+						// An optional parameter left out is `undefined`, which a pointer holds as `0`.
+						if (i >= args.length) return module.i32.const(0);
+						const arg = args[i];
 						const mode = called.modes[i];
 						if (!isOwned(type)) return valueAs(arg, type);
 						if (mode === "borrow" || mode === "borrowMut") {
@@ -4024,6 +4028,27 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						}
 						return moveValue(arg, lent);
 					});
+
+				/**
+				 * @param {number} count how many arguments a call passes
+				 * @param {Signature} called what it calls
+				 * @returns {boolean} whether that is all it takes, or all but optional parameters a pointer can leave `undefined`
+				 */
+				const passes = (count, called) => {
+					const { parameters } = called;
+					return (
+						count <= parameters.length &&
+						count >= called.required &&
+						parameters
+							.slice(count)
+							.every(
+								(type) =>
+									type === "string" ||
+									isOwned(type) ||
+									(type !== null && facts.hosts.has(type))
+							)
+					);
+				};
 
 				/**
 				 * @param {number} target `binding.field` or `binding[index]` written to
