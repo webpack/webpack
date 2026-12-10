@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] function[14,22] name[23,27] ([27,28] name[28,33] )[33,34] {[35,36] name[38,41] .[41,42] name[42,46] ([46,47] name[47,53] ([53,54] name[54,59] )[59,60] )[60,61] ;[61,62] }[63,64] function[65,73] name[74,81] ([81,82] name[82,83] )[83,84] {[85,86] if[88,90] ([91,92] ([92,93] name[93,97] ([97,98] regexp[98,107|99,106]=/\),!x\)/ )[107,108] ,[108,109] !/~[110,111] name[111,112] )[112,113] )[113,114] name[115,119] ([119,120] string[120,129|121,128]="bracket" )[129,130] ;[130,131] }[132,133] function[134,142] name[143,150] ([150,151] name[151,152] )[152,153] {[154,155] if[157,159] ([160,161] ([161,162] name[162,166] ([166,167] regexp[167,170|168,169]=/x/ )[170,171] ,[171,172] !/~[173,174] name[174,175] )[175,176] )[176,177] name[178,182] ([182,183] string[183,192|184,191]="control" )[192,193] ;[193,194] }[195,196] function[197,205] name[206,211] ([211,212] name[212,213] )[213,214] {[215,216] if[218,220] ([221,222] name[222,223] )[223,224] return[225,231] ;[231,232] name[234,238] ([238,239] regexp[239,243|240,242]=/\(/ )[243,244] ;[244,245] name[247,251] ([251,252] string[252,259|253,258]="guard" )[259,260] ;[260,261] }[262,263] name[264,271] ([271,272] false[272,277] )[277,278] ;[278,279] name[280,287] ([287,288] true[288,292] )[292,293] ;[293,294] name[295,302] ([302,303] false[303,308] )[308,309] ;[309,310] name[311,318] ([318,319] true[319,323] )[323,324] ;[324,325] name[326,331] ([331,332] num[332,333] )[333,334] ;[334,335] name[336,341] ([341,342] num[342,343] )[343,344] ;[344,345] name[346,353] .[353,354] name[354,357] ([357,358] name[358,361] .[361,362] name[362,366] ([366,367] )[367,368] )[368,369] ;[369,370] end=371
+var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] function[14,22] name[23,27] ([27,28] name[28,33] )[33,34] {[35,36] name[38,41] .[41,42] name[42,46] ([46,47] name[47,53] ([53,54] name[54,59] )[59,60] )[60,61] ;[61,62] }[63,64] function[65,73] name[74,81] ([81,82] name[82,83] )[83,84] {[85,86] if[88,90] ([91,92] ([92,93] name[93,97] ([97,98] regexp[98,107|99,106]=/\),!x\)/ )[107,108] ,[108,109] !/~[110,111] name[111,112] )[112,113] )[113,114] name[115,119] ([119,120] string[120,129|121,128]="bracket" )[129,130] ;[130,131] }[132,133] function[134,142] name[143,150] ([150,151] name[151,152] )[152,153] {[154,155] if[157,159] ([160,161] ([161,162] name[162,166] ([166,167] regexp[167,170|168,169]=/x/ )[170,171] ,[171,172] !/~[173,174] name[174,175] )[175,176] )[176,177] name[178,182] ([182,183] string[183,192|184,191]="control" )[192,193] ;[193,194] }[195,196] function[197,205] name[206,211] ([211,212] name[212,213] )[213,214] {[215,216] if[218,220] ([221,222] name[222,223] )[223,224] return[225,231] ;[231,232] name[234,238] ([238,239] regexp[239,243|240,242]=/\(/ )[243,244] ;[244,245] name[247,251] ([251,252] string[252,259|253,258]="guard" )[259,260] ;[260,261] }[262,263] var[264,267] name[268,269] =[270,271] num[272,273] ;[273,274] function[275,283] name[284,291] ([291,292] name[292,293] )[293,294] {[295,296] if[298,300] ([301,302] name[302,303] )[303,304] return[305,311] ;[311,312] name[314,318] ([318,319] name[319,320] /[321,322] num[323,324] )[324,325] ;[325,326] name[328,332] ([332,333] string[333,342|334,341]="unicode" )[342,343] ;[343,344] }[345,346] name[347,354] ([354,355] false[355,360] )[360,361] ;[361,362] name[363,370] ([370,371] true[371,375] )[375,376] ;[376,377] name[378,385] ([385,386] false[386,391] )[391,392] ;[392,393] name[394,401] ([401,402] true[402,406] )[406,407] ;[407,408] name[409,414] ([414,415] num[415,416] )[416,417] ;[417,418] name[419,424] ([424,425] num[425,426] )[426,427] ;[427,428] name[429,436] ([436,437] num[437,438] )[438,439] ;[439,440] name[441,448] ([448,449] num[449,450] )[450,451] ;[451,452] name[453,460] .[460,461] name[461,464] ([464,465] name[465,468] .[468,469] name[469,473] ([473,474] )[474,475] )[475,476] ;[476,477] end=478
 ```
 
 ## parses: tree
 
 ```
-Program[0,371] sourceType="module"
+Program[0,478] sourceType="module"
   body[0]: VariableDeclaration[0,13] kind="var"
     declarations: VariableDeclarator[4,12]
       id: Identifier[4,7] name="log"
@@ -69,55 +69,84 @@ Program[0,371] sourceType="module"
         expression: CallExpression[247,260]
           callee: Identifier[247,251] name="note"
           arguments: Literal[252,259] value="guard" raw="\"guard\""
-  body[5]: ExpressionStatement[264,279]
-    expression: CallExpression[264,278]
-      callee: Identifier[264,271] name="bracket"
-      arguments: Literal[272,277] value=false raw="false"
-  body[6]: ExpressionStatement[280,294]
-    expression: CallExpression[280,293]
-      callee: Identifier[280,287] name="bracket"
-      arguments: Literal[288,292] value=true raw="true"
-  body[7]: ExpressionStatement[295,310]
-    expression: CallExpression[295,309]
-      callee: Identifier[295,302] name="control"
-      arguments: Literal[303,308] value=false raw="false"
-  body[8]: ExpressionStatement[311,325]
-    expression: CallExpression[311,324]
-      callee: Identifier[311,318] name="control"
-      arguments: Literal[319,323] value=true raw="true"
-  body[9]: ExpressionStatement[326,335]
-    expression: CallExpression[326,334]
-      callee: Identifier[326,331] name="guard"
-      arguments: Literal[332,333] value=0 raw="0"
-  body[10]: ExpressionStatement[336,345]
-    expression: CallExpression[336,344]
-      callee: Identifier[336,341] name="guard"
-      arguments: Literal[342,343] value=1 raw="1"
-  body[11]: ExpressionStatement[346,370]
-    expression: CallExpression[346,369]
-      callee: MemberExpression[346,357]
-        object: Identifier[346,353] name="console"
-        property: Identifier[354,357] name="log"
-      arguments: CallExpression[358,368]
-        callee: MemberExpression[358,366]
-          object: Identifier[358,361] name="log"
-          property: Identifier[362,366] name="join"
+  body[5]: VariableDeclaration[264,274] kind="var"
+    declarations: VariableDeclarator[268,273]
+      id: Identifier[268,269] name="α"
+      init: Literal[272,273] value=4 raw="4"
+  body[6]: FunctionDeclaration[275,346]
+    id: Identifier[284,291] name="unicode"
+    params: Identifier[292,293] name="t"
+    body: BlockStatement[295,346]
+      body[0]: IfStatement[298,312]
+        test: Identifier[302,303] name="t"
+        consequent: ReturnStatement[305,312]
+      body[1]: ExpressionStatement[314,326]
+        expression: CallExpression[314,325]
+          callee: Identifier[314,318] name="note"
+          arguments: BinaryExpression[319,324] operator="/"
+            left: Identifier[319,320] name="α"
+            right: Literal[323,324] value=2 raw="2"
+      body[2]: ExpressionStatement[328,344]
+        expression: CallExpression[328,343]
+          callee: Identifier[328,332] name="note"
+          arguments: Literal[333,342] value="unicode" raw="\"unicode\""
+  body[7]: ExpressionStatement[347,362]
+    expression: CallExpression[347,361]
+      callee: Identifier[347,354] name="bracket"
+      arguments: Literal[355,360] value=false raw="false"
+  body[8]: ExpressionStatement[363,377]
+    expression: CallExpression[363,376]
+      callee: Identifier[363,370] name="bracket"
+      arguments: Literal[371,375] value=true raw="true"
+  body[9]: ExpressionStatement[378,393]
+    expression: CallExpression[378,392]
+      callee: Identifier[378,385] name="control"
+      arguments: Literal[386,391] value=false raw="false"
+  body[10]: ExpressionStatement[394,408]
+    expression: CallExpression[394,407]
+      callee: Identifier[394,401] name="control"
+      arguments: Literal[402,406] value=true raw="true"
+  body[11]: ExpressionStatement[409,418]
+    expression: CallExpression[409,417]
+      callee: Identifier[409,414] name="guard"
+      arguments: Literal[415,416] value=0 raw="0"
+  body[12]: ExpressionStatement[419,428]
+    expression: CallExpression[419,427]
+      callee: Identifier[419,424] name="guard"
+      arguments: Literal[425,426] value=1 raw="1"
+  body[13]: ExpressionStatement[429,440]
+    expression: CallExpression[429,439]
+      callee: Identifier[429,436] name="unicode"
+      arguments: Literal[437,438] value=0 raw="0"
+  body[14]: ExpressionStatement[441,452]
+    expression: CallExpression[441,451]
+      callee: Identifier[441,448] name="unicode"
+      arguments: Literal[449,450] value=1 raw="1"
+  body[15]: ExpressionStatement[453,477]
+    expression: CallExpression[453,476]
+      callee: MemberExpression[453,464]
+        object: Identifier[453,460] name="console"
+        property: Identifier[461,464] name="log"
+      arguments: CallExpression[465,475]
+        callee: MemberExpression[465,473]
+          object: Identifier[465,468] name="log"
+          property: Identifier[469,473] name="join"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-var log=[];function note(value){log.push(String(value))}function bracket(b){if(note(/\),!x\)/),!b)note("bracket")}function control(b){if(note(/x/),!b)note("control")}function guard(t){if(t)return;note(/\(/);note("guard")}bracket(false);bracket(true);control(false);control(true);guard(0);guard(1);console.log(log.join());
+var log=[];function note(value){log.push(String(value))}function bracket(b){if(note(/\),!x\)/),!b)note("bracket")}function control(b){if(note(/x/),!b)note("control")}function guard(t){if(t)return;note(/\(/);note("guard")}var α=4;function unicode(t){if(t)return;note(α/2);note("unicode")}bracket(false);bracket(true);control(false);control(true);guard(0);guard(1);unicode(0);unicode(1);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function note(value){log.push(String(value))}function bracket(b){note(/\),!x\)/),b||note("bracket")}function control(b){note(/x/),b||note("control")}function guard(t){t||(note(/\(/),note("guard"))}bracket(!1),bracket(!0),control(!1),control(!0),guard(0),guard(1),console.log(log.join());
+var log=[];function note(value){log.push(String(value))}function bracket(b){note(/\),!x\)/),b||note("bracket")}function control(b){note(/x/),b||note("control")}function guard(t){t||(note(/\(/),note("guard"))}var α=4;function unicode(t){if(!t)note(α/2),note("unicode")}bracket(!1),bracket(!0),control(!1),control(!0),guard(0),guard(1),unicode(0),unicode(1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function note(value){log.push(String(value))}function bracket(b){note(/\),!x\)/),b||note(`bracket`)}function control(b){note(/x/),b||note(`control`)}function guard(t){t||(note(/\(/),note(`guard`))}bracket(!1),bracket(!0),control(!1),control(!0),guard(0),guard(1),console.log(log.join());
+var log=[];function note(value){log.push(String(value))}function bracket(b){note(/\),!x\)/),b||note(`bracket`)}function control(b){note(/x/),b||note(`control`)}function guard(t){t||(note(/\(/),note(`guard`))}var α=4;function unicode(t){if(!t)note(α/2),note(`unicode`)}bracket(!1),bracket(!0),control(!1),control(!0),guard(0),guard(1),unicode(0),unicode(1),console.log(log.join());
 ```

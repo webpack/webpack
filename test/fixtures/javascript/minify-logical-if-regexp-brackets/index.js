@@ -13,10 +13,18 @@ function guard(t) {
 	note(/\(/);
 	note("guard");
 }
+var α = 4;
+function unicode(t) {
+	if (t) return;
+	note(α / 2);
+	note("unicode");
+}
 bracket(false);
 bracket(true);
 control(false);
 control(true);
 guard(0);
 guard(1);
+unicode(0);
+unicode(1);
 console.log(log.join());
