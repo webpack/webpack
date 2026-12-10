@@ -930,7 +930,6 @@ describe("ironclad/compile", () => {
 				"refused.js:54:9: CallExpression is not supported yet",
 				"refused.js:62:6: a variable needs a number type and an initial value",
 				"refused.js:70:20: a parameter needs a name and a number type",
-				"refused.js:77:1: a function needs a number type to return",
 				"refused.js:86:13: an expression needs a number type",
 				"refused.js:94:10: a conversion from `i64` to `f64` is not supported yet",
 				"refused.js:101:9: Literal is not supported yet",
@@ -945,8 +944,8 @@ describe("ironclad/compile", () => {
 				"refused.js:159:2: `limit` is a module-level constant",
 				"refused.js:163:1: `require` of another file is not supported yet",
 				"refused.js:169:2: `MAXIMUM_PAGES` of memory.js is not supported yet",
-				"refused.js:182:2: `limit` is not a function in this file",
 				"refused.js:183:2: `missing` is not a function in this file",
+				"refused.js:190:2: an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet",
 				"refused.js:196:2: an export needs to name a function"
 			].join("\n")
 		);
@@ -1218,11 +1217,11 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:61:1: a class that extends another is not supported yet",
 				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
-				"refused-arrays.js:97:1: the field `label` needs a type: a number, a typed array or a class",
+				"refused-arrays.js:97:1: the field `label` holds a string, which a class cannot hold yet",
 				"refused-arrays.js:112:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
-				"refused-arrays.js:120:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
-				"refused-arrays.js:121:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
-				"refused-arrays.js:122:2: an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet"
+				"refused-arrays.js:120:2: an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet",
+				"refused-arrays.js:121:2: an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet",
+				"refused-arrays.js:122:2: an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet"
 			].join("\n")
 		);
 	});
@@ -1288,6 +1287,16 @@ describe("ironclad/compiled programs", () => {
 		expect(await differences("columns", [["at", [3]]])).toEqual([
 			"at(3): JavaScript NaN, compiled threw 'unreachable'"
 		]);
+	});
+
+	it("matches Node.js on strings: the parser's word and string scanning, one byte or two per character", async () => {
+		expect(
+			await differences("strings", [
+				...callsOf("scan", [[0], [1], [2]]),
+				...callsOf("joined", [[0], [1], [2], [3], [6]]),
+				...callsOf("starts", [[0], [3], [5], [9]])
+			])
+		).toEqual([]);
 	});
 
 	it("differs from Node.js where an i32 overflows, as SUBSET.md says", async () => {
@@ -1738,6 +1747,29 @@ describe("ironclad/numbers", () => {
 		]);
 	});
 
+	it("types strings: literals, `+`, `length` and the methods the subset has", () => {
+		expect(
+			check(
+				[
+					'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+					"/**",
+					" * @param {string} text a string",
+					" * @returns {i32} rejected three times",
+					" */",
+					"function strings(text) {",
+					"	const word = text.slice(0, text.indexOf(' ', 1)) + '!';",
+					"	if (word) return word.charCodeAt(1.5);",
+					"	return word.length + text.unknown() + (text + 1).length;",
+					"}"
+				].join("\n")
+			)
+		).toEqual([
+			"8:6 condition-not-bool: expected `bool`, found `string`; compare explicitly",
+			"8:35 mismatched-types: expected `i32`, found `1.5`",
+			"9:41 mixed-types: `string` and `1` in one expression; convert one first"
+		]);
+	});
+
 	it("types module-level constants and checks their literals", () => {
 		expect(
 			check(
@@ -1775,6 +1807,7 @@ describe("ironclad/numbers", () => {
 		).toEqual([
 			"26:13 mismatched-types: expected `i32`, found `2.5`",
 			"29:12 mixed-types: `i32` and `f64` in one expression; convert one first",
+			"35:6 condition-not-bool: expected `bool`, found `string`; compare explicitly",
 			"36:9 mixed-types: `i32` and `f64` in one expression; convert one first"
 		]);
 	});
@@ -1955,5 +1988,75 @@ describe("ironclad/drops", () => {
 				])
 			).map(formatMismatch)
 		).toEqual([]);
+	});
+});
+
+describe("ironclad/strings", () => {
+	const strings = require("../../../tooling/ironclad/strings");
+	const memory = require("../../../tooling/ironclad/memory");
+	const heap = require("../../../tooling/ironclad/heap");
+
+	/**
+	 * @param {string} text a JavaScript string
+	 * @returns {number} the same string in linear memory, as `strings.js` lays it out
+	 */
+	const make = (text) => {
+		const width = [...text].some((character) => character.charCodeAt(0) > 0xff)
+			? 2
+			: 1;
+		const address = strings.stringNew(text.length, width);
+		for (let i = 0; i < text.length; i++) {
+			if (width === 1) {
+				memory.store8(address + strings.CHARACTERS + i, text.charCodeAt(i));
+			} else {
+				memory.store16(
+					address + strings.CHARACTERS + i * 2,
+					text.charCodeAt(i)
+				);
+			}
+		}
+		return address;
+	};
+
+	/**
+	 * @param {number} address a string in linear memory
+	 * @returns {string} it, as a JavaScript string
+	 */
+	const read = (address) => {
+		let text = "";
+		for (let i = 0; i < strings.stringLength(address); i++) {
+			text += String.fromCharCode(strings.stringCharCodeAt(address, i));
+		}
+		return text;
+	};
+
+	it("runs on Node.js as String.prototype does, and frees each string once", () => {
+		const live = heap.liveBlocks();
+		const narrow = make("caf\u00e9");
+		const wide = make("\u2192ok");
+		const joined = strings.stringConcat(narrow, wide);
+		expect(read(joined)).toBe("caf\u00e9\u2192ok");
+		const slice = strings.stringSlice(joined, -3, strings.TO_END);
+		expect(read(slice)).toBe("\u2192ok");
+		const empty = strings.stringSlice(joined, 4, 2);
+		expect(read(empty)).toBe("");
+		expect(strings.stringIndexOf(joined, slice, -5)).toBe(4);
+		expect(strings.stringIndexOf(joined, narrow, 1)).toBe(-1);
+		expect(strings.stringEquals(slice, make("\u2192ok"))).toBe(true);
+		expect(strings.stringEquals(slice, make("\u2192no"))).toBe(false);
+		expect(strings.stringEquals(slice, narrow)).toBe(false);
+		expect(strings.stringEquals(slice, slice)).toBe(true);
+		expect(() => strings.stringCharCodeAt(slice, 3)).toThrow("unreachable");
+		strings.stringRetain(slice);
+		strings.stringRelease(slice);
+		expect(read(slice)).toBe("\u2192ok");
+		strings.stringRelease(0);
+		const doubled = strings.stringConcat(narrow, narrow);
+		expect(read(doubled)).toBe("caf\u00e9caf\u00e9");
+		for (const address of [narrow, wide, joined, slice, empty, doubled]) {
+			strings.stringRelease(address);
+		}
+		// The two strings made only to compare are left; everything released is gone.
+		expect(heap.liveBlocks() - live).toBe(2);
 	});
 });

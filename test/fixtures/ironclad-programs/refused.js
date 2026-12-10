@@ -98,7 +98,7 @@ function plus(big) {
  * @returns {boolean} a flag
  */
 function flag() {
-	return "yes";
+	return null;
 }
 
 /**

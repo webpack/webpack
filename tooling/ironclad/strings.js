@@ -1,0 +1,214 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
+"use strict";
+
+/**
+ * Strings for compiled programs, written in ironclad's subset over linear
+ * memory. A string is immutable and reference counted: its count, length and
+ * width (1 byte per character when every one fits, else 2), then its characters.
+ */
+
+/** @import { i32 } from "./numbers.d.ts" */
+
+const { allocate, release } = require("./heap");
+const {
+	load16,
+	load32,
+	load8,
+	store16,
+	store32,
+	store8,
+	trap
+} = require("./memory");
+
+// The header's fields, by offset; a literal's count is `-1`, never freed.
+const LENGTH = 4;
+const WIDTH = 8;
+const CHARACTERS = 12;
+const LITERAL = -1;
+// What `slice` gets for an end left out: past any string's end.
+const TO_END = 2147483647;
+
+/**
+ * @param {i32} length how many characters
+ * @param {i32} width bytes per character, 1 or 2
+ * @returns {i32} a new string with a count of one, its characters not yet written
+ */
+function stringNew(length, width) {
+	const text = allocate(CHARACTERS + length * width);
+	if (text === 0) trap();
+	store32(text, 1);
+	store32(text + LENGTH, length);
+	store32(text + WIDTH, width);
+	return text;
+}
+
+/**
+ * @param {i32} text a string
+ * @returns {void}
+ */
+function stringRetain(text) {
+	const count = load32(text);
+	if (count > 0) store32(text, count + 1);
+}
+
+/**
+ * Lets go of one reference; the last one frees the string.
+ * @param {i32} text a string, or `0` for none
+ * @returns {void}
+ */
+function stringRelease(text) {
+	if (text === 0) return;
+	const count = load32(text);
+	if (count === 1) {
+		release(text);
+	} else if (count > 1) {
+		store32(text, count - 1);
+	}
+}
+
+/**
+ * @param {i32} text a string
+ * @returns {i32} how many characters it has
+ */
+function stringLength(text) {
+	return load32(text + LENGTH);
+}
+
+/**
+ * @param {i32} text a string
+ * @param {i32} index a position, in range
+ * @returns {i32} the UTF-16 unit there
+ */
+function unitAt(text, index) {
+	if (load32(text + WIDTH) === 1) return load8(text + CHARACTERS + index);
+	return load16(text + CHARACTERS + index * 2);
+}
+
+/**
+ * @param {i32} text a string
+ * @param {i32} index a position
+ * @returns {i32} the UTF-16 unit there; out of range stops the program
+ */
+function stringCharCodeAt(text, index) {
+	if (index < 0 || index >= load32(text + LENGTH)) trap();
+	return unitAt(text, index);
+}
+
+/**
+ * @param {i32} first a string
+ * @param {i32} second another
+ * @returns {boolean} whether they have the same characters
+ */
+function stringEquals(first, second) {
+	if (first === second) return true;
+	const length = load32(first + LENGTH);
+	if (length !== load32(second + LENGTH)) return false;
+	for (let i = 0; i < length; i++) {
+		if (unitAt(first, i) !== unitAt(second, i)) return false;
+	}
+	return true;
+}
+
+/**
+ * @param {i32} from a string to copy from
+ * @param {i32} start its first character to copy
+ * @param {i32} count how many characters
+ * @param {i32} to a new string to write into
+ * @param {i32} at where in it
+ * @returns {void}
+ */
+function copyUnits(from, start, count, to, at) {
+	const narrow = load32(to + WIDTH) === 1;
+	for (let i = 0; i < count; i++) {
+		const unit = unitAt(from, start + i);
+		if (narrow) {
+			store8(to + CHARACTERS + at + i, unit);
+		} else {
+			store16(to + CHARACTERS + (at + i) * 2, unit);
+		}
+	}
+}
+
+/**
+ * @param {i32} first a string
+ * @param {i32} second another
+ * @returns {i32} a new string, the two one after the other, as wide as the wider
+ */
+function stringConcat(first, second) {
+	const firstLength = load32(first + LENGTH);
+	const secondLength = load32(second + LENGTH);
+	const firstWidth = load32(first + WIDTH);
+	const secondWidth = load32(second + WIDTH);
+	const width = firstWidth > secondWidth ? firstWidth : secondWidth;
+	const text = stringNew(firstLength + secondLength, width);
+	copyUnits(first, 0, firstLength, text, 0);
+	copyUnits(second, 0, secondLength, text, firstLength);
+	return text;
+}
+
+/**
+ * @param {i32} index an index as `slice` takes it, negative from the end
+ * @param {i32} length the string's length
+ * @returns {i32} the index, within the string
+ */
+function relativeIndex(index, length) {
+	if (index < 0) return index + length < 0 ? 0 : index + length;
+	return index > length ? length : index;
+}
+
+/**
+ * @param {i32} text a string
+ * @param {i32} start where the slice starts
+ * @param {i32} end where it ends, `TO_END` for the string's end
+ * @returns {i32} a new string, as `String.prototype.slice` gives
+ */
+function stringSlice(text, start, end) {
+	const length = load32(text + LENGTH);
+	const from = relativeIndex(start, length);
+	const to = relativeIndex(end, length);
+	const count = to > from ? to - from : 0;
+	const slice = stringNew(count, load32(text + WIDTH));
+	copyUnits(text, from, count, slice, 0);
+	return slice;
+}
+
+/**
+ * @param {i32} text a string
+ * @param {i32} search what to find
+ * @param {i32} from where to start
+ * @returns {i32} where `search` first starts, at `from` or after, `-1` when nowhere
+ */
+function stringIndexOf(text, search, from) {
+	const length = load32(text + LENGTH);
+	const searchLength = load32(search + LENGTH);
+	for (let i = from < 0 ? 0 : from; i + searchLength <= length; i++) {
+		let matched = true;
+		for (let j = 0; j < searchLength; j++) {
+			if (unitAt(text, i + j) !== unitAt(search, j)) {
+				matched = false;
+				break;
+			}
+		}
+		if (matched) return i;
+	}
+	return -1;
+}
+
+module.exports = {
+	CHARACTERS,
+	LITERAL,
+	TO_END,
+	stringCharCodeAt,
+	stringConcat,
+	stringEquals,
+	stringIndexOf,
+	stringLength,
+	stringNew,
+	stringRelease,
+	stringRetain,
+	stringSlice
+};

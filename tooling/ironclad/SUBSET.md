@@ -143,6 +143,25 @@ written with them in this subset, so it compiles and runs on Node.js alike.
 const { load32, store32 } = require("../../tooling/ironclad/memory");
 ```
 
+## Strings
+
+A `string` is immutable and reference counted, as the plan's memory section
+says: a binding owns one reference, released when its scope ends; copying a
+binding or returning one adds a reference; a parameter borrows. A new string
+read only inside an expression, as in `(a + b).length`, is released when its
+statement ends. Each one is stored with one byte per character when every
+character fits, else with two (UTF-16); literals are placed once, before the
+heap, and never freed. `strings.js`, written in this subset over `memory.js`
+and `heap.js`, does the work.
+
+The subset has `+` between strings, `===` and `!==`, `length`, `charCodeAt`,
+`slice` and `indexOf`, and `switch` on string literals. `+` between a string
+and a number is `mixed-types`: convert explicitly. A string cannot be a class
+field yet, nor cross the JavaScript boundary (step 3.2).
+
+**Out of range differs:** `charCodeAt` past the end gives `NaN` on Node.js;
+compiled, it stops the program, as an array index does.
+
 ## Typed arrays
 
 `Uint8Array`, `Int32Array` and `Uint32Array` hold `u8`, `i32` and `u32`
