@@ -46,6 +46,19 @@ it("css-modules-link-fine-grained-mappings: should map each generated CSS-module
 		throw new Error(`needle ${needle} not found in bundle`);
 	};
 
+	// a minimizer prints every key on one line and may drop their quotes
+	const findBundlePosition = (exportName, computed) => {
+		const key = computed
+			? `\\[["'\`]${exportName}["'\`]\\]`
+			: `["'\`]?${exportName}["'\`]?`;
+		const regex = new RegExp(`(^|[{,\\s])${key}\\s*:`);
+		for (let i = 0; i < bundleLines.length; i++) {
+			const match = regex.exec(bundleLines[i]);
+			if (match) return { line: i + 1, column: match.index + match[1].length };
+		}
+		throw new Error(`needle ${exportName} not found in bundle`);
+	};
+
 	const consumer = new SourceMapConsumer(sourceMap);
 	try {
 		const expectations = [
@@ -56,13 +69,15 @@ it("css-modules-link-fine-grained-mappings: should map each generated CSS-module
 			{ exportName: "__proto__", selector: ".__proto__", computed: true }
 		];
 		for (const { exportName, selector, computed } of expectations) {
-			const generatedLine = findBundleLine(
-				computed ? `["${exportName}"]:` : `"${exportName}":`
-			);
-			const original = consumer.originalPositionFor({
-				line: generatedLine,
-				column: 0
-			});
+			const generated = process.env.WEBPACK_TEST_MINIMIZE
+				? findBundlePosition(exportName, computed)
+				: {
+						line: findBundleLine(
+							computed ? `["${exportName}"]:` : `"${exportName}":`
+						),
+						column: 0
+					};
+			const original = consumer.originalPositionFor(generated);
 			expect(original.source).toBeDefined();
 			expect(original.source).toMatch(/style\.module\.css$/);
 			const expectedLine = findCssLine(selector);

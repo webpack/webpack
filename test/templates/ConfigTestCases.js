@@ -36,7 +36,6 @@ const path = require("path");
 const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
-const InternalCompilation = require("../../lib/Compilation");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
 const { registerPerCaseSnapshotHooks } = require("../harness/snapshot");
@@ -702,6 +701,10 @@ const describeCases = (config) => {
 								 * @returns {void}
 								 */
 								const addCompilation = (compilation, name) => {
+									// Loaded here: `Compilation` wraps hooks with `util.deprecate` on load,
+									// which must happen after `deprecationTracking` patches it.
+									const InternalCompilation = require("../../lib/Compilation");
+
 									// `types.d.ts` leaves out what the check reads of webpack's own class
 									if (!(compilation instanceof InternalCompilation)) {
 										throw new Error("the stats hold a compilation webpack did not make");

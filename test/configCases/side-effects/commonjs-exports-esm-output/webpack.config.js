@@ -11,7 +11,10 @@ const snapshotBundle = (compiler) => {
 			compilation.hooks.afterProcessAssets.tap(
 				"test",
 				(/** @type {Record<string, Source>} */ assets) => {
-					expect(assets["bundle0.mjs"].source()).toMatchSnapshot();
+					// the snapshot holds the unminified code; index.js checks behavior
+					if (!process.env.WEBPACK_TEST_MINIMIZE) {
+						expect(assets["bundle0.mjs"].source()).toMatchSnapshot();
+					}
 				}
 			);
 		}

@@ -20,8 +20,10 @@ module.exports = {
 					compilation.hooks.afterProcessAssets.tap(
 						"test",
 						(/** @type {Record<string, Source>} */ assets) => {
-							const source = assets["bundle0.js"].source();
-							expect(source).toMatchSnapshot();
+							// the snapshot holds the unminified code; index.js checks behavior
+							if (!process.env.WEBPACK_TEST_MINIMIZE) {
+								expect(assets["bundle0.js"].source()).toMatchSnapshot();
+							}
 						}
 					);
 				}

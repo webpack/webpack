@@ -29,7 +29,8 @@ it("should assemble the name the binary was emitted under", () => {
 		0,
 		emitted[0].lastIndexOf(".", emitted[0].length - 13)
 	);
-	const getFullHash = `${"__webpack_require__"}.h()`;
+	const getFullHash = /[\w$]+\.h\(\)/;
+	const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 	if (!__OVERRIDDEN_PUBLIC_PATH__) {
 		// Nothing reads the hash back: the whole url is a literal in the chunk holding
@@ -39,15 +40,15 @@ it("should assemble the name the binary was emitted under", () => {
 			.filter((name) => name.endsWith(".mjs"));
 
 		expect(chunks).toHaveLength(1);
-		expect(read(path.join(__CHUNK_DIR__, chunks[0]))).toContain(
-			`new URL("../${prefix}.`
+		expect(read(path.join(__CHUNK_DIR__, chunks[0]))).toMatch(
+			new RegExp(`new URL\\(["']\\.\\./${escapedPrefix}\\.`)
 		);
-		expect(bundle()).not.toContain(getFullHash);
+		expect(bundle()).not.toMatch(getFullHash);
 	} else if (__INLINED__) {
 		// A re-encoded digest cannot be read back at runtime, so it is already there.
-		expect(bundle()).toContain(`"${prefix}.`);
-		expect(bundle()).not.toContain(getFullHash);
+		expect(bundle()).toMatch(new RegExp(`["'\`]${escapedPrefix}\\.`));
+		expect(bundle()).not.toMatch(getFullHash);
 	} else {
-		expect(bundle()).toContain(getFullHash);
+		expect(bundle()).toMatch(getFullHash);
 	}
 });

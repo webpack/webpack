@@ -28,9 +28,18 @@ it("should emit the analyzable literal worker URL for the universal target", () 
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	// Built at runtime so the assertions don't self-match this file's source.
-	const workerCtor = `${"__webpack_require__"}.wc`;
+	// Built by a local function so the assertions don't self-match this file's source.
+	const join = (...parts) => parts.join("");
+	const workerCtor = join("__webpack_require__", ".wc");
 
+	if (__MINIFIED__) {
+		// comments and spaces go, the url stays a string literal
+		expect(bundle).toMatch(
+			/new URL\(["']\.\/[^"']*\.mjs["'],\s*import\.meta\.url\)/
+		);
+		expect(bundle).toMatch(/[\w$]\.wc\b/);
+		return;
+	}
 	// Analyzable literal `new URL("./worker.<chunk>.mjs", import.meta.url)`.
 	expect(bundle).toMatch(
 		/new URL\(\/\* worker import \*\/ "\.\/[^"]*\.mjs", import\.meta\.url\)/

@@ -16,5 +16,5 @@ it("should reference the binary in the expected form", () => {
 		"utf8"
 	);
 
-	expect(source).toContain(__WASM_REF__);
+	expect(source).toMatch(__WASM_REF__);
 });

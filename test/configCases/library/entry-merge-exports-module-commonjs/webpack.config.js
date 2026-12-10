@@ -1,5 +1,7 @@
 "use strict";
 
+const exportNames = require("../_helpers/exportNames");
+
 /** @import { Compilation, Compiler, Configuration } from "../../../../" */
 
 // A CommonJS entry module adds `export default __webpack_exports__` so that the
@@ -17,6 +19,16 @@ const expectOneDefaultExport = (synthetic) =>
 		const handler = (compilation) => {
 			compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
 				const source = assets["main.mjs"].source().toString();
+				const exported = exportNames(source);
+				const defaults = /export\s+default\b/g;
+				expect(exported).toContain("fromB");
+				expect(exported).toContain(synthetic ? "fromC" : "fromA");
+				expect(
+					exported.filter((name) => name === "default").length +
+						(source.match(defaults) || []).length
+				).toBe(1);
+				// the exact clause holds only in unminified output
+				if (process.env.WEBPACK_TEST_MINIMIZE) return;
 				const [, names = ""] = /export \{([^}]*)\};/.exec(source) || [];
 				expect(names).toContain(" as fromB");
 				if (synthetic) {

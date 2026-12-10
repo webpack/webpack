@@ -7,7 +7,17 @@ it("should read the value binding back", () => {
 });
 
 it("should keep the array branch of __webpack_require__.d", () => {
-	expect(runtimeBody()).toMatchSnapshot();
+	// a minimizer renames the runtime and joins its lines, so there match the
+	// start of the body, and the snapshot holds the unminified one
+	if (__non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE) {
+		const source = fs.readFileSync(__filename, "utf-8");
+		expect(source).toMatch(/[\w$]\.d\s*=\s*\(/);
+		expect(source).toMatch(
+			/[\w$]\.d\s*=\s*\([\w$]+,\s*[\w$]+\)\s*=>\s*\{\s*if\s*\(\s*Array\.isArray\(/
+		);
+	} else {
+		expect(runtimeBody()).toMatchSnapshot();
+	}
 });
 
 // The whole `__webpack_require__.d` body, so which branches it carries is

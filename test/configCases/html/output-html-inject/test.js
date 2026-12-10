@@ -1,5 +1,9 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 const read = (name) => fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 const scripts = (html) => html.match(/<script\b[^>]*>/g) || [];
@@ -7,36 +11,36 @@ const headContent = (html) => (html.match(/<head>([\s\S]*?)<\/head>/i) || [])[1]
 const bodyContent = (html) => (html.match(/<body>([\s\S]*?)<\/body>/i) || [])[1] || "";
 
 it("inject:body (default) puts scripts in <body>, not <head>", () => {
-	const html = read("body.html");
+	const html = quoteAttributes(read("body.html"));
 	expect(bodyContent(html)).toMatch(/<script/);
 	expect(headContent(html)).not.toMatch(/<script src=/);
 });
 
 it("inject:head puts scripts in <head>, body is empty", () => {
-	const html = read("head.html");
+	const html = quoteAttributes(read("head.html"));
 	expect(headContent(html)).toMatch(/<script/);
 	expect(bodyContent(html)).not.toMatch(/<script/);
 });
 
 it("inject:false on synthetic HTML keeps only the entry <script> tag", () => {
-	const html = read("false.html");
+	const html = quoteAttributes(read("false.html"));
 	expect(scripts(html).length).toBe(1);
 	expect(bodyContent(html)).toMatch(/<script[^>]* src="[^"]+\.js"/);
 });
 
 it("inject:false on authored HTML skips sibling chunks but keeps entry tag", () => {
-	const html = read("page-false.html");
+	const html = quoteAttributes(read("page-false.html"));
 	expect(html).toMatch(/<script src="[^"]+\.js"/);
 	expect(scripts(html).length).toBe(1);
 });
 
 it("inject:head on authored HTML (single chunk) rewrites entry URL", () => {
-	const html = read("page-head.html");
+	const html = quoteAttributes(read("page-head.html"));
 	expect(html).toMatch(/<script src="[^"]+\.js"/);
 });
 
 it("inject:head synthetic HTML + runtimeChunk: runtime before entry in <head> (load order preserved)", () => {
-	const html = read("head-split.html");
+	const html = quoteAttributes(read("head-split.html"));
 	// both runtime and entry must be in <head>
 	expect(headContent(html)).toMatch(/<script/);
 	expect(bodyContent(html)).not.toMatch(/<script/);
@@ -47,7 +51,7 @@ it("inject:head synthetic HTML + runtimeChunk: runtime before entry in <head> (l
 });
 
 it("inject:head with runtimeChunk moves runtime sibling into <head>, entry stays in <body>", () => {
-	const html = read("page-head-split.html");
+	const html = quoteAttributes(read("page-head-split.html"));
 	// runtime chunk sibling must be in <head>
 	expect(headContent(html)).toMatch(/<script src="[^"]+\.js"/);
 	// entry script stays where the author put it — in <body>
@@ -58,26 +62,26 @@ it("inject:head with runtimeChunk moves runtime sibling into <head>, entry stays
 });
 
 it("inject:false with runtimeChunk suppresses sibling entirely, entry URL still rewritten", () => {
-	const html = read("page-false-split.html");
+	const html = quoteAttributes(read("page-false-split.html"));
 	// only the entry script tag — runtime sibling is suppressed
 	expect(scripts(html).length).toBe(1);
 	expect(html).toMatch(/<script src="[^"]+\.js"/);
 });
 
 it("output.module: true defaults inject to head (module scripts are implicitly deferred)", () => {
-	const html = read("module-default-head.html");
+	const html = quoteAttributes(read("module-default-head.html"));
 	expect(headContent(html)).toMatch(/<script type="module"/);
 	expect(bodyContent(html)).not.toMatch(/<script/);
 });
 
 it("inject:false keeps opt-in resource hints for the suppressed siblings", () => {
-	const html = read("page-false-hints.html");
+	const html = quoteAttributes(read("page-false-hints.html"));
 	expect(scripts(html).length).toBe(1);
 	expect(html).toMatch(/<link rel="preload" as="script"/);
 });
 
 it("inject:head keeps injected stylesheets ahead of the first blocking script", () => {
-	const html = read("page-head-css.html");
+	const html = quoteAttributes(read("page-head-css.html"));
 	const linkIdx = html.search(/<link rel="stylesheet"/);
 	const scriptIdx = html.search(/<script/);
 	expect(linkIdx).toBeGreaterThanOrEqual(0);
@@ -85,14 +89,14 @@ it("inject:head keeps injected stylesheets ahead of the first blocking script", 
 });
 
 it("inject:false on synthetic HTML keeps the entry tag, suppresses the runtime sibling", () => {
-	const html = read("false-split.html");
+	const html = quoteAttributes(read("false-split.html"));
 	expect(scripts(html).length).toBe(1);
 	expect(html).toMatch(/<script[^>]* src="[^"]+\.js"/);
 	expect(html).not.toMatch(/runtime\.js/);
 });
 
 it("inject:head ignores `</head>` inside a comment", () => {
-	const html = read("page-head-comment.html");
+	const html = quoteAttributes(read("page-head-comment.html"));
 	const comment = html.slice(html.indexOf("<!--"), html.indexOf("-->"));
 	expect(comment).not.toMatch(/<script/);
 	const runtimeIdx = html.indexOf("runtime.js");
@@ -101,7 +105,7 @@ it("inject:head ignores `</head>` inside a comment", () => {
 });
 
 it("inject:head with no head tags anchors just inside the implicit head", () => {
-	const html = read("page-nohead.html");
+	const html = quoteAttributes(read("page-nohead.html"));
 	// no head markup is added
 	expect(html).not.toMatch(/<head>/i);
 	expect(scripts(html).length).toBe(2);
@@ -114,14 +118,14 @@ it("inject:head with no head tags anchors just inside the implicit head", () => 
 });
 
 it("inject:head anchors inside an implied head, after its last child", () => {
-	const html = read("page-implied-head.html");
+	const html = quoteAttributes(read("page-implied-head.html"));
 	const runtimeIdx = html.indexOf("runtime.js");
 	expect(runtimeIdx).toBeGreaterThan(html.indexOf("</title>"));
 	expect(runtimeIdx).toBeLessThan(html.indexOf("<body>"));
 });
 
 it("bare-script page: siblings stay before the entry, hints use the pre-script fallback", () => {
-	const html = read("page-bare-script.html");
+	const html = quoteAttributes(read("page-bare-script.html"));
 	expect(scripts(html).length).toBe(2);
 	const runtimeIdx = html.indexOf("runtime.js");
 	const entryIdx = html.search(/src="(?!runtime\.js)[^"]+\.js"/);
@@ -130,7 +134,7 @@ it("bare-script page: siblings stay before the entry, hints use the pre-script f
 });
 
 it("a body entry's stylesheet goes to <head> even with default inject", () => {
-	const html = read("page-body-css.html");
+	const html = quoteAttributes(read("page-body-css.html"));
 	expect(headContent(html)).toMatch(/<link rel="stylesheet"/);
 	expect(bodyContent(html)).not.toMatch(/<link rel="stylesheet"/);
 	// the script itself stays where the author put it
@@ -138,7 +142,7 @@ it("a body entry's stylesheet goes to <head> even with default inject", () => {
 });
 
 it("stylesheet entry: split CSS sibling clones the original <link> in <head>", () => {
-	const html = read("page-css-link-split.html");
+	const html = quoteAttributes(read("page-css-link-split.html"));
 	const links = html.match(/<link rel="stylesheet"[^>]*>/g) || [];
 	expect(links.length).toBe(2);
 	// the sibling clone keeps the author's `media` attribute
@@ -149,7 +153,7 @@ it("stylesheet entry: split CSS sibling clones the original <link> in <head>", (
 });
 
 it("split CSS chunks keep the source import order in <head>", () => {
-	const html = read("page-css-order.html");
+	const html = quoteAttributes(read("page-css-order.html"));
 	const head = headContent(html);
 	const c = head.indexOf("css-c");
 	const b = head.indexOf("css-b");
@@ -160,7 +164,7 @@ it("split CSS chunks keep the source import order in <head>", () => {
 });
 
 it("mixed page: CSS may follow the defer script but stays ahead of the blocking script", () => {
-	const html = read("page-mixed-css.html");
+	const html = quoteAttributes(read("page-mixed-css.html"));
 	const deferIdx = html.search(/<script src="[^"]+" defer>/);
 	const linkIdx = html.indexOf('<link rel="stylesheet"');
 	// `>` right after the src value = no `defer` attribute (the blocking tag)
@@ -172,7 +176,7 @@ it("mixed page: CSS may follow the defer script but stays ahead of the blocking 
 });
 
 it("defer entry + inject:head: runtime sibling precedes the stylesheet at the head anchor", () => {
-	const html = read("page-defer-split.html");
+	const html = quoteAttributes(read("page-defer-split.html"));
 	const head = headContent(html);
 	const scriptIdx = head.indexOf("<script");
 	const linkIdx = head.indexOf('<link rel="stylesheet"');
@@ -185,7 +189,7 @@ it("defer entry + inject:head: runtime sibling precedes the stylesheet at the he
 });
 
 it("explicit inject:body beats the output.module head default", () => {
-	const html = read("module-inject-body.html");
+	const html = quoteAttributes(read("module-inject-body.html"));
 	expect(bodyContent(html)).toMatch(/<script type="module"/);
 	expect(headContent(html)).not.toMatch(/<script/);
 });

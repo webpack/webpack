@@ -1,5 +1,7 @@
 "use strict";
 
+const exportNames = require("../_helpers/exportNames");
+
 /** @import { Compilation } from "../../../../" */
 /** @import { Configuration } from "../../../../types.d.ts" */
 
@@ -31,6 +33,9 @@ module.exports = {
 			const handler = (compilation) => {
 				compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
 					const source = assets["test.js"].source();
+					expect(exportNames(String(source))).toContain("value");
+					// a minimizer renames the local binding
+					if (process.env.WEBPACK_TEST_MINIMIZE) return;
 					expect(source).toMatch(
 						/export \{[^}]*\b__webpack_exports__value as value\b/
 					);

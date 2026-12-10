@@ -19,8 +19,13 @@ it("should hand the baked url straight to the loader", () => {
 		"utf8"
 	);
 
-	expect(runtime).toContain(`readFile(${"wasmModuleUrl"},`);
-	expect(runtime).not.toContain(`readFile(new URL(${"wasmModuleUrl"}`);
+	if (__MINIFIED__) {
+		expect(runtime).toMatch(/readFile\([\w$]+,/);
+		expect(runtime).not.toMatch(/readFile\(new URL\(/);
+	} else {
+		expect(runtime).toContain(`readFile(${"wasmModuleUrl"},`);
+		expect(runtime).not.toContain(`readFile(new URL(${"wasmModuleUrl"}`);
+	}
 });
 
 it("should reference the wasm binary in the expected form", () => {
@@ -29,5 +34,5 @@ it("should reference the wasm binary in the expected form", () => {
 		"utf8"
 	);
 
-	expect(source).toContain(__WASM_REF__);
+	expect(source).toMatch(__WASM_REF__);
 });

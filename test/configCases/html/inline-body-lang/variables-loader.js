@@ -15,5 +15,6 @@ module.exports = function variablesLoader(source) {
 		})
 		.replace(/\$([\w-]+)/g, (_, name) => variables[name]);
 	const context = this.context === __dirname ? "page-directory" : "elsewhere";
-	return `${css}\n.${this.getOptions().marker}-from-${context} {}`;
+	// The rule holds a declaration so a minifier keeps it
+	return `${css}\n.${this.getOptions().marker}-from-${context} { order: 1; }`;
 };

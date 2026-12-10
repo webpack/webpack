@@ -1,7 +1,12 @@
 const fs = require("fs");
 const path = require("path");
 
-const page = require("./page.html");
+const pageSource = require("./page.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const page = quoteAttributes(pageSource);
+
+// An IIFE after the bootstrap's or the license's leading comments
+const IIFE = /^(?:\/\*[\s\S]*?\*\/\s*)*\(\(\)\s*=>\s*\{/;
 
 const readChunk = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
@@ -23,7 +28,9 @@ const collectMatches = (str, regex) => {
 
 it("should rewrite inline <script> tags and drop `type=module` when output.module is off", () => {
 	expect(typeof page).toBe("string");
-	expect(pageContent).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageContent).toMatchSnapshot();
+	}
 
 	// The inline JS bodies were extracted into chunks.
 	expect(pageContent).not.toContain("var greeting");
@@ -58,11 +65,15 @@ it("should emit classic IIFE-wrapped chunks for inline <script> bodies", () => {
 	// `hasOwnProperty` shorthand follows the Node the case runs under.
 	const classicChunk = readChunk(classicChunkName);
 	// Classic format: IIFE bootstrap wraps the runtime + entry module.
-	expect(classicChunk).toMatch(/^\/\*+\/ \(\(\) => \{/);
-	expect(classicChunk).toContain("// webpackBootstrap");
+	expect(classicChunk).toMatch(IIFE);
 	// The original inline JS is preserved inside the chunk.
-	expect(classicChunk).toContain('console.log("<b>hello</b>")');
-	expect(classicChunk).toContain('var greeting = "hi"');
+	expect(classicChunk).toContain("<b>hello</b>");
+	// The minifier drops comments and unused declarations and rewrites the rest
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(classicChunk).toContain("// webpackBootstrap");
+		expect(classicChunk).toContain('console.log("<b>hello</b>")');
+		expect(classicChunk).toContain('var greeting = "hi"');
+	}
 });
 
 it("should emit IIFE-wrapped chunks for inline <script type=module> too (no output.module)", () => {
@@ -74,14 +85,18 @@ it("should emit IIFE-wrapped chunks for inline <script type=module> too (no outp
 		/<script[^>]*\bsrc="(page\d*\.js)"/g
 	).map((m) => m[1]);
 	const moduleChunk = readChunk(chunkUrls[1]);
-	expect(moduleChunk).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(moduleChunk).toMatchSnapshot();
+	}
 	// Chunk format follows `output.module` (off here) → IIFE wrap, regardless
 	// of the original `<script type="module">` annotation.
-	expect(moduleChunk).toMatch(/^\/\*+\/ \(\(\) => \{/);
-	expect(moduleChunk).toContain("// webpackBootstrap");
+	expect(moduleChunk).toMatch(IIFE);
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(moduleChunk).toContain("// webpackBootstrap");
+	}
 	// The original ESM source still appears verbatim in the bundled chunk.
 	expect(moduleChunk).toContain("__inlineModuleSum");
-	expect(moduleChunk).toContain("[1, 2, 3]");
+	expect(moduleChunk).toMatch(/\[1,\s*2,\s*3\]/);
 });
 
 it("should emit classic chunks for every inline-script body when output.module is off (mixed case)", () => {
@@ -98,9 +113,10 @@ it("should emit classic chunks for every inline-script body when output.module i
 	// push follower.
 	for (const chunk of chunks) {
 		const isLeader =
-			/^\/\*+\/ \(\(\) => \{/.test(chunk) &&
-			chunk.includes("// webpackBootstrap");
-		const isFollower = chunk.includes('self["webpackChunk"]');
+			IIFE.test(chunk) &&
+			(Boolean(process.env.WEBPACK_TEST_MINIMIZE) ||
+				chunk.includes("// webpackBootstrap"));
+		const isFollower = /self(?:\["webpackChunk"\]|\.webpackChunk)/.test(chunk);
 		expect(isLeader || isFollower).toBe(true);
 		expect(chunk).not.toMatch(/^import\s/m);
 		expect(chunk).not.toMatch(/^export\s/m);

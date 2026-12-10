@@ -1,4 +1,6 @@
-const page = require("./page.html");
+const pageSource = require("./page.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const page = quoteAttributes(pageSource);
 
 it("should ignore a <base> inside an inert <template>", () => {
 	// The image resolves against the document (`./icon.png`), not the template's

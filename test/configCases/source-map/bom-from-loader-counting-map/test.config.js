@@ -32,6 +32,22 @@ module.exports = {
 
 			expect(original.startsWith(BOM)).toBe(false);
 
+			// a minimizer renames and moves the declaration, so there map it back
+			if (process.env.WEBPACK_TEST_MINIMIZE) {
+				const minified = new RegExp(
+					`(?:const|let|var)\\s+[\\w$]+\\s*=\\s*"${token}"`
+				);
+				const line = lines.findIndex((text) => minified.test(text)) + 1;
+				expect(line).toBeGreaterThan(0);
+				const column = lines[line - 1].search(minified);
+				expect(consumer.originalPositionFor({ line, column })).toMatchObject({
+					source,
+					line: 1,
+					column: 0
+				});
+				continue;
+			}
+
 			const declaration = `= "${token}";`;
 			const line = lines.findIndex((text) => text.includes(declaration)) + 1;
 

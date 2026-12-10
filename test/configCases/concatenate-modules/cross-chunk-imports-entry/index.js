@@ -52,7 +52,15 @@ it("should link an entry chunk's modules other chunks import only by a URL besid
 			"utf-8"
 		);
 		expect(page).toMatch(
-			new RegExp(`^import \\{ .* \\} from "\\./bundle${__STATS_I__}\\.mjs";$`, "m")
+			new RegExp(
+				`import\\s*\\{[^}]+\\}\\s*from\\s*["'\`]\\./bundle${__STATS_I__}\\.mjs["'\`]`
+			)
 		);
+		// a minimizer reprints the import
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(page).toMatch(
+				new RegExp(`^import \\{ .* \\} from "\\./bundle${__STATS_I__}\\.mjs";$`, "m")
+			);
+		}
 	}
 });

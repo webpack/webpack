@@ -10,7 +10,7 @@ const getSourceMap = (filename) => {
 };
 
 it("should compile successfully and have dual sourcemap", async () => {
-	import(/* webpackChunkName: "chunk-foo" */ "./foo").then(
+	await import(/* webpackChunkName: "chunk-foo" */ "./foo").then(
 		({ default: foo }) => {
 			expect(foo).toBe("foo");
 		}
@@ -41,8 +41,9 @@ it("should compile successfully and have dual sourcemap", async () => {
 	);
 	// sourceRoot: "foo"
 	expect(chunkFooMap.sourceRoot).toBe("foo");
-	// columns: true
-	expect(chunkFooMap.mappings).toContain(",");
+	// columns: true maps past a line's start: a second segment on a line, or,
+	// minimized to the one literal `foo.js` prints, a first one past column 0.
+	expect(chunkFooMap.mappings).toMatch(/,|(?:^|;)[^;A]/);
 	// noSources: true,
 	expect(chunkFooMap.sourcesContent).toBeUndefined();
 	// debugIds: true

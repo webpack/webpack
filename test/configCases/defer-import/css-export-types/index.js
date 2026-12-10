@@ -54,7 +54,8 @@ it("should defer CSS exportType: 'text' (static `import defer`)", () => {
 
 	expect(typeof value).toBe("string");
 	expect(value).toContain(".defer-text-class");
-	expect(value).toContain("rebeccapurple");
+	// a minimizer prints the shortest form of the color
+	expect(value).toMatch(/rebeccapurple|#639\b/);
 
 	// Subsequent accesses must not re-evaluate the wrapper.
 	reset();
@@ -102,7 +103,8 @@ it("should defer CSS imported with `{ type: 'css' }` (static `import defer`)", (
 		r => r.selectorText && r.selectorText.includes("defer-attr-class")
 	);
 	expect(rule).toBeDefined();
-	expect(rule.style.color).toBe("seagreen");
+	// a minimizer prints the shortest form of the color
+	expect(["seagreen", "#2e8b57"]).toContain(rule.style.color);
 });
 
 it("should defer CSS exportType: 'text' (dynamic `import.defer`)", async () => {

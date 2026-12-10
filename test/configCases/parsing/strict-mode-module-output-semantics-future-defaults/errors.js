@@ -21,5 +21,9 @@ module.exports = [
 	[{ message: /Assigning to "eval" is not allowed/ }],
 	// shadowing `arguments` suppresses the member checks, but the binding itself
 	// is a strict-mode SyntaxError
-	[{ message: /"arguments" is not allowed as a binding name/ }]
+	[{ message: /"arguments" is not allowed as a binding name/ }],
+	// the minimizer parses the bundle as the module it is, so it refuses the code too
+	...(process.env.WEBPACK_TEST_MINIMIZE
+		? [[{ message: /Assigning to eval in strict mode/ }]]
+		: [])
 ];

@@ -49,11 +49,12 @@ it("should expose the original names when enumerating an escaped namespace", () 
 
 it("should mangle the escaping module's exports", () => {
 	const bundle = fs.readFileSync(__filename, "utf-8");
-	// Build needles dynamically so this test's own source doesn't appear
-	// verbatim in the inspected bundle.
-	const a = `ENUM${"_"}A`;
+	// Build needles at runtime so this test's own source doesn't appear
+	// verbatim in the inspected bundle; a minimizer folds a template literal.
+	const join = (...parts) => parts.join("");
+	const a = join("ENUM", "_", "A");
 	// The raw export of enums.js must not be defined under its original name.
-	expect(bundle.includes(`"${a}", 0`)).toBe(false);
+	expect(bundle).not.toMatch(new RegExp(`["'\`]${a}["'\`],\\s*0`));
 	// The materialized namespace object must expose the original name.
-	expect(bundle.includes(`${a}: () =>`)).toBe(true);
+	expect(bundle).toMatch(new RegExp(`\\b${a}\\s*:\\s*\\(\\)\\s*=>`));
 });

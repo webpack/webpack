@@ -2,10 +2,13 @@ const crypto = __non_webpack_require__("crypto");
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 const { TextDecoder } = __non_webpack_require__("util");
+const quoteAttributes = require("../_helpers/quoteAttributes");
 
 const page = () =>
-	new TextDecoder("windows-1252").decode(
-		fs.readFileSync(path.join(__dirname, "page.html"))
+	quoteAttributes(
+		new TextDecoder("windows-1252").decode(
+			fs.readFileSync(path.join(__dirname, "page.html"))
+		)
 	);
 
 it("should resolve a url with a character of the page's encoding", () => {
@@ -62,7 +65,7 @@ it("should hash a tag a plugin turned into a script as it is written", () => {
 });
 
 it("should keep the characters of an inline stylesheet", () => {
-	expect(page()).toMatch(/content: "€"/);
+	expect(page()).toMatch(/content:\s*"€"/);
 });
 
 it("should hand an inline script its characters", () => {

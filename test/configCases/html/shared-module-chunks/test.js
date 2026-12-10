@@ -1,11 +1,17 @@
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 const vm = require("vm");
 
 for (const name of ["virtual", "mixed"]) {
 	it(`should load ${name} shared chunks with valid integrity and no missing scripts`, () => {
-		const html = fs.readFileSync(path.join(__dirname, `${name}.html`), "utf8");
+		const html = quoteAttributes(
+			fs.readFileSync(path.join(__dirname, `${name}.html`), "utf8")
+		);
 		const tags = html.match(/<script\b[^>]*>/g) || [];
 		expect(tags).toHaveLength(name === "virtual" ? 2 : 3);
 		expect(tags[0]).toContain(`${name}-runtime.`);

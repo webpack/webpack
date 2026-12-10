@@ -2,13 +2,21 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import page from "./page.html";
-import unclosed from "./unclosed.html";
-import subPage from "./sub/page.html";
-import classicPage from "./classic.html";
-import ignoredPage from "./ignored.html";
-import dashPage from "./sub-page.html";
-import plusPage from "./sub+page.html";
+import pageSource from "./page.html";
+import unclosedSource from "./unclosed.html";
+import subPageSource from "./sub/page.html";
+import classicPageSource from "./classic.html";
+import ignoredPageSource from "./ignored.html";
+import dashPageSource from "./sub-page.html";
+import plusPageSource from "./sub+page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
+const unclosed = quoteAttributes(unclosedSource);
+const subPage = quoteAttributes(subPageSource);
+const classicPage = quoteAttributes(classicPageSource);
+const ignoredPage = quoteAttributes(ignoredPageSource);
+const dashPage = quoteAttributes(dashPageSource);
+const plusPage = quoteAttributes(plusPageSource);
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -40,7 +48,9 @@ const scriptChunkUrls = collectMatches(
 );
 
 it("should bundle a run of inline <script type=module> tags into one chunk", () => {
-	expect(pageContent).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageContent).toMatchSnapshot();
+	}
 
 	// Six executable inline scripts in three runs: the async tag ends the
 	// first, and everything after it shares the third.
@@ -53,7 +63,7 @@ it("should bundle a run of inline <script type=module> tags into one chunk", () 
 	// Both bodies run from one chunk, in the order their tags stood in.
 	expect(merged.indexOf("module-1")).toBeLessThan(merged.indexOf("module-2"));
 	// The shared import is one module in the merged chunk, not one per tag.
-	expect(merged.match(/const push = \(name\)/g)).toHaveLength(1);
+	expect(merged.match(/globalThis\.__inlineOrder\s*=/g)).toHaveLength(1);
 });
 
 it("should keep an async inline module out of the run", () => {
@@ -82,7 +92,9 @@ it("should leave no inline JS body in the page", () => {
 });
 
 it("should drop a run member the input ended before closing", () => {
-	expect(unclosedContent).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(unclosedContent).toMatchSnapshot();
+	}
 
 	const urls = collectMatches(
 		unclosedContent,
@@ -107,7 +119,9 @@ it("should keep two pages of the same basename apart", () => {
 });
 
 it("should bundle a run of classic inline scripts into one chunk", () => {
-	expect(classicContent).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(classicContent).toMatchSnapshot();
+	}
 
 	const urls = collectMatches(
 		classicContent,
@@ -126,7 +140,9 @@ it("should bundle a run of classic inline scripts into one chunk", () => {
 });
 
 it("should end a run at an ignored script", () => {
-	expect(ignoredContent).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(ignoredContent).toMatchSnapshot();
+	}
 
 	// The ignored tag stays in the document and runs where it stands, so the
 	// bodies on either side of it cannot share a chunk.

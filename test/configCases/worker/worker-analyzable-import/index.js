@@ -26,6 +26,13 @@ it("should emit the analyzable literal inside the worker chunk", () => {
 		"utf8"
 	);
 
+	if (__MINIFIED__) {
+		// the chunk-imports map is renamed, its literal `import()` stays
+		expect(source).toMatch(
+			/\{[^{}]*:\s*\(\)\s*=>\s*import\(["']\.\/lazy_js\.mjs["']\)/
+		);
+		return;
+	}
 	expect(source).toContain(`${"chunkImports"} = {`);
 	expect(source).toContain('"./lazy_js.mjs")');
 });

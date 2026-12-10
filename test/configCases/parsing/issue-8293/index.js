@@ -23,8 +23,17 @@ const path = require("path");
 			path.join(__dirname, `bundle-${method}.js`),
 			"utf-8"
 		);
-		expect(source).toContain(`\`./\${"prefix1"}/\${foobar}/\${"suffix1"}`);
-		expect(source).toContain(`\`./\${"prefix2"}/\${foobar}/\${"suffix2"}`);
+		// a minimizer folds the defined strings into the template
+		const template = (index) =>
+			new RegExp(
+				`\`\\./(?:\\$\\{"prefix${index}"\\}|prefix${index})/\\$\\{foobar\\}/(?:\\$\\{"suffix${index}"\\}|suffix${index})`
+			);
+		expect(source).toMatch(template(1));
+		expect(source).toMatch(template(2));
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(source).toContain(`\`./\${"prefix1"}/\${foobar}/\${"suffix1"}`);
+			expect(source).toContain(`\`./\${"prefix2"}/\${foobar}/\${"suffix2"}`);
+		}
 	});
 });
 

@@ -22,9 +22,18 @@ it("should emit the analyzable literal worker URL without runtime chunk globals"
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	// Needles built at runtime so the assertions don't self-match the source.
-	const chunkFilename = `${"__webpack_require__"}.u`;
-	const baseURI = `${"__webpack_require__"}.b`;
+	if (__MINIFIED__) {
+		// comments and spaces go, the url stays a string literal
+		expect(bundle).toMatch(
+			/new URL\(["']\.\/worker[^"']*\.mjs["'],\s*import\.meta\.url\)/
+		);
+		expect(bundle).not.toMatch(/[\w$]\.[ub]\s*=[^=]/);
+		return;
+	}
+	// Needles built by a local function so the assertions don't self-match the source.
+	const join = (...parts) => parts.join("");
+	const chunkFilename = join("__webpack_require__", ".u");
+	const baseURI = join("__webpack_require__", ".b");
 
 	expect(bundle).toMatch(
 		/new URL\(\/\* worker import \*\/ "\.\/worker[^"]*\.mjs", import\.meta\.url\)/

@@ -1,4 +1,6 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 /**
  * @param {string} html markup
@@ -18,9 +20,11 @@ it("should build `<iframe srcdoc>` frames only so deep", () => {
 	for (let depth = 0; depth <= 32; depth++) {
 		// Each level up to the limit is built, with its image bundled...
 		expect(html).toContain(`<img src="handled-image.png" alt="${depth}">`);
-		html = frameOf(html);
+		html = quoteAttributes(frameOf(html));
 	}
 	// ...and the frames past it are left as written.
 	expect(html).toContain('<img src="image.png" alt="33">');
-	expect(frameOf(html)).toContain('<img src="image.png" alt="34">');
+	expect(quoteAttributes(frameOf(html))).toContain(
+		'<img src="image.png" alt="34">'
+	);
 });

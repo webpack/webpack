@@ -1,4 +1,6 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should run the parser template before parsing the html", () => {
 	// The template replaces `{{title}}` before the parser runs, so the

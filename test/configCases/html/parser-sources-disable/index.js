@@ -1,4 +1,6 @@
-const page = require("./page.html");
+const pageSource = require("./page.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const page = quoteAttributes(pageSource);
 
 it("should leave a disabled built-in source untouched (`type: false`)", () => {
 	// The built-in `<img src>` source was disabled, so its URL is not rewritten.

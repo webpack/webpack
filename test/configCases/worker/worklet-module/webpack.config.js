@@ -23,11 +23,11 @@ class AssertNoBootstrapPlugin {
 						throw new Error("module worklet emitted a bootstrap/shim");
 					}
 					// Analyzable literal specifier, not the runtime `__webpack_require__.u(id)` form.
-					if (
-						!/addModule\(new URL\(\/\* worklet import \*\/ "\.\/\w+\.chunk\.mjs", import\.meta\.url\)\)/.test(
-							main
-						)
-					) {
+					// minified, the comment and spaces go but the string literal must stay
+					const analyzable = process.env.WEBPACK_TEST_MINIMIZE
+						? /addModule\(new URL\(["']\.\/\w+\.chunk\.mjs["'],\s*import\.meta\.url\)\)/
+						: /addModule\(new URL\(\/\* worklet import \*\/ "\.\/\w+\.chunk\.mjs", import\.meta\.url\)\)/;
+					if (!analyzable.test(main)) {
 						throw new Error(
 							"module worklet did not emit the analyzable new URL"
 						);

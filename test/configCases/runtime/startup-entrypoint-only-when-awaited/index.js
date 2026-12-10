@@ -17,6 +17,12 @@ it("should ship the startup helper only where the startup calls it", () => {
 		"utf8"
 	);
 
+	// a minimizer renames the runtime and drops its comments, so there match
+	// the helper's definition
+	if (process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(/[\w$]\.X\s*=/.test(runtime)).toBe(__AWAITED__);
+		return;
+	}
 	expect(runtime.includes("webpack/runtime/startup entrypoint")).toBe(
 		__AWAITED__
 	);

@@ -57,37 +57,39 @@ it("should use/preserve accessor form for import object and namespaces", functio
 	}
 
 	/************ DO NOT MATCH BELOW THIS LINE ************/
+	// the printed accessors only exist unminified
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		// Imported objects and namespaces use dot notation; a reference to an export's
+		// property keeps the source's own form, quoted or dotted. `obj1` is mangled, so
+		// its accessor name is matched as `\w+` while the accessor form is still pinned.
 
-	// Imported objects and namespaces use dot notation; a reference to an export's
-	// property keeps the source's own form, quoted or dotted. `obj1` is mangled, so
-	// its accessor name is matched as `\w+` while the accessor form is still pinned.
+		expectSourceToContain(source, 'const x1 = module1_namespaceObject;');
+		expectSourceToMatch(source, re('const x2 = (module1_namespaceFn().@);'));
 
-	expectSourceToContain(source, 'const x1 = module1_namespaceObject;');
-	expectSourceToMatch(source, re('const x2 = (module1_namespaceFn().@);'));
+		expectSourceToMatch(source, re('const z1 = (module1_namespaceFn().@)["plants"];'));
+		expectSourceToMatch(source, re('const z2 = (module1_namespaceFn().@)["funcs"]();'));
+		expectSourceToMatch(source, re('const z3 = (module1_namespaceFn().@)["pots"];'));
+		expectSourceToMatch(source, re('const z4 = (module1_namespaceFn().@)["subs"]();'));
 
-	expectSourceToMatch(source, re('const z1 = (module1_namespaceFn().@)["plants"];'));
-	expectSourceToMatch(source, re('const z2 = (module1_namespaceFn().@)["funcs"]();'));
-	expectSourceToMatch(source, re('const z3 = (module1_namespaceFn().@)["pots"];'));
-	expectSourceToMatch(source, re('const z4 = (module1_namespaceFn().@)["subs"]();'));
+		expectSourceToMatch(source, re('const a = (module1_namespaceFn().@)["flip"].flap;'));
+		expectSourceToMatch(source, re('const b = (module1_namespaceFn().@).zip["zap"];'));
+		expectSourceToMatch(source, re('const c = (module1_namespaceFn().@)["ding"].dong();'));
+		expectSourceToMatch(source, re('const d = (module1_namespaceFn().@).sing["song"]();'));
 
-	expectSourceToMatch(source, re('const a = (module1_namespaceFn().@)["flip"].flap;'));
-	expectSourceToMatch(source, re('const b = (module1_namespaceFn().@).zip["zap"];'));
-	expectSourceToMatch(source, re('const c = (module1_namespaceFn().@)["ding"].dong();'));
-	expectSourceToMatch(source, re('const d = (module1_namespaceFn().@).sing["song"]();'));
+		expectSourceToMatch(source, re('const aa = (module1_namespaceFn().@)["zoom"];'));
 
-	expectSourceToMatch(source, re('const aa = (module1_namespaceFn().@)["zoom"];'));
+		expectSourceToMatch(source, re('const bb = (module1_namespaceFn().@).up.down?.left.right;'));
 
-	expectSourceToMatch(source, re('const bb = (module1_namespaceFn().@).up.down?.left.right;'));
+		expectSourceToMatch(source, re('const ww = (module1_namespaceFn().@)["bing"]?.bang;'));
+		expectSourceToMatch(source, re('const xx = (module1_namespaceFn().@)["pip"].pop();'));
+		expectSourceToMatch(source, re('const yy = (module3_namespaceFn().@.@.@)["tip"].top();'));
 
-	expectSourceToMatch(source, re('const ww = (module1_namespaceFn().@)["bing"]?.bang;'));
-	expectSourceToMatch(source, re('const xx = (module1_namespaceFn().@)["pip"].pop();'));
-	expectSourceToMatch(source, re('const yy = (module3_namespaceFn().@.@.@)["tip"].top();'));
+		expectSourceToContain(source, 'data_namespaceObject.a.a["unknownProperty"].depth = "deep";');
 
-	expectSourceToContain(source, 'data_namespaceObject.a.a["unknownProperty"].depth = "deep";');
-
-	expectSourceToMatch(source, re('((module1_namespaceFn().@))["aaa"].bbb;'));
-	expectSourceToMatch(source, re('((module1_namespaceFn().@))["ccc"].ddd;'));
-	expectSourceToMatch(source, re('((module1_namespaceFn().@)["eee"]).fff;'));
-	expectSourceToMatch(source, re('((module1_namespaceFn().@)["ggg"]).hhh;'));
-	expectSourceToMatch(source, re('(((module1_namespaceFn().@))["iii"]).jjj;'));
+		expectSourceToMatch(source, re('((module1_namespaceFn().@))["aaa"].bbb;'));
+		expectSourceToMatch(source, re('((module1_namespaceFn().@))["ccc"].ddd;'));
+		expectSourceToMatch(source, re('((module1_namespaceFn().@)["eee"]).fff;'));
+		expectSourceToMatch(source, re('((module1_namespaceFn().@)["ggg"]).hhh;'));
+		expectSourceToMatch(source, re('(((module1_namespaceFn().@))["iii"]).jjj;'));
+	}
 });

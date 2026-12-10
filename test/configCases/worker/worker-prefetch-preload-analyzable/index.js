@@ -11,6 +11,12 @@ it("should emit the analyzable worker form even with a resource hint", () => {
 		path.join(__STATS__.outputPath, "main.mjs"),
 		"utf8"
 	);
+	if (__MINIFIED__) {
+		// the marker comment goes; the specifier must still be a string literal
+		expect(bundle).toMatch(/new URL\(["']\.\/preload_worker_js\.mjs["']/);
+		expect(bundle).not.toMatch(/new URL\([\w$]+\.\w+\(/);
+		return;
+	}
 	const marker = `/* worker ${"import"} */`;
 
 	// The specifier stays a literal — the hint no longer wraps it.

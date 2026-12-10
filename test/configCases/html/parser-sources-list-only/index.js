@@ -1,4 +1,6 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should treat an array without `'...'` as opt-out of defaults", () => {
 	// `./missing.css`, `./missing.js`, `./missing.png` don't exist; the

@@ -1,7 +1,8 @@
 var fs = require("fs");
 var path = require("path");
 
-var dependencyArrayRegex = /define\((\[[^\]]*\]), (function)?\(/;
+// a minimizer drops the space and may print the factory as an arrow
+var dependencyArrayRegex = /define\((\[[^\]]*\]),/;
 var source = fs.readFileSync(path.join(__dirname, "bundle0.js"), "utf-8");
 var [, deps] = dependencyArrayRegex.exec(source);
 

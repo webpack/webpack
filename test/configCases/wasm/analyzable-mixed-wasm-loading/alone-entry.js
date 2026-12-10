@@ -18,5 +18,5 @@ it("should bake for a runtime the sharing ones never reach", () => {
 		"utf8"
 	);
 
-	expect(source).toContain(__BAKED__);
+	expect(source).toMatch(__BAKED__);
 });

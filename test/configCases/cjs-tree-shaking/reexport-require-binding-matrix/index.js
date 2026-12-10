@@ -222,7 +222,9 @@ it(`[${VARIANT}] keeps the side effects of a target re-exported only unused`, ()
 it(`[${VARIANT}] drops a side-effect-free target re-exported only unused`, () => {
 	expect(keptWithConfig).toBe("kept");
 	const source = fs.readFileSync(__filename, "utf-8");
-	const marker = ["SIDE_EFFECT_FREE", "MARKER"].join("_");
+	// joined in a call: a minimizer folds a constant `join` into one literal
+	const join = (...parts) => parts.join("_");
+	const marker = join("SIDE_EFFECT_FREE", "MARKER");
 	expect(source.includes(marker)).toBe(!TREE_SHAKES);
 });
 

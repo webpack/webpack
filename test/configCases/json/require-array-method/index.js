@@ -6,6 +6,9 @@ const nested = require("./nested.json");
 // value — doing so would mark the namespace fully used and hide the regression.
 // Every check must go through a prototype method call on the JSON value.
 
+// joined in a call: a minimizer folds a constant `join` into one literal
+const join = (separator, ...parts) => parts.join(separator);
+
 it("should keep the whole array when a prototype method is called on it (#21426)", () => {
 	// `includes`/`indexOf`/`join` are not JSON exports; the elements must survive.
 	expect(arr.includes("a")).toBe(true);
@@ -31,9 +34,9 @@ it("should still tree-shake unused indices for pure index access", () => {
 	const fs = require("fs");
 	const content = fs.readFileSync(__filename, "utf-8");
 	// Build the markers at runtime so this assertion source doesn't embed them.
-	const kept = ["kept", "1"].join("");
-	const unused0 = ["UNUSED", "0"].join("");
-	const unused2 = ["UNUSED", "2"].join("");
+	const kept = join("", "kept", "1");
+	const unused0 = join("", "UNUSED", "0");
+	const unused2 = join("", "UNUSED", "2");
 	// Reading a single index keeps that element and drops the others.
 	expect(nested.shaken[1]).toBe(kept);
 	expect(content.includes(kept)).toBe(true);

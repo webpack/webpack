@@ -7,5 +7,9 @@ it("terminates on cyclic unused reexports between side-effect-free modules", () 
 	expect(A).toBe(1);
 	expect(B).toBe(2);
 	const src = String(__webpack_modules__["./a.cjs"]);
-	expect(src).toMatch(/\/\* unused reexport \*\/ 0/);
+	expect(src).not.toMatch(/b\.cjs/);
+	// a minimizer drops the comment and the unused value
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(src).toMatch(/\/\* unused reexport \*\/ 0/);
+	}
 });

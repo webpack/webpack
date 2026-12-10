@@ -1,5 +1,7 @@
 "use strict";
 
+const exportNames = require("../_helpers/exportNames");
+
 /** @import { Compilation, Compiler, Configuration } from "../../../../" */
 
 // A `module` library names its exports in an `export { … }` clause, so merging
@@ -19,6 +21,13 @@ function expectExportNames() {
 	const handler = (compilation) => {
 		compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
 			const source = assets["main.mjs"].source().toString();
+			const exported = exportNames(source);
+			for (const name of EXPECTED_EXPORTS) expect(exported).toContain(name);
+			for (const name of CONFLICTING_EXPORTS) {
+				expect(exported).not.toContain(name.slice(" as ".length));
+			}
+			// the exact clause holds only in unminified output
+			if (process.env.WEBPACK_TEST_MINIMIZE) return;
 			const [, names = ""] = /export \{([^}]*)\};/.exec(source) || [];
 			for (const name of EXPECTED_EXPORTS) {
 				expect(names).toContain(` as ${name}`);

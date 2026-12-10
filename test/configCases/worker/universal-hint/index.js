@@ -24,9 +24,20 @@ it("should spell the hint href the way the call site does", () => {
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	// Built at runtime so the assertions don't self-match this file's source.
-	const chunkFilename = `${"__webpack_require__"}.u`;
-	const publicPath = `${"__webpack_require__"}.p`;
+	// Built by a local function so the assertions don't self-match this file's source.
+	const join = (...parts) => parts.join("");
+	const chunkFilename = join("__webpack_require__", ".u");
+	const publicPath = join("__webpack_require__", ".p");
+
+	if (__MINIFIED__) {
+		// comments and spaces go, the url stays a string literal
+		expect(bundle).toMatch(
+			/\.PA\(new URL\(["']\.\/[^"']*\.mjs["'],\s*import\.meta\.url\)\.href,\s*["'`]script["'`]/
+		);
+		expect(bundle).not.toMatch(/[\w$]\.u\s*=[^=]/);
+		expect(bundle).not.toMatch(/[\w$]\.p\s*=[^=]/);
+		return;
+	}
 
 	expect(bundle).toMatch(
 		/\.PA\(new URL\("\.\/[^"]*\.mjs", import\.meta\.url\)\.href, "script"/

@@ -44,7 +44,17 @@ module.exports = {
 						"testcase",
 						(/** @type {Record<string, Source>} */ assets) => {
 							const source = assets["test.js"].source();
-							expect(source).toMatchSnapshot();
+							for (let index = 0; index < 5; index++) {
+								expect(source).toMatch(
+									new RegExp(
+										`import\\s*\\*\\s*as\\s*[\\w$]+\\s*from\\s*["'\`]externals${index}["'\`]`
+									)
+								);
+							}
+							// the snapshot holds the unminified code
+							if (!process.env.WEBPACK_TEST_MINIMIZE) {
+								expect(source).toMatchSnapshot();
+							}
 						}
 					);
 				}

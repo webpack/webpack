@@ -20,5 +20,5 @@ it("should bake for a shared chunk no runtime fetches", () => {
 		"utf8"
 	);
 
-	expect(source).toContain(__BAKED__);
+	expect(source).toMatch(__BAKED__);
 });

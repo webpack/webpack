@@ -1,4 +1,6 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should leave a relative <base href> too deep to follow to the browser", () => {
 	// Followed, the base would prefix 1000 `../`s to every emitted URL.

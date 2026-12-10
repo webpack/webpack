@@ -47,12 +47,20 @@ if (__STATS_I__ !== 1) {
 		);
 		expect(shared).toMatch(
 			new RegExp(
-				`^import \\{ .* \\} from "\\./deep-${__STATS_I__}\\.chunk\\.mjs";$`,
-				"m"
+				`import\\s*\\{[^}]+\\}\\s*from\\s*["'\`]\\./deep-${__STATS_I__}\\.chunk\\.mjs["'\`]`
 			)
 		);
-		// uses-deep.js runs in an init function that calls deep's ones first
-		expect(shared).toMatch(/^function uses_deep_init\(\w+\) \{$/m);
-		expect(shared).toMatch(/^__webpack_linked_\w+\$__\(__webpack_require__\);$/m);
+		// a minimizer renames and reprints the init functions
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(shared).toMatch(
+				new RegExp(
+					`^import \\{ .* \\} from "\\./deep-${__STATS_I__}\\.chunk\\.mjs";$`,
+					"m"
+				)
+			);
+			// uses-deep.js runs in an init function that calls deep's ones first
+			expect(shared).toMatch(/^function uses_deep_init\(\w+\) \{$/m);
+			expect(shared).toMatch(/^__webpack_linked_\w+\$__\(__webpack_require__\);$/m);
+		}
 	});
 }

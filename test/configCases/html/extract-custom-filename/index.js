@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const quoteAttributes = require("../_helpers/quoteAttributes");
 
 require("./page.html");
 
@@ -11,7 +12,9 @@ it("should honor a custom output.htmlFilename template", () => {
 	expect(files).toHaveLength(1);
 	const [emitted] = files;
 	expect(emitted).toMatch(/^page\.[a-f0-9]{8}\.html$/);
-	const html = fs.readFileSync(path.join(pagesDir, emitted), "utf-8");
+	const html = quoteAttributes(
+		fs.readFileSync(path.join(pagesDir, emitted), "utf-8")
+	);
 	// The page is emitted into `pages/` while assets live at the `output.path` root,
 	// so asset URLs in the HTML are rewritten with an `../` undo path — otherwise the
 	// browser looks for `pages/<hash>.png`.
