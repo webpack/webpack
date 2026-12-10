@@ -1013,6 +1013,9 @@ const CORPORA = [
 	}
 ];
 
+const KEPT_BY_MANGLE_ALONE =
+	"the case keeps names through its mangle options alone, which this set does not read, so `.name` reads the mangled name";
+
 /**
  * Sources whose output misprints under a set as terser's does, each with why
  * that is not a defect; an entry that starts printing right fails until retired.
@@ -1022,7 +1025,23 @@ const INHERITED = {
 	"swc exec: terser_pure_getters_impure_getter_2 (its own options)":
 		"the case's own `pure_getters: true` takes a getter as running nothing, so its `console.log` goes, as terser's own test expects",
 	"swc minifier: fixture/issues/12606/runtime/input.js (the default minimizer's options)":
-		"the case keeps class names through its mangle options alone, which this set does not read, so `.name` reads the mangled name"
+		KEPT_BY_MANGLE_ALONE,
+	"swc minifier: fixture/issues/12735/mangle-keep-fnames/input.js (its own options)":
+		"the case keeps function names through its mangle options alone, so the compressor, as terser's, writes a function declaration used once as an anonymous function where it is assigned",
+	"swc minifier: fixture/issues/12735/mangle-keep-fnames/input.js (the default minimizer's options)":
+		KEPT_BY_MANGLE_ALONE,
+	"swc minifier: fixture/keep-classnames-self-references/input.js (the default minimizer's options)":
+		KEPT_BY_MANGLE_ALONE,
+	"swc minifier: fixture/keep-classnames-shorthand-self-references/destructuring-assignment/input.js (the default minimizer's options)":
+		KEPT_BY_MANGLE_ALONE,
+	"swc minifier: fixture/keep-classnames-shorthand-self-references/destructuring-default/input.js (the default minimizer's options)":
+		KEPT_BY_MANGLE_ALONE,
+	"swc minifier: fixture/keep-classnames-shorthand-self-references/method-reassignment/input.js (the default minimizer's options)":
+		KEPT_BY_MANGLE_ALONE,
+	"swc minifier: fixture/keep-classnames-shorthand-self-references/static-block/input.js (the default minimizer's options)":
+		KEPT_BY_MANGLE_ALONE,
+	"swc minifier: fixture/keep-classnames-shorthand-self-references/static-field/input.js (the default minimizer's options)":
+		KEPT_BY_MANGLE_ALONE
 };
 
 /**
@@ -1097,6 +1116,8 @@ const REFUSED_BY_REFERENCE = {
 	"Unexpected token name \u00ABpromise\u00BB, expected punc \u00AB,\u00BB":
 		"a module's top-level `await` may stand inside an array literal",
 	"Unexpected token name \u00ABasyncProgression\u00BB, expected punc \u00AB,\u00BB":
+		"a module's top-level `await` may stand inside a call's arguments",
+	"Unexpected token name \u00ABchanged\u00BB, expected punc \u00AB,\u00BB":
 		"a module's top-level `await` may stand inside a call's arguments",
 	"Unexpected token operator \u00AB=\u00BB, expected punc \u00AB(\u00BB":
 		"a field named `get` or `set` with an escape in it ends at the semicolon inserted after it"
@@ -1199,6 +1220,7 @@ const REFUSED_BY_WEBPACK = {
 	"oxc minifier: peephole/substitute_alternate_syntax.rs:test_property_key:9cb323d3":
 		AUTO_ACCESSOR,
 	"swc minifier: fixture/issues/11133/input.js": REDECLARED,
+	"swc minifier: fixture/issues/12797/static-accessor/input.js": AUTO_ACCESSOR,
 	"terser compress: class-properties/parens_in": PRIVATE_UNDECLARED,
 	"terser compress: class-properties/parens_in_10": PRIVATE_UNDECLARED,
 	"terser compress: class-properties/parens_in_11": PRIVATE_UNDECLARED,

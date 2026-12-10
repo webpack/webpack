@@ -124,7 +124,13 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:8dd4465c",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:da69683e",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_concat_chaining:efc18e6d",
-			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:381d0bbf"
+			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:381d0bbf",
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:eaad7c34",
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:5960c4b4",
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:33f2c5d4",
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:6b077c8e",
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:34d071dd",
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:b67e00ab"
 		]
 	],
 	[
@@ -164,7 +170,8 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:8bf3ec35",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:dc49b3e8",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_throwing_global_calls:252e9263",
-			"swc minifier: fixture/issues/9460/side-effects/input.js"
+			"swc minifier: fixture/issues/9460/side-effects/input.js",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_call_expressions:14f36a4b"
 		]
 	],
 	[
@@ -251,7 +258,9 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: transform/if_return",
 			"swc minifier: fixture/issues/7412/input.js",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:65b22dd2",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ce98c659"
+			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ce98c659",
+			"swc minifier: fixture/issues/12694/loop-head-let/input.js",
+			"swc minifier: fixture/issues/12694/while-var/input.js"
 		]
 	],
 	[
@@ -373,7 +382,8 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc goes further than webpack on what oxc's `peephole/minimize_conditional_expression.rs` tests cover",
 		[
 			"oxc minifier: peephole/minimize_conditional_expression.rs:minimize_conditional_exprs:d22ba215",
-			"oxc minifier: peephole/minimize_conditional_expression.rs:test_minimize_conditional_numeric:ffb5af88"
+			"oxc minifier: peephole/minimize_conditional_expression.rs:test_minimize_conditional_numeric:ffb5af88",
+			"oxc minifier: peephole/minimize_conditional_expression.rs:test_keep_names_on_merged_conditional_assignments:b706f213"
 		]
 	],
 	[
@@ -440,7 +450,9 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/underscore/7/input.js",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:9457a854",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:b1a58ea3",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:265af62b"
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:265af62b",
+			"swc minifier: fixture/issues/12797/nested-constructor/input.js",
+			"swc minifier: fixture/issues/12797/sloppy-assign/input.js"
 		]
 	],
 	[
@@ -685,7 +697,8 @@ const OXC_SMALLER_BY_REASON = [
 		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",
 		[
 			"swc minifier: fixture/projects/backbone/12/input.js",
-			"swc minifier: fixture/projects/backbone/16/input.js"
+			"swc minifier: fixture/projects/backbone/16/input.js",
+			"swc minifier: fixture/issues/iife-loop-param-capture/input.js"
 		]
 	],
 	[
@@ -695,7 +708,8 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: typescript/typescript_disabled_interface",
 			"swc minifier: fixture/issues/11730_class_expr/input.js",
 			"swc minifier: fixture/issues/cycle-1/input.js",
-			"swc minifier: fixture/issues/cycle-2/input.js"
+			"swc minifier: fixture/issues/cycle-2/input.js",
+			"swc minifier: fixture/issues/nested-spread-array/pure-call/input.js"
 		]
 	],
 	[
@@ -917,6 +931,17 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_return:a8ef0b7a",
 			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_break_for_throw:8e4078ea"
 		]
+	],
+	[
+		"oxc's output is wrong: dropping an unused class, it keeps a computed key's `()=>C` reading the class's name, no longer defined, and loses the TypeError of extending a non-constructor",
+		[
+			"swc minifier: fixture/issues/12797/class-expression/input.js",
+			"swc minifier: fixture/issues/12797/class-expression-strict/input.js"
+		]
+	],
+	[
+		"oxc's output is wrong: it drops the `(0, …)` keeping a function or class from taking the binding's name, where the case keeps names",
+		["swc minifier: fixture/issues/seq-keep-names/input.js"]
 	]
 ];
 
