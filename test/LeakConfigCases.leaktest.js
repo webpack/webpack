@@ -46,24 +46,8 @@ const KNOWN_LEAKS = byCase([
 // on purpose; what keeps them is no leak of webpack's.
 const SKIPPED = byCase([
 	[
-		"its plugin adds a `done` tap per build, which keeps each compilation",
-		["code-generation/release-rendered-module-sources"]
-	],
-	[
-		"its plugin throws inside a tap on purpose, which leaves the build unfinished",
+		"its plugin throws inside a tap on purpose, which leaves the compiler running, so the rebuild never starts",
 		["errors/plugin-sync-throw"]
-	],
-	[
-		"its `fs.symlink` mock keeps the compiler",
-		["output/symlinked-directory-outside"]
-	],
-	[
-		"a loader waits on a 2s timer on purpose, which holds the build until it fires",
-		["race-conditions/import-module", "race-conditions/load-module"]
-	],
-	[
-		"its plugin wraps a cached source in a closure over the compilation, which the memory cache keeps",
-		["source-map/eval-shared-module-namespace"]
 	]
 ]);
 

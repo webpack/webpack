@@ -11,6 +11,8 @@
 const observeRenderedSourceRelease = {
 	apply(compiler) {
 		const { Compilation } = compiler.webpack;
+		/** @type {{ name: string, textBefore: Map<Source, string>, cleared: Set<Source> }[]} */
+		const observed = [];
 		const { JavascriptModulesPlugin } = compiler.webpack.javascript;
 		compiler.hooks.compilation.tap("Observe", (compilation) => {
 			/** @type {Map<Source, string>} */
@@ -43,30 +45,31 @@ const observeRenderedSourceRelease = {
 					}
 				}
 			);
-			// Reports on the root compilation, since a child's own errors do not
-			// reach the test.
-			compiler.hooks.done.tap("Observe", (stats) => {
-				const { errors } = stats.compilation;
+			observed.push({ name: compilation.name || "main", textBefore, cleared });
+		});
+		// Reports on the root compilation, since a child's own errors do not
+		// reach the test; one tap, as a tap per build would keep each build.
+		compiler.hooks.done.tap("Observe", (stats) => {
+			const { errors } = stats.compilation;
+			for (const { name, textBefore, cleared } of observed.splice(0)) {
 				// A run restoring its assets from the persistent cache renders
 				// nothing, so there is nothing to assert; the uncached run asserts it.
-				if (textBefore.size === 0) return;
+				if (textBefore.size === 0) continue;
 				if (cleared.size !== textBefore.size) {
 					errors.push(
 						new Error(
-							`${compilation.name || "main"}: released ${cleared.size} of ${textBefore.size} rendered module sources`
+							`${name}: released ${cleared.size} of ${textBefore.size} rendered module sources`
 						)
 					);
 				}
 				for (const [source, before] of textBefore) {
 					if (String(source.source()) !== before) {
 						errors.push(
-							new Error(
-								`${compilation.name || "main"}: a released source rendered different text`
-							)
+							new Error(`${name}: a released source rendered different text`)
 						);
 					}
 				}
-			});
+			}
 		});
 	}
 };
