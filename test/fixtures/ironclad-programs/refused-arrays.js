@@ -58,7 +58,7 @@ class Base {
 	}
 }
 
-class Derived extends Base {}
+class Derived extends Error {}
 
 class Holder {
 	constructor() {
@@ -113,6 +113,46 @@ class HoldsCloser {
 	constructor() {
 		this.closer = new Closer();
 	}
+}
+
+class Shape {
+	constructor() {
+		this.size = 1;
+	}
+
+	/**
+	 * @returns {i32} its area
+	 */
+	area() {
+		return this.size;
+	}
+}
+
+class Square extends Shape {
+	/**
+	 * @mut this
+	 * @returns {i32} its area, after it grows
+	 */
+	area() {
+		this.size++;
+		return this.size;
+	}
+}
+
+/**
+ * @param {Shape} shape a shape
+ * @returns {i32} its area
+ */
+function measure(shape) {
+	return shape.area();
+}
+
+/**
+ * @param {Shape} shape a shape
+ * @returns {i32} what a method no class has gives
+ */
+function missingMethod(shape) {
+	return shape.perimeter();
 }
 
 module.exports = {

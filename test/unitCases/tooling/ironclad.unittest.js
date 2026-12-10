@@ -1225,14 +1225,16 @@ describe("ironclad/compiled programs", () => {
 			[
 				"refused-arrays.js:26:2: reassigning an owning binding is not supported yet: declare a new `const`",
 				"refused-arrays.js:51:2: CallExpression is not supported yet",
-				"refused-arrays.js:61:1: a class that extends another is not supported yet",
+				"refused-arrays.js:61:1: a class may extend only a class of its own file",
 				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
 				"refused-arrays.js:97:1: the field `label` needs a type: a number, a typed array or a class",
 				"refused-arrays.js:112:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
-				"refused-arrays.js:120:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
-				"refused-arrays.js:121:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
-				"refused-arrays.js:122:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet"
+				"refused-arrays.js:147:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
+				"refused-arrays.js:155:9: CallExpression is not supported yet",
+				"refused-arrays.js:160:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
+				"refused-arrays.js:161:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
+				"refused-arrays.js:162:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet"
 			].join("\n")
 		);
 	});
@@ -1553,6 +1555,27 @@ describe("ironclad/compiled programs", () => {
 				]),
 				...callsOf("resetTwice", [[""], ["hello"]]),
 				["holder", []]
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on classes that extend others: overridden methods, super calls and subclasses owned as their base", async () => {
+		const inputs = [
+			[""],
+			["text"],
+			["a<b>cd<e>"],
+			["<x><y>z<"],
+			["no tags at all"]
+		];
+		expect(
+			await differences("inheritance", [
+				...callsOf("counted", inputs),
+				...callsOf("plain", inputs),
+				...callsOf("upper", inputs),
+				...callsOf("viaBase", inputs),
+				...callsOf("ownedAsBase", inputs),
+				...callsOf("built", [[0], [7]]),
+				["tagged", []]
 			])
 		).toEqual([]);
 	});
@@ -1960,6 +1983,46 @@ describe("ironclad/numbers", () => {
 			"9:13 mismatched-types: expected `u8`, found `1.5`",
 			"11:9 mismatched-types: expected `i32`, found `0.5`"
 		]);
+	});
+
+	it("types classes that extend others: a base where its subclass is expected is refused", () => {
+		expect(
+			check(
+				[
+					'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+					"class Shape {",
+					"	constructor() {",
+					"		this.kind = UNKNOWN_KIND;",
+					"	}",
+					"	/**",
+					"	 * @returns {i32} a name",
+					"	 */",
+					"	name() {",
+					"		return super.toString();",
+					"	}",
+					"}",
+					"class Square extends Shape {}",
+					"class Mixed extends mixin() {",
+					"	constructor() {",
+					"		super();",
+					"	}",
+					"}",
+					"/**",
+					" * @param {Square} square a square",
+					" * @returns {i32} nothing",
+					" */",
+					"function side(square) {",
+					"	return 0;",
+					"}",
+					"/**",
+					" * @returns {i32} what passing a base gives",
+					" */",
+					"function wrong() {",
+					"	return side(new Shape()) + side(new Square());",
+					"}"
+				].join("\n")
+			)
+		).toEqual(["30:14 mismatched-types: expected `Square`, found `Shape`"]);
 	});
 
 	it("types classes: fields from the constructor, methods, `new` and `this`", () => {
