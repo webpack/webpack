@@ -318,7 +318,9 @@ const STRING_METHODS = new Map(
 		["charCodeAt", ["i32"], "i32"],
 		["slice", ["i32", "i32"], "string"],
 		["indexOf", ["string", "i32"], "i32"],
-		["startsWith", ["string", "i32"], "bool"]
+		["startsWith", ["string", "i32"], "bool"],
+		["includes", ["string", "i32"], "bool"],
+		["toLowerCase", [], "string"]
 	]).map(([name, parameters, returns]) => [
 		name,
 		{
@@ -1942,6 +1944,13 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.LabeledStatement:
 					check(site.field(0, Field.body, node));
 					break;
+				case NodeType.TryStatement: {
+					check(site.field(0, Field.block, node));
+					const handler = site.field(0, Field.handler, node);
+					if (handler !== 0) check(site.field(0, Field.body, handler));
+					check(site.field(0, Field.finalizer, node));
+					break;
+				}
 				default:
 					break;
 			}
