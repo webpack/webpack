@@ -1109,7 +1109,12 @@ const checkNumbers = (code, filename, facts) => {
 						const init = site.field(0, Field.init, declarator);
 						if (site.type(id) !== NodeType.Identifier) continue;
 						const value = literalOf(site, init);
-						const table = tableType(site, init, declared);
+						// A regular expression is a `RegExp`; the compiler takes one character class.
+						const table =
+							site.type(init) === NodeType.Literal &&
+							site.value(init) instanceof RegExp
+								? "RegExp"
+								: tableType(site, init, declared);
 						if (table === null && addEnum(site, site.name(id), init)) {
 							constants.set(site.name(id), null);
 							continue;
@@ -1475,6 +1480,11 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				return property === "clear" && args.length === 0 ? of("void") : UNKNOWN;
 			}
+			if (receiver === "RegExp") {
+				if (property !== "test" || args.length !== 1) return UNKNOWN;
+				store("string", args[0], site.field(0, Field.arguments, node));
+				return of("bool");
+			}
 			if (receiver === "string") {
 				const method = STRING_METHODS.get(property);
 				if (method === undefined) return UNKNOWN;
@@ -1637,6 +1647,9 @@ const checkNumbers = (code, filename, facts) => {
 					}
 					if (array === "string" && !site.flag(Flag.computed, node)) {
 						return site.name(property) === "length" ? of("i32") : UNKNOWN;
+					}
+					if (array === "RegExp" && !site.flag(Flag.computed, node)) {
+						return site.name(property) === "lastIndex" ? of("i32") : UNKNOWN;
 					}
 					if (
 						(mapTypes(array) !== null || setElement(array) !== null) &&

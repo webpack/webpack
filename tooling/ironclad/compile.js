@@ -1101,6 +1101,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			// The top-level statements the start function runs, tables' declarations among them.
 			/** @type {Set<number>} */
 			const topLevel = new Set();
+			// Each module-level regular expression, by name: its class, and whether it scans from `lastIndex`.
+			/** @type {Map<string, { bits: number[], beyond: boolean, sticky: boolean }>} */
+			const regexps = new Map();
 			// Each module-level constant's value, by name, for `case` tests.
 			/** @type {Map<string, number | bigint>} */
 			const globalValues = new Map();
@@ -1231,6 +1234,14 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						);
 						continue;
 					}
+					if (type === "RegExp") {
+						addRegExp(
+							site.name(id),
+							/** @type {RegExp} */ (site.value(init)),
+							site.start(init)
+						);
+						continue;
+					}
 					const number =
 						type === undefined || type === null
 							? null
@@ -1242,6 +1253,46 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						);
 					}
 					addConstant(site.name(id), type, number);
+				}
+			};
+
+			/**
+			 * A module-level regular expression of one character class, which code
+			 * tests a string against or scans a run of: its class as 128 bits for
+			 * ASCII, evaluated by the expression itself, and one bit for the rest.
+			 * @param {string} name its binding
+			 * @param {RegExp} regexp the expression
+			 * @param {number} start where it is written
+			 */
+			const addRegExp = (name, regexp, start) => {
+				const found = /^\[(\^?)([\0-\x7F]*)\](\*?)$/.exec(regexp.source);
+				const star = found !== null && found[3] === "*";
+				const sticky = regexp.flags === "y";
+				if (
+					found === null ||
+					(regexp.flags !== "" && !sticky) ||
+					star !== sticky
+				) {
+					throw new Refusal(
+						"a regular expression needs to be one character class of ASCII, `/[…]/` to test with or `/[…]*/y` to scan a run with",
+						start
+					);
+				}
+				const oneClass = new RegExp(`^[${found[1]}${found[2]}]$`);
+				const bits = [0, 0, 0, 0];
+				for (let unit = 0; unit < 128; unit++) {
+					if (oneClass.test(String.fromCharCode(unit))) {
+						bits[unit >> 5] |= 1 << (unit & 31);
+					}
+				}
+				regexps.set(name, { bits, beyond: found[1] === "^", sticky });
+				if (sticky) {
+					module.addGlobal(
+						`${prefix}${name}.lastIndex`,
+						binaryen.i32,
+						true,
+						module.i32.const(0)
+					);
 				}
 			};
 
@@ -2300,6 +2351,21 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const lowerMember = (node) => {
 					const object = site.field(0, Field.object, node);
 					const property = site.field(0, Field.property, node);
+					const scanned = regexpOf(object);
+					if (
+						scanned !== null &&
+						/** @type {{ sticky: boolean }} */ (regexps.get(scanned)).sticky &&
+						!site.flag(Flag.computed, node) &&
+						site.name(property) === "lastIndex"
+					) {
+						return {
+							expression: module.global.get(
+								`${prefix}${scanned}.lastIndex`,
+								binaryen.i32
+							),
+							type: "i32"
+						};
+					}
 					const member = enumMember(node);
 					if (member !== null) {
 						return {
@@ -2515,6 +2581,29 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					const operator = /** @type {string} */ (
 						site.textOf(Part.operator, node)
 					);
+					// `lastIndex` is the expression's one mutable part, a `Cell` it keeps.
+					const scanned =
+						site.type(left) === NodeType.MemberExpression
+							? regexpOf(site.field(0, Field.object, left))
+							: null;
+					if (scanned !== null && operator === "=") {
+						const value = addLocal(binaryen.i32);
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(value, valueAs(right, "i32")),
+									module.global.set(
+										`${prefix}${scanned}.lastIndex`,
+										module.local.get(value, binaryen.i32)
+									),
+									module.local.get(value, binaryen.i32)
+								],
+								binaryen.i32
+							),
+							type: "i32"
+						};
+					}
 					if (
 						site.type(left) === NodeType.MemberExpression &&
 						(isOwned(typeAt(left)) || typeAt(left) === "string")
@@ -2649,6 +2738,84 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								site.start(node)
 							);
 					}
+				};
+
+				/**
+				 * `regexp.test(text)`: whether any unit is in the class, or for a sticky
+				 * `[…]*`, the run from `lastIndex` scanned and `lastIndex` moved past it.
+				 * @param {string} name the regular expression
+				 * @param {number} argument the string tested
+				 * @returns {Lowered} its code, a `bool`
+				 */
+				const lowerRegExpTest = (name, argument) => {
+					const { bits, beyond, sticky } =
+						/** @type {{ bits: number[], beyond: boolean, sticky: boolean }} */ (
+							regexps.get(name)
+						);
+					const text = addLocal(binaryen.i32);
+					const get = () => module.local.get(text, binaryen.i32);
+					/**
+					 * @param {ExpressionRef} from where to start
+					 * @param {boolean} stop the membership to stop at
+					 * @returns {ExpressionRef} where the scan stops
+					 */
+					const scan = (from, stop) =>
+						stringCall("stringScanClass", [
+							get(),
+							from,
+							...bits.map((word) => module.i32.const(word)),
+							module.i32.const(beyond ? 1 : 0),
+							module.i32.const(stop ? 1 : 0)
+						]);
+					const set = module.local.set(text, valueAs(argument, "string"));
+					if (!sticky) {
+						return {
+							expression: module.block(
+								null,
+								[
+									set,
+									module.i32.lt_s(
+										scan(module.i32.const(0), true),
+										stringCall("stringLength", [get()])
+									)
+								],
+								binaryen.i32
+							),
+							type: "bool"
+						};
+					}
+					// A `[…]*` always matches, perhaps empty; past the end it fails and resets, as `test` does.
+					const lastIndex = `${prefix}${name}.lastIndex`;
+					const from = () => module.global.get(lastIndex, binaryen.i32);
+					return {
+						expression: module.block(
+							null,
+							[
+								set,
+								module.if(
+									module.i32.gt_s(from(), stringCall("stringLength", [get()])),
+									module.block(
+										null,
+										[
+											module.global.set(lastIndex, module.i32.const(0)),
+											module.i32.const(0)
+										],
+										binaryen.i32
+									),
+									module.block(
+										null,
+										[
+											module.global.set(lastIndex, scan(from(), false)),
+											module.i32.const(1)
+										],
+										binaryen.i32
+									)
+								)
+							],
+							binaryen.i32
+						),
+						type: "bool"
+					};
 				};
 
 				/**
@@ -2835,6 +3002,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							};
 						}
 						throw notSupported(node);
+					}
+					const tested = regexpOf(object);
+					if (tested !== null && property === "test" && count === 1) {
+						return lowerRegExpTest(tested, args[0]);
 					}
 					const tableKey = receiver === undefined ? null : keyOf(receiver);
 					if (tableKey !== null) {
@@ -3035,6 +3206,17 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						flushTemps();
 					}
 				};
+
+				/**
+				 * @param {number} node an expression
+				 * @returns {string | null} the module-level regular expression it names, which no local hides
+				 */
+				const regexpOf = (node) =>
+					site.type(node) === NodeType.Identifier &&
+					regexps.has(site.name(node)) &&
+					!lookupLocal(site.name(node))
+						? site.name(node)
+						: null;
 
 				/**
 				 * @param {number} node an expression

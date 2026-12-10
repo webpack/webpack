@@ -243,6 +243,34 @@ function stringStartsWith(text, search, position) {
 	return true;
 }
 
+/**
+ * Scans for the first unit whose membership in a class is `stop`: a class of
+ * ASCII units as four 32-bit words of bits, and whether units past ASCII are in it.
+ * @param {i32} text a string
+ * @param {i32} from where to start
+ * @param {i32} bits0 units 0 to 31
+ * @param {i32} bits1 units 32 to 63
+ * @param {i32} bits2 units 64 to 95
+ * @param {i32} bits3 units 96 to 127
+ * @param {boolean} beyond whether units from 128 on are in the class
+ * @param {boolean} stop the membership to stop at
+ * @returns {i32} where it stops, the string's length when nowhere
+ */
+function stringScanClass(text, from, bits0, bits1, bits2, bits3, beyond, stop) {
+	const length = load32(text + LENGTH);
+	for (let i = from; i < length; i++) {
+		const unit = unitAt(text, i);
+		let member = beyond;
+		if (unit < 128) {
+			const word =
+				unit < 32 ? bits0 : unit < 64 ? bits1 : unit < 96 ? bits2 : bits3;
+			member = ((word >> (unit & 31)) & 1) === 1;
+		}
+		if (member === stop) return i;
+	}
+	return length;
+}
+
 module.exports = {
 	CHARACTERS,
 	LITERAL,
@@ -257,6 +285,7 @@ module.exports = {
 	stringPointLength,
 	stringRelease,
 	stringRetain,
+	stringScanClass,
 	stringSlice,
 	stringStartsWith
 };
