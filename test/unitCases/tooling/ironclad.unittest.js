@@ -941,7 +941,6 @@ describe("ironclad/compile", () => {
 				"refused.js:152:1: module state in a `let` is not supported yet: a `const` table is built once, at start",
 				"refused.js:153:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:159:2: `limit` is a module-level constant",
-				"refused.js:163:1: `require` of another file is not supported yet",
 				"refused.js:169:2: `MAXIMUM_PAGES` of memory.js is not supported yet",
 				"refused.js:173:18: an object at module level needs constant members, as an enum",
 				"refused.js:175:7: a module-level constant needs a number type and a value computed from literals and constants",
@@ -1233,7 +1232,7 @@ describe("ironclad/compiled programs", () => {
 			[
 				"refused-arrays.js:26:2: reassigning an owning binding is not supported yet: declare a new `const`",
 				"refused-arrays.js:51:2: CallExpression is not supported yet",
-				"refused-arrays.js:61:1: a class may extend only a class of its own file",
+				"refused-arrays.js:61:1: a class may extend only a class of the program",
 				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
 				"refused-arrays.js:97:1: the field `label` needs a type: a number, a typed array or a class",
@@ -1387,6 +1386,53 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("scanSource", [[parser], ["let x = 'caf\u00e9 \u2192';"]])
 			])
 		).toEqual([]);
+	});
+
+	it("links the files a program requires into one module, a cycle and a late `require` among them", async () => {
+		expect(
+			await differences("linked", [
+				...callsOf("sum", [[0], [10]]),
+				...callsOf("late", [[3]]),
+				...callsOf("cycle", [[9]]),
+				...callsOf("half", [[7]])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses a constant read back across a cycle, a name a file does not export and a class two files declare; keeps a whole-module export inside", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		/**
+		 * @param {string} name a fixture
+		 * @returns {Promise<unknown>} its compile
+		 */
+		const compiled = (name) => {
+			const filename = path.join(
+				__dirname,
+				`../../fixtures/ironclad-programs/${name}.js`
+			);
+			return compile(fs.readFileSync(filename, "utf8"), `${name}.js`, filename);
+		};
+		await expect(compiled("linked-refused")).rejects.toThrow(
+			"linked-refused-back.js:7:1: `FRONT` is a constant of a file that requires this one: Node.js runs that file's top-level code after this file's"
+		);
+		await expect(compiled("linked-unknown")).rejects.toThrow(
+			"linked-unknown.js:8:1: `missing` is not a function, class or constant of the required file"
+		);
+		await expect(compiled("linked-duplicate")).rejects.toThrow(
+			"linked-duplicate.js: the class `Counter` is declared in another file of the program too"
+		);
+		// An entry whose whole export is one function compiles, keeping that export inside.
+		expect(
+			/** @type {import("../../../tooling/ironclad/compile").CompiledModule} */ (
+				await compiled("linked-twice")
+			).unexported
+		).toEqual([
+			{
+				name: "module.exports",
+				reason: "a whole-module export is not shared with JavaScript yet"
+			}
+		]);
 	});
 
 	it("reads strings out after the memory grows, past the view it kept", async () => {
@@ -2968,15 +3014,13 @@ describe("ironclad/HTML tokenizer", () => {
 			__dirname,
 			"../../fixtures/ironclad-programs/html-checksum.js"
 		);
-		// Until a compiled program links another file, the consumer follows the tokenizer.
-		const source = `${fs.readFileSync(FILE, "utf8")}\n${fs
-			.readFileSync(consumer, "utf8")
-			.replace(/^const \{ Tokenizer \} = require\([^)]*\);$/m, "")}`;
+		// The consumer requires the tokenizer: both files link into one module.
+		const source = fs.readFileSync(consumer, "utf8");
 		const javascript = require(consumer);
 		// Binaryen's optimizer must keep every answer, as the plain module gives it.
 		for (const optimize of [false, true]) {
 			const wasm = instantiate(
-				await compile(source, "html-checksum.js", FILE, { optimize })
+				await compile(source, "html-checksum.js", consumer, { optimize })
 			);
 			const live = wasm["ironclad.liveBlocks"]();
 			/** @type {string[]} */

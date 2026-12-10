@@ -523,6 +523,62 @@ const literalOf = (site, node) => {
 	return { type: float ? "f64" : "i32", literal: value, float };
 };
 
+// The export name of what `module.exports = x` exports, and of `x` in `const x = require("./file")`.
+const MODULE_EXPORT = "module.exports";
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a top-level statement
+ * @returns {[string, string | null, number][] | null} each `[exported name, local name, start]` it exports, `null` when it exports nothing
+ */
+const exportsOf = (site, node) => {
+	if (site.type(node) !== NodeType.ExpressionStatement) return null;
+	const expression = site.field(0, Field.expression, node);
+	if (site.type(expression) !== NodeType.AssignmentExpression) return null;
+	const left = site.field(0, Field.left, expression);
+	const right = site.field(0, Field.right, expression);
+	if (site.type(left) !== NodeType.MemberExpression) return null;
+	if (site.source(site.start(left), site.end(left)) === MODULE_EXPORT) {
+		if (site.type(right) === NodeType.Identifier) {
+			return [[MODULE_EXPORT, site.name(right), site.start(left)]];
+		}
+		if (site.type(right) !== NodeType.ObjectExpression) return null;
+		/** @type {[string, string | null, number][]} */
+		const entries = [];
+		const count = site.fieldCount(Field.properties, right);
+		for (let i = 0; i < count; i++) {
+			const property = site.field(i, Field.properties, right);
+			const key = site.field(0, Field.key, property);
+			const value = site.field(0, Field.value, property);
+			const named =
+				site.type(property) === NodeType.Property &&
+				!site.flag(Flag.computed, property) &&
+				site.type(key) === NodeType.Identifier &&
+				site.type(value) === NodeType.Identifier;
+			entries.push([
+				named ? site.name(key) : "",
+				named ? site.name(value) : null,
+				site.start(property)
+			]);
+		}
+		return entries;
+	}
+	const object = site.field(0, Field.object, left);
+	if (
+		site.flag(Flag.computed, left) ||
+		site.source(site.start(object), site.end(object)) !== MODULE_EXPORT
+	) {
+		return null;
+	}
+	return [
+		[
+			site.name(site.field(0, Field.property, left)),
+			site.type(right) === NodeType.Identifier ? site.name(right) : null,
+			site.start(left)
+		]
+	];
+};
+
 /**
  * @typedef {object} Import
  * @property {string} filename the absolute path of the file required
@@ -533,13 +589,14 @@ const literalOf = (site, node) => {
  * @param {JavascriptPath} site the path
  * @param {number} declarator a variable declarator
  * @param {string} filename the absolute path of the file it is in
- * @returns {Import | null} what it imports, when it is `{ a, b: c } = require("./file")`
+ * @returns {Import | null} what it imports, when it is `{ a, b: c } = require("./file")` or `x = require("./file")`
  */
 const importOf = (site, declarator, filename) => {
 	const id = site.field(0, Field.id, declarator);
 	const init = site.field(0, Field.init, declarator);
 	if (
-		site.type(id) !== NodeType.ObjectPattern ||
+		(site.type(id) !== NodeType.ObjectPattern &&
+			site.type(id) !== NodeType.Identifier) ||
 		init === 0 ||
 		site.type(init) !== NodeType.CallExpression ||
 		site.fieldCount(Field.arguments, init) !== 1
@@ -561,7 +618,13 @@ const importOf = (site, declarator, filename) => {
 	const base = path.resolve(path.dirname(filename), value);
 	/** @type {[string, string][]} */
 	const names = [];
-	const count = site.fieldCount(Field.properties, id);
+	if (site.type(id) === NodeType.Identifier) {
+		names.push([MODULE_EXPORT, site.name(id)]);
+	}
+	const count =
+		site.type(id) === NodeType.Identifier
+			? 0
+			: site.fieldCount(Field.properties, id);
 	for (let i = 0; i < count; i++) {
 		const property = site.field(i, Field.properties, id);
 		const key = site.field(0, Field.key, property);
@@ -581,39 +644,73 @@ const importOf = (site, declarator, filename) => {
 	};
 };
 
-// Files whose signatures are being read, so an import cycle reads each once.
-/** @type {Set<string>} */
-const reading = new Set();
+/**
+ * @returns {Facts} facts with nothing recorded
+ */
+const emptyFacts = () => ({
+	types: new Map(),
+	signatures: new Map(),
+	classes: new Map(),
+	parents: new Map(),
+	hosts: new Map(),
+	mutable: new Set(),
+	constants: new Map(),
+	origins: new Map()
+});
+
+/**
+ * What a required file gives its importers.
+ * @typedef {object} ModuleFacts
+ * @property {Facts} facts what the checker recorded on it, its own imports included
+ * @property {Map<string, string>} exports each top-level binding it exports, by exported name
+ */
+
+// The files being read, with what is recorded on each so far: an import cycle reads that.
+/** @type {Map<string, ModuleFacts>} */
+const reading = new Map();
+// Each file read, by path, while its source stays the same.
+/** @type {Map<string, { code: string, read: ModuleFacts }>} */
+const readFiles = new Map();
 
 /**
  * @param {string} filename a JavaScript file's absolute path
- * @returns {Map<string, Signature>} the signature of each function it declares at its top level, empty when it cannot be read
+ * @returns {ModuleFacts | null} what it declares and exports, `null` when it cannot be read
  */
-const signaturesOf = (filename) => {
-	/** @type {Facts} */
-	const facts = {
-		types: new Map(),
-		signatures: new Map(),
-		classes: new Map(),
-		parents: new Map(),
-		hosts: new Map(),
-		mutable: new Set()
-	};
-	if (reading.has(filename)) return facts.signatures;
+const moduleFactsOf = (filename) => {
+	const inCycle = reading.get(filename);
+	if (inCycle !== undefined) return inCycle;
 	/** @type {string} */
 	let code;
 	try {
 		code = fs.readFileSync(filename, "utf8");
 	} catch (_err) {
-		return facts.signatures;
+		return null;
 	}
-	reading.add(filename);
+	const known = readFiles.get(filename);
+	if (known !== undefined && known.code === code) return known.read;
+	/** @type {ModuleFacts} */
+	const read = { facts: emptyFacts(), exports: new Map() };
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.Program]: (site) => {
+				const count = site.fieldCount(Field.body, site.node);
+				for (let i = 0; i < count; i++) {
+					const entries = exportsOf(site, site.field(i, Field.body, site.node));
+					for (const [name, local] of entries || []) {
+						if (local !== null) read.exports.set(name, local);
+					}
+				}
+			}
+		})
+		.process(code, { sourceType: "script" });
+	reading.set(filename, read);
 	try {
-		checkNumbers(code, filename, facts);
+		checkNumbers(code, filename, read.facts);
 	} finally {
 		reading.delete(filename);
 	}
-	return facts.signatures;
+	readFiles.set(filename, { code, read });
+	return read;
 };
 
 /**
@@ -624,6 +721,8 @@ const signaturesOf = (filename) => {
  * @property {Map<string, string>} parents each class that extends another, with the class it extends
  * @property {Map<string, Map<string, HostMember>>} hosts each object type a host passes in, a `@typedef {object}`, with each property code reads, by type name
  * @property {Set<string>} mutable each binding declared `@mut`, by its `start:end` range
+ * @property {Map<string, string | null>} constants each top-level constant's type by name, an enum member's as `Enum.member`
+ * @property {Map<string, { filename: string, name: string }>} origins each name another file declares, with that file and the name it has there
  */
 
 /**
@@ -697,6 +796,11 @@ const checkNumbers = (code, filename, facts) => {
 	const parents = facts ? facts.parents : new Map();
 	/** @type {Map<string, Map<string, HostMember>>} */
 	const hosts = facts ? facts.hosts : new Map();
+	// Each top-level `const`, which every function sees; only a literal has a type.
+	/** @type {Map<string, string | null>} */
+	const constants = facts ? facts.constants : new Map();
+	/** @type {Map<string, { filename: string, name: string }>} */
+	const origins = facts ? facts.origins : new Map();
 	// Each `@typedef {object}`'s properties as written: an object a host passes in.
 	/** @type {Map<string, Map<string, string>>} */
 	const hostTypes = new Map();
@@ -737,6 +841,86 @@ const checkNumbers = (code, filename, facts) => {
 			}
 		})
 		.process(code, { sourceType: "script" });
+
+	// What other files give, before any JSDoc type is read: one may name an imported class.
+	/** @type {Import[]} */
+	const imports = [];
+	// Those in functions too: a late `require` names what the file exports, as one at the top does.
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.VariableDeclaration]: (site) => {
+				const declarators = site.fieldCount(Field.declarations, site.node);
+				for (let j = 0; j < declarators; j++) {
+					const imported = importOf(
+						site,
+						site.field(j, Field.declarations, site.node),
+						filename
+					);
+					if (imported !== null) imports.push(imported);
+				}
+			}
+		})
+		.process(code, { sourceType: "script" });
+	for (const imported of imports) {
+		const theirs = moduleFactsOf(imported.filename);
+		if (theirs === null) continue;
+		/**
+		 * @param {string} name a name the required file declares, or one it imports
+		 * @returns {{ filename: string, name: string }} the file that declares it, and its name there
+		 */
+		const originOf = (name) =>
+			theirs.facts.origins.get(name) || {
+				filename: imported.filename,
+				name
+			};
+		for (const [exported, local] of imported.names) {
+			const name = theirs.exports.get(exported);
+			if (name === undefined) continue;
+			if (theirs.facts.classes.has(name)) {
+				// A class keeps its name: types name it, and class names are unique in `lib/`.
+				if (local !== name) continue;
+				for (const [className, fields] of theirs.facts.classes) {
+					if (classes.has(className)) continue;
+					classes.set(className, new Map(fields));
+					origins.set(className, originOf(className));
+					const parent = theirs.facts.parents.get(className);
+					if (parent !== undefined) parents.set(className, parent);
+				}
+				for (const [key, signature] of theirs.facts.signatures) {
+					const dot = key.indexOf(".");
+					if (
+						dot > 0 &&
+						theirs.facts.classes.has(key.slice(0, dot)) &&
+						!signatures.has(key)
+					) {
+						signatures.set(key, signature);
+					}
+				}
+				for (const [typeName, members] of theirs.facts.hosts) {
+					if (!hosts.has(typeName)) hosts.set(typeName, members);
+				}
+				continue;
+			}
+			const signature = theirs.facts.signatures.get(name);
+			if (signature !== undefined) {
+				signatures.set(local, signature);
+				origins.set(local, originOf(name));
+				continue;
+			}
+			if (!theirs.facts.constants.has(name)) continue;
+			constants.set(
+				local,
+				/** @type {string | null} */ (theirs.facts.constants.get(name))
+			);
+			// An enum's members, `Enum.member`, come with it.
+			for (const [key, type] of theirs.facts.constants) {
+				if (key.startsWith(`${name}.`)) {
+					constants.set(local + key.slice(name.length), type);
+				}
+			}
+			origins.set(local, originOf(name));
+		}
+	}
 
 	/**
 	 * @param {string | null} type a type
@@ -1050,9 +1234,6 @@ const checkNumbers = (code, filename, facts) => {
 		signatures.set(name, signature);
 	});
 
-	// Each top-level `const`, which every function sees; only a literal has a type.
-	/** @type {Map<string, string | null>} */
-	const constants = new Map();
 	/**
 	 * @param {JavascriptPath} site the path
 	 * @param {number[]} items literals
@@ -1210,8 +1391,6 @@ const checkNumbers = (code, filename, facts) => {
 		return true;
 	};
 
-	/** @type {Import[]} */
-	const imports = [];
 	new JavascriptSourceProcessor()
 		.use({
 			[NodeType.Program]: (site) => {
@@ -1236,11 +1415,7 @@ const checkNumbers = (code, filename, facts) => {
 					const declarators = site.fieldCount(Field.declarations, statement);
 					for (let j = 0; j < declarators; j++) {
 						const declarator = site.field(j, Field.declarations, statement);
-						const imported = importOf(site, declarator, filename);
-						if (imported !== null) {
-							imports.push(imported);
-							continue;
-						}
+						if (importOf(site, declarator, filename) !== null) continue;
 						const id = site.field(0, Field.id, declarator);
 						const init = site.field(0, Field.init, declarator);
 						if (site.type(id) !== NodeType.Identifier) continue;
@@ -1319,14 +1494,6 @@ const checkNumbers = (code, filename, facts) => {
 		return own;
 	};
 	for (const className of classes.keys()) fieldsOf(className);
-	// After the walk: reading another file parses it, which a walk cannot.
-	for (const imported of imports) {
-		const theirs = signaturesOf(imported.filename);
-		for (const [name, local] of imported.names) {
-			const signature = theirs.get(name);
-			if (signature !== undefined) signatures.set(local, signature);
-		}
-	}
 
 	/**
 	 * Checks a function's body, or the module's top-level code as a function of nothing.
@@ -2239,11 +2406,14 @@ const checkSubset = (code, filename, facts) => {
 
 module.exports = {
 	ARRAY_ELEMENTS,
+	MODULE_EXPORT,
 	RULES,
 	STRING_METHODS,
 	checkNumbers,
 	checkSubset,
 	declarationTypes,
+	emptyFacts,
+	exportsOf,
 	importOf,
 	listElement,
 	mapTypes,
