@@ -161,16 +161,16 @@ const fetchPage = async (port) => {
 
 /**
  * @param {"build" | "serve"} command the webpack-cli command
+ * @param {"production" | "development"} mode the build's mode, passed as `--mode`
  * @returns {() => Promise<void>} a scenario running it in this process
  */
-const cli = (command) => async () => {
+const cli = (command, mode) => async () => {
 	const context = fs.mkdtempSync(path.join(os.tmpdir(), "webpack-loading-"));
 	writeProject(context);
 	const config = path.join(context, "webpack.config.js");
 	fs.writeFileSync(
 		config,
 		`module.exports = ${JSON.stringify({
-			mode: "development",
 			context,
 			entry: "./index.html",
 			output: { path: path.join(context, "dist") },
@@ -203,7 +203,15 @@ const cli = (command) => async () => {
 		return compiler;
 	};
 	try {
-		await instance.run(["node", "webpack", command, "--config", config]);
+		await instance.run([
+			"node",
+			"webpack",
+			command,
+			"--config",
+			config,
+			"--mode",
+			mode
+		]);
 		await finished;
 	} finally {
 		fs.rmSync(context, { recursive: true, force: true });
@@ -310,9 +318,10 @@ const SCENARIOS = {
 	"development build": build("development", false),
 	"production build": build("production", false),
 	"watch with HMR, one rebuild": build("development", true),
-	"webpack-cli build": cli("build"),
+	"webpack-cli development build": cli("build", "development"),
+	"webpack-cli production build": cli("build", "production"),
 	"webpack-dev-server": devServer,
-	"webpack-cli serve": cli("serve")
+	"webpack-cli serve": cli("serve", "development")
 };
 
 /**
