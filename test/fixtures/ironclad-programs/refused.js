@@ -202,6 +202,35 @@ function regexpExec(text) {
 	return LOWER.source.length;
 }
 
+/**
+ * @param {i32} n a number
+ * @returns {i32} what a `catch` gives
+ */
+function caught(n) {
+	try {
+		return n;
+	} catch {
+		return 0;
+	}
+}
+
+/**
+ * @param {i32} n a number
+ * @returns {i32} what leaving a `try` by `break` gives
+ */
+function brokenOut(n) {
+	let total = 0;
+	for (let i = 0; i < n; i++) {
+		try {
+			if (i > 2) break;
+			total += i;
+		} finally {
+			total += 10;
+		}
+	}
+	return total;
+}
+
 module.exports.wrong = 1;
 
 module.exports = {

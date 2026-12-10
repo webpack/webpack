@@ -187,7 +187,9 @@ heap, and never freed. `strings.js`, written in this subset over `memory.js`
 and `heap.js`, does the work.
 
 The subset has `+` between strings, `===` and `!==`, `length`, `charCodeAt`,
-`slice`, `indexOf` and `startsWith`, and `switch` on string literals. `+` between a string
+`slice`, `indexOf`, `startsWith`, `includes` and `toLowerCase`, and `switch`
+on string literals. `toLowerCase` lowercases ASCII; a unit past ASCII stops the
+program, where Node.js maps it by Unicode's tables. `+` between a string
 and a number is `mixed-types`: convert explicitly. A class field may hold a
 string: it keeps one reference, released when the field is written or its
 instance freed. An exported function may take and return strings: `instantiate`
@@ -370,7 +372,10 @@ releases nothing, as Rust's `panic=abort`.
 
 Allowed: `function` declarations, `const` and `let`, `if`, `while`, `do…while`,
 `for`, `for…of`, `switch`, `break`, `continue` (labels too), `return`, `throw`,
-`try`.
+`try`. A compiled `try` has a `finally` and no `catch` yet: a trap cannot be
+caught, so the `finally` runs on a `return`, after the return's value is
+computed, and when the block falls through; leaving it by `break` or
+`continue` is refused for now.
 
 | Id             | Rule                             | Instead                                | Rust                         |
 | -------------- | -------------------------------- | -------------------------------------- | ---------------------------- |
