@@ -4745,10 +4745,10 @@ eslint-config-prettier@^10.1.8:
   resolved "https://registry.yarnpkg.com/eslint-config-prettier/-/eslint-config-prettier-10.1.8.tgz#15734ce4af8c2778cc32f0b01b37b0b5cd1ecb97"
   integrity sha512-82GZUjRS0p/jganf6q1rEO25VSoHH0hKPCTrgillPjdI/3bgBhAE1QzHrHTizjpRvy6pGAvKjDJtk2pF9NDq8w==
 
-eslint-config-webpack@^5.1.1:
-  version "5.1.1"
-  resolved "https://registry.yarnpkg.com/eslint-config-webpack/-/eslint-config-webpack-5.1.1.tgz#42c2dedf687d28c95cabf8dccf783a0104bd402c"
-  integrity sha512-yb3k2pLnDZeB5DLc+yLFw2K6o9JsiXM+6Qz01Lhfl9kAotj+wSS9Ga/isJ+Iv8FalLH0L5qjAIweiy8w03PUmQ==
+eslint-config-webpack@^5.3.0:
+  version "5.3.0"
+  resolved "https://registry.yarnpkg.com/eslint-config-webpack/-/eslint-config-webpack-5.3.0.tgz#9b258b43f0a36842cf864bacf7997c9486702a92"
+  integrity sha512-DgghbddXQ8VcYLWPPdfGMapE+PDKFQM76JegjBYvGca5dRpz//gUUsM5CSg2rxHgUaDf0Hn+d9giBstDZxZxBg==
   dependencies:
     "@eslint-community/eslint-utils" "^4.10.1"
     "@eslint-community/regexpp" "^4.12.2"
@@ -4758,6 +4758,7 @@ eslint-config-webpack@^5.1.1:
     "@eslint/markdown" "^9.0.0"
     "@stylistic/eslint-plugin" "^6.0.1"
     detect-indent "^7.0.2"
+    enhanced-resolve "^5.27.2"
     eslint-config-prettier "^10.1.8"
     eslint-node-test "^1.0.1"
     eslint-plugin-import-x "^4.18.1"
