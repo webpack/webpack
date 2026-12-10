@@ -46,10 +46,13 @@
 - [Quick start](#quick-start)
 - [Notes for AI coding agents](#notes-for-ai-coding-agents)
 - [Features](#features)
-  - [Built in, no loader needed](#built-in-no-loader-needed)
-  - [Bundling and optimization](#bundling-and-optimization)
-  - [Development experience](#development-experience)
-  - [Targets and output formats](#targets-and-output-formats)
+  - [Languages and file types](#languages-and-file-types)
+  - [Module syntax](#module-syntax)
+  - [Optimization](#optimization)
+  - [Output](#output)
+  - [Targets](#targets)
+  - [Development](#development)
+  - [Build analysis](#build-analysis)
   - [HTML pages](#html-pages)
   - [Experiments](#experiments)
 - [Examples](#examples)
@@ -81,6 +84,7 @@
 - **Production ready by default**: tree shaking, scope hoisting, code splitting, content hashes and built-in minifiers for JavaScript, CSS, HTML and SVG.
 - **Runs everywhere**: targets for browsers, web workers, Node.js, Electron, NW.js, Deno, Bun and a `universal` target for all of them.
 - **Fast rebuilds**: persistent filesystem cache, lazy compilation, hot module replacement and worker threads for heavy work.
+- **Explains your build**: hints for duplicate packages, circular dependencies, unused modules and size limits.
 - **Extensible**: almost every feature is a plugin on the same [plugin interface](https://webpack.js.org/plugins/) you can use.
 
 ## Install
@@ -156,45 +160,66 @@ Read this before you change a webpack configuration:
 
 ## Features
 
-### Built in, no loader needed
+Every feature in one place, grouped by what it does. "Always on" needs no configuration.
 
-| Feature                                                                                                                     | How to enable                                                                                                                                                                      |
+### Languages and file types
+
+| Feature                                                                                                                     | How to use                                                                                                                                                                         |
 | :-------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| JavaScript: ESM, CommonJS, AMD, `import()`, top-level `await` and workers                                                   | Always on                                                                                                                                                                          |
-| Worklets (`addModule()` entries)                                                                                            | `module.parser.javascript.worklet: true`                                                                                                                                           |
-| JSON                                                                                                                        | Always on                                                                                                                                                                          |
-| [Assets](https://webpack.js.org/guides/asset-modules/): images, fonts, any file                                             | `type: "asset"` in a rule, or `new URL("./file.png", import.meta.url)`                                                                                                             |
+| JavaScript and JSON                                                                                                         | Always on                                                                                                                                                                          |
+| [Assets](https://webpack.js.org/guides/asset-modules/): images, fonts, any file                                             | `type: "asset"`, `"asset/resource"`, `"asset/inline"` or `"asset/source"` in a rule, or `new URL("./file.png", import.meta.url)`                                                   |
 | TypeScript type annotations in `.ts`, `.mts` and `.cts` files (`.tsx` and non-erasable syntax such as `enum` need a loader) | On by default unless a rule for `.ts`, `.mts` or `.cts` files sets a `type`, or a loader without `enforce` (`experiments.typescript`)                                              |
 | [CSS and CSS Modules](https://webpack.js.org/guides/native-css/#whats-built-in)                                             | On by default unless a rule for `.css` files sets a `type`, or a loader without `enforce` (`experiments.css`)                                                                      |
 | [HTML entries and pages](https://webpack.js.org/guides/native-html/#whats-built-in)                                         | On by default unless a rule for `.html` files sets a `type`, or a loader without `enforce` (`experiments.html`)                                                                    |
 | WebAssembly as ES modules                                                                                                   | On by default unless a rule for `.wasm` files sets a `type`, or a loader without `enforce` (`experiments.asyncWebAssembly`); `import source` also needs `experiments.sourceImport` |
 | `.env` files                                                                                                                | `dotenv: true` exposes variables prefixed with `WEBPACK_`; change it with `dotenv.prefix`                                                                                          |
-| Minification of JavaScript, and of the CSS and HTML webpack handles without a loader                                        | `optimization.minimize`, on in `production` mode                                                                                                                                   |
-| Minification of SVG, XML and JSON                                                                                           | `optimization.minimizeOptions.xml: {}` and `optimization.minimizeOptions.json: true`, with `optimization.minimize` on                                                              |
-| Build progress in the terminal                                                                                              | `infrastructureLogging.progress`                                                                                                                                                   |
+| `data:` and `file:` URLs in imports                                                                                         | Always on                                                                                                                                                                          |
 
 Preprocessors such as Sass, Less, Stylus and PostCSS keep their [loaders](#loaders).
 
-### Bundling and optimization
+### Module syntax
 
-- **[Code splitting](https://webpack.js.org/guides/code-splitting/)**: split by entry, by `import()` or by shared dependencies with `optimization.splitChunks`, and load chunks on demand.
-- **[Tree shaking](https://webpack.js.org/guides/tree-shaking/)**: drop unused exports across ES modules and pure CommonJS modules, guided by `sideEffects`.
-- **Scope hoisting**: concatenate modules into one scope for smaller, faster code.
-- **[Long-term caching](https://webpack.js.org/guides/caching/)**: deterministic module and chunk ids with `[contenthash]` file names.
-- **Built-in minifiers**: webpack minifies JavaScript with its own minifier; CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each one with `optimization.minimizeOptions`.
-- **Inlining**: inline small chunks into HTML with `output.html.inline` or a `webpackInline` magic comment.
-- **Resource hints**: `webpackPrefetch` and `webpackPreload` magic comments emit `prefetch` and `preload` hints.
+| Feature                                                                                                                                                                                                  | How to use                               |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------- |
+| [ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), [CommonJS](https://wiki.commonjs.org/) and [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD), mixed in one project | Always on                                |
+| Top-level `await`                                                                                                                                                                                        | Always on in ES modules                  |
+| `import()` with magic comments: `webpackChunkName`, `webpackPrefetch`, `webpackPreload`, `webpackInline`                                                                                                 | Always on                                |
+| `import.meta.glob("./pages/*.js")`: import every file a pattern matches                                                                                                                                  | Always on                                |
+| `import.meta.env`: `MODE`, `DEV`, `PROD`, `SSR` and `BASE_URL`                                                                                                                                           | Always on                                |
+| `require.context()`                                                                                                                                                                                      | Always on                                |
+| Web workers: `new Worker(new URL("./worker.js", import.meta.url))`                                                                                                                                       | Always on                                |
+| Worklets: `addModule(new URL("./worklet.js", import.meta.url))`                                                                                                                                          | `module.parser.javascript.worklet: true` |
+| Compile-time constants and globals                                                                                                                                                                       | `DefinePlugin`, `ProvidePlugin`          |
 
-### Development experience
+### Optimization
 
-- **[Hot module replacement](https://webpack.js.org/guides/hot-module-replacement/)** for JavaScript, CSS and HTML; an HTML update patches the page's `<head>` and `<body>` in place.
-- **[Persistent caching](https://webpack.js.org/configuration/cache/)**: `cache: { type: "filesystem" }` reuses work across runs.
-- **[Lazy compilation](https://webpack.js.org/configuration/experiments/#experimentslazycompilation)**: build entries and `import()` targets only when the app requests them.
-- **[Source maps](https://webpack.js.org/configuration/devtool/)** through every built-in transform, minifiers included.
-- **Typed configuration**: `defineConfig` gives editor completion in `webpack.config.js`.
-- **Helpful diagnostics**: hints for source maps, assets, bailouts and Module Federation.
+| Feature                                                                                                           | How to use                                                                                                            |
+| :---------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+| [Code splitting](https://webpack.js.org/guides/code-splitting/) by entry, by `import()` or by shared dependencies | `import()` and `optimization.splitChunks`                                                                             |
+| [Tree shaking](https://webpack.js.org/guides/tree-shaking/) across ES modules and pure CommonJS modules           | On in `production` mode, guided by `sideEffects` in `package.json`                                                    |
+| Scope hoisting: concatenate modules into one scope                                                                | On in `production` mode (`optimization.concatenateModules`)                                                           |
+| [Long-term caching](https://webpack.js.org/guides/caching/): deterministic ids and content hashes                 | `[contenthash]` in file names                                                                                         |
+| Minification of JavaScript, and of the CSS and HTML webpack handles without a loader                              | `optimization.minimize`, on in `production` mode                                                                      |
+| Minification of SVG, XML and JSON                                                                                 | `optimization.minimizeOptions.xml: {}` and `optimization.minimizeOptions.json: true`, with `optimization.minimize` on |
+| Inline chunks into HTML                                                                                           | `output.html.inline` or a `webpackInline` magic comment                                                               |
+| `prefetch` and `preload` resource hints                                                                           | `webpackPrefetch` and `webpackPreload` magic comments                                                                 |
 
-### Targets and output formats
+The CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each minifier with `optimization.minimizeOptions`.
+
+### Output
+
+| Feature                                                                                                       | How to use                                                                     |
+| :------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------- |
+| HTML pages with injected chunks                                                                               | An `.html` entry, or `output.html` ([details](#html-pages))                    |
+| Libraries as ES modules, CommonJS, UMD, AMD, SystemJS and more                                                | [`output.library`](https://webpack.js.org/configuration/output/#outputlibrary) |
+| [Module Federation](https://webpack.js.org/concepts/module-federation/): share code between builds at runtime | `ModuleFederationPlugin`                                                       |
+| Server-side rendering with collected CSS                                                                      | `SSRManifestPlugin`                                                            |
+| Copy static files                                                                                             | `output.copy`                                                                  |
+| Clean the output directory                                                                                    | `output.clean: true`                                                           |
+| A manifest of emitted assets                                                                                  | `ManifestPlugin`                                                               |
+| Externals for installed packages                                                                              | `externalsPresets.nodeModules`                                                 |
+
+### Targets
 
 | Target                                       | Output                                                                 |
 | :------------------------------------------- | :--------------------------------------------------------------------- |
@@ -205,7 +230,25 @@ Preprocessors such as Sass, Less, Stylus and PostCSS keep their [loaders](#loade
 | `bun`, `bun1`, …                             | ES modules with `bun:*` and Node.js built-ins                          |
 | `universal`                                  | One ES module build for browsers, workers, Node.js, Electron and NW.js |
 
-Build libraries as ES modules, CommonJS, UMD, AMD, SystemJS and more with [`output.library`](https://webpack.js.org/configuration/output/#outputlibrary). Share code between independent builds at runtime with [Module Federation](https://webpack.js.org/concepts/module-federation/). Render on the server and collect its CSS with `SSRManifestPlugin`.
+### Development
+
+| Feature                                                                                                                                                | How to use                                                                           |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| [Hot module replacement](https://webpack.js.org/guides/hot-module-replacement/) for JavaScript, CSS and HTML; an HTML update patches the page in place | [webpack-dev-server](https://github.com/webpack/webpack-dev-server) with `hot: true` |
+| [Persistent caching](https://webpack.js.org/configuration/cache/) across runs                                                                          | `cache: { type: "filesystem" }`                                                      |
+| [Lazy compilation](https://webpack.js.org/configuration/experiments/#experimentslazycompilation) of entries and `import()` targets                     | `experiments.lazyCompilation`                                                        |
+| [Source maps](https://webpack.js.org/configuration/devtool/) through every built-in transform, minifiers included                                      | `devtool`                                                                            |
+| Build progress in the terminal                                                                                                                         | `infrastructureLogging.progress`                                                     |
+| Typed configuration                                                                                                                                    | `defineConfig` in `webpack.config.js`                                                |
+| `tsconfig.json` paths                                                                                                                                  | `resolve.tsconfig`                                                                   |
+
+### Build analysis
+
+| Feature                                                                                                                                                  | How to use                                                                                |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
+| Asset and entrypoint size limits                                                                                                                         | `performance.hints`, on in `production` mode                                              |
+| Hints for duplicate packages, circular dependencies, unused modules, large modules, missing `sideEffects`, scope hoisting bailouts, source maps and more | `performance.all: true`, with `performance.hints` on                                      |
+| Detailed build statistics                                                                                                                                | `stats` and [webpack-bundle-analyzer](https://github.com/webpack/webpack-bundle-analyzer) |
 
 ### HTML pages
 
@@ -227,6 +270,7 @@ module.exports = {
 - `output.html` generates one page per entry and injects its JavaScript and CSS chunks, `dependOn` chunks included.
 - `title`, `meta`, `base`, `favicon` and `manifest` fill the `<head>`, with hashed icons and a web app manifest.
 - `csp` adds a Content-Security-Policy `<meta>` with hashes of the inline content and an optional nonce.
+- `integrity` adds Subresource Integrity hashes to the injected `<script>` and `<link>` tags.
 - `inject` and `inline` choose where chunk tags go and which chunks go inline.
 - Scripts, styles, images, `srcset`, `<iframe srcdoc>`, linked pages and manifest icons in the HTML are resolved and bundled.
 - `<style module>` and linked CSS Modules scope the page's `class` and `id` names.
