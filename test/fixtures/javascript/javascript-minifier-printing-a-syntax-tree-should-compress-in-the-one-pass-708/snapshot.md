@@ -33,5 +33,5 @@ function f(){for(;;){if(xx)continue;yy();zz()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"source":"a.js"}: code
 
 ```
-function f(){for(;;)if(!xx)yy(),zz()}
+function f(){for(;;)xx||(yy(),zz())}
 ```
