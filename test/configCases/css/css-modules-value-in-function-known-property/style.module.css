@@ -50,6 +50,10 @@
 	grid-template-columns: repeat(count, 1fr);
 }
 
+.if-style-query {
+	animation: if(style(--tracks: [token]): fade 1s; else: fade 2s);
+}
+
 .style-query-target {
 	animation: fade 1s;
 }

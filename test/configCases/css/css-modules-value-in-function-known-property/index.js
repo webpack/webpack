@@ -83,3 +83,9 @@ it("should substitute a @value in a [...] block of a later at-rule", () => {
 		"@container style(--value-in-function-style_module_css-tracks: [query-token])"
 	);
 });
+
+it("should substitute a @value in a [...] block of a non-grid known property", () => {
+	expect(css).toContain(
+		"animation: if(style(--value-in-function-style_module_css-tracks: [query-token]): fade 1s; else: fade 2s);"
+	);
+});
