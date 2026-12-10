@@ -27,7 +27,7 @@ Document[0,509]
       attributes[5]: Attribute[477,500] name="style" value="stroke: #ff0000" name[477,482] value[484,499]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST g e:label CDATA #FIXED "kept"><!ATTLIST g style CDATA #FIXED "fill: #ff0000"><!ATTLIST path d CDATA #FIXED "M000.00 000.00L001.00 002.00"><!ATTLIST rect fill CDATA #FIXED "#ff0000">]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><g e:label="kept" e:unused="drop" style="fill: #ff0000"><path d="M000.00 000.00L001.00 002.00"/></g><rect fill="#ff0000" x="001.00" y="002.00" width="003.00" height="004.00" style="stroke: #ff0000"/></svg>

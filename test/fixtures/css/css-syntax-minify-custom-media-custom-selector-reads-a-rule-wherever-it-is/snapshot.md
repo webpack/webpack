@@ -29,6 +29,18 @@ Stylesheet[0,59]
         value[2]: Number[56,57] value=1 integer value[56,57]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (--m) {
+a {
+color: red;
+}
+}@layer x {
+@custom-media --m (a:1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

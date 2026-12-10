@@ -17,6 +17,15 @@ Stylesheet[0,51]
       value: Ident[44,48] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rebeccapurple;
+background-color: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,7 +24,21 @@ Program[0,35] sourceType="module"
               argument: Identifier[32,33] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ !!x === !y ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x,y,g){return[!!x===!y]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(x,y,g){return[!!x===!y]}

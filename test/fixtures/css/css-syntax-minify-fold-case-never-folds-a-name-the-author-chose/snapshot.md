@@ -31,7 +31,29 @@ Stylesheet[0,98]
       value: Ident[93,97] value="Foot"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes Spin {
+0% {
+opacity: 0;
+}
+}.a {
+--Foo: 1;
+color: var(--Foo);
+animation-name: Spin;
+}#Abc {
+grid-area: Foot;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes Spin{0%{opacity:0}}.a{--Foo:1;color:var(--Foo);animation-name:Spin}#Abc{grid-area:Foot}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
 
 ```
 @keyframes Spin{0%{opacity:0}}.a{--Foo:1;color:var(--Foo);animation-name:Spin}#Abc{grid-area:Foot}

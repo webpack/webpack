@@ -26,7 +26,27 @@ Stylesheet[0,54]
       value: Number[52,53] value=2 integer value[52,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+x: 1;
+}@starting-style {
+y: 2;
+}.a {
+x: 1;
+}@starting-style {
+y: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@starting-style{y:2}.a{x:1}@starting-style{y:2}
+```
+
+## prints {"environment":{"browsers":["ie 9"]},"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
 @starting-style{y:2}.a{x:1}@starting-style{y:2}

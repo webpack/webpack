@@ -17,6 +17,15 @@ Stylesheet[0,40]
       value: Dimension[33,37] name="px" value=10 integer name[35,37] value[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+div {
+column-gap: 20px;
+row-gap: 10px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

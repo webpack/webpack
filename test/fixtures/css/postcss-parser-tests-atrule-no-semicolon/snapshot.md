@@ -19,6 +19,14 @@ Stylesheet[0,43]
     prelude[2]: Whitespace[42,43] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+@content;
+}@charset "UTF-8";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

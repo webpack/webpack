@@ -31,6 +31,18 @@ Program[0,147] sourceType="module"
                     body: BlockStatement[115,124]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var yuyushiki = 42;
+(class {
+[yuyushiki]() {}
+[yuyushiki + 40]() {}
+});
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

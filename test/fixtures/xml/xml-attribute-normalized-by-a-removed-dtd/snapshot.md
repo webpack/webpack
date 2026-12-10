@@ -13,7 +13,7 @@ Document[0,63]
     attributes: Attribute[50,60] name="a" value="1 2" name[50,51] value[53,59]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE d [<!ATTLIST d a NMTOKENS #IMPLIED>]><d a=" 1  2 "/>

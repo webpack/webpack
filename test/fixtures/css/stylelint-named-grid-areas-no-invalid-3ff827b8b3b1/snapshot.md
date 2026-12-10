@@ -17,6 +17,14 @@ Stylesheet[0,43]
       value[2]: String[33,40] value="b b a" value[34,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-areas: "a a a" "b b a";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

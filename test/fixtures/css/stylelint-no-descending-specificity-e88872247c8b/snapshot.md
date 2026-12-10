@@ -40,6 +40,26 @@ Stylesheet[0,157]
           value: Ident[138,147] value="underline"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+nav {
+a {
+color: green;
+&:hover {
+background-color: #ccc;
+}
+}
+}aside {
+a {
+color: blue;
+&:hover {
+text-decoration: underline;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

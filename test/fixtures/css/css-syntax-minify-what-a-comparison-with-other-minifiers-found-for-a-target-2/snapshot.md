@@ -31,7 +31,29 @@ Stylesheet[0,65]
         value: Number[61,63] value=0.8 value[61,63]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer x {
+@supports (x:y) {
+.s {
+color: blue;
+}
+}
+.s {
+color: red;
+opacity: .8;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer x{@supports(x:y){.s{color:blue}}.s{color:red;opacity:.8}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @layer x{@supports(x:y){.s{color:blue}}.s{color:red;opacity:.8}}

@@ -17,7 +17,21 @@ Stylesheet[0,24]
       value: Number[22,23] value=0 integer value[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@char\73 et "x";a {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@char\73 et "x";a{top:0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
 
 ```
 @char\73 et "x";a{top:0}

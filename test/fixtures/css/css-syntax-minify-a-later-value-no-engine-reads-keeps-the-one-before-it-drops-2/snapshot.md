@@ -26,6 +26,15 @@ Stylesheet[0,97]
         value[6]: Ident[91,95] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(red,blue);
+background-image: linear-gradient(to right,red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

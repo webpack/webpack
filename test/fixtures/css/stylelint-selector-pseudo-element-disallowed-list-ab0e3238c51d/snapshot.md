@@ -29,3 +29,10 @@ Stylesheet[15,82]
     prelude[17]: Ident[73,79] value="before"
     prelude[18]: Whitespace[79,80] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a::before, a::before, a::before {
+}
+```

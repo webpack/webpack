@@ -33,7 +33,32 @@ Stylesheet[0,38]
         value: Number[35,36] value=2 integer value[35,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer x {
+.a {
+x: 1;
+}
+.b {
+y: 2;
+}
+.a {
+x: 1;
+}
+.b {
+y: 2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer x{.a{x:1}.b{y:2}}
+```
+
+## prints {"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
 @layer x{.a{x:1}.b{y:2}}

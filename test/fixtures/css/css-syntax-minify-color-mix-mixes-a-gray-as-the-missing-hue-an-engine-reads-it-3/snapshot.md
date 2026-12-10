@@ -23,6 +23,14 @@ Stylesheet[0,43]
         value[8]: Hash[34,41] value="808080" name[35,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in hsl,#ff0 12%,#808080);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

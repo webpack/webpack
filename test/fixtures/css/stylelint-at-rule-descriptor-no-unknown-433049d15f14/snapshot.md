@@ -20,6 +20,16 @@ Stylesheet[0,75]
       value: Number[71,72] value=0 integer value[71,72]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+syntax: "<integer>";
+inherits: false;
+initial-value: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

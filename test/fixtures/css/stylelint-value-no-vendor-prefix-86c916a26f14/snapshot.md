@@ -18,6 +18,15 @@ Stylesheet[0,44]
       value: Ident[29,41] value="-webkit-flex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+color: pink;
+display: -webkit-flex;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,16 @@ Program[0,39] sourceType="module"
       body[2]: BlockStatement[35,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+yield /re/g;
+yield;
+{}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

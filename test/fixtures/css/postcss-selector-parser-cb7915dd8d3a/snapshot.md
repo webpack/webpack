@@ -21,6 +21,14 @@ Stylesheet[0,67]
       value: Ident[63,66] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[data-weird-foo=foo\=weird][data-weird-bar=bar\3d weird] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

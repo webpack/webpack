@@ -17,14 +17,14 @@ Document[0,5]
 warning[0,0]:unexpected-null-character
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<a/>
-```
-
 ## parses {"entry":"tokenizeXml","pos":1}: tokens
 
 ```
 open[1,5|2,3|3,4]/ end=5
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<a/>
 ```

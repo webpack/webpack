@@ -41,6 +41,15 @@ Program[0,64] sourceType="module"
               right: Identifier[60,61] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+if (a !== b) return;
+h(a == b ? x : !0, a === b ? !1 : x, !(a == b));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

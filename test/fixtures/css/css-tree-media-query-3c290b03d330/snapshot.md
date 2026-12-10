@@ -15,3 +15,10 @@ Stylesheet[0,18]
       value[1]: Colon[11,12] value=":"
       value[2]: Dimension[12,15] name="px" value=2 integer name[13,15] value[12,13]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo:2px) {
+}
+```

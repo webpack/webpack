@@ -26,6 +26,16 @@ Program[0,54] sourceType="module"
             right: Literal[49,52] value="!" raw="\"!\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+f();
+var greeting = "hello";
+g(greeting + "!");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

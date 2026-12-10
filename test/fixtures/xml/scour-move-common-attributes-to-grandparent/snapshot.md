@@ -42,6 +42,20 @@ Document[0,368]
     childNodes[2]: Text[360,361] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+<g id="grampa" fill-opacity="0.4">
+  <g stroke-opacity="0.8">
+    <rect fill="#0F0" stroke="#0F0" stroke-width="5" width="100" height="300"/>
+    <rect fill="#0F0" width="200" height="100" />
+  </g>
+  <circle fill="#0F0" stroke="0F0" cx="50" cy="50" r="20" />
+</g>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -60,4 +74,18 @@ Document[0,368]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g fill-opacity=".4" id="grampa"><g fill="#0F0" stroke-opacity=".8"><rect stroke="#0F0" height="300" stroke-width="5" width="100"/><path d="M0 0h200v100H0z"/></g><circle fill="#0F0" stroke="0F0" cx="50" cy="50" r="20"/></g></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<g id="grampa" fill-opacity="0.4">
+  <g stroke-opacity="0.8">
+    <rect fill="#0F0" stroke="#0F0" stroke-width="5" width="100" height="300"/>
+    <rect fill="#0F0" width="200" height="100"/>
+  </g>
+  <circle fill="#0F0" stroke="0F0" cx="50" cy="50" r="20"/>
+</g>
+</svg>
 ```

@@ -14,7 +14,7 @@ Program[0,17] sourceType="script"
       arguments: Literal[8,15] value="8./a" raw="\"\\8./a\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid escape sequence (1:10)

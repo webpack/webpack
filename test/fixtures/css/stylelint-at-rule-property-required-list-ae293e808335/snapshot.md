@@ -19,6 +19,16 @@ Stylesheet[0,82]
         value: String[63,68] value="abc" value[64,67]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-display: auto;
+font-family: 'Arvo';
+src: url('abc');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

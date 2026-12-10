@@ -25,6 +25,13 @@ Program[0,54] sourceType="module"
       alternate: Literal[48,52] value=true raw="true"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+true ? async(() => {}) : true;
+true ? async(a) : true;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

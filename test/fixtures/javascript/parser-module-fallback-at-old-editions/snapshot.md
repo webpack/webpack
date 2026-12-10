@@ -16,12 +16,6 @@ undefined
 error[3,9]:illegal-return
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: 'return' outside of function (2:0)
-```
-
 ## parses {"entry":"parse","options":{"ecmaVersion":3,"sourceType":"auto"}}: estree
 
 ```
@@ -44,4 +38,10 @@ Program[0,13](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name="x"
 
 ```
 Program[0,13](body=[ExpressionStatement[0,2](expression=Identifier[0,1](name="x")),ReturnStatement[3,12](argument=Literal[10,11](value=1 raw="1"))] sourceType="script")
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: 'return' outside of function (2:0)
 ```

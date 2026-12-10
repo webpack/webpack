@@ -21,6 +21,14 @@ Stylesheet[0,35]
       value: Ident[31,34] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:is(input::-ms-expand) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

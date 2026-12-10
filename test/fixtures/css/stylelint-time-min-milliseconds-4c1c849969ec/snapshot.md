@@ -21,6 +21,14 @@ Stylesheet[0,45]
       value[6]: Dimension[37,42] name="ms" value=200 integer name[40,42] value[37,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: foo 0.8s ease-in-out 200ms;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

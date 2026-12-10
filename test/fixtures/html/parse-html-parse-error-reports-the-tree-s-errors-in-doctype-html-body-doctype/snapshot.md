@@ -20,6 +20,12 @@ Document[0,0]
 warning[21,36]:unexpected-doctype warning[36,42]:non-html-root warning[42,48]:unexpected-start-tag warning[48,58]:unexpected-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><body></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

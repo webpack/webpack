@@ -13,6 +13,13 @@ Stylesheet[0,14]
     prelude[1]: Ident[11,12] value="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

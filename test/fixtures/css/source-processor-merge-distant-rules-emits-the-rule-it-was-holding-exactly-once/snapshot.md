@@ -30,6 +30,20 @@ Stylesheet[0,50]
       value: Number[48,49] value=0 integer value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+}.b {
+margin: 0;
+}.c {
+color: red;
+}.d {
+margin: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

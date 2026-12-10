@@ -14,6 +14,14 @@ Stylesheet[0,19]
       value: Ident[13,18] value="cover"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+object-fit: cover;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ a{object-fit:cover}
 
 ```
 a{-o-object-fit:cover;object-fit:cover}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["opera 10.5"]}}: code
+
+```
+a{object-fit:cover}
 ```

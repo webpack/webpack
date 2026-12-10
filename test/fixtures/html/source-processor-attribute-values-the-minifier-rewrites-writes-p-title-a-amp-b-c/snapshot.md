@@ -22,6 +22,12 @@ Document[0,0]
 warning[16,17]:unexpected-character-in-unquoted-attribute-value warning[0,19]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p title=a&amp;b=c>t</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

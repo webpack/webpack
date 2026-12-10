@@ -17,6 +17,15 @@ Stylesheet[0,49]
       value: Ident[36,46] value="sans-serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-variant: small-caps;
+font: sans-serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

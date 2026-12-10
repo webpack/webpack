@@ -20,6 +20,15 @@ Stylesheet[0,55]
       value: Ident[50,54] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s linear;
+animation-timing-function: ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

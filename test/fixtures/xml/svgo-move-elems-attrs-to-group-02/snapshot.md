@@ -22,6 +22,17 @@ Document[0,89]
     childNodes[2]: Text[81,82] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg>
+  <g fill="red">
+    <rect fill="blue" />
+    <circle fill="blue" />
+  </g>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

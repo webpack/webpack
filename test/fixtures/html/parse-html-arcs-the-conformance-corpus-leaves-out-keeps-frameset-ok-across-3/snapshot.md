@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[12,22]:unexpected-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg>x</svg>

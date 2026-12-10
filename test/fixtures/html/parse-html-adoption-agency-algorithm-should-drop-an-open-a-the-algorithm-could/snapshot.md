@@ -24,7 +24,7 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[17,27]:unexpected-start-tag-implies-table-voodoo warning[17,27]:unexpected-start-tag-implies-end-tag warning[17,27]:adoption-agency-4.4 warning[27,27]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a href=1><table><a href=2></a></table></a>

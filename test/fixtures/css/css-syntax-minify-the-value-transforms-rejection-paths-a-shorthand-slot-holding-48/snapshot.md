@@ -18,6 +18,14 @@ Stylesheet[0,28]
       value[4]: Ident[22,27] value="cover"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: none 50%/cover;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

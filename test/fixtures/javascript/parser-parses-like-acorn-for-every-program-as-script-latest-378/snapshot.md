@@ -16,6 +16,13 @@ Program[0,23] sourceType="module"
       right: Literal[18,22] value="\u0000" raw="'\\0'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+x = "\0";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

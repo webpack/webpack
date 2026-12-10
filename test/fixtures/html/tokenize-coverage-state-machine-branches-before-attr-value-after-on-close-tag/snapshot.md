@@ -20,7 +20,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[11,12]:missing-attribute-value warning[3,12]:end-tag-with-attributes
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a></a>

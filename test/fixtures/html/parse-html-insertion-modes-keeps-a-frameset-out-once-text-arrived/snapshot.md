@@ -20,6 +20,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[7,8]:unexpected-null-character warning[7,8]:invalid-codepoint warning[9,19]:unexpected-start-tag warning[19,30]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<html>aa</html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

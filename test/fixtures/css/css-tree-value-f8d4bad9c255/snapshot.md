@@ -16,6 +16,14 @@ Stylesheet[0,11]
       value[2]: Number[6,10] value=-123 integer value[6,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: U+-123;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

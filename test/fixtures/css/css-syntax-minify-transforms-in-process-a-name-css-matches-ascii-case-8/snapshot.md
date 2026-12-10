@@ -16,6 +16,14 @@ Stylesheet[0,23]
       value: Ident[21,22] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+DIV linearGradient {
+a: b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,7 +18,7 @@ Document[0,139]
       attributes: Attribute[114,130] name="uwu:href" value="#long" name[114,122] value[124,129]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><path id="long" d="M1 1h1"/><use uwu:href="#long"/></svg>

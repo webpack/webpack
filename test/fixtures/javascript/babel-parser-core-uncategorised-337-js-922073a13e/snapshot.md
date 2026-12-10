@@ -17,6 +17,16 @@ Program[0,30] sourceType="module"
         expression: Literal[23,28] raw="/foo/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (a) {
+case 1:
+{}
+/foo/;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

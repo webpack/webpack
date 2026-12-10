@@ -16,6 +16,14 @@ Stylesheet[0,12]
       value[2]: Number[8,11] value=123 integer value[8,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: foo 123;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

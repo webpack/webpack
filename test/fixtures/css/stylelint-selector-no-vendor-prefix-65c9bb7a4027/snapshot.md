@@ -24,6 +24,14 @@ Stylesheet[0,60]
       value: Ident[53,57] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::-moz-placeholder, input::placeholder {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

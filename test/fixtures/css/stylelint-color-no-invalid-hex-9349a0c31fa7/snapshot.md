@@ -21,6 +21,14 @@ Stylesheet[0,40]
       value[6]: Hash[30,37] value="ababab" id name[31,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+something: #000, #fff1az, #ababab;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

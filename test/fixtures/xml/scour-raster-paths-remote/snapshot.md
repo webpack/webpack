@@ -39,6 +39,18 @@ Document[0,502]
     childNodes[2]: Text[495,496] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink= "http://www.w3.org/1999/xlink" width="170" height="270">
+ <g>
+  <text x="10" y="20">Files from internet</text>
+  <image x="10" y="30" width="150" height="50" xlink:href="http://raw.githubusercontent.com/scour-project/scour/master/unittests/raster.png"/>
+  <image x="10" y="90" width="150" height="50" xlink:href="https://raw.githubusercontent.com/scour-project/scour/master/unittests/raster.png"/>
+ </g>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -55,4 +67,16 @@ Document[0,502]
 
 ```
 <svg height="270" width="170" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><text x="10" y="20">Files from internet</text><image height="50" width="150" x="10" y="30" xlink:href="http://raw.githubusercontent.com/scour-project/scour/master/unittests/raster.png"/><image height="50" width="150" x="10" y="90" xlink:href="https://raw.githubusercontent.com/scour-project/scour/master/unittests/raster.png"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="170" height="270">
+ <g>
+  <text x="10" y="20">Files from internet</text>
+  <image x="10" y="30" width="150" height="50" xlink:href="http://raw.githubusercontent.com/scour-project/scour/master/unittests/raster.png"/>
+  <image x="10" y="90" width="150" height="50" xlink:href="https://raw.githubusercontent.com/scour-project/scour/master/unittests/raster.png"/>
+ </g>
+</svg>
 ```

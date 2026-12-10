@@ -29,7 +29,7 @@ Program[0,61] sourceType="module"
 warning[57,58]:module-export-undefined
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Export 'a' is not defined (1:57)

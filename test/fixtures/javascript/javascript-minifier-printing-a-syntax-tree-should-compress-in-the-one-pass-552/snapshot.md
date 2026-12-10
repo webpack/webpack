@@ -43,6 +43,16 @@ Program[0,99] sourceType="module"
                 body: ClassBody[95,97]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g(a) {
+(a, function() {
+h(this);
+})(), x = (a, function() {})(), new (a, function() {})(1), new (a, class {});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

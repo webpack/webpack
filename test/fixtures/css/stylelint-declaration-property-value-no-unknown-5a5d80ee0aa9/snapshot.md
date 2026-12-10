@@ -19,6 +19,16 @@ Stylesheet[0,37]
         value: Ident[25,32] value="unknown"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@media screen {
+top: unknown;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,14 @@ Program[0,58] sourceType="module"
             callee: Identifier[43,52] name="getReader"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+await using basic = getReader();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

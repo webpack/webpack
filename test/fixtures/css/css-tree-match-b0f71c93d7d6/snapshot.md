@@ -21,6 +21,14 @@ Stylesheet[0,25]
         value[6]: Percentage[20,23] value=70 integer value[20,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: clamp(50%, 60%, 70%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

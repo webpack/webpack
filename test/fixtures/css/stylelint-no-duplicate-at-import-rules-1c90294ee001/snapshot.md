@@ -43,6 +43,12 @@ Stylesheet[0,129]
     prelude[7]: Ident[126,128] value="tv"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("a.css") layer(base) supports(display: grid) screen, tv;@import url("a.css") layer(base) supports(display: grid) tv;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

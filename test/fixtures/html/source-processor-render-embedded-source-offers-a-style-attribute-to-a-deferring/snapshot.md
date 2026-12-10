@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,46]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="  color : #ff0000 ; margin : 0px  ">x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,4 +44,16 @@ css/block-contents:"  color : #ff0000 ; margin : 0px  "
 
 ```
 <p style=color:red;margin:0>x
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"decline","async":true}}: code
+
+```
+<p style="  color : #ff0000 ; margin : 0px  ">x
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="  color : #ff0000 ; margin : 0px  ">x
 ```

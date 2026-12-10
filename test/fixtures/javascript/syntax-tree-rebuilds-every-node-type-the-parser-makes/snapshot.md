@@ -317,7 +317,7 @@ Program[0,1051] sourceType="script"
           body: ReturnStatement[1037,1044]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (16:0)

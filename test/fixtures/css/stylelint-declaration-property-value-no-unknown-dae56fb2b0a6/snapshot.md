@@ -20,6 +20,14 @@ Stylesheet[0,29]
         value[4]: Number[24,25] value=2 integer value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: calc(10px / 2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -30,16 +30,16 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><input disabled=disabled><input type=text>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><input disabled><input type=text>
-```
-
-## prints {"mode":"beautify","fragmentContext":"div"}: code
-
-```
-<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><input disabled=disabled><input type=text>
 ```
 
 ## prints {"mode":"minify","fragmentContext":"div","mergeStyles":true,"removeRedundantAttributes":"all","renderEmbeddedSource":"builtin"}: code

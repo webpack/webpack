@@ -22,6 +22,16 @@ Stylesheet[0,50]
         value: Number[43,46] value=1.2 value[43,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen, print {
+body {
+line-height: 1.2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

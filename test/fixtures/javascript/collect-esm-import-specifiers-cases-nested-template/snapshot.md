@@ -23,6 +23,13 @@ Program[0,64] sourceType="module"
     source: Literal[58,63] value="./b" raw="\"./b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const s = `${`${import("./a")}`}import("./nope")`;
+import "./b";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

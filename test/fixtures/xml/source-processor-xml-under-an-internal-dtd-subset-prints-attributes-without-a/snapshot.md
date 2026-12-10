@@ -14,14 +14,14 @@ Document[0,16]
     attributes[2]: Attribute[9,14] name="d" value="e" name[9,10] value[12,13]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<d a="" b="c" d="e"/>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <d a b=c d='e'/>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<d a="" b="c" d="e"/>
 ```

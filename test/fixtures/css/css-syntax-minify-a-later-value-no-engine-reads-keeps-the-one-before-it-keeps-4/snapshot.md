@@ -26,7 +26,28 @@ Stylesheet[0,98]
         value[6]: Dimension[92,96] name="foo" value=2 integer name[93,96] value[92,93]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(red,blue);
+background-image: linear-gradient(red 10px,blue 2foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red 10px,blue 2foo)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red 10px,blue 2foo)}
+```
+
+## prints {"mode":"minify","dropOverriddenDeclarations":true}: code
 
 ```
 a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red 10px,blue 2foo)}

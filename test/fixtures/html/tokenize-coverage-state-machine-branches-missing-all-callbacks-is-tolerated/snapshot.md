@@ -25,6 +25,12 @@ Document[0,0]
 warning[33,42]:cdata-in-html-content
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><!-- c --><a>x</a><![CDATA[ y ]]>z
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,12 @@ Program[0,23] sourceType="module"
     body: EmptyStatement[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (const y of list) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

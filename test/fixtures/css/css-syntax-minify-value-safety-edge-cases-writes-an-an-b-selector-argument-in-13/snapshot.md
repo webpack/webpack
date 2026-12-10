@@ -17,6 +17,14 @@ Stylesheet[0,21]
       value: Ident[19,20] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:nth-of-type(1) {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

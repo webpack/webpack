@@ -24,7 +24,26 @@ Stylesheet[0,77]
         value: Ident[67,75] value="relative"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer base {
+.a {
+cursor: pointer;
+line-height: 0;
+display: block;
+position: relative;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer base{.a{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @layer base{.a{cursor:pointer;line-height:0;display:block;position:relative}}

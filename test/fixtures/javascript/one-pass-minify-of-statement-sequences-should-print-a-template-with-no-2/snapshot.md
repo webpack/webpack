@@ -30,7 +30,24 @@ Program[0,74] sourceType="module"
         argument: Identifier[72,73] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+`a\${b`;
+"use strict";
+var t = function() {
+return this;
+}();
+console.log(typeof t);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+`a\${b`;"use strict";var t=function(){return this}();console.log(typeof t);
+```
+
+## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{}}: code
 
 ```
 `a\${b`;"use strict";var t=function(){return this}();console.log(typeof t);

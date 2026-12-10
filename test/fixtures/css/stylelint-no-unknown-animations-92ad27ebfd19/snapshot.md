@@ -29,6 +29,15 @@ Stylesheet[0,59]
       value[10]: Ident[52,56] value="both"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes foo {
+}a {
+animation: foo 1s ease 0.2s 1 both;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

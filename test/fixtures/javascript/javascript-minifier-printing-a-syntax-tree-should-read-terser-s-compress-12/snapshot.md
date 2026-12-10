@@ -20,7 +20,20 @@ Program[0,18] sourceType="module"
       arguments: Identifier[15,16] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = foo(1);
+h(x);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var x=foo(1);h(x);
+```
+
+## prints {"mode":"minify","compress":{"pure_funcs":["foo"]},"mangle":false}: code
 
 ```
 var x=foo(1);h(x);

@@ -35,6 +35,23 @@ Document[0,330]
     childNodes[4]: Text[322,323] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <metadata>
+        <sfw>
+            <slices></slices>
+            <sliceSourceBounds height="67.3" width="85.9" y="-40.8" x="-42.5" bottomLeftOrigin="true"></sliceSourceBounds>
+        </sfw>
+        <ellipse/>
+    </metadata>
+    <ellipse>
+        <font-face/>
+    </ellipse>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

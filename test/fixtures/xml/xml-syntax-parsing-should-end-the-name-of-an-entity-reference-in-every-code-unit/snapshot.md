@@ -12,7 +12,7 @@ Document[0,1113893]
   childNodes[1]: Element[1113889,1113893] name="r" selfClosing name[1113890,1113891] content[1113893,1113893] startTag[1113889,1113893]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 1255312, sha256 60903c1ac8af4d72

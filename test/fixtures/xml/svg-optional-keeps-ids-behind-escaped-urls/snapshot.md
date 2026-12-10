@@ -21,7 +21,7 @@ Document[0,165]
       attributes[2]: Attribute[136,156] name="fill" value="u\\72l(#paint)" name[136,140] value[142,155]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="paint"><stop/><stop offset="1"/></linearGradient><rect width="1" height="1" fill="u\72l(#paint)"/></svg>

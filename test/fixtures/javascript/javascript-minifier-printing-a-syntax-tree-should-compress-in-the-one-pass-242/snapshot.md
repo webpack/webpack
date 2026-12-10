@@ -26,7 +26,23 @@ Program[0,40] sourceType="module"
             callee: Identifier[36,37] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+!function() {
+g();
+}() ? a() : b();
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(){!function(){g()}()?a():b()}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 function f(){!function(){g()}()?a():b()}

@@ -17,6 +17,14 @@ Stylesheet[0,21]
       value: Ident[17,20] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:dir(rtl) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -27,4 +35,16 @@ a:dir(rtl){color:red}
 
 ```
 a[dir=rtl]{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]},"transforms":{"rewriteDirSelector":true}}: code
+
+```
+a:dir(rtl){color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 80"]}}: code
+
+```
+a:dir(rtl){color:red}
 ```

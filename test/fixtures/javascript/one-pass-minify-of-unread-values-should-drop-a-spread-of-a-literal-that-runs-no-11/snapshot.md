@@ -30,6 +30,12 @@ Program[0,39] sourceType="module"
         argument: Literal[33,37] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({a: f(), ...{b: g(), ...{c: h()}}, ...null});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

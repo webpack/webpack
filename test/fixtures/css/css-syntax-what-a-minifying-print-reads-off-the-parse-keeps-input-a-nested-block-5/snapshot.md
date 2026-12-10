@@ -20,6 +20,16 @@ Stylesheet[0,18]
 warning[5,6]:invalid-escape warning[7,8]:missing-qualified-rule-block
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+foo\
+;
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

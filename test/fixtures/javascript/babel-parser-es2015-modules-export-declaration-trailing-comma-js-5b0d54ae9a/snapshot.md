@@ -15,6 +15,12 @@ Program[0,77] sourceType="module"
     source: Literal[70,75] value="foo" raw="\"foo\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { Foo } from "foo";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

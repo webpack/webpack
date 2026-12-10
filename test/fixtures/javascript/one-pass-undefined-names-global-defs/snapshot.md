@@ -49,6 +49,20 @@ Program[0,327] sourceType="module"
                 right: Literal[317,318] value=7 raw="7"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function sample() {
+var undefined;
+console.log(undefined + 1);
+}
+sample();
+console.log(undefined);
+(function(missing) {
+console.log(missing === undefined, undefined === 7);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

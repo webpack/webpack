@@ -22,7 +22,7 @@ Stylesheet[0,12]
 warning[9,10]:invalid-escape
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @foo bar \

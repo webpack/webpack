@@ -42,6 +42,15 @@ Program[0,98] sourceType="module"
           body: Identifier[94,95] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a + (() => {}) + b;
+a + (() => {}) + async(b);
+a + (() => {}) + async;
+a + (() => {}, b => c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

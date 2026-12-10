@@ -15,6 +15,14 @@ Stylesheet[0,46]
       value: Ident[21,43] value="-moz-ethiopic-halehame"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style-type: -moz-ethiopic-halehame;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

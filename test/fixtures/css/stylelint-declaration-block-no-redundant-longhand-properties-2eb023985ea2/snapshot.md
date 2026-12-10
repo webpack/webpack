@@ -23,6 +23,16 @@ Stylesheet[0,112]
       value: String[90,109] value="left center right" value[91,108]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-columns: auto;
+grid-template-rows: repeat(3, 1fr);
+grid-template-areas: "left center right";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -11,7 +11,7 @@ Stylesheet[0,7]
   rules: AtRule[0,6] name="layer" name[1,6]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @layer;

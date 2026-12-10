@@ -25,6 +25,13 @@ Program[0,31] sourceType="module"
         right: Literal[29,31] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype.join = f;
+a = [ 1 ] + "";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

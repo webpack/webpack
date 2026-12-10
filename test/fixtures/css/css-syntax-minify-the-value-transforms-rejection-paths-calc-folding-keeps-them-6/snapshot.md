@@ -15,6 +15,14 @@ Stylesheet[0,20]
         value: Number[15,18] value=1.5 value[15,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+z-index: calc(1.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

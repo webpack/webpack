@@ -39,6 +39,16 @@ Program[0,77] sourceType="module"
           right: Identifier[74,75] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var {a, b: [c]} = o;
+var [d, , e] = o;
+return a + c + d + e;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

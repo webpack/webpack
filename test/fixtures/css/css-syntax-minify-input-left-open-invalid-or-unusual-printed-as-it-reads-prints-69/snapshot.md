@@ -14,7 +14,21 @@ Stylesheet[0,7]
       value: Ident[6,7] value="A"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+A {
+TOP: A;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+A{top:A}
+```
+
+## prints {"environment":{"browsers":["ie 9"]},"mode":"minify"}: code
 
 ```
 A{top:A}

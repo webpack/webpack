@@ -32,7 +32,23 @@ Stylesheet[0,78]
       value: Ident[74,77] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a::-moz-placeholder,.b::-moz-placeholder {
+opacity: 1;
+}.a::placeholder {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 120"]}}: code
 
 ```
 .a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder{color:red}

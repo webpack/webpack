@@ -16,7 +16,7 @@ Document[0,118]
       attributes[1]: Attribute[95,109] name="fill" value="#ff0000" name[95,99] value[101,108]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?xml-stylesheet href="a.css"?><svg xmlns="http://www.w3.org/2000/svg"><path d="M010 0L010 10" fill="#ff0000"/></svg>

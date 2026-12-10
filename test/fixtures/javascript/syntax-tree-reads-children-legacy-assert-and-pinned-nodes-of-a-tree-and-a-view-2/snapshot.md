@@ -13,7 +13,7 @@ Program[0,8] sourceType="module"
       callee: Identifier[0,5] name="other"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 other();

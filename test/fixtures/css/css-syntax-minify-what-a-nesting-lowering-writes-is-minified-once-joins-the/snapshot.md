@@ -48,7 +48,31 @@ Stylesheet[0,80]
         value: Number[77,78] value=0 integer value[77,78]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.k .l {
+left: 0;
+}@media print {
+.k .l {
+left: 0;
+}
+}.l .m {
+left: 0;
+}@media print {
+.k .l {
+left: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.k .l,.l .m{left:0}@media print{.k .l{left:0}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 .k .l,.l .m{left:0}@media print{.k .l{left:0}}

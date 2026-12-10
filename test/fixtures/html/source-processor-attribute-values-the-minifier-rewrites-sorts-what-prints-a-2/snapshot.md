@@ -26,6 +26,12 @@ Document[0,0]
 warning[12,13]:invalid-character-sequence-after-doctype-name warning[0,37]:unknown-doctype warning[39,55]:non-void-html-element-start-tag-with-trailing-solidus warning[55,65]:non-void-html-element-start-tag-with-trailing-solidus warning[65,65]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE d [<!ATTLIST d a CDATA "v">]><d c="2" b="1"/><e c="3"/></e></d>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

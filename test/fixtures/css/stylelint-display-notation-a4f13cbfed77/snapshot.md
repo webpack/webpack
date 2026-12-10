@@ -13,3 +13,11 @@ Stylesheet[0,16]
     prelude[1]: Whitespace[1,2] value=" "
     declarations: Declaration[4,13] name="display" name[4,11]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: ;
+}
+```

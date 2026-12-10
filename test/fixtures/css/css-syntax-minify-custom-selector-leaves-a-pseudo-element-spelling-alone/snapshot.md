@@ -22,6 +22,14 @@ Stylesheet[0,41]
       value: Ident[37,40] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-selector :--h h1;::--h {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

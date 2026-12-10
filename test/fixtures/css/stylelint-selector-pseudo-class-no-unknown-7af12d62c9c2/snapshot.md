@@ -16,3 +16,10 @@ Stylesheet[0,45]
     prelude[4]: Ident[26,41] value="window-inactive"
     prelude[5]: Whitespace[41,42] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::-webkit-scrollbar-thumb:window-inactive {
+}
+```

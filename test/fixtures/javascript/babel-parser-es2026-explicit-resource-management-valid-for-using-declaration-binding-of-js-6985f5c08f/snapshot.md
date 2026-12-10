@@ -18,6 +18,14 @@ Program[0,35] sourceType="module"
       body: EmptyStatement[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+for (using of = reader(); ;) ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

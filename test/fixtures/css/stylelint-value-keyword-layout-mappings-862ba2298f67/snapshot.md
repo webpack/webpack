@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Ident[11,23] value="inline-start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+float: inline-start;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

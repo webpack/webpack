@@ -38,7 +38,7 @@ Program[0,105] sourceType="module"
 warning[53,54]:module-export-undefined
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Export 'b' is not defined (5:15)

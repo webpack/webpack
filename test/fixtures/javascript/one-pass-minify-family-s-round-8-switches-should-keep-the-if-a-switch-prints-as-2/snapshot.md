@@ -24,6 +24,18 @@ Program[0,41] sourceType="module"
           arguments: Literal[38,39] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (a) {
+case 1:
+f(1);
+break;
+default:
+f(2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -31,6 +31,14 @@ Stylesheet[0,57]
         value[9]: Ident[48,53] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--color: if(media(width >= 1px): red; else: green);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

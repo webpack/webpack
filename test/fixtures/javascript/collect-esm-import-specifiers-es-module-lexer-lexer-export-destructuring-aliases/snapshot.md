@@ -57,6 +57,14 @@ Program[0,180] sourceType="module"
         init: Literal[173,174] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const {a: x, b = 1, c: {d}, ...rest} = obj;
+export const [e, , f, [g], ...tail] = arr;
+export const {["computed"]: h, str: i} = o, j = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

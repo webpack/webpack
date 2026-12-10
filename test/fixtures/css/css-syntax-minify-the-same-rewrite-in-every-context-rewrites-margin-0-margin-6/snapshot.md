@@ -24,7 +24,25 @@ Stylesheet[0,68]
         value: Dimension[63,66] name="px" value=3 integer name[64,66] value[63,64]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+margin: 0;
+margin-inline-start: 2px;
+margin-left: 3px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{margin:0;margin-inline-start:2px;margin-left:3px}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{margin:0;margin-inline-start:2px;margin-left:3px}}

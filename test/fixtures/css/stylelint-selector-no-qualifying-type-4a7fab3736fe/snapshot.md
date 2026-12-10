@@ -18,3 +18,10 @@ Stylesheet[0,27]
     prelude[3]: Ident[18,23] value="class"
     prelude[4]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+ul[target=_blank].class {
+}
+```

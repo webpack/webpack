@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: Ident[20,27] value="FOO-bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+container-name: FOO-bar;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

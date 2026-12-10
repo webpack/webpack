@@ -17,6 +17,12 @@ Program[0,30] sourceType="module"
         body: ClassBody[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const A = class A extends A {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

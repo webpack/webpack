@@ -42,6 +42,19 @@ Stylesheet[0,126]
       value[2]: Number[122,123] value=1 integer value[122,123]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+.a {
+co\6cor: red !important;
+background: url(x.png) var(--v, calc(1 + 2));
+}
+}.b {
+grid: [x] 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

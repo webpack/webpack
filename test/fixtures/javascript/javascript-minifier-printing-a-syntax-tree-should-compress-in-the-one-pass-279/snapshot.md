@@ -28,6 +28,14 @@ Program[0,65] sourceType="module"
             property: Identifier[57,63] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return [ [ 1 ].source, "ab".source, /a/.length, 1..length ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

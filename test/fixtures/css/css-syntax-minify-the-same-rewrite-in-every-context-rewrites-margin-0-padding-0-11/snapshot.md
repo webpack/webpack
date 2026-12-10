@@ -28,7 +28,25 @@ Stylesheet[0,62]
         value: Ident[56,60] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+margin: 0 0 0-15px;
+padding: 0;
+list-style: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{margin:0 0 0-15px;padding:0;list-style:none}}

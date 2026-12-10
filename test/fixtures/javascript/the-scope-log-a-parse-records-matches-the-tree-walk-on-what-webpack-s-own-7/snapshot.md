@@ -27,6 +27,14 @@ Program[0,106] sourceType="module"
     expression: Identifier[104,105] name="j"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import j from "./a.json"with{type: "json"};
+export { k } from "./b.json"with{type: "json"};
+j;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

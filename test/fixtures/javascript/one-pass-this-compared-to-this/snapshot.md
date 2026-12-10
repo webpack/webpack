@@ -69,6 +69,18 @@ Program[0,264] sourceType="module"
         arguments: Identifier[251,260] name="undefined"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {u: function() {
+return this === this;
+}, v: function() {
+return this !== this;
+}};
+console.log(o.u(), o.v());
+console.log(o.u.call(1), o.v.call("a"), o.u.call(undefined));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

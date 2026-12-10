@@ -65,7 +65,40 @@ Program[0,235] sourceType="module"
           property: Identifier[226,230] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function run(C, use) {
+(class C extends class {
+static {
+use(C);
+}
+} {});
+}
+try {
+run(1, function(value) {
+log.push(value);
+});
+} catch (error) {
+log.push(error.name);
+}
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var log=[];function run(C,use){(class C extends class{static{use(C)}}{})}try{run(1,function(value){log.push(value)})}catch(error){log.push(error.name)}console.log(log.join());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+var log=[];function run(C,use){(class C extends class{static{use(C)}}{})}try{run(1,function(value){log.push(value)})}catch(error){log.push(error.name)}console.log(log.join());
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
 var log=[];function run(C,use){(class C extends class{static{use(C)}}{})}try{run(1,function(value){log.push(value)})}catch(error){log.push(error.name)}console.log(log.join());

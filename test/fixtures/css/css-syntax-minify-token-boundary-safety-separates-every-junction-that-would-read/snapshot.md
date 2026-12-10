@@ -17,6 +17,14 @@ Stylesheet[0,13]
       value[3]: Delim[11,12] value="*"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: 1 / *;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

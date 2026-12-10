@@ -30,3 +30,10 @@ Stylesheet[0,75]
       value[3]: Ident[67,71] value="true"
     prelude[10]: Whitespace[72,73] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container foo-bar (inline-size > 30em) and foo-baz style(--large: true) {
+}
+```

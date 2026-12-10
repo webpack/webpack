@@ -31,6 +31,16 @@ Stylesheet[0,61]
       value: Ident[55,58] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:where(a :is(b, i)) {
+color: red;
+}:where(a) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

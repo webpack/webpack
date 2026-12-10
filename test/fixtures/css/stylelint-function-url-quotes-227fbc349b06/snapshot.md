@@ -16,6 +16,12 @@ Stylesheet[0,38]
       value[2]: Whitespace[35,36] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@document url( "http://www.w3.org/" );
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

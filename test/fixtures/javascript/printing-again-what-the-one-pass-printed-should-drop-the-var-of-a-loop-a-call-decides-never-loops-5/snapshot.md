@@ -46,6 +46,18 @@ Program[0,116] sourceType="module"
       arguments: Literal[108,113] value="end" raw="\"end\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+console.log("m");
+return 0;
+}
+for (var i = 0; m(); i++) console.log(i);
+i = 5;
+console.log("end");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

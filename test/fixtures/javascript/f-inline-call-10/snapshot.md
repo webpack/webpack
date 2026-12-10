@@ -38,6 +38,16 @@ Program[0,71] sourceType="module"
       callee: Identifier[66,67] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+~function() {}();
+y = ~void 0;
+z = ~(() => {})();
+w = ~void f();
+x();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

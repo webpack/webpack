@@ -19,6 +19,13 @@ Document[0,65]
     childNodes[5]: Text[59,60] value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0"?><r>a<style>b{}</style>
+<!-- c --><e/>d</r>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

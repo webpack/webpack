@@ -16,7 +16,7 @@ Stylesheet[17,17]
 error[17,17]:eof-in-comment
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /*! bad comment *

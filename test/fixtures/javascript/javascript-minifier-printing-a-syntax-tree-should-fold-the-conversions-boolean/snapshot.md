@@ -45,6 +45,12 @@ Program[0,124] sourceType="module"
           arguments: ObjectExpression[120,122]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = [ Boolean(), Number(), Number(-123), Number(!1), Number(null), String("x"), String(1), Number(" 0x1f "), Number(void 0), Number({}) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,14 @@ Stylesheet[0,29]
 error[29,29]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-auto-columns: 0px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

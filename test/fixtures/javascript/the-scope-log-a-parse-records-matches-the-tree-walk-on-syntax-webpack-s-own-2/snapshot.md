@@ -26,6 +26,13 @@ Program[0,29] sourceType="module"
       right: Identifier[26,27] name="w"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[x = 1] = y;
+({z = 2} = w);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

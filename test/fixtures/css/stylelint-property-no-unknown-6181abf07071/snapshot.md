@@ -20,6 +20,16 @@ Stylesheet[0,52]
         value: Ident[43,47] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-moz-document url-prefix() {
+.foo {
+colr: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

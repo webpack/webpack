@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[64,64]:expected-named-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <style>@supports()or ((((()))))or (()){@font-feature-values"",a{</style>

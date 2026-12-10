@@ -19,6 +19,12 @@ Program[0,14] sourceType="module"
     consequent: EmptyStatement[13,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if ({a: f()}.a) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

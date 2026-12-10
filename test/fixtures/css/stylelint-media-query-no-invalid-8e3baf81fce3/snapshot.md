@@ -15,3 +15,10 @@ Stylesheet[0,21]
     prelude[3]: Ident[11,18] value="unknown"
     prelude[4]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media not unknown {
+}
+```

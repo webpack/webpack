@@ -35,6 +35,16 @@ Program[0,67] sourceType="module"
         argument: Identifier[65,66] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(v) {
+var x;
+if (v) x = class {}.a; else x = class {}.a;
+return x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

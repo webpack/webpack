@@ -18,7 +18,23 @@ Stylesheet[0,27]
       value: Ident[21,26] value="unset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 0;
+flex: 1;
+all: unset;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:0;flex:1;all:unset}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{width:0;flex:1;all:unset}

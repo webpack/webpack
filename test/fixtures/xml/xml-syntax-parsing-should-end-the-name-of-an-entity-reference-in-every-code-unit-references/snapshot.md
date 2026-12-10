@@ -22,6 +22,15 @@ n￘m;&n￙m;&nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n�
 warning[0,0]:unexpected-null-character
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 337628, sha256 44d4bde4351fd1af
+"<m;&n=m;&n>m;&n?m;&n@m;&nAm;&nBm;&nCm;&nDm;&nEm;&nFm;&nGm;&nHm;&nIm;&nJm;&nKm;&nLm;&nMm;&nNm;&nOm;&nPm;&nQm;&nRm;&nSm;&nTm;&nUm;&nVm;&nWm;&nXm;&nYm;&nZm;&n[m;&n\\m;&n]m;&n^m;&n_m;&n`m;&nam;&nbm;&ncm;
+…
+m;&nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n￣m;&n￤m;&n￥m;&n￦m;&n￧m;&n￨m;&n￩m;&n￪m;&n￫m;&n￬m;&n￭m;&n￮m;&n￯m;&n￰m;&n￱m;&n￲m;&n￳m;&n￴m;&n￵m;&n￶m;&n￷m;&n￸m;&n￹m;&n￺m;&n￻m;&n￼m;&n�m;&n￾m;&n￿m;</m;&n>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

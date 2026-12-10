@@ -53,6 +53,24 @@ Program[0,129] sourceType="module"
           callee: Identifier[124,125] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function o() {
+function i() {
+var n = [ r ];
+g();
+return n;
+}
+var r = g();
+return [ i(), i() ];
+}
+function g() {
+return {};
+}
+console.log(JSON.stringify(o()));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

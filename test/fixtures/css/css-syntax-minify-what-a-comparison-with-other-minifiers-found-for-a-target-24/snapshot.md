@@ -30,6 +30,15 @@ Stylesheet[0,126]
         value[6]: Ident[121,124] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: -webkit-linear-gradient(45deg,#ffffff26 25%,red);
+background-image: linear-gradient(45deg,#ffffff26 25%,red);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

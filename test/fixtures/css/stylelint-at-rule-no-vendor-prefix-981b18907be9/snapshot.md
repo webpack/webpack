@@ -14,6 +14,14 @@ Stylesheet[0,41]
       value: Ident[29,38] value="landscape"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-ms-viewport {
+orientation: landscape;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

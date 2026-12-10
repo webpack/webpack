@@ -20,6 +20,14 @@ Program[0,39] sourceType="module"
             property: Identifier[36,37] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+m=() => super.x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

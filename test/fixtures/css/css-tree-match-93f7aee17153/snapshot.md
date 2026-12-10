@@ -15,6 +15,14 @@ Stylesheet[0,9]
       value[1]: Number[5,8] value=26 integer value[5,8]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: U+26;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

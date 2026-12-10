@@ -32,6 +32,15 @@ Program[0,81] sourceType="module"
           argument: Literal[76,77] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Reflect.set(Math, "abs", function() {
+return 99;
+});
+console.log(Math.abs(-1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

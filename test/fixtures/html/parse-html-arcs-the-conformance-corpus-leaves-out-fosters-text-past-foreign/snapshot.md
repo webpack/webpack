@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[27,28]:unexpected-character-implies-table-voodoo
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg><foreignObject>x<table></table></foreignObject></svg>

@@ -20,6 +20,12 @@ Document[0,0]
 warning[0,16]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html5>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

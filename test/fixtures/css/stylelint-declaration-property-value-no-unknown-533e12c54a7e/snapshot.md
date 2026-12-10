@@ -16,6 +16,14 @@ Stylesheet[0,23]
         value: Number[18,19] value=2 integer value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+z-index: calc(2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

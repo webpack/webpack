@@ -23,6 +23,17 @@ Program[0,53] sourceType="module"
           label: Identifier[49,50] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+q: for (;;) {
+break q;
+}
+r: while (1) {
+continue r;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

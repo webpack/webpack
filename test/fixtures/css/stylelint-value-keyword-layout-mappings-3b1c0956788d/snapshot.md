@@ -15,6 +15,14 @@ Stylesheet[0,23]
       value: Ident[12,20] value="vertical"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+resize: vertical;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

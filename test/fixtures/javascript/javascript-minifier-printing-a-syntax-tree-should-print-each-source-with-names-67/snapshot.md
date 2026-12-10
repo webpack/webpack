@@ -65,6 +65,22 @@ Program[0,163] sourceType="module"
         body: Identifier[161,162] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => a).b;
+(() => a)();
+(() => a) || b;
+a || (() => b);
+-(() => a);
+!(() => a);
+(() => a) ? b : c;
+a + (() => b);
+f(() => a);
+a = () => b;
+a ? () => b : () => c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

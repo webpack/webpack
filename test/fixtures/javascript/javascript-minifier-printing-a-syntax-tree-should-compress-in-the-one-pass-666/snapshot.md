@@ -63,6 +63,16 @@ Program[0,147] sourceType="module"
           arguments: Literal[142,145] value="1" raw="\"1\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Math.abs = f;
+String.prototype.concat = g;
+globalThis.parseFloat = h;
+Math[1] = k;
+x = [ Math.abs(-1), "a".concat("b"), parseFloat("1"), Math.max(1, 2), parseInt("1") ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

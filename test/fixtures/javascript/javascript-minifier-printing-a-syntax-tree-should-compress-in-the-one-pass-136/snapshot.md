@@ -38,6 +38,22 @@ Program[0,97] sourceType="module"
         argument: Identifier[94,95] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(t) {
+t.e = a;
+function c() {
+h();
+return g(1);
+}
+function a() {
+return c();
+}
+return t;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

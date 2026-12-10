@@ -14,6 +14,14 @@ Stylesheet[0,28]
       value[1]: Delim[26,27] value="+"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+unicode-range: U+;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

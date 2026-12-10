@@ -30,6 +30,14 @@ Program[0,42] sourceType="module"
             right: Literal[39,40] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, g) {
+return [ {a: {b: 2}}.a.b * 3 ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -30,6 +30,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[11,15]:unexpected-cell-in-table-body warning[19,22]:unexpected-start-tag-implies-end-tag warning[23,28]:unexpected-cell-end-tag warning[37,37]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a>1<table><td><a>2</a><a>3</a></td></table>4</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,3 +17,10 @@ Stylesheet[0,35]
       value[3]: Ident[27,31] value="srgb"
     prelude[2]: Whitespace[32,33] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (video-color-gamut: srgb) {
+}
+```

@@ -56,7 +56,7 @@ Program[0,197] sourceType="module"
 warning[108,109]:duplicate-export warning[119,120]:module-export-undefined
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Duplicate export 'a' (1:108)

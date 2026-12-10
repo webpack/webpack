@@ -40,6 +40,15 @@ Program[0,134] sourceType="module"
           property: Identifier[121,129] name="toString"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function zero() {
+return 0;
+}
+console.log((Infinity || zero).toString(), (1 ? Infinity : zero).toFixed(), (zero() || 3).toString());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

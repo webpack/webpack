@@ -24,6 +24,17 @@ Program[0,100] sourceType="module"
               init: Identifier[78,79] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function foo() {
+var a = 0;
+function bar() {
+var b = a;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

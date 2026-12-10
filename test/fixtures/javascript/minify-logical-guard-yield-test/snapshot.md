@@ -68,6 +68,21 @@ Program[0,231] sourceType="module"
           property: Identifier[222,226] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function* tested() {
+if (yield 1) return;
+log.push("ran");
+}
+var generator = tested();
+log.push(generator.next().value);
+generator.next(0);
+if (log.length > 9) throw new Error("unreached");
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

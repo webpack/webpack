@@ -18,6 +18,14 @@ Stylesheet[0,90]
         value[2]: Whitespace[85,86] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url("data:image/svg+xml,<svg\ viewBox=\"0\ 0\ 10\ 10\"></svg>");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

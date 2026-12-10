@@ -96,6 +96,23 @@ Program[0,230] sourceType="module"
       arguments[1]: Identifier[226,227] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var c = 5;
+var d = 5;
+var x = 1;
+function g(v) {
+return v;
+}
+g(1) || (!(c = 0, 3) || 0);
+g(1) || x === (d = 0, 2) && 0;
+console.log(c, d);
+g(0) || !(c = 1, 3) && 0;
+g(0) || x === (d = 1, 2) && 0;
+console.log(c, d);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

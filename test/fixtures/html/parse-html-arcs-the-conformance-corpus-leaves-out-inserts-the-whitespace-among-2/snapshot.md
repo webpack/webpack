@@ -20,12 +20,6 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a b	c
-```
-
 ## parses {"options":{"fragmentContext":"colgroup"}}: tree
 
 ```
@@ -38,4 +32,10 @@ Document[0,0]
 
 ```
 warning[0,1]:unexpected-char-in-column-group warning[2,3]:unexpected-char-in-column-group warning[4,5]:unexpected-char-in-column-group
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+a b	c
 ```

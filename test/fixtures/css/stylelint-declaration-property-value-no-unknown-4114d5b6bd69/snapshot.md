@@ -17,6 +17,16 @@ Stylesheet[0,40]
         value: Ident[31,35] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@starting-style {
+padding: auto;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

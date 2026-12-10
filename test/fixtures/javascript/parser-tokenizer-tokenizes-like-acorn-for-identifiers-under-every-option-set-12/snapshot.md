@@ -14,7 +14,7 @@ Program[0,9] sourceType="module"
       property: Identifier[2,9] name="if"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 a.if;

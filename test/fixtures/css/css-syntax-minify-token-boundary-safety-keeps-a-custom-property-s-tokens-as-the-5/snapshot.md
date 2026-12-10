@@ -14,6 +14,14 @@ Stylesheet[0,16]
       value: String[6,15] value="a/*c*/b" value[7,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: "a/*c*/b";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

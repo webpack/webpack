@@ -48,6 +48,20 @@ Program[0,82] sourceType="module"
         alternate: Identifier[81,82] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+if (t?.has(x)) return;
+y();
+}
+for (;;) {
+if (t?.has(x)) continue;
+y();
+}
+x = t?.a ? !1 : y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

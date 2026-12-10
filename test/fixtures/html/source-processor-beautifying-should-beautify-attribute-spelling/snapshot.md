@@ -23,14 +23,14 @@ Document[0,0]
 warning[0,24]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<a href=x data-y=1>t</a>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <A HREF='x'   dATa-Y=1 >t</A>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<a href=x data-y=1>t</a>
 ```

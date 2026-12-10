@@ -17,3 +17,10 @@ Stylesheet[0,21]
     prelude[4]: Ident[13,18] value="hover"
     prelude[5]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::slotted(a):hover {
+}
+```

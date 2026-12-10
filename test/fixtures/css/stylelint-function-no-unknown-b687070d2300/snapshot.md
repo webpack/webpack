@@ -15,6 +15,14 @@ Stylesheet[0,40]
         value: Ident[29,36] value="Chapter"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@top-right {
+content: string(Chapter);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -35,7 +35,7 @@ Document[0,267]
       attributes: Attribute[253,259] name="r" value="5%" name[253,254] value[256,258]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><ellipse rx="5" ry="5"/><rect width="1e9" height="1"/><rect width="0.0000001" height="1"/><line x2="0.3"/><line x2="0.25"/><rect width="1" height="1" style="fill:red"/><rect width="1" height="1" d="M0 0"/><circle r="5%"/></svg>

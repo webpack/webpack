@@ -29,6 +29,14 @@ Program[0,58] sourceType="module"
           arguments: Identifier[53,54] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (let i = 0; i < require("foo").bar; i++) {
+x(i);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

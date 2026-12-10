@@ -15,3 +15,10 @@ Stylesheet[0,18]
       value[1]: Colon[11,12] value=":"
       value[2]: Ident[12,15] value="bar"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo:bar) {
+}
+```

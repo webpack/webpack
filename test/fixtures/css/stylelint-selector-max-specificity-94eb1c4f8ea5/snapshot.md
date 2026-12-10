@@ -15,3 +15,10 @@ Stylesheet[0,15]
       value[1]: Ident[10,11] value="b"
     prelude[2]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:matches(.b) {
+}
+```

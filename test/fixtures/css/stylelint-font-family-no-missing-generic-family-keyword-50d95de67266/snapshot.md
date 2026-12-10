@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Ident[17,22] value="emoji"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: emoji;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

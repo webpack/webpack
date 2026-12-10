@@ -18,6 +18,14 @@ Stylesheet[0,37]
       value: String[21,34] value="0px 0em 0cm" value[22,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: "0px 0em 0cm";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

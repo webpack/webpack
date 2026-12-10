@@ -19,6 +19,12 @@ Program[0,40] sourceType="module"
         arguments: Literal[24,38] value="../lang/task" raw="'../lang/task'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const {async} = require("../lang/task");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

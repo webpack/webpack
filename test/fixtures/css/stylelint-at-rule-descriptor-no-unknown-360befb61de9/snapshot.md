@@ -14,6 +14,14 @@ Stylesheet[0,38]
       value: Ident[31,35] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@view-transition {
+navigation: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

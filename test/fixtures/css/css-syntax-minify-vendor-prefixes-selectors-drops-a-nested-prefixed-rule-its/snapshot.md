@@ -25,6 +25,19 @@ Stylesheet[0,77]
         value: Ident[72,75] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+::-webkit-input-placeholder {
+color: red;
+}
+::placeholder {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -35,4 +48,10 @@ Stylesheet[0,77]
 
 ```
 @media screen{::placeholder{color:red}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
+
+```
+@media screen{::-webkit-input-placeholder{color:red}::placeholder{color:red}}
 ```

@@ -17,6 +17,14 @@ Stylesheet[0,41]
         value: Ident[32,37] value="--bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@function --foo() {
+result: var(--bar);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

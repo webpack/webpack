@@ -18,6 +18,14 @@ Stylesheet[0,36]
         value: Number[33,34] value=2 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: translate(1px) scale(2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

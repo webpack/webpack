@@ -37,6 +37,14 @@ Stylesheet[0,63]
         value[4]: Number[58,59] value=3 integer value[58,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: calc(calc(1em * 2) / 3) calc(calc(1em * 2) / 3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

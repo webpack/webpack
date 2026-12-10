@@ -31,6 +31,20 @@ Program[0,70] sourceType="module"
             init: Literal[64,65] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+x=1;
+#p=this.x;
+static y=A;
+static {
+z;
+let w = 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

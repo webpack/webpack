@@ -22,6 +22,16 @@ Stylesheet[0,56]
         value[2]: Ident[50,54] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+html {
+color-scheme: var(--x);
+}a {
+color: light-dark(red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -33,7 +33,27 @@ Stylesheet[0,84]
         value: Ident[54,57] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+z-index: 1000;
+}.b {
+--level: 500;
+& .c {
+color: red;
+}
+z-index: var(--level);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{z-index:1000}.b{--level:500;& .c{color:red}z-index:var(--level)}
+```
+
+## prints {"mode":"minify","transforms":{"rebaseZIndex":true}}: code
 
 ```
 .a{z-index:1000}.b{--level:500;& .c{color:red}z-index:var(--level)}

@@ -15,7 +15,21 @@ Stylesheet[0,23]
         value: Ident[18,21] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+place-items: var(--x);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{place-items:var(--x)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 45"]}}: code
 
 ```
 a{place-items:var(--x)}

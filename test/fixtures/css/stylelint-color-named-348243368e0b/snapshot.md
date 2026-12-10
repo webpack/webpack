@@ -24,6 +24,14 @@ Stylesheet[0,30]
         value[8]: Number[26,27] value=1 integer value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: hwb(0,0%, 0% ,1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

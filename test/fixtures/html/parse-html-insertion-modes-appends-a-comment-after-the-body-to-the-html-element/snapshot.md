@@ -21,6 +21,12 @@ Document[0,0]
 warning[21,25]:end-tag-after-implied-root
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html><!--foo--></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

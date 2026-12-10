@@ -37,6 +37,15 @@ Program[0,89] sourceType="module"
         argument: Identifier[87,88] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(...a) {
+var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
+return b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

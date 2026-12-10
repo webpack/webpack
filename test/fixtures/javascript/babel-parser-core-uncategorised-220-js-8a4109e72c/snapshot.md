@@ -20,6 +20,12 @@ Program[0,27] sourceType="module"
       init: Literal[23,27] value=1977 raw="1977"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 14, y = 3, z = 1977;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

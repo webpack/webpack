@@ -20,6 +20,14 @@ Program[0,30] sourceType="module"
             right: ArrayExpression[26,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ 1n + [] ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,14 @@ Stylesheet[0,29]
         value[2]: Ident[20,27] value="initial"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+min-width: var(--x,initial);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,57 @@ Stylesheet[0,14127]
         value: Dimension[14120,14125] name="px" value=425 integer name[14123,14125] value[14120,14123]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 17529, sha256 199c6ba585f89d54
+.p {
+a.c0>d0 {
+color: red;
+margin: 1px;
+}
+.c1>d1 {
+color: red;
+margin: 2px;
+}
+.c2>d2 {
+color: red;
+margin: 3px;
+}
+.c3>d3 {
+color: red;
+margin: 4px;
+}
+.c4>d4 {
+color: red;
+margin: 5px;
+}
+.c5>d5 {
+color
+…
+{
+color: red;
+margin: 421px;
+}
+.c421>d421 {
+color: red;
+margin: 422px;
+}
+.c422>d422 {
+color: red;
+margin: 423px;
+}
+.c423>d423 {
+color: red;
+margin: 424px;
+}
+.c424>d424 {
+color: red;
+margin: 425px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

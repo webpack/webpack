@@ -24,6 +24,17 @@ Stylesheet[0,32011]
       value: Ident[32007,32010] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 28016, sha256 47e0ba15add30de1
+[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b
+…
+()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]() {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

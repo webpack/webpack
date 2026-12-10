@@ -17,6 +17,14 @@ Stylesheet[0,47]
         value[2]: Ident[37,45] value="jump-end"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-timing-function: steps(3,jump-end);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

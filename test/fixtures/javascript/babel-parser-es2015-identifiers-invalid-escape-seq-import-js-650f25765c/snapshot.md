@@ -16,7 +16,7 @@ undefined
 error[4,40]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'import' (1:4)

@@ -19,6 +19,14 @@ Stylesheet[0,28]
         value[4]: Percentage[21,26] value=0.01 value[21,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(1e3px + 1e-2%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

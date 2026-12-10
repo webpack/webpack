@@ -25,7 +25,7 @@ Document[0,178]
       attributes: Attribute[160,169] name="href" value="#q" name[160,164] value[166,168]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><path id="p" d="M1 1" style="stroke:red"/><path id="q" d="M1 1" marker-end="url(#m)"/></defs><use href="#p"/><use href="#q"/></svg>

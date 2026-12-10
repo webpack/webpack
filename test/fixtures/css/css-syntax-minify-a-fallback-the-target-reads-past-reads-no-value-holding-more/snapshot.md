@@ -20,7 +20,22 @@ Stylesheet[0,41]
         value: Number[38,39] value=1 integer value[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: none;
+filter: blur(1px) invert(1);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{filter:none;filter:blur(1px)invert()}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{filter:none;filter:blur(1px)invert()}

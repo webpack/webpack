@@ -19,6 +19,16 @@ Stylesheet[0,41]
         value: Ident[29,36] value="unknown"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes foo {
+from {
+top: unknown;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -30,7 +30,23 @@ Stylesheet[0,68]
             value[4]: Dimension[61,64] name="vw" value=2 integer name[62,64] value[61,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+transform: translate(calc(0% + 1px),calc(0% - 2vw));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{0%{transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @keyframes k{0%{transform:translate(1px,-2vw)}}

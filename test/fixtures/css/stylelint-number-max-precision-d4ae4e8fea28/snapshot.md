@@ -17,6 +17,14 @@ Stylesheet[0,26]
       value[2]: Percentage[18,23] value=3.12 value[18,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: 6.1% 3.12%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

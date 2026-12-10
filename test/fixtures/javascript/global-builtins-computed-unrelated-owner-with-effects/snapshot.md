@@ -50,6 +50,20 @@ Program[0,159] sourceType="module"
           argument: Literal[154,155] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+globalThis.holder = {};
+function key() {
+console.log("key");
+return "holder";
+}
+globalThis[key()].abs = function() {
+return 99;
+};
+console.log(Math.abs(-1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

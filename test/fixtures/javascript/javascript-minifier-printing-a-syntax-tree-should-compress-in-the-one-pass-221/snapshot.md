@@ -28,6 +28,14 @@ Program[0,60] sourceType="module"
             property: Identifier[57,58] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return [ a / -Infinity, -Infinity / a, (-Infinity).x ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

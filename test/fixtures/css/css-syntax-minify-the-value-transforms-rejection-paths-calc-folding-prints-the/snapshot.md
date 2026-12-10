@@ -19,7 +19,21 @@ Stylesheet[0,20]
         value[4]: Dimension[15,18] name="mm" value=1 integer name[16,18] value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(1cm + 1mm);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{x:11mm}
+```
+
+## prints {"mode":"minify","convertLengthUnits":true}: code
 
 ```
 a{x:11mm}

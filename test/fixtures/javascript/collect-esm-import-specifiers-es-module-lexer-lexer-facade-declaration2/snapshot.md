@@ -14,7 +14,7 @@ Program[0,12] sourceType="module"
         id: Identifier[11,12] name="p"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 export var p;

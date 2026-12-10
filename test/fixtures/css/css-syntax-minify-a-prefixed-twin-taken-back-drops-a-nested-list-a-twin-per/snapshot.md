@@ -43,6 +43,22 @@ Stylesheet[0,109]
         value: Ident[103,107] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+.a::-moz-placeholder,.b::-moz-placeholder {
+opacity: 1;
+}
+.a::placeholder {
+color: red;
+}
+.b::placeholder {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

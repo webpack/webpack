@@ -32,3 +32,10 @@ Stylesheet[0,71]
       value[3]: Dimension[62,66] name="em" value=20 integer name[64,66] value[62,64]
     prelude[13]: Whitespace[67,68] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media handheld and (max-width: 20em), screen and (min-width: 20em) {
+}
+```

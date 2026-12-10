@@ -20,7 +20,7 @@ Program[0,29] sourceType="module"
         property: Identifier[24,27] name="url"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 console.log(import.meta.url);

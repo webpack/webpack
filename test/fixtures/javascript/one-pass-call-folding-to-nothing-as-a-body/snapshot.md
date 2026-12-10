@@ -23,6 +23,17 @@ Program[0,143] sourceType="module"
             callee: Identifier[136,137] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+function k() {
+return a;
+}
+for (;;) k();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

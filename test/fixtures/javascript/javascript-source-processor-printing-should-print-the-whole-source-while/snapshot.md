@@ -30,6 +30,19 @@ Program[0,63] sourceType="module"
         expression: Identifier[60,61] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return a + 1;
+}
+g(f);
+stop();
+function h() {
+b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

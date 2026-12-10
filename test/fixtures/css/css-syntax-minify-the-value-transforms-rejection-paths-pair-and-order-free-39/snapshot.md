@@ -20,6 +20,17 @@ Stylesheet[0,113]
       value: Percentage[109,112] value=10 integer value[109,111]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration-line: none;
+text-decoration-style: solid;
+text-decoration-color: #123;
+text-decoration-thickness: 10%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

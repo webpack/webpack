@@ -18,6 +18,15 @@ Stylesheet[0,60]
       value: Ident[45,59] value="allow-discrete"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: opacity .2s;
+transition-behavior: allow-discrete;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

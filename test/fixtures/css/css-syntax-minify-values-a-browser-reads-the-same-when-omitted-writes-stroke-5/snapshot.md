@@ -14,6 +14,14 @@ Stylesheet[0,27]
       value: Dimension[20,26] name="px" value=-1.5 name[24,26] value[20,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+stroke-dashoffset: -1.5px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,13 @@ Program[0,30] sourceType="module"
         property: Identifier[13,27] name="toLocaleString"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 1;
+a.toLocaleString();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

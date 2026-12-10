@@ -18,6 +18,14 @@ Program[0,35] sourceType="module"
             argument: Literal[31,32] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+const x = yield 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

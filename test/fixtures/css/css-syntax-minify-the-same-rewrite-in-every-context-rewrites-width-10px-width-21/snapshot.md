@@ -21,7 +21,23 @@ Stylesheet[0,40]
           value[2]: Number[36,37] value=2 integer value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{0%{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @keyframes k{0%{width:calc(var(--w)*2)}}

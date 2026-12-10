@@ -16,6 +16,14 @@ Stylesheet[0,27]
       value[2]: Dimension[23,26] name="em" value=2 integer name[24,26] value[23,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+stroke-dasharray: 1px 2em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

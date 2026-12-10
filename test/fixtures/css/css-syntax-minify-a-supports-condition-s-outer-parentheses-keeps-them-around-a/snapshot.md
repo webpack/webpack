@@ -24,6 +24,12 @@ Stylesheet[0,34]
           value[2]: Ident[31,32] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((display:grid) {a{b:c}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

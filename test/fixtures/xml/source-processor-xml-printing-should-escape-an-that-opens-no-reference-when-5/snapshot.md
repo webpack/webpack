@@ -12,6 +12,12 @@ Document[0,22]
     childNodes: Text[3,18] value="&foo?;&a(b;&.c;"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<r>&foo?;&a(b;&.c;</r>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

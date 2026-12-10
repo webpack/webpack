@@ -39,3 +39,10 @@ Stylesheet[0,59]
       value[6]: Whitespace[54,55] value=" "
     prelude[4]: Whitespace[56,57] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container not ( ( a : 500px) and ( not ( b : 500px) ) ) {
+}
+```

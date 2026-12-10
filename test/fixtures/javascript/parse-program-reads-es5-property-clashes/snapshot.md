@@ -40,6 +40,16 @@ Program[0,89] sourceType="module"
           value: Literal[84,85] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {a: 1, a: 2, get b() {
+return 1;
+}, set b(c) {}, get d() {
+return 1;
+}, d: 3};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

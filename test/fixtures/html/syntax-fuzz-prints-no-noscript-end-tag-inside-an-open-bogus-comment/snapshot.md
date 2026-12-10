@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[10,12]:incorrectly-opened-comment warning[12,12]:eof-in-head-noscript
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <noscript><!

@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,24]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div scrolldelay="0085">x</div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

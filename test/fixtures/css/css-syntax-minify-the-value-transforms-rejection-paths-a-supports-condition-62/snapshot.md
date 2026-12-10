@@ -24,6 +24,12 @@ Stylesheet[0,60]
       value: Ident[55,58] value="--n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --n (max-width:30em);@import url(a.css) (--n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

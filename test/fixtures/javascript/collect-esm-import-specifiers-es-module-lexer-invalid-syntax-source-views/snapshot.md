@@ -12,6 +12,12 @@ Program[0,14] sourceType="module"
     source: Literal[7,14] value="small" raw="'small'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import "small";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

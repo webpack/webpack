@@ -23,6 +23,25 @@ Document[0,336]
     childNodes[6]: Text[328,329] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" id="dark" viewBox="0 0 258.12 225.88">
+<!-- for https://github.com/svg/svgo/pull/592#issuecomment-266327016 -->
+    <style>
+        .cls-7 {
+            only-cls-7: 1;
+        }
+        .cls-7,
+        .cls-8 {
+            cls-7-and-8: 1;
+        }
+    </style>
+
+    <path class="cls-7"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

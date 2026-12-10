@@ -21,6 +21,14 @@ Document[0,152]
     childNodes[2]: Text[144,145] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="-45" y="-77" height="3" width="8" transform="matrix(0,-1,-1,0,0,0)" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

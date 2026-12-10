@@ -16,6 +16,14 @@ Stylesheet[0,35]
         value: Ident[26,31] value="--bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-color: var(--bar);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

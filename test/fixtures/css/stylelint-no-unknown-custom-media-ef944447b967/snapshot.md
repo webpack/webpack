@@ -34,6 +34,13 @@ Stylesheet[0,68]
 error[68,68]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --foo (max-width: 30em);@media screen and (--bar) {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

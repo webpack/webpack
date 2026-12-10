@@ -22,6 +22,15 @@ Program[0,50] sourceType="module"
             callee: Identifier[45,46] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f() {
+const r = new C;
+return r();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

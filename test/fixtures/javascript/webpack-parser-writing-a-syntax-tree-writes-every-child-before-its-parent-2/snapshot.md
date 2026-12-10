@@ -31,6 +31,17 @@ Program[0,71] sourceType="module"
         expression: Identifier[67,68] name="m"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import f, { g as h } from "i";
+({j: 1, k: k});
+switch (l) {
+case 1:
+m;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

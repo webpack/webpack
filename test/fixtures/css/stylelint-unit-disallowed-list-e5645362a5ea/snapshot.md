@@ -25,6 +25,16 @@ Stylesheet[0,64]
         value: Ident[54,59] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media not (resolution: -300dpi) {
+body {
+background: green;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

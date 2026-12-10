@@ -18,6 +18,13 @@ Stylesheet[0,37]
       value: String[26,35] value="foo.css" value[27,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer foo {
+}@import url('foo.css');
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,7 +25,25 @@ Document[0,0]
 warning[0,25]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<style type="text/plain">raw</style><script type="text/template">raw</script>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<style type=text/plain>raw</style><script type=text/template>raw</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
+
+```
+<style type=text/plain>raw</style><script type=text/template>raw</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <style type=text/plain>raw</style><script type=text/template>raw</script>

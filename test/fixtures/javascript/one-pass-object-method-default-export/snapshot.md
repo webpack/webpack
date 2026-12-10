@@ -34,6 +34,18 @@ Program[0,196] sourceType="module"
         property: Identifier[191,192] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const saved = 1;
+const o = {p: function() {
+return function saved() {
+return saved;
+};
+}};
+export default o.p();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -34,6 +34,16 @@ Document[0,0]
 warning[0,50]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div class="double" id='single' data-raw=unquoted></div>
+<a href="https://example.com?a=1&amp;b=2">Link</a>
+<input value="">
+<div data-empty=''></div>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

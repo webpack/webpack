@@ -22,6 +22,17 @@ e[800018,800020]
       value[300001]: Number[800026,800028] value=1 integer value[800026,800028]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 400034, sha256 890089ccf4f9e123
+@font-face {
+unicode-range: U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,
+…
+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -30,6 +30,16 @@ Program[0,53] sourceType="module"
           right: Literal[50,51] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+if (a) x(); else y();
+Math.PI;
+a - 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

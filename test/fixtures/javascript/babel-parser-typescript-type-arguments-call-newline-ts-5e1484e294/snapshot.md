@@ -16,6 +16,12 @@ Program[0,20] sourceType="module"
       right: Identifier[17,18] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+makeBox < number > a;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

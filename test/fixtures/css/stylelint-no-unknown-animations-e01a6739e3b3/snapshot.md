@@ -33,6 +33,15 @@ Stylesheet[0,78]
         value[9]: Number[71,74] value=0.1 value[71,74]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes FOO {
+}a {
+animation: FOO 100MS CUBIC-BEZIER(0.1, 0.7, 1.0, 0.1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

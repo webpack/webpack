@@ -61,6 +61,17 @@ Program[0,86] sourceType="module"
           callee: Identifier[82,83] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+0 || function() {}.i();
+x = ([] ? 1 : 0) || 2;
+y = (a ? 1 : 1) || 2;
+z = b - (0 ? c : 1);
+(d ? 0 : 0) && f();
+1 && (g(), h());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

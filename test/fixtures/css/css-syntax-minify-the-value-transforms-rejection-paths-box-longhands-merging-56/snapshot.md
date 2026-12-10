@@ -17,6 +17,15 @@ Stylesheet[0,49]
       value: Ident[45,48] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: a.2s;
+transition-timing-function: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

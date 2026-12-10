@@ -23,6 +23,26 @@ Document[0,0]
       childNodes[2]: Text[240,259] value="\n  \n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html><head>
+    <style>
+      .x::before {
+        content: "<\/style> stays text";
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const s = "<\/script> stays text";
+      console.log(s.length);
+    </script>
+  
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

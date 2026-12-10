@@ -39,6 +39,17 @@ Program[0,179] sourceType="module"
             right: Literal[172,175] value="!" raw="\"!\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const mode = "staging";
+const resolve = () => mode === "production" ? "prod" : "other";
+export const resolved = resolve();
+export function late() {
+return mode + "!";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

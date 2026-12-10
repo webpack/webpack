@@ -20,6 +20,13 @@ Program[0,116] sourceType="module"
     source: Literal[104,115] value="./mod1.js" raw="'./mod1.js'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { "hm🤔" as foo0 } from "./mod0.js";
+import { " 🚀rocket space " as foo1 } from "./mod1.js";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

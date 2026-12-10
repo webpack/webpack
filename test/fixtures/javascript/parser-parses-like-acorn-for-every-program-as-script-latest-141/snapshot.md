@@ -16,7 +16,7 @@ undefined
 error[5,7]:number-identifier
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier directly after number (1:5)

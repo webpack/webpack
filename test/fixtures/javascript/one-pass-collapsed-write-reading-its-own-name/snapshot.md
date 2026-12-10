@@ -40,6 +40,18 @@ Program[0,124] sourceType="module"
       callee: Identifier[113,120] name="counted"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function counted() {
+var other = 10, count = 0;
+count = count + 1;
+other = 5;
+console.log(count, other);
+}
+counted();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

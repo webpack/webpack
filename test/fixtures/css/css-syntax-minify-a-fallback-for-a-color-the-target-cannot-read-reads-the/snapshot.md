@@ -31,6 +31,14 @@ Stylesheet[0,63]
           value[4]: Number[57,60] value=250 integer value[57,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in oklch,oklch(70% .3 30),oklch(50% .2 250));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

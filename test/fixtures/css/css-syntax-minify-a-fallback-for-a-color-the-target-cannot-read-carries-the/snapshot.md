@@ -22,6 +22,14 @@ Stylesheet[0,53]
         value[2]: Hash[47,51] value="fff" id name[48,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: linear-gradient(oklch(0.7 0.1 20),#fff);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

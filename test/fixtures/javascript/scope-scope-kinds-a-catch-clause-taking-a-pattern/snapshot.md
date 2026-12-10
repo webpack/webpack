@@ -30,6 +30,17 @@ Program[0,45] sourceType="module"
           expression: Identifier[41,42] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+a;
+} catch ({m, s: [t] = u}) {
+m;
+t;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

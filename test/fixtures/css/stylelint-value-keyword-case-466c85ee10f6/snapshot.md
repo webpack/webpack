@@ -15,6 +15,14 @@ Stylesheet[0,31]
       value: Ident[22,28] value="SOMALI"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+ol {
+list-style-type: SOMALI;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

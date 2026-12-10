@@ -16,6 +16,14 @@ Stylesheet[0,24]
       value[2]: Number[21,23] value=30 integer value[21,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+mask-border: url(x) 30;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

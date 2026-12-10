@@ -48,6 +48,23 @@ Document[0,436]
     childNodes[4]: Text[428,429] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+<g fill-opacity="0.4">
+  <rect fill="#0F0" stroke="#0F0" stroke-width="5" width="100" height="300"/>
+  <rect fill="#0F0" width="200" height="100" />
+  <circle fill="#0F0" stroke="0F0" cx="50" cy="50" r="20" />
+</g>
+<text>Hello
+<tspan font-style="italic">World!</tspan>
+Goodbye
+<tspan font-style="italic">Cruel World!</tspan>
+</text>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -73,4 +90,21 @@ Goodbye
 Goodbye
 <tspan font-style="italic">Cruel World!</tspan>
 </text></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<g fill-opacity="0.4">
+  <rect fill="#0F0" stroke="#0F0" stroke-width="5" width="100" height="300"/>
+  <rect fill="#0F0" width="200" height="100"/>
+  <circle fill="#0F0" stroke="0F0" cx="50" cy="50" r="20"/>
+</g>
+<text>Hello
+<tspan font-style="italic">World!</tspan>
+Goodbye
+<tspan font-style="italic">Cruel World!</tspan>
+</text>
+</svg>
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,20]
       value: Ident[13,19] value="foot"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-area: \66oot;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,10 @@ Stylesheet[0,20]
 
 ```
 .a{grid-area:\66oot}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
+
+```
+.a{grid-area:foot}
 ```

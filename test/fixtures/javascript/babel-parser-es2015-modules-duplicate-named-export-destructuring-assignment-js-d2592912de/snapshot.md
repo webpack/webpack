@@ -30,7 +30,7 @@ Program[0,48] sourceType="module"
 warning[31,34]:duplicate-export
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Duplicate export 'foo' (2:15)

@@ -17,6 +17,15 @@ Stylesheet[0,48]
       value: Number[45,46] value=1 integer value[45,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--custom-property: 1;
+--cUstOm-prOpErtY: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

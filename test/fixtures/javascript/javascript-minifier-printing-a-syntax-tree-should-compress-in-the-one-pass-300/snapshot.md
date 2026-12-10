@@ -28,6 +28,18 @@ Program[0,40] sourceType="module"
             argument: Identifier[38,39] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f = b => {
+void function() {
+0;
+}();
+g();
+return b;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

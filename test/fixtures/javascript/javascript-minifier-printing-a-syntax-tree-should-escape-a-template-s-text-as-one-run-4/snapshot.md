@@ -39,7 +39,7 @@ Program[0,102] sourceType="module"
         expressions[4]: Literal[94,97] value="e" raw="\"e\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 console.log(`${globalThis.name} a${`b${globalThis.name}$`}${"{z}"} c${`d${globalThis.name}`}${"e"}`);

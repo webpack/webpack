@@ -19,6 +19,14 @@ Program[0,33] sourceType="module"
             argument: Literal[25,28] value="c" raw="\"c\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a.b(function() {
+return "c";
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

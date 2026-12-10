@@ -57,6 +57,20 @@ Program[0,91] sourceType="module"
         argument: Identifier[87,88] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = !a;
+x = ~a;
+x = +a;
+x = -a;
+x = typeof a;
+x = void a;
+x = delete a.b;
+x = ++a;
+x = a--;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

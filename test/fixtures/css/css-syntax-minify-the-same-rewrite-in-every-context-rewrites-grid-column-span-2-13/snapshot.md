@@ -18,7 +18,23 @@ Stylesheet[0,36]
         value[2]: Number[33,34] value=3 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+.a {
+grid-column: 1/3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@starting-style{.a{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @starting-style{.a{grid-column:1/3}}

@@ -20,3 +20,12 @@ Stylesheet[0,22]
         value[2]: Ident[11,16] value="after"
       prelude[3]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+&:is(::after) {
+}
+}
+```

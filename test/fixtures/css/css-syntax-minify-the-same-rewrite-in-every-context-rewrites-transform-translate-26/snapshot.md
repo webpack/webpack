@@ -22,7 +22,23 @@ Stylesheet[0,55]
           value: Dimension[48,52] name="rem" value=1 integer name[49,52] value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+transform: translate(1rem);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(display:grid){.a{transform:translate(1rem)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(display:grid){.a{transform:translate(1rem)}}

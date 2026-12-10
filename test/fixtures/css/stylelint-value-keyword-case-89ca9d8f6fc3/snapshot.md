@@ -16,6 +16,14 @@ Stylesheet[0,23]
         value: Ident[15,19] value="fLeX"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: t(fLeX);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

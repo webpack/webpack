@@ -26,6 +26,14 @@ Stylesheet[0,37]
         value[6]: Number[33,34] value=0 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border: 1rem solid rgb(0, 0, 0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

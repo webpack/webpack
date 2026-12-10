@@ -16,7 +16,7 @@ Program[0,15] sourceType="module"
       property: Identifier[12,15] name="url"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import.meta.url;

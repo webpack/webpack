@@ -28,6 +28,14 @@ Program[0,53] sourceType="module"
       alternate: Identifier[50,51] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? b ? async < T > (x = 1) : U => {
+"use strict";
+} : e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

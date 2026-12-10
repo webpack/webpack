@@ -18,6 +18,16 @@ Stylesheet[0,80]
       value: Ident[73,79] value="inside"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style-type: square;
+list-style-image: url(a.png);
+list-style-position: inside;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

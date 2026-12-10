@@ -23,14 +23,14 @@ Document[0,0]
 warning[22,23]:unexpected-character-implies-table-voodoo warning[23,24]:unexpected-character-implies-table-voodoo warning[24,25]:unexpected-character-implies-table-voodoo warning[35,35]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html>abc<table></table>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html>abc<table><!--foo--></table>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html>abc<table></table>
 ```

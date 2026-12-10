@@ -15,6 +15,14 @@ Stylesheet[0,74]
       value: Url[14,73] value="data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=" value[18,72]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +39,22 @@ svg:"<svg>  <rect/></svg>"
 
 ```
 .a{background:url(data:image/svg+xml;base64,PHN2Zz48cmVjdC8+PC9zdmc+)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+.a{background:url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+.a{background:url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"throws"}: code
+
+```
+.a{background:url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=)}
 ```

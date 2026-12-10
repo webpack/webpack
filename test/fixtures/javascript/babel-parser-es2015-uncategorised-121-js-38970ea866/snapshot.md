@@ -21,6 +21,16 @@ Program[0,30] sourceType="module"
                 argument: Identifier[25,26] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+* gen(v) {
+yield v;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,6 +28,14 @@ Stylesheet[0,39]
         value: SimpleBlock[35,37] value="["
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--var: {[({()})()()[({})]]}[{()}]([]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

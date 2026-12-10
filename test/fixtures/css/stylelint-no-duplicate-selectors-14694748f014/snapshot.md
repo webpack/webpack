@@ -20,3 +20,11 @@ Stylesheet[0,31]
     prelude[2]: Ident[20,28] value="textarea"
     prelude[3]: Whitespace[28,29] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input, textarea {
+}; textarea {
+}
+```

@@ -20,6 +20,12 @@ Document[0,0]
 warning[26,27]:unexpected-character-after-doctype-system-identifier warning[0,34]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html SYSTEM "s" garbage>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

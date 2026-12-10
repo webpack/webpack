@@ -29,6 +29,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[13,18]:non-void-html-element-start-tag-with-trailing-solidus warning[18,22]:unexpected-start-tag-implies-table-voodoo warning[22,26]:unexpected-start-tag-implies-table-voodoo warning[26,30]:unexpected-start-tag-implies-table-voodoo warning[37,38]:unexpected-solidus-in-tag warning[37,38]:unexpected-character-in-attribute-name warning[39,40]:unexpected-solidus-in-tag warning[30,43]:unexpected-start-tag-implies-end-tag warning[43,43]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<big ><table><tr/><li><ul><li><table/</big>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

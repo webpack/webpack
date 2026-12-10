@@ -15,7 +15,7 @@ Stylesheet[0,26]
     prelude[3]: Function[18,25] name="layer" name[18,23]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(test) layer();

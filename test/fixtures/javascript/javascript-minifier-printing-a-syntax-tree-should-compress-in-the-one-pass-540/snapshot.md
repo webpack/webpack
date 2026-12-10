@@ -47,6 +47,16 @@ Program[0,90] sourceType="module"
           callee: Identifier[87,88] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) if (1) a();
+while (x) if (0) a(); else b();
+if (x) if (0) a();
+for (;;) if (0) var v = 1;
+label: if (1) a();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

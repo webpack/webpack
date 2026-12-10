@@ -18,6 +18,15 @@ Program[0,30] sourceType="module"
         label: Identifier[22,27] name="label"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+label: {
+let a;
+break label;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

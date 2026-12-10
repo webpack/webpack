@@ -28,6 +28,20 @@ Program[0,49] sourceType="module"
                 arguments: Identifier[44,45] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+switch (x) {
+case 1:
+{
+var y = g();
+h(y);
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

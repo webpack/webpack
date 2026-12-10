@@ -16,6 +16,14 @@ Stylesheet[0,30]
       value: Ident[16,27] value="-webkit-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+display: -webkit-box;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

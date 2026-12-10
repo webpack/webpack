@@ -25,6 +25,18 @@ Program[0,36] sourceType="module"
                 arguments: Identifier[32,33] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+try {
+g();
+} catch (r) {
+h(r);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

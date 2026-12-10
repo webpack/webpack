@@ -29,7 +29,24 @@ Stylesheet[0,64]
           value[6]: Ident[57,61] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+color: red;
+color: if(style(--x:1):red;else:blue);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{0%{color:red;color:if(style(--x:1):red;else:blue)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @keyframes k{0%{color:red;color:if(style(--x:1):red;else:blue)}}

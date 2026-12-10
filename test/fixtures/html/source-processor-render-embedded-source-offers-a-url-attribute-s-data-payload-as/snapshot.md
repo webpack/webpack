@@ -25,6 +25,12 @@ Document[0,0]
 warning[0,44]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<img src="data:image/svg+xml,<svg>  </svg>"><iframe src="  data:text/html,<p>  a  </p>  "></iframe><object data='data:application/json,{ "a" : 1 }'></object>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -41,4 +47,16 @@ svg:"<svg>  </svg>" html:"<p>  a  </p>" json:"{ \"a\" : 1 }"
 
 ```
 <img src="data:image/svg+xml,<svg></svg>"><iframe src="data:text/html,<p>a</p>"></iframe><object data='data:application/json,{"a":1}'></object>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<img src="data:image/svg+xml,<svg>  </svg>"><iframe src="data:text/html,<p>  a  </p>"></iframe><object data='data:application/json,{ "a" : 1 }'></object>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<img src="data:image/svg+xml,<svg>  </svg>"><iframe src="data:text/html,<p>  a  </p>"></iframe><object data='data:application/json,{ "a" : 1 }'></object>
 ```

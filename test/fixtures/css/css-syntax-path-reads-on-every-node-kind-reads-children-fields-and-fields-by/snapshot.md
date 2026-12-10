@@ -24,6 +24,19 @@ Stylesheet[0,33]
       prelude: Ident[29,30] value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x {
+}a b {
+width: 1;
+color: red;
+}c {
+d {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,20 +20,14 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-end-tag warning[15,25]:unexpected-start-tag-after-body warning[15,25]:unexpected-start-tag warning[25,25]:eof-in-frameset
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<frameset></frameset>
-```
-
-## prints {"mode":"minify","transforms":{"comments":true}}: code
-
-```
-</head><!--x--><frameset></frameset>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 </head><!--x--><frameset></frameset>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<frameset></frameset>
 ```

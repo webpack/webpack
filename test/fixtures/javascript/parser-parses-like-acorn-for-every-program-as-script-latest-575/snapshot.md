@@ -25,7 +25,7 @@ Program[0,26] sourceType="module"
 warning[16,19]:bad-setter-rest-parameter
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Setter cannot use rest params (1:16)

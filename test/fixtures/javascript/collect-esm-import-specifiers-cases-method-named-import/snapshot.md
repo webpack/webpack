@@ -21,6 +21,14 @@ Program[0,38] sourceType="module"
                 argument: Identifier[31,32] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const o = {import(x) {
+return x;
+}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

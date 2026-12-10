@@ -18,6 +18,13 @@ Program[0,50] sourceType="module"
       arguments: Literal[43,48] value="./a" raw="\"./a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const r = /require\("\.\/nope"\)/;
+require("./a");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

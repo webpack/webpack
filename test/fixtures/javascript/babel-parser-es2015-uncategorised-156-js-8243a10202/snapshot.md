@@ -25,6 +25,12 @@ Program[0,23] sourceType="module"
           body: BlockStatement[19,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({f({x} = {x: 10}) {}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

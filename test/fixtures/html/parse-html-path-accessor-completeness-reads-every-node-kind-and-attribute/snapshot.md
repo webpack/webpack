@@ -26,6 +26,12 @@ Document[0,0]
         childNodes[2]: Element[76,84] name="i" name[77,78] content[79,79] startTag[76,79] endTag[79,84]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><template><p>t</p></template><div a=1 b="2" c='3' d>x<!--c--><i></i></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

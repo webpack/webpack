@@ -22,6 +22,12 @@ Program[0,70] sourceType="module"
         property: Identifier[52,69] name="POSITIVE_INFINITY"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(delete Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

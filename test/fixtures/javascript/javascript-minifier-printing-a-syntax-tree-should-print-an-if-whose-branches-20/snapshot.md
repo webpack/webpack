@@ -26,6 +26,14 @@ Program[0,41] sourceType="module"
               property: Identifier[37,38] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(v) {
+if (v) ({}).a(); else ({}).a();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

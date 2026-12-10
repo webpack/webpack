@@ -14,6 +14,13 @@ Stylesheet[0,19]
     prelude[2]: Whitespace[16,17] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo- {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,14 @@ Stylesheet[0,31]
         value: Number[28,29] value=2 integer value[28,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s ease steps(2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

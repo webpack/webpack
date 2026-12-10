@@ -17,6 +17,14 @@ Stylesheet[0,16]
         value[2]: Number[12,14] value=40 integer value[12,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: lab(50% 40);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

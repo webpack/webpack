@@ -17,6 +17,14 @@ Stylesheet[0,29]
       value: Dimension[22,26] name="em" value=10 integer name[24,26] value[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:hover10px {
+margin: 10em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,3 +15,10 @@ Stylesheet[0,31]
       value[1]: Ident[20,27] value="example"
     prelude[2]: Whitespace[28,29] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports selector(.example) {
+}
+```

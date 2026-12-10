@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: Ident[18,29] value="block-start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+caption-side: block-start;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

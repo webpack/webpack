@@ -74,6 +74,17 @@ Program[0,163] sourceType="module"
       body: BlockStatement[159,161]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+([x = (a = 1)]) => {};
+({x = a = 1}) => {};
+({x: y = (a = 1)}) => {};
+([x = ([a] = 1)] = []) => {};
+(...[x = (a = 1)]) => {};
+async ({x = a = 1}) => {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

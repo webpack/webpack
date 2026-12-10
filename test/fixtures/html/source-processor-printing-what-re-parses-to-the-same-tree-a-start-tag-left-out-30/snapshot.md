@@ -21,12 +21,6 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[20,27]:expected-one-end-tag-but-got-another warning[27,38]:expected-eof-but-got-end-tag warning[27,38]:unexpected-end-tag warning[38,45]:expected-one-end-tag-but-got-another
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<body><noscript><li></html></noscript></body>
-```
-
 ## parses {"options":{"scripting":true}}: tree
 
 ```
@@ -42,4 +36,10 @@ Document[0,0]
 
 ```
 warning[0,6]:expected-doctype-but-got-start-tag
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<body><noscript><li></html></noscript></body>
 ```

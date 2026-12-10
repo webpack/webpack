@@ -15,7 +15,7 @@ Program[0,15] sourceType="script"
   body[2]: BlockStatement[12,14]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'interface' is reserved (1:0)

@@ -20,6 +20,17 @@ Program[0,38] sourceType="module"
         test: Identifier[35,36] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+do {
+x();
+continue;
+} while (a);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

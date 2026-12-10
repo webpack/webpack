@@ -15,6 +15,14 @@ Stylesheet[0,31]
       value: Function[11,28] name="getDefaultColor" name[11,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: getDefaultColor();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

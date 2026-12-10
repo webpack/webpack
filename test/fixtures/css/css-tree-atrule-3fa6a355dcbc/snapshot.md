@@ -12,7 +12,7 @@ Stylesheet[0,9]
     prelude: Delim[7,8] value="!"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @atrule!;

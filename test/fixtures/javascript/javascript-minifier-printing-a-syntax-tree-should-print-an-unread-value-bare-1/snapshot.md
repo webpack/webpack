@@ -96,6 +96,23 @@ Program[0,123] sourceType="module"
           argument: Identifier[120,121] name="n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (!!!!a) u();
+!!!!a;
+!!!a.b;
+b(), !!!(x = 1);
+c || !!(x = 1);
+if (!!!d) ;
+if (!(e | +f)) ;
+Boolean(!!g);
+[ !h(), i ];
+!!j(), k();
+if (!(o = l())) ;
+m(!!n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,19 @@ Program[0,52] sourceType="module"
                 id: Identifier[44,45] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+static {
+a = 1;
+if (this.x) {
+var a;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -32,6 +32,22 @@ Program[0,33] sourceType="module"
     expression: Identifier[30,33] name="n10"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+n0;
+n1;
+n2;
+n3;
+n4;
+n5;
+n6;
+n7;
+n8;
+n9;
+n10;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

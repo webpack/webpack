@@ -17,6 +17,12 @@ Program[0,25] sourceType="module"
     body: BlockStatement[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f({yield: y}) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,14 @@ Stylesheet[0,20]
         value[3]: Dimension[15,18] name="px" value=4 integer name[16,18] value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: hypot(3px, 4px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

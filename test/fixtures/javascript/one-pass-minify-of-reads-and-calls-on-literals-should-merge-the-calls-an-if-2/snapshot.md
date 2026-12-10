@@ -66,6 +66,21 @@ Program[0,153] sourceType="module"
       arguments[1]: Identifier[150,151] name="s"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return [ a ];
+}
+function l(x) {
+if (x) return f({a: 1, b: 2}); else return f({c: 3, d: 4});
+}
+function s(x) {
+if (x) return f(...[ 1 ]); else return f(...[ 2 ]);
+}
+g(l, s);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

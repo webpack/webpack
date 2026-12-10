@@ -25,6 +25,14 @@ Stylesheet[0,54]
       value: Ident[47,51] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("foo.css");color: red; a {
+color: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

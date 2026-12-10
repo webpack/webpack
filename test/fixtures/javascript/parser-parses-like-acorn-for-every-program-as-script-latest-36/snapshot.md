@@ -20,6 +20,12 @@ Program[0,22] sourceType="module"
           alternate: Identifier[20,21] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a ? b : c ? d : e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

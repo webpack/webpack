@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[15,32]:unexpected-start-tag-implies-table-voodoo warning[32,32]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <select><table><input type=text></table></select>

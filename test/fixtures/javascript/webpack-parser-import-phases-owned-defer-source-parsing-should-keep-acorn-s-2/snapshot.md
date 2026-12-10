@@ -22,13 +22,13 @@ Program[0,21] sourceType="module"
 warning[17,20]:unsupported-meta-property
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: The only valid meta property for import is 'import.meta' (1:17)
 ```
 
-## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The only valid meta property for import is 'import.meta' (1:17)

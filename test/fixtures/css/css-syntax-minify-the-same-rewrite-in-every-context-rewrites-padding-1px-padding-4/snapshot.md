@@ -24,6 +24,17 @@ Stylesheet[0,74]
           value: Ident[52,71] value="safe-area-inset-top"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+padding: 1px;
+padding: env(safe-area-inset-top);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

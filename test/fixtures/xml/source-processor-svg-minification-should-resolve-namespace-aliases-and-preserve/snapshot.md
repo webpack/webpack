@@ -33,7 +33,7 @@ Document[0,192]
     childNodes[2]: Text[184,185] value=" "
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root xmlns:s="http://www.w3.org/2000/svg"> <s:svg> <s:g> </s:g><s:g xmlns:s="urn:foreign"> <svg xmlns="http://www.w3.org/2000/svg"> <g> </g> </svg> </s:g><g> </g><s:g> </s:g> </s:svg> </root>

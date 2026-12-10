@@ -16,7 +16,7 @@ Document[0,109]
       attributes: Attribute[87,100] name="d" value="M-90 10h1" name[87,88] value[90,99]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg viewBox="0 0 100 100" overflow="visible" xmlns="http://www.w3.org/2000/svg"><path d="M-90 10h1"/></svg>

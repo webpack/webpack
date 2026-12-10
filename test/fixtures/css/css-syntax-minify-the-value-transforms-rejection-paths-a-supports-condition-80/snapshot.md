@@ -27,6 +27,16 @@ Stylesheet[0,55]
         value: Ident[50,53] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports selector(a:nth-child(2n + 1)) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

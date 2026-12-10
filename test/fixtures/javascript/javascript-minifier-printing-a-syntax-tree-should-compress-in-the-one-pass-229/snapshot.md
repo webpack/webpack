@@ -32,6 +32,16 @@ Program[0,41] sourceType="module"
               right: Literal[37,40] value="a" raw="\"a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+v = function(a, b) {
+"a" + +b;
+"a" + ++b;
+b++ + "a";
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

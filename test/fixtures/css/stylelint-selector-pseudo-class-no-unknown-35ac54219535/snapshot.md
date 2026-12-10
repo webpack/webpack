@@ -19,3 +19,10 @@ Stylesheet[0,42]
     prelude[7]: Ident[23,39] value="suboptimal-value"
     prelude[8]: Whitespace[39,40] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+meter:low-value, meter:suboptimal-value {
+}
+```

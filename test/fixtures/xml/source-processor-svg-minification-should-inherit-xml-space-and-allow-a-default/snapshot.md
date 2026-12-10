@@ -30,7 +30,7 @@ Document[0,186]
       childNodes[3]: Text[172,173] value=" "
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root xml:space="preserve"><svg xmlns="http://www.w3.org/2000/svg"> <g> </g><g xml:space="default"> <g> </g><text> A  <tspan xml:space="default"> B  </tspan> C </text> </g> </svg></root>

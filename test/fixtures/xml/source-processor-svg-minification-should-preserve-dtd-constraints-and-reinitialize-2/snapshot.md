@@ -13,7 +13,7 @@ Document[0,56]
     attributes[1]: Attribute[40,54] name="width" value="001.00" name[40,45] value[47,53]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" width="001.00"/>

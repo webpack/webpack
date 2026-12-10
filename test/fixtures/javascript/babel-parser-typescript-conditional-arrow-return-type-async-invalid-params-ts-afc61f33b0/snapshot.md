@@ -50,6 +50,14 @@ Program[0,104] sourceType="module"
       alternate: Identifier[101,102] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? async(b = 1) : c => d;
+a ? async([ b = 1 ]) : c => d;
+a ? b ? async({c: d = 1}) : e => f : g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

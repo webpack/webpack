@@ -67,6 +67,20 @@ Program[0,247] sourceType="module"
       arguments: Literal[239,244] value="end" raw="\"end\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.defineProperty(Object.prototype, "x", {configurable: true, get: function() {
+console.log("got inherited");
+}});
+const plain = {};
+plain.x;
+const quiet = {a: 1};
+var unread = quiet.a;
+delete Object.prototype.x;
+console.log("end");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

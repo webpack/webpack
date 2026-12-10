@@ -28,6 +28,15 @@ Program[0,71] sourceType="module"
         argument: Identifier[67,68] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+class x {}
+const y = x;
+console.log(typeof x, typeof y);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

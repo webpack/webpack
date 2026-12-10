@@ -19,6 +19,14 @@ Program[0,41] sourceType="module"
               body: BlockStatement[34,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* wrap() {
+({* yield() {}});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

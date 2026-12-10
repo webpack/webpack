@@ -24,6 +24,12 @@ Document[0,0]
 warning[18,19]:unexpected-equals-sign-before-attribute-name warning[25,26]:unexpected-equals-sign-before-attribute-name
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><p =x a=b =c></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

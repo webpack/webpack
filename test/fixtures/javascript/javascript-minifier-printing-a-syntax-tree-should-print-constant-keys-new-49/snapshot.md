@@ -54,6 +54,19 @@ Program[0,185] sourceType="module"
               elements[1]: Identifier[181,182] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function r(j) {
+const i = j("i", []);
+return j("d", [ j("b", []), i ]);
+}
+export function s(j, l) {
+const i = j("i", []);
+return j("d", [ l("b"), i ]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,19 @@ Stylesheet[0,33]
         value: Number[30,31] value=0 integer value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+top: 0;
+}
+50% {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

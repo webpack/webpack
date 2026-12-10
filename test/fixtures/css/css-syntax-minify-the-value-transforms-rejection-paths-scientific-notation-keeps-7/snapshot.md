@@ -19,6 +19,14 @@ Stylesheet[0,28]
         value: Number[23,26] value=2 value[23,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s steps(2e0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

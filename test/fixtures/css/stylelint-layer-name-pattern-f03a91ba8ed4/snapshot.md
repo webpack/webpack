@@ -14,6 +14,13 @@ Stylesheet[0,17]
     prelude[2]: Whitespace[14,15] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer foo-bar {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

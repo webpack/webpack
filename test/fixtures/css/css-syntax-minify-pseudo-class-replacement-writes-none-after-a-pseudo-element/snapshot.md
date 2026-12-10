@@ -19,7 +19,21 @@ Stylesheet[0,26]
       value: Ident[22,25] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before:hover {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a:before:hover{color:red}
+```
+
+## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
 
 ```
 a:before:hover{color:red}

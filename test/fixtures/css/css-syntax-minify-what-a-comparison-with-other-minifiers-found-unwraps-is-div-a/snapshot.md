@@ -18,6 +18,14 @@ Stylesheet[0,15]
       value: Number[13,14] value=1 integer value[13,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(div).a {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,13 @@ Stylesheet[0,20]
     prelude[5]: Whitespace[17,18] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@nest .bar:not(&) {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

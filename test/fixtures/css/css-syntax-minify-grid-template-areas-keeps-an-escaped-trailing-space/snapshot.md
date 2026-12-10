@@ -18,6 +18,16 @@ Stylesheet[0,36]
       value: Ident[34,35] value="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-areas: "a b\ ";
+}c {
+d: e;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

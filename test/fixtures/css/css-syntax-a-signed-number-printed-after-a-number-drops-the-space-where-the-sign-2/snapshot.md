@@ -16,6 +16,14 @@ Stylesheet[0,17]
       value[2]: Dimension[11,16] name="px" value=-0.5 name[14,16] value[11,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: 0 -.5px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

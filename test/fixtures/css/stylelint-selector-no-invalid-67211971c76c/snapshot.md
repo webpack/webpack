@@ -15,3 +15,10 @@ Stylesheet[0,19]
       value[1]: Number[13,15] value=1 integer value[13,15]
     prelude[2]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:nth-child(2n+1) {
+}
+```

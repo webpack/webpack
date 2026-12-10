@@ -21,6 +21,12 @@ Program[0,23] sourceType="module"
           property: Identifier[22,23] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+1, void {a: g()}.b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

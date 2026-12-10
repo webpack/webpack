@@ -19,6 +19,17 @@ Stylesheet[0,43]
         value: String[34,41] value="Ab" value[35,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@m\65 dia x {
+a {
+co\6cor: red;
+content: "\41 b";
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

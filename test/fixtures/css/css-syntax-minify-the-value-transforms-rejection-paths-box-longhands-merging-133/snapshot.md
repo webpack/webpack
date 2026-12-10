@@ -18,6 +18,16 @@ Stylesheet[0,90]
       value: Ident[84,89] value="scoop"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+corner-top-right-shape: notch;
+corner-top-left-shape: bevel;
+corner-bottom-left-shape: scoop;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

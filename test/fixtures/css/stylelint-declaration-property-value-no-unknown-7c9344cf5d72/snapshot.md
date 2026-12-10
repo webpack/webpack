@@ -21,6 +21,16 @@ Stylesheet[0,63]
       value[2]: Number[57,60] value=200 integer value[57,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-weight: bolder;
+}@font-face {
+font-weight: 100 200;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

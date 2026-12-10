@@ -19,6 +19,16 @@ Stylesheet[0,65]
         value: Dimension[46,49] name="px" value=1 integer name[47,49] value[46,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-WEBKIT-KEYFRAMES important {
+from {
+margin: 1px !important;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

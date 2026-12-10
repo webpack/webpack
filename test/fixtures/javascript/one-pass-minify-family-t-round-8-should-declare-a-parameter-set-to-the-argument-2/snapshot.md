@@ -33,6 +33,15 @@ Program[0,48] sourceType="module"
       arguments[1]: Identifier[46,47] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = function(o) {
+return o.x + o.y;
+}(r(1));
+use(a, a);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

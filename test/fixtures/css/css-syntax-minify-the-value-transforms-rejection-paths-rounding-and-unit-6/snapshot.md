@@ -14,6 +14,14 @@ Stylesheet[0,19]
       value: Dimension[4,18] name="deg" value=33.33333333 name[15,18] value[4,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: 33.33333333deg;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

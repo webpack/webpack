@@ -199,6 +199,39 @@ Program[0,904] sourceType="module"
       arguments: Identifier[898,901] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+log.push({} == null, [] === void 0, null != function() {}, /a/ !== undefined);
+const options = {value: 42};
+log.push(options);
+log.push(options == null ? void 0 : options.value);
+log.push(options === null || options === void 0 ? "none" : options.value);
+let list = [];
+log.push(list);
+log.push(list ? list.length : -1, list && "set");
+var held = {};
+log.push(held);
+log.push(held == null);
+let changed = {};
+log.push(changed);
+changed = null;
+log.push(changed == null);
+function early() {
+return late == null;
+}
+try {
+early();
+} catch (error) {
+log.push(error.name);
+}
+const late = {};
+log.push(late, early());
+log.push({a: log.push("ran")} == null);
+console.log(log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,35]
       value: Dimension[28,32] name="px" value=12 integer name[30,32] value[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: 12px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

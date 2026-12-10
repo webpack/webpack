@@ -20,6 +20,16 @@ Stylesheet[0,74]
       value: String[68,71] value=" " value[69,70]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@counter-style foo {
+system: cyclic;
+symbols: url(bar.svg);
+suffix: " ";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

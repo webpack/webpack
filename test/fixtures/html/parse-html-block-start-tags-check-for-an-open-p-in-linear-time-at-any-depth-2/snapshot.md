@@ -26,6 +26,15 @@ Document[0,0]
 warning[533,533]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 1153, sha256 7ccd47d03eda4302
+<!doctype html><body><p><button><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><di
+…
+</div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></button></p></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

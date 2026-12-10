@@ -49,6 +49,20 @@ Program[0,181] sourceType="module"
         callee: Identifier[170,176] name="effect"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function pure() {
+var value = (0, "s");
+return value.length;
+}
+function effect() {
+var value = (console.log("runs"), "s");
+return value.length;
+}
+console.log(pure(), effect());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

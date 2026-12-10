@@ -18,6 +18,14 @@ Program[0,23] sourceType="module"
     expression: Literal[19,22] value=0.1 raw="0.1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var re = /a/g;
+1n;
+.1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

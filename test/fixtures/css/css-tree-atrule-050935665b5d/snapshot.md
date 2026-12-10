@@ -29,6 +29,22 @@ Stylesheet[0,79]
         value: Number[75,77] value=0.5 value[75,77]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-webkit-keyframes pulsate {
+0% {
+opacity: .5;
+}
+50% {
+opacity: 1;
+}
+100% {
+opacity: .5;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

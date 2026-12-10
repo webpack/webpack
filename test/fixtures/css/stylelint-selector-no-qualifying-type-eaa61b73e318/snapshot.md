@@ -15,3 +15,10 @@ Stylesheet[0,19]
       value[2]: Ident[8,14] value="_blank"
     prelude[1]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[target=_blank] {
+}
+```

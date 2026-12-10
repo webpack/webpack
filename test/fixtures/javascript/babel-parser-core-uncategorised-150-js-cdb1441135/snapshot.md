@@ -13,7 +13,7 @@ Program[0,8] sourceType="module"
       argument: Identifier[7,8] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 typeof x;

@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,26]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="color&#x3a;red">x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,4 +44,10 @@ warning[0,26]:expected-doctype-but-got-start-tag
 
 ```
 css/block-contents:"color:red"
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style=color:red>x
 ```

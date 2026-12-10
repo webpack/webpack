@@ -16,7 +16,7 @@ undefined
 error[34,38]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'void' (3:8)

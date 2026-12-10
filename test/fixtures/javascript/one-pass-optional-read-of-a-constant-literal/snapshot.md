@@ -91,6 +91,28 @@ Program[0,372] sourceType="module"
         arguments: Literal[363,368] value="key" raw="\"key\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function object() {
+const options = {key: 42};
+return options?.key + 1;
+}
+function array() {
+const list = [ 1, 2 ];
+return list?.[1];
+}
+function nested() {
+const options = {inner: {value: 3}};
+return options.inner?.value;
+}
+function unknown(key) {
+const options = {key: 42};
+return options?.[key];
+}
+console.log(object(), array(), nested(), unknown("key"));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -31,6 +31,16 @@ Stylesheet[0,40]
         value: Number[37,38] value=1 integer value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports not (((a:b) or (c:d))) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

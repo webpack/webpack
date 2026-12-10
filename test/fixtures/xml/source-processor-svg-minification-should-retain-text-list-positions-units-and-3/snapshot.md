@@ -28,7 +28,7 @@ Document[0,437]
       attributes: Attribute[411,429] name="offset" value="+0050.00%" name[411,417] value[419,428]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST text x CDATA #IMPLIED><!ATTLIST feGaussianBlur stdDeviation CDATA #IMPLIED>]><svg xmlns="http://www.w3.org/2000/svg"><text x="+001.500px, 0002.00em 0003.0%" dy="+000.50" rotate="000.0,090.0, -000.00">A<tspan dx="9007199254740993 .123456789123456789 1e-400">BC</tspan></text><filter><feGaussianBlur stdDeviation="+002.00"/><feColorMatrix values="+001.00,000.00, -000.00"/></filter><stop offset="+0050.00%"/></svg>

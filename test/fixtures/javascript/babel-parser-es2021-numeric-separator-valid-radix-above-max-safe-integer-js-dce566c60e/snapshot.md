@@ -16,6 +16,14 @@ Program[0,149] sourceType="module"
     expression: Literal[109,147] value=8.898608954481258e+25 raw="0o4_4633_4231_2214_6446_5553_0205_3161"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+0x1000000000000000;
+0x10000000000000000;
+8898608954481258e10;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

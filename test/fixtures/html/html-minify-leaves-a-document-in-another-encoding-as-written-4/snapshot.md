@@ -18,6 +18,12 @@ Document[0,0]
       childNodes[2]: Text[123,124] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<!DOCTYPE html><iframe src=\"data:text/html,<meta charset=iso-2022-jp><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->\"></iframe><!-- c -->\n"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

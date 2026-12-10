@@ -23,6 +23,12 @@ Document[0,0]
 warning[32,47]:unexpected-doctype warning[47,53]:no-end-tag warning[53,54]:unexpected-character-implies-table-voodoo warning[54,54]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html>x<table><colgroup></colgroup></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

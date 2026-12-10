@@ -24,6 +24,17 @@ Program[0,63] sourceType="module"
                 right: ObjectExpression[53,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+#a=1;
+test() {
+#a in {};
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

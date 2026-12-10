@@ -29,6 +29,14 @@ Stylesheet[0,31]
             value[4]: Number[26,27] value=4 integer value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: calc(1% + (2 * (3em / 4)));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

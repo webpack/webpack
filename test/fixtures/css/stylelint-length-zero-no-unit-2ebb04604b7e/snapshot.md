@@ -21,3 +21,10 @@ Stylesheet[0,43]
       value[3]: Dimension[34,38] name="dpi" value=0 integer name[35,38] value[34,35]
     prelude[6]: Whitespace[39,40] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media print and (min-resolution: 0dpi) {
+}
+```

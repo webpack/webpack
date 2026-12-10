@@ -12,7 +12,7 @@ Document[0,19]
     childNodes: Text[3,15] value="&undeclared;"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <r>&undeclared;</r>

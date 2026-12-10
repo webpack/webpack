@@ -22,6 +22,15 @@ Program[0,45] sourceType="module"
           arguments[1]: Literal[40,43] value="q" raw="\"q\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+new RegExp("[");
+RegExp("a", "q");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

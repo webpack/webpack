@@ -26,7 +26,7 @@ Program[0,37] sourceType="module"
 warning[27,32]:await-binding-identifier warning[27,32]:unexpected-reserved-word
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use 'await' as identifier inside an async function (1:27)

@@ -14,6 +14,14 @@ Stylesheet[0,15]
       value: Dimension[8,14] name="px" value=10000 name[12,14] value[8,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 10E3px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

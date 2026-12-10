@@ -25,7 +25,19 @@ Program[0,46] sourceType="module"
           arguments: Literal[44,45] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = hasOwnProperty.call(a, b) + constructor.name(1);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+x=hasOwnProperty.call(a,b)+constructor.name(1);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 x=hasOwnProperty.call(a,b)+constructor.name(1);

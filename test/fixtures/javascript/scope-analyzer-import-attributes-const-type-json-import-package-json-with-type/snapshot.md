@@ -24,6 +24,13 @@ Program[0,66] sourceType="module"
               value: Identifier[56,60] name="type"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const type = "json";
+import("./package.json", {with: {type: type}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -13,7 +13,7 @@ Stylesheet[0,10]
     prelude[1]: Ident[7,10] value="x{"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @layer x\{;

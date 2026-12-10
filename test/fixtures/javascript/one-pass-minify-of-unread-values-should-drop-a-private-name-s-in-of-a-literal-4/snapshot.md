@@ -24,7 +24,24 @@ Program[0,36] sourceType="module"
                     body: BlockStatement[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+#x;
+static {
+#x in {get a() {}};
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(class{#x;static{#x in{get a(){}}}});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 (class{#x;static{#x in{get a(){}}}});

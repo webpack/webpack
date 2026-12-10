@@ -125,6 +125,35 @@ Program[0,589] sourceType="module"
             value: Literal[582,583] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function moved(key, obj) {
+var o = {p: function() {
+return key in obj;
+}};
+for (var found = o.p(); found; ) return 1;
+return 0;
+}
+console.log(moved("a", {a: 1}));
+function invoked(key, obj) {
+for (var found = function() {
+return key in obj;
+}(); found; ) return 1;
+return 0;
+}
+console.log(invoked("b", {a: 1}));
+var seen;
+function prefixed(key, obj) {
+for (var found = function() {
+seen = key in obj;
+return 1;
+}(); found; ) return seen;
+return 0;
+}
+console.log(prefixed("a", {a: 1}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

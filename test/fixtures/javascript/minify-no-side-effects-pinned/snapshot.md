@@ -298,7 +298,7 @@ Program[0,1880] sourceType="script"
                 elements[1]: Literal[1866,1872] value="with" raw="\"with\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (61:1)

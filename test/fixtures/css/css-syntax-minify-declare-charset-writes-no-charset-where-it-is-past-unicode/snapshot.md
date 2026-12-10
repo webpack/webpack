@@ -14,7 +14,21 @@ Stylesheet[0,20]
       value: String[10,19] value="�" value[11,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "\110000";
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{content:"\110000"}
+```
+
+## prints {"mode":"minify","declareCharset":true}: code
 
 ```
 a{content:"\110000"}

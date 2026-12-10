@@ -22,6 +22,15 @@ Document[0,245]
     childNodes[4]: Text[237,238] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+	<polygon fill="blue" points="50,50 150,50 150,150 50,150 +5e1,500.00e-1" />
+	<polygon fill="green" points="200,50 300,50 300,150 200,150" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -35,4 +44,13 @@ Document[0,245]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><polygon fill="blue" points="50 50 150 50 150 150 50 150 50 500.00e-1"/><path fill="green" d="M200 50H300V150H200"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<polygon fill="blue" points="50,50 150,50 150,150 50,150 +5e1,500.00e-1"/>
+	<polygon fill="green" points="200,50 300,50 300,150 200,150"/>
+</svg>
 ```

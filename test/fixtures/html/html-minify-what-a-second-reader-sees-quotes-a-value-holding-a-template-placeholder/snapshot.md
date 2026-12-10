@@ -20,7 +20,7 @@ Document[0,0]
         attributes[4]: Attribute[78,83] name="src" value="x" name[78,81] value[82,83]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><body><img alt="{{name}}" title="${w}" class="[[u]]" id="#{s}" src=x></body>

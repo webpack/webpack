@@ -10,3 +10,9 @@ text[0,1] comment[1,13|10,13|1,10]<![CDATA[ end=13
 Document[0,13]
   childNodes: Comment[1,13] value="<c>"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<![CDATA[<c>
+```

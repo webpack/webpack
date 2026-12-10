@@ -14,6 +14,12 @@ Program[0,15] sourceType="module"
       init: Literal[8,13] raw="/.*/i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = /.*/i;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

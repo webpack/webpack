@@ -16,6 +16,14 @@ Stylesheet[0,34]
         value: String[23,32] value="a 0px b" value[24,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.b {
+transform: translate("a 0px b");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,7 +17,19 @@ Program[0,25] sourceType="module"
           elements[1]: Literal[20,24] value="c`" raw="\"c`\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const q = [ "a", "c`" ];
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+export const q=["a","c`"];
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"module":true,"ecma":2020}: code
 
 ```
 export const q=["a","c`"];

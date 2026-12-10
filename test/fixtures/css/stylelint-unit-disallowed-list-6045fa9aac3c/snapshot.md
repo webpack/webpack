@@ -15,6 +15,14 @@ Stylesheet[0,24]
       value: Dimension[15,21] name="rem" value=0.5 name[18,21] value[15,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: 0.5rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

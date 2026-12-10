@@ -31,6 +31,18 @@ Program[0,61] sourceType="module"
             callee: Identifier[54,55] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (x in y) {
+if (a = 1) {
+b = 2;
+continue;
+}
+c = 3, d();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

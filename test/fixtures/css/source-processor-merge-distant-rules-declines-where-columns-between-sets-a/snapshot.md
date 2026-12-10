@@ -27,7 +27,25 @@ Stylesheet[0,54]
       value: Number[52,53] value=2 integer value[52,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+column-count: 2;
+}.b {
+columns: 3 auto;
+}.c {
+column-count: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{column-count:2}.b{columns:3 auto}.c{column-count:2}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{column-count:2}.b{columns:3 auto}.c{column-count:2}

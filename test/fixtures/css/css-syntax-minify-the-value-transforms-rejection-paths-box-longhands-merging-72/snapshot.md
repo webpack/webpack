@@ -19,6 +19,15 @@ Stylesheet[0,41]
       value: Dimension[37,40] name="s" value=0.1 name[39,40] value[37,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: a b.2s;
+transition-delay: .1s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

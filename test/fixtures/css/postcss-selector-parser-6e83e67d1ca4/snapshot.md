@@ -23,6 +23,17 @@ Stylesheet[0,180011]
       value: Ident[180007,180010] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 180015, sha256 6682d0df1276a815
+.a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a
+…
+a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

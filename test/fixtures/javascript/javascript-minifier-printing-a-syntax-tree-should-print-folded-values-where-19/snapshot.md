@@ -22,6 +22,12 @@ Program[0,37] sourceType="module"
               arguments[1]: Identifier[33,34] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const t = [ (l, c) => g(l, c) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

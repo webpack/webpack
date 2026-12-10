@@ -23,7 +23,24 @@ Stylesheet[0,41]
         value[2]: Ident[35,39] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+gap: 1px;
+grid: auto/auto;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{gap:1px;grid:auto/auto}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{gap:1px;grid:auto/auto}}

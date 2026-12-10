@@ -25,6 +25,18 @@ Stylesheet[0,104]
       value: Hash[94,101] value="c0ffee" id name[95,101]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: 10px;
+}@property --foo {
+syntax: not-a-string;
+inherits: false;
+initial-value: #c0ffee;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

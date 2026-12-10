@@ -17,6 +17,14 @@ Program[0,34] sourceType="module"
           label: Identifier[27,31] name="done"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+done: while (true) {
+break done;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

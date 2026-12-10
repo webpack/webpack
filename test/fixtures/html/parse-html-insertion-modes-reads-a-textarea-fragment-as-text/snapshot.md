@@ -20,12 +20,6 @@ Document[0,0]
 warning[0,23]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-direct textarea content
-```
-
 ## parses {"options":{"fragmentContext":"textarea"}}: tree
 
 ```
@@ -38,4 +32,10 @@ Document[0,0]
 
 ```
 warning[23,23]:expected-named-closing-tag-but-got-eof
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+direct textarea content
 ```

@@ -39,6 +39,18 @@ Program[0,100] sourceType="module"
           expression: Identifier[88,89] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {} catch ({a, b, c, d}) {
+let e = 20;
+a;
+b;
+c;
+d;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

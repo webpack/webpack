@@ -15,6 +15,14 @@ Stylesheet[0,35]
       value: Function[24,32] name="scroll" name[24,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-timeline: scroll();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

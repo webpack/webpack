@@ -40,6 +40,25 @@ Program[0,314] sourceType="module"
           body: EmptyStatement[308,309]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+{
+await using b = f();
+}
+{
+for (await using b = x; ;) ;
+}
+{
+for (await using b of x) ;
+}
+{
+for await (await using b of x) ;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

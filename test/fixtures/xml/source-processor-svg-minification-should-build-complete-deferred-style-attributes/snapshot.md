@@ -14,7 +14,7 @@ Document[0,70]
       attributes: Attribute[43,62] name="style" value="/* empty */" name[43,48] value[50,61]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g style="/* empty */"/></svg>

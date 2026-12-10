@@ -41,6 +41,12 @@ Program[0,189] sourceType="module"
           quasis: TemplateElement[187,187] value={"raw":"","cooked":""} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(Infinity, Number.POSITIVE_INFINITY, -Number.NEGATIVE_INFINITY, Infinity(), new Number.NEGATIVE_INFINITY, delete Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY(), Infinity``);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

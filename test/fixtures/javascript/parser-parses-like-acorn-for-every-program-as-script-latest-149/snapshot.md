@@ -20,7 +20,7 @@ Program[0,18] sourceType="module"
 warning[5,17]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /\u{110000}/: Invalid unicode escape (1:5)

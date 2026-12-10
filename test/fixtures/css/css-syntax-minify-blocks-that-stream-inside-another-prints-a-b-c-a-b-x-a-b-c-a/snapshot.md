@@ -24,7 +24,23 @@ Stylesheet[0,57]
 error[57,57]:eof-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: c;
+}a {
+b: "x\a{b:c}a{color:hsl(from red calc(1turn) s l)}";
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{b:c}a{b:"x\a{b:c}a{color:hsl(from red calc(1turn) s l)}"}
+```
+
+## prints {"environment":{"browsers":["ie 9"]},"mode":"minify"}: code
 
 ```
 a{b:c}a{b:"x\a{b:c}a{color:hsl(from red calc(1turn) s l)}"}

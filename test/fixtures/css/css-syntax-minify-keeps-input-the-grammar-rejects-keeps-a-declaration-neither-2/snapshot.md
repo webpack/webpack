@@ -20,6 +20,15 @@ Stylesheet[0,20]
 warning[19,20]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+*zoom:1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

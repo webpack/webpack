@@ -31,6 +31,15 @@ Program[0,70] sourceType="module"
       callee: Identifier[61,66] name="after"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+o.__proto__ = p;
+[] instanceof Date;
+Array.prototype[k] = q;
+after();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

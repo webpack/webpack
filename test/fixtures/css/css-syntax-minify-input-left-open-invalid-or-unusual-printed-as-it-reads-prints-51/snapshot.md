@@ -16,7 +16,22 @@ Stylesheet[0,8]
     prelude: Ident[6,7] value="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: c;
+}a {
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{b:c}
+```
+
+## prints {"environment":{"browsers":["firefox 120"]},"transforms":{"removeDeadRules":false},"mode":"minify"}: code
 
 ```
 a{b:c}

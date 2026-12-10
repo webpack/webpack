@@ -16,6 +16,14 @@ Stylesheet[0,29]
       value: Ident[21,26] value="bevel"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+corner-shape: bevel;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

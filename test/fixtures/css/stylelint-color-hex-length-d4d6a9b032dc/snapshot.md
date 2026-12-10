@@ -15,6 +15,14 @@ Stylesheet[0,17]
       value: Hash[11,14] value="ff" id name[12,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #ff;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

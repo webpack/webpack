@@ -15,6 +15,14 @@ Stylesheet[0,39]
       value: Ident[25,36] value="MARGIN-LEFT"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+TRANSITION-PROPERTY: MARGIN-LEFT;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

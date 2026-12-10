@@ -13,3 +13,10 @@ Stylesheet[0,15]
     prelude[1]: Ident[1,11] value="fullscreen"
     prelude[2]: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:fullscreen {
+}
+```

@@ -37,6 +37,17 @@ Program[0,100] sourceType="module"
         argument: Literal[95,96] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var e = Math.round(f());
+console.log(e);
+function f() {
+console.log = function() {};
+return 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

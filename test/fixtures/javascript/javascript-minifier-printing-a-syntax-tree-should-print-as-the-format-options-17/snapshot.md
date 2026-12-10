@@ -18,6 +18,12 @@ Program[0,38] sourceType="module"
         right: Literal[27,38] value="😀" raw="'\\u{1F600}'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "\ud800" + "\udc00x" + "😀";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

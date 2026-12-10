@@ -20,6 +20,16 @@ Stylesheet[0,14]
       value: Number[12,13] value=1 integer value[12,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+x: 1;
+}.b {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -30,4 +40,64 @@ Stylesheet[0,14]
 
 ```
 .a{x:1}.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"comments":"all"}}: code
+
+```
+.a,.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"mergeLonghands":false}}: code
+
+```
+.a,.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"normalizeQuotes":false}}: code
+
+```
+.a,.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+.a,.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+.a,.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"shortenColors":false}}: code
+
+```
+.a,.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"shortenMediaQueries":false}}: code
+
+```
+.a,.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
+
+```
+.a,.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
+
+```
+.a,.b{x:1}
+```
+
+## prints {"mode":"minify","transforms":{"shortenValues":false}}: code
+
+```
+.a,.b{x:1}
 ```

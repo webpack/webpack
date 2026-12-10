@@ -41,6 +41,12 @@ Program[0,89] sourceType="module"
                 property: Identifier[76,83] name="missing"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log((() => [ {value: 1} ][0])().value, (() => [ {value: 1} ][0].missing)());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -37,6 +37,20 @@ Program[0,86] sourceType="module"
               right: Identifier[75,84] name="TypeError"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g() {
+var a;
+return (a = 2)();
+}
+try {
+g();
+} catch (e) {
+console.log(e instanceof TypeError);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

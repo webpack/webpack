@@ -13,7 +13,21 @@ Stylesheet[0,7]
     declarations: Declaration[2,6] name="--x" name[2,5]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: ;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:}
+```
+
+## prints {"mode":"minify","rewriteCustomProperties":true}: code
 
 ```
 a{--x:}

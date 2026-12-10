@@ -13,3 +13,10 @@ Stylesheet[0,24]
     prelude[1]: Ident[12,19] value="foo-bar"
     prelude[2]: Whitespace[19,22] value="   "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@CONTAINER foo-bar {
+}
+```

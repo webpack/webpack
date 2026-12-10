@@ -25,6 +25,18 @@ Program[0,35] sourceType="module"
                 right: Literal[32,33] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+try {
+g();
+} catch (r) {
+r = 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

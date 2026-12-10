@@ -19,7 +19,7 @@ Document[0,134]
     childNodes[2]: Element[120,127] name="rect" selfClosing name[121,125] content[127,127] startTag[120,127]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>g rect{fill:red}g>circle{fill:blue}</style><g><a><rect/><circle/></a></g><rect/></svg>

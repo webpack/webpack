@@ -24,7 +24,7 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[12,18]:unexpected-end-tag-implies-table-voodoo warning[12,18]:unexpected-end-tag warning[18,19]:unexpected-character-implies-table-voodoo warning[19,22]:unexpected-start-tag-implies-table-voodoo warning[22,22]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <dt><table> </nav>x<p>

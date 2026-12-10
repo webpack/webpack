@@ -38,6 +38,12 @@ Program[0,65] sourceType="module"
           argument: Identifier[61,62] name="j"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+obj = {a: a, b: c, [d]: e, f() {}, get g() {}, set h(i) {}, ...j};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

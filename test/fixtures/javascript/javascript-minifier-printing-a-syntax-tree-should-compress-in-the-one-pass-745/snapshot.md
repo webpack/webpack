@@ -20,7 +20,20 @@ Program[0,33] sourceType="module"
         arguments: Literal[27,30] value="a" raw="\"a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var Symbol = f;
+x = Symbol("a");
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var Symbol=f;x=Symbol("a");
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false,"unsafe":true,"unsafeSymbols":true},"mangle":{"toplevel":false}}: code
 
 ```
 var Symbol=f;x=Symbol("a");

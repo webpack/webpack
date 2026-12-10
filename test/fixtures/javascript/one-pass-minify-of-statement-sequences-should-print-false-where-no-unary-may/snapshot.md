@@ -94,6 +94,32 @@ Program[0,216] sourceType="module"
               property: Identifier[210,214] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+new true;
+} catch (e) {
+console.log(e.name);
+}
+try {
+new false;
+} catch (e) {
+console.log(e.name);
+}
+console.log(false.a, true.a, false ** 2, [ false ][0]);
+try {
+false();
+} catch (e) {
+console.log(e.name);
+}
+try {
+false`t`;
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

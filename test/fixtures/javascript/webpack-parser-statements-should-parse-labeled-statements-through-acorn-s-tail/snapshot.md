@@ -21,7 +21,7 @@ Program[0,42] sourceType="script"
         callee: Identifier[38,39] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'let' is reserved (1:33)

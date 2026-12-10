@@ -15,6 +15,14 @@ Stylesheet[0,21]
       value: Ident[13,18] value="Block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: Block;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

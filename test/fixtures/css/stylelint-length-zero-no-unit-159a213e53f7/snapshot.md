@@ -21,6 +21,14 @@ Stylesheet[0,48]
         value[5]: Whitespace[43,44] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+Grid-TEMplate-cOlumns: repeat(10, 0fr);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

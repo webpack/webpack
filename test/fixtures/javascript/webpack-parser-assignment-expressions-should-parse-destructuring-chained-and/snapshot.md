@@ -31,6 +31,13 @@ Program[0,40] sourceType="module"
       right: Identifier[36,39] name="arr"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({a, b = 1} = obj);
+[x = 2, ...r] = arr;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

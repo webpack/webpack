@@ -25,6 +25,16 @@ Stylesheet[0,53]
         value: Ident[48,51] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --m true;@media (--m) and {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

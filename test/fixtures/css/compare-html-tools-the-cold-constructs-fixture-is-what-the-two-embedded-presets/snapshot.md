@@ -69,6 +69,36 @@ Stylesheet[0,190]
         value: Number[187,188] value=0 integer value[187,188]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+.b {
+color: blue;
+}
+}.c {
+color: light-dark(#fff,#000);
+}@layer x {
+.d {
+top: 0;
+}
+}@layer x {
+.e {
+top: 0;
+}
+}.f {
+text-decoration: underline;
+text-decoration: underline dotted;
+}.g {
+inset: 1px 2px;
+}.h {
+>.i {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,15 @@ Stylesheet[0,41]
         value: Number[34,37] value=0.7 value[34,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #fff;
+transform: scale(0.7);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

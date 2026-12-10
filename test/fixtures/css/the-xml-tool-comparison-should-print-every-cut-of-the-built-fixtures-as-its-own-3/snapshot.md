@@ -19,6 +19,14 @@ Stylesheet[0,10]
 error[10,10]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.st0 {
+&s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

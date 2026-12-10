@@ -18,6 +18,14 @@ Program[0,29] sourceType="module"
           property: PrivateIdentifier[24,26] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+static #a=A.#a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

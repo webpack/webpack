@@ -16,6 +16,14 @@ Stylesheet[0,42]
         value: Percentage[34,38] value=-50 integer value[34,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-WEBKIT-tranSFoRM: translateY(-50%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

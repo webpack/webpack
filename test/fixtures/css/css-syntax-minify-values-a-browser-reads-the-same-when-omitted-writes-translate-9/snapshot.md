@@ -18,6 +18,14 @@ Stylesheet[0,22]
       value[4]: Number[20,21] value=0 integer value[20,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+translate: 1px 2px 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

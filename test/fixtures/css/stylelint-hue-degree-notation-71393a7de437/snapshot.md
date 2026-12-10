@@ -24,6 +24,14 @@ Stylesheet[0,33]
         value[8]: Ident[29,30] value="l"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: hsl(from red 10 s l);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

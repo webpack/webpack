@@ -86,6 +86,22 @@ Program[0,129] sourceType="module"
         right: Literal[128,129] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = ``.length;
+b = `abc`[1];
+c = "abc"[3];
+d = "a"[1];
+e = +void 0;
+f = void 0 * 2;
+g = void 0 + void 0;
+h = void 0 | 0;
+i = void 0 < 1;
+j = void 0 == null;
+k = void f() + 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

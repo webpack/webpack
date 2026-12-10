@@ -14,6 +14,14 @@ Stylesheet[0,15]
       value: Ident[10,14] value="flex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: flex;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ a{display:flex}
 
 ```
 a{display:-ms-flexbox;display:flex}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 10"],"vendorPrefixes":false}}: code
+
+```
+a{display:flex}
 ```

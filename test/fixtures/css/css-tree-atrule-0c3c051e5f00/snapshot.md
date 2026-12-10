@@ -12,3 +12,10 @@ Stylesheet[0,15]
     prelude[0]: Whitespace[6,7] value=" "
     prelude[1]: Ident[7,13] value="screen"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+}
+```

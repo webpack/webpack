@@ -13,7 +13,7 @@ Document[0,54]
     childNodes: Element[40,48] name="style" selfClosing name[41,46] content[48,48] startTag[40,48]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style/></svg>

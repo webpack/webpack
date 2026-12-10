@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Number[23,24] value=1 integer value[23,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--custom-property: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,7 +14,7 @@ Program[0,14] sourceType="module"
       property: Identifier[9,13] name="true"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 universe.true;

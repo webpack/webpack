@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[0,7]:non-void-html-element-start-tag-with-trailing-solidus warning[11,11]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<rect/>text</rect>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

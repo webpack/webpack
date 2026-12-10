@@ -50,6 +50,21 @@ Program[0,142] sourceType="module"
       arguments: Identifier[135,139] name="seen"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var seen = [];
+(function f() {
+seen.push(typeof f);
+try {
+seen.push(typeof f);
+} catch (f) {
+seen.push(f);
+}
+})();
+console.log(seen);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

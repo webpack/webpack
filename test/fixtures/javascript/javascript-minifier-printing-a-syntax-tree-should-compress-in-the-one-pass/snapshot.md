@@ -61,7 +61,7 @@ Program[0,143] sourceType="script"
           arguments: Identifier[139,140] name="k"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:61)

@@ -17,6 +17,12 @@ Program[0,46] sourceType="module"
       value: Literal[38,43] value="val" raw="\"val\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import source s from "x"with{attr: "val"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

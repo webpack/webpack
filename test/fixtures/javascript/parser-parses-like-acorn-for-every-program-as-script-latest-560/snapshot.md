@@ -16,7 +16,7 @@ undefined
 error[0,3]:no-catch-or-finally
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Missing catch or finally clause (1:0)

@@ -25,6 +25,14 @@ Stylesheet[0,56]
         value[4]: Number[46,52] value=0.1234 value[46,52]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(calc(0.1234 + 1.0001) 0.1234 0.1234);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

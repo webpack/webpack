@@ -12,7 +12,7 @@ Program[0,15] sourceType="module"
     expression: Literal[0,14] raw="/(?<\\u0041>a)/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /(?<\u0041>a)/;

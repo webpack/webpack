@@ -26,3 +26,12 @@ Stylesheet[0,54]
       value: Ident[45,50] value="valid"
     prelude[2]: Whitespace[51,52] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:matches(a) {
+}:top-layer::backdrop {
+}:drop(valid) {
+}
+```

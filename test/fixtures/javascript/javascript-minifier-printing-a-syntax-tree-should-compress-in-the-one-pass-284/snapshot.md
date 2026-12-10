@@ -27,6 +27,14 @@ Program[0,42] sourceType="module"
             property: Identifier[39,40] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+return [ (g(), 0, h()), (0, a).b ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

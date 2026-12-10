@@ -18,7 +18,7 @@ Program[0,25] sourceType="module"
 warning[1,24]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /[[a-z]&&[aeiou]--[a]]/: Unterminated character class (1:1)

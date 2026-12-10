@@ -26,6 +26,17 @@ Stylesheet[0,73]
         value: Ident[65,68] value="RED"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+color: GREEN;
+@media (min-width: 768px) {
+color: RED;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

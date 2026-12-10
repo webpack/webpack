@@ -18,6 +18,15 @@ Stylesheet[0,65]
         value: Number[52,53] value=1 integer value[52,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: scale(1) !important;
+-moz-transform: scale(1) !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

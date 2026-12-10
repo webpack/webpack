@@ -68,6 +68,29 @@ Program[0,197] sourceType="module"
           arguments: Identifier[191,192] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) {
+if (x) break;
+let y = foo();
+bar(y);
+bar(y);
+}
+while (t) {
+if (x(i)) break;
+class C {}
+bar(C);
+bar(C);
+}
+for (;;) {
+if (x) q(); else break;
+let y = foo();
+bar(y);
+bar(y);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

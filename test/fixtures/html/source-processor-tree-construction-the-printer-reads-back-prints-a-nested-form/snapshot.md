@@ -24,7 +24,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[26,33]:unexpected-end-tag warning[26,33]:unexpected-end-tag warning[40,40]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <form><svg><foreignObject></form><form>x</form></foreignObject></svg></form>

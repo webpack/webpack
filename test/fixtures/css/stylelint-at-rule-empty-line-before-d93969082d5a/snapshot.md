@@ -10,3 +10,10 @@ comment[0,9|2,7|0,2]/* whitespace[9,11] at-keyword[11,17|12,17] left-curly-brack
 Stylesheet[9,19]
   rules: AtRule[11,19] name="media" name[12,17] block[17,19]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media {
+}
+```

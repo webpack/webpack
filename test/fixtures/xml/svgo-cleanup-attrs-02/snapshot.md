@@ -14,6 +14,15 @@ Document[0,119]
     childNodes: Text[61,112] value="\n    test & <& > ' \" &\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="  http://www.w3.org/2000/svg
+  " attr="a      b">
+    test &amp; &lt;&amp; &gt; &apos; &quot; &amp;
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

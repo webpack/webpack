@@ -54,6 +54,16 @@ Program[0,109] sourceType="module"
         right: Literal[107,108] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function x() {
+console.log("x");
+return 7;
+}
+console.log([ 1 ] && 2, [] && x(), /a/ || x(), [ x() ] && 3, (() => 1) && 4, [] || x(), {} && 5);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

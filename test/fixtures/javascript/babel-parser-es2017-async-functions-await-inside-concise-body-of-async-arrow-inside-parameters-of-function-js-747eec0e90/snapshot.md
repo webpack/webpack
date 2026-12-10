@@ -18,6 +18,12 @@ Program[0,40] sourceType="module"
     body: BlockStatement[37,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function fn(x = async () => await 1) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

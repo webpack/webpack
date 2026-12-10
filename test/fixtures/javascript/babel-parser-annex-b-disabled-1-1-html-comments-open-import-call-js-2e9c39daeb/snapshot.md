@@ -13,7 +13,7 @@ Program[0,21] sourceType="script"
       source: Literal[15,18] value="a" raw="\"a\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (1:7)

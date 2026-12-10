@@ -13,3 +13,10 @@ Stylesheet[0,12]
     prelude[1]: Ident[7,9] value="tv"
     prelude[2]: Whitespace[9,10] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media tv {
+}
+```

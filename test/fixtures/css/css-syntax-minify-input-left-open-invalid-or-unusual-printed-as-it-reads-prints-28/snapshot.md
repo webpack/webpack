@@ -28,6 +28,19 @@ Stylesheet[0,62]
           value[1]: RightCurlyBracket[61,62] value="}"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+a {
+margin: var(--g)var(--g);
+}
+a {
+margin: var(--g)var(-});
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

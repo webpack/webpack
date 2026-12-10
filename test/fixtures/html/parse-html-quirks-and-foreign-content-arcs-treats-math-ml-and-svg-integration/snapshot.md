@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[16,19]:unexpected-html-element-in-foreign-content warning[24,31]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<math><mi>a</mi></math><p>b</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

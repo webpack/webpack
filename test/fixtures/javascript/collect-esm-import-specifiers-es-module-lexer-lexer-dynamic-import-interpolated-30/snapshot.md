@@ -17,7 +17,7 @@ Program[0,31] sourceType="module"
           source: Literal[19,25] value="b.js" raw="\"b.js\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`a${import("b.js")}c`);

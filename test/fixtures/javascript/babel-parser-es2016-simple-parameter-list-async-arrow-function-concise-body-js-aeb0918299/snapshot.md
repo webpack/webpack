@@ -18,6 +18,12 @@ Program[0,41] sourceType="module"
         body: Identifier[32,39] name="options"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = async (options = {}) => options;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

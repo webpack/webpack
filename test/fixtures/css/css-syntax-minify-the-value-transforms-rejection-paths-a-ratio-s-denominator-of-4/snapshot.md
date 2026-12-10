@@ -18,6 +18,14 @@ Stylesheet[0,24]
       value[4]: Number[22,23] value=1 integer value[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+aspect-ratio: auto 3/1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

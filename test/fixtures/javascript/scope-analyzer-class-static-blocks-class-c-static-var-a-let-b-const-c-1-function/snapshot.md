@@ -30,6 +30,20 @@ Program[0,75] sourceType="module"
           body: ClassBody[69,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+static {
+var a;
+let b;
+const c = 1;
+function d() {}
+class e {}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

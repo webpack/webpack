@@ -333,7 +333,7 @@ Program[0,2142] sourceType="script"
               arguments: Identifier[2127,2135] name="expected"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding eval in strict mode (44:13)

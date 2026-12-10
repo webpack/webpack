@@ -16,7 +16,22 @@ Stylesheet[0,25]
       value: Number[23,24] value=0 integer value[23,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: 2em;
+margin: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:0;font-size:2em}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{margin:0;font-size:2em}

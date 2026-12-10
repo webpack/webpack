@@ -15,6 +15,14 @@ Stylesheet[0,35]
       value: Number[30,33] value=0.5 value[30,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+feDropShadow {
+flood-opacity: 0.5;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,17 @@ Stylesheet[0,38]
 warning[37,38]:unexpected-character-in-url error[38,38]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+.q {
+content: ")}.x{color:red}";
+}
+url(x");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

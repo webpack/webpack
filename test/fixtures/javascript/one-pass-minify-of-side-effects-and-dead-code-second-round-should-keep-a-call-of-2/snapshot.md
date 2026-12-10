@@ -34,6 +34,17 @@ Program[0,78] sourceType="module"
       arguments: Literal[74,77] value="x" raw="\"x\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var g = globalThis;
+g.RegExp = function() {
+console.log("r");
+return [ "z" ];
+};
+RegExp("x");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

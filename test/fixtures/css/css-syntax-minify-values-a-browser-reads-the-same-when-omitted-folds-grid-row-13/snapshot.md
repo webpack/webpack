@@ -22,6 +22,16 @@ Stylesheet[0,46]
       value[2]: Number[44,45] value=4 integer value[44,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-row: 1/2;
+-ms-grid-row: 1;
+grid-column: 3/4;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

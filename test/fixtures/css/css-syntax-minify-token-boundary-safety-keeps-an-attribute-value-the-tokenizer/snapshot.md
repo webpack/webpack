@@ -22,7 +22,7 @@ Stylesheet[0,18]
 error[18,18]:eof-in-string
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @unknown [foo="bar"];

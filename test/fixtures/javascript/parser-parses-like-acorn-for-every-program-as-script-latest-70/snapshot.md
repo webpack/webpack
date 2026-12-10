@@ -16,7 +16,7 @@ undefined
 error[6,8]:invalid-private-field-resolution
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Private field '#b' must be declared in an enclosing class (1:6)

@@ -16,7 +16,22 @@ Stylesheet[0,38]
       value: Ident[29,37] value="sideways"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow: hidden;
+overflow-x: sideways;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{overflow:hidden;overflow-x:sideways}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
 
 ```
 a{overflow:hidden;overflow-x:sideways}

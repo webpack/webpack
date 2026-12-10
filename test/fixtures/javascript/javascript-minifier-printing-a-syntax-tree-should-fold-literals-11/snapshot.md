@@ -35,6 +35,12 @@ Program[0,97] sourceType="module"
           arguments[1]: Literal[93,94] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ parseInt("1", -1), parseInt("1", 37), parseInt("1", 1.5), parseInt("1", 4294967298), parseInt("1", 3) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

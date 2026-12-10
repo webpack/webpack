@@ -33,6 +33,14 @@ Stylesheet[0,60]
           value[4]: Number[55,57] value=60 integer value[55,57]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in lab, lab(80% 90 -70), lab(60% -50 60));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

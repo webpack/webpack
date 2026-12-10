@@ -25,6 +25,15 @@ Stylesheet[0,52]
       value: Ident[48,51] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (color:red) {
+}@namespace y "u";a {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

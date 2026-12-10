@@ -15,6 +15,12 @@ Program[0,25] sourceType="module"
         init: ObjectExpression[22,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export let document = {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

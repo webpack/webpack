@@ -40,6 +40,19 @@ Stylesheet[0,163]
       value[4]: Dimension[156,160] name="em" value=10 integer name[158,160] value[156,158]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes foo {
+}:root {
+--bar: red;
+}@property --baz {
+syntax: "<color>";
+inherits: false;
+initial-value: red;
+}@custom-media --qux (width > 10em);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

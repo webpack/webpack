@@ -19,6 +19,14 @@ Stylesheet[0,34]
       value[4]: Hash[27,31] value="ccc" id name[28,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-left: 1px solid #ccc;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

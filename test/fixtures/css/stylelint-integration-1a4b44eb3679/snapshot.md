@@ -21,6 +21,14 @@ Stylesheet[0,38]
       value: Ident[32,35] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::-moz-placeholder, b {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

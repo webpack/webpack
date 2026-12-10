@@ -24,6 +24,15 @@ Stylesheet[0,68]
       value[4]: Ident[59,65] value="linear"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes foo {
+}a {
+animation: var(--custom-property) 2s linear;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

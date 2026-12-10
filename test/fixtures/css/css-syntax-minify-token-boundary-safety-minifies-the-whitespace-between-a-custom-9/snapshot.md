@@ -16,6 +16,14 @@ Stylesheet[0,15]
       value[2]: Ident[13,14] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: url(a) b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

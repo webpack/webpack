@@ -18,6 +18,14 @@ Stylesheet[0,35]
       value[4]: Dimension[31,34] name="px" value=1 integer name[32,34] value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-shadow: CurrentColor 1px 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

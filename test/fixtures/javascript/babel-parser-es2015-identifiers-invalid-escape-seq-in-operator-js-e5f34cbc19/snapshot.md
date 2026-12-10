@@ -24,7 +24,7 @@ Program[0,34] sourceType="module"
 warning[2,9]:invalid-escaped-reserved-word warning[15,30]:invalid-escaped-reserved-word
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Escape sequence in keyword in (1:2)

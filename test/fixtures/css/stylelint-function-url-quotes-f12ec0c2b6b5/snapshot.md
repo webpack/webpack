@@ -16,6 +16,14 @@ Stylesheet[0,134]
         value: String[26,130] value="data:image/svg+xml,<svg height=\"100\" width=\"100\"><style>.cls-1{fill-rule:evenodd;}</style></svg>" value[27,129]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url('data:image/svg+xml,<svg height="100" width="100">\3c style>.cls-1{fill-rule:evenodd;}\3c /style></svg>');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

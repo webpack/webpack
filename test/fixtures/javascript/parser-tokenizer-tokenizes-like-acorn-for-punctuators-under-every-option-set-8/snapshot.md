@@ -36,6 +36,17 @@ Program[0,54] sourceType="module"
       right: Literal[48,53] raw="/re/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(...a);
+[ a, b ];
+({a: 1});
+x / y;
+x /= y;
+x = /re/g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

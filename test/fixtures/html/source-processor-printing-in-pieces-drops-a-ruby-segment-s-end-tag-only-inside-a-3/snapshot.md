@@ -28,6 +28,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[21,25]:unexpected-start-tag warning[31,35]:unexpected-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<ruby><table><tr><td><rt>a</rt><rt>b</rt></td></tr></table></ruby>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

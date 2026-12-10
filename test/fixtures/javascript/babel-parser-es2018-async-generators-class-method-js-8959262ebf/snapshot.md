@@ -32,6 +32,18 @@ Program[0,131] sourceType="module"
                         arguments: Identifier[108,110] name="id"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Query {
+async* queryAll(ids) {
+for (const id of ids) {
+yield await this.query(id);
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

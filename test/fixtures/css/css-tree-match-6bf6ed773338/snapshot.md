@@ -14,6 +14,14 @@ Stylesheet[0,8]
       value: Dimension[4,7] name="ch" value=1 integer name[5,7] value[4,5]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 1ch;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

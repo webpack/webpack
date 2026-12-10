@@ -38,6 +38,16 @@ Document[0,317]
     childNodes[6]: Text[309,310] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+    <rect fill="red" stroke="blue" x="0" y="0" width="4" height="4" />
+    <rect fill="red" stroke="blue" x="8" y="0" width="4" height="4" />
+    <rect fill="red" stroke="blue" x="16" y="0" width="4" height="4" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -52,4 +62,24 @@ Document[0,317]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect fill="red" height="4" stroke="blue" width="4"/><rect fill="red" height="4" stroke="blue" width="4" x="8"/><rect fill="red" height="4" stroke="blue" width="4" x="16"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <rect fill="red" stroke="blue" x="0" y="0" width="4" height="4"/>
+    <rect fill="red" stroke="blue" x="8" y="0" width="4" height="4"/>
+    <rect fill="red" stroke="blue" x="16" y="0" width="4" height="4"/>
+</svg>
+```
+
+## prints {"mode":"minify","convertSvgShapes":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <rect fill="red" stroke="blue" x="0" y="0" width="4" height="4"/>
+    <rect fill="red" stroke="blue" x="8" y="0" width="4" height="4"/>
+    <rect fill="red" stroke="blue" x="16" y="0" width="4" height="4"/>
+</svg>
 ```

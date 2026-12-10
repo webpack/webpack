@@ -17,3 +17,10 @@ Stylesheet[0,34]
       value[3]: Dimension[24,30] name="dpi" value=150 integer name[27,30] value[24,27]
     prelude[2]: Whitespace[31,32] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (max-resolution: 150dpi) {
+}
+```

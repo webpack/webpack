@@ -16,7 +16,7 @@ undefined
 error[5,11]:escaped-char-not-an-identifier
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid Unicode escape (1:5)

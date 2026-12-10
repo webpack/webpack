@@ -15,6 +15,14 @@ Stylesheet[0,22]
       value[1]: Ident[17,21] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+mask: url(a.svg)none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

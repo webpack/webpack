@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: Ident[23,27] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+my-other-property: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

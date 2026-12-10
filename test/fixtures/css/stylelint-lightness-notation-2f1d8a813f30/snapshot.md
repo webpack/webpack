@@ -20,6 +20,14 @@ Stylesheet[0,32]
         value[4]: Number[26,29] value=0.4 value[26,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklab(5% -100% 0.4);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -39,6 +39,22 @@ Program[0,113] sourceType="module"
         arguments: Literal[110,111] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function k(e) {
+const f = function() {
+return e;
+};
+try {
+throw 2;
+} catch (e) {
+return f() + e;
+}
+}
+result = k(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

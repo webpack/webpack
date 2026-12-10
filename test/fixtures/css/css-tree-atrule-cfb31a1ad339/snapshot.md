@@ -13,6 +13,14 @@ Stylesheet[0,30]
       value: String[23,29] value="name" value[24,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: "name";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

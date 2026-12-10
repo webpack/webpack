@@ -21,7 +21,7 @@ Program[0,52] sourceType="script"
               expression: Identifier[42,47] name="yield"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (2:8)

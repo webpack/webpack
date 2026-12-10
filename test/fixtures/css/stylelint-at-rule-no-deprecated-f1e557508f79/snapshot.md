@@ -11,3 +11,10 @@ Stylesheet[0,18]
   rules: AtRule[0,18] name="starting-style" name[1,15] block[16,18]
     prelude: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+}
+```

@@ -19,6 +19,12 @@ Program[0,19] sourceType="module"
       arguments[1]: Identifier[17,18] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+((x, ...r) => {})(a, b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

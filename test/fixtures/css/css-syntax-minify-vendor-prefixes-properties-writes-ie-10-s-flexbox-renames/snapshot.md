@@ -20,6 +20,17 @@ Stylesheet[0,54]
       value: Ident[47,53] value="nowrap"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+order: 1;
+flex-grow: 2;
+flex-basis: 4px;
+flex-wrap: nowrap;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

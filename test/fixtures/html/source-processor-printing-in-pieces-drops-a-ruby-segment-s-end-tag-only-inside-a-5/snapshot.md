@@ -26,7 +26,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[26,30]:unexpected-start-tag warning[36,40]:unexpected-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <ruby><svg><foreignObject><rt>a</rt><rt>b</rt></foreignObject></svg></ruby>

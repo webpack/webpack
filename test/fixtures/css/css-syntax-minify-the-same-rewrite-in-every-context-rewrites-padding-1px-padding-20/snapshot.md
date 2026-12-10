@@ -20,6 +20,17 @@ Stylesheet[0,62]
           value: Ident[40,59] value="safe-area-inset-top"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+padding: 1px;
+padding: env(safe-area-inset-top);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

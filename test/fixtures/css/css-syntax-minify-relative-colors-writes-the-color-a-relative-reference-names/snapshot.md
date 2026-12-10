@@ -28,6 +28,14 @@ Stylesheet[0,48]
         value[8]: Ident[45,46] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgb(from rebeccapurple r calc(g * 2) b);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,3 +23,10 @@ Stylesheet[15,100]
     prelude[11]: Ident[83,97] value="-ms-fullscreen"
     prelude[12]: Whitespace[97,98] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:-ms-fullscreen, :-ms-fullscreen, :-ms-fullscreen {
+}
+```

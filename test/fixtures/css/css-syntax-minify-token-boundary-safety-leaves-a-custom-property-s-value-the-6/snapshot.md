@@ -18,6 +18,14 @@ Stylesheet[0,13]
           value: Ident[12,13] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: f((b)[c]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

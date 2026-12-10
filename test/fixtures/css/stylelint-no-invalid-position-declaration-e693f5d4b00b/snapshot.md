@@ -22,6 +22,16 @@ Stylesheet[0,48]
         value: Ident[39,42] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.foo) {
+@media all {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

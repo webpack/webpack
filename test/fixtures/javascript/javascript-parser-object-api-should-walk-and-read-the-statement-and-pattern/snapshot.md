@@ -52,6 +52,21 @@ Program[0,109] sourceType="module"
       init: Identifier[106,107] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+function t() {
+return 1;
+foo();
+function g() {}
+}
+f().g;
+o.a["b"].c;
+o[k].c;
+var {p, q} = r;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

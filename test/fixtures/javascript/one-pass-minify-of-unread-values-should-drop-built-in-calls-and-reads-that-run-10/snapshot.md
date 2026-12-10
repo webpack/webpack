@@ -29,6 +29,13 @@ Program[0,70] sourceType="module"
       property: Identifier[69,70] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.defineProperty(Object.prototype, "y", {get: f});
+Object.prototype.y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

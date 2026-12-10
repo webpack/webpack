@@ -17,3 +17,10 @@ Stylesheet[0,22]
       value[3]: Delim[15,16] value="/"
       value[4]: Number[16,19] value=1.6 value[16,19]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo:2.5/1.6) {
+}
+```

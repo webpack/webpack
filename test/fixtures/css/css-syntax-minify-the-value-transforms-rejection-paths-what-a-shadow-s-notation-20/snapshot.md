@@ -20,6 +20,14 @@ Stylesheet[0,33]
       value[6]: Ident[27,32] value="inset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: inset 1px 1px inset;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

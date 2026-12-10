@@ -17,6 +17,12 @@ Program[0,20] sourceType="module"
       right: ArrayExpression[15,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[a = []] = [];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

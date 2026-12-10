@@ -14,6 +14,14 @@ Program[0,25] sourceType="module"
       body: ContinueStatement[15,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (true) {
+continue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

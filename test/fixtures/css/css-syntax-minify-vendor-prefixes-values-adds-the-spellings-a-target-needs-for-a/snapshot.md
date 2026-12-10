@@ -14,6 +14,14 @@ Stylesheet[0,20]
       value: Ident[8,19] value="max-content"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: max-content;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

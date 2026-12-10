@@ -31,7 +31,21 @@ Program[0,48] sourceType="module"
         quasis: TemplateElement[46,47] value={"raw":"x","cooked":"x"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = b, c = d.e;
+f(a, g, new h);
+i`x`;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var a=b,c=d.e;f(a,g,new h);i`x`;
+```
+
+## prints {"mode":"minify","inlinesNames":true}: code
 
 ```
 var a=b,c=d.e;f(a,g,new h);i`x`;

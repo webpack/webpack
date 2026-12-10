@@ -19,6 +19,12 @@ Program[0,30] sourceType="module"
       init: Identifier[25,28] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const {async = true} = foo;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

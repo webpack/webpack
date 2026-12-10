@@ -19,6 +19,14 @@ Stylesheet[0,30]
       value: Ident[26,29] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[postcss|href=test] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

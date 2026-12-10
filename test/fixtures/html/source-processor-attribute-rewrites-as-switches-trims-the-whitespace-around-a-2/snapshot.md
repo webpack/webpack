@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,17]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a href="  /a  ">x</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <a href=/a>x</a>
-```
-
-## prints {"mode":"minify","transforms":{"normalizeUrlAttributes":false}}: code
-
-```
-<a href="  /a  ">x</a>
 ```

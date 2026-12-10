@@ -17,6 +17,12 @@ Stylesheet[0,23]
         value[2]: Ident[20,23] value="GRI"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@SUPPORTS ((DISPLAY:GRI));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

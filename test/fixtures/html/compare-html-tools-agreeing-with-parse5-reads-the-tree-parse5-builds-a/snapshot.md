@@ -31,6 +31,12 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[1,16]:unexpected-doctype warning[16,22]:non-html-root warning[22,28]:unexpected-start-tag-ignored warning[28,35]:unexpected-end-tag warning[35,41]:unexpected-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+﻿<!doctype html><html><head></head><body><p id="a">x<?pi y?><!--c--></p><template>t</template><svg><use xlink:href="#i"/></svg></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

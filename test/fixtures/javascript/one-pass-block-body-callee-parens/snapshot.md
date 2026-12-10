@@ -78,6 +78,37 @@ Program[0,338] sourceType="module"
             arguments[1]: Identifier[332,333] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = console.log;
+function run(factory) {
+factory();
+log("after");
+}
+run(function() {
+return function(fn) {
+fn();
+}(function() {
+return 1;
+});
+});
+function call(f) {
+f();
+}
+try {
+call(function() {
+return function(fn) {
+fn();
+}(function() {
+throw "thrown";
+});
+});
+} catch (e) {
+log("caught", e);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

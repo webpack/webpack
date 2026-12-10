@@ -48,6 +48,14 @@ Stylesheet[0,96]
       value[2]: Hash[89,93] value="fff" id name[90,93]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: linear-gradient(0grad, rgba(7, 29, 73, 0.12) 0%, rgba(7, 29, 73, 0) 80%) #fff;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

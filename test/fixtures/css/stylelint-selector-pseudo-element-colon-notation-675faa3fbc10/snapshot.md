@@ -18,6 +18,14 @@ Stylesheet[0,50]
       value: Ident[35,47] value="tabular-nums"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+li::marker {
+font-variant-numeric: tabular-nums;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

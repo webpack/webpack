@@ -122,6 +122,48 @@ Stylesheet[0,334]
         value: Ident[326,329] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope {
+div {
+color: red;
+}
+}@scope (a) {
+div {
+color: red;
+}
+}@scope to (a) {
+div {
+color: red;
+}
+}@scope (a)to (b) {
+div {
+color: red;
+}
+}@scope (a>*) to (~b) {
+div {
+color: red;
+}
+}@scope (a,b) to (c,d) {
+div {
+color: red;
+}
+}@scope a {
+div {
+color: red;
+}
+}@scope to a {
+div {
+color: red;
+}
+}@scope (a) to b {
+div {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

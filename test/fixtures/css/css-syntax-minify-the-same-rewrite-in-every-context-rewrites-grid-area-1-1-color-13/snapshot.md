@@ -20,7 +20,24 @@ Stylesheet[0,44]
         value[2]: Number[41,42] value=1 integer value[41,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+.a {
+color: red;
+grid-area: 2/1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@starting-style{.a{color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @starting-style{.a{color:red;grid-area:2/1}}

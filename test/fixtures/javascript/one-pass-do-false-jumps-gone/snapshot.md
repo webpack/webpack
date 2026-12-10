@@ -99,6 +99,40 @@ Program[0,613] sourceType="module"
       arguments: Literal[609,610] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function seen(value) {
+console.log("seen", value);
+return value;
+}
+function jumps(a) {
+do {
+switch (seen(a)) {
+case 1:
+continue;
+}
+} while (false);
+console.log("after", a);
+}
+jumps(1);
+jumps(2);
+function nested(a) {
+for (var i = 0; i < 2; i++) {
+console.log("start", i);
+do {
+switch (seen(a)) {
+case 1:
+break;
+}
+} while (0);
+console.log("loop", i);
+}
+}
+nested(1);
+nested(2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

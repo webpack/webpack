@@ -45,6 +45,19 @@ Program[0,137] sourceType="module"
         property: Literal[131,132] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function test() {
+for (var i = 0; i < 2; i++) {}
+console.log("test", i);
+}
+var run = [ function() {
+return test();
+} ];
+run[0]();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

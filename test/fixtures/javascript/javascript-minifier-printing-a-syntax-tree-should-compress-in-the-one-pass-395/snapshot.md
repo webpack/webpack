@@ -22,6 +22,14 @@ Program[0,43] sourceType="module"
             argument: Identifier[41,42] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(n, o) {
+return n ? typeof o : typeof o;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

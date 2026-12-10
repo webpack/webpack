@@ -42,6 +42,14 @@ Stylesheet[0,210]
         value[6]: String[197,208] value="something" value[198,207]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale') progid:DXImageTransform.Microsoft.AlphaImageLoader(src='test.png',sizingMethod='something');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

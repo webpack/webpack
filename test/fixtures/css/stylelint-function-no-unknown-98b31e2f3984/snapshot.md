@@ -41,6 +41,14 @@ Stylesheet[0,105]
           value: Ident[97,100] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: -webkit-gradient(linear, 0 50%, 0 100%, from(white), color-stop(0.5, yellow), to(red));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

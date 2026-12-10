@@ -19,7 +19,7 @@ Document[0,222]
     childNodes[2]: Element[212,216] name="g" selfClosing name[213,214] content[216,216] startTag[212,216]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ENTITY editor "http://www.inkscape.org/namespaces/inkscape"><!ATTLIST svg xmlns CDATA "http://www.w3.org/2000/svg" xmlns:e CDATA "&editor;">]><svg e:version="1"><e:view/><metadata>data</metadata><g/></svg>

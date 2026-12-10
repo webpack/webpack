@@ -17,6 +17,12 @@ Program[0,19] sourceType="module"
       init: ArrayExpression[16,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const [a = 1] = [];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

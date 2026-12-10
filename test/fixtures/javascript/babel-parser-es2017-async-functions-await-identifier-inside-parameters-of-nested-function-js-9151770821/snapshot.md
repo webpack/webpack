@@ -19,7 +19,7 @@ Program[0,50] sourceType="script"
         body: BlockStatement[46,48]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use keyword 'await' outside an async function (2:17)

@@ -13,7 +13,7 @@ Stylesheet[0,12]
     prelude[1]: Ident[7,11] value="test"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @layer test;

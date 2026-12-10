@@ -15,6 +15,14 @@ Stylesheet[0,20]
       value: Ident[13,17] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

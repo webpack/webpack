@@ -32,7 +32,7 @@ Document[0,0]
 warning[0,9]:expected-doctype-but-got-start-tag warning[16,24]:unexpected-start-tag-implies-table-voodoo warning[24,32]:unexpected-start-tag-implies-table-voodoo warning[39,64]:unexpected-start-tag-implies-table-voodoo warning[72,79]:unexpected-start-tag-implies-end-tag warning[79,87]:unexpected-start-tag-implies-table-voodoo warning[87,91]:unexpected-start-tag-implies-table-voodoo warning[91,96]:unexpected-start-tag-implies-table-voodoo warning[96,96]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <listing><table><object><object><tbody><input disabled=disabled><!--c--><table><b id=1><h1><svg>

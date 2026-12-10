@@ -134,7 +134,7 @@ Program[0,865] sourceType="script"
                   property: Identifier[850,857] name="message"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding arguments in strict mode (21:5)

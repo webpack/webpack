@@ -19,7 +19,22 @@ Stylesheet[0,40]
       value: Dimension[36,39] name="px" value=1 integer name[37,39] value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template: "a"1fr/1fr;
+grid-gap: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template:"a"1fr/1fr;grid-gap:1px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{grid-template:"a"1fr/1fr;grid-gap:1px}

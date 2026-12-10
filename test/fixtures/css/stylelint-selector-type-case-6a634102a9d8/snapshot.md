@@ -17,6 +17,14 @@ Stylesheet[0,28]
       value: Ident[22,25] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+html textPath {
+fill: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

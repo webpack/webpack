@@ -28,6 +28,16 @@ Program[0,42] sourceType="module"
               property: Literal[33,36] value="a" raw="\"a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+t(function(k) {
+(0)[k];
+o[1];
+o["a"];
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -39,6 +39,14 @@ Stylesheet[0,97]
           value[9]: Number[89,92] value=0.8 value[89,92]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(hsla(162deg, 51%, 35%, 0.8), hsla(62deg, 51%, 35%, 0.8));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

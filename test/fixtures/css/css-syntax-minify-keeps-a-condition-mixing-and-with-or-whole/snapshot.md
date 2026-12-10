@@ -77,6 +77,24 @@ Stylesheet[0,119]
         value: Ident[116,117] value="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (a:b) and (a:b) or (c:d) {
+x {
+y: z;
+}
+}@supports ((a:b)) and (a:b) or (c:d) {
+x {
+y: z;
+}
+}@media (a) and (a) or (b) {
+x {
+y: z;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

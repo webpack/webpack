@@ -25,7 +25,25 @@ Stylesheet[0,68]
     prelude[1]: Ident[65,66] value="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:-webkit-autofill {
+color: blue;
+}a {
+color: #fff;
+margin: 1px;
+}@keyframes k {
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a:-webkit-autofill{color:blue}a{color:#fff;margin:1px}@keyframes k{}
+```
+
+## prints {"environment":{"browsers":["chrome 130"]},"rewriteCustomProperties":true,"mode":"minify"}: code
 
 ```
 a:-webkit-autofill{color:blue}a{color:#fff;margin:1px}@keyframes k{}

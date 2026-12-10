@@ -28,6 +28,22 @@ Stylesheet[0,70]
         value: Number[67,68] value=1 integer value[67,68]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+i {
+top: 0;
+}@-webkit-keyframes s {
+to {
+opacity: 1;
+}
+}@keyframes s {
+to {
+opacity: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

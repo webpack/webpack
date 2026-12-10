@@ -108,6 +108,31 @@ Program[0,292] sourceType="module"
             arguments: Literal[289,290] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const r = [ function(a, b, c) {
+return a + b + c;
+}(1, g(), "s"), (x => x * 2)(3), function(x) {
+x = 2;
+return x;
+}(1), function(x) {
+return arguments[0] + x;
+}(1), function f(x) {
+return f.length + x;
+}(1), function(x) {
+return x;
+}(1, 2), function(x, y) {
+return x + y;
+}(...a) ];
+export function m() {
+function n(y) {
+return h(y, y);
+}
+return n(1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

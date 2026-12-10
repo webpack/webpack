@@ -17,7 +17,23 @@ Stylesheet[0,34]
         value: Ident[28,32] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+column-rule: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{0%{column-rule:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @keyframes k{0%{column-rule:none}}

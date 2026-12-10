@@ -48,6 +48,19 @@ Program[0,126] sourceType="module"
           property: Identifier[122,123] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = "PASS";
+console.log({a: "FAIL", b: function() {
+return function(c) {
+return c.a;
+}((String, Object, function() {
+return this;
+}()));
+}}.b());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

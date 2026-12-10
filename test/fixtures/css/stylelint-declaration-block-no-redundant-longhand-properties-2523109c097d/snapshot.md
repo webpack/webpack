@@ -32,6 +32,17 @@ Stylesheet[0,149]
         value[9]: Number[144,145] value=1 integer value[144,145]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.class-name {
+transition-delay: 25ms;
+transition-duration: 10ms;
+transition-property: margin;
+transition-timing-function: cubic-bezier(0, 1, 1, 1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

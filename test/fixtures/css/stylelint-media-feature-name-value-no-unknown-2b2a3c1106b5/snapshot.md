@@ -22,3 +22,10 @@ Stylesheet[0,46]
       value[4]: Dimension[35,42] name="khz" value=1000 integer name[39,42] value[35,39]
     prelude[6]: Whitespace[43,44] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (-webkit-width = 1000khz) {
+}
+```

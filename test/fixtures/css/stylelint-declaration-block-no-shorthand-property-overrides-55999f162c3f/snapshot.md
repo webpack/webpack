@@ -22,6 +22,17 @@ Stylesheet[0,58]
         value: Dimension[50,54] name="px" value=20 integer name[52,54] value[50,52]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@media (color) {
+padding: 10px;
+padding-left: 20px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

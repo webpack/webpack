@@ -15,3 +15,10 @@ Stylesheet[0,18]
       value[1]: Colon[13,14] value=":"
       value[2]: Number[14,15] value=2 integer value[14,15]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (--foo:2) {
+}
+```

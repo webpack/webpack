@@ -18,6 +18,14 @@ Program[0,23] sourceType="module"
               arguments: ThisExpression[14,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+g(this);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

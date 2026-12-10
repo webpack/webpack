@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,25]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div scrollamount="0010">x</div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

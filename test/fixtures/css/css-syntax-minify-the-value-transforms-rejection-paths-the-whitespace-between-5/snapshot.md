@@ -22,6 +22,14 @@ Stylesheet[0,52]
         value[2]: Dimension[47,50] name="fr" value=1 integer name[48,50] value[47,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-columns: repeat(2,1fr) minmax(0,1fr);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

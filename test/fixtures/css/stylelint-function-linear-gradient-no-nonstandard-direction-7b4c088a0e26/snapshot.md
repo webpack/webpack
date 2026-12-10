@@ -20,6 +20,14 @@ Stylesheet[0,49]
         value[3]: Hash[41,45] value="000" name[42,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+background: linear-gradient(#fff, #000);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

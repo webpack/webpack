@@ -44,6 +44,20 @@ Program[0,80] sourceType="module"
         argument: Identifier[78,79] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function u(b, c) {
+var j = b || c;
+return j ?? 1;
+}
+function z(b, c) {
+var j = b + c, k;
+k = j;
+return k;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

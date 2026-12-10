@@ -74,6 +74,23 @@ Program[0,326] sourceType="module"
       arguments: Identifier[319,323] name="hits"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var hits = 0;
+var proto = Function.prototype;
+Object.defineProperty(proto, "prototype", {configurable: true, get: function() {
+hits++;
+}});
+(function() {}).prototype;
+(function*() {}).prototype;
+(class {}).prototype;
+(async function() {}).prototype;
+(() => {}).prototype;
+delete proto.prototype;
+console.log(hits);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

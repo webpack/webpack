@@ -15,7 +15,7 @@ Document[0,0]
       childNodes: Element[15,26] name="div" name[16,19] content[20,20] startTag[15,20] endTag[20,26]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><div></div>

@@ -18,6 +18,13 @@ Program[0,29] sourceType="module"
       right: Literal[26,27] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var opaque = 0;
+opaque += 4;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

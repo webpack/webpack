@@ -20,6 +20,16 @@ Stylesheet[0,45]
         value: Ident[37,40] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@--bar-baz qux {
+@media all {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,14 @@ Program[0,51] sourceType="module"
         body: BlockStatement[42,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function outer() {
+for (x in y) {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,13]
       value: Ident[9,12] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+COLOR: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,10 @@ Stylesheet[0,13]
 
 ```
 .a{COLOR:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
+
+```
+.a{color:red}
 ```

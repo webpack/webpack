@@ -82,6 +82,12 @@ Program[0,245] sourceType="module"
         property: Literal[242,243] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log((Infinity || 3).toString(), (Infinity || a || 3).toFixed(), (1 ? Number.NEGATIVE_INFINITY : 2).toString(), new (0 || 1 && Infinity), (0 || 1 && 1 / 0).x, [ Infinity ][0].toFixed(), {a: Infinity}.a.toFixed(), typeof [ Infinity ][0], 2 / [ Infinity ][0], [ Infinity ][0]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

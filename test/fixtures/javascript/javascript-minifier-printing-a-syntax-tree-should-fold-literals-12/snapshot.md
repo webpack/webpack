@@ -70,6 +70,16 @@ Program[0,130] sourceType="module"
                 value: Identifier[125,126] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ {a: a, ...{b() {}}, c: c}, {...{[b]() {}}}, {...{d: d, __proto__() {}}}, {...{e() {
+return super.x;
+}}}, {...{get f() {
+return 1;
+}}}, {...{__proto__: p}} ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

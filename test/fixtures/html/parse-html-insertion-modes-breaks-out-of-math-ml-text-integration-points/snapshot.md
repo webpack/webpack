@@ -26,6 +26,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[7,16]:non-void-html-element-start-tag-with-trailing-solidus warning[23,36]:non-void-html-element-start-tag-with-trailing-solidus warning[43,48]:non-void-html-element-start-tag-with-trailing-solidus warning[49,49]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<b></b><mglyph/><i></i><malignmark/><u></u><ms/>X</ms></malignmark></mglyph>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

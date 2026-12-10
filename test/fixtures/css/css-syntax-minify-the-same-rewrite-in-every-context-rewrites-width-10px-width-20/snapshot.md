@@ -23,6 +23,17 @@ Stylesheet[0,51]
           value[2]: Number[47,48] value=2 integer value[47,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+width: 10px;
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

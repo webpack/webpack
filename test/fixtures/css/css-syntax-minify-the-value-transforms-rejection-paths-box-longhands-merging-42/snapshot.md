@@ -19,7 +19,21 @@ Stylesheet[0,33]
       value[5]: Ident[24,32] value="infinite"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x.6s linear infinite;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{animation:x.6s linear infinite}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
 
 ```
 a{animation:x.6s linear infinite}

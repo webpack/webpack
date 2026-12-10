@@ -17,3 +17,10 @@ Stylesheet[0,27]
     prelude[4]: Ident[13,24] value="first-child"
     prelude[5]: Whitespace[24,25] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::slotted(a):first-child {
+}
+```

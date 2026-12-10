@@ -20,6 +20,12 @@ Document[0,0]
 warning[21,22]:missing-doctype-public-identifier
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLIC>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

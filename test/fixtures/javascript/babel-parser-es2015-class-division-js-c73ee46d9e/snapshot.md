@@ -42,6 +42,13 @@ Program[0,87] sourceType="module"
               right: Identifier[84,85] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = class {} / foo;
+x = class {} / foo / g(x = class {} / foo)(x = class {} / foo / g);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

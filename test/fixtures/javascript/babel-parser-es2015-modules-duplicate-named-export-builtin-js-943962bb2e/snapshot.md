@@ -18,6 +18,13 @@ Program[0,42] sourceType="module"
       exported: Identifier[30,38] name="toString"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const toString = 1;
+export { toString };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

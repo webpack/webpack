@@ -26,6 +26,15 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[1,16]:unexpected-doctype warning[17,23]:non-html-root warning[24,30]:unexpected-start-tag-ignored warning[60,67]:unexpected-end-tag warning[68,74]:unexpected-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+﻿<!DOCTYPE html><html><head><title>byte order mark</title></head>
+<body><p>text</p>
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

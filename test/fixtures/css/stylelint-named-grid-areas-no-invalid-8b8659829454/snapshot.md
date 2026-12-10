@@ -23,6 +23,14 @@ Stylesheet[0,47]
       value[8]: Ident[40,44] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-areas: 1fr / auto 1fr auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

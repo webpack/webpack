@@ -17,6 +17,15 @@ Stylesheet[0,52]
       value: Ident[43,49] value="hidden"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-top-left-radius: 0;
+overflow-x: hidden;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

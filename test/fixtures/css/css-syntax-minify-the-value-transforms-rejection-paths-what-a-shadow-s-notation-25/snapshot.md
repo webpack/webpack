@@ -21,6 +21,14 @@ Stylesheet[0,39]
         value[2]: Ident[25,37] value="currentcolor"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: 0 0 var(--c,currentcolor);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

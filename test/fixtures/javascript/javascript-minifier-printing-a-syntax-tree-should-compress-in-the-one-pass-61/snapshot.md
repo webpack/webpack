@@ -16,7 +16,21 @@ Program[0,18] sourceType="module"
           callee: Identifier[12,13] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+using a = b();
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+{using a=b()}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 {using a=b()}

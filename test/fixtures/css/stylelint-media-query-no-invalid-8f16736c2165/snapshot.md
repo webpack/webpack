@@ -13,3 +13,10 @@ Stylesheet[0,14]
     prelude[1]: AtKeyword[7,11] value="foo" name[8,11]
     prelude[2]: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media @foo {
+}
+```

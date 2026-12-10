@@ -114,6 +114,51 @@ Program[0,824] sourceType="module"
         callee: Identifier[813,819] name="looped"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function before() {
+var named;
+function named() {
+return "before";
+}
+return named();
+}
+function after() {
+function named() {
+return "after";
+}
+var named, other = 1;
+return named() + other;
+}
+function blocked() {
+{
+function named() {}
+}
+var named;
+return typeof named;
+}
+function strict() {
+"use strict";
+{
+function named() {}
+}
+var named;
+return typeof named;
+}
+function valued() {
+var named = 1;
+function named() {}
+return named;
+}
+function looped() {
+for (var named; ;) break;
+function named() {}
+return typeof named;
+}
+console.log(before(), after(), blocked(), strict(), valued(), looped());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

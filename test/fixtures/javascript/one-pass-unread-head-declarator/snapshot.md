@@ -85,6 +85,32 @@ Program[0,339] sourceType="module"
       arguments: Literal[335,336] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function loop(value) {
+for (var unread; ;) {
+console.log((unread, value));
+break;
+}
+}
+function counted(value) {
+for (var count = 0, unread; count < 2; count++) {
+unread;
+console.log(value, count);
+}
+}
+function kept(value) {
+for (var read; ;) {
+console.log((read, value), read);
+break;
+}
+}
+loop(1);
+counted(2);
+kept(3);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

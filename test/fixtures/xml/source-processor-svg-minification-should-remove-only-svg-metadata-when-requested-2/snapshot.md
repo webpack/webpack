@@ -13,7 +13,7 @@ Document[0,60]
     childNodes: Text[45,49] value="root"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <metadata xmlns="http://www.w3.org/2000/svg">root</metadata>

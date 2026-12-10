@@ -70,6 +70,17 @@ Program[0,193] sourceType="module"
         property: Identifier[190,191] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (var x of ([ 1, 2 ], [ 3, 4 ])) f(x);
+for (let y in 1, o) f(y);
+({}, []).foo = 2;
+({}, a).b();
+(1, {}).b = 2;
+z = (0, a?.b).c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

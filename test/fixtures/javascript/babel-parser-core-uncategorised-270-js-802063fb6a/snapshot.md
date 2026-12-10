@@ -20,6 +20,18 @@ Program[0,56] sourceType="module"
       consequent: BreakStatement[49,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (answer) {
+case 42:
+hi();
+break;
+default:
+break;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

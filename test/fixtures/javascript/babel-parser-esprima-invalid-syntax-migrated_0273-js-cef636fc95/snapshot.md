@@ -16,7 +16,7 @@ undefined
 error[13,24]:constructor-is-accessor
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Constructor can't have get/set modifier (1:13)

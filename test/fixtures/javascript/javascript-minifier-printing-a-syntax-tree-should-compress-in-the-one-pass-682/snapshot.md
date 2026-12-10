@@ -28,6 +28,15 @@ Program[0,59] sourceType="module"
           arguments: Identifier[49,57] name="Infinity"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h(NaN, Infinity) {
+Math.abs(-NaN);
+Math.abs(Infinity);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

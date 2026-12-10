@@ -17,7 +17,21 @@ Program[0,18] sourceType="module"
               callee: Identifier[11,12] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(async () => {
+f();
+})();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(async()=>{f()})();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 (async()=>{f()})();

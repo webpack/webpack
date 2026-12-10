@@ -18,6 +18,12 @@ Program[0,13] sourceType="module"
         right: Literal[10,13] raw="/c/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a / b / /c/;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

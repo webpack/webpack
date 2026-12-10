@@ -13,3 +13,9 @@ Stylesheet[0,18]
     prelude[1]: String[9,16] value="utf-8" value[10,15]
     prelude[2]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@charset "utf-8";
+```

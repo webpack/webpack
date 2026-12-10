@@ -13,6 +13,12 @@ Program[0,13] sourceType="module"
       body: Literal[6,12] value="test" raw="\"test\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+() => "test";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

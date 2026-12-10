@@ -20,6 +20,12 @@ Document[0,0]
 warning[0,24]:expected-doctype-but-got-chars
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo &amp; bar A baz
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

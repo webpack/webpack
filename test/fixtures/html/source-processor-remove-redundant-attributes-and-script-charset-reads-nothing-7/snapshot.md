@@ -23,6 +23,12 @@ Document[0,0]
 warning[4,5]:abrupt-closing-of-empty-comment warning[5,6]:expected-doctype-but-got-chars
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!-->x<meta charset="utf-8">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

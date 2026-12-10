@@ -19,6 +19,17 @@ Program[0,39] sourceType="module"
           expression: Literal[30,34] raw="/a/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+static {
+class B {}
+/a/g;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -78,6 +78,26 @@ Program[0,448] sourceType="module"
         callee: Identifier[439,443] name="read"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var value = {toString() {
+console.log("converted");
+return "value";
+}};
+function before() {
+"\r\rprefix" + `${value}`;
+`${value}` + "suffix";
+"wrapped" + `a${value}b${value}`;
+return "before";
+}
+function read() {
+"plain" + `text`;
+return "read" + `${value}`;
+}
+console.log(before(), read());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

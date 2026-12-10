@@ -44,6 +44,16 @@ Program[0,225] sourceType="module"
       value: Literal[213,218] value="css" raw="'css'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import first from "first"with{type: "json"};
+import("dynamic", {with: {type: "json"}});
+import.meta.url;
+import noAttrs from "no-attrs";
+import second from "second"with{type: "css"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

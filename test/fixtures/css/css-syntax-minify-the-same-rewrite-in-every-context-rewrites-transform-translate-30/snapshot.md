@@ -19,7 +19,23 @@ Stylesheet[0,42]
           value: Dimension[35,39] name="rem" value=1 integer name[36,39] value[35,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer base {
+.a {
+transform: translate(1rem);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer base{.a{transform:translate(1rem)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @layer base{.a{transform:translate(1rem)}}

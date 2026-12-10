@@ -17,7 +17,7 @@ Document[0,74]
     childNodes[2]: Text[66,70] value=")b"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY e "<x a='1'>t</x>"><!ENTITY w "(&e;)">]><r>a&w;b</r>

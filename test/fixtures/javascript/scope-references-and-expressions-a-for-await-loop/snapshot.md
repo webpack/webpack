@@ -20,6 +20,14 @@ Program[0,50] sourceType="module"
           expression: Identifier[46,47] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function h() {
+for await (const x of y) x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

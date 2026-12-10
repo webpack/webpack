@@ -20,3 +20,10 @@ Stylesheet[0,39]
     prelude[5]: Ident[34,35] value="a"
     prelude[6]: Whitespace[35,36] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[target="_blank"], a {
+}
+```

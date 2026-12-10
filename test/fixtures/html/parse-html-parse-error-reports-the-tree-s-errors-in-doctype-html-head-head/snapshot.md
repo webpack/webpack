@@ -21,6 +21,12 @@ Document[0,0]
 warning[28,43]:unexpected-doctype warning[43,50]:unexpected-start-tag-out-of-my-head warning[58,64]:unexpected-start-tag warning[64,68]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><head><title></title></head>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

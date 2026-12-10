@@ -44,6 +44,14 @@ Program[0,87] sourceType="module"
           value: Literal[84,85] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = {b: 1, "c d": [ 1, , 2 ], [e]: f, get g() {
+return 1;
+}, h() {}, ...i, 1e3: 2, 16: 3};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -62,4 +70,28 @@ var a={b:1,"c d":[1,,2],[e]:f,get g(){return 1},h(){},...i,1000:2,16:3};
 /* p */
 var a={b:1,"c d":[1,,2],[e]:f,get g(){return 1},h(){},...i,1e3:2,16:3}
 
+```
+
+## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
+
+```
+var a={b:1,"c d":[1,,2],[e]:f,get g(){return 1},h(){},...i,1e3:2,16:3};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
+
+```
+var a={b:1,"c d":[1,,2],[e]:f,get g(){return 1},h(){},...i,1e3:2,16:3};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
+
+```
+var a={b:1,"c d":[1,,2],[e]:f,get g(){return 1},h(){},...i,1e3:2,16:3};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
+
+```
+var a={b:1,"c d":[1,,2],[e]:f,get g(){return 1},h(){},...i,1e3:2,16:3};
 ```

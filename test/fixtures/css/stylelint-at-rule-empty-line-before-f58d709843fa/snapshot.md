@@ -14,3 +14,11 @@ Stylesheet[0,26]
   rules[1]: AtRule[17,26] name="media" name[18,23] block[24,26]
     prelude: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+bar {
+}@media {
+}
+```

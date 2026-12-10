@@ -25,7 +25,25 @@ Stylesheet[0,46]
       value: Number[44,45] value=0 integer value[44,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin-top: 0;
+}.b {
+margin: 1px;
+}.c {
+margin-top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{margin-top:0}.b{margin:1px}.c{margin-top:0}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{margin-top:0}.b{margin:1px}.c{margin-top:0}

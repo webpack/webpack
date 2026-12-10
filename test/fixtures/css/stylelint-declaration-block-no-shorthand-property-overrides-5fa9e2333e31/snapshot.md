@@ -22,6 +22,17 @@ Stylesheet[0,80]
         value: Url[63,76] value="lion.png" value[67,75]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@media (color) {
+background-repeat: no-repeat;
+background: url(lion.png);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,3 +14,10 @@ Stylesheet[0,8]
     prelude[2]: Hash[2,5] value="id" id name[3,5]
     prelude[3]: Whitespace[5,6] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+* #id {
+}
+```

@@ -20,6 +20,17 @@ Stylesheet[0,43]
           value: Ident[37,40] value="--c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+color: #fff;
+color: var(--c);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

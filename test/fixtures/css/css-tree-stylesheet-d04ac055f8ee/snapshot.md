@@ -10,7 +10,7 @@ comment[0,11|2,9|0,2]/* end=11
 Stylesheet[11,11]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /*!te**st*/

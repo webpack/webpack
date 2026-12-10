@@ -95,6 +95,37 @@ Program[0,385] sourceType="module"
       arguments: Literal[381,382] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function run(flag) {
+done: {
+if (flag) {
+console.log("first", flag);
+break done;
+}
+console.log("second", flag);
+}
+console.log("after", flag);
+}
+run(0);
+run(1);
+function nested(flag) {
+outer: {
+inner: {
+if (flag) {
+console.log("inner", flag);
+break outer;
+}
+console.log("rest", flag);
+}
+console.log("outer rest", flag);
+}
+}
+nested(0);
+nested(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

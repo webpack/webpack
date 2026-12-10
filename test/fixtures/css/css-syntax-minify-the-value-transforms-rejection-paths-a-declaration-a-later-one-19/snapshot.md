@@ -19,6 +19,17 @@ Stylesheet[0,49]
         value: Ident[34,37] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+color: green;
+color: red !important;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,7 +20,7 @@ Document[0,0]
 warning[12,12]:expected-doctype-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?_t-1 data>

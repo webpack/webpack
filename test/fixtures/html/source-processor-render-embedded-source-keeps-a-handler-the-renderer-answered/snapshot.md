@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,15]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p onclick="x">a</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +38,16 @@ warning[0,15]:expected-doctype-but-got-start-tag
 
 ```
 javascript/event-handler:"x"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"x;"}}}: code
+
+```
+<p onclick=x>a
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p onclick=x>a
 ```

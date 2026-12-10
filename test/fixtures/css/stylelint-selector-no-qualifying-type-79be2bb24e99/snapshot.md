@@ -17,3 +17,10 @@ Stylesheet[0,16]
     prelude[5]: Ident[7,12] value="class"
     prelude[6]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+div ~ .class {
+}
+```

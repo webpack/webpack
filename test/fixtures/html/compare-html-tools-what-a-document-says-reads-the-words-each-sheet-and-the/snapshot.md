@@ -30,6 +30,13 @@ Document[0,0]
 warning[0,27]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p class="  a  " title="x">one  <b>two</b>
+</p><style>.a { color : #ff0000 }</style><script>let  a</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

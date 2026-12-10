@@ -14,6 +14,12 @@ Program[0,8] sourceType="module"
       right: Literal[4,7] value="\ud800" raw="'\ud800'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "\ud800";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

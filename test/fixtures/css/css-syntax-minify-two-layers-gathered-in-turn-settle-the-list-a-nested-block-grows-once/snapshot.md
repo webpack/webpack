@@ -23,6 +23,59 @@ Stylesheet[0,943]
             value: Ident[936,939] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 1193, sha256 dfc52af29c76f245
+@layer a {
+@media print {
+.a10 {
+color: red;
+}
+}
+}@layer b {
+@media print {
+@supports (display:grid) {
+.b10 {
+color: red;
+}
+}
+}
+}@layer a {
+@media print {
+.a9 {
+color: red;
+}
+}
+}@layer b {
+@media prin
+…
+color: red;
+}
+}
+}@layer b {
+@media screen {
+.d4 {
+color: red;
+}
+}
+}@layer a {
+@media print {
+.c1,.c2 {
+color: blue;
+}
+}
+}@layer b {
+@media screen {
+@supports (display:grid) {
+.d1 {
+color: red;
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,14 @@ Stylesheet[0,23]
       value[6]: Dimension[17,22] name="em" value=30 name[20,22] value[17,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: 10PX 1.5% -2 3e1em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

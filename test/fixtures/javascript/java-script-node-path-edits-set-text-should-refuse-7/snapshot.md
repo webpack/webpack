@@ -18,6 +18,14 @@ Program[0,24] sourceType="module"
           init: Identifier[21,22] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+let [a] = b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

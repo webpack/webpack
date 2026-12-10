@@ -28,6 +28,16 @@ Stylesheet[0,50]
         value: Ident[45,48] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width:1px) {
+:where(.a > .b) {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

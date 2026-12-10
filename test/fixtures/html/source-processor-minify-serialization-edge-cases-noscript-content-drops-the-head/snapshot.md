@@ -24,6 +24,12 @@ Document[0,0]
         childNodes: Text[98,99] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><head><noscript><link rel=a href=b><!-- c --></noscript> <title>t</title></head><p>x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

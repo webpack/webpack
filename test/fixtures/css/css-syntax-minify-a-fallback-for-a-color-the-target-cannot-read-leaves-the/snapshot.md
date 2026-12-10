@@ -21,7 +21,22 @@ Stylesheet[0,36]
         value[4]: Number[32,34] value=20 integer value[32,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+color: oklch(0.7 0.1 20);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;color:oklch(.7 .1 20)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{color:red;color:oklch(.7 .1 20)}

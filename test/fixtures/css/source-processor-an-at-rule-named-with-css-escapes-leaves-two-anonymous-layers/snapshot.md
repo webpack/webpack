@@ -24,6 +24,20 @@ Stylesheet[0,51]
         value: Ident[45,49] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@\6c ayer {
+.a {
+color: red;
+}
+}@\6c ayer {
+.a {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -29,6 +29,19 @@ Program[0,79] sourceType="module"
           arguments: Identifier[69,77] name="greeting"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+function g() {
+return greeting;
+}
+f();
+var greeting = "hello";
+g(greeting);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

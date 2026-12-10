@@ -14,6 +14,14 @@ Stylesheet[0,19]
       value: Number[6,18] value=1.4285714286 value[6,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: 1.4285714286;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

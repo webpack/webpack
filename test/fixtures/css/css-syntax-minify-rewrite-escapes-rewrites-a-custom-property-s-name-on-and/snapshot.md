@@ -14,6 +14,14 @@ Stylesheet[0,13]
       value: Number[11,12] value=1 integer value[11,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x\2e y: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ a{--x\.y:1}
 
 ```
 a{--x\2e y:1}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
+
+```
+a{--x\.y:1}
 ```

@@ -23,7 +23,7 @@ Document[0,209]
       attributes[3]: Attribute[179,201] name="transform" value="scale(001)" name[179,188] value[190,200]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:unused"><g style="/* p:Thing */"/><g id="keep" style="/* empty */"/><path fill="#ff0000" style="stroke: #ff0000" d="M000 000" transform="scale(001)"/></svg>

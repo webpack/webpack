@@ -43,6 +43,19 @@ Program[0,87] sourceType="module"
         arguments: Identifier[84,85] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {get() {
+return this === o;
+}};
+function h(t) {
+const y = t.get;
+return y();
+}
+console.log(h(o));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

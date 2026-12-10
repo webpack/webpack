@@ -16,6 +16,14 @@ Stylesheet[0,12]
       value: Ident[10,11] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+A:HOVER {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

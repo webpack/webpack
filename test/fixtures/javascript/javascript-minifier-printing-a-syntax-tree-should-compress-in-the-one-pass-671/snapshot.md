@@ -45,6 +45,14 @@ Program[0,103] sourceType="module"
           arguments: Literal[99,101] value=65 raw="65"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+window.Math = m;
+String.prototype = p;
+x = [ Math.abs(-1), parseInt("1"), "a".concat("b"), String.fromCharCode(65) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

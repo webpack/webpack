@@ -26,6 +26,12 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-chars warning[22,23]:unexpected-character-implies-table-voodoo warning[23,24]:unexpected-character-implies-table-voodoo warning[24,25]:unexpected-character-implies-table-voodoo warning[25,26]:unexpected-character-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+textcell<table><tbody><tr><td>real</td></tr></tbody></table>after
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

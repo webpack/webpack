@@ -19,6 +19,14 @@ Stylesheet[0,43]
         value[4]: Dimension[37,41] name="px" value=10 integer name[39,41] value[37,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+offset-path: circle(closest-side at 10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

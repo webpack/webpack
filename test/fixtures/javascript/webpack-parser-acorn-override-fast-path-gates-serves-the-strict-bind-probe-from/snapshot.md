@@ -14,7 +14,7 @@ Program[0,9] sourceType="script"
       right: Literal[7,8] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Assigning to eval in strict mode (1:0)

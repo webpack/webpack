@@ -282,7 +282,7 @@ Program[0,991] sourceType="script"
         arguments: Literal[986,987] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (44:2)

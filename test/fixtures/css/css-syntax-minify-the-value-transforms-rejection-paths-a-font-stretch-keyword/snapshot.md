@@ -14,6 +14,14 @@ Stylesheet[0,16]
       value: Ident[6,15] value="condensed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: condensed;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

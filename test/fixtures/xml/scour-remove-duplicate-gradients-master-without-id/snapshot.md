@@ -67,6 +67,27 @@ Document[0,639]
     childNodes[8]: Text[631,632] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<linearGradient x1="0" y1="0" x2="1" y2="1">
+		<stop offset="0" stop-color="red"/>
+		<stop offset="1" stop-color="blue"/>
+	</linearGradient>
+	<linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'>
+		<stop offset='0' stop-color='red'/>
+		<stop offset='1' stop-color='blue'/>
+	</linearGradient>
+	<linearGradient x1='0' y1='0' x2='1' y2='1'>
+		<stop offset='0' stop-color='red'/>
+		<stop offset='1' stop-color='blue'/>
+	</linearGradient>
+
+	<rect id="r1" fill="url(#g1)" width="100" height="100"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -92,4 +113,25 @@ Document[0,639]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient><path id="r1" d="M0 0h100v100H0z" fill="url(#g1)"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<linearGradient x1="0" y1="0" x2="1" y2="1">
+		<stop offset="0" stop-color="red"/>
+		<stop offset="1" stop-color="blue"/>
+	</linearGradient>
+	<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+		<stop offset="0" stop-color="red"/>
+		<stop offset="1" stop-color="blue"/>
+	</linearGradient>
+	<linearGradient x1="0" y1="0" x2="1" y2="1">
+		<stop offset="0" stop-color="red"/>
+		<stop offset="1" stop-color="blue"/>
+	</linearGradient>
+
+	<rect id="r1" fill="url(#g1)" width="100" height="100"/>
+</svg>
 ```

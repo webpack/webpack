@@ -12,3 +12,10 @@ Stylesheet[0,7]
     prelude[0]: Dimension[0,4] name="px" value=0.1 name[2,4] value[0,2]
     prelude[1]: Whitespace[4,5] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.1px {
+}
+```

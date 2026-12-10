@@ -27,6 +27,15 @@ Document[0,0]
 warning[320038,320045]:end-tag-too-early-ignored
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 320073, sha256 9379222f28464f92
+<!DOCTYPE html><html><body><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x<
+…
+p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><form><div><p>y</p></div></form></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

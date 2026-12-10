@@ -59,6 +59,19 @@ Program[0,178] sourceType="module"
               body: Identifier[167,172] name="Array"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+return (() => typeof (a + b))().length;
+}
+function h(a) {
+return (() => new (a.b()))().length;
+}
+console.log(f(1, 2));
+console.log(h({b: () => Array}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

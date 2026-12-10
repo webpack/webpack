@@ -19,6 +19,14 @@ Program[0,45] sourceType="module"
             expressions[1]: Identifier[42,43] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return 1 / 0 + (a, b);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

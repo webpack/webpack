@@ -31,6 +31,12 @@ Stylesheet[0,76]
       value[3]: Dimension[69,74] name="px" value=100 integer name[72,74] value[69,72]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(test) layer(name) supports(foo:1) screen and (min-width: 100px);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

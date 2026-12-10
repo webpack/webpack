@@ -22,6 +22,18 @@ Stylesheet[0,38]
       value: Ident[32,37] value="unset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h1 {
+all: unset;
+}p {
+color: red;
+}h2 {
+all: unset;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

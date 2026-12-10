@@ -12,6 +12,12 @@ Document[0,25]
     childNodes: Text[6,18] value="J&#X4A;"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<root>&#x4A;&#X4A;</root>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,3 +18,10 @@ Stylesheet[0,24]
       value[4]: Whitespace[18,19] value=" "
     prelude[2]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[target="_blank"] {
+}
+```

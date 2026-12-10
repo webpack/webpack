@@ -20,6 +20,16 @@ Stylesheet[0,38]
         value: Ident[28,33] value="block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.content {
+.link {
+display: block;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

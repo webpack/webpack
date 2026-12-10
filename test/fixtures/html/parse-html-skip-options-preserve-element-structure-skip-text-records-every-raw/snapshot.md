@@ -28,7 +28,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <title>ti</title><style>.s{}</style></head><body>prose<script>sc</script><textarea>ta</textarea></body>

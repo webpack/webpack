@@ -20,3 +20,10 @@ Stylesheet[15,58]
     prelude[8]: Delim[54,55] value="*"
     prelude[9]: Whitespace[55,56] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+*, *, * {
+}
+```

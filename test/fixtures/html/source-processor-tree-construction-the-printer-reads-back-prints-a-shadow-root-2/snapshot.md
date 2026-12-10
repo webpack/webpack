@@ -28,7 +28,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[51,55]:adoption-agency-1.3 warning[56,56]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <b></b><div><template shadowrootmode=open>s</template><b>x</b>y</div>

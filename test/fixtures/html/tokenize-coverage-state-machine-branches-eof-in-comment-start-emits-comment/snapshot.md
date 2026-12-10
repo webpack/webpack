@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars error[5,5]:eof-in-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a<!---->
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,3 +15,10 @@ Stylesheet[0,18]
       value: Ident[7,14] value="acronym"
     prelude[3]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::part(acronym) {
+}
+```

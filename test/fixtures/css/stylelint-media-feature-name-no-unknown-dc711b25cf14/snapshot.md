@@ -18,3 +18,10 @@ Stylesheet[0,46]
       value: Ident[34,41] value="unknown"
     prelude[6]: Whitespace[42,43] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (/* a comment */unknown) {
+}
+```

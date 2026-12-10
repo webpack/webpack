@@ -34,7 +34,23 @@ Stylesheet[0,79]
             value[4]: Dimension[72,75] name="px" value=2 integer name[73,75] value[72,73]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+transform: translate3d(1px,0,calc(0% + 2px));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@container card (width>=400px){.a{transform:translate3d(1px,0,calc(0% + 2px))}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @container card (width>=400px){.a{transform:translate3d(1px,0,calc(0% + 2px))}}

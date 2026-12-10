@@ -29,6 +29,12 @@ Stylesheet[0,72]
       value[3]: Dimension[65,70] name="px" value=400 integer name[68,70] value[65,68]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import 'foo.css' supports(display: flex) screen and (max-width: 400px);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,20]
       value: Ident[16,19] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:DiR(ltr) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

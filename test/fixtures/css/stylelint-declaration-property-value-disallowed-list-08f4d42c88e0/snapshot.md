@@ -37,6 +37,14 @@ Stylesheet[0,83]
         value[3]: Percentage[76,79] value=50 integer value[76,78]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-transform: matrix(1.0, 2.0, 3.0, 4.0, 5.0, 6.0) translate(12px, 50%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

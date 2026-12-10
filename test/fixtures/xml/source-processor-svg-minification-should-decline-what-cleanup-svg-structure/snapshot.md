@@ -20,7 +20,7 @@ Document[0,140]
         attributes[2]: Attribute[112,128] name="style" value="fill:red" name[112,117] value[119,127]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g><path d="M0 0" style="stroke-width:2.50"/><path d="M0 0" fill="blue" style="fill:red"/></g></svg>

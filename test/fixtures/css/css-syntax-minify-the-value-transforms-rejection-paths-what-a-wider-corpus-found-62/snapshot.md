@@ -45,6 +45,30 @@ Stylesheet[0,94]
           value: Dimension[88,91] name="px" value=1 integer name[89,91] value[88,89]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media x {
+.a {
+color: red;
+}
+}@media x {
+@media y {
+.c {
+top: 1px;
+}
+}
+}.b {
+top: 0;
+}@media x {
+@media y {
+.c {
+top: 1px;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

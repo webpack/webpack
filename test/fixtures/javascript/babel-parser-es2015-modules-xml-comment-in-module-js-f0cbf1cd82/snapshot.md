@@ -16,6 +16,12 @@ Program[0,12] sourceType="module"
           argument: Identifier[8,11] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo < !--bar;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

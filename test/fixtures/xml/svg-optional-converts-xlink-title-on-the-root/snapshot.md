@@ -16,7 +16,7 @@ Document[0,127]
     attributes[4]: Attribute[106,124] name="xlink:title" value="root" name[106,117] value[119,123]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="10" height="10" xlink:title="root"/>

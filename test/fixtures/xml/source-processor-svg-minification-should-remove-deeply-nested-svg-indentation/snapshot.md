@@ -21,7 +21,7 @@ Document[0,60047]
     childNodes[2]: Text[60040,60041] value="\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 60047, sha256 11c91f294403296e

@@ -19,6 +19,14 @@ Program[0,40] sourceType="module"
               property: Identifier[29,35] name="target"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const A = function() {
+new.target;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

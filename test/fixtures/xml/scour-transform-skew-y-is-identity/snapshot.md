@@ -23,6 +23,15 @@ Document[0,226]
     childNodes[4]: Text[218,219] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 9 9">
+ <line stroke="rgba(255,0,0,0.5)" y1="9" x1="9" transform="skewY(0)"/>
+ <!--  skewY(0) is the identity transform, which can safely be removed -->
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -36,4 +45,13 @@ Document[0,226]
 
 ```
 <svg viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg"><path d="M9 9 0 0" stroke="rgba(255,0,0,0.5)"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 9 9">
+ <line stroke="rgba(255,0,0,0.5)" y1="9" x1="9" transform="skewY(0)"/>
+ 
+</svg>
 ```

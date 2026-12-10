@@ -27,7 +27,26 @@ Stylesheet[0,90]
         value: Ident[80,88] value="relative"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+cursor: pointer;
+line-height: 0;
+display: block;
+position: relative;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(display:grid){.a{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(display:grid){.a{cursor:pointer;line-height:0;display:block;position:relative}}

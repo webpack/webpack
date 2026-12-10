@@ -16,7 +16,7 @@ undefined
 error[4,9]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'super' (1:4)

@@ -72,6 +72,13 @@ Program[0,153] sourceType="module"
             arguments: Identifier[150,151] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+y = "translate(".concat(o.x, ", ").concat(o.y, ")");
+z = [ "".concat(a, 1, !0, null), `a${b}`.concat(c), "a".concat(b, c), "a".concat(...b), a.concat(b), "a".concat?.(b) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

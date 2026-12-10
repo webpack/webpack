@@ -25,6 +25,16 @@ Stylesheet[0,62]
         value[5]: Ident[53,58] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: 10px;
+--bar: 0;
+top: anchor(--bar bottom, --foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

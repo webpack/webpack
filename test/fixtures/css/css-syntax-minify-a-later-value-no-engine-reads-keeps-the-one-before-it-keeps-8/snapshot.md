@@ -22,7 +22,28 @@ Stylesheet[0,88]
         value[2]: Ident[81,86] value="right"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(red,blue);
+background-image: linear-gradient(to right);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(to right)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(to right)}
+```
+
+## prints {"mode":"minify","dropOverriddenDeclarations":true}: code
 
 ```
 a{background-image:linear-gradient(red,blue);background-image:linear-gradient(to right)}

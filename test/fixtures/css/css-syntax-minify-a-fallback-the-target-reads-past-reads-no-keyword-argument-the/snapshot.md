@@ -19,7 +19,22 @@ Stylesheet[0,46]
         value[2]: Hash[40,44] value="000" name[41,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+color: light-dark(canvastext,#000);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;color:light-dark(canvastext,#000)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{color:red;color:light-dark(canvastext,#000)}

@@ -16,6 +16,14 @@ Stylesheet[0,9]
       value[2]: Number[6,8] value=-1 integer value[6,8]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: n -1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

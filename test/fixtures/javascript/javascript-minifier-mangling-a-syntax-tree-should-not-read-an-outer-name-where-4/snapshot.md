@@ -40,6 +40,22 @@ Program[0,104] sourceType="module"
         arguments: Literal[101,102] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function k(e) {
+let a = e;
+g(a);
+try {
+throw 2;
+} catch (e) {
+return a;
+}
+}
+function g() {}
+result = k(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,17 @@ Program[0,73] sourceType="module"
         expression: Literal[54,70] value="no side effect" raw="\"no side effect\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (id(1)) {
+case 1:
+console.log("PASS");
+case 2:
+"no side effect";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

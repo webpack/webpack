@@ -24,6 +24,16 @@ Stylesheet[0,47]
         value: Ident[39,42] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container (width > 10em) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

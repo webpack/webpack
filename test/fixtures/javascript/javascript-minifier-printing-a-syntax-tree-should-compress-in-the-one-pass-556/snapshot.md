@@ -63,6 +63,32 @@ Program[0,156] sourceType="module"
         finalizer: BlockStatement[153,155]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+f();
+} catch (e) {
+g();
+} finally {}
+try {
+f();
+} catch (e) {} finally {}
+a();
+try {
+f();
+b();
+} finally {}
+if (x) try {
+y();
+} finally {} else z();
+function k() {
+try {
+return g();
+} finally {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,15 @@ Stylesheet[0,45]
       value: Ident[37,44] value="reverse"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s;
+animation-direction: reverse;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,12 @@ Document[0,0]
 error[14,14]:eof-in-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

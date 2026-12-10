@@ -28,6 +28,18 @@ Stylesheet[0,36]
       prelude[2]: Ident[32,33] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.x) {
+b c {
+}
+}@scope (.x) {
+b c {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,4 +50,10 @@ Stylesheet[0,36]
 
 ```
 @scope(.x){}
+```
+
+## prints {"mergeDistantRules":true,"mode":"minify"}: code
+
+```
+@scope(.x){}@scope(.x){}
 ```

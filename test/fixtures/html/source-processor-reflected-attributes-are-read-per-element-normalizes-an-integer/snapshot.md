@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,48]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<marquee scrollamount="0010" scrolldelay="0085">x</marquee>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

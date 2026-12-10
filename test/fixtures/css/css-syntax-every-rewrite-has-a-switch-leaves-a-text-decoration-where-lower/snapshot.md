@@ -20,6 +20,14 @@ Stylesheet[0,43]
       value[6]: Ident[39,42] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline 2px dotted red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -30,4 +38,16 @@ a{text-decoration:underline 2px dotted red}
 
 ```
 a{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:red;text-decoration-thickness:2px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+a{text-decoration:underline 2px dotted red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 15"]},"transforms":{"lowerUnsupported":false}}: code
+
+```
+a{text-decoration:underline 2px dotted red}
 ```

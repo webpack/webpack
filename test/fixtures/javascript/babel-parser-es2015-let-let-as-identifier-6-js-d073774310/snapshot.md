@@ -16,7 +16,7 @@ Program[0,18] sourceType="script"
     expression: Identifier[14,17] name="foo"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'let' is reserved (1:10)

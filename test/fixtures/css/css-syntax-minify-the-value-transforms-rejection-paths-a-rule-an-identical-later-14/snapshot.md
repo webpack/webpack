@@ -27,6 +27,18 @@ Stylesheet[0,59]
       prelude[3]: Url[52,58] value="u" value[56,57]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+@namespace x url(u);
+b {
+top: 0;
+}
+@namespace x url(u);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

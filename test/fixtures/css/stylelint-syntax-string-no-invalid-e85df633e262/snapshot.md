@@ -14,6 +14,14 @@ Stylesheet[0,59]
       value: String[20,56] value="<length> | <color># | <percentage>" value[21,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property {
+syntax: "<length> | <color># | <percentage>";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

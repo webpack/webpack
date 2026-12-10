@@ -25,6 +25,15 @@ Program[0,55] sourceType="module"
             arguments: Identifier[51,52] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export async function f() {
+const r = await g(1);
+h(r);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,15 @@ Program[0,40] sourceType="module"
       expressions[2]: Identifier[37,38] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+delete a.b;
+typeof c;
+void d;
+a, b, c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

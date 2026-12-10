@@ -20,6 +20,14 @@ Program[0,63] sourceType="module"
         body: EmptyStatement[59,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+for (await using basic = reader(); ;) ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

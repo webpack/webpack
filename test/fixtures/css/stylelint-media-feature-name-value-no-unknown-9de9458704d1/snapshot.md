@@ -17,3 +17,10 @@ Stylesheet[0,42]
       value[3]: Ident[32,38] value="reduce"
     prelude[2]: Whitespace[39,40] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (prefers-reduced-motion: reduce) {
+}
+```

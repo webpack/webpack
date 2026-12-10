@@ -29,6 +29,13 @@ Stylesheet[66,250]
     prelude[17]: Whitespace[247,248] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page :unknown, @page :unknown, @page :unknown {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

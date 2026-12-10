@@ -14,6 +14,12 @@ Program[0,21] sourceType="module"
       init: Literal[8,21] raw="/=([^=\\s])+/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = /=([^=\s])+/g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

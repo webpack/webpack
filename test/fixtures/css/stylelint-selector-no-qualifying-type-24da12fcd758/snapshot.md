@@ -18,3 +18,10 @@ Stylesheet[0,18]
       value[2]: Ident[11,14] value="bar"
     prelude[4]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo:has(a.bar) {
+}
+```

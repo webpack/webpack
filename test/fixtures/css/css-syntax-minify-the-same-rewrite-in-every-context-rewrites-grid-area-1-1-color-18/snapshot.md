@@ -28,7 +28,25 @@ Stylesheet[0,67]
         value: Number[64,65] value=2 integer value[64,65]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@media (width>=600px) {
+grid-area: 1/1;
+color: red;
+grid-row-start: 2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{@media (width>=600px){color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{@media (width>=600px){color:red;grid-area:2/1}}

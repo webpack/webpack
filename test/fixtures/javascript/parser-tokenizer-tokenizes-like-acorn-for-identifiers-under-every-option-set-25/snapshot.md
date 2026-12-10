@@ -14,6 +14,13 @@ Program[0,40] sourceType="module"
     expression: Identifier[14,40] name="abcdefghijklmnopqrstuvwxyz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+abcdefghijklm;
+abcdefghijklmnopqrstuvwxyz;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -12,7 +12,7 @@ Program[0,18] sourceType="module"
     expression: Literal[0,18] value="煎茶" raw="\"\\u{714E}\\u{8336}\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "\u{714E}\u{8336}";

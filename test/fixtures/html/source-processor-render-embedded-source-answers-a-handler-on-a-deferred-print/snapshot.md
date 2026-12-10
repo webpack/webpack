@@ -22,22 +22,16 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg><circle onclick="f(1)"/></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <svg><circle onclick=f(1) /></svg>
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
-
-```
-<svg><circle onclick="f(1)"/></svg>
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<svg><circle onclick="f(1)"/></svg>
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers

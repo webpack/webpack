@@ -42,7 +42,25 @@ Program[0,122] sourceType="module"
         arguments: Literal[117,118] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype.join = function() {
+return "patched";
+};
+function f(x) {
+return [ +x, "a" ].join("");
+}
+console.log(f(1));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].join("")}console.log(f(1));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].join("")}console.log(f(1));

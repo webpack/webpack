@@ -25,6 +25,15 @@ Stylesheet[0,102]
       value[4]: Ident[82,99] value="line-inner-bottom"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-column: line-outer-left / line-outer-right;
+grid-row: line-inner-top / line-inner-bottom;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

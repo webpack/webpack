@@ -29,6 +29,18 @@ Document[0,310]
     childNodes[10]: Text[302,303] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg">
+  <path d="m100 100 l200 100 m0 0z" />
+  <path d="m100 100 v200 m0 0 100 100z" />
+  <path d="m100 100 v200 m0 0m0 0 2-1-2 1z" />
+  <path d="m100 100 v200 m0 0 3-5-5 3m0 0 2-1-2 1z" />
+  <path d="m100 100 v200 m0 0 3-5-5 3zm0 0 2-1-2 1z" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -45,4 +57,16 @@ Document[0,310]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M300 200"/><path d="M100 300"/><path d="M100 300"/><path d="M100 300l3-5-5 3m0 0"/><path d="M100 300l3-5-5 3m2 2"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+  <path d="m100 100 l200 100 m0 0z"/>
+  <path d="m100 100 v200 m0 0 100 100z"/>
+  <path d="m100 100 v200 m0 0m0 0 2-1-2 1z"/>
+  <path d="m100 100 v200 m0 0 3-5-5 3m0 0 2-1-2 1z"/>
+  <path d="m100 100 v200 m0 0 3-5-5 3zm0 0 2-1-2 1z"/>
+</svg>
 ```

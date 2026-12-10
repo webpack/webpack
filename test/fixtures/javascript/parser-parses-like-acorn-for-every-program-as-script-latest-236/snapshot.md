@@ -18,6 +18,12 @@ Program[0,29] sourceType="module"
     body: BreakStatement[23,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (let a = 1, b; ;) break;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

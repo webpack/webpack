@@ -44,6 +44,15 @@ Program[0,76] sourceType="module"
             property: Identifier[69,72] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = console.log() ** 2;
+y = console.log().a;
+z = console.log()();
+w = new (console.log());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,16 @@ Stylesheet[0,43]
         value: Ident[33,38] value="Block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#header {
+.navigation {
+display: Block;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,14 @@ Stylesheet[0,118]
         value[6]: String[109,116] value="scale" value[110,115]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,7 +27,7 @@ Document[0,0]
 warning[27,28]:unexpected-character-implies-table-voodoo warning[28,31]:unexpected-start-tag-implies-table-voodoo warning[31,32]:unexpected-character-implies-table-voodoo warning[32,36]:unexpected-end-tag-implies-table-voodoo warning[32,36]:adoption-agency-4.4 warning[36,37]:unexpected-character-implies-table-voodoo warning[37,41]:unexpected-end-tag-implies-table-voodoo warning[41,42]:unexpected-character-implies-table-voodoo warning[42,42]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html>a<i>bc<b>de</b>f<table></table></i>

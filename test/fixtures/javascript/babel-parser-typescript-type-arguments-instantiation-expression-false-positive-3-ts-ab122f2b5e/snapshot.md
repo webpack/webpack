@@ -30,6 +30,14 @@ Program[0,38] sourceType="module"
         argument: Literal[35,36] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f < T > true;
+f < T > +1;
+f < T > -1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

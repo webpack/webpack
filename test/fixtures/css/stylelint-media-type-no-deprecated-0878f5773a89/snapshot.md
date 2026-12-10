@@ -13,3 +13,10 @@ Stylesheet[0,15]
     prelude[1]: Ident[7,12] value="aural"
     prelude[2]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media aural {
+}
+```

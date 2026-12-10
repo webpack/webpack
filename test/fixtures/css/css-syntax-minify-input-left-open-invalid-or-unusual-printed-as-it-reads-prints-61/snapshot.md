@@ -22,6 +22,16 @@ Stylesheet[0,24]
 error[24,24]:eof-in-string error[24,24]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "x";
+}a {
+conten"}";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

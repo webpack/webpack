@@ -14,12 +14,6 @@ Program[0,11] sourceType="module"
       property: Identifier[7,11] name="meta"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-import.meta;
-```
-
 ## parses {"options":{"sourceType":"commonjs"}}: tree
 
 ```
@@ -50,4 +44,10 @@ Program[0,11] sourceType="script"
 
 ```
 warning[0,6]:import-meta-outside-module
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+import.meta;
 ```

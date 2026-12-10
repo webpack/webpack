@@ -17,3 +17,10 @@ Stylesheet[0,37]
       value[3]: Ident[25,33] value="inverted"
     prelude[2]: Whitespace[34,35] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (inverted-colors: inverted) {
+}
+```

@@ -19,7 +19,7 @@ Document[0,135787]
       attributes[1]: Attribute[135772,135781] name="c" value="5999x" name[135772,135773] value[135775,135780]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 135787, sha256 7fdce9a17e1a9546

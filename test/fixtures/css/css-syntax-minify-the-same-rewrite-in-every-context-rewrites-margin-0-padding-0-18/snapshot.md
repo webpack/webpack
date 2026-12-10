@@ -28,7 +28,26 @@ Stylesheet[0,79]
         value: Dimension[72,77] name="px" value=-15 integer name[75,77] value[72,75]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@media (width>=600px) {
+margin: 0;
+padding: 0;
+list-style: none;
+margin-left: -15px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{@media (width>=600px){margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{@media (width>=600px){margin:0 0 0-15px;padding:0;list-style:none}}

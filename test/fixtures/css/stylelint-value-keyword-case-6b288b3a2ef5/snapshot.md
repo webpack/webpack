@@ -25,6 +25,14 @@ Stylesheet[0,48]
       value[10]: Ident[41,45] value="SPAN"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-column: 5 somegridarea SPAN / 2 SPAN;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

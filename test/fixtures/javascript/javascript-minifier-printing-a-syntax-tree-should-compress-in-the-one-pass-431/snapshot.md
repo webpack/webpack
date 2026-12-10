@@ -23,7 +23,25 @@ Program[0,50] sourceType="module"
               callee: Identifier[43,46] name="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+switch (foo) {
+case 1:
+if (a) break;
+baz();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(){switch(foo){case 1:if(a)break;baz()}}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 function f(){switch(foo){case 1:if(a)break;baz()}}

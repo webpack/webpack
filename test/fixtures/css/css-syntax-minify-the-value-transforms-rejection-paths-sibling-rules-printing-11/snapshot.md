@@ -40,6 +40,30 @@ Stylesheet[0,75]
           value: Number[71,72] value=1 integer value[71,72]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@starting-style {
+.a {
+q: 1;
+}
+}
+top: 0;
+}.z {
+t: 0;
+}.p {
+@starting-style {
+.a {
+q: 1;
+}
+.b {
+w: 1;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

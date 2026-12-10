@@ -14,6 +14,14 @@ Stylesheet[0,37]
       value: Ident[25,34] value="landscape"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@viewport {
+orientation: landscape;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,7 +19,7 @@ Program[0,47] sourceType="script"
         expression: Literal[42,45] value=8 raw="010"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid number (2:14)

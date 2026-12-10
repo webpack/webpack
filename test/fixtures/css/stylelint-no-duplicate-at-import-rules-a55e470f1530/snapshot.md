@@ -26,6 +26,12 @@ Stylesheet[0,61]
     prelude[5]: Ident[58,60] value="tv"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("a.css") layer tv;@import url("a.css") layer tv;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

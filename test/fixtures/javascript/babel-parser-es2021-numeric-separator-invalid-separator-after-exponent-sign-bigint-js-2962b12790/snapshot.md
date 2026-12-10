@@ -16,7 +16,7 @@ undefined
 warning[3,6]:unexpected-numeric-separator error[5,6]:number-identifier
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Numeric separator is not allowed at the first of digits (1:3)

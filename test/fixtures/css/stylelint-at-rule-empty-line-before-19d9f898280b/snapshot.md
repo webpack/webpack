@@ -18,6 +18,13 @@ Stylesheet[0,35]
 error[35,35]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

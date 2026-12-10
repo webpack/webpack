@@ -21,7 +21,7 @@ Program[0,16] sourceType="module"
 warning[5,8]:unexpected-reserved-word warning[5,8]:strict-eval-arguments-binding warning[5,8]:let-in-lexical-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'let' is reserved (1:5)

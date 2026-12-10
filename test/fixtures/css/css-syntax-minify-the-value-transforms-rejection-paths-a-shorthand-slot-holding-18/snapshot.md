@@ -18,6 +18,14 @@ Stylesheet[0,39]
       value[4]: Ident[26,38] value="currentcolor"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+column-rule: medium none currentcolor;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

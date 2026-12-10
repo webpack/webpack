@@ -16,6 +16,14 @@ Stylesheet[0,12]
       value[2]: Number[8,11] value=22 integer value[8,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+12+22;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

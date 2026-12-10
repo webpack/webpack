@@ -17,6 +17,14 @@ Stylesheet[0,30]
       value[2]: Ident[24,27] value="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+container-name: bar baz;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

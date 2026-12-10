@@ -15,6 +15,14 @@ Stylesheet[0,45]
       value[1]: String[33,44] value="foot ...." value[34,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-areas: "head head""foot ....";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

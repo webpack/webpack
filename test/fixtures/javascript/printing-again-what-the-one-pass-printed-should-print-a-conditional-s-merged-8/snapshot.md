@@ -29,6 +29,16 @@ Program[0,50] sourceType="module"
                   callee: Identifier[45,46] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function w(a) {
+x = y * function(b) {
+return b;
+}(a || g());
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

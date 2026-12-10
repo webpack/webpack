@@ -28,6 +28,22 @@ Stylesheet[0,44]
               value: Number[36,37] value=0 integer value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+a {
+b {
+c {
+d {
+top: 0;
+}
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

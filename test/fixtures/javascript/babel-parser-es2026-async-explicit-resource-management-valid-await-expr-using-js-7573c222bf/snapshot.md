@@ -39,6 +39,15 @@ Program[0,109] sourceType="module"
                 quasis: TemplateElement[103,104] value={"raw":"x","cooked":"x"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+await using[x];
+await using.x + await using(x) ? await (using?.x) : await (using`x`);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

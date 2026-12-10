@@ -17,6 +17,12 @@ Stylesheet[0,11]
 error[10,11]:eof-in-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@\30 media�;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

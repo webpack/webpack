@@ -41,7 +41,7 @@ Program[0,96] sourceType="module"
 warning[28,34]:delete-private-field warning[50,56]:delete-private-field warning[74,80]:delete-private-field
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Private fields can not be deleted (4:4)

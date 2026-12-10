@@ -22,6 +22,16 @@ Document[0,203]
     childNodes[2]: Text[195,196] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+<radialGradient id="Polka_Dot_Pattern">
+  <stop offset="0.5" stop-color="blue" />
+</radialGradient>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -36,4 +46,14 @@ Document[0,203]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"/>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<radialGradient id="Polka_Dot_Pattern">
+  <stop offset="0.5" stop-color="blue"/>
+</radialGradient>
+</svg>
 ```

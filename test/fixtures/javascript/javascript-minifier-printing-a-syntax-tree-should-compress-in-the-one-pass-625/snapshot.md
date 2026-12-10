@@ -74,6 +74,23 @@ Program[0,119] sourceType="module"
           elements[3]: Identifier[116,117] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var a, b, c;
+a = g(), c = h(), k();
+return [ a, b, c ];
+}
+function h2() {
+var a, b;
+b = g(), a = h();
+let c, d;
+c = 1, d = a;
+return [ a, b, c, d ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

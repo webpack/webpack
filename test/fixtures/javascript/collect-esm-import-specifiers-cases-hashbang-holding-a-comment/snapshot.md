@@ -12,6 +12,13 @@ Program[0,52] sourceType="module"
     source: Literal[46,51] value="./a" raw="\"./a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#!/usr/bin/env node // import "./nope"
+import "./a";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

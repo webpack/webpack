@@ -23,6 +23,15 @@ Stylesheet[0,54]
       value: Ident[49,52] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+}@unknown url({);@namespace "urn:x";div {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,3 +17,11 @@ Stylesheet[0,32]
     prelude[1]: Function[19,29] name="-moz-any" name[19,27]
     prelude[2]: Whitespace[29,30] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:-webkit-any() {
+}:-moz-any() {
+}
+```

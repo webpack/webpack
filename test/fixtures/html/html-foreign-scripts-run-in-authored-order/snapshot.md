@@ -34,6 +34,16 @@ Document[0,0]
       childNodes[3]: Text[302,303] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><title>Order</title>
+<script>window.order = ["page"];</script>
+<svg><script><!-- a note -->window.order.push("comment");</script><script>window.order.push("element");<g id="kept"></g></script><script>window.order.push("plain");</script></svg>
+<script>window.order.push("last");</script>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

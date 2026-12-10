@@ -16,6 +16,14 @@ Stylesheet[0,32]
         value: Ident[27,30] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: URL(A.PNG)var(--x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

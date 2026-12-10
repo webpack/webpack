@@ -16,3 +16,10 @@ Stylesheet[0,26]
       value[2]: Ident[16,22] value="before"
     prelude[2]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:host-context(::before) {
+}
+```

@@ -14,3 +14,10 @@ Stylesheet[0,30]
       value: Ident[8,25] value="--viewport-medium"
     prelude[2]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (--viewport-medium) {
+}
+```

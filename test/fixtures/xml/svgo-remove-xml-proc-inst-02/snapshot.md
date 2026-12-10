@@ -14,7 +14,7 @@ Document[0,109]
     childNodes: Text[92,102] value="\n    test\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?xml-stylesheet href="style.css" type="text/css"?><svg xmlns="http://www.w3.org/2000/svg">

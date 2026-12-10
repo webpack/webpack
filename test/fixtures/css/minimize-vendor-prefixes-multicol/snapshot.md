@@ -42,6 +42,23 @@ Stylesheet[144,512]
       value: Ident[505,509] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! the whole module keeps its prefix, `column-width` with the rest */.t01 {
+column-width: 12em;
+column-count: 3;
+column-gap: 1em;
+}/*! including the longhands and the shorthand */.t02 {
+column-rule: 1px solid red;
+column-fill: balance;
+columns: 2;
+}/*! a property Gecko 51 already reads unprefixed keeps no copy */.t03 {
+text-align-last: center;
+hyphens: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

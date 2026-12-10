@@ -14,6 +14,12 @@ Document[0,74]
   childNodes[3]: ProcessingInstruction[66,74] name="done"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8"?><?build mode="fast"?><root/><?done?>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

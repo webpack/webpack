@@ -21,7 +21,22 @@ Program[0,32] sourceType="module"
       property: Identifier[24,30] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (c) {
+function f(a) {}
+}
+f.length;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+if(c){function f(a){}}f.length;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 if(c){function f(a){}}f.length;

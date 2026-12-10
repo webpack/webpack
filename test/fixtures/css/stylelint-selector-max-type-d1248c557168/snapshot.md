@@ -16,3 +16,10 @@ Stylesheet[0,28]
       value: Ident[21,24] value="foo"
     prelude[4]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+custom-element::part(foo) {
+}
+```

@@ -24,6 +24,17 @@ Stylesheet[0,49]
           value: Ident[43,46] value="--b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+color: var(--a);
+color: var(--b);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

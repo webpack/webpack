@@ -21,6 +21,14 @@ Stylesheet[0,45]
       value[6]: Ident[28,42] value="animation-name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: 3s LINEAR 1s animation-name;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

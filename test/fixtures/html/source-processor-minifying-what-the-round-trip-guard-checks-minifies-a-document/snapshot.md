@@ -36,6 +36,16 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[9,32]:unexpected-start-tag-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg viewBox="0 0 8 8">   <circle cx="4" cy="4" r="3"/>   </svg><table>
+	
+	<tr><td class="a  b">y</td></tr>
+</table>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -50,4 +60,24 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[9,32]:unexpected-start-t
 
 ```
 svg/foreign-element:"<svg viewBox=\"0 0 8 8\">   <circle cx=4 cy=4 r=3 />   </svg>"
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
+
+```
+<svg viewBox="0 0 8 8">   <circle cx=4 cy=4 r=3 />   </svg><table>
+	
+	<tr><td class="a b">y</tr>
+</table>
+
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<svg viewBox="0 0 8 8">   <circle cx=4 cy=4 r=3 />   </svg><table>
+	
+	<tr><td class="a b">y</tr>
+</table>
+
 ```

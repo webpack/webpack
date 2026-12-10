@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,39]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<img srcset='  a.png 1x,  b.png   2x '>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <img srcset="a.png 1x,b.png 2x">
-```
-
-## prints {"mode":"minify","transforms":{"normalizeListAttributes":false}}: code
-
-```
-<img srcset='  a.png 1x,  b.png   2x '>
 ```

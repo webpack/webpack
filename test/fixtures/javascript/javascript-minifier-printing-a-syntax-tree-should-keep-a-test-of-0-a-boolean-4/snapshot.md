@@ -38,6 +38,15 @@ Program[0,68] sourceType="module"
         arguments[1]: Literal[63,66] value="y" raw="\"y\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y) {
+return 0 !== (x & 4) ? y : !1;
+}
+console.log(f(4, "y"), f(0, "y"));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

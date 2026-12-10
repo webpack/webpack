@@ -15,3 +15,14 @@ Stylesheet[0,19]
     rules[1]: QualifiedRule[15,18] block[16,18]
       prelude: Ident[15,16] value="b"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media {
+a {
+}
+b {
+}
+}
+```

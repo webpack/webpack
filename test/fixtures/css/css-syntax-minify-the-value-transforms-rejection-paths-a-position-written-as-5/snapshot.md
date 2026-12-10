@@ -14,6 +14,14 @@ Stylesheet[0,29]
       value: Ident[22,28] value="center"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-position: center;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,7 @@ undefined
 error[145,146]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (3:6)

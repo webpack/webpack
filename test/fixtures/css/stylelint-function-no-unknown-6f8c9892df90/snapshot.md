@@ -15,6 +15,14 @@ Stylesheet[0,23]
         value: Dimension[16,19] name="px" value=5 integer name[17,19] value[16,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@bar {
+baz: qux(5px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

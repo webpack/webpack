@@ -20,7 +20,7 @@ Document[0,291]
           childNodes: Text[204,255] value=".a::after{content:\"</style><b data-x>\"}"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><foreignObject><pre xmlns="http://www.w3.org/1999/xhtml">&lt;&lt;&lt;&lt;&lt;&gt;&lt;b data-x&gt;&gt;&gt;&gt;</pre><div xmlns="http://www.w3.org/1999/xhtml"><style>.a::after{content:"&lt;/style&gt;&lt;b data-x&gt;"}</style></div></foreignObject></svg>

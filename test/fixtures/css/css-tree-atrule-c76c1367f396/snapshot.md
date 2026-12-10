@@ -13,3 +13,10 @@ Stylesheet[0,15]
     prelude[1]: String[10,12] value[11,11]
     prelude[2]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports '' {
+}
+```

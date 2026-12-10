@@ -22,6 +22,14 @@ Stylesheet[0,35]
         value: Ident[30,33] value="top"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+inset: calc(1px + 1%) anchor(top);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

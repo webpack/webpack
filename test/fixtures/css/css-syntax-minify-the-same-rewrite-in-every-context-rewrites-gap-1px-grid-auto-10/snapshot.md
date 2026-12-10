@@ -23,7 +23,24 @@ Stylesheet[0,35]
         value[2]: Ident[29,33] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+gap: 1px;
+grid: auto/auto;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{gap:1px;grid:auto/auto}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{gap:1px;grid:auto/auto}}

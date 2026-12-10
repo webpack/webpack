@@ -23,6 +23,14 @@ Stylesheet[0,26]
         value[8]: Dimension[21,24] name="px" value=3 integer name[22,24] value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(1px + 2em + 3px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

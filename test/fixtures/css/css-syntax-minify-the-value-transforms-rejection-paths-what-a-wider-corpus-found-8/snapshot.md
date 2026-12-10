@@ -20,6 +20,15 @@ Stylesheet[0,47]
       value: Number[45,46] value=1 integer value[45,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s 3;
+animation-iteration-count: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

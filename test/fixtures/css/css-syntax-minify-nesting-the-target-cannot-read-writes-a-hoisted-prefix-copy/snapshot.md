@@ -27,6 +27,18 @@ Stylesheet[0,69]
         value[2]: Ident[63,67] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+&:fullscreen {
+color-scheme: light dark;
+}
+}b {
+color: light-dark(red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

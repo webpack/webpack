@@ -44,6 +44,32 @@ Stylesheet[0,103]
         value: Ident[100,101] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+ {
+a {
+overscroll-behavior-block: none;
+}
+}[a="\""], {
+ {
+border-style: solid ridge;
+}
+}x {
+ {
+b: c;
+}
+}x {
+y, {
+b: c;
+}
+}x {
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

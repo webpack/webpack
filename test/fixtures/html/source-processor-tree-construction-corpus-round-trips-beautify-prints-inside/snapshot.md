@@ -20,12 +20,6 @@ Document[0,0]
 warning[25,25]:expected-doctype-but-got-eof
 ```
 
-## prints {"mode":"beautify","fragmentContext":"script"}: code
-
-```
-<!-- inside </script> -->
-```
-
 ## parses {"options":{"fragmentContext":"script","scripting":true}}: tree
 
 ```
@@ -52,4 +46,10 @@ Document[0,0]
 
 ```
 warning[25,25]:expected-named-closing-tag-but-got-eof
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!-- inside </script> -->
 ```

@@ -27,12 +27,6 @@ Stylesheet[0,103]
       value: Dimension[92,100] name="unknown" value=1 integer name[93,100] value[92,93]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a{prop:12.34px;prop:0;prop:1px\\9;prop:1e;prop:1unknown}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -45,4 +39,10 @@ prop: 1px\\9;
 prop: 1e;
 prop: 1unknown;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{prop:12.34px;prop:0;prop:1px\\9;prop:1e;prop:1unknown}
 ```

@@ -19,6 +19,16 @@ Stylesheet[0,99]
       value: Ident[90,96] value="purple"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration-line: underline;
+text-decoration-style: solid;
+text-decoration-color: purple;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

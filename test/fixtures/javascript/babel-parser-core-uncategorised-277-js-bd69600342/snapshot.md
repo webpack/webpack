@@ -15,7 +15,7 @@ Program[0,24] sourceType="script"
       body: BlockStatement[21,24]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding eval in strict mode (1:15)

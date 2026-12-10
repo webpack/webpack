@@ -16,7 +16,7 @@ undefined
 error[14,26]:constructor-class-private-field
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Classes can't have an element named '#constructor' (2:2)

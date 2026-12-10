@@ -46,7 +46,36 @@ Stylesheet[0,104]
       value: Ident[98,103] value="olive"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.y {
+--c: 1;
+color: olive;
+}.z {
+top: 1px;
+}.y {
+--c: 1;
+.y {
+color: olive;
+}
+color: olive;
+}.y {
+.y {
+color: olive;
+}
+--c: 1;
+color: olive;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.z{top:1px}.y{.y{color:olive}--c:1;color:olive}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 .z{top:1px}.y{.y{color:olive}--c:1;color:olive}

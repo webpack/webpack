@@ -42,6 +42,16 @@ Program[0,137] sourceType="module"
           right: Literal[131,133] value=20 raw="20"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (args[0] === 1 || (args[0] === 2 || args[0] === 3)) {
+output = args[0] + 10;
+} else {
+output = 20;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

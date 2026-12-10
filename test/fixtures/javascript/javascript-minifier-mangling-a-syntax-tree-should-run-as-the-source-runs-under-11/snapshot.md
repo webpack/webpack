@@ -82,6 +82,30 @@ Program[0,254] sourceType="module"
                   elements[2]: Literal[245,246] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+result = function() {
+function w(p) {
+var acc = [];
+for (let i = 0; i < p.length; i++) {
+let v = p[i];
+acc.push(function() {
+return v + i;
+});
+}
+try {
+throw acc;
+} catch (z) {
+return z.map(function(f) {
+return f();
+}).join();
+}
+}
+return w([ 3, 4, 5 ]);
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

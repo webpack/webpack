@@ -16,6 +16,14 @@ Stylesheet[0,16]
       value[2]: Dimension[12,15] name="px" value=2 integer name[13,15] value[12,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+inset: 1px 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +40,16 @@ a{top:1px;right:2px;bottom:1px;left:2px}
 
 ```
 a{top:1px;right:2px;bottom:1px;left:2px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 50"]},"transforms":{"lowerUnsupported":false}}: code
+
+```
+a{inset:1px 2px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 87"]}}: code
+
+```
+a{inset:1px 2px}
 ```

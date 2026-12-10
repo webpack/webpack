@@ -41,6 +41,15 @@ Program[0,89] sourceType="module"
         arguments[2]: ObjectExpression[85,87]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c, d) {
+return b ? false : true;
+}
+console.log(f(1, 2, 3), f(0, "", null), f("1", [], {}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

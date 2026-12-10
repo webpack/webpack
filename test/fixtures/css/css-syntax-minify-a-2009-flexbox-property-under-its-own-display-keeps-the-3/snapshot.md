@@ -19,7 +19,23 @@ Stylesheet[0,43]
       value: Ident[34,42] value="-moz-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+-moz-box-flex: 1;
+flex: 1;
+display: -moz-box;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{-moz-box-flex:1;flex:1;display:-moz-box}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 .a{-moz-box-flex:1;flex:1;display:-moz-box}

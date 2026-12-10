@@ -30,6 +30,13 @@ Program[0,61] sourceType="module"
           argument: Literal[56,57] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(globalThis?.Math).abs = patched;
+console.log(Math.abs(-1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

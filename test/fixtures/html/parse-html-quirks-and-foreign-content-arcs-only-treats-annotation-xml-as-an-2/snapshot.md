@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<math><annotation-xml encoding="APPLICATION/XHTML+XML"><p>b</p></annotation-xml></math>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

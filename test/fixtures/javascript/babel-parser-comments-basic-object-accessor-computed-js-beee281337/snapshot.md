@@ -29,6 +29,14 @@ Program[0,198] sourceType="module"
           body: BlockStatement[191,193]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({set [f](a) {}});
+({get [f]() {}});
+({get [f]() {}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

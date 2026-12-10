@@ -66,6 +66,30 @@ Program[0,363] sourceType="module"
         arguments: Literal[358,359] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function chosen(flag) {
+var kind;
+if (flag) {
+kind = "on";
+} else {
+kind = "off";
+}
+return kind;
+}
+function licensed(flag) {
+var kind;
+if (flag) {
+kind = "on";
+} else {
+kind = "off";
+}
+return kind;
+}
+console.log(chosen(1), chosen(0), licensed(1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

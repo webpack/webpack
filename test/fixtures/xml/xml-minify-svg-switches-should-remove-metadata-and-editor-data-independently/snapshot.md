@@ -18,7 +18,7 @@ Document[0,157]
     childNodes[2]: Element[144,151] name="path" selfClosing name[145,149] content[151,151] startTag[144,151]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" e:version="1"><metadata>editor</metadata><e:view/><path/></svg>

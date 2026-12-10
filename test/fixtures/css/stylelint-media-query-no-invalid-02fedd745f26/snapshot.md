@@ -19,3 +19,10 @@ Stylesheet[0,35]
       value[3]: Dimension[24,31] name="dpi" value=-300 integer name[28,31] value[24,28]
     prelude[4]: Whitespace[32,33] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media not (resolution: -300dpi) {
+}
+```

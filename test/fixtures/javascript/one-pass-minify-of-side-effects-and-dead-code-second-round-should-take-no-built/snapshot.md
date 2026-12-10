@@ -46,6 +46,18 @@ Program[0,92] sourceType="module"
         property: Identifier[90,91] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var g = globalThis;
+g.RegExp = class {
+constructor(p) {
+this.p = p;
+}
+};
+console.log(new RegExp("a" + g.x).p);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

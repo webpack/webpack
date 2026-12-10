@@ -24,6 +24,16 @@ Stylesheet[0,40]
       value: Number[38,39] value=0 integer value[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+unicode-range: U+0//**/*x;
+}.next {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

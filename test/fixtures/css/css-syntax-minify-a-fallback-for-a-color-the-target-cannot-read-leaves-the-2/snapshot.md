@@ -26,6 +26,15 @@ Stylesheet[0,50]
         value[4]: Number[46,48] value=20 integer value[46,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(0.7 0.1 20);
+color: oklch(0.7 0.1 20);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

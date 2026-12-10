@@ -12,6 +12,14 @@ Stylesheet[0,13]
     rules: AtRule[7,12] name="page" name[8,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media {
+@page;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

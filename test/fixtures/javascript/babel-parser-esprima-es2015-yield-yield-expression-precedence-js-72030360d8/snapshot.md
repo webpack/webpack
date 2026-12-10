@@ -24,6 +24,14 @@ Program[0,43] sourceType="module"
           expressions[2]: Identifier[39,40] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+yield a = b, yield* c = d, e;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,16 @@ Stylesheet[0,42]
         value: Dimension[37,40] name="px" value=1 integer name[38,40] value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (color:rgba(0,0,0,.5)) {
+a {
+x: 1px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

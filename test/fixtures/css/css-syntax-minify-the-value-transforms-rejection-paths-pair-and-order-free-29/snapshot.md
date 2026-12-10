@@ -20,6 +20,17 @@ Stylesheet[0,71]
       value: Ident[67,70] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+outline-width: 3px;
+outline-x: 1;
+outline-style: dashed;
+outline-color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

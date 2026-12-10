@@ -21,7 +21,24 @@ Stylesheet[0,64]
       value: Number[62,63] value=0 integer value[62,63]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+position: relative;
+display: block;
+cursor: pointer;
+line-height: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{cursor:pointer;line-height:0;display:block;position:relative}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .a{cursor:pointer;line-height:0;display:block;position:relative}

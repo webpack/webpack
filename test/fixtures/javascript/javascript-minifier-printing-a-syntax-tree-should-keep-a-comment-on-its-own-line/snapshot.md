@@ -35,12 +35,6 @@ Program[0,118] sourceType="module"
       callee: Identifier[102,103] name="g"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-f();g();h();{}function k(){return 1}k();f();g();
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -54,6 +48,12 @@ return 1;
 k();
 f();
 g();
+```
+
+## prints {"mode":"minify"}: code
+
+```
+f();g();h();{}function k(){return 1}k();f();g();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -18,3 +18,9 @@ Document[0,0]
 ```
 warning[0,6]:expected-doctype-but-got-start-tag warning[6,21]:unexpected-doctype
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<html></html>
+```

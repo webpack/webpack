@@ -24,7 +24,7 @@ Document[0,0]
 warning[23,24]:unexpected-null-character warning[30,35]:unexpected-end-tag warning[30,35]:unexpected-end-tag warning[51,57]:unexpected-end-tag warning[60,61]:unexpected-null-character warning[57,62]:unexpected-end-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "<!doctype html><body><x\u0000><svg></svg></x\u0000><title>x</title></body>"

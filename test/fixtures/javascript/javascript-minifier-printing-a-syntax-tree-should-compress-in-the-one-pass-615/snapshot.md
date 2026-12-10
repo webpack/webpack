@@ -82,6 +82,39 @@ Program[0,197] sourceType="module"
           callee: Identifier[193,194] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (x) {
+if (y) continue;
+z();
+w();
+}
+function f() {
+if (x) return;
+a();
+if (y) return;
+b();
+c();
+}
+function n() {
+if (x) return;
+a();
+for (;;) b();
+}
+function m() {
+if (x) return;
+a();
+class K {}
+b(K);
+}
+function p() {
+if (x) return;
+a();
+b();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

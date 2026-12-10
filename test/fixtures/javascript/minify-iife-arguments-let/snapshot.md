@@ -261,7 +261,7 @@ Program[0,1517] sourceType="script"
                   property: Identifier[1501,1508] name="getTime"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'let' is reserved (43:12)

@@ -13,3 +13,11 @@ Stylesheet[0,15]
     prelude[1]: Whitespace[1,2] value=" "
     declarations: Declaration[4,12] name="margin" name[4,10]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: ;
+}
+```

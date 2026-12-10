@@ -38,3 +38,10 @@ Stylesheet[0,74]
         value[7]: Number[68,69] value=1 integer value[68,69]
     prelude[2]: Whitespace[71,72] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media ((min-width: 300px) and (hover: hover) or (aspect-ratio: 1 / 1)) {
+}
+```

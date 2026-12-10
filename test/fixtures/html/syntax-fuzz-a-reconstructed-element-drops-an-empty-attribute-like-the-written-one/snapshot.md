@@ -25,6 +25,14 @@ Document[0,0]
 warning[0,13]:expected-doctype-but-got-start-tag warning[22,28]:unexpected-start-tag-implies-end-tag warning[22,28]:adoption-agency-1.3 warning[28,28]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<nobr
+class
+></nobr><article><nobr class></nobr><nobr></nobr></article>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

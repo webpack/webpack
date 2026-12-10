@@ -24,6 +24,15 @@ Program[0,77] sourceType="module"
       arguments: Literal[70,75] value="./a" raw="\"./a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+await /require\("\.\/nope"\)/.test(s);
+}
+require("./a");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

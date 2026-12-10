@@ -28,6 +28,28 @@ Stylesheet[0,140]
         value: Number[137,138] value=1 integer value[137,138]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-feature-values "Another Font" {
+@annotation {
+circled: 1;
+}
+@ornaments {
+fleuron: 1;
+}
+@stylistic {
+alt-a: 1;
+}
+@swash {
+swash1: 1;
+}
+@historical-forms {
+hist: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

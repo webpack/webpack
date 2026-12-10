@@ -33,6 +33,16 @@ Stylesheet[0,82]
     prelude[4]: Ident[79,81] value="h1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (--m) {
+:--h {
+b: c;
+}
+}@custom-media --m (min-width:1px);@custom-selector :--h h1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

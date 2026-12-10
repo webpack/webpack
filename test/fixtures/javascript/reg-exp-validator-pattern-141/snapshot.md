@@ -18,7 +18,7 @@ Program[0,30] sourceType="module"
 warning[1,29]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /[\ud83d\ude00-\ud83d\ude4f]/: Range out of order in character class (1:1)

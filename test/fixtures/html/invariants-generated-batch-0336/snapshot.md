@@ -29,6 +29,13 @@ Document[0,0]
       childNodes[1]: Text[180,181] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html><head><meta charset="utf-8"><title>g336</title></head><body><main id="m336"><p data-i="336">A&amp;B 13</p><ul><li>13</li><li>14</li></ul></main>
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

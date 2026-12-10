@@ -12,7 +12,7 @@ Program[0,28] sourceType="module"
     expression: Literal[0,27] raw="/(?:(?<x>a)|(?<x>b))\\k<x>/u"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /(?:(?<x>a)|(?<x>b))\k<x>/u;

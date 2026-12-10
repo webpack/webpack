@@ -43,6 +43,21 @@ Program[0,117] sourceType="module"
           property: Identifier[105,113] name="zRenamed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+["zKept"]() {
+return 1;
+}
+zRenamed() {
+return 2;
+}
+}
+var a = new A;
+console.log(a.zKept(), a.zRenamed());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,38]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<iframe srcdoc="&lt;p&gt;x&lt;/p&gt;"></iframe><style>.a{color:red}</style>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

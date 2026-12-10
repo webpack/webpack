@@ -24,6 +24,14 @@ Stylesheet[0,59]
       value[10]: String[35,58] value="Material Design Icons" value[36,57]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: normal normal normal 24px/1 "Material Design Icons";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

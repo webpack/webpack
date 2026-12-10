@@ -18,6 +18,13 @@ Program[0,35] sourceType="module"
       init: Literal[33,34] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const instanceofX = 1;
+let doX = 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

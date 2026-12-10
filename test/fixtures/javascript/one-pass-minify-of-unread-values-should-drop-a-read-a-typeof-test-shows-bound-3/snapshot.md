@@ -17,6 +17,12 @@ Program[0,16] sourceType="module"
       right: Identifier[15,16] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"u" <= typeof x || x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

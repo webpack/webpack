@@ -38,6 +38,18 @@ Program[0,97] sourceType="module"
       arguments: Identifier[90,94] name="seen"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var seen;
+try {
+seen = M !== {} - 0;
+} catch (error) {
+seen = error.name;
+}
+console.log(seen);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

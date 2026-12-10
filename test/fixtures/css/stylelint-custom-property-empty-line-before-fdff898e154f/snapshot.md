@@ -15,6 +15,14 @@ Stylesheet[0,42]
       value: Ident[34,39] value="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--custom-prop: value;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

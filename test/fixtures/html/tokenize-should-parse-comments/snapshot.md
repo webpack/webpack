@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-chars
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+before<!-- hi -->after
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

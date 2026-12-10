@@ -30,6 +30,20 @@ Stylesheet[0,135]
       value: Ident[129,132] value="big"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: bigger;
+}a {
+--foo: BIGGER;
+}@property --foo {
+syntax: "big | bigger | BIGGER";
+inherits: false;
+initial-value: big;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,12 @@ Program[0,24] sourceType="module"
           value: Identifier[18,21] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const x = {async: async, bar: bar};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,7 +22,7 @@ Document[0,248]
       attributes: Attribute[211,240] name="points" value="001e+02, +002.00E-02" name[211,217] value[219,239]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect x="+09007199254740993.000" y="-000.0000" width="000.12345678912345678900" height="+000.00e+03"/><path pathLength="001px" d="M000.00 000.00L001.00 002.00"/><polyline points="001e+02, +002.00E-02"/></svg>

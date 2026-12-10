@@ -42,6 +42,12 @@ Program[0,69] sourceType="module"
           arguments[1]: Identifier[66,67] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ [ 1 ].concat(y, ...[ 2, 3 ]), [ 1 ].concat(y, ...[], z), [ 1 ].concat(...[ 2 ], y) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

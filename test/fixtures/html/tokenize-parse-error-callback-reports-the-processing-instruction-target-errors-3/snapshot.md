@@ -21,7 +21,7 @@ Document[0,0]
 warning[2,5]:disallowed-processing-instruction-target warning[11,25]:disallowed-processing-instruction-target warning[26,26]:expected-doctype-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?XML a?><?xml-stylesheet>

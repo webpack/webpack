@@ -21,6 +21,18 @@ Stylesheet[0,58]
         value: Ident[48,53] value="black"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: pink;
+@media {
+color: orange;
+color: black;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

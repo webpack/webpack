@@ -16,7 +16,7 @@ undefined
 error[5,17]:unterminated-template
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unterminated template (1:5)

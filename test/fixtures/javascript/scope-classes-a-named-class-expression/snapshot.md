@@ -19,6 +19,14 @@ Program[0,50] sourceType="module"
             body: BlockStatement[44,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class Derived extends Base {
+constructor() {}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,6 +28,13 @@ Stylesheet[0,28]
     prelude[6]: Whitespace[25,26] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.a.) to (.b.) {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

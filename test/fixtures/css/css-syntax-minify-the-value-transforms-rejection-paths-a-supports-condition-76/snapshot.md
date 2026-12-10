@@ -29,6 +29,16 @@ Stylesheet[0,46]
         value: Ident[41,44] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports selector(.a + .b ~ .c) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

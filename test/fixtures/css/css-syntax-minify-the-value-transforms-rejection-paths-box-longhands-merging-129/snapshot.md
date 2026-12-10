@@ -22,6 +22,15 @@ Stylesheet[0,43]
       value: Dimension[39,42] name="em" value=2 integer name[40,42] value[39,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: .2em 0 .2em .4em;
+margin-right: 2em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

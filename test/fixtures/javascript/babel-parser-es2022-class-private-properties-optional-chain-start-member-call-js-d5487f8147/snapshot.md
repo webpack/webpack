@@ -29,6 +29,17 @@ Program[0,85] sourceType="module"
                   arguments: Literal[75,76] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+static #x=1;
+static test() {
+return Foo?.#x.toFixed(2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,14 @@ Stylesheet[0,33]
       value[2]: Ident[23,30] value="outside"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style: square outside;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

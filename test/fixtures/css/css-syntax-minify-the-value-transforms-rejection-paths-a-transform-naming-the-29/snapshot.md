@@ -19,6 +19,14 @@ Stylesheet[0,27]
         value[4]: Number[24,25] value=4 integer value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: scale3d(2,3,4);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

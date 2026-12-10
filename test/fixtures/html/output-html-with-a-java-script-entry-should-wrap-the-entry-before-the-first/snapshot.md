@@ -19,6 +19,12 @@ Document[0,0]
         attributes[1]: Attribute[74,86] name="src" value="./a.js" name[74,77] value[79,85]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html><head><title>Title</title></head><body><script defer src="./a.js"></script></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

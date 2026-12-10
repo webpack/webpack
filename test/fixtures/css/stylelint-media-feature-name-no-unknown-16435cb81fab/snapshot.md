@@ -16,3 +16,10 @@ Stylesheet[0,22]
       value: Ident[12,17] value="width"
     prelude[4]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media not (width) {
+}
+```

@@ -37,6 +37,14 @@ Program[0,51] sourceType="module"
         body: Literal[49,50] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = ([a]) => 1;
+x = ({a}) => 1;
+x = ({a = 1}) => 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

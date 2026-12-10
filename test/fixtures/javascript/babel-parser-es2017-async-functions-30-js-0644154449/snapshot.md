@@ -19,6 +19,12 @@ Program[0,41] sourceType="module"
         body: BlockStatement[37,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const foo = function({async: bar}) {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

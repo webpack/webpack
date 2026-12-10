@@ -62,6 +62,13 @@ Program[0,91] sourceType="module"
         arguments: Literal[87,90] value="x" raw="\"x\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a;
+(!0 ? a : 0)(), (!1 ? 0 : a)``, new (!0 ? a : 0), x = new (!0 ? a.b : 0)(1), x = new (!0 ? a() : 0), (!0 ? eval : 0)("x");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

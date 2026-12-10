@@ -25,3 +25,10 @@ Stylesheet[0,41]
         value: Ident[31,36] value="hover"
     prelude[6]: Whitespace[38,39] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (not (color)) and (not (hover)) {
+}
+```

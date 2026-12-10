@@ -15,7 +15,7 @@ Document[0,30064]
                                                                                                                                                                           x" name[46,51] value[53,30055]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 30064, sha256 aa8e301fbc7bcde9

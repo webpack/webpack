@@ -39,7 +39,7 @@ Program[0,96] sourceType="script"
           callee: Identifier[92,93] name="f"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (1:25)

@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,23]:expected-doctype-but-got-start-tag warning[23,23]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div spellcheck="TRUE"></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

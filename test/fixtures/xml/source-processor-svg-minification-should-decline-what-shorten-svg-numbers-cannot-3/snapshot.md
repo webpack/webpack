@@ -17,7 +17,7 @@ Document[0,128]
         attributes: Attribute[98,111] name="order" value="1 2.5" name[98,103] value[105,110]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><filter><feTurbulence numOctaves="1.5"/><feConvolveMatrix order="1 2.5"/></filter></svg>

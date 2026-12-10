@@ -45,7 +45,7 @@ Document[0,618]
       attributes[1]: Attribute[575,610] name="transform" value="scale(1024) scale(1024)" name[575,584] value[586,609]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0" transform="translate(0) scale(1)"/><path d="M0 0" transform="rotate(0) translate(0)"/><path d="M0 0" transform="scale(2) scale(4)"/><path d="M0 0" transform="scale(3) scale(3)"/><path d="M0 0" transform="translate(600000) translate(600000)"/><path d="M0 0" transform="translate(1) translate(-1)"/><path d="M0 0" transform="scale(2) scale(0.5)"/><path d="M0 0" transform="translate(1 2) translate(3)"/><path d="M0 0" transform="translate(1) translate(2 3)"/><path d="M0 0" transform="scale(2) scale(2 4)"/><path d="M0 0" transform="scale(1024) scale(1024)"/></svg>

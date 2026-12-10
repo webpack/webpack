@@ -15,6 +15,12 @@ Program[0,9] sourceType="module"
         argument: Literal[5,8] raw="/a/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = !/a/;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -44,6 +44,18 @@ Program[0,113] sourceType="module"
                 callee: Identifier[101,105] name="mult"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { mult } from "a";
+f(() => {
+(x() || x()) && false && mult();
+});
+f(() => {
+if (x() && false) mult();
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

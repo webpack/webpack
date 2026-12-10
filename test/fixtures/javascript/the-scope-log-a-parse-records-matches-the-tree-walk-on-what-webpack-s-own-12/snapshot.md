@@ -28,6 +28,16 @@ Program[0,52] sourceType="module"
         key: Identifier[48,49] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (var a of b) ;
+for (var [c] in d) ;
+class E {
+f;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

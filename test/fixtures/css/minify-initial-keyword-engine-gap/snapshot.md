@@ -82,6 +82,36 @@ Stylesheet[124,873]
       value: Ident[863,870] value="initial"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+outline-color: initial;
+}.b {
+text-emphasis-position: initial;
+}.c {
+overflow-block: initial;
+}.d {
+overflow-inline: initial;
+}.e {
+text-autospace: initial;
+}.i {
+font-synthesis-position: initial;
+}.j {
+grid-auto-flow: initial;
+}.k {
+user-select: initial;
+}.l {
+-webkit-user-select: initial;
+}.f {
+text-fit: initial;
+}.g {
+caption-side: initial;
+}.h {
+empty-cells: initial;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

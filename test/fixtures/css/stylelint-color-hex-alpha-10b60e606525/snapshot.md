@@ -26,6 +26,14 @@ Stylesheet[0,63]
         value[10]: Percentage[55,59] value=100 integer value[55,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: linear-gradient(to left, #fff, #000000 100%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

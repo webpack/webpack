@@ -17,7 +17,22 @@ Stylesheet[0,30]
       value: Number[28,29] value=2 integer value[28,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: var(--f);
+line-height: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:var(--f);line-height:2}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:var(--f);line-height:2}

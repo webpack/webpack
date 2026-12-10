@@ -20,6 +20,14 @@ Stylesheet[0,53]
       value[4]: String[47,50] value="‣" value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@counter-style custom-list {
+symbols: "- " "◦" "‣";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

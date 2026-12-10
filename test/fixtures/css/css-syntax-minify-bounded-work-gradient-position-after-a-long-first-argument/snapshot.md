@@ -21,6 +21,17 @@ Stylesheet[0,849]
         value[5]: Ident[843,847] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 854, sha256 053b2f708871913e
+.a {
+background: radial-gradient("a                                                                                                                                                                     
+…
+                                                                                                                                                                                       "f(),red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,12 @@ Document[0,0]
 warning[15,26]:non-void-html-element-start-tag-with-trailing-solidus
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><textarea/></textarea><p title="</textarea><img>"></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

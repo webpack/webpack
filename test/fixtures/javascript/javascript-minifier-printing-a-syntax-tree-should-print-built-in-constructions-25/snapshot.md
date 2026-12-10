@@ -16,7 +16,7 @@ Program[0,15] sourceType="module"
       arguments: Identifier[13,14] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 Object(eval)(x);

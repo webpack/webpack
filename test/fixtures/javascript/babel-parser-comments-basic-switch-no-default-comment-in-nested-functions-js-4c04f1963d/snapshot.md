@@ -44,6 +44,20 @@ Program[0,297] sourceType="module"
                 argument: Literal[280,285] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+module.exports = function(context) {
+function isConstant(node) {
+switch (node.type) {
+case "SequenceExpression":
+return isConstant(node.expressions[node.expressions.length - 1]);
+}
+return false;
+}
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

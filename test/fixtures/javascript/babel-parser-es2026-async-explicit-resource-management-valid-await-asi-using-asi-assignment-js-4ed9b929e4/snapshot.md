@@ -19,6 +19,15 @@ Program[0,35] sourceType="module"
           callee: Identifier[28,29] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+await using;
+using = h();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

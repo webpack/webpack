@@ -25,6 +25,15 @@ Program[0,63] sourceType="module"
       argument: Identifier[52,61] name="undefined"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = undefined;
+undefined = 1;
+for (undefined in o) ;
+undefined++;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

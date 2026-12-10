@@ -24,7 +24,21 @@ Stylesheet[0,35]
         value[8]: Ident[32,33] value="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(from var(--x) l c h);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:oklch(from var(--x) l c h)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{color:oklch(from var(--x) l c h)}

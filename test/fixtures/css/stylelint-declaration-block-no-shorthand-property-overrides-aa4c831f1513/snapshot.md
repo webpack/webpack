@@ -17,6 +17,15 @@ Stylesheet[0,58]
       value: Ident[49,55] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-variant-caps: small-caps;
+font-variant: normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

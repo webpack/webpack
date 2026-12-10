@@ -79,6 +79,30 @@ Program[0,336] sourceType="module"
         callee: Identifier[330,331] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function x() {
+console.log("x");
+return 1;
+}
+function f() {
+var a = [ x() ];
+return typeof a;
+}
+console.log(f());
+function g() {
+var b = {k: x()};
+return typeof b;
+}
+console.log(g());
+function h() {
+var c = [ 1 ];
+return typeof c;
+}
+console.log(h());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

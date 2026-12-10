@@ -15,6 +15,13 @@ Program[0,24] sourceType="module"
     expression: Literal[18,23] raw="/42/i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function foo() {}
+/42/i;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,25]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-mask:url( '' ) url(a.png)
-```
-
 ## parses {"entry":"parseCssUrls"}: answer
 
 ```
 [["a.png",19,24]]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+mask:url( '' ) url(a.png)
 ```

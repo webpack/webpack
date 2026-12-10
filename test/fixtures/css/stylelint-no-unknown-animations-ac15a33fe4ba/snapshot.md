@@ -25,6 +25,14 @@ Stylesheet[0,54]
       value[10]: Ident[47,51] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: 2s linear 0s infinite alternate none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,15 @@ Program[0,49] sourceType="module"
         value: Identifier[42,45] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+#foo="bar";
+static #bar=foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

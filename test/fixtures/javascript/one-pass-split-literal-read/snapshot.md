@@ -75,6 +75,19 @@ Program[0,381] sourceType="module"
         arguments: Literal[376,377] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var count = "a,b,c".split(",").length;
+var second = "a,b,c".split(",")[1];
+function kept(index) {
+var parts = "a,b".split(",");
+parts[1] = "x";
+return [ "a,b,c".split(",")[5], "a,b,c".split(",")[index], parts ];
+}
+console.log(count, second, kept(0));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

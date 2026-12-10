@@ -16,3 +16,10 @@ Stylesheet[0,21]
     prelude[4]: Number[17,18] value=1 integer value[17,18]
     prelude[5]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container flex: 1 {
+}
+```

@@ -64,7 +64,7 @@ Document[0,664]
     childNodes[2]: Text[656,657] value="\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">

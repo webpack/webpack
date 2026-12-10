@@ -14,3 +14,10 @@ Stylesheet[0,8]
     prelude[2]: Delim[4,5] value="*"
     prelude[3]: Whitespace[5,6] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo* {
+}
+```

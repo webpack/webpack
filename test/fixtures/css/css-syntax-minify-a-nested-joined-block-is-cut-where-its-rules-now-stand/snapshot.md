@@ -60,6 +60,39 @@ Stylesheet[0,188]
       value: Ident[182,187] value="black"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+@media print {
+.x {
+color: red;
+}
+.q {
+color: green;
+}
+.s {
+content: "}}}}.y{color:red}";
+}
+}
+@media print {
+.x {
+color: red;
+}
+}
+.sep {
+color: blue;
+}
+@media print {
+.q {
+color: green;
+}
+}
+}.app {
+color: black;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

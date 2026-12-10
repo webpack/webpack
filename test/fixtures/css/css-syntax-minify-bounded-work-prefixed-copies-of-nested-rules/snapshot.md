@@ -22,6 +22,52 @@ Stylesheet[0,245]
                                             value: Number[224,225] value=0 integer value[224,225]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+a:autofill {
+top: 0;
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

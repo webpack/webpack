@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Dimension[9,24] name="other-unit" value=6.123 name[14,24] value[9,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: 6.123other-unit;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

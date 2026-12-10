@@ -14,3 +14,9 @@ Stylesheet[0,21]
     prelude[2]: Whitespace[16,17] value=" "
     prelude[3]: Ident[17,20] value="foo"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@charset "utf-8" foo;
+```

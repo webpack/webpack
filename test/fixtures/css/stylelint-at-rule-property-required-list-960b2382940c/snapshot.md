@@ -16,6 +16,15 @@ Stylesheet[0,55]
       value: Ident[47,53] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: 'Arvo';
+font-weight: normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

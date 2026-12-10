@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,32]:expected-doctype-but-got-start-tag warning[66,66]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<e referrerpolicy="SaME-ORIGIN"><img referrerpolicy="SaME-ORIGIN"></e>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

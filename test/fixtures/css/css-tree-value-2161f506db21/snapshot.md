@@ -14,6 +14,14 @@ Stylesheet[0,17]
       value: Function[4,16] name="expression" name[4,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: expression();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

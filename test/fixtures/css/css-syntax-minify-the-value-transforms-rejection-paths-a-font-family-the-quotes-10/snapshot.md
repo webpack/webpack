@@ -14,6 +14,14 @@ Stylesheet[0,24]
       value: String[14,23] value="1st Ave" value[15,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "1st Ave";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

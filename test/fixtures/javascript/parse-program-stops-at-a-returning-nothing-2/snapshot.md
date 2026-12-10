@@ -16,7 +16,7 @@ undefined
 error[2,2]:unterminated-comment
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unterminated comment (1:2)

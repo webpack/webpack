@@ -20,7 +20,23 @@ Program[0,35] sourceType="module"
           callee: Identifier[31,32] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (x()) {
+default:
+if (a) break;
+g();
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+switch(x()){default:if(a)break;g()}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 switch(x()){default:if(a)break;g()}

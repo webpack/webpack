@@ -20,16 +20,16 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-X
-```
-
 ## parses {"options":{"fragmentContext":"svg desc","scripting":true}}: tree
 
 ```
 Document[0,0]
   childNodes: Element[0,0] name="html"
     childNodes: Text[0,1] value="X"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+X
 ```

@@ -30,6 +30,12 @@ Document[0,0]
 warning[0,16]:expected-doctype-but-got-start-tag warning[68,74]:non-void-html-element-start-tag-with-trailing-solidus
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a href="x?a=1">q</a><a href="plain">u</a><br/><input type="text" /><div/>t</div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

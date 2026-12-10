@@ -20,7 +20,7 @@ Document[0,0]
 warning[33,33]:expected-doctype-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!--#include virtual="a.html" -->

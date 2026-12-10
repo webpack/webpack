@@ -16,6 +16,15 @@ Stylesheet[5,30]
     prelude: Ident[27,28] value="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x {
+y: 1;
+}z {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

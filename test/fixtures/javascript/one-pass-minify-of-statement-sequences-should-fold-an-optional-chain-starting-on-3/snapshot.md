@@ -28,6 +28,13 @@ Program[0,25] sourceType="module"
           property: Identifier[24,25] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = (null?.a).b;
+y = null.a?.b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

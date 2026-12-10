@@ -20,12 +20,6 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-end-tag warning[0,10]:unexpected-end-tag-before-html warning[15,15]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<div></div>
-```
-
 ## parses {"options":{"fragmentContext":"caption"}}: tree
 
 ```
@@ -38,4 +32,10 @@ Document[0,0]
 
 ```
 warning[0,10]:unexpected-end-tag warning[15,15]:expected-closing-tag-but-got-eof
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<div></div>
 ```

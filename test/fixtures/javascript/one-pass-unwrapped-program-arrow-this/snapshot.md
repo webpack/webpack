@@ -56,6 +56,20 @@ Program[0,215] sourceType="module"
               arguments: Literal[200,206] value="done" raw="\"done\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+(function() {
+(() => console.log(typeof this))();
+(() => console.log(typeof arguments, arguments.length))();
+(function() {
+(() => console.log(typeof this))();
+})();
+console.log("done");
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

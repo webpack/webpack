@@ -14,6 +14,17 @@ Document[0,164]
     attributes[1]: Attribute[62,156] name="style" value="  ; ;;property1:      value1 ;   ;; property2   :value2; property3 : value3 ; ;    ; ;" name[62,67] value[69,155]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" style="  ; ;;property1:	 
+
+
+ value1 ; 	 ;; property2   :value2; property3 : value3 ;	;
+ 
+ ; ;"></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

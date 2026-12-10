@@ -18,6 +18,16 @@ Stylesheet[0,87]
       value: Hash[82,86] value="00f" name[83,86]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-block-end-style: dashed;
+border-block-end-width: 2px;
+border-block-end-color: #00f;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

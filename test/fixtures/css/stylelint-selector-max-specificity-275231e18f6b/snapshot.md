@@ -21,3 +21,10 @@ Stylesheet[0,21]
       value[7]: Ident[16,17] value="d"
     prelude[2]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:matches(.b, .c.d) {
+}
+```

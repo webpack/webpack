@@ -23,7 +23,24 @@ Stylesheet[0,58]
         value: Number[55,56] value=1 integer value[55,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+grid-column: span 2/3;
+grid-column-start: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{0%{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @keyframes k{0%{grid-column:1/3}}

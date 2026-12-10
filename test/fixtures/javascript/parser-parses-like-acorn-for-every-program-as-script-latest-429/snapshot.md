@@ -16,7 +16,7 @@ undefined
 warning[16,26]:yield-binding-identifier warning[16,26]:unexpected-reserved-word error[27,28]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use 'yield' as identifier inside a generator (1:16)

@@ -20,6 +20,12 @@ Document[0,177]
       childNodes: Text[148,163] value="g { fill: red }"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><metadata><link xmlns="http://www.w3.org/1999/xhtml" rel="help" href="a.html"/></metadata><!--keep--><style>g { fill: red }</style></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

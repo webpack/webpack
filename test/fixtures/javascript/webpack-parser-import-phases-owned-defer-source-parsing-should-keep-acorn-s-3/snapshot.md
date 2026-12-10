@@ -22,13 +22,13 @@ Program[0,27] sourceType="module"
 warning[10,16]:unsupported-meta-property
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: 'import.meta' must not contain escaped characters (1:10)
 ```
 
-## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'import.meta' must not contain escaped characters (1:10)

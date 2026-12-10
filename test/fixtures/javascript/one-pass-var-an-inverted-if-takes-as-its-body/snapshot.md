@@ -59,6 +59,25 @@ Program[0,171] sourceType="module"
       arguments: Identifier[164,168] name="seen"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var seen = [];
+function y(f) {
+f();
+return 0;
+}
+function g() {
+var p = seen.push.bind(seen);
+if (y(function() {
+p(a++);
+})) return;
+var a;
+}
+g();
+console.log(seen);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

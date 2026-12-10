@@ -20,6 +20,14 @@ Stylesheet[0,51]
           value: Ident[41,46] value="--qux"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-color: var(--foo-baz, var(--qux));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

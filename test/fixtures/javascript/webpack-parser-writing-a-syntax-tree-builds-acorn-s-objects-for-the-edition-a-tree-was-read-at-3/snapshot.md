@@ -26,6 +26,14 @@ Program[0,40] sourceType="module"
       body: Literal[37,38] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (a of b) ;
+({c: c, d() {}});
+() => 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

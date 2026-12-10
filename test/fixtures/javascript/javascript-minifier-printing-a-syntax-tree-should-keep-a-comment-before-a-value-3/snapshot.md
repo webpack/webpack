@@ -14,7 +14,7 @@ Program[0,32] sourceType="module"
       arguments: Literal[25,28] value="x" raw="'x'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throw new Error("x");

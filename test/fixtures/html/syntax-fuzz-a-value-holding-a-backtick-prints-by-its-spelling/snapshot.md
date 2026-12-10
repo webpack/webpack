@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[16,17]:unexpected-character-in-unquoted-attribute-value warning[7,18]:unexpected-start-tag-implies-table-voodoo warning[18,18]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <aaaaa a=`></aaaaa><table></table>

@@ -21,6 +21,14 @@ Stylesheet[0,67]
       value[6]: Ident[54,64] value="sans-serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+fOnT-fAmIlY: '  Lucida Grande ', "Lucida Grande", sans-serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

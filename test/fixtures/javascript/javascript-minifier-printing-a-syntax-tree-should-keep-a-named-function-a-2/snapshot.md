@@ -32,7 +32,25 @@ Program[0,91] sourceType="module"
                   property: Identifier[82,83] name="m"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+result = function f() {
+return (new class {
+m() {
+return eval("typeof f");
+}
+}).m();
+}();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+result=function f(){return(new class{m(){return eval("typeof f")}}).m()}();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
 result=function f(){return(new class{m(){return eval("typeof f")}}).m()}();

@@ -50,6 +50,17 @@ Program[0,228] sourceType="module"
             right: Identifier[214,225] name="TYPE_OFFSET"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const SIZE = 4;
+const SIZE_SHIFT = 2;
+const START_OFFSET = 0;
+const TYPE_OFFSET = 1;
+export let start = buffer[(index << SIZE_SHIFT) + START_OFFSET];
+export let previousType = buffer[(index << SIZE_SHIFT) - SIZE + TYPE_OFFSET];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

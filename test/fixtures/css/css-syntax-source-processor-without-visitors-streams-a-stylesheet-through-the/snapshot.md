@@ -30,6 +30,18 @@ Stylesheet[0,63]
         value: Number[58,59] value=0 integer value[58,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+}@media (min-width: 1px) {
+.b {
+margin: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,14]
       value: Dimension[4,13] name="ms" value=416.667 name[11,13] value[4,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: 416.667ms;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

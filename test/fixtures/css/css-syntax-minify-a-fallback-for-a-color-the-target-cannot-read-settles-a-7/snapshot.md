@@ -32,7 +32,22 @@ Stylesheet[0,67]
         value[8]: Ident[64,65] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #ba00c2;
+color: rgb(from color-mix(in oklch,red,blue) r g b);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#ba00c2;color:rgb(from color-mix(in oklch,red,blue) r g b)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
 a{color:#ba00c2;color:rgb(from color-mix(in oklch,red,blue) r g b)}

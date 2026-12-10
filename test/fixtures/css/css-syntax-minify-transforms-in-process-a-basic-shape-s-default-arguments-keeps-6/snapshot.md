@@ -17,6 +17,14 @@ Stylesheet[0,39]
         value[2]: String[27,37] value="M0 0H100" value[28,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+offset-path: path(nonzero,"M0 0H100");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

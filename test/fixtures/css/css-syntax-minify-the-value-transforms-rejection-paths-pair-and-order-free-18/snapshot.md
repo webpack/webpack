@@ -16,6 +16,15 @@ Stylesheet[0,36]
       value: Dimension[32,35] name="px" value=3 integer name[33,35] value[32,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-wrap: wrap;
+flex-direction: 3px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,14 @@ Stylesheet[0,48]
       value[11]: Ident[40,45] value="serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: italic 300 16px/30px "Arial", serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

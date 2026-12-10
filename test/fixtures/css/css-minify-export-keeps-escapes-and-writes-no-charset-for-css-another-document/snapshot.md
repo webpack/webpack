@@ -22,6 +22,16 @@ Stylesheet[0,55]
       value: String[39,54] value=".x{color:red}" value[40,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:after {
+content: "\1F903\\";
+}.b {
+content: ".x{color:red}";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

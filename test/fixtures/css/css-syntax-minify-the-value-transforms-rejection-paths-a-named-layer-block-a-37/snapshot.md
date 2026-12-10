@@ -21,6 +21,74 @@ Stylesheet[0,59028]
           value: Dimension[59019,59025] name="px" value=3400 integer name[59023,59025] value[59019,59023]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 79436, sha256 979a00601ddc1b22
+@layer u {
+@layer a {
+.q {
+top: 0;
+}
+}
+@layer a {
+.f0 {
+top: 1px;
+}
+.f1 {
+top: 2px;
+}
+.f2 {
+top: 3px;
+}
+.f3 {
+top: 4px;
+}
+.f4 {
+top: 5px;
+}
+.f5 {
+top: 6px;
+}
+.f6 {
+top: 7px;
+}
+.f7 {
+top: 8px;
+}
+.f8 {
+
+…
+x;
+}
+.f3392 {
+top: 3393px;
+}
+.f3393 {
+top: 3394px;
+}
+.f3394 {
+top: 3395px;
+}
+.f3395 {
+top: 3396px;
+}
+.f3396 {
+top: 3397px;
+}
+.f3397 {
+top: 3398px;
+}
+.f3398 {
+top: 3399px;
+}
+.f3399 {
+top: 3400px;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

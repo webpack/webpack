@@ -29,6 +29,14 @@ Stylesheet[0,83]
       value[14]: Ident[70,80] value="sans-serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

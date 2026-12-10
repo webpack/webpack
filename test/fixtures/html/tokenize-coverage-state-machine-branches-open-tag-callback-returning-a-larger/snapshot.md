@@ -34,6 +34,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[71,72]:missing-attribute-value warning[77,81]:non-void-html-element-start-tag-with-trailing-solidus warning[81,81]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script>x</script><a foo>y</a><b foo=bar>z</b><c foo="bar">w</c><d foo=>v</d><e/></e>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

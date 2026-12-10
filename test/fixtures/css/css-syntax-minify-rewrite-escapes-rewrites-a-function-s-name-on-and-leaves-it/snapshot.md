@@ -15,6 +15,14 @@ Stylesheet[0,29]
         value: Dimension[22,27] name="turn" value=1 integer name[23,27] value[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: rot\61 te(1turn);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,10 @@ a{transform:rotate(1turn)}
 
 ```
 a{transform:rot\61 te(1turn)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
+
+```
+a{transform:rotate(1turn)}
 ```

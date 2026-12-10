@@ -16,6 +16,12 @@ Program[0,38] sourceType="module"
         expressions[1]: Identifier[21,37] name="otherUselessName"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+universe[galaxyName, otherUselessName];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

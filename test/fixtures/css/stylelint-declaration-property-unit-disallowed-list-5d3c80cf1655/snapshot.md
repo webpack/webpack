@@ -20,6 +20,14 @@ Stylesheet[0,32]
         value[4]: Dimension[24,28] name="em" value=10 integer name[26,28] value[24,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: calc(10vh - 10em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

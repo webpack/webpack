@@ -18,6 +18,12 @@ Document[0,22]
 warning[0,0]:unexpected-null-character
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<r><![CDATA[a\u0000b]]></r>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

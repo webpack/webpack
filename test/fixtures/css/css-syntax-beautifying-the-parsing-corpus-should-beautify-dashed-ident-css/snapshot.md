@@ -43,12 +43,6 @@ Stylesheet[0,205]
         value: String[195,201] value="test" value[196,200]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-:root{--main-color:#06c;--accent-color:#006}.foo{--fg-color:blue}#foo h1{color:var(--main-color)}@--custom{}@--library1-custom{}.class{--vendor-property:--vendor-function("test")}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -64,4 +58,10 @@ color: var(--main-color);
 }.class {
 --vendor-property: --vendor-function("test");
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+:root{--main-color:#06c;--accent-color:#006}.foo{--fg-color:blue}#foo h1{color:var(--main-color)}@--custom{}@--library1-custom{}.class{--vendor-property:--vendor-function("test")}
 ```

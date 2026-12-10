@@ -20,6 +20,16 @@ Stylesheet[0,72]
         value: Url[36,70] value="data:image/svg+xml,%3Csvg/%3E" value[40,69]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+[x=")}.x{color:red}"] {
+background: url(data:image/svg+xml,%3Csvg/%3E);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

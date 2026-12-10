@@ -19,6 +19,12 @@ Program[0,21] sourceType="module"
       body: Identifier[16,19] name="set"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({set = {}}) => set;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

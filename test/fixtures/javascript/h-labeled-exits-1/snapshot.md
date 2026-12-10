@@ -46,6 +46,25 @@ Program[0,189] sourceType="module"
                   callee: Identifier[180,181] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x: for (;;) {
+for (;;) {
+if (a) continue x;
+if (b) continue x;
+g();
+}
+}
+y: for (;;) {
+z: for (;;) {
+if (c) break y;
+if (d) break z;
+h();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

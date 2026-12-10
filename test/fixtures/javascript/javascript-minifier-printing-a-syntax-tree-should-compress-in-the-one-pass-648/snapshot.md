@@ -22,6 +22,12 @@ Program[0,34] sourceType="module"
           arguments: Literal[26,32] value=" 0O7" raw="\" 0O7\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ Number("0b1"), Math.abs(" 0O7") ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

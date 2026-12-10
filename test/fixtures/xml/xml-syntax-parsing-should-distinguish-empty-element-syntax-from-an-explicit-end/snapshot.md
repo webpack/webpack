@@ -13,6 +13,12 @@ Document[0,38]
     childNodes[1]: Element[14,31] name="paired" name[15,21] content[22,22] startTag[14,22] endTag[22,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<root><empty/><paired></paired></root>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

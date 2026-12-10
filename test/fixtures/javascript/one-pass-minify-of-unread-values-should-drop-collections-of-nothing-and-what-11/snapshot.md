@@ -25,6 +25,13 @@ Program[0,47] sourceType="module"
         elements: Literal[44,45] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype[Symbol.iterator] = f;
+new Set([ 1 ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

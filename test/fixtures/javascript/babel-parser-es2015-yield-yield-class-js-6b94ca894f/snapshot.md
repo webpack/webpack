@@ -17,6 +17,14 @@ Program[0,35] sourceType="module"
             body: ClassBody[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* bar() {
+yield class {};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

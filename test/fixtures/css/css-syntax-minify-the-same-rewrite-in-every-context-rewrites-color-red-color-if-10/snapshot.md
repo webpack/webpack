@@ -31,7 +31,24 @@ Stylesheet[0,59]
           value[6]: Ident[52,56] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+color: red;
+color: if(style(--x:1):red;else:blue);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{color:red;color:if(style(--x:1):red;else:blue)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{color:red;color:if(style(--x:1):red;else:blue)}}

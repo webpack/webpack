@@ -23,3 +23,10 @@ Stylesheet[0,29]
       value[9]: Ident[22,25] value="foo"
     prelude[2]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:nth-child(2n + 1 of .foo) {
+}
+```

@@ -27,6 +27,14 @@ Stylesheet[0,131]
       value: Ident[127,130] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[href = te/**/st i] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

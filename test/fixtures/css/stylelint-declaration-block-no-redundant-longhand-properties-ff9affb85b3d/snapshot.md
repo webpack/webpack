@@ -17,6 +17,15 @@ Stylesheet[0,48]
       value: Ident[42,45] value="end"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+div {
+justify-items: center;
+align-items: end;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

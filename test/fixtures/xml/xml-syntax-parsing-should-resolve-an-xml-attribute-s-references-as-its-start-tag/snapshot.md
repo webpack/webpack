@@ -19,6 +19,12 @@ Document[0,93]
       attributes[2]: Attribute[79,87] name="x" value="p q" name[79,80] value[82,86]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<r><a v=\"&e;\" w=\"x\ty\"/><!DOCTYPE r [<!ENTITY e \"late\">]><b v=\"&e;\" w=\"1&#10;2\" x=\"p\r\nq\"/></r>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,16 +16,16 @@ undefined
 error[5,8]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: Unexpected token (1:5)
-```
-
 ## parses {"pos":5,"options":{}}: tree
 
 ```
 Program[5,9] sourceType="module"
   body: ExpressionStatement[5,9]
     expression: Identifier[5,8] name="def"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unexpected token (1:5)
 ```

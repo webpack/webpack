@@ -13,6 +13,14 @@ Stylesheet[0,17]
     declarations: Declaration[2,16] name="--var" name[2,7]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--var: ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

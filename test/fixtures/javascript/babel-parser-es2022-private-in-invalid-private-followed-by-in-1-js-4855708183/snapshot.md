@@ -16,7 +16,7 @@ undefined
 error[47,49]:private-in-expected-in
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Private identifier can only be left side of binary expression (5:10)

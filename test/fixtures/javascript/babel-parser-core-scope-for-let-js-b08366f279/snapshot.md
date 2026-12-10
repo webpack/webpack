@@ -19,6 +19,14 @@ Program[0,33] sourceType="module"
           id: Identifier[28,29] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (let i = 0; ;) {
+let i;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

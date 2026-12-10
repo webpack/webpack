@@ -15,6 +15,14 @@ Stylesheet[0,15]
         value: Dimension[8,13] name="turn" value=1 integer name[9,13] value[8,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: exp(1turn);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -60,6 +60,23 @@ Stylesheet[0,254]
         value: Dimension[245,251] name="turn" value=0.5 name[247,251] value[245,247]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: rotate(.25turn) rotate(100grad) rotate(1.5TURN) skewX(-.1turn);
+}b {
+transform: rotate(33grad) rotate(1rad) rotate(1turn) rotate(.123456789turn);
+}c {
+transform: rotate(calc(.25turn * 2));
+--angle: .25turn;
+}@supports (rotate:.25turn) {
+d {
+rotate: .5turn;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

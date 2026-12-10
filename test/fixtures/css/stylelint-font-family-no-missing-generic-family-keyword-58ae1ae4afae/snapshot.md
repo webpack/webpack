@@ -15,6 +15,14 @@ Stylesheet[0,17]
       value: Ident[10,14] value="icon"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: icon;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

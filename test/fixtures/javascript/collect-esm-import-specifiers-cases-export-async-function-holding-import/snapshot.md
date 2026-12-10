@@ -18,6 +18,14 @@ Program[0,50] sourceType="module"
               source: Literal[41,46] value="./a" raw="\"./a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export async function f() {
+await import("./a");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

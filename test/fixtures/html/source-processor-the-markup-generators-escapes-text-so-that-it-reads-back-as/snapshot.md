@@ -21,6 +21,13 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[39,44]:control-character-reference
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>a &amp; b &lt; c &gt; d e
+f&#13;g</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

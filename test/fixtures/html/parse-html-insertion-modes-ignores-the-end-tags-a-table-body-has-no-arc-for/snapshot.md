@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[14,21]:unexpected-end-tag-in-table-body warning[21,31]:unexpected-end-tag-in-table-body warning[31,37]:unexpected-end-tag-in-table-body warning[37,48]:unexpected-end-tag-in-table-body warning[48,55]:unexpected-end-tag-in-table-body warning[55,60]:unexpected-end-tag-in-table-body warning[60,65]:unexpected-end-tag-in-table-body warning[65,70]:unexpected-end-tag-in-table-body warning[70,70]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<table><tbody></tbody></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

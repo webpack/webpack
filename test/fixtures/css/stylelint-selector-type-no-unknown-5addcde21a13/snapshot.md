@@ -20,3 +20,10 @@ Stylesheet[15,76]
     prelude[8]: Ident[66,73] value="unknown"
     prelude[9]: Whitespace[73,74] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+unknown, unknown, unknown {
+}
+```

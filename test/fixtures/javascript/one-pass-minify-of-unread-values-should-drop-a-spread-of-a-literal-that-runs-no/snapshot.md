@@ -14,6 +14,12 @@ Program[0,7] sourceType="module"
         argument: ArrayExpression[4,6]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ ...[] ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

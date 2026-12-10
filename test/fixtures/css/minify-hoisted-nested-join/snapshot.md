@@ -210,6 +210,97 @@ Stylesheet[176,1485]
         value: Number[1479,1480] value=3 integer value[1479,1480]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+.x {
+top: 0;
+}
+.y {
+top: 0;
+}
+}.b {
+.q {
+left: 0;
+}
+.p {
+left: 0;
+}
+.o {
+left: 0;
+}
+}.c {
+right: 0;
+.x {
+right: 0;
+}
+.y {
+right: 0;
+}
+}.d {
+bottom: 1px;
+.x {
+bottom: 0;
+}
+.y {
+bottom: 0;
+}
+}.e {
+.x {
+margin: 0;
+}
+.y {
+margin: 1px;
+}
+.z {
+margin: 0;
+}
+}@media print {
+.f {
+.x {
+padding: 0;
+}
+.y {
+padding: 0;
+}
+}
+}.g {
+top: 0;
+.x {
+top: 0;
+}
+left: 0;
+}.h {
+color: teal;
+}.i {
+.x {
+color: teal;
+}
+}.j {
+.x {
+outline-width: 1px;
+}
+}.k {
+.y {
+outline-width: 1px;
+}
+}.l {
+outline-color: red;
+}.m {
+.x {
+outline-color: red;
+}
+}.n {
+order: 3;
+}.o {
+order: 3;
+.x {
+order: 3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

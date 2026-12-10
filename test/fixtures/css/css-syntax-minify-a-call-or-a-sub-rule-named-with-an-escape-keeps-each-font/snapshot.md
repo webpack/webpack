@@ -25,6 +25,23 @@ Stylesheet[0,84]
         value: Number[81,82] value=1 integer value[81,82]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-feature-values F {
+@swash {
+a: 1;
+}
+@styleset {
+a: 1;
+}
+}@font-feature-values G {
+@swash {
+a: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

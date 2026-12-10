@@ -18,7 +18,19 @@ Program[0,12] sourceType="module"
       property: Identifier[10,11] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({a: g()}).a;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+({a:g()}).a;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 ({a:g()}).a;

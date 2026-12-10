@@ -16,6 +16,15 @@ Stylesheet[0,41]
       value: Ident[36,40] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-moz-user-select: none;
+user-select: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

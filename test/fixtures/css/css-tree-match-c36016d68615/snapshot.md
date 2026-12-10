@@ -19,6 +19,14 @@ Stylesheet[0,26]
         value[4]: Number[21,24] value=1.5 value[21,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: -webkit-calc(1 + 1.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,16 @@ Program[0,32] sourceType="module"
     expression: Literal[28,32] raw="/a/i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/a/g;
+/[/]/;
+/\//;
+/[\]/]/;
+/a/i;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

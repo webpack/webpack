@@ -23,6 +23,12 @@ Document[0,0]
 warning[28,28]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><math a a=/>x</math>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

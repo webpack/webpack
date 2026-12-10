@@ -12,7 +12,7 @@ Program[0,15] sourceType="module"
     expression: Literal[0,14] raw="/[\\x41-\\x5a]/u"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /[\x41-\x5a]/u;

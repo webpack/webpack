@@ -14,6 +14,12 @@ Program[0,21] sourceType="module"
       init: Literal[19,20] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var synchronized = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

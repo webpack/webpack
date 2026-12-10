@@ -21,6 +21,14 @@ Stylesheet[0,55]
         value[6]: Ident[49,53] value="left"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: ellipse(closest-side closest-side at left);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

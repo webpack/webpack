@@ -35,6 +35,17 @@ Program[0,134] sourceType="module"
           property: Identifier[126,132] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f(a) {}
+export function read() {
+return f.length;
+}
+function local(a, b) {}
+export const localLength = local.length;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

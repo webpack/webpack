@@ -23,6 +23,15 @@ Program[0,42] sourceType="module"
               right: Identifier[38,39] name="l"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+define(() => {
+var w = 42;
+return w + l;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

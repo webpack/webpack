@@ -25,6 +25,18 @@ Program[0,44] sourceType="module"
                 arguments: Literal[35,41] value="h(r)" raw="\"h(r)\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+try {
+g();
+} catch (r) {
+eval("h(r)");
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

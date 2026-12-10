@@ -34,6 +34,16 @@ Program[0,48] sourceType="module"
               value: Literal[44,45] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g() {
+const a = [ 1, 2 ];
+x = a[0];
+f({[a[1]]: 1});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

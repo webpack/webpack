@@ -51,6 +51,31 @@ Program[0,157] sourceType="module"
           expression: Literal[137,154] value="not a directive" raw="'not a directive'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+;"x";
+}
+function g() {
+"use strict";
+;;"y";
+"z";
+}
+x = {m() {
+"use strict";
+;;"a";
+}};
+class K {
+m() {
+;"b";
+}
+}
+() => {
+"not a directive";
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

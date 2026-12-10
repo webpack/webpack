@@ -14,6 +14,14 @@ Stylesheet[0,38]
       value: String[20,36] value="<alpha-value>+" value[21,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property {
+syntax: "<alpha-value>+";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

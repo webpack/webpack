@@ -34,6 +34,13 @@ Program[0,66] sourceType="module"
         init: Identifier[64,65] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const [a, {b}, ...c] = d;
+export let {e = 1, ...f} = g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -53,6 +53,23 @@ Program[0,141] sourceType="module"
               property: Identifier[132,136] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+#x=1;
+static t(make) {
+make()?.#x;
+console.log("read");
+}
+}
+try {
+A.t(() => ({}));
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

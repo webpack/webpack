@@ -40,6 +40,18 @@ Program[0,66] sourceType="module"
         argument: Identifier[64,65] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = y + c;
+if (x) y + c; else d();
+function f() {
+x = y + c;
+if (x) return a;
+return b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,16 @@ Stylesheet[0,46]
         value: Number[43,44] value=0 integer value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (aspect-ratio:1.4285714286/1) {
+a {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

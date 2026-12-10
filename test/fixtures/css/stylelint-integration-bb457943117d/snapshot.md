@@ -15,3 +15,10 @@ Stylesheet[0,26]
     prelude[3]: RightSquareBracket[21,22] value="]"
     prelude[4]: Whitespace[22,23] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+data-something='true'] {
+}
+```

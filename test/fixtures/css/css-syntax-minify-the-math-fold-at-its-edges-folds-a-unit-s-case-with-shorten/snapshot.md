@@ -16,7 +16,22 @@ Stylesheet[0,22]
       value: Dimension[19,21] name="Q" value=1 integer name[20,21] value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 1PX;
+height: 1Q;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:1px;height:1Q}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
 
 ```
 a{width:1px;height:1Q}

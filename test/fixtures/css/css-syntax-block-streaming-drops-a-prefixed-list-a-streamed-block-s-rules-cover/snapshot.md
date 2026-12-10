@@ -22,6 +22,49 @@ Stylesheet[0,74193]
         value: Hash[74187,74191] value="00f" name[74188,74191]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 88613, sha256 3fc971895ea7cf48
+@media screen {
+.c0>d0:hover {
+color: red;
+margin: 1px;
+}
+.c1>d1:hover {
+color: red;
+margin: 2px;
+}
+.c2>d2:hover {
+color: red;
+margin: 3px;
+}
+.c3>d3:hover {
+color: red;
+margin: 4px;
+}
+.c4>d4:hover {
+c
+…
+: red;
+margin: 1799px;
+}
+.c1799>d1799:hover {
+color: red;
+margin: 1800px;
+}
+.a::-moz-placeholder,.b::-moz-placeholder {
+opacity: 1;
+}
+.a::placeholder {
+color: red;
+}
+.b::placeholder {
+color: #00f;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

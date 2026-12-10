@@ -47,6 +47,20 @@ Program[0,85] sourceType="module"
       arguments: Literal[83,84] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+var x = g();
+(a, x) + c;
+}
+function k(a) {
+var x = a.b;
+Object(x)(1);
+}
+Object(1 / 0)(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

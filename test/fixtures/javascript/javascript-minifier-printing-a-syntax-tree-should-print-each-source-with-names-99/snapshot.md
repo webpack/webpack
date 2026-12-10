@@ -27,7 +27,7 @@ Program[0,56] sourceType="script"
         body: EmptyStatement[55,56]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (1:7)

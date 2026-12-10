@@ -28,6 +28,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[20,39]:unexpected-input-in-select warning[66,66]:expected-named-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg/><select><ruby></ruby></select><input type=hidden><p class=x><math/><noembed></noembed></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

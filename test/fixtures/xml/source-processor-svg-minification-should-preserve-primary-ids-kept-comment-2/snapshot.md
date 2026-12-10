@@ -22,7 +22,7 @@ Document[0,124]
       attributes[3]: Attribute[109,116] name="y2" value="40" name[109,111] value[113,115]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="20" x2="10" y2="30"/><line x1="20" y1="30" x2="20" y2="40"/></svg>

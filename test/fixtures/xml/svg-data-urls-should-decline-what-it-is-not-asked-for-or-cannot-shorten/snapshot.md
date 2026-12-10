@@ -11,7 +11,7 @@ Document[0,6]
   childNodes: Element[0,6] name="svg" selfClosing name[1,4] content[6,6] startTag[0,6]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg/>

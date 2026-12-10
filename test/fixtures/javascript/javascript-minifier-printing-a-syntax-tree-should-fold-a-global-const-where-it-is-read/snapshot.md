@@ -75,6 +75,25 @@ Program[0,269] sourceType="module"
           right: Literal[265,266] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const MODE = "production";
+const ENABLED = MODE === "foo" || MODE === "bar";
+if (ENABLED) longFunction();
+const name = "web";
+log(name, `${name} page`);
+let later = 1;
+log(later + 1);
+var some = 1;
+log(some + 1);
+f();
+const early = 2;
+function f() {
+return early + 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

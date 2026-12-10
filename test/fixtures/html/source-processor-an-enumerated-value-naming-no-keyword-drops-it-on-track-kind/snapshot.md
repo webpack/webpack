@@ -22,7 +22,19 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<video><track kind="ZzCustomZz"></video>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<video><track kind=ZzCustomZz></video>
+```
+
+## prints {"mode":"minify","removeRedundantAttributes":"all"}: code
 
 ```
 <video><track kind=ZzCustomZz></video>

@@ -16,6 +16,14 @@ Stylesheet[0,55]
         value: String[26,51] value="http://example.com:3000" value[27,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url('http://example.com:3000');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

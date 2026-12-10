@@ -27,7 +27,7 @@ Document[0,269]
       attributes: Attribute[249,261] name="offset" value="50%" name[249,255] value[257,260]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><text x="1.5 2em 3%" dy=".5" rotate="0 90 -0">A<tspan dx="9007199254740993 .123456789123456789 1e-400">BC</tspan></text><filter><feGaussianBlur stdDeviation="2"/><feColorMatrix values="1 0 -0"/></filter><stop offset="50%"/></svg>

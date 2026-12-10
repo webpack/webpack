@@ -25,6 +25,12 @@ ldNodes[2]: Element[71,102] name="script" name[72,78] content[79,93] startTag[71
 warning[0,26]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<meta charset="shift_jis"><script>var a = "\u00e9", b = "ú{"</script><script>var c = "ºÐ"</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

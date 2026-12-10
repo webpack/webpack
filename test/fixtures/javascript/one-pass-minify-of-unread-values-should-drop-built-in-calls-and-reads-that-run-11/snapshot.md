@@ -16,7 +16,7 @@ Program[0,19] sourceType="module"
       property: Identifier[17,18] name="k"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 Object.prototype[k];

@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Url[12,22] value="13pix" value[16,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: url(13pix);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

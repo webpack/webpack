@@ -21,16 +21,16 @@ Document[0,0]
 warning[0,11]:expected-doctype-but-got-end-tag warning[0,11]:unexpected-end-tag-before-html warning[15,15]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<b>x</b>
-```
-
 ## parses {"options":{"fragmentContext":"noscript","scripting":true}}: tree
 
 ```
 Document[0,0]
   childNodes: Element[0,0] name="html"
     childNodes: Text[0,15] value="</noscript><b>x"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<b>x</b>
 ```

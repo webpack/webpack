@@ -14,7 +14,7 @@ Program[0,16] sourceType="script"
       init: Literal[8,16] value="aAb" raw="\"a\\101b\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (1:10)

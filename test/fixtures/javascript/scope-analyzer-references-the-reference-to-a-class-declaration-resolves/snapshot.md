@@ -18,6 +18,13 @@ Program[0,40] sourceType="module"
         callee: Identifier[32,33] name="A"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {}
+let b = new A;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

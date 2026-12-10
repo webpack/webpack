@@ -24,6 +24,15 @@ Program[0,43] sourceType="module"
             expressions[1]: Literal[38,39] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var a;
+var b = (a = 1, 2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

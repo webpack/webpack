@@ -16,7 +16,7 @@ Stylesheet[0,19]
       value[2]: String[14,19] value="bar" value[15,18]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @unknown [foo="bar"];

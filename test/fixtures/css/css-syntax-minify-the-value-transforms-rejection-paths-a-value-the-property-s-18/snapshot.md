@@ -16,6 +16,14 @@ Stylesheet[0,34]
       value[2]: Ident[25,33] value="baseline"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+place-content: baseline baseline;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

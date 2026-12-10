@@ -21,6 +21,14 @@ Program[0,39] sourceType="module"
               right: Identifier[27,32] name="array"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+[a, b, c] = array;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

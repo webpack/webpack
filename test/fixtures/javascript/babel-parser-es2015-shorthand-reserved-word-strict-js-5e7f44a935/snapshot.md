@@ -31,7 +31,7 @@ Program[0,60] sourceType="module"
 warning[25,35]:unexpected-reserved-word warning[37,46]:unexpected-reserved-word warning[48,55]:unexpected-reserved-word
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'implements' is reserved (2:11)

@@ -18,6 +18,14 @@ Stylesheet[0,30]
       value: Ident[23,27] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::first-line {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

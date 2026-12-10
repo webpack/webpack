@@ -29,6 +29,15 @@ Program[0,56] sourceType="module"
           value: Literal[53,54] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "é😀Ā";
+y = /é/;
+var é = 1;
+z = {"é": 1};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -37,6 +37,13 @@ Program[0,116] sourceType="module"
         callee: Identifier[105,111] name="object"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var truthy = value => Boolean(value), object = () => Boolean({});
+console.log(truthy(0), truthy("a"), object());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

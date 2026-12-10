@@ -21,6 +21,12 @@ Document[0,0]
 error[33,33]:eof-in-tag warning[33,33]:expected-named-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><script></script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

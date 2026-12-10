@@ -37,6 +37,25 @@ Stylesheet[0,107]
       value: Ident[101,106] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--color: red;
+}.foo {
+color: var(--color);
+}@keyframes fade-in {
+from {
+opacity: 0;
+}
+to {
+opacity: 1;
+}
+}.bar {
+color: green;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

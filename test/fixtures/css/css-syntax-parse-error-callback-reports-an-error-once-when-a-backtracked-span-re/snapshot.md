@@ -23,3 +23,13 @@ Stylesheet[0,11]
 ```
 warning[7,8]:newline-in-string
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.x {
+a:"q
+ {
+}
+}
+```

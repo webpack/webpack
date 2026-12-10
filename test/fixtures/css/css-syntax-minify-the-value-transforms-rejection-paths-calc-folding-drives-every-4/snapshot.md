@@ -18,6 +18,14 @@ Stylesheet[0,23]
         value[2]: Ident[18,21] value="end"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: steps(calc(1),end);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

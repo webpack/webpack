@@ -15,6 +15,14 @@ Stylesheet[0,21]
         value: Number[18,19] value=0 integer value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: skewX(0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

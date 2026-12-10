@@ -19,7 +19,7 @@ Stylesheet[0,34]
       value[3]: Dimension[27,32] name="px" value=400 integer name[30,32] value[27,30]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(a.css) (width>=400px);

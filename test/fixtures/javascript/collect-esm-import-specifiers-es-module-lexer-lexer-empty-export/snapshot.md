@@ -11,6 +11,12 @@ Program[0,22] sourceType="module"
   body: ExportNamedDeclaration[7,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

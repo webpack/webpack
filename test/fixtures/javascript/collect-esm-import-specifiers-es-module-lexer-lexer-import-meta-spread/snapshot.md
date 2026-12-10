@@ -21,7 +21,7 @@ Program[0,32] sourceType="module"
           property: Identifier[27,30] name="obj"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 console.log(...import.meta.obj);

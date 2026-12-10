@@ -18,6 +18,13 @@ Program[0,28] sourceType="module"
       arguments: Identifier[25,26] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import x from "x";
+assert(x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

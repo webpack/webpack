@@ -18,6 +18,14 @@ Stylesheet[0,38]
         value[3]: String[26,36] value="M0 0L1 1" value[27,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: path(NONZERO, 'M0 0L1 1');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,3 +16,10 @@ Stylesheet[0,15]
       value[1]: Ident[7,11] value="host"
     prelude[3]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:not(:host) {
+}
+```

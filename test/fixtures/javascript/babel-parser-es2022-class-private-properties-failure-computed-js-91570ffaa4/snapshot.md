@@ -16,7 +16,7 @@ undefined
 error[24,25]:invalid-or-unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected character '[' (3:3)

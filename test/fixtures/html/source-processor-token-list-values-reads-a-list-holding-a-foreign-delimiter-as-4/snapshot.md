@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,30]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div class="btn{%  if  x  %}">y</div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

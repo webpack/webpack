@@ -15,6 +15,14 @@ Stylesheet[0,18]
       value: Number[11,15] value=10000000000 value[11,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 1e10;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

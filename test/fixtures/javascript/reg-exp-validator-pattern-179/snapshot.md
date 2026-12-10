@@ -12,7 +12,7 @@ Program[0,17] sourceType="module"
     expression: Literal[0,16] raw="/\\p{RGI_Emoji}/v"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /\p{RGI_Emoji}/v;

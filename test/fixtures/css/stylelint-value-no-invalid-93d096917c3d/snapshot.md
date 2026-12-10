@@ -18,6 +18,14 @@ Stylesheet[0,32]
         value[2]: Number[26,28] value=30 integer value[26,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: alpha(opacity=30);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

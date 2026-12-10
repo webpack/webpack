@@ -15,6 +15,14 @@ Stylesheet[0,13]
         value: Number[9,11] value=0.5 value[9,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: asin(.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

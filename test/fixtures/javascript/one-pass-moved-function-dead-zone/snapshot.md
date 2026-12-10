@@ -166,6 +166,63 @@ Program[0,953] sourceType="module"
           property: Identifier[944,948] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+try {
+early();
+} catch (error) {
+log.push(error.name);
+}
+let first = function() {
+log.push("first");
+};
+function early() {
+first();
+}
+early();
+try {
+arrow();
+} catch (error) {
+log.push(error.name);
+}
+const second = () => {
+log.push("second");
+};
+function arrow() {
+second();
+}
+arrow();
+function chosen(key) {
+switch (key) {
+case 0:
+let third = function() {
+log.push("third");
+};
+function inCase() {
+third();
+}
+case 1:
+try {
+inCase();
+} catch (error) {
+log.push(error.name);
+}
+}
+}
+chosen(1);
+chosen(0);
+const fourth = function() {
+log.push("fourth");
+};
+function late() {
+fourth();
+}
+late();
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

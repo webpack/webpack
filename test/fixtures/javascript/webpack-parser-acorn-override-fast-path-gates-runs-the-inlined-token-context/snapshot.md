@@ -23,6 +23,16 @@ Program[0,47] sourceType="module"
         body: BlockStatement[41,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) b;
+while (c) {
+d;
+}
+(function() {})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

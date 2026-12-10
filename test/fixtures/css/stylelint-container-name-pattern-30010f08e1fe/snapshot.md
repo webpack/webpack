@@ -18,3 +18,10 @@ Stylesheet[0,42]
       value[2]: Ident[33,38] value="small"
     prelude[4]: Whitespace[39,40] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container foo-bar style(--cards small) {
+}
+```

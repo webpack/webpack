@@ -25,6 +25,15 @@ Stylesheet[0,63]
     prelude[2]: Whitespace[60,61] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: BAZ 100MS EASE-IN BACKWARDS;
+}@keyframes BAR {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

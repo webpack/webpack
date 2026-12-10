@@ -16,6 +16,14 @@ Document[0,165]
     childNodes[2]: Text[157,158] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path d="M213 543q0 -41 20 -66.5q20 -25.5 50 -45.5l49 228q-54 -4 -86.5 -34q-32.5 -30 -32.5 -82zt0 0zM371 48z" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

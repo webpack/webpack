@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: Dimension[21,25] name="cqw" value=0 integer name[22,25] value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+min-inline-size: 0cqw;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

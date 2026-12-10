@@ -20,6 +20,12 @@ Program[0,21] sourceType="module"
         right: Literal[18,19] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+0 ? a : {b: 1} / 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

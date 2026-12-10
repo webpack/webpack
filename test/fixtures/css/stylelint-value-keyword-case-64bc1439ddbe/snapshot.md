@@ -15,6 +15,14 @@ Stylesheet[0,24]
       value: Ident[11,21] value="CanvasText"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: CanvasText;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

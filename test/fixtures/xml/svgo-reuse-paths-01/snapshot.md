@@ -48,6 +48,26 @@ Document[0,688]
     childNodes[18]: Text[680,681] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path id="test0" d="M 10,50 l 20,30 L 20,30"/>
+    <path transform="translate(10, 10)"
+          d="M 10,50 c 20,30 40,50 60,70 C 20,30 40,50 60,70"/>
+    <path transform="translate(20, 20)"
+          d="M 10,50 c 20,30 40,50 60,70 C 20,30 40,50 60,70"/>
+    <path d="M 10,50 c 20,30 40,50 60,70 C 20,30 40,50 60,70"/>
+    <path id="test1" d="M 10,50 l 20,30 L 20,30"/>
+    <path d="M 10,50 a 20,60 45 0,1 40,70 A 20,60 45 0,1 40,70"/>
+    <path d="M 20,30 a 20,60 45 0,1 40,70 A 20,60 45 0,1 40,70"/>
+    <g>
+      <path id="test2" d="M 10,50 l 20,30 L 20,30"/>
+    </g>
+    <path d="M 10,50 c 20,30 40,50 60,70 C 20,30 40,50 60,70"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

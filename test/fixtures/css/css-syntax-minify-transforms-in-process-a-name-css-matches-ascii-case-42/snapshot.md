@@ -17,6 +17,14 @@ Stylesheet[0,42]
         value: Ident[37,40] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration-line: UNDERLINE var(--x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

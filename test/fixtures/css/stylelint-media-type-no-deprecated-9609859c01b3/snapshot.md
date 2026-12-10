@@ -21,3 +21,10 @@ Stylesheet[0,29]
       value[3]: Number[23,24] value=8 integer value[23,24]
     prelude[6]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media all and (color: 8) {
+}
+```

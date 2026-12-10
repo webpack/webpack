@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: Ident[18,27] value="block-end"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+caption-side: block-end;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

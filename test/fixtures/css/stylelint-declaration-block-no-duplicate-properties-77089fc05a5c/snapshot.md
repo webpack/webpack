@@ -29,6 +29,15 @@ Stylesheet[0,81]
       value[6]: Ident[72,78] value="silver"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-color: red green blue yellow;
+border-color: black white gray silver;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

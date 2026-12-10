@@ -17,3 +17,10 @@ Stylesheet[0,59]
       value[3]: Percentage[19,23] value=960 integer value[19,22]
     prelude[2]: Whitespace[24,25] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: 960%) {
+}
+```

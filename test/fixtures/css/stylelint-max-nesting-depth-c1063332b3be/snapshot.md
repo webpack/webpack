@@ -26,6 +26,18 @@ Stylesheet[0,34]
           value: Number[26,27] value=0 integer value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+&:hover, b {
+c {
+top: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

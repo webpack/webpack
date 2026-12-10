@@ -25,6 +25,14 @@ Program[0,35] sourceType="module"
       callee: Identifier[31,32] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(1);
+console.warn(2);
+g();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

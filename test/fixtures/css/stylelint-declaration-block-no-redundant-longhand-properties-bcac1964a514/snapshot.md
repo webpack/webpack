@@ -21,6 +21,17 @@ Stylesheet[0,138]
       value: Ident[131,135] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-delay: 0.5s;
+-webkit-transition-duration: 2s;
+-webkit-transition-property: top;
+-webkit-transition-timing-function: ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

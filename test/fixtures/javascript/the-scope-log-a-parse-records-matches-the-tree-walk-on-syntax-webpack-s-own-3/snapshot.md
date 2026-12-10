@@ -19,7 +19,7 @@ Program[0,31] sourceType="script"
     test: Identifier[29,30] name="z"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:0)

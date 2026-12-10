@@ -25,6 +25,14 @@ Stylesheet[0,63]
       value[10]: String[42,60] value="cursive 100 font" value[43,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: italic small-caps bold 16px/500 "cursive 100 font";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

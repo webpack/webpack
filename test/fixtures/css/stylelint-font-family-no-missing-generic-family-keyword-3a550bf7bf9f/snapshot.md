@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: String[17,29] value="Noto Serif" value[18,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Noto Serif";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

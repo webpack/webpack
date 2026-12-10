@@ -12,7 +12,7 @@ Document[0,20]
     attributes: Attribute[6,18] name="value" value="next" name[6,11] value[13,17]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root value="next"/>

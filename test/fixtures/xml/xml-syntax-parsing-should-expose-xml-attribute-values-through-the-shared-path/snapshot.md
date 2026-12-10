@@ -13,6 +13,12 @@ Document[0,85]
     attributes: Attribute[50,83] name="value" value="declared &&nbsp;" name[50,55] value[57,82]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE Root [<!ENTITY value "declared">]><Root value="&value;	&amp;&#x80;&nbsp;"/>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,7 +26,7 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[19,26]:end-tag-too-early-ignored
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <br>BC<form>D<div>EF</div></form>G

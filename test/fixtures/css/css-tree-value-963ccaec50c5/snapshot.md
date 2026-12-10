@@ -15,6 +15,14 @@ Stylesheet[0,15]
       value[1]: Dimension[5,14] name="-x" value=123456 integer name[12,14] value[5,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+123456-x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

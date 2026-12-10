@@ -21,7 +21,21 @@ Stylesheet[0,27]
       value[6]: Number[25,26] value=0 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: v\61 r(--x) 0 0 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:var(--x)0 0 0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{margin:var(--x)0 0 0}

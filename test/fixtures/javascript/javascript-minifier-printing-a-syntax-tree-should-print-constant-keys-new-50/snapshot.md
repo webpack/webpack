@@ -61,6 +61,33 @@ Program[0,208] sourceType="module"
                 callee: Identifier[203,204] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function a() {
+return 1;
+g();
+}
+export function b() {
+if (1) return 7;
+g();
+}
+export function c() {
+return x;
+var x;
+}
+export function d() {
+return h;
+function h() {}
+}
+export function e() {
+for (;;) {
+if (a) break; else continue;
+h();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

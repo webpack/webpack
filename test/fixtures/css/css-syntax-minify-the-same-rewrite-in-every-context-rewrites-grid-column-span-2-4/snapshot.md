@@ -27,7 +27,24 @@ Stylesheet[0,70]
         value: Number[67,68] value=1 integer value[67,68]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+grid-column: span 2/3;
+grid-column-start: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(display:grid){.a{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(display:grid){.a{grid-column:1/3}}

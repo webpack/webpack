@@ -28,6 +28,14 @@ Program[0,83] sourceType="module"
       callee: Identifier[74,79] name="after"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+globalThis.Object.setPrototypeOf(Array.prototype, p);
+[] instanceof Date;
+after();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

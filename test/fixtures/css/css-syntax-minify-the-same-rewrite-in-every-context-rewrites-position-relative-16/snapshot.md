@@ -25,7 +25,26 @@ Stylesheet[0,73]
         value: Number[70,71] value=0 integer value[70,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+position: relative;
+display: block;
+cursor: pointer;
+line-height: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{cursor:pointer;line-height:0;display:block;position:relative}}

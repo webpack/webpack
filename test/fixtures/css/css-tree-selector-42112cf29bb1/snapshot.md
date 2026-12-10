@@ -18,6 +18,14 @@ Stylesheet[0,30]
       value: Ident[26,29] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:nth-child(3n- 3.5) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

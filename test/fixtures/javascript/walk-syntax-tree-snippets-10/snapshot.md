@@ -40,6 +40,23 @@ Program[0,111] sourceType="module"
             arguments: Literal[104,105] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f({a = 1}, [b], ...c) {
+return a;
+}
+function g() {
+"use strict";
+}
+class K {
+#x;
+static {
+fn(1);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

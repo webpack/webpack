@@ -16,6 +16,14 @@ Stylesheet[0,47]
     prelude: Whitespace[32,33] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@if (true) {
+}@else {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,16 @@ Stylesheet[0,50]
         value: Dimension[41,45] name="px" value=14 integer name[43,45] value[41,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@unknown {
+@unknown-at-rule {
+font-size: 14px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

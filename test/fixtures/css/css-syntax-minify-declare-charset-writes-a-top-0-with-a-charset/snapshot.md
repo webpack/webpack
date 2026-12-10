@@ -14,6 +14,14 @@ Stylesheet[8,16]
       value: Number[14,15] value=0 integer value[14,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! 中 */a {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

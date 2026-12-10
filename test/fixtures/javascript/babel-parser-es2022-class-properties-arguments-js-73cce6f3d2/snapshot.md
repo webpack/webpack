@@ -25,7 +25,7 @@ Program[0,54] sourceType="module"
 warning[38,47]:arguments-in-class
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use 'arguments' in class field initializer (3:10)

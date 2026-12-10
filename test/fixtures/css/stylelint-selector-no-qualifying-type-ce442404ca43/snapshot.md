@@ -17,3 +17,10 @@ Stylesheet[0,16]
       value[4]: Ident[8,11] value="pdf"
     prelude[1]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[href$=.pdf] {
+}
+```

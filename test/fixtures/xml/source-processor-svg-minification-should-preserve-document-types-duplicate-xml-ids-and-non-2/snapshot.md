@@ -17,7 +17,7 @@ Document[0,127]
       attributes: Attribute[113,119] name="id" value="a" name[113,115] value[117,118]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST symbol id ID #IMPLIED>]><svg xmlns="http://www.w3.org/2000/svg"><symbol id="z"/><symbol id="a"/></svg>

@@ -22,7 +22,19 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-chars warning[6,8]:incorrectly-opened-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a&lt;a<!> 0
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a&lt;a 0
+```
+
+## prints {"mode":"minify","collapseWhitespace":"all","removeEmptyElements":true}: code
 
 ```
 a&lt;a 0

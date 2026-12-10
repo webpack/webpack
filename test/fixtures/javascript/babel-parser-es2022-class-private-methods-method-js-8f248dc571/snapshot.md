@@ -20,6 +20,16 @@ Program[0,65] sourceType="module"
                 callee: Identifier[42,55] name="violentPeople"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Hotel {
+#getBanned() {
+return violentPeople();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

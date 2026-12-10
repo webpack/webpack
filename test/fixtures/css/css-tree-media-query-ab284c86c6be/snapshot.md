@@ -18,3 +18,10 @@ Stylesheet[0,46]
       value[1]: Colon[31,32] value=":"
       value[2]: Number[37,38] value=1 integer value[37,38]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media all (/*1*/foo/*2*/:/*3*/1/*4*/) {
+}
+```

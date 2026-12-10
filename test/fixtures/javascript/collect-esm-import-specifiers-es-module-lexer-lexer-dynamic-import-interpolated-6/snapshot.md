@@ -19,7 +19,7 @@ Program[0,24] sourceType="module"
           expressions: Identifier[16,17] name="z"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`a${`n${z}`}b`);

@@ -21,6 +21,14 @@ Stylesheet[0,19]
         value[6]: Number[16,17] value=8 integer value[16,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: clamp(6, 7, 8);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

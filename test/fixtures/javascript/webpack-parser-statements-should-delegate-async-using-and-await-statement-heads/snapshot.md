@@ -25,6 +25,16 @@ Program[0,58] sourceType="module"
         property: Identifier[56,57] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+await g();
+}
+async () => 1;
+using?.x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

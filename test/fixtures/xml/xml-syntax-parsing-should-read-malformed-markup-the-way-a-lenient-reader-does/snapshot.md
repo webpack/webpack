@@ -19,6 +19,12 @@ Document[0,97]
   childNodes[1]: Comment[76,97] value="never closed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<r a=unquoted b c="x" / d="y">1 < 2 &amp; <3<!ELEMENT e ANY><u/></r><![CDATA[never closed>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

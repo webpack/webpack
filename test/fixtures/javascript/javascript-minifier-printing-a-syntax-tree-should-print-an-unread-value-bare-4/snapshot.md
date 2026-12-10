@@ -72,6 +72,35 @@ Program[0,210] sourceType="module"
                 id: Identifier[205,206] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+if (!w) return;
+function f() {}
+})();
+a();
+(function() {
+return;
+var v;
+})();
+b();
+if (c) (function(r) {
+return;
+})(this);
+(() => {
+return;
+var v;
+})();
+(function() {
+if (1) return 2; else return 3;
+})();
+d(function() {
+return;
+var v;
+}());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

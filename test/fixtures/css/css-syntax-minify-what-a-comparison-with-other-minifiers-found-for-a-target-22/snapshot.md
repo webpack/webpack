@@ -30,6 +30,16 @@ Stylesheet[0,70]
         value: Number[67,68] value=1 integer value[67,68]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports not ((-webkit-mask-image:none) or (mask-image:none)) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

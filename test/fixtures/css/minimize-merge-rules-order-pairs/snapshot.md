@@ -62,6 +62,22 @@ Stylesheet[229,442]
       value: Ident[434,439] value="black"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.row-late, .cell-late {
+box-shadow: 0 0 red;
+}.row-late, .cell-late {
+background: white;
+color: black;
+}.row-early, .cell-early {
+box-shadow: 0 0 red;
+}.row-early, .cell-early {
+background: white;
+color: black;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

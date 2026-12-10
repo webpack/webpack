@@ -28,6 +28,21 @@ Stylesheet[0,47]
         value: Ident[40,45] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+color: blue;
+}.q {
+.r {
+color: blue;
+}
+.s {
+color: green;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

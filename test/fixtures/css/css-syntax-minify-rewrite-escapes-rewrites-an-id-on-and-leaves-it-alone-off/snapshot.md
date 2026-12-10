@@ -14,6 +14,14 @@ Stylesheet[0,17]
       value: Ident[13,16] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#\41 x {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ Stylesheet[0,17]
 
 ```
 #\41 x{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
+
+```
+#Ax{color:red}
 ```

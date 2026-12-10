@@ -20,6 +20,12 @@ Program[0,26] sourceType="module"
     body: EmptyStatement[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (let [a, b = c] of d) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

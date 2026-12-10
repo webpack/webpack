@@ -20,6 +20,15 @@ Stylesheet[0,51]
       value[2]: Number[48,50] value=30 integer value[48,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-o-border-image: url(x) 30;
+border-image: url(x) 30;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

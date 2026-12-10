@@ -23,6 +23,14 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[0,6]:non-void-html-element-start-tag-with-trailing-solidus warning[11,12]:invalid-first-character-of-tag-name warning[12,13]:invalid-first-character-of-tag-name warning[13,14]:invalid-first-character-of-tag-name warning[14,15]:invalid-first-character-of-tag-name warning[30,30]:eof-before-tag-name warning[30,30]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<boo/>hay
+<<<<>foo
+<!-- -->&gt;&gt;&lt;</boo>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

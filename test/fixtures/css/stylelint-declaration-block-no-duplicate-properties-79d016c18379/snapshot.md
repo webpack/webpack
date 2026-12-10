@@ -17,6 +17,15 @@ Stylesheet[0,49]
       value: Ident[41,46] value="black"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+animation-name: red;
+animation-name: black;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

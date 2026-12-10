@@ -29,6 +29,12 @@ Program[0,56] sourceType="module"
           property: Identifier[49,53] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(Object.keys({[Infinity]: 1, [NaN]: 2}).join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

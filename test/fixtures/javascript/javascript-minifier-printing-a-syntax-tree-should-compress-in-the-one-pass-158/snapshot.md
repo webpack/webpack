@@ -22,6 +22,15 @@ Program[0,56] sourceType="module"
             value: Identifier[43,52] name="__proto__"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+var __proto__ = 1;
+return {["__proto__"]: __proto__};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

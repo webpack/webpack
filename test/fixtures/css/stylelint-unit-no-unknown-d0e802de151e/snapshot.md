@@ -15,6 +15,14 @@ Stylesheet[0,23]
       value: Dimension[12,20] name="pixels" value=10 integer name[14,20] value[12,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: 10pixels;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

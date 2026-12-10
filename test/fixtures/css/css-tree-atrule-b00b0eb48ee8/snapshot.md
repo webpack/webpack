@@ -14,7 +14,7 @@ Stylesheet[0,11]
     prelude[2]: Delim[10,11] value="!"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @bada boom!;

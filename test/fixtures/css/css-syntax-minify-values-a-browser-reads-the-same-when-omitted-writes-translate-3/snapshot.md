@@ -16,6 +16,14 @@ Stylesheet[0,19]
       value[2]: Percentage[16,18] value=0 integer value[16,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+translate: 10% 0%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

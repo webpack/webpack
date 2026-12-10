@@ -43,7 +43,7 @@ Program[0,74] sourceType="module"
 warning[6,7]:invalid-parenthesized-assignment warning[31,32]:invalid-parenthesized-assignment warning[56,57]:invalid-parenthesized-assignment
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Parenthesized pattern (1:6)

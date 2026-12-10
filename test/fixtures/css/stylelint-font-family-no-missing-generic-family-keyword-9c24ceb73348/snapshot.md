@@ -15,6 +15,14 @@ Stylesheet[0,39]
       value: String[17,36] value="Apple Color Emoji" value[18,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Apple Color Emoji";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

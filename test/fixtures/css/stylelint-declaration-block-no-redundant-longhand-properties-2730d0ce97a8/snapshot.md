@@ -36,6 +36,17 @@ Stylesheet[0,168]
       value[6]: Ident[158,165] value="padding"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-delay: 500ms, 1s, 1.5s;
+transition-duration: 250ms, 0.5s;
+transition-timing-function: ease-in-out;
+transition-property: transform, visibility, padding;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

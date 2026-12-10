@@ -17,6 +17,12 @@ Program[0,43] sourceType="module"
       arguments: ThisExpression[37,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default (function() {}).call(this);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -29,4 +35,34 @@ export default(function(){}).call(this);
 /* p */
 export default(function(){}).call(this)
 
+```
+
+## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
+
+```
+export default(function(){}).call(this);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
+
+```
+export default(function(){}).call(this);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
+
+```
+export default(function(){}).call(this);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
+
+```
+export default(function(){}).call(this);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
+
+```
+export default(function(){}).call(this);
 ```

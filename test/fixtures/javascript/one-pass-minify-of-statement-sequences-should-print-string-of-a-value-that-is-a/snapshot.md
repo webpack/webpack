@@ -94,6 +94,22 @@ Program[0,255] sourceType="module"
                 right: Identifier[251,252] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 1, o = {toString() {
+return "t";
+}, valueOf() {
+return "v";
+}};
+var a = String(x + "str"), b = [ String("str" + o), String(`a${x}`), String("q") ];
+console.log(a, b, String(x + "s").length, String(x), String(o + "!", 2), function(String) {
+return String(x + "s");
+}(function(v) {
+return "f" + v;
+}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

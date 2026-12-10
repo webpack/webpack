@@ -27,6 +27,14 @@ Program[0,55] sourceType="module"
         property: Identifier[49,53] name="zKey"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = read();
+Object.defineProperty(o);
+sink(o.zKey);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

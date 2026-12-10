@@ -18,6 +18,12 @@ Program[0,25] sourceType="module"
             body: BlockStatement[20,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var obj = {async() {}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,3 +15,10 @@ Stylesheet[0,24]
     prelude[3]: SimpleBlock[19,21] value="("
     prelude[4]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container foo-bar () {
+}
+```

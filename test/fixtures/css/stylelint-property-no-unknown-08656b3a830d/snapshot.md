@@ -20,6 +20,14 @@ Stylesheet[0,45]
       value: Number[41,42] value=1 integer value[41,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display: grid) {
+my-property: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

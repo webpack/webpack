@@ -19,6 +19,16 @@ Stylesheet[0,40]
         value: Ident[35,38] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports selector(:HOVER) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

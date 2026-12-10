@@ -20,7 +20,22 @@ Stylesheet[0,40]
       value: Number[36,39] value=1.5 value[36,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: bold LARGE serif;
+line-height: 1.5;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:700 LARGE/1.5 serif}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:700 LARGE/1.5 serif}

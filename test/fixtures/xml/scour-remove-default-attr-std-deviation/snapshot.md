@@ -45,6 +45,21 @@ Document[0,546]
     childNodes[6]: Text[538,539] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink= "http://www.w3.org/1999/xlink">
+  <defs>
+    <filter id="filter" filterUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
+      <feGaussianBlur stdDeviation="0 0" x="10" y="10" dx="20" dy="20" />
+    </filter>
+  </defs>
+  <!-- Use the filter (otherwise, scour discards it before it trips over it) -->
+  <image id="png" x="10" y="30" width="150" height="50" xlink:href="raster.png"
+         filter="url(#filter)"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -63,4 +78,18 @@ Document[0,546]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><filter x="0%" y="0%" height="100%" id="filter" width="100%" filterUnits="objectBoundingBox"><feGaussianBlur x="10" y="10" dx="20" dy="20" stdDeviation="0 0"/></filter><image x="10" y="30" height="50" id="png" width="150" filter="url(#filter)" xlink:href="raster.png"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <filter id="filter" filterUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
+      <feGaussianBlur stdDeviation="0 0" x="10" y="10" dx="20" dy="20"/>
+    </filter>
+  </defs>
+  
+  <image id="png" x="10" y="30" width="150" height="50" xlink:href="raster.png" filter="url(#filter)"/>
+</svg>
 ```

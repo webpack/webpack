@@ -24,6 +24,15 @@ Program[0,45] sourceType="module"
         argument: Identifier[41,42] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a = b, b = 1) {
+let c;
+return a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

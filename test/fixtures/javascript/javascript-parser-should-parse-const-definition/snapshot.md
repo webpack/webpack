@@ -41,6 +41,17 @@ Program[0,239] sourceType="module"
       property: Identifier[235,238] name="sub"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let abc, cde, fgh;
+abc("test");
+cde.abc("test");
+cde.ddd.abc("test");
+fgh;
+fgh.sub;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

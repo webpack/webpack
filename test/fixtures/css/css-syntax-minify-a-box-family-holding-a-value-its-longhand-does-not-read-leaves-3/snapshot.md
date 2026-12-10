@@ -20,7 +20,21 @@ Stylesheet[0,24]
       value[6]: Ident[20,23] value="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+inset: 1px 2px 3px foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{inset:1px 2px 3px foo}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["edge 18"]}}: code
 
 ```
 a{inset:1px 2px 3px foo}

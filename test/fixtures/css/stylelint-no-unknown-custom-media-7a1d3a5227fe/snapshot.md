@@ -24,3 +24,10 @@ Stylesheet[0,68]
 ```
 error[68,68]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (--bar) {
+}
+```

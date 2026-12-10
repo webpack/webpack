@@ -20,6 +20,17 @@ Stylesheet[0,134]
       value: Ident[124,133] value="from-font"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration-line: line-through;
+text-decoration-style: double;
+text-decoration-color: CanvasText;
+text-decoration-thickness: from-font;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

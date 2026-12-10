@@ -25,6 +25,12 @@ Document[0,0]
 warning[24,28]:unexpected-start-tag warning[34,38]:unexpected-start-tag warning[38,38]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><ruby><b><rb><span><rt></rt></span></rb></b></ruby>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

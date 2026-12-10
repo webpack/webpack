@@ -24,7 +24,7 @@ Program[0,36] sourceType="module"
 warning[21,22]:invalid-parenthesized-assignment
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Parenthesized pattern (1:21)

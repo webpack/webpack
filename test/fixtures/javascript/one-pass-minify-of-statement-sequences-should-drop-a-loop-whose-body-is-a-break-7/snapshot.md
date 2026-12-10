@@ -21,6 +21,18 @@ Program[0,42] sourceType="module"
         argument: Identifier[40,41] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+for (;;) {
+break;
+var x;
+}
+return x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -43,6 +43,16 @@ Program[0,81] sourceType="module"
             property: Identifier[74,75] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.a.b.c();
+console.log.x.y(g());
+function run(log) {
+console[log].b.c();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

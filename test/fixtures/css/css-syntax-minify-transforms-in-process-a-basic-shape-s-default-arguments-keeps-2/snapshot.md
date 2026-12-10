@@ -17,6 +17,14 @@ Stylesheet[0,46]
         value[2]: Ident[32,44] value="closest-side"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: circle(closest-side closest-side);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

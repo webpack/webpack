@@ -57,6 +57,15 @@ Program[0,86] sourceType="module"
               property: Identifier[80,81] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? b?.c : b?.c;
+a ? b?.() : b?.();
+x = a ? b?.[c] : b?.[c];
+x = (a ? b?.c : b?.c)();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

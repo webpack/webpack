@@ -24,6 +24,18 @@ Stylesheet[0,70]
         value: Number[35,36] value=0 integer value[35,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: overline;
+& b {
+top: 0;
+}
+text-decoration: underline dotted;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

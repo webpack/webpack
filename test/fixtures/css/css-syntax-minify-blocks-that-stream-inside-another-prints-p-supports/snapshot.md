@@ -17,6 +17,14 @@ Stylesheet[0,15]
         value[1]: SimpleBlock[14,15] value="("
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.P {
+@SUPPORTS (());
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

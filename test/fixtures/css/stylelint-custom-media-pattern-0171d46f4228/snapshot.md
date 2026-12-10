@@ -13,7 +13,7 @@ Stylesheet[0,27]
     prelude[1]: Ident[14,27] value="--Ape-AgeLess"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @custom-media --Ape-AgeLess;

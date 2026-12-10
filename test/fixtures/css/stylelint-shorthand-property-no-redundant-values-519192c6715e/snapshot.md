@@ -25,6 +25,14 @@ Stylesheet[0,45]
       value[10]: String[36,42] value="Font" value[37,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12pt/10pt 'Font', 'Font', 'Font';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

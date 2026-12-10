@@ -26,6 +26,13 @@ Program[0,41] sourceType="module"
         arguments: Identifier[39,40] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+String.prototype.concat = f;
+x = "a".concat(b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

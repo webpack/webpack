@@ -21,6 +21,15 @@ Stylesheet[0,9]
 warning[4,5]:missing-qualified-rule-block
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.x {
+a;
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

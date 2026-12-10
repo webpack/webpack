@@ -22,6 +22,20 @@ Stylesheet[0,18]
         value: Number[15,16] value=2 integer value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+i {
+y: 2;
+}
+}b {
+i {
+y: 2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

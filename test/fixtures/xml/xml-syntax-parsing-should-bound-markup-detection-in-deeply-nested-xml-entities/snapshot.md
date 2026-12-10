@@ -14,7 +14,7 @@ Document[0,247854]
     childNodes[1]: Element[247839,247847] name="after" selfClosing name[247840,247845] content[247847,247847] startTag[247839,247847]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 247854, sha256 b65306393d8488b4

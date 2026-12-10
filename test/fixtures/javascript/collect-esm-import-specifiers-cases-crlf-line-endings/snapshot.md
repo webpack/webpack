@@ -18,6 +18,13 @@ Program[0,44] sourceType="module"
     source: Literal[36,41] value="./b" raw="\"./b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import a from "./a";
+import b from "./b";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

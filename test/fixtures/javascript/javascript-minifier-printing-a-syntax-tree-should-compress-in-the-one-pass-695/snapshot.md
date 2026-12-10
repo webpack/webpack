@@ -35,6 +35,14 @@ Program[0,69] sourceType="module"
         arguments: Literal[67,68] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array[Symbol.species] = g;
+Array.prototype.constructor = h;
+x = [ 1 ].concat(2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

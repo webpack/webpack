@@ -39,7 +39,34 @@ Stylesheet[0,81]
         value: Number[77,79] value=0.8 value[77,79]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer x {
+.s {
+color: red;
+}
+@supports (x:y) {
+.s {
+color: blue;
+}
+}
+.s {
+color: red;
+}
+.s {
+opacity: .8;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer x{@supports(x:y){.s{color:blue}}.s{color:red;opacity:.8}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @layer x{@supports(x:y){.s{color:blue}}.s{color:red;opacity:.8}}

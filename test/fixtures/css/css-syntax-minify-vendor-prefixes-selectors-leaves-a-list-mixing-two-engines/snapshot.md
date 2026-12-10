@@ -22,7 +22,21 @@ Stylesheet[0,70]
       value: Ident[66,69] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::-webkit-input-placeholder,textarea::-moz-placeholder {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+input::-webkit-input-placeholder,textarea::-moz-placeholder{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
 
 ```
 input::-webkit-input-placeholder,textarea::-moz-placeholder{color:red}

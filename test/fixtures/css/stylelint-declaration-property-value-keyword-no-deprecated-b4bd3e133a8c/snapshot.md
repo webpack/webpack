@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Ident[16,23] value="overlay"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow-x: overlay;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

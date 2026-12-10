@@ -34,6 +34,16 @@ Stylesheet[0,77]
             value: Percentage[67,70] value=50 integer value[67,69]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (max-width: 10px) {
+a {
+color: Color(RGB(0, 0, 0) LIGHTNESS(50%));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

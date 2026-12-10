@@ -20,6 +20,15 @@ Stylesheet[0,58]
           value: Ident[52,55] value="--c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: red;
+background: linear-gradient(red,var(--c));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

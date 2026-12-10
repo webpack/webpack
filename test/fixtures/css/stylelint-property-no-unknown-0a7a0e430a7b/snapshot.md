@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Number[20,23] value=0.5 value[20,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-khtml-opacity: 0.5;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

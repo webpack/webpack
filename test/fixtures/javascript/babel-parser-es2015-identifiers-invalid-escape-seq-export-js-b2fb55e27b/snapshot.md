@@ -16,7 +16,7 @@ undefined
 error[4,15]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'export' (1:4)

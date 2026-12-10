@@ -36,6 +36,14 @@ Stylesheet[0,95]
       value[14]: Ident[85,92] value="slidein"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: 3ms cubic-bezier(.17,.67,.83,.67) 1ms infinite alternate none running slidein;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

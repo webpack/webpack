@@ -20,6 +20,16 @@ Program[0,32] sourceType="module"
       callee: Identifier[28,29] name="n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class a {
+friendlyName;
+import;
+}
+n();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

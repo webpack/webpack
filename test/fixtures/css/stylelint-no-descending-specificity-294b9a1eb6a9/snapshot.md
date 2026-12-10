@@ -25,6 +25,16 @@ Stylesheet[0,63]
       value: Ident[57,60] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:hover {
+color: red;
+}a::-webkit-slider-thumb {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

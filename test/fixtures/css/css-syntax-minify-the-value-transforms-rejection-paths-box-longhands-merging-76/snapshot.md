@@ -17,7 +17,27 @@ Stylesheet[0,31]
       value: Ident[26,30] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::-ms-expand {
+display: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+input::-ms-expand{display:none}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]},"transforms":{"removeDeadRules":false}}: code
+
+```
+input::-ms-expand{display:none}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
 
 ```
 input::-ms-expand{display:none}

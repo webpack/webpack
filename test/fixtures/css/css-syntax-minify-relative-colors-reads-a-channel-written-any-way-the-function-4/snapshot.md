@@ -28,6 +28,14 @@ Stylesheet[0,44]
         value[8]: Number[40,42] value=70 integer value[40,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(from oklch(70% .3 30) l c 70);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

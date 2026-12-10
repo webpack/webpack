@@ -23,6 +23,12 @@ Document[0,0]
 warning[23,24]:missing-attribute-value warning[27,31]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><br foo=><p></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

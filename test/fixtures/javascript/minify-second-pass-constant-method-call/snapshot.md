@@ -34,6 +34,14 @@ Program[0,83] sourceType="module"
       arguments[1]: Identifier[77,80] name="val"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const obj = {key: 42};
+const val = obj?.key.toString();
+console.log("val", val);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

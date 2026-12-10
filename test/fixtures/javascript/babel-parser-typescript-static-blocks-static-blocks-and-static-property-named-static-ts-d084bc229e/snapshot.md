@@ -16,6 +16,15 @@ Program[0,43] sourceType="module"
       body[1]: StaticBlock[31,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+static static;
+static {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

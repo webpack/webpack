@@ -20,7 +20,24 @@ Program[0,30] sourceType="module"
               right: Literal[23,27] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+#x;
+static {
+#x in null;
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(class{#x;static{#x in null}});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 (class{#x;static{#x in null}});

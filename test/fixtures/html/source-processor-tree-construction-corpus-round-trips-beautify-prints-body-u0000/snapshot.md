@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[6,8]:incorrectly-opened-comment warning[8,9]:unexpected-null-character
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<body></body>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 "<body><!\u0000></body>"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<body></body>
 ```

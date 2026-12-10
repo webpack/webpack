@@ -35,6 +35,14 @@ Stylesheet[0,101]
       value[20]: String[86,98] value="sans-serif" value[87,97]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: -apple-system, Hawaii 5-0, 'BlinkMacSystemFont', Segoe UI, 'Roboto', 'sans-serif';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

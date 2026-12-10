@@ -60,6 +60,18 @@ Program[0,219] sourceType="module"
         arguments[1]: Literal[214,215] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function bytes(value) {
+return [ value >> 8 | 0, 0 | value & 255, ~(value >> 1) | 0, value << 2 ^ 0 ];
+}
+function unknown(value, shift) {
+return value >> shift | 0;
+}
+console.log(bytes(1e3), unknown(1e3, 2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

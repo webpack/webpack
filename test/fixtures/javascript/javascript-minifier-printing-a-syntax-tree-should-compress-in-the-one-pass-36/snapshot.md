@@ -37,6 +37,20 @@ Program[0,82] sourceType="module"
           init: Identifier[79,80] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g() {
+var a = f();
+var b = a;
+}
+function h() {
+var x;
+x = f();
+var b = x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

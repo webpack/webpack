@@ -50,6 +50,18 @@ Program[0,138] sourceType="module"
         arguments: Literal[135,136] value=7 raw="7"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function o(value) {
+return function(a = value) {
+var value = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 1;
+return [ a, value ];
+};
+}
+var f = o(7);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

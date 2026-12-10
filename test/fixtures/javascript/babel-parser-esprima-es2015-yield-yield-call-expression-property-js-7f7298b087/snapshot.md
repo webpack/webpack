@@ -18,6 +18,14 @@ Program[0,31] sourceType="module"
             property: Identifier[20,25] name="yield"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+obj.yield();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

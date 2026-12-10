@@ -16,6 +16,14 @@ Stylesheet[0,20]
       value[2]: Ident[11,19] value="forwards"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: paused forwards;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

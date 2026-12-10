@@ -19,7 +19,7 @@ Document[0,160]
       attributes[1]: Attribute[131,152] name="style" value="fill: #ff0000" name[131,136] value[138,151]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:unused" width="001.00"><style>rect { fill: #ff0000 }</style><rect x="000.500" style="fill: #ff0000"/></svg>

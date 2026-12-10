@@ -114,6 +114,19 @@ Program[0,213] sourceType="module"
               property: Identifier[207,211] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = [];
+function y() {}
+console.log([ 1, 2, , 3 ][2], [ 1, , 2 ][1 + 0], [ , y() ][0], [ , 1 ][5], [ 10, 20 ][2], [][1], [ 1 ][5], [ y(), 1 ][2], [ , 1 ][-1], [ , 1 ][.5], [ , 1 ][0], [ , ...a ][0], [ 1, ...a ][3]);
+try {
+[ ,  ][0].x;
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

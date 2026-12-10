@@ -22,13 +22,13 @@ Program[0,23] sourceType="module"
 warning[10,16]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: 'import.defer' can only be used in a dynamic import. (1:10)
 ```
 
-## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'import.defer' can only be used in a dynamic import. (1:10)

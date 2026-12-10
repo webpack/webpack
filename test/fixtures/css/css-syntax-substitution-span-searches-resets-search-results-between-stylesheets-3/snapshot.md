@@ -14,6 +14,14 @@ Stylesheet[0,18]
       value: Function[8,17] name="--theme" name[8,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: --theme();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

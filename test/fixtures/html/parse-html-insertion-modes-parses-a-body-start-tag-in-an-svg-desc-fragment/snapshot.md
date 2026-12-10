@@ -20,12 +20,6 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<body>X</body>
-```
-
 ## parses {"options":{"fragmentContext":"svg desc"}}: tree
 
 ```
@@ -38,4 +32,10 @@ Document[0,0]
 
 ```
 warning[0,6]:unexpected-start-tag
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<body>X</body>
 ```

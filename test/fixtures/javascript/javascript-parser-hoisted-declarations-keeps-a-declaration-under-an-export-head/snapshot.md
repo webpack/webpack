@@ -23,6 +23,14 @@ Program[0,77] sourceType="module"
       init: Literal[75,76] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export var exported = 1;
+export function exportedFunction() {}
+var plain = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

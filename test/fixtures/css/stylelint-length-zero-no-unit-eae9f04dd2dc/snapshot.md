@@ -76,6 +76,14 @@ Stylesheet[0,217]
         value: Dimension[211,214] name="px" value=0 integer name[212,214] value[211,212]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: abs(0px) acos(0px) asin(0px) atan(0px) atan2(0px) calc(0px) clamp(0px) cos(0px) exp(0px) hypot(0px) log(0px) max(0px) min(0px) mod(0px) pow(0px) rem(0px) round(0px) sign(0px) sin(0px) sqrt(0px) tan(0px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

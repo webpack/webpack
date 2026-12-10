@@ -17,6 +17,15 @@ Stylesheet[0,45]
       value: Ident[35,42] value="Verdana"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size-adjust: 0.545;
+font: Verdana;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

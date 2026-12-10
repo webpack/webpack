@@ -19,3 +19,12 @@ Stylesheet[0,26]
       prelude[4]: Ident[17,21] value="host"
       prelude[5]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+& :host {
+}
+}
+```

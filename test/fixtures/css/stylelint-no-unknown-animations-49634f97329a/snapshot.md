@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Ident[20,23] value="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+ANIMATION-NAME: foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

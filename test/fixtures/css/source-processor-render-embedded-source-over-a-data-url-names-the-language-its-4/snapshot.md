@@ -16,7 +16,27 @@ Stylesheet[0,31]
         value: String[18,29] value="./img.png" value[19,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url("./img.png");
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{background:url(./img.png)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+.a{background:url(./img.png)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
 .a{background:url(./img.png)}

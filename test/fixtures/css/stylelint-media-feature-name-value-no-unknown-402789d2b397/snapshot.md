@@ -17,3 +17,10 @@ Stylesheet[0,38]
       value[3]: Ident[30,34] value="dark"
     prelude[2]: Whitespace[35,36] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (prefers-color-scheme: dark) {
+}
+```

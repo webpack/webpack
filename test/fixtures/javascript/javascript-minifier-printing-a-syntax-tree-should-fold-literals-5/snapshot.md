@@ -45,6 +45,14 @@ Program[0,105] sourceType="module"
           expressions: Literal[98,101] raw="/c/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+RegExp.prototype.toString = f;
+BigInt.prototype.toString = g;
+x = [ /a/.toString(), 1n.toString(), "" + /b/, `${/c/}` ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

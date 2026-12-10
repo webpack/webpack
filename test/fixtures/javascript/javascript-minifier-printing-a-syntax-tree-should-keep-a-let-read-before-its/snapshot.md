@@ -34,6 +34,19 @@ Program[0,87] sourceType="module"
         callee: Identifier[83,84] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+try {
+g(() => later);
+} catch (e) {}
+let later = 1;
+return later;
+}
+it(f());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

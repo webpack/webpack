@@ -21,6 +21,15 @@ Stylesheet[0,74]
       value[4]: Ident[65,71] value="linear"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-property: opacity;
+-webkit-transition: opacity 1s linear;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

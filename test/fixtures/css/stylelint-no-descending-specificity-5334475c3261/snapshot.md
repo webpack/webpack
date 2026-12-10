@@ -28,6 +28,18 @@ Stylesheet[0,56]
         value: Ident[48,51] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(.foo) {
+color: red;
+}:host {
+.bar {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

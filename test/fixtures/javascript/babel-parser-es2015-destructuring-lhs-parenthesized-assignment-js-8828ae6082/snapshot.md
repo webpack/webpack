@@ -23,6 +23,12 @@ Program[0,29] sourceType="module"
       right: ObjectExpression[24,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({a: a.b = c.d} = {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

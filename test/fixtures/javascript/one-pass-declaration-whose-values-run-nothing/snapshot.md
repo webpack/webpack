@@ -56,6 +56,30 @@ Program[0,216] sourceType="module"
         argument: Identifier[209,213] name="made"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function q() {
+var u = function() {
+{
+return;
+g();
+}
+}();
+var v;
+}
+var made = new function() {
+var u = function() {
+{
+return;
+g();
+}
+}();
+var v;
+};
+console.log(q(), typeof made);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

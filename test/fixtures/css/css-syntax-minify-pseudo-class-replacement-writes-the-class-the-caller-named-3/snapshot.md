@@ -18,6 +18,14 @@ Stylesheet[0,32]
       value: Ident[28,31] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:hover:focus-visible {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

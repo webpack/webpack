@@ -149,6 +149,22 @@ Program[0,604] sourceType="module"
             elements[1]: Literal[597,598] value=7 raw="7"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(1.23.toExponential(...[]));
+console.log(1.23.toExponential(...[ undefined ]));
+console.log(1.23.toPrecision(...[ ...[ undefined ] ]));
+console.log(255..toString(...[ 16 ]));
+console.log(1.5.toString(undefined), 1.5.toString(...[ void 0 ]));
+console.log("abc".indexOf(...[ "c" ], ...[]));
+console.log(Math.max(...[ 1, 2 ], 3));
+console.log(Math.max(...[ 1, , 2 ]));
+var list = [ 4, 5 ];
+console.log(Math.max(...list));
+console.log(Math.max(...[ 6, 7 ]));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

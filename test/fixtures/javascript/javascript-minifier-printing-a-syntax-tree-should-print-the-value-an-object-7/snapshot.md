@@ -46,7 +46,29 @@ Program[0,98] sourceType="module"
           property: Identifier[94,95] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+#x;
+static t() {
+try {
+return {x: 1}.#x;
+} catch (e) {
+return e.constructor.name;
+}
+}
+}
+console.log(C.t());
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+class C{#x;static t(){try{return{x:1}.#x}catch(e){return e.constructor.name}}}console.log(C.t());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 class C{#x;static t(){try{return{x:1}.#x}catch(e){return e.constructor.name}}}console.log(C.t());

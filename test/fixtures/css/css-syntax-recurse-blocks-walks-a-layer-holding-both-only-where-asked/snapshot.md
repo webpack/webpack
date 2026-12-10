@@ -19,6 +19,18 @@ Stylesheet[0,21]
           value: Number[17,18] value=0 integer value[17,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer a {
+d {
+e {
+top: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -35,4 +47,10 @@ AtRule(layer)[0,21] Whitespace[6,7] /Whitespace Ident[7,8] /Ident QualifiedRule[
 
 ```
 AtRule(layer)[0,21] Whitespace[6,7] /Whitespace Ident[7,8] /Ident /AtRule
+```
+
+## prints {"mode":"minify","recurseBlocks":false}: code
+
+```
+@layer a{d{e{top:0}}}
 ```

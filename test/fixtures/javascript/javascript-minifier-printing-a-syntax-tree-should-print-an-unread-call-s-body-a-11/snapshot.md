@@ -28,6 +28,15 @@ Program[0,55] sourceType="module"
         callee: Identifier[51,52] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var f = function g(a, b) {
+return typeof g;
+};
+console.log(f());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

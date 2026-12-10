@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,32]:expected-doctype-but-got-start-tag warning[32,32]:eof-in-template
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<template shadowrootmode="open"></template>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

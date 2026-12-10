@@ -21,6 +21,14 @@ Stylesheet[0,47]
       value[6]: String[29,44] value="lib/index.css" value[30,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+composes: grey blue from 'lib/index.css';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,21 @@ Stylesheet[0,46]
         value: Number[43,44] value=2 integer value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+@layer x {
+c: 1;
+d: 2;
+}
+@layer x {
+c: 1;
+d: 2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,59]:unknown-doctype warning[69,69]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN"><p><table></table>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN"><p><table></table></p>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN"><p><table></table>
 ```

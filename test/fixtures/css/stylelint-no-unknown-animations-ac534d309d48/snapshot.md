@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: Ident[20,25] value="unset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-name: unset;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

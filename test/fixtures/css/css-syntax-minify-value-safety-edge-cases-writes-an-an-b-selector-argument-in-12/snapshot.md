@@ -17,6 +17,14 @@ Stylesheet[0,24]
       value: Ident[22,23] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:nth-last-child(1) {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

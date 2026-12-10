@@ -30,6 +30,21 @@ Program[0,102] sourceType="module"
         expression: Literal[93,99] raw="/=2 /i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* f1() {
+yield / 1 /g;
+yield;
+/ 1 /g;
+}
+function* f2() {
+yield /=2 /i;
+yield;
+/=2 /i;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,7 +21,21 @@ Program[0,30] sourceType="module"
           right: Identifier[28,29] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(y) {
+typeof x === y && x;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(y){typeof x===y&&x}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(y){typeof x===y&&x}

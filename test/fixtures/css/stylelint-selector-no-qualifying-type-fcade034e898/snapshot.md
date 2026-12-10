@@ -17,3 +17,10 @@ Stylesheet[0,21]
     prelude[5]: Hash[11,17] value="thing" id name[12,17]
     prelude[6]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:hover div#thing {
+}
+```

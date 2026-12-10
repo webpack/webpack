@@ -100,6 +100,33 @@ Program[0,633] sourceType="module"
           callee: Identifier[616,628] name="returnsFresh"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function named() {}
+function returnsName() {
+return named;
+}
+console.log(returnsName() === returnsName());
+function returnsFresh() {
+return function() {};
+}
+console.log(returnsFresh() !== returnsFresh());
+var flag = 0;
+function maybe() {
+if (flag) return [];
+}
+console.log(maybe() === maybe());
+function returnsNull() {
+return null;
+}
+console.log(returnsNull() === maybe(), maybe() === returnsNull());
+function returnsNumber() {
+return 1;
+}
+console.log(returnsNumber() === returnsFresh());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -110,4 +137,10 @@ function named(){}function returnsName(){return named}console.log(returnsName()=
 
 ```
 function named(){}function returnsName(){return named}console.log(returnsName()==returnsName());function returnsFresh(){return function(){}}console.log(returnsFresh()!=returnsFresh());function maybe(){}console.log(maybe()==maybe());function returnsNull(){return null}console.log(returnsNull()===maybe(),maybe()===returnsNull()),console.log(1===returnsFresh());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function named(){}function returnsName(){return named}console.log(returnsName()===returnsName());function returnsFresh(){return function(){}}console.log(returnsFresh()!==returnsFresh());var flag=0;function maybe(){if(flag)return[]}console.log(maybe()===maybe());function returnsNull(){return null}console.log(returnsNull()===maybe(),maybe()===returnsNull());function returnsNumber(){return 1}console.log(returnsNumber()===returnsFresh());
 ```

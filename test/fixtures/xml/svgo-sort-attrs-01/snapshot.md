@@ -22,6 +22,12 @@ Document[0,73]
     attributes[10]: Attribute[61,65] name="x" name[61,62] value[64,64]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg r="" b="" x2="" cx="" y1="" a="" y="" y2="" x1="" cy="" x=""></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

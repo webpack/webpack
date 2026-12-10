@@ -18,7 +18,23 @@ Stylesheet[0,57]
       value: Ident[50,56] value="hidden"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: block;
+overflow-wrap: anywhere;
+overflow-x: hidden;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{display:block;overflow-wrap:anywhere;overflow-x:hidden}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{display:block;overflow-wrap:anywhere;overflow-x:hidden}

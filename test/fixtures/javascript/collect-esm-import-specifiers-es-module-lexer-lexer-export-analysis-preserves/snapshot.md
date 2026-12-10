@@ -19,6 +19,13 @@ Program[0,92] sourceType="module"
       exported: Identifier[77,84] name="exposed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { original as local } from "./facade";
+export { local as exposed };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

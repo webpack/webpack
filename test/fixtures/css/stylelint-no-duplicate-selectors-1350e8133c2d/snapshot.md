@@ -41,3 +41,11 @@ Stylesheet[0,47]
       value[3]: Ident[42,43] value="a"
     prelude[6]: Whitespace[44,45] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:is(a, c), :is(b, c) {
+}:is(b, c), :is(c, a) {
+}
+```

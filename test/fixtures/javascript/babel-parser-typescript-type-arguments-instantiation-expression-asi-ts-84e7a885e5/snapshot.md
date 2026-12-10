@@ -16,7 +16,7 @@ undefined
 warning[19,22]:unexpected-reserved-word error[23,25]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'let' is reserved (2:0)

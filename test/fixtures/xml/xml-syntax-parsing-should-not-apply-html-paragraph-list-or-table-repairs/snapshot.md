@@ -18,7 +18,7 @@ Document[0,71]
       childNodes: Element[49,56] name="span" selfClosing name[50,54] content[56,56] startTag[49,56]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root><p><div/></p><ul><li><li/></li></ul><table><span/></table></root>

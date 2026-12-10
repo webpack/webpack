@@ -16,6 +16,12 @@ Program[0,19] sourceType="module"
         elements[1]: Literal[16,17] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import(foo, [ 1, 2 ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,12 @@ Stylesheet[0,23]
       value: String[12,21] value="foo.css" value[13,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import uRl("foo.css");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,12 @@ Program[0,21] sourceType="module"
         callee: Identifier[17,18] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(d => d.b)({a: 1}) || f();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

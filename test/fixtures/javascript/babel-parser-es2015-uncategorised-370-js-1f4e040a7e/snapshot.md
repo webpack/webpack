@@ -21,7 +21,7 @@ Program[0,20] sourceType="module"
 warning[6,10]:unexpected-reserved-word warning[6,10]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'enum' is reserved (1:6)

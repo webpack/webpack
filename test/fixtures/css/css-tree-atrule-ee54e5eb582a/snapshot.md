@@ -19,3 +19,10 @@ Stylesheet[0,26]
       value[3]: Number[21,22] value=1 integer value[21,22]
     prelude[4]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports not (flex: 1) {
+}
+```

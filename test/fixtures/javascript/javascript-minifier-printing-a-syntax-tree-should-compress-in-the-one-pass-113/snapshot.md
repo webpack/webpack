@@ -45,6 +45,24 @@ Program[0,105] sourceType="module"
           body: BlockStatement[101,103]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+"use strict";
+1, 2;
+Math.PI;
+a;
+"x" + 1;
+a.b;
+g;
+3;
+try {
+window;
+} catch (e) {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

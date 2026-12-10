@@ -19,6 +19,16 @@ Stylesheet[0,90]
       value: Ident[81,87] value="medium"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-inline-color: blue;
+border-inline-style: dashed;
+border-inline-width: medium;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

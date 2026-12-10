@@ -15,6 +15,14 @@ Stylesheet[0,21]
       value: Ident[13,18] value="bloCk"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: bloCk;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

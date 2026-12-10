@@ -12,6 +12,12 @@ Program[0,21] sourceType="module"
     source: Literal[7,12] value="pkg" raw="'pkg'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import "pkg";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

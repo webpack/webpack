@@ -23,6 +23,14 @@ Stylesheet[0,47]
         value[6]: Whitespace[43,44] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+--custom-property-set: { colr: blue; };
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,20 +24,14 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<ul><li>a<li>b</ul>
-```
-
-## prints {"mode":"minify","transforms":{"removeOptionalTags":false}}: code
-
-```
-<ul><li>a</li><li>b</li></ul>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <ul><li>a</li><li>b</li></ul>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<ul><li>a<li>b</ul>
 ```

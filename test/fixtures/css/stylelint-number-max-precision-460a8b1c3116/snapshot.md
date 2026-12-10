@@ -18,6 +18,14 @@ Stylesheet[0,35]
       value: String[21,32] value="3.12345px" value[22,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+cOnTeNt: "3.12345px";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

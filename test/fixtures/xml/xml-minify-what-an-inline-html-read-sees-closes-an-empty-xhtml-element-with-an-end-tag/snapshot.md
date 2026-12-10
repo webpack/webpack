@@ -18,6 +18,12 @@ Document[0,199]
     childNodes[2]: Element[180,193] name="rect" name[181,185] content[186,186] startTag[180,186] endTag[186,193]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><foreignObject><i xmlns="http://www.w3.org/1999/xhtml"></i></foreignObject><text>&lt;&lt;&lt;&lt;&lt;&gt;&lt;b data-x&gt;&gt;&gt;&gt;</text><rect></rect></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

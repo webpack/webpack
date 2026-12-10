@@ -26,6 +26,13 @@ Program[0,49] sourceType="module"
       arguments[1]: Literal[46,47] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const f = async (a, b = 1) => a + b;
+async(1, 2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

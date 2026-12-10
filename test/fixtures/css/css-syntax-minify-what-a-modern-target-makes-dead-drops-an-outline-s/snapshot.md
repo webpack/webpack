@@ -16,7 +16,21 @@ Stylesheet[0,28]
       value[2]: Ident[15,27] value="currentcolor"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+outline: auto currentcolor;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{outline:auto currentcolor}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
 
 ```
 a{outline:auto currentcolor}

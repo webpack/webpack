@@ -14,7 +14,21 @@ Stylesheet[0,16]
       value: Ident[12,15] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+\.esc {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+\.esc{color:red}
+```
+
+## prints {"mode":"minify","unusedSymbols":["esc"]}: code
 
 ```
 \.esc{color:red}

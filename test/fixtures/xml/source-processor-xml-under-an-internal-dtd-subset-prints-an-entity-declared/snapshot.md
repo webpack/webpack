@@ -13,14 +13,14 @@ Document[0,81]
     childNodes: Text[74,77] value="1"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!DOCTYPE d [<!ENTITY e "1"><!ENTITY e "2"><!NOTATION n SYSTEM 'a>b'>]><d>1</d>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE d [<!ENTITY e "1"><!ENTITY e "2"><!NOTATION n SYSTEM 'a>b'>]><d>&e;</d>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!DOCTYPE d [<!ENTITY e "1"><!ENTITY e "2"><!NOTATION n SYSTEM 'a>b'>]><d>1</d>
 ```

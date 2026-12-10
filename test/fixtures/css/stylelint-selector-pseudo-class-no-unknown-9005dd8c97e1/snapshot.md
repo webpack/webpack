@@ -21,3 +21,10 @@ Stylesheet[0,32]
       value[5]: Ident[21,27] value="widget"
     prelude[4]: Whitespace[28,29] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+div :nth-child(2 of .widget) {
+}
+```

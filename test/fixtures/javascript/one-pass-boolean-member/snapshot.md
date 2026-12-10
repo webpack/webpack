@@ -66,6 +66,16 @@ Program[0,231] sourceType="module"
           arguments: Identifier[224,227] name="yes"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var yes = true;
+var no = false;
+console.log(true.toString, false.valueOf, true["constructor"] === Boolean);
+console.log(yes.valueOf(), no.valueOf(), true.constructor.name);
+console.log(String(yes ** 2), typeof new Boolean(yes));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

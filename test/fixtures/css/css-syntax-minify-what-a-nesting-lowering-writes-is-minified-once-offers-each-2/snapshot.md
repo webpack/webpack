@@ -30,7 +30,27 @@ Stylesheet[0,56]
       value: Ident[52,55] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 1px;
+}.mid {
+color: teal;
+}a {
+height: 2px;
+}a .x {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:1px}.mid{color:teal}a{height:2px}a .x{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{width:1px}.mid{color:teal}a{height:2px}a .x{color:red}

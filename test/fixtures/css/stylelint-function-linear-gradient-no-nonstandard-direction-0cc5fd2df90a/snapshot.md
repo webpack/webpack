@@ -30,6 +30,14 @@ Stylesheet[0,90]
       value[6]: Url[75,87] value="bar.png" value[79,86]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+background: url(foo.png), -ms-linear-gradient(bottom, #fff, #000), url(bar.png);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

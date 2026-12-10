@@ -14,6 +14,14 @@ Program[0,27] sourceType="module"
         callee: Identifier[6,7] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+a();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

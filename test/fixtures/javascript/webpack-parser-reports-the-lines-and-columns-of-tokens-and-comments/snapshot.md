@@ -21,6 +21,15 @@ Program[0,33] sourceType="module"
     expression: Identifier[31,32] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a;
+b;
+`x\ny${e}z`;
+f;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

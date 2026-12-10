@@ -23,6 +23,16 @@ Program[0,50] sourceType="module"
         argument: Identifier[46,47] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = 1;
+function f() {
+eval("a");
+return a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

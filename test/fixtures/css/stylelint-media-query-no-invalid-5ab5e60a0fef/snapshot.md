@@ -30,3 +30,10 @@ Stylesheet[0,59]
       value: Ident[50,55] value="color"
     prelude[13]: Whitespace[56,57] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (max-weight: 3kg) and (color), (color) {
+}
+```

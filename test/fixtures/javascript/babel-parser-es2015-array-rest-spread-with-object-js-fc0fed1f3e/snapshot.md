@@ -22,6 +22,12 @@ Program[0,32] sourceType="module"
         elements[2]: Literal[28,29] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var [...{length}] = [ 1, 2, 3 ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

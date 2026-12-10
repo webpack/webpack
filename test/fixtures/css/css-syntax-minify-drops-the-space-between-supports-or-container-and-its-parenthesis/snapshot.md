@@ -106,6 +106,36 @@ Stylesheet[0,297]
         value: Number[291,292] value=0 integer value[291,292]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display: grid) and (not (display: inline-grid)) {
+a {
+top: 0;
+}
+}@supports not (display: grid) {
+b {
+top: 0;
+}
+}@container (width > 1px) {
+c {
+top: 0;
+}
+}@container card (width > 1px) {
+d {
+top: 0;
+}
+}@media (min-width: 1px) {
+e {
+top: 0;
+}
+}.f {
+@supports (display: grid) {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

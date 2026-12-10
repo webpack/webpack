@@ -36,6 +36,26 @@ Stylesheet[0,56]
         value: Number[53,54] value=9 integer value[53,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+.a {
+c: 1;
+}
+.dup {
+c: 9;
+}
+.b {
+c: 1;
+}
+}@media all {
+.dup {
+c: 9;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

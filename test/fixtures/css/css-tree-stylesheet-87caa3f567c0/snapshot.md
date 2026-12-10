@@ -36,6 +36,16 @@ Stylesheet[0,80]
       value: Function[74,77] name="a" name[74,75]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@x {
+unicode-range: U+2074, U+20AC, U+2212, U+2215, U+E0FF;
+}@x {
+a: a();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

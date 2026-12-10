@@ -17,6 +17,14 @@ Program[0,122] sourceType="module"
             body: BlockStatement[112,119]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default class {
+method1() {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

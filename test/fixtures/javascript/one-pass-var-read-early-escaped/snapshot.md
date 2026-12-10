@@ -42,6 +42,21 @@ Program[0,109] sourceType="module"
               arguments: Identifier[101,102] name="A"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function register(f) {
+console.log(f());
+}
+(function() {
+register(function() {
+return A;
+});
+var A = 4;
+console.log(A);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

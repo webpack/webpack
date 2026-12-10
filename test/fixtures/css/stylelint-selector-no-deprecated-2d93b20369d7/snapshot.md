@@ -14,3 +14,10 @@ Stylesheet[0,15]
       value: Ident[10,11] value="a"
     prelude[2]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:contains(a) {
+}
+```

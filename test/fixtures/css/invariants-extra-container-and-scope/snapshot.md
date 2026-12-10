@@ -67,6 +67,20 @@ Stylesheet[0,230]
         value[7]: Number[220,222] value=14 integer value[220,222]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container (width > 30rem) {
+.layout > .item {
+padding-inline: clamp(0.5rem, 2cqw, 1rem);
+}
+}@scope (.dialog) to (.dialog__content) {
+:scope > .dialog__title {
+font-variation-settings: "wght" 600, "opsz" 14;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

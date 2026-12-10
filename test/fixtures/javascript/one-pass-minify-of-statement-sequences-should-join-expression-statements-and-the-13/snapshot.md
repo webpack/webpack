@@ -37,6 +37,20 @@ Program[0,69] sourceType="module"
         argument: Identifier[67,68] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+"use asm";
+function g(a) {
+a = a | 0;
+b = b | 0;
+return a | 0;
+}
+return g;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

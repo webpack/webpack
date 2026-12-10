@@ -28,6 +28,16 @@ Stylesheet[0,66]
         value: Number[63,64] value=1 integer value[63,64]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((-webkit-mask-image:none) or (mask-image:none)) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

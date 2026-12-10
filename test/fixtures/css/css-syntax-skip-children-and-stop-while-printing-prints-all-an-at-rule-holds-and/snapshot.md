@@ -25,6 +25,16 @@ Stylesheet[0,34]
         value: Ident[31,32] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (x:calc(1px + 2px)) {
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -43,4 +53,10 @@ AtRule[0,34] !skipChildren
 ```
 AtRule[0,34] !skipChildren
 /AtRule
+```
+
+## prints {"mode":"minify","visit":{"types":["AtRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"AtRule","do":"skipChildren"}]}}: code
+
+```
+@media (x:3px){a{b:c}}
 ```

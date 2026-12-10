@@ -19,6 +19,16 @@ Stylesheet[0,72]
       value: Number[70,71] value=0 integer value[70,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+content: ';color:red}.b{x:1;y:"';
+background: url(./img\'img.png);
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

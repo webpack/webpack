@@ -62,6 +62,20 @@ Program[0,139] sourceType="module"
         arguments: Literal[133,138] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(true, false);
+x = true.toString();
+y = true ** b;
+z = b ** true;
+w = {a: false};
+t = typeof true;
+new true;
+true`x`;
+v = a(true)(false);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

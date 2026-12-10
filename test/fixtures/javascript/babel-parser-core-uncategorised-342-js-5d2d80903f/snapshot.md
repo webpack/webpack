@@ -18,6 +18,12 @@ Program[0,16] sourceType="module"
         right: Identifier[13,16] name="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo < !--bar + baz;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -41,6 +41,33 @@ Stylesheet[0,74]
           value: Ident[70,71] value="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.z {
+@layer x {
+a {
+b: c;
+}
+}
+@media p {
+q {
+r: url(/*);
+}
+@layer x {
+d {
+e: f;
+}
+}
+}
+@layer x {
+d {
+e: g;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

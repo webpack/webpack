@@ -62,6 +62,12 @@ Program[0,89] sourceType="module"
         alternate: Identifier[86,87] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+use((f = a === b) ? !0 : v, (g(), a === b) ? !0 : v, (f ? a === b : c === d) ? !0 : v, (f = a === b) ? v : !1, (f += a === b) ? !0 : v);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

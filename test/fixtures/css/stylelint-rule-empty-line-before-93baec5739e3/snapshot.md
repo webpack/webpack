@@ -20,6 +20,16 @@ Stylesheet[0,63]
         value: Ident[52,56] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+.foo {
+display: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

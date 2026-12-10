@@ -17,3 +17,10 @@ Stylesheet[0,31]
       value[3]: Ident[21,27] value="coarse"
     prelude[2]: Whitespace[28,29] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (any-pointer: coarse) {
+}
+```

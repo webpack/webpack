@@ -22,7 +22,23 @@ Stylesheet[0,39]
         value: Number[36,37] value=1 integer value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports not (mask-image:none) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports not (mask-image:none){a{x:1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports not (mask-image:none){a{x:1}}

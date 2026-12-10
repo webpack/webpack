@@ -32,6 +32,12 @@ Stylesheet[0,87]
     prelude[5]: Ident[84,86] value="tv"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import "a.css" supports(display: flex) tv;@import "a.css" supports(display: grid) tv;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

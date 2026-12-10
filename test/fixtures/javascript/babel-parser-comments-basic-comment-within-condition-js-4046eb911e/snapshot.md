@@ -13,6 +13,12 @@ Program[0,31] sourceType="module"
     consequent: BlockStatement[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,7 +28,7 @@ Document[0,219]
       attributes[2]: Attribute[199,210] name="fill" value="#abc" name[199,203] value[205,209]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><path id="人口" d="M1 1l2 2" stroke="black"/><path id="x%" d="M0 0h1"/></defs><use href="#%E4%BA%BA%E5%8F%A3"/><use href="#x%"/><rect width="1" height="1" fill="#abc"/></svg>

@@ -42,6 +42,12 @@ Program[0,56] sourceType="module"
     body: EmptyStatement[54,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for ([a, b[a], {c, d = e, [f]: [g, h().a, (0).k, ...i[0]]}] in 0) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

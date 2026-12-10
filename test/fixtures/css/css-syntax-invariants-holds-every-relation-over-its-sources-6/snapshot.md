@@ -20,6 +20,14 @@ Stylesheet[0,41]
       value: Ident[37,40] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::placeholder,:fullscreen {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

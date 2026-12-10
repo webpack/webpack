@@ -24,6 +24,16 @@ Stylesheet[0,53]
         value: Number[48,49] value=0 integer value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@position-try --foo {
+@supports (bar: 0) {
+bar: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

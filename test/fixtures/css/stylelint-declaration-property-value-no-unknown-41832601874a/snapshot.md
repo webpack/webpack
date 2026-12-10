@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Ident[11,23] value="-moz-initial"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: -moz-initial;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

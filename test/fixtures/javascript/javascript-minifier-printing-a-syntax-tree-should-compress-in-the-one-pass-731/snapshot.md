@@ -66,6 +66,32 @@ Program[0,245] sourceType="module"
         argument: Literal[240,241] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function a(...r) {
+return 1;
+}
+function b(x, ...r) {
+return x;
+}
+function c(...[x]) {
+return 1;
+}
+function d(...r) {
+return r;
+}
+function e(x, ...r) {
+return arguments;
+}
+(function(...r) {
+g();
+})(1, 2);
+function f(...r) {
+return 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

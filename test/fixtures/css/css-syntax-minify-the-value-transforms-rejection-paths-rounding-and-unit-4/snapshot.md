@@ -14,6 +14,14 @@ Stylesheet[0,11]
       value: Dimension[4,10] name="s" value=1e-10 name[9,10] value[4,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: 1e-10s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

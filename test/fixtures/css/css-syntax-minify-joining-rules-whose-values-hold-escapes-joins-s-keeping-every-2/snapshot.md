@@ -22,6 +22,17 @@ Stylesheet[0,75]
       value: Number[73,74] value=0 integer value[73,74]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url(./img\'img.png);
+content: ';color:red}.b{x:1;y:"';
+}.a {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +43,10 @@ Stylesheet[0,75]
 
 ```
 .a{background:url(./img\'img.png);content:';color:red}.b{x:1;y:"';top:0}
+```
+
+## prints {"mode":"minify","transforms":{"reorderDeclarations":true}}: code
+
+```
+.a{content:';color:red}.b{x:1;y:"';background:url(./img\'img.png);top:0}
 ```

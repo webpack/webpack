@@ -16,3 +16,10 @@ Stylesheet[0,19]
     prelude[4]: Ident[9,16] value="checked"
     prelude[5]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+svg|path:checked {
+}
+```

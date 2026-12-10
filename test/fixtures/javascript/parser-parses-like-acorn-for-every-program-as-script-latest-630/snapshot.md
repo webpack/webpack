@@ -14,7 +14,7 @@ Program[0,9] sourceType="script"
       right: Literal[4,8] value=8.5 raw="08.5"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid number (1:4)

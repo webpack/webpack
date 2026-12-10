@@ -17,6 +17,14 @@ Stylesheet[0,28]
         value[2]: Ident[23,26] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: chroma(color=red);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,25]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<form action="  /post  "></form>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <form action=/post></form>
-```
-
-## prints {"mode":"minify","transforms":{"normalizeUrlAttributes":false}}: code
-
-```
-<form action="  /post  "></form>
 ```

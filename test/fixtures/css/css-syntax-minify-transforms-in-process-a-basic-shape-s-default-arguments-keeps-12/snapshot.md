@@ -23,6 +23,14 @@ Stylesheet[0,41]
         value[8]: Dimension[36,39] name="px" value=1 integer name[37,39] value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: polygon(evenodd,0 0,1px 1px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,7 +19,7 @@ Document[0,150]
       attributes[2]: Attribute[125,141] name="filter" value="url(#f)" name[125,131] value[133,140]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100"><filter id="f"/><rect width="1" height="1" filter="url(#f)"/></svg>

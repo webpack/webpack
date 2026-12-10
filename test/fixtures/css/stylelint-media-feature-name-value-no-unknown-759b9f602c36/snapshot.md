@@ -17,3 +17,10 @@ Stylesheet[0,39]
       value[3]: Ident[30,35] value="light"
     prelude[2]: Whitespace[36,37] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (prefers-color-scheme: light) {
+}
+```

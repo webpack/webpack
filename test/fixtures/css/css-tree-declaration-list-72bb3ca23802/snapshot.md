@@ -29,6 +29,20 @@ Stylesheet[0,73]
         value: Ident[65,68] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: blue;
+&:hover {
+color: green;
+}
+@nest :not(&) {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

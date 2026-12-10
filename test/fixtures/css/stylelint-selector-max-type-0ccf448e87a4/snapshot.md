@@ -18,6 +18,15 @@ Stylesheet[0,19]
       prelude[2]: Whitespace[14,15] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+@nest & {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

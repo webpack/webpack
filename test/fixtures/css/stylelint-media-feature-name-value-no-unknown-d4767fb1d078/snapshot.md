@@ -17,3 +17,10 @@ Stylesheet[0,34]
       value[3]: Number[25,30] value=30000 integer value[25,30]
     prelude[2]: Whitespace[31,32] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (max-color-index: 30000) {
+}
+```

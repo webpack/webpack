@@ -28,6 +28,15 @@ Document[0,0]
       childNodes[2]: Text[152,161] value="\n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><head><!-- inert --><meta charset="utf-8"><title>Catalog</title></head>
+<body><p>page</p><ul><li>one</li><li>two</li></ul>
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

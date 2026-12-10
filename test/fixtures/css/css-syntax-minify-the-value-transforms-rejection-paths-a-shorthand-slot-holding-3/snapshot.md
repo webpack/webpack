@@ -22,6 +22,14 @@ Stylesheet[0,37]
       value[8]: Ident[29,36] value="running"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 2s ease normal running;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

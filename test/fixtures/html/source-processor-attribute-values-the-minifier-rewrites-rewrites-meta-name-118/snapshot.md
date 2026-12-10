@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,52]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<meta name='&#118;iewport' content=' a = 1 ,  b=2 '>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,3 +16,12 @@ Stylesheet[0,19]
       prelude[0]: Delim[13,14] value="&"
       prelude[1]: Whitespace[14,15] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+& {
+}
+}
+```

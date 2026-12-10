@@ -19,6 +19,14 @@ Stylesheet[0,25]
         value[4]: Number[21,23] value=39 integer value[21,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: lab(40% 56.6 39);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -41,4 +49,22 @@ a{color:#b32323;color:lab(40% 56.6 39)}
 
 ```
 a{color:#b32323;color:lab(40% 56.6 39)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]},"transforms":{"colorFallbacks":false}}: code
+
+```
+a{color:lab(40% 56.6 39)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+a{color:lab(40% 56.6 39)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 111"]}}: code
+
+```
+a{color:lab(40% 56.6 39)}
 ```

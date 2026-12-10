@@ -19,6 +19,12 @@ Program[0,30] sourceType="module"
         body: BlockStatement[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var arrow = (a, b, c, d) => {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

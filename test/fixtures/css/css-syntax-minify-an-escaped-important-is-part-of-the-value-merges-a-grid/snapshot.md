@@ -19,6 +19,16 @@ Stylesheet[0,84]
       value: Ident[79,83] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-template-rows: x\!important;
+grid-template-columns: y;
+grid-template-areas: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

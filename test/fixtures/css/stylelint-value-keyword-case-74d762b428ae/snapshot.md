@@ -20,6 +20,14 @@ Stylesheet[0,45]
       value[4]: String[39,42] value="]" value[40,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: '[' counter(cOuNtEr-NaMe) ']';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

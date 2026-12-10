@@ -16,7 +16,22 @@ Stylesheet[0,27]
       value: Number[25,26] value=1 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-ms-flex-order: 1;
+order: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{-ms-flex-order:1;order:1}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ie_mob 10"]}}: code
 
 ```
 a{-ms-flex-order:1;order:1}

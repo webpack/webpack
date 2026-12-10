@@ -16,6 +16,14 @@ Stylesheet[0,22]
       value[2]: Ident[12,21] value="system-ui"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12px system-ui;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

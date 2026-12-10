@@ -21,6 +21,12 @@ Document[0,0]
 warning[15,22]:unexpected-start-tag-treated-as
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><img>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

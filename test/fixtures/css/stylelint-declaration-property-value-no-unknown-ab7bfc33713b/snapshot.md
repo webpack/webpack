@@ -15,6 +15,14 @@ Stylesheet[0,31]
       value: Function[13,28] name="sibling-index" name[13,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+z-index: sibling-index();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

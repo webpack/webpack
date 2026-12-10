@@ -23,7 +23,25 @@ Stylesheet[0,110]
       value: Ident[103,109] value="hidden"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+flex-direction: column;
+display: -webkit-box;
+overflow: hidden;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{-webkit-line-clamp:2;-webkit-box-orient:vertical;flex-direction:column;display:-webkit-box;overflow:hidden}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 .a{-webkit-line-clamp:2;-webkit-box-orient:vertical;flex-direction:column;display:-webkit-box;overflow:hidden}

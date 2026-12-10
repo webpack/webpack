@@ -19,6 +19,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[6,7]:unexpected-null-character warning[6,7]:invalid-codepoint warning[7,17]:unexpected-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<html><frameset></frameset></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,14 @@ Program[0,74] sourceType="module"
       exported: Identifier[68,71] name="dec"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function encrypt() {}
+class decrypt {}
+export { encrypt, decrypt as dec };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,7 +27,25 @@ Program[0,37] sourceType="module"
                 callee: Identifier[32,33] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+try {
+g();
+} catch ({a}) {
+h();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(){try{g()}catch({a}){h()}}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"ecma":2020}: code
 
 ```
 function f(){try{g()}catch({a}){h()}}

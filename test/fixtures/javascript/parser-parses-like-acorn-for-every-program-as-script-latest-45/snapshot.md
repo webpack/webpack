@@ -36,6 +36,16 @@ Program[0,62] sourceType="module"
         right: Literal[57,61] raw="/ b/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = /ab+c/gi;
+x = /[/]/;
+x = a / b / c;
+x = /=/;
+x = a /= / b/;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

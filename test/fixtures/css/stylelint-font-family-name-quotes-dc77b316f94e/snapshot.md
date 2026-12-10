@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: Ident[17,27] value="Something6"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: Something6;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

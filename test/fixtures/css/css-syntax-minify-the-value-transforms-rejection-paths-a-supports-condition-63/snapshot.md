@@ -29,6 +29,12 @@ Stylesheet[0,61]
     prelude[7]: Ident[54,60] value="screen"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import "a.css" layer( x ) supports( display : grid ) screen;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

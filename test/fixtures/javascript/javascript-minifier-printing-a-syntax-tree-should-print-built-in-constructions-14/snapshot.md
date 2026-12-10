@@ -21,6 +21,13 @@ Program[0,26] sourceType="module"
         callee: Identifier[18,24] name="Object"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+window.Object = f;
+x = Object();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

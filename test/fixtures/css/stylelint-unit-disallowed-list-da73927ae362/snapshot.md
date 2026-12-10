@@ -24,3 +24,12 @@ Stylesheet[0,46]
         value[3]: Dimension[34,39] name="px" value=500 integer name[37,39] value[34,37]
       prelude[6]: Whitespace[40,41] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@media screen and (max-width: 500px) {
+}
+}
+```

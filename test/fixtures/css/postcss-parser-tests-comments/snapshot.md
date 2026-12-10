@@ -39,6 +39,20 @@ Stylesheet[24,267]
       value[2]: Ident[258,263] value="serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+div {
+color: black;
+border-radius: 3px / 7px;
+}a {
+color: black;
+}.in/**/side {
+color: var (--broken);
+font-family: sans-serif,serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

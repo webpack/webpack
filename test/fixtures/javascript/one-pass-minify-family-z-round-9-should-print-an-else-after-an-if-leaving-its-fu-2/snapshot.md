@@ -23,6 +23,15 @@ Program[0,40] sourceType="module"
       body[2]: EmptyStatement[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+if (x) return; else z();
+w();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

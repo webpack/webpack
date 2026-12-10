@@ -14,7 +14,21 @@ Stylesheet[0,28]
       value: Ident[18,27] value="underline"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{text-decoration:underline}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
 
 ```
 a{text-decoration:underline}

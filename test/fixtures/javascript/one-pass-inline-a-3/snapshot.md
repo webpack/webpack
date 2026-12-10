@@ -25,6 +25,13 @@ Program[0,43] sourceType="module"
         right: Literal[39,40] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var e = Math.random();
+console.log(e < 1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

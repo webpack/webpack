@@ -110,6 +110,39 @@ Document[0,1269]
     childNodes[12]: Text[1261,1262] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+  <desc>Produced by GNUPLOT 5.2 patchlevel 8</desc>
+  <rect width="900" height="600" fill="none"/>
+  <g color="black" fill="none">
+    <path d="m88.5 564h9m777.5 0h-9" stroke="#000"/>
+    <g transform="translate(80.2,567.9)" fill="#000" font-family="Arial" font-size="12" text-anchor="end">
+      <text><tspan font-family="Arial">0</tspan></text>
+    </g>
+  </g>
+  <g color="black" fill="none">
+    <path d="m88.5 473h9m777.5 0h-9" stroke="#000"/>
+    <g transform="translate(80.2,476.9)" fill="#000" font-family="Arial" font-size="12" text-anchor="end">
+      <text><tspan font-family="Arial">5000</tspan></text>
+    </g>
+  </g>
+  <g color="black" fill="none">
+    <path d="m88.5 382h9m777.5 0h-9" stroke="#000"/>
+    <g transform="translate(80.2,385.9)" fill="#000" font-family="Arial" font-size="12" text-anchor="end">
+      <text><tspan font-family="Arial">10000</tspan></text>
+    </g>
+  </g>
+  <g color="black" fill="none">
+    <path d="m88.5 291h9m777.5 0h-9" stroke="#000"/>
+    <g transform="translate(80.2,294.9)" fill="#000" font-family="Arial" font-size="12" text-anchor="end">
+      <text><tspan font-family="Arial">15000</tspan></text>
+    </g>
+  </g>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -147,4 +180,37 @@ Document[0,1269]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><desc>Produced by GNUPLOT 5.2 patchlevel 8</desc><path fill="none" d="M0 0h900v600H0"/><g fill="none" color="black"><path d="m88.5 564h9m777.5 0h-9" stroke="#000"/><g fill="#000" font-family="Arial" font-size="12" text-anchor="end" transform="translate(80.2,567.9)"><text><tspan font-family="Arial">0</tspan></text></g></g><g fill="none" color="black"><path d="m88.5 473h9m777.5 0h-9" stroke="#000"/><g fill="#000" font-family="Arial" font-size="12" text-anchor="end" transform="translate(80.2,476.9)"><text><tspan font-family="Arial">5000</tspan></text></g></g><g fill="none" color="black"><path d="m88.5 382h9m777.5 0h-9" stroke="#000"/><g fill="#000" font-family="Arial" font-size="12" text-anchor="end" transform="translate(80.2,385.9)"><text><tspan font-family="Arial">10000</tspan></text></g></g><g fill="none" color="black"><path d="m88.5 291h9m777.5 0h-9" stroke="#000"/><g fill="#000" font-family="Arial" font-size="12" text-anchor="end" transform="translate(80.2,294.9)"><text><tspan font-family="Arial">15000</tspan></text></g></g></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+  <desc>Produced by GNUPLOT 5.2 patchlevel 8</desc>
+  <rect width="900" height="600" fill="none"/>
+  <g color="black" fill="none">
+    <path d="m88.5 564h9m777.5 0h-9" stroke="#000"/>
+    <g transform="translate(80.2,567.9)" fill="#000" font-family="Arial" font-size="12" text-anchor="end">
+      <text><tspan font-family="Arial">0</tspan></text>
+    </g>
+  </g>
+  <g color="black" fill="none">
+    <path d="m88.5 473h9m777.5 0h-9" stroke="#000"/>
+    <g transform="translate(80.2,476.9)" fill="#000" font-family="Arial" font-size="12" text-anchor="end">
+      <text><tspan font-family="Arial">5000</tspan></text>
+    </g>
+  </g>
+  <g color="black" fill="none">
+    <path d="m88.5 382h9m777.5 0h-9" stroke="#000"/>
+    <g transform="translate(80.2,385.9)" fill="#000" font-family="Arial" font-size="12" text-anchor="end">
+      <text><tspan font-family="Arial">10000</tspan></text>
+    </g>
+  </g>
+  <g color="black" fill="none">
+    <path d="m88.5 291h9m777.5 0h-9" stroke="#000"/>
+    <g transform="translate(80.2,294.9)" fill="#000" font-family="Arial" font-size="12" text-anchor="end">
+      <text><tspan font-family="Arial">15000</tspan></text>
+    </g>
+  </g>
+</svg>
 ```

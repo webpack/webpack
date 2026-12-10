@@ -35,6 +35,17 @@ Document[0,370]
     childNodes[8]: Text[362,363] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8"?><svg viewBox="-100 -50 300 150" xmlns="http://www.w3.org/2000/svg">
+ <path d="m0 0a100 50 0 0 0 100 50" fill="none" stroke="#000"/>
+ <path d="m0 0a100 50 0 0  0100 50" fill="none" stroke="green"/>
+ <path d="m0 0a100 50 0 00  100 50" fill="none" stroke="blue"/>
+ <path d="m0 0a100 50 0   00100 50" fill="none" stroke="red"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -50,4 +61,15 @@ Document[0,370]
 
 ```
 <svg viewBox="-100 -50 300 150" xmlns="http://www.w3.org/2000/svg"><path d="m0 0a100 50 0 00100 50" fill="none" stroke="#000"/><path d="m0 0a100 50 0 00100 50" fill="none" stroke="green"/><path d="m0 0a100 50 0 00100 50" fill="none" stroke="blue"/><path d="m0 0a100 50 0 00100 50" fill="none" stroke="red"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg viewBox="-100 -50 300 150" xmlns="http://www.w3.org/2000/svg">
+ <path d="m0 0a100 50 0 0 0 100 50" fill="none" stroke="#000"/>
+ <path d="m0 0a100 50 0 0  0100 50" fill="none" stroke="green"/>
+ <path d="m0 0a100 50 0 00  100 50" fill="none" stroke="blue"/>
+ <path d="m0 0a100 50 0   00100 50" fill="none" stroke="red"/>
+</svg>
 ```

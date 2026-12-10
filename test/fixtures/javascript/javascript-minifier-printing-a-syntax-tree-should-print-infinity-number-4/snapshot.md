@@ -64,6 +64,26 @@ Program[0,180] sourceType="module"
               property: Identifier[174,178] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+Infinity``;
+} catch (e) {
+console.log(e.name);
+}
+try {
+class A extends Infinity {}
+} catch (e) {
+console.log(e.name);
+}
+try {
+(class extends Number.POSITIVE_INFINITY {});
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

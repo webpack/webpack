@@ -23,7 +23,21 @@ Stylesheet[0,55]
         value[8]: Ident[49,53] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: radial-gradient(ellipse 50% 50%,red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{background:radial-gradient(ellipse 50% 50%,red,blue)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 60"]}}: code
 
 ```
 a{background:radial-gradient(ellipse 50% 50%,red,blue)}

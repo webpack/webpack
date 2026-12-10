@@ -26,6 +26,13 @@ Program[0,24] sourceType="module"
         expressions: Identifier[20,21] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+`${a}${b.c}`;
+tag`${d}`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

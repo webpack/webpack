@@ -26,6 +26,17 @@ Program[0,50] sourceType="module"
             property: Identifier[43,47] name="call"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+var b = function() {
+return a;
+};
+b.call();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

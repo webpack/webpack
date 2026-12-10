@@ -12,7 +12,7 @@ Program[0,6] sourceType="script"
     expression: Literal[0,4] value="9" raw="\"\\9\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid escape sequence (1:2)

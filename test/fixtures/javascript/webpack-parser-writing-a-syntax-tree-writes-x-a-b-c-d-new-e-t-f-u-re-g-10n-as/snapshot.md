@@ -30,6 +30,12 @@ Program[0,49] sourceType="module"
           arguments[2]: Literal[44,47] value=10n raw="10n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a ? b?.c(...d) : new E(`t${f}u`, /re/g, 10n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

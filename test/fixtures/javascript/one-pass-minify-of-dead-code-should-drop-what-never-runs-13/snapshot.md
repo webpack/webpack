@@ -18,6 +18,17 @@ Program[0,37] sourceType="module"
             id: Identifier[30,31] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (a()) {
+default:
+{
+let y;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

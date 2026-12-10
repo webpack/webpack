@@ -26,3 +26,10 @@ Stylesheet[15,94]
     prelude[14]: Ident[80,91] value="first-child"
     prelude[15]: Whitespace[91,92] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:first-child, a:first-child, a:first-child {
+}
+```

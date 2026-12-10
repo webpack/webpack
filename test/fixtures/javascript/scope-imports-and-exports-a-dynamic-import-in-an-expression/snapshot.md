@@ -19,6 +19,12 @@ Program[0,25] sourceType="module"
         body: Identifier[22,23] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import("m").then(x => x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

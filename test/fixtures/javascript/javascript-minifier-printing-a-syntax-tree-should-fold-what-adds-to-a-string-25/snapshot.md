@@ -23,6 +23,14 @@ Program[0,34] sourceType="module"
             right: ArrayExpression[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ `${b}` + [] ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

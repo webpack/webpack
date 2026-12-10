@@ -16,3 +16,10 @@ Stylesheet[0,12]
     prelude[4]: Function[4,10] name="not" name[4,7]
       value: Ident[8,9] value="x"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a b:not(x) {
+}
+```

@@ -17,6 +17,12 @@ Program[0,22] sourceType="module"
           value: Literal[17,18] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = {foo: 1};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

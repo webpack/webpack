@@ -27,6 +27,19 @@ Program[0,73] sourceType="module"
         key: PrivateIdentifier[68,70] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class B {
+meth() {
+class A {
+#x=this.#y;
+}
+}
+#y;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

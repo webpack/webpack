@@ -47,6 +47,19 @@ Program[0,122] sourceType="module"
         callee: Identifier[116,117] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+const o = {x: 1, f: function() {
+this.x = 2;
+}};
+(o?.f)();
+return o.x;
+}
+console.log(f());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

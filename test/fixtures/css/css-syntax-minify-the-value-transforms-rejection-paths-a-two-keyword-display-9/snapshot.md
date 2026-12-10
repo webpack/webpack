@@ -16,6 +16,14 @@ Stylesheet[0,23]
       value[2]: Ident[17,22] value="table"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: inline table;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

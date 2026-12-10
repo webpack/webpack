@@ -30,6 +30,12 @@ Document[0,0]
 warning[15,16]:missing-whitespace-between-attributes warning[42,43]:missing-whitespace-between-attributes warning[0,55]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<li class="row"{% for x in y %} data-x="1"{% endfor %}>a</li>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

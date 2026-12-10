@@ -20,6 +20,12 @@ Program[0,29] sourceType="module"
         right: Literal[27,29] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = [ 1 ? null : null ] + "";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

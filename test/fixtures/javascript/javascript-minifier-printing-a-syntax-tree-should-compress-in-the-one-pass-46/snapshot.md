@@ -41,6 +41,15 @@ Program[0,84] sourceType="module"
             expressions[1]: Identifier[79,80] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var x = 1, y = 2;
+var u = x || y, v = x ? y : 1, w = !x, q = (x, y);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

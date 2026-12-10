@@ -70,6 +70,24 @@ Stylesheet[0,211]
       value: Hash[206,210] value="ff0" id name[207,210]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a::-moz-placeholder,.b::-moz-placeholder {
+opacity: 1;
+}.c::-moz-placeholder,.d::-moz-placeholder {
+opacity: 0;
+}.a::placeholder {
+color: red;
+}.b::placeholder {
+color: #00f;
+}.c::placeholder {
+color: #0f0;
+}.d::placeholder {
+color: #ff0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,13 @@ Program[0,38] sourceType="module"
           arguments: Literal[35,36] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+window.Array = f;
+x = [ Array(1, 2), Array(0) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

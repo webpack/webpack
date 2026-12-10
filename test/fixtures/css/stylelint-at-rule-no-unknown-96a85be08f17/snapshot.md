@@ -16,6 +16,16 @@ Stylesheet[0,39]
         value: Ident[31,35] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page {
+@top-center {
+content: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,15 @@ Program[0,77] sourceType="module"
       body: ClassBody[72,74]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Eval {}
+class evaluate {}
+(class _arguments {});
+(class argumentz {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,12 @@ Document[0,0]
 warning[9,10]:unexpected-null-character warning[17,18]:unexpected-null-character warning[0,21]:expected-doctype-but-got-start-tag warning[21,21]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<div a=\"x\u0000y\" b='x\u0000y'></div>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,7 +23,23 @@ Stylesheet[0,46]
         value: Ident[39,42] value="--z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+z-index: 1000;
+}.b {
+z-index: var(--z);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{z-index:1000}.b{z-index:var(--z)}
+```
+
+## prints {"mode":"minify","transforms":{"rebaseZIndex":true}}: code
 
 ```
 .a{z-index:1000}.b{z-index:var(--z)}

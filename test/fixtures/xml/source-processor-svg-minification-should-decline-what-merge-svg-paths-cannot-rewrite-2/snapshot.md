@@ -42,7 +42,7 @@ Document[0,565]
       attributes[8]: Attribute[546,557] name="fill" value="none" name[546,550] value[552,556]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L10 0" stroke="red" stroke-width="1" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/><path d="M20 0L30 0" stroke="red" stroke-width="1" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/><path d="M0.1 5L10 5" stroke="red" stroke-width="1" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/></svg>

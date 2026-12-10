@@ -24,6 +24,14 @@ Program[0,18] sourceType="module"
       right: Identifier[16,17] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a == b;
+c() != d;
+a() < b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

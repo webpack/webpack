@@ -19,6 +19,12 @@ Stylesheet[0,53]
     prelude[1]: Url[42,52] value="a.css" value[46,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import "a.css";@import 'b.css';@import url(a.css);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

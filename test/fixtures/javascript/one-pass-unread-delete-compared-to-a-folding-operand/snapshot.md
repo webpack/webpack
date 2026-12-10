@@ -39,6 +39,19 @@ Program[0,172] sourceType="module"
       arguments: Identifier[163,169] name="picked"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var picked = function(key) {
+switch (key) {
+case delete (0, "unused") < ("text" && Infinity):
+return "matched";
+}
+return "missed";
+}(true);
+console.log(picked);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

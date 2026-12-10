@@ -26,6 +26,14 @@ Program[0,46] sourceType="module"
         arguments: Literal[41,45] value="12" raw="\"12\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var g = globalThis;
+g.parseInt = f;
+x = parseInt("12");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

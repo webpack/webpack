@@ -19,6 +19,14 @@ Stylesheet[0,42]
         value: Ident[30,38] value="--margin"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: var(--margin) var(--margin);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,15 @@ Stylesheet[0,8]
 warning[6,7]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: "x
+;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

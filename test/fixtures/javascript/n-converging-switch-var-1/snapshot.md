@@ -93,6 +93,37 @@ Program[0,437] sourceType="module"
       arguments[4]: Identifier[433,434] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function f(v) {
+log.push(v);
+return v;
+}
+switch (f(1)) {
+default:
+var b;
+}
+switch (f(2)) {
+case 1:
+default:
+f(3);
+var c;
+f(4);
+}
+if (log.length) switch (f(5)) {
+default:
+f(6);
+var d;
+}
+if (log.length) switch (f(7)) {
+default:
+var e;
+}
+console.log(log.join(), b, c, d, e);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

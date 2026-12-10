@@ -21,6 +21,14 @@ Stylesheet[0,37]
         value[6]: Number[33,35] value=0.5 value[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color(prophoto-rgb .5 .5 .5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

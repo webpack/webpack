@@ -20,6 +20,14 @@ Stylesheet[0,55]
         value: String[42,51] value="bar.css" value[43,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url("foo.css"), url('bar.css');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

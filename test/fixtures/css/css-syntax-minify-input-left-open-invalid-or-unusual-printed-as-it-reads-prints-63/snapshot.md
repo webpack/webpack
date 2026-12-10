@@ -22,7 +22,21 @@ Stylesheet[0,23]
       value[8]: Ident[18,22] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+inset: au to 0 0 auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{inset:au to 0 0 auto}
+```
+
+## prints {"environment":{"browsers":["ie 9"]},"mode":"minify"}: code
 
 ```
 a{inset:au to 0 0 auto}

@@ -15,3 +15,12 @@ Stylesheet[0,15]
       prelude[0]: Hash[4,10] value="ABABA" id name[5,10]
       prelude[1]: Whitespace[10,11] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+#ABABA {
+}
+}
+```

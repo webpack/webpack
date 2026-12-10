@@ -16,6 +16,14 @@ Stylesheet[0,21]
       value[2]: Number[12,20] value=-1234567 integer value[12,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+123456-1234567;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

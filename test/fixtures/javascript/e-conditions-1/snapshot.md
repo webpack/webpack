@@ -37,6 +37,14 @@ Program[0,63] sourceType="module"
           expressions[2]: Identifier[59,60] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? d : (b, c, d);
+a ? (b, c, d) : d;
+x = a ? c : (b, e, c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

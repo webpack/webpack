@@ -14,6 +14,14 @@ Stylesheet[0,25]
       value: Number[20,24] value=-1.5 value[20,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+stroke-dashoffset: -1.5;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

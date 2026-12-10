@@ -34,7 +34,7 @@ Program[0,289] sourceType="script"
       arguments[1]: Literal[285,286] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding eval in strict mode (6:28)

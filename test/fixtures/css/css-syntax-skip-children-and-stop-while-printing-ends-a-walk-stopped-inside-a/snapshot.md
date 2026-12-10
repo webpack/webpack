@@ -23,6 +23,49 @@ Stylesheet[0,81294]
       value: Number[81292,81293] value=1 integer value[81292,81293]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 95701, sha256 9ba1cc282aae556a
+@media screen {
+.c0>d0:hover {
+color: #ff0000;
+margin: 1px;
+}
+.c1>d1:hover {
+color: #ff0000;
+margin: 2px;
+}
+.c2>d2:hover {
+color: #ff0000;
+margin: 3px;
+}
+.c3>d3:hover {
+color: #ff0000;
+margin: 4px;
+}
+
+…
+000;
+margin: 1797px;
+}
+.c1797>d1797:hover {
+color: #ff0000;
+margin: 1798px;
+}
+.c1798>d1798:hover {
+color: #ff0000;
+margin: 1799px;
+}
+.c1799>d1799:hover {
+color: #ff0000;
+margin: 1800px;
+}
+}a {
+z: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

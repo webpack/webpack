@@ -17,3 +17,10 @@ Stylesheet[0,44]
       value[3]: Ident[22,40] value="picture-in-picture"
     prelude[2]: Whitespace[41,42] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (display-mode: picture-in-picture) {
+}
+```

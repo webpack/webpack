@@ -17,6 +17,14 @@ Stylesheet[0,31]
       value[2]: Dimension[20,28] name="px" value=3.1234 name[26,28] value[20,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+myprop: 6.123px 3.1234px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

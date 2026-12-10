@@ -39,6 +39,20 @@ Program[0,151] sourceType="module"
                     arguments: ObjectExpression[136,138]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = console.log;
+var outer = function(unused) {
+{
+var inner = function() {
+log("first");
+return log("second");
+}({});
+}
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

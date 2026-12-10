@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[15,23]:unexpected-start-tag-implies-table-voodoo warning[23,32]:unexpected-end-tag-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<option><table><option></option></table></option>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

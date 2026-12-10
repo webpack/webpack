@@ -24,6 +24,12 @@ Document[0,0]
 warning[51,51]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><select><optgroup><option></option></optgroup><optgroup></optgroup></select>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

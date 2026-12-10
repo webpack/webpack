@@ -18,7 +18,7 @@ Program[0,13] sourceType="module"
 warning[1,12]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /[\q{z}-a]/: Unterminated character class (1:1)

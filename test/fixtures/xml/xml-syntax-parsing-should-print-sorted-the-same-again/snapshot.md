@@ -21,7 +21,7 @@ Document[0,140]
       attributes: Attribute[127,132] name="z" value="3" name[127,128] value[130,131]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:test"><g z="1" Z="2" class="b a" x:href="#shape"/><path z="3"/></svg>

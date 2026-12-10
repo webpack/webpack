@@ -17,3 +17,10 @@ Stylesheet[0,24]
       value[3]: Dimension[15,20] name="px" value=800 integer name[18,20] value[15,18]
     prelude[2]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (width: 800px) {
+}
+```

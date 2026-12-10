@@ -19,6 +19,15 @@ Program[0,18] sourceType="module"
     expression: Literal[13,16] raw="/2/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a: {
+b: 1;
+}
+/2/;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

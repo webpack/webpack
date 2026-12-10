@@ -22,6 +22,70 @@ Stylesheet[0,100974]
           value: Ident[100967,100971] value="teal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 137000, sha256 a3e9662afe830676
+@layer outer {
+.f0 {
+color: red;
+}
+.f1 {
+color: red;
+}
+.f2 {
+color: red;
+}
+.f3 {
+color: red;
+}
+.f4 {
+color: red;
+}
+.f5 {
+color: red;
+}
+.f6 {
+color: red;
+}
+.f7 {
+color: red;
+}
+.f8 {
+color: red;
+}
+.f9 {
+…
+olor: red;
+}
+.f5996 {
+color: red;
+}
+.f5997 {
+color: red;
+}
+.f5998 {
+color: red;
+}
+.f5999 {
+color: red;
+}
+@layer a {
+.p {
+color: teal;
+}
+}
+.mid {
+margin: 0;
+}
+@layer a {
+.q:not(.r) {
+color: teal;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

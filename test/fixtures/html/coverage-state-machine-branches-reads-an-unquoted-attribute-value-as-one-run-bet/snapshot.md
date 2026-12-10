@@ -27,6 +27,12 @@ Document[0,0]
 warning[6,7]:unexpected-character-in-unquoted-attribute-value warning[8,9]:unexpected-character-in-unquoted-attribute-value warning[10,11]:unexpected-character-in-unquoted-attribute-value warning[12,13]:unexpected-character-in-unquoted-attribute-value warning[14,15]:unexpected-character-in-unquoted-attribute-value warning[16,17]:unexpected-null-character warning[48,49]:unexpected-character-in-unquoted-attribute-value warning[0,50]:expected-doctype-but-got-start-tag warning[50,50]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<a b=x\"y'z<w=v`u\u0000t&amp;é c=1\td=2\ne=3\ff=4\rg=&h i=`></a>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

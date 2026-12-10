@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,10]:unexpected-start-tag-implies-table-voodoo warning[10,16]:unexpected-form-in-table warning[16,23]:unexpected-end-tag-implies-table-voodoo warning[16,23]:unexpected-end-tag warning[23,27]:unexpected-end-tag-implies-table-voodoo
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <table><p><form></form></p></table>

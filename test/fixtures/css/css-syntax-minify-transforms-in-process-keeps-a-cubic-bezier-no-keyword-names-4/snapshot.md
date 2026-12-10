@@ -21,6 +21,14 @@ Stylesheet[0,55]
         value[6]: Number[51,53] value=0.4 value[51,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-timing-function: cubic-bezier(.1,.2,.3,.4);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

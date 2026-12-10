@@ -16,3 +16,10 @@ Stylesheet[0,21]
       value[2]: Whitespace[12,13] value=" "
       value[3]: String[13,18] value="foo" value[14,17]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo: 'foo') {
+}
+```

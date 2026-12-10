@@ -20,12 +20,6 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-end-tag warning[0,7]:unexpected-end-tag-before-html
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-X
-```
-
 ## parses {"options":{"fragmentContext":"svg path"}}: tree
 
 ```
@@ -38,4 +32,10 @@ Document[0,0]
 
 ```
 warning[0,7]:unexpected-end-tag
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+X
 ```

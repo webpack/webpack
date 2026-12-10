@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[23,24]:expected-eof-but-got-char
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>a</p>z</html><!--c-->
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

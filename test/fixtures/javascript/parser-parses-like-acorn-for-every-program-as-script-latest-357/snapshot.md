@@ -22,6 +22,12 @@ Program[0,19] sourceType="module"
           expressions: Identifier[14,15] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = `${a}${`${b}`}`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

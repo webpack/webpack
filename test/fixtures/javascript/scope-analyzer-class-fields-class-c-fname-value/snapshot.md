@@ -16,6 +16,14 @@ Program[0,27] sourceType="module"
         value: Identifier[20,25] name="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+[fname]=value;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

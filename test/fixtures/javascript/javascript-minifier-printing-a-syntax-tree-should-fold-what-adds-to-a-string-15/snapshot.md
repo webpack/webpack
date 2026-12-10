@@ -23,6 +23,14 @@ Program[0,34] sourceType="module"
             right: Literal[30,32] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ [ 1, , 2 ] + "" ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

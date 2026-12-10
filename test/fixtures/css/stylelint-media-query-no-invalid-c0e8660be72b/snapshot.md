@@ -18,3 +18,10 @@ Stylesheet[0,20]
       value[4]: Number[15,16] value=0 integer value[15,16]
     prelude[2]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (grid < 0) {
+}
+```

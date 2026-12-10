@@ -19,6 +19,17 @@ Program[0,39] sourceType="module"
             init: Identifier[33,34] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (a) {
+case 1:
+{
+using x = y;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

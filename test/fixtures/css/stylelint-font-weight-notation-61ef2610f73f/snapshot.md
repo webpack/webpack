@@ -16,6 +16,14 @@ Stylesheet[0,39]
       value[2]: Number[33,36] value=700 integer value[33,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-weight: normal 700;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

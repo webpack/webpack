@@ -20,7 +20,7 @@ Program[0,15] sourceType="module"
 warning[0,8]:invalid-escaped-reserved-word
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Escape sequence in keyword var (1:0)

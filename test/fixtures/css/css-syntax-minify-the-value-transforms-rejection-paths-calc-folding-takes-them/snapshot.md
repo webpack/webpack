@@ -19,6 +19,14 @@ Stylesheet[0,30]
         value[4]: Dimension[25,28] name="px" value=5 integer name[26,28] value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-left: calc(0px - 5px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

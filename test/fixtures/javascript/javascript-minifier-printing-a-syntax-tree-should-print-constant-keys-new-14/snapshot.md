@@ -36,6 +36,22 @@ Program[0,61] sourceType="module"
                 argument: Identifier[58,59] name="D"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export class C {
+#a() {}
+m() {
+class D {
+f(o) {
+return o.#a;
+}
+}
+return D;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,7 +20,21 @@ Program[0,29] sourceType="module"
             right: Identifier[26,27] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ "" + b ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(b,c){return[""+b]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 function f(b,c){return[""+b]}

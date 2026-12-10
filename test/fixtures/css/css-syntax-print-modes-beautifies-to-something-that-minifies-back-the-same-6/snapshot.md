@@ -25,6 +25,16 @@ Stylesheet[0,47]
       value: String[41,44] value="y" value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+--x: 1px /*!k*/ 2px;
+}.b {
+content: 'y';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

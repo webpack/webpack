@@ -18,6 +18,15 @@ Stylesheet[0,48]
       value: Number[46,47] value=0 integer value[46,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin: url(a\"b)";color:red}.b{x:1;y:";
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

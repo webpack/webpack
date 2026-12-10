@@ -22,7 +22,7 @@ Document[0,175]
     childNodes[3]: Element[162,169] name="defs" selfClosing name[163,167] content[169,169] startTag[162,169]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><symbol id="z"/><metadata><link xmlns="http://www.w3.org/1999/xhtml" rel="help" href="a.html"/></metadata><symbol id="a"/><defs/></svg>

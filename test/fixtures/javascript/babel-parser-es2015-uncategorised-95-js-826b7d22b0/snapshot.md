@@ -20,6 +20,12 @@ Program[0,56] sourceType="module"
     source: Literal[48,56] value="crypto" raw="\"crypto\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import crypto, { decrypt, encrypt as enc } from "crypto";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

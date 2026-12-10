@@ -58,7 +58,22 @@ Program[0,128] sourceType="module"
         arguments: Literal[124,125] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return [ [ `${a}<`, "/script>" ].join(""), [ `${a}<`, "!--" ].join(""), [ `${a}-`, "->" ].join(""), `${a}-b` ];
+}
+console.log(f(1));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(a){return[[`${a}<`,"/script>"].join(""),[`${a}<`,"!--"].join(""),[`${a}-`,"->"].join(""),`${a}-b`]}console.log(f(1));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(a){return[[`${a}<`,"/script>"].join(""),[`${a}<`,"!--"].join(""),[`${a}-`,"->"].join(""),`${a}-b`]}console.log(f(1));

@@ -13,7 +13,7 @@ Stylesheet[0,32]
     prelude[1]: Ident[14,32] value="--Purr-piratePlant"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @custom-media --Purr-piratePlant;

@@ -26,6 +26,14 @@ Stylesheet[0,52]
       value[5]: Ident[50,51] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: .2s cubic-bezier(.38,0,.24,1)forwards x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

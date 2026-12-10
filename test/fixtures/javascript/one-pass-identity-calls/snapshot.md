@@ -134,6 +134,29 @@ Program[0,645] sourceType="module"
               property: Identifier[636,640] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const id = x => x;
+var o = {m: function() {
+return this === o;
+}};
+var count = 0;
+function side() {
+count++;
+return count;
+}
+console.log(id(side()), id(), id(undefined), id(count, 1), [ id(o) ][0] === o);
+console.log(id(o.m)(), id(side)(), id(o["m"])());
+const named = id(function() {});
+console.log(named.name, id(count) + 1, id(() => 2)(), typeof id(function() {}));
+try {
+id()();
+} catch (error) {
+console.log(error.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

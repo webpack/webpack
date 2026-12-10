@@ -34,6 +34,18 @@ Stylesheet[0,45]
       value[4]: Ident[40,44] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex: 1 1 0%;
+}b {
+flex: 1 1 0px;
+}c {
+flex: 0 0 auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -44,4 +56,10 @@ a{flex:1}b{flex:0px}c{flex:none}
 
 ```
 a{flex:1 1 0%}b{flex:1 1 0px}c{flex:none}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 140"]}}: code
+
+```
+a{flex:1}b{flex:0px}c{flex:none}
 ```

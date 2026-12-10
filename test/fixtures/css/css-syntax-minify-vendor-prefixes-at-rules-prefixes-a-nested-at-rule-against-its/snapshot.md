@@ -20,6 +20,18 @@ Stylesheet[0,42]
           value: Number[38,39] value=1 integer value[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+@keyframes s {
+to {
+opacity: 1;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

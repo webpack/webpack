@@ -17,7 +17,22 @@ Stylesheet[0,33]
       value: Ident[31,32] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-area: a;
+grid-column-end: b;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{grid-area:a/a/a/b}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .a{grid-area:a/a/a/b}

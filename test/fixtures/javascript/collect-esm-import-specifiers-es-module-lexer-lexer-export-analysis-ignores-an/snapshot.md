@@ -19,6 +19,13 @@ Program[0,47] sourceType="module"
       exported: Identifier[40,44] name="next"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { next } from "./next";
+export { next };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

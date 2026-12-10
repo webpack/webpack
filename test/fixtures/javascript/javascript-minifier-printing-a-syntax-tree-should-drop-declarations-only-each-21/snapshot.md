@@ -37,6 +37,24 @@ Program[0,70] sourceType="module"
               arguments: Identifier[64,65] name="A"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+class A {
+m() {
+class B {
+n() {
+return A;
+}
+}
+return new B;
+}
+}
+g(A);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

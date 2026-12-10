@@ -238,6 +238,69 @@ Program[0,1117] sourceType="module"
               arguments[1]: Identifier[1109,1110] name="u"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function tick() {
+console.log("tick");
+}
+function run(name, fn) {
+try {
+fn();
+} catch (e) {
+console.log(name, e.name);
+}
+}
+run("write", function() {
+x = 1;
+tick();
+console.log(x, x);
+let x;
+});
+run("read", function() {
+tick();
+console.log(y, y);
+let y = 2;
+y = 3;
+console.log(y, y);
+});
+run("update", function() {
+z++;
+tick();
+console.log(z, z);
+let z = 0;
+});
+run("closure", function() {
+function g() {
+return w;
+}
+tick();
+console.log(g());
+let w = 1;
+w = 2;
+console.log(w, w);
+});
+run("init", function() {
+let v = (tick(), v);
+console.log(v, v);
+});
+run("const", function() {
+tick();
+console.log(c, c);
+const c = "c";
+console.log(c, c);
+});
+run("after", function() {
+tick();
+let u;
+u = 1;
+tick();
+console.log(u, u);
+u = 2;
+console.log(u, u);
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,7 +27,23 @@ Stylesheet[0,67]
             value[4]: Percentage[61,63] value=0 integer value[61,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+transform: translateX(calc(1rem - 0%));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(display:grid){.a{transform:translate(1rem)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(display:grid){.a{transform:translate(1rem)}}

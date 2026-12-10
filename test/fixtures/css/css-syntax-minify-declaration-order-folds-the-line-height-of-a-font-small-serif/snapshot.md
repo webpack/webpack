@@ -18,7 +18,22 @@ Stylesheet[0,38]
       value: Ident[31,37] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: small serif;
+line-height: normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:small serif}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:small serif}

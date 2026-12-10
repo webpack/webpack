@@ -31,6 +31,19 @@ Document[0,0]
       childNodes[2]: Text[157,174] value="\n\n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><body>
+	<table>
+		<caption><template>in-caption</template></caption>
+		<tr><td><template><p>in-cell</p></template></td></tr>
+	</table>
+
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

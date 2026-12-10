@@ -35,6 +35,14 @@ Program[0,53] sourceType="module"
                 argument: Literal[50,51] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ x === y ? !0 : y === g ? (g(), !0) : !1 ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

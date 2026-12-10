@@ -22,17 +22,17 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<pre><!-- c -->
+x</pre>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <pre>
 
-x</pre>
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-<pre><!-- c -->
 x</pre>
 ```

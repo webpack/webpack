@@ -12,7 +12,7 @@ Program[0,24] sourceType="script"
     expression: Literal[0,24] value="A\u000089 0\u0001\nÿ" raw="'\\101\\08\\9\\400\\1\\12\\377'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (1:1)

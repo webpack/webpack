@@ -18,7 +18,7 @@ Program[0,28] sourceType="module"
 warning[1,27]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /\p{ID_Compat_Math_Start}/: Invalid property name (1:1)

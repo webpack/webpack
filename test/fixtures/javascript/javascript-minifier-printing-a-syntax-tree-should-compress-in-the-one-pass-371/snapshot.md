@@ -24,6 +24,18 @@ Program[0,35] sourceType="module"
                 callee: Identifier[30,31] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+try {
+g();
+} catch (r) {
+h();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

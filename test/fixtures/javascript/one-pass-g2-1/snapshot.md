@@ -54,6 +54,20 @@ Program[0,186] sourceType="module"
                 body: BlockStatement[178,180]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(body) {
+if (a) return {body: body};
+if (b) return {body: body};
+if (c) return {body: body};
+}
+function g(body) {
+if (a) return {body: body};
+if (b) return {body() {}};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

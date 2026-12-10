@@ -27,6 +27,16 @@ Program[0,65] sourceType="module"
     expression: Identifier[62,64] name="ns"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import a, { b as c } from "m";
+import * as ns from "n";
+a;
+c;
+ns;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

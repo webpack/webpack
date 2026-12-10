@@ -16,6 +16,14 @@ Stylesheet[0,29]
           value: Ident[23,26] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: grayscale(var(--x));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

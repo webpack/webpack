@@ -29,6 +29,17 @@ Program[0,47] sourceType="module"
         property: Identifier[44,45] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class K {
+m() {}
+}
+o.a;
+new RegExp;
+null?.b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

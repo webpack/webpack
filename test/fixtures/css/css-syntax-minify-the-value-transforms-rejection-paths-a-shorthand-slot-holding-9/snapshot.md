@@ -16,6 +16,14 @@ Stylesheet[0,24]
       value[2]: Ident[17,23] value="scroll"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: red scroll;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

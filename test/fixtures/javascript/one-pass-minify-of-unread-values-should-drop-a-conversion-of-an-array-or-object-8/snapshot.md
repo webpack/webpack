@@ -16,7 +16,19 @@ Program[0,14] sourceType="module"
           value: Identifier[12,13] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
++{__proto__: p};
+```
+
 ## prints {"mode":"minify"}: code
+
+```
++{__proto__:p};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 +{__proto__:p};

@@ -34,6 +34,14 @@ Program[0,79] sourceType="module"
     body: BlockStatement[77,79]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (var i = (a in b); i; ) {}
+for (const k of (a, b)) ;
+for ((x = 1 in o); ;) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

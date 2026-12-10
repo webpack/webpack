@@ -22,12 +22,6 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[4,8]:unexpected-start-tag-ignored
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<b>xy</b>z
-```
-
 ## parses {"options":{"fragmentContext":"tr"}}: tree
 
 ```
@@ -42,4 +36,10 @@ Document[0,0]
 
 ```
 warning[0,3]:unexpected-start-tag-implies-table-voodoo warning[3,4]:unexpected-character-implies-table-voodoo warning[4,8]:unexpected-start-tag warning[8,9]:unexpected-character-implies-table-voodoo warning[9,13]:unexpected-end-tag-implies-table-voodoo warning[13,14]:unexpected-character-implies-table-voodoo
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<b>xy</b>z
 ```

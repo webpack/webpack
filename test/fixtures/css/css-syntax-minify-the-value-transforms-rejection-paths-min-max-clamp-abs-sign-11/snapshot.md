@@ -17,6 +17,14 @@ Stylesheet[0,20]
         value[2]: Dimension[13,18] name="px" value=500 integer name[16,18] value[13,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: min(100%,500px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,3 +22,12 @@ Stylesheet[0,40]
       prelude[2]: Ident[31,35] value="list"
       prelude[3]: Whitespace[35,36] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: 700px) {
+ul.list {
+}
+}
+```

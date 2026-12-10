@@ -132,6 +132,48 @@ Stylesheet[211,861]
         value: Number[855,856] value=0 integer value[855,856]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+> .child {
+top: 0;
+}
+}.b {
++ .next {
+top: 1px;
+}
+}.c {
+~ .later {
+top: 2px;
+}
+}.d {
+> .child {
+top: 3px;
+}
+}.e {
+|| .col {
+top: 4px;
+}
+}.f {
+.inside {
+top: 5px;
+}
+}.g, .h {
+> .child {
+top: 6px;
+}
+}.i {
+&> .child {
+top: 7px;
+}
+}.j {
+> .x, + .y, .z {
+left: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

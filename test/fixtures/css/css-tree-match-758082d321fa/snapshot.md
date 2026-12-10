@@ -22,6 +22,15 @@ Stylesheet[0,14]
 warning[12,13]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: foo 'asd
+;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

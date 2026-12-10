@@ -16,7 +16,22 @@ Stylesheet[0,25]
       value: String[18,24] value="var(" value[19,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 1px;
+width: "var(";
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:1px;width:"var("}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{width:1px;width:"var("}

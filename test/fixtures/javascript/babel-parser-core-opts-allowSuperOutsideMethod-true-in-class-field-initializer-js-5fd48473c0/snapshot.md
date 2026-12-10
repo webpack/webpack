@@ -16,7 +16,7 @@ undefined
 error[42,47]:super-not-allowed
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: super() call outside constructor of a subclass (2:13)

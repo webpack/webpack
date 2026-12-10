@@ -17,6 +17,16 @@ Stylesheet[0,24]
         value: Ident[21,22] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes Spin {
+0% {
+a: b;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

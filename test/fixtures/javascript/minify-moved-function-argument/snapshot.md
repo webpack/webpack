@@ -68,6 +68,23 @@ Program[0,272] sourceType="module"
                   elements[1]: Literal[258,261] value="b" raw="\"b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+function assign(target, key, value) {
+target[key] = value;
+}
+function copy(target, source, keys) {
+keys.forEach(function(key) {
+assign(target, key, source[key]);
+});
+return target;
+}
+console.log(copy({}, {a: 1, b: 2}, [ "a", "b" ]));
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

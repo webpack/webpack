@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[21,22]:unexpected-char-in-column-group warning[22,23]:unexpected-char-in-column-group warning[23,24]:unexpected-char-in-column-group warning[24,25]:unexpected-char-in-column-group warning[25,26]:unexpected-char-in-column-group warning[26,26]:eof-in-template
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <body><template><col></template></body>

@@ -13,16 +13,16 @@ Stylesheet[0,10]
     prelude[1]: Ident[8,9] value="x"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-@import x;
-```
-
 ## parses {"entry":"parseARule"}: tree
 
 ```
 AtRule[0,9] name="import" name[1,7]
   prelude[0]: Whitespace[7,8] value=" "
   prelude[1]: Ident[8,9] value="x"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+@import x;
 ```

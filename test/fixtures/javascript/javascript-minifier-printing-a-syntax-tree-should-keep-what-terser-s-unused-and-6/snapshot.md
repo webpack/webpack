@@ -18,7 +18,21 @@ Program[0,27] sourceType="module"
               argument: Literal[21,22] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h(function() {
+return 1;
+}());
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+h(function(){return 1}());
+```
+
+## prints {"mode":"minify","compress":{"inline":0},"mangle":false}: code
 
 ```
 h(function(){return 1}());

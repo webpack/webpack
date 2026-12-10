@@ -32,6 +32,14 @@ Stylesheet[0,49]
       value[7]: Number[46,47] value=0 integer value[46,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: calc(1in + 0in * 2)) 0 calc(0px) 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

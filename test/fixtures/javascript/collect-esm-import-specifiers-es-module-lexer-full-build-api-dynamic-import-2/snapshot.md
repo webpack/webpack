@@ -16,7 +16,7 @@ Program[0,32] sourceType="module"
         expressions: Identifier[20,26] name="locale"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`./locales/${locale}.js`);

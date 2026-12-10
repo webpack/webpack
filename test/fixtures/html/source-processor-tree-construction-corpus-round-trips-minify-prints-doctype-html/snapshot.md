@@ -22,6 +22,13 @@ Document[0,0]
         childNodes: Text[71,96] value="\nx { content:\"</style\" } "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><body><title>X</title><meta name=z><link rel=foo><style>
+x { content:"</style" } </style></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,14 @@ Stylesheet[0,32]
       value: Ident[28,31] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:-webkit-any(.a,.b.c) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,3 +16,10 @@ Stylesheet[0,21]
       value[3]: Ident[7,16] value="w3schools"
     prelude[1]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[href*=w3schools] {
+}
+```

@@ -20,6 +20,14 @@ Stylesheet[0,41]
       value[6]: Dimension[36,40] name="px" value=20 integer name[38,40] value[36,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-position: left 10px top 20px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

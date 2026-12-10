@@ -16,7 +16,7 @@ Program[0,36] sourceType="script"
     body: BlockStatement[33,35]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'foo' has already been declared (2:9)

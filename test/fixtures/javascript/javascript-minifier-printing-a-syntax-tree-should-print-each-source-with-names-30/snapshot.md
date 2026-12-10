@@ -48,6 +48,17 @@ Program[0,105] sourceType="module"
           body: ReturnStatement[97,103]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+c = () => ({});
+d = () => ({}.x);
+e = async x => x;
+g = (...a) => a;
+h = ([a]) => a;
+i = () => {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

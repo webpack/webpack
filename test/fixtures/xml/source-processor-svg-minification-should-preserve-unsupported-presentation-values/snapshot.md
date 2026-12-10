@@ -20,7 +20,7 @@ Document[0,169]
       attributes: Attribute[137,161] name="p:stroke-width" value="0002.00" name[137,151] value[153,160]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:foreign"><custom opacity="+000.50"/><g xmlns="urn:foreign" opacity="+000.50"/><path p:stroke-width="0002.00"/></svg>

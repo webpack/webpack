@@ -41,6 +41,15 @@ Program[0,80] sourceType="module"
         callee: Identifier[75,77] name="fn"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (`${a}` === "a") fn();
+if (1 > 2 || a) fn();
+if (a, 1) fn();
+if (/x/) fn();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

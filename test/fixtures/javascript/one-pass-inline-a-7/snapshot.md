@@ -24,6 +24,14 @@ Program[0,46] sourceType="module"
       arguments[1]: Literal[42,43] value=9 raw="9"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(a, b) {
+console.log(b);
+})(3, 9);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

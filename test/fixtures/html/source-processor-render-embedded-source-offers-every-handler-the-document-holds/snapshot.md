@@ -25,6 +25,12 @@ Document[0,0]
 warning[0,20]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p onclick="f( 1 )">a</p><p onclick="f( 1 )">b</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -35,4 +41,16 @@ warning[0,20]:expected-doctype-but-got-start-tag
 
 ```
 javascript/event-handler:"f( 1 )" javascript/event-handler:"f( 1 )"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<p onclick="f( 1 )">a<p onclick="f( 1 )">b
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p onclick="f( 1 )">a<p onclick="f( 1 )">b
 ```

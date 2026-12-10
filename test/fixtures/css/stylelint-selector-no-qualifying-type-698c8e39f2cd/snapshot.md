@@ -15,3 +15,10 @@ Stylesheet[0,21]
     prelude[2]: Hash[11,17] value="thing" id name[12,17]
     prelude[3]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+div[target]#thing {
+}
+```

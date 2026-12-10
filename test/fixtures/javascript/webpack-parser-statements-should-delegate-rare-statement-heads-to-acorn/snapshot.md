@@ -29,14 +29,14 @@ Program[0,92] sourceType="script"
   body[5]: EmptyStatement[91,92]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: 'with' in strict mode (1:67)
-```
-
 ## parses {"entry":"parse","options":{"ecmaVersion":2019}}: estree
 
 ```
 Program[0,92](body=[DoWhileStatement[0,15](body=EmptyStatement[3,4]() test=Identifier[12,13](name="a")),SwitchStatement[16,39](discriminant=Identifier[24,25](name="b") cases=[SwitchCase[29,37](consequent=[] test=null)]),TryStatement[40,66](block=BlockStatement[44,56](body=[ThrowStatement[46,54](argument=Literal[52,53](value=1 raw="1"))]) handler=CatchClause[57,66](param=null body=BlockStatement[63,66](body=[])) finalizer=null),WithStatement[67,80](object=Identifier[73,74](name="c") body=ExpressionStatement[76,80](expression=CallExpression[76,79](callee=Identifier[76,77](name="d") arguments=[]))),DebuggerStatement[81,90](),EmptyStatement[91,92]()] sourceType="script")
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: 'with' in strict mode (1:67)
 ```

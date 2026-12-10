@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Ident[13,24] value="SUPER-BLOCK"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: SUPER-BLOCK;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

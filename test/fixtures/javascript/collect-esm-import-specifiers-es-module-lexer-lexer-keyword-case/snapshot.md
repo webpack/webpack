@@ -24,6 +24,13 @@ Program[0,30] sourceType="module"
           right: Literal[28,29] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const of = 1;
+console.log(1 + of / 1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

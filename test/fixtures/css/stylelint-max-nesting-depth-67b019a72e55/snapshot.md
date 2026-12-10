@@ -22,6 +22,18 @@ Stylesheet[0,39]
           value: Number[33,34] value=0 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@my_at_rule print {
+b {
+top: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -13,6 +13,12 @@ Document[0,87]
     attributes: Attribute[60,84] name="b" value="😀A&x y" name[60,61] value[63,83]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "x&#9;y"><!ENTITY nested "&e;">]><r b="😀&#65;&amp;&nested;"/>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

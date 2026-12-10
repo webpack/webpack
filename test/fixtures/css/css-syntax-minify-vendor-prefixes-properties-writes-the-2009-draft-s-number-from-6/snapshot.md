@@ -14,7 +14,21 @@ Stylesheet[0,12]
       value: Dimension[7,11] name="px" value=10 integer name[9,11] value[7,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex: 10px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{flex:10px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["android 4.3"]}}: code
 
 ```
 a{flex:10px}

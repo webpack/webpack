@@ -18,7 +18,22 @@ Stylesheet[0,39]
       value[2]: Ident[34,38] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow: hidden;
+overflow: hidden auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{overflow:hidden;overflow:hidden auto}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 80"]}}: code
 
 ```
 a{overflow:hidden;overflow:hidden auto}

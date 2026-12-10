@@ -33,7 +33,22 @@ Program[0,102] sourceType="module"
         property: Identifier[79,99] name="veryLongPropertyName"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return 1;
+}
+console.log({__proto__: {veryLongPropertyName: 7}, a: f()}.veryLongPropertyName);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(){return 1}console.log({__proto__:{veryLongPropertyName:7},a:f()}.veryLongPropertyName);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(){return 1}console.log({__proto__:{veryLongPropertyName:7},a:f()}.veryLongPropertyName);

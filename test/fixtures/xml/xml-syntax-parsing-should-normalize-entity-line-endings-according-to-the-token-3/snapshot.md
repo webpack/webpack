@@ -14,7 +14,7 @@ Document[0,78]
     childNodes[1]: Element[64,71] name="child" selfClosing
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE root [<!ENTITY value "<!--a&#13;b--><child/>">]><root>&value;</root>

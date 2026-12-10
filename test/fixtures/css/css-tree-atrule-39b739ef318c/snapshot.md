@@ -15,3 +15,10 @@ Stylesheet[0,20]
       value[1]: Colon[15,16] value=":"
       value[2]: Number[16,17] value=1 integer value[16,17]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@SuppOrts (flex:1) {
+}
+```

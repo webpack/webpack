@@ -27,6 +27,15 @@ Document[0,268]
     childNodes[4]: Text[260,261] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-9 0 9 9">
+ <line stroke="rgba(255,0,0,0.5)" y1="9" x1="9" transform="scale(1 1) scale(1)"/>
+ <line stroke="rgba(0,0,255,0.5)" y1="9" x1="9"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -40,4 +49,13 @@ Document[0,268]
 
 ```
 <svg viewBox="-9 0 9 9" xmlns="http://www.w3.org/2000/svg"><path d="M9 9 0 0" stroke="rgba(255,0,0,0.5)"/><path d="M9 9 0 0" stroke="rgba(0,0,255,0.5)"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-9 0 9 9">
+ <line stroke="rgba(255,0,0,0.5)" y1="9" x1="9" transform="scale(1 1) scale(1)"/>
+ <line stroke="rgba(0,0,255,0.5)" y1="9" x1="9"/>
+</svg>
 ```

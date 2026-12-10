@@ -18,6 +18,12 @@ Program[0,58] sourceType="module"
       value: Literal[48,54] value="true" raw="\"true\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { default } from "foo.json"with{lazy: "true"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

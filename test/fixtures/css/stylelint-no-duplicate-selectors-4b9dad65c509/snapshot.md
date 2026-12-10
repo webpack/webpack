@@ -28,3 +28,12 @@ Stylesheet[0,50]
     prelude[2]: Ident[39,47] value="textarea"
     prelude[3]: Whitespace[47,48] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input, div {
+}; textarea, section {
+}; textarea {
+}
+```

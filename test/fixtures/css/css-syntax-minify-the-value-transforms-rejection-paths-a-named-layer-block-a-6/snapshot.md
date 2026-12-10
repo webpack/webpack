@@ -42,6 +42,24 @@ Stylesheet[0,65]
         value: Number[62,63] value=0 integer value[62,63]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer a.b {
+.x {
+top: 0;
+}
+}@layer a.b.c {
+.y {
+top: 0;
+}
+}@layer a.b {
+.z {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

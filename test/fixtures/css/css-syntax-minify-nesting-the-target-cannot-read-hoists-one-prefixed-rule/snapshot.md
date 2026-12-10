@@ -18,6 +18,16 @@ Stylesheet[0,22]
         value: Number[19,20] value=0 integer value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+&:fullscreen {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

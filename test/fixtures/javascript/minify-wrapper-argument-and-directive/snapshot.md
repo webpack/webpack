@@ -54,6 +54,21 @@ Program[0,185] sourceType="module"
                 arguments: Literal[174,175] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var target = {};
+(function(exports) {
+exports.add = function(value) {
+return value + 1;
+};
+})(target.math = {});
+(() => {
+"use strict";
+console.log(target.math.add(1));
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,16 @@ Program[0,64] sourceType="module"
                   property: Identifier[50,53] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+foo() {
+new super.bar;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

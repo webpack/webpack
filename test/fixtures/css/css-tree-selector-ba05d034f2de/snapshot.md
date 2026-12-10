@@ -21,6 +21,14 @@ Stylesheet[0,24]
       value: Ident[20,23] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+::test(1 + 2) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

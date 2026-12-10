@@ -15,7 +15,22 @@ Stylesheet[0,41]
       value: Ident[39,40] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+src: url(a.woff);
+font-family: x;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@font-face{src:url(a.woff);font-family:x}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @font-face{src:url(a.woff);font-family:x}

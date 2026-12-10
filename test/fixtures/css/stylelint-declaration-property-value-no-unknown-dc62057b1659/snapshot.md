@@ -24,6 +24,14 @@ Stylesheet[0,36]
         value[8]: Dimension[28,32] name="px" value=15 integer name[30,32] value[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: calc(0.3 * 100vh + 15px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

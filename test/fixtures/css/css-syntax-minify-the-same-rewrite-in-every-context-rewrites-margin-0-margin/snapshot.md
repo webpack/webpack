@@ -19,7 +19,23 @@ Stylesheet[0,52]
       value: Dimension[48,51] name="px" value=3 integer name[49,51] value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin: 0;
+margin-inline-start: 2px;
+margin-left: 3px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{margin:0;margin-inline-start:2px;margin-left:3px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .a{margin:0;margin-inline-start:2px;margin-left:3px}

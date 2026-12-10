@@ -21,6 +21,15 @@ Program[0,32] sourceType="module"
         value: Literal[28,29] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+a=this.#b;
+#b=1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,14 @@ Stylesheet[0,56]
       value[12]: Ident[49,53] value="foo7"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-variant: foo1 foo2 foo3 foo4 foo5 foo6 foo7;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

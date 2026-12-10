@@ -22,6 +22,18 @@ Stylesheet[0,50]
           value: Hash[38,45] value="64FFDA" name[39,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b {
+.not-ignore-selector {
+color: #64FFDA;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

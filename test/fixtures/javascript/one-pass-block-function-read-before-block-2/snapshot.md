@@ -547,7 +547,7 @@ Program[0,1756] sourceType="script"
         arguments: Literal[1749,1752] value="|" raw="\"|\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (22:33)

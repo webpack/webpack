@@ -468,6 +468,140 @@ Program[0,2778] sourceType="module"
         argument: Identifier[2759,2775] name="__classEvalWrite"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+var counter = {count: 0};
+var shared = "shared";
+(function() {
+"use strict";
+class Keys {
+[counter.count++]() {}
+["a" + log.push("key")]=1;
+}
+class Values {
+static first=shared;
+[counter.count++]() {}
+static second=counter;
+}
+(class {
+static value=shared;
+[log.push("expression")]() {}
+});
+if (log.length) {
+class Nested {
+static value=shared;
+}
+}
+})();
+class Outer {
+constructor(flag) {
+class Inner {
+[flag ? this.kind = 1 : this.kind = 2]() {}
+}
+class Assigned {
+[this.size = flag ? 3 : 4]() {}
+}
+}
+}
+console.log(new Outer(true).kind, new Outer(false).size);
+console.log(function() {
+"use strict";
+try {
+class Early {
+static value=late;
+}
+} catch (error) {
+return error instanceof ReferenceError;
+}
+let late = 1;
+return false;
+}());
+(function() {
+"use strict";
+var key = {toString() {
+log.push("toString");
+return "k";
+}};
+class Converts {
+[key]() {}
+}
+class Self {
+static value=Self;
+}
+class Reads {
+[counter.count++]() {}
+method() {
+return Reads;
+}
+}
+class Derived extends Object {
+[counter.count++]() {}
+}
+class Runs {
+static value=log.push("static");
+}
+class This {
+static value=this;
+}
+})();
+(function() {
+class Sloppy {
+static value=shared;
+[counter.count++]() {}
+}
+})();
+console.log(log.join(), counter.count);
+try {
+(class {
+[undeclaredKey = 1]() {}
+});
+} catch (error) {
+log.push(error.name);
+}
+var frozen = Object.freeze({p: 1});
+try {
+(class {
+[frozen.p++]() {}
+});
+} catch (error) {
+log.push(error.name);
+}
+(class {
+[log.push(typeof undeclaredKey, frozen.p)]() {}
+});
+console.log(log.join());
+try {
+(class {
+[delete frozen.p]() {}
+});
+} catch (error) {
+log.push(error.name);
+}
+(function() {
+"use strict";
+try {
+class Both {
+[counter.count++]() {}
+static value=later;
+}
+} catch (error) {
+log.push(error.name);
+}
+let later = 1;
+})();
+console.log(log.join(), counter.count);
+try {
+(class {
+[eval("__classEvalWrite = 1")]() {}
+});
+} catch (error) {
+log.push(error.name);
+}
+console.log(log.join(), typeof __classEvalWrite);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

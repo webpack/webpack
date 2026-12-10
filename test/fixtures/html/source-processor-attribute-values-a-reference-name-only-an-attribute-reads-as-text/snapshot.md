@@ -30,6 +30,13 @@ Document[0,0]
 warning[121,126]:control-character-reference warning[0,143]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div a="ZZ&amp;gt=YY" b="ZZ&amp;gtYY" c="ZZ&amp;gt;=" d="ZZ&amp;gt" e="a&amp;not=" f="a&amp;notin;=" g="line&#10;br" h="a&#13;b" i="R&amp;D=1"></div>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

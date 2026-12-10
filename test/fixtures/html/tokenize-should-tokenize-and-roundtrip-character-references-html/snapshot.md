@@ -61,6 +61,25 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[95,96]:unexpected-character-in-unquoted-attribute-value warning[207,208]:unknown-named-character-reference warning[220,221]:missing-semicolon-after-character-reference warning[248,249]:absence-of-digits-in-numeric-character-reference warning[260,261]:absence-of-digits-in-numeric-character-reference
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>Tom &amp; Jerry</p>
+<a href="?a=1&amp;b=2">link</a>
+<a href='?x=1&lt;2'>link2</a>
+<a href=?q=1&gt;2>link3</a>
+<p>ABC</p>
+<p>ABC</p>
+<p>A</p>
+<p>bare & alone</p>
+<p>&unknown;</p>
+<p>&amp; without semicolon</p>
+<p>&#;</p>
+<p>&amp;#x;</p>
+<p>ϧ</p>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

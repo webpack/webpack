@@ -87,6 +87,34 @@ Stylesheet[0,1064]
         value: String[1047,1058] value="./img.png" value[1048,1057]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("data:text/css,  .inner  {  color : red  ;  }  ");.svg {
+background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'>   <rect/>   </svg>");
+}.html {
+background: url("data:text/html,<p>   x   </p><p>   y   ");
+}.json {
+background: url('data:application/json,{ "a" :  1 , "b" : [ 1 , 2 ] }');
+}.javascript {
+background: url("data:text/javascript,var   a   =   1  ;");
+}.svg-base64 {
+background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnPiAgIDxyZWN0Lz4gICA8L3N2Zz4=);
+}.css-base64 {
+background: url(data:text/css;base64,ICAuaW5uZXIgIHsgIGNvbG9yIDogcmVkICA7ICB9ICA=);
+}.html-base64 {
+background: url(data:text/html;base64,PHA+ICAgeCAgIDwvcD48cD4gICB5ICAg);
+}.json-base64 {
+background: url(data:application/json;base64,eyAiYSIgOiAgMSAsICJiIiA6IFsgMSAsIDIgXSB9);
+}.javascript-base64 {
+background: url(data:text/javascript;base64,dmFyICAgYSAgID0gICAxICA7);
+}.png {
+background: url("data:image/png;base64,iVBORw0KGgo=");
+}.file {
+background: url("./img.png");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -103,4 +131,10 @@ css:"  .inner  {  color : red  ;  }  " svg:"<svg xmlns='http://www.w3.org/2000/s
 
 ```
 @import url(data:text/css,/*css*/);.svg{background:url(data:image/svg+xml,/*svg*/)}.html{background:url(data:text/html,/*html*/)}.json{background:url(data:application/json,/*json*/)}.javascript{background:url(data:text/javascript,/*javascript*/)}.svg-base64{background:url(data:image/svg+xml;base64,LypzdmcqLw==)}.css-base64{background:url(data:text/css;base64,Lypjc3MqLw==)}.html-base64{background:url(data:text/html;base64,LypodG1sKi8=)}.json-base64{background:url(data:application/json;base64,Lypqc29uKi8=)}.javascript-base64{background:url(data:text/javascript;base64,LypqYXZhc2NyaXB0Ki8=)}.png{background:url(data:image/png;base64,iVBORw0KGgo=)}.file{background:url(./img.png)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+@import url("data:text/css,  .inner  {  color : red  ;  }  ");.svg{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'>   <rect/>   </svg>")}.html{background:url("data:text/html,<p>   x   </p><p>   y   ")}.json{background:url('data:application/json,{ "a" :  1 , "b" : [ 1 , 2 ] }')}.javascript{background:url("data:text/javascript,var   a   =   1  ;")}.svg-base64{background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnPiAgIDxyZWN0Lz4gICA8L3N2Zz4=)}.css-base64{background:url(data:text/css;base64,ICAuaW5uZXIgIHsgIGNvbG9yIDogcmVkICA7ICB9ICA=)}.html-base64{background:url(data:text/html;base64,PHA+ICAgeCAgIDwvcD48cD4gICB5ICAg)}.json-base64{background:url(data:application/json;base64,eyAiYSIgOiAgMSAsICJiIiA6IFsgMSAsIDIgXSB9)}.javascript-base64{background:url(data:text/javascript;base64,dmFyICAgYSAgID0gICAxICA7)}.png{background:url(data:image/png;base64,iVBORw0KGgo=)}.file{background:url(./img.png)}
 ```

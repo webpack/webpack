@@ -18,6 +18,13 @@ Program[0,24] sourceType="module"
       arguments: Literal[21,22] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import a from "b";
+a(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

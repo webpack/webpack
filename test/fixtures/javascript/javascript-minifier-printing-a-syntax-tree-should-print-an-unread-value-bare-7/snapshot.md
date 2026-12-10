@@ -58,6 +58,16 @@ Program[0,75] sourceType="module"
       alternate: Literal[74,75] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(1, foo()) ? 1 : 2;
+(a = b()) ? 1 : 2;
+x(), (1, c()) ? 1 : 2, y();
+!((1, d()) ? 1 : 2);
+(0, {}.e()) ? 1 : 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

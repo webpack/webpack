@@ -19,7 +19,7 @@ Document[0,266]
       attributes: Attribute[238,258] name="xmlns:q" value="urn:unused" name[238,245] value[247,257]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ENTITY ns "http://www.w3.org/2000/svg"><!ATTLIST svg xmlns CDATA "&ns;" xmlns:p CDATA "urn:default" id CDATA "fallback" class CDATA #IMPLIED style CDATA "fill:red">]><svg xmlns:p="urn:override" id="" class="" style=""><g xmlns:q="urn:unused"/></svg>

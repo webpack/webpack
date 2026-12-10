@@ -14,3 +14,10 @@ Stylesheet[0,19]
     prelude[2]: Ident[4,16] value="animateColor"
     prelude[3]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+svg animateColor {
+}
+```

@@ -23,6 +23,14 @@ Stylesheet[0,55]
         value[8]: Ident[49,53] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: radial-gradient(circle at right,red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

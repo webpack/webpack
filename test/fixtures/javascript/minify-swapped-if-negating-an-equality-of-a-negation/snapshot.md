@@ -73,6 +73,19 @@ Program[0,257] sourceType="module"
                 argument: Literal[236,246] value="returned" raw="\"returned\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 3;
+var a = 0;
+if (!(false === x)) ; else console.log("false");
+if (!(true === x)) ; else console.log("true");
+if (!(!a === x)) ; else console.log("not a");
+console.log(function() {
+if (!(false === (x & 0))) {} else return "returned";
+}());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

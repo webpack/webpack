@@ -24,6 +24,19 @@ Stylesheet[0,93]
       value: Number[91,92] value=2 integer value[91,92]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: 1px;
+margin-right: 1px;
+margin-bottom: 1px;
+margin-left: 1px;
+grid-row: 1;
+grid-column: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

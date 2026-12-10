@@ -19,3 +19,9 @@ Document[0,0]
 ```
 warning[12,12]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!-- a<!x-->
+```

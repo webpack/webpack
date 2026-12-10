@@ -26,6 +26,19 @@ Program[0,41] sourceType="module"
               expression: Identifier[38,39] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+constructor() {
+a;
+}
+m() {
+a;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

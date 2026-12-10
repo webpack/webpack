@@ -14,6 +14,14 @@ Stylesheet[0,12]
       value: Ident[8,11] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,16 @@ a{color:red}
 
 ```
 QualifiedRule[0,12] !skipChildren
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
+
+```
+a{color:red}
+```
+
+## prints {"mode":"minify","recurseBlocks":false}: code
+
+```
+a{color:red}
 ```

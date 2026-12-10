@@ -19,6 +19,16 @@ Stylesheet[0,47]
       value: Dimension[39,44] name="vh" value=100 integer name[42,44] value[39,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+width: 100vw;
+width: 50vw;
+height: 100vh;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,7 +27,25 @@ Stylesheet[0,46]
       value: Ident[42,45] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:local(.x) {
+color: red;
+}.b {
+margin: 0;
+}.c {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+:local(.x){color:red}.b{margin:0}.c{color:red}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 :local(.x){color:red}.b{margin:0}.c{color:red}

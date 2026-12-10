@@ -16,7 +16,7 @@ undefined
 error[10,23]:constructor-class-field
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Classes can't have a field named 'constructor' (1:10)

@@ -19,6 +19,14 @@ Stylesheet[0,24]
         value[4]: Number[17,22] value=1e+308 value[17,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(1e308 + 1e308);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

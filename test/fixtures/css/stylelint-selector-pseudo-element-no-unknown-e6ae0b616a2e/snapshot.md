@@ -16,3 +16,10 @@ Stylesheet[0,24]
       value: Ident[8,19] value="shadow-part"
     prelude[4]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a::part(shadow-part) {
+}
+```

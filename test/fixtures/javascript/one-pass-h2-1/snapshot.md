@@ -28,6 +28,12 @@ Program[0,73] sourceType="module"
         right: Literal[69,70] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log((1 / 0).toPrecision(3), 1 / 0 * 0, typeof (1 / 0), 1 / 0 > 1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -87,6 +87,40 @@ Program[0,266] sourceType="module"
             argument: Identifier[264,265] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+if (!a) throw b;
+throw 1;
+}
+function g() {
+if (a) throw b(); else throw c();
+}
+function h() {
+if (a) throw b;
+if (c) throw d;
+throw e;
+}
+function i() {
+if (a) {
+throw b;
+}
+throw c;
+}
+function j() {
+if (a) throw b, c;
+throw d;
+}
+function k() {
+if (a) throw b; else throw b;
+}
+f = () => {
+if (a) throw b;
+throw c;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

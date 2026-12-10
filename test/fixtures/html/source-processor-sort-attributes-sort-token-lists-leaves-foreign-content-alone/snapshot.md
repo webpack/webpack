@@ -23,7 +23,19 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg><rect zz="1" aa="2"/></svg>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<svg><rect zz=1 aa=2 /></svg>
+```
+
+## prints {"mode":"minify","sortAttributes":true}: code
 
 ```
 <svg><rect zz=1 aa=2 /></svg>

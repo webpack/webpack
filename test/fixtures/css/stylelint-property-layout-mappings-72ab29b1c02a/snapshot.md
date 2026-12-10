@@ -23,6 +23,14 @@ Stylesheet[0,56]
       value[4]: Ident[49,53] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: var(--foo, margin-block-start) 0 ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

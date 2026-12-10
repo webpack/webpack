@@ -12,6 +12,12 @@ Document[0,16]
     attributes: Attribute[3,15] name="b" value="c\"d'e[f?g/" name[3,4] value[5,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a	b=c"d'e[f?g/></a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

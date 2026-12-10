@@ -23,6 +23,19 @@ Stylesheet[0,49]
           value: Ident[36,42] value="orange"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: pink;
+ {
+&:hover {
+color: orange;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

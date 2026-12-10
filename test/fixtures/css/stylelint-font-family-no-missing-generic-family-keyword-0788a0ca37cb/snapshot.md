@@ -15,6 +15,14 @@ Stylesheet[0,38]
       value: String[17,35] value="  Lucida Grande " value[18,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+fOnT-fAmIlY: '  Lucida Grande ';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

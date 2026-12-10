@@ -25,6 +25,14 @@ Program[0,69] sourceType="module"
       body: Identifier[67,68] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import a, { b as c } from "d";
+export { c };
+export default e => e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

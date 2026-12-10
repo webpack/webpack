@@ -31,7 +31,23 @@ Stylesheet[0,75]
             value[4]: Dimension[68,71] name="px" value=2 integer name[69,71] value[68,69]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+.a {
+transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@starting-style{.a{transform:translate3d(1px,0,calc(0% + 2px))}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @starting-style{.a{transform:translate3d(1px,0,calc(0% + 2px))}}

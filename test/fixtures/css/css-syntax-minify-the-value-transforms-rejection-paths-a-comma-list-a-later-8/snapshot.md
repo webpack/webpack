@@ -24,6 +24,15 @@ Stylesheet[0,67]
       value[6]: Dimension[64,66] name="s" value=1 integer name[65,66] value[64,65]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: opacity 1s;
+transition: opacity 1s,-webkit-transform 1s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

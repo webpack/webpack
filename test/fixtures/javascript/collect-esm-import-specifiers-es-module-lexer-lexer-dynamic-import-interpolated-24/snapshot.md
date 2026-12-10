@@ -16,7 +16,7 @@ Program[0,23] sourceType="module"
         expressions: Identifier[15,16] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`./a/${x}.js`);

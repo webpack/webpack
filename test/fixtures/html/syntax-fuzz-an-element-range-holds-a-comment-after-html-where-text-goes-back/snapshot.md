@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[3,10]:expected-one-end-tag-but-got-another warning[18,20]:expected-eof-but-got-char warning[20,20]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a> x</a></html><!--c-->
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

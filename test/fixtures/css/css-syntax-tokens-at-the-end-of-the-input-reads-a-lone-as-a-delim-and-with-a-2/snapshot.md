@@ -11,7 +11,7 @@ Stylesheet[0,2]
   rules: AtRule[0,2] name="a" name[1,2]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @a;

@@ -24,7 +24,7 @@ Document[0,136]
       attributes: Attribute[122,127] name="a" value="2" name[122,123] value[125,126]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE root [<!ATTLIST item z CDATA "default" b CDATA "default">]><root><item z="explicit" a="1"/><item/><item/><other a="2"/></root>

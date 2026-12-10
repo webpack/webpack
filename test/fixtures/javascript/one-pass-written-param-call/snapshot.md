@@ -53,6 +53,22 @@ Program[0,202] sourceType="module"
                   right: Literal[189,190] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(function(a) {
+return a = 5;
+}(), function() {
+var b;
+return b = "set";
+}(), function(c) {
+c = 7;
+return c;
+}(), function(d) {
+return d = d + 1;
+}());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

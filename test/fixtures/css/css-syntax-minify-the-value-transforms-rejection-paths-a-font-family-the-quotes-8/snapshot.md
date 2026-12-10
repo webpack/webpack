@@ -14,6 +14,14 @@ Stylesheet[0,20]
       value: String[14,19] value="a.b" value[15,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "a.b";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

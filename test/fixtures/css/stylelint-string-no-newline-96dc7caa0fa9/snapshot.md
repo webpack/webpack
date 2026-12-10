@@ -21,6 +21,12 @@ String[8,19] value="onetwo" value[9,18]
       value: Ident[32,37] value="block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"a[href^='one\\\r\ntwo'] {\ndisplay: block;\n}"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,3 +23,10 @@ Stylesheet[0,33]
       value[9]: Dimension[24,28] name="em" value=50 integer name[26,28] value[24,26]
     prelude[2]: Whitespace[29,30] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (10em < width <= 50em) {
+}
+```

@@ -20,6 +20,16 @@ Stylesheet[0,53]
       value: Ident[47,50] value="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-name: bar;
+}b {
+animation-name: baz;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,24]
       value: Ident[18,21] value="pre"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+div {
+whitespace: pre;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

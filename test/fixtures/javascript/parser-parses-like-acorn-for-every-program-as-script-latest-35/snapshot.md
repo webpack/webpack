@@ -20,6 +20,12 @@ Program[0,30] sourceType="module"
           body: Identifier[28,29] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var f = (a, b) => (c, d) => e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,17 @@ Program[0,32] sourceType="module"
             expression: Literal[27,28] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+yield;
+{
+a: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

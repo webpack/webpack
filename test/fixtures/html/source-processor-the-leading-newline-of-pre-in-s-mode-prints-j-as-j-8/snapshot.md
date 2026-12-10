@@ -26,6 +26,14 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[12,13]:unexpected-character-implies-table-voodoo warning[13,14]:unexpected-character-implies-table-voodoo warning[14,18]:unexpected-cell-in-table-body
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<pre>
+
+x<table><td>y</td></table></pre>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,14 @@ Stylesheet[0,51]
           value[4]: Number[47,48] value=0 integer value[47,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: linear-gradient(#ff0000,rgb(0,255,0));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

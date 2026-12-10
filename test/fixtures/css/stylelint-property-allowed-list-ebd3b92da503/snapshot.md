@@ -17,6 +17,14 @@ Stylesheet[0,35]
       value[2]: Ident[29,32] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-text-stroke: 2px red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

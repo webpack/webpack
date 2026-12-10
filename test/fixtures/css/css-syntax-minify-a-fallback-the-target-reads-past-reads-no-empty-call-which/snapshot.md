@@ -16,7 +16,22 @@ Stylesheet[0,31]
       value: Function[18,30] name="light-dark" name[18,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+color: light-dark();
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;color:light-dark()}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{color:red;color:light-dark()}

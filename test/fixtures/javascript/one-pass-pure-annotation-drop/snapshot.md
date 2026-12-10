@@ -126,6 +126,35 @@ Program[0,501] sourceType="module"
         callee: Identifier[495,496] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function a(v) {
+return {x: function() {
+return this;
+}, y: v};
+}
+function b() {
+log.push("b");
+return 2;
+}
+function K() {}
+a(1);
+a(2);
+a(3);
+new K;
+a(4).x().x();
+a(5).x();
+a(6).y;
+a(b());
+label: a(7);
+if (log.length > 100) a(8);
+a(9);
+var kept = a(10);
+console.log(log.join(), kept.y, b());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

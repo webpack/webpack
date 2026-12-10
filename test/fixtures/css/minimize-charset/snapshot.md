@@ -26,6 +26,16 @@ Stylesheet[0,67]
       value: String[61,64] value="é" value[62,63]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.icon:before {
+content: "\F0A86";
+}.accent:before {
+content: "é";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

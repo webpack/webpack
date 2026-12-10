@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,21]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div tabindex=" 03 ">x</div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <div tabindex=3>x</div>
-```
-
-## prints {"mode":"minify","transforms":{"normalizeNumericAttributes":false}}: code
-
-```
-<div tabindex=" 03 ">x</div>
 ```

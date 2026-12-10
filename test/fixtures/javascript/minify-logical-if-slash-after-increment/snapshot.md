@@ -59,6 +59,20 @@ Program[0,165] sourceType="module"
           property: Identifier[156,160] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function tag() {
+return 1;
+}
+function divided(a, b) {
+if (tag`${a++ / b}` || tag`/}`) log.push("divided");
+}
+divided(4, 2);
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

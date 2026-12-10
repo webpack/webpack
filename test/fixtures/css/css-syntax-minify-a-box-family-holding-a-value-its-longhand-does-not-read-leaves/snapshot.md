@@ -21,7 +21,21 @@ Stylesheet[0,23]
         value: RightCurlyBracket[22,23] value="}"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+inset: auto 0 0 auto(});
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{inset:auto 0 0 auto(})}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["edge 18"]}}: code
 
 ```
 a{inset:auto 0 0 auto(})}

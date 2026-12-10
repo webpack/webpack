@@ -27,6 +27,23 @@ Stylesheet[0,59]
         value: Dimension[54,57] name="px" value=1 integer name[55,57] value[54,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+50% {
+opacity: 0;
+}
+to {
+top: 0;
+}
+50% {
+opacity: 1;
+top: 1px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

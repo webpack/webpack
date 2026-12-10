@@ -15,6 +15,14 @@ Stylesheet[0,13]
       value[1]: Number[5,12] value=12000000000000 value[5,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+12e+12;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

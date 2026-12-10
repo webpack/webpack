@@ -16,6 +16,15 @@ Stylesheet[0,53]
       value: Url[37,51] value="font.woff" value[41,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@fontface {
+SRC: url(font.eof);
+SRC: url(font.woff);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,7 @@ Document[0,132]
       attributes: Attribute[108,124] name="stroke" value="#ff0000" name[108,114] value[116,123]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ENTITY c "lightgoldenrodyellow">]><svg xmlns="http://www.w3.org/2000/svg" fill="&c;"><path stroke="#ff0000"/></svg>

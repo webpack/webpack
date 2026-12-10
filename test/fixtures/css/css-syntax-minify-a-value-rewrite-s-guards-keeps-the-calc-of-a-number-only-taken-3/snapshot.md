@@ -19,6 +19,14 @@ Stylesheet[0,34]
         value[4]: Number[31,32] value=3 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-perspective: calc(2 + 3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

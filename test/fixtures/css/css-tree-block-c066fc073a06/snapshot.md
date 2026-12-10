@@ -19,6 +19,15 @@ Stylesheet[0,20]
       value: Number[16,19] value=123 integer value[16,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@foo a b;
+test: 123;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

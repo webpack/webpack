@@ -24,6 +24,19 @@ Stylesheet[0,96]
         value: Dimension[76,80] name="px" value=20 integer name[78,80] value[76,78]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-moz-keyframes name {
+from {
+top: 10px;
+}
+to {
+top: 20px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

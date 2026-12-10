@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: String[20,26] value="ba r" value[21,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-name: 'ba r';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

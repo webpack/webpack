@@ -37,6 +37,15 @@ Stylesheet[0,70]
         value[9]: Number[63,66] value=0.7 value[63,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgba(0, 0, 0, 0.5);
+background-color: rgba(0, 0, 0, 0.7);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

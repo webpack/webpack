@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,50]:expected-doctype-but-got-start-tag warning[50,50]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<form enctype="APPLICATION/X-WWW-FORM-URLENCODED"></form>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

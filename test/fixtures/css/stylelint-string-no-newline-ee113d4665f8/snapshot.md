@@ -22,6 +22,14 @@ Stylesheet[0,39]
       value: Number[35,36] value=0 integer value[35,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p[href^="https://"]:before {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

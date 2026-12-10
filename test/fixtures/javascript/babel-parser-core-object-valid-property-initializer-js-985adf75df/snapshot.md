@@ -32,6 +32,12 @@ Program[0,69] sourceType="module"
             value: Literal[63,65] value=45 raw="45"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const obj = ({foo = 123, bar: x = 123} = {foo: 24, bar: 45});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

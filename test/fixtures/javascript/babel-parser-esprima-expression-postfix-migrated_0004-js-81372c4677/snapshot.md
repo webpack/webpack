@@ -13,7 +13,7 @@ Program[0,12] sourceType="script"
       argument: Identifier[0,9] name="arguments"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Assigning to arguments in strict mode (1:0)

@@ -23,6 +23,16 @@ Program[0,47] sourceType="module"
           alternate: Identifier[45,46] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return !function() {
+return 1;
+}() ? c : d;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

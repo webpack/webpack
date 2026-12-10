@@ -18,3 +18,12 @@ Stylesheet[0,25]
       prelude[2]: Ident[11,20] value="class-two"
       prelude[3]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.class {
+&.class-two {
+}
+}
+```

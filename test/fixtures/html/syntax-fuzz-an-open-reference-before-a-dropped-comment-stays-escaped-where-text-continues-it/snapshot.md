@@ -57,6 +57,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[7,9]:incorrectly-opened-comment warning[18,19]:absence-of-digits-in-numeric-character-reference warning[18,20]:incorrectly-opened-comment warning[29,30]:absence-of-digits-in-numeric-character-reference warning[29,31]:incorrectly-opened-comment warning[38,40]:incorrectly-opened-comment warning[49,50]:absence-of-digits-in-numeric-character-reference warning[49,51]:incorrectly-opened-comment warning[58,60]:incorrectly-opened-comment warning[62,64]:incorrectly-opened-comment warning[73,75]:incorrectly-opened-comment warning[77,79]:incorrectly-opened-comment warning[85,87]:incorrectly-opened-comment warning[95,97]:incorrectly-opened-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>a&amp;am<!>p;</p><p>a&amp;#<!>1</p><p>a&amp;#x<!>a</p><p>a&amp;<!>#1</p><p>a&amp;#<!>x1</p><p>&amp;<!>#<!>1</p><p>a&amp;am<!>p<!>;</p><p>&amp;<!>Counter<!>ClockwiseContourIntegral;</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

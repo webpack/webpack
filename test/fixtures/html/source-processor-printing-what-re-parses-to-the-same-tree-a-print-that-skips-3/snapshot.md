@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[3,7]:non-void-html-element-start-tag-with-trailing-solidus warning[7,11]:adoption-agency-1.3
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a><b/></b></a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

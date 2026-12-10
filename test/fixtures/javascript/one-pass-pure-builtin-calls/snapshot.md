@@ -113,6 +113,33 @@ Program[0,530] sourceType="module"
           arguments: Literal[518,526] value="shared" raw="\"shared\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+String({toString() {
+return "x";
+}});
+new Number({valueOf() {
+return 1;
+}});
+Symbol.for({toString: () => "key"});
+String({toString() {
+console.log("converted");
+return "y";
+}});
+try {
+Number({valueOf() {
+return 1n;
+}}) + 1;
+} catch (error) {
+console.log(error.constructor.name);
+}
+console.log("" + {toString() {
+return "text";
+}});
+console.log(Symbol.for("shared") === Symbol.for("shared"));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

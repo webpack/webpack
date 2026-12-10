@@ -24,6 +24,14 @@ Stylesheet[0,42]
         value[8]: Ident[34,38] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: clamp(1px +2px, 3px-4px, none);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

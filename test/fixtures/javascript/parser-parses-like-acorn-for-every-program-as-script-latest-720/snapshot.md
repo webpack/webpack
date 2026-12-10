@@ -15,6 +15,14 @@ Program[0,35] sourceType="module"
         body: BlockStatement[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (a) {
+case function() {}:
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

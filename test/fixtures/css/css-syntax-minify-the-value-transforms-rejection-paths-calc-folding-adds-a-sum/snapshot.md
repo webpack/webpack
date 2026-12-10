@@ -19,6 +19,14 @@ Stylesheet[0,22]
         value[4]: Dimension[16,20] name="deg" value=1 integer name[17,20] value[16,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(1rad + 1deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

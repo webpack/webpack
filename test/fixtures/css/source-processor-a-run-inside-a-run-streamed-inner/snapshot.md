@@ -21,6 +21,55 @@ arations[11999]: Declaration[143993,144003] name="gap" name[143993,143996] value
       value: Dimension[143999,144002] name="px" value=1 integer name[144000,144002] value[143999,144000]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 120006, sha256 8bbe874a973b8a1f
+ul {
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 
+…
+ap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+gap: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

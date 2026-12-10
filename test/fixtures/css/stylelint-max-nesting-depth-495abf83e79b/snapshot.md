@@ -25,6 +25,20 @@ Stylesheet[0,50]
             value: Number[43,44] value=0 integer value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@my-other-at-rule print {
+b {
+c {
+top: 0;
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

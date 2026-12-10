@@ -66,6 +66,16 @@ Program[0,170] sourceType="module"
           arguments: Literal[165,168] value=1.5 raw="1.5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+delete Number.prototype.toFixed;
+Math.round++;
+[String.prototype.trim] = [ f ];
+for (Math.ceil in o) ;
+x = [ 1..toFixed(1), Math.round(1.5), " a".trim(), Math.ceil(1.5), Math.floor(1.5) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

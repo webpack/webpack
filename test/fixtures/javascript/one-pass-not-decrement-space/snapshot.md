@@ -123,6 +123,25 @@ Program[0,266] sourceType="module"
           property: Identifier[257,261] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 0;
+var b = 3;
+var x;
+if (!--b) console.log("zero");
+x = !--b;
+console.log(x, b);
+x = a < !--b;
+console.log(x, b);
+x = a < (!++b ? 0 : 1);
+console.log(x, b);
+x = !!--b;
+console.log(x, b);
+x = [ a < !--b, a <= !--b, - --b, + ++b, !-b ];
+console.log(x.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

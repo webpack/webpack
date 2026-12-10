@@ -30,6 +30,14 @@ Program[0,49] sourceType="module"
         right: Literal[47,49] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const p = Object.prototype;
+p.valueOf = () => 7;
+a = [ 1 ] + "";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

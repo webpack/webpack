@@ -28,6 +28,12 @@ Program[0,43] sourceType="module"
           value: Identifier[39,40] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {a: a, b: b = 1, c: c, "d e": d};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -58,4 +64,16 @@ x={a,b:b=1,c,"d e":d};
 
 ```
 x={a,b:b=1,c,"d e":d};
+```
+
+## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
+
+```
+x={a:a,b:b=1,c:c,"d e":d};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
+
+```
+x={a:a,b:b=1,c:c,"d e":d};
 ```

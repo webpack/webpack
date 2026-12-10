@@ -18,6 +18,15 @@ Program[0,40] sourceType="module"
             expression: Literal[31,34] value="\u0000" raw="'\u0000'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+"use strict";
+"\0";
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

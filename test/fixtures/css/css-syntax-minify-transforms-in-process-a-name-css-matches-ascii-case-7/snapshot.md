@@ -20,6 +20,16 @@ Stylesheet[0,33]
         value: Ident[30,31] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container style(--x:Foo) {
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

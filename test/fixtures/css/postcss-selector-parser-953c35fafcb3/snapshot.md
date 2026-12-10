@@ -25,6 +25,14 @@ Stylesheet[0,39]
       value: Ident[35,38] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+section:not(:has(h1, h2)) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

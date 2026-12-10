@@ -23,6 +23,14 @@ Stylesheet[0,33]
         value[8]: Ident[30,31] value="l"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: hsla(from #808080 h s l);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

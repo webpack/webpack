@@ -18,6 +18,14 @@ Program[0,42] sourceType="module"
                 argument: Literal[34,35] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(async function*() {
+yield await 1;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

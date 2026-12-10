@@ -25,6 +25,12 @@ Stylesheet[0,59]
       value[2]: Dimension[52,57] name="px" value=800 integer name[55,57] value[52,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(a.css) (min-width:400px) and (max-width:800px);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

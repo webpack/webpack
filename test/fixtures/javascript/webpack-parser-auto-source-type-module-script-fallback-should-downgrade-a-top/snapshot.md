@@ -16,7 +16,7 @@ undefined
 error[37,43]:illegal-return
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'return' outside of function (1:37)

@@ -22,6 +22,12 @@ Document[0,0]
 error[68,68]:eof-in-tag warning[68,68]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html><body><div>an end tag the input ends inside</div></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

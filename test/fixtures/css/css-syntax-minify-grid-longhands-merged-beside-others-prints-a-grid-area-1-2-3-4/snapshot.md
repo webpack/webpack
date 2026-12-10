@@ -22,6 +22,15 @@ Stylesheet[0,35]
       value: Number[33,34] value=5 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-area: 1/2/3/4;
+grid-row-end: 5;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

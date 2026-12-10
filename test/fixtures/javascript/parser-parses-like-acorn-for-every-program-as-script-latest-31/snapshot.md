@@ -38,6 +38,13 @@ Program[0,61] sourceType="module"
       init: Identifier[59,60] name="j"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var [a, , b = 1, ...c] = d;
+var {e, f: g, h = 2, ...i} = j;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

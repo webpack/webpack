@@ -22,18 +22,18 @@ Stylesheet[0,25]
 warning[21,22]:newline-in-string
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-.foo{value:"string
-}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 .foo {
 value: "string
 ;
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.foo{value:"string
 }
 ```

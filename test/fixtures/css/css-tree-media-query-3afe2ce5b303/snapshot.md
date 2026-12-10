@@ -17,3 +17,10 @@ Stylesheet[0,19]
       value[3]: Delim[14,15] value="/"
       value[4]: Number[15,16] value=5 integer value[15,16]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo:-1/5) {
+}
+```

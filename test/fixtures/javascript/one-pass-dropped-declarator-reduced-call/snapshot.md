@@ -89,6 +89,32 @@ Program[0,495] sourceType="module"
           property: Identifier[486,490] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+(function(load) {
+var unused = load("lib");
+log.push("ran");
+})(function() {
+return {};
+});
+function setup(load) {
+var unused = load("lib");
+log.push("set up");
+}
+setup(function() {
+return [];
+});
+(function(load) {
+var kept = load("lib");
+log.push(typeof kept);
+})(function() {
+return {};
+});
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

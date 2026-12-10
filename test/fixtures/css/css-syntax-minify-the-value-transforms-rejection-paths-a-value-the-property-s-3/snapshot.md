@@ -16,6 +16,14 @@ Stylesheet[0,40]
       value[2]: Ident[30,39] value="no-repeat"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-repeat: no-repeat no-repeat;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

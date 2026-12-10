@@ -14,6 +14,12 @@ Stylesheet[0,14]
       value: String[4,13] value="test" value[5,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"a {\np: \"te\\\r\nst\";\n}"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,7 +14,21 @@ Stylesheet[0,23]
       value: Ident[8,22] value="transparent"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: transp\61 rent;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#0000}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{color:#0000}

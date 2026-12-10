@@ -16,6 +16,14 @@ Stylesheet[0,22]
         value: Ident[13,18] value="--baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: var(--baz);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

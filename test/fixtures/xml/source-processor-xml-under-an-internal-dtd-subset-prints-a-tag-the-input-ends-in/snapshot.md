@@ -17,14 +17,14 @@ Document[0,5]
 error[5,5]:eof-in-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<a/>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <a></a>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<a/>
 ```

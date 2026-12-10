@@ -15,7 +15,7 @@ Document[0,113]
       attributes[1]: Attribute[74,105] name="stroke-dasharray" value="var(--width)" name[74,90] value[92,104]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path stroke-width="var(--width)" stroke-dasharray="var(--width)"/></svg>

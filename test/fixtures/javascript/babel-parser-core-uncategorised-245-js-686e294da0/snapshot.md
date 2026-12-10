@@ -23,6 +23,12 @@ Program[0,35] sourceType="module"
         arguments: Identifier[32,33] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (x = 0; x < 42; x++) process(x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

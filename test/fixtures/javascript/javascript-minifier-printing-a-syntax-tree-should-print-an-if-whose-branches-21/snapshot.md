@@ -28,6 +28,14 @@ Program[0,51] sourceType="module"
               property: Identifier[47,48] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(v) {
+if (v) (class {}).a(); else (class {}).a();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

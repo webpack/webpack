@@ -23,6 +23,13 @@ Program[0,26] sourceType="module"
         callee: Identifier[21,24] name="use"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 0;
+for (;c < b; c++) use();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

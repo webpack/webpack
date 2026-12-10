@@ -17,6 +17,15 @@ Program[0,16] sourceType="module"
           quasis: TemplateElement[8,14] value={"raw":"\\1\n\n\n","cooked":null} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = tag`\1
+
+
+`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

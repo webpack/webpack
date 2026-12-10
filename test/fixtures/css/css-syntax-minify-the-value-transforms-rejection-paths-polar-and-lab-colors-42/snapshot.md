@@ -21,6 +21,14 @@ Stylesheet[0,21]
         value[6]: Number[17,19] value=0.2 value[17,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: rgba(255,0,0,.2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

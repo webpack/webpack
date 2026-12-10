@@ -36,6 +36,18 @@ Stylesheet[0,59]
       value: Number[57,58] value=1 integer value[57,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:hover,.b:hover {
+x: 1;
+}.b:-moz-any-link {
+x: 1;
+}.b:any-link {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

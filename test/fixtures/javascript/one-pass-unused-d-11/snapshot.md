@@ -48,6 +48,13 @@ Program[0,94] sourceType="module"
         callee: Identifier[89,90] name="j"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for ((!a || b === c) && d(); e(); (!f || g === h) && i()) j();
+for (1, k(); e(); l, m()) j();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

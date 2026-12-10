@@ -23,6 +23,14 @@ Stylesheet[0,71]
         value: String[58,67] value="baz.css" value[59,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url( foo.css ), url("bar.css"), url("baz.css");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

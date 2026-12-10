@@ -15,6 +15,14 @@ Stylesheet[0,38]
       value: Ident[23,35] value="cOuNtEr-NaMe"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+counter-increment: cOuNtEr-NaMe;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

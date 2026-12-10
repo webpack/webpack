@@ -72,6 +72,24 @@ Program[0,281] sourceType="module"
         arguments: Literal[276,277] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function scoped(value) {
+var hook;
+return () => hook ? hook(value) : value;
+}
+function block(value) {
+let hook;
+return hook ? hook(value) : value + 1;
+}
+function kept(value) {
+var hook;
+return hook ? 2 : String(hook) + value;
+}
+console.log(scoped(3)(), block(4), kept(5));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

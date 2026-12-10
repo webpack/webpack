@@ -40,6 +40,14 @@ Program[0,59] sourceType="module"
             alternate: Identifier[56,57] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return [ !a ? b : c, !(a || b) ? c : d, !--a ? b : c, !!a ? b : c ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

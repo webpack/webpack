@@ -14,6 +14,12 @@ Program[0,105] sourceType="module"
       options: Identifier[71,78] name="options"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import.source("foo", options);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

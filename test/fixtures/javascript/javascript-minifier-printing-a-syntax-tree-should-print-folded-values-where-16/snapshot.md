@@ -19,6 +19,14 @@ Program[0,43] sourceType="module"
               right: Literal[39,40] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export async function f() {
+await (4 ** 2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

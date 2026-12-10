@@ -15,3 +15,10 @@ Stylesheet[0,32]
       value[1]: Whitespace[14,15] value=" "
     prelude[2]: Whitespace[29,30] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (update /* pw:need */) {
+}
+```

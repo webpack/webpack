@@ -17,6 +17,12 @@ Program[0,16] sourceType="module"
       init: ObjectExpression[13,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var {b: a} = {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

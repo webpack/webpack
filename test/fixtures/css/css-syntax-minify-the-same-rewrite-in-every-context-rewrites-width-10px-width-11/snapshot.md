@@ -23,7 +23,23 @@ Stylesheet[0,41]
           value[2]: Number[37,38] value=2 integer value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{width:calc(var(--w)*2)}}

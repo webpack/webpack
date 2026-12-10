@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[13,14]:unexpected-solidus-in-tag warning[23,23]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+><table><col/span='01'></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

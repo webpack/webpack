@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,32]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script type="application/json">[ "<!--<scrip" , true ]</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

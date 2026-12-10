@@ -30,7 +30,26 @@ Stylesheet[0,44]
 warning[28,29]:missing-qualified-rule-block
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: var(--a);
+}b {
+x: 1;
+}a {
+foo;
+color: var(--b);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:var(--a)}b{x:1}a{foo;color:var(--b)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
 
 ```
 a{color:var(--a)}b{x:1}a{foo;color:var(--b)}

@@ -44,6 +44,18 @@ Program[0,138] sourceType="module"
             arguments[1]: Literal[133,134] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m(o) {
+var T = function Token(label, options) {
+this.label = label;
+this.options = options;
+};
+return [ new T(o, 1), new T(o, 2) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

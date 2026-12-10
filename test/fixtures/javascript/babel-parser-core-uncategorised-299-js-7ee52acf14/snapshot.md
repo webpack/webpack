@@ -13,6 +13,12 @@ Program[0,14] sourceType="module"
       body: BlockStatement[11,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

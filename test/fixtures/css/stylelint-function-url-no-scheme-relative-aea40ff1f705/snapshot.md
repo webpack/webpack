@@ -22,6 +22,14 @@ Stylesheet[0,36]
 warning[23,24]:unexpected-character-in-url
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(var(--image));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

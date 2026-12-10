@@ -17,3 +17,10 @@ Stylesheet[0,29]
       value[3]: Ident[14,25] value="progressive"
     prelude[2]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (scan: progressive) {
+}
+```

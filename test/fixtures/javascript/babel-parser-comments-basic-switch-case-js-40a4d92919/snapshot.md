@@ -22,6 +22,18 @@ Program[0,234] sourceType="module"
         consequent: BlockStatement[212,222]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo: switch (false) {
+case false:
+break foo;
+default:
+case false:
+{}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

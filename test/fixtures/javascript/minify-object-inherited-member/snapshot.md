@@ -18,7 +18,19 @@ Program[0,20] sourceType="module"
       property: Identifier[10,18] name="toString"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({a: f()}).toString;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+({a:f()}).toString;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 ({a:f()}).toString;

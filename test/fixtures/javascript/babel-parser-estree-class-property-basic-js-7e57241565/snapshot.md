@@ -25,6 +25,17 @@ Program[0,92] sourceType="module"
         value: Literal[83,88] value="qux" raw="\"qux\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+foo="bar";
+[bar]=foo;
+static qux="quux";
+static [quux]="qux";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

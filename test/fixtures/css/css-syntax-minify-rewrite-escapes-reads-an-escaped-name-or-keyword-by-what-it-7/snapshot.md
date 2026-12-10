@@ -18,7 +18,21 @@ Stylesheet[0,19]
       value: Number[17,18] value=0 integer value[17,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:\6e ot(.b) {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a:not(.b){top:0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a:not(.b){top:0}

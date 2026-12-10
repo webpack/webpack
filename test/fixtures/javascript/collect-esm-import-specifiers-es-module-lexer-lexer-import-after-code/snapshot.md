@@ -22,6 +22,15 @@ Program[0,103] sourceType="module"
     source: Literal[76,97] value="./test-circular2.js" raw="'./test-circular2.js'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f() {
+g();
+}
+import { g } from "./test-circular2.js";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

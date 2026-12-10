@@ -20,7 +20,24 @@ Stylesheet[0,32]
       prelude[2]: Ident[28,29] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: block;
+color: red;
+& b {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;display:block}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{color:red;display:block}

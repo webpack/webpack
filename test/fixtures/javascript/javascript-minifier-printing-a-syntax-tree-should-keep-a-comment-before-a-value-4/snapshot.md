@@ -26,6 +26,15 @@ Program[0,63] sourceType="module"
         property: Identifier[55,62] name="message"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return new Error("x");
+}
+console.log(f().message);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

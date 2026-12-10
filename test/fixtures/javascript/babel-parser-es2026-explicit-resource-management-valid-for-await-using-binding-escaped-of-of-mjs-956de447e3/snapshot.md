@@ -16,6 +16,12 @@ Program[0,33] sourceType="module"
     body: EmptyStatement[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for await (using o\u0066 of of) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

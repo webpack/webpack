@@ -17,6 +17,14 @@ Stylesheet[0,37]
       value[2]: Ident[22,34] value="somegridarea"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-column: span somegridarea;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

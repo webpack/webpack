@@ -63,6 +63,15 @@ Program[0,145] sourceType="module"
           property: Identifier[137,141] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[Object.values] = [ function() {
+return [ "w" ];
+} ];
+console.log(Object.keys({a: 1, b: 2}).join(), Object.values({a: 3}).join(), Object.entries({c: 4}).join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

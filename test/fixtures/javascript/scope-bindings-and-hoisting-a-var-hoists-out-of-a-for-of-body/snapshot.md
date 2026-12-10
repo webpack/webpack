@@ -24,6 +24,16 @@ Program[0,39] sourceType="module"
     expression: Identifier[37,38] name="j"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (const i of x) {
+let k;
+var j;
+}
+j;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

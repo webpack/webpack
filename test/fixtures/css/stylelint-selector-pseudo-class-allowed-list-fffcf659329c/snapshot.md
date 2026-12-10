@@ -14,3 +14,10 @@ Stylesheet[0,20]
     prelude[2]: Ident[2,17] value="-moz-first-node"
     prelude[3]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:-moz-first-node {
+}
+```

@@ -20,6 +20,106 @@ Stylesheet[0,74903]
                                                                                                          value: Dimension[74826,74832] name="px" value=1800 integer name[74830,74832] value[74826,74830]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 89512, sha256 3a3b271afdf0efb5
+@media m0 {
+@media m1 {
+@media m2 {
+@media m3 {
+@media m4 {
+@media m5 {
+@media m6 {
+@media m7 {
+@media m8 {
+@media m9 {
+@media m10 {
+@media m11 {
+@media m12 {
+@media m13 {
+@media m14 {
+@media m15 {
+@m
+…
+1799px;
+}
+.c1799>d1799:hover {
+color: red;
+margin: 1800px;
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,20 @@ Stylesheet[0,28]
         value: Number[25,26] value=0 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+left: 0;
+.x {
+top: 0;
+}
+.y {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

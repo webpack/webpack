@@ -15,6 +15,14 @@ Stylesheet[0,20]
         value: Ident[17,18] value="n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: -webkit-func(n);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

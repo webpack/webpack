@@ -198,7 +198,31 @@ Program[0,479] sourceType="module"
         arguments: Literal[473,475] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f([ `<D s={${p.s}} />`, `Only ${m}.`, "", "End." ].join("\n"));
+f([ `a<`, `/script>${x}` ].join(""));
+f([ `a<!`, `-- ${x}` ].join(""));
+f([ `a--`, `> ${x}` ].join(""));
+f([ `a<${x}`, "/script>" ].join(""));
+f([ `a${x}<`, "/script " ].join(""));
+f([ `\x3c!-- ${x}`, "b" ].join(""));
+f([ `a${x}`, "\x3c!-- b" ].join(""));
+f([ `a<!`, --x, `${y}` ].join(""));
+f([ "a\x3c!--", `${x}` ].join(""));
+f([ `a--!`, `> ${x}` ].join(""));
+f([ "</scr", `ipt>${x}` + "!", `${y}` ].join(""));
+f([ x + "</script", "/" ].join(""));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+f([`<D s={${p.s}} />`,`Only ${m}.`,"","End."].join("\n"));f([`a<`,`/script>${x}`].join(""));f([`a<!`,`-- ${x}`].join(""));f([`a--`,`> ${x}`].join(""));f([`a<${x}`,"/script>"].join(""));f([`a${x}<`,"/script "].join(""));f([`\x3c!-- ${x}`,"b"].join(""));f([`a${x}`,"\x3c!-- b"].join(""));f([`a<!`,--x,`${y}`].join(""));f(["a\x3c!--",`${x}`].join(""));f([`a--!`,`> ${x}`].join(""));f(["</scr",`ipt>${x}`+"!",`${y}`].join(""));f([x+"</script","/"].join(""));
+```
+
+## prints {"mode":"minify","inlinesNames":true}: code
 
 ```
 f([`<D s={${p.s}} />`,`Only ${m}.`,"","End."].join("\n"));f([`a<`,`/script>${x}`].join(""));f([`a<!`,`-- ${x}`].join(""));f([`a--`,`> ${x}`].join(""));f([`a<${x}`,"/script>"].join(""));f([`a${x}<`,"/script "].join(""));f([`\x3c!-- ${x}`,"b"].join(""));f([`a${x}`,"\x3c!-- b"].join(""));f([`a<!`,--x,`${y}`].join(""));f(["a\x3c!--",`${x}`].join(""));f([`a--!`,`> ${x}`].join(""));f(["</scr",`ipt>${x}`+"!",`${y}`].join(""));f([x+"</script","/"].join(""));

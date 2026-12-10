@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,36]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input popovertargetaction="toggle">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

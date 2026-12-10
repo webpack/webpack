@@ -20,3 +20,10 @@ Stylesheet[0,26]
     prelude[8]: Ident[12,23] value="first-child"
     prelude[9]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo > .bar:first-child {
+}
+```

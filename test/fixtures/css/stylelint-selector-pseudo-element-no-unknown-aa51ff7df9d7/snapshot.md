@@ -15,3 +15,10 @@ Stylesheet[0,14]
     prelude[3]: Ident[4,10] value="marker"
     prelude[4]: Whitespace[10,11] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+li::marker {
+}
+```

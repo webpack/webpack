@@ -12,3 +12,10 @@ Stylesheet[0,11]
     prelude[0]: Ident[0,8] value="menuitem"
     prelude[1]: Whitespace[8,9] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+menuitem {
+}
+```

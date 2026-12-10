@@ -34,6 +34,14 @@ Stylesheet[0,73]
       value: Ident[69,72] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[href*="test.com"][rel='external'][id][class~="test"] > [name] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

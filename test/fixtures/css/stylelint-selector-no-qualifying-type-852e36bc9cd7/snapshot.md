@@ -19,3 +19,10 @@ Stylesheet[0,29]
     prelude[7]: Ident[24,25] value="a"
     prelude[8]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+ul.list.list--modifier, a {
+}
+```

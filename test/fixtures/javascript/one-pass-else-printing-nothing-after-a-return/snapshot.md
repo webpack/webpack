@@ -48,6 +48,26 @@ Program[0,172] sourceType="module"
       arguments: Identifier[164,169] name="calls"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var calls = 0;
+function check() {
+calls++;
+return calls > 1;
+}
+function run() {
+if (check()) return; else {
+do {
+0;
+} while (0);
+}
+}
+run();
+run();
+console.log(calls);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

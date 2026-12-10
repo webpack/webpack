@@ -53,7 +53,7 @@ Program[0,220] sourceType="module"
 warning[35,40]:await-binding-identifier warning[35,40]:unexpected-reserved-word warning[35,40]:strict-eval-arguments-binding warning[65,66]:var-redeclaration warning[85,95]:await-binding-identifier warning[85,95]:unexpected-reserved-word warning[85,95]:strict-eval-arguments-binding warning[120,121]:var-redeclaration warning[149,154]:await-binding-identifier warning[149,154]:unexpected-reserved-word warning[149,154]:strict-eval-arguments-binding warning[179,180]:var-redeclaration warning[204,209]:await-binding-identifier warning[204,209]:unexpected-reserved-word warning[204,209]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use 'await' as identifier inside an async function (2:14)

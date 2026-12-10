@@ -11,7 +11,7 @@ Program[0,9] sourceType="module"
   body: DebuggerStatement[0,9]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 debugger;

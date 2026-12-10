@@ -20,7 +20,7 @@ Document[0,0]
 warning[0,23]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 .a{color:#\75rl(foo"bar

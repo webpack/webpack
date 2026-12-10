@@ -16,6 +16,14 @@ Stylesheet[0,28]
       value[2]: Dimension[23,27] name="rem" value=1 integer name[24,27] value[23,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-size: 1rem 1rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

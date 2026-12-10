@@ -137,6 +137,12 @@ Program[0,468] sourceType="module"
                                                                                                         body: Identifier[440,441] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

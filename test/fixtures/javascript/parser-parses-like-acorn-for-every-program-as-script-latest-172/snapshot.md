@@ -20,7 +20,7 @@ Program[0,25] sourceType="module"
 warning[9,22]:module-export-undefined
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Export 'undefinedName' is not defined (1:9)

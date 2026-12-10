@@ -15,6 +15,12 @@ Program[0,54] sourceType="module"
     source: Literal[41,52] value="Confucius" raw="\"Confucius\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { "學而時習之，不亦說乎？" as quotation } from "Confucius";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

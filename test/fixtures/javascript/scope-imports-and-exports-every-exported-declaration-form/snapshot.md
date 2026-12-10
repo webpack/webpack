@@ -31,6 +31,16 @@ Program[0,90] sourceType="module"
         init: Literal[88,89] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f() {}
+export class C {}
+export let l;
+export var v2;
+export const c2 = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

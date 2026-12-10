@@ -16,6 +16,12 @@ Program[0,28] sourceType="module"
         right: Literal[25,26] value=6 raw="6"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async () => (await 5) ** 6;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,6 +25,14 @@ Stylesheet[0,35]
         value[10]: Ident[32,33] value="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color(from red srgb b g r);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

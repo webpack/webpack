@@ -31,6 +31,14 @@ Program[0,69] sourceType="module"
         property: Identifier[59,68] name="MIN_VALUE"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var g = globalThis;
+g.Number = {MIN_VALUE: 1};
+console.log(Number.MIN_VALUE);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

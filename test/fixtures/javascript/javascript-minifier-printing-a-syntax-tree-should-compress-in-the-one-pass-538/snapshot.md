@@ -64,6 +64,19 @@ Program[0,149] sourceType="module"
         property: Literal[140,148] value="length" raw="\"length\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+use("abc"["length"]);
+use([ 1, 2, 3 ]["length"]);
+use([ , , 1 ]["length"]);
+use(/a/["source"]);
+use("a"["x"]);
+use("a"[0]);
+use(a?.["length"]);
+delete "ab"["length"];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

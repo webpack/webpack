@@ -18,6 +18,14 @@ Stylesheet[0,41]
       value: Ident[34,38] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.firstClass .secondClass {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

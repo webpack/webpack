@@ -16,7 +16,7 @@ Program[0,36] sourceType="module"
       right: Identifier[28,34] name="struct"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 struct in struct instanceof struct;

@@ -23,6 +23,12 @@ Document[0,0]
 warning[22,23]:unexpected-equals-sign-before-attribute-name warning[0,25]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="color: red" =x>x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

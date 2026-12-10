@@ -80,6 +80,32 @@ Stylesheet[69,552]
         value[5]: Url[538,548] value="b.png" value[542,547]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@document url("https://a.test/") {
+.a {
+color: red;
+}
+}@document url("https://a.test/") {
+.b {
+color: blue;
+}
+}@-moz-document url-prefix() {
+.c {
+color: green;
+}
+}.d {
+mask-border: initial;
+}.e {
+text-emphasis: initial;
+}.f {
+background: repeating-radial-gradient(red 0%, blue 100%);
+}.g {
+background: cross-fade(url(a.png) 50%, url(b.png));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

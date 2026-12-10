@@ -53,6 +53,21 @@ Program[0,104] sourceType="module"
       right: Literal[103,104] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Math.abs = f;
+Math.abs(1);
+function g(Date) {
+Date();
+}
+Array.isArray = h;
+Array.isArray(1);
+Array = k;
+new Array(1);
+x = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

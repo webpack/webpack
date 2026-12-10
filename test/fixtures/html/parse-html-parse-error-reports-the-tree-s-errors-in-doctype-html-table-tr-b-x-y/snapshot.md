@@ -25,6 +25,12 @@ Document[0,0]
 warning[26,29]:unexpected-start-tag-implies-table-voodoo warning[29,30]:unexpected-character-implies-table-voodoo warning[30,31]:unexpected-character-implies-table-voodoo warning[31,32]:unexpected-character-implies-table-voodoo warning[32,36]:unexpected-end-tag-implies-table-voodoo warning[36,36]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><b>x y</b><table><tr></tr></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

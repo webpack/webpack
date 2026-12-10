@@ -18,6 +18,13 @@ Program[0,70] sourceType="module"
       body: BlockStatement[67,69]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export async function foo() {}
+export default async function bar() {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

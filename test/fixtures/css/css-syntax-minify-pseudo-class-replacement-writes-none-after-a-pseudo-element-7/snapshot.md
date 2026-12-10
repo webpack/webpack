@@ -20,7 +20,21 @@ Stylesheet[0,30]
       value: Ident[26,29] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::slotted(b):hover {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a::slotted(b):hover{color:red}
+```
+
+## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
 
 ```
 a::slotted(b):hover{color:red}

@@ -20,7 +20,7 @@ Program[0,9] sourceType="module"
 warning[2,5]:unexpected-numeric-separator
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Numeric separator is not allowed at the first of digits (1:2)

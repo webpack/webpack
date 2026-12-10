@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,36]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<button onclick="a&amp;&amp;b( 1 )">x</button>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,4 +44,16 @@ javascript/event-handler:"a&&b( 1 )"
 
 ```
 <button onclick=a&&b(1)>x</button>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<button onclick="a&&b( 1 )">x</button>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<button onclick="a&&b( 1 )">x</button>
 ```

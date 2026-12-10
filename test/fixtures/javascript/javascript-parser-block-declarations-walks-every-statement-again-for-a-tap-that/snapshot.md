@@ -15,6 +15,13 @@ Program[0,25] sourceType="module"
       init: Literal[23,24] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+debugger;
+const kept = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

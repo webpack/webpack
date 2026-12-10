@@ -16,6 +16,14 @@ Stylesheet[0,27]
       value[2]: Ident[21,26] value="start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+place-items: center start;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +40,16 @@ a{align-items:center;justify-items:start}
 
 ```
 a{align-items:center;justify-items:start}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 50"]},"transforms":{"lowerUnsupported":false}}: code
+
+```
+a{place-items:center start}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 59"]}}: code
+
+```
+a{place-items:center start}
 ```

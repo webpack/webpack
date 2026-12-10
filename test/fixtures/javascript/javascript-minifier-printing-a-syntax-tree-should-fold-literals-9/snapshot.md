@@ -42,6 +42,12 @@ Program[0,81] sourceType="module"
           property: Literal[77,78] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ `${"\ud800"}`.length, `a${1}`.length, ("12" + "34")[1], ("ab" + c)[0], "é"[1], "a"[1] ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

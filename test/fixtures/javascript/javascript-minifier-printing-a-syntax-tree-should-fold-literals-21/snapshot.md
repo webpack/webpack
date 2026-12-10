@@ -70,6 +70,18 @@ Program[0,92] sourceType="module"
         right: Identifier[90,91] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"a" + b + "c" + d;
+a + "b" + c + "d";
+"a" + b + "c" + d + "e";
+f() + "a" + g();
+a + b + "c" + d;
+"a" + (b + "c") + d;
+x = "a" + b + "c" + d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

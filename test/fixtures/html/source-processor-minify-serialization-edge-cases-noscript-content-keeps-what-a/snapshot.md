@@ -27,6 +27,12 @@ Document[0,0]
 warning[31,46]:unexpected-inhead-noscript-tag warning[46,57]:unexpected-end-tag warning[73,80]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><head><noscript><img src=x.gif></noscript><title>t</title></head><p>hi</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

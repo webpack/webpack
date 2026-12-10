@@ -21,6 +21,15 @@ Program[0,37] sourceType="module"
           right: Literal[34,35] value=6 raw="6"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 5;
+function reset() {
+a = 6;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

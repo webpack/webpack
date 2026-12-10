@@ -16,7 +16,7 @@ Document[0,101]
     childNodes[2]: Element[87,94] name="rect" selfClosing name[88,92] content[94,94] startTag[87,94]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>rect:last-child{fill:red}</style><rect/><rect/></svg>

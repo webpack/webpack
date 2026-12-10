@@ -96,6 +96,28 @@ Program[0,275] sourceType="module"
         arguments: Literal[270,271] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function log2(v) {
+var r, shift;
+r = (v > 65535) << 4;
+v >>>= r;
+shift = (v > 255) << 3;
+v >>>= shift;
+r |= shift;
+return r | v >> 1;
+}
+function keep(v) {
+var a = v + 1, b;
+b = a;
+var c, d = v;
+c = d;
+return [ a, b, c, d ];
+}
+console.log(log2(65536), keep(1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

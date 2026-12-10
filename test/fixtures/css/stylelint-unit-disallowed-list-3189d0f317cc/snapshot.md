@@ -19,6 +19,14 @@ Stylesheet[0,31]
       value[4]: Ident[22,28] value="purple"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border: 1px solid purple;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

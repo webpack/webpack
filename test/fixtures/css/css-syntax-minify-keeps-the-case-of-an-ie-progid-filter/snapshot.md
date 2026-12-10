@@ -46,6 +46,19 @@ Stylesheet[0,246]
       value: Ident[240,244] value="NONE"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#80000000',endColorstr='#80000000');
+}b {
+-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=50)";
+filter: PROGID:DXImageTransform.Microsoft.Alpha(Opacity=50);
+}c {
+filter: NONE;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

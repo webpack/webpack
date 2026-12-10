@@ -15,6 +15,14 @@ Stylesheet[0,37]
       value[2]: Dimension[31,36] name="FF" value=0 integer name[34,36] value[31,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+unicode-range: U+0000-00FF;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

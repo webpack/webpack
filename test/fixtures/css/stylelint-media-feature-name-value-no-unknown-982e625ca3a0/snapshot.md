@@ -17,3 +17,10 @@ Stylesheet[0,36]
       value[3]: Ident[22,32] value="standalone"
     prelude[2]: Whitespace[33,34] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (display-mode: standalone) {
+}
+```

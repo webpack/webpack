@@ -22,6 +22,14 @@ Stylesheet[0,28]
       value: Number[26,27] value=1 integer value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.b:autofill,.a:autofill {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -34,6 +34,15 @@ Stylesheet[0,135]
         value[8]: Percentage[130,133] value=25 integer value[130,132]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: -o-linear-gradient(45deg,#fff 25%,transparent 25%);
+background-image: linear-gradient(45deg,#fff 25%,transparent 25%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

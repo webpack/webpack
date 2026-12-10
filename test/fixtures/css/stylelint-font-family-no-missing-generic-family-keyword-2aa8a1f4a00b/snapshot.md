@@ -15,6 +15,14 @@ Stylesheet[0,34]
       value: String[17,31] value="Cambria Math" value[18,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Cambria Math";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

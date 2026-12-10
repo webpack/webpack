@@ -21,6 +21,14 @@ Stylesheet[0,56]
         value[6]: Number[53,54] value=1 integer value[53,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-timing-function: cubic-bezier(.25,.1,.25,1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

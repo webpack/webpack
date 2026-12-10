@@ -111,6 +111,22 @@ Program[0,141] sourceType="module"
         expressions[1]: Identifier[139,140] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? c : (b, c);
+a ? (b, c) : c;
+a ? b || c : c;
+x = a ? (y = 1) || c : c;
+x = a ? b && d || c : c;
+f(a ? c : (b, c));
+x = (a ? c : (b, c)).y;
+a ? c : (f(), c);
+(a ? c : (b, c))``;
+x = (a, b) ? c : (d, c);
+a ?? b ? c : (d, c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

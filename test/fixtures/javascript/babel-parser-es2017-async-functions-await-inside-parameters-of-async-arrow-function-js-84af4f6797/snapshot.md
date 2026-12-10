@@ -16,7 +16,7 @@ undefined
 error[11,16]:await-expression-formal-parameter
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Await expression cannot be a default value (1:11)

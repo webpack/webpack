@@ -18,6 +18,14 @@ Program[0,41] sourceType="module"
             argument: Literal[35,37] value=42 raw="42"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+#p=async () => await 42;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

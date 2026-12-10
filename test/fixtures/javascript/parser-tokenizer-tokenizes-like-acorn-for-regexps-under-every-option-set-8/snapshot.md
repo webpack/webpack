@@ -16,7 +16,7 @@ undefined
 error[1,5]:duplicate-reg-exp-flags
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Duplicate regular expression flag (1:1)

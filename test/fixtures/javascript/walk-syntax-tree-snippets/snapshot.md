@@ -37,6 +37,12 @@ Program[0,82] sourceType="module"
           argument: Literal[78,79] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn("a".concat("b", 1, x), "ab".substr(1), "abc".substring(1, 2), "abc".slice(-1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

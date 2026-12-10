@@ -28,6 +28,16 @@ Program[0,86] sourceType="module"
             body: Identifier[80,81] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* f() {
+yield a => a;
+yield async a => a;
+yield async a => a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

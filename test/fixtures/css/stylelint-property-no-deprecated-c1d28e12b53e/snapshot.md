@@ -17,6 +17,15 @@ Stylesheet[0,52]
       value: Ident[44,49] value="start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-moz-box-flex: revert;
+-moz-box-pack: start;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

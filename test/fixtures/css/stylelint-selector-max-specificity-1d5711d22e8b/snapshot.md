@@ -24,3 +24,14 @@ Stylesheet[0,35]
         prelude[0]: Hash[26,30] value="pop" id name[27,30]
         prelude[1]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.thing .thing2 {
+&.nested {
+#pop {
+}
+}
+}
+```

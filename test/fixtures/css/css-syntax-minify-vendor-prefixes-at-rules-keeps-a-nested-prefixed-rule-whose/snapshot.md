@@ -27,7 +27,29 @@ Stylesheet[0,77]
         value: Number[74,75] value=1 integer value[74,75]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+@-webkit-keyframes s {
+to {
+opacity: 1;
+}
+}
+}@keyframes s {
+to {
+opacity: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media screen{@-webkit-keyframes s{to{opacity:1}}}@keyframes s{to{opacity:1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
 
 ```
 @media screen{@-webkit-keyframes s{to{opacity:1}}}@keyframes s{to{opacity:1}}

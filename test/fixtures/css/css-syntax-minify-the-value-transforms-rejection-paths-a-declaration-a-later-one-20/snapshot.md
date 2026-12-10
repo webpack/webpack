@@ -26,6 +26,24 @@ Stylesheet[0,75]
         value: Ident[62,73] value="revert-rule"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer {
+#t {
+color: red;
+}
+}@layer {
+#t {
+color: green;
+}
+#t {
+color: red;
+color: revert-rule;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

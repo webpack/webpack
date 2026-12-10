@@ -26,6 +26,14 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[11,15]:unexpected-start-tag-implies-table-voodoo warning[15,16]:unexpected-character-implies-table-voodoo warning[16,20]:unexpected-start-tag-implies-table-voodoo warning[20,21]:unexpected-character-implies-table-voodoo warning[21,21]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p><table>
+<ol>
+<li>x</li></ol></table></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,14]:unknown-doctype
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype ...>Hello
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE ...>Hello
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype ...>Hello
 ```

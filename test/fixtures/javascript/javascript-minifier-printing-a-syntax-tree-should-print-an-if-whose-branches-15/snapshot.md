@@ -20,6 +20,12 @@ Program[0,35] sourceType="module"
         arguments: Literal[33,34] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (y) f(1); else f(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

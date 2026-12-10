@@ -41,6 +41,17 @@ Program[0,83] sourceType="module"
           right: Identifier[80,81] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o) {
+const [, a] = o, {b} = o;
+const [c] = o;
+c = 1;
+return a + b + c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

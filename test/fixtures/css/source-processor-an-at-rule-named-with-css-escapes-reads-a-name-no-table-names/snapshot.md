@@ -21,6 +21,15 @@ Stylesheet[0,43]
       value[2]: Ident[37,40] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+}@\75 nknown-rule (color:red) {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,7 +20,7 @@ Document[0,52384]
     attributes[4199]: Attribute[52370,52382] name="a4199" value="4199" name[52370,52375] value[52377,52381]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 52384, sha256 05c412112c9a8f33

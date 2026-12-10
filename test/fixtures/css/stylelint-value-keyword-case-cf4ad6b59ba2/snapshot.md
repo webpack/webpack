@@ -17,6 +17,14 @@ Stylesheet[0,32]
       value: Ident[24,29] value="block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:hoverBLOCK {
+display: block;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

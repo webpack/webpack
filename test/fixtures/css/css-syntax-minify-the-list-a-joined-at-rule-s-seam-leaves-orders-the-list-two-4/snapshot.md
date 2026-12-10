@@ -28,6 +28,20 @@ Stylesheet[0,50]
         value: Ident[45,48] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.x) {
+.b {
+color: red;
+}
+}@scope (.x) {
+.a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,12 @@ Document[0,0]
 warning[22,23]:unexpected-solidus-in-tag warning[0,34]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="color: red"/data-x=MARK>x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,14 @@ Stylesheet[0,5]
 error[5,5]:eof-in-comment error[5,5]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+ {
+&/*!*/;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

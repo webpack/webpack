@@ -18,6 +18,14 @@ Stylesheet[0,15]
       value[4]: Dimension[11,14] name="px" value=0 integer name[12,14] value[11,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex: 1 1 0px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

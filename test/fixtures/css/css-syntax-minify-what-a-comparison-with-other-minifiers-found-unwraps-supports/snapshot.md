@@ -22,6 +22,16 @@ Stylesheet[0,36]
         value: Number[33,34] value=1 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports selector(:is(.a)) {
+.b {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,23 @@ Stylesheet[0,45]
         value: Ident[39,43] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+.a {
+border-inline-start: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@starting-style{.a{border-inline-start:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @starting-style{.a{border-inline-start:none}}

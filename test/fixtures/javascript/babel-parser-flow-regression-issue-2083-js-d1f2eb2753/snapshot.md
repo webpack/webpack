@@ -37,6 +37,21 @@ Program[0,165] sourceType="module"
                 right: Identifier[149,154] name="typeB"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+foo() {
+switch (1) {
+case MatrixType.IsScaling | MatrixType.IsTranslation:
+}
+}
+bar() {
+switch (typeA << 4 | typeB) {}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,26]
       value: Ident[22,25] value="all"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-property: all;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

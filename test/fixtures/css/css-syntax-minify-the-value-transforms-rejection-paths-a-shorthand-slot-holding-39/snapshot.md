@@ -18,6 +18,14 @@ Stylesheet[0,27]
       value[4]: Ident[20,26] value="linear"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: all 5s linear;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

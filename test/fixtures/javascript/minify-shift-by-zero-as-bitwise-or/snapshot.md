@@ -171,6 +171,29 @@ Program[0,567] sourceType="module"
             arguments: Identifier[561,562] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var g;
+function run(x, c, d) {
+var y = x << 0, z;
+z = x >> 0;
+console.log(y, z, x << 0 | 1, 1 | x << 0, (x << 0) + 1);
+console.log(c ? x << 0 : d, c && x >> 0, (d, x << 0), [ x << 0 ], `${x >> 0}`);
+console.log({p: x << 0}, new Number(x << 0));
+if (c) return x << 0;
+if (d) throw x >> 0;
+g = x << 0;
+console.log(g, (x << 0) * 2, x << 0, -(x >> 0));
+}
+console.log(run(-3.7, 0, 0), run(5.5, 1, 0));
+try {
+run(2.2, 0, 1);
+} catch (e) {
+console.log(e);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

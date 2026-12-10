@@ -16,6 +16,15 @@ Stylesheet[0,42]
       value: Ident[34,41] value="balance"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-direction: column;
+flex-wrap: balance;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,35]
       value: Ident[26,32] value="cyclic"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+syntax: cyclic;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

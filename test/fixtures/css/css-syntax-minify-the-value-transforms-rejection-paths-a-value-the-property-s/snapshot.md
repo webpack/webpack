@@ -21,6 +21,15 @@ Stylesheet[0,37]
       value: Ident[33,36] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.e {
+}@name\73pace url(x);.a {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Program[0,29] sourceType="module"
           argument: Identifier[20,28] name="Infinity"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return -Infinity;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

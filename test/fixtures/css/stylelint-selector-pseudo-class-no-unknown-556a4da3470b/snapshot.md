@@ -14,3 +14,10 @@ Stylesheet[0,11]
     prelude[2]: Ident[2,7] value="HOVER"
     prelude[3]: Whitespace[7,8] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:HOVER {
+}
+```

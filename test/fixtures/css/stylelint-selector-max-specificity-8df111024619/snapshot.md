@@ -212,3 +212,10 @@ Stylesheet[0,204]
     prelude[200]: Ident[200,201] value="z"
     prelude[201]: Whitespace[201,202] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z {
+}
+```

@@ -55,6 +55,15 @@ Program[0,64] sourceType="module"
         alternate: Identifier[63,64] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = !!!(a, b) ? c : d;
+x = !!!(a && b) ? c : d;
+if (!!!a) f(); else g();
+x = !!!a ? c : d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

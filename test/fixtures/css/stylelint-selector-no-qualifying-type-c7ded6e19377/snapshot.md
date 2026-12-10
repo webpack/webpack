@@ -19,3 +19,10 @@ Stylesheet[0,22]
     prelude[4]: Ident[17,18] value="a"
     prelude[5]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[href='place'], a {
+}
+```

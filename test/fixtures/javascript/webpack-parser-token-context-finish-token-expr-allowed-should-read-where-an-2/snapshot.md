@@ -18,6 +18,12 @@ Program[0,20] sourceType="module"
         arguments: Identifier[17,18] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) /re/.test(b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

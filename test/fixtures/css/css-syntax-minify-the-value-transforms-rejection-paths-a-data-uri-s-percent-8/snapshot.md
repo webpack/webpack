@@ -14,6 +14,14 @@ Stylesheet[0,35]
       value: Url[13,34] value="data:t,a%20b%3c" value[17,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(data:t,a\%20b%3c);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

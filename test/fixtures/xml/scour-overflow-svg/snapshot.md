@@ -34,6 +34,19 @@ Document[0,344]
     childNodes[4]: Text[336,337] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="overflow:visible">
+  <svg style="overflow:hidden">
+    <line x2="100" y2="100" stroke="#000" />
+  </svg>
+  <svg style="overflow:visible">
+    <line x2="100" y2="100" stroke="#000" />
+  </svg>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -51,4 +64,17 @@ Document[0,344]
 
 ```
 <svg style="overflow:visible" xmlns="http://www.w3.org/2000/svg"><svg style="overflow:hidden"><path d="M0 0l100 100" stroke="#000"/></svg><svg style="overflow:visible"><path d="M0 0l100 100" stroke="#000"/></svg></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="overflow:visible">
+  <svg style="overflow:hidden">
+    <line x2="100" y2="100" stroke="#000"/>
+  </svg>
+  <svg style="overflow:visible">
+    <line x2="100" y2="100" stroke="#000"/>
+  </svg>
+</svg>
 ```

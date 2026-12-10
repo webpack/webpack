@@ -38,6 +38,14 @@ Stylesheet[0,93]
         value[22]: Percentage[86,90] value=100 integer value[86,89]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-timing-function: linear(0 0%, 0.999 44.8%, 0.866 58.4%, 0.998 77.2%, 1 100%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

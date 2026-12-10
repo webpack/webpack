@@ -22,7 +22,25 @@ Stylesheet[0,38]
         value: Number[23,24] value=0 integer value[23,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.k {
+co\6c or: red;
+.n {
+top: 0;
+}
+co\6c or: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.k{color:red;.n{top:0}color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 .k{color:red;.n{top:0}color:red}

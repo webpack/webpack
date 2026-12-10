@@ -50,6 +50,17 @@ Program[0,98] sourceType="module"
           arguments: Literal[93,94] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = {b: function() {
+return this === a;
+}}, c = {d: function() {
+return 1;
+}};
+console.log((x => !x ? a.b : c.d)(0)());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

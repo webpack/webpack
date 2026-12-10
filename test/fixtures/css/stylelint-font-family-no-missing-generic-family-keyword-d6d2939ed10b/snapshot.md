@@ -18,6 +18,14 @@ Stylesheet[0,42]
       value[3]: Ident[31,39] value="fangsong"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Noto Serif", fangsong;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

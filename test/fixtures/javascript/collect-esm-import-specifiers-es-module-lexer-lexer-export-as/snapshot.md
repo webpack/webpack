@@ -16,6 +16,13 @@ Program[0,75] sourceType="module"
     source: Literal[64,69] value="./g" raw="'./g'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export * as X from "./asdf";
+export * as yy from "./g";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

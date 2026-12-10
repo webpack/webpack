@@ -19,6 +19,15 @@ Stylesheet[0,47]
       value: Ident[39,44] value="--qux"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --qux {
+}a {
+container-name: --qux;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

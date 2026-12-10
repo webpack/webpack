@@ -15,6 +15,14 @@ Stylesheet[0,33]
       value: Ident[22,30] value="-moz-all"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-moz-user-select: -moz-all;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

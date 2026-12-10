@@ -133,6 +133,32 @@ Program[0,567] sourceType="module"
       arguments: Identifier[561,564] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+var value = null;
+({run: function(name) {
+log.push(name);
+}, get value() {
+return value;
+}, set value(next) {
+value = next;
+}}).run("run");
+log.push({a: 1, get b() {
+throw new Error("b");
+}}.a);
+log.push({a: 1, set a(next) {}}.a);
+log.push({get a() {
+return 2;
+}, a: 3}.a);
+var keys = 0;
+log.push({a: 4, get [(keys++, "b")]() {
+return 5;
+}}.a, keys);
+console.log(log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

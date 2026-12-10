@@ -17,7 +17,7 @@ Stylesheet[0,5]
 error[4,5]:eof-in-escape
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @foo�;

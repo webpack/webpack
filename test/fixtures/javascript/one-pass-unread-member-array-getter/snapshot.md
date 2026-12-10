@@ -50,6 +50,20 @@ Program[0,230] sourceType="module"
         callee: Identifier[222,225] name="key"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.defineProperty(Array.prototype, "answer", {get() {
+console.log("array getter");
+return 1;
+}});
+function key() {
+console.log("key");
+return "answer";
+}
+[ 1, 2 ][key()];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

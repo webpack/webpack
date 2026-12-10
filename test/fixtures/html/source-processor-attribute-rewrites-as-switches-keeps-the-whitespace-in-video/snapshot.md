@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,26]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<video poster="  p.png  "></video>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <video poster=p.png></video>
-```
-
-## prints {"mode":"minify","transforms":{"normalizeUrlAttributes":false}}: code
-
-```
-<video poster="  p.png  "></video>
 ```

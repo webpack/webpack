@@ -23,6 +23,14 @@ Stylesheet[0,18]
       value: Ident[16,17] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:is(*.g,*.h) {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

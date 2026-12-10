@@ -42,6 +42,17 @@ Program[0,66] sourceType="module"
           right: Identifier[64,65] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var t = g();
+var e, h = 0;
+for (;h < 1; ++h) e = k(e);
+return t + e + t;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

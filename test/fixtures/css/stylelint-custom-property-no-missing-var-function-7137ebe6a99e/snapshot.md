@@ -21,6 +21,15 @@ Stylesheet[0,56]
       value[2]: Ident[48,53] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+}a {
+position-try: most-width --foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

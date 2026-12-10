@@ -19,6 +19,13 @@ Program[0,133] sourceType="module"
         argument: Identifier[77,87] name="memberExpr"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+test[memberExpr];
+test[+memberExpr];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

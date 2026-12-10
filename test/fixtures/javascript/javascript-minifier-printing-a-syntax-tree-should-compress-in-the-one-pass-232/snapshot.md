@@ -34,6 +34,21 @@ Program[0,56] sourceType="module"
         argument: Literal[54,55] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+g();
+if (0) {
+var c = 5, d = c;
+}
+if (0) {
+var e;
+}
+return 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

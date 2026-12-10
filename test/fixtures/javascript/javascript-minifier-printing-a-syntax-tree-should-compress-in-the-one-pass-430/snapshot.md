@@ -19,6 +19,17 @@ Program[0,40] sourceType="module"
               callee: Identifier[33,36] name="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+switch (foo) {
+default:
+baz();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

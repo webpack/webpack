@@ -27,6 +27,13 @@ Program[0,39] sourceType="module"
         property: Identifier[36,37] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const k = 1;
+print(a + 1, `${k}`, o[c]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

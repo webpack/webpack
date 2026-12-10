@@ -26,6 +26,14 @@ Program[0,38] sourceType="module"
               expressions: Identifier[33,34] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ 1 + 2 + `a${x}` ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

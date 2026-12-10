@@ -15,6 +15,14 @@ Stylesheet[0,15]
         value: Dimension[9,13] name="rad" value=1 integer name[10,13] value[9,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: sqrt(1rad);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

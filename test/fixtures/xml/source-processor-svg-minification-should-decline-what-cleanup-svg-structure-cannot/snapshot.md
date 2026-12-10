@@ -53,6 +53,12 @@ Document[0,471]
         attributes: Attribute[451,459] name="d" value="M0 1" name[451,452] value[454,458]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g style="stroke-width:-1"><path d="M0 0"/></g><g style="stroke-miterlimit:0.5"><path d="M0 0"/></g><g style="letter-spacing:5%"><path d="M0 0"/></g><g style="stroke-width:1e2"><path d="M0 0"/></g><g style="stroke-width:2.50"><path d="M0 0"/></g><g style="fill:var(--a)"><path d="M0 0"/></g><defs><g><!--c--><path d="M0 0"/>text</g><g><path d="M0 0"/> </g></defs><g fill="red"><path d="M0 0" fill="blue"/><path d="M0 1"/></g></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

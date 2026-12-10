@@ -58,6 +58,22 @@ Program[0,101] sourceType="module"
           arguments[1]: Identifier[98,99] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+for (let i = 0; i < 3; i++) {
+var v = i, w = g(i);
+}
+}
+function k() {
+var b = 2, a = f();
+use(b);
+var c;
+use(c = 1, c);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

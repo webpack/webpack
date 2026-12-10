@@ -28,3 +28,14 @@ Stylesheet[0,66]
         prelude[0]: Ident[56,59] value="div"
         prelude[1]: Whitespace[59,60] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display: grid) {
+@media (min-width: 10rem) {
+div {
+}
+}
+}
+```

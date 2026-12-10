@@ -23,7 +23,7 @@ Document[0,0]
 warning[2,3]:unexpected-null-character warning[0,5]:expected-doctype-but-got-start-tag warning[9,10]:unexpected-null-character warning[14,15]:unexpected-null-character warning[17,17]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "<a\u0000b>x</a\u0000b><c\u0000>y</c\u0000>"

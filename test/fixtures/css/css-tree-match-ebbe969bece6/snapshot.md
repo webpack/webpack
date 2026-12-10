@@ -18,6 +18,14 @@ Stylesheet[0,22]
         value[3]: Dimension[15,20] name="turn" value=2 integer name[16,20] value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: max(1grad, 2turn);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

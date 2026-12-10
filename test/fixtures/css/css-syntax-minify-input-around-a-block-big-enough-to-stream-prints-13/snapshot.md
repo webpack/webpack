@@ -21,6 +21,57 @@ Stylesheet[0,59598]
           value: Dimension[59590,59596] name="px" value=1700 integer name[59594,59596] value[59590,59594]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 73210, sha256 702d1fdcea32d7b7
+@scope (.x) {
+a {
+b: c;
+}
+a {
+mara.c0>d0 {
+color: red;
+margin: 1px;
+}
+.c1>d1 {
+color: red;
+margin: 2px;
+}
+.c2>d2 {
+color: red;
+margin: 3px;
+}
+.c3>d3 {
+color: red;
+margin: 4px;
+}
+.c4>d4 {
+color: red;
+m
+…
+argin: 1696px;
+}
+.c1696>d1696 {
+color: red;
+margin: 1697px;
+}
+.c1697>d1697 {
+color: red;
+margin: 1698px;
+}
+.c1698>d1698 {
+color: red;
+margin: 1699px;
+}
+.c1699>d1699 {
+color: red;
+margin: 1700px;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

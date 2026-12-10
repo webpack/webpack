@@ -23,6 +23,15 @@ Program[0,45] sourceType="module"
       property: Identifier[41,44] name="url"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+new.target;
+}
+import.meta.url;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

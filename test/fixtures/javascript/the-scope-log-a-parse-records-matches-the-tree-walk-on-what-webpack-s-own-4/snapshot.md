@@ -25,6 +25,15 @@ Program[0,79] sourceType="module"
         body: BlockStatement[75,77]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(async function() {
+await x;
+});
+f(async x => x, async function named() {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

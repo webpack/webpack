@@ -58,6 +58,19 @@ Program[0,191] sourceType="module"
                 body: Literal[182,183] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+a = 2;
+return [ (x => x + 1)(a), (x => () => x)(b), function() {
+return this;
+}(), function n() {
+return n;
+}(), (async () => 1)(), (x => x)(b, b), (() => 1)?.() ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

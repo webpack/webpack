@@ -15,6 +15,15 @@ Stylesheet[0,21]
     rules: QualifiedRule[17,19] block[17,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes foo {
+ {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

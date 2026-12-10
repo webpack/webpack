@@ -58,6 +58,20 @@ Program[0,226] sourceType="module"
     body: ClassBody[224,226]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends(a, b){}
+class B extends(a ? b : c){}
+class C extends B.c {}
+class D extends class {} {}
+class E extends function() {} {}
+class F {}
+class G extends(a = b){}
+class H extends(a()){}
+class I extends(-a){}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -68,5 +82,35 @@ class A extends(a,b){}class B extends(a?b:c){}class C extends B.c{}class D exten
 
 ```
 /* p */
+class A extends(a,b){}class B extends(a?b:c){}class C extends B.c{}class D extends class{}{}class E extends function(){}{}class F{}class G extends(a=b){}class H extends(a()){}class I extends(-a){}
+```
+
+## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
+
+```
+class A extends(a,b){}class B extends(a?b:c){}class C extends B.c{}class D extends class{}{}class E extends function(){}{}class F{}class G extends(a=b){}class H extends(a()){}class I extends(-a){}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
+
+```
+class A extends(a,b){}class B extends(a?b:c){}class C extends B.c{}class D extends class{}{}class E extends function(){}{}class F{}class G extends(a=b){}class H extends(a()){}class I extends(-a){}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
+
+```
+class A extends(a,b){}class B extends(a?b:c){}class C extends B.c{}class D extends class{}{}class E extends function(){}{}class F{}class G extends(a=b){}class H extends(a()){}class I extends(-a){}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
+
+```
+class A extends(a,b){}class B extends(a?b:c){}class C extends B.c{}class D extends class{}{}class E extends function(){}{}class F{}class G extends(a=b){}class H extends(a()){}class I extends(-a){}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
+
+```
 class A extends(a,b){}class B extends(a?b:c){}class C extends B.c{}class D extends class{}{}class E extends function(){}{}class F{}class G extends(a=b){}class H extends(a()){}class I extends(-a){}
 ```

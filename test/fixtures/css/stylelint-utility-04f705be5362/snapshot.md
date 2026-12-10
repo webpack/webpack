@@ -23,6 +23,16 @@ Stylesheet[0,77]
         value: Ident[62,66] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: 0px) {
+a {
+color: pink;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Program[0,49] sourceType="module"
             expression: Identifier[25,34] name="arguments"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+arguments;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Program[0,48] sourceType="module"
         body: BlockStatement[44,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+for await (let x of y) {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

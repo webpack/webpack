@@ -44,7 +44,7 @@ Program[0,86] sourceType="module"
 warning[57,58]:bad-setter-arity warning[75,76]:bad-getter-arity
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: setter should have exactly one param (3:8)

@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<style>.a { color : red }</style><script type="application/json">{ "a" : 1 }</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -40,4 +46,10 @@ warning[0,7]:expected-doctype-but-got-start-tag
 
 ```
 css/embedded-stylesheet:".a { color : red }" json:"{ \"a\" : 1 }"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<style>.a { color : red }</style><script type=application/json>{ "a" : 1 }</script>
 ```

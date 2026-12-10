@@ -16,3 +16,10 @@ Stylesheet[0,70]
     prelude[3]: Whitespace[58,59] value=" "
     prelude[4]: Whitespace[66,67] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@-moz-document url("example.com/{") {
+}
+```

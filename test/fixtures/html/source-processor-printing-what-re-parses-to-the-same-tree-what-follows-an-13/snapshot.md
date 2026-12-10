@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-end-tag warning[8,19]:expected-eof-but-got-start-tag warning[20,20]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <body> <plaintext>x

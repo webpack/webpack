@@ -19,6 +19,14 @@ Stylesheet[0,48]
       value: Ident[41,45] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a[title="irregular​whitespace"] {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

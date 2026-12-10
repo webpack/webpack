@@ -28,6 +28,18 @@ Stylesheet[0,540]
       value: Dimension[141,145] name="px" value=10 integer name[143,145] value[141,143]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+-webkit-fi1ter: blur(5px);
+filter: blur(5px);
+}.b {
+-webkit-padding-before: 10px;
+padding-block-start: 10px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,14 @@ Program[0,66] sourceType="module"
             expressions: Identifier[52,56] name="file"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function loadImport(file) {
+return import(`test/${file}.js`);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

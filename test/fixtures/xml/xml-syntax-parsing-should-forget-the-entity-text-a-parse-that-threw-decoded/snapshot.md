@@ -20,6 +20,12 @@ Document[0,50]
 error[50,50]:eof-in-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "OLD">]><r a="&e;">&e;</r>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

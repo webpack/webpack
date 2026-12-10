@@ -16,6 +16,14 @@ Stylesheet[0,9]
       value[2]: Ident[6,8] value="A5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: U+A5;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

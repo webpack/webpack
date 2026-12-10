@@ -12,7 +12,7 @@ Program[0,4] sourceType="module"
     expression: Identifier[0,3] name="fgh"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 fgh;

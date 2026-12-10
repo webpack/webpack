@@ -28,6 +28,18 @@ Stylesheet[0,52]
           value: Number[44,45] value=0 integer value[44,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+&:--custom-pseudo, &:visited {
+b {
+top: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,14 @@ Stylesheet[0,43]
         value[4]: Dimension[35,39] name="px" value=10 integer name[37,39] value[35,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: calc(env(--some-var) + 10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,28]
           value: Ident[22,25] value="--a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: skewX(var(--a));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

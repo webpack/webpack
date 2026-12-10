@@ -57,6 +57,16 @@ Program[0,118] sourceType="module"
           callee: Identifier[114,115] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function x() {
+console.log("x");
+return 7;
+}
+console.log({} ? 1 : 2, [] ? 3 : x(), function() {} ? 4 : 5, (() => 1) ? x() : 6, [ x() ] ? 7 : 8, /a/ ? 9 : x());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

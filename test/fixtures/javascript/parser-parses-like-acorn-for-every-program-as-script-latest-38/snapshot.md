@@ -58,6 +58,12 @@ Program[0,109] sourceType="module"
                             right: Identifier[107,108] name="w"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a || b && c | d ^ e & f == g != h === i !== j < k > l <= m >= n << o >> p >>> q + r - s * t / u % v ** w;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

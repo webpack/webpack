@@ -22,7 +22,7 @@ Program[0,38] sourceType="module"
 warning[26,31]:yield-binding-identifier warning[26,31]:unexpected-reserved-word warning[26,31]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use 'yield' as identifier inside a generator (1:26)

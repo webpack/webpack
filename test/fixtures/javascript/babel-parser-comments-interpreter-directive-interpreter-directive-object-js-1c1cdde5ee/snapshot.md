@@ -17,6 +17,13 @@ Program[0,46] sourceType="module"
       init: Identifier[43,44] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#!/usr/bin/env babel-node
+var {spawn} = x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

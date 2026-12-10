@@ -17,3 +17,10 @@ Stylesheet[0,32]
       value[3]: Dimension[23,28] name="px" value=500 integer name[26,28] value[23,26]
     prelude[2]: Whitespace[29,30] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@CONTAINER (min-width: 500px) {
+}
+```

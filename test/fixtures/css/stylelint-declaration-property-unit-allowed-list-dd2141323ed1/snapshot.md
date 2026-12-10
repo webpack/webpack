@@ -19,6 +19,14 @@ Stylesheet[0,26]
       value[4]: Dimension[19,23] name="rem" value=1 integer name[20,23] value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: 10em 0 1rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

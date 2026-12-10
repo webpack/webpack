@@ -28,6 +28,20 @@ Program[0,133] sourceType="module"
         expression: Identifier[118,122] name="test"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (ok) {
+case hello:
+let i = 20;
+i;
+break;
+default:
+let test = 30;
+test;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

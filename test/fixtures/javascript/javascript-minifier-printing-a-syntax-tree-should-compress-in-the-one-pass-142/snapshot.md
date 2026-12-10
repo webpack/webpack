@@ -49,6 +49,15 @@ Program[0,122] sourceType="module"
             right: Literal[118,119] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+var j = "(?:" + b + "|" + c + ")", re = j + "?";
+return [ re + re, b + 1 + "a " + true, b + "a" + 1 ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

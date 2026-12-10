@@ -17,6 +17,14 @@ Stylesheet[0,33]
       value[2]: String[23,32] value="Foo Bar" value[24,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: var(--x),"Foo Bar";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

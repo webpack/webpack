@@ -18,6 +18,13 @@ Program[0,33] sourceType="module"
       arguments: Literal[25,31] value="test" raw="\"test\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const xyz = abc;
+xyz("test");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

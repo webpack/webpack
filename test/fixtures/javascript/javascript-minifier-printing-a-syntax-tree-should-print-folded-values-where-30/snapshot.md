@@ -38,6 +38,16 @@ Program[0,77] sourceType="module"
       arguments: Identifier[75,76] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(alpha, beta) {
+var delta = alpha + beta;
+g(delta, delta * 7, 6, 5, 4, 3, 2, 1);
+}
+g(f);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

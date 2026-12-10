@@ -23,6 +23,57 @@ Stylesheet[0,70699]
         value: Ident[70696,70697] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 86709, sha256 2cf8e8d6ec6f4169
+@layer x {
+.c0>d0 {
+color: red;
+margin: 1px;
+}
+.c1>d1 {
+color: red;
+margin: 2px;
+}
+.c2>d2 {
+color: red;
+margin: 3px;
+}
+.c3>d3 {
+color: red;
+margin: 4px;
+}
+.c4>d4 {
+color: red;
+margin: 5px;
+}
+.c5>d5 {
+
+…
+6>d1996 {
+color: red;
+margin: 1997px;
+}
+.c1997>d1997 {
+color: red;
+margin: 1998px;
+}
+.c1998>d1998 {
+color: red;
+margin: 1999px;
+}
+.c1999>d1999 {
+color: red;
+margin: 2000px;
+}
+}@layer x {
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

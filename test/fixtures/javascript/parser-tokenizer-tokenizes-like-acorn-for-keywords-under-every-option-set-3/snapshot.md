@@ -16,7 +16,7 @@ undefined
 error[9,15]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'return' (1:9)

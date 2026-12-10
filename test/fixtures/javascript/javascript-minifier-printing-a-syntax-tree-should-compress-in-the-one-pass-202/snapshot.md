@@ -32,6 +32,19 @@ Program[0,71] sourceType="module"
         argument: Literal[69,70] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b, c) {
+if (a) {
+if (b) return 1;
+if (c) return 4;
+return 2;
+}
+return 3;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

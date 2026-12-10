@@ -19,3 +19,10 @@ Stylesheet[0,29]
     prelude[3]: Ident[19,26] value="enabled"
     prelude[4]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:is(label, button):enabled {
+}
+```

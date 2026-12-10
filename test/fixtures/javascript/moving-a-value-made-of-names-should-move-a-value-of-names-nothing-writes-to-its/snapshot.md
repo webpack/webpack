@@ -39,6 +39,18 @@ Program[0,90] sourceType="module"
           callee: Identifier[85,86] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h() {
+var n = [ r ], r = 4;
+return [ n, function() {
+return r;
+} ];
+}
+console.log(JSON.stringify(h()));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

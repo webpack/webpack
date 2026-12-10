@@ -15,6 +15,14 @@ Stylesheet[0,20]
       value: Dimension[11,17] name="cqmin" value=0 integer name[12,17] value[11,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 0cqmin;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

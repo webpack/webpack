@@ -47,6 +47,20 @@ Program[0,213] sourceType="module"
       arguments: Identifier[207,210] name="url"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const miniDynamics = () => {
+if (true) {
+let url = "api";
+url += "/";
+return new String(url).concat("https://example.com/".length);
+}
+};
+let url = miniDynamics();
+console.log(url);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

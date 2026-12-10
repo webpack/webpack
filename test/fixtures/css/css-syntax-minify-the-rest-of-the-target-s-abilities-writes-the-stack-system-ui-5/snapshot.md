@@ -14,7 +14,21 @@ Stylesheet[0,12]
       value: Ident[7,11] value="menu"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: menu;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:menu}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
 
 ```
 a{font:menu}

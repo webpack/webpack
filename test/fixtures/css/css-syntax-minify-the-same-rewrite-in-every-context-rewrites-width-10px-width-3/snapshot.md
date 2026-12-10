@@ -26,7 +26,23 @@ Stylesheet[0,49]
           value[2]: Number[45,46] value=2 integer value[45,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (width>=600px) {
+.a {
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media (width>=600px){.a{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @media (width>=600px){.a{width:calc(var(--w)*2)}}

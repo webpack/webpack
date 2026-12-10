@@ -14,6 +14,12 @@ Program[0,23] sourceType="module"
     source: Literal[14,22] value="jquery" raw="\"jquery\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import $ from "jquery";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

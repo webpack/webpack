@@ -28,6 +28,14 @@ Program[0,66] sourceType="module"
       right: Literal[64,65] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a === b && (c >>>= d) ** 2;
+x ??= y;
+z >>> 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,14 @@ Program[0,30] sourceType="module"
                   right: Identifier[25,26] name="w"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {set if(w) {
+m_if = w;
+}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

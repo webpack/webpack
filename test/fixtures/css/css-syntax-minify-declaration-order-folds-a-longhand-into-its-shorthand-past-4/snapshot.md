@@ -22,7 +22,23 @@ Stylesheet[0,77]
       value: Number[75,76] value=0 integer value[75,76]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-radius: 4px;
+border-bottom: 1px solid red;
+border-bottom-right-radius: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{border-radius:4px 4px 0;border-bottom:1px solid red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{border-radius:4px 4px 0;border-bottom:1px solid red}

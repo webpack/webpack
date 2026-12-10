@@ -25,6 +25,18 @@ Program[0,120] sourceType="module"
       expression: Identifier[100,101] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var i = 42;
+1;
+{
+i;
+let i = 20;
+i;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

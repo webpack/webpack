@@ -38,6 +38,28 @@ Stylesheet[0,124]
         value: Number[121,122] value=0 integer value[121,122]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-webkit-keyframes a {
+to {
+opacity: 1;
+}
+}@-webkit-keyframes b {
+to {
+opacity: 0;
+}
+}@keyframes a {
+to {
+opacity: 1;
+}
+}@keyframes b {
+to {
+opacity: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

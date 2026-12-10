@@ -48,6 +48,22 @@ Program[0,84] sourceType="module"
         argument: Identifier[82,83] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function k(a, p) {
+function A(x, y) {
+x.push(1);
+x.push(2);
+}
+if (p) {
+a.push(3);
+A(a, p);
+}
+return a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

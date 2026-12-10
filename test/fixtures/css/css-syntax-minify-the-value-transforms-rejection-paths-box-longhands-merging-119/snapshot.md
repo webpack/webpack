@@ -24,6 +24,18 @@ Stylesheet[0,94]
         value: Dimension[68,71] name="px" value=9 integer name[69,71] value[68,69]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-inline-start: 1px;
+@supports (color:red) {
+margin-inline-start: 9px;
+}
+margin-inline-end: 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

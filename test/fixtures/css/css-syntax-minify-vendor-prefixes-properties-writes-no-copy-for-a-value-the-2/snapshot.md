@@ -15,7 +15,21 @@ Stylesheet[0,27]
         value: Ident[22,25] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+justify-content: var(--x);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{justify-content:var(--x)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 10"]}}: code
 
 ```
 a{justify-content:var(--x)}

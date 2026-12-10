@@ -21,6 +21,14 @@ Stylesheet[0,35]
         value[6]: Number[31,33] value=0.8 value[31,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color(display-p3 .6 .7 .8);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,3 +14,10 @@ Stylesheet[0,17]
     prelude[2]: Ident[2,13] value="YOUR-pseudo"
     prelude[3]: Whitespace[13,14] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:YOUR-pseudo {
+}
+```

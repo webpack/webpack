@@ -17,6 +17,14 @@ Program[0,41] sourceType="module"
             body: ThisExpression[34,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return () => () => this;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,12 @@ Document[0,0]
       childNodes[1]: Text[76,77] value="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><object><font><template><td>x</td></template></font></object>z
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

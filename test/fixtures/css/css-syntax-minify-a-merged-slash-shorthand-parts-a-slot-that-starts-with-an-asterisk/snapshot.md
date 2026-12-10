@@ -40,6 +40,25 @@ Stylesheet[0,198]
       value: Ident[193,196] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-row-start: 1;
+grid-row-end: *;
+}.b {
+grid-template-rows: 1px;
+grid-template-columns: *;
+grid-template-areas: none;
+}.c {
+grid-template-rows: 1px;
+grid-template-columns: *;
+grid-template-areas: "a";
+}.d {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

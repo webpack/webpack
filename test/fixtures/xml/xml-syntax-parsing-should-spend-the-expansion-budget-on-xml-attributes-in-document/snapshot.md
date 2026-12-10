@@ -19,7 +19,7 @@ tes[0]: Attribute[400071,400078] name="v" value="&e;" name[400071,400072] value[
       attributes[1]: Attribute[400079,400084] name="p" value="3" name[400079,400080] value[400082,400083]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 400090, sha256 c78f2ade82d69245

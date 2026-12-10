@@ -57,6 +57,22 @@ Program[0,157] sourceType="module"
       arguments: Identifier[153,154] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {toString() {
+console.log("converted");
+return "o";
+}};
+function f(b) {
+"a" + b;
+"a" + "b" + b + o;
+o + "c";
+"d" + o.toString();
+}
+f(o);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -33,6 +33,20 @@ Program[0,82] sourceType="module"
         arguments: Literal[79,80] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function k(e) {
+let a = e;
+try {
+throw 2;
+} catch (e) {
+return a;
+}
+}
+result = k(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -43,4 +57,10 @@ function k(e){let a=e;try{throw 2}catch(e){return a}}result=k(1);
 
 ```
 function k(t){let e=t;try{throw 2}catch(t){return e}}result=k(1);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function k(e){let a=e;try{throw 2}catch(e){return a}}result=k(1);
 ```

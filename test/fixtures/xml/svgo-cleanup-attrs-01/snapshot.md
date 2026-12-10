@@ -15,6 +15,16 @@ Document[0,90]
     childNodes: Text[73,83] value="\n    test\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="  http://www.w3.org/2000/svg
+  " attr="a      b" attr2="a
+b">
+    test
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

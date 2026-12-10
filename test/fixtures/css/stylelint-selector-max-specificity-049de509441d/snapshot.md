@@ -26,3 +26,10 @@ Stylesheet[0,25]
     prelude[14]: Ident[21,22] value="b"
     prelude[15]: Whitespace[22,23] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.cd .de div span a > b {
+}
+```

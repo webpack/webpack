@@ -25,6 +25,16 @@ Stylesheet[0,116]
       value[2]: Url[80,115] value="data:image/svg+xml,<svg></svg>" value[84,114]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: red url("data:image/svg+xml,<svg></svg>");
+}.b {
+background: no-repeat url(data:image/svg+xml,<svg></svg>);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

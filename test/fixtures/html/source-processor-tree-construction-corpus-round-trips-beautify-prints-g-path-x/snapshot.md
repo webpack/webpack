@@ -21,12 +21,6 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[3,10]:unexpected-end-tag warning[11,11]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<g>X</g>
-```
-
 ## parses {"options":{"fragmentContext":"svg path","scripting":true}}: tree
 
 ```
@@ -55,4 +49,10 @@ Document[0,0]
 
 ```
 warning[3,10]:unexpected-end-tag warning[3,10]:unexpected-end-tag warning[11,11]:expected-closing-tag-but-got-eof
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<g>X</g>
 ```

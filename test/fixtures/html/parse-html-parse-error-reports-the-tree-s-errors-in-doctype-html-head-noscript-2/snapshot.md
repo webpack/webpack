@@ -22,6 +22,12 @@ Document[0,0]
 warning[31,36]:unexpected-inhead-noscript-tag warning[31,36]:unexpected-end-tag-treated-as
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><head><noscript></br></noscript></head>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

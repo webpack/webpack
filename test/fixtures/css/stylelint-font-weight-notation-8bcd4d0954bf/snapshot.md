@@ -25,6 +25,14 @@ Stylesheet[0,56]
       value[10]: Ident[41,53] value="boldfontname"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: italic small-caps 400 16px/500 boldfontname;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

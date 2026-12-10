@@ -26,7 +26,26 @@ Stylesheet[0,80]
         value: Number[77,78] value=0 integer value[77,78]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+position: relative;
+display: block;
+cursor: pointer;
+line-height: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{cursor:pointer;line-height:0;display:block;position:relative}}

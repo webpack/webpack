@@ -15,7 +15,20 @@ Stylesheet[0,12]
       value[1]: Ident[9,10] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.x) {
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.x){}
+```
+
+## prints {"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
 @scope(.x){}

@@ -13,6 +13,12 @@ Document[0,10]
     attributes[1]: Attribute[7,9] name="d" name[7,8] value[9,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a b=c d=></a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

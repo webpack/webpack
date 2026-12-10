@@ -22,7 +22,21 @@ Stylesheet[0,31]
       value[8]: Ident[25,30] value="serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: italic 700 12px/2 serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:italic 700 12px/2 serif}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:italic 700 12px/2 serif}

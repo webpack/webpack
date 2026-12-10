@@ -12,13 +12,6 @@ Program[0,5] sourceType="module"
     expression: Literal[4,5] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-#!x
-1;
-```
-
 ## parses {"options":{"sourceType":"event-handler"}}: tree
 
 ```
@@ -29,4 +22,11 @@ undefined
 
 ```
 error[1,2]:invalid-or-unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+#!x
+1;
 ```

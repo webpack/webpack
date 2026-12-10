@@ -16,7 +16,7 @@ undefined
 error[14,16]:unterminated-string
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unterminated string constant (1:14)

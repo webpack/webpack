@@ -48,6 +48,15 @@ Program[0,79] sourceType="module"
             expressions[2]: Literal[75,76] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(n, o) {
+for (;n; 0, n--, 0) a(), 0, b();
+return [ (1, o.m), (1, 2, o.m)(), (a(), 0, 1) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

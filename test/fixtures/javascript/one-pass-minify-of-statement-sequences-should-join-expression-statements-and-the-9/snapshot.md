@@ -24,6 +24,15 @@ Program[0,27] sourceType="module"
             argument: Identifier[24,25] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(() => {
+s ? a() : b();
+return x;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

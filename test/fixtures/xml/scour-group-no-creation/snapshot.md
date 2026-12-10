@@ -38,6 +38,16 @@ Document[0,321]
     childNodes[6]: Text[313,314] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+    <rect fill="green" stroke="blue" x="0" y="0" width="4" height="4" />
+    <rect fill="yellow" stroke="red" x="8" y="0" width="4" height="4" />
+    <rect fill="blue" stroke="red" x="16" y="0" width="4" height="4" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -52,4 +62,14 @@ Document[0,321]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect fill="green" height="4" stroke="blue" width="4"/><rect fill="yellow" height="4" stroke="red" width="4" x="8"/><rect fill="blue" height="4" stroke="red" width="4" x="16"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <rect fill="green" stroke="blue" x="0" y="0" width="4" height="4"/>
+    <rect fill="yellow" stroke="red" x="8" y="0" width="4" height="4"/>
+    <rect fill="blue" stroke="red" x="16" y="0" width="4" height="4"/>
+</svg>
 ```

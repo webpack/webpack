@@ -24,7 +24,7 @@ Document[0,152]
         attributes: Attribute[129,140] name="opacity" value="1" name[129,136] value[138,139]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs xmlns:x="urn:x"><g opacity="1"/></defs><g id="k"/><g fill="red"><path d="M0 0"/><g opacity="1"/></g></svg>

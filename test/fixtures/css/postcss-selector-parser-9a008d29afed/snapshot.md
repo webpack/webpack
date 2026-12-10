@@ -34,6 +34,14 @@ Stylesheet[0,72]
       value: Ident[68,71] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(a)))))))))) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

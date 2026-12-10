@@ -17,3 +17,10 @@ Stylesheet[0,20]
     prelude[5]: Function[8,17] name="matches" name[8,15]
     prelude[6]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:is(), :matches() {
+}
+```

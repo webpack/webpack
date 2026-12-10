@@ -19,6 +19,14 @@ Stylesheet[0,24]
       value: Ident[20,23] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:lang(en,fr) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -29,4 +37,16 @@ a:lang(en,fr){color:red}
 
 ```
 a:is(:lang(en),:lang(fr)){color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]},"transforms":{"lowerUnsupported":false}}: code
+
+```
+a:lang(en,fr){color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 114"]}}: code
+
+```
+a:lang(en,fr){color:red}
 ```

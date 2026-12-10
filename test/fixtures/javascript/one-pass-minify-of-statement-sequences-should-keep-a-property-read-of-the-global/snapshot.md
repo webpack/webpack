@@ -26,6 +26,14 @@ Program[0,41] sourceType="module"
       arguments: Literal[39,40] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(1);
+undefined.a;
+console.log(2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

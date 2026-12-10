@@ -36,7 +36,23 @@ Program[0,77] sourceType="module"
           right: Identifier[74,75] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+globalThis.String = function(v) {
+return "S" + v;
+};
+var x = 1;
+console.log(String("a" + x));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+globalThis.String=function(v){return"S"+v};var x=1;console.log(String("a"+x));
+```
+
+## prints {"mode":"minify","compress":{"pristineGlobals":true},"mangle":false}: code
 
 ```
 globalThis.String=function(v){return"S"+v};var x=1;console.log(String("a"+x));

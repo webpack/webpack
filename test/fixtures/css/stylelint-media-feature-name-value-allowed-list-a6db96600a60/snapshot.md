@@ -22,3 +22,10 @@ Stylesheet[0,45]
       value[4]: Dimension[37,41] name="dpi" value=2 integer name[38,41] value[37,38]
     prelude[6]: Whitespace[42,43] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (min-resolution >  2dpi) {
+}
+```

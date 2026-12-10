@@ -58,6 +58,22 @@ Program[0,142] sourceType="module"
               alternate: Literal[137,138] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+const T = 1;
+if (a) for (;;) g(); else y();
+if (h(), b) x(); else y();
+if (0) {
+let w = () => {
+var z;
+};
+}
+g([ T ? a : 2 ]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

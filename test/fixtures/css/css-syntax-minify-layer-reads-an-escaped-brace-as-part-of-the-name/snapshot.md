@@ -26,6 +26,20 @@ Stylesheet[0,40]
         value: Ident[37,38] value="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer a\{b {
+x {
+c: d;
+}
+}@layer a\{b.c {
+y {
+e: f;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

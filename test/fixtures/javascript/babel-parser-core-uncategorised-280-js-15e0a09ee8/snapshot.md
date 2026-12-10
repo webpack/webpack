@@ -17,6 +17,14 @@ Program[0,34] sourceType="module"
           arguments: Identifier[26,31] name="stuff"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {} finally {
+cleanup(stuff);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

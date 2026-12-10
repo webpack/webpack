@@ -17,3 +17,10 @@ Stylesheet[0,36]
       value: Ident[19,31] value="data-loading"
     prelude[2]: Whitespace[32,33] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[data-style=value][data-loading] {
+}
+```

@@ -31,6 +31,14 @@ Program[0,52] sourceType="module"
       property: Identifier[46,51] name="class"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {if: 1, class: 2, function: 3};
+x.if;
+x.class;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

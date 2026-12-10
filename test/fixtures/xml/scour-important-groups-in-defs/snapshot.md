@@ -37,6 +37,22 @@ Document[0,305]
     childNodes[4]: Text[297,298] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+	<g>
+		<linearGradient id="g1">
+			<stop offset="0" stop-color="blue"/>
+			<stop offset="1" stop-color="red"/>
+		</linearGradient>
+	</g>
+</defs>
+<rect fill="url(#g1)" width="100" height="100" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -57,4 +73,20 @@ Document[0,305]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="g1"><stop offset="0" stop-color="blue"/><stop offset="1" stop-color="red"/></linearGradient><path d="M0 0h100v100H0z" fill="url(#g1)"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+	<g>
+		<linearGradient id="g1">
+			<stop offset="0" stop-color="blue"/>
+			<stop offset="1" stop-color="red"/>
+		</linearGradient>
+	</g>
+</defs>
+<rect fill="url(#g1)" width="100" height="100"/>
+</svg>
 ```

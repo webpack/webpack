@@ -24,6 +24,14 @@ Stylesheet[0,40]
       value[2]: RightParenthesis[36,37] value=")"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+right: clamp(50rem, 50vw, 0rem)));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

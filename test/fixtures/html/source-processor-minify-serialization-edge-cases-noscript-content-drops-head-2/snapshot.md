@@ -26,7 +26,19 @@ Document[0,0]
 warning[41,42]:char-in-head-noscript warning[42,53]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><title>t</title><noscript>a</noscript><p>x</p>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<!doctype html><title>t</title><noscript>a</noscript><p>x
+```
+
+## prints {"mode":"minify","collapseWhitespace":"all","removeImpliedTags":"all"}: code
 
 ```
 <!doctype html><title>t</title><noscript>a</noscript><p>x

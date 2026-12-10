@@ -15,6 +15,12 @@ Program[0,15] sourceType="module"
         argument: Literal[11,14] raw="/a/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = typeof /a/;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

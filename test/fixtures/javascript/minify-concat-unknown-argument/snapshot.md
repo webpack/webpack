@@ -26,7 +26,21 @@ Program[0,49] sourceType="module"
           arguments: Identifier[45,46] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y) {
+return [ 1 ].concat(x).concat(y);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x,y){return[1].concat(x).concat(y)}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(x,y){return[1].concat(x).concat(y)}

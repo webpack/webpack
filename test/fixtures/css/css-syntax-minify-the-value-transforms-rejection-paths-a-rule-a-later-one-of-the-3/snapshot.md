@@ -33,6 +33,22 @@ Stylesheet[0,76]
         value[6]: Dimension[71,74] name="s" value=0.2 name[73,74] value[71,73]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+a {
+transition: top .2s;
+}
+b {
+x: 1;
+}
+a {
+transition: top .2s,-webkit-top .2s;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

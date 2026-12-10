@@ -74,6 +74,22 @@ Program[0,193] sourceType="module"
             callee: Identifier[187,188] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+if (a) x(); else y();
+if (a = b) x(); else {
+y();
+}
+if (function() {}()) x(); else y();
+if (a) x(); else if (b) y(); else x(), y();
+if (a) {
+if (b) x(); else y();
+} else z();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

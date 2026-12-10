@@ -14,7 +14,21 @@ Stylesheet[0,15]
       value: String[6,14] value="😀" value[7,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: "\1F600";
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:"\1F600"}
+```
+
+## prints {"mode":"minify","declareCharset":true}: code
 
 ```
 a{--x:"\1F600"}

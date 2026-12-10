@@ -16,7 +16,7 @@ undefined
 error[11,13]:invalid-escape-sequence
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Bad character escape sequence (1:11)

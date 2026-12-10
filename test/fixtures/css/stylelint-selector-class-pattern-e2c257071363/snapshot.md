@@ -29,3 +29,10 @@ Stylesheet[56,196]
     prelude[17]: Ident[190,193] value="foo"
     prelude[18]: Whitespace[193,194] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a .foo, a .foo, a .foo {
+}
+```

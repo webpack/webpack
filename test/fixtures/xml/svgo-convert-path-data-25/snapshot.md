@@ -19,6 +19,28 @@ Document[0,262]
     childNodes[2]: Text[254,255] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="#E7DACB">
+  <path
+    d="
+      M 152 65
+      V 158
+      H 49
+      V 65
+      z
+      m -14 75
+      V 83
+      H 67
+      V 141
+      z
+    "
+    transform="translate(-24, -41)"
+  />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

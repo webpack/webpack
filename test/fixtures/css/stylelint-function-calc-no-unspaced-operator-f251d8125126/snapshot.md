@@ -16,6 +16,14 @@ Stylesheet[0,28]
         value: Dimension[14,24] name="--6px-7px" value=5 integer name[15,24] value[14,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: calc(5--6px-7px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -94,6 +94,39 @@ Program[0,557] sourceType="module"
         callee: Identifier[546,552] name="passed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var called = function() {
+function inner() {
+console.log("called");
+}
+return inner;
+}();
+called();
+var marked = function() {
+function inner() {
+return 1;
+}
+return inner;
+}();
+marked.x = 2;
+var tagged = function() {
+function inner(parts) {
+console.log(parts[0]);
+}
+return inner;
+}();
+tagged`tag`;
+var passed = function() {
+function inner() {
+return 3;
+}
+return inner;
+}();
+console.log(passed());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

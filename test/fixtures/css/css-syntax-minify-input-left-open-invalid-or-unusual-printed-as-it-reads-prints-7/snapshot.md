@@ -18,6 +18,14 @@ Stylesheet[0,17]
           value: Ident[15,17] value="di"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@supports ((di));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

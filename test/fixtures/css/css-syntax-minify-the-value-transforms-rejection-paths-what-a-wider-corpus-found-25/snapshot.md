@@ -21,6 +21,15 @@ Stylesheet[0,46]
       value: Percentage[33,45] value=16.66666667 value[33,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+flex: 0 0 16.66666667%;
+opacity: 16.66666667%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

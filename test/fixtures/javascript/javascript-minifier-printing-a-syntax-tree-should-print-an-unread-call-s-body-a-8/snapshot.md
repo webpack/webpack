@@ -41,6 +41,16 @@ Program[0,74] sourceType="module"
         arguments[2]: Literal[71,72] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c, d) {
+var t = b ?? c;
+return t && d;
+}
+console.log(f(1, 2, 3), f(null, 0, 1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

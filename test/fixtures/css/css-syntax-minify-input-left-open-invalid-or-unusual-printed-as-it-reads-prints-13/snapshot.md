@@ -22,7 +22,26 @@ Stylesheet[0,37]
         prelude[1]: Ident[34,35] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@laye x {
+@layer x {
+}
+@layer x {
+@layer x {
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@laye x{@layer x{@layer x{}}}
+```
+
+## prints {"as":"block-contents","mode":"minify"}: code
 
 ```
 @laye x{@layer x{@layer x{}}}

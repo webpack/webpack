@@ -18,6 +18,12 @@ Program[0,25] sourceType="module"
       right: Literal[22,23] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ ...items ].length = 0;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

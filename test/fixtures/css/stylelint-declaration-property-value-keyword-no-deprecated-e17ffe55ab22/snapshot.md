@@ -21,6 +21,14 @@ Stylesheet[0,50]
       value[6]: Ident[43,47] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-color: green yellow WindowFrame blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -34,6 +34,14 @@ Program[0,57] sourceType="module"
         right: ArrayExpression[55,57]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype.toString = () => "!";
+a = [ 1, 2 ] + "";
+b = typeof c + [];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

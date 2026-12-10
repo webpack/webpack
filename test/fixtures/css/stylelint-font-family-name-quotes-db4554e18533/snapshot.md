@@ -18,6 +18,14 @@ Stylesheet[0,52]
       value[3]: String[36,49] value="-moz-button" value[37,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: '-webkit-control', '-moz-button';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

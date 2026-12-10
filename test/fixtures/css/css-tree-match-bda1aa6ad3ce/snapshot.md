@@ -14,6 +14,14 @@ Stylesheet[0,11]
       value: Number[4,10] value=123000000000000 value[4,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 123e12;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

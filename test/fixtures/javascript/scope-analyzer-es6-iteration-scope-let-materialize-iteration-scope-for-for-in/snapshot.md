@@ -30,6 +30,17 @@ Program[0,103] sourceType="module"
                   arguments: Identifier[79,80] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+let i = 20;
+for (let i in i) {
+console.log(i);
+}
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -35,6 +35,22 @@ Program[0,118] sourceType="module"
       callee: Identifier[113,114] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+"use strict";
+})();
+(() => {
+"use strict";
+})();
+y = function() {
+"use strict";
+return 1;
+}();
+x();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

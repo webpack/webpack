@@ -35,6 +35,20 @@ Stylesheet[0,104]
           value: Ident[92,97] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+color: blue;
+@supports (prop: value) {
+color: red;
+@supports (prop2: value2) {
+color: green;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

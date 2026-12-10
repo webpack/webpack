@@ -19,6 +19,16 @@ Stylesheet[0,31]
         value: Number[25,26] value=1 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+a {
+foo: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

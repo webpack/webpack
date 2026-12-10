@@ -40,6 +40,14 @@ Program[0,65] sourceType="module"
                 arguments[3]: Literal[58,62] value="aa" raw="\"aa\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(t, s) {
+t && (s ? this.v = g(1, t, s, "aa") : this.v = g(2, t, s, "aa"));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

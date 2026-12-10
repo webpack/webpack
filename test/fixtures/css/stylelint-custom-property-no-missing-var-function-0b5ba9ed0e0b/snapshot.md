@@ -32,6 +32,15 @@ Stylesheet[0,92]
         value[10]: Semicolon[87,88] value=";"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+button {
+--state: normal;
+background-color: if(style(--state: hover): gray; else: white;);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

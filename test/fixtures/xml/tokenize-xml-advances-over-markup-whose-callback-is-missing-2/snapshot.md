@@ -27,6 +27,12 @@ Document[0,77]
 warning[0,0]:unexpected-null-character error[77,77]:eof-in-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!--c--><![CDATA[d]]><!X><?g?><!DOCTYPE i><k l='m'/><q>r<t>u</t></q>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

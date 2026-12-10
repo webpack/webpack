@@ -27,14 +27,14 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[18,22]:adoption-agency-1.3
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<template><b>1</b><p><b>2</b>3</template>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <template><b>1</b><p><b>2</b>3</p></template>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<template><b>1</b><p><b>2</b>3</template>
 ```

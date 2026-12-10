@@ -16,7 +16,7 @@ undefined
 error[13,15]:for-in-using
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Using declaration is not allowed in for-in loops (1:13)

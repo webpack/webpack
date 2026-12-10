@@ -23,6 +23,15 @@ Program[0,67] sourceType="module"
             argument: Literal[57,61] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(async function() {
+function f(_ = () => null) {}
+await null;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

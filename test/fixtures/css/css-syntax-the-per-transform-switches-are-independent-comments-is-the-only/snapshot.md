@@ -15,6 +15,14 @@ Stylesheet[0,15]
       value: Ident[5,6] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,64 @@ Stylesheet[0,15]
 
 ```
 .a{b:c}/*note*/
+```
+
+## prints {"mode":"minify","transforms":{"mergeLonghands":false}}: code
+
+```
+.a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"mergeRules":false}}: code
+
+```
+.a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"normalizeQuotes":false}}: code
+
+```
+.a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+.a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+.a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"shortenColors":false}}: code
+
+```
+.a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"shortenMediaQueries":false}}: code
+
+```
+.a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
+
+```
+.a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
+
+```
+.a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"shortenValues":false}}: code
+
+```
+.a{b:c}
 ```

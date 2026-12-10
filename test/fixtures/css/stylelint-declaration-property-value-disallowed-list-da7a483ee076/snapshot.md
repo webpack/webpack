@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: Ident[20,29] value="lowercase"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-transform: lowercase;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

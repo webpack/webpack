@@ -28,6 +28,18 @@ Stylesheet[0,61]
       value: Ident[56,60] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.b {
+display: none;
+}.a::-ms-clear {
+display: none;
+}.c {
+display: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,14 @@ Stylesheet[0,30]
       value[2]: Dimension[25,27] name="s" value=3 integer name[26,27] value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-moz-transition: all 3s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

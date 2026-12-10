@@ -17,6 +17,14 @@ Stylesheet[0,23]
       value[2]: Dimension[18,22] name="em" value=0.5 name[20,22] value[18,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: var(--y) .5em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

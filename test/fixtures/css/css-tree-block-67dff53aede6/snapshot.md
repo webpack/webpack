@@ -19,6 +19,15 @@ Stylesheet[0,21]
       prelude[3]: Ident[18,19] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+test: 123;
+@foo a b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

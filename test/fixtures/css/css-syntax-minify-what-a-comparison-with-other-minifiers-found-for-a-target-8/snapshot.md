@@ -22,6 +22,15 @@ Stylesheet[0,106]
         value[2]: Hash[95,104] value="ffffff26" id name[96,104]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: -webkit-linear-gradient(red,#ffffff26);
+background-image: linear-gradient(red,#ffffff26);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,7 +18,22 @@ Stylesheet[0,33]
       value: Number[30,32] value=-1 integer value[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12px serif;
+line-height: -1;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:12px serif;line-height:-1}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:12px serif;line-height:-1}

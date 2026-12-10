@@ -17,6 +17,12 @@ Document[0,155]
     childNodes[2]: Text[145,147] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<?xml version='1.0' encoding='utf-8'?><svg xmlns=\"http://www.w3.org/2000/svg\">\r\n <polygon points=\"100,-100,100-100,100-100-100,-100-100,200\" />\r\n</svg>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -29,4 +35,12 @@ Document[0,155]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><polygon points="100,-100,100-100,100-100-100,-100-100,200"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+ <polygon points="100,-100,100-100,100-100-100,-100-100,200"/>
+</svg>
 ```

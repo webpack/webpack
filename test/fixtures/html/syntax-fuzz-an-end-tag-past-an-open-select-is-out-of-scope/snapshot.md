@@ -22,6 +22,13 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[14,21]:end-tag-with-trailing-solidus warning[14,21]:unexpected-end-tag warning[22,22]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<dir><select
+>a</select></dir>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

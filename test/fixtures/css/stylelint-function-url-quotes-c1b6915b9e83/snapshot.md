@@ -14,6 +14,12 @@ Stylesheet[0,16]
       value: String[12,14] value[13,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

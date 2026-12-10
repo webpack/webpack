@@ -16,6 +16,13 @@ Program[0,38] sourceType="module"
     expression: Literal[33,38] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default function foo() {}
+false;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

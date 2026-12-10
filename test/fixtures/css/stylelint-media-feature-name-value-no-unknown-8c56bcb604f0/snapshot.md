@@ -17,3 +17,10 @@ Stylesheet[0,35]
       value[3]: Ident[25,31] value="scroll"
     prelude[2]: Whitespace[32,33] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (overflow-inline: scroll) {
+}
+```

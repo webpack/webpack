@@ -183,6 +183,14 @@ Program[0,459] sourceType="module"
             right: Literal[455,456] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g(a, b) {
+var c = (a < b) - 1, d = (1 >>> 0) - 1, e = 1 + "s" - 1, h = 1n + 1n - 1n, i = 1 + 2 - 1, j = a + 1 - 1, k = 1n * 1n - 1n, l = 1 * 2 - 1, m = a * 1 - 1, n = null - 1, w = `x` - 1, x = 1 - (1 + 1 + 1 + 1 + 1), o = (0, /r/) - 1, p = b++ - 1, q = - -1n - 1n, r = -(a + 1), s = 1 - (1 + 1 + 1 + 1), t = undefined + 1, u = (a ? 1 : "s") - 1, v = (a = 1) - 1, y = (a += 1) - 1, z = -"1" - 1, aa = -(1 + "".length) - 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

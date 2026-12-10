@@ -37,6 +37,23 @@ Document[0,0]
       childNodes[4]: Text[300,319] value="\n  \n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html><body>
+    <template id="card">
+      <section class="card"><slot></slot></section>
+    </template>
+    <svg viewBox="0 0 10 10">
+      <foreignObject width="10" height="10">
+        <div xmlns="http://www.w3.org/1999/xhtml">xhtml text</div>
+      </foreignObject>
+    </svg>
+  
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

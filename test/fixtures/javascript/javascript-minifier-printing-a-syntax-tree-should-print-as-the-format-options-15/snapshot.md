@@ -18,6 +18,13 @@ Program[0,41] sourceType="module"
       right: Literal[28,41] raw="/é\\u{1F600}/u"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "é😀Ā";
+y = /é\u{1F600}/u;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

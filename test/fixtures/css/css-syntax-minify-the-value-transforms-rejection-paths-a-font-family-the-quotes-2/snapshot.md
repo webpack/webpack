@@ -16,6 +16,14 @@ Stylesheet[0,37]
       value[2]: String[24,36] value="sans-serif" value[25,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Foo Bar","sans-serif";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

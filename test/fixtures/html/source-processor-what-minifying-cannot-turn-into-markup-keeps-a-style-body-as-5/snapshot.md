@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,32]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script type="application/json">{ "a" : "</noscript>" }</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,4 +44,16 @@ warning[0,32]:expected-doctype-but-got-start-tag
 
 ```
 json:"{ \"a\" : \"</noscript>\" }"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<script type=application/json>{ "a" : "</noscript>" }</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"json":"{\"a\":\"</noscript></noscript>\"}"}}}: code
+
+```
+<script type=application/json>{ "a" : "</noscript>" }</script>
 ```

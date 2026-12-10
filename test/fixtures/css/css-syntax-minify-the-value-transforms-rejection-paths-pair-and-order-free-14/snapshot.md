@@ -16,6 +16,15 @@ Stylesheet[0,50]
       value: Ident[41,49] value="baseline"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+justify-content: baseline;
+align-content: baseline;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

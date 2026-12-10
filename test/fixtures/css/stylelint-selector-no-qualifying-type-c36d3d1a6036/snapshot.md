@@ -13,3 +13,10 @@ Stylesheet[0,12]
       value: Ident[1,7] value="target"
     prelude[1]: Whitespace[8,9] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[target] {
+}
+```

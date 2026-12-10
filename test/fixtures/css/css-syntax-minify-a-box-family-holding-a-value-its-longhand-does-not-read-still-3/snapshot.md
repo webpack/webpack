@@ -14,6 +14,14 @@ Stylesheet[0,21]
       value: Ident[8,20] value="revert-layer"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+inset: revert-layer;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

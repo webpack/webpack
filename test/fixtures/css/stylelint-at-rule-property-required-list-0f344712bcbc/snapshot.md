@@ -16,6 +16,15 @@ Stylesheet[0,55]
       value: String[46,52] value="ARVO" value[47,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@FONT-FACE {
+FONT-DISPLAY: AUTO;
+FONT-FAMILY: 'ARVO';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

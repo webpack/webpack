@@ -23,6 +23,16 @@ Program[0,23] sourceType="module"
       right: Literal[21,22] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a: {
+break a;
+var x = 1;
+}
+x = 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

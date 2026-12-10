@@ -14,7 +14,21 @@ Stylesheet[0,9]
       value: Number[7,8] value=0 integer value[7,8]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+﻿a {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{top:0}
+```
+
+## prints {"mode":"minify","declareCharset":true}: code
 
 ```
 a{top:0}

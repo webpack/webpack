@@ -23,6 +23,14 @@ Stylesheet[0,27]
         value[4]: Dimension[22,25] name="em" value=1 integer name[23,25] value[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex: 1 1 calc(1px + 1em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

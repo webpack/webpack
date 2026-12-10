@@ -24,6 +24,13 @@ Program[0,40] sourceType="module"
             value: Literal[33,34] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+do {} while (0);
+({a: 1, b: {c: 2}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

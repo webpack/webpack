@@ -34,7 +34,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[10,14]:unexpected-cell-in-table-body warning[32,35]:unexpected-start-tag-implies-end-tag warning[35,40]:unexpected-cell-end-tag warning[40,43]:unexpected-start-tag-implies-table-voodoo warning[40,43]:unexpected-start-tag-implies-end-tag warning[40,43]:adoption-agency-4.4 warning[60,63]:unexpected-start-tag-implies-end-tag warning[64,64]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a><table><td><a><table></table><a></tr><a></table><a><b>X</b>C</a><a>Y</a>

@@ -22,6 +22,12 @@ Program[0,32] sourceType="module"
         body: BlockStatement[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new function({b: a = 0} = {}) {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

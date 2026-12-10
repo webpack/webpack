@@ -22,6 +22,53 @@ de[1]: Ident[74096,74098] value="z2"
         value: Number[74104,74105] value=0 integer value[74104,74105]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 88521, sha256 3bf50520c981fea3
+@media all {
+.c0>d0:hover {
+color: red;
+margin: 1px;
+}
+.c1>d1:hover {
+color: red;
+margin: 2px;
+}
+.c2>d2:hover {
+color: red;
+margin: 3px;
+}
+.c3>d3:hover {
+color: red;
+margin: 4px;
+}
+.c4>d4:hover {
+colo
+…
+: 1797px;
+}
+.c1797>d1797:hover {
+color: red;
+margin: 1798px;
+}
+.c1798>d1798:hover {
+color: red;
+margin: 1799px;
+}
+.c1799>d1799:hover {
+color: red;
+margin: 1800px;
+}
+.z1 {
+left: 0;
+}
+.z2 {
+left: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

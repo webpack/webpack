@@ -21,6 +21,15 @@ Stylesheet[0,50]
       value[4]: Ident[42,47] value="black"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-width: 20px;
+border: 1px solid black;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,12 @@ Document[0,0]
 warning[21,22]:missing-whitespace-after-doctype-public-keyword warning[0,27]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLIC"abc">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

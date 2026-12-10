@@ -15,6 +15,12 @@ Program[0,31] sourceType="module"
           body: BlockStatement[25,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new (function() {}());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -39,4 +45,22 @@ new(/*a*/ /*b*/function(){}());
 /* p */
 new(/*a*/ /*b*/(function(){})())
 
+```
+
+## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
+
+```
+new(function(){}());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
+
+```
+new(function(){}());
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
+
+```
+new(function(){}());
 ```

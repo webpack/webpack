@@ -16,7 +16,7 @@ undefined
 error[11,13]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'if' (2:0)

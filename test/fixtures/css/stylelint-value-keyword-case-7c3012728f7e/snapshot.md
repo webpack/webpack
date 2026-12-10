@@ -22,6 +22,14 @@ Stylesheet[0,34]
         value[6]: Dimension[28,31] name="PX" value=8 integer name[29,31] value[28,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: (italic Bold 10px/8PX);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

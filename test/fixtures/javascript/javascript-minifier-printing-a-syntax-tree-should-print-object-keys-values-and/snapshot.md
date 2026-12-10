@@ -36,6 +36,12 @@ Program[0,75] sourceType="module"
         property: Identifier[68,74] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(Object.keys({a: 1}).join(), Object.keys({a: 1}).length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

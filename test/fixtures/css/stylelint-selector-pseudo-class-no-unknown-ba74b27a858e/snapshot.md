@@ -13,3 +13,10 @@ Stylesheet[0,16]
     prelude[1]: Ident[1,13] value="popover-open"
     prelude[2]: Whitespace[13,14] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:popover-open {
+}
+```

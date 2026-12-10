@@ -12,6 +12,13 @@ Stylesheet[0,16]
     prelude: Whitespace[13,14] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-MS-VIEWPORT {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

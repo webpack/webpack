@@ -52,6 +52,27 @@ Program[0,106] sourceType="module"
                   property: PrivateIdentifier[102,104] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export class C {
+#a() {
+return 1;
+}
+#b=2;
+#c=g();
+get #d() {
+return 1;
+}
+set #d(v) {}
+static #e() {}
+#f;
+m() {
+return this.#f;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -30,6 +30,12 @@ Stylesheet[0,36]
       value[3]: Whitespace[35,36] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope to (a {div {color: red}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

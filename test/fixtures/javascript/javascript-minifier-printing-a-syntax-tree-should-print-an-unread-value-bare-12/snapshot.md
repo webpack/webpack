@@ -46,6 +46,16 @@ Program[0,73] sourceType="module"
         value: Literal[70,71] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({[1 ? "foo" : b]: 1});
+({["a"]: f()});
+({[1 + 1]: g()});
+({["c"]: 1, d: e()});
+({[h]: 1});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

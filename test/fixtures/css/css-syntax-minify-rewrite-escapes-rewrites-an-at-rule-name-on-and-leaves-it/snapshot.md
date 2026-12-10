@@ -17,6 +17,16 @@ Stylesheet[0,25]
         value: Number[22,23] value=0 integer value[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@m\65 dia print {
+a {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -27,4 +37,10 @@ Stylesheet[0,25]
 
 ```
 @m\65 dia print{a{top:0}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
+
+```
+@media print{a{top:0}}
 ```

@@ -20,6 +20,14 @@ Program[0,32] sourceType="module"
             right: Literal[26,30] value=123n raw="123n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ "" + 123n ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,14 @@ Stylesheet[11,22]
 error[22,22]:eof-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! keep */.b {
+--x: "foo";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,7 +18,7 @@ Program[0,29] sourceType="script"
         callee: Identifier[22,25] name="foo"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding arguments in strict mode (1:8)

@@ -20,7 +20,7 @@ Program[0,17] sourceType="module"
 warning[0,6]:unsupported-meta-property
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'import.meta' must not contain escaped characters (1:0)

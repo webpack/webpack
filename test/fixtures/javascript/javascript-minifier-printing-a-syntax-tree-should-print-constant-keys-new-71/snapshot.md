@@ -31,6 +31,18 @@ Program[0,60] sourceType="module"
                   arguments: ArrayExpression[52,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+function spread(a) {
+h(a);
+return a;
+}
+g(() => spread([]));
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

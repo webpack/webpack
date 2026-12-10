@@ -15,7 +15,7 @@ Program[0,11] sourceType="module"
         callee: Identifier[7,8] name="f"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 Object(f());

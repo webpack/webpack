@@ -22,6 +22,12 @@ Program[0,41] sourceType="module"
       property: Identifier[33,41] name="milkyway"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+universe(42).galaxies(14, 3, 77).milkyway;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

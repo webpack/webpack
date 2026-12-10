@@ -35,6 +35,22 @@ Stylesheet[0,152]
         value: Ident[140,146] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@mixin --qux-baz(@contents) {
+@supports (overflow-anchor: auto) {
+@font-face {
+@contents;
+}
+}
+}body {
+@apply --qux-baz {
+foo: normal;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,15 @@ Stylesheet[0,57]
         value[2]: Whitespace[52,53] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: 'foo';
+src: url('foo.ttf');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

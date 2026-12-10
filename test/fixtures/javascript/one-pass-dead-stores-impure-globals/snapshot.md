@@ -69,6 +69,23 @@ Program[0,404] sourceType="module"
         property: Identifier[392,402] name="polyfilled"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var hits = 0;
+Object.defineProperty(Object.prototype, "polyfilled", {set() {
+hits++;
+}, configurable: true});
+function store() {
+({}).polyfilled = 1;
+var fresh = {};
+fresh.polyfilled = 2;
+return hits;
+}
+console.log(store());
+delete Object.prototype.polyfilled;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

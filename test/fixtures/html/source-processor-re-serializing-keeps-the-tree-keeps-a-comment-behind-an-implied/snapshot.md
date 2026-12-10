@@ -23,14 +23,14 @@ Document[0,0]
 warning[0,2]:expected-doctype-but-got-chars warning[2,16]:non-html-root
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<html b=2 a=1>ab</html>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <html b="2" a="1">ab</html><!--0-->
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<html b=2 a=1>ab</html>
 ```

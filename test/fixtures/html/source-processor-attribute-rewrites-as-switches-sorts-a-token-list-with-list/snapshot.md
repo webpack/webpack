@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,17]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p class="b a c">x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +38,10 @@ warning[0,17]:expected-doctype-but-got-start-tag
 
 ```
 <p class="a b c">x
+```
+
+## prints {"mode":"minify","transforms":{"normalizeListAttributes":false}}: code
+
+```
+<p class="b a c">x
 ```

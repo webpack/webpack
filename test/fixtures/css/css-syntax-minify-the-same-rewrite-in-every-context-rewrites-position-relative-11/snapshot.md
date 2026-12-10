@@ -25,7 +25,26 @@ Stylesheet[0,79]
         value: Ident[69,77] value="relative"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+cursor: pointer;
+line-height: 0;
+display: block;
+position: relative;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{cursor:pointer;line-height:0;display:block;position:relative}}

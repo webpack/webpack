@@ -27,6 +27,12 @@ Document[0,0]
 warning[54,58]:adoption-agency-1.3
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><b title="<%= c %> &lt;%= d %&gt;"></b><p><b title="<%= c %> &lt;%= d %&gt;">a</b>b</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

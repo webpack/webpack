@@ -26,6 +26,14 @@ Stylesheet[0,42]
           value: Ident[36,39] value="--r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: inset(0 0 0 0 round var(--r));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

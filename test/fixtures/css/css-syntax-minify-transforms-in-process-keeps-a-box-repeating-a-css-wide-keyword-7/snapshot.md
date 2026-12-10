@@ -20,6 +20,14 @@ Stylesheet[0,48]
       value[6]: Ident[40,47] value="inherit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-radius: inherit inherit/inherit inherit;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

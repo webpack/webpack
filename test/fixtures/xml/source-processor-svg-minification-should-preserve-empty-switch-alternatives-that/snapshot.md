@@ -23,7 +23,7 @@ Document[0,196]
         attributes[1]: Attribute[166,177] name="height" value="10" name[166,172] value[174,176]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:s="http://www.w3.org/2000/svg"><switch><g/><rect width="10" height="10"/></switch><s:switch><s:defs/><s:rect width="10" height="10"/></s:switch></svg>

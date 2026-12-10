@@ -20,6 +20,14 @@ Stylesheet[0,24]
 error[24,24]:eof-in-url
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(a.png\\);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

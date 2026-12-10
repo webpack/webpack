@@ -16,6 +16,14 @@ Stylesheet[0,32]
       value[2]: Dimension[28,31] name="px" value=2 integer name[29,31] value[28,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +40,10 @@ a{text-decoration:underline;text-decoration-thickness:2px}
 
 ```
 a{text-decoration:underline;text-decoration-thickness:2px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 87"]}}: code
+
+```
+a{text-decoration:underline 2px}
 ```

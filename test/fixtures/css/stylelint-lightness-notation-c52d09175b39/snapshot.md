@@ -24,6 +24,14 @@ Stylesheet[0,33]
         value[8]: Ident[29,30] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: lab(FROM red .5 a b);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

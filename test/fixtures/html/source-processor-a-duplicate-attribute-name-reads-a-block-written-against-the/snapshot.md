@@ -27,6 +27,12 @@ Document[0,0]
 warning[25,26]:missing-whitespace-between-attributes warning[0,37]:expected-doctype-but-got-start-tag warning[38,45]:unexpected-end-tag warning[45,45]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<span{% if x %} title="a"{% endif %}>t</span{%>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

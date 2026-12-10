@@ -18,6 +18,14 @@ Stylesheet[0,26]
       value[4]: Ident[17,25] value="infinite"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s infinite;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

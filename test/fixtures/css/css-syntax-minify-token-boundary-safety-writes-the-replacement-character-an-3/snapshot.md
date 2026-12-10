@@ -19,7 +19,7 @@ Stylesheet[0,9]
 error[8,9]:eof-in-escape
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @media a�;

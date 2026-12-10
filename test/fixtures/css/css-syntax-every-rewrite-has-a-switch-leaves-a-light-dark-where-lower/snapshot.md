@@ -17,7 +17,21 @@ Stylesheet[0,40]
         value[2]: Hash[34,38] value="444" name[35,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+button {
+background: light-dark(#aaa,#444);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+button{background:light-dark(#aaa,#444)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]},"transforms":{"lowerUnsupported":false}}: code
 
 ```
 button{background:light-dark(#aaa,#444)}

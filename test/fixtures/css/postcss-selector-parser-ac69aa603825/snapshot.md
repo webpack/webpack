@@ -25,6 +25,14 @@ Stylesheet[0,34]
       value: Ident[30,33] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:current(p, li, dt, dd) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

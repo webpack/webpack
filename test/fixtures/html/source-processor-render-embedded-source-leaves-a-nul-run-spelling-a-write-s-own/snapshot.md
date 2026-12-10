@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[10,11]:unexpected-null-character warning[14,15]:unexpected-null-character warning[15,16]:unexpected-null-character warning[17,18]:unexpected-null-character
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=\"color: red\">x</p>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -40,4 +46,10 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,11]:unexpected-null-
 
 ```
 css/block-contents:"color: red"
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+"<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=\"color: red\">x"
 ```

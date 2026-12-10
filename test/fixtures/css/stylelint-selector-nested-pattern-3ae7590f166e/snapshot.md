@@ -18,3 +18,14 @@ Stylesheet[0,21]
         prelude[0]: Ident[10,14] value="SPAN"
         prelude[1]: Whitespace[14,15] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+DIV {
+SPAN {
+}
+}
+}
+```

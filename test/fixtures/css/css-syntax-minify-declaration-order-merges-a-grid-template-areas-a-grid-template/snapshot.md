@@ -20,7 +20,24 @@ Stylesheet[0,94]
       value: Dimension[90,93] name="fr" value=1 integer name[91,93] value[90,91]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-areas: "a";
+grid-template-rows: 1fr;
+grid-auto-flow: row;
+grid-template-columns: 1fr;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template:"a"1fr/1fr;grid-auto-flow:row}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{grid-template:"a"1fr/1fr;grid-auto-flow:row}

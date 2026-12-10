@@ -51,6 +51,19 @@ Program[0,140] sourceType="module"
       arguments[1]: Identifier[136,137] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var c = 0;
+function run(p) {
+(0, 1 && (p >>>= 0)) ? g() : h(c = 1);
+return p;
+}
+function g() {}
+function h() {}
+console.log(run(2), c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

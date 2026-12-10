@@ -17,6 +17,14 @@ Stylesheet[0,32]
       value: String[27,31] value="😀" value[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@charset "UTF-8";a {
+content: "😀";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

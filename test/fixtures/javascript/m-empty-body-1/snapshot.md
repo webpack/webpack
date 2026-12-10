@@ -26,6 +26,17 @@ Program[0,71] sourceType="module"
           expression: ObjectExpression[64,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+while (a()) [];
+}
+function g() {
+for (x in a) ({});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

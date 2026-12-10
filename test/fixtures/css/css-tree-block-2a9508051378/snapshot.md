@@ -15,6 +15,16 @@ Stylesheet[0,18]
     rules: AtRule[11,17] name="foo" name[12,15] block[15,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+test: 123;
+@foo {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

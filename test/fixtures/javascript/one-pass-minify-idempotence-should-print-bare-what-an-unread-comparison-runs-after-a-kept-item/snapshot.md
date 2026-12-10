@@ -22,6 +22,12 @@ Program[0,14] sourceType="module"
         right: Identifier[13,14] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+1, {a: g()}.b == x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

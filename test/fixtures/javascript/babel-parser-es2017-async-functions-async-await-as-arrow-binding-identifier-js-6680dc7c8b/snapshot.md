@@ -16,7 +16,7 @@ undefined
 warning[6,11]:await-not-in-async-context warning[6,11]:unexpected-reserved-word error[6,11]:await-binding-identifier
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use keyword 'await' outside an async function (1:6)

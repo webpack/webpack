@@ -18,7 +18,7 @@ Program[0,9] sourceType="module"
 warning[1,8]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /[z-a]/: Range out of order in character class (1:1)

@@ -25,6 +25,14 @@ Stylesheet[0,63]
         value[6]: Ident[57,61] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline solid color-mix(in oklch,red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

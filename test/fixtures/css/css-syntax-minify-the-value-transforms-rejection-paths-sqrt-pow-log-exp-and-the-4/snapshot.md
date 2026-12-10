@@ -17,6 +17,14 @@ Stylesheet[0,15]
         value[2]: Number[12,13] value=1 integer value[12,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: atan2(1,1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

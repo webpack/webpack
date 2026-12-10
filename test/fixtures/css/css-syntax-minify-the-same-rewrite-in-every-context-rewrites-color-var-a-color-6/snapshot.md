@@ -28,6 +28,17 @@ Stylesheet[0,65]
           value: Ident[59,62] value="--b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+color: var(--a);
+color: var(--b);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

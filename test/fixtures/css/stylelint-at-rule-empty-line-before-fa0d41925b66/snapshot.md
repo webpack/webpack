@@ -14,3 +14,11 @@ Stylesheet[0,14]
   rules[1]: AtRule[5,14] name="mEdIa" name[6,11] block[12,14]
     prelude: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+}@mEdIa {
+}
+```

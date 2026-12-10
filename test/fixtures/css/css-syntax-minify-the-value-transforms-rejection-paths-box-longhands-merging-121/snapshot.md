@@ -34,6 +34,24 @@ Stylesheet[0,150]
         value: Number[94,95] value=1 integer value[94,95]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: 1px;
+margin-right: 2px;
+margin-bottom: 1px;
+margin-left: 2px;
+padding-top: 1px;
+&:hover {
+x: 1;
+}
+padding-right: 2px;
+padding-bottom: 1px;
+padding-left: 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

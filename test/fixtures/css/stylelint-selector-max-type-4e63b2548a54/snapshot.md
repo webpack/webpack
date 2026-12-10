@@ -16,3 +16,10 @@ Stylesheet[0,22]
       value: Ident[15,18] value="odd"
     prelude[4]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo:nth-child(odd) {
+}
+```

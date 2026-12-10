@@ -23,7 +23,7 @@ Program[0,34] sourceType="module"
 warning[15,18]:unsupported-meta-property
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'new.target' must not contain escaped characters (1:15)

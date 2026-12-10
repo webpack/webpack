@@ -19,7 +19,7 @@ Program[0,30] sourceType="module"
         expressions[1]: Literal[22,23] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 sampleTag`left${0}\1${1}right`;

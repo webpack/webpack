@@ -91,6 +91,21 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<table><caption>caption end tag goes</caption><colgroup><col><col></colgroup><tbody><tr><td>a</td></tr></tbody></table>
+<table><caption>whitespace behind it keeps the tag</caption> <colgroup><col></colgroup><tr><td>a</td></tr></table>
+<table><caption>a comment behind it keeps the tag</caption><!--c--><tr><td>a</td></tr></table>
+<table><colgroup><col></colgroup><colgroup><col></colgroup><tr><td>a</td></tr></table>
+<table><colgroup span="2"><col></colgroup><tr><td>a</td></tr></table>
+<table><colgroup><!--first--><col></colgroup><tr><td>a</td></tr></table>
+<table><colgroup></colgroup><tr><td>a</td></tr></table>
+<p>a &gt; b &lt; c &amp; d, and a bare &gt; run &gt;&gt;&gt;</p>
+<title>title &gt; text</title>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

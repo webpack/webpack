@@ -12,7 +12,7 @@ Program[0,21] sourceType="module"
     expression: Literal[0,20] raw="/(?<\\ud835\\udcd1>a)/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /(?<\ud835\udcd1>a)/;

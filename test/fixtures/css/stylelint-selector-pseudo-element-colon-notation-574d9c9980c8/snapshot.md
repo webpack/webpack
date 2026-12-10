@@ -18,6 +18,14 @@ Stylesheet[0,33]
       value: Ident[26,30] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::grammar-error {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

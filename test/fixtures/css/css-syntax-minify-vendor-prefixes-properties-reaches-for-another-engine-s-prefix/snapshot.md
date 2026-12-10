@@ -14,6 +14,14 @@ Stylesheet[0,15]
       value: Number[13,14] value=2 integer value[13,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+line-clamp: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ a{line-clamp:2}
 
 ```
 a{-webkit-line-clamp:2;line-clamp:2}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 67"]}}: code
+
+```
+a{line-clamp:2}
 ```

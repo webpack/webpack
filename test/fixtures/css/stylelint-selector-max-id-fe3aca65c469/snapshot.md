@@ -19,3 +19,14 @@ Stylesheet[0,26]
         prelude[0]: Hash[14,19] value="quux" id name[15,19]
         prelude[1]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+#foo {
+.baz {
+#quux {
+}
+}
+}
+```

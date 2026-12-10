@@ -25,6 +25,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[18,19]:unexpected-character-implies-table-voodoo warning[24,24]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x<table><colgroup> </colgroup><colgroup><col></colgroup></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

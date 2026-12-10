@@ -14,7 +14,19 @@ Program[0,7] sourceType="module"
         argument: ObjectExpression[4,6]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ ...{} ];
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+[...{}];
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 [...{}];

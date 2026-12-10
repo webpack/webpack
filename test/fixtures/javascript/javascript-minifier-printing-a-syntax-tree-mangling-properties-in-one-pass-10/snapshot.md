@@ -80,6 +80,18 @@ Program[0,252] sourceType="module"
         property: Identifier[243,250] name="zGlobal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var k = "zDyn";
+var o = {["zLit"]: 1, [k]: 2, ["zA" + "zB"]: 3};
+o.zLit2 = o["zLit"];
+function pick(c) {
+return o[c ? "zLit" : "zLit2"];
+}
+console.log(o.zLit, o.zLit2, o.zAzB, o["zA" + "zB"], pick(true), pick(false), o?.["zLit"], globalThis.zGlobal);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -97,6 +97,27 @@ Program[0,506] sourceType="module"
           callee: Identifier[497,501] name="read"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const made = () => null;
+const pick = () => made;
+console.log(pick() === pick());
+const list = [];
+const listed = () => list;
+console.log(listed() !== listed());
+function scoped() {
+const box = {};
+const boxed = () => box;
+return boxed() === boxed();
+}
+console.log(scoped());
+let later = {};
+const read = () => later;
+later = 1;
+console.log(read() === read());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

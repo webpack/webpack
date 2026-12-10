@@ -20,6 +20,14 @@ Stylesheet[0,10]
 error[10,10]:eof-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: "open";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

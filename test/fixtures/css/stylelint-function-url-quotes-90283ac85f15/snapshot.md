@@ -17,6 +17,15 @@ Stylesheet[0,53]
         value: String[40,49] value="foo.ttf" value[41,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: foo;
+src: url('foo.ttf');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

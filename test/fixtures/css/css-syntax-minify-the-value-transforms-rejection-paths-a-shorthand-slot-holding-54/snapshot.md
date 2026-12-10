@@ -24,6 +24,14 @@ Stylesheet[0,39]
       value[10]: Ident[34,38] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: ease 1s ease,ease 2s ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

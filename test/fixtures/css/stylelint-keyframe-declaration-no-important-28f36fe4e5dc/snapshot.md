@@ -19,6 +19,16 @@ Stylesheet[0,46]
         value: Dimension[38,41] name="px" value=1 integer name[39,41] value[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes important {
+from {
+margin: 1px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

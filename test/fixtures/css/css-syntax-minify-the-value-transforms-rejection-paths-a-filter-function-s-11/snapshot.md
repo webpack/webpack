@@ -15,6 +15,14 @@ Stylesheet[0,20]
         value: Dimension[14,18] name="deg" value=0 integer name[15,18] value[14,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: blur(0deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

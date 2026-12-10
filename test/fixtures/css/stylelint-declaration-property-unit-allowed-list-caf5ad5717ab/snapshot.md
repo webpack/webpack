@@ -18,6 +18,14 @@ Stylesheet[0,32]
       value: String[23,31] value="1.2rem" value[24,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+font-size: "1.2rem";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

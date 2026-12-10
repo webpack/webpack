@@ -14,6 +14,12 @@ Program[0,15] sourceType="module"
       right: Literal[4,15] value="😀" raw="'\\u{1F600}'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "😀";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

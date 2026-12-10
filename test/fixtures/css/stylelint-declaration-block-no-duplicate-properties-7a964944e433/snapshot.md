@@ -19,6 +19,16 @@ Stylesheet[0,64]
       value: Ident[45,61] value="-moz-fit-content"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+width: fit-content;
+height: 32px;
+width: -moz-fit-content;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

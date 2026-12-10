@@ -19,6 +19,14 @@ Stylesheet[0,37]
       value[4]: Ident[30,34] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: margin-left 0 ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

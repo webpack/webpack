@@ -11,3 +11,10 @@ Stylesheet[0,12]
   rules: AtRule[0,12] name="supports" name[1,9] block[10,12]
     prelude: Whitespace[9,10] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports {
+}
+```

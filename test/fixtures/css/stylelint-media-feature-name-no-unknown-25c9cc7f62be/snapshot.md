@@ -18,3 +18,10 @@ Stylesheet[0,45]
       value: Ident[19,40] value="MY-MEDIA-FEATURE-NAME"
     prelude[6]: Whitespace[41,42] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (MY-MEDIA-FEATURE-NAME) {
+}
+```

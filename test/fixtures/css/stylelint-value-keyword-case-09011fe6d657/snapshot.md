@@ -20,6 +20,14 @@ Stylesheet[0,45]
       value[4]: Ident[37,42] value="BLOCK"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.bordered {
+border-bottom: SOLID 2px BLOCK;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

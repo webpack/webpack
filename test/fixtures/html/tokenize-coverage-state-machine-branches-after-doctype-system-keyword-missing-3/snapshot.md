@@ -20,6 +20,12 @@ Document[0,0]
 warning[21,22]:missing-doctype-system-identifier
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html SYSTEM>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

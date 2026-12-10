@@ -20,6 +20,12 @@ Document[0,0]
 warning[43,44]:expected-eof-but-got-char warning[45,48]:expected-eof-but-got-start-tag warning[48,52]:expected-eof-but-got-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><frameset></frameset></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

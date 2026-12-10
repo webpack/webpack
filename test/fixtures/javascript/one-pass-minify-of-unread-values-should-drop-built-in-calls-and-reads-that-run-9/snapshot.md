@@ -24,6 +24,13 @@ Program[0,39] sourceType="module"
       property: Identifier[38,39] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.prototype.x = f;
+Object.prototype.x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

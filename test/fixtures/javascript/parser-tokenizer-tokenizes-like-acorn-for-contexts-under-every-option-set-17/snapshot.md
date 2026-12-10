@@ -29,6 +29,13 @@ Program[0,48] sourceType="module"
             right: Literal[45,46] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {a: {} / 2};
+x = {a: function() {} / 2};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

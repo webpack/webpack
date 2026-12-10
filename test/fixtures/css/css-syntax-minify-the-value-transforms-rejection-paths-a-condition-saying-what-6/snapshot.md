@@ -31,6 +31,16 @@ Stylesheet[0,47]
         value: Ident[42,45] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports not (a:b) and not (a:b) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

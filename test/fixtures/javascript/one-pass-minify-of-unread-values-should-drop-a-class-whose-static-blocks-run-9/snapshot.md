@@ -18,6 +18,16 @@ Program[0,24] sourceType="module"
               init: Identifier[20,21] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+static {
+let a = b;
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

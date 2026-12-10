@@ -50,6 +50,12 @@ Program[0,92] sourceType="module"
             quasis: TemplateElement[89,90] value={"raw":"c","cooked":"c"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ +a === 0, +a !== -1, typeof a === `number`, `number` !== typeof a, (b = 1) === 1, (a | 1) === 2, `a${b}` === `c` ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

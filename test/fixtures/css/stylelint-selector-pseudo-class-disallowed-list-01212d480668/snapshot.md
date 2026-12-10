@@ -18,3 +18,10 @@ Stylesheet[0,26]
       value: Ident[18,22] value="span"
     prelude[5]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+body:not(div):has(span) {
+}
+```

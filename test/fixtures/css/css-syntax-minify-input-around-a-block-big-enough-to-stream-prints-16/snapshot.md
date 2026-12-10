@@ -30,6 +30,52 @@ alue[3]: Comma[28729,28730] value=","
 warning[28670,28671]:unexpected-right-curly-bracket warning[28707,28708]:unexpected-right-curly-bracket warning[28741,28742]:unexpected-right-curly-bracket warning[28742,28743]:unexpected-right-curly-bracket error[28743,28743]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 35574, sha256 6879ee5b96db1a31
+.p {
+a {
+top: calc(1px + 1%);
+right: anchor(top);
+bottom: calc(1px + 1%);
+left: anchor(top);
+}
+.c0>d0 {
+color: red;
+margin: 1px;
+}
+.c1>d1 {
+color: red;
+margin: 2px;
+}
+.c2>d2 {
+color: red;
+margin: 3px;
+…
+848px;
+}
+.c848>d848 {
+color: red;
+margin: 849px;
+}
+.c849>d849 {
+color: red;
+margin: 850px;
+}
+@media print {
+a {
+co;
+}
+lor: color-mix(in srgb,#123,red);
+}
+a {
+co;
+}
+lor: color-mix(in srgb,#123,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

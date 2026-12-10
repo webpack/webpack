@@ -18,6 +18,15 @@ Program[0,45] sourceType="module"
     expression: Identifier[35,44] name="whileTrue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Function;
+x;
+internationalization;
+whileTrue;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

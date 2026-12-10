@@ -43,6 +43,17 @@ Program[0,99] sourceType="module"
               property: Identifier[97,98] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function q(a, b, v) {
+if (a) return {kept: v};
+if (b) return {kept: v};
+if (v) return v.x;
+if (a) return v.y;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

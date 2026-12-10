@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,40]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <iframe srcdoc="<p><table></table></p>"></iframe>

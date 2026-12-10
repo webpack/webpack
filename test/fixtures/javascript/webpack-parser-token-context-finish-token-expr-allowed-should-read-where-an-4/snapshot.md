@@ -23,6 +23,12 @@ Program[0,33] sourceType="module"
           property: Identifier[24,30] name="source"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var t = `${1 / 2}${/re/.source}`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

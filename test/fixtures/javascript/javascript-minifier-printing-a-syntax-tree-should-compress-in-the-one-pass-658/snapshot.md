@@ -18,6 +18,13 @@ Program[0,14] sourceType="module"
         argument: Literal[11,14] value="a" raw="\"a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var NaN;
+x = +"a";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

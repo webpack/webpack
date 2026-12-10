@@ -40,6 +40,29 @@ Program[0,84] sourceType="module"
               right: Identifier[80,81] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+#x;
+static {
+#x in 1;
+}
+});
+(class {
+#y;
+static {
+#y in {};
+}
+});
+(class {
+#z;
+static {
+#z in o;
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

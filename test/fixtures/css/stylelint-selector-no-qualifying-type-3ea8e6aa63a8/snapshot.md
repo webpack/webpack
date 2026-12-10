@@ -14,3 +14,10 @@ Stylesheet[0,12]
     prelude[2]: Ident[2,8] value="active"
     prelude[3]: Whitespace[8,9] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:active {
+}
+```

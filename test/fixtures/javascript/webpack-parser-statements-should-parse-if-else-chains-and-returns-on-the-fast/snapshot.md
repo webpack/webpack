@@ -29,6 +29,18 @@ Program[0,73] sourceType="module"
       body[1]: ReturnStatement[64,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) b(); else if (c) {
+d();
+}
+function f() {
+if (x) return y;
+return;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

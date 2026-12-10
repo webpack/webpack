@@ -145,6 +145,47 @@ Program[0,602] sourceType="module"
             value: Literal[595,596] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var top;
+var top = typeof top;
+console.log(top);
+function same(o) {
+var a;
+var a = o && o.b;
+return a;
+}
+console.log(same({b: 1}), same(null));
+function after() {
+var a = 1;
+var a;
+return a;
+}
+console.log(after());
+function dead() {
+var a;
+if (0) {
+var a = 1;
+}
+return typeof a;
+}
+console.log(dead());
+function exits(f) {
+var a;
+f(a);
+return;
+var a = 1;
+}
+exits(console.log);
+function loop(o) {
+var k;
+for (var k in o) ;
+return k;
+}
+console.log(loop({x: 1}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

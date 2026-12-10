@@ -17,3 +17,10 @@ Stylesheet[0,23]
       value[3]: Dimension[15,19] name="px" value=10 integer name[17,19] value[15,17]
     prelude[2]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (hover: 10px) {
+}
+```

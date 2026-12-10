@@ -36,6 +36,12 @@ Stylesheet[0,80]
       value[3]: Dimension[73,79] name="px" value=1151 integer name[77,79] value[73,77]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (min-width: 699px) and (min-width: 520px), (max-width: 1151px);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

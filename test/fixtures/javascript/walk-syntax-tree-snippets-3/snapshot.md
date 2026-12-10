@@ -42,6 +42,12 @@ Program[0,81] sourceType="module"
         right: Literal[78,79] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn(`a${b}c`, String.raw`x${1}`, a ? 1 : 2, true ? x : b, a || b, a && 1, a ?? 2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

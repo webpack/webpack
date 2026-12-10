@@ -86,6 +86,20 @@ Program[0,238] sourceType="module"
           callee: Identifier[234,235] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(g());
+f(1, g(), h());
+new F(g());
+f({a: g()}.b);
+x = (f(g(), h()), 1);
+x = void f(g(), h());
+a.b(g(), (h(), k()));
+f(...g());
+f(g())?.(h());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

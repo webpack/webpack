@@ -27,7 +27,23 @@ Program[0,85] sourceType="module"
         property: Identifier[79,84] name="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+result = function f() {
+return class {
+static value=eval("typeof f");
+};
+}().value;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+result=function f(){return class{static value=eval("typeof f")}}().value;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
 result=function f(){return class{static value=eval("typeof f")}}().value;

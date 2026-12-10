@@ -78,6 +78,37 @@ Program[0,175] sourceType="module"
     body: BlockStatement[173,175]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (x) {
+if (y) continue;
+z();
+w();
+}
+g();
+for (;;) {
+if (y) continue;
+z();
+if (q) continue;
+w();
+v();
+}
+g();
+for (;;) {
+if (y) continue;
+z();
+a = {};
+}
+g();
+if (a) for (;;) {
+if (y) continue;
+z();
+w();
+} else q();
+for (;;) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

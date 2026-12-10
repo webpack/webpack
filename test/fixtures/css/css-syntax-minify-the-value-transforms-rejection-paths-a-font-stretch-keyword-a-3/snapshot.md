@@ -14,6 +14,14 @@ Stylesheet[0,24]
       value: Ident[15,23] value="expanded"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-stretch: expanded;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

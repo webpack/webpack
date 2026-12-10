@@ -26,6 +26,15 @@ Program[0,63] sourceType="module"
     consequent: EmptyStatement[62,63]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (function() {
+return 1;
+} && 1) ;
+if ({a: 1} && 1) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

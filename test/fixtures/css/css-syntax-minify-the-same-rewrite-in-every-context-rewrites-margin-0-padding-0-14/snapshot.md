@@ -24,7 +24,26 @@ Stylesheet[0,60]
         value: Dimension[53,58] name="px" value=-15 integer name[56,58] value[53,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+.a {
+margin: 0;
+padding: 0;
+list-style: none;
+margin-left: -15px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{.a{margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{.a{margin:0 0 0-15px;padding:0;list-style:none}}

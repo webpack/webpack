@@ -14,6 +14,12 @@ Program[0,38] sourceType="module"
       right: Identifier[20,36] name="abcdefghijklmnop"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+abcdefghijklmnopé = abcdefghijklmnop;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

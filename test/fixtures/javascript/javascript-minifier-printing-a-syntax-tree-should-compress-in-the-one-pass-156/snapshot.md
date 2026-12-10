@@ -40,6 +40,20 @@ Program[0,91] sourceType="module"
             value: Identifier[83,87] name="stop"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m(o) {
+function add(a) {
+o.x(a);
+}
+function stop() {
+o.y();
+}
+return {add: add, stop: stop};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

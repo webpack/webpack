@@ -29,7 +29,25 @@ Stylesheet[0,68]
       value: Number[66,67] value=0 integer value[66,67]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+border-top-width: 0;
+}.b {
+border: 1px solid red;
+}.c {
+border-top-width: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{border-top-width:0}.b{border:1px solid red}.c{border-top-width:0}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{border-top-width:0}.b{border:1px solid red}.c{border-top-width:0}

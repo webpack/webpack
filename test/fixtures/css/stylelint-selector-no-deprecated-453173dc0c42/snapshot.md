@@ -14,3 +14,10 @@ Stylesheet[0,13]
     prelude[2]: Ident[2,10] value="backdrop"
     prelude[3]: Whitespace[10,11] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::backdrop {
+}
+```

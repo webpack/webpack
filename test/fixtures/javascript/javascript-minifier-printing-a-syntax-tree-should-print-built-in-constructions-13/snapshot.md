@@ -18,7 +18,20 @@ Program[0,21] sourceType="module"
         callee: Identifier[13,19] name="Object"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var Object;
+x = Object();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var Object;x=Object();
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 var Object;x=Object();

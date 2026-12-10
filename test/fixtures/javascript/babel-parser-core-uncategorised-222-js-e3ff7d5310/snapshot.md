@@ -19,7 +19,7 @@ Program[0,38] sourceType="script"
       id: Identifier[32,38] name="static"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'private' is reserved (1:4)

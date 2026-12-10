@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[5,11]:unexpected-end-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<dd>1
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <dd>1</dd>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<dd>1
 ```

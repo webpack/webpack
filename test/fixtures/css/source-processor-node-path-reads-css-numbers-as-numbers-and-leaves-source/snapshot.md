@@ -30,6 +30,19 @@ Stylesheet[0,45]
 error[44,45]:eof-in-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+w: 1\70x;
+p: 50%;
+n: +1.50e1;
+i: a�b;
+}z {
+y: q�;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

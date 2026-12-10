@@ -89,6 +89,19 @@ Program[0,536] sourceType="module"
         right: Identifier[527,533] name="global"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {null: 1, true: 2, NaN: 3, 1: 4};
+console.log(o[null], o[true], o[NaN], o[0 / 0], o[1]);
+function self(value) {
+return [ value === value, value !== value ];
+}
+console.log(self(NaN).join(), self("1").join());
+var global = 1;
+console.log(global === global);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

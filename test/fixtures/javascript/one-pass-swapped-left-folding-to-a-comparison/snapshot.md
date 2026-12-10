@@ -52,6 +52,16 @@ Program[0,202] sourceType="module"
       arguments: Literal[193,199] value="done" raw="\"done\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(input) {
+var phrase = "phrase // with a quote";
+(phrase === input.v || "production" === "development") && console.log("matched");
+})({v: String(Math.random() > 2)});
+console.log("done");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

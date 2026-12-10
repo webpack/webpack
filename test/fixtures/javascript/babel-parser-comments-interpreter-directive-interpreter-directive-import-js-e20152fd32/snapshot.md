@@ -15,6 +15,13 @@ Program[0,57] sourceType="module"
     source: Literal[47,55] value="foobar" raw="'foobar'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#!/usr/bin/env babel-node
+import { spawn } from "foobar";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

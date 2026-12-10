@@ -17,3 +17,10 @@ Stylesheet[0,15]
     prelude[5]: Ident[8,12] value="span"
     prelude[6]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.cd div span {
+}
+```

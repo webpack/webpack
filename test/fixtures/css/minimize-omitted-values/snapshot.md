@@ -261,6 +261,70 @@ Stylesheet[134,1457]
       value: Number[1453,1454] value=1 integer value[1453,1454]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.c1 {
+--l: 90%;
+--l: 96%;
+}.c2 {
+--l: 90% !important;
+--l: 96%;
+}.c3 {
+--L: 1;
+--l: 2;
+}.t1 {
+translate: -3rem 0;
+}.t2 {
+translate: 1px 2px 0;
+}.t3 {
+translate: 10% 0%;
+}.t4 {
+scale: 2 2;
+}.t5 {
+scale: 2 3 1;
+}.p1 {
+background-image: linear-gradient(red, red), linear-gradient(blue, blue);
+background-position: 10% 73%, 90% 50%;
+}.p2 {
+background-image: linear-gradient(red, red), linear-gradient(blue, blue);
+background-position: top, bottom center;
+}.s1 {
+stroke-dasharray: 1px, 200px;
+}.s2 {
+stroke-width: 2px;
+}.s3 {
+stroke-dashoffset: -124px;
+}.s4 {
+stroke-width: 2em;
+}.g1 {
+display: grid;
+grid-column: 1 / 3;
+grid-row: 2 / 4;
+}.g2 {
+grid-row: a;
+grid-column: a;
+}.g3 {
+grid-row: a / b;
+grid-column: c;
+}.g4 {
+grid-row: span 2;
+grid-column: 1 / -1;
+}.g5 {
+grid-row: 1 / 2 !important;
+grid-column: 3 / 4;
+}.g6 {
+grid-row: --x / auto;
+grid-column: 1;
+}.g7 {
+grid-row: span a;
+grid-column: span 2 / 3;
+}.g8 {
+grid-row: 1 2;
+grid-column: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

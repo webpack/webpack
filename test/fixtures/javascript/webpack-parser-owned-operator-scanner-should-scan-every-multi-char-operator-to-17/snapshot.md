@@ -13,7 +13,7 @@ Program[0,4] sourceType="module"
       argument: Identifier[2,3] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 ++a;

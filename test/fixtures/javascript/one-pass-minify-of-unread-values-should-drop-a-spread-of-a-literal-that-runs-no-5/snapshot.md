@@ -18,6 +18,12 @@ Program[0,29] sourceType="module"
         argument: Literal[25,28] value="s" raw="\"s\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(...[ 1 ], ..."s");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

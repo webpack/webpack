@@ -21,6 +21,14 @@ Stylesheet[0,32]
           value[4]: Number[26,27] value=2 integer value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: --foo(calc(1px + 2));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

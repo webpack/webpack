@@ -34,6 +34,12 @@ Program[0,75] sourceType="module"
           arguments: Literal[71,73] value=20 raw="20"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ "a".repeat(99), 1..toPrecision(22), 1.5.toPrecision(2), 1..toFixed(20) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,12 @@ Program[0,69] sourceType="module"
         elements[3]: Literal[61,68] value="'\"\"" raw="\"'\\\"\\\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ "\n\r\t\b\f\v\u2028\u2029\ufeff\0 \x001\\", "a'", 'b"', '\'""' ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

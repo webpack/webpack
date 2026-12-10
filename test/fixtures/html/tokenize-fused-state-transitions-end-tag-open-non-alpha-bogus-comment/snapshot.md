@@ -19,3 +19,9 @@ Document[0,0]
 ```
 warning[2,3]:invalid-first-character-of-tag-name warning[5,5]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+</ x>
+```

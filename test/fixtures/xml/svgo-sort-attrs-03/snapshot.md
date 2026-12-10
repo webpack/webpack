@@ -25,6 +25,14 @@ Document[0,160]
     childNodes[2]: Text[152,153] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns:editor2="link" fill="" b="" xmlns:xlink="" xmlns:editor1="link" xmlns="" d="">
+  <rect editor2:b="" editor1:b="" editor2:a="" editor1:a="" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

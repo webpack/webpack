@@ -30,6 +30,14 @@ Stylesheet[0,77]
         value[2]: Whitespace[72,73] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url('foo.css'), url('bar.css'), url('baz.css');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

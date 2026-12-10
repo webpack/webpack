@@ -15,3 +15,10 @@ Stylesheet[0,43]
       value[1]: Colon[38,39] value=":"
       value[2]: Number[39,40] value=2 integer value[39,40]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (-webkit-min-device-pixel-ratio:2) {
+}
+```

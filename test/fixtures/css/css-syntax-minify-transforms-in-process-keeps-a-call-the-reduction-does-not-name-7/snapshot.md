@@ -19,6 +19,14 @@ Stylesheet[0,28]
         value[4]: Number[25,26] value=1 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: rotate3d(0,0,1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

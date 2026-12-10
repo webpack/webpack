@@ -21,6 +21,16 @@ Stylesheet[0,32]
         value: Ident[24,27] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+& input {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

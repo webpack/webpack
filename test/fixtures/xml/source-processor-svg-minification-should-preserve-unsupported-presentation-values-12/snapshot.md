@@ -15,7 +15,7 @@ Document[0,101]
       attributes[1]: Attribute[68,93] name="stroke-dasharray" value="01,,02" name[68,84] value[86,92]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path stroke-width="01,,02" stroke-dasharray="01,,02"/></svg>

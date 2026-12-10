@@ -30,6 +30,12 @@ Stylesheet[0,77]
       value[2]: Dimension[72,75] name="px" value=1 integer name[73,75] value[72,73]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(A.css) layer(Foo) supports(opacity:0.50) ALL and (min-width:1px);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

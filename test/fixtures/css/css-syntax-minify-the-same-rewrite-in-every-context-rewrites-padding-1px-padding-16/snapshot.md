@@ -22,6 +22,17 @@ Stylesheet[0,57]
           value: Ident[35,54] value="safe-area-inset-top"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+padding: 1px;
+padding: env(safe-area-inset-top);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,13]
       value: Number[4,12] value=1.2 value[4,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 1.200000;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -41,6 +41,22 @@ Program[0,93] sourceType="module"
             callee: Identifier[89,90] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) {
+if (x) break; else y();
+z();
+}
+for (;;) {
+if (x) y(); else break;
+z();
+}
+while (1) {
+if (x) break; else y();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -29,6 +29,14 @@ Stylesheet[0,40]
       value: Number[38,39] value=1 integer value[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a::before:is(:hover) .b:is(:hover) {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

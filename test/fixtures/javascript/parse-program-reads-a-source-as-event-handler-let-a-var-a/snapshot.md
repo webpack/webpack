@@ -22,12 +22,6 @@ Program[0,12] sourceType="module"
 warning[11,12]:var-redeclaration
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: Identifier 'a' has already been declared (1:11)
-```
-
 ## parses {"options":{"sourceType":"event-handler"}}: tree
 
 ```
@@ -38,4 +32,10 @@ Program[0,12] sourceType="script"
   body[1]: VariableDeclaration[7,12] kind="var"
     declarations: VariableDeclarator[11,12]
       id: Identifier[11,12] name="a"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Identifier 'a' has already been declared (1:11)
 ```

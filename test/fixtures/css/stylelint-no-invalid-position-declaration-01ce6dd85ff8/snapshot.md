@@ -18,6 +18,17 @@ Stylesheet[0,57]
         value: String[46,51] value="foo" value[47,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page {
+size: 11in;
+@top-right {
+content: "foo";
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

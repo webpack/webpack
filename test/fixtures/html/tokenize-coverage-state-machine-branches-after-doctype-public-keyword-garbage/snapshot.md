@@ -20,6 +20,12 @@ Document[0,0]
 warning[21,22]:missing-quote-before-doctype-public-identifier
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLICx>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

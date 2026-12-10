@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[44,53]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script><!-- <script> --> back </script> -->
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,15 @@ Program[0,41] sourceType="module"
           arguments[1]: Identifier[35,38] name="Foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+class Foo {}
+g(Foo, Foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +40,16 @@ function f(){class Foo{}g(Foo,Foo)}
 
 ```
 function f(){class o{}g(o,o)}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"keepClassnames":true}: code
+
+```
+function f(){class Foo{}g(Foo,Foo)}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"keep_classnames":true}: code
+
+```
+function f(){class Foo{}g(Foo,Foo)}
 ```

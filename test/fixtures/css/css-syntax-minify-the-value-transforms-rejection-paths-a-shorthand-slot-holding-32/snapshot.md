@@ -18,6 +18,14 @@ Stylesheet[0,24]
       value[4]: Dimension[21,23] name="s" value=1 integer name[22,23] value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: all .5s 1s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

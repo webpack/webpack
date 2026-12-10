@@ -28,7 +28,29 @@ Stylesheet[0,69]
         value: Dimension[64,67] name="px" value=1 integer name[65,67] value[64,65]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+.aaaaaaaa {
+top: 1px;
+}
+.bbbbbbbb {
+inset: 0;
+}
+.cccccccc {
+top: 1px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media screen{.aaaaaaaa{top:1px}.bbbbbbbb{inset:0}.cccccccc{top:1px}}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 @media screen{.aaaaaaaa{top:1px}.bbbbbbbb{inset:0}.cccccccc{top:1px}}

@@ -13,6 +13,12 @@ Stylesheet[0,27]
     prelude[1]: String[8,26] value="path/to/file.css" value[9,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import 'path/to/file.css';
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -43,6 +43,12 @@ Program[0,61] sourceType="module"
         right: ObjectExpression[59,61]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
++[], -{}, "" + {}, {} + 1, 0 - [], `${[]}`, +{foo: 0}, +[ 1, [ 2 ], {} ], "" == {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,3 +19,10 @@ Stylesheet[0,15]
     prelude[7]: Ident[9,12] value="bar"
     prelude[8]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+&.foo, &.bar {
+}
+```

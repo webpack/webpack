@@ -14,6 +14,12 @@ Program[0,22] sourceType="module"
     source: Literal[18,21] value="x" raw="\"x\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import defer from "x";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

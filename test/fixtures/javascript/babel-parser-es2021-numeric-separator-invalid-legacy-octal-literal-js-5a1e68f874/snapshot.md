@@ -16,12 +16,6 @@ undefined
 warning[2,4]:zero-digit-numeric-separator error[0,4]:strict-octal-literal
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: Numeric separator is not allowed in legacy octal numeric literals (1:2)
-```
-
 ## parses {"options":{"sourceType":"script"}}: tree
 
 ```
@@ -34,4 +28,10 @@ Program[0,4] sourceType="script"
 
 ```
 warning[2,4]:zero-digit-numeric-separator
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Numeric separator is not allowed in legacy octal numeric literals (1:2)
 ```

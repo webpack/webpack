@@ -71,6 +71,34 @@ Program[0,170] sourceType="module"
           callee: Identifier[165,166] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) {
+let x = h();
+f(x, x);
+}
+if (a) {
+const y = h();
+f(y, y);
+}
+if (a) {
+var z = 1;
+}
+if (a) {
+class C {}
+f(C);
+}
+if (a) {
+function g() {}
+}
+if (a) {}
+if (a) {
+b();
+c();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,16 @@ Program[0,53] sourceType="module"
       arguments: Identifier[50,51] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 5;
+function reset() {
+a = 6;
+}
+console.log(a);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

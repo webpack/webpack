@@ -30,6 +30,19 @@ Program[0,127] sourceType="module"
                   property: Identifier[101,107] name="method"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo extends Bar {
+constructor() {
+super();
+}
+method() {
+super.method();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

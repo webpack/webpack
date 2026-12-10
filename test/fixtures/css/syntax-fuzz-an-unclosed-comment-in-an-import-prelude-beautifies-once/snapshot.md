@@ -18,7 +18,7 @@ Stylesheet[0,11]
 error[11,11]:eof-in-comment
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import[];

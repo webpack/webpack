@@ -16,7 +16,7 @@ undefined
 error[15,20]:illegal-break-continue
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unsyntactic break (1:15)

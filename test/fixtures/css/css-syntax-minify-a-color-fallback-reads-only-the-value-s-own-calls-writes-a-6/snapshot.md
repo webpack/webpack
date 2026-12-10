@@ -23,6 +23,14 @@ Stylesheet[0,50]
         value[4]: Number[46,48] value=20 integer value[46,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url("oklch(1 0 0)") oklch(.5 .1 20);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

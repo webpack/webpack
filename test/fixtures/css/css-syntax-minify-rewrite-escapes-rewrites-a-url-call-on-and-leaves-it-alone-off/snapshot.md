@@ -15,6 +15,14 @@ Stylesheet[0,25]
         value: String[20,23] value="a" value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: u\72 l("a");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,10 @@ a{background:url(a)}
 
 ```
 a{background:u\72 l("a")}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
+
+```
+a{background:url(a)}
 ```

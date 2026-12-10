@@ -17,3 +17,10 @@ Stylesheet[0,14]
       value[3]: Ident[8,10] value="en"
     prelude[2]: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+*[lang^=en] {
+}
+```

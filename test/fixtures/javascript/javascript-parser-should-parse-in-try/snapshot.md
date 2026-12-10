@@ -37,6 +37,22 @@ Program[0,164] sourceType="module"
           expression: Identifier[154,157] name="fgh"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+fgh.sub;
+fgh;
+function test(ttt) {
+fgh.sub;
+fgh;
+}
+} catch (err) {
+fgh.sub;
+fgh;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

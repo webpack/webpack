@@ -18,7 +18,7 @@ Program[0,11] sourceType="module"
 warning[3,9]:unexpected-numeric-separator
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Numeric separator is not allowed at the first of digits (1:3)

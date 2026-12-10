@@ -89,6 +89,28 @@ Program[0,346] sourceType="module"
         property: Identifier[343,344] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var hits = 0;
+Object.defineProperty(Function.prototype, "x", {configurable: true, get: function() {
+hits++;
+return 1;
+}});
+function declared() {}
+declared.x;
+class Plain {}
+Plain.x;
+const arrow = () => 1;
+arrow.x;
+var expression = function() {};
+expression.x;
+var object = {};
+object.x;
+console.log(hits);
+delete Function.prototype.x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

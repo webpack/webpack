@@ -28,6 +28,17 @@ Stylesheet[0,73]
 warning[17,18]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.first {
+color: red"
+;
+}.thisAndAllFollowingRulesGetSwallowed {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

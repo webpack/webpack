@@ -22,6 +22,14 @@ Stylesheet[0,34]
         value[6]: Percentage[29,32] value=89 integer value[29,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: test(10px,'test' test(x),89%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

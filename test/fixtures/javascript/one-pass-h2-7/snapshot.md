@@ -97,6 +97,18 @@ Program[0,224] sourceType="module"
         arguments: Literal[219,220] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+return [ , `${x}`, "a" ].join("-") + [ `${x}`, 1 ].join() + [ `${x}`, x + "b" ].join();
+}
+function g(x) {
+return [ `${x}`, String(x) ].join("") + [ `a` ].join() + [ `${x}`, -`${x}` ].join();
+}
+console.log(f(1), g(2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

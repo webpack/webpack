@@ -92,6 +92,19 @@ Program[0,211] sourceType="module"
         right: Literal[208,209] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var obj = {class: 4, function: 6}, x;
+x = obj?.class / 2;
+x = obj?.function / 2;
+x = obj?.class / 2 / 1;
+x = obj?.function / 2 / 1;
+x = [ obj?.class ] / 2;
+x = {a: obj?.function} / 2;
+x = obj.class / 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Function[11,22] name="Get_COLOR" name[11,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: Get_COLOR();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

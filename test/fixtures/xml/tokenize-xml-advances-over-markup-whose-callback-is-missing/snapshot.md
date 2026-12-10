@@ -27,6 +27,12 @@ Document[0,76]
 error[76,76]:eof-in-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!--c--><![CDATA[d]]><!X><?g?><!DOCTYPE i><k l='m'/><q>r<t>u</t></q>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

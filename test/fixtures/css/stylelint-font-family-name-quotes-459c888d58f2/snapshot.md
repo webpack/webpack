@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: String[17,29] value="snake_case" value[18,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "snake_case";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

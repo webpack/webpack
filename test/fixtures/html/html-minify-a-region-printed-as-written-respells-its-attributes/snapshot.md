@@ -34,6 +34,12 @@ Document[0,0]
 warning[0,9]:expected-doctype-but-got-start-tag warning[40,41]:unexpected-solidus-in-tag warning[56,57]:missing-whitespace-between-attributes warning[79,83]:unexpected-start-tag-implies-table-voodoo warning[83,87]:unexpected-start-tag-implies-table-voodoo warning[87,91]:unexpected-start-tag-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<b x="1"><table><tfoot a="" b='x' c="z"/ d="&#x7a;" e=""f=g h="&lt;%x" i="x y"><li><ul><li></table></b>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

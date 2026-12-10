@@ -34,6 +34,17 @@ Program[0,50] sourceType="module"
       body: Identifier[48,49] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a == b;
+a === b;
+a != b;
+a !== b;
+a = b;
+a => b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

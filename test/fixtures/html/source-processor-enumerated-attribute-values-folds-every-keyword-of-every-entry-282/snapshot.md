@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,32]:expected-doctype-but-got-start-tag warning[32,32]:expected-named-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script crossorigin="ANONYMOUS"></script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

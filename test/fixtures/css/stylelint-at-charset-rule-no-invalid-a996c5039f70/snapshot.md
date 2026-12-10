@@ -11,3 +11,9 @@ Stylesheet[0,16]
   rules: AtRule[0,15] name="charset" name[1,8]
     prelude: String[8,15] value="utf-8" value[9,14]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@charset"utf-8";
+```

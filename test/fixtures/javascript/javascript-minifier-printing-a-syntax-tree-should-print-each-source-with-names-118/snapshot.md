@@ -38,6 +38,21 @@ Program[0,89] sourceType="module"
       right: Identifier[87,88] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+do {
+a;
+} while (b);
+switch (a) {
+case 1:
+;
+}
+(a ?? b) || c;
+a && (b ?? c);
+(a ?? b) && c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

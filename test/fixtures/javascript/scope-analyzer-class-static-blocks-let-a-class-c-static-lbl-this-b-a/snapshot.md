@@ -26,6 +26,19 @@ Program[0,49] sourceType="module"
                 right: Identifier[42,43] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let a;
+class C {
+static {
+lbl: {
+this.b = a;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

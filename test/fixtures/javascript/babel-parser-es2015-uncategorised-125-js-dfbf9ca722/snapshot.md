@@ -27,7 +27,7 @@ Program[0,47] sourceType="module"
 warning[27,40]:duplicate-constructor
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Duplicate constructor in the same class (1:27)

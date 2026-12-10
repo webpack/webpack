@@ -97,6 +97,21 @@ Program[0,136] sourceType="module"
         callee: Identifier[133,134] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(x ? y : 0) && f();
+(x ? 0 : y) && f();
+(x ? 1 : y) && f();
+(x ? y : "") || f();
+(x ? y : 1) || f();
+(x ? 0 : y) || f();
+if (x ? y : NaN) f();
+a = (x ? y : -0) ? 1 : 2;
+a = !(x ? y : 0);
+if (c ? !!b : !!d) f();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

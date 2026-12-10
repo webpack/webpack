@@ -24,6 +24,14 @@ Stylesheet[0,36]
       value: Ident[32,35] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+*:target::before, a:after {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

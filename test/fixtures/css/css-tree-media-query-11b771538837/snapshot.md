@@ -16,3 +16,10 @@ Stylesheet[0,21]
     prelude[4]: Whitespace[16,17] value=" "
     prelude[5]: SimpleBlock[17,19] value="("
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media foo() and () {
+}
+```

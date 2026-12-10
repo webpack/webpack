@@ -16,6 +16,14 @@ Stylesheet[0,25]
         value: Number[18,21] value=-10 integer value[18,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+z-index: sign(-10);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

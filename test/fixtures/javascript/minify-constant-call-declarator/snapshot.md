@@ -64,6 +64,23 @@ Program[0,250] sourceType="module"
               arguments[1]: Identifier[235,241] name="second"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+function size() {
+return 12;
+}
+const width = size();
+console.log(width, width * 2);
+})();
+(function() {
+const prefix = () => "tmp";
+const first = `${prefix()}-a`, second = `${prefix()}-b`;
+console.log(first, second);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,3 +14,10 @@ Stylesheet[0,19]
     prelude[2]: Ident[13,16] value="tag"
     prelude[3]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+my-namespace|tag {
+}
+```

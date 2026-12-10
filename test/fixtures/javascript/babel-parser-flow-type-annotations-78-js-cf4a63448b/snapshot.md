@@ -17,6 +17,12 @@ Program[0,31] sourceType="module"
         alternate: Identifier[24,30] name="number"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var foo = bar ? foo : number;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

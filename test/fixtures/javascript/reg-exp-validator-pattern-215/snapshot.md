@@ -18,7 +18,7 @@ Program[0,7] sourceType="module"
 warning[1,6]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /[/]/: Invalid character in character class (1:1)

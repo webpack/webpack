@@ -25,6 +25,12 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[1,16]:unexpected-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+﻿<!doctype html><title>t</title><script charset="utf-8" src="a.js"></script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,16 @@ Program[0,62] sourceType="module"
                 property: Literal[51,52] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+X() {
+return super[1];
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -92,6 +92,29 @@ Program[0,273] sourceType="module"
       arguments: Identifier[269,270] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 42;
+!function(a) {
+console.log(a());
+}(function(a) {
+return a;
+});
+!function(a) {
+console.log(a(3));
+}(function(b) {
+var a = b + 1;
+return a;
+});
+!function(a) {
+console.log(a(4));
+}(function a(b) {
+return b ? a(b - 1) + 1 : 0;
+});
+console.log(a);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

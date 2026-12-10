@@ -20,6 +20,17 @@ Stylesheet[0,51]
         value: Ident[45,49] value="flex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@media print {
+display: -webkit-flex;
+display: flex;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

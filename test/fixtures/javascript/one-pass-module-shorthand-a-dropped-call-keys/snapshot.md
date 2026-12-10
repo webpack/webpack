@@ -56,6 +56,20 @@ Program[0,243] sourceType="module"
       exported: Identifier[226,239] name="writeFileSync"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { writeFileSync as write } from "fs";
+function doNothing(object) {}
+const {writeFileSync = write} = {};
+doNothing({writeFileSync: writeFileSync});
+{
+const {writeFileSync = write} = {};
+doNothing({writeFileSync: writeFileSync});
+}
+export { writeFileSync };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

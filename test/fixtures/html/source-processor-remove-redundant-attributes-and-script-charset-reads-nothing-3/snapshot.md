@@ -20,7 +20,7 @@ Document[0,0]
 warning[16,17]:invalid-character-sequence-after-doctype-name warning[0,30]:unknown-doctype
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype <meta charset=utf-8>

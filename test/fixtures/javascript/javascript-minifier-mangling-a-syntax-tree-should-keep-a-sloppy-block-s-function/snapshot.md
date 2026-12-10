@@ -456,7 +456,7 @@ Program[0,1877] sourceType="script"
         callee: Identifier[1870,1873] name="t22"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (22:58)

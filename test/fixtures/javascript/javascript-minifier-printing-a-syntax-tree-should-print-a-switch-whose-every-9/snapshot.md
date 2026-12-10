@@ -22,6 +22,16 @@ Program[0,33] sourceType="module"
           arguments: Identifier[30,31] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (x()) {
+default:
+var v = 1;
+g(v);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

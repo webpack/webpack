@@ -46,6 +46,17 @@ Program[0,141] sourceType="module"
         arguments: Literal[132,137] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 1;
+function run(flag) {
+if (flag) if (((a = 0) || "set") && 0) var kept;
+return [ a, kept ];
+}
+console.log(run(true), run(false));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

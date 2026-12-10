@@ -23,7 +23,7 @@ Document[0,134]
       attributes: Attribute[116,125] name="href" value="#y" name[116,120] value[122,124]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><g id="g"><rect id="x"/></g><rect id="y"/></defs><use href="#g"/><use href="#y"/></svg>

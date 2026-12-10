@@ -37,6 +37,15 @@ Stylesheet[0,75]
         value[4]: Dimension[67,71] name="px" value=10 integer name[69,71] value[67,69]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+width: calc((10px + 2px) + 10px);
+width: calc((10rem + 2rem) + 10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

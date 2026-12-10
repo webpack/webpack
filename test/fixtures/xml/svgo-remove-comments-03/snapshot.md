@@ -14,7 +14,7 @@ Document[0,123]
     childNodes: Text[106,116] value="\n    test\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!--!Icon Font v1 by @iconfont - Copyright 2023 Icon Font CIC.--><svg xmlns="http://www.w3.org/2000/svg">

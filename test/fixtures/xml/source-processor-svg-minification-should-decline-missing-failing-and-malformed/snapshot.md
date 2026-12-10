@@ -13,7 +13,7 @@ Document[0,56]
     attributes[1]: Attribute[40,54] name="fill" value="#ff0000" name[40,44] value[46,53]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" fill="#ff0000"/>

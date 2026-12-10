@@ -14,6 +14,12 @@ Stylesheet[0,61]
       value: String[12,59] value="data:text/css,/* %%32%41/ .x{color:red} /* */" value[13,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("data:text/css,/* %%32%41/ .x{color:red} /* */");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

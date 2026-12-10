@@ -64,6 +64,24 @@ Program[0,263] sourceType="module"
         right: Identifier[256,260] name="Made"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function Made() {
+this.value = 1;
+}
+function pick(label) {
+console.log("pick", label);
+return Made;
+}
+function make(skip) {
+return new (function(value) {
+return value;
+}((skip, pick("make"))));
+}
+console.log(make(pick).value, pick("again") === Made);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

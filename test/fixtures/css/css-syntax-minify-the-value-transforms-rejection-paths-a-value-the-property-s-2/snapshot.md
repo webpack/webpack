@@ -23,6 +23,16 @@ Stylesheet[0,51]
         value: Ident[46,49] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container style(--a: /*! keep */ b) {
+.a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

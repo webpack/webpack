@@ -27,3 +27,10 @@ Stylesheet[0,23]
     prelude[15]: Ident[19,20] value="b"
     prelude[16]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.cd .de, .cd .ef > b {
+}
+```

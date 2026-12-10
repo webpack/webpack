@@ -15,6 +15,14 @@ Stylesheet[0,22]
       value: Ident[9,21] value="currentColor"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: currentColor;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,10 @@ Stylesheet[0,22]
 
 ```
 .a{color:currentColor}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
+
+```
+.a{color:currentcolor}
 ```

@@ -26,6 +26,18 @@ Stylesheet[0,53]
       prelude[1]: Ident[50,51] value="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (color:red) {
+@\6c ayer a;
+s {
+p: v;
+}
+@\6c ayer a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

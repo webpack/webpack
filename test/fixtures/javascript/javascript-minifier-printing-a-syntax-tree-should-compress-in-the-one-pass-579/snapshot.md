@@ -53,6 +53,16 @@ Program[0,91] sourceType="module"
               right: Literal[86,90] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function k(a, c) {
+x = a === null || c === void 0 ? b : a;
+x = a !== void 0 && a !== null ? b : a;
+x = a === null || a === null;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

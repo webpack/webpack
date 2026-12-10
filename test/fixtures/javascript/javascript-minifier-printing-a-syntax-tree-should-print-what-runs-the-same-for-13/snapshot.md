@@ -65,6 +65,21 @@ Program[0,112] sourceType="module"
                   elements: Literal[106,107] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!function() {
+var x = 1;
+x = x + 2;
+x = x << 1;
+x = x - (1 - 3);
+console.log(x);
+(function(o, p) {
+console.log(p, o.length);
+})([ 1, 2 ], [ 3 ]);
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

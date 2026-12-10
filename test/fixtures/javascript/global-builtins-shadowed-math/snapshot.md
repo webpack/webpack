@@ -47,6 +47,18 @@ Program[0,120] sourceType="module"
           argument: Literal[115,116] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(Math) {
+Math.abs = function() {
+return 99;
+};
+console.log(Math.abs(-1));
+})({});
+console.log(Math.abs(-1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

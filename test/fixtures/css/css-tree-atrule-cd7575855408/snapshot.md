@@ -13,3 +13,10 @@ Stylesheet[0,14]
     prelude[1]: Number[10,11] value=1 integer value[10,11]
     prelude[2]: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports 1 {
+}
+```

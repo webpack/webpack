@@ -20,7 +20,23 @@ Program[0,21] sourceType="module"
       right: Literal[20,21] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+"use strict";
+g();
+}
+x = 1;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+{"use strict";g()}x=1;
+```
+
+## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{"toplevel":false}}: code
 
 ```
 {"use strict";g()}x=1;

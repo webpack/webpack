@@ -25,6 +25,17 @@ Program[0,46] sourceType="module"
                 callee: Identifier[38,39] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+function f() {
+return g();
+}
+h(f());
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

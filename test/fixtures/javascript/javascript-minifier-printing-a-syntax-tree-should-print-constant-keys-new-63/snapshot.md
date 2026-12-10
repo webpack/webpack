@@ -45,6 +45,20 @@ Program[0,121] sourceType="module"
             argument: Literal[119,120] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f(p) {
+var b = undefined;
+return [ b[p], 1 ];
+}
+export function g(p) {
+var b = undefined;
+return b(p);
+}
+export const h = + -0;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

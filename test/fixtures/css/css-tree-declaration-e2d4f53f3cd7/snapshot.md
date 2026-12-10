@@ -34,6 +34,14 @@ Stylesheet[0,115]
         value[12]: Number[112,113] value=0 integer value[112,113]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: progid: DXImageTransform.Microsoft.gradient(startColorstr='$start', endColorstr='$stop', GradientType=0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

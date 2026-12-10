@@ -16,7 +16,7 @@ undefined
 warning[11,15]:unexpected-reserved-word error[16,17]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'enum' is reserved (2:0)

@@ -77,6 +77,30 @@ Stylesheet[140,548]
         value: Dimension[540,544] name="px" value=10 integer name[542,544] value[540,542]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+stroke-width: calc(2);
+}.b {
+stroke-dasharray: calc(1000);
+}.c {
+stroke-dashoffset: calc(1.5);
+}.d {
+-webkit-perspective: calc(1000);
+}.e {
+stroke-width: calc(2px);
+}.f {
+stroke-width: calc(1px + 1px);
+}.g {
+opacity: calc(0.5);
+}.h {
+z-index: calc(2);
+}.i {
+width: calc(10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

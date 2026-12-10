@@ -12,3 +12,10 @@ Stylesheet[0,5]
     prelude[0]: Delim[1,2] value="?"
     prelude[1]: Whitespace[2,3] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+? {
+}
+```

@@ -17,3 +17,12 @@ Stylesheet[0,22]
       prelude[2]: Ident[10,17] value="enabled"
       prelude[3]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+label {
+&:enabled {
+}
+}
+```

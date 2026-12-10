@@ -15,7 +15,7 @@ Program[0,23] sourceType="module"
         property: Identifier[7,21] name="getPrototypeOf"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 Object.getPrototypeOf();

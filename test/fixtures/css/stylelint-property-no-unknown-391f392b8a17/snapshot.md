@@ -16,6 +16,14 @@ Stylesheet[0,39]
       value: Ident[32,36] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+-moz-overflow-scrolling: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

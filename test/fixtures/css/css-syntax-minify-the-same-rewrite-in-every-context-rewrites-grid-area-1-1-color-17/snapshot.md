@@ -23,7 +23,24 @@ Stylesheet[0,36]
         value[2]: Number[33,34] value=1 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+color: red;
+grid-area: 2/1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{color:red;grid-area:2/1}}

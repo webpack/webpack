@@ -20,6 +20,14 @@ Stylesheet[0,28]
         value[4]: Number[20,24] value=-0.2 value[20,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: calc(1px * -0.2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

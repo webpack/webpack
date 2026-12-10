@@ -17,6 +17,14 @@ Stylesheet[0,40]
           value: Ident[30,35] value="--qux"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: contrast-color(var(--qux));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

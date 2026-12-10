@@ -23,6 +23,16 @@ Program[0,51] sourceType="module"
         argument: Identifier[48,49] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function q() {
+const a = b;
+const b = a;
+return a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

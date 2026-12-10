@@ -13,6 +13,12 @@ Program[0,5] sourceType="module"
       elements: Literal[1,4] raw="/q/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ /q/ ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

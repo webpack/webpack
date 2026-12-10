@@ -14,6 +14,14 @@ Stylesheet[38,73]
       value: Ident[42,43] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! banner *//* @license L */a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -60,4 +68,16 @@ a{b:c}
 
 ```
 {"keepLicense":[[["inert",1,0],false],[["! banner ",1,9],false],[[" @license L ",1,22],true],[["# sourceMappingURL=x.map ",1,44],false]]}
+```
+
+## prints {"mode":"minify","transforms":{}}: code
+
+```
+/*! banner *//* @license L */a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"comments":"some"}}: code
+
+```
+/*! banner *//* @license L */a{b:c}
 ```

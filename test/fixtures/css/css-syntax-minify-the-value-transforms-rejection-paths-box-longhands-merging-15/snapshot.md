@@ -16,6 +16,15 @@ Stylesheet[0,34]
       value: Ident[29,33] value="wrap"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-flow: column;
+flex-wrap: wrap;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,16 @@ Stylesheet[0,95]
       value: Ident[88,92] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-synthesis-weight: aut3;
+font-synthesis-style: none;
+font-synthesis-small-caps: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

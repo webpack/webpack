@@ -19,6 +19,12 @@ Document[0,100]
     childNodes[2]: Text[91,95] value="fx"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0"?><!DOCTYPE a [<!ENTITY e "x">]><a b="1" c='2' d><![CDATA[<d>]]><!--e-->f&e;</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

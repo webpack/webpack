@@ -23,6 +23,13 @@ Program[0,35] sourceType="module"
         elements[1]: Literal[29,33] raw="/=b/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a ? /b/ : /c/;
+x = [ /a/, /=b/ ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

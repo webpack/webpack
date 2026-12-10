@@ -22,6 +22,14 @@ Stylesheet[0,33]
         value[6]: Number[29,30] value=3 integer value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: scale3d(1, 2, 3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

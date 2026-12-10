@@ -27,6 +27,15 @@ Stylesheet[0,57]
       prelude[2]: Ident[55,56] value="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ()or ((((()))))or (()) {
+@font-feature-values"",a {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

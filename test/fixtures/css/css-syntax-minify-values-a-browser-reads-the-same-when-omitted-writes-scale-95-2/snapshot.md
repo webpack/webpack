@@ -14,6 +14,14 @@ Stylesheet[0,12]
       value: Number[8,11] value=0.95 value[8,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+scale: .95;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

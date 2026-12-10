@@ -19,6 +19,14 @@ Program[0,44] sourceType="module"
               argument: Identifier[34,41] name="promise"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(async function(promise) {
+await promise;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

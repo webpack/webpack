@@ -17,3 +17,10 @@ Stylesheet[0,36]
       value[3]: Ident[22,32] value="minimal-ui"
     prelude[2]: Whitespace[33,34] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (display-mode: minimal-ui) {
+}
+```

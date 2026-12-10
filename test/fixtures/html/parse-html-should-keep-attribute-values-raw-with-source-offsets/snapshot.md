@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,33]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a href="test.html" class="link">click</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

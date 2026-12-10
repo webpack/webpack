@@ -16,7 +16,7 @@ undefined
 error[14,20]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'delete' (2:2)

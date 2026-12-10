@@ -21,6 +21,15 @@ Stylesheet[0,48]
           value: Number[40,45] value=1e+307 value[40,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+opacity: sin(1e307);
+width: calc(1px*cos(1e307));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

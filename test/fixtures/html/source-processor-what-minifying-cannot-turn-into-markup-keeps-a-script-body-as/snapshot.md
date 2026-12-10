@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script>x="<!-"+"-<scr"+"ipt>"</script><p data-x=MARK>x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -34,4 +40,16 @@ warning[0,8]:expected-doctype-but-got-start-tag
 
 ```
 javascript/script:"x=\"<!-\"+\"-<scr\"+\"ipt>\""
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/script":"x=\"<!--<script>\""}}}: code
+
+```
+<script>x="<!-"+"-<scr"+"ipt>"</script><p data-x=MARK>x
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<script>x="<!-"+"-<scr"+"ipt>"</script><p data-x=MARK>x
 ```

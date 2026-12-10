@@ -22,6 +22,12 @@ Document[0,0]
 error[29,29]:eof-in-script-html-comment-like-text warning[29,29]:expected-named-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><script><!--</</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,14]
       value: Ident[4,13] value="-moz-flex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: -moz-flex;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

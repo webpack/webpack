@@ -84,6 +84,18 @@ Stylesheet[0,198]
         value[8]: Number[193,195] value=20 integer value[193,195]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(from hsl(299.61 9.16% 89.28%) calc(l * .95) c calc(h - 30));
+}b {
+color: oklch(from #808080 calc(l * .95) c calc(h - 30));
+}c {
+color: oklch(from hsl(299.61 9.16% 89.28%) calc(l * .95) c 20);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

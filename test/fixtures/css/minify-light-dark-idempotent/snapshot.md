@@ -77,6 +77,30 @@ Stylesheet[141,918]
         value[3]: Hash[910,914] value="123" name[911,914]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: light-dark(#fff, #000);
+}:root {
+color-scheme: light dark;
+--own: 1;
+}.scheme-written {
+color-scheme: light dark;
+--webpack-light: initial;
+--webpack-dark: ;
+}.written {
+color: light-dark(#eee, #111);
+}.scheme-light-dark {
+color: red;
+}.authored {
+color-scheme: light dark;
+--webpack-light: red;
+}.shouted {
+color: LIGHT-DARK(#abc, #123);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

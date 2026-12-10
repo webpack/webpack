@@ -16,7 +16,7 @@ undefined
 warning[104,111]:var-redeclaration error[111,112]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'Context' has already been declared (5:4)

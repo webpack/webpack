@@ -15,6 +15,14 @@ Stylesheet[0,19]
       value: Dimension[11,16] name="rem" value=0 name[13,16] value[11,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+right: .0rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,12 @@ Document[0,0]
 warning[22,25]:unexpected-start-tag-after-body warning[25,32]:expected-one-end-tag-but-got-another
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><b></b></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

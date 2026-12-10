@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg><iframe srcdoc="&lt;p&gt;x&lt;/p&gt;"/></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +38,16 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 ```
 svg/foreign-element:"<svg><iframe srcdoc=\"<p>x</p>\"/></svg>"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<svg><iframe srcdoc="<p>x</p>"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<svg><iframe srcdoc="<p>x</p>"/></svg>
 ```

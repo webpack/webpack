@@ -23,7 +23,7 @@ Program[0,18] sourceType="module"
 warning[5,6]:invalid-lhs-optional-chaining
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Optional chaining cannot appear in left-hand side (1:5)

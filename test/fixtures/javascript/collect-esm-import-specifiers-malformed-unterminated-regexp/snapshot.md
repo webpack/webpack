@@ -16,7 +16,7 @@ undefined
 error[15,16]:unterminated-reg-exp
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unterminated regular expression (1:15)

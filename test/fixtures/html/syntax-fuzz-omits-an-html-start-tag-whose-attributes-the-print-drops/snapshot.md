@@ -20,7 +20,7 @@ Document[0,0]
 warning[6,7]:unexpected-solidus-in-tag warning[0,10]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <html/dir></html>

@@ -29,6 +29,20 @@ Stylesheet[0,200]
       value: Ident[193,197] value="text"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-repeat: repeat;
+background-attachment: scroll;
+background-position: 0% 0%;
+background-color: transparent;
+background-image: none;
+background-origin: border-box;
+background-clip: text;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

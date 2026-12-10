@@ -18,6 +18,14 @@ Stylesheet[0,41]
       value[4]: Ident[36,40] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: padding-box border-box none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

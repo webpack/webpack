@@ -23,14 +23,14 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[17,21]:unexpected-html-element-in-foreign-content warning[21,21]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<form><svg><form></form></svg><dd></form>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <form><svg><form></form></svg><dd></dd></form>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<form><svg><form></form></svg><dd></form>
 ```

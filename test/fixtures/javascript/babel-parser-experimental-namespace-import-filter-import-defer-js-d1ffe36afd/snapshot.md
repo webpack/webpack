@@ -16,7 +16,7 @@ undefined
 warning[7,12]:defer-import-requires-namespace error[22,24]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'import defer' can only be used with namespace imports ('import defer * as identifierName from ...'). (1:7)

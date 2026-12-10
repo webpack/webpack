@@ -20,6 +20,17 @@ Stylesheet[0,33]
       prelude[1]: Whitespace[28,29] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes spin {
+to {
+}
+from {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

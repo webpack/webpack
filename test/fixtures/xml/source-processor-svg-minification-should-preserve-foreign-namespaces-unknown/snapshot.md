@@ -27,7 +27,7 @@ Document[0,236]
       attributes[1]: Attribute[217,227] name="x" value="001.00" name[217,218] value[220,226]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root xmlns:s="http://www.w3.org/2000/svg" xmlns:q="urn:data"><rect x="001.00"/><s:rect x="001.00" q:x="001.00"/><s:g x="001.00"/><s:unknown width="001.00"/><s:svg viewbox="0 0 001 002"/><s:rect xmlns:s="urn:foreign" x="001.00"/></root>

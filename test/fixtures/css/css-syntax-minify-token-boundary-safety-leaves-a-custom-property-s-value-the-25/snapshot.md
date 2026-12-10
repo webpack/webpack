@@ -20,6 +20,14 @@ Stylesheet[0,11]
 error[11,11]:eof-in-url
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--u: url(x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

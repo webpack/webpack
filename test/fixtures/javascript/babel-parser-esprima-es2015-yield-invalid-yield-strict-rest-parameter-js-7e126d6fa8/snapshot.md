@@ -23,7 +23,7 @@ Program[0,38] sourceType="module"
 warning[28,33]:unexpected-reserved-word warning[28,33]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (1:28)

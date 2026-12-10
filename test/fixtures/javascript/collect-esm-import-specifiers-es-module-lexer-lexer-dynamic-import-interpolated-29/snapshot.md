@@ -24,6 +24,12 @@ Program[0,30] sourceType="module"
         right: Identifier[28,29] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import(`${a}${b}${c}${d}` + x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,37]
       value: Ident[25,34] value="read-only"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-user-modify: read-only;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

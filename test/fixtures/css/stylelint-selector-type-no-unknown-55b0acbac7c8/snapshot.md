@@ -15,3 +15,10 @@ Stylesheet[0,26]
       value: Ident[18,22] value="even"
     prelude[3]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+unknown:nth-child(even) {
+}
+```

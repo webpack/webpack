@@ -21,6 +21,14 @@ Document[0,199]
     childNodes[2]: Text[191,192] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 3 3">
+  <path stroke="blue" stroke-width="0.01" fill="none" d="M5.81,0 H5.91000" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -33,4 +41,12 @@ Document[0,199]
 
 ```
 <svg viewBox="5 0 3 3" xmlns="http://www.w3.org/2000/svg"><path d="M5.81 0h.1" fill="none" stroke="blue" stroke-width=".01"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 3 3">
+  <path stroke="blue" stroke-width="0.01" fill="none" d="M5.81,0 H5.91000"/>
+</svg>
 ```

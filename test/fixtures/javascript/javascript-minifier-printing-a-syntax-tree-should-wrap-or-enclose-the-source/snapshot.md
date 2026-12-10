@@ -23,6 +23,13 @@ Program[0,45] sourceType="module"
           callee: Identifier[41,42] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var longName = 1;
+exports.a = longName + g();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

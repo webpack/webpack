@@ -22,6 +22,14 @@ Program[0,34] sourceType="module"
                 right: Identifier[30,31] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(e, t) {
+return !!!(e + t);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

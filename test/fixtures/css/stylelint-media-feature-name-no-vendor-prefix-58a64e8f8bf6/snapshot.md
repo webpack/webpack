@@ -19,3 +19,10 @@ Stylesheet[0,44]
       value[5]: Number[39,40] value=1 integer value[39,40]
     prelude[2]: Whitespace[41,42] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (-o-max-device-pixel-ratio: 1/1) {
+}
+```

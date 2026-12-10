@@ -15,6 +15,14 @@ Program[0,24] sourceType="module"
     test: Literal[18,22] value=true raw="true"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+do {
+that();
+} while (true);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,14 +16,6 @@ Document[0,58]
     childNodes[2]: Text[43,53] value="ub&c"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!DOCTYPE r [<!ENTITY e "<i>t</i>u">]>
-<r>a&e;b&amp;c</r>
-
-```
-
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
@@ -31,4 +23,12 @@ Document[0,58]
   childNodes[0]: Doctype[0,38] name="r"
   childNodes[1]: Element[39,57] name="r" name[40,41] content[42,53] startTag[39,42] endTag[53,57]
     childNodes: Element[43,46] name="i"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "<i>t</i>u">]>
+<r>a&e;b&amp;c</r>
+
 ```

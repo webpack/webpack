@@ -46,6 +46,21 @@ Program[0,99] sourceType="module"
         argument: Identifier[97,98] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(l) {
+var o = [];
+(function() {
+var n = l.length;
+l.forEach(function(i) {
+o.push(i + n);
+});
+})();
+return o;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

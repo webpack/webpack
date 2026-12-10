@@ -20,6 +20,16 @@ Stylesheet[0,42]
         value: Ident[37,40] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports selector(::BEFORE) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

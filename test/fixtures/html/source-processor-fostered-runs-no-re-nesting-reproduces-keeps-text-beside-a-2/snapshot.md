@@ -30,6 +30,12 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-tag warning[11,36]:unexpected-start-tag-implies-table-voodoo warning[36,41]:unexpected-start-tag-implies-table-voodoo warning[47,58]:unexpected-start-tag-implies-table-voodoo warning[58,62]:unexpected-end-tag-implies-table-voodoo warning[68,69]:unexpected-character-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<rt><table><input disabled=disabled><svg></svg><p class=x></p><col> x</table></rt>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

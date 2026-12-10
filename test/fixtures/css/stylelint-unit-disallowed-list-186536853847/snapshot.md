@@ -19,6 +19,16 @@ Stylesheet[0,42]
         value: Dimension[33,38] name="dpi" value=60 integer name[35,38] value[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@MEDIA print {
+body {
+font-size: 60dpi;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

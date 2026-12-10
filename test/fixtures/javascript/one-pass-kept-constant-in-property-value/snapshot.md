@@ -53,6 +53,16 @@ Program[0,146] sourceType="module"
       arguments[2]: Identifier[136,143] name="pattern"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const name = 1, foo = {name: name};
+const flag = !0, bar = {a: flag};
+var pattern;
+({a: pattern} = bar);
+console.log(foo.name, bar.a, pattern);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

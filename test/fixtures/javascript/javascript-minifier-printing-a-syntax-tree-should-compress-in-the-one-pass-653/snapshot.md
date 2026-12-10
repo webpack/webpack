@@ -30,6 +30,12 @@ Program[0,62] sourceType="module"
           arguments: Literal[58,60] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ parseFloat("x"), "xy".charCodeAt(5), +"a", "a" * 2, parseInt("") ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

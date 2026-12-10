@@ -18,6 +18,14 @@ Stylesheet[0,30]
       value[4]: Dimension[27,29] name="s" value=2 integer name[28,29] value[27,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: visibility 0s 2s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

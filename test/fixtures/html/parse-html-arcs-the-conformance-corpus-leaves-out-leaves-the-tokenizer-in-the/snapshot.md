@@ -21,12 +21,6 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[29,29]:expected-named-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<textarea><!--c-->  <bgsound></textarea>
-```
-
 ## parses {"options":{"fragmentContext":"colgroup"}}: tree
 
 ```
@@ -40,4 +34,10 @@ Document[0,0]
 
 ```
 warning[0,10]:unexpected-start-tag warning[20,29]:unexpected-start-tag
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<textarea><!--c-->  <bgsound></textarea>
 ```

@@ -20,6 +20,14 @@ Program[0,88] sourceType="module"
     source: Literal[77,87] value="./all.js" raw="'./all.js'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { x as y } from "./m.js";
+export * as ns from "./n.js";
+export * from "./all.js";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

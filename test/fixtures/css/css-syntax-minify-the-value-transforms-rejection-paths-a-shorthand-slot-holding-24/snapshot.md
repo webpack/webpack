@@ -16,6 +16,14 @@ Stylesheet[0,26]
       value[2]: Ident[18,25] value="outside"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style: disc outside;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

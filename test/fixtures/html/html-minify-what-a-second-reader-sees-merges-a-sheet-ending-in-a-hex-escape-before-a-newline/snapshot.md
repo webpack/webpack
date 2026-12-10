@@ -19,7 +19,7 @@ Document[0,0]
       childNodes: Text[130,131] value="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><head><style>.a::before{content:"a\a

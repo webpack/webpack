@@ -15,6 +15,12 @@ Program[0,28] sourceType="module"
         body: BlockStatement[24,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (morning) (function() {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

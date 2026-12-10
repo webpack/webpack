@@ -15,7 +15,7 @@ Stylesheet[0,41]
     prelude[3]: Url[18,40] value="XML-namespace-URL" value[22,39]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @namespace prefix url(XML-namespace-URL);

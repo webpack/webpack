@@ -21,7 +21,7 @@ Program[0,22] sourceType="module"
         property: Literal[18,19] value=0 raw="0"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 `${/\d/.exec("1")[0]}`;

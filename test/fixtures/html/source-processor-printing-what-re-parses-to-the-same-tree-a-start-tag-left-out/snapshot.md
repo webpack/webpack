@@ -23,6 +23,13 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[6,13]:unexpected-start-tag-ignored
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<link><body>
+<base><p></p></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

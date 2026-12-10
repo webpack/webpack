@@ -19,7 +19,23 @@ Stylesheet[0,29]
       value: Ident[24,28] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+. {
+color: red;
+}.kept {
+color: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.{color:red}.kept{color:blue}
+```
+
+## prints {"mode":"minify","unusedSymbols":["gone"]}: code
 
 ```
 .{color:red}.kept{color:blue}

@@ -30,6 +30,15 @@ Program[0,137] sourceType="module"
                 right: Identifier[125,132] name="address"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const socket = socketClient(address);
+socket.on("connect", function() {
+debug("Connected to " + address);
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

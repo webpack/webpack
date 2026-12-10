@@ -24,7 +24,23 @@ Stylesheet[0,53]
             value[4]: Dimension[46,49] name="px" value=1 integer name[47,49] value[46,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer base {
+.a {
+transform: translateZ(calc(0% + 1px));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer base{.a{transform:translateZ(calc(0% + 1px))}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @layer base{.a{transform:translateZ(calc(0% + 1px))}}

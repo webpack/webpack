@@ -16,6 +16,15 @@ Stylesheet[0,50]
       value: Ident[46,49] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-emphasis-style: "x";
+text-emphasis-color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

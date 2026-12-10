@@ -15,7 +15,21 @@ Stylesheet[0,18]
       value: Ident[14,17] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.\1F600  {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.\1F600{color:red}
+```
+
+## prints {"mode":"minify","declareCharset":true}: code
 
 ```
 .\1F600{color:red}

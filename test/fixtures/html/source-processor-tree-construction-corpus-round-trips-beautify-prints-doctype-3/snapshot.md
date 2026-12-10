@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,50]:unknown-doctype
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html PUBLIC "-//W3C//DTD HTML 4.01//EN"></html>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"><html></html>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html PUBLIC "-//W3C//DTD HTML 4.01//EN"></html>
 ```

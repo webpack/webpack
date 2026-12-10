@@ -11,6 +11,13 @@ Stylesheet[0,9]
   rules: AtRule[0,8] name="page" name[1,5] block[5,8]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

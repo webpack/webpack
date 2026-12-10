@@ -16,6 +16,15 @@ Stylesheet[0,14]
       value: Ident[11,13] value="v1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+s {
+p0: v0;
+p1: v1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

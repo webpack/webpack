@@ -27,7 +27,25 @@ Stylesheet[0,53]
       value: Number[51,52] value=2 integer value[51,52]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+line-height: 2;
+}.b {
+font: 12px serif;
+}.c {
+line-height: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{line-height:2}.b{font:12px serif}.c{line-height:2}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{line-height:2}.b{font:12px serif}.c{line-height:2}

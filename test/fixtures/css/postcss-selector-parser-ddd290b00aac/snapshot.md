@@ -24,6 +24,17 @@ ame[19996,19997]
       value: Ident[20007,20010] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 16016, sha256 cf2915098dd23fec
+.a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a()
+…
+.a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a().a() {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

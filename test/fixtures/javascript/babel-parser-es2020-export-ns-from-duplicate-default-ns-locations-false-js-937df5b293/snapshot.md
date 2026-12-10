@@ -21,7 +21,7 @@ Program[0,48] sourceType="module"
 warning[30,37]:duplicate-default-export
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Duplicate export 'default' (2:12)

@@ -18,6 +18,14 @@ Stylesheet[0,29]
       value[3]: Ident[20,26] value="iMpOrT"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: BLOCK !iMpOrT;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

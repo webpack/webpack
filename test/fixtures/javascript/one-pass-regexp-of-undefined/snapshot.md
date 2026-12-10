@@ -51,6 +51,18 @@ Program[0,402] sourceType="module"
         right: Identifier[392,399] name="literal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var empty = new RegExp(undefined);
+var flagged = new RegExp(undefined, "g");
+function wrap(pattern) {
+return new RegExp(pattern);
+}
+var literal = /a/;
+console.log(String(empty), String(flagged), wrap(literal) === literal);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,3 +14,10 @@ Stylesheet[0,10]
       value: Ident[5,6] value="a"
     prelude[2]: Whitespace[7,8] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:nOt(a) {
+}
+```

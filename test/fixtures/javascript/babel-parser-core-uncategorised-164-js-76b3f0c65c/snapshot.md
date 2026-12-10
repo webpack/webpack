@@ -14,7 +14,7 @@ Program[0,14] sourceType="module"
       right: Identifier[13,14] name="y"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 x instanceof y;

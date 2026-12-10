@@ -20,7 +20,7 @@ Stylesheet[0,42]
         value[2]: Ident[38,39] value="b"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(a.css) supports(not/**/(a:b));

@@ -17,6 +17,14 @@ Stylesheet[0,37]
         value: Ident[32,35] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-repeat: var(--x)var(--x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,6 +25,17 @@ Stylesheet[0,24]
 warning[8,9]:invalid-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media a \
+ {
+b {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

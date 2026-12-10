@@ -14,7 +14,7 @@ Program[0,7] sourceType="module"
       arguments: Literal[4,5] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 a(1);

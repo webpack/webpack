@@ -19,6 +19,14 @@ Stylesheet[0,48]
       value[4]: Ident[40,45] value="width"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+will-change: margin-left, width;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,14 @@ Stylesheet[0,49]
       value: Ident[42,46] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::-webkit-input-placeholder {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

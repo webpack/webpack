@@ -18,3 +18,10 @@ Stylesheet[0,23]
       value[4]: Ident[14,19] value="width"
     prelude[2]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (1px = width) {
+}
+```

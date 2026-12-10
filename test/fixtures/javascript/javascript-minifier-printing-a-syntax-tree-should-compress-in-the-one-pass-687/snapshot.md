@@ -27,6 +27,13 @@ Program[0,40] sourceType="module"
         arguments: Literal[38,39] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype.concat = f;
+x = [ 1 ].concat(2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

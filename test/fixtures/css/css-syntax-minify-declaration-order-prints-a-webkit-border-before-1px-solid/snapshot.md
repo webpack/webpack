@@ -18,7 +18,22 @@ Stylesheet[0,57]
       value: Dimension[53,56] name="px" value=2 integer name[54,56] value[53,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-border-before: 1px solid;
+border-right-width: 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{-webkit-border-before:1px solid;border-right-width:2px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{-webkit-border-before:1px solid;border-right-width:2px}

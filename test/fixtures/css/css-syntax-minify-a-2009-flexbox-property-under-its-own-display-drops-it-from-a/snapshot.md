@@ -21,6 +21,17 @@ Stylesheet[0,83]
       value: Ident[76,82] value="center"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+display: -webkit-box;
+display: flex;
+-webkit-box-pack: center;
+justify-content: center;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

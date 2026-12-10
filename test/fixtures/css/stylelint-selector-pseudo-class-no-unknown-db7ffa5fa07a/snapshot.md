@@ -17,3 +17,10 @@ Stylesheet[0,58]
     prelude[5]: Function[26,55] name="active-view-transition-type" name[26,53]
     prelude[6]: Whitespace[55,56] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:active-view-transition, :active-view-transition-type() {
+}
+```

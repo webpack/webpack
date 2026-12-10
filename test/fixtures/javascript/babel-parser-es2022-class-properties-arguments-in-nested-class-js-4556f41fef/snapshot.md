@@ -27,6 +27,20 @@ Program[0,77] sourceType="module"
                         expression: Identifier[56,65] name="arguments"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function fn() {
+class A {
+foo=class B {
+bar() {
+arguments;
+}
+};
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,6 +28,16 @@ Stylesheet[0,34]
         value: Number[31,32] value=1 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((a:b) or (c:d)) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

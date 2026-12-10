@@ -40,6 +40,23 @@ Program[0,114] sourceType="module"
           body: BlockStatement[110,112]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+#x=1;
+static m() {
+return #x in this;
+}
+static {
+a;
+}
+get [k]() {}
+q() {}
+static async* g() {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

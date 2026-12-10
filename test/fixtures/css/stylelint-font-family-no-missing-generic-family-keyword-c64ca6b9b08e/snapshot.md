@@ -15,6 +15,14 @@ Stylesheet[0,17]
       value: Ident[10,14] value="menu"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: menu;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -40,7 +40,22 @@ Program[0,75] sourceType="module"
         arguments: Literal[71,72] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+return [ [ x + `$`, `{oops}` ].join(``), x + `a{b}` ];
+}
+console.log(f(1));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x){return[[x+`$`,`{oops}`].join(``),x+`a{b}`]}console.log(f(1));
+```
+
+## prints {"mode":"minify","compress":{},"ecma":2015,"mangle":false}: code
 
 ```
 function f(x){return[[x+`$`,`{oops}`].join(``),x+`a{b}`]}console.log(f(1));

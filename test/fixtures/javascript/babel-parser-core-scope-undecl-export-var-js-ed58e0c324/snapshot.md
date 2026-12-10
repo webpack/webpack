@@ -18,6 +18,15 @@ Program[0,37] sourceType="module"
       exported: Identifier[27,34] name="encrypt"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+var encrypt;
+}
+export { encrypt };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,3 +22,12 @@ Stylesheet[0,26]
       prelude[4]: Hash[17,21] value="foo" id name[18,21]
       prelude[5]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+#foo, #bar {
+& > #foo {
+}
+}
+```

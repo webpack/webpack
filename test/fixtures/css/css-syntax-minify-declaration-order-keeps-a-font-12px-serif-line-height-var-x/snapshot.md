@@ -19,7 +19,22 @@ Stylesheet[0,39]
         value: Ident[34,37] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12px serif;
+line-height: var(--x);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:12px serif;line-height:var(--x)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:12px serif;line-height:var(--x)}

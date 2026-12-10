@@ -28,6 +28,14 @@ Stylesheet[0,59]
               value: Dimension[45,52] name="px" value=3.333 name[50,52] value[45,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: zero(0, one(1.1, two(2.22%, three(3.333px))));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,16 @@ Stylesheet[0,80]
       value: Dimension[76,79] name="fr" value=1 integer name[77,79] value[76,77]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-areas: "a";
+grid-template-rows: var(--r);
+grid-template-columns: 1fr;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

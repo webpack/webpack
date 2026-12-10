@@ -23,3 +23,10 @@ Stylesheet[0,30]
       value[9]: Number[24,25] value=4 integer value[24,25]
       value[10]: Whitespace[25,27] value="  "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (  foo  :  3  /  4  ) {
+}
+```

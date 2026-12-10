@@ -20,7 +20,23 @@ Stylesheet[0,32]
         value[2]: Number[29,30] value=3 integer value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer base {
+.a {
+grid-column: 1/3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer base{.a{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @layer base{.a{grid-column:1/3}}

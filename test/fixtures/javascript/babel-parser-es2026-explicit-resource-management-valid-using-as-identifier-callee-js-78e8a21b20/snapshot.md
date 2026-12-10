@@ -14,7 +14,7 @@ Program[0,11] sourceType="module"
       arguments: Identifier[7,8] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 using(x);

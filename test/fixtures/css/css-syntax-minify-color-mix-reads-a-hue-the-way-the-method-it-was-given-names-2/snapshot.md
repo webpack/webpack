@@ -27,6 +27,14 @@ Stylesheet[0,61]
         value[12]: Hash[52,59] value="4d8080" name[53,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in hsl decreasing hue,#804d4d 30%,#4d8080);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

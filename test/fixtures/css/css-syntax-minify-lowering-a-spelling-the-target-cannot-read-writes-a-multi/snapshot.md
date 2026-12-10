@@ -16,6 +16,14 @@ Stylesheet[0,22]
       value[2]: Ident[17,21] value="flex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: inline flex;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +40,16 @@ a{display:inline-flex}
 
 ```
 a{display:inline-flex}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+a{display:inline flex}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 115"]}}: code
+
+```
+a{display:inline flex}
 ```

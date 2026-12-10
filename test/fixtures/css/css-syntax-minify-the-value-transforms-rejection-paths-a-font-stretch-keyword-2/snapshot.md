@@ -17,6 +17,14 @@ Stylesheet[0,34]
         value[2]: Ident[23,32] value="condensed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-stretch: var(--x,condensed);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

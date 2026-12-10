@@ -19,6 +19,12 @@ Program[0,34] sourceType="module"
       right: Identifier[33,34] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+void async function fn() {} / foo / g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

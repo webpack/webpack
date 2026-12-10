@@ -82,6 +82,50 @@ Program[0,312] sourceType="module"
           source: Identifier[308,309] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(c) {
+switch (c) {
+case -1:
+c = 1;
+break;
+case 0:
+c = 2;
+break;
+default:
+break;
+}
+switch (c) {
+case 1:
+x();
+break;
+}
+switch (c) {
+default:
+break;
+}
+switch (c) {
+case 1:
+y();
+break;
+default:
+}
+a: switch (c) {
+case 1:
+z();
+break a;
+}
+switch (c) {
+case 1:
+y();
+break;
+}
+var i = r(c);
+return import(i);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

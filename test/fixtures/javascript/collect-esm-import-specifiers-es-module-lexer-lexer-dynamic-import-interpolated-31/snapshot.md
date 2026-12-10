@@ -22,7 +22,7 @@ Program[0,35] sourceType="module"
         expressions[2]: Identifier[31,32] name="w"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`a${x}${import(`y`)}${w}`);

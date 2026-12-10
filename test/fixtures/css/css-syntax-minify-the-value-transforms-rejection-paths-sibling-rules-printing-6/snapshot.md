@@ -32,6 +32,18 @@ Stylesheet[0,53]
       value: Ident[45,52] value="inherit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+}.a {
+color: rgb(1 2 3/.5);
+}.a {
+color: inherit;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,7 +24,21 @@ Stylesheet[0,52]
       value: Number[50,51] value=1 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a::-moz-placeholder,.b::-moz-placeholder {
+opacity: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 120"]}}: code
 
 ```
 .a::-moz-placeholder,.b::-moz-placeholder{opacity:1}

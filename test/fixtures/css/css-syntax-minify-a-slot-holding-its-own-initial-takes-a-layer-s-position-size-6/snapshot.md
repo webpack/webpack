@@ -16,6 +16,14 @@ Stylesheet[0,29]
       value[2]: Ident[18,28] value="border-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+mask: url(a.svg) border-box;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

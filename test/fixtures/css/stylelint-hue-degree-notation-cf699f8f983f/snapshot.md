@@ -24,6 +24,14 @@ Stylesheet[0,35]
         value[8]: Number[30,32] value=40 integer value[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(from red l c 40);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

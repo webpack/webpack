@@ -72,6 +72,24 @@ Program[0,251] sourceType="module"
           elements[1]: Literal[244,245] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(function(list) {
+list.length;
+return 1;
+}([ 1, 2 ]));
+console.log(function(object) {
+object.x;
+return 2;
+}({x: 1}));
+console.log(function(list) {
+arguments[0] = [ 3 ];
+list.length;
+return list;
+}([ 1, 2 ]));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

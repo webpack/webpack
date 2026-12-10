@@ -17,6 +17,14 @@ Stylesheet[0,28]
         value: Ident[16,25] value="something"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.test {
+@test not(something);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

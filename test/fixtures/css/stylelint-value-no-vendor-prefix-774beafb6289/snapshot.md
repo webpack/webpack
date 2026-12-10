@@ -15,6 +15,14 @@ Stylesheet[0,63]
       value: Ident[22,60] value="-apple-wireless-playback-target-active"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-color: -apple-wireless-playback-target-active;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -34,6 +34,22 @@ Program[0,101] sourceType="module"
           argument: Literal[99,100] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function* g() {
+return void 0;
+}
+async function* h() {
+x();
+return void 0;
+}
+function k() {
+x();
+return void 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

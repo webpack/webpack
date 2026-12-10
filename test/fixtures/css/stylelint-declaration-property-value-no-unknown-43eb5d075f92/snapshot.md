@@ -22,6 +22,16 @@ Stylesheet[0,70]
         value: Ident[61,66] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+syntax: "<custom-ident>";
+}a {
+color: var(--foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,7 +24,7 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[15,16]:unexpected-char-in-column-group warning[17,18]:unexpected-char-in-column-group
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <template><col> <col></template>

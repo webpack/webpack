@@ -15,16 +15,16 @@ Stylesheet[9,32]
       value: Ident[18,21] value="red"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-/*!keep*/.a{color:red}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 /*!keep*/.a {
 color: red;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+/*!keep*/.a{color:red}
 ```

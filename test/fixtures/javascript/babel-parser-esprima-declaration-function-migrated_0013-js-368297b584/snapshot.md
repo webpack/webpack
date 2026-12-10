@@ -14,6 +14,12 @@ Program[0,33] sourceType="module"
     body: BlockStatement[29,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function universe(__proto__) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

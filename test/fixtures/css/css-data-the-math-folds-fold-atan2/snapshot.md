@@ -17,6 +17,14 @@ Stylesheet[0,25]
         value[2]: Dimension[19,23] name="px" value=-1 integer name[21,23] value[19,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+rotate: atan2(1px,-1px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,14 @@ Program[0,66] sourceType="module"
     body: BreakStatement[60,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (let [k, v] of map) {}
+for (const k in obj) {}
+for (;;) break;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

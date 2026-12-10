@@ -15,6 +15,15 @@ Stylesheet[0,47]
       value: Url[32,46] value="test.woff" value[36,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: name;
+src: url(test.woff);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

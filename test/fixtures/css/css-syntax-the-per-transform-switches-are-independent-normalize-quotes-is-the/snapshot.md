@@ -15,6 +15,14 @@ Stylesheet[0,15]
       value: String[11,14] value="x" value[12,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+content: 'x';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,64 @@ Stylesheet[0,15]
 
 ```
 .a{content:'x'}
+```
+
+## prints {"mode":"minify","transforms":{"comments":"all"}}: code
+
+```
+.a{content:"x"}
+```
+
+## prints {"mode":"minify","transforms":{"mergeLonghands":false}}: code
+
+```
+.a{content:"x"}
+```
+
+## prints {"mode":"minify","transforms":{"mergeRules":false}}: code
+
+```
+.a{content:"x"}
+```
+
+## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+.a{content:"x"}
+```
+
+## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+.a{content:"x"}
+```
+
+## prints {"mode":"minify","transforms":{"shortenColors":false}}: code
+
+```
+.a{content:"x"}
+```
+
+## prints {"mode":"minify","transforms":{"shortenMediaQueries":false}}: code
+
+```
+.a{content:"x"}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
+
+```
+.a{content:"x"}
+```
+
+## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
+
+```
+.a{content:"x"}
+```
+
+## prints {"mode":"minify","transforms":{"shortenValues":false}}: code
+
+```
+.a{content:"x"}
 ```

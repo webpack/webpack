@@ -208,7 +208,7 @@ Program[0,811] sourceType="script"
         right: Identifier[807,808] name="o"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (22:9)

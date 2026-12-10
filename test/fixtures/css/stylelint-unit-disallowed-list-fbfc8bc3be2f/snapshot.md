@@ -24,3 +24,10 @@ Stylesheet[0,51]
       value[4]: Percentage[43,46] value=20 integer value[43,45]
     prelude[8]: Whitespace[47,48] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media only speech and (max-device-width > 20%) {
+}
+```

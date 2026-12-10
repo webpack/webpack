@@ -16,6 +16,12 @@ Stylesheet[0,35]
     prelude[3]: Ident[29,34] value="print"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("fineprint.css") print;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

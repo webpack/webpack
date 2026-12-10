@@ -16,6 +16,14 @@ Stylesheet[0,21]
       value[2]: Dimension[12,20] name="z" value=-123456 integer name[19,20] value[12,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+123456-123456z;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

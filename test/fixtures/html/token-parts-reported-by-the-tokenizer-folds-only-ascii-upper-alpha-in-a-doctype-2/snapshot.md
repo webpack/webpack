@@ -20,7 +20,7 @@ Document[0,0]
 warning[9,10]:missing-whitespace-before-doctype-name warning[0,11]:unknown-doctype
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPEÐ>

@@ -18,6 +18,12 @@ Program[0,24] sourceType="module"
     body: BlockStatement[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f([x] = [ 1 ]) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

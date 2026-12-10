@@ -49,6 +49,28 @@ Program[0,162] sourceType="module"
     cases[2]: SwitchCase[152,160]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) ;
+while (a) ;
+for (x in y) ;
+for (x of y) ;
+a: ;
+b: {
+break b;
+}
+c: for (;;) continue c;
+switch (a) {}
+switch (a) {
+case 1:
+case 2:
+b();
+break;
+default:
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

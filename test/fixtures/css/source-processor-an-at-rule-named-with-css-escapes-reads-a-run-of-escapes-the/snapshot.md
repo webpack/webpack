@@ -18,6 +18,16 @@ Stylesheet[0,80]
         value: Ident[75,78] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d (x) {
+.a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

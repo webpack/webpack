@@ -25,6 +25,16 @@ Program[0,72] sourceType="module"
           callee: Identifier[68,69] name="s"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var s = function() {};
+eval("s=g");
+s();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

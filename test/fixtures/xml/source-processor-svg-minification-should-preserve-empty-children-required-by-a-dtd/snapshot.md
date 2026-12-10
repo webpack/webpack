@@ -14,7 +14,7 @@ Document[0,165]
     childNodes: Element[155,159] name="g" selfClosing name[156,157] content[159,159] startTag[155,159]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ELEMENT svg (g)><!ELEMENT g EMPTY><!ATTLIST svg xmlns CDATA #FIXED "http://www.w3.org/2000/svg">]><svg xmlns="http://www.w3.org/2000/svg"><g/></svg>

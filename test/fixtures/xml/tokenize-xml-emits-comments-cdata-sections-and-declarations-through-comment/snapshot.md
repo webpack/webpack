@@ -12,3 +12,9 @@ Document[0,36]
   childNodes[1]: Comment[9,24] value="<d>"
   childNodes[2]: Comment[24,36] value="ELEMENT e"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!--c--><![CDATA[<d>]]><!ELEMENT e>
+```

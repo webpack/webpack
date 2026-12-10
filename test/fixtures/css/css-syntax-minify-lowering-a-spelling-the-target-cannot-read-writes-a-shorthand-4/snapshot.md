@@ -16,6 +16,14 @@ Stylesheet[0,15]
       value[2]: Dimension[10,14] name="px" value=-2 integer name[12,14] value[10,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+inset: 0 -2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

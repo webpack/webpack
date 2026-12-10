@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[5,23]:unexpected-html-element-in-foreign-content warning[24,24]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg></svg><font color="red">x</font>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

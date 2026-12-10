@@ -32,6 +32,17 @@ Document[0,545]
     childNodes[4]: Text[537,538] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+xmlns:foo="http://www.inkscape.org/namespaces/inkscape"
+	inkscape:version="0.46" version="1.0">
+<inkscape:perspective inkscape:vp_x="0 : 526.18109 : 1" inkscape:vp_y="0 : 1000 : 0" inkscape:vp_z="744.09448 : 526.18109 : 1" inkscape:persp3d-origin="372.04724 : 350.78739 : 1" id="perspective3104"/>
+<rect width="300" height="200" fill="green" inkscape:collect="always" foo:bar="1"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -45,4 +56,13 @@ Document[0,545]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"><inkscape:perspective id="perspective3104"/><path d="M0 0h300v200H0" fill="green"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:foo="http://www.inkscape.org/namespaces/inkscape" inkscape:version="0.46" version="1.0">
+<inkscape:perspective inkscape:vp_x="0 : 526.18109 : 1" inkscape:vp_y="0 : 1000 : 0" inkscape:vp_z="744.09448 : 526.18109 : 1" inkscape:persp3d-origin="372.04724 : 350.78739 : 1" id="perspective3104"/>
+<rect width="300" height="200" fill="green" inkscape:collect="always" foo:bar="1"/>
+</svg>
 ```

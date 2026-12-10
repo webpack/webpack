@@ -29,7 +29,22 @@ Program[0,63] sourceType="module"
       arguments: Literal[59,60] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+console.log(1);
+}).call(this);
+console.log(2);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(function(){console.log(1)}).call(this);console.log(2);
+```
+
+## prints {"mode":"minify","compress":{}}: code
 
 ```
 (function(){console.log(1)}).call(this);console.log(2);

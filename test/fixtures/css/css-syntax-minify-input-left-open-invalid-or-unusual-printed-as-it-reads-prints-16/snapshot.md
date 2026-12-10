@@ -27,7 +27,30 @@ Stylesheet[0,36]
           value: Ident[32,33] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer x {
+.p {
+a {
+b: c;
+}
+@layer l {
+}
+a {
+b: c;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer x{.p{@layer l{}a{b:c}}}
+```
+
+## prints {"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
 @layer x{.p{@layer l{}a{b:c}}}

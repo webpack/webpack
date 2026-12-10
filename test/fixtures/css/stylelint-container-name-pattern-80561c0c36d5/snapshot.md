@@ -19,3 +19,10 @@ Stylesheet[0,46]
       value[3]: Ident[39,42] value="top"
     prelude[4]: Whitespace[43,44] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container foo-bar scroll-state(stuck: top) {
+}
+```

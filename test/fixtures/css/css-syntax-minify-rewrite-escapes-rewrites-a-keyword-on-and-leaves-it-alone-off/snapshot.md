@@ -14,6 +14,14 @@ Stylesheet[0,19]
       value: Ident[10,18] value="BLOCK"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: BL\4f CK;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ a{display:block}
 
 ```
 a{display:BL\4f CK}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
+
+```
+a{display:block}
 ```

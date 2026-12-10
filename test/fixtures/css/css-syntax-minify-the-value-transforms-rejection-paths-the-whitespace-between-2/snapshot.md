@@ -18,6 +18,14 @@ Stylesheet[0,48]
         value: Number[44,46] value=0.8 value[44,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-transform: translateY(-14px) scale(.8);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

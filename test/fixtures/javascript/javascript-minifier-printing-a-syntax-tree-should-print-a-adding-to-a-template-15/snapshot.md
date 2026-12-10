@@ -24,6 +24,14 @@ Program[0,41] sourceType="module"
             right: Literal[34,39] value="{b}" raw="'{b}'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ `${x}a$` + "{b}" ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

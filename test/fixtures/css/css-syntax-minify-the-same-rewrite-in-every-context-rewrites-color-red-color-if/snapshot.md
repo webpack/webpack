@@ -27,7 +27,22 @@ Stylesheet[0,50]
         value[6]: Ident[44,48] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+color: if(style(--x:1):red;else:blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{color:red;color:if(style(--x:1):red;else:blue)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .a{color:red;color:if(style(--x:1):red;else:blue)}

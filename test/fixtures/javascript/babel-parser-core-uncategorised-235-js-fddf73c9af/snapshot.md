@@ -16,6 +16,15 @@ Program[0,30] sourceType="module"
       expression: Literal[23,28] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+do {} while (false);
+false;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

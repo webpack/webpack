@@ -20,7 +20,22 @@ Stylesheet[0,66]
       value[4]: Dimension[61,65] name="cap" value=1 integer name[62,65] value[61,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline;
+text-decoration: underline dotted 1cap;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{text-decoration:underline;text-decoration:underline dotted 1cap}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{text-decoration:underline;text-decoration:underline dotted 1cap}

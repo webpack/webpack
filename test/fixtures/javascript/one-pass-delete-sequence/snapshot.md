@@ -105,6 +105,23 @@ Program[0,351] sourceType="module"
       arguments[1]: Identifier[343,348] name="calls"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var calls = 0;
+function run() {
+calls++;
+}
+var object = {key: 1};
+console.log(delete (run(), undefined));
+console.log(delete (run(), void 0));
+console.log(delete (run(), Infinity));
+console.log(delete (run(), NaN));
+console.log(delete (run(), 1 / 0));
+console.log(delete (run(), object.key), object.key);
+console.log(delete (1, undefined), calls);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

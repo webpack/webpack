@@ -18,7 +18,22 @@ Stylesheet[0,31]
         value: Ident[26,29] value="--b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: var(--a);
+size: var(--b);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:var(--a);size:var(--b)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{width:var(--a);size:var(--b)}

@@ -15,6 +15,14 @@ Stylesheet[0,20]
         value: Dimension[15,18] name="px" value=0 integer name[16,18] value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+z-index: sign(0px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

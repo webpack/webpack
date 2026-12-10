@@ -14,7 +14,7 @@ Program[0,21] sourceType="module"
       arguments: Literal[14,19] value="./a" raw="\"./a\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 require("./a");

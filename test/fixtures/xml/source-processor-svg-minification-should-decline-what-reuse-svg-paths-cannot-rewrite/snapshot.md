@@ -32,7 +32,7 @@ Document[0,264]
       attributes: Attribute[246,256] name="d" value="M0 0h2" name[246,247] value[249,255]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h1" pathLength="x"/><path d="M0 0h1" pathLength="x"/><path d="M0 0h1" stroke-width="inherit"/><path d="M0 0h1" stroke-width="inherit"/><path d="M0 0X"/><path d="M0 0X"/><path d="M0 0h2"/><path d="M0 0h2"/></svg>

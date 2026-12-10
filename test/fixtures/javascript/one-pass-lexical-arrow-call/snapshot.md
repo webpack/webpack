@@ -133,7 +133,7 @@ Program[0,740] sourceType="script"
         callee: Identifier[721,734] name="withParameter"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding arguments in strict mode (23:10)

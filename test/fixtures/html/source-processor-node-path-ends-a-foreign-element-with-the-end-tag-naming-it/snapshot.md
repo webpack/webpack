@@ -25,6 +25,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg><marker><path d="x"/><b-c></b-c></marker><script></script></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

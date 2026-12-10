@@ -63,6 +63,16 @@ Program[0,81] sourceType="module"
               callee: Identifier[75,76] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ [ f() ] ];
+({a: {b: f()}});
+[ [ 1, [ g() ] ], {a: h(), b: [ 1 ]} ];
+x = [ [ f() ] ];
+[ {a: {b: f()}, c: [ 1, g() ]} ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

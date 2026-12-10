@@ -16,7 +16,7 @@ undefined
 error[24,29]:yield-in-parameter
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Yield expression cannot be a default value (2:7)

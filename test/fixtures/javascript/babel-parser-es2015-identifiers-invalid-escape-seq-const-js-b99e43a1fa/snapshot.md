@@ -16,7 +16,7 @@ undefined
 error[4,14]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'const' (1:4)

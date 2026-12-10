@@ -17,6 +17,14 @@ Stylesheet[0,34]
         value: Dimension[26,32] name="deg" value=100 integer name[29,32] value[26,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-style: oblique calc(100deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -33,6 +33,14 @@ Program[0,107] sourceType="module"
         property: Identifier[98,104] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function defaultFirst(a = 1, b) {}
+function plain(a, b) {}
+console.log(defaultFirst.length, plain.length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

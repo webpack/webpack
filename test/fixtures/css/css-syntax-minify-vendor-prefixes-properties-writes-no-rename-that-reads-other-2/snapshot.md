@@ -14,6 +14,14 @@ Stylesheet[0,27]
       value: Ident[23,26] value="all"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-combine-upright: all;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

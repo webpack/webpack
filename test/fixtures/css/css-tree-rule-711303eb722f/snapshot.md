@@ -34,6 +34,18 @@ Stylesheet[0,108]
           value: Ident[96,101] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+selector {
+@container card (inline-size > 30em) {
+@container style(--responsive: true) {
+color: green;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,22]
       value: Ident[17,21] value="Spin"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-name: Spin;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

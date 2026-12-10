@@ -13,3 +13,10 @@ Stylesheet[0,16]
       value: Ident[7,12] value="--foo"
     prelude[1]: Whitespace[13,14] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (--foo) {
+}
+```

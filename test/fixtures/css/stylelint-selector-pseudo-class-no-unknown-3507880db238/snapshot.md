@@ -24,3 +24,14 @@ Stylesheet[0,62]
         prelude[2]: Ident[46,55] value="decrement"
         prelude[3]: Whitespace[55,56] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::-webkit-scrollbar-button {
+&:horizontal {
+&:decrement {
+}
+}
+}
+```

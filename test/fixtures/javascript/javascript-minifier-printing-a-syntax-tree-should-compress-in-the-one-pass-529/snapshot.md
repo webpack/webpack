@@ -154,6 +154,26 @@ Program[0,194] sourceType="module"
           alternate: Identifier[192,193] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = !!(!b && c);
+a = !!(!b || c);
+a = !!(b && !c);
+a = !!(b || !c);
+a = !!(!b && !c);
+a = !!(!b || !c);
+a = !!(!b && c.d);
+a = !!(!(b, c) && d);
+a = !!(!--b && c);
+x = [ !!(!b && c) ];
+x = -!!(!b && c);
+a = !!(!b ?? c);
+a = !(0 || !b);
+a = !!(1 && b < c);
+a = !(1 ? !b : c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

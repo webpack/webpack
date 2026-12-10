@@ -17,6 +17,14 @@ Stylesheet[0,26]
       value[2]: Dimension[18,23] name="vmax" value=1 integer name[19,23] value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: 1vmin 1vmax;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

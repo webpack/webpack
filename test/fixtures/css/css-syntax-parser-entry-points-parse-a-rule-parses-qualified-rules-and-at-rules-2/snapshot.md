@@ -13,16 +13,16 @@ Stylesheet[0,12]
     prelude[1]: String[8,11] value="x" value[9,10]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-@import "x";
-```
-
 ## parses {"entry":"parseARule"}: tree
 
 ```
 AtRule[0,11] name="import" name[1,7]
   prelude[0]: Whitespace[7,8] value=" "
   prelude[1]: String[8,11] value="x" value[9,10]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+@import "x";
 ```

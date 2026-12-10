@@ -28,6 +28,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div><b>x</b><template><i>t</i></template></div><p>y</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -51,12 +57,6 @@ Element[48,52] name="p"
 /Document
 ```
 
-## prints {"visit":{"types":["Document","Element"],"fields":["name"],"at":[{"type":"Element","name":"div","do":"skipChildren"}]},"mode":"beautify"}: code
-
-```
-<div><b>x</b><template><i>t</i></template></div><p>y</p>
-```
-
 ## prints {"visit":{"types":["Document","Element"],"fields":["name"],"at":[{"type":"Element","name":"div","do":"skipChildren"}]},"mode":"beautify"}: visits
 
 ```
@@ -72,4 +72,10 @@ Element[48,52] name="p"
 /Element
 /Element
 /Document
+```
+
+## prints {"visit":{"types":["Document","Element"],"fields":["name"],"at":[{"type":"Element","name":"div","do":"skipChildren"}]},"mode":"minify"}: code
+
+```
+<div><b>x</b><template><i>t</i></template></div><p>y
 ```

@@ -19,7 +19,19 @@ Program[0,54] sourceType="module"
         source: Literal[47,52] value="./y" raw="'./y'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(import.defer("./x"), import.source("./y"));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+console.log(import.defer("./x"),import.source("./y"));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
 console.log(import.defer("./x"),import.source("./y"));

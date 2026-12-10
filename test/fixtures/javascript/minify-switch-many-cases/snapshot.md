@@ -68,6 +68,29 @@ Program[0,302] sourceType="module"
         arguments: Identifier[295,298] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function pick(x) {
+switch (x) {
+case 0:
+log.push("zero");
+break;
+case 1:
+case 2:
+case 3:
+default:
+log.push("other");
+}
+}
+pick(0);
+pick(1);
+pick(3);
+pick("0");
+console.log(JSON.stringify(log));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

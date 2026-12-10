@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[1,6]:unexpected-end-tag-treated-as
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 a<br>b

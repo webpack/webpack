@@ -20,7 +20,7 @@ Document[0,0]
 error[9,9]:eof-in-doctype warning[0,9]:unknown-doctype
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE

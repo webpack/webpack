@@ -17,6 +17,14 @@ Program[0,48] sourceType="module"
           label: Identifier[35,44] name="__proto__"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+__proto__: while (true) {
+continue __proto__;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

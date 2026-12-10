@@ -20,7 +20,7 @@ Program[0,46] sourceType="module"
       arguments: Literal[40,44] value=2014 raw="2014"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 earth.asia.Indonesia.prepareForElection(2014);

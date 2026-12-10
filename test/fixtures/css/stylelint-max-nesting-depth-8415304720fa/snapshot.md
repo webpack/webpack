@@ -40,6 +40,26 @@ Stylesheet[0,115]
           value: Ident[101,107] value="purple"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+& {
+color: blue;
+}
+b {
+color: gray;
+& {
+color: white;
+}
+&, &:hover {
+color: purple;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

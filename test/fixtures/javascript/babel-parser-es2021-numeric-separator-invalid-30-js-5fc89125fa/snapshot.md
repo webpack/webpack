@@ -18,7 +18,7 @@ Program[0,7] sourceType="module"
 warning[4,5]:unexpected-numeric-separator
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Numeric separator must be exactly one underscore (1:4)

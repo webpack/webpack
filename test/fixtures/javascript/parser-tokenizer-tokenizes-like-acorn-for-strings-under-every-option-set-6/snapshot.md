@@ -14,6 +14,13 @@ Program[0,11] sourceType="module"
     expression: Literal[8,11] value="d" raw="'d'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"a\u2028b\u2029c";
+"d";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

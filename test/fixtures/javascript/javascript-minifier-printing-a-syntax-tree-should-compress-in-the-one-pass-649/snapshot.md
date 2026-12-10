@@ -30,6 +30,12 @@ Program[0,67] sourceType="module"
           argument: Literal[61,66] value="0b1" raw="\"0b1\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ Number(+"0b1"), -"0o7", "0b1" * 1, "0b1" === "0b1", typeof "0b1", !"0b1" ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

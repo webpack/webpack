@@ -28,7 +28,22 @@ Stylesheet[0,62]
         value[6]: Ident[57,60] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #ed5d5a;
+color: color-mix(in oklch,oklch(.7 .1 20),red);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#ed5d5a;color:color-mix(in oklch,oklch(.7 .1 20),red)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
 a{color:#ed5d5a;color:color-mix(in oklch,oklch(.7 .1 20),red)}

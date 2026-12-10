@@ -28,7 +28,26 @@ Stylesheet[0,87]
         value: Number[84,85] value=0 integer value[84,85]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@media (width>=600px) {
+position: relative;
+display: block;
+cursor: pointer;
+line-height: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{@media (width>=600px){cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{@media (width>=600px){cursor:pointer;line-height:0;display:block;position:relative}}

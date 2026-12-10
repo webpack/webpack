@@ -27,6 +27,14 @@ Program[0,50] sourceType="module"
         argument: Identifier[46,47] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f([{a: [b = c] = d}] = e) {
+return b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

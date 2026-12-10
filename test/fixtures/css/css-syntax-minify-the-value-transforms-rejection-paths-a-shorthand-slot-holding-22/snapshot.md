@@ -18,6 +18,14 @@ Stylesheet[0,29]
       value[4]: Ident[21,28] value="balance"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-flow: row wrap balance;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

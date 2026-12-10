@@ -17,16 +17,16 @@ Stylesheet[0,11]
 warning[8,9]:missing-qualified-rule-block
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-{y/**/}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
  {
 y/**/;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+{y/**/}
 ```

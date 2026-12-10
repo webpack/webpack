@@ -14,6 +14,14 @@ Stylesheet[0,36]
       value: Ident[26,33] value="Gentium"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@FONT-FACE {
+font-family: Gentium;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

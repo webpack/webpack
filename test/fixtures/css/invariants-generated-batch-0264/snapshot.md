@@ -36,6 +36,19 @@ Stylesheet[0,97]
         value[4]: Number[91,93] value=63 integer value[91,93]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--v-264: 70;
+}.x264 {
+margin: 4px;
+padding: calc(6px * 2);
+border-radius: 3px;
+color: rgb(9 27 63);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

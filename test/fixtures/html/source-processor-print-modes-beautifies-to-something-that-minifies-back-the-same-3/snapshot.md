@@ -26,18 +26,18 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<div><pre>
-
-keep</pre><template><p>t</template></div>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <div><pre>
 
 keep</pre><template><p>t</p></template></div>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<div><pre>
+
+keep</pre><template><p>t</template></div>
 ```

@@ -23,6 +23,12 @@ Stylesheet[0,76]
     prelude[4]: Whitespace[59,60] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url('a.css') tv;@import 'a.css' tv;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

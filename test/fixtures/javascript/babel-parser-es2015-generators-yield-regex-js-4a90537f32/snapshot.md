@@ -16,6 +16,14 @@ Program[0,29] sourceType="module"
           argument: Literal[23,26] raw="/z/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* x() {
+yield* /z/;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

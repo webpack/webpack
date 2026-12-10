@@ -45,6 +45,13 @@ Program[0,169] sourceType="module"
         property: Identifier[165,166] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = "q";
+console.log(`ab`[5], `ab`[1], `a${x}`[9], `abc`["7"], `é`[1], `ab`.p);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

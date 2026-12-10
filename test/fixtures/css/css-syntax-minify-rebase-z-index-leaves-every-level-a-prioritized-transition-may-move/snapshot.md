@@ -42,7 +42,29 @@ Stylesheet[0,147]
       value[2]: Ident[127,131] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+z-index: 10;
+transition: 1s linear !important;
+}.b {
+z-index: 100;
+}.c {
+z-index: 1000;
+}.d {
+z-index: 20;
+transition: 1s ease !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{z-index:10;transition:1s linear!important}.b{z-index:100}.c{z-index:1000}.d{z-index:20;transition:1s!important}
+```
+
+## prints {"mode":"minify","transforms":{"rebaseZIndex":true}}: code
 
 ```
 .a{z-index:10;transition:1s linear!important}.b{z-index:100}.c{z-index:1000}.d{z-index:20;transition:1s!important}

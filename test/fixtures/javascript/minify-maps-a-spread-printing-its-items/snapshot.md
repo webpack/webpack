@@ -43,6 +43,17 @@ Program[0,105] sourceType="module"
               value: Literal[97,98] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function run() {
+var a = [ one(), two() ];
+sink(...a);
+var o = {x: three()};
+sink({...o, y: 4});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

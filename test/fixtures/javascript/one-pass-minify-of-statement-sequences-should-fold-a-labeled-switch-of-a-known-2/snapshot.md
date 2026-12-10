@@ -33,6 +33,21 @@ Program[0,61] sourceType="module"
                 callee: Identifier[56,57] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function s(x, y) {
+A: switch (1) {
+case 1:
+x();
+y();
+break;
+case 2:
+y();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

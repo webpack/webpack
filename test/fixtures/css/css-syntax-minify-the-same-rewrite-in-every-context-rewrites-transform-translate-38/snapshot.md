@@ -20,7 +20,23 @@ Stylesheet[0,38]
           value: Dimension[31,35] name="rem" value=1 integer name[32,35] value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+transform: translate(1rem);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{transform:translate(1rem)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{transform:translate(1rem)}}

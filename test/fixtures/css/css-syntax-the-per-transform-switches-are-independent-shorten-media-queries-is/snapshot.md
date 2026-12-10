@@ -21,6 +21,16 @@ Stylesheet[0,31]
         value: Ident[28,29] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width:1px) {
+.a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +41,64 @@ Stylesheet[0,31]
 
 ```
 @media (min-width:1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"comments":"all"}}: code
+
+```
+@media (width>=1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"mergeLonghands":false}}: code
+
+```
+@media (width>=1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"mergeRules":false}}: code
+
+```
+@media (width>=1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"normalizeQuotes":false}}: code
+
+```
+@media (width>=1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+@media (width>=1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+@media (width>=1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"shortenColors":false}}: code
+
+```
+@media (width>=1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
+
+```
+@media (width>=1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
+
+```
+@media (width>=1px){.a{b:c}}
+```
+
+## prints {"mode":"minify","transforms":{"shortenValues":false}}: code
+
+```
+@media (width>=1px){.a{b:c}}
 ```

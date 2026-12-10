@@ -19,6 +19,14 @@ Stylesheet[0,41]
         value[3]: Number[36,37] value=0 integer value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-transform: translate(0, 0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

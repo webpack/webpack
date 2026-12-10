@@ -23,3 +23,12 @@ Stylesheet[0,57]
       prelude[0]: Ident[44,52] value="selector"
       prelude[1]: Whitespace[52,53] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container my-layout (inline-size > 45em) {
+selector {
+}
+}
+```

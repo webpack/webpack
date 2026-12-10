@@ -15,6 +15,13 @@ Program[0,11] sourceType="module"
     expression: Identifier[8,10] name="of"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const x;
+of;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

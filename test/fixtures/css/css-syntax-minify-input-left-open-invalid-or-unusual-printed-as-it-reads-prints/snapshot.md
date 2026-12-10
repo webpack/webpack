@@ -23,7 +23,21 @@ Stylesheet[0,17]
 error[17,17]:eof-in-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+--x: 1px (/*!k**/);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{--x:1px (/*!k*
+```
+
+## prints {"environment":{"browsers":["chrome 130"]},"mode":"minify"}: code
 
 ```
 .a{--x:1px (/*!k*

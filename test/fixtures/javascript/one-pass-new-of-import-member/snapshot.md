@@ -124,6 +124,28 @@ Program[0,463] sourceType="module"
       arguments[1]: Literal[457,460] value="k" raw="\"k\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const load = name => import("./" + name);
+const json = name => import("./" + name, {with: {type: "json"}});
+function later(run, key) {
+if (run) {
+new (import("./a").y);
+new (import("./b").y);
+new (import("./c")[key])(1);
+new (import("./d").then(key).y);
+new (import("./e").y.z);
+new (import("./f")?.y);
+new (load("g").y);
+new (load("h")[0]);
+new (json("i").y);
+}
+console.log("built");
+}
+later(Math.random() < 0, "k");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -140,4 +162,10 @@ let load=name=>import("./"+name);!function(run){if(run)new(import("./a").y),new(
 
 ```
 let load=name=>import("./"+name);!function(run){if(run)new(import("./a").y),new(import("./b").y),new(import("./c").k)(1),new(import("./d").then("k").y),new(import("./e").y.z),new(import("./f")?.y),new(load("g").y),new(load("h")[0]),new(import("./i",{with:{type:"json"}}).y);console.log("built")}(Math.random()<0);
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false,"module":true}: code
+
+```
+const load=name=>import("./"+name);const json=name=>import("./"+name,{with:{type:"json"}});function later(run,key){if(run){new(import("./a").y);new(import("./b").y);new(import("./c")[key])(1);new(import("./d").then(key).y);new(import("./e").y.z);new(import("./f")?.y);new(load("g").y);new(load("h")[0]);new(json("i").y)}console.log("built")}later(Math.random()<0,"k");
 ```

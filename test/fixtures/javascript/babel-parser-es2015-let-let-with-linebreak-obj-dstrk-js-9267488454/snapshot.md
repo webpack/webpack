@@ -20,6 +20,12 @@ Program[0,26] sourceType="module"
           value: Literal[21,22] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let {a} = {a: 1};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,15]
       value: Ident[10,14] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+outline: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ a{outline:none}
 
 ```
 a{-moz-outline:none;outline:none}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 40"]}}: code
+
+```
+a{outline:none}
 ```

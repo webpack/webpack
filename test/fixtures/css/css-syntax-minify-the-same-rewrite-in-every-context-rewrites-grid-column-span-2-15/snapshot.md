@@ -20,7 +20,23 @@ Stylesheet[0,23]
         value[2]: Number[20,21] value=3 integer value[20,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+.a {
+grid-column: 1/3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{.a{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{.a{grid-column:1/3}}

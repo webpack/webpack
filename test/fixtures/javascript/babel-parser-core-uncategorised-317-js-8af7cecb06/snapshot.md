@@ -16,6 +16,12 @@ Program[0,25] sourceType="module"
         label: Identifier[21,24] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo: if (true) break foo;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

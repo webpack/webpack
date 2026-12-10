@@ -20,3 +20,10 @@ Stylesheet[0,25]
       value[7]: Whitespace[19,20] value=" "
     prelude[1]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[data-foo *= "bar"] {
+}
+```

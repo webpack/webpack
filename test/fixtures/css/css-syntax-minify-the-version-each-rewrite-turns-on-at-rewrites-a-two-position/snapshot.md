@@ -23,6 +23,14 @@ Stylesheet[0,59]
         value[8]: Ident[53,57] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(green,red 30% 40%,pink);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -33,4 +41,10 @@ a{background-image:linear-gradient(green,red 30% 40%,pink)}
 
 ```
 a{background-image:linear-gradient(green,red 30%,red 40%,pink)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 72"]}}: code
+
+```
+a{background-image:linear-gradient(green,red 30% 40%,pink)}
 ```

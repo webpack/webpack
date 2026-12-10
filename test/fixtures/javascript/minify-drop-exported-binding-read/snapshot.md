@@ -25,6 +25,14 @@ Program[0,61] sourceType="module"
         callee: Identifier[52,56] name="make"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const make = () => "made";
+make;
+console.log(make());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,20]
       value: Number[14,19] value=2.5 value[14,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+line-height: 2.5e0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

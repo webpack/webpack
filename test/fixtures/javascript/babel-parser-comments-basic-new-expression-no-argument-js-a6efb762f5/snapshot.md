@@ -13,7 +13,7 @@ Program[0,24] sourceType="module"
       callee: Identifier[4,5] name="C"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 new C;

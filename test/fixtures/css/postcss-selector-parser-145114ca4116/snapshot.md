@@ -23,6 +23,14 @@ Stylesheet[0,38]
       value: Ident[34,37] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h1:after , h2:after {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

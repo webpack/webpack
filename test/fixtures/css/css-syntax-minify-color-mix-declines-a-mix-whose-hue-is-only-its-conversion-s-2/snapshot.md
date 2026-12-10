@@ -33,6 +33,14 @@ Stylesheet[0,73]
           value[4]: Number[63,70] value=353.043 value[63,70]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in hsl,lab(50 0 0) 50%,oklch(.280497 .052616 353.043));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

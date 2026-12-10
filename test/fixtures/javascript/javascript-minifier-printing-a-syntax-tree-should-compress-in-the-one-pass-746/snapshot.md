@@ -34,6 +34,17 @@ Program[0,86] sourceType="module"
             arguments: Identifier[78,79] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function a(v) {
+return tag`${String(v)}`;
+}
+function b(v) {
+return `x${String(v)}`;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

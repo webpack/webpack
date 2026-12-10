@@ -21,3 +21,12 @@ Stylesheet[0,42]
       prelude[1]: Hash[31,37] value="thing" id name[32,37]
       prelude[2]: Whitespace[37,38] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: 700px) {
+div#thing {
+}
+}
+```

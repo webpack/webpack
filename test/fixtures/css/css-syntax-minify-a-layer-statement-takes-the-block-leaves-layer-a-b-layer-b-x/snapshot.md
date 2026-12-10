@@ -31,6 +31,20 @@ Stylesheet[0,58]
         value: Ident[52,56] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer a,b;@layer b {
+.x {
+color: red;
+}
+}@layer a {
+.y {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

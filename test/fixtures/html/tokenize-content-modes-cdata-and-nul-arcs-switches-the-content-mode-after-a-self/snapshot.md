@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[0,8]:non-void-html-element-start-tag-with-trailing-solidus warning[19,27]:non-void-html-element-start-tag-with-trailing-solidus
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<title/><b></title><style/><b></style>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

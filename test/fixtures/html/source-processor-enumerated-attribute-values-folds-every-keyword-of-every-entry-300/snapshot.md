@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<table><tr><td scope="COLGROUP"></td></tr></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

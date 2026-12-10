@@ -26,6 +26,14 @@ Program[0,58] sourceType="module"
           alternate: Identifier[54,55] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+a ? b ? x = await y : c => d : e;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

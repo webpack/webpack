@@ -13,3 +13,10 @@ Stylesheet[0,13]
     prelude[1]: Ident[1,10] value="data-auto"
     prelude[2]: Whitespace[10,11] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.data-auto {
+}
+```

@@ -29,6 +29,14 @@ Stylesheet[0,67]
           value: Ident[56,63] value="--alpha"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: hsla(var(--hue), var(--sat), var(--sat), var(--alpha));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

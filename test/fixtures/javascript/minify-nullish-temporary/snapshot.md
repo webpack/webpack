@@ -53,6 +53,16 @@ Program[0,170] sourceType="module"
         arguments: ObjectExpression[164,166]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function pick(source) {
+var _a;
+return (_a = source.value) !== null && _a !== void 0 ? _a : "none";
+}
+console.log(pick({value: 0}), pick({value: null}), pick({}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

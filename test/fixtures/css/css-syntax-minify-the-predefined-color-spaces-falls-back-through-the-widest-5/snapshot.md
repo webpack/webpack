@@ -27,6 +27,14 @@ Stylesheet[0,74]
           value[4]: Number[66,71] value=29.23 value[66,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: linear-gradient(hwb(120 20% 30%),oklch(0.6322 0.2577 29.23));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

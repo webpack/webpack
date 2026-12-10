@@ -24,6 +24,14 @@ Stylesheet[0,63]
       value[9]: Ident[42,60] value="BlinkMacSystemFont"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: normal 14px/32px -apple-system, BlinkMacSystemFont;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

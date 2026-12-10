@@ -16,6 +16,12 @@ Program[0,19] sourceType="module"
         arguments: Identifier[14,17] name="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var foo = bar(baz);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

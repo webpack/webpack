@@ -41,6 +41,28 @@ Program[0,67] sourceType="module"
         callee: Identifier[64,65] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) {
+if (a) {
+{
+f();
+}
+}
+}
+if (a) {
+{
+b();
+}
+} else d();
+if (a) {
+{
+if (b) c();
+}
+} else d();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

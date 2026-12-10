@@ -21,6 +21,18 @@ Program[0,49] sourceType="module"
               callee: Identifier[42,45] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (b) {
+case 2:
+switch (a) {
+case 2:
+foo();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

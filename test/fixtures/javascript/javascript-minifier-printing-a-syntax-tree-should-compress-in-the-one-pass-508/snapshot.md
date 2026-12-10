@@ -102,7 +102,7 @@ Program[0,179] sourceType="script"
         callee: Identifier[176,177] name="c"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (1:81)

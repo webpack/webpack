@@ -16,6 +16,13 @@ Stylesheet[0,19]
     prelude[4]: Whitespace[16,17] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page qux:first {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

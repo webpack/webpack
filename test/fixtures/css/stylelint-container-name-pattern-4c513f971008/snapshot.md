@@ -21,6 +21,14 @@ Stylesheet[0,39]
       value[6]: Ident[25,36] value="inline-size"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+container: bar baz / inline-size;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

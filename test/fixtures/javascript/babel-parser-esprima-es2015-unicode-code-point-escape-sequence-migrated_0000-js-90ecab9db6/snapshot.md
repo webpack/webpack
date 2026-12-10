@@ -12,7 +12,7 @@ Program[0,21] sourceType="module"
     expression: Literal[0,20] value="\\u{714E}\\u{8336}" raw="\"\\\\u{714E}\\\\u{8336}\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "\\u{714E}\\u{8336}";

@@ -17,6 +17,14 @@ Document[0,97]
     childNodes[2]: Text[89,90] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" ?><svg xmlns="http://www.w3.org/2000/svg">
+    <style id="style1" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -29,4 +37,12 @@ Document[0,97]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style id="style1"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style id="style1"/>
+</svg>
 ```

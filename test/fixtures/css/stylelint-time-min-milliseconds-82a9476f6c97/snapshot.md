@@ -23,6 +23,14 @@ Stylesheet[0,52]
       value[6]: Ident[42,50] value="ease-out"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: opacity var(--x) var(--y) ease-out;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

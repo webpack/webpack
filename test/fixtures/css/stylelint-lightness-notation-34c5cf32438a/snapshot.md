@@ -29,6 +29,14 @@ Stylesheet[0,43]
         value[8]: Ident[39,40] value="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(from lch(50% 0 0) l c h);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

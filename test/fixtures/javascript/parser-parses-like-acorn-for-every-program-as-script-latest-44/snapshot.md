@@ -38,6 +38,14 @@ Program[0,69] sourceType="module"
           quasis: TemplateElement[59,67] value={"raw":"\\unicode","cooked":null} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = `a${b}c${`d${e}f`}g`;
+x = tag`a${b}\u{1F600}`;
+x = tag`\unicode`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

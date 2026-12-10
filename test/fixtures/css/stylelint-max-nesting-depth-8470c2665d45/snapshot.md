@@ -28,6 +28,20 @@ Stylesheet[0,43]
             value: Number[36,37] value=0 integer value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b {
+&:nest {
+&:nest-lvl2 {
+top: 0;
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

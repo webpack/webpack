@@ -23,6 +23,16 @@ Stylesheet[0,48]
         value: Ident[43,46] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card not/**/(width>1px) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

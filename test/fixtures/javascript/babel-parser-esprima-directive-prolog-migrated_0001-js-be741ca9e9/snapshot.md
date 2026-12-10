@@ -19,7 +19,7 @@ Program[0,45] sourceType="script"
             body: EmptyStatement[38,39]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:30)

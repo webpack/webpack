@@ -15,3 +15,10 @@ Stylesheet[0,14]
       value: Hash[6,10] value="foo" id name[7,10]
     prelude[3]: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:has(#foo) {
+}
+```

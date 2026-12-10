@@ -42,7 +42,7 @@ Program[0,110] sourceType="script"
           property: Identifier[108,109] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid number (1:104)

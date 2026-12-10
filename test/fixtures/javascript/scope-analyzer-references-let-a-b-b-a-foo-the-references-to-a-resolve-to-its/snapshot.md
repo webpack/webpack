@@ -21,6 +21,13 @@ Program[0,19] sourceType="module"
         property: Identifier[15,18] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let a, b;
+b = a.foo;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

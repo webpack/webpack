@@ -47,7 +47,22 @@ Program[0,105] sourceType="module"
           arguments: Literal[100,103] value="b" raw="\"b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.assign(Math, o);
+function q(a = Number) {}
+var s = String;
+x = [ Math.abs(-1), Number.isNaN(1), "a".concat("b") ];
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.isNaN(1),"a".concat("b")];
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.isNaN(1),"a".concat("b")];

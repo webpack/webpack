@@ -25,3 +25,10 @@ Stylesheet[0,85]
       value[3]: Number[80,81] value=2 integer value[80,81]
     prelude[6]: Whitespace[82,83] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (-webkit-min-device-pixel-ratio: 0) and (-webkit-max-device-pixel-ratio: 2) {
+}
+```

@@ -43,6 +43,16 @@ Stylesheet[0,61]
         value: Ident[56,59] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((a:b) or (c:d)) and ((a:b) or (c:d)) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

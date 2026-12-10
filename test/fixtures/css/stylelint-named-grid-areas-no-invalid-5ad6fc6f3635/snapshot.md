@@ -18,6 +18,14 @@ Stylesheet[0,51]
       value[2]: String[41,48] value="b b\tb" value[42,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.test-grid {
+grid-template: "a a a" "b b	b";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

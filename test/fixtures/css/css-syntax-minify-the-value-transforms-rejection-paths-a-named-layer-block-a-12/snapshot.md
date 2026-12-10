@@ -37,6 +37,30 @@ Stylesheet[0,70]
           value: Number[66,67] value=0 integer value[66,67]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+@layer a {
+i {
+top: 0;
+}
+}
+.x {
+@layer a {
+j {
+top: 0;
+}
+}
+}
+@layer a {
+k {
+top: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

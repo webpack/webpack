@@ -35,6 +35,24 @@ Stylesheet[0,35]
       value: Number[33,34] value=4 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+x: 1;
+}.a {
+.b {
+y: 2;
+}
+z: 3;
+}.a {
+.b {
+y: 2;
+}
+w: 4;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

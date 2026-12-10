@@ -12,7 +12,7 @@ Document[0,71]
   childNodes[1]: Element[64,71] name="Root" selfClosing name[65,69] content[71,71] startTag[64,71]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE Root PUBLIC "-//EXAMPLE//DTD ROOT 1.0//EN" "root.dtd"><Root/>

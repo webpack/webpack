@@ -18,7 +18,23 @@ Stylesheet[0,28]
         value: Ident[22,26] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer base {
+.a {
+border: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer base{.a{border:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @layer base{.a{border:none}}

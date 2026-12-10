@@ -18,6 +18,13 @@ Program[0,33] sourceType="module"
       arguments: Identifier[23,31] name="longName"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var longName = 1;
+sink(longName);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

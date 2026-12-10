@@ -24,6 +24,16 @@ k[52,64]
       value: Ident[59,63] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.b {
+background: linear-gradient(red,"x\"y" 10% 20%);
+}.e {
+color: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

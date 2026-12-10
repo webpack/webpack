@@ -24,6 +24,15 @@ Program[0,49] sourceType="module"
           init: Identifier[45,46] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+using x = a;
+using y = b, z = c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

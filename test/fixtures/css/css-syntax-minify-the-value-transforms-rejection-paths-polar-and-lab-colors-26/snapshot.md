@@ -19,6 +19,14 @@ Stylesheet[0,19]
         value[4]: Percentage[15,17] value=0 integer value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: hwb(194 0% 0%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

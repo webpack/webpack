@@ -13,6 +13,12 @@ Stylesheet[0,36]
     prelude[1]: Url[10,35] value="http://www.w3.org/" value[15,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@document url( http://www.w3.org/ );
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

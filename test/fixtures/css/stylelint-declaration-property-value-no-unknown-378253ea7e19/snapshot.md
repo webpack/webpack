@@ -33,6 +33,14 @@ Stylesheet[0,53]
         value[12]: Ident[44,49] value="alpha"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(from red l c calc(h / 2) / alpha);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

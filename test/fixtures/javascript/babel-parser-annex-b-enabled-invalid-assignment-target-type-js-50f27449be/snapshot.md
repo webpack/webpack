@@ -16,7 +16,7 @@ undefined
 error[22,27]:invalid-lhs
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Assigning to rvalue (3:1)

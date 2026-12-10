@@ -16,6 +16,14 @@ Stylesheet[0,11]
       value[2]: Comma[8,9] value=","
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: a ,;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

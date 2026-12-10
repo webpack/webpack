@@ -15,6 +15,12 @@ Program[0,17] sourceType="module"
         label: Identifier[15,16] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a: for (;;) break a;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

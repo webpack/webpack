@@ -127,6 +127,30 @@ Program[0,574] sourceType="module"
         callee: Identifier[563,569] name="nested"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var shapes = {Box: class {
+constructor(n) {
+this.n = n;
+}
+}, size: 2, name: "box"};
+console.log(new shapes.Box(shapes.size).n, shapes.name, typeof shapes.Box);
+function key() {
+console.log("made");
+return "m";
+}
+var made = {Logged: class {
+[key()]() {}
+}, size: 3};
+console.log(made.size);
+function nested() {
+var o = {K: class extends Object {}, x: 1};
+return o.x + (new o.K instanceof Object ? 1 : 0);
+}
+console.log(nested());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

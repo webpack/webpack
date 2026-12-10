@@ -19,7 +19,23 @@ Stylesheet[0,37]
       value: Ident[31,36] value="block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--v: 1;
+color: var(--v);
+display: block;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--v:1;color:var(--v);display:block}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{--v:1;color:var(--v);display:block}

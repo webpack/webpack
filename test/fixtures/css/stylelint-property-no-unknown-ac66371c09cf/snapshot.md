@@ -16,6 +16,14 @@ Stylesheet[0,29]
       value: Ident[23,26] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:export {
+my-property: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

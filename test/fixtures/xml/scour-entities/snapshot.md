@@ -18,6 +18,18 @@ Document[0,144]
     attributes[5]: Attribute[122,140] name="e" value="''\"\"" name[122,123] value[125,139]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg"
+ a="'"
+ b='"'
+ c="''&quot;"
+ d='""&apos;'
+ e='&apos;&apos;""'
+/>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -28,4 +40,10 @@ Document[0,144]
 
 ```
 <svg a="'" b='"' c="''&quot;" d='""&apos;' e="''&quot;&quot;" xmlns="http://www.w3.org/2000/svg"/>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" a="'" b='"' c="''&quot;" d='""&apos;' e="''&quot;&quot;"/>
 ```

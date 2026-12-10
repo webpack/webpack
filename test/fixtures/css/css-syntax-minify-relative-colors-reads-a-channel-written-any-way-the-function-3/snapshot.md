@@ -31,6 +31,14 @@ Stylesheet[0,51]
           value[2]: Number[47,48] value=2 integer value[47,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(from oklch(70% .3 30) l c calc(h*2));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

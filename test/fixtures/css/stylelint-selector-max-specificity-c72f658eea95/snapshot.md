@@ -32,3 +32,10 @@ Stylesheet[0,46]
     prelude[20]: Ident[40,43] value="div"
     prelude[21]: Whitespace[43,44] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+div div div div div div div div div div div {
+}
+```

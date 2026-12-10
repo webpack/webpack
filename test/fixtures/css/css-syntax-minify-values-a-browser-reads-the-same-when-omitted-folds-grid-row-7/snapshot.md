@@ -16,6 +16,15 @@ Stylesheet[0,27]
       value: Number[25,26] value=1 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-row: 0;
+grid-column: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,16 @@ Program[0,51] sourceType="module"
   body[6]: EmptyStatement[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+struct;
+NotStructId;
+{}
+export default struct;
+{}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

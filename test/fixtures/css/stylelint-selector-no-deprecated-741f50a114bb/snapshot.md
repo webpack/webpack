@@ -14,3 +14,10 @@ Stylesheet[0,19]
       value: Ident[10,15] value="popup"
     prelude[2]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:contains(popup) {
+}
+```

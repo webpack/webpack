@@ -22,6 +22,14 @@ Program[0,37] sourceType="module"
             callee: Identifier[32,33] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+if (a) x(); else y();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,16 @@ Stylesheet[0,33]
 warning[6,7]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+$ {
+Step;
+}:nth-child(odd) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

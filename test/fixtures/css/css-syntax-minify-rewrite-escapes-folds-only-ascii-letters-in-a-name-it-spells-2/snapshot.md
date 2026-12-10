@@ -14,7 +14,21 @@ Stylesheet[0,21]
       value: Ident[17,20] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+bac\212Aground: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{bacKground:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{bacKground:red}

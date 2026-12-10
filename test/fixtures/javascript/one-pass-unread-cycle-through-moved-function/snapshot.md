@@ -105,6 +105,44 @@ Program[0,476] sourceType="module"
             argument: Identifier[466,471] name="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(() => {
+function first() {
+g(last);
+}
+function middle() {
+first(first);
+}
+function last() {
+middle();
+}
+});
+var modules = {0() {
+async function save() {
+if (valid) await confirm();
+}
+async function confirm() {
+if (ok) await save();
+}
+async function unused() {
+await save();
+}
+}};
+function load(id) {
+modules[id]();
+}
+load(0);
+function f(callback) {
+callback();
+console.log("done");
+}
+function g(value) {
+console.log(typeof value);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

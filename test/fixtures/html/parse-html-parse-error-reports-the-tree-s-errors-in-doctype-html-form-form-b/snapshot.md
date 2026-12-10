@@ -22,6 +22,12 @@ Document[0,0]
 warning[15,22]:unexpected-end-tag-before-html warning[31,38]:end-tag-too-early-ignored warning[38,38]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><form><b></b></form>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

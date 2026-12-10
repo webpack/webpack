@@ -37,6 +37,18 @@ Program[0,84] sourceType="module"
                 argument: Identifier[79,80] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(typeof function c() {
+c = 6;
+return c;
+}(), function c() {
+c = 6;
+return typeof c;
+}());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

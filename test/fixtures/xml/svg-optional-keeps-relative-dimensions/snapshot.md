@@ -17,7 +17,7 @@ Document[0,100]
       attributes[1]: Attribute[81,91] name="height" value="1" name[81,87] value[89,90]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="50"><rect width="1" height="1"/></svg>

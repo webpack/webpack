@@ -18,6 +18,14 @@ Stylesheet[0,30]
         value[2]: Number[22,27] value=19.86 value[22,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: lch(56.29% 19.86);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -36,6 +36,18 @@ Program[0,74] sourceType="module"
                 callee: Identifier[66,67] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(x = init()) {
+var A = 4;
+function g() {
+return A;
+}
+console.log(g(), g());
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

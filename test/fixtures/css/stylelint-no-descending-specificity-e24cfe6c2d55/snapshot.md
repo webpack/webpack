@@ -43,6 +43,23 @@ Stylesheet[0,102]
           value: Ident[92,95] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b:first-of-type {
+&:hover i::after {
+color: red;
+}
+}
+b:last-of-type {
+i::after {
+color: red;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

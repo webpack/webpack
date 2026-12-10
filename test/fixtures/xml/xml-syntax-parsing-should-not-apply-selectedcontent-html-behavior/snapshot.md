@@ -16,7 +16,7 @@ Document[0,84]
       childNodes[1]: Element[50,68] name="selectedcontent" selfClosing name[51,66] content[68,68] startTag[50,68]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root><select><option selected=""><span/></option><selectedcontent/></select></root>

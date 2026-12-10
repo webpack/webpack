@@ -61,6 +61,15 @@ Program[0,178] sourceType="module"
               right: Literal[172,176] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o, p) {
+if (typeof o == "object" && o !== null) g();
+return [ typeof o === "object" && null != o, typeof o != "object" || o === null, typeof o == "object" && p !== null, typeof o == "function" && o !== null ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

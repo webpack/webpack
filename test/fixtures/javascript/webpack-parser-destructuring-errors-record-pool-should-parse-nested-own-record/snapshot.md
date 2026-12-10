@@ -26,6 +26,12 @@ Program[0,28] sourceType="module"
         right: Identifier[25,26] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(g(h(x = 1)), ([y = 2] = z));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

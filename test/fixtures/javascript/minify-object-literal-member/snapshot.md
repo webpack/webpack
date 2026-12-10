@@ -37,6 +37,13 @@ Program[0,63] sourceType="module"
         property: Identifier[53,60] name="invalid"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f({a: foo(), b: 5}.__proto__);
+f({a: foo(), b: bar()}.invalid);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,11]:unexpected-cell-in-table-body
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<table><td>n</td></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

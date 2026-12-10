@@ -21,6 +21,14 @@ Stylesheet[0,124]
       value: Ident[114,115] value="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@test x,y x(/*test*/1/*test*/+/*test*/2/*test*/) {
+p: v;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

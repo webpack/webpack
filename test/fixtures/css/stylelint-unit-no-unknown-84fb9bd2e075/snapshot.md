@@ -15,6 +15,14 @@ Stylesheet[0,18]
       value: Dimension[11,15] name="x" value=400 integer name[14,15] value[11,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 400x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

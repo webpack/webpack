@@ -34,6 +34,14 @@ Program[0,61] sourceType="module"
         arguments: Literal[58,59] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) console.log(f());
+for (;;) console.log(1);
+x = console.log(2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

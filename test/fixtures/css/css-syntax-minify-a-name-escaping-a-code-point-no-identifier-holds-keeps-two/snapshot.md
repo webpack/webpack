@@ -15,6 +15,14 @@ Stylesheet[0,15]
       value[1]: Ident[13,14] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--b: \40/**/x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

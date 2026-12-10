@@ -25,6 +25,14 @@ Stylesheet[0,35]
         value[4]: Number[30,31] value=3 integer value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: calc(calc(1em * 2) / 3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

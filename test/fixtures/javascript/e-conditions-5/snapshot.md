@@ -32,7 +32,7 @@ Program[0,63] sourceType="script"
           alternate: Identifier[60,61] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:0)

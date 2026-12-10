@@ -21,7 +21,19 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[4,5]:invalid-first-character-of-tag-name
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p><%=   x   %></p>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<p><%=   x   %>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true}: code
 
 ```
 <p><%=   x   %>

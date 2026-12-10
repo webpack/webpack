@@ -12,3 +12,11 @@ Stylesheet[0,28]
     prelude: Ident[0,1] value="a"
     declarations: Declaration[2,27] name="property" important name[2,10]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+property:  !important;
+}
+```

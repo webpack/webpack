@@ -17,6 +17,14 @@ Stylesheet[0,33]
       value[1]: Function[27,32] name="bar" name[27,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: foo(1px/*c*/2px)/*c*/bar();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

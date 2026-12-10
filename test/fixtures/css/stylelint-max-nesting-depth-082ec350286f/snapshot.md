@@ -29,6 +29,21 @@ Stylesheet[0,57]
             value: Number[50,51] value=0 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@nest b {
+@nest c {
+top: 0;
+@nest d {
+bottom: 0;
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

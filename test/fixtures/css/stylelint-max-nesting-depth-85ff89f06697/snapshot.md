@@ -30,6 +30,21 @@ Stylesheet[0,85]
           value: Ident[72,75] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+.baz {
+.my-selector {
+opacity: 0.4;
+}
+.bar {
+color: red;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

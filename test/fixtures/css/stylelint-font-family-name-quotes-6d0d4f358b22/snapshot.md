@@ -17,6 +17,14 @@ Stylesheet[0,38]
       value[2]: String[28,35] value="Arial" value[29,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: -webkit-xxx-large "Arial";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

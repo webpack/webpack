@@ -20,7 +20,7 @@ Program[0,13] sourceType="module"
 warning[9,10]:module-export-undefined
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Export 'x' is not defined (1:9)

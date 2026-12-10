@@ -22,7 +22,23 @@ Stylesheet[0,48]
           value[2]: Dimension[41,45] name="vw" value=-2 integer name[43,45] value[41,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+transform: translate(1px,-2vw);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{transform:translate(1px,-2vw)}}

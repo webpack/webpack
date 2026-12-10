@@ -29,6 +29,13 @@ Program[0,125] sourceType="module"
         body: Literal[122,123] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var f = ([...a], [b]) => 0;
+var g = ([...[c]]) => 0;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

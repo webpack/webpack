@@ -18,3 +18,10 @@ Stylesheet[0,29]
     prelude[5]: Ident[16,26] value="user-error"
     prelude[6]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:nth-child(1) .user-error {
+}
+```

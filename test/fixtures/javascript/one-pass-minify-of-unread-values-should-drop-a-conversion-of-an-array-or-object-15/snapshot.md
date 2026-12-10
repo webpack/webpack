@@ -21,6 +21,13 @@ Program[0,31] sourceType="module"
       argument: ObjectExpression[29,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.prototype.toString = f;
++{};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,67 @@ e="."
           value: Ident[55177,55181] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 75040, sha256 7127e8b04da1a2a3
+@layer outer {
+.f0 {
+color: red;
+}
+.f1 {
+color: red;
+}
+.f2 {
+color: red;
+}
+.f3 {
+color: red;
+}
+.f4 {
+color: red;
+}
+.f5 {
+color: red;
+}
+.f6 {
+color: red;
+}
+.f7 {
+color: red;
+}
+.f8 {
+color: red;
+}
+.f9 {
+…
+color: blue;
+}
+}
+@layer a {
+.p {
+color: red;
+}
+.q {
+color: blue;
+}
+}
+@layer a {
+.victim {
+opacity: 1;
+background: red;
+border-radius: 0;
+align-items: flex-start;
+}
+}
+@layer a {
+.q {
+color: blue;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

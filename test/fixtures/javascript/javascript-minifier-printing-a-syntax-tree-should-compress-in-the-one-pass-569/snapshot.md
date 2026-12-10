@@ -54,6 +54,16 @@ Program[0,71] sourceType="module"
         right: Literal[70,71] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = foo, x = bar;
+x ? a ||= 1 : a ||= 2;
+f() ? a ||= 1 : a ||= 2;
+x ? a ||= 1 : a &&= 2;
+x ? a += 1 : a += 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -33,6 +33,13 @@ Program[0,55] sourceType="module"
           arguments[1]: Literal[52,53] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Reflect.get(Math, "max");
+x = [ [ 1 ].concat(2), Math.max(1, 2) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

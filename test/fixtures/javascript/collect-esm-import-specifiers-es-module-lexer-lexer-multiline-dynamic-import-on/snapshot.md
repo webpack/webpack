@@ -13,7 +13,7 @@ Program[0,32] sourceType="module"
       source: Literal[8,30] value="./statehashထ.js" raw="\"./statehash\\u1011.js\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import("./statehashထ.js");

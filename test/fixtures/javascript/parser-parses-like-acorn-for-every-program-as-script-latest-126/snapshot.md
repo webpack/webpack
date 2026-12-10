@@ -22,6 +22,14 @@ Program[0,23] sourceType="module"
                   property: Identifier[18,19] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {m() {
+super.x;
+}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

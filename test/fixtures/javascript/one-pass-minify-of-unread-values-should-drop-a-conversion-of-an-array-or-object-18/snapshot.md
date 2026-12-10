@@ -21,6 +21,13 @@ Program[0,30] sourceType="module"
       argument: ArrayExpression[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype.toString = f;
++[];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

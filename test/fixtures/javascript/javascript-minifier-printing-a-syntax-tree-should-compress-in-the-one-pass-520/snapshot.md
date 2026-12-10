@@ -47,6 +47,30 @@ Program[0,135] sourceType="module"
                 callee: Identifier[130,131] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function a() {
+"use strict";
+function b() {
+"use strict";
+c();
+}
+return b;
+}
+function e() {
+"use strict";
+"use asm";
+f();
+}
+class K {
+m() {
+"use strict";
+g();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

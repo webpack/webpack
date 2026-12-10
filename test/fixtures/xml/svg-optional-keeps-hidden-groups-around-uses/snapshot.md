@@ -36,7 +36,7 @@ Document[0,290]
       attributes: Attribute[275,281] name="id" value="f" name[275,277] value[279,280]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><rect id="r" width="1" height="1" visibility="visible"/></defs><g visibility="hidden"><use href="#r"/></g><g id="g"><rect width="1" height="1" opacity="0"/><rect width="0" height="1"/></g><use href="#g" filter="url(#f)"/><filter id="f"/></svg>

@@ -16,6 +16,12 @@ Program[0,36] sourceType="module"
       right: ObjectExpression[32,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+abstract instanceof abstract in {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

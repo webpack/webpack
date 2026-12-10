@@ -16,7 +16,7 @@ undefined
 error[15,20]:await-using-not-in-async-context
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Await using cannot appear outside of async function (1:15)

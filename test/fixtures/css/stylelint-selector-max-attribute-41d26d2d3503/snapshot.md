@@ -27,3 +27,10 @@ Stylesheet[0,72]
         value: Ident[59,67] value="disabled"
     prelude[5]: Whitespace[69,70] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[type="text"][name="message"][data-attribute="value"]:not([disabled]) {
+}
+```

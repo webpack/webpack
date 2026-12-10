@@ -18,7 +18,22 @@ Stylesheet[0,35]
         value: Ident[28,33] value="title"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+content: "a";
+content: attr(title);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{content:"a";content:attr(title)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .a{content:"a";content:attr(title)}

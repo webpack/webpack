@@ -87,6 +87,41 @@ Program[0,440] sourceType="module"
           callee: Identifier[431,433] name="g6"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h() {}
+function g1() {
+var o = {};
+h();
+return o;
+}
+function g2() {
+var o = [];
+for (;;) {
+return o;
+}
+}
+function g3() {
+var o = [ 1 ];
+{
+h();
+}
+return o;
+}
+function g5() {
+var o = {};
+return o;
+}
+function g6() {
+var o = [];
+return function() {
+return o;
+};
+}
+console.log(g1(), g2(), g3(), g5(), g6()());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Program[0,26] sourceType="module"
                 argument: Literal[18,19] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({* foo() {
+yield 3;
+}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

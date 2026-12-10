@@ -29,7 +29,26 @@ Stylesheet[0,45]
 warning[44,45]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+a {
+margin: 0% 1px 0px;
+}
+a {
+!x/* c */;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media print{a{margin:0%1px 0;!x/* c */}}
+```
+
+## prints {"transforms":{"mergeLonghands":false},"mode":"minify"}: code
 
 ```
 @media print{a{margin:0%1px 0;!x/* c */}}

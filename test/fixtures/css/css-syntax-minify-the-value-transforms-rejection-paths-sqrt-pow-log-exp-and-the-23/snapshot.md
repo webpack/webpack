@@ -17,6 +17,14 @@ Stylesheet[0,19]
         value[2]: Number[11,17] value=1e-320 value[11,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(1/1e-320);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

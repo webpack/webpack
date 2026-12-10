@@ -16,6 +16,12 @@ Program[0,22] sourceType="module"
         property: Identifier[17,21] name="meta"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const y = import.meta;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

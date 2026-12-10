@@ -21,6 +21,14 @@ Stylesheet[0,38]
         value[4]: Dimension[29,34] name="px" value=100 integer name[32,34] value[29,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: calc(var(--foo) + 100px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

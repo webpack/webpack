@@ -19,6 +19,12 @@ Program[0,35] sourceType="module"
       init: Identifier[32,35] name="obj"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var {propName = defaultValue} = obj;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

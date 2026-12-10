@@ -34,6 +34,16 @@ Stylesheet[0,130]
       value: Ident[126,129] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::-webkit-input-placeholder,textarea::-webkit-input-placeholder {
+color: red;
+}input::placeholder,textarea::placeholder {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

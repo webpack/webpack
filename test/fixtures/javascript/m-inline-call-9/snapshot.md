@@ -57,6 +57,20 @@ Program[0,164] sourceType="module"
           callee: Identifier[155,159] name="bare"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var result = [];
+var named = function foo() {
+result.push(foo);
+};
+[ 0, 1 ].map(() => named());
+var bare = function() {
+result.push(1);
+};
+[ 0, 1 ].map(() => bare());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

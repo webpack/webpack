@@ -16,7 +16,7 @@ undefined
 error[36,37]:declaration-missing-initializer
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Missing initializer in await using declaration (2:15)

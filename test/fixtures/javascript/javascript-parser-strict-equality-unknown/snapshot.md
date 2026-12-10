@@ -24,6 +24,13 @@ Program[0,52] sourceType="module"
           callee: Identifier[40,47] name="unknown"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+test(unknown() === true);
+test(null !== unknown());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

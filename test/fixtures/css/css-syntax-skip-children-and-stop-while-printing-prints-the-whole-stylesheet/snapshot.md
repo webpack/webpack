@@ -23,6 +23,43 @@ Stylesheet[0,23444]
       value: Number[23442,23443] value=2 integer value[23442,23443]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 27234, sha256 a75c4cd650f7cf33
+a {
+b: 1;
+}.c0>d0:hover {
+color: #ff0000;
+margin: 1px;
+}.c1>d1:hover {
+color: #ff0000;
+margin: 2px;
+}.c2>d2:hover {
+color: #ff0000;
+margin: 3px;
+}.c3>d3:hover {
+color: #ff0000;
+margin: 4px;
+}.c4>d4:ho
+…
+r {
+color: #ff0000;
+margin: 537px;
+}.c537>d537:hover {
+color: #ff0000;
+margin: 538px;
+}.c538>d538:hover {
+color: #ff0000;
+margin: 539px;
+}.c539>d539:hover {
+color: #ff0000;
+margin: 540px;
+}c {
+d: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Program[0,64] sourceType="module"
       body: DebuggerStatement[36,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function a() {
+debugger;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

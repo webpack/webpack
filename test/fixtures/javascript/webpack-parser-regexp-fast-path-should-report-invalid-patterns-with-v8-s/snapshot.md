@@ -20,7 +20,7 @@ Program[0,7] sourceType="module"
 warning[5,7]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /(/: Unterminated group (1:5)

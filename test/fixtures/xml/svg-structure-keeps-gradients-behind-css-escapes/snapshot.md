@@ -20,7 +20,7 @@ Document[0,163]
       attributes[2]: Attribute[132,154] name="style" value="fill:url(#\\62)" name[132,137] value[139,153]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="b"><stop stop-color="blue"/></linearGradient><rect width="1" height="1" style="fill:url(#\62)"/></svg>

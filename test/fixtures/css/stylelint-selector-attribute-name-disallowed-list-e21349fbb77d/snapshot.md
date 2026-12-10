@@ -38,6 +38,14 @@ Stylesheet[73,293]
       value: Ident[287,290] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+div[class*="foo"], div[id*="foo"], div[data-foo*="foo"] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

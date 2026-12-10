@@ -25,3 +25,10 @@ Stylesheet[0,45]
     prelude[3]: Ident[39,41] value="h1"
     prelude[4]: Whitespace[41,42] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:matches(section, article, aside, nav) h1 {
+}
+```

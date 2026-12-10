@@ -76,6 +76,26 @@ Program[0,177] sourceType="module"
           arguments[3]: Identifier[174,175] name="q"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(fn) {
+var frame = c.get(fn);
+if (frame !== void 0) return frame;
+var control;
+g(control = h());
+return control;
+}
+function k() {
+var a = g(), b;
+h(a, b);
+var c, d;
+var [e] = a;
+var q;
+use(c, d, e, q);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

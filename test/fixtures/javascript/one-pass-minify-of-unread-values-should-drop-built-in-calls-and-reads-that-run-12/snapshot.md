@@ -16,7 +16,7 @@ Program[0,23] sourceType="module"
       property: Identifier[19,23] name="call"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 Function.prototype.call;

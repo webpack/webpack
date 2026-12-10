@@ -15,6 +15,14 @@ Stylesheet[0,39]
       value: Ident[29,36] value="inherit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-background-size: inherit;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

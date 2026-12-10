@@ -20,6 +20,12 @@ Program[0,34] sourceType="module"
         right: Identifier[32,33] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const x = function foo() {} / 42 / i;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

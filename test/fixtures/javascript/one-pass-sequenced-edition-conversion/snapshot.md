@@ -93,6 +93,19 @@ Program[0,282] sourceType="module"
         alternate: Literal[276,279] value="t" raw="\"t\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g() {
+console.log("g");
+}
+if ((g(), "0b1") != 1) console.log("ne"); else console.log("eq");
+console.log((g(), "0o7") == 7 ? "y" : "n");
+console.log((g(), "0b1") < 2 && "lt");
+console.log((g(), "0b1") + 1 ? "joined" : "empty");
+console.log((g(), "0b1") === 1 ? "s" : "t");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,12 @@ Document[0,0]
           childNodes: Text[55,56] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><div><option><dd>a</dd></option><option>b</option></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

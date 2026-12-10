@@ -21,3 +21,12 @@ Stylesheet[0,48]
       prelude[0]: Ident[35,43] value="selector"
       prelude[1]: Whitespace[43,44] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container (inline-size < 150px) {
+selector {
+}
+}
+```

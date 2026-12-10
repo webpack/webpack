@@ -28,6 +28,16 @@ Stylesheet[0,33]
         value: Ident[30,31] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((a:b) x (c:d)) {
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

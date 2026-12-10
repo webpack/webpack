@@ -20,7 +20,21 @@ Stylesheet[0,35]
       value: Ident[31,34] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:not([data-x=":hover"]) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a:not([data-x=":hover"]){color:red}
+```
+
+## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
 
 ```
 a:not([data-x=":hover"]){color:red}

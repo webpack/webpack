@@ -21,6 +21,17 @@ Program[0,29] sourceType="module"
             arguments: Identifier[25,26] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+{
+class y {}
+h(y);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

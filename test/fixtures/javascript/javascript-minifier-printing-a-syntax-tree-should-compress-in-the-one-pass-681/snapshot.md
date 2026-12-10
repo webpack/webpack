@@ -34,6 +34,15 @@ Program[0,55] sourceType="module"
       right: Literal[54,55] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Math.abs(Math.random());
+Math.random = g;
+Math.random();
+x = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

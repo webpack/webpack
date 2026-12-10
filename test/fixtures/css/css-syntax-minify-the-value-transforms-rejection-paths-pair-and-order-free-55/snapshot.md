@@ -18,6 +18,16 @@ Stylesheet[0,41]
       value: Number[39,40] value=0 integer value[39,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-grow: 1;
+flex-shrink: 1;
+flex-basis: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

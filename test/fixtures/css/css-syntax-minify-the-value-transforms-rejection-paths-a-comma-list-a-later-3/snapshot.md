@@ -24,6 +24,15 @@ Stylesheet[0,88]
       value[6]: Dimension[83,87] name="s" value=0.25 name[86,87] value[83,86]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: -webkit-box-shadow .25s;
+transition: box-shadow .25s,-webkit-box-shadow .25s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

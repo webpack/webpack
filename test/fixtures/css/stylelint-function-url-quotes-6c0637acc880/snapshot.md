@@ -13,6 +13,12 @@ Stylesheet[0,23]
     prelude[1]: Url[8,22] value="foo.css" value[13,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url( foo.css );
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

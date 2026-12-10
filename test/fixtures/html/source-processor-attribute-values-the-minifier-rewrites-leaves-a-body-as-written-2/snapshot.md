@@ -23,7 +23,19 @@ Document[0,0]
 warning[0,17]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style='a : b'>x<svg/></p>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<p style='a : b'>x<svg/>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"noAnswer"}}: code
 
 ```
 <p style='a : b'>x<svg/>

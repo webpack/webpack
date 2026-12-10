@@ -25,6 +25,12 @@ Document[0,0]
 warning[19,20]:invalid-first-character-of-tag-name
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><p>&lt;%= a %&gt; &amp; b</p><a title='<?php c &#39; ?>'>x</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

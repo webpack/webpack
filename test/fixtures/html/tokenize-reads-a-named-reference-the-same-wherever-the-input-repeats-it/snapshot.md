@@ -22,6 +22,12 @@ Document[0,0]
 warning[19,20]:unknown-named-character-reference warning[25,26]:unknown-named-character-reference warning[31,32]:unknown-named-character-reference warning[35,36]:missing-semicolon-after-character-reference warning[0,41]:expected-doctype-but-got-chars warning[54,55]:unknown-named-character-reference warning[65,65]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+&lt;&lt;≤&lt;&amp;lx;&amp;nope;&amp;nope;&lt; &amp;<a b="&lt;&lx;&lt=&ltx"></a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

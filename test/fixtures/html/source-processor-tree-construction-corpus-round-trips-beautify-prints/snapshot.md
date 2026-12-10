@@ -22,14 +22,14 @@ Document[0,0]
 warning[9,10]:missing-whitespace-before-doctype-name
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctypehtml><p></p><li>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!doctypehtml><p></p><li></li>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctypehtml><p></p><li>
 ```

@@ -74,6 +74,22 @@ Program[0,140] sourceType="module"
       right: Identifier[138,139] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(a, b) + c;
+-(a + b);
+(a + b).c;
+(a + b)();
+a ?? (b && c);
+(a || b) ?? c;
+a - (b - c);
+(a ** b) ** c;
+a ** (b ** c);
+a * (b + c);
+(a = b) + c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

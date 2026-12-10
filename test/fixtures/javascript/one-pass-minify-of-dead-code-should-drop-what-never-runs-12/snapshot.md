@@ -22,6 +22,18 @@ Program[0,61] sourceType="module"
           callee: Identifier[50,55] name="other"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (foo) {
+case "bar":
+break;
+bar();
+default:
+other();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

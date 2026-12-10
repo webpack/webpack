@@ -12,7 +12,7 @@ Program[0,13] sourceType="module"
     expression: Identifier[0,13] name="price_9̶9̶_89"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 price_9̶9̶_89;

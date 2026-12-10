@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-end-tag warning[15,29]:unexpected-start-tag-after-body warning[15,29]:unexpected-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<body class=b></body>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <body class="b"></body><!--x-->
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<body class=b></body>
 ```

@@ -43,6 +43,16 @@ Program[0,103] sourceType="module"
             right: Literal[98,99] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+if (x) y = 3; else y = 4;
+if (x) y += 3; else y += 4;
+if (x) y = 3; else z = 4;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

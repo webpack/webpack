@@ -25,3 +25,10 @@ Stylesheet[0,33]
       value[3]: Number[27,29] value=-1 integer value[27,29]
     prelude[6]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (grid: 2) or (grid: -1) {
+}
+```

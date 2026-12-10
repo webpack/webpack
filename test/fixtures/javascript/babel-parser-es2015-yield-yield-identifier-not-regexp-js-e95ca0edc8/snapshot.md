@@ -40,7 +40,7 @@ Program[0,100] sourceType="script"
             right: Identifier[96,97] name="i"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (2:2)

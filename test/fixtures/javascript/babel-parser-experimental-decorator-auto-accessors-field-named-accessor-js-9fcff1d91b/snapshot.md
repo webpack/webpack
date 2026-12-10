@@ -16,6 +16,14 @@ Program[0,32] sourceType="module"
         value: Literal[25,28] value=123 raw="123"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+accessor=123;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -37,6 +37,15 @@ Program[0,116] sourceType="module"
           argument: Literal[111,112] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+globalThis["Object"].defineProperty(Math, "abs", {value: function() {
+return 99;
+}});
+console.log(Math.abs(-1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

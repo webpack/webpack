@@ -16,6 +16,14 @@ Stylesheet[0,23]
       value[2]: Ident[16,22] value="revert"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: revert revert;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

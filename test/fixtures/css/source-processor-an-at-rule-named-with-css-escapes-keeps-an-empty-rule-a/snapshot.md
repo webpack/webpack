@@ -16,6 +16,13 @@ Stylesheet[0,35]
     prelude[1]: Url[28,34] value="x" value[32,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+}@\6e amespace url(x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

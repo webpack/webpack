@@ -35,6 +35,15 @@ Program[0,81] sourceType="module"
         arguments: Literal[76,79] value="-" raw="\"-\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.getPrototypeOf([]).join = function() {
+return "j";
+};
+console.log([ 1, 2 ].join("-"));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

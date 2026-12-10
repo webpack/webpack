@@ -19,6 +19,14 @@ Stylesheet[0,48]
         value: Dimension[39,44] name="deg" value=30 integer name[41,44] value[39,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-transform: scale(1) rotate(30deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

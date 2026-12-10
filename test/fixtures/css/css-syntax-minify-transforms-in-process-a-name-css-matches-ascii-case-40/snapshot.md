@@ -14,6 +14,14 @@ Stylesheet[0,19]
       value: Ident[12,18] value="MyArea"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-area: MyArea;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

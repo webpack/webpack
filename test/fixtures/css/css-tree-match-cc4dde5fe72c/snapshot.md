@@ -14,6 +14,14 @@ Stylesheet[0,10]
       value: Ident[4,9] value="liear"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: liear;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

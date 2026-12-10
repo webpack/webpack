@@ -13,3 +13,11 @@ Stylesheet[0,28]
     prelude[1]: Whitespace[1,2] value=" "
     declarations: Declaration[4,25] name="view-transition-name" name[4,24]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+view-transition-name: ;
+}
+```

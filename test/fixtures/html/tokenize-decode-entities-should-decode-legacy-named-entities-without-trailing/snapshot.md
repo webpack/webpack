@@ -20,6 +20,12 @@ Document[0,0]
 warning[4,5]:missing-semicolon-after-character-reference warning[0,4]:expected-doctype-but-got-chars
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+&amp;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

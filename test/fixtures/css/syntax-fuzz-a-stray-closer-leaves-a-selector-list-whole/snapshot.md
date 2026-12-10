@@ -42,6 +42,22 @@ Stylesheet[0,43]
       value: Ident[41,42] value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p,b] {
+x& {
+c: d;
+}
+}p,b] {
+x & {
+c: d;
+}
+}x :is(b],p) {
+c: d;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

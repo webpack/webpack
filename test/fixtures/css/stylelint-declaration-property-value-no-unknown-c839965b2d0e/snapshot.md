@@ -27,6 +27,14 @@ Stylesheet[0,48]
         value[4]: Dimension[41,44] name="px" value=5 integer name[42,44] value[41,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(clamp(5px, 10px, 15px) + 5px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

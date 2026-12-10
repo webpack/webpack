@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[11,12]:unknown-named-character-reference
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>&unknown;</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

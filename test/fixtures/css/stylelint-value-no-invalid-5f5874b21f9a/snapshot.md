@@ -23,6 +23,14 @@ Stylesheet[0,45]
           value[4]: Number[38,40] value=10 integer value[38,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: alpha(opacity=calc(20px + 10));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

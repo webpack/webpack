@@ -20,7 +20,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-end-tag warning[7,18]:expected-eof-but-got-char
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <body> leading ws</body></html>

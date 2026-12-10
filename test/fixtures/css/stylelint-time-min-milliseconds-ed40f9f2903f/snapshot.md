@@ -15,6 +15,14 @@ Stylesheet[0,40]
       value: Dimension[32,37] name="s" value=0.15 name[36,37] value[32,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-animation-duration: 0.15s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,14 @@ Stylesheet[0,28]
         value[4]: Number[21,24] value=1.7 value[21,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+scale: rem(10+2, 1.7);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

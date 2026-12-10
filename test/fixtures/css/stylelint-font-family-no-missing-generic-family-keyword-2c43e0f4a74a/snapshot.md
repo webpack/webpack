@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Ident[17,22] value="unset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+b {
+font-family: unset;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

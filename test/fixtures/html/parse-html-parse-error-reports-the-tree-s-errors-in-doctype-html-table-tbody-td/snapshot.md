@@ -24,6 +24,12 @@ Document[0,0]
 warning[29,33]:unexpected-cell-in-table-body warning[33,41]:unexpected-end-tag warning[41,48]:unexpected-end-tag warning[48,48]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><table><tbody><td></td></tbody></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

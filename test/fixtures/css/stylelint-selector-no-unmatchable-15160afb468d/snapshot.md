@@ -22,3 +22,10 @@ Stylesheet[0,28]
       value[3]: Ident[18,24] value="before"
     prelude[7]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo:hover :is(a::before) {
+}
+```

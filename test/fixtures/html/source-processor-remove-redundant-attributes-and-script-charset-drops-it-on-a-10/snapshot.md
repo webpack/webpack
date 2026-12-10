@@ -33,6 +33,12 @@ Document[0,0]
 warning[63,64]:invalid-first-character-of-tag-name
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><head><?x <meta charset=gbk></head>?><p a="1">x</p> a < b <meta charset="utf-8"><title>t</title><script charset="utf-8" src="a.js"></script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

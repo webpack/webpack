@@ -23,3 +23,12 @@ Stylesheet[0,29]
       prelude[5]: Delim[23,24] value="&"
       prelude[6]: Whitespace[24,25] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+.foo:hover & {
+}
+}
+```

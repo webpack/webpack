@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[22,25]:unexpected-html-element-in-foreign-content warning[30,47]:unexpected-end-tag warning[47,54]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<math><annotation-xml></annotation-xml></math><p>b</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

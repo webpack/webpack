@@ -31,6 +31,12 @@ Program[0,62] sourceType="module"
             body: BlockStatement[58,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {get [a]() {}, set [b](v) {}, async [c]() {}, * [d]() {}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

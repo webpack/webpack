@@ -31,7 +31,19 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<table><tr><td><ul><li>a</li><script></script></ul></td><td><ul><li>b</li></ul></td></tr></table>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<table><tr><td><ul><li>a</li><script></script></ul><td><ul><li>b</ul></table>
+```
+
+## prints {"mode":"minify","removeImpliedTags":true}: code
 
 ```
 <table><tr><td><ul><li>a</li><script></script></ul><td><ul><li>b</ul></table>

@@ -18,7 +18,19 @@ Program[0,25] sourceType="module"
             value: Literal[22,23] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const o = {["a"]: 1};
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+export const o={["a"]:1};
+```
+
+## prints {"mode":"minify","compress":{"computed_props":false},"mangle":{},"module":true}: code
 
 ```
 export const o={["a"]:1};

@@ -30,3 +30,10 @@ Stylesheet[0,39]
       value[15]: Ident[32,34] value="h6"
     prelude[3]: Whitespace[35,36] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+section:has(h1, h2, h3, h4, h5, h6) {
+}
+```

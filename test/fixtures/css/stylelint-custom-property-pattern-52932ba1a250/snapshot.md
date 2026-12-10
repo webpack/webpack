@@ -26,6 +26,16 @@ Stylesheet[0,85]
           value: Ident[65,80] value="--boo-sub-color"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--foo-sub-color: #f00;
+}a {
+color: var(--foo-color, var(--boo-sub-color));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

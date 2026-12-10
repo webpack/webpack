@@ -15,7 +15,7 @@ Document[0,136]
       attributes: Attribute[107,128] name="style" value="fill: #ff0000" name[107,112] value[114,127]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST g style CDATA #FIXED "fill: #ff0000">]><svg xmlns="http://www.w3.org/2000/svg"><g style="fill: #ff0000"/></svg>

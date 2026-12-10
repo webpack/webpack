@@ -44,6 +44,21 @@ Stylesheet[0,122]
         value[12]: Whitespace[111,114] value="\n  "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--zero-size: {
+    width: 0;
+    height: 0;
+  };
+--small-icon: {
+    width: 16px;
+    height: 16px;
+  };
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

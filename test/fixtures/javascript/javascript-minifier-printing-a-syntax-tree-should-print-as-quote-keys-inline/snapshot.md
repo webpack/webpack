@@ -25,6 +25,13 @@ Program[0,28] sourceType="module"
         property: Identifier[26,27] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {a: 1};
+console.log(o.a);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

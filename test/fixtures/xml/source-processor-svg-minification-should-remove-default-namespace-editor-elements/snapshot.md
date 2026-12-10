@@ -17,7 +17,7 @@ Document[0,155]
     childNodes[2]: Element[138,147] name="s:path" selfClosing name[139,145] content[147,147] startTag[138,147]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <s:svg xmlns:s="http://www.w3.org/2000/svg"><view xmlns="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"><s:path/></view><s:metadata/><s:path/></s:svg>

@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[5,6]:abrupt-closing-of-empty-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a<!-->b
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: Function[11,25] name="SOMEFUNCTION" name[11,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: SOMEFUNCTION();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

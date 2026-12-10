@@ -10,7 +10,7 @@ comment[0,16|3,16|0,3]--> end=16
 Program[0,16] sourceType="script"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (1:2)

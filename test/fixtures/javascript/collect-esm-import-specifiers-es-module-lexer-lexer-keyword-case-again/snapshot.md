@@ -15,6 +15,12 @@ Program[0,14] sourceType="module"
     consequent: BlockStatement[12,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (of / 2) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

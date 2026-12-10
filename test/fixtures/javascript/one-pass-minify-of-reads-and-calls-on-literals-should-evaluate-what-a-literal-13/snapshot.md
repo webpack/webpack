@@ -40,7 +40,22 @@ Program[0,86] sourceType="module"
           arguments: Literal[81,82] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return [ [ a + "\0", "1" ].join(""), a + "\0x" ];
+}
+console.log(JSON.stringify(f(1)));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(a){return[[a+"\0","1"].join(""),a+"\0x"]}console.log(JSON.stringify(f(1)));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(a){return[[a+"\0","1"].join(""),a+"\0x"]}console.log(JSON.stringify(f(1)));

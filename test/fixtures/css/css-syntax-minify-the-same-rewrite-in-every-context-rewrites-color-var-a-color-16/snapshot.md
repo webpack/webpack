@@ -23,6 +23,17 @@ Stylesheet[0,42]
           value: Ident[36,39] value="--b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+color: var(--a);
+color: var(--b);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

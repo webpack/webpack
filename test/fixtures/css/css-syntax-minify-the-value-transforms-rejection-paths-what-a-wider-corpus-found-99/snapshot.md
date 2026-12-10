@@ -29,6 +29,14 @@ Stylesheet[0,45]
         value[10]: Number[42,43] value=0 integer value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: 0 0 oklch(from #215db0 l c h/0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

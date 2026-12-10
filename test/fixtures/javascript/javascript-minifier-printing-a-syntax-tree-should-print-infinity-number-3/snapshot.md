@@ -61,6 +61,22 @@ Program[0,197] sourceType="module"
           property: Identifier[179,196] name="NEGATIVE_INFINITY"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+Number.POSITIVE_INFINITY();
+} catch (e) {
+console.log(e.name);
+}
+try {
+new Number.NEGATIVE_INFINITY;
+} catch (e) {
+console.log(e.name);
+}
+console.log(Number.POSITIVE_INFINITY.toString(), -Number.NEGATIVE_INFINITY);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -70,6 +70,31 @@ Program[0,222] sourceType="module"
             argument: Literal[217,218] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+function h(x) {
+return x + a;
+}
+function k() {
+return 1;
+}
+function r(n) {
+return n ? r(n - 1) : 0;
+}
+var z = h(2);
+for (;;) k();
+g(z, r);
+function late() {}
+late();
+return [ early() ];
+function early() {
+return 2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

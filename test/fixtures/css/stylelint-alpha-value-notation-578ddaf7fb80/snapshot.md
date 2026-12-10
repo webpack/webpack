@@ -15,6 +15,14 @@ Stylesheet[0,31]
       value: Number[27,29] value=0.5 value[27,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+shape-image-threshold: .5;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

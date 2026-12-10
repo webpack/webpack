@@ -23,6 +23,16 @@ Stylesheet[0,51]
         value: Ident[41,46] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (--foo: green) {
+body {
+color: green;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,7 @@ undefined
 error[26,27]:invalid-or-unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected character ';' (1:26)

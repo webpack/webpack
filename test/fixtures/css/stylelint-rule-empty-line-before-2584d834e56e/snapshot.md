@@ -14,3 +14,12 @@ Stylesheet[0,20]
       prelude[0]: Ident[13,14] value="a"
       prelude[1]: Whitespace[14,16] value="\r\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media {
+a {
+}
+}
+```

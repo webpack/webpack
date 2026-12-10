@@ -21,12 +21,6 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[15,16]:unexpected-null-character warning[17,18]:unexpected-null-character warning[5,22]:invalid-codepoint warning[5,22]:invalid-codepoint
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<svg>a�b�c</svg>
-```
-
 ## parses {"entry":"tokenize","options":{"isForeign":true},"visit":true}: tokens
 
 ```
@@ -37,4 +31,10 @@ open[0,5|1,4] warning[15,16]:unexpected-null-character warning[17,18]:unexpected
 
 ```
 isForeign=true
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<svg>a�b�c</svg>
 ```

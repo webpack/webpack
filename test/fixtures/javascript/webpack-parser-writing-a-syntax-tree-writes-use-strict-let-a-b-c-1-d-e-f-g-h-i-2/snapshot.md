@@ -37,6 +37,14 @@ Program[0,69] sourceType="module"
         right: Literal[67,68] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+let {a, b: [c = 1, ...d], ...e} = f;
+g = h, i += 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

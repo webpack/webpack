@@ -17,3 +17,10 @@ Stylesheet[0,24]
       value[3]: Ident[16,20] value="fast"
     prelude[2]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (update: fast) {
+}
+```

@@ -14,6 +14,12 @@ Program[0,100] sourceType="module"
       init: Literal[71,98] value="shouldHaveFilenameLocProp" raw="\"shouldHaveFilenameLocProp\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var node = "shouldHaveFilenameLocProp";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

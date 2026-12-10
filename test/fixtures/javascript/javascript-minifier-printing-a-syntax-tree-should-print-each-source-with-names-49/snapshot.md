@@ -24,6 +24,13 @@ Program[0,57] sourceType="module"
           argument: Identifier[56,57] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (var i = (a in b); ;) break;
+x = !--y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

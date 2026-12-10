@@ -16,6 +16,12 @@ Program[0,22] sourceType="module"
         elements[1]: Literal[12,21] raw="/b/ymgsid"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ /a/gi, /b/dgimsy ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

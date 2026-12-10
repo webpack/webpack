@@ -21,6 +21,14 @@ Stylesheet[0,21]
       value[7]: Dimension[17,20] name="px" value=3 integer name[18,20] value[17,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: 1px , 2px ,3px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

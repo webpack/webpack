@@ -34,6 +34,17 @@ Program[0,46] sourceType="module"
       right: Identifier[44,45] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ** b;
+a **= b;
+a * b;
+a *= b;
+a % b;
+a %= b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

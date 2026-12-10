@@ -12,7 +12,7 @@ Program[0,4] sourceType="module"
     expression: Literal[0,4] value=4 raw="0X04"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 4;

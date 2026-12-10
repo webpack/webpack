@@ -16,3 +16,10 @@ Stylesheet[0,23]
     prelude[4]: Ident[9,20] value="first-child"
     prelude[5]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::before:first-child {
+}
+```

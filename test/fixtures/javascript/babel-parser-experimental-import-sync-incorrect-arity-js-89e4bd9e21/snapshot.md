@@ -42,7 +42,7 @@ Program[0,110] sourceType="module"
 warning[20,24]:unsupported-meta-property warning[48,52]:unsupported-meta-property
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The only valid meta property for import is 'import.meta' (1:20)

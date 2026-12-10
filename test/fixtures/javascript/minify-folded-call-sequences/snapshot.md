@@ -48,6 +48,19 @@ Program[0,130] sourceType="module"
           arguments: Identifier[124,125] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (const x of [ 1, 2 ]) {
+console.log(x);
+38..toString();
+}
+for (const x of [ 3, 4 ]) {
+"abc".toUpperCase();
+console.log(x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -47,6 +47,17 @@ Program[0,105] sourceType="module"
                 argument: Literal[101,102] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h(function f(v) {
+return (f = v) != null ? f.answer : void 0;
+}, function(v) {
+var n;
+return (n = v) != null ? n.answer : void 0;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

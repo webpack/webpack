@@ -27,7 +27,23 @@ Stylesheet[0,66]
         value: Number[63,64] value=1 integer value[63,64]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (-webkit-mask-image:none) or (mask-image:url(x)) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(-webkit-mask-image:none) or (mask-image:url(x)){a{x:1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(-webkit-mask-image:none) or (mask-image:url(x)){a{x:1}}

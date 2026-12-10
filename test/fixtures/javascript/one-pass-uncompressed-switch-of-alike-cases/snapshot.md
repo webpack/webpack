@@ -76,6 +76,34 @@ Program[0,286] sourceType="module"
         arguments: Literal[281,282] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function run(x) {
+var log = [];
+switch (x) {
+case -4:
+break;
+case -4:
+break;
+case 0:
+}
+switch (x) {
+case 1:
+log.push("a");
+break;
+case 2:
+log.push("b");
+break;
+case 1:
+log.push("a");
+break;
+}
+return log;
+}
+console.log(run(-4), run(1), run(2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -86,4 +114,10 @@ function run(x){var log=[];switch(x){case-4:break;case-4:break;case 0:}switch(x)
 
 ```
 function run(a){var e=[];switch(a){case-4:break;case-4:break;case 0:}switch(a){case 1:e.push("a");break;case 2:e.push("b");break;case 1:e.push("a");break}return e}console.log(run(-4),run(1),run(2));
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false}: code
+
+```
+function run(x){var log=[];switch(x){case-4:break;case-4:break;case 0:}switch(x){case 1:log.push("a");break;case 2:log.push("b");break;case 1:log.push("a");break}return log}console.log(run(-4),run(1),run(2));
 ```

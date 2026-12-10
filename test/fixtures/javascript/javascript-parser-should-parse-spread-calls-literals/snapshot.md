@@ -26,6 +26,13 @@ Program[0,55] sourceType="module"
         argument: Identifier[50,53] name="fgh"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const xyz = [ ...abc("xyz"), cde ];
+Math.max(...fgh);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

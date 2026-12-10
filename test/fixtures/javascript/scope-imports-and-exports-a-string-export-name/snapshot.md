@@ -17,6 +17,13 @@ Program[0,29] sourceType="module"
       exported: Literal[21,26] value="str" raw="'str'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a;
+export { a as "str" };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

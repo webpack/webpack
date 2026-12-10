@@ -17,6 +17,12 @@ Program[0,14] sourceType="module"
       alternate: Literal[13,14] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x && y ? 1 : 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

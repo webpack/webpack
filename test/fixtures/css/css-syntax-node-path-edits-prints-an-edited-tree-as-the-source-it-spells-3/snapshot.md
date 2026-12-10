@@ -17,6 +17,16 @@ Stylesheet[0,24]
         value: Hash[18,22] value="f00" id name[19,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+a {
+b: #f00;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

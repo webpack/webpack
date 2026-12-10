@@ -38,6 +38,19 @@ Program[0,67] sourceType="module"
             arguments[1]: Identifier[63,64] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(r) {
+{
+using a = function(o) {
+return o.x + o.y;
+}(r(1));
+use(a, a);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

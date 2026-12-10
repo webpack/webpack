@@ -21,7 +21,7 @@ Stylesheet[0,46]
       value[2]: Number[43,44] value=1 integer value[43,44]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(test) layer(name) supports(foo:1);

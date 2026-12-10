@@ -20,6 +20,15 @@ Stylesheet[0,53]
       value: Ident[45,52] value="running"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s paused;
+animation-play-state: running;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

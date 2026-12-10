@@ -20,6 +20,17 @@ Stylesheet[0,78]
       value: Ident[74,77] value="row"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-ms-flex-wrap: wrap;
+flex-wrap: wrap;
+-ms-flex-direction: row;
+flex-direction: row;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

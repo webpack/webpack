@@ -12,6 +12,12 @@ Program[0,19] sourceType="module"
     declaration: ArrayExpression[15,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default [];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

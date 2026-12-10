@@ -20,6 +20,45 @@ Program[0,4174] sourceType="module"
                                                                                                                                                                     elements: ArrayExpression[3871,3873]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 4765, sha256 111dbd2796b16db5
+import a from "b"with{type: "json"};
+export function f(p) {
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+p++;
+
+…
+] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

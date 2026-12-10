@@ -118,6 +118,25 @@ Program[0,680] sourceType="module"
           property: Identifier[671,675] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function format(options) {
+log.push(JSON.stringify(options));
+return options;
+}
+function formatters() {
+var dayOptions = {day: "numeric"}, monthOptions = {month: "long"}, day = format(dayOptions), month = format(monthOptions);
+return [ day, month ];
+}
+function kept(value) {
+var shared = {year: "numeric"}, other = {value: value}, first = format(shared), second = format(shared), third = format(other);
+return first === second && third.value === value;
+}
+console.log(formatters().length, kept(1), log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

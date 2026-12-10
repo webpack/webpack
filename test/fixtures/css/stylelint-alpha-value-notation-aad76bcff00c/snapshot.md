@@ -30,6 +30,14 @@ Stylesheet[0,52]
         value[14]: Number[46,49] value=0.5 value[46,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color(from blue display-p3 0 0 0 / 0.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

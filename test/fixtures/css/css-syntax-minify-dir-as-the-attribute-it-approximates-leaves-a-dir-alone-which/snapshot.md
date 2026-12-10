@@ -18,7 +18,21 @@ Stylesheet[0,22]
       value: Ident[18,21] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::dir(rtl) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a::dir(rtl){color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 80"]},"transforms":{"rewriteDirSelector":true}}: code
 
 ```
 a::dir(rtl){color:red}

@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: Dimension[25,29] name="rem" value=6 integer name[26,29] value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-bottom-width: 6rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

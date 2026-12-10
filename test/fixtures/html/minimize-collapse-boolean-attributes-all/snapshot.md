@@ -34,6 +34,20 @@ Document[0,0]
       childNodes[8]: Text[273,290] value="\n\n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html lang="en"><head><title>t</title></head>
+<body>
+<input checked="false" disabled="disabled">
+<script defer="no"></script>
+<p contenteditable="contenteditable">enumerated, so its value is the state</p>
+<p checked="false">not a boolean attribute here</p>
+
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -13,7 +13,7 @@ Stylesheet[0,45]
     prelude[1]: Url[11,44] value="http://www.w3.org/1999/xhtml" value[15,43]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @namespace url(http://www.w3.org/1999/xhtml);

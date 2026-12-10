@@ -16,7 +16,7 @@ undefined
 warning[23,24]:invalid-parenthesized-assignment error[30,35]:await-expression-formal-parameter
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Parenthesized pattern (1:23)

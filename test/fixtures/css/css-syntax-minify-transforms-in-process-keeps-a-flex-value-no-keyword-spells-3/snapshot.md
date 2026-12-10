@@ -18,6 +18,14 @@ Stylesheet[0,28]
       value[4]: Ident[23,27] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-box-flex: 0 0 auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

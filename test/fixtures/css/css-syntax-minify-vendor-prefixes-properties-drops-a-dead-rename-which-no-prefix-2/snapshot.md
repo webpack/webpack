@@ -16,6 +16,15 @@ Stylesheet[0,46]
       value: Ident[35,45] value="flex-start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-ms-flex-align: start;
+align-items: flex-start;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

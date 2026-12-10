@@ -36,6 +36,19 @@ Stylesheet[0,99]
         value[4]: Number[92,95] value=127 integer value[92,95]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--v-346: 55;
+}.x346 {
+margin: 8px;
+padding: calc(4px * 2);
+border-radius: 4px;
+color: rgb(91 18 127);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

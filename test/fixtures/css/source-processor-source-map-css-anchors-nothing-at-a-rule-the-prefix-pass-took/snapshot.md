@@ -24,6 +24,20 @@ Stylesheet[0,68]
         value: Number[64,65] value=0 integer value[64,65]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-webkit-keyframes a {
+from {
+opacity: 0;
+}
+}@keyframes a {
+from {
+opacity: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

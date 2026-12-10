@@ -13,7 +13,7 @@ Program[0,24] sourceType="module"
       id: Identifier[4,22] name="in𝐬𝐭𝐚𝐧𝐜𝐞𝐨𝐟"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 let in𝐬𝐭𝐚𝐧𝐜𝐞𝐨𝐟;

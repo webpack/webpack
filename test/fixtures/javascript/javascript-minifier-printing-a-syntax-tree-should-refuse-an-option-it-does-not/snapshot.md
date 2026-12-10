@@ -16,7 +16,7 @@ undefined
 error[16,22]:unexpected-import-export
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'import' and 'export' may only appear at the top level (2:2)

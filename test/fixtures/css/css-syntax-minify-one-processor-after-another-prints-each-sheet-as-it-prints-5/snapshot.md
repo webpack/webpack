@@ -24,6 +24,16 @@ Stylesheet[0,52]
       value: Number[50,51] value=1 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::-webkit-input-placeholder {
+x: 1;
+}a::placeholder {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,14 @@ Stylesheet[0,59]
         value[6]: Ident[53,57] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: repeating-linear-gradient(to bottom,red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

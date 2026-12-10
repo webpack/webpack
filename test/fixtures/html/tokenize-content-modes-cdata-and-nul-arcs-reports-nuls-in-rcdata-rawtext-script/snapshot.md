@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[14,15]:unexpected-null-character
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<title>a&amp;b�c</title>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

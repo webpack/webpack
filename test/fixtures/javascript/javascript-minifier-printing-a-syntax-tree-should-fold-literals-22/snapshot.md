@@ -72,6 +72,14 @@ Program[0,169] sourceType="module"
           right: Literal[166,167] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ `${0 ? /c/ : /d/}`, typeof (a === f()), "abcdef".charAt([ , 1 ] + ""), "xb".indexOf("abc"[1]), function() {
+return "ab";
+}().length, [ ...a, "b" ].join(), (y, -a) ?? 1, (y, z) ?? 1, (y, undefined) ?? 1 ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

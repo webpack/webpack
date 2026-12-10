@@ -46,6 +46,21 @@ Program[0,84] sourceType="module"
           callee: Identifier[80,81] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (n ? 1 : 1) f();
+while (n ? x : x) ;
+do {} while (n ? x : x);
+switch (n ? x : x) {
+case 1:
+f();
+break;
+case 2:
+g();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

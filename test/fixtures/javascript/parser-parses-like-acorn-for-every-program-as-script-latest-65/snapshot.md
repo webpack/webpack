@@ -14,6 +14,13 @@ Program[0,26] sourceType="module"
       right: Literal[24,25] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#!/usr/bin/env node
+x = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

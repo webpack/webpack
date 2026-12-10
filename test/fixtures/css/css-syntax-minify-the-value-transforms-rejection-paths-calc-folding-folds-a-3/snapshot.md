@@ -17,6 +17,14 @@ Stylesheet[0,30]
         value[2]: Number[27,28] value=4 integer value[27,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-delay: calc(-1s/4);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

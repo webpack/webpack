@@ -20,6 +20,15 @@ Stylesheet[0,61]
       value: Dimension[57,60] name="s" value=0.1 name[59,60] value[57,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: opacity .2s allow-discrete;
+transition-delay: .1s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

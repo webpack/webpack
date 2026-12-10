@@ -54,12 +54,6 @@ Stylesheet[0,428]
       value: Ident[389,392] value="red"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-.a{prop:important;color:red important;margin:10px!important;width:100px!important;height:100px important;z-index:1""!important;padding:1px!important;prop:red!important;color:red!important}/*! test *//*! test */
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -82,4 +76,10 @@ padding: 1px !important;
 prop: red !important;
 color: red !important;
 }/*! test *//*! test */
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.a{prop:important;color:red important;margin:10px!important;width:100px!important;height:100px important;z-index:1""!important;padding:1px!important;prop:red!important;color:red!important}/*! test *//*! test */
 ```

@@ -24,6 +24,12 @@ Document[0,0]
 warning[34,42]:unexpected-start-tag-implies-end-tag warning[42,42]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><select><option><b><option></option></b></option></select>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

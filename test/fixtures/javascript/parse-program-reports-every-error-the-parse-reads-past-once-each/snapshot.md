@@ -29,7 +29,7 @@ Program[0,29] sourceType="module"
 warning[11,12]:var-redeclaration warning[18,19]:var-redeclaration warning[22,24]:invalid-regular-expression warning[27,29]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'a' has already been declared (1:11)

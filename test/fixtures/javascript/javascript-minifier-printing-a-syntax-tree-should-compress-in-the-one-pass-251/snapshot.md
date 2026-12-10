@@ -30,6 +30,18 @@ Program[0,58] sourceType="module"
                   argument: Identifier[51,52] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o) {
+return function() {
+var v;
+v = o.m;
+return v;
+}()();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

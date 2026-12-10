@@ -23,6 +23,13 @@ Program[0,45] sourceType="module"
     source: Literal[39,44] value="./a" raw="\"./a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const s = `${import.meta.url}`;
+import "./a";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

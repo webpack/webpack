@@ -17,6 +17,14 @@ Stylesheet[0,47]
       value: Number[43,44] value=1 integer value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:import("path/to/file.css") {
+my-property: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,12 @@ Program[0,25] sourceType="module"
           expressions: Identifier[21,22] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import(`a${x}` + `b${y}`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

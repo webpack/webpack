@@ -51,6 +51,17 @@ Program[0,199] sourceType="module"
         init: Literal[192,193] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const f = () => /,/g, b = 2;
+export const h = typeof /,/g, c = 3;
+export const g = function*() {
+yield /,/g;
+}, d = 4;
+export const v = void /,/g, e = 5;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

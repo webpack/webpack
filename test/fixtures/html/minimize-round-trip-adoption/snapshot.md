@@ -30,7 +30,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[12,16]:unexpected-end-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <p>a<b>b<i>c</i></b></p><b><i>d</i>e</b>f

@@ -16,6 +16,14 @@ Program[0,27] sourceType="module"
           callee: Identifier[15,21] name="reader"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+using of = reader();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

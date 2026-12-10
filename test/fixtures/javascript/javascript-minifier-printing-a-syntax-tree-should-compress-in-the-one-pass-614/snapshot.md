@@ -51,6 +51,17 @@ Program[0,79] sourceType="module"
             argument: Literal[77,78] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = !((e & 6) == 0);
+x = !((e & 6) != 0);
+x = -((e & 6) == 0);
+function f() {
+return 0 === (e & 6) ? g() : !0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

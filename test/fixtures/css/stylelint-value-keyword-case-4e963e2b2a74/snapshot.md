@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Ident[16,22] value="square"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style: square;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

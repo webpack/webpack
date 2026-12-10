@@ -30,7 +30,7 @@ Document[0,292]
         attributes[1]: Attribute[257,280] name="stroke-miterlimit" value="0.5" name[257,274] value[276,279]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g><path d="M0 0" style="fill:red"/><path d="M0 0" style="fill:inherit;stroke-width:2"/><path d="M0 0" style="visibility:bogus"/><path d="M0 0" style="fill-rule:evenodd"/></g><g stroke-miterlimit="0.5"><path d="M0 0" stroke-miterlimit="0.5"/></g></svg>

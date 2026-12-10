@@ -27,6 +27,15 @@ Program[0,56] sourceType="module"
       property: Identifier[53,54] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var value = null;
+value.x;
+var other = void 0;
+other.y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

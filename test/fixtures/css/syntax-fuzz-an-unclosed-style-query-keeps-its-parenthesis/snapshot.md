@@ -14,7 +14,7 @@ Stylesheet[0,19]
       value: SimpleBlock[17,19] value="("
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @container style(());

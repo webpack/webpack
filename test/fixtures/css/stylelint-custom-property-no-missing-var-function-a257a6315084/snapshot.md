@@ -20,6 +20,15 @@ Stylesheet[0,50]
         value: Ident[41,46] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+}a {
+position: running(--foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

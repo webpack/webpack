@@ -20,6 +20,16 @@ Stylesheet[0,33]
     prelude[1]: String[29,32] value="d" value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media x {
+a {
+b: url(c);
+}
+}@import 'd';
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

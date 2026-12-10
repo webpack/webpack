@@ -25,6 +25,14 @@ Stylesheet[0,36]
         value[9]: Number[31,33] value=0.6 value[31,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: hsla(30, 100%, 50%, .6);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

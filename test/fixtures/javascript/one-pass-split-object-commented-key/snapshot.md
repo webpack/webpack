@@ -52,6 +52,20 @@ Program[0,151] sourceType="module"
         callee: Identifier[143,146] name="run"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function observe(x) {
+console.log(String(x));
+}
+function run() {
+const o = {n: 7, r: /x/};
+observe(o["r"]);
+return o.n;
+}
+console.log(run());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,14 @@ Stylesheet[0,23]
         value[2]: Number[17,21] value=10000000000 value[17,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(1e308px*1e10);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

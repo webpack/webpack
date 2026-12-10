@@ -18,6 +18,13 @@ Program[0,24] sourceType="module"
       init: Literal[22,23] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var π = 1;
+var café = 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

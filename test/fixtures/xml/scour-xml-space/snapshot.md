@@ -24,6 +24,14 @@ Document[0,210]
     childNodes[2]: Text[203,204] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" width="200" height="50" xml:space="preserve">
+   <text id="text1" x="5" y="20" xml:space="preserve">Some random text.</text>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -36,4 +44,12 @@ Document[0,210]
 
 ```
 <svg xml:space="preserve" height="50" width="200" xmlns="http://www.w3.org/2000/svg"><text xml:space="preserve" id="text1" x="5" y="20">Some random text.</text></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50" xml:space="preserve">
+   <text id="text1" x="5" y="20" xml:space="preserve">Some random text.</text>
+</svg>
 ```

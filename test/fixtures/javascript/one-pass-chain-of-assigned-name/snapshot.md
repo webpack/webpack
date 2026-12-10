@@ -238,6 +238,49 @@ Program[0,1205] sourceType="module"
             right: Identifier[1196,1200] name="full"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function read(source) {
+var _a;
+return (_a = source.inner) === null || _a === void 0 ? void 0 : _a.value;
+}
+function called(source) {
+var _a;
+return (_a = source.make()) === null || _a === void 0 ? void 0 : _a.call(source);
+}
+function loose(source) {
+var _a;
+return (_a = source.inner) != null ? _a.value : undefined;
+}
+function argument(source) {
+var _a;
+console.log("argument", (_a = source.inner) == null ? void 0 : _a.value);
+}
+function again(source) {
+var _a;
+var value = (_a = source.inner) == null ? void 0 : _a.value;
+return [ value, _a ];
+}
+function method(source) {
+var _a;
+return (_a = source.method) == null ? void 0 : _a();
+}
+var full = {inner: {value: 1}, make() {
+return function() {
+return this === full;
+};
+}, method() {
+return this;
+}};
+var empty = {inner: null, make: () => undefined, method: undefined};
+for (const source of [ full, empty ]) {
+argument(source);
+console.log(read(source), called(source), loose(source));
+console.log(again(source), method(source) === full);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

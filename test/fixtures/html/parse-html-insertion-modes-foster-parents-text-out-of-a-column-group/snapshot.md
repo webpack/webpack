@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[18,19]:unexpected-character-implies-table-voodoo warning[19,20]:unexpected-character-implies-table-voodoo warning[20,21]:unexpected-character-implies-table-voodoo warning[21,32]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo<table><colgroup> </colgroup></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

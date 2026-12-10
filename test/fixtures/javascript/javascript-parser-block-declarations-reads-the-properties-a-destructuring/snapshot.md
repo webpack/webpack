@@ -35,6 +35,14 @@ Program[0,55] sourceType="module"
       right: Identifier[50,53] name="obj"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const obj = {a: 1, b: 2};
+let a, b;
+({a, b} = obj);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

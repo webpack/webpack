@@ -16,6 +16,15 @@ Stylesheet[0,50]
       value: Ident[43,49] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-font-kerning: normal;
+font-kerning: normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

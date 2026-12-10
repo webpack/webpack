@@ -16,7 +16,7 @@ undefined
 error[7,12]:label-redeclaration
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Label 'label' is already declared (1:7)

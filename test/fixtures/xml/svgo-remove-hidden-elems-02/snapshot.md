@@ -34,6 +34,20 @@ Document[0,255]
     childNodes[4]: Text[247,248] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style>
+      .a { opacity: 0.5; }
+    </style>
+    <g>
+        <rect opacity="0" x="0" y="0" width="20" height="20" />
+        <rect opacity="0" class="a" x="0" y="0" width="20" height="20" />
+    </g>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

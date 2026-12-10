@@ -76,6 +76,43 @@ Program[0,183] sourceType="module"
         finalizer: BlockStatement[180,182]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) {
+do {
+for (;;) g();
+f();
+break;
+} while (x);
+}
+if (a) {
+do {
+for (;;) g();
+f();
+} while (0);
+}
+if (a) {
+try {} finally {
+for (;;) g();
+f();
+}
+}
+for (;;) {
+do {
+for (;;) g();
+f();
+break;
+} while (x);
+}
+if (a) {
+try {
+for (;;) g();
+f();
+} finally {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

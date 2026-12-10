@@ -189,6 +189,55 @@ Stylesheet[0,1037]
       value: Ident[1027,1033] value="purple"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --wide (width>400px);.a {
+color: red;
+& .b {
+color: blue;
+}
+&.c {
+color: green;
+}
+}.d, .e {
+& .f {
+color: teal;
+}
+}.g:dir(rtl) {
+color: navy;
+}@media (--wide) {
+.h {
+color: olive;
+}
+}.i {
+color: color-mix(in oklch, red, blue);
+}.j {
+color: red;
+& .k {
+color: blue;
+}
+color: green;
+}.l {
+color: red;
+@media print {
+color: blue;
+}
+}.m {
+color: color-mix(in srgb, currentcolor, red);
+}@custom-media --either (width>400px), (orientation: portrait);@media (--either) {
+.n {
+color: red;
+}
+}@media screen and (--either) {
+.o {
+color: red;
+}
+}@custom-selector :--picked h1, h2;:--picked {
+color: purple;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

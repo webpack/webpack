@@ -25,6 +25,14 @@ Program[0,59] sourceType="module"
         source: Literal[53,56] value="a" raw="\"a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import("a", (b, c));
+new (import("a"));
+new A(import("a"));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -35,6 +35,12 @@ Program[0,71] sourceType="module"
             elements: Literal[66,67] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn("abc".substr(...[ 1 ]), "abc".substr(1, ...[ 1 ]), "abc".slice(...[ 1 ]));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,16 @@ Stylesheet[0,64]
         value: Ident[59,62] value="--c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+outline-width: 3px;
+outline-style: dashed;
+outline-color: var(--c);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,12 @@ Program[0,21] sourceType="module"
     body: EmptyStatement[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (let of of xyz) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,14 @@ Stylesheet[0,49]
       value[10]: Dimension[45,48] name="px" value=2 integer name[46,48] value[45,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-box-shadow: 1px 1px INSET,inset 2px 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -12,6 +12,13 @@ Stylesheet[0,9]
     prelude: Whitespace[7,8] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@atrule {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -78,6 +78,28 @@ Program[0,204] sourceType="module"
             quasis: TemplateElement[199,200] value={"raw":"x","cooked":"x"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+yield;
+yield a;
+yield* b;
+x = yield c;
+(yield d) + 1;
+(yield a).b;
+(yield a)();
+(yield a) ? b : c;
+-(yield a);
+yield (a, b);
+yield yield a;
+a = yield;
+f(yield a);
+`${yield}`;
+(yield)`x`;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

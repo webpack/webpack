@@ -26,6 +26,12 @@ Document[0,0]
 warning[47,50]:unexpected-end-tag warning[51,58]:expected-one-end-tag-but-got-another
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><head></head><body><p><b>a</b></p><p><b>b</b></p></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

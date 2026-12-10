@@ -17,7 +17,7 @@ Program[0,31] sourceType="script"
       init: Literal[28,29] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'foo' has already been declared (2:4)

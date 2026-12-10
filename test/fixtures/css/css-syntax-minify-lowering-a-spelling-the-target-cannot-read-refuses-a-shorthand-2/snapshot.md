@@ -16,7 +16,21 @@ Stylesheet[0,26]
       value[2]: Ident[19,25] value="center"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+place-items: left center;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{place-items:left center}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 45"]}}: code
 
 ```
 a{place-items:left center}

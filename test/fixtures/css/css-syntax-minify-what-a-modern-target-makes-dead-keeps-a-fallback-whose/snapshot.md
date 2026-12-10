@@ -20,7 +20,22 @@ Stylesheet[0,65]
       value[4]: Dimension[61,64] name="px" value=2 integer name[62,64] value[61,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline;
+text-decoration: underline dotted 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{text-decoration:underline;text-decoration:underline dotted 2px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 80"]},"transforms":{"lowerUnsupported":false}}: code
 
 ```
 a{text-decoration:underline;text-decoration:underline dotted 2px}

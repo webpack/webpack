@@ -16,7 +16,7 @@ undefined
 error[4,11]:invalid-code-point
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Code point out of bounds (1:4)

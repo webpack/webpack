@@ -17,6 +17,15 @@ Program[0,39] sourceType="module"
         key: Identifier[32,35] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+static accessor;
+bar;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

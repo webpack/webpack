@@ -18,6 +18,14 @@ Program[0,45] sourceType="module"
           right: Identifier[38,41] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+await using in foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

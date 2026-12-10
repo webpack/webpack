@@ -36,6 +36,19 @@ Program[0,117] sourceType="module"
             elements[2]: Identifier[109,114] name="limit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function late(g) {
+function first() {
+return limit;
+}
+const limit = 3;
+g(first);
+return [ first(), limit * 2, limit ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

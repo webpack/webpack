@@ -18,6 +18,14 @@ Document[0,146]
     childNodes[2]: Text[138,139] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+	<polygon fill="blue" points="10000,50" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -30,4 +38,12 @@ Document[0,146]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><polygon fill="blue" points="10000,50"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<polygon fill="blue" points="10000,50"/>
+</svg>
 ```

@@ -24,6 +24,15 @@ Stylesheet[0,27]
 error[27,27]:eof-in-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer x {
+}.a {
+--x: (/*!@layer*/);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

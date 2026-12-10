@@ -15,7 +15,7 @@ Document[0,36]
     childNodes[1]: Element[17,21] name="c" selfClosing name[18,19] content[21,21] startTag[17,21]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root><a><b>x</b></a><c/></root>

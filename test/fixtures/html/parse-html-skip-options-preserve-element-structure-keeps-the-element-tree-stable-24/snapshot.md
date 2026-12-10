@@ -27,6 +27,13 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[21,22]:unexpected-null-character warning[21,22]:invalid-codepoint
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a<table>
+  <tr><td>bc</td></tr></table>d
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

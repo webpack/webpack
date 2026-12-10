@@ -15,6 +15,14 @@ Stylesheet[0,23]
         value: Number[20,21] value=5 integer value[20,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+stroke-width: calc(5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

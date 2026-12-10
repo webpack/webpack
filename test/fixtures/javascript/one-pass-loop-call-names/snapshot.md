@@ -266,6 +266,58 @@ Program[0,1190] sourceType="module"
                 callee: Identifier[1178,1180] name="fn"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var o = {v: 5}, p = {v: 6};
+function add(j, q) {
+console.log(j.v + q.v);
+}
+for (var k = 0; k < 2; k++) add(o, p);
+})();
+(function() {
+var i;
+function fn(j) {
+console.log(j);
+}
+for (i in {a: 1, b: 2}) fn(i);
+})();
+(function() {
+var o = {v: 5};
+function fn(j) {
+[ 1 ].forEach(function(o) {
+console.log(j.v, o);
+});
+}
+for (var k = 0; k < 2; k++) fn(o);
+})();
+(function() {
+var o = {v: 5};
+function fn(j) {
+console.log(j.v, arguments.length);
+}
+function gn(j) {
+console.log(j.v);
+}
+for (var k = 0; k < 2; k++) fn(o), gn(o, o);
+})();
+(function() {
+var o = 1;
+var n = {v: 1};
+function fn(j) {
+j = n, console.log(j.v, o);
+}
+for (var k = 0; k < 2; k++) fn(n);
+})();
+(function() {
+function fn(j) {
+console.log(j);
+}
+for (var k = 0; k < 2; k++) fn();
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -31,6 +31,12 @@ Stylesheet[0,59]
       value[4]: Dimension[52,58] name="px" value=1200 integer name[56,58] value[52,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (400px < min-width < 500px) and (min-width < 1200px);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

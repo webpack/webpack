@@ -49,6 +49,19 @@ Program[0,163] sourceType="module"
           elements[3]: Identifier[154,158] name="live"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function run() {
+var a = first(), unused = function(y) {
+var x = effect(y);
+log(x);
+log(x);
+}(arg), live = get();
+return [ a, a, live, live ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

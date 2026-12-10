@@ -19,3 +19,9 @@ Document[0,0]
 ```
 warning[8,9]:nested-comment warning[10,10]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!--<!--->
+```

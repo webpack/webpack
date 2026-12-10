@@ -19,6 +19,16 @@ Stylesheet[0,57]
       value: Dimension[50,54] name="rem" value=1 integer name[51,54] value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+font-size: 16px;
+font-weight: 400;
+font-size: 1rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

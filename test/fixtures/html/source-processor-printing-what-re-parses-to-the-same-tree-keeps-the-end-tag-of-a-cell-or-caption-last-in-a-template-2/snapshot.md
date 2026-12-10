@@ -18,6 +18,12 @@ Document[0,0]
     childNodes[1]: Element[0,0] name="body"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><template><caption>x</caption></template>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

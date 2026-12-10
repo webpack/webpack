@@ -58,6 +58,18 @@ Program[0,119] sourceType="module"
                 arguments[2]: Identifier[114,115] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!function() {
+var a = "\\.";
+var w = "[^" + a + "]";
+var d = /(W)/.source.replace("W", w);
+var t = new RegExp("" + "^" + d + n + "$");
+g(t, w, a);
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

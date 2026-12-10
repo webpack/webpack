@@ -19,6 +19,14 @@ Stylesheet[0,39]
         value[4]: Dimension[34,37] name="px" value=3 integer name[35,37] value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow-clip-margin: calc(2px + 3px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

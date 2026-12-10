@@ -29,6 +29,14 @@ Program[0,46] sourceType="module"
                   argument: Literal[41,42] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return (o => o)([ 1, , -1, "s", {b: !0} ]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

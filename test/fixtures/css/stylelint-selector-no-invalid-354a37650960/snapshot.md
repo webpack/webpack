@@ -13,3 +13,10 @@ Stylesheet[0,9]
       value: Dimension[1,5] name="foo" value=0 integer name[2,5] value[1,2]
     prelude[1]: Whitespace[6,7] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[0foo] {
+}
+```

@@ -19,6 +19,14 @@ Stylesheet[0,17]
         value[4]: Number[14,15] value=0 integer value[14,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: oklab(1 0 0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

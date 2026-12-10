@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,11]:unexpected-cell-in-table-body warning[11,18]:unexpected-end-tag warning[18,28]:unexpected-end-tag warning[28,34]:unexpected-end-tag warning[34,45]:unexpected-end-tag warning[45,52]:unexpected-end-tag warning[55,55]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<table><td>foo</td></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

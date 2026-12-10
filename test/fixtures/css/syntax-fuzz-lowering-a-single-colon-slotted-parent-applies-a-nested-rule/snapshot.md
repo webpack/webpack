@@ -27,6 +27,18 @@ Stylesheet[0,54]
         value[2]: Ident[47,52] value="ridge"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[a="\""],:slotted(a)#\  {
+ {
+}
+* {
+border-style: solid ridge;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

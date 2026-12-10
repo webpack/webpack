@@ -54,6 +54,34 @@ Stylesheet[0,80]
         value: Number[77,78] value=3 integer value[77,78]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media a {
+.p {
+x: 1;
+}
+.q {
+y: 2;
+}
+.r {
+z: 3;
+}
+}.z {
+t: 1;
+}@media a {
+.p {
+x: 1;
+}
+}.z2 {
+t: 2;
+}@media a {
+.r {
+z: 3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

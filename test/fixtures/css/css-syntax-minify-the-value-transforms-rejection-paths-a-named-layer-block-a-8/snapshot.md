@@ -56,6 +56,32 @@ Stylesheet[0,129]
         value: Number[126,127] value=3 integer value[126,127]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer a.b {
+.p {
+c: 1;
+}
+.chk {
+cursor: not-allowed;
+opacity: .2;
+}
+}@layer a.b.c {
+.q {
+c: 2;
+}
+}@layer a.b {
+.rad {
+cursor: not-allowed;
+opacity: .2;
+}
+.r {
+c: 3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

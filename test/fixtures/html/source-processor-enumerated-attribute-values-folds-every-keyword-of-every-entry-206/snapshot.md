@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,41]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input formenctype="MULTIPART/FORM-DATA">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

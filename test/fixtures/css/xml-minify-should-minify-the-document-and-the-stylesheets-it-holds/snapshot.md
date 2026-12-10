@@ -18,6 +18,15 @@ Stylesheet[0,47]
       value: Ident[38,42] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.dot {
+fill: #ff0000;
+user-select: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

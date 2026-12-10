@@ -31,6 +31,16 @@ Program[0,65] sourceType="module"
       arguments[1]: Identifier[61,62] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 1;
+L: do {
+var x = --a;
+} while (0);
+console.log(a, x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

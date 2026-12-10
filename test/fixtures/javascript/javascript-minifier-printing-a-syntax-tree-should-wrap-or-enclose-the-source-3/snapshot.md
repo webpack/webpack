@@ -16,6 +16,12 @@ Program[0,13] sourceType="module"
       right: Identifier[11,12] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+window.v = y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,12 @@ Document[0,0]
 warning[18,22]:unexpected-end-tag warning[22,28]:unexpected-end-tag warning[39,46]:unexpected-end-tag warning[46,46]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><b><span><div></div></span></b>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,35]
       value[4]: Ident[26,32] value="scroll"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow: hidden auto scroll;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

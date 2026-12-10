@@ -28,6 +28,14 @@ Stylesheet[0,46]
         value[8]: Ident[43,44] value="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: lch(from slateblue calc(l * 1.1) c h);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

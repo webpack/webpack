@@ -17,3 +17,10 @@ Stylesheet[0,21]
       value[2]: Ident[8,17] value="selection"
     prelude[3]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:not(::selection) {
+}
+```

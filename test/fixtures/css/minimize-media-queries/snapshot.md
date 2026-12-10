@@ -164,6 +164,46 @@ Stylesheet[236,1138]
         value: Ident[1130,1133] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! kept: the comment after `and` */@media (hover) and/**/(pointer: fine) {
+.m01 {
+color: red;
+}
+}/*! kept: the comment after `not` */@media not/**/(hover) {
+.m02 {
+color: red;
+}
+}/*! kept: the comment after `or`, which keeps the range from being joined */@media (min-width: 100px) or/**/(max-width: 200px) {
+.m03 {
+color: red;
+}
+}/*! kept: a media type and its `and` */@media screen and/**/(min-width: 100px) {
+.m04 {
+color: red;
+}
+}/*! dropped: a comment before the keyword */@media (hover)and (pointer: fine) {
+.m05 {
+color: red;
+}
+}/*! dropped: a comment beside whitespace */@media (hover) and (pointer: fine) {
+.m06 {
+color: red;
+}
+}/*! kept: nested */@media ((hover) and/* c */(pointer: fine)) {
+.m07 {
+color: red;
+}
+}/*! kept: a container query */.c01 {
+container-type: inline-size;
+}@container (width > 1px) and/**/(height > 1px) {
+.c02 {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,6 +28,14 @@ Stylesheet[0,48]
         value[8]: Percentage[41,44] value=80 integer value[41,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border: 1em solid hsl(20deg 0% 20% / 80%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

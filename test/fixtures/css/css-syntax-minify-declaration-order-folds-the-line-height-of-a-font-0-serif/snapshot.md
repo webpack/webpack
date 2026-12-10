@@ -18,7 +18,22 @@ Stylesheet[0,49]
       value: Number[37,38] value=2 integer value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 0 serif !important;
+line-height: 2 !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:0/2 serif!important}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:0/2 serif!important}

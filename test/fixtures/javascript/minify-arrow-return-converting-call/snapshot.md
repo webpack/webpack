@@ -60,6 +60,15 @@ Program[0,236] sourceType="module"
         callee: Identifier[225,231] name="object"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const truthy = value => Boolean(value);
+const compared = value => Boolean(value > 1);
+const object = () => Boolean({});
+console.log(truthy(0), truthy("a"), compared(2), compared(0), object());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

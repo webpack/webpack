@@ -36,6 +36,18 @@ Program[0,88] sourceType="module"
               right: Identifier[79,80] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var b = g(h, true);
+function h(o, i) {
+o(i);
+}
+window.b = b;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

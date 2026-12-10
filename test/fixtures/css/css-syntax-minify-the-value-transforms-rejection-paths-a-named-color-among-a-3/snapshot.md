@@ -19,6 +19,14 @@ Stylesheet[0,55]
         value[4]: Ident[42,53] value="transparent"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+mask-image: radial-gradient(circle,black,transparent);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

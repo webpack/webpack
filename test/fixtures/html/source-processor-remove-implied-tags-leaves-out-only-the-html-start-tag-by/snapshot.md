@@ -19,6 +19,12 @@ Document[0,0]
           childNodes: Text[64,65] value="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html><head><title>t</title></head><body><ul><li>a</li></ul></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -41,4 +47,10 @@ Document[0,0]
 
 ```
 <!doctype html><title>t</title><ul><li>a</ul>
+```
+
+## prints {"mode":"minify","removeImpliedTags":"smart"}: code
+
+```
+<!doctype html><head><title>t</title></head><body><ul><li>a</ul></body></html>
 ```

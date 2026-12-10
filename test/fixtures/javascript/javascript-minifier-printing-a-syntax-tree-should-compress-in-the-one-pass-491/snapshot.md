@@ -30,6 +30,13 @@ Program[0,50] sourceType="module"
         property: Identifier[49,50] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = (Infinity || a || 3).toString();
+y = (1 ? Infinity : a).b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

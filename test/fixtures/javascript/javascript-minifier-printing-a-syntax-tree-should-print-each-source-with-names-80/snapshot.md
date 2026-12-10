@@ -33,6 +33,15 @@ Program[0,86] sourceType="module"
       body: ClassBody[84,86]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = class {};
+x = class A extends B {};
+x = class {}.name;
+export default class A {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

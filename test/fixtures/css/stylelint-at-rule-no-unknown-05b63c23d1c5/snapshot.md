@@ -38,6 +38,12 @@ Stylesheet[0,112]
       value: String[101,111] value="https:.*" value[102,110]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@document url(http://www.w3.org/), url-prefix(http://www.w3.org/Style/), domain(mozilla.org), regexp('https:.*');
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,7 +17,21 @@ Stylesheet[0,38]
       value: Dimension[34,37] name="px" value=1 integer name[35,37] value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::-webkit-slider-thumb {
+width: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+input::-webkit-slider-thumb{width:1px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
 
 ```
 input::-webkit-slider-thumb{width:1px}

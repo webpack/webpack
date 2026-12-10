@@ -16,7 +16,7 @@ Document[0,108]
       childNodes: Text[81,92] value="d { e : f }"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <s:svg xmlns:s="http://www.w3.org/2000/svg"><s:style>a { b : c }</s:style><style>d { e : f }</style></s:svg>

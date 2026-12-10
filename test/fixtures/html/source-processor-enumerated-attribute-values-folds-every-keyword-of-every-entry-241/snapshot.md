@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,20]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input type="MONTH">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,7 +26,27 @@ Program[0,52] sourceType="module"
               callee: Identifier[47,48] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+switch (d) {
+case 1:
+x();
+break;
+case 2:
+y();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(){switch(d){case 1:x();break;case 2:y()}}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 function f(){switch(d){case 1:x();break;case 2:y()}}

@@ -23,6 +23,12 @@ Program[0,30] sourceType="module"
           arguments: Literal[25,28] value="1" raw="\"1\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ Math.abs(-1), parseInt("1") ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -34,7 +34,7 @@ Program[0,245] sourceType="module"
 warning[41,48]:duplicate-default-export warning[66,73]:duplicate-default-export warning[102,109]:duplicate-default-export warning[142,149]:duplicate-default-export warning[199,206]:duplicate-default-export
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Duplicate export 'default' (3:13)

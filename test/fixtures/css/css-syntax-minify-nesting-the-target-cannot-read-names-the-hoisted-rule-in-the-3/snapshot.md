@@ -32,6 +32,18 @@ Stylesheet[0,73]
         value[2]: Ident[67,71] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a[x$="$&"] {
+&:hover {
+color-scheme: light dark;
+}
+}b {
+color: light-dark(red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

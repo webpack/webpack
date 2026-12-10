@@ -17,3 +17,10 @@ Stylesheet[0,32]
       value[3]: Ident[24,28] value="none"
     prelude[2]: Whitespace[29,30] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (overflow-block: none) {
+}
+```

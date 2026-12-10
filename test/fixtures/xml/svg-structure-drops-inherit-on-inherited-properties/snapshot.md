@@ -28,7 +28,7 @@ Document[0,227]
       attributes[3]: Attribute[203,218] name="color" value="inherit" name[203,208] value[210,217]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g fill="red"><rect width="1" height="1" fill="INHERIT" stroke=" inherit " opacity="inherit"/></g><use href="#r" fill="inherit"/><rect id="r" width="1" height="1" color="inherit"/></svg>

@@ -29,6 +29,16 @@ Program[0,77] sourceType="module"
                   right: Identifier[67,72] name="width"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {get width() {
+return m_width;
+}, set width(width) {
+m_width = width;
+}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

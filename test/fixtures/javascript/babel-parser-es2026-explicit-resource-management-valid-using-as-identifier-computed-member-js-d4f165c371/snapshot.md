@@ -22,6 +22,13 @@ Program[0,38] sourceType="module"
     body: EmptyStatement[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+using[x] = 0;
+for (using[x] of []) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

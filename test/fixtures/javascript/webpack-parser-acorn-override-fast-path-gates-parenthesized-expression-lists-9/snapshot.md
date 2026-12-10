@@ -16,6 +16,12 @@ Program[0,31] sourceType="module"
       arguments: Identifier[22,28] name="second"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(first => first)(second);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

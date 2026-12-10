@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[13,22]:unexpected-start-tag-implies-table-voodoo warning[30,36]:unexpected-start-tag-implies-end-tag warning[36,36]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <nobr><marquee></marquee><table></table></nobr><nobr></nobr>

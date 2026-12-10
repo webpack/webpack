@@ -59,6 +59,16 @@ Program[0,205] sourceType="module"
         alternate: Literal[203,204] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(typeof void 0, typeof undefined, typeof void 0 < "u", typeof undefined == "undefined");
+function f(undefined) {
+return typeof undefined;
+}
+console.log(f(1), typeof void console.log(2), !void 0, -undefined ? 3 : 4);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

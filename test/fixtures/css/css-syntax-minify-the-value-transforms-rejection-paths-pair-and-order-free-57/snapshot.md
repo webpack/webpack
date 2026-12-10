@@ -16,6 +16,15 @@ Stylesheet[0,50]
       value: Dimension[46,49] name="px" value=1 integer name[47,49] value[46,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding-inline-start: 1px;
+padding-inline-end: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

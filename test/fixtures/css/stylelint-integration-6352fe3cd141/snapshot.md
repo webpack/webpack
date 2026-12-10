@@ -15,6 +15,14 @@ Stylesheet[0,29]
       value: Ident[11,26] value="my-global-value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: my-global-value;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

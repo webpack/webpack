@@ -18,6 +18,14 @@ Stylesheet[0,35]
       value[4]: Ident[31,34] value="add"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+mask: url(a.svg) match-source add;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

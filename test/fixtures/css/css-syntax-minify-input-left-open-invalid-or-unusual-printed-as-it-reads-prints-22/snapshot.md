@@ -33,6 +33,16 @@ Stylesheet[0,79]
       value[8]: Semicolon[78,79] value=";"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (--m) {
+:--h {
+b: c;
+}
+}@custom-media --m (min-width:1pxcustom-selector :--h h1;);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

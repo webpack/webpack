@@ -129,12 +129,6 @@ Stylesheet[0,921]
       value: Number[910,918] value=0.0001001 value[910,918]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-div{property:1e-10;property:1 2;property:1-2;property:1e7;property:100;property:1e3;property:1e4;property:1001e-7}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -197,4 +191,10 @@ property: 1e3;
 property: 1e4;
 property: 100.1e-6;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+div{property:1e-10;property:1 2;property:1-2;property:1e7;property:100;property:1e3;property:1e4;property:1001e-7}
 ```

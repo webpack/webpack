@@ -24,6 +24,15 @@ Program[0,72] sourceType="module"
           label: Identifier[65,70] name="inner"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+done: while (true) {
+break done;
+}
+outer: inner: for (;;) break inner;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

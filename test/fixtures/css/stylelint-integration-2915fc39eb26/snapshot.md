@@ -16,6 +16,14 @@ Stylesheet[0,35]
       value: Ident[29,32] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@example custom-ident {
+baz: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

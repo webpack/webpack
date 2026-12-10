@@ -14,6 +14,12 @@ Stylesheet[0,46]
       value: String[12,44] value="http://www.example.org/foo.css" value[13,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url('http://www.example.org/foo.css');
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

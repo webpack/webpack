@@ -22,6 +22,14 @@ Stylesheet[0,24]
         value[2]: Number[21,22] value=0 integer value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc((1em + 1px)*0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

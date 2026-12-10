@@ -100,6 +100,16 @@ Program[0,231] sourceType="module"
         property: Identifier[224,230] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = [ 1 ];
+function y() {
+return 7;
+}
+console.log([ 10, ...[], 20, ...[ 30, 40 ], 50 ]["length"], [ 10, ...[], 20, ...[ 30, 40 ], 50 ][3], [ ...[], 10, 20 ][1], [ ...[ 10, ...[ "s" ] ] ][1], [ ...[ 10, 20 ] ][5], [ 10, ...a ][1], [ ...[ y() ], 2 ][1], [ ...[ y() ] ][0], [ ...[ 10, 20 ] ].length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

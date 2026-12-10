@@ -22,6 +22,14 @@ Stylesheet[0,36]
         value[6]: Number[29,32] value=100 integer value[29,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+opacity: progress(50, 0, 100);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

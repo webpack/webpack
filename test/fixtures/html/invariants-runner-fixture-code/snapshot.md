@@ -22,6 +22,15 @@ Document[0,0]
         childNodes: Text[965,968] value="x29"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 972, sha256 1da093beb4fdab1c
+<!DOCTYPE html><title>t</title><style>b { color: red }</style><p style="margin: 0px">x0</p><p style="margin: 1px">x1</p><p style="margin: 2px">x2</p><p style="margin: 3px">x3</p><p style="margin: 4px"
+…
+ 23px">x23</p><p style="margin: 24px">x24</p><p style="margin: 25px">x25</p><p style="margin: 26px">x26</p><p style="margin: 27px">x27</p><p style="margin: 28px">x28</p><p style="margin: 29px">x29</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -72,4 +81,13 @@ length 762, sha256 765c3ffd1460a824
 
 ```
 [8272,0]
+```
+
+## prints {"mode":"minify","visit":{"fixture":"countElements"},"check":{"fixture":"check"}}: code
+
+```
+length 852, sha256 729c66967239ddf2
+<!doctype html><title>t</title><style>b { color: red }</style><p style="margin: 0px">x0<p style="margin: 1px">x1<p style="margin: 2px">x2<p style="margin: 3px">x3<p style="margin: 4px">x4<p style="mar
+…
+: 22px">x22<p style="margin: 23px">x23<p style="margin: 24px">x24<p style="margin: 25px">x25<p style="margin: 26px">x26<p style="margin: 27px">x27<p style="margin: 28px">x28<p style="margin: 29px">x29
 ```

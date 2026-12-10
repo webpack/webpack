@@ -27,7 +27,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[17,20]:unexpected-start-tag-implies-end-tag warning[21,31]:end-tag-too-early warning[32,32]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a>1<marquee><a>2</a><a>3</a></marquee>4</a>

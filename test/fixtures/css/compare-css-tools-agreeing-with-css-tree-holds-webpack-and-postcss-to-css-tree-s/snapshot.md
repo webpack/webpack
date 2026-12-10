@@ -42,6 +42,23 @@ Stylesheet[7,125]
     prelude[1]: String[121,124] value="x" value[122,123]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a .d {
+color: red !important;
+.b {
+x: y;
+z: ;
+}
+}@media (x),(y) {
+.c {
+d: e;
+}
+}@font-face {
+}@import "x";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

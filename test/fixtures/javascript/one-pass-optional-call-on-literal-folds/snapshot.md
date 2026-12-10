@@ -85,6 +85,15 @@ Program[0,391] sourceType="module"
           arguments: Literal[386,387] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(42?.toString(), "ab"?.toUpperCase(), 255?.toString(16));
+console.log(`x`?.repeat(2), "ab"?.toUpperCase().length, 42?.toString().x);
+console.log([ 1 ]?.concat(2));
+console.log(null?.toString(), "abc".slice?.(1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

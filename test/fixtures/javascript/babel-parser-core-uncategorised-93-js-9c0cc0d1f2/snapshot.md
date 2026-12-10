@@ -12,7 +12,7 @@ Program[0,16] sourceType="script"
     expression: Literal[0,16] value="HelloRWorld" raw="\"Hello\\122World\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (1:6)

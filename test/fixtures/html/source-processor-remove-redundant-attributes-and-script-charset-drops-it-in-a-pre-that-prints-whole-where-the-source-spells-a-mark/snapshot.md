@@ -28,6 +28,15 @@ Document[0,0]
 warning[36,37]:unexpected-null-character warning[45,46]:unexpected-null-character warning[36,37]:invalid-codepoint warning[45,46]:invalid-codepoint warning[88,89]:unexpected-null-character warning[97,98]:unexpected-null-character warning[109,110]:unexpected-null-character warning[117,118]:unexpected-null-character warning[109,110]:invalid-codepoint warning[117,118]:invalid-codepoint
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 1271, sha256 b9947ceda374b910
+"<!doctype html><title>t</title><pre>charset0<script charset=\"utf-8\" src=\"a.js\" title=\"\u0000charset0\u0000\"></script>charset</pre><!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+…
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--><meta charset=\"utf-8\">\n"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

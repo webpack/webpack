@@ -15,3 +15,10 @@ Stylesheet[0,19]
       value[2]: Ident[6,14] value="'test'"
     prelude[1]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[href=\'test\'] {
+}
+```

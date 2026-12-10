@@ -18,6 +18,13 @@ Program[0,26] sourceType="module"
       arguments: Identifier[18,24] name="marker"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {}
+f(marker);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

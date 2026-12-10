@@ -14,7 +14,19 @@ Program[0,5] sourceType="module"
       right: Literal[2,3] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a - 0;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a-0;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 a-0;

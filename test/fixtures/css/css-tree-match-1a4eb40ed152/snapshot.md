@@ -14,6 +14,14 @@ Stylesheet[0,11]
       value: Ident[4,10] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

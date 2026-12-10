@@ -20,6 +20,14 @@ Program[0,46] sourceType="module"
       expressions[1]: Identifier[39,44] name="fifth"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+first;
+second => third;
+fourth, fifth;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

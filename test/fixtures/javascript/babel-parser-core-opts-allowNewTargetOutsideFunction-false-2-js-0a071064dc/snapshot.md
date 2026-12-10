@@ -23,7 +23,7 @@ Program[0,28] sourceType="module"
 warning[16,19]:unexpected-new-target
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'new.target' can only be used in functions and class static block (1:16)

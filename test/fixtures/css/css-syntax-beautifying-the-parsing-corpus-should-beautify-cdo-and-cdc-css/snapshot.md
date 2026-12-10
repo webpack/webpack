@@ -31,12 +31,6 @@ Stylesheet[0,70]
     prelude[2]: Whitespace[66,67] value=" "
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-.class,.foo,div{color:red}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -48,4 +42,10 @@ color: red;
 color: red;
 }.test {
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.class,.foo,div{color:red}
 ```

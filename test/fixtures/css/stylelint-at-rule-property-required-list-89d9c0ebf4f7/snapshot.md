@@ -14,6 +14,14 @@ Stylesheet[0,34]
       value: Ident[27,31] value="AUTO"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@FONT-FACE {
+FONT-DISPLAY: AUTO;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

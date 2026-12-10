@@ -16,6 +16,15 @@ Stylesheet[0,36]
       value: Ident[29,35] value="hidden"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow-x: auto;
+overflow-y: hidden;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +41,10 @@ a{overflow-x:auto;overflow-y:hidden}
 
 ```
 a{overflow-x:auto;overflow-y:hidden}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 68"]}}: code
+
+```
+a{overflow:auto hidden}
 ```

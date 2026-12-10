@@ -24,6 +24,14 @@ Program[0,66] sourceType="module"
       right: Literal[63,64] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const n294 = 294;
+const m294 = n294 * 9;
+export default m294 + 4;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -37,6 +37,30 @@ Stylesheet[0,82]
           value: Ident[75,79] value="lime"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+@layer  x {
+a {
+color: red;
+}
+}
+.y {
+@layer  x {
+b {
+top: 0;
+}
+}
+}
+@layer  x {
+c {
+color: lime;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

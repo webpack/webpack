@@ -25,6 +25,12 @@ Document[0,0]
 warning[20,35]:unexpected-doctype warning[35,36]:unexpected-null-character warning[35,36]:invalid-codepoint warning[36,39]:unexpected-html-element-in-foreign-content warning[39,45]:unexpected-end-tag warning[50,54]:unexpected-html-element-in-foreign-content warning[50,54]:unexpected-end-tag warning[54,54]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<!DOCTYPE html><svg>\u0000</svg><b><svg></svg><p></p></b>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

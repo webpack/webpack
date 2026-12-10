@@ -48,6 +48,12 @@ Program[0,81] sourceType="module"
           property: Identifier[72,79] name="missing"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h((a, b, c) => !!({} === a || b === c), (a, b) => !!(a === b || b === 1), () => [ {value: 1} ][0].missing);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

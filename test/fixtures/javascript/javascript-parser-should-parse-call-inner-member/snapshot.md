@@ -18,7 +18,7 @@ Program[0,21] sourceType="module"
       arguments: Literal[12,19] value="inner" raw="\"inner\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 cde.ddd.abc("inner");

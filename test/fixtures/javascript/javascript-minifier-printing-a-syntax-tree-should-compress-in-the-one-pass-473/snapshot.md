@@ -52,6 +52,33 @@ Program[0,119] sourceType="module"
           callee: Identifier[115,116] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) {
+if (b) {
+x();
+continue;
+}
+y();
+}
+do {
+if (b) {
+x();
+continue;
+}
+y();
+} while (t);
+for (;;) {
+if (b) continue;
+y();
+}
+while (c) {
+if (b) continue;
+y();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

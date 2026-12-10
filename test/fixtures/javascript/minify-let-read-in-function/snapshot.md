@@ -141,6 +141,50 @@ Program[0,797] sourceType="module"
         arguments: Identifier[790,793] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function late() {
+let size = 3;
+function read() {
+return size * 2;
+}
+return read() + read();
+}
+function early() {
+try {
+read();
+} catch (error) {
+log.push(error.name);
+}
+let size = 3;
+function read() {
+return size * 2;
+}
+return read() + read();
+}
+function nested(run) {
+function other() {
+return read() + read();
+}
+if (run) {
+try {
+other();
+} catch (error) {
+log.push(error.name);
+}
+}
+let size = 3;
+function read() {
+return size * 2;
+}
+return other();
+}
+log.push(late(), early(), nested(false), nested(true));
+console.log(JSON.stringify(log));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

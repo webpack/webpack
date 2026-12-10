@@ -64,6 +64,28 @@ Stylesheet[0,162]
         value: Ident[153,157] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@namespace url("urn:html");@namespace s url("urn:svg");s|a {
+*& {
+color: red;
+}
+}*|a {
+&* {
+color: red;
+}
+}|a {
+.b *& {
+color: red;
+}
+}a {
+*& {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

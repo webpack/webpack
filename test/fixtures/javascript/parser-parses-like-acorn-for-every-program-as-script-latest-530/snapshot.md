@@ -16,7 +16,7 @@ undefined
 warning[24,29]:await-binding-identifier warning[24,29]:unexpected-reserved-word
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use 'await' as identifier inside an async function (1:24)

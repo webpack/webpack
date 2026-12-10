@@ -13,7 +13,7 @@ Stylesheet[0,32]
     prelude[1]: Url[8,31] value="http://example.com" value[12,30]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(http://example.com);

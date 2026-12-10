@@ -27,7 +27,23 @@ Stylesheet[0,61]
             value[4]: Dimension[54,57] name="px" value=2 integer name[55,57] value[54,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+transform: translate3d(1px,0,calc(0% + 2px));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{0%{transform:translate3d(1px,0,calc(0% + 2px))}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @keyframes k{0%{transform:translate3d(1px,0,calc(0% + 2px))}}

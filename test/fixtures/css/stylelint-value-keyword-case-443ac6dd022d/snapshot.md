@@ -17,6 +17,14 @@ Stylesheet[0,44]
       value[2]: Ident[28,41] value="camelCaseArea"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-column-start: sPan camelCaseArea;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

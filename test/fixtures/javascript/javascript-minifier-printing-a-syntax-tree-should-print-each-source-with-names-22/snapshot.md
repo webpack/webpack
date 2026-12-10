@@ -49,6 +49,12 @@ Program[0,114] sourceType="module"
           value: Identifier[103,112] name="__proto__"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {a: a, b: b, d: d, async e() {}, * f() {}, get h() {}, set h(v) {}, __proto__: p, ["__proto__"]: q, ["__proto__"]: __proto__};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

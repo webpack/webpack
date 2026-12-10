@@ -13,7 +13,7 @@ Stylesheet[0,30]
     prelude[1]: String[21,30] value="foo bar" value[22,29]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @font-feature-values "foo bar";

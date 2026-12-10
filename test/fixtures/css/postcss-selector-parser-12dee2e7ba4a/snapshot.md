@@ -17,6 +17,15 @@ Stylesheet[0,37]
       value: Ident[33,36] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[class="woop \
+woop woop"] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

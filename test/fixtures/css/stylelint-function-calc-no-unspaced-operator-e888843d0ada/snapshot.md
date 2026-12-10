@@ -20,6 +20,14 @@ Stylesheet[0,27]
         value[4]: Number[21,23] value=-1 integer value[21,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: calc(-1px * -1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

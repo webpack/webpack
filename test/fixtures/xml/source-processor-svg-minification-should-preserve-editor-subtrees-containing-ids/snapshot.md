@@ -24,7 +24,7 @@ Document[0,216]
       attributes: Attribute[199,208] name="href" value="#p" name[199,203] value[205,207]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><e:view><g><path id="p"/></g></e:view><metadata xml:id="record">keep</metadata><e:view>drop</e:view><use href="#p"/></svg>

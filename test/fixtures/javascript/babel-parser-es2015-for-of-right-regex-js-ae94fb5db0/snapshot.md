@@ -26,6 +26,13 @@ Program[0,50] sourceType="module"
     body: EmptyStatement[49,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (var x of /foo/g) ;
+for (var x = of / foo / g; ;) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

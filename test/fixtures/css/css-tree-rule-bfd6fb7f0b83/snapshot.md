@@ -28,6 +28,19 @@ Stylesheet[0,59]
         value: Ident[51,54] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+.bar & {
+color: green;
+}
+div:hover {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

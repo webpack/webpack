@@ -26,6 +26,14 @@ Program[0,45] sourceType="module"
             property: Identifier[37,43] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ (`a${x}` + 1).length ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

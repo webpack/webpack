@@ -17,6 +17,13 @@ Program[0,42] sourceType="module"
     body: BlockStatement[39,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { encrypt };
+function encrypt() {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

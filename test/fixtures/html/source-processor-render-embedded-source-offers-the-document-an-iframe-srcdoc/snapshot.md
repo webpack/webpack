@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,48]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<iframe srcdoc="&lt;p&gt;   hello   &lt;/p&gt;"></iframe>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +37,16 @@ warning[0,48]:expected-doctype-but-got-start-tag
 
 ```
 html/srcdoc:"<p>   hello   </p>"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<iframe srcdoc="<p>   hello   </p>"></iframe>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<iframe srcdoc="<p>   hello   </p>"></iframe>
 ```

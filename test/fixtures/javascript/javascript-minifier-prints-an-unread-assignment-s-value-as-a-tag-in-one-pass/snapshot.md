@@ -165,6 +165,50 @@ Program[0,679] sourceType="module"
                       right: Identifier[660,670] name="globalThis"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function a() {
+var t;
+return (t = 2)`x`;
+}
+function b() {
+var t;
+return (t = 1.5)`x`;
+}
+function c() {
+var t;
+return (t = "s")`x`;
+}
+function d() {
+var t;
+return (t = [])`x`;
+}
+function e() {
+var t;
+g((t = .5)`x`);
+}
+function g() {}
+function h() {
+var t;
+return (t = -2)`x`;
+}
+function k(o) {
+var t;
+return (t = o.f)`x`;
+}
+[ a, b, c, d, e, h ].forEach(function(f) {
+try {
+f();
+} catch (err) {
+console.log(f.name, err.constructor.name);
+}
+});
+console.log(k({f: function() {
+return this === undefined || this === globalThis;
+}}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

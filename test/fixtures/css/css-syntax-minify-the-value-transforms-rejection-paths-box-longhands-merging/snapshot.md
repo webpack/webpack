@@ -18,6 +18,15 @@ Stylesheet[0,68]
       value: Ident[59,67] value="infinite"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-animation: x 1s;
+-webkit-animation-iteration-count: infinite;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

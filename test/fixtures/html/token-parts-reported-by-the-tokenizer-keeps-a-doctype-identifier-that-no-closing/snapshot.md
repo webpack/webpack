@@ -20,6 +20,12 @@ Document[0,0]
 error[24,24]:eof-in-doctype warning[0,24]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLIC "x
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

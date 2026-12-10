@@ -26,6 +26,17 @@ Stylesheet[0,53]
           value[2]: Number[49,50] value=2 integer value[49,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+width: 10px;
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

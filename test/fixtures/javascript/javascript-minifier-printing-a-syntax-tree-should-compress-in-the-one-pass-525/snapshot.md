@@ -47,6 +47,14 @@ Program[0,79] sourceType="module"
         alternate: Literal[78,79] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = y ? "a$".concat("{b}", z) : 0;
+x = y ? "\0".concat(1, z) : 0;
+x = y ? "a$".concat("", "{b}", z) : 0;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

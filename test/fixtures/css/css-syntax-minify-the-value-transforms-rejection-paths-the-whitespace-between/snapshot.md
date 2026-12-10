@@ -18,6 +18,14 @@ Stylesheet[0,39]
         value: Number[36,37] value=2 integer value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-filter: blur(2px) saturate(2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

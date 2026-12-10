@@ -17,6 +17,13 @@ Program[0,30] sourceType="module"
         property: Identifier[21,27] name="static"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+object.static();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

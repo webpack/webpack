@@ -44,6 +44,20 @@ Stylesheet[109,460]
         value[3]: Hash[452,456] value="444" name[453,456]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! the rule that hands the choice to the user's own preference */html {
+color-scheme: light dark;
+}/*! ...and the two that answer for themselves */html[data-theme="light"] {
+color-scheme: light;
+}html[data-theme="dark"] {
+color-scheme: dark;
+}/*! the call, written as the pair the scheme switches */button {
+background: light-dark(#aaa, #444);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

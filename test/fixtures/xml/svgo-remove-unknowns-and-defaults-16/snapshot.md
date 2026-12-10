@@ -21,6 +21,14 @@ Document[0,141]
     childNodes[2]: Text[133,134] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" standalone="no"?><svg width="64" height="18" xmlns="http://www.w3.org/2000/svg">
+  <text x="4" y="18">uwu</text>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

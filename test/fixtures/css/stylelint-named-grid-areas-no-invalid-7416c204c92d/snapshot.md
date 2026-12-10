@@ -19,6 +19,14 @@ Stylesheet[0,68]
       value[4]: String[54,65] value="nav  foot" value[55,64]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-areas: "head head" "nav  main" "nav  foot";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

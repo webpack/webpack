@@ -14,6 +14,12 @@ Program[0,33] sourceType="module"
       body: BlockStatement[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default function foo() {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,17 @@ Program[0,56] sourceType="module"
         argument: Identifier[53,54] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h(c) {
+if (c) {
+var a = f(), b = 2;
+}
+return b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

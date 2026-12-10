@@ -53,6 +53,13 @@ Program[0,108] sourceType="module"
           callee: Identifier[102,103] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x((y, null) || 1, (y, 0) && f(), (y, null) ?? 1, ((y, a.b, null) ?? 1) + 2);
+x((y, 2) ?? 1, (y, 1) || f());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

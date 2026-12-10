@@ -33,6 +33,17 @@ Program[0,79] sourceType="module"
       callee: Identifier[71,77] name="RegExp"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+globalThis.RegExp = function() {
+console.log("r");
+return [ "z" ];
+};
+RegExp("x");
+RegExp();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

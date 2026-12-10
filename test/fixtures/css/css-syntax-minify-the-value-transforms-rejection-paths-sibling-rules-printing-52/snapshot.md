@@ -32,6 +32,26 @@ Stylesheet[0,46]
         value: Dimension[41,44] name="px" value=1 integer name[42,44] value[41,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media x {
+a {
+t: 0;
+}
+b {
+c: d;
+}
+}@media x {
+i {
+c: d;
+}
+j {
+t: 1px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

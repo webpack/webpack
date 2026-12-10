@@ -30,6 +30,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[29,33]:adoption-agency-1.3
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>1<b>2<i onclick="f( 1 )">3</i></b><i onclick="f( 1 )">4</i>5</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -46,4 +52,10 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[29,33]:adoption-agency-1
 
 ```
 javascript/event-handler:"f( 1 )"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p>1<b>2<i onclick="f( 1 )">3</i></b><i onclick="f( 1 )">4</i>5
 ```

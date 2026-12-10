@@ -14,3 +14,10 @@ Stylesheet[0,36]
       value: Ident[29,32] value="foo"
     prelude[2]: Whitespace[33,34] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:active-view-transition-type(foo) {
+}
+```

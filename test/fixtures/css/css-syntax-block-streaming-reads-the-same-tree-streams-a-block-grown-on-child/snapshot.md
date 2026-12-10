@@ -23,6 +23,114 @@ Stylesheet[0,30006]
       value: Number[30004,30005] value=1 integer value[30004,30005]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 48011, sha256 123ef69c5cf138cd
+a {
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c 
+…
+
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+b c {
+}
+d: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

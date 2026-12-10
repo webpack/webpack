@@ -22,7 +22,28 @@ Stylesheet[0,89]
         value[2]: Dimension[83,87] name="px" value=20 integer name[85,87] value[83,85]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(red,blue);
+background-image: linear-gradient(10px,20px);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(10px,20px)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(10px,20px)}
+```
+
+## prints {"mode":"minify","dropOverriddenDeclarations":true}: code
 
 ```
 a{background-image:linear-gradient(red,blue);background-image:linear-gradient(10px,20px)}

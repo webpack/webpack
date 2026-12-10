@@ -16,6 +16,14 @@ Stylesheet[0,65]
         value: String[18,63] value="data:text/css,/* %2%41/ .x{color:red} /* */" value[19,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url("data:text/css,/* %2%41/ .x{color:red} /* */");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

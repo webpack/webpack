@@ -18,6 +18,14 @@ Stylesheet[0,39]
       value: Ident[32,36] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a\:before-none::before {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

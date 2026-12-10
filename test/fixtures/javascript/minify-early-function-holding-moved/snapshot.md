@@ -87,6 +87,25 @@ Program[0,476] sourceType="module"
           property: Identifier[467,471] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+(function(exports) {
+exports.toBytes = toBytes;
+var Bytes = Array;
+function lengthOf(text, valid, padding) {
+log.push("length " + text);
+return (valid + padding) * 3 / 4 - padding;
+}
+function toBytes(text) {
+return new Bytes(lengthOf(text, 4, 0));
+}
+log.push(exports.toBytes("abcd").length);
+})({});
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

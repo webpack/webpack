@@ -15,6 +15,14 @@ Stylesheet[0,31]
       value: Ident[17,29] value="revert-layer"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: revert-layer;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

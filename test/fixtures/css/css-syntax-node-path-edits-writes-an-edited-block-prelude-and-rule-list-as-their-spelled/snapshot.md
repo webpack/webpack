@@ -18,6 +18,15 @@ Stylesheet[0,25]
       value: Ident[20,24] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media x {
+@layer y;
+b: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

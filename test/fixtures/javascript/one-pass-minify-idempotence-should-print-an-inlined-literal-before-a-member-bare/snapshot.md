@@ -26,6 +26,12 @@ Program[0,36] sourceType="module"
           property: Identifier[29,35] name="source"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = (() => .5)().a, y = (() => /a/)().source;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

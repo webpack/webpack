@@ -28,6 +28,14 @@ Stylesheet[0,55]
           value[4]: Number[49,52] value=200 integer value[49,52]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in oklch,#ff0 12%,oklch(.4 .01 200));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

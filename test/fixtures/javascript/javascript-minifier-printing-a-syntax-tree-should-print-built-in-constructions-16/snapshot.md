@@ -32,6 +32,14 @@ Program[0,58] sourceType="module"
       right: Literal[57,58] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(...[a]) {})(...b);
+(function(...{length}) {})();
+x = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

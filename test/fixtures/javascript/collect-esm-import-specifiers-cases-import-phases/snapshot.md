@@ -24,6 +24,15 @@ Program[0,102] sourceType="module"
       source: Literal[95,100] value="./d" raw="\"./d\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import defer * as a from "./a";
+import source b from "./b";
+import.defer("./c");
+import.source("./d");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

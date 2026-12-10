@@ -14,6 +14,12 @@ Program[0,12] sourceType="module"
       init: Literal[8,12] value=123n raw="123n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 123n;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

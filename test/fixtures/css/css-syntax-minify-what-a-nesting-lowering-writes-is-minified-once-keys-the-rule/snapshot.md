@@ -30,6 +30,22 @@ Stylesheet[0,53]
         value: Ident[47,51] value="navy"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.t {
+.u {
+color: navy;
+}
+}.t {
+--c: 1;
+color: navy;
+.u {
+color: navy;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

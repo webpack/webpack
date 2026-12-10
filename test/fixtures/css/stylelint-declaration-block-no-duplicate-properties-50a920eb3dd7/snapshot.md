@@ -19,6 +19,15 @@ Stylesheet[0,41]
         value: Ident[32,37] value="--bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+width: env(foo);
+width: env(--bar);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

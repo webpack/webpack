@@ -22,12 +22,6 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[7,7]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-x<div>y</div>
-```
-
 ## parses {"options":{"fragmentContext":"svg"}}: tree
 
 ```
@@ -42,4 +36,10 @@ Document[0,0]
 
 ```
 warning[7,7]:expected-closing-tag-but-got-eof
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+x<div>y</div>
 ```

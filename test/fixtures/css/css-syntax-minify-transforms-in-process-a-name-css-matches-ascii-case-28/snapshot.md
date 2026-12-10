@@ -15,6 +15,14 @@ Stylesheet[0,33]
         value: Ident[12,31] value="safe-area-inset-top"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: ENV(safe-area-inset-top);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

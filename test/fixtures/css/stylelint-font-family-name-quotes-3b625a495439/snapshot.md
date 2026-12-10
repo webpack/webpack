@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: Ident[17,27] value="snake_case"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: snake_case;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,21 @@ Stylesheet[0,2380]
         value: Number[2377,2378] value=0 integer value[2377,2378]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 2393, sha256 eedef9822dcffc3e
+@custom-selector :--s0 .a;@custom-selector :--s1 :--s0 :--s0;@custom-selector :--s2 :--s1 :--s1;@custom-selector :--s3 :--s2 :--s2;@custom-selector :--s4 :--s3 :--s3;@custom-selector :--s5 :--s4 :--s4
+…
+dia --m27 (--m26) and (--m26);@custom-media --m28 (--m27) and (--m27);@custom-media --m29 (--m28) and (--m28);@custom-media --m30 (--m29) and (--m29);:--s30 {
+top: 0;
+}@media (--m30) {
+a {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

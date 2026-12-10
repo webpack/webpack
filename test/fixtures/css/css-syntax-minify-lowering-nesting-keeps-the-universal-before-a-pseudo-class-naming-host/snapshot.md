@@ -89,6 +89,34 @@ Stylesheet[0,196]
       value: Ident[192,195] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(:host,.a) {
+*& {
+color: red;
+}
+}:where(:HOST) {
+&* {
+color: red;
+}
+}:not(.a) {
+*& {
+color: red;
+}
+}*:is(:host,.b) {
+color: red;
+}*:not(.b) {
+color: red;
+}*:hover:is(.c) {
+color: red;
+}*:hover::host {
+color: red;
+}*:hover:host {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

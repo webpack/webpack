@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[10,13]:unexpected-inhead-noscript-tag warning[17,28]:unexpected-end-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<noscript><b></b></noscript>
-```
-
 ## parses {"entry":"tokenize","options":{"scripting":true}}: tokens
 
 ```
 open[0,10|1,9] text[10,17] close[17,28|19,27] end=28
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<noscript><b></b></noscript>
 ```

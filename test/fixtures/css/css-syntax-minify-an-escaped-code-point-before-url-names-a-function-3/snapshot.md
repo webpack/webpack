@@ -26,6 +26,16 @@ Stylesheet[0,74]
       value: Number[72,73] value=0 integer value[72,73]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.tip {
+margin: a\22 url(x ")" ";color:red}body{display:none;x:");
+}.tip {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

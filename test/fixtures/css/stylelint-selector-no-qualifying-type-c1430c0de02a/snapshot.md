@@ -24,3 +24,14 @@ Stylesheet[0,28]
         prelude[2]: Ident[16,21] value="class"
         prelude[3]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+div {
+& > a {
+&.class {
+}
+}
+}
+```

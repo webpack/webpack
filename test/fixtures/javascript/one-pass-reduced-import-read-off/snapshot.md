@@ -125,6 +125,27 @@ Program[0,476] sourceType="module"
         property: Identifier[470,473] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const load = name => import("./" + name);
+const chained = name => import("./" + name);
+const made = name => import("./" + name);
+const tagged = name => import("./" + name);
+const json = name => import("./" + name, {with: {type: "json"}});
+function later(run, done) {
+if (run) {
+load("a").then(done);
+chained("b")?.then(done);
+new (made("c"));
+tagged("d")`e`;
+json("f").then(done);
+}
+console.log("loaded");
+}
+later(Math.random() < 0, console.log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

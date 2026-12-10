@@ -15,6 +15,14 @@ Stylesheet[0,38]
       value: Ident[11,35] value="-moz-NativeHyperlinkText"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: -moz-NativeHyperlinkText;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

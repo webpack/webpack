@@ -14,7 +14,7 @@ Program[0,15] sourceType="module"
       arguments: Identifier[9,13] name="next"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 value(next);

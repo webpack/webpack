@@ -25,6 +25,14 @@ Program[0,73] sourceType="module"
       callee: Identifier[65,66] name="C"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let foo;
+class C extends(foo = C, class {}){}
+new C;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

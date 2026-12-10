@@ -30,6 +30,17 @@ Program[0,91] sourceType="module"
         callee: Identifier[81,86] name="count"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function count() {
+let total = 1;
+total;
+return [ total, total ];
+}
+console.log(count());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

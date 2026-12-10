@@ -15,6 +15,14 @@ Stylesheet[0,21]
       value: Ident[17,20] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.\3A hover {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

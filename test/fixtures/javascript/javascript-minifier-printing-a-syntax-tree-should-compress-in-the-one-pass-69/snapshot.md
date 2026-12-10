@@ -42,6 +42,24 @@ Program[0,117] sourceType="module"
               callee: Identifier[110,111] name="$"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+function $(same_name) {
+console.log(same_name);
+a();
+}
+function a() {
+return b();
+}
+function b() {
+same_name();
+}
+$();
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

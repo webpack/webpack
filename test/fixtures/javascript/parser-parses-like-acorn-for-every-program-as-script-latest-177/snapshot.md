@@ -16,7 +16,7 @@ undefined
 error[14,21]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'default' (1:14)

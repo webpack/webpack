@@ -16,6 +16,15 @@ Stylesheet[0,29]
       value: Ident[24,28] value="flex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: block;
+display: flex;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

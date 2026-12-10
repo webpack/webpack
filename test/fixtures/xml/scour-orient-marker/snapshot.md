@@ -42,6 +42,22 @@ Document[0,414]
     childNodes[4]: Text[406,407] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <marker id="m1" orient="auto">
+   <rect width="200" height="100"/>
+  </marker>
+  <marker id="m2" orient="0">
+   <rect width="200" height="100"/>
+  </marker>
+ </defs>
+ <line x2="100" y2="100" style="marker-start:url(#m1);marker-end:url(#m2)" stroke="#000" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -62,4 +78,20 @@ Document[0,414]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><marker id="m1" orient="auto"><rect height="100" width="200"/></marker><marker id="m2" orient="0"><rect height="100" width="200"/></marker><line stroke="#000" style="marker-start:url(#m1);marker-end:url(#m2)" x2="100" y2="100"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <marker id="m1" orient="auto">
+   <rect width="200" height="100"/>
+  </marker>
+  <marker id="m2" orient="0">
+   <rect width="200" height="100"/>
+  </marker>
+ </defs>
+ <line x2="100" y2="100" style="marker-start:url(#m1);marker-end:url(#m2)" stroke="#000"/>
+</svg>
 ```

@@ -16,7 +16,22 @@ Stylesheet[0,46]
       value: Ident[35,45] value="break-word"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow-wrap: anywhere;
+word-wrap: break-word;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{overflow-wrap:anywhere;word-wrap:break-word}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{overflow-wrap:anywhere;word-wrap:break-word}

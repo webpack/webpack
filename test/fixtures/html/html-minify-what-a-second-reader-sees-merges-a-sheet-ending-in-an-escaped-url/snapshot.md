@@ -19,7 +19,7 @@ Document[0,0]
       childNodes: Text[115,116] value="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><head><style>\75rl(x"y){}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body>x</body>

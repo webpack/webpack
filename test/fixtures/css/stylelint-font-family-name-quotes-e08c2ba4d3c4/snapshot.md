@@ -21,6 +21,14 @@ Stylesheet[0,51]
       value[6]: Ident[43,48] value="serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: Times, 'Times New Roman', serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

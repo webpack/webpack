@@ -15,6 +15,14 @@ Stylesheet[0,39]
       value: Ident[16,36] value="cUsToM-cOuNtEr-StYle"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style: cUsToM-cOuNtEr-StYle;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

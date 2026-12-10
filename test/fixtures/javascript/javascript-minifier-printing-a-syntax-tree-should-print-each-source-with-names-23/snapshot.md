@@ -48,6 +48,20 @@ Program[0,96] sourceType="module"
           value: ObjectExpression[91,93]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a?.b;
+a?.[b];
+a?.();
+(a?.b).c;
+function t() {
+new.target;
+}
+import("x");
+import("y", {with: {}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

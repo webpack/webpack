@@ -20,6 +20,14 @@ Stylesheet[0,30]
         value[4]: Dimension[22,26] name="vh" value=30 integer name[24,26] value[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: calc(100px - 30vh);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

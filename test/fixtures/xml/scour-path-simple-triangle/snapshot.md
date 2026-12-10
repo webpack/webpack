@@ -20,6 +20,18 @@ Document[0,222]
     childNodes[2]: Text[214,215] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <path d="M  300. 100 h-50-1.5E+2
+  
+  
+  
+l100.00000,2000.0E-01	z" fill="red" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,6 +50,30 @@ Document[0,222]
 
 ```
 <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <path d="M  300. 100 h-50-1.5E+2          l100.00000,2000.0E-01 z" fill="red"/>
+</svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <path d="M  300. 100 h-50-1.5E+2          l100.00000,2000.0E-01 z" fill="red"/>
+</svg>
+```
+
+## prints {"mode":"minify","shortenSvgPathData":true}: code
+
+```
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <path d="M  300. 100 h-50-1.5E+2          l100.00000,2000.0E-01 z" fill="red"/>
+</svg>
+```
+
+## prints {"mode":"minify","shortenSvgPathData":true,"svgPrecision":2}: code
+
+```
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" version="1.1">
   <path d="M  300. 100 h-50-1.5E+2          l100.00000,2000.0E-01 z" fill="red"/>
 </svg>
 ```

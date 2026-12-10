@@ -21,6 +21,70 @@ ations: Declaration[373793,373805] name="left" name[373793,373797] value[373798,
           value: Dimension[373798,373805] name="px" value=10200 integer name[373803,373805] value[373798,373803]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 496219, sha256 8977eb483dd3b613
+@layer u {
+@layer a {
+}
+@layer a {
+.f0 {
+top: 1px;
+}
+.f1 {
+top: 2px;
+}
+.f2 {
+top: 3px;
+}
+.f3 {
+top: 4px;
+}
+.f4 {
+top: 5px;
+}
+.f5 {
+top: 6px;
+}
+.f6 {
+top: 7px;
+}
+.f7 {
+top: 8px;
+}
+.f8 {
+top: 9px;
+}
+.f9
+…
+93px;
+}
+.g10193 {
+left: 10194px;
+}
+.g10194 {
+left: 10195px;
+}
+.g10195 {
+left: 10196px;
+}
+.g10196 {
+left: 10197px;
+}
+.g10197 {
+left: 10198px;
+}
+.g10198 {
+left: 10199px;
+}
+.g10199 {
+left: 10200px;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

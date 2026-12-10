@@ -26,7 +26,23 @@ Stylesheet[0,56]
             value[4]: Dimension[49,52] name="px" value=1 integer name[50,52] value[49,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+transform: translateZ(calc(0% + 1px));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{transform:translateZ(calc(0% + 1px))}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{transform:translateZ(calc(0% + 1px))}}

@@ -25,6 +25,14 @@ Stylesheet[0,41]
 error[41,41]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-columns: 0px 0fr 1fr;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

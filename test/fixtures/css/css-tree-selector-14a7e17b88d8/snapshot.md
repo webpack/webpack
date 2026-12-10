@@ -19,6 +19,14 @@ Stylesheet[0,34]
       value: Ident[30,33] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:dir(ltr) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

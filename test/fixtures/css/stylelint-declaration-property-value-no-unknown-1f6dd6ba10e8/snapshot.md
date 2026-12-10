@@ -17,6 +17,14 @@ Stylesheet[0,29]
       value[2]: Ident[25,26] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+view-timeline: --bar x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

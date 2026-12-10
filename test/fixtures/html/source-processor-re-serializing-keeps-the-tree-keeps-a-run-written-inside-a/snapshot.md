@@ -29,7 +29,7 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-tag warning[18,22]:unexpected-start-tag-implies-table-voodoo warning[18,22]:unexpected-start-tag warning[22,26]:unexpected-cell-in-table-body warning[34,39]:unexpected-end-tag-implies-table-voodoo warning[34,39]:unexpected-end-tag warning[39,40]:unexpected-character-implies-table-voodoo warning[40,41]:unexpected-character-implies-table-voodoo warning[41,45]:unexpected-start-tag-implies-table-voodoo warning[45,45]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <rb><table><tbody><rb><th><table> </h2>x

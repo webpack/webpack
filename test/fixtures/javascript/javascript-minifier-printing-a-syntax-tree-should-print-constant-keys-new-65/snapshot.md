@@ -65,6 +65,27 @@ Program[0,153] sourceType="module"
             right: Literal[151,152] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f() {
+var i = 0;
+var log = g;
+var x = i++;
+var y = i++;
+log(y, x);
+}
+export function k() {
+const a = 1;
+a = 2;
+return a;
+}
+export function m(i) {
+var x = i++;
+return x ** 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

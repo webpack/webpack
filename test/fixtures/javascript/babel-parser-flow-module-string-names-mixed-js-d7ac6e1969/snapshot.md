@@ -26,6 +26,14 @@ Program[0,140] sourceType="module"
     source: Literal[128,138] value="module-b" raw="\"module-b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { "foo" as bar, "default" as qux } from "module-a";
+export * as "foo" from "module-b";
+export { default as "quux" } from "module-b";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

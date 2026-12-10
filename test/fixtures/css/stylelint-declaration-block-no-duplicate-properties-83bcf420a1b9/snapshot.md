@@ -19,6 +19,16 @@ Stylesheet[0,68]
       value: Number[62,65] value=400 integer value[62,65]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+font-size: 16px;
+font-size: 16px !important;
+font-weight: 400;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

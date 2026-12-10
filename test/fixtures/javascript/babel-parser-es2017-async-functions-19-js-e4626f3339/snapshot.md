@@ -19,6 +19,12 @@ Program[0,20] sourceType="module"
       arguments[2]: Identifier[18,19] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(a, async(1, 2), b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

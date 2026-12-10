@@ -40,6 +40,12 @@ Program[0,143] sourceType="module"
               body: BlockStatement[139,141]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ "abcNaNdef".indexOf(NaN), (-Infinity).toString(), String.fromCharCode(Infinity), isFinite(-Infinity), "a function".indexOf(typeof function() {}) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

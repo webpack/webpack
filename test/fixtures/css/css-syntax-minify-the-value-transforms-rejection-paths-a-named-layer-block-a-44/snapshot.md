@@ -22,6 +22,69 @@ Stylesheet[0,181841]
         value: Hash[181835,181839] value="00f" name[181836,181839]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 243059, sha256 84c5077f1c47d6ba
+@layer a {
+.x {
+color: red;
+}
+}@layer a {
+.f0 {
+top: 1px;
+}
+.f1 {
+top: 2px;
+}
+.f2 {
+top: 3px;
+}
+.f3 {
+top: 4px;
+}
+.f4 {
+top: 5px;
+}
+.f5 {
+top: 6px;
+}
+.f6 {
+top: 7px;
+}
+.f7 {
+top: 8px;
+}
+.f8 {
+top: 9px
+…
+10194px;
+}
+.f10194 {
+top: 10195px;
+}
+.f10195 {
+top: 10196px;
+}
+.f10196 {
+top: 10197px;
+}
+.f10197 {
+top: 10198px;
+}
+.f10198 {
+top: 10199px;
+}
+.f10199 {
+top: 10200px;
+}
+}@layer a {
+.y {
+color: #00f;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

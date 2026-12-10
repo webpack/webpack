@@ -14,7 +14,21 @@ Stylesheet[0,22]
       value: Ident[10,21] value="-ms-flexbox"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: -ms-flexbox;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{display:-ms-flexbox}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
 
 ```
 a{display:-ms-flexbox}

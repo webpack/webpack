@@ -13,3 +13,10 @@ Stylesheet[0,12]
       value: Ident[1,8] value="my-attr"
     prelude[1]: Whitespace[9,10] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[my-attr] {
+}
+```

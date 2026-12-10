@@ -24,6 +24,12 @@ Document[0,0]
 warning[22,41]:unexpected-hidden-input-in-table warning[41,47]:unexpected-form-in-table warning[47,53]:unexpected-form-in-table warning[53,53]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><table><input type=hidden><form></form></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

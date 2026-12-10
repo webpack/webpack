@@ -23,3 +23,10 @@ Stylesheet[0,22]
     prelude[11]: Ident[13,18] value="error"
     prelude[12]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a, b > .foo::error {
+}
+```

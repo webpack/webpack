@@ -21,6 +21,15 @@ Stylesheet[0,63]
       value[2]: Ident[54,60] value="yellow"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+scrollbar-color: red blue;
+scrollbar-color: green yellow;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,14 @@ Program[0,32] sourceType="module"
                   right: Identifier[27,28] name="w"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {set 10(w) {
+m_null = w;
+}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

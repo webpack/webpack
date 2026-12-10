@@ -36,6 +36,18 @@ Program[0,44] sourceType="module"
       argument: Identifier[42,43] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a + b - c;
+a += 1;
+a -= 1;
+a++;
+--a;
++a;
+-a;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -33,7 +33,21 @@ Stylesheet[0,64]
           value[6]: Number[60,61] value=0 integer value[60,61]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in oklch,oklch(0.7 0.1 20),color(--my 1 0 0));
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color-mix(in oklch,oklch(.7 .1 20),color(--my 1 0 0))}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{color:color-mix(in oklch,oklch(.7 .1 20),color(--my 1 0 0))}

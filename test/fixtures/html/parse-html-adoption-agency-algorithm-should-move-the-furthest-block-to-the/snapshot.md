@@ -25,6 +25,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[8,12]:adoption-agency-1.3
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<b>1</b><p><b>2</b>3</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

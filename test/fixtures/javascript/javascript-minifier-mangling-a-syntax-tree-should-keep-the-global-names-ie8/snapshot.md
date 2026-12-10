@@ -38,6 +38,18 @@ Program[0,119] sourceType="module"
             argument: Identifier[116,117] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ undefined, Infinity, o.default, "\v" ];
+if (a) do {
+b();
+} while (c); else d();
+async function f(x) {
+return !await x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

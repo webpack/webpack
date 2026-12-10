@@ -21,6 +21,12 @@ Document[0,0]
 warning[34,35]:expected-eof-but-got-char
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><body>x</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

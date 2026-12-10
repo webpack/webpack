@@ -17,6 +17,12 @@ Document[0,77]
     childNodes[2]: Element[62,70] name="empty" selfClosing name[63,68] content[70,70] startTag[62,70]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0"?><root a="1"><child>text</child><!-- c --><empty/></root>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

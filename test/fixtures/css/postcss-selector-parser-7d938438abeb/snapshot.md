@@ -24,6 +24,14 @@ Stylesheet[0,55]
       value: Ident[51,54] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.btn-group>.btn:last-child:not(:first-child) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

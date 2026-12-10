@@ -30,6 +30,14 @@ Stylesheet[0,39]
       value[2]: Ident[32,38] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: calc(1px + (2px / 3) + 10%) normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

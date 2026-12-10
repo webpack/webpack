@@ -20,3 +20,10 @@ Stylesheet[0,35]
       value[1]: Number[28,30] value=1 integer value[28,30]
     prelude[4]: Whitespace[31,32] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[href='place']:nth-child(2n+1) {
+}
+```

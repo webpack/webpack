@@ -33,6 +33,16 @@ Program[0,79] sourceType="module"
       exported: Identifier[74,75] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var c = {a: function() {
+return b();
+}};
+var d = [ b ];
+export { c, d as e };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

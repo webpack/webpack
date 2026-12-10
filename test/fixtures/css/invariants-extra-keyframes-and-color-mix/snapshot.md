@@ -58,6 +58,24 @@ Stylesheet[0,250]
         value[10]: Hash[241,245] value="00f" name[242,245]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes pulse {
+0%, 100% {
+opacity: 0.25;
+transform: scale(0.98);
+}
+50% {
+opacity: 1;
+transform: scale(1);
+}
+}.badge {
+animation: pulse 1.5s infinite ease-in-out;
+border-color: color-mix(in srgb, #f00 30%, #00f);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

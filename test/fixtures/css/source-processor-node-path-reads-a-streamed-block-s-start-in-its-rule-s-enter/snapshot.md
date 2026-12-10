@@ -23,6 +23,70 @@ alue="."
         value: Ident[29500,29503] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 40307, sha256 bda0af785202fead
+@media screen {
+.c0 {
+color: red;
+}
+.c1 {
+color: red;
+}
+.c2 {
+color: red;
+}
+.c3 {
+color: red;
+}
+.c4 {
+color: red;
+}
+.c5 {
+color: red;
+}
+.c6 {
+color: red;
+}
+.c7 {
+color: red;
+}
+.c8 {
+color: red;
+}
+.c9 
+…
+
+color: red;
+}
+.c1792 {
+color: red;
+}
+.c1793 {
+color: red;
+}
+.c1794 {
+color: red;
+}
+.c1795 {
+color: red;
+}
+.c1796 {
+color: red;
+}
+.c1797 {
+color: red;
+}
+.c1798 {
+color: red;
+}
+.c1799 {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

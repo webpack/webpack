@@ -41,6 +41,17 @@ Document[0,0]
 warning[38,41]:unexpected-start-tag-implies-table-voodoo warning[41,42]:unexpected-character-implies-table-voodoo warning[42,43]:unexpected-character-implies-table-voodoo warning[43,44]:unexpected-character-implies-table-voodoo warning[44,45]:unexpected-character-implies-table-voodoo warning[45,46]:unexpected-character-implies-table-voodoo warning[46,47]:unexpected-character-implies-table-voodoo warning[69,70]:unexpected-character-implies-table-voodoo warning[70,71]:unexpected-character-implies-table-voodoo warning[71,72]:unexpected-character-implies-table-voodoo warning[72,73]:unexpected-character-implies-table-voodoo warning[73,74]:unexpected-character-implies-table-voodoo warning[74,78]:unexpected-end-tag-implies-table-voodoo warning[78,79]:unexpected-character-implies-table-voodoo warning[79,80]:unexpected-character-implies-table-voodoo warning[80,81]:unexpected-character-implies-table-voodoo warning[81,82]:unexpected-character-implies-table-voodoo warning[99,100]:unexpected-character-implies-table-voodoo warning[100,101]:unexpected-character-implies-table-voodoo warning[101,102]:unexpected-character-implies-table-voodoo warning[102,105]:unexpected-start-tag-implies-table-voodoo warning[105,106]:unexpected-character-implies-table-voodoo warning[106,107]:unexpected-character-implies-table-voodoo warning[107,108]:unexpected-character-implies-table-voodoo warning[108,112]:unexpected-end-tag-implies-table-voodoo warning[112,113]:unexpected-character-implies-table-voodoo warning[113,114]:unexpected-character-implies-table-voodoo warning[114,115]:unexpected-character-implies-table-voodoo warning[115,116]:unexpected-character-implies-table-voodoo warning[116,117]:unexpected-character-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><body>
+	<b>before</b><b>after</b>tail<table><tr><td>cell</td></tr></table>
+	one<b>two</b>three<table><tr><td>x</td></tr></table>
+
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

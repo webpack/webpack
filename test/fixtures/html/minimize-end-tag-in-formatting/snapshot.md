@@ -31,6 +31,19 @@ Document[0,0]
       childNodes[8]: Text[150,172] value="after\n\n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><body>
+	<b><p>paragraph</p></b>tail
+	<em><li>item</li></em>rest
+	<div><p>kept anyway</p></div>
+	<b><span>not special</span></b>after
+
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

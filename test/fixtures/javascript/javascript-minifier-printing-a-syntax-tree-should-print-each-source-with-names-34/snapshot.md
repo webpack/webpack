@@ -18,6 +18,14 @@ Program[0,48] sourceType="module"
       arguments: Literal[46,47] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#!/usr/bin/env node
+"use strict";
+console.log(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -40,4 +48,32 @@ Program[0,48] sourceType="module"
 "use strict"
 console.log(1)
 
+```
+
+## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
+
+```
+#!/usr/bin/env node
+"use strict";console.log(1);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
+
+```
+#!/usr/bin/env node
+"use strict";console.log(1);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
+
+```
+#!/usr/bin/env node
+"use strict";console.log(1);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
+
+```
+#!/usr/bin/env node
+"use strict";console.log(1);
 ```

@@ -26,6 +26,18 @@ Document[0,192]
     childNodes[4]: Text[184,185] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12">
+  <!-- keep this comment shape -->
+  <g id="layer-1">
+    <path d="M1 1 L11 11" />
+    <path d="M11 1 L1 11"></path>
+  </g>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

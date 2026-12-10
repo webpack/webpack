@@ -42,6 +42,16 @@ Program[0,117] sourceType="module"
       right: Literal[111,115] value=true raw="true"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const x = import.meta;
+const url = import.meta.url;
+import.meta;
+import.meta.url;
+import.meta.couldBeMutable = true;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

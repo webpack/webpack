@@ -77,6 +77,17 @@ Program[0,206] sourceType="module"
         property: Literal[194,202] value="length" raw="\"length\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g() {
+return 1;
+}
+var f = console.log;
+f([][-1], [ 1, 2, 3 ]["-1"], "abc"["01"], [ 1 ]["1.5"], [ "a", "b" ]["1"], "abc"[-Infinity]);
+f([ g(), 1 ]["01"], "ab".x, [ 1, 2 ].foo, [ 1, 2 ][NaN], [ 1, 2 ]["length"]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

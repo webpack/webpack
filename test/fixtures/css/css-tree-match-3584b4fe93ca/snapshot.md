@@ -19,6 +19,14 @@ Stylesheet[0,15]
         value[4]: Number[12,13] value=3 integer value[12,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: rgb(1 2 3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

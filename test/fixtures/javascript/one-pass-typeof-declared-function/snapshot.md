@@ -125,7 +125,7 @@ Program[0,601] sourceType="script"
         callee: Identifier[589,596] name="hoisted"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (25:8)

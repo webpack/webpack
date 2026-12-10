@@ -18,6 +18,14 @@ Stylesheet[0,16]
 error[16,16]:eof-in-comment error[16,16]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+!x/* c */ /* d*/;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

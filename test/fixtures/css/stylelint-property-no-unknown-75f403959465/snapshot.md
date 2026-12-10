@@ -16,6 +16,14 @@ Stylesheet[0,21]
       value: Dimension[13,18] name="px" value=100 integer name[16,18] value[13,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+wdth: 100px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

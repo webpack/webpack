@@ -48,6 +48,23 @@ Program[0,128] sourceType="module"
                 alternate: Identifier[124,125] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(report) {
+class C {
+static {
+report(value);
+}
+}
+var value = 1;
+report(C);
+}
+f(function(v) {
+console.log(typeof v === "function" ? "fn" : v);
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

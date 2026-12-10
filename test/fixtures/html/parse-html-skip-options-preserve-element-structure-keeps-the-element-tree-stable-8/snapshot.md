@@ -24,12 +24,6 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<select>x<option>y</option>z</select>
-```
-
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
@@ -72,4 +66,10 @@ Document[0,0]
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,37] name="select" name[1,7] content[8,28] startTag[0,8] endTag[28,37]
         childNodes: Element[9,27] name="option" name[10,16] content[17,18] startTag[9,17] endTag[18,27]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<select>x<option>y</option>z</select>
 ```

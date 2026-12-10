@@ -35,6 +35,20 @@ Stylesheet[0,84]
 error[84,84]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: black;
+}aaa {
+b: c;
+}a {
+b: cc;
+}; a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

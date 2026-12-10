@@ -46,6 +46,16 @@ Program[0,152] sourceType="module"
         property: Identifier[145,149] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var made = function() {
+return function() {};
+}();
+var arrow = (() => () => 1)();
+console.log(made.name, arrow.name, [ (() => () => 1)() ][0].name);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

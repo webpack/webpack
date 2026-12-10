@@ -16,6 +16,12 @@ Program[0,32] sourceType="module"
       property: Identifier[28,32] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default (class C {}).name;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

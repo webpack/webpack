@@ -59,6 +59,13 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<style>a{}</style><style>@\0 namespace x;b{color:red}</style><p>1<style>c{color:red}</style><style>@na\me\space x;d{color:red}</style></p><p>2<style>e{color:red}</style><style>@\6e\
+amespace x;f{color:red}</style></p><p>3<style>g{--v:(x</style><style>h{color:red}</style></p><p>4<style>i{--v:(x\</style><style>j{color:red}</style></p><p>5<style>k{color:red}\</style><style>l{color:red}</style></p><p>6<style>m{color:red}url(x\</style><style>n{color:red}</style></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

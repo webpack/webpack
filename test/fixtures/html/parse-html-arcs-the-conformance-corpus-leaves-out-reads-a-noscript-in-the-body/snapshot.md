@@ -24,12 +24,6 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[20,31]:unexpected-end-tag warning[32,32]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<body><noscript><b>x</noscript>y</body>
-```
-
 ## parses {"options":{"scripting":true}}: tree
 
 ```
@@ -46,4 +40,10 @@ Document[0,0]
 
 ```
 warning[0,6]:expected-doctype-but-got-start-tag
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<body><noscript><b>x</noscript>y</body>
 ```

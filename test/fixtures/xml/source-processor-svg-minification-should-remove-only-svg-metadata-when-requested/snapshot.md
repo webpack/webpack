@@ -26,7 +26,7 @@ Document[0,239]
       childNodes: Text[218,222] value="case"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><title>Title</title><desc>Description</desc><g><metadata><record>editor</record></metadata></g><foreignObject><metadata xmlns="urn:data">keep</metadata></foreignObject><Metadata>case</Metadata></svg>

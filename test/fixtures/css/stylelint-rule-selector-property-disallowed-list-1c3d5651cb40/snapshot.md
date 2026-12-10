@@ -21,6 +21,16 @@ Stylesheet[0,34]
         value: Ident[26,29] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.search {
+& form {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

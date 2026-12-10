@@ -18,6 +18,14 @@ Stylesheet[0,45]
         value[2]: Ident[36,41] value="width"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+min-width: anchor-size(--button width);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

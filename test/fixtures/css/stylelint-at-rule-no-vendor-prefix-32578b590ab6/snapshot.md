@@ -14,3 +14,10 @@ Stylesheet[0,45]
       value: String[19,41] value="https://example.com/" value[20,40]
     prelude[2]: Whitespace[42,43] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@-MOZ-DOCUMENT url("https://example.com/") {
+}
+```

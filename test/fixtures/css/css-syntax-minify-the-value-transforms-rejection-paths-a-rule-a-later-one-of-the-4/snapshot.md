@@ -25,6 +25,22 @@ Stylesheet[0,49]
         value: Ident[43,47] value="grid"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+a {
+display: block;
+}
+b {
+x: 1;
+}
+a {
+display: grid;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,7 +26,25 @@ Stylesheet[0,54]
       value: Ident[50,53] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+::-moz-placeholder {
+color: red;
+}.b {
+margin: 0;
+}.c {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+::-moz-placeholder{color:red}.b{margin:0}.c{color:red}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 ::-moz-placeholder{color:red}.b{margin:0}.c{color:red}

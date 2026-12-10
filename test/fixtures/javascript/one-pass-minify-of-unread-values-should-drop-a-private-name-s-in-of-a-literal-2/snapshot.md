@@ -20,7 +20,24 @@ Program[0,27] sourceType="module"
               right: Identifier[23,24] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+#x;
+static {
+#x in a;
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(class{#x;static{#x in a}});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 (class{#x;static{#x in a}});

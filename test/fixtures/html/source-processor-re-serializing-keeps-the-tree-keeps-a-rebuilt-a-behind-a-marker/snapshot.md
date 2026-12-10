@@ -24,7 +24,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[21,32]:end-tag-too-early warning[35,35]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a><template><applet></template><a>

@@ -75,6 +75,22 @@ Program[0,215] sourceType="module"
             right: Literal[210,211] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var c = 1, x = 2;
+c ? 1 : function() {} / x / 1;
+c ? 1 : class {} / x / 1;
+async function f() {
+await (function() {}) / x / 1;
+await (class {}) / x / 1;
+}
+function* g() {
+yield function() {} / x / 1;
+yield class {} / x / 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,6 +28,18 @@ Stylesheet[0,50]
 warning[48,49]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+position: relative;
+}.a {
+display: block;
+content: "x
+;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

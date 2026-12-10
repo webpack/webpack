@@ -45,6 +45,15 @@ Program[0,136] sourceType="module"
         property: Identifier[128,134] name="zPlain"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var conf = {zQuoted: 1, zPlain: 2};
+conf["zQuoted"] += 1;
+conf.zPlain += conf["zQuoted"];
+console.log(conf["zQuoted"], conf.zPlain);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

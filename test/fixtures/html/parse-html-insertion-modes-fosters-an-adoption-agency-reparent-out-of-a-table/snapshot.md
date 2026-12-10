@@ -34,6 +34,12 @@ Document[0,0]
 warning[22,26]:unexpected-cell-in-table-body warning[33,36]:unexpected-start-tag-implies-table-voodoo warning[36,37]:unexpected-character-implies-table-voodoo warning[37,42]:unexpected-start-tag-implies-table-voodoo warning[42,43]:unexpected-character-implies-table-voodoo warning[43,46]:unexpected-start-tag-implies-table-voodoo warning[46,47]:unexpected-character-implies-table-voodoo warning[47,51]:unexpected-end-tag-implies-table-voodoo warning[47,51]:adoption-agency-1.3 warning[47,51]:adoption-agency-1.3 warning[51,52]:unexpected-character-implies-table-voodoo warning[52,52]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><table><td><i>a</i><div><i>b<b>c</b></i><b>d</b></div><table></table></td></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

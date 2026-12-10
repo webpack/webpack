@@ -19,7 +19,21 @@ Stylesheet[0,24]
         value[4]: Dimension[19,22] name="em" value=1 integer name[20,22] value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(1px + 1em);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:calc(1px + 1em)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
 
 ```
 a{width:calc(1px + 1em)}

@@ -21,6 +21,14 @@ Stylesheet[0,40]
           value: Dimension[32,37] name="cm" value=1.5 name[35,37] value[32,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: round(down,calc(4.5cm),calc(1.5cm));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

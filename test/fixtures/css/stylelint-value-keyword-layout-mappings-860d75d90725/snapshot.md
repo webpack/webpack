@@ -17,6 +17,14 @@ Stylesheet[0,44]
       value[2]: Ident[31,41] value="inline-end"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+offset-anchor: block-start inline-end;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

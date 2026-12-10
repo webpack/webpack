@@ -61,6 +61,20 @@ Program[0,231] sourceType="module"
         property: Identifier[228,229] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a;
+f(delete (a = 1));
+x = delete (a = 2) + 1;
+y = [ delete (a, b) ];
+function g() {
+return delete (a = 3);
+}
+z = delete a.b;
+w = (delete (a = 4)).c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

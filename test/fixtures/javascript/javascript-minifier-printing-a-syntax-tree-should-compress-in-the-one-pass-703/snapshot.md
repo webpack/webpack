@@ -60,6 +60,20 @@ Program[0,129] sourceType="module"
       right: Literal[128,129] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.keys = f;
+Object.keys({});
+var o = Object;
+o.isFrozen = g;
+Object.isFrozen({});
+Object.assign(Date, h);
+Date.now();
+Array.isArray(1);
+x = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

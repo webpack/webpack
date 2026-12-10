@@ -15,6 +15,14 @@ Stylesheet[0,36]
       value: Ident[29,33] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-background-size: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,12 @@ Document[0,0]
 warning[21,36]:unexpected-doctype warning[36,40]:end-tag-after-implied-root
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

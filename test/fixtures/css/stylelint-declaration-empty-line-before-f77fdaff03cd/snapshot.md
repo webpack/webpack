@@ -21,6 +21,15 @@ Stylesheet[0,37]
       value: Dimension[29,33] name="px" value=15 integer name[31,33] value[29,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@extends .class;
+top: 15px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

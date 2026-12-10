@@ -19,6 +19,14 @@ Stylesheet[0,30]
           value: Ident[22,27] value="--pos"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: steps(calc(1),var(--pos));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,7 +25,7 @@ Program[0,12] sourceType="module"
 warning[0,1]:invalid-lhs-optional-chaining
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Optional chaining cannot appear in left-hand side (1:0)

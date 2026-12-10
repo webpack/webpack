@@ -59,6 +59,19 @@ Program[0,205] sourceType="module"
         property: Identifier[196,202] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function plain(a, b) {}
+console.log(plain.length);
+function removed(a, b) {}
+delete removed.length;
+console.log(removed.length);
+function dynamic(a, b) {}
+delete dynamic[key];
+console.log(dynamic.length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

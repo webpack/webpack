@@ -15,7 +15,21 @@ Stylesheet[0,39]
       value[2]: Dimension[33,38] name="FF" value=0 integer name[36,38] value[33,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+unicode-range: \55+0025-00FF;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@font-face{unicode-range:\55+0025-00FF}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 @font-face{unicode-range:\55+0025-00FF}

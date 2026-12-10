@@ -31,6 +31,14 @@ Stylesheet[0,84]
       value: Dimension[78,82] name="pt" value=10 integer name[80,82] value[78,80]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ( (perspective: 10px) or (-webkit-perspective: 10px) ) {
+font-size: 10pt;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

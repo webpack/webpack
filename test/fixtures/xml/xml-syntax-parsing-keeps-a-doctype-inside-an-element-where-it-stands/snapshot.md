@@ -12,7 +12,7 @@ Document[0,15]
     childNodes: Doctype[3,15] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a><!DOCTYPE a></a>

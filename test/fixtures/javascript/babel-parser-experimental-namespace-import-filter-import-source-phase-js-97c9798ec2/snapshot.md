@@ -16,7 +16,7 @@ undefined
 warning[7,13]:source-phase-import-requires-default error[20,22]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'import source' can only be used with direct identifier specifier imports. (1:7)

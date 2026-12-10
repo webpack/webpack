@@ -18,6 +18,14 @@ Program[0,33] sourceType="module"
             body: BlockStatement[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export class C {
+#a() {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

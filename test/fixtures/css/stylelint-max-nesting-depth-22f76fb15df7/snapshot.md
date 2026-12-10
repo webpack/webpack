@@ -30,6 +30,22 @@ Stylesheet[0,65]
               value: Number[57,58] value=0 integer value[57,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b {
+.some-selector {
+.some-sel {
+.my-selector {
+top: 0;
+}
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

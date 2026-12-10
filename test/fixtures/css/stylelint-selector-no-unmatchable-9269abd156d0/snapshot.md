@@ -16,3 +16,10 @@ Stylesheet[0,19]
       value[1]: Ident[11,15] value="host"
     prelude[3]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::slotted(:host) {
+}
+```

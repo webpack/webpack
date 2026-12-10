@@ -80,6 +80,34 @@ Program[0,203] sourceType="module"
               argument: Literal[198,199] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var x = 1;
+return x;
+})();
+(function() {
+let a = 1, b = 2;
+return a + b;
+})();
+(function() {
+var p = 1;
+const v = {p: p};
+return v;
+})();
+(function(a) {
+return a;
+})(f());
+g();
+(function(a) {
+return a;
+})(1);
+x = function() {
+return 1;
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

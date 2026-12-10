@@ -25,6 +25,18 @@ Program[0,55] sourceType="module"
             id: Identifier[48,49] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const y = 1;
+class x {
+static {
+var x = 42;
+var y;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

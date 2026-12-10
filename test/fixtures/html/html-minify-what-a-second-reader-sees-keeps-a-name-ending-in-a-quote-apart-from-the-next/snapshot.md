@@ -25,6 +25,12 @@ Document[0,0]
 warning[33,34]:unexpected-character-in-attribute-name warning[36,37]:unexpected-solidus-in-tag warning[37,38]:unexpected-equals-sign-before-attribute-name warning[38,39]:unexpected-character-in-attribute-name
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><body><img src=x a" / =">" data-x="y"></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

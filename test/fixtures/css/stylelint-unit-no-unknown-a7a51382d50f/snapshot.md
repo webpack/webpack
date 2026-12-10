@@ -16,6 +16,14 @@ Stylesheet[0,35]
         value: Dimension[22,31] name="rad" value=1.5708 name[28,31] value[22,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: rotate(1.5708rad);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

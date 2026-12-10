@@ -58,6 +58,28 @@ Program[0,206] sourceType="module"
                 callee: Identifier[193,197] name="done"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function a(skip) {
+if (skip) return;
+if (log() || 1) {
+(() => {
+work();
+})();
+done();
+}
+}
+function b(skip) {
+if (skip) g(); else if (log() || 1) {
+(() => {
+work();
+})();
+done();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

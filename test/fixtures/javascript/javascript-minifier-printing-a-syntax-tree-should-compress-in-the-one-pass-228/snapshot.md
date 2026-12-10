@@ -45,6 +45,17 @@ Program[0,65] sourceType="module"
       expressions[1]: Identifier[62,63] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"prefix" + f();
+g() + "suffix";
+"" + h();
+"a" + 1;
+`a${b}c${d}e`;
+`${a = 1}${b}`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

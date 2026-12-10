@@ -16,6 +16,14 @@ Stylesheet[0,34]
       value: Ident[20,31] value="-o-pre-wrap"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+white-space: -o-pre-wrap;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

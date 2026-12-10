@@ -15,7 +15,7 @@ Program[0,24] sourceType="script"
     body: BlockStatement[20,23]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Argument name clash (1:17)

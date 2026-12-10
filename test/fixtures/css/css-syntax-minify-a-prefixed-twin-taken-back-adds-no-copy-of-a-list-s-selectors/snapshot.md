@@ -25,7 +25,23 @@ Stylesheet[0,72]
       value: Ident[68,71] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:-webkit-full-screen {
+color: red;
+}:fullscreen,input::placeholder {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+:-webkit-full-screen{color:red}:fullscreen,input::placeholder{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
 :-webkit-full-screen{color:red}:fullscreen,input::placeholder{color:red}

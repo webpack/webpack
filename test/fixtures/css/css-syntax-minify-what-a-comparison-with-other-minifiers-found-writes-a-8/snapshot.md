@@ -20,6 +20,14 @@ Stylesheet[0,39]
           value[4]: Percentage[34,36] value=0 integer value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: translateY(calc(5px - 0%));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

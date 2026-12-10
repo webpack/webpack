@@ -14,6 +14,14 @@ Stylesheet[0,13]
       value: Dimension[8,12] name="PX" value=10 integer name[10,12] value[8,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 10PX;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

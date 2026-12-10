@@ -14,7 +14,7 @@ Document[0,93]
     childNodes: Element[77,86] name="e:view" selfClosing name[78,84] content[86,86] startTag[77,86]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root xmlns:e="http://www.inkscape.org/namespaces/inkscape" e:version="keep"><e:view/></root>

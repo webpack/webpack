@@ -33,6 +33,17 @@ Program[0,43] sourceType="module"
             right: Literal[41,42] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(t, o) {
+if (t) {
+o.a = 1;
+g();
+} else o.a = 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

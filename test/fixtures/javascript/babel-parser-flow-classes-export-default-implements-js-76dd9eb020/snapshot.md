@@ -16,7 +16,7 @@ undefined
 warning[21,31]:unexpected-reserved-word warning[21,31]:strict-eval-arguments-binding error[32,33]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'implements' is reserved (1:21)

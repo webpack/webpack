@@ -24,6 +24,13 @@ Program[0,35] sourceType="module"
         arguments[1]: Literal[33,34] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = Array(1, 2);
+y = Array(1, 2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

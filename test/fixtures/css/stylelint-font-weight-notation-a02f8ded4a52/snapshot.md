@@ -15,6 +15,14 @@ Stylesheet[0,23]
       value: Number[17,20] value=100 integer value[17,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+fOnT-wEiGhT: 100;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

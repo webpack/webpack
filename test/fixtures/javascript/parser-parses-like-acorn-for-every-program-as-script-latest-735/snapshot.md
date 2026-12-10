@@ -26,6 +26,13 @@ Program[0,39] sourceType="module"
         arguments: Identifier[36,37] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) /=/.test(b);
+if (a) /x/.test(b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

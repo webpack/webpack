@@ -23,6 +23,14 @@ Stylesheet[0,75]
         value[7]: Dimension[70,72] name="x" value=2 integer name[71,72] value[70,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: -webkit-image-set('img-1x.jpg' 1x, 'img-2x.jpg' 2x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

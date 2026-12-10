@@ -24,6 +24,18 @@ Program[0,49] sourceType="module"
                       expression: ThisExpression[36,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+constructor() {
+t(() => {
+this;
+});
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

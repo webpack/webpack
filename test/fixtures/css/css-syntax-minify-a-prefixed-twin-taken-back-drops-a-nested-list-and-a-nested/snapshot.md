@@ -55,6 +55,28 @@ Stylesheet[0,150]
         value: Number[147,148] value=1 integer value[147,148]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+.a::-moz-placeholder,.b::-moz-placeholder {
+opacity: 1;
+}
+::-moz-placeholder {
+x: 1;
+}
+.a::placeholder {
+color: red;
+}
+.b::placeholder {
+color: blue;
+}
+::placeholder {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

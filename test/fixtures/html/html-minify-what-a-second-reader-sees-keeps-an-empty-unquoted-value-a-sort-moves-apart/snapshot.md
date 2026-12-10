@@ -28,6 +28,12 @@ Document[0,0]
 warning[50,51]:unexpected-character-in-attribute-name warning[52,53]:missing-attribute-value warning[92,93]:missing-attribute-value
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><body><p title="&lt;b data-x&gt;" a"=>x</p><p title="&lt;b data-x&gt;" class=>y</p></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

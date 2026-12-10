@@ -20,6 +20,13 @@ Program[0,51] sourceType="module"
       arguments: Identifier[48,50] name="ns"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import defer * as ns from "./x.js";
+console.log(ns);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

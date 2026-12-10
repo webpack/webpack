@@ -18,6 +18,14 @@ Stylesheet[0,34]
       value: String[21,31] value="one\ntwo" value[22,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: 'one\Atwo';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,35]
         value[4]: Number[28,33] value=29.23 value[28,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(0.6322 0.2577 29.23);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

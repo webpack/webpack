@@ -21,6 +21,14 @@ Stylesheet[0,37]
       value[6]: Ident[23,34] value="min-content"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid: "" 200px "b" min-content;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

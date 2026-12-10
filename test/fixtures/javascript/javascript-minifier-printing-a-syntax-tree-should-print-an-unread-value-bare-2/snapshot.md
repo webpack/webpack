@@ -45,6 +45,15 @@ Program[0,62] sourceType="module"
       right: Identifier[60,61] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!a() === b;
+f(), void c() === x, g();
+h(), !(d, e()) === y;
+typeof i.j === k;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,12 @@ Document[0,0]
 warning[26,27]:missing-quote-before-doctype-system-identifier warning[0,34]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLIC "p" garbage>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

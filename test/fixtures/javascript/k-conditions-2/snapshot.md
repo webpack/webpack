@@ -66,6 +66,17 @@ Program[0,124] sourceType="module"
           right: Literal[121,122] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f((a & 1) != 0);
+f((a | b) !== 0);
+f(~a != 0);
+f(a << 1 != 0);
+x = y + ((a & 1) != 0);
+x = c ? (a & 1) != 0 : (b & 1) != 0;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

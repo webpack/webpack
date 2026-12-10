@@ -26,6 +26,12 @@ Document[0,0]
 warning[0,28]:expected-doctype-but-got-start-tag warning[45,50]:control-character-reference warning[56,61]:control-character-reference
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<meta charset=\"iso-2022-jp\">\n<p   title=\"a\" >\u001b$BF|K\\\u001b(B</p>\n"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

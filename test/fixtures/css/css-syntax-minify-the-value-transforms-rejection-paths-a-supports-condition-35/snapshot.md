@@ -26,6 +26,12 @@ Stylesheet[0,58]
     prelude[10]: Ident[52,57] value="print"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(a.css) SCREEN AND (MIN-WIDTH: 400.0PX), print;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

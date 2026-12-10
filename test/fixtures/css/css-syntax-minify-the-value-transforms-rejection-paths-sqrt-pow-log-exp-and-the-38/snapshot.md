@@ -20,6 +20,14 @@ Stylesheet[0,23]
           value[2]: Number[19,20] value=3 integer value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(1px*pow(2,3));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

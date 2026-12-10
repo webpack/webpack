@@ -112,7 +112,33 @@ Stylesheet[0,230]
             value[4]: Dimension[227,230] name="de" value=1 integer name[228,230] value[227,228]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: 1;
+}b {
+x: 1;
+}a {
+border-radius: 1px 2px / 3px 4px;
+}a {
+x: 1;
+}b {
+x: ;
+}a {
+border-radius: 1px 2px / 3px 4px;
+}a {
+color: rgb(from red 1dea{x:1}b{x:1}a{border-radius:1px 2px / 3px 4px}a{x:1}b{x:}a{border-radius:1px 2px / 3px 4px}a{color:rgb(from red 1de)});
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a,b{x:1}a{x:1;color:rgb(from red 1dea{x:1}b{x:1}a{border-radius:1px 2px / 3px 4px}a{x:1}b{x:}a{border-radius:1px 2px / 3px 4px}a{color:rgb(from red 1de)});border-radius:1px 2px/3px 4px}
+```
+
+## prints {"environment":{"browsers":["chrome 40"]},"mode":"minify"}: code
 
 ```
 a,b{x:1}a{x:1;color:rgb(from red 1dea{x:1}b{x:1}a{border-radius:1px 2px / 3px 4px}a{x:1}b{x:}a{border-radius:1px 2px / 3px 4px}a{color:rgb(from red 1de)});border-radius:1px 2px/3px 4px}

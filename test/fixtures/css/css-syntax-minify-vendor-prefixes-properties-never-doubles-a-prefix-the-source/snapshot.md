@@ -16,6 +16,15 @@ Stylesheet[0,44]
       value: Ident[39,43] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-user-select: none;
+user-select: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -26,4 +35,16 @@ a{-webkit-user-select:none;user-select:none}
 
 ```
 a{user-select:none}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
+
+```
+a{-webkit-user-select:none;user-select:none}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 17"]}}: code
+
+```
+a{-webkit-user-select:none;user-select:none}
 ```

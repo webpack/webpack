@@ -15,6 +15,12 @@ Program[0,12] sourceType="module"
       init: ArrayExpression[10,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var [a] = [];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

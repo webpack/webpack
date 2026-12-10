@@ -40,6 +40,21 @@ Program[0,108] sourceType="module"
             value: Literal[104,105] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+[a()]() {}
+static ["prototype"]() {}
+}), class {
+[a()];
+static ["prototype"]=1;
+}, class {
+[a()];
+static [k()]=1;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

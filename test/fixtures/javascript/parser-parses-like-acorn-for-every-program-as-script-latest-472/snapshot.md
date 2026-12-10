@@ -19,6 +19,14 @@ Program[0,31] sourceType="module"
           right: Identifier[27,28] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+using[x] = a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

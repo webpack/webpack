@@ -31,6 +31,18 @@ Stylesheet[131,310]
       value: Ident[304,307] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.scheme-light-dark {
+color-scheme: light dark;
+}.b {
+width: my-light-dark(1px);
+}.a {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

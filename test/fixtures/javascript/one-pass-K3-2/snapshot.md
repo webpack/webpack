@@ -203,7 +203,7 @@ Program[0,617] sourceType="script"
               property: Identifier[611,612] name="y"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (5:23)

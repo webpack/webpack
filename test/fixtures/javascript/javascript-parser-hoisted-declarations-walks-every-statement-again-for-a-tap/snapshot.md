@@ -18,6 +18,17 @@ Program[0,55] sourceType="module"
           body: DebuggerStatement[42,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+debugger;
+function outer() {
+if (outer) {
+debugger;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -41,16 +41,6 @@ Stylesheet[0,173]
       value: Ident[167,170] value="red"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-div{color:#000;background:red}a{color:#000}/*!test*//*!te
-st*//*!te
-
-
-st*//*!te**st*/.a{background:red}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -70,4 +60,14 @@ st*//*!te
 st*//*!te**st*/.a {
 background: red;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+div{color:#000;background:red}a{color:#000}/*!test*//*!te
+st*//*!te
+
+
+st*//*!te**st*/.a{background:red}
 ```

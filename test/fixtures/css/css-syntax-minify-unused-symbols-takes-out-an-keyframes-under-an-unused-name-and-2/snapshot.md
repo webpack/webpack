@@ -17,6 +17,16 @@ Stylesheet[0,40]
         value: Number[37,38] value=0 integer value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-webkit-keyframes gone {
+from {
+opacity: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

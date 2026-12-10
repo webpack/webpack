@@ -54,6 +54,21 @@ Program[0,93] sourceType="module"
             property: Literal[89,90] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g() {
+const a = [ 1, 2 ];
+a[0] = 3;
+f(a[0], a[1]);
+}
+function h() {
+const a = [ 1, 2 ];
+a[0]++;
+f(a[0]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

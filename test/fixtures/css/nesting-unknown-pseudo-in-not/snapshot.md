@@ -28,6 +28,16 @@ Stylesheet[0,46]
           value[4]: Number[41,42] value=3 integer value[41,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.parent,:not(:bad) {
+.target {
+color: rgb(1,2,3);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

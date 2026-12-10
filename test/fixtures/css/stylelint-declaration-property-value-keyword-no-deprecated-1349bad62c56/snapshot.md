@@ -15,6 +15,14 @@ Stylesheet[0,52]
       value: Ident[35,40] value="blink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration-line: blink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

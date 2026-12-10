@@ -113,6 +113,27 @@ Program[0,166] sourceType="module"
           arguments: Identifier[163,164] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(e, t, x) {
+e.name = e.name + (t - 1);
+x = x * (a + b);
+x = x + (c ? 1 : 2);
+x = x + (y = 2);
+x = x | (a || b);
+x = x + a * b;
+x = x + (a, b);
+x = x + (f || g)(1);
+x = x + (a - b);
+h(x);
+}
+function* g(x) {
+x = x + (yield);
+h(x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

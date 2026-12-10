@@ -32,6 +32,16 @@ Stylesheet[0,55]
           value[4]: Number[50,51] value=3 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.parent,:unknown,.z::before {
+.target {
+color: rgb(1,2,3);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

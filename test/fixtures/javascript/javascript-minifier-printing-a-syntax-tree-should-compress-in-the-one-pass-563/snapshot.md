@@ -21,7 +21,7 @@ Program[0,21] sourceType="script"
             property: Identifier[18,19] name="b"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:0)

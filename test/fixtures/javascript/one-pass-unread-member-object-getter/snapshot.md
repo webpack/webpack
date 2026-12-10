@@ -58,6 +58,21 @@ Program[0,251] sourceType="module"
         callee: Identifier[243,246] name="key"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.defineProperty(Object.prototype, "answer", {get() {
+console.log("object getter");
+return 1;
+}});
+function key() {
+console.log("key");
+return "answer";
+}
+({a: 1})[key()];
+[ 1, 2 ][key()];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

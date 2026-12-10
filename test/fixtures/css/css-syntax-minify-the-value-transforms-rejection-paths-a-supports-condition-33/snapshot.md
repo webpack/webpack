@@ -22,7 +22,7 @@ Stylesheet[0,54]
         value[2]: Dimension[48,51] name="px" value=1 integer name[49,51] value[48,49]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(a.css) layer(x) supports((min-width:1px));

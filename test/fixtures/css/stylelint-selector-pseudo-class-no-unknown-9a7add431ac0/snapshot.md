@@ -14,3 +14,10 @@ Stylesheet[0,18]
     prelude[2]: Ident[2,14] value="pseudo-class"
     prelude[3]: Whitespace[14,15] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:pseudo-class {
+}
+```

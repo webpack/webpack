@@ -31,6 +31,16 @@ Program[0,63] sourceType="module"
             argument: Literal[61,62] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+v = 1 - +foo;
+v = void 0 != foo;
+function* g() {
+yield void 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

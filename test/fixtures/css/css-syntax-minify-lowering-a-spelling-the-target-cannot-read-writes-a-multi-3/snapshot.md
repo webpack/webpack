@@ -16,7 +16,21 @@ Stylesheet[0,21]
       value[2]: Ident[16,20] value="ruby"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: block ruby;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{display:block ruby}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{display:block ruby}

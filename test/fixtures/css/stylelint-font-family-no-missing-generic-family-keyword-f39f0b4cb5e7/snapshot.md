@@ -23,6 +23,14 @@ Stylesheet[0,49]
       value[8]: Ident[38,46] value="fangsong"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: italic small-caps bold 12px fangsong;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

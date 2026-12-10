@@ -14,3 +14,10 @@ Stylesheet[0,15]
     prelude[2]: Ident[2,12] value="last-child"
     prelude[3]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:last-child {
+}
+```

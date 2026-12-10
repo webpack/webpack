@@ -20,6 +20,14 @@ Stylesheet[0,28]
       value: Ident[24,27] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[lang=#{$locale}] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

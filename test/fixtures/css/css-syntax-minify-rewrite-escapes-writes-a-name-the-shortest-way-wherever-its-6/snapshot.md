@@ -15,7 +15,21 @@ Stylesheet[0,15]
       value: Number[13,14] value=0 integer value[13,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.\31\61  {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.\31 a{top:0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 .\31 a{top:0}

@@ -14,7 +14,19 @@ Document[0,93]
     childNodes: Text[80,86] value="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE svg [<!ENTITY name "value">]><svg xmlns="http://www.w3.org/2000/svg">&name;</svg>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<!DOCTYPE svg [<!ENTITY name "value">]><svg xmlns="http://www.w3.org/2000/svg">value</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"removeXmlDoctype":true}: code
 
 ```
 <!DOCTYPE svg [<!ENTITY name "value">]><svg xmlns="http://www.w3.org/2000/svg">value</svg>

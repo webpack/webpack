@@ -34,6 +34,13 @@ Program[0,109] sourceType="module"
               arguments: Literal[105,106] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const flag = typeof Promise === "function";
+export const picked = await (flag ? Promise.resolve(4) : Promise.resolve(5));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

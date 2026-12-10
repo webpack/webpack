@@ -17,6 +17,14 @@ Stylesheet[0,25]
         value[2]: Dimension[14,23] name="rem" value=0.0625 name[20,23] value[14,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: max(1px,0.0625rem);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

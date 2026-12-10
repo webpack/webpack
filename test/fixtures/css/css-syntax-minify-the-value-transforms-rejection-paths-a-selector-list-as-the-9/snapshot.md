@@ -19,6 +19,16 @@ Stylesheet[0,27]
         value: Number[24,25] value=0 integer value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+50%,0% {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

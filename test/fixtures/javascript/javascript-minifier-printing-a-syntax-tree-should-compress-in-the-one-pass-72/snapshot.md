@@ -75,7 +75,7 @@ Program[0,202] sourceType="script"
       arguments[1]: Identifier[196,201] name="yield"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use keyword 'await' outside an async function (1:4)

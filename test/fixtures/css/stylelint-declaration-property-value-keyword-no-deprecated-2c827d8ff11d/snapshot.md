@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: Ident[16,25] value="textfield"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+appearance: textfield;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

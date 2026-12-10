@@ -32,6 +32,19 @@ Document[0,0]
       childNodes[6]: Text[243,260] value="\n\n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html lang="en"><head><title>t</title></head>
+<body>
+<div class="zz aa mm">a set, so it sorts</div>
+<a href="/x" ping="/z /a">ping keeps its request order</a>
+<img srcset="a.png   1x" alt="a list this switch does not reorder">
+
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

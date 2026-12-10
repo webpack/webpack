@@ -66,3 +66,10 @@ Stylesheet[0,76]
       value[8]: Whitespace[71,72] value=" "
     prelude[16]: Whitespace[73,74] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[a="b"i], [a="b"i], [a ="b"i], [a = "b"i], [a = "b" i], [a = "b" i] {
+}
+```

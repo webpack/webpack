@@ -74,6 +74,30 @@ Program[0,176] sourceType="module"
               callee: Identifier[171,172] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function r() {
+return null;
+}
+function q() {
+return /a/;
+}
+x = r().filepath;
+y = q().source;
+function f(a) {
+var b = g(a);
+var n = {a: a, b: b};
+return n;
+}
+f(() => {
+if (!1) return; else if (!1) {
+return;
+} else {}
+g();
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

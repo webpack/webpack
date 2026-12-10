@@ -12,6 +12,12 @@ Program[0,22] sourceType="module"
     source: Literal[14,22] value="crypto" raw="\"crypto\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export * from "crypto";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

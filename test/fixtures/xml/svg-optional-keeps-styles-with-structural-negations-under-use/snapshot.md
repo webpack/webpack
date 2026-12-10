@@ -19,7 +19,7 @@ Document[0,137]
       attributes: Attribute[119,128] name="href" value="#r" name[119,123] value[125,127]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>rect:not(:first-child){fill:red}</style><defs><rect id="r"/></defs><use href="#r"/></svg>

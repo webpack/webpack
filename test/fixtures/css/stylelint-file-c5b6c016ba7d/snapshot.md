@@ -22,6 +22,16 @@ Stylesheet[0,66]
       value: Ident[59,62] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+syntax: "<color>";
+}:root {
+--foo: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

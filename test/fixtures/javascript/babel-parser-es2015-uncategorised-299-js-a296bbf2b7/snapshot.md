@@ -23,6 +23,12 @@ Program[0,32] sourceType="module"
           right: Identifier[28,29] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+doSmth(`${x} + ${y} = ${x + y}`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,14 @@ Stylesheet[0,28]
         value[2]: Dimension[21,26] name="px" value=100 integer name[24,26] value[21,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(cos(50grad)*100px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

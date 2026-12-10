@@ -21,6 +21,12 @@ Document[0,0]
 warning[23,31]:unexpected-select-in-select
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><select></select>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

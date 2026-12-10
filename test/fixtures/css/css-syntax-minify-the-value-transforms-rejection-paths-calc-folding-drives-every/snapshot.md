@@ -18,6 +18,14 @@ Stylesheet[0,30]
         value[2]: Ident[18,28] value="jump-start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: steps(calc(1),jump-start);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

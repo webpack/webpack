@@ -15,6 +15,14 @@ Stylesheet[0,12]
       value[1]: Colon[10,11] value=":"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: progid:;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

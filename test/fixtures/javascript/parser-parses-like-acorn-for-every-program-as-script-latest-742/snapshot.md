@@ -16,7 +16,7 @@ undefined
 error[5,5]:newline-after-throw
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Illegal newline after throw (1:5)

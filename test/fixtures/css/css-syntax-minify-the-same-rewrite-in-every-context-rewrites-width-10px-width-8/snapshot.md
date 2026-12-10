@@ -24,6 +24,17 @@ Stylesheet[0,50]
           value[2]: Number[46,47] value=2 integer value[46,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer base {
+.a {
+width: 10px;
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

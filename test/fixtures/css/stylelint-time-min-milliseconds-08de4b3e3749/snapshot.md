@@ -30,6 +30,14 @@ Stylesheet[0,58]
       value[15]: Dimension[50,55] name="s" value=0.01 name[54,55] value[50,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: foo 0.01s ease 0.8s, bar 20ms ease 0.01s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

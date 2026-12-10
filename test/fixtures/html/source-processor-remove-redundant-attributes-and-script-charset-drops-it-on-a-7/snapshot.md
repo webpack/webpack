@@ -24,6 +24,12 @@ Document[0,0]
     childNodes[1]: Element[0,0] name="body"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><head><meta http-equiv="content-type" content="text/html"><meta charset="utf-8"><title>t</title><script charset="utf-8" src="a.js"></script></head>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

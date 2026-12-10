@@ -32,6 +32,14 @@ Stylesheet[0,43]
       value[18]: Ident[33,42] value="FF00-FF9F"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: U+A5, U+4E00 -9FFF, U+30??, U+FF00-FF9F;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

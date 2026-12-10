@@ -18,7 +18,7 @@ Stylesheet[0,16]
     prelude[3]: Delim[15,16] value="~"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @media (foo:1) ~;

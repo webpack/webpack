@@ -17,6 +17,14 @@ Stylesheet[0,49]
       value: Ident[45,48] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+*::--webkit-media-controls-play-button {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

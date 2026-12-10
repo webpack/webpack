@@ -20,6 +20,14 @@ Stylesheet[0,47]
         value[4]: Dimension[28,33] name="deg" value=10 integer name[30,33] value[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: lch(56.29% 19.86 10deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

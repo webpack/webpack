@@ -19,6 +19,15 @@ Stylesheet[0,36]
         value[2]: String[30,34] value=")" value[31,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "a";
+content: var(--c,"\)");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

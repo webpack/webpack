@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,23]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>

@@ -27,6 +27,17 @@ Stylesheet[0,63]
           value[2]: Number[59,60] value=2 integer value[59,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+width: 10px;
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

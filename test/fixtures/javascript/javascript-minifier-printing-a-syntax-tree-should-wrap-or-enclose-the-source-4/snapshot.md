@@ -16,6 +16,12 @@ Program[0,22] sourceType="module"
       right: Identifier[12,21] name="undefined"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+exports.x = undefined;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

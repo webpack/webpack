@@ -35,6 +35,14 @@ Stylesheet[0,88]
       value[12]: Ident[77,85] value="repeat-x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: image-set('img1x.png' 1x, 'img2x.png' 2x) left 20x / 15% 60% repeat-x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

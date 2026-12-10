@@ -31,6 +31,18 @@ Program[0,69] sourceType="module"
           right: Literal[66,67] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+yield;
+yield a;
+yield* b;
+x = yield c;
+(yield d) + 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

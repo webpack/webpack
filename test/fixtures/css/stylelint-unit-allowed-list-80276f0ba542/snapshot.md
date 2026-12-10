@@ -22,6 +22,14 @@ Stylesheet[0,47]
       value[7]: Dimension[40,44] name="rem" value=5 integer name[41,44] value[40,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-position: top right, 1em 5rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

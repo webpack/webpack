@@ -16,7 +16,7 @@ undefined
 error[16,27]:constructor-is-async
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Constructor can't be an async method (1:16)

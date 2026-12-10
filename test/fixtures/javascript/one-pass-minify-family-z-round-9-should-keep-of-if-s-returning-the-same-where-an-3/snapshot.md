@@ -31,6 +31,16 @@ Program[0,71] sourceType="module"
           property: Identifier[65,70] name="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+if (a) return o.value;
+if (b) return o.value;
+return o.value;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

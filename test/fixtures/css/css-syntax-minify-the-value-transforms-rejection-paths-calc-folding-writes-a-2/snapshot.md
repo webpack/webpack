@@ -18,6 +18,14 @@ Stylesheet[0,31]
           value[2]: Number[27,28] value=2 integer value[27,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: brightness(calc(1/2));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

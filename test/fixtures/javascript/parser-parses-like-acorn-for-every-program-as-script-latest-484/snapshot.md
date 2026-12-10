@@ -22,6 +22,12 @@ Program[0,35] sourceType="module"
     body: BlockStatement[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (using x = a, y = b; x; x++) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

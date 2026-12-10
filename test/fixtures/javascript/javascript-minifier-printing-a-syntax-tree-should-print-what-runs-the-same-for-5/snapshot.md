@@ -45,6 +45,21 @@ Program[0,148] sourceType="module"
       arguments: Identifier[142,147] name="count"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let count = 0;
+function invoke() {
+count += 1;
+}
+function id(v) {
+return v;
+}
+id(invoke)();
+id(invoke).call();
+console.log(count);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -31,6 +31,14 @@ Stylesheet[0,61]
       value[18]: Dimension[57,60] name="f" value=-1 integer name[59,60] value[57,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+unicode-range: U+00??,U+??,U+1000-ff,U+0-f,U+10-1f;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

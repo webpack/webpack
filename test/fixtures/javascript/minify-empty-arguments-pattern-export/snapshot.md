@@ -18,7 +18,21 @@ Program[0,42] sourceType="module"
             init: Identifier[30,39] name="arguments"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f() {
+var [] = arguments;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+export function f(){var[]=arguments}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
 export function f(){var[]=arguments}

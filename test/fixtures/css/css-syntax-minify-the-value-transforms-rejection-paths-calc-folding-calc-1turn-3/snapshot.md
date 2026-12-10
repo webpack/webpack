@@ -17,6 +17,14 @@ Stylesheet[0,18]
         value[2]: Number[15,16] value=3 integer value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(1turn/3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

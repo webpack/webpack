@@ -27,6 +27,14 @@ Stylesheet[0,71]
           value[4]: Number[66,68] value=20 integer value[66,68]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(hwb(120 20% 30%),oklch(0.7 0.1 20));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

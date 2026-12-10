@@ -23,7 +23,22 @@ Stylesheet[0,42]
       value: Ident[37,41] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-area: 1/2/3/4;
+grid-column-end: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{grid-area:1/2/3}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .a{grid-area:1/2/3}

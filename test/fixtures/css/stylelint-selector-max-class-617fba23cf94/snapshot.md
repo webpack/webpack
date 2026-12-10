@@ -19,3 +19,10 @@ Stylesheet[0,14]
     prelude[7]: Ident[9,11] value="ef"
     prelude[8]: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.ab .cd .ef {
+}
+```

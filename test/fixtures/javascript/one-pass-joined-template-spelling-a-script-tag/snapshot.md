@@ -94,6 +94,15 @@ Program[0,235] sourceType="module"
           expressions: Identifier[226,227] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = String(Math.random() < 2 ? 1 : 0);
+console.log(`${x}</` + `script>`, `${x}</scr` + `ipt>`, `${x}</` + "script>");
+console.log(`${x}<!-` + `-`, `${x}a` + `b`);
+console.log(`</scr${`ipt>${x}`}`, `<!${`--${x}`}`, `a${`b${x}`}c`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

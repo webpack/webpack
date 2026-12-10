@@ -25,6 +25,13 @@ Program[0,36] sourceType="module"
         property: Identifier[33,34] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {} || x).call();
+(1 && {}).y();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

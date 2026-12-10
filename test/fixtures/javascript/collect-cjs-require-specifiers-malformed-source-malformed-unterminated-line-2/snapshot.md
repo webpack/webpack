@@ -12,7 +12,7 @@ Program[0,19] sourceType="module"
     expression: Identifier[0,7] name="require"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 require;

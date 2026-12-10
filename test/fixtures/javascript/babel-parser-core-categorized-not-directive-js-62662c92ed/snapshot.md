@@ -227,7 +227,7 @@ Program[0,1130] sourceType="script"
         expression: Literal[1114,1126] value="use strict" raw="\"use strict\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (17:1)

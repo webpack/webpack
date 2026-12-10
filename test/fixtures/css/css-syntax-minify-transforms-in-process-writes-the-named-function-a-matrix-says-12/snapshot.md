@@ -25,6 +25,14 @@ Stylesheet[0,35]
         value[10]: Number[32,33] value=0 integer value[32,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: matrix(1,0,0,1,10px,0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,14 @@ Stylesheet[0,25]
       value[12]: Delim[23,24] value="+"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: x "s" #h 1 50% 2px +;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,12 @@ Program[0,15] sourceType="module"
       arguments[1]: Identifier[12,13] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(`a${b}c`, d);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

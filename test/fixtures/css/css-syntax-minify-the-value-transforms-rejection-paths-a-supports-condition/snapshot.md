@@ -27,6 +27,16 @@ Stylesheet[0,52]
         value: Ident[47,50] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) AND (gap:1px) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

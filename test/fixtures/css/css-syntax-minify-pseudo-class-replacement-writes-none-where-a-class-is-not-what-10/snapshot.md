@@ -15,7 +15,21 @@ Stylesheet[0,17]
       value: Ident[13,16] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.hover {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.hover{color:red}
+```
+
+## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
 
 ```
 .hover{color:red}

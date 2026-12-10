@@ -17,3 +17,10 @@ Stylesheet[0,27]
       value[3]: Ident[14,23] value="interlace"
     prelude[2]: Whitespace[24,25] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (scan: interlace) {
+}
+```

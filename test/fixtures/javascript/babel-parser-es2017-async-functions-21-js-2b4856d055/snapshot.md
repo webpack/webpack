@@ -20,6 +20,15 @@ Program[0,38] sourceType="module"
             right: Literal[33,35] value=10 raw="10"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var async;
+async = 10;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,3 +23,10 @@ Stylesheet[71,241]
     prelude[11]: Ident[233,238] value="focus"
     prelude[12]: Whitespace[238,239] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:focus, :focus, :focus {
+}
+```

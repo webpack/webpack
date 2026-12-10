@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div><b>x</b></div><p>y</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -34,4 +40,10 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 ```
 -doc
+```
+
+## prints {"mode":"minify","visit":{"fixture":"skipRoot"}}: code
+
+```
+<div><b>x</b></div><p>y
 ```

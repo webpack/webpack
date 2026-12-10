@@ -13,7 +13,7 @@ Stylesheet[0,18]
     prelude[1]: Whitespace[17,18] value="\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import"test.css";

@@ -17,6 +17,13 @@ Program[0,38] sourceType="module"
       id: Identifier[36,37] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { a as "😀" };
+var a;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

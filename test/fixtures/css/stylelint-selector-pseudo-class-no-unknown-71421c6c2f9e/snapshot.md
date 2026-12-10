@@ -29,3 +29,10 @@ Stylesheet[0,57]
     prelude[17]: Ident[49,54] value="muted"
     prelude[18]: Whitespace[54,55] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:seeking, :stalled, :buffering, :volume-locked, :muted {
+}
+```

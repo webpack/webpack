@@ -26,7 +26,7 @@ Program[0,37] sourceType="module"
 warning[21,30]:duplicate-proto
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Redefinition of __proto__ property (1:21)

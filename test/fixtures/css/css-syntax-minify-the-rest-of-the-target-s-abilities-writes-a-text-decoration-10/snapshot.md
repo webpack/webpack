@@ -16,7 +16,21 @@ Stylesheet[0,36]
       value[2]: Ident[28,35] value="inherit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline inherit;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{text-decoration:underline inherit}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
 
 ```
 a{text-decoration:underline inherit}

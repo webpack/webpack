@@ -40,6 +40,21 @@ Program[0,135] sourceType="module"
             value: Identifier[122,128] name="marker"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function* outer(a) {
+({get p() {
+return class E extends F {
+static f=marker;
+m(b = marker) {
+marker;
+}
+};
+}, q: marker});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

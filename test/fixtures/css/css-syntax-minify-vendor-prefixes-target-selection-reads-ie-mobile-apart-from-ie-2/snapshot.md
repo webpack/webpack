@@ -16,6 +16,15 @@ Stylesheet[0,50]
       value: Percentage[45,49] value=100 integer value[45,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-ms-text-size-adjust: 100%;
+text-size-adjust: 100%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +41,10 @@ a{text-size-adjust:100%}
 
 ```
 a{text-size-adjust:100%}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ie_mob 11"]}}: code
+
+```
+a{-ms-text-size-adjust:100%;text-size-adjust:100%}
 ```

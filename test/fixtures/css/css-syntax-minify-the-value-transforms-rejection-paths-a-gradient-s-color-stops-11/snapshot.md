@@ -17,6 +17,14 @@ Stylesheet[0,40]
         value[2]: Percentage[34,38] value=100 integer value[34,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: image-set(url(a.png) 100%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,12 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[21,32]:unexpected-end-tag-after-frameset warning[32,47]:non-html-root
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<html lang="x"><frameset></frameset></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

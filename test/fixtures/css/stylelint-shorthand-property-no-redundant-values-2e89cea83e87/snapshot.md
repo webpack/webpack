@@ -25,6 +25,14 @@ Stylesheet[0,53]
         value: Ident[44,49] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-radius: 1px 1px / var(--foo) var(--foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

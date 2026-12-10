@@ -22,6 +22,14 @@ Stylesheet[0,85]
           value: Ident[63,80] value="--gradient-stop-2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+background: linear-gradient(var(--gradient-stop-1), var(--gradient-stop-2));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

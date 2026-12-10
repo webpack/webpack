@@ -100,6 +100,36 @@ Program[0,539] sourceType="module"
         callee: Identifier[523,534] name="computedKey"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function computed() {
+let key = "p";
+key;
+var o = {p: function() {
+return 1;
+}};
+return o[key]();
+}
+console.log(computed());
+function commented() {
+var o = {other: 0, p: function() {
+return 2;
+}};
+return o.p();
+}
+console.log(commented());
+function computedKey() {
+let key = "p";
+key;
+var o = {[key]: function() {
+return 3;
+}};
+return o.p();
+}
+console.log(computedKey());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

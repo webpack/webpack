@@ -18,6 +18,13 @@ Stylesheet[0,39]
       value: String[28,37] value="foo.css" value[29,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+}@imPort URl('foo.css');
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

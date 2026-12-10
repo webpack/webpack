@@ -40,6 +40,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[36,40]:unexpected-end-tag warning[45,45]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p><b x=1><b x=1 y=2><b x=1><b x=1>t</b></b></b></b></p><b x="1"><b x="1" y="2"><b x="1"><b x="1">after</b></b></b></b>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

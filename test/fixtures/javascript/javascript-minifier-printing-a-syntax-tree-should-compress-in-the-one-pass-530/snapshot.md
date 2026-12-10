@@ -85,6 +85,19 @@ Program[0,103] sourceType="module"
             argument: Identifier[101,102] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = !!(b && c);
+a = !!(!b && c + d);
+a = !!(!b && !c && d);
+x = !!(!b && c).y;
+if (!!(!b && c)) f();
+!!(!b && c);
+a = !(!b && c);
+a = -(1 && -b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

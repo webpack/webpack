@@ -25,3 +25,12 @@ Stylesheet[0,27]
       prelude[9]: Ident[20,22] value="gh"
       prelude[10]: Whitespace[22,23] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.ab {
+&:hover > .ef.gh {
+}
+}
+```

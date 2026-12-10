@@ -21,3 +21,10 @@ Stylesheet[0,28]
       value: Ident[21,24] value="bat"
     prelude[9]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+foo bar baz quux:not(bat) {
+}
+```

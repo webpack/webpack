@@ -28,6 +28,15 @@ Program[0,62] sourceType="module"
           expression: Identifier[60,61] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) {
+if (b) c;
+} else d;
+if (a) for (;;) if (b) c; else d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

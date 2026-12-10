@@ -22,6 +22,15 @@ Stylesheet[0,9]
 error[9,9]:eof-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+}b {
+c: "d";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

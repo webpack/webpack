@@ -22,6 +22,19 @@ Program[0,50] sourceType="module"
         cases[1]: SwitchCase[40,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+switch (a) {
+case 1:
+b();
+break;
+default:
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

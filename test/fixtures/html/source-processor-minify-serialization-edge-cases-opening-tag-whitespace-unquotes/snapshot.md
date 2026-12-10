@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,16]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<p data-x=\"a\u000bb\">t</p>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -29,7 +29,7 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[18,21]:unexpected-start-tag-implies-table-voodoo warning[31,37]:unexpected-start-tag-implies-table-voodoo warning[45,52]:adoption-agency-1.2 warning[52,58]:end-tag-too-early warning[59,59]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <div><nobr><table><b><colgroup><nobr></table></nobr></div>y

@@ -22,6 +22,14 @@ Stylesheet[0,31]
         value[6]: Whitespace[26,27] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: calc(1px + 2/**/-);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

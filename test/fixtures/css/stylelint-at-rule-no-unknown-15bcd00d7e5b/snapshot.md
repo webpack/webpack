@@ -25,6 +25,17 @@ Stylesheet[0,53]
         value: Ident[44,48] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+color: red;
+@nest .parent & {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

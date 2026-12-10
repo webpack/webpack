@@ -21,6 +21,12 @@ Document[0,0]
 warning[36,51]:unexpected-doctype warning[51,52]:unexpected-char-after-frameset warning[53,56]:unexpected-start-tag-after-frameset
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><frameset></frameset> 
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

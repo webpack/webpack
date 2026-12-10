@@ -19,6 +19,14 @@ Stylesheet[0,31]
       value[4]: Ident[24,28] value="AUTO"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-column: AUTO / AUTO;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

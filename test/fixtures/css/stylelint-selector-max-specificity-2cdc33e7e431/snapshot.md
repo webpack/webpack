@@ -19,3 +19,10 @@ Stylesheet[0,58]
     prelude[6]: Ident[35,55] value="navigation__sub-list"
     prelude[7]: Whitespace[55,56] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.navigation__item:nth-of-type(4n) .navigation__sub-list {
+}
+```

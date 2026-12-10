@@ -23,3 +23,10 @@ Stylesheet[0,56]
       value[2]: String[45,52] value="value" value[46,51]
     prelude[3]: Whitespace[53,54] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[type="text"][name="message"][data-attribute="value"] {
+}
+```

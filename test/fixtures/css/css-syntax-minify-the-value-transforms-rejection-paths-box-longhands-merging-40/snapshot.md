@@ -18,6 +18,15 @@ Stylesheet[0,60]
       value: Ident[52,59] value="ease-in"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: opacity .2s;
+transition-timing-function: ease-in;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

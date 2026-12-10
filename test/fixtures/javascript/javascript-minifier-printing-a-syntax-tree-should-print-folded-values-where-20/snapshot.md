@@ -29,6 +29,15 @@ Program[0,71] sourceType="module"
             arguments[1]: Identifier[67,68] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f() {
+const c = (n, U) => g(n, U);
+return c("file", h);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

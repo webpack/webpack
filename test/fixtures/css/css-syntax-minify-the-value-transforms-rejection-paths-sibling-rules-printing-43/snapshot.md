@@ -22,6 +22,19 @@ Stylesheet[0,21]
         value: Number[18,19] value=0 integer value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+.x {
+top: 0;
+}
+.y {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +45,10 @@ a{.x,.y{top:0}}
 
 ```
 a .x,a .y{top:0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+a{.x,.y{top:0}}
 ```

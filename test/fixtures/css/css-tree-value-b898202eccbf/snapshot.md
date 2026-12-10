@@ -14,6 +14,14 @@ Stylesheet[0,11]
       value: String[4,10] value="test" value[5,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: "test";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

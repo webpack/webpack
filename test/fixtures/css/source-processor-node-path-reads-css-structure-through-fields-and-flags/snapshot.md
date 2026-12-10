@@ -33,6 +33,21 @@ Stylesheet[0,93]
         value: Number[89,90] value=1 integer value[89,90]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import "a.css";@media screen {
+a {
+color: red !important;
+width: 1px;
+}
+b {
+}
+}c {
+d: f(1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

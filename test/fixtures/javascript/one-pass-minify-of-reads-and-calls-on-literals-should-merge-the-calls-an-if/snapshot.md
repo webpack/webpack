@@ -90,6 +90,31 @@ Program[0,261] sourceType="module"
       arguments[3]: Identifier[258,259] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return [ a ];
+}
+function r(x) {
+if (x) return f(1); else return f(2);
+}
+function t(x) {
+if (x) {
+throw f(1);
+} else {
+throw f(2);
+}
+}
+function n(x) {
+if (!x) return new f(1); else return new f(2);
+}
+function c(x, y) {
+if (x) return 0; else if (y) return f(1, y); else return f(2, y);
+}
+g(r, t, n, c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

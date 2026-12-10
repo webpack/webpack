@@ -16,3 +16,10 @@ Stylesheet[0,17]
       value[3]: Ident[7,12] value="https"
     prelude[1]: Whitespace[13,14] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[href^=https] {
+}
+```

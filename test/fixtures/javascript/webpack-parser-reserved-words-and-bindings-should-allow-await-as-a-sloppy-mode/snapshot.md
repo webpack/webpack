@@ -16,7 +16,7 @@ Program[0,21] sourceType="script"
     expression: Identifier[15,20] name="await"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use keyword 'await' outside an async function (1:4)

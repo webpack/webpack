@@ -12,7 +12,7 @@ Program[0,4] sourceType="module"
     expression: Literal[0,3] raw="/p/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /p/;

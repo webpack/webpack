@@ -16,7 +16,7 @@ Program[0,33] sourceType="module"
       arguments: Literal[12,32] value="any non esm syntax" raw="'any non esm syntax'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 console.log("any non esm syntax");

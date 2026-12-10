@@ -15,6 +15,14 @@ Stylesheet[0,14]
         value: Dimension[9,12] name="px" value=4 integer name[10,12] value[9,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: sqrt(4px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

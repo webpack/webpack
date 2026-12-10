@@ -26,6 +26,17 @@ Program[0,70] sourceType="module"
               property: Identifier[59,62] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+static foo() {}
+static {
+this.bar = this.foo;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

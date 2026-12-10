@@ -18,6 +18,12 @@ Document[0,36]
 warning[0,0]:unexpected-null-character
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<r>&#0;&#xD800;&#x1F600;&#12;a\u0000b</r>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

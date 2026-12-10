@@ -15,6 +15,14 @@ Stylesheet[0,42]
         value: String[17,40] value="data:text/plain,a%2Cb" value[18,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url("data:text/plain,a%2Cb");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

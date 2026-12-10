@@ -19,14 +19,14 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<body></body></html>
-```
-
 ## parses {"options":{"fragmentContext":"html"}}: errors
 
 ```
 warning[13,20]:unexpected-end-tag-after-body-innerhtml
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<body></body></html>
 ```

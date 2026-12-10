@@ -28,7 +28,25 @@ Stylesheet[0,56]
         value: Ident[50,54] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+margin: 0 0 0-15px;
+padding: 0;
+list-style: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{margin:0 0 0-15px;padding:0;list-style:none}}

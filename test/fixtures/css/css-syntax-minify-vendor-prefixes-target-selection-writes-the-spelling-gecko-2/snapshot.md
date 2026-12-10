@@ -16,7 +16,22 @@ Stylesheet[0,51]
       value: Ident[46,50] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-moz-text-size-adjust: none;
+text-size-adjust: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{-moz-text-size-adjust:none;text-size-adjust:none}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 130"]}}: code
 
 ```
 a{-moz-text-size-adjust:none;text-size-adjust:none}

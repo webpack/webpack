@@ -22,6 +22,16 @@ Stylesheet[0,108]
         value: String[70,106] value="data:image/svg+xml,<svg><g/></svg>" value[71,105]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url("data:image/svg+xml,<svg></svg>");
+}.b {
+background: url("data:image/svg+xml,<svg><g/></svg>");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

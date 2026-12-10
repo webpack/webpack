@@ -16,6 +16,14 @@ Stylesheet[0,14]
       value: Ident[12,13] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#Id.Class {
+a: b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

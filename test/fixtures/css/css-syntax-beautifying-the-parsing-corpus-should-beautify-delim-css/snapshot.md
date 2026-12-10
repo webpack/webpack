@@ -46,12 +46,6 @@ Stylesheet[0,108]
       value: Delim[104,105] value="@"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-.foo{color:#}.foo{color:+}.foo{color:-}.foo{color:<}.foo{color:>}.foo{color:@}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -68,4 +62,10 @@ color: >;
 }.foo {
 color: @;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.foo{color:#}.foo{color:+}.foo{color:-}.foo{color:<}.foo{color:>}.foo{color:@}
 ```

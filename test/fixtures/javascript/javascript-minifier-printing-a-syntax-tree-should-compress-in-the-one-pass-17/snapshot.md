@@ -28,6 +28,17 @@ Program[0,66] sourceType="module"
       arguments: Identifier[56,65] name="undefined"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+const b = 2;
+var u = 1;
+return void 0;
+}
+f(undefined);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,13 @@ Program[0,96] sourceType="module"
         body: BlockStatement[92,94]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let data;
+const c = data => {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

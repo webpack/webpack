@@ -22,7 +22,27 @@ Stylesheet[0,54]
         value: Ident[51,52] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer x {
+a {
+b: c;
+}
+}/*! banner */@lax {
+a {
+b: c;
+}
+}/*! banner */
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer x{a{b:c}}/*! banner */@lax{a{b:c}}/*! banner */
+```
+
+## prints {"environment":{"browsers":["chrome 40"]},"mode":"minify"}: code
 
 ```
 @layer x{a{b:c}}/*! banner */@lax{a{b:c}}/*! banner */

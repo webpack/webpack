@@ -16,6 +16,14 @@ Program[0,27] sourceType="module"
         expression: Literal[22,25] value="x" raw="'x'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+;"x";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

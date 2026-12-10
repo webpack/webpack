@@ -18,3 +18,10 @@ Stylesheet[0,40]
       value[4]: Whitespace[22,23] value=" "
     prelude[2]: Whitespace[37,38] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: 0px /* comment */) {
+}
+```

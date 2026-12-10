@@ -36,6 +36,14 @@ Program[0,127] sourceType="module"
               arguments: Identifier[123,124] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function b(r) {
+return [ new RegExp(10n), new RegExp(-10n), new RegExp(`x`), new RegExp, new RegExp(/a/), new RegExp(r) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

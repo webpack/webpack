@@ -23,6 +23,16 @@ Program[0,81] sourceType="module"
         body: EmptyStatement[77,78]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export * from "a";
+import b from "c";
+async function d() {
+for await (e of f) ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

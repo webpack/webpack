@@ -24,6 +24,14 @@ Program[0,81] sourceType="module"
         arguments[1]: Identifier[76,79] name="abc"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!function(xyz) {
+xyz("test");
+}.call(fgh, abc);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

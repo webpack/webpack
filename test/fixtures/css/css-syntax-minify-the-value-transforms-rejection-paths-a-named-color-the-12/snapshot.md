@@ -14,6 +14,14 @@ Stylesheet[0,18]
       value: Ident[12,17] value="white"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-area: white;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

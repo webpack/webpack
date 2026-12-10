@@ -35,6 +35,14 @@ Program[0,106] sourceType="module"
             right: Literal[101,104] value="u" raw="\"u\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return [ typeof a == "undefined", "undefined" !== typeof a.b, typeof g() != "undefined", typeof c > "u" ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -30,6 +30,19 @@ Program[0,77] sourceType="module"
         value: Literal[73,74] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+#ahri=1;
+get v() {
+return this.#ahri;
+}
+#b=2;
+#café=3;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

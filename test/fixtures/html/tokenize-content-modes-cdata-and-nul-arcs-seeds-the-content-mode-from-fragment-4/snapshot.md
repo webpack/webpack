@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<b>x</b>
-```
-
 ## parses {"entry":"tokenize","options":{"fragmentContext":"plaintext"}}: tokens
 
 ```
 text[0,8] end=8
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<b>x</b>
 ```

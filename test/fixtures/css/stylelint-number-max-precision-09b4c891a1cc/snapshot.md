@@ -15,6 +15,14 @@ Stylesheet[0,20]
       value: Percentage[13,17] value=3.1 value[13,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+my-prop: 3.1%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

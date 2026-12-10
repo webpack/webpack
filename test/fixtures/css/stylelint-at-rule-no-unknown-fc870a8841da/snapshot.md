@@ -17,6 +17,12 @@ Stylesheet[0,29]
       value[3]: Dimension[23,28] name="px" value=700 integer name[26,28] value[23,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container (min-width: 700px);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

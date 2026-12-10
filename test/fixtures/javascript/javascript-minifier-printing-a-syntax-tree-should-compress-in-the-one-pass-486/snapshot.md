@@ -40,6 +40,20 @@ Program[0,70] sourceType="module"
               arguments[1]: Identifier[66,67] name="q"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+if (x) {
+let a = f(), b = g();
+} else h();
+for (;;) {
+let q = f();
+g(q, q);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

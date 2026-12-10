@@ -17,6 +17,16 @@ Stylesheet[0,27]
         value: Ident[21,25] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports screen {
+a {
+b: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

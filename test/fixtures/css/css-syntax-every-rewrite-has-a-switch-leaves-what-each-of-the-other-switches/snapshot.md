@@ -21,6 +21,16 @@ Stylesheet[0,44]
       value: Hash[39,43] value="333" name[40,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@charset "utf-8";a {
+}b {
+color: #fff;
+color: #333;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +41,10 @@ b{color:#333}
 
 ```
 @charset "utf-8";a{}b{color:#fff;color:#333}
+```
+
+## prints {"mode":"minify","transforms":{}}: code
+
+```
+b{color:#333}
 ```

@@ -18,6 +18,14 @@ Stylesheet[0,60]
       value[3]: Ident[46,57] value="inline-size"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-property: margin-inline-start, inline-size;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

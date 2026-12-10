@@ -17,3 +17,10 @@ Stylesheet[0,22]
       value[3]: String[10,17] value="en-us" value[11,16]
     prelude[2]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+div[lang~="en-us"] {
+}
+```

@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[38,38]:eof-in-frameset
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <frameset><noframes><frame></noframes></frameset>

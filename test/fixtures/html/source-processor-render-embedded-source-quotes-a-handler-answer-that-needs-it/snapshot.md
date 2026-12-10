@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,37]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<button onclick="f( &quot;a&quot; )">x</button>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,4 +44,10 @@ warning[0,37]:expected-doctype-but-got-start-tag
 
 ```
 javascript/event-handler:"f( \"a\" )"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<button onclick='f( "a" )'>x</button>
 ```

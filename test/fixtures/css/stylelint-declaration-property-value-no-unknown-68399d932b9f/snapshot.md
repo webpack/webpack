@@ -14,6 +14,14 @@ Stylesheet[0,22]
       value: Dimension[16,19] name="cm" value=1 integer name[17,19] value[16,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page {
+margin: 1cm;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

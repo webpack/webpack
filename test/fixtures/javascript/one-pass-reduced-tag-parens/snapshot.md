@@ -76,6 +76,30 @@ Program[0,364] sourceType="module"
           property: Literal[357,358] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var checks = function() {
+function object() {
+return () => ({}`x`);
+}
+function added() {
+return () => ({}`x`);
+}
+function member() {
+return () => ({}.key);
+}
+return [ function() {
+return object()();
+}, function() {
+return 1 + added()();
+}, function() {
+return member()();
+} ];
+}();
+console.log(checks.length, checks[2]());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,6 +25,14 @@ Stylesheet[0,50]
           value: Ident[39,46] value="--alpha"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: oklch(56.29% 19.86 10 / var(--alpha));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

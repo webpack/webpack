@@ -22,6 +22,12 @@ Document[0,0]
 warning[21,25]:unexpected-end-tag warning[25,29]:adoption-agency-1.2
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><p><b></b></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

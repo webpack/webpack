@@ -18,3 +18,10 @@ Stylesheet[0,30]
         value[2]: String[16,24] value="submit" value[17,23]
     prelude[3]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input:not([type='submit']) {
+}
+```

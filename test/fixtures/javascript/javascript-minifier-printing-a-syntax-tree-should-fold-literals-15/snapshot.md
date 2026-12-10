@@ -53,6 +53,13 @@ Program[0,86] sourceType="module"
           alternate: Literal[83,84] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ ([] ? 1 : 0) || 2, (1 ? 1 : 0) || 2, (1 ? "a" : 0).length, [ f() ] ? 1 : 0, `${[] ? "a" : "b"}` ];
+y = typeof (1 ? a : 0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

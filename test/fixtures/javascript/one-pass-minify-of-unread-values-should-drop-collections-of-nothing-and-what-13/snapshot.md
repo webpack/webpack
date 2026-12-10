@@ -18,7 +18,19 @@ Program[0,23] sourceType="module"
             callee: Identifier[18,19] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = f([ g() ]);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+x=f([g()]);
+```
+
+## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
 
 ```
 x=f([g()]);

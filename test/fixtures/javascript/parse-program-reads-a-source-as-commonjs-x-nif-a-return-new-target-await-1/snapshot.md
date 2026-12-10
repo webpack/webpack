@@ -16,12 +16,6 @@ undefined
 error[11,17]:illegal-return
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: 'return' outside of function (2:7)
-```
-
 ## parses {"options":{"sourceType":"commonjs"}}: tree
 
 ```
@@ -36,4 +30,10 @@ Program[0,39] sourceType="script"
     expression: AssignmentExpression[30,39] operator="="
       left: Identifier[30,35] name="await"
       right: Literal[38,39] value=1 raw="1"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: 'return' outside of function (2:7)
 ```

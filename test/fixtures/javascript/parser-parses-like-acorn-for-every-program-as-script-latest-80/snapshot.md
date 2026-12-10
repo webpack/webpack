@@ -16,7 +16,7 @@ undefined
 error[9,11]:optional-chaining-no-new
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Optional chaining cannot appear in the callee of new expressions (1:9)

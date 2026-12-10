@@ -19,7 +19,19 @@ Program[0,35] sourceType="module"
         arguments[1]: Literal[29,32] value="c" raw="\"c\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "abcde".replaceAll("bcd", "c");
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+x="abcde".replaceAll("bcd","c");
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 x="abcde".replaceAll("bcd","c");

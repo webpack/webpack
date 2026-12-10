@@ -43,7 +43,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[13,21]:unexpected-start-tag-implies-table-voodoo warning[21,29]:unexpected-start-tag-implies-table-voodoo warning[48,54]:unexpected-start-tag-implies-table-voodoo warning[54,55]:unexpected-character-implies-table-voodoo warning[55,62]:unexpected-start-tag-implies-end-tag warning[80,84]:unexpected-end-tag warning[88,95]:adoption-agency-1.3 warning[101,105]:adoption-agency-1.3 warning[163,163]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <TABLE>

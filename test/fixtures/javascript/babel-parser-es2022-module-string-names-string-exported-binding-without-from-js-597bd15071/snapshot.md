@@ -16,7 +16,7 @@ undefined
 error[9,22]:export-binding-is-string
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: A string literal cannot be used as an exported binding without `from`. (1:9)

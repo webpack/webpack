@@ -21,6 +21,17 @@ Stylesheet[0,131]
       value: Ident[119,128] value="underline"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration-color: purple;
+text-decoration-thickness: 1px;
+text-decoration-style: solid;
+text-decoration-line: underline;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

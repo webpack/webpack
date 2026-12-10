@@ -25,7 +25,23 @@ Stylesheet[0,50]
             value[4]: Percentage[44,46] value=0 integer value[44,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+transform: translateX(calc(1rem - 0%));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{transform:translate(1rem)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{transform:translate(1rem)}}

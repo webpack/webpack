@@ -28,6 +28,14 @@ Stylesheet[0,51]
       value[6]: Ident[43,48] value="black"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: #fff1a1, rgb(250, 250, 0), black;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

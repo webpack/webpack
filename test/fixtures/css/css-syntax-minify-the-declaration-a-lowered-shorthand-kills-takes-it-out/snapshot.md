@@ -18,6 +18,15 @@ Stylesheet[0,60]
       value[2]: Ident[53,59] value="dotted"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: overline;
+text-decoration: underline dotted;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -40,4 +49,10 @@ a{text-decoration:overline;text-decoration:underline;text-decoration-style:dotte
 
 ```
 a{text-decoration:underline;text-decoration-style:dotted}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 15"]},"transforms":{"lowerUnsupported":false}}: code
+
+```
+a{text-decoration:overline;text-decoration:underline dotted}
 ```

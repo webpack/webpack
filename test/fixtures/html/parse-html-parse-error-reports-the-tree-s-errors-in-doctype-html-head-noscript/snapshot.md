@@ -22,6 +22,12 @@ Document[0,0]
 warning[31,46]:unexpected-doctype warning[46,52]:unexpected-start-tag warning[52,56]:unexpected-end-tag warning[56,57]:char-in-head-noscript
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><head><noscript><!DOCTYPE html><head></x>x</noscript></head>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

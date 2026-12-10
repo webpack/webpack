@@ -31,6 +31,14 @@ Stylesheet[0,60]
       value[10]: Ident[55,59] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: all .3s cubic-bezier(.4,0,.2,1),color .2s ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

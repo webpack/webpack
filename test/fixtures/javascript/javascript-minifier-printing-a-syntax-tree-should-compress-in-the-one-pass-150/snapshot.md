@@ -111,6 +111,20 @@ Program[0,299] sourceType="module"
                 argument: Identifier[292,293] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b, o) {
+(() => o.x = b)();
+(() => ({a: g()}))();
+g((() => a + b)());
+new G((() => a - b)());
+o.y = (() => a * b)();
+o[(() => a + b)()] = 1;
+return [ `${(() => a + b)()}`, ...(() => [ a ])(), {p: (() => a + b)(), [(() => a | b)()]: 1}, (() => "s")(), (() => `t${a}`)(), (() => -a)() ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

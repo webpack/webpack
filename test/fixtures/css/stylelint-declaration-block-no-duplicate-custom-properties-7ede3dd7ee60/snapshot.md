@@ -19,6 +19,14 @@ Stylesheet[0,54]
         value[3]: Ident[34,51] value="--custom-property"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: var(--custom-property, --custom-property);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

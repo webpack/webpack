@@ -34,6 +34,17 @@ Program[0,79] sourceType="module"
             arguments[1]: Literal[75,76] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+function g(a, b) {
+return a;
+}
+return [ g(1, x => y => 2), g(3, 4) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

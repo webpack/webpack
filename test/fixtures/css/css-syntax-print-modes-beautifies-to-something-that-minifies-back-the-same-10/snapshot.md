@@ -21,6 +21,14 @@ Stylesheet[0,48]
     prelude[1]: Url[37,47] value="x.css" value[41,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+transition: all 500ms;
+}@import url(x.css);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,3 +21,10 @@ Stylesheet[0,18]
     prelude[9]: Ident[13,15] value="gh"
     prelude[10]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.ab.cd, .ef.gh {
+}
+```

@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[22,28]:unexpected-end-tag warning[22,28]:unexpected-end-tag warning[29,29]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <math><annotation-xml>x</annotation-xml></math>

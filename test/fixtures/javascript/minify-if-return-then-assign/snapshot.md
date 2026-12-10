@@ -21,6 +21,16 @@ Program[0,41] sourceType="module"
       body[2]: ReturnStatement[31,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+if (x) return;
+x = 3;
+return;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

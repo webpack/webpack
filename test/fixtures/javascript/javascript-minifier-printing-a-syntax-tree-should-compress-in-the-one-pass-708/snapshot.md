@@ -24,6 +24,18 @@ Program[0,47] sourceType="module"
               callee: Identifier[41,43] name="zz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+for (;;) {
+if (xx) continue;
+yy();
+zz();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

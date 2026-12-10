@@ -24,7 +24,19 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<style>a { color : red }</style><p style='a : b'>x</p>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<style>a { color : red }</style><p style='a : b'>x
+```
+
+## prints {"mode":"minify","embeddedAnswers":{"fixture":"noAnswer"}}: code
 
 ```
 <style>a { color : red }</style><p style='a : b'>x

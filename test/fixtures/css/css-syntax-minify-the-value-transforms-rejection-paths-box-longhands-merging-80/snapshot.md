@@ -21,6 +21,14 @@ Stylesheet[0,43]
       value: Ident[39,42] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:has(> :-ms-input-placeholder) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

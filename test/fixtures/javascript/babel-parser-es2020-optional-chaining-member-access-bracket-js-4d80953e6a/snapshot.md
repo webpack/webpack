@@ -48,6 +48,17 @@ Program[0,97] sourceType="module"
         property: Literal[92,96] value=true raw="true"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+obj?.[expr];
+obj?.[expr]?.[other];
+obj?.[true];
+obj?.[true]?.[true];
+obj.a?.[expr];
+obj.a?.[true];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

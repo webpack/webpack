@@ -21,6 +21,15 @@ Stylesheet[0,35]
         value[4]: Number[30,33] value=-30 integer value[30,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #eee;
+color: lab(50% 40 -30);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

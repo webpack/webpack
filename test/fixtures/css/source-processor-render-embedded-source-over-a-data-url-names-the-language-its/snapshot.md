@@ -16,6 +16,14 @@ Stylesheet[0,48]
         value: String[18,46] value="data:text/css,a{color:red}" value[19,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url("data:text/css,a{color:red}");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -26,4 +34,16 @@ Stylesheet[0,48]
 
 ```
 css:"a{color:red}"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+.a{background:url(data:text/css,a{color:red})}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+.a{background:url(data:text/css,a{color:red})}
 ```

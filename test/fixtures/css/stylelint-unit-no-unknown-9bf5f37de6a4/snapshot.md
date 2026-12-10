@@ -35,6 +35,14 @@ Stylesheet[0,100]
           value[4]: Dimension[91,95] name="x" value=0.5 name[94,95] value[91,94]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: image-set(url('first.png') calc(1x * 1), url('second.png') calc(1x + 0.5x));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

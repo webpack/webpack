@@ -21,7 +21,7 @@ Document[0,0]
 warning[6,7]:unexpected-character-in-attribute-name warning[0,11]:expected-doctype-but-got-start-tag warning[11,11]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a foo"bar></a>

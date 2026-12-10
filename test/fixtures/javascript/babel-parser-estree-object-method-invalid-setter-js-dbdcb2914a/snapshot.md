@@ -22,7 +22,7 @@ Program[0,16] sourceType="module"
 warning[8,9]:bad-setter-arity
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: setter should have exactly one param (1:8)

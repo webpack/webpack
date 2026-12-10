@@ -18,7 +18,7 @@ Program[0,26] sourceType="module"
         property: Identifier[19,23] name="meta"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 console.log(import.meta);

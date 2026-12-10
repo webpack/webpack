@@ -25,6 +25,15 @@ Program[0,52] sourceType="module"
               argument: Identifier[47,48] name="m"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const f = l => {
+var m = 42 + l;
+return m;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

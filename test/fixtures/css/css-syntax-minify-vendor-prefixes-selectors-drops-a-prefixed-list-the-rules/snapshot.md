@@ -40,6 +40,18 @@ Stylesheet[0,105]
       value: Hash[100,104] value="00f" name[101,104]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a::-moz-placeholder,.b::-moz-placeholder {
+opacity: 1;
+}.a::placeholder {
+color: red;
+}.b::placeholder {
+color: #00f;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

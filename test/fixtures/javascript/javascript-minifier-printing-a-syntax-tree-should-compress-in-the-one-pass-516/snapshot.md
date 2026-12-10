@@ -29,6 +29,13 @@ Program[0,37] sourceType="module"
         alternate: Literal[36,37] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a && (b && c);
+x = (a | b) !== 0 ? 1 : 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

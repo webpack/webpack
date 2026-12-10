@@ -22,7 +22,25 @@ Stylesheet[0,18]
       value: Ident[16,17] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: c;
+}a {
+b: 1;
+}a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{b:1}a{b:c}
+```
+
+## prints {"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
 a{b:1}a{b:c}

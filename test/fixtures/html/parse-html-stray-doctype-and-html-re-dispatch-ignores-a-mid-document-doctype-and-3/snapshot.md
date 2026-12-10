@@ -20,7 +20,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[16,31]:unexpected-doctype
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <head><noscript><!DOCTYPE html></noscript></head>

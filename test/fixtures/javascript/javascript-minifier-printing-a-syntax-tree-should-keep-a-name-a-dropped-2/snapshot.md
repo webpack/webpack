@@ -25,6 +25,16 @@ Program[0,51] sourceType="module"
       exported: Identifier[47,48] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 5;
+function reset() {
+a = 6;
+}
+export { a };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

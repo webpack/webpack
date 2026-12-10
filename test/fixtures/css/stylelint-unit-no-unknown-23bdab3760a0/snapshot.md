@@ -28,6 +28,14 @@ Stylesheet[0,84]
         value[12]: Dimension[79,81] name="x" value=3 integer name[80,81] value[79,80]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: image-set('img-1x.jpg' 1x, 'img-2x.jpg' 2x, 'img-3x.jpg' 3x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

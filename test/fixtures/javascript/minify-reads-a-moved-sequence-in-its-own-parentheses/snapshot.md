@@ -92,6 +92,29 @@ Program[0,544] sourceType="module"
           arguments: Literal[535,539] value="-1" raw="\"-1\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function read() {
+console.log("read");
+return 0;
+}
+function looped() {
+for (var a = read(), b = !a; ;) return b;
+}
+function sum(x, y) {
+void 0;
+return x + y;
+}
+function summed(x, y) {
+var a = sum(x, y);
+var b = !a;
+console.log("summed");
+return b;
+}
+console.log(looped(), summed(JSON.parse("1"), JSON.parse("-1")));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

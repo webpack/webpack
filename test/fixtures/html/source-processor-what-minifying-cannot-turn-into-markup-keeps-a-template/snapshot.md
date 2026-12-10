@@ -20,6 +20,12 @@ Document[0,0]
         childNodes: Text[85,86] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><p>&lt;%= a %&gt;</p><a title="&lt;%= b %&gt;" rel="&lt;?php c ?&gt;">x</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

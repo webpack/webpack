@@ -16,6 +16,14 @@ Stylesheet[0,19]
       prelude[1]: Ident[11,16] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@apply --foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

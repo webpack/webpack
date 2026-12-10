@@ -15,6 +15,14 @@ Stylesheet[0,39]
       value: Ident[25,36] value="INLINE-SIZE"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+TRANSITION-PROPERTY: INLINE-SIZE;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

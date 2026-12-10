@@ -16,6 +16,12 @@ Program[0,6] sourceType="module"
         right: Identifier[4,5] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = 2 * y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

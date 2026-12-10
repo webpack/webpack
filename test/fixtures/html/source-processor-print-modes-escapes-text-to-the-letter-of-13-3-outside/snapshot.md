@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[27,32]:control-character-reference
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<p>a & b < c > d &#13; e
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <p>a &amp; b &lt; c &gt; d &#13; e</p>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<p>a & b < c > d &#13; e
 ```

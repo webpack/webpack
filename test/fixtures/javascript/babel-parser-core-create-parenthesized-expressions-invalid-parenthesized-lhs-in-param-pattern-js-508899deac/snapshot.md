@@ -66,7 +66,7 @@ Program[0,147] sourceType="module"
 warning[1,2]:invalid-parenthesized-assignment warning[19,20]:invalid-parenthesized-assignment warning[44,45]:invalid-parenthesized-assignment warning[70,71]:invalid-parenthesized-assignment warning[96,97]:invalid-parenthesized-assignment warning[130,131]:invalid-parenthesized-assignment
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Parenthesized pattern (1:1)

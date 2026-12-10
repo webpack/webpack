@@ -19,6 +19,14 @@ Stylesheet[0,29]
         value[3]: Dimension[21,25] name="px" value=20 integer name[23,25] value[21,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: max(10px, 20px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

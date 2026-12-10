@@ -18,6 +18,14 @@ Stylesheet[0,10]
       value[4]: Number[8,9] value=1 integer value[8,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: +n+ 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

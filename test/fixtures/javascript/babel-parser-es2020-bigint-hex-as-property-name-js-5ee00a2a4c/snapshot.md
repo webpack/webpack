@@ -15,6 +15,12 @@ Program[0,20] sourceType="module"
         value: Literal[14,15] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({12513210: 0});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

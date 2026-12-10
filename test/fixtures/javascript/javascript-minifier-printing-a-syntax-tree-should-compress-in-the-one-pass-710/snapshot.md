@@ -32,6 +32,15 @@ Program[0,56] sourceType="module"
                 arguments[1]: Identifier[51,52] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!function() {
+let r = (console.log(1), 1);
+console.log(r, r);
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -75,6 +75,33 @@ Program[0,384] sourceType="module"
         arguments: Literal[379,380] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 1, b = 2;
+switch (a) {
+case a:
+var b;
+break;
+case b:
+break;
+}
+console.log(a, b);
+function inner(x) {
+var y = x;
+log();
+switch (x) {
+case 1:
+var y;
+}
+return y;
+}
+function log() {
+console.log("log");
+}
+console.log(inner(1), inner(2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,7 +22,25 @@ Stylesheet[0,74]
       value: Dimension[70,73] name="px" value=1 integer name[71,73] value[70,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: 1px;
+--x: 1;
+margin-right: 1px;
+margin-bottom: 1px;
+margin-left: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:1;margin:1px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{--x:1;margin:1px}

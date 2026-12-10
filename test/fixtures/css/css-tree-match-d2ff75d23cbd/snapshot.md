@@ -14,6 +14,14 @@ Stylesheet[0,8]
       value: Dimension[4,7] name="N" value=-2 integer name[6,7] value[4,6]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: -2N;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

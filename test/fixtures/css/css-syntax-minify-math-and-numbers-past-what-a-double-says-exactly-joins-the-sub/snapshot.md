@@ -21,6 +21,19 @@ Stylesheet[0,36]
         value: Number[33,34] value=1 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-feature-values F {
+x {
+a: 1;
+}
+y {
+a: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

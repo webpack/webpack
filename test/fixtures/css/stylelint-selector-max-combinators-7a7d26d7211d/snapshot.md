@@ -25,3 +25,12 @@ Stylesheet[0,29]
       prelude[10]: Ident[20,24] value="quux"
       prelude[11]: Whitespace[24,25] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+foo {
+bar > & baz ~ quux {
+}
+}
+```

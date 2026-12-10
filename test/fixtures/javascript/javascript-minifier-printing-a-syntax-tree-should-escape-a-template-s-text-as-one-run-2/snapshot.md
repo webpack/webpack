@@ -31,7 +31,7 @@ Program[0,84] sourceType="module"
         expressions[4]: Literal[74,79] value="{z}" raw="\"{z}\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 console.log(`${globalThis.name} has $${"{x}"} and ${`a$`}{y} and ${`b$`}${"{z}"}`);

@@ -24,6 +24,53 @@ lue=0 raw="0"
       init: Literal[350,351] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const early = 1;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+void 0;
+const late = 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

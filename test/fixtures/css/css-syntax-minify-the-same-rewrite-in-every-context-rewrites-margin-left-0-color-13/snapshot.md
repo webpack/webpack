@@ -22,7 +22,26 @@ Stylesheet[0,82]
         value: Ident[75,80] value="block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+.a {
+color: red;
+margin-left: 0;
+margin-inline-start: 8px;
+display: block;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@starting-style{.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @starting-style{.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}

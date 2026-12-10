@@ -19,7 +19,22 @@ Program[0,26] sourceType="module"
               callee: Identifier[19,20] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+"use strict";
+g();
+})();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(()=>{"use strict";g()})();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
 (()=>{"use strict";g()})();

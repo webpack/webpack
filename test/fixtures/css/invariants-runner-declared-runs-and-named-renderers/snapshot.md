@@ -15,6 +15,14 @@ Stylesheet[0,66]
         value: String[17,58] value="data:image/svg+xml,<svg ><g ></g></svg>" value[18,57]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url("data:image/svg+xml,<svg ><g ></g></svg>");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -117,4 +125,10 @@ RightCurlyBracket[65,66] value="}"
 
 ```
 warning[65,66]:unexpected-right-curly-bracket
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+a{background:url("data:image/svg+xml,<svg ><g ></g></svg>")}
 ```

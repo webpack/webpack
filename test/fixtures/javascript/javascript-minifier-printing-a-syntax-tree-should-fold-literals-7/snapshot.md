@@ -34,6 +34,13 @@ Program[0,48] sourceType="module"
         expressions: Literal[42,45] raw="/g/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = `${/a/} ${1 ? /c/ : /d/} ${a ? /e/ : /f/}`;
+y = `${/g/}`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -35,6 +35,18 @@ Program[0,95] sourceType="module"
                       right: Identifier[86,87] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+result = function() {
+try {
+throw [ 1, 2 ];
+} catch ({length: n, 0: z}) {
+return n + z;
+}
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

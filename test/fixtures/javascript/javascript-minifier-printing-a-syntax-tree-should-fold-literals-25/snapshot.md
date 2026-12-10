@@ -21,6 +21,12 @@ Program[0,22] sourceType="module"
         arguments[1]: Identifier[19,20] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "a".concat([ 1, 2 ], b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,7 @@ undefined
 warning[1,2]:invalid-parenthesized-assignment error[11,15]:strict-with
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Parenthesized pattern (1:1)

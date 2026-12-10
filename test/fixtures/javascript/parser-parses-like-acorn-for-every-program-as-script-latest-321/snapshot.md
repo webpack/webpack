@@ -22,6 +22,16 @@ Program[0,53] sourceType="module"
                   callee: Super[42,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+constructor() {
+() => super();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

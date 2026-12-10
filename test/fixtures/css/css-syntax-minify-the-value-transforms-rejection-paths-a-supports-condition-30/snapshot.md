@@ -15,7 +15,7 @@ Stylesheet[0,25]
     prelude[3]: Ident[19,24] value="layer"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(a.css) layer;

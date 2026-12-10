@@ -24,6 +24,16 @@ Stylesheet[0,129]
 warning[75,76]:newline-in-string warning[80,81]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+content: "horse 
+ "; }
+;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

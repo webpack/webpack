@@ -47,6 +47,15 @@ Program[0,100] sourceType="module"
           arguments: Literal[97,98] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ Array.of("a", "b"), Array.of(), Array.of(...a, 1), Array?.of(1) ];
+function f(Array) {
+return Array.of(1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

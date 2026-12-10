@@ -23,6 +23,17 @@ Program[0,71] sourceType="module"
               argument: Literal[68,69] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+static ["constructor"]() {}
+static get ["constructor"]() {
+return 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

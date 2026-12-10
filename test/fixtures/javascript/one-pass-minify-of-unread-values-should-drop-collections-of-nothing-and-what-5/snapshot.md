@@ -19,6 +19,12 @@ Program[0,29] sourceType="module"
           callee: Identifier[25,26] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Boolean(obj), new Boolean(f());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,3 +18,10 @@ Stylesheet[0,30]
         value[1]: Number[23,25] value=1 integer value[23,25]
     prelude[3]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input:not(:nth-child(2n+1)) {
+}
+```

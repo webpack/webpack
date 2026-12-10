@@ -17,6 +17,12 @@ Document[0,0]
         attributes: Attribute[39,63] name="title" value="</textarea><img>" name[39,44] value[46,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><textarea></textarea><p title="</textarea><img>"></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

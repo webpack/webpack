@@ -22,6 +22,15 @@ Stylesheet[0,64]
       value[4]: String[56,63] value="x\",y" value[57,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: -webkit-a,"x\",y";
+font-family: a,-webkit-a,"x\",y";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

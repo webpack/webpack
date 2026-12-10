@@ -16,6 +16,14 @@ Stylesheet[0,16]
       value[2]: Ident[6,15] value="FF00-FF10"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: U+FF00-FF10;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

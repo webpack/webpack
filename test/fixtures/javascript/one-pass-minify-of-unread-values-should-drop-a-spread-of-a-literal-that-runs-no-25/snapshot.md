@@ -18,6 +18,12 @@ Program[0,16] sourceType="module"
           elements: Identifier[13,14] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Math.sin(...[ a ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

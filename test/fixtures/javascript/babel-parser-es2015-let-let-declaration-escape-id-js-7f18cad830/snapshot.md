@@ -13,7 +13,7 @@ Program[0,41] sourceType="module"
       id: Identifier[4,40] name="ɵResourceLoaderImpl_BaseFactory"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 let ɵResourceLoaderImpl_BaseFactory;

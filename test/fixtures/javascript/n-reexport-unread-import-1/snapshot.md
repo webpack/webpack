@@ -62,6 +62,19 @@ Program[0,296] sourceType="module"
       callee: Identifier[291,292] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import foo, { bar } from "somewhere";
+export { bar };
+import { a, b } from "x";
+import { c, d } from "x";
+export { a, a as e, c };
+import { f, g } from "y";
+export { f };
+g();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

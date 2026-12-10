@@ -25,6 +25,14 @@ Stylesheet[0,44]
         value[8]: Number[38,41] value=0.5 value[38,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: hsl(from blue var(--hsl) / 0.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

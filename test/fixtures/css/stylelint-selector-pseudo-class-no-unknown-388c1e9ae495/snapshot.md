@@ -13,7 +13,7 @@ Stylesheet[0,18]
     prelude[1]: String[11,17] value=":foo" value[12,16]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @directive ":foo";

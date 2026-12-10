@@ -14,6 +14,13 @@ Stylesheet[0,28]
     prelude[2]: Whitespace[25,26] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-feature-values #foo {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

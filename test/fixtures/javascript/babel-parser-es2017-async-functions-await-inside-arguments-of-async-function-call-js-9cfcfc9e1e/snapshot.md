@@ -20,6 +20,14 @@ Program[0,45] sourceType="module"
               argument: Literal[40,41] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function fn() {
+async(x = await 2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

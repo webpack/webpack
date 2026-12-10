@@ -19,6 +19,14 @@ Stylesheet[0,29]
         value[4]: Number[24,27] value=1.5 value[24,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: scale3d(1,1,1.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

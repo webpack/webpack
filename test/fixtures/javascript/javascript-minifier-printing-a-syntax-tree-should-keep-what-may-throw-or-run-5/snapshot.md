@@ -30,6 +30,16 @@ Program[0,71] sourceType="module"
               right: Identifier[65,66] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+t(function(undefined, x) {
+undefined == x;
+null == x;
+void 0 == x;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

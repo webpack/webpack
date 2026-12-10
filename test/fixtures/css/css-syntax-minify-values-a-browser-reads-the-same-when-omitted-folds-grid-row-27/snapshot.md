@@ -20,6 +20,15 @@ Stylesheet[0,51]
       value[2]: Number[39,40] value=4 integer value[39,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-row: 1/2 !important;
+grid-column: 3/4 !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

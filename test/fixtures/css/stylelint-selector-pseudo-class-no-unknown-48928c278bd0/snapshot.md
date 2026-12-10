@@ -16,3 +16,10 @@ Stylesheet[0,31]
     prelude[4]: Ident[12,27] value="window-inactive"
     prelude[5]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::selection:window-inactive {
+}
+```

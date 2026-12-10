@@ -42,6 +42,12 @@ Program[0,86] sourceType="module"
       right: Literal[82,83] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({a, a, a = a, [a]: {a}, a: some_call()[a], a: this.a} = 0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

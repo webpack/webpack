@@ -35,6 +35,14 @@ Stylesheet[0,125]
         value[2]: Number[119,120] value=3 integer value[119,120]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: progid:DXImageTransform.Microsoft.Blur(pixelradius=2) progid:DXImageTransform.Microsoft.Wheel(duration=3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

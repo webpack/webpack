@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: String[15,23] value="1.2345" value[16,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+my-string: "1.2345";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

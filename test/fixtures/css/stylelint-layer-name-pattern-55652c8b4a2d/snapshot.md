@@ -19,6 +19,12 @@ Stylesheet[0,33]
       value[3]: Ident[29,32] value="Bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import "foo.css" layer(foo, Bar);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

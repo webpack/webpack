@@ -18,6 +18,14 @@ Stylesheet[0,30]
       value: Ident[24,27] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.foo) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

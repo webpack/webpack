@@ -21,6 +21,14 @@ Whitespace[12,14] value="\r\n"
       value: Ident[27,30] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#one, #two, #three {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

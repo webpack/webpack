@@ -43,6 +43,13 @@ Program[0,73] sourceType="module"
       arguments[3]: Identifier[71,72] name="n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var n = 0;
+console.log(`${1, 2} ${/a/, /b/}`, `a${0, /c/g}`, `a${n++, /d/}`, n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

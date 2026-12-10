@@ -18,6 +18,16 @@ Stylesheet[0,38]
       value: Ident[33,37] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+user-select: none;
+}b {
+user-select: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

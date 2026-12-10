@@ -22,3 +22,10 @@ Stylesheet[0,22]
       value[4]: Ident[15,18] value="div"
     prelude[6]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+p, img:not(a , div) {
+}
+```

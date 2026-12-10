@@ -20,7 +20,23 @@ Stylesheet[0,25]
         value[1]: Ident[22,23] value="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+}b {
+--x: f( g);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red}b{--x:f(g)}
+```
+
+## prints {"mode":"minify","source":"s.css","content":"a{color:red}\nb{--x:f( g)}"}: code
 
 ```
 a{color:red}b{--x:f(g)}

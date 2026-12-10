@@ -27,6 +27,22 @@ Stylesheet[0,78]
           value: Number[73,75] value=0.3 value[73,75]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-webkit-keyframes s {
+to {
+opacity: 1;
+}
+}@media screen {
+@keyframes s {
+to {
+opacity: .3;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -60,6 +60,19 @@ Program[0,82] sourceType="module"
                 callee: Identifier[75,76] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a && void (x(), y());
+a ? void (x(), y()) : b();
+a && !(x = 1);
+a ? !(x = 1, 2) : b();
+a && (() => {
+x();
+y();
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

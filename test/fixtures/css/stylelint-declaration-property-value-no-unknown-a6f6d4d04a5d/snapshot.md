@@ -28,6 +28,19 @@ Stylesheet[0,110]
         value: Ident[101,106] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+syntax: "<color>";
+inherits: false;
+initial-value: red;
+}a {
+--foo: 1px;
+top: var(--foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

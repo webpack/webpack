@@ -28,6 +28,14 @@ Stylesheet[0,47]
       value: Number[43,44] value=0 integer value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a.class#id[type = "value"]::before {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

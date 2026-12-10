@@ -20,7 +20,7 @@ Document[0,0]
 warning[1,2]:unexpected-null-character warning[0,3]:expected-doctype-but-got-chars warning[1,2]:invalid-codepoint
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 ab

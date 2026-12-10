@@ -42,6 +42,22 @@ Program[0,98] sourceType="module"
         callee: Identifier[94,95] name="u"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function c() {
+return 1;
+}
+function p() {
+console.log(c());
+}
+p();
+function u() {
+return 2;
+}
+console.log(u(), u());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

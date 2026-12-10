@@ -102,6 +102,32 @@ Program[0,488] sourceType="module"
         arguments: Literal[483,484] value=8 raw="8"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function regexp(a) {
+if (/foo/) console.log("regexp", a); else console.log("never");
+}
+function array(a) {
+if ([]) return "array" + a;
+return a;
+}
+function object(a) {
+if (!{}) return a;
+return "object" + a;
+}
+function fn(a) {
+if (function() {}) {
+console.log("function", a);
+}
+}
+regexp(1);
+regexp(2);
+fn(3);
+fn(4);
+console.log(array(5), object(6), array(7), object(8));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,6 +28,14 @@ Stylesheet[0,75]
         value[12]: Whitespace[70,72] value="\n\t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: hsl(270 60% 50% / 15%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

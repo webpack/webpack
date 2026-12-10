@@ -53,6 +53,14 @@ Stylesheet[0,125]
                                                                                     value: Function[82,85] name="f" name[82,83]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f(f())))))))))))))))))))))))))))))))))))))));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

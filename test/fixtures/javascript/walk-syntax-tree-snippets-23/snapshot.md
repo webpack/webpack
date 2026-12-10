@@ -29,6 +29,12 @@ Program[0,92] sourceType="module"
         argument: Literal[88,90] value=1n raw="1n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn(typeof function() {}, typeof "s", typeof `${x}`, typeof undefined, typeof 1, typeof 1n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

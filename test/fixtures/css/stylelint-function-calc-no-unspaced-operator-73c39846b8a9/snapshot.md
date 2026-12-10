@@ -20,6 +20,14 @@ ace[22,26] value="\t\f\r\t"
         value[4]: Dimension[28,31] name="em" value=1 integer name[29,31] value[28,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: calc(1rem + 1em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

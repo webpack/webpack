@@ -39,6 +39,20 @@ Document[0,341]
     childNodes[8]: Text[332,333] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <rect id="a" width="80" height="50" fill="red"/>
+  <rect id="long_id" width="80" height="50" fill="blue"/>
+ </defs>
+ <use xlink:href="#a"/>
+ <use xlink:href="#long_id"/>
+ <use xlink:href="#long_id"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -57,4 +71,18 @@ Document[0,341]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path d="M0 0H80V50H0z" fill="red" id="a"/><path d="M0 0H80V50H0z" fill="blue" id="long_id"/></defs><use xlink:href="#a"/><use xlink:href="#long_id"/><use xlink:href="#long_id"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <rect id="a" width="80" height="50" fill="red"/>
+  <rect id="long_id" width="80" height="50" fill="blue"/>
+ </defs>
+ <use xlink:href="#a"/>
+ <use xlink:href="#long_id"/>
+ <use xlink:href="#long_id"/>
+</svg>
 ```

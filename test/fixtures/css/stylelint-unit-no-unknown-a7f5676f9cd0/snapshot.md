@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Dimension[12,23] name="--my-unit" value=10 integer name[14,23] value[12,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: 10--my-unit;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,3 +14,10 @@ Stylesheet[0,12]
     prelude[2]: Ident[6,9] value="div"
     prelude[3]: Whitespace[9,10] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+x-foo div {
+}
+```

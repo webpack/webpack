@@ -34,6 +34,22 @@ Program[0,79] sourceType="module"
               right: Identifier[76,77] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+try {
+return g();
+} catch (e) {
+return 0;
+}
+let x = 1;
+function g() {
+return x + x;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -35,6 +35,15 @@ Program[0,59] sourceType="module"
           arguments[1]: Identifier[55,56] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+let a = g(), b = h(a), c = i(b), d;
+j(c, d);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

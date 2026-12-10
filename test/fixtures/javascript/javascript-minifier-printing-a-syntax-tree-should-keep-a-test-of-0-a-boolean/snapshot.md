@@ -36,6 +36,15 @@ Program[0,59] sourceType="module"
         arguments: Literal[56,57] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+return 0 !== (x & 4) ? !0 : !1;
+}
+console.log(f(4), f(0));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

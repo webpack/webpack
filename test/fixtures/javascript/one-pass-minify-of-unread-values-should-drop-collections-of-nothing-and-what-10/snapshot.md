@@ -18,7 +18,20 @@ Program[0,34] sourceType="module"
       arguments: Identifier[24,33] name="undefined"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var undefined = 1;
+new Set(undefined);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var undefined=1;new Set(undefined);
+```
+
+## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
 
 ```
 var undefined=1;new Set(undefined);

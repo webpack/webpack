@@ -33,6 +33,17 @@ Program[0,68] sourceType="module"
       right: Identifier[66,67] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+using = 1;
+using(x);
+using.x;
+using[0];
+using++;
+using instanceof x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

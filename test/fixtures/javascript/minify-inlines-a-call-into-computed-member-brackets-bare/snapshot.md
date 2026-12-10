@@ -37,6 +37,17 @@ Program[0,110] sourceType="module"
           callee: Identifier[101,104] name="key"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var holder = {name: 1};
+function key() {
+console.log("key");
+return "name";
+}
+console.log(holder[key()]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

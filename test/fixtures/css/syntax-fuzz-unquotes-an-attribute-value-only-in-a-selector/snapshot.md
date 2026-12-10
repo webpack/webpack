@@ -43,6 +43,22 @@ Stylesheet[0,67]
         value: Ident[64,65] value="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope ([b="c"]) {
+d {
+e: f;
+}
+}a[b="c"] {
+d: e;
+}@media ([="a"]) {
+a[b="c"] {
+d: e;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

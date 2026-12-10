@@ -19,6 +19,12 @@ Program[0,16] sourceType="module"
     consequent: BlockStatement[14,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if ({} ? x.r() : y) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

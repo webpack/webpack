@@ -17,6 +17,15 @@ Program[0,29] sourceType="module"
         expression: Identifier[26,27] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+function f() {
+a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

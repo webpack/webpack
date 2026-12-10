@@ -16,6 +16,13 @@ Stylesheet[0,17]
     prelude[3]: Whitespace[14,15] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page :nth(2n) {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

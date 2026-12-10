@@ -30,6 +30,19 @@ Program[0,74] sourceType="module"
           argument: Identifier[72,73] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+let a = u;
+return typeof a;
+}
+function g() {
+let a = o;
+return typeof a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

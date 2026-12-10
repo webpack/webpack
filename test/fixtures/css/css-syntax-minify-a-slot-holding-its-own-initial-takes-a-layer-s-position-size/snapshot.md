@@ -30,6 +30,14 @@ Stylesheet[0,67]
       value[16]: Ident[63,66] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: 0% 0% / auto repeat scroll padding-box border-box red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

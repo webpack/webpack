@@ -23,3 +23,10 @@ Stylesheet[0,25]
       value[7]: Ident[18,21] value="baz"
     prelude[4]: Whitespace[22,23] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo:has(a.bar, a.baz) {
+}
+```

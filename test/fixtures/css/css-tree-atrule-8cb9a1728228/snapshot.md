@@ -15,7 +15,7 @@ Stylesheet[0,15]
     prelude[3]: Ident[11,14] value="bar"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @layer foo.bar;

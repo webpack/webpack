@@ -27,6 +27,18 @@ Program[0,85] sourceType="module"
           arguments: Literal[74,80] value="PASS" raw="\"PASS\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (id(123)) {
+case 1:
+"no side effect";
+case 1:
+default:
+console.log("PASS");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

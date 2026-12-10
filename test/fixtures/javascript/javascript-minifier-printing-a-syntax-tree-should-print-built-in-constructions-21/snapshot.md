@@ -69,6 +69,19 @@ Program[0,122] sourceType="module"
       arguments: Identifier[120,121] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object(a.b)?.(x);
+Object(a?.b)(x);
+new (Object(a.b))(x);
+Object(f())(1);
+Object(...f)(1);
+Object(f, g)(1);
+x = Object(f).y;
+Object(f);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

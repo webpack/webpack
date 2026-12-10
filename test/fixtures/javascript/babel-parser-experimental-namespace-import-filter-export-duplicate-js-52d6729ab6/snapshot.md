@@ -16,7 +16,7 @@ undefined
 warning[12,15]:duplicate-export error[12,15]:export-binding-is-string
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Duplicate export 'a' (1:12)

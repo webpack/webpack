@@ -21,6 +21,18 @@ Program[0,35] sourceType="module"
         expression: Identifier[32,33] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+a;
+} catch {
+b;
+} finally {
+c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,7 +14,7 @@ Document[0,125]
     attributes[1]: Attribute[109,123] name="width" value="001.00" name[109,114] value[116,122]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ENTITY % defaults SYSTEM "defaults.dtd">%defaults;]><svg xmlns="http://www.w3.org/2000/svg" width="001.00"/>

@@ -45,6 +45,16 @@ Stylesheet[0,133]
         value: Dimension[124,129] name="px" value=1.4 name[127,129] value[124,127]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media only screen and (min-width: 320px) and (height: 480px) and (-webkit-min-device-pixel-ratio: 2) {
+body {
+line-height: 1.4px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

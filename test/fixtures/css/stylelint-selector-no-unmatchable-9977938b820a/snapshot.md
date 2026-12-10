@@ -19,3 +19,10 @@ Stylesheet[0,27]
     prelude[7]: Ident[17,24] value="checked"
     prelude[8]: Whitespace[24,25] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+label:enabled, p:checked {
+}
+```

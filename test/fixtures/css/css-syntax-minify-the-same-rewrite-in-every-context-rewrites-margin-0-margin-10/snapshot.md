@@ -23,7 +23,25 @@ Stylesheet[0,61]
         value: Dimension[56,59] name="px" value=3 integer name[57,59] value[56,57]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+margin: 0;
+margin-inline-start: 2px;
+margin-left: 3px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{margin:0;margin-inline-start:2px;margin-left:3px}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{margin:0;margin-inline-start:2px;margin-left:3px}}

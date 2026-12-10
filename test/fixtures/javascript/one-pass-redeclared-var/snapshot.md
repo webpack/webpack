@@ -214,6 +214,53 @@ Program[0,1009] sourceType="module"
         arguments: Identifier[999,1005] name="closed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function last(b) {
+var a = 5, a = 1, a = 3;
+return -a + b;
+}
+console.log([ 1, 2 ].map(last));
+function passed(x) {
+var a = 3, a = x;
+return a;
+}
+console.log([ "x", "y" ].map(passed));
+var calls = 0;
+function effect() {
+calls++;
+return "early";
+}
+function kept(x) {
+var a = effect(), a = x;
+return a + "!";
+}
+console.log([ "late", "later" ].map(kept), calls);
+function again(flag) {
+var a = 1, a = 2;
+if (flag) var a = 3;
+return a;
+}
+console.log([ 0, 1 ].map(again));
+function chained(x) {
+var a = x, a = a + 1;
+return a;
+}
+console.log([ 1, 2 ].map(chained));
+function closed(g) {
+var a = 1, f = function() {
+return a;
+}, a = 2;
+return g(f) + g(f);
+}
+console.log([ function(f) {
+return f();
+}, function(f) {
+return f() + 1;
+} ].map(closed));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

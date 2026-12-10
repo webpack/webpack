@@ -19,7 +19,7 @@ undefined
 overflows the stack
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 overflows the stack

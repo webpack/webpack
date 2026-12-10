@@ -21,7 +21,23 @@ Stylesheet[0,44]
       value: Number[42,43] value=2 integer value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-area: 1/1;
+color: red;
+grid-row-start: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{color:red;grid-area:2/1}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .a{color:red;grid-area:2/1}

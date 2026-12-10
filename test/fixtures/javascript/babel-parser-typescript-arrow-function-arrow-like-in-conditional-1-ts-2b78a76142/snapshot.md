@@ -21,6 +21,12 @@ Program[0,77] sourceType="module"
         body: Literal[74,75] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+0 ? v => sum += v : v => 0;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

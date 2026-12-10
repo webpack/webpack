@@ -24,6 +24,14 @@ Program[0,41] sourceType="module"
       body: BlockStatement[38,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(a = function(a) {
+[a] = [ 0 ];
+}) => {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

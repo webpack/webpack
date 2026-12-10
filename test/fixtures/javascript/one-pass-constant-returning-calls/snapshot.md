@@ -221,6 +221,64 @@ Program[0,1439] sourceType="module"
         property: Identifier[1431,1436] name="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(early(), early());
+function early() {
+return 1;
+}
+function twice(unused) {
+return true;
+}
+console.log(twice(), twice(), early());
+function long() {
+return "a long string";
+}
+function nothing() {
+return null;
+}
+console.log(long(), long(), twice(early()), nothing(), nothing());
+console.log(Object.keys({a: 1, [long()]: 2}).join());
+for (var index = 0; index < 2; index++) early();
+function nested() {
+function inner() {
+return 1;
+}
+inner();
+return inner(early());
+}
+console.log(nested());
+function defaulted(value = console.log("default")) {
+return 2;
+}
+console.log(defaulted(), defaulted());
+try {
+console.log(blocked());
+} catch (error) {
+console.log(error instanceof TypeError);
+}
+{
+function blocked() {
+return 3;
+}
+}
+console.log(blocked(), blocked());
+function written() {
+return 4;
+}
+written = function() {
+return 5;
+};
+async function later() {
+return 6;
+}
+function* generated() {
+return 7;
+}
+console.log(written(), written(), typeof later(), generated().next().value);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

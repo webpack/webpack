@@ -12,7 +12,19 @@ Program[0,9] sourceType="module"
     body: EmptyStatement[8,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) ;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+for(;;);
+```
+
+## prints {"mode":"minify","sourceType":"event-handler"}: code
 
 ```
 for(;;);

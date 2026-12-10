@@ -28,6 +28,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,10]:unexpected-start-tag-implies-table-voodoo warning[10,11]:unexpected-character-implies-table-voodoo warning[11,15]:unexpected-cell-in-table-body warning[21,22]:unexpected-character-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a>1</a><a>3</a><table><td>2</td></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

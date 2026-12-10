@@ -26,6 +26,12 @@ Program[0,33] sourceType="module"
             quasis: TemplateElement[30,31] value={"raw":"1","cooked":"1"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Math.sin(...[ 1 ]), Math.cos(...`1`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

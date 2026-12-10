@@ -16,6 +16,14 @@ Stylesheet[0,31]
         value: Ident[17,27] value="background"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: --foo(background);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

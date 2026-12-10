@@ -22,6 +22,12 @@ Program[0,48] sourceType="module"
         arguments: Identifier[38,47] name="undefined"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new Set(null), new Map(void 0), new Set(undefined);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

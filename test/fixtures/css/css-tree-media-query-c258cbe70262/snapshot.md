@@ -27,3 +27,10 @@ Stylesheet[0,38]
         value[3]: Whitespace[32,33] value=" "
         value[4]: Number[33,34] value=3 integer value[33,34]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo:calc(2 + 3)/calc(2 + 3)) {
+}
+```

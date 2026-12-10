@@ -20,6 +20,16 @@ Stylesheet[0,63]
         value: Number[56,58] value=12 integer value[56,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-feature-values Font One {
+@styleset {
+nice-style: 12;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,14 @@ Program[0,44] sourceType="module"
     expression: Identifier[35,41] name="fourth"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+first;
+second + third;
+fourth;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

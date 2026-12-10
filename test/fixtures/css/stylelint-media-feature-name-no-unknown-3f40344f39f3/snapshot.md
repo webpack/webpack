@@ -17,3 +17,10 @@ Stylesheet[0,33]
       value[3]: Ident[27,29] value="p3"
     prelude[2]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (video-color-gamut: p3) {
+}
+```

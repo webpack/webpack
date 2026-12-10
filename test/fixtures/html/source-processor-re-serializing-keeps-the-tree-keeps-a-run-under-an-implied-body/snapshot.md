@@ -25,14 +25,14 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,10]:unexpected-start-tag-implies-table-voodoo warning[14,15]:unexpected-character-implies-table-voodoo warning[15,15]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<a></a><a>0</a><table><tr></table>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <a></a><a>0</a><table><tr></tr></table>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<a></a><a>0</a><table><tr></table>
 ```

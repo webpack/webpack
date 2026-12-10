@@ -37,6 +37,16 @@ Program[0,62] sourceType="module"
       right: Literal[61,62] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) /re/.test(b);
+while (a) /x/;
+a / b;
+f() / 2;
+a[0] / 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

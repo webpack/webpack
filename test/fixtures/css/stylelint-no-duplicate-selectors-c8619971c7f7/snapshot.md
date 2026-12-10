@@ -16,3 +16,11 @@ Stylesheet[0,24]
     prelude[1]: Ident[16,21] value="u-m+"
     prelude[2]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.u-m\00002b  {
+}.u-m\+ {
+}
+```

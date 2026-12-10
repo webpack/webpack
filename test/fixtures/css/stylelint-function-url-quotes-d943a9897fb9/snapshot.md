@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Url[12,24] value="foo.png" value[16,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+cursor: url(foo.png);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

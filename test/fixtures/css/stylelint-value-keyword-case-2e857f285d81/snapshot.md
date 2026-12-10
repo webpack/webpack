@@ -15,6 +15,14 @@ Stylesheet[0,45]
       value: Ident[22,42] value="custom-counter-style"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+ol {
+list-style-type: custom-counter-style;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -36,6 +36,16 @@ Program[0,113] sourceType="module"
               arguments: Identifier[106,107] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o) {
+return [ typeof function() {
+return undeclaredX;
+}(), delete (() => o.p)(), (x => x.m)(o)() ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,7 +20,7 @@ Program[0,33] sourceType="module"
 warning[22,29]:multiple-defaults-in-switch
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Multiple default clauses (1:22)

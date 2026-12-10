@@ -15,6 +15,12 @@ Document[0,76]
   childNodes[3]: ProcessingInstruction[64,71] name="p" value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE d PUBLIC "p" 's' [<!ENTITY e "]">]><a k="v"/><!--c--><?p d?>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

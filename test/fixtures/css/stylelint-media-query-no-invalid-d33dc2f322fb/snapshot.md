@@ -17,3 +17,10 @@ Stylesheet[0,20]
       value[3]: Number[15,16] value=2 integer value[15,16]
     prelude[2]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (--foo: 2) {
+}
+```

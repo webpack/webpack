@@ -17,7 +17,7 @@ Program[0,35] sourceType="script"
       id: Identifier[27,34] name="package"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'implements' is reserved (1:4)

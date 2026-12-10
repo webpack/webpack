@@ -16,7 +16,7 @@ undefined
 warning[7,11]:unsupported-meta-property error[16,17]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The only valid meta property for import is 'import.meta' (1:7)

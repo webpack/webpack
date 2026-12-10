@@ -22,7 +22,19 @@ Document[0,0]
 warning[0,37]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p contenteditable="contenteditable">x</p>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<p contenteditable=contenteditable>x
+```
+
+## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":"all"}}: code
 
 ```
 <p contenteditable=contenteditable>x

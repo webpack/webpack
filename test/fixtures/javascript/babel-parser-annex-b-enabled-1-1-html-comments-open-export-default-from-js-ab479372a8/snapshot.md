@@ -18,6 +18,13 @@ Program[0,32] sourceType="module"
     expression: Literal[27,30] value="x" raw="\"x\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default from < !--c;
+"x";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

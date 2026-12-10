@@ -26,6 +26,14 @@ Program[0,72] sourceType="module"
       callee: Identifier[63,68] name="after"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.setPrototypeOf(Array.prototype, p);
+[] instanceof Date;
+after();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

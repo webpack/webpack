@@ -14,6 +14,14 @@ Stylesheet[0,24]
       value: Percentage[19,23] value=100 integer value[19,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-size-adjust: 100%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -30,4 +38,16 @@ a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;text-size-adjust:100%}
 
 ```
 a{-ms-text-size-adjust:100%;text-size-adjust:100%}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["edge 79"]}}: code
+
+```
+a{text-size-adjust:100%}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
+
+```
+a{text-size-adjust:100%}
 ```

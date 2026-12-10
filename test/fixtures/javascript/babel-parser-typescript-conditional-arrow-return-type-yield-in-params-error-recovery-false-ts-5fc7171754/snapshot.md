@@ -25,6 +25,14 @@ Program[0,51] sourceType="module"
           alternate: Identifier[47,48] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+a ? b ? x = yield : c => d : e;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

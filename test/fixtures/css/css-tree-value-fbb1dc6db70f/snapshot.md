@@ -17,6 +17,14 @@ Stylesheet[0,25]
         value[2]: Whitespace[21,23] value="  "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: url('p (1).png');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

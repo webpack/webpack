@@ -14,6 +14,12 @@ Program[0,8] sourceType="module"
         argument: Literal[4,7] value="s" raw="\"s\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ ..."s" ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

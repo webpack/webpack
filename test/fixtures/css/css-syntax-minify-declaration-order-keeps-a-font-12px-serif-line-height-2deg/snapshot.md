@@ -18,7 +18,22 @@ Stylesheet[0,35]
       value: Dimension[30,34] name="deg" value=2 integer name[31,34] value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12px serif;
+line-height: 2deg;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:12px serif;line-height:2deg}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:12px serif;line-height:2deg}

@@ -184,6 +184,47 @@ Program[0,603] sourceType="module"
           property: Identifier[594,598] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function first(a, b) {
+for (;;) {
+var c = a.g();
+var d = b.p;
+if (c || d) break;
+}
+return "first";
+}
+function both(a, b) {
+var c = a.g();
+var d = b.p;
+return c || d;
+}
+function and(a, b) {
+var d = b.p;
+return a && d;
+}
+function kind(a) {
+var d = typeof a;
+return a || d;
+}
+function called(a, b) {
+var d = b.p;
+return a.g() || d;
+}
+log.push(first({g: function() {
+log.push("g");
+return 0;
+}}, {p: "p"}), both({g: function() {
+return 0;
+}}, {p: "q"}), and(1, {p: "r"}), kind(0), called({g: function() {
+log.push("called");
+return 0;
+}}, {p: "s"}));
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

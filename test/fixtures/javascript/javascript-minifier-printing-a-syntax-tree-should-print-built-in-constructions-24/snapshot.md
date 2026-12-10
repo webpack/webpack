@@ -18,7 +18,7 @@ Program[0,19] sourceType="script"
         arguments: Identifier[17,18] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:0)

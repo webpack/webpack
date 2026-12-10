@@ -16,6 +16,14 @@ Stylesheet[0,33]
       value: Ident[24,30] value="center"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+-moz-align-self: center;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

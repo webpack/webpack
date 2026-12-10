@@ -17,6 +17,15 @@ Stylesheet[0,58]
         value: String[44,54] value="bar.woff" value[45,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: "foo";
+src: url("bar.woff");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,7 +20,7 @@ Document[0,138]
       attributes: Attribute[110,130] name="points" value="10 20 10 30" name[110,116] value[118,129]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><metadata><line x1="10" y1="20" x2="10" y2="30"/></metadata><polyline points="10 20 10 30"/></svg>

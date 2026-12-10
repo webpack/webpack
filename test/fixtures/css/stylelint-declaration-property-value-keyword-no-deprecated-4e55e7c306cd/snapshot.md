@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: Ident[16,27] value="searchfield"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+appearance: searchfield;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

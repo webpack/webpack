@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[31,31]:expected-named-closing-tag-but-got-eof warning[31,31]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <p><noscript><style>p{color:red

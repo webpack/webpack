@@ -16,6 +16,13 @@ Stylesheet[0,12]
   rules[1]: AtRule[8,12] name="z" name[9,10] block[10,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@x } y;@z {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

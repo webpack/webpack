@@ -325,6 +325,43 @@ Program[0,1804] sourceType="module"
               arguments: Literal[1791,1797] value="runs" raw="\"runs\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(JSON.stringify("\ufeffa\ufeff".trim()));
+console.log(JSON.stringify("a".trim()));
+console.log(JSON.stringify(" \u2028x\u2029".trim()));
+console.log(JSON.stringify(" aéb ".trim()));
+console.log(JSON.stringify("\ufeffa".trimStart()));
+console.log(JSON.stringify("a\ufeff".trimEnd()));
+console.log(JSON.stringify("　a".trim()));
+console.log(JSON.stringify("᠎a".trim()));
+console.log(JSON.stringify("​a".trim()));
+console.log(JSON.stringify("xé ".trim()));
+console.log(JSON.stringify("é x".trim()));
+console.log(JSON.stringify("é".toUpperCase()));
+console.log("abc[object Object]".indexOf({a: 2}));
+console.log("x[object Object]".lastIndexOf({}));
+console.log("[object Object]".indexOf({a: 1, b: "c", d: [ 1 ]}));
+console.log("a".concat({}));
+console.log("x[object Object]".indexOf({toString: function() {
+return "x";
+}}));
+console.log("[object Object]".indexOf({valueOf: function() {
+return "Object";
+}}));
+console.log("[object Object]".indexOf({get a() {
+return 1;
+}}));
+console.log("[object Object]".indexOf({[Symbol.toStringTag]: "Tag"}));
+try {
+console.log("[object Object]".indexOf({__proto__: null}));
+} catch (err) {
+console.log(err instanceof TypeError);
+}
+console.log("[object Object]".indexOf({a: console.log("runs")}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

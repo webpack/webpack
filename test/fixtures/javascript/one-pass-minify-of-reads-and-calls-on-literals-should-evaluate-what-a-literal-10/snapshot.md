@@ -151,7 +151,25 @@ Program[0,246] sourceType="module"
         arguments[1]: Literal[242,243] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y) {
+var a = x + "a" + -y;
+a += x + "b" + -y;
+var o = {k: x + "c" + -y}, c = y ? x + "e" + -y : x + "f" + -y, l = y && x + "g" + -y, b = x + "h" + -y < y, t = `${x + "i" + -y}!`;
+return console.log(a, o.k, x + "d" + -y, c, l, b, t, [ x + "j" + -y ], new String(x + "k" + -y) + ""), x + "l" + -y + (x + "m" + -y);
+}
+console.log(f(1, 2));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x,y){var a=x+"a"+-y;a+=x+"b"+-y;var o={k:x+"c"+-y},c=y?x+"e"+-y:x+"f"+-y,l=y&&x+"g"+-y,b=x+"h"+-y<y,t=`${x+"i"+-y}!`;return console.log(a,o.k,x+"d"+-y,c,l,b,t,[x+"j"+-y],new String(x+"k"+-y)+""),x+"l"+-y+(x+"m"+-y)}console.log(f(1,2));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(x,y){var a=x+"a"+-y;a+=x+"b"+-y;var o={k:x+"c"+-y},c=y?x+"e"+-y:x+"f"+-y,l=y&&x+"g"+-y,b=x+"h"+-y<y,t=`${x+"i"+-y}!`;return console.log(a,o.k,x+"d"+-y,c,l,b,t,[x+"j"+-y],new String(x+"k"+-y)+""),x+"l"+-y+(x+"m"+-y)}console.log(f(1,2));

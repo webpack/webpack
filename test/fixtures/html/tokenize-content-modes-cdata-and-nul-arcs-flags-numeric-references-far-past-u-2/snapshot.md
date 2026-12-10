@@ -20,7 +20,7 @@ Document[0,0]
 warning[0,14]:character-reference-outside-unicode-range warning[0,14]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 �

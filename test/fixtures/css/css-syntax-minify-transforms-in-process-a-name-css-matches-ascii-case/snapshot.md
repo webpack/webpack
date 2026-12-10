@@ -22,6 +22,16 @@ Stylesheet[0,35]
         value: Ident[32,33] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container Card (width>0px) {
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

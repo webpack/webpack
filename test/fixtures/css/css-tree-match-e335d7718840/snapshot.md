@@ -19,6 +19,14 @@ Stylesheet[0,27]
       value[4]: Ident[21,26] value="small"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: normal calc(1px) small;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,3 +19,12 @@ Stylesheet[0,35]
       prelude[0]: Ident[27,30] value="div"
       prelude[1]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: 10rem) {
+div {
+}
+}
+```

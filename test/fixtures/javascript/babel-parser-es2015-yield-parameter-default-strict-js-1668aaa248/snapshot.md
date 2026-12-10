@@ -24,7 +24,7 @@ Program[0,39] sourceType="module"
 warning[30,35]:unexpected-reserved-word
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (2:16)

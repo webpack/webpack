@@ -125,7 +125,7 @@ Program[0,849] sourceType="script"
         arguments[1]: Literal[844,845] value=2 raw="2"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding arguments in strict mode (3:10)

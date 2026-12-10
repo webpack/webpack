@@ -30,6 +30,20 @@ Stylesheet[0,46]
         value: Number[43,44] value=0 integer value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (a:b) {
+i {
+t: 0;
+}
+}@supports (a:b) {
+j {
+t: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,13 +16,13 @@ undefined
 error[14,20]:import-call-not-new-expression
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: import call cannot be the target of `new` (1:14)
 ```
 
-## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
+## prints {"mode":"beautify"}: code
 
 ```
 throws: import call cannot be the target of `new` (1:14)

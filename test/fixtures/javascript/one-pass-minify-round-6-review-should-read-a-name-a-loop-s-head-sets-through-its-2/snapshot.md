@@ -38,6 +38,20 @@ Program[0,73] sourceType="module"
               property: Identifier[67,71] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function c() {
+const a = b, b = a;
+return a;
+}
+try {
+c();
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

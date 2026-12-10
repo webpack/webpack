@@ -17,3 +17,10 @@ Stylesheet[0,17]
       value: Comma[12,13] value=","
     prelude[5]: Whitespace[14,15] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a.class:has(,) {
+}
+```

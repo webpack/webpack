@@ -16,7 +16,7 @@ undefined
 error[33,38]:yield-in-parameter
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Yield expression cannot be a default value (1:33)

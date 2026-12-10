@@ -21,6 +21,14 @@ Stylesheet[0,33]
 error[33,33]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+shape-image-threshold: 50%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

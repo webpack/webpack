@@ -47,6 +47,17 @@ Program[0,109] sourceType="module"
           right: Identifier[106,107] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+var s = 0;
+for (let a = 0; a < 3; a++) s += a;
+for (const k of [ 1, 2 ]) s += k;
+return s + a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

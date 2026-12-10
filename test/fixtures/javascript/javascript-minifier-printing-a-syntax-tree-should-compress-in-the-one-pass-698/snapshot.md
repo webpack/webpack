@@ -23,6 +23,14 @@ Program[0,30] sourceType="module"
       right: Literal[29,30] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new WeakMap;
+Object.keys(1);
+x = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

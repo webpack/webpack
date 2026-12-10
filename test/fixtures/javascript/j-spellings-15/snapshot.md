@@ -45,6 +45,16 @@ Program[0,93] sourceType="module"
         body: Literal[89,90] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(n, u) {
+(n = u(), n) + 1;
+(n = u(), n) ? console.log(n) : u();
+}
+f(0, () => 1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

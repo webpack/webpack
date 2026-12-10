@@ -29,7 +29,7 @@ Program[0,41] sourceType="module"
 warning[31,33]:private-name-redeclaration
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier '#x' has already been declared (3:6)

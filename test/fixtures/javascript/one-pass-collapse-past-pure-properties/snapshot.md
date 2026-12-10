@@ -107,6 +107,22 @@ Program[0,626] sourceType="module"
               value: Literal[618,619] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function timing(base, startDts, startPts, endDts) {
+var ptsOffset = startPts - startDts;
+var decodeDuration = endDts - startDts;
+return {start: {dts: base, pts: base + ptsOffset}, end: {dts: base + decodeDuration}, base: base};
+}
+var count = 0;
+function bump(o) {
+var before = o.k++;
+return {after: o.k, before: before, count: ++count};
+}
+console.log(JSON.stringify(timing(1, 2, 5, 9)), JSON.stringify(bump({k: 1})));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

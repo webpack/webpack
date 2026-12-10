@@ -24,6 +24,12 @@ Document[0,0]
 warning[22,23]:unexpected-null-character warning[22,23]:invalid-codepoint warning[22,25]:unexpected-character-implies-table-voodoo warning[22,25]:unexpected-character-implies-table-voodoo warning[29,29]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><body> x<table><tr></tr></table></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

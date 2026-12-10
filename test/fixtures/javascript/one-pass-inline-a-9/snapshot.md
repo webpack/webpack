@@ -34,6 +34,13 @@ Program[0,60] sourceType="module"
         property: Literal[53,56] value="b" raw="\"b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let o = {a: 1, b: "x", a: 2};
+console.log(o.a, o["b"]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

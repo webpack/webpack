@@ -17,6 +17,14 @@ Stylesheet[0,33]
       value: Dimension[27,30] name="cm" value=4 integer name[28,30] value[27,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page :left {
+margin-left: 4cm;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -79,6 +79,17 @@ Program[0,188] sourceType="module"
         property: Identifier[181,187] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+constructor(a = void 0) {}
+m(a = void 0) {}
+}
+var o = {m(a = void 0) {}, set s(a = void 0) {}};
+console.log(A.length, A.prototype.m.length, o.m.length, Object.getOwnPropertyDescriptor(o, "s").set.length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

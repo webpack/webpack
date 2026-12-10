@@ -31,6 +31,17 @@ Program[0,63] sourceType="module"
       id: Identifier[61,62] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function r() {
+var i;
+o = i = function() {};
+return o.name;
+}
+var o;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

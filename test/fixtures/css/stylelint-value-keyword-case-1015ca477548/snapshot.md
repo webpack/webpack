@@ -29,6 +29,14 @@ Stylesheet[0,68]
       value[14]: Ident[51,65] value="ANIMATION-NAME"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: 3s ease-in 1s 2 reverse both paused ANIMATION-NAME;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

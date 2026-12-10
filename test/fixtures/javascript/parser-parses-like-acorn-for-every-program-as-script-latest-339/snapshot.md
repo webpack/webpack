@@ -20,7 +20,7 @@ Program[0,7] sourceType="module"
 warning[4,7]:unsupported-meta-property warning[0,3]:unexpected-new-target
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The only valid meta property for new is 'new.target' (1:4)

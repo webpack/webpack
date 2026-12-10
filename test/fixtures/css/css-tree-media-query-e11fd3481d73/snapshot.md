@@ -17,3 +17,10 @@ Stylesheet[0,26]
       value[3]: Delim[17,18] value="<"
       value[4]: Dimension[18,23] name="px" value=200 integer name[21,23] value[18,21]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (100px<bar<200px) {
+}
+```

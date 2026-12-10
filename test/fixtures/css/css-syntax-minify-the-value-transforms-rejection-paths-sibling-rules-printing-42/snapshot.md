@@ -22,7 +22,23 @@ Stylesheet[0,48]
       value: Number[46,47] value=0 integer value[46,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:totally-made-up {
+top: 0;
+}b:totally-made-up {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a:totally-made-up{top:0}b:totally-made-up{top:0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
 
 ```
 a:totally-made-up{top:0}b:totally-made-up{top:0}

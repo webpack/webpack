@@ -19,7 +19,19 @@ Program[0,13] sourceType="module"
         right: Literal[11,12] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = (1 ? 2 : 0) || 3;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+x=(1?2:0)||3;
+```
+
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":{"toplevel":false}}: code
 
 ```
 x=(1?2:0)||3;

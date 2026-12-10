@@ -20,6 +20,12 @@ Document[0,0]
 warning[15,24]:unexpected-start-tag-ignored warning[24,29]:unexpected-start-tag-ignored warning[29,36]:unexpected-start-tag-ignored warning[36,42]:unexpected-start-tag-ignored warning[42,49]:unexpected-start-tag-ignored
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,7 +20,7 @@ Document[0,114]
       attributes[1]: Attribute[100,106] name="ry" value="5" name[100,102] value[104,105]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g><ellipse id="shape" rx="10" ry="10"/></g><ellipse rx="5" ry="5"/></svg>

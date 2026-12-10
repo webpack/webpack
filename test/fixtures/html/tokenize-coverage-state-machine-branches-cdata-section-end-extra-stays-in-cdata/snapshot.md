@@ -19,3 +19,9 @@ Document[0,0]
 ```
 warning[0,9]:cdata-in-html-content warning[14,14]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<![CDATA[a]]]>
+```

@@ -18,6 +18,12 @@ Program[0,63] sourceType="module"
     source: Literal[50,61] value="Confucius" raw="\"Confucius\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { "學而時習之，不亦說乎？", "吾道一以貫之。" as "忠恕。" } from "Confucius";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

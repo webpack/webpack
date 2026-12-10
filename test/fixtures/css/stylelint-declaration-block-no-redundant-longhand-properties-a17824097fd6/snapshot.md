@@ -23,6 +23,18 @@ Stylesheet[0,159]
       value: Dimension[153,156] name="px" value=1 integer name[154,156] value[153,154]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration-color: purple;
+text-decoration-thickness: 1px;
+text-decoration-style: solid;
+text-decoration-line: underline;
+text-decoration-width: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

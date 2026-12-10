@@ -22,6 +22,15 @@ Stylesheet[0,58]
       value: Dimension[53,57] name="s" value=-0.2 name[56,57] value[53,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x .8s infinite alternate;
+animation-delay: -.2s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

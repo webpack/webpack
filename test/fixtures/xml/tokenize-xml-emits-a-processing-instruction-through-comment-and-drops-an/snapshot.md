@@ -11,7 +11,7 @@ Document[0,13]
   childNodes: ProcessingInstruction[1,12] name="pi" value="data"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?pi data?>

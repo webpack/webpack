@@ -20,6 +20,14 @@ Program[0,47] sourceType="module"
           alternate: ReturnStatement[40,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function s(n) {
+if (n) return n; else return;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

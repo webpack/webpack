@@ -20,6 +20,14 @@ Stylesheet[0,46]
       value: Ident[42,45] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[href ~] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

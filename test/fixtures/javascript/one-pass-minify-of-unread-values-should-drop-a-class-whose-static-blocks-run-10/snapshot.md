@@ -19,7 +19,23 @@ Program[0,38] sourceType="module"
             body: ClassBody[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+static {
+class D extends(f()){}
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(class{static{class D extends(f()){}}});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 (class{static{class D extends(f()){}}});

@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,22]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script type="module">var a = 1</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +38,16 @@ warning[0,22]:expected-doctype-but-got-start-tag
 
 ```
 javascript/module:"var a = 1"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<script type=module>var a = 1</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<script type=module>var a = 1</script>
 ```

@@ -15,6 +15,12 @@ Document[0,0]
       childNodes: Element[40,52] name="pre" name[41,44] content[45,46] startTag[40,45] endTag[46,52]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><head></head><body><pre></pre></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

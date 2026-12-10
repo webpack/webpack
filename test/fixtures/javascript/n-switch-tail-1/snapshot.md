@@ -147,6 +147,68 @@ Program[0,603] sourceType="module"
           property: Identifier[594,598] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function f(v) {
+log.push(v);
+return v;
+}
+function a(x) {
+switch (x) {
+case 1:
+return;
+}
+}
+function b(x) {
+switch (x) {
+case 1:
+f(1);
+return;
+case 2:
+f(2);
+return;
+}
+}
+function c(x) {
+switch (x) {
+case 1:
+{
+f(3);
+return;
+}
+}
+}
+function d(x) {
+for (var i = 0; i < 2; i++) {
+switch (x) {
+case 1:
+f(4);
+continue;
+}
+}
+}
+function e(x) {
+switch (x) {
+case 3:
+{
+for (var y of [ 5 ]) {
+f(y);
+break;
+}
+}
+}
+}
+a(1);
+b(1);
+b(2);
+c(1);
+d(1);
+e(3);
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

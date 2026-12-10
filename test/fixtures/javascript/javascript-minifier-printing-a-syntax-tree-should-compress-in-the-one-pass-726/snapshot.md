@@ -49,7 +49,19 @@ Program[0,67] sourceType="module"
         property: Identifier[63,64] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(a?.b.c, a.b?.c, a?.b?.c, a?.b, x?.y.toFixed(), a.b.c);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+console.log(a?.b.c,a.b?.c,a?.b?.c,a?.b,x?.y.toFixed(),a.b.c);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
 console.log(a?.b.c,a.b?.c,a?.b?.c,a?.b,x?.y.toFixed(),a.b.c);

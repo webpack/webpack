@@ -25,6 +25,12 @@ Document[0,0]
 warning[24,25]:unexpected-character-in-attribute-name warning[28,29]:missing-whitespace-between-attributes
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><script a'=""type="text/plain" {{x}} {{x}}>x</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

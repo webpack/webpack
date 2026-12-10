@@ -16,6 +16,14 @@ Stylesheet[0,10]
       value: Number[8,9] value=1 integer value[8,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+div.a {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

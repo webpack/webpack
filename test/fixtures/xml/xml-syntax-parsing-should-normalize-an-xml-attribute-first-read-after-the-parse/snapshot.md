@@ -18,6 +18,12 @@ Document[0,94]
       attributes[1]: Attribute[79,88] name="e" value="&" name[79,80] value[82,87]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<!DOCTYPE r [<!ENTITY e \"x\ty\">]><r a=\"1\t2\r\n3\" b=\"&e;&#x41;\" c=\"4\n5\"><s d=\"6\r7\" e=\"&amp;\"/></r>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,12 @@ Stylesheet[0,22]
     prelude[2]: Ident[15,21] value="SCREEN"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import "a.css"SCREEN;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

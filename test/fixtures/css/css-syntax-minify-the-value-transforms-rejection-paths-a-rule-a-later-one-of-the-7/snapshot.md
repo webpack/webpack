@@ -25,6 +25,22 @@ Stylesheet[0,44]
         value: Ident[35,42] value="initial"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+a {
+all: unset;
+}
+b {
+x: 1;
+}
+a {
+all: initial;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,14 @@ Stylesheet[0,46]
       value[3]: Ident[38,43] value="width"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-property: margin-left, width;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

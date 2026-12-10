@@ -16,6 +16,14 @@ Stylesheet[0,61]
         value: String[18,59] value="data:image/svg+xml,<svg>  <rect/></svg>" value[19,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url("data:image/svg+xml,<svg>  <rect/></svg>");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -56,4 +64,58 @@ svg:"<svg>  <rect/></svg>"
 
 ```
 .a{background:url(data:image/svg+xml,<svg>\ <rect/></svg>)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"throws"}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"svg":null}}}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"svg":42}}}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"decline","async":true}}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
 ```

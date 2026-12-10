@@ -30,3 +30,12 @@ Stylesheet[0,36]
       prelude[12]: Ident[28,31] value="bat"
       prelude[13]: Whitespace[31,32] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+foo, bar {
+& > baz ~ quux + bat {
+}
+}
+```

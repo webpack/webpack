@@ -22,7 +22,19 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[17,17]:eof-before-tag-name
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a<aside></aside>&lt;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a<aside></aside><
+```
+
+## prints {"mode":"minify","removeEmptyElements":true}: code
 
 ```
 a<aside></aside><

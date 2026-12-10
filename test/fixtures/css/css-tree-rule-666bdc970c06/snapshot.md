@@ -31,6 +31,15 @@ Stylesheet[0,144]
       value: Ident[139,142] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.test {
+filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale');
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

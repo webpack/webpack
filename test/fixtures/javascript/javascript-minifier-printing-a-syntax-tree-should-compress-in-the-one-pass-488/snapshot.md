@@ -86,6 +86,25 @@ Program[0,154] sourceType="module"
             expressions[1]: Identifier[151,152] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+-(a(), b);
+~(a(), b, c);
++(a(), 1);
+-(a(), -b);
+x = -(a(), b);
+-({[f()]: 0}, g());
+async function h() {
+await (c(), d);
+await (c(), d + e);
+}
+function* k() {
+yield (c(), d);
+yield* (c(), d);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

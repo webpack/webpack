@@ -48,6 +48,20 @@ Program[0,219] sourceType="module"
         callee: Identifier[211,214] name="key"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype.__proto__ = {get answer() {
+console.log("prototype getter");
+return 1;
+}};
+function key() {
+console.log("key");
+return "answer";
+}
+[ 1, 2 ][key()];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,16 @@ Program[0,42] sourceType="module"
               label: Identifier[36,37] name="q"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function bar() {
+q: for (;;) {
+break q;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

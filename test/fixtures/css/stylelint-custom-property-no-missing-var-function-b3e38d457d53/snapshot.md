@@ -24,6 +24,16 @@ Stylesheet[0,71]
           value[3]: Ident[61,66] value="--bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: qux;
+--bar: baz;
+position: running(var(--foo, --bar));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

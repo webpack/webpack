@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,44]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-name=n;action-uri=http://x;icon-uri=icon.png
-```
-
 ## parses {"entry":"parseMsapplicationTask"}: answer
 
 ```
 [["icon.png",36,44]]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+name=n;action-uri=http://x;icon-uri=icon.png
 ```

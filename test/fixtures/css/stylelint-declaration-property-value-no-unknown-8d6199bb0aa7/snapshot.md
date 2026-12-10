@@ -16,6 +16,14 @@ Stylesheet[0,37]
         value: Ident[13,33] value="titlebar-area-height"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: env(titlebar-area-height);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

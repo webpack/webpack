@@ -15,6 +15,14 @@ Stylesheet[0,33]
       value: Ident[23,30] value="INHERIT"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+counter-increment: INHERIT;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

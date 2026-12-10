@@ -19,6 +19,15 @@ Program[0,41] sourceType="module"
         expression: Literal[29,38] value="use asm" raw="'use asm'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var x = 1.5;
+"use asm";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

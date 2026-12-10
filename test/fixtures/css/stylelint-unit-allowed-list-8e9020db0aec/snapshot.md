@@ -15,6 +15,14 @@ Stylesheet[0,21]
       value: Dimension[11,18] name="VMIN" value=100 integer name[14,18] value[11,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 100VMIN;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

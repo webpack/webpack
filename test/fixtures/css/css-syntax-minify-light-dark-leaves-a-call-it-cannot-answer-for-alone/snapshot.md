@@ -22,7 +22,21 @@ Stylesheet[0,40]
         value[2]: Ident[35,38] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: light-dark(oklch(.7 .1 20),red);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:light-dark(oklch(.7 .1 20),red)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{color:light-dark(oklch(.7 .1 20),red)}

@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[18,22]:unexpected-start-tag-implies-table-voodoo warning[18,22]:unexpected-start-tag warning[22,22]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <ruby><rtc><table><rb></rb></table></rtc></ruby>

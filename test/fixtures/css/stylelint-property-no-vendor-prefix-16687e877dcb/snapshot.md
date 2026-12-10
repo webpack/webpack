@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: Ident[24,29] value="cover"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-o-background-size: cover;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

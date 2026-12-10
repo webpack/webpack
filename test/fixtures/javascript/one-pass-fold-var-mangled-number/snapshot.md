@@ -46,6 +46,20 @@ Program[0,120] sourceType="module"
               right: Identifier[114,115] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+init(function() {});
+var LONG_NAME = 7;
+function g(a) {
+return a === LONG_NAME ? 1 : LONG_NAME;
+}
+window.g = g;
+window.h = g;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
