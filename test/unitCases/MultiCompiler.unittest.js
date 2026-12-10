@@ -177,6 +177,53 @@ describe("MultiCompiler", () => {
 		});
 	});
 
+	it("should run again after a tap throws synchronously during run", (done) => {
+		const compiler = createMultiCompiler();
+		let throws = true;
+		compiler.compilers[0].hooks.compilation.tap("ThrowOnce", () => {
+			if (throws) throw new Error("thrown from a compilation tap");
+		});
+		expect(() =>
+			compiler.run(() => {
+				done(new Error("the run that threw must not call back"));
+			})
+		).toThrow("thrown from a compilation tap");
+		throws = false;
+		compiler.run((err, stats) => {
+			if (err) return done(err);
+			expect(
+				/** @type {MultiStats} */ (stats).toJson({ all: false, errors: true })
+					.errors
+			).toEqual([]);
+			compiler.close(done);
+		});
+	});
+
+	it("should keep a newer run running when the callback of a failed run throws", (done) => {
+		const compiler = createMultiCompiler();
+		let fails = true;
+		compiler.compilers[0].hooks.beforeRun.tapAsync(
+			"FailOnce",
+			(_compiler, callback) => {
+				if (fails) {
+					fails = false;
+					return callback(new Error("failed before the run"));
+				}
+				callback();
+			}
+		);
+		expect(() =>
+			compiler.run(() => {
+				compiler.run((err) => {
+					if (err) return done(err);
+					compiler.close(done);
+				});
+				throw new Error("thrown from the callback");
+			})
+		).toThrow("thrown from the callback");
+		expect(compiler.running).toBe(true);
+	});
+
 	it("should release per-child compilation memory as each child finishes (#15521)", (done) => {
 		const compiler = createMultiCompiler();
 		compiler.run((err, stats) => {
