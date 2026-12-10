@@ -1016,6 +1016,27 @@ describe("WorkerPool", () => {
 			}
 		);
 
+		itWithResourceLimits(
+			"runs a loader out-of-memory call on the main thread in an isolated process",
+			() => {
+				const result = spawnSync(process.execPath, [OOM_RUNNER, "loader"], {
+					encoding: "utf8",
+					env: { ...process.env, NODE_OPTIONS: "" },
+					timeout: 60000
+				});
+				if (result.error !== undefined) throw result.error;
+				if (result.status !== 0) {
+					throw new Error(
+						`OOM loader runner exited with ${String(result.status)}:\n${result.stdout}\n${result.stderr}`
+					);
+				}
+				// The loader falls back to the main thread instead of rejecting, so a
+				// thread's limit cannot fail its module and poison the persistent cache.
+				expect(result.stdout).toMatch(/main thread/);
+				expect(result.stdout).toMatch(/"crashed":2/);
+			}
+		);
+
 		itWithResourceLimits("passes resource limits to each thread", async () => {
 			const pool = createThreadPool({
 				max: 1,
@@ -1395,20 +1416,6 @@ describe("WorkerPool", () => {
 			expect(fallbacks).toHaveLength(1);
 			expect(fallbacks[0].message).toMatch(/exited with code 3 during crash/);
 			expect(await pool.run(TARGET, "add", [1, 2])).toBe(3);
-			await pool.end();
-		});
-
-		it("runs a loader call on the main thread when its thread runs out of memory", async () => {
-			const onFallback = jest.fn();
-			const pool = createThreadPool({ max: 1, onFallback });
-			// A compute call keeps the hard out-of-memory boundary (the isolated OOM
-			// runner checks that); a loader falls back, so a thread's limit cannot
-			// fail its module and poison the persistent cache.
-			expect(
-				await pool.runJob(TARGET, "oomCrash", [], { rpc: () => undefined })
-			).toBe("main thread");
-			expect(pool.stats.crashed).toBe(4);
-			expect(onFallback).toHaveBeenCalledTimes(1);
 			await pool.end();
 		});
 
