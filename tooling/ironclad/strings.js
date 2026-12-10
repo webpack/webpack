@@ -114,6 +114,20 @@ function stringEquals(first, second) {
 }
 
 /**
+ * @param {i32} text a string
+ * @param {i32} index a position, in range
+ * @returns {i32} how many units the code point there takes: 2 for a surrogate pair, else 1
+ */
+function stringPointLength(text, index) {
+	const unit = unitAt(text, index);
+	if (unit < 0xd800 || unit > 0xdbff || index + 1 >= load32(text + LENGTH)) {
+		return 1;
+	}
+	const next = unitAt(text, index + 1);
+	return next >= 0xdc00 && next <= 0xdfff ? 2 : 1;
+}
+
+/**
  * FNV-1a over the UTF-16 units, so equal strings hash alike whatever their width.
  * @param {i32} text a string
  * @returns {i32} its hash
@@ -223,6 +237,7 @@ module.exports = {
 	stringIndexOf,
 	stringLength,
 	stringNew,
+	stringPointLength,
 	stringRelease,
 	stringRetain,
 	stringSlice
