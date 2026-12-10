@@ -1,0 +1,26 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "().isValid())}._locale)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug, as on the base branch: the one pass leaves parentheses around a call it moved into a sequence, which printing again drops"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "a){if(!isArray(a))for(e(),l=isoDates",
+		"presets": [
+			"default"
+		],
+		"why": "known bug, as on the base branch: the same parentheses go when printed again, which moves the names the mangler ranks"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function(){!function(a){if(!isArray(a))for(e(),l=isoDates.length",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]
