@@ -26,6 +26,12 @@ let view = new DataView(memory.buffer);
 const load8 = (address) => view.getUint8(address);
 
 /**
+ * @param {i32} address where to read, a multiple of 2 for speed
+ * @returns {i32} the 16-bit unit there, unsigned, little-endian
+ */
+const load16 = (address) => view.getUint16(address, true);
+
+/**
  * @param {i32} address where to read, a multiple of 4 for speed
  * @returns {i32} the 32-bit integer there, little-endian
  */
@@ -37,6 +43,13 @@ const load32 = (address) => view.getInt32(address, true);
  * @returns {void}
  */
 const store8 = (address, value) => view.setUint8(address, value);
+
+/**
+ * @param {i32} address where to write, a multiple of 2 for speed
+ * @param {i32} value the 16-bit unit to write, its low 16 bits, little-endian
+ * @returns {void}
+ */
+const store16 = (address, value) => view.setUint16(address, value, true);
 
 /**
  * @param {i32} address where to write, a multiple of 4 for speed
@@ -75,9 +88,11 @@ const trap = () => {
 module.exports = {
 	MAXIMUM_PAGES,
 	growMemory,
+	load16,
 	load32,
 	load8,
 	memoryPages,
+	store16,
 	store32,
 	store8,
 	trap

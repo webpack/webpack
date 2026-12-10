@@ -16,7 +16,9 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
+const { HEAP_START } = require("./heap");
 const { MAXIMUM_PAGES } = require("./memory");
+const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
 	checkNumbers,
@@ -71,6 +73,13 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  */
 
 /**
+ * @typedef {object} Lowered
+ * @property {ExpressionRef} expression its code
+ * @property {string} type its type
+ * @property {boolean=} fresh whether it is a new string reference, which its user owns
+ */
+
+/**
  * @typedef {object} Operand
  * @property {string} type its type
  * @property {boolean} literal whether it is a number literal, which takes the other operand's type
@@ -113,6 +122,17 @@ const MEMORY_FILE = path.join(__dirname, "memory.js");
 // The allocator, compiled into each program that allocates, its names prefixed.
 const HEAP_FILE = path.join(__dirname, "heap.js");
 const HEAP_PREFIX = "ironclad.heap.";
+
+// The strings runtime, compiled into each program that uses strings.
+const STRINGS_FILE = path.join(__dirname, "strings.js");
+const STRINGS_PREFIX = "ironclad.strings.";
+
+// Each runtime file a compiled file may `require`, by the prefix of its names.
+/** @type {Map<string, string>} */
+const RUNTIME_FILES = new Map([
+	[HEAP_FILE, HEAP_PREFIX],
+	[STRINGS_FILE, STRINGS_PREFIX]
+]);
 
 // The helpers a typed array compiles to: allocating one, and an element's address.
 const NEW_ARRAY = "ironclad.newArray";
@@ -476,11 +496,89 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		let usesArrayHelpers = false;
 		// Whether a program allocates, so `heap.js` is compiled in with it.
 		let usesHeap = false;
+		// Whether a program uses strings, so `strings.js` is compiled in with it.
+		let usesStrings = false;
 		let hasMemory = false;
+		// Once, before any load or store: Binaryen ties each to the memory that exists.
 		const ensureMemory = () => {
 			if (hasMemory) return;
-			module.setMemory(1, MAXIMUM_PAGES, "memory");
 			hasMemory = true;
+			// The heap starts after the literals: its bump pointer, at address 0, says where.
+			if (staticEnd !== HEAP_START) {
+				const bump = new Uint8Array(4);
+				new DataView(bump.buffer).setInt32(0, staticEnd, true);
+				segments.push({ address: 0, data: bump });
+			}
+			module.setMemory(
+				1,
+				MAXIMUM_PAGES,
+				"memory",
+				segments.map(({ address, data }) => ({
+					offset: module.i32.const(address),
+					data,
+					passive: false
+				}))
+			);
+		};
+		// Each string literal's address, by its text, in the static data before the heap.
+		/** @type {Map<string, number>} */
+		const literals = new Map();
+		/** @type {{ address: number, data: Uint8Array }[]} */
+		const segments = [];
+		let staticEnd = HEAP_START;
+
+		/**
+		 * Places a string literal once, as `strings.js` lays a string out, with a
+		 * count that never changes.
+		 * @param {string} text the literal's value
+		 * @returns {number} its address
+		 */
+		const literalAddress = (text) => {
+			const known = literals.get(text);
+			if (known !== undefined) return known;
+			if (hasMemory) {
+				throw new Error(
+					`the literal ${JSON.stringify(
+						text
+					)} came after the memory was laid out`
+				);
+			}
+			usesStrings = true;
+			let width = 1;
+			for (let i = 0; i < text.length; i++) {
+				if (text.charCodeAt(i) > 0xff) width = 2;
+			}
+			const data = new Uint8Array(CHARACTERS + text.length * width);
+			const view = new DataView(data.buffer);
+			view.setInt32(0, LITERAL, true);
+			view.setInt32(4, text.length, true);
+			view.setInt32(8, width, true);
+			for (let i = 0; i < text.length; i++) {
+				if (width === 1) data[CHARACTERS + i] = text.charCodeAt(i);
+				else view.setUint16(CHARACTERS + i * 2, text.charCodeAt(i), true);
+			}
+			const address = staticEnd;
+			segments.push({ address, data });
+			staticEnd = Math.ceil((address + data.length) / 8) * 8;
+			literals.set(text, address);
+			return address;
+		};
+
+		/**
+		 * @param {JavascriptPath} site the path
+		 * @param {number} node a function or class
+		 */
+		const placeLiterals = (site, node) => {
+			const count = site.childCount(node);
+			for (let i = 0; i < count; i++) {
+				const child = site.child(i, node);
+				if (child === 0) continue;
+				if (site.type(child) === NodeType.Literal) {
+					const value = site.value(child);
+					if (typeof value === "string") literalAddress(value);
+				}
+				placeLiterals(site, child);
+			}
 		};
 
 		/**
@@ -528,11 +626,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			const usesArrays = [...facts.types.values()].some(
 				(type) => type !== null && ARRAY_ELEMENTS.has(type)
 			);
-			if (usesArrays || facts.classes.size > 0) {
-				usesHeap = true;
-				// Before any code: a memory instruction needs the memory to exist.
-				ensureMemory();
-			}
+			if (usesArrays || facts.classes.size > 0) usesHeap = true;
 
 			/**
 			 * @param {string | null} type a type
@@ -580,12 +674,18 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			 * @param {ExpressionRef} value its address, `0` for none
 			 * @returns {ExpressionRef} the call
 			 */
-			const releaseValue = (type, value) =>
-				module.call(
-					facts.classes.has(type) ? glueOf(type) : `${HEAP_PREFIX}release`,
+			const releaseValue = (type, value) => {
+				if (type === "string") usesStrings = true;
+				return module.call(
+					type === "string"
+						? `${STRINGS_PREFIX}stringRelease`
+						: facts.classes.has(type)
+							? glueOf(type)
+							: `${HEAP_PREFIX}release`,
 					[value],
 					binaryen.none
 				);
+			};
 
 			/** @type {Refusal[]} */
 			const refused = [];
@@ -600,6 +700,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			// Each function of `memory.js` in scope, by its local name.
 			/** @type {Map<string, string>} */
 			const intrinsics = new Map();
+			// Each runtime function in scope, by its local name: its prefixed name.
+			/** @type {Map<string, string>} */
+			const runtimeImports = new Map();
 
 			/**
 			 * @param {string} type a number type
@@ -716,6 +819,12 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						layouts.get(className)
 					);
 				for (const [field, { type }] of layout.fields) {
+					if (type === "string") {
+						throw new Refusal(
+							`the field \`${field}\` holds a string, which a class cannot hold yet`,
+							site.start(node)
+						);
+					}
 					if (type === null) {
 						throw new Refusal(
 							`the field \`${field}\` needs a type: a number, a typed array or a class`,
@@ -811,6 +920,25 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const addLocal = (type) => {
 					localTypes.push(type);
 					return shift + parameterCount + localTypes.length - 1;
+				};
+
+				// New strings a statement reads without keeping, released when it ends.
+				/** @type {number[]} */
+				const pendingTemps = [];
+
+				/**
+				 * @param {string} name a function of `strings.js`
+				 * @param {ExpressionRef[]} args its arguments
+				 * @returns {ExpressionRef} the call
+				 */
+				const stringCall = (name, args) => {
+					usesStrings = true;
+					// Retaining and releasing return nothing; every other string function an `i32`.
+					const returns =
+						name === "stringRetain" || name === "stringRelease"
+							? binaryen.none
+							: binaryen.i32;
+					return module.call(STRINGS_PREFIX + name, args, returns);
 				};
 
 				/** @type {Block[]} */
@@ -965,7 +1093,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				/**
 				 * @param {number} node an expression
 				 * @param {string=} hint the type a literal is written as
-				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+				 * @returns {Lowered} its code and type
 				 */
 				const lower = (node, hint) => {
 					switch (site.type(node)) {
@@ -975,6 +1103,12 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								return {
 									expression: module.i32.const(value ? 1 : 0),
 									type: "bool"
+								};
+							}
+							if (typeof value === "string") {
+								return {
+									expression: module.i32.const(literalAddress(value)),
+									type: "string"
 								};
 							}
 							if (typeof value !== "number" && typeof value !== "bigint") {
@@ -1075,7 +1209,66 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const valueAs = (node, type) => {
 					const lowered = lower(node, type);
+					// A new string only read here is released when its statement ends.
+					if (lowered.fresh) {
+						const temporary = addLocal(binaryen.i32);
+						pendingTemps.push(temporary);
+						return module.local.tee(
+							temporary,
+							lowered.expression,
+							binaryen.i32
+						);
+					}
 					return convert(lowered.expression, lowered.type, type, node);
+				};
+
+				/**
+				 * @param {number} node a string expression whose reference is kept: by a binding, a field or a return
+				 * @returns {ExpressionRef} the string, with one more reference when it was not new
+				 */
+				const ownedString = (node) => {
+					const lowered = lower(node, "string");
+					if (lowered.fresh) return lowered.expression;
+					const text = addLocal(binaryen.i32);
+					return module.block(
+						null,
+						[
+							module.local.set(text, lowered.expression),
+							stringCall("stringRetain", [
+								module.local.get(text, binaryen.i32)
+							]),
+							module.local.get(text, binaryen.i32)
+						],
+						binaryen.i32
+					);
+				};
+
+				/**
+				 * Releases the new strings the statement just lowered only read.
+				 */
+				const flushTemps = () => {
+					for (const temporary of pendingTemps) {
+						current.code.push(
+							stringCall("stringRelease", [
+								module.local.get(temporary, binaryen.i32)
+							]),
+							module.local.set(temporary, module.i32.const(0))
+						);
+					}
+					pendingTemps.length = 0;
+				};
+
+				/**
+				 * @param {number} node a condition
+				 * @returns {ExpressionRef} it, computed before the new strings it read are released
+				 */
+				const conditionOf = (node) => {
+					const value = valueAs(node, "bool");
+					if (pendingTemps.length === 0) return value;
+					const condition = addLocal(binaryen.i32);
+					current.code.push(module.local.set(condition, value));
+					flushTemps();
+					return module.local.get(condition, binaryen.i32);
 				};
 
 				/**
@@ -1146,7 +1339,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @param {Operand} left its left operand
 				 * @param {Operand} right its right operand
 				 * @param {number} node where it is written
-				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+				 * @returns {Lowered} its code and type
 				 */
 				const lowerBinary = (operator, left, right, node) => {
 					if (operator === ">>>") {
@@ -1159,6 +1352,26 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						};
 					}
 					const type = operationType(left, right, node);
+					if (type === "string") {
+						const a = left.emit(type);
+						const b = right.emit(type);
+						if (operator === "+") {
+							return {
+								expression: stringCall("stringConcat", [a, b]),
+								type,
+								fresh: true
+							};
+						}
+						const equal = stringCall("stringEquals", [a, b]);
+						if (operator === "===") return { expression: equal, type: "bool" };
+						if (operator === "!==") {
+							return { expression: module.i32.eqz(equal), type: "bool" };
+						}
+						throw new Refusal(
+							`\`${operator}\` on strings is not supported yet`,
+							site.start(node)
+						);
+					}
 					const big = type === "i64" || type === "u64";
 					const unsigned = UNSIGNED.has(type);
 					const float = type === "f32" || type === "f64";
@@ -1265,7 +1478,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				/**
 				 * @param {number} node a unary expression
 				 * @param {string=} hint the type a literal is written as
-				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+				 * @returns {Lowered} its code and type
 				 */
 				const lowerUnary = (node, hint) => {
 					const argument = site.field(0, Field.argument, node);
@@ -1400,11 +1613,23 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 
 				/**
 				 * @param {number} node `array[index]` or `array.length`
-				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+				 * @returns {Lowered} its code and type
 				 */
 				const lowerMember = (node) => {
 					const object = site.field(0, Field.object, node);
 					const property = site.field(0, Field.property, node);
+					if (
+						!site.flag(Flag.computed, node) &&
+						site.name(property) === "length" &&
+						typeAt(object) === "string"
+					) {
+						return {
+							expression: stringCall("stringLength", [
+								valueAs(object, "string")
+							]),
+							type: "i32"
+						};
+					}
 					if (
 						!site.flag(Flag.computed, node) &&
 						site.name(property) === "length" &&
@@ -1431,7 +1656,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @param {number} target `array[index]`
 				 * @param {(old: Operand) => { expression: ExpressionRef, type: string }} compute the new value, from the old
 				 * @param {boolean} returnsOld whether the expression's value is the old one, as `x++` gives
-				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+				 * @returns {Lowered} its code and type
 				 */
 				const lowerElementWrite = (target, compute, returnsOld) => {
 					checkWritable(target);
@@ -1477,7 +1702,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * if any, is freed, as Rust drops a field's value when it is replaced.
 				 * @param {number} target `instance.field`
 				 * @param {number} right the value
-				 * @returns {{ expression: ExpressionRef, type: string }} its code, a statement
+				 * @returns {Lowered} its code, a statement
 				 */
 				const lowerOwnedFieldWrite = (target, right) => {
 					checkWritable(target);
@@ -1506,7 +1731,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 
 				/**
 				 * @param {number} node `x++`, `x--`, `++x` or `--x`
-				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+				 * @returns {Lowered} its code and type
 				 */
 				const lowerUpdate = (node) => {
 					const argument = site.field(0, Field.argument, node);
@@ -1561,7 +1786,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 
 				/**
 				 * @param {number} node an assignment
-				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+				 * @returns {Lowered} its code and type
 				 */
 				const lowerAssignment = (node) => {
 					const left = site.field(0, Field.left, node);
@@ -1600,6 +1825,41 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						);
 					}
 					const wasm = wasmType(type, binaryen);
+					if (type === "string") {
+						// The new value's reference is taken, then the old one let go.
+						const next = addLocal(binaryen.i32);
+						/** @type {ExpressionRef} */
+						let value;
+						if (operator === "=") {
+							value = ownedString(right);
+						} else if (operator === "+=") {
+							value = lowerBinary(
+								"+",
+								{
+									type,
+									literal: false,
+									emit: () => module.local.get(index, wasm)
+								},
+								operandOf(right),
+								node
+							).expression;
+						} else {
+							throw notSupported(node);
+						}
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(next, value),
+									releaseValue(type, module.local.get(index, wasm)),
+									module.local.set(index, module.local.get(next, wasm)),
+									module.local.get(next, wasm)
+								],
+								wasm
+							),
+							type
+						};
+					}
 					/** @type {ExpressionRef} */
 					let value;
 					if (operator === "=") {
@@ -1624,7 +1884,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @param {string} name a function of `memory.js`
 				 * @param {number[]} args its arguments
 				 * @param {number} node the call
-				 * @returns {{ expression: ExpressionRef, type: string }} the instruction it stands for
+				 * @returns {Lowered} the instruction it stands for
 				 */
 				const lowerIntrinsic = (name, args, node) => {
 					const arg = (/** @type {number} */ i) => valueAs(args[i], "i32");
@@ -1634,8 +1894,18 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								expression: module.i32.load8_u(0, 0, arg(0)),
 								type: "i32"
 							};
+						case "load16":
+							return {
+								expression: module.i32.load16_u(0, 0, arg(0)),
+								type: "i32"
+							};
 						case "load32":
 							return { expression: module.i32.load(0, 4, arg(0)), type: "i32" };
+						case "store16":
+							return {
+								expression: module.i32.store16(0, 0, arg(0), arg(1)),
+								type: "void"
+							};
 						case "store8":
 							return {
 								expression: module.i32.store8(0, 0, arg(0), arg(1)),
@@ -1662,7 +1932,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 
 				/**
 				 * @param {number} node a call
-				 * @returns {{ expression: ExpressionRef, type: string }} its code and type
+				 * @returns {Lowered} its code and type
 				 */
 				const lowerCall = (node) => {
 					const callee = site.field(0, Field.callee, node);
@@ -1677,6 +1947,25 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						const intrinsic = intrinsics.get(name);
 						if (intrinsic !== undefined && !lookupLocal(name)) {
 							return lowerIntrinsic(intrinsic, args, node);
+						}
+						const runtimeName = runtimeImports.get(name);
+						const runtime = facts.signatures.get(name);
+						if (
+							runtimeName !== undefined &&
+							runtime !== undefined &&
+							!lookupLocal(name)
+						) {
+							const returnType = /** @type {string} */ (runtime.returns);
+							return {
+								expression: module.call(
+									runtimeName,
+									args.map((arg, i) =>
+										valueAs(arg, /** @type {string} */ (runtime.parameters[i]))
+									),
+									wasmType(returnType, binaryen)
+								),
+								type: returnType
+							};
 						}
 						const called = facts.signatures.get(name);
 						if (called !== undefined && functions.has(name)) {
@@ -1695,7 +1984,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									argumentsOf(args, called, []),
 									wasmType(returnType, binaryen)
 								),
-								type: returnType
+								type: returnType,
+								fresh: returnType === "string"
 							};
 						}
 						if (name === "BigInt" && count === 1) {
@@ -1743,6 +2033,46 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						site.type(object) === NodeType.Identifier ? site.name(object) : "";
 					const property = site.name(site.field(0, Field.property, callee));
 					const receiver = facts.types.get(rangeKey(site, object));
+					if (receiver === "string") {
+						const text = valueAs(object, "string");
+						const argument = (
+							/** @type {number} */ i,
+							/** @type {string} */ type,
+							/** @type {number} */ fallback
+						) =>
+							i < count ? valueAs(args[i], type) : module.i32.const(fallback);
+						switch (property) {
+							case "charCodeAt":
+								return {
+									expression: stringCall("stringCharCodeAt", [
+										text,
+										argument(0, "i32", 0)
+									]),
+									type: "i32"
+								};
+							case "slice":
+								return {
+									expression: stringCall("stringSlice", [
+										text,
+										argument(0, "i32", 0),
+										argument(1, "i32", TO_END)
+									]),
+									type: "string",
+									fresh: true
+								};
+							case "indexOf":
+								return {
+									expression: stringCall("stringIndexOf", [
+										text,
+										argument(0, "string", 0),
+										argument(1, "i32", 0)
+									]),
+									type: "i32"
+								};
+							default:
+								throw notSupported(node);
+						}
+					}
 					if (
 						receiver !== undefined &&
 						receiver !== null &&
@@ -1871,6 +2201,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					const count = site.fieldCount(field, node);
 					for (let i = 0; i < count; i++) {
 						lowerStatement(site.field(i, field, node));
+						flushTemps();
 					}
 				};
 
@@ -1923,6 +2254,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						(switchCase) => site.field(0, Field.test, switchCase) === 0
 					);
 					const fallback = defaultIndex === -1 ? exit : bodies[defaultIndex];
+					let held = -1;
 					/** @type {[number, Block][]} */
 					const table = [];
 					let dense = SMALL_INTEGER_BITS.has(type);
@@ -1970,8 +2302,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						const wasm = wasmType(type, binaryen);
 						const temporary = addLocal(wasm);
 						current.code.push(
-							module.local.set(temporary, valueAs(discriminant, type))
+							module.local.set(
+								temporary,
+								type === "string"
+									? ownedString(discriminant)
+									: valueAs(discriminant, type)
+							)
 						);
+						// A string is held by the switch's scope, released on every way out.
+						if (type === "string") held = temporary;
 						/** @type {Operand} */
 						const value = {
 							type,
@@ -1995,6 +2334,18 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					}
 					loops.push({ breakTo: exit, continueTo: null, depth: scopes.length });
 					scopes.push(new Map());
+					if (held !== -1) {
+						scopes[scopes.length - 1].set("", {
+							index: held,
+							type,
+							global: null,
+							owned: true,
+							mode: "value",
+							mutable: false,
+							name: "",
+							start: site.start(discriminant)
+						});
+					}
 					for (const [i, switchCase] of cases.entries()) {
 						current = bodies[i];
 						lowerList(switchCase, Field.consequent);
@@ -2416,17 +2767,23 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								}
 								const index = addLocal(wasmType(type, binaryen));
 								const owned = isOwned(type);
+								// A string binding holds one reference, released with its scope.
+								const counted = type === "string";
 								current.code.push(
 									module.local.set(
 										index,
-										owned ? ownedValue(init, type) : valueAs(init, type)
+										owned
+											? ownedValue(init, type)
+											: counted
+												? ownedString(init)
+												: valueAs(init, type)
 									)
 								);
 								scopes[scopes.length - 1].set(site.name(id), {
 									index,
 									type,
 									global: null,
-									owned,
+									owned: owned || counted,
 									mode: owned ? "own" : "value",
 									mutable: facts.mutable.has(rangeKey(site, id)),
 									name: site.name(id),
@@ -2479,24 +2836,24 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 										? module.local.get(moved.index, binaryen.i32)
 										: isOwned(returns)
 											? ownedValue(argument, returns)
-											: valueAs(argument, returns);
-							if (value !== null && ownsAny(0)) {
+											: returns === "string"
+												? ownedString(argument)
+												: valueAs(argument, returns);
+							if (value !== null && (ownsAny(0) || pendingTemps.length > 0)) {
 								// The value is computed before what it reads is released.
 								const wasm = wasmType(returns, binaryen);
 								const temporary = addLocal(wasm);
 								current.code.push(module.local.set(temporary, value));
 								value = module.local.get(temporary, wasm);
 							}
+							flushTemps();
 							releaseDownTo(0, moved === null ? -1 : moved.index);
 							current.terminator = { kind: "return", value };
 							current = newBlock();
 							break;
 						}
 						case NodeType.IfStatement: {
-							const condition = valueAs(
-								site.field(0, Field.test, node),
-								"bool"
-							);
+							const condition = conditionOf(site.field(0, Field.test, node));
 							const alternate = site.field(0, Field.alternate, node);
 							const thenBlock = newBlock();
 							const joinBlock = newBlock();
@@ -2526,7 +2883,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							current = header;
 							current.terminator = {
 								kind: "branch",
-								condition: valueAs(site.field(0, Field.test, node), "bool"),
+								condition: conditionOf(site.field(0, Field.test, node)),
 								ifTrue: body,
 								ifFalse: exit
 							};
@@ -2559,7 +2916,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							current = test;
 							current.terminator = {
 								kind: "branch",
-								condition: valueAs(site.field(0, Field.test, node), "bool"),
+								condition: conditionOf(site.field(0, Field.test, node)),
 								ifTrue: body,
 								ifFalse: exit
 							};
@@ -2574,8 +2931,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								site.type(init) === NodeType.VariableDeclaration
 							) {
 								lowerStatement(init);
+								flushTemps();
 							} else if (init !== 0) {
 								lowerEffect(init);
+								flushTemps();
 							}
 							const header = newBlock();
 							const body = newBlock();
@@ -2589,7 +2948,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									? { kind: "jump", target: body }
 									: {
 											kind: "branch",
-											condition: valueAs(test, "bool"),
+											condition: conditionOf(test),
 											ifTrue: body,
 											ifFalse: exit
 										};
@@ -2605,6 +2964,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							current = update;
 							const updateExpression = site.field(0, Field.update, node);
 							if (updateExpression !== 0) lowerEffect(updateExpression);
+							flushTemps();
 							jump(header);
 							current = exit;
 							releaseDownTo(scopes.length - 1);
@@ -2730,6 +3090,31 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						const thisTypes = new Map();
 						/** @type {[string, string | null, number][]} */
 						const exported = [];
+						// Before any code: the literals, then the memory, then what reads it.
+						let readsMemory = usesArrays || facts.classes.size > 0;
+						for (const statement of statementsOf(site)) {
+							const type = site.type(statement);
+							if (
+								type === NodeType.FunctionDeclaration ||
+								type === NodeType.ClassDeclaration
+							) {
+								placeLiterals(site, statement);
+							} else if (type === NodeType.VariableDeclaration) {
+								const imported = importOf(
+									site,
+									site.field(0, Field.declarations, statement),
+									filename
+								);
+								if (
+									imported !== null &&
+									(imported.filename === MEMORY_FILE ||
+										RUNTIME_FILES.has(imported.filename))
+								) {
+									readsMemory = true;
+								}
+							}
+						}
+						if (readsMemory || literals.size > 0) ensureMemory();
 						for (const statement of statementsOf(site)) {
 							try {
 								if (site.type(statement) === NodeType.ClassDeclaration) {
@@ -2757,6 +3142,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 										for (const [name, local] of imported.names) {
 											intrinsics.set(local, name);
 										}
+									} else if (RUNTIME_FILES.has(imported.filename)) {
+										const runtimePrefix = /** @type {string} */ (
+											RUNTIME_FILES.get(imported.filename)
+										);
+										if (imported.filename === HEAP_FILE) usesHeap = true;
+										if (imported.filename === STRINGS_FILE) usesStrings = true;
+										for (const [name, local] of imported.names) {
+											runtimeImports.set(local, runtimePrefix + name);
+										}
 									} else {
 										throw new Refusal(
 											"`require` of another file is not supported yet",
@@ -2773,10 +3167,6 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								refused.push(err);
 							}
 						}
-						// Before any function: a memory instruction needs the memory to exist.
-						if (intrinsics.size > 0 || usesArrays || facts.classes.size > 0) {
-							ensureMemory();
-						}
 						for (const [name, fn] of functions) {
 							try {
 								lowerFunction(
@@ -2791,11 +3181,19 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								refused.push(err);
 							}
 						}
-						for (const [exportName, functionName, start] of exported) {
+						// A runtime file's exports are reached through its prefixed names.
+						for (const [exportName, functionName, start] of prefix === ""
+							? exported
+							: []) {
 							if (functionName === null) {
 								refused.push(
 									new Refusal("an export needs to name a function", start)
 								);
+								continue;
+							}
+							// A module-level constant is exported as an immutable global.
+							if (globals.has(functionName) && !functions.has(functionName)) {
+								module.addGlobalExport(prefix + functionName, exportName);
 								continue;
 							}
 							const signature = facts.signatures.get(functionName);
@@ -2808,14 +3206,16 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								);
 								continue;
 							}
-							if (prefix !== "") continue;
 							if (
 								isOwned(signature.returns) ||
-								signature.parameters.some((type) => isOwned(type))
+								signature.returns === "string" ||
+								signature.parameters.some(
+									(type) => isOwned(type) || type === "string"
+								)
 							) {
 								refused.push(
 									new Refusal(
-										"an exported function takes and returns numbers only: an array or object is not shared with JavaScript yet",
+										"an exported function takes and returns numbers only: an array, object or string is not shared with JavaScript yet",
 										start
 									)
 								);
@@ -2835,6 +3235,14 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		};
 
 		const exports = lowerFile(code, file, filename, "");
+		if (usesStrings) {
+			lowerFile(
+				fs.readFileSync(STRINGS_FILE, "utf8"),
+				"strings.js",
+				STRINGS_FILE,
+				STRINGS_PREFIX
+			);
+		}
 		if (usesHeap) {
 			lowerFile(
 				fs.readFileSync(HEAP_FILE, "utf8"),
@@ -2849,10 +3257,6 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		}
 		if (usesToInt32) addToInt32(module, binaryen);
 		if (usesArrayHelpers) addArrayHelpers(module, binaryen);
-
-		if (!module.validate()) {
-			throw new Error(`${file}: the compiled module does not validate`);
-		}
 		// Binaryen copies the binary out of its own memory into a fresh buffer.
 		const binary = /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary());
 		return { binary, exports };

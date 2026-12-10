@@ -298,6 +298,25 @@ const ARRAY_ELEMENTS = new Map([
 	["Uint32Array", "u32"]
 ]);
 
+// The string methods the subset has, as signatures; `undefined` arguments may be left out.
+/** @type {Map<string, Signature>} */
+const STRING_METHODS = new Map(
+	/** @type {[string, (string | null)[], string][]} */ ([
+		["charCodeAt", ["i32"], "i32"],
+		["slice", ["i32", "i32"], "string"],
+		["indexOf", ["string", "i32"], "i32"]
+	]).map(([name, parameters, returns]) => [
+		name,
+		{
+			parameters,
+			returns,
+			modes: parameters.map(() => "borrow"),
+			mutatesThis: false,
+			drops: false
+		}
+	])
+);
+
 /**
  * @param {string | null} written a JSDoc type
  * @param {string} filename the file it is written in
@@ -310,7 +329,7 @@ const valueType = (written, filename) => {
 	if (type === "usize") return "u32";
 	if (type !== null) return type;
 	const trimmed = written.trim();
-	if (ARRAY_ELEMENTS.has(trimmed)) return trimmed;
+	if (ARRAY_ELEMENTS.has(trimmed) || trimmed === "string") return trimmed;
 	return trimmed === "boolean" ? "bool" : trimmed === "void" ? "void" : null;
 };
 
@@ -388,6 +407,9 @@ const literalOf = (site, node) => {
 	}
 	if (typeof value === "bigint") {
 		return { type: "i64", literal: value, float: false };
+	}
+	if (typeof value === "string") {
+		return { type: "string", literal: null, float: false };
 	}
 	if (typeof value !== "number") return null;
 	const raw = /** @type {string} */ (site.textOf(Part.raw, node));
@@ -954,6 +976,12 @@ const checkNumbers = (code, filename, facts) => {
 			const owner =
 				site.type(object) === NodeType.Identifier ? site.name(object) : "";
 			const receiver = typeOf(object).type;
+			if (receiver === "string") {
+				const method = STRING_METHODS.get(property);
+				if (method === undefined) return UNKNOWN;
+				storeArguments(node, args, method);
+				return of(method.returns);
+			}
 			if (receiver !== null && classes.has(receiver)) {
 				const method = signatures.get(`${receiver}.${property}`);
 				if (method === undefined) return UNKNOWN;
@@ -1062,6 +1090,9 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.MemberExpression: {
 					const array = typeOf(site.field(0, Field.object, node)).type;
 					const property = site.field(0, Field.property, node);
+					if (array === "string" && !site.flag(Flag.computed, node)) {
+						return site.name(property) === "length" ? of("i32") : UNKNOWN;
+					}
 					const fields = classes.get(/** @type {string} */ (array));
 					if (fields !== undefined && !site.flag(Flag.computed, node)) {
 						const field = fields.get(site.name(property));
@@ -1364,6 +1395,7 @@ const checkSubset = (code, filename) => {
 module.exports = {
 	ARRAY_ELEMENTS,
 	RULES,
+	STRING_METHODS,
 	checkNumbers,
 	checkSubset,
 	declarationTypes,
