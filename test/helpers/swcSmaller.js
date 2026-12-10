@@ -350,7 +350,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc goes further than webpack on what terser's `conditionals` tests cover",
 		[
-			"terser compress: conditionals/ifs_2",
 			"terser compress: conditionals/cond_4",
 			"terser compress: conditionals/cond_8",
 			"terser compress: conditionals/cond_8b",
