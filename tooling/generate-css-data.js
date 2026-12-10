@@ -3312,9 +3312,9 @@ const collectCssModulesKeywords = () => {
 	/** @type {[string, string, [string, number][]][]} */
 	const out = [];
 	for (const [name, option, kind] of CSS_MODULES_SCOPED_PROPERTIES) {
-		/** @type {{ syntax?: string } | undefined} */
 		const entry =
-			kind === "property" ? properties[name] : counterStyleDescriptors[name];
+			/** @type {{ syntax?: string } | undefined} */
+			(kind === "property" ? properties[name] : counterStyleDescriptors[name]);
 		/** @type {Map<string, number>} */
 		const table =
 			entry === undefined || typeof entry.syntax !== "string"

@@ -25,8 +25,61 @@ const checker = program.getTypeChecker();
  * @property {ts.ParenthesizedExpression} node the cast initializing it
  * @property {ts.JSDoc} comment the comment holding the cast's `@type`
  * @property {string} type the asserted type, as written
+ * @property {boolean} union whether the declared type narrows to the initializer's
  * @property {number} newStart where the statement starts once rewritten
  */
+
+/**
+ * @param {ts.Type} type a type
+ * @returns {type is ts.TypeReference} true for an instantiation of a generic class or interface
+ */
+const isReference = (type) => {
+	if ((type.flags & ts.TypeFlags.Object) === 0) return false;
+	const { objectFlags } = /** @type {ts.ObjectType} */ (type);
+	return (objectFlags & ts.ObjectFlags.Reference) !== 0;
+};
+
+/**
+ * Whether two instantiations of one generic type are assignable both ways
+ * only because TypeScript compares their type arguments loosely, as with an
+ * `ObjectDeserializerContext` read as a tuple: that cast narrows.
+ * @param {ts.Type} actual the initializer's type
+ * @param {ts.Type} asserted the cast's type
+ * @returns {boolean} true when the cast picks type arguments the value lacks
+ */
+const isVarianceShortcut = (actual, asserted) => {
+	if (actual === asserted) return false;
+	const sameAlias =
+		actual.aliasSymbol !== undefined &&
+		actual.aliasSymbol === asserted.aliasSymbol;
+	const sameTarget =
+		isReference(actual) &&
+		isReference(asserted) &&
+		actual.target === asserted.target;
+	if (
+		(!sameAlias && !sameTarget) ||
+		!checker.isTypeAssignableTo(asserted, actual)
+	) {
+		return false;
+	}
+	/**
+	 * @param {ts.Type} type an instantiation of the generic type
+	 * @returns {readonly ts.Type[]} its type arguments
+	 */
+	const argumentsOf = (type) =>
+		sameAlias
+			? type.aliasTypeArguments || []
+			: checker.getTypeArguments(/** @type {ts.TypeReference} */ (type));
+	const actualArguments = argumentsOf(actual);
+	const assertedArguments = argumentsOf(asserted);
+	// Equivalent arguments, `any` included, make the two the same type
+	return assertedArguments.some(
+		(type, index) =>
+			index >= actualArguments.length ||
+			!checker.isTypeAssignableTo(type, actualArguments[index]) ||
+			!checker.isTypeAssignableTo(actualArguments[index], type)
+	);
+};
 
 /**
  * Finds the cast a declaration's type could replace: the only declarator of
@@ -56,15 +109,17 @@ const getDeclarationCast = (sourceFile, statement) => {
 	) {
 		return;
 	}
-	// Where a comment inside the parens, such as an `eslint-disable-next-line`,
-	// lands once they go depends on how Prettier breaks the lines
+	// A comment inside the parens has no clear place once they go: a leading
+	// `eslint-disable-next-line` moves off its line, a trailing `//` comment
+	// swallows the code after it
 	if (
 		/\S/.test(
 			sourceFile.text.slice(
 				node.getStart(sourceFile) + 1,
 				node.expression.getStart(sourceFile)
 			)
-		)
+		) ||
+		/\S/.test(sourceFile.text.slice(node.expression.end, node.end - 1))
 	) {
 		return;
 	}
@@ -80,13 +135,19 @@ const getDeclarationCast = (sourceFile, statement) => {
 	const asserted = checker.getTypeFromTypeNode(typeNode);
 	const actual = checker.getTypeAtLocation(node.expression);
 	// A narrowing cast is a real assertion, a declaration type can't make it
-	if (!checker.isTypeAssignableTo(actual, asserted)) return;
+	if (
+		!checker.isTypeAssignableTo(actual, asserted) ||
+		isVarianceShortcut(actual, asserted)
+	) {
+		return;
+	}
 	return {
 		sourceFile,
 		statement,
 		node,
 		comment: tag.parent,
 		type: typeNode.getText(sourceFile),
+		union: asserted.isUnion(),
 		newStart: -1
 	};
 };
@@ -181,6 +242,48 @@ const blame = (rewrittenChecker, file, position, byStart) => {
 	return blamed;
 };
 
+/**
+ * Prints what a module exports, one level into each export's members, so a
+ * moved cast that retypes something another file reads shows up as a change.
+ * @param {ts.TypeChecker} typeChecker the checker of the file's program
+ * @param {ts.SourceFile & { symbol?: ts.Symbol }} file the module, with the symbol TypeScript binds a CommonJS one to
+ * @returns {string} its exported types
+ */
+const exportedTypes = (typeChecker, file) => {
+	const moduleSymbol = file.symbol;
+	if (!moduleSymbol || !moduleSymbol.exports) return "";
+	/** @type {string[]} */
+	const lines = [];
+	/**
+	 * @param {string} prefix the path to the symbol
+	 * @param {ts.Symbol} symbol a symbol
+	 * @returns {ts.Type} its type
+	 */
+	const print = (prefix, symbol) => {
+		const type = typeChecker.getTypeOfSymbolAtLocation(symbol, file);
+		lines.push(
+			`${prefix}${symbol.name}: ${typeChecker.typeToString(type, undefined, ts.TypeFormatFlags.NoTruncation)}`
+		);
+		return type;
+	};
+	// `exports` holds `export=` too, which `getExportsOfModule` leaves out
+	for (const symbol of moduleSymbol.exports.values()) {
+		const type = print("", symbol);
+		const members = [
+			type,
+			...type
+				.getConstructSignatures()
+				.map((signature) => signature.getReturnType())
+		];
+		for (const member of members) {
+			for (const property of member.getProperties()) {
+				print(`${symbol.name}.`, property);
+			}
+		}
+	}
+	return lines.join("\n");
+};
+
 /** @type {Map<ts.SourceFile, DeclarationCast[]>} */
 const byFile = new Map();
 
@@ -254,9 +357,16 @@ for (;;) {
 		const byStart = new Map(casts.map((cast) => [cast.newStart, cast]));
 		/** @type {Set<DeclarationCast>} */
 		const kept = new Set(
-			// A comment that ran to the closing paren can swallow the code after it
+			// A rewrite that no longer parses keeps the file as it is
 			rewrittenProgram.getSyntacticDiagnostics(file).length > 0 ? casts : []
 		);
+		// Only a union narrows, so only its move can retype what another file reads
+		if (
+			exportedTypes(rewrittenChecker, file) !==
+			exportedTypes(checker, sourceFile)
+		) {
+			for (const cast of casts) if (cast.union) kept.add(cast);
+		}
 		for (const diagnostic of rewrittenProgram.getSemanticDiagnostics(file)) {
 			const key = diagnosticKey(diagnostic);
 			const count = baseline.get(key) || 0;
