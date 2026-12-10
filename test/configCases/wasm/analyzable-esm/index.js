@@ -20,8 +20,11 @@ it("should hand the baked url straight to the loader", () => {
 	);
 
 	if (__MINIFIED__) {
-		expect(runtime).toMatch(/readFile\([\w$]+,/);
-		expect(runtime).not.toMatch(/readFile\(new URL\(/);
+		// The minifier may rename the destructured `readFile` binding.
+		const alias = /readFile:([\w$]+)/.exec(runtime);
+		const name = (alias ? alias[1] : "readFile").replace(/\$/g, "\\$");
+		expect(runtime).toMatch(new RegExp(`[^\\w$.]${name}\\([\\w$]+,`));
+		expect(runtime).not.toMatch(new RegExp(`[^\\w$.]${name}\\(new URL\\(`));
 	} else {
 		expect(runtime).toContain(`readFile(${"wasmModuleUrl"},`);
 		expect(runtime).not.toContain(`readFile(new URL(${"wasmModuleUrl"}`);

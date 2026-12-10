@@ -64,22 +64,6 @@ const walk = (node, visit) => {
 };
 
 /**
- * The string a node writes out: a string literal, or a template literal with no
- * expression, which a minifier may print instead.
- * @param {AstNode} node the node to read
- * @returns {string | undefined} the string
- */
-const stringOf = (node) => {
-	if (node.type === "Literal") {
-		return typeof node.value === "string" ? node.value : undefined;
-	}
-	if (node.type === "TemplateLiteral" && node.expressions.length === 0) {
-		const cooked = node.quasis[0].value.cooked;
-		return typeof cooked === "string" ? cooked : undefined;
-	}
-};
-
-/**
  * The string a `new URL(…, import.meta.url)` names, or nothing where it is built
  * rather than written out. Only that base is read: against any other one the
  * name says nothing about where the file this output emitted sits.
@@ -92,8 +76,8 @@ const urlSpecifierOf = (node) => {
 	if (!callee || !("name" in callee) || callee.name !== "URL") return;
 	const [specifier, base] = node.arguments;
 	if (node.arguments.length !== 2) return;
-	const value = stringOf(specifier);
-	if (value === undefined) return;
+	if (!specifier || specifier.type !== "Literal") return;
+	if (typeof specifier.value !== "string") return;
 	if (!base || base.type !== "MemberExpression") return;
 	const { property } = base;
 	if (!("name" in property) || property.name !== "url") return;
@@ -102,7 +86,7 @@ const urlSpecifierOf = (node) => {
 	const { object } = base;
 	if (object.type !== "MetaProperty") return;
 	if (object.meta.name !== "import" || object.property.name !== "meta") return;
-	return value;
+	return specifier.value;
 };
 
 /**
@@ -118,7 +102,8 @@ const importSpecifierOf = (node) => {
 		node.type === "ExportAllDeclaration"
 			? node.source
 			: undefined;
-	return source ? stringOf(source) : undefined;
+	if (!source || source.type !== "Literal") return;
+	return typeof source.value === "string" ? source.value : undefined;
 };
 
 /**
@@ -404,9 +389,7 @@ const checkAnalyzableConformance = (compilation) => {
 		.sort();
 	if (unexplained.length > 0) {
 		findings.push(
-			`no literal specifier reaches ${unexplained.join(
-				", "
-			)}, and nothing was recorded about why`
+			`no literal specifier reaches ${unexplained.join(", ")}, and nothing was recorded about why`
 		);
 	}
 	return findings;
