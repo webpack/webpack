@@ -1672,9 +1672,10 @@ const checkNumbers = (code, filename, facts) => {
 /**
  * @param {string} code a JavaScript file's source
  * @param {string} filename its absolute path, to follow `@import` from
+ * @param {Facts=} facts what to record for the compiler, as `checkNumbers` records it
  * @returns {Problem[]} each place it breaks a rule of ironclad's subset, in source order
  */
-const checkSubset = (code, filename) => {
+const checkSubset = (code, filename, facts) => {
 	const locations = new LocConverter(code, "javascript");
 	/** @type {Problem[]} */
 	const problems = [];
@@ -1754,7 +1755,7 @@ const checkSubset = (code, filename) => {
 			[NodeType.MethodDefinition]: checkAccessor
 		})
 		.process(code, { sourceType: "script" });
-	problems.push(...checkNumbers(code, filename));
+	problems.push(...checkNumbers(code, filename, facts));
 	return problems.sort((a, b) => a.line - b.line || a.column - b.column);
 };
 
