@@ -42,7 +42,9 @@ nested arrays. `Map<K, V>` and `Set<T>` are insertion-ordered hash tables
 from `maps.js`, owning their keys and values the same way; a top-level table of
 literals is built once when the program starts. `for…of` walks arrays, strings, maps
 and sets, lending each for its body, so changing one inside its own loop gets
-rustc's E0502 or E0506. A top-level `class` compiles to a fixed layout: fields from
+rustc's E0502 or E0506. The runtime files are checked once per process while their sources
+stay the same, and a program keeps only the runtime functions its exports and
+start function reach. A top-level `class` compiles to a fixed layout: fields from
 its constructor, methods taking `this` first; an instance is owned like an
 array, and returning one moves it to the caller. Moves and borrows are checked on every
 path of each function's control-flow graph, with rustc's codes (E0382, E0499,
