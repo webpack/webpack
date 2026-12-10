@@ -2639,6 +2639,16 @@ describe("ironclad/strings", () => {
 		const empty = strings.stringSlice(joined, 4, 2);
 		expect(read(empty)).toBe("");
 		expect(strings.stringIndexOf(joined, slice, -5)).toBe(4);
+		const arrow = make("\u2192");
+		const letter = make("f");
+		expect([
+			strings.stringIndexOf(joined, arrow, 0),
+			strings.stringIndexOf(slice, arrow, 1),
+			strings.stringIndexOf(narrow, letter, 0),
+			strings.stringIndexOf(narrow, letter, 3)
+		]).toEqual([4, -1, 2, -1]);
+		strings.stringRelease(arrow);
+		strings.stringRelease(letter);
 		expect(strings.stringIndexOf(joined, narrow, 1)).toBe(-1);
 		expect(strings.stringEquals(slice, make("\u2192ok"))).toBe(true);
 		expect(strings.stringEquals(slice, make("\u2192no"))).toBe(false);
@@ -2928,25 +2938,49 @@ describe("ironclad/HTML tokenizer", () => {
 		const source = `${fs.readFileSync(FILE, "utf8")}\n${fs
 			.readFileSync(consumer, "utf8")
 			.replace(/^const \{ Tokenizer \} = require\([^)]*\);$/m, "")}`;
-		const wasm = instantiate(await compile(source, "html-checksum.js", FILE));
 		const javascript = require(consumer);
-		const live = wasm["ironclad.liveBlocks"]();
-		/** @type {string[]} */
-		const differing = [];
-		for (const [lang, run] of /** @type {const} */ ([
-			["html", "checksum"],
-			["xml", "checksumXml"]
-		])) {
-			const root = path.join(__dirname, "../../fixtures", lang);
-			for (const name of fs.readdirSync(root)) {
-				if (!fs.existsSync(path.join(root, name, `index.${lang}`))) continue;
-				const source = fixture(lang, name);
-				if (wasm[run](source) !== javascript[run](source)) {
-					differing.push(`${lang}/${name}`);
+		// Binaryen's optimizer must keep every answer, as the plain module gives it.
+		for (const optimize of [false, true]) {
+			const wasm = instantiate(
+				await compile(source, "html-checksum.js", FILE, { optimize })
+			);
+			const live = wasm["ironclad.liveBlocks"]();
+			/** @type {string[]} */
+			const differing = [];
+			for (const [lang, run] of /** @type {const} */ ([
+				["html", "checksum"],
+				["xml", "checksumXml"]
+			])) {
+				const root = path.join(__dirname, "../../fixtures", lang);
+				for (const name of fs.readdirSync(root)) {
+					if (!fs.existsSync(path.join(root, name, `index.${lang}`))) continue;
+					const source = fixture(lang, name);
+					if (wasm[run](source) !== javascript[run](source)) {
+						differing.push(`${lang}/${name}`);
+					}
 				}
 			}
+			expect(differing).toEqual([]);
+			expect(wasm["ironclad.liveBlocks"]()).toBe(live);
 		}
-		expect(differing).toEqual([]);
-		expect(wasm["ironclad.liveBlocks"]()).toBe(live);
+	}, 60000);
+
+	it("refuses to hand on a module Binaryen finds invalid", async () => {
+		const { default: binaryen } = await import("binaryen");
+		const { Module } = binaryen;
+		const create = jest.spyOn(binaryen, "Module").mockImplementation(() => {
+			const module = new Module();
+			module.validate = () => 0;
+			return module;
+		});
+		try {
+			await expect(
+				compile(fs.readFileSync(FILE, "utf8"), "syntax-tokenizer.js", FILE)
+			).rejects.toThrow(
+				"syntax-tokenizer.js: ironclad built an invalid module"
+			);
+		} finally {
+			create.mockRestore();
+		}
 	});
 });
