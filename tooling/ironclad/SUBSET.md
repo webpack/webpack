@@ -213,6 +213,29 @@ hash and doubles them as they fill.
 `undefined` on Node.js. Compiled, it stops the program, as Rust's `m[&k]`
 panics; check with `has` first until `T | undefined` lands.
 
+## Iteration
+
+`for…of` walks an array's items, a string's code points, a set's items, a
+map's `[key, value]` entries, or a map's `keys()`, `values()` or `entries()`,
+in insertion order. Each name is bound for one turn: a number is copied, an
+instance or array is lent, and a string code point is a new string released
+when the turn ends. A hole skips a part, as in `[, value]`.
+
+The loop lends what it walks for its whole body, as Rust's `for x in &v` does.
+Changing it in the body is refused with rustc's codes: a `push`, `set` or item
+write is E0502, a `@mut this` call on its holder is E0502, and assigning the
+field it walks is E0506. Writing another field of the same holder is allowed.
+
+```js
+for (const module of chunk.modules) chunk.size += module.size; // accepted
+for (const module of chunk.modules) chunk.add(module); // E0502
+```
+
+```rust
+for module in &chunk.modules { chunk.size += module.size; }
+for module in &chunk.modules { chunk.add(module); } // E0502
+```
+
 ## Typed arrays
 
 `Uint8Array`, `Int32Array` and `Uint32Array` hold `u8`, `i32` and `u32`
