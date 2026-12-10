@@ -627,6 +627,7 @@ const checkFile = (code, filename, runtime) => {
 		types: new Map(),
 		signatures: new Map(),
 		classes: new Map(),
+		parents: new Map(),
 		mutable: new Set()
 	};
 	const checked = { problems: checkSubset(code, filename, facts), facts };
@@ -814,11 +815,64 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					listElement(type) !== null ||
 					keyOf(type) !== null);
 
+			// Each class that extends or is extended, by its id: an instance's first word,
+			// which a call of an overridden method and the drop glue dispatch on.
+			/** @type {Map<string, number>} */
+			const classIds = new Map();
+			for (const [child, parent] of facts.parents) {
+				for (const className of [parent, child]) {
+					if (!classIds.has(className)) {
+						classIds.set(className, classIds.size + 1);
+					}
+				}
+			}
+
+			/**
+			 * @param {string} className a class
+			 * @returns {string[]} it and every class that extends it, at any depth
+			 */
+			const familyOf = (className) =>
+				[...facts.classes.keys()].filter((other) => {
+					for (
+						let at = /** @type {string | undefined} */ (other);
+						at !== undefined;
+						at = facts.parents.get(at)
+					) {
+						if (at === className) return true;
+					}
+					return false;
+				});
+
+			/**
+			 * @param {string} type a type
+			 * @param {string} base a type
+			 * @returns {boolean} whether it is that type, or a class that extends it
+			 */
+			const extendsClass = (type, base) =>
+				type === base ||
+				(facts.classes.has(base) && familyOf(base).includes(type));
+
+			/**
+			 * @param {string} className a class
+			 * @param {string} method a method's name
+			 * @returns {string | null} the method an instance of it runs, `Class.method`: its own or the one it inherits
+			 */
+			const methodOf = (className, method) => {
+				for (
+					let at = /** @type {string | undefined} */ (className);
+					at !== undefined;
+					at = facts.parents.get(at)
+				) {
+					if (facts.signatures.has(`${at}.${method}`)) return `${at}.${method}`;
+				}
+				return null;
+			};
+
 			// Each class's fields at their offsets, natural alignment, and its size.
 			/** @type {Map<string, { size: number, fields: Map<string, { offset: number, type: string | null }> }>} */
 			const layouts = new Map();
 			for (const [className, fields] of facts.classes) {
-				let size = 0;
+				let size = classIds.has(className) ? 4 : 0;
 				/** @type {Map<string, { offset: number, type: string | null }>} */
 				const placed = new Map();
 				for (const [field, type] of fields) {
@@ -1257,13 +1311,111 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				code.push(
 					module.call(`${HEAP_PREFIX}release`, [instance()], binaryen.none)
 				);
+				const family = classIds.has(className);
 				module.addFunction(
-					glueOf(className),
+					family ? `${prefix}ironclad.free.${className}` : glueOf(className),
 					binaryen.i32,
 					binaryen.none,
 					[],
 					module.block(null, code)
 				);
+				if (!family) return;
+				// The glue of a class in a family frees by what the instance is, as a vtable's drop does.
+				const id = () => module.i32.load(0, 4, instance());
+				module.addFunction(
+					glueOf(className),
+					binaryen.i32,
+					binaryen.none,
+					[],
+					module.block(null, [
+						module.if(module.i32.eqz(instance()), module.return()),
+						...familyOf(className).map((member) =>
+							module.if(
+								module.i32.eq(
+									id(),
+									module.i32.const(/** @type {number} */ (classIds.get(member)))
+								),
+								module.return(
+									module.call(
+										`${prefix}ironclad.free.${member}`,
+										[instance()],
+										binaryen.none
+									)
+								)
+							)
+						),
+						module.unreachable()
+					])
+				);
+			};
+
+			// The dispatch functions added, by name.
+			/** @type {Set<string>} */
+			const dispatchers = new Set();
+
+			/**
+			 * @param {string} className the class a call's receiver is typed as
+			 * @param {string} method the method called
+			 * @param {number} start where the call is, for a refusal
+			 * @returns {string} what to call: the one method every instance runs, or a function choosing by the instance's class
+			 */
+			const methodTarget = (className, method, start) => {
+				const own = /** @type {string} */ (methodOf(className, method));
+				const runs = familyOf(className).map(
+					(member) => /** @type {string} */ (methodOf(member, method))
+				);
+				if (runs.every((name) => name === own)) return prefix + own;
+				const name = `${prefix}ironclad.dispatch.${className}.${method}`;
+				if (dispatchers.has(name)) return name;
+				dispatchers.add(name);
+				const signature = /** @type {Signature} */ (facts.signatures.get(own));
+				for (const run of runs) {
+					const other = /** @type {Signature} */ (facts.signatures.get(run));
+					if (
+						other.mutatesThis !== signature.mutatesThis ||
+						other.returns !== signature.returns ||
+						other.parameters.join(",") !== signature.parameters.join(",") ||
+						other.modes.join(",") !== signature.modes.join(",")
+					) {
+						throw new Refusal(
+							`\`${run}\` overrides \`${own}\` with another signature: an override takes and returns what it overrides, and borrows \`this\` alike`,
+							start
+						);
+					}
+				}
+				const parameters = [
+					binaryen.i32,
+					...signature.parameters.map((type) =>
+						wasmType(/** @type {string} */ (type), binaryen)
+					)
+				];
+				const returns = wasmType(
+					/** @type {string} */ (signature.returns),
+					binaryen
+				);
+				const args = () =>
+					parameters.map((type, index) => module.local.get(index, type));
+				module.addFunction(
+					name,
+					binaryen.createType(parameters),
+					returns,
+					[],
+					module.block(null, [
+						...familyOf(className).map((member, index) =>
+							module.if(
+								module.i32.eq(
+									module.i32.load(0, 4, module.local.get(0, binaryen.i32)),
+									module.i32.const(/** @type {number} */ (classIds.get(member)))
+								),
+								module.return(
+									module.call(prefix + runs[index], args(), returns)
+								)
+							)
+						),
+						module.unreachable()
+					])
+				);
+				return name;
 			};
 
 			/**
@@ -1274,9 +1426,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			 */
 			const addClass = (site, node, functions, thisTypes) => {
 				const className = site.name(site.field(0, Field.id, node));
-				if (site.field(0, Field.superClass, node) !== 0) {
+				const parent = facts.parents.get(className);
+				if (
+					site.field(0, Field.superClass, node) !== 0 &&
+					(parent === undefined || !facts.classes.has(parent))
+				) {
 					throw new Refusal(
-						"a class that extends another is not supported yet",
+						"a class may extend only a class of its own file",
 						site.start(node)
 					);
 				}
@@ -1537,7 +1693,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 * @returns {ExpressionRef} the code converted
 				 */
 				const convert = (expression, from, to, node) => {
-					if (from === to) return expression;
+					if (extendsClass(from, to)) return expression;
 					if (SMALL_INTEGER_BITS.has(from) && SMALL_INTEGER_BITS.has(to)) {
 						return expression;
 					}
@@ -2507,6 +2663,35 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					for (let i = 0; i < count; i++) {
 						args.push(site.field(i, Field.arguments, node));
 					}
+					if (site.type(callee) === NodeType.Super) {
+						// `super(…)`: the base's constructor runs on this instance.
+						const parent = /** @type {string} */ (
+							facts.parents.get(/** @type {string} */ (thisType))
+						);
+						const constructorName = methodOf(parent, "constructor");
+						if (constructorName === null) {
+							return { expression: module.nop(), type: "void" };
+						}
+						const constructor = /** @type {Signature} */ (
+							facts.signatures.get(constructorName)
+						);
+						return {
+							expression: module.call(
+								prefix + constructorName,
+								[
+									module.local.get(0, binaryen.i32),
+									...args.map((arg, i) =>
+										valueAs(
+											arg,
+											/** @type {string} */ (constructor.parameters[i])
+										)
+									)
+								],
+								binaryen.none
+							),
+							type: "void"
+						};
+					}
 					if (site.type(callee) === NodeType.Identifier) {
 						const name = site.name(callee);
 						const intrinsic = intrinsics.get(name);
@@ -2715,10 +2900,19 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						receiver !== null &&
 						facts.classes.has(receiver)
 					) {
-						const method = facts.signatures.get(`${receiver}.${property}`);
+						const implementation = methodOf(receiver, property);
+						const method =
+							implementation === null
+								? undefined
+								: facts.signatures.get(implementation);
 						if (method === undefined || count !== method.parameters.length) {
 							throw notSupported(node);
 						}
+						// `super.method()` runs the base's own; any other call, what the instance runs.
+						const target =
+							site.type(object) === NodeType.Super
+								? prefix + /** @type {string} */ (implementation)
+								: methodTarget(receiver, property, site.start(node));
 						const returnType = /** @type {string} */ (method.returns);
 						if (method.drops) {
 							// Rust's `drop(x)`: the instance moves in, the method runs, then it is freed.
@@ -2729,7 +2923,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									module.local.set(dropped, moveValue(object, [])),
 									(() => {
 										const call = module.call(
-											`${prefix}${receiver}.${property}`,
+											target,
 											[instance(), ...argumentsOf(args, method, [])],
 											wasmType(returnType, binaryen)
 										);
@@ -2742,7 +2936,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						}
 						return {
 							expression: module.call(
-								`${prefix}${receiver}.${property}`,
+								target,
 								(() => {
 									/** @type {{ index: number, kind: string }[]} */
 									const lent = [];
@@ -3211,7 +3405,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const bindingOf = (node) => {
 					if (
-						site.type(node) === NodeType.ThisExpression &&
+						(site.type(node) === NodeType.ThisExpression ||
+							site.type(node) === NodeType.Super) &&
 						thisType !== null
 					) {
 						return thisBinding;
@@ -3871,30 +4066,36 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					if (
 						callee === 0 ||
 						site.type(callee) !== NodeType.Identifier ||
-						site.name(callee) !== type
+						!extendsClass(site.name(callee), type)
 					) {
 						throw new Refusal(
 							"an owning binding needs a `new` value, a call that returns one, or a binding to move",
 							site.start(node)
 						);
 					}
-					if (ARRAY_ELEMENTS.has(type)) {
+					// A subclass's instance may be owned as its base, as `Box<dyn Base>`.
+					const made = site.name(callee);
+					if (ARRAY_ELEMENTS.has(made)) {
 						usesArrayHelpers = true;
 						return module.call(
 							NEW_ARRAY,
 							[
 								valueAs(site.field(0, Field.arguments, node), "i32"),
-								module.i32.const(shiftOf(type))
+								module.i32.const(shiftOf(made))
 							],
 							binaryen.i32
 						);
 					}
-					const constructor = facts.signatures.get(`${type}.constructor`);
+					const constructorName = methodOf(made, "constructor");
+					const constructor =
+						constructorName === null
+							? undefined
+							: facts.signatures.get(constructorName);
 					const count = site.fieldCount(Field.arguments, node);
 					const parameters =
 						constructor === undefined ? [] : constructor.parameters;
 					if (count !== parameters.length) throw notSupported(node);
-					const layout = /** @type {{ size: number }} */ (layouts.get(type));
+					const layout = /** @type {{ size: number }} */ (layouts.get(made));
 					const instance = addLocal(binaryen.i32);
 					const get = () => module.local.get(instance, binaryen.i32);
 					/** @type {ExpressionRef[]} */
@@ -3926,7 +4127,19 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							);
 						}
 						code.push(
-							module.call(`${prefix}${type}.constructor`, args, binaryen.none)
+							module.call(
+								prefix + /** @type {string} */ (constructorName),
+								args,
+								binaryen.none
+							)
+						);
+					}
+					const id = classIds.get(made);
+					if (id !== undefined) {
+						code.splice(
+							3,
+							0,
+							module.i32.store(0, 4, get(), module.i32.const(id))
 						);
 					}
 					code.push(get());

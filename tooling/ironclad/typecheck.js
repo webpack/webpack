@@ -574,6 +574,7 @@ const signaturesOf = (filename) => {
 		types: new Map(),
 		signatures: new Map(),
 		classes: new Map(),
+		parents: new Map(),
 		mutable: new Set()
 	};
 	if (reading.has(filename)) return facts.signatures;
@@ -597,7 +598,8 @@ const signaturesOf = (filename) => {
  * @typedef {object} Facts
  * @property {Map<string, string | null>} types each expression's and declared binding's type, by its `start:end` range
  * @property {Map<string, Signature>} signatures each top-level function's signature by name, a method's as `Class.method`
- * @property {Map<string, Map<string, string | null>>} classes each top-level class's fields and their types, in the order its constructor sets them, by class name
+ * @property {Map<string, Map<string, string | null>>} classes each top-level class's fields and their types, its base's first, then in the order its constructor sets them, by class name
+ * @property {Map<string, string>} parents each class that extends another, with the class it extends
  * @property {Set<string>} mutable each binding declared `@mut`, by its `start:end` range
  */
 
@@ -627,15 +629,59 @@ const checkNumbers = (code, filename, facts) => {
 	const signatures = facts ? facts.signatures : new Map();
 	/** @type {Map<string, Map<string, string | null>>} */
 	const classes = facts ? facts.classes : new Map();
+	/** @type {Map<string, string>} */
+	const parents = facts ? facts.parents : new Map();
 	// Classes first, so a JSDoc type can name one.
 	new JavascriptSourceProcessor()
 		.use({
 			[NodeType.ClassDeclaration]: (site) => {
+				// A class declaration always has a name in a script.
 				const id = site.field(0, Field.id, site.node);
-				if (id !== 0) classes.set(site.name(id), new Map());
+				classes.set(site.name(id), new Map());
+				const parent = site.field(0, Field.superClass, site.node);
+				if (parent !== 0 && site.type(parent) === NodeType.Identifier) {
+					parents.set(site.name(id), site.name(parent));
+				}
 			}
 		})
 		.process(code, { sourceType: "script" });
+
+	/**
+	 * @param {string | null} type a type
+	 * @param {string} base a class
+	 * @returns {boolean} whether it is that class, or one that extends it
+	 */
+	const extendsClass = (type, base) => {
+		for (
+			let at = /** @type {string | null | undefined} */ (type);
+			at !== null && at !== undefined;
+			at = parents.get(at)
+		) {
+			if (at === base) return true;
+		}
+		return false;
+	};
+
+	/**
+	 * @param {string | null} className a class, `null` for none
+	 * @param {string} method a method's name
+	 * @returns {Signature | undefined} the method a call on an instance of it runs: its own, or the one it inherits
+	 */
+	const methodOf = (className, method) => {
+		for (
+			let at = className === null ? undefined : className;
+			at !== undefined;
+			at = parents.get(at)
+		) {
+			const signature = signatures.get(`${at}.${method}`);
+			if (signature !== undefined) return signature;
+		}
+		return undefined;
+	};
+
+	// Fields set from a module-level constant, typed once constants are: `[class, field, constant]`.
+	/** @type {[string, string, string][]} */
+	const constantFields = [];
 
 	/**
 	 * @param {string | null} written a JSDoc type
@@ -839,6 +885,9 @@ const checkNumbers = (code, filename, facts) => {
 			if (type === null && site.type(right) === NodeType.Identifier) {
 				const index = names.indexOf(site.name(right));
 				type = index === -1 ? null : signature.parameters[index];
+				if (index === -1) {
+					constantFields.push([className, field, site.name(right)]);
+				}
 			}
 			if (type === null && site.type(right) === NodeType.NewExpression) {
 				const callee = site.field(0, Field.callee, right);
@@ -1090,6 +1139,35 @@ const checkNumbers = (code, filename, facts) => {
 			}
 		})
 		.process(code, { sourceType: "script" });
+	for (const [className, field, constant] of constantFields) {
+		const type = constants.get(constant);
+		/** @type {Map<string, string | null>} */ (classes.get(className)).set(
+			field,
+			type === undefined ? null : type
+		);
+	}
+	// A class's fields: its base's first, at the same places, then its own.
+	/** @type {Set<string>} */
+	const merged = new Set();
+	/**
+	 * @param {string} className a class
+	 * @returns {Map<string, string | null>} its fields, inherited ones first
+	 */
+	const fieldsOf = (className) => {
+		const own = /** @type {Map<string, string | null>} */ (
+			classes.get(className)
+		);
+		const parent = parents.get(className);
+		if (merged.has(className) || parent === undefined || !classes.has(parent)) {
+			return own;
+		}
+		merged.add(className);
+		const all = new Map([...fieldsOf(parent), ...own]);
+		own.clear();
+		for (const [field, type] of all) own.set(field, type);
+		return own;
+	};
+	for (const className of classes.keys()) fieldsOf(className);
 	// After the walk: reading another file parses it, which a walk cannot.
 	for (const imported of imports) {
 		const theirs = signaturesOf(imported.filename);
@@ -1145,6 +1223,7 @@ const checkNumbers = (code, filename, facts) => {
 		const store = (target, value, node) => {
 			if (target === null || target === "void" || value.type === null) return;
 			if (fits(target, value)) return;
+			if (classes.has(target) && extendsClass(value.type, target)) return;
 			if (value.literal !== null && sameKind(target, value)) {
 				report(
 					"literal-out-of-range",
@@ -1337,6 +1416,11 @@ const checkNumbers = (code, filename, facts) => {
 			for (let i = 0; i < count; i++) {
 				args.push(typeOf(site.field(i, Field.arguments, node)));
 			}
+			if (site.type(callee) === NodeType.Super) {
+				const constructor = methodOf(typeOf(callee).type, "constructor");
+				if (constructor !== undefined) storeArguments(node, args, constructor);
+				return of("void");
+			}
 			if (site.type(callee) === NodeType.Identifier) {
 				const name = site.name(callee);
 				const signature = signatures.get(name);
@@ -1398,7 +1482,7 @@ const checkNumbers = (code, filename, facts) => {
 				return of(method.returns);
 			}
 			if (receiver !== null && classes.has(receiver)) {
-				const method = signatures.get(`${receiver}.${property}`);
+				const method = methodOf(receiver, property);
 				if (method === undefined) return UNKNOWN;
 				storeArguments(node, args, method);
 				return of(method.returns);
@@ -1504,7 +1588,7 @@ const checkNumbers = (code, filename, facts) => {
 					const name =
 						site.type(callee) === NodeType.Identifier ? site.name(callee) : "";
 					if (classes.has(name)) {
-						checkArguments(node, signatures.get(`${name}.constructor`));
+						checkArguments(node, methodOf(name, "constructor"));
 						return of(name);
 					}
 					if (name === "Set" && site.fieldCount(Field.arguments, node) === 1) {
@@ -1575,6 +1659,12 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				case NodeType.ThisExpression:
 					return of(thisType);
+				case NodeType.Super: {
+					// `super.method()` calls what the class extends; `super()` its constructor.
+					// `super` appears only in a class.
+					const parent = parents.get(/** @type {string} */ (thisType));
+					return of(parent === undefined ? null : parent);
+				}
 				case NodeType.ArrayExpression: {
 					// Without a declared type, the items' one type, as `vec![…]` infers it.
 					const count = site.fieldCount(Field.elements, node);
