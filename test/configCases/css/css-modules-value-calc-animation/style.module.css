@@ -1,0 +1,34 @@
+@value duration: 300ms;
+@value delay: 100ms;
+
+.bare {
+	animation: fade duration ease-out delay both;
+}
+
+.calcInShorthand {
+	animation: fade calc(duration * 2) ease-out calc(delay * 3) both;
+}
+
+.commaSeparated {
+	animation:
+		fade calc(duration * 2) ease-out calc(delay * 3) both,
+		spin calc(delay * 2) ease-in calc(duration * 3) none;
+}
+
+.uppercaseCalc {
+	animation: fade CALC(duration * 2) ease-out CALC(delay * 3) both;
+}
+
+.calcNested {
+	animation: fade calc(max(duration * 2, min(delay * 3, 10s))) ease-out both;
+}
+
+.calcInLonghands {
+	animation: fade ease-out both;
+	animation-duration: calc(duration * 2);
+	animation-delay: calc(delay * 3);
+}
+
+.calcInTransition {
+	transition: opacity calc(duration * 2) ease-out calc(delay * 3);
+}

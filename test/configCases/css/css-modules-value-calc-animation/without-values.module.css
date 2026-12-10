@@ -1,0 +1,3 @@
+.withoutValues {
+	animation: localAnimation calc(1s * 2) ease-out calc(2s * 3) both;
+}
