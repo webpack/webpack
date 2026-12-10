@@ -114,6 +114,20 @@ function stringEquals(first, second) {
 }
 
 /**
+ * FNV-1a over the UTF-16 units, so equal strings hash alike whatever their width.
+ * @param {i32} text a string
+ * @returns {i32} its hash
+ */
+function stringHash(text) {
+	const length = load32(text + LENGTH);
+	let hash = -2128831035;
+	for (let i = 0; i < length; i++) {
+		hash = Math.imul(hash ^ unitAt(text, i), 16777619);
+	}
+	return hash;
+}
+
+/**
  * @param {i32} from a string to copy from
  * @param {i32} start its first character to copy
  * @param {i32} count how many characters
@@ -205,6 +219,7 @@ module.exports = {
 	stringCharCodeAt,
 	stringConcat,
 	stringEquals,
+	stringHash,
 	stringIndexOf,
 	stringLength,
 	stringNew,
