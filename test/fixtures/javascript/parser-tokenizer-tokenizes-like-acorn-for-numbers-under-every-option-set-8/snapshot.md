@@ -13,7 +13,7 @@ undefined
 ## parses: errors
 
 ```
-warning[2,4]:zero-digit-numeric-separator error[0,4]:invalid-or-missing-exponent
+warning[2,4]:zero-digit-numeric-separator error[0,4]:strict-octal-literal
 ```
 
 ## prints {"mode":"minify"}: code

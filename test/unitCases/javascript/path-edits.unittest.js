@@ -2424,3 +2424,569 @@ describe("JavaScript node path edits", () => {
 		});
 	});
 });
+
+describe("JavaScript node path edits — an else keeps its if", () => {
+	it("braces an if an edit puts before an else", () => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-an-else-keeps-its-if"
+				),
+				[NodeType.IfStatement],
+				(path) => {
+					if (path.source() === "if (a) x(); else e;") {
+						path.replaceWith("if (b) c;", path.field(0, Field.consequent));
+					}
+				}
+			)
+		).toBe("if(a){if(b)c}else e;");
+	});
+
+	it("braces an if with an empty body an edit puts before an else", () => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-an-else-keeps-its-if"
+				),
+				[NodeType.ExpressionStatement],
+				(path) => {
+					if (path.source() === "x();") path.replaceWith("if (b) {}");
+				}
+			)
+		).toBe("if(a){if(b){}}else e;");
+	});
+
+	it("braces an if whose own else an edit removes", () => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-an-else-keeps-its-if-2"
+				),
+				[NodeType.IfStatement],
+				(path) => {
+					if (path.source() === "if (b) c; else d;") {
+						path.remove(path.field(0, Field.alternate));
+					}
+				}
+			)
+		).toBe("if(a){if(b)c}else e;");
+	});
+
+	it("braces an if an edit puts at the end of a loop before an else", () => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-an-else-keeps-its-if-3"
+				),
+				[NodeType.ExpressionStatement],
+				(path) => {
+					if (path.source() === "x();") path.replaceWith("if (b) c;");
+				}
+			)
+		).toBe("if(a){for(;;)if(b)c}else e;");
+	});
+});
+
+describe("JavaScript node path edits — a body of one statement", () => {
+	/**
+	 * @param {string} name the fixture's name after the describe's
+	 * @param {string} text what replaces the `a();` statement
+	 * @param {JavascriptSourceType=} sourceType what the source is read as
+	 * @returns {string} the printed text
+	 */
+	const replacingA = (name, text, sourceType = "module") =>
+		edited(
+			fixture(
+				"javascript",
+				`java-script-node-path-edits-a-body-of-one-statement${name}`
+			),
+			[NodeType.ExpressionStatement],
+			(path) => {
+				if (path.source() === "a();") path.replaceWith(text);
+			},
+			sourceType
+		);
+
+	it.each([
+		["", "let y = 1;", "module"],
+		["", "function g(){}", "module"],
+		["", "class C{}", "script"],
+		["-2", "function f(){}", "script"],
+		["-3", "const b = 1;", "script"],
+		["-4", "class C{}", "script"],
+		["-5", "let y = 1;", "script"],
+		["-6", "const y = 1;", "script"]
+	])(
+		"refuses a declaration no statement position holds (%s, %j, %s)",
+		(name, text, sourceType) => {
+			expect(() =>
+				replacingA(name, text, /** @type {JavascriptSourceType} */ (sourceType))
+			).toThrow(/does not read as an? \w+'s \w+/);
+		}
+	);
+
+	it.each(["", "-2", "-4", "-5"])(
+		"refuses two statements as its body (%s)",
+		(name) => {
+			expect(() => replacingA(name, "b(); c();", "script")).toThrow(
+				/holds one node, not 2/
+			);
+		}
+	);
+
+	it("refuses an else the probe would take as the if's alternate", () => {
+		expect(() => replacingA("", "b(); else c();", "script")).toThrow(
+			/holds one node, not 2/
+		);
+	});
+
+	it.each([
+		["", "var y = 1;", "module", "if(x)var y=1;"],
+		["", "function g(){}", "script", "if(x)function g(){}"],
+		["-4", "function g(){}", "script", "l:function g(){}"],
+		["-2", "if (b) break;", "module", "while(x)if(b)break;"],
+		["-3", "continue;", "module", "for(;;)continue;"],
+		["-6", "if (b) c();", "module", "if(x){if(b)c()}else b();"]
+	])(
+		"takes a statement there (%s, %j, %s)",
+		(name, text, sourceType, expected) => {
+			expect(
+				replacingA(name, text, /** @type {JavascriptSourceType} */ (sourceType))
+			).toBe(expected);
+		}
+	);
+});
+
+describe("JavaScript node path edits — a declaration's kind where it stands", () => {
+	/**
+	 * @param {string} name the fixture's name after the describe's
+	 * @param {string} kind the kind to set
+	 * @returns {string} the printed text
+	 */
+	const setKind = (name, kind) =>
+		edited(
+			fixture(
+				"javascript",
+				`java-script-node-path-edits-a-declaration-s-kind-where-it-stands${name}`
+			),
+			[NodeType.VariableDeclaration],
+			(path) => {
+				path.setText(Part.kind, kind);
+			},
+			"script"
+		);
+
+	it.each([
+		["", "let"],
+		["", "const"],
+		["-2", "let"],
+		["-4", "let"]
+	])("refuses one no declaration there takes (%s, %s)", (name, kind) => {
+		expect(() => setKind(name, kind)).toThrow(/cannot be "\w+"/);
+	});
+
+	it("takes one the declaration there takes", () => {
+		expect(setKind("-3", "let")).toBe("for(let a in b);");
+	});
+});
+
+describe("JavaScript node path edits — a let an edit opens a statement with", () => {
+	it.each([
+		["replaced", (/** @type {VisitorPath} */ path) => path.replaceWith("let")],
+		["renamed", (/** @type {VisitorPath} */ path) => path.setName("let")]
+	])("parenthesizes one %s before a bracket", (_kind, edit) => {
+		expect(
+			edited(
+				fixture(
+					"javascript",
+					"java-script-node-path-edits-a-let-an-edit-opens-a-statement-with"
+				),
+				[NodeType.Identifier],
+				(path) => {
+					if (named(path, "a")) edit(path);
+				},
+				"script"
+			)
+		).toBe("(let)[0]=1;");
+	});
+});
+
+describe("JavaScript node path edits — an edit an early error refuses", () => {
+	it.each([
+		[
+			"a name declared twice",
+			"",
+			[NodeType.VariableDeclaration],
+			(/** @type {VisitorPath} */ path) => {
+				if (path.source() === "let a;") path.insert("after", "let a;");
+			}
+		],
+		[
+			"a parameter named twice",
+			"-2",
+			[NodeType.Identifier],
+			(/** @type {VisitorPath} */ path) => {
+				if (named(path, "b")) path.setName("a");
+			}
+		],
+		[
+			"arguments in a class field",
+			"-3",
+			[NodeType.Identifier],
+			(/** @type {VisitorPath} */ path) => {
+				if (named(path, "y")) path.setName("arguments");
+			}
+		],
+		[
+			"a name exported twice",
+			"-4",
+			[NodeType.ExportNamedDeclaration],
+			(/** @type {VisitorPath} */ path) => {
+				if (path.source() === "export const a = 1;") {
+					path.insert("after", "export const a = 2;");
+				}
+			}
+		]
+	])("refuses %s", (_name, suffix, types, visitor) => {
+		expect(() =>
+			edited(
+				fixture(
+					"javascript",
+					`java-script-node-path-edits-an-edit-an-early-error-refuses${suffix}`
+				),
+				types,
+				visitor
+			)
+		).toThrow(
+			/^javascript syntax: the tree the visitors edited prints as code that does not parse: /
+		);
+	});
+
+	it.each([
+		["a script", "-5", {}],
+		["bare returns", "-6", { parse: { bare_returns: true } }]
+	])("reads the print as the source was read, %s", (_name, suffix, options) => {
+		expect(
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (named(path, "x")) path.setName("y");
+				})
+				.process(
+					fixture(
+						"javascript",
+						`java-script-node-path-edits-an-edit-an-early-error-refuses${suffix}`
+					),
+					{ mode: "minify", compress: false, mangle: false, ...options }
+				).code
+		).toMatch(/y\b/);
+	});
+
+	it("refuses a return moved to the top of a module", () => {
+		/** @type {number} */
+		let returned = 0;
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Program, NodeType.ExpressionStatement], (path) => {
+					if (path.type() === NodeType.Program) {
+						const find = (/** @type {number} */ node) => {
+							if (path.type(node) === NodeType.ReturnStatement) {
+								returned = node;
+							}
+							for (const child of path.children(node)) find(child);
+						};
+						find(path.node);
+					} else if (path.source() === "x();" && returned !== 0) {
+						path.insert("before", returned);
+						path.remove();
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-an-edit-an-early-error-refuses-7"
+					),
+					{
+						mode: "minify",
+						compress: false,
+						mangle: false,
+						sourceType: "module"
+					}
+				)
+		).toThrow(
+			/^javascript syntax: the tree the visitors edited prints as code that does not parse: /
+		);
+	});
+
+	it("checks a plain print too", () => {
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.VariableDeclaration], (path) => {
+					if (path.source() === "let a;") path.insert("after", "let a;");
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-an-edit-an-early-error-refuses"
+					),
+					{ mode: "beautify", sourceType: "module" }
+				)
+		).toThrow(/does not parse/);
+	});
+});
+
+describe("JavaScript node path edits — a function minify moves to its read", () => {
+	const options = /** @type {const} */ ({
+		mode: "minify",
+		sourceType: "script",
+		compress: {},
+		mangle: false
+	});
+
+	it.each(["", "-2"])(
+		"prints it where it is read with a visitor walking (%s)",
+		(suffix) => {
+			const source = fixture(
+				"javascript",
+				`java-script-node-path-edits-a-function-minify-moves-to-its-read${suffix}`
+			);
+			/** @type {number[]} */
+			const visited = [];
+			const { code } = /** @type {{ code: string }} */ (
+				new SourceProcessor()
+					.use([NodeType.FunctionDeclaration], (path) => {
+						visited.push(path.node);
+					})
+					.process(source, options)
+			);
+			const { code: unvisited } = /** @type {{ code: string }} */ (
+				new SourceProcessor().process(source, options)
+			);
+			expect(code).toBe(unvisited);
+			expect(code).toContain("function(o");
+			expect(visited).toHaveLength(1);
+		}
+	);
+
+	it("refuses an edit inside it once it printed", () => {
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (path.name() === "o" && path.source() === "o") {
+						path.setName("p");
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-function-minify-moves-to-its-read"
+					),
+					options
+				)
+		).toThrow(
+			"javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read"
+		);
+	});
+
+	it("refuses an edit inside it from a visitor outside it once it printed", () => {
+		/** @type {number} */
+		let callee = 0;
+		let references = 0;
+		/**
+		 * @param {VisitorPath} path the path
+		 * @param {number} node a node under which to find the last `o`
+		 * @returns {void}
+		 */
+		const findCallee = (path, node) => {
+			if (path.type(node) === NodeType.Identifier && path.name(node) === "o") {
+				callee = node;
+			}
+			for (const child of path.children(node)) findCallee(path, child);
+		};
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Program, NodeType.Identifier], (path) => {
+					if (path.type() === NodeType.Program) {
+						findCallee(path, path.node);
+					} else if (named(path, "h") && references++ === 0) {
+						path.setName("p", callee);
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-function-minify-moves-to-its-read"
+					),
+					options
+				)
+		).toThrow(
+			"javascript syntax: path.setName() edits a node the print already wrote, inside a function moved to where it is read"
+		);
+	});
+
+	it("refuses a move of a statement inside it once it printed", () => {
+		/** @type {number} */
+		let bodyStatement = 0;
+		/** @type {number} */
+		let callStatement = 0;
+		let references = 0;
+		/**
+		 * @param {VisitorPath} path the path
+		 * @param {number} node a node under which to find the statements
+		 * @returns {void}
+		 */
+		const findStatements = (path, node) => {
+			if (path.type(node) === NodeType.ExpressionStatement) {
+				const source = path.source(node);
+				if (source.includes("g(h)")) bodyStatement = node;
+				if (source.trim() === "o();") callStatement = node;
+			}
+			for (const child of path.children(node)) findStatements(path, child);
+		};
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Program, NodeType.Identifier], (path) => {
+					if (path.type() === NodeType.Program) {
+						findStatements(path, path.node);
+					} else if (named(path, "h") && references++ === 0) {
+						path.insert("after", callStatement, bodyStatement);
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-function-minify-moves-to-its-read"
+					),
+					options
+				)
+		).toThrow(
+			"javascript syntax: path.insert() edits a node the print already wrote, inside a function moved to where it is read"
+		);
+	});
+});
+
+describe("JavaScript node path edits — a name an edit sets while mangling", () => {
+	/**
+	 * @param {string} suffix the fixture's name after the describe's
+	 * @param {string} from the name to set
+	 * @param {string} to what to set it to
+	 * @param {boolean | object} compress whether and how it compresses
+	 * @returns {string} the printed text
+	 */
+	const renaming = (suffix, from, to, compress) =>
+		/** @type {{ code: string }} */ (
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (named(path, from)) path.setName(to);
+				})
+				.process(
+					fixture(
+						"javascript",
+						`java-script-node-path-edits-a-name-an-edit-sets-while-mangling${suffix}`
+					),
+					{ mode: "minify", sourceType: "script", compress, mangle: {} }
+				)
+		).code;
+
+	it.each([false, {}])(
+		"prints the name a global reference is given (compress %j)",
+		(compress) => {
+			expect(renaming("", "x", "z", compress)).toBe("z();");
+		}
+	);
+
+	it("prints the name every reference of a local is given", () => {
+		expect(renaming("-2", "b", "z", false)).toBe(
+			"(function(a){var z=a;return z})(1);"
+		);
+	});
+
+	it("refuses a name mangling already gave another binding", () => {
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (named(path, "x")) path.setName("z");
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-name-an-edit-sets-while-mangling-3"
+					),
+					{
+						mode: "minify",
+						sourceType: "script",
+						compress: false,
+						mangle: { nthIdentifier: { get: () => "z" } }
+					}
+				)
+		).toThrow(
+			'javascript syntax: path.setName() sets "z", which mangling already gave another binding'
+		);
+	});
+
+	it("leaves the name unchanged when that refusal throws", () => {
+		/** @type {string | undefined} */
+		let after;
+		expect(() =>
+			new SourceProcessor()
+				.use([NodeType.Identifier], (path) => {
+					if (named(path, "x")) {
+						try {
+							path.setName("z");
+						} catch (error) {
+							after = path.name();
+							throw error;
+						}
+					}
+				})
+				.process(
+					fixture(
+						"javascript",
+						"java-script-node-path-edits-a-name-an-edit-sets-while-mangling-3"
+					),
+					{
+						mode: "minify",
+						sourceType: "script",
+						compress: false,
+						mangle: { nthIdentifier: { get: () => "z" } }
+					}
+				)
+		).toThrow(
+			'javascript syntax: path.setName() sets "z", which mangling already gave another binding'
+		);
+		expect(after).toBe("x");
+	});
+
+	it("takes a property name that matches a mangled binding", () => {
+		expect(
+			/** @type {{ code: string }} */ (
+				new SourceProcessor()
+					.use([NodeType.Identifier], (path) => {
+						const parent = /** @type {number} */ (path.parent);
+						if (
+							named(path, "x") &&
+							path.type(parent) === NodeType.MemberExpression &&
+							path.field(0, Field.property, parent) === path.node
+						) {
+							path.setName("z");
+						}
+					})
+					.process(
+						fixture(
+							"javascript",
+							"java-script-node-path-edits-a-name-an-edit-sets-while-mangling-4"
+						),
+						{
+							mode: "minify",
+							sourceType: "script",
+							compress: false,
+							mangle: { nthIdentifier: { get: () => "z" } }
+						}
+					)
+			).code
+		).toBe("(function(z){return obj.z(z)})(1);");
+	});
+});

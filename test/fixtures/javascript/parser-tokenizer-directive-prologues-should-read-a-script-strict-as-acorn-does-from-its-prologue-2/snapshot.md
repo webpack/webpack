@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-string[0,3|1,2]="a" ;[3,4] string[5,17|6,16]="use strict" ;[17,18] error[19,22]:invalid-or-missing-exponent end=19
+string[0,3|1,2]="a" ;[3,4] string[5,17|6,16]="use strict" ;[17,18] error[19,22]:strict-octal-literal end=19
 ```
 
 ## parses: tree
@@ -13,7 +13,7 @@ undefined
 ## parses: errors
 
 ```
-error[19,22]:invalid-or-missing-exponent
+error[19,22]:strict-octal-literal
 ```
 
 ## prints {"mode":"minify"}: code

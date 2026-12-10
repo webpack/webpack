@@ -1,0 +1,32 @@
+## tokenizes: tokens
+
+```
+([0,1] function[1,9] ([10,11] )[11,12] {[13,14] name[16,17] ([17,18] name[18,19] )[19,20] ;[20,21] function[23,31] name[32,33] ([33,34] name[34,35] )[35,36] {[37,38] name[41,42] ([42,43] )[43,44] ;[44,45] }[47,48] }[49,50] )[50,51] ([51,52] )[52,53] ;[53,54] end=55
+```
+
+## parses: tree
+
+```
+Program[0,55] sourceType="module"
+  body: ExpressionStatement[0,54]
+    expression: CallExpression[0,53]
+      callee: FunctionExpression[1,50]
+        body: BlockStatement[13,50]
+          body[0]: ExpressionStatement[16,21]
+            expression: CallExpression[16,20]
+              callee: Identifier[16,17] name="g"
+              arguments: Identifier[18,19] name="h"
+          body[1]: FunctionDeclaration[23,48]
+            id: Identifier[32,33] name="h"
+            params: Identifier[34,35] name="o"
+            body: BlockStatement[37,48]
+              body: ExpressionStatement[41,45]
+                expression: CallExpression[41,44]
+                  callee: Identifier[41,42] name="o"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+(function(){g(h);function h(o){o()}})();
+```

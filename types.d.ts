@@ -38180,6 +38180,11 @@ declare interface TreeNames {
 	 * for the one pass, the string literals renamed as property names
 	 */
 	propertyStrings: null | Set<number>;
+
+	/**
+	 * the names mangling must not give, which an edit that sets a name adds to
+	 */
+	reserved: null | Set<string>;
 }
 type TreeNode<T extends string> = number & { readonly treeNode?: T };
 
@@ -42096,7 +42101,12 @@ declare namespace exports {
 					end?: number
 				) => number;
 				export let nonASCIIwhitespace: RegExp;
-				export let parseErrorCode: (message: string) => string;
+				export let parseErrorCode: (
+					message: string,
+					input?: string,
+					pos?: number,
+					strict?: boolean
+				) => string;
 				export let parseProgram: _functionSyntaxParserFunction_1;
 				export let parsedTree: () => null | JavascriptSyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;
