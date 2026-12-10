@@ -67,7 +67,7 @@ function uninitialized() {
  * @param {i32} a an integer
  * @returns {i32} it
  */
-function defaulted(a = 1) {
+function defaulted(a = limit) {
 	return a;
 }
 
@@ -229,6 +229,46 @@ function brokenOut(n) {
 		}
 	}
 	return total;
+}
+
+/**
+ * @typedef {object} Hooks
+ * @property {(() => i32)=} count a count
+ * @property {i32=} limit a limit
+ * @property {{ depth: i32 }=} options what has braces in its type
+ * @property {(string)[]=} names a type in parentheses that is no function
+ */
+
+/**
+ * @param {Hooks} hooks hooks
+ * @returns {i32} what a number the host may leave out gives
+ */
+function leftOutLimit(hooks) {
+	return hooks.limit + hooks.options.depth + hooks.names.length;
+}
+
+/**
+ * @param {Hooks} hooks hooks
+ * @returns {i32} what an undeclared hook gives
+ */
+function undeclaredHook(hooks) {
+	return hooks.missing;
+}
+
+/**
+ * @param {Hooks} hooks hooks
+ * @returns {i32} what calling a value gives
+ */
+function calledValue(hooks) {
+	return hooks.limit();
+}
+
+/**
+ * @param {Hooks} hooks hooks
+ * @returns {i32} what too many arguments give
+ */
+function tooManyArguments(hooks) {
+	return hooks.count(1);
 }
 
 module.exports.wrong = 1;

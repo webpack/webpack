@@ -928,7 +928,7 @@ describe("ironclad/compile", () => {
 				"refused.js:46:2: `count` is not a local of a number type",
 				"refused.js:54:9: CallExpression is not supported yet",
 				"refused.js:62:6: a variable needs a number type and an initial value",
-				"refused.js:70:20: a parameter needs a name and a number type",
+				"refused.js:70:24: a default is a number or `{}` for now",
 				"refused.js:86:13: an expression needs a number type",
 				"refused.js:94:10: a conversion from `i64` to `f64` is not supported yet",
 				"refused.js:101:9: Literal is not supported yet",
@@ -959,9 +959,13 @@ describe("ironclad/compile", () => {
 				"refused.js:201:2: CallExpression is not supported yet",
 				"refused.js:210:2: TryStatement is not supported yet",
 				"refused.js:225:15: leaving a `try` by `break` or `continue` is not supported yet",
-				"refused.js:234:1: an export needs to name a function",
-				"refused.js:246:2: `missing` is not a function in this file",
-				"refused.js:259:2: an export needs to name a function"
+				"refused.js:247:9: an expression needs a number type",
+				"refused.js:255:9: MemberExpression is not supported yet",
+				"refused.js:263:9: CallExpression is not supported yet",
+				"refused.js:271:9: CallExpression is not supported yet",
+				"refused.js:274:1: an export needs to name a function",
+				"refused.js:286:2: `missing` is not a function in this file",
+				"refused.js:299:2: an export needs to name a function"
 			].join("\n")
 		);
 	});
@@ -1284,9 +1288,7 @@ describe("ironclad/compiled programs", () => {
 				"refused-tables.js:25:2: CallExpression is not supported yet",
 				"refused-tables.js:35:16: NewExpression is not supported yet",
 				"refused-tables.js:44:26: ArrayExpression is not supported yet",
-				"refused-tables.js:59:9: a borrowed array or object needs a binding: a temporary waits for drops",
-				"refused-tables.js:62:20: an exported constant needs a number type: a table is not shared with JavaScript yet",
-				"refused-tables.js:62:64: an exported constant needs a number type: a table is not shared with JavaScript yet"
+				"refused-tables.js:59:9: a borrowed array or object needs a binding: a temporary waits for drops"
 			].join("\n")
 		);
 	});
@@ -1619,6 +1621,94 @@ describe("ironclad/compiled programs", () => {
 		]);
 	});
 
+	it("matches Node.js on callbacks a host passes in: present, missing, fewer arguments and defaults", async () => {
+		const fs = require("fs");
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/callbacks.js"
+		);
+		const compiled = instantiate(
+			await compile(fs.readFileSync(file, "utf8"), "callbacks.js", file)
+		);
+		const javascript = require(file);
+		/**
+		 * @param {unknown[][]} log where each call goes
+		 * @returns {Record<string, unknown>} callbacks recording what they get
+		 */
+		const recording = (log) => ({
+			tag: (
+				/** @type {string} */ input,
+				/** @type {number} */ start,
+				/** @type {number} */ end
+			) => {
+				log.push(["tag", input.length, start, end]);
+				return end;
+			},
+			text: (
+				/** @type {string} */ input,
+				/** @type {number} */ start,
+				/** @type {number} */ end
+			) => {
+				log.push(["text", input, start, end]);
+			},
+			problem: (/** @type {unknown[]} */ ...args) => {
+				log.push(["problem", args.length, ...args.slice(1)]);
+			},
+			isForeign: () => log.length > 3,
+			vetoes: (/** @type {string} */ name) => {
+				log.push(["vetoes", name]);
+				return name === "d";
+			},
+			context: "frame",
+			strict: true
+		});
+		/** @type {[string, ...unknown[]][]} */
+		const cases = [["a<b>!c<d>e"], ["<x>!!<d>", 1], [""], ["plain text"]];
+		for (const [input, pos] of cases) {
+			/** @type {unknown[][]} */
+			const expected = [];
+			/** @type {unknown[][]} */
+			const actual = [];
+			expect([compiled.scan(input, pos, recording(actual)), actual]).toEqual([
+				javascript.scan(input, pos, recording(expected)),
+				expected
+			]);
+			expect(compiled.scan(input, pos)).toBe(javascript.scan(input, pos));
+			expect(compiled.scan(input, pos, { context: undefined })).toBe(
+				javascript.scan(input, pos, { context: undefined })
+			);
+		}
+		for (const callbacks of [
+			{},
+			{ label: (/** @type {string} */ name) => `<${name}>` }
+		]) {
+			expect(compiled.label("div", callbacks)).toBe(
+				javascript.label("div", callbacks)
+			);
+		}
+		for (const callbacks of [{ limit: 0 }, { limit: 7 }]) {
+			/** @type {unknown[][]} */
+			const expected = [];
+			/** @type {unknown[][]} */
+			const actual = [];
+			expect([
+				compiled.textOnly("all of it", { ...recording(actual), ...callbacks }),
+				actual
+			]).toEqual([
+				javascript.textOnly("all of it", {
+					...recording(expected),
+					...callbacks
+				}),
+				expected
+			]);
+		}
+		expect(compiled["ironclad.liveBlocks"]()).toBe(0);
+	});
+
 	it("differs from Node.js where an i32 overflows, as SUBSET.md says", async () => {
 		expect(
 			await differences("loops", [
@@ -1789,7 +1879,11 @@ describe("ironclad/compare", () => {
 						drops: false
 					}
 				},
-				functions: ["gcd"]
+				functions: ["gcd"],
+				defaults: { gcd: [null, null] },
+				imports: {},
+				hostTypes: [],
+				unexported: []
 			};
 		} finally {
 			module.dispose();
@@ -1853,7 +1947,11 @@ describe("ironclad/compare", () => {
 							drops: false
 						}
 					},
-					functions: ["gcd", "ironclad.liveBlocks"]
+					functions: ["gcd", "ironclad.liveBlocks"],
+					defaults: { gcd: [null, null] },
+					imports: {},
+					hostTypes: [],
+					unexported: []
 				};
 			} finally {
 				module.dispose();
@@ -2731,5 +2829,88 @@ describe("ironclad/runtime linking", () => {
 		expect(await run()).toBe(98);
 		jest.restoreAllMocks();
 		expect(await run()).toBe(97);
+	});
+});
+
+describe("ironclad/HTML tokenizer", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const util = require("util");
+	const { fixture } = require("../../helpers/fixture");
+	const { compile, instantiate } = require("../../../tooling/ironclad/compile");
+
+	const FILE = path.join(__dirname, "../../../lib/html/syntax-tokenizer.js");
+
+	/**
+	 * @param {unknown[][]} log where each token goes
+	 * @returns {import("../../../lib/html/syntax-tokenizer").HtmlTokenCallbacks} callbacks recording each token, as a tree builder would get it
+	 */
+	const recording = (log) => ({
+		openTag: (input, start, end, nameStart, nameEnd, selfClosing) => {
+			log.push(["openTag", start, end, nameStart, nameEnd, selfClosing]);
+			return end;
+		},
+		closeTag: (input, start, end, nameStart, nameEnd) => {
+			log.push(["closeTag", start, end, nameStart, nameEnd]);
+			return end;
+		},
+		text: (input, start, end) => {
+			log.push(["text", input.slice(start, end)]);
+			return end;
+		},
+		comment: (input, start, end, dataStart, dataEnd) => {
+			log.push(["comment", start, end, dataStart, dataEnd]);
+			return end;
+		},
+		doctype: (input, start, end, ...rest) => {
+			log.push(["doctype", start, end, ...rest]);
+			return end;
+		},
+		parseError: (input, code, start, end, severity) => {
+			log.push(["parseError", code, start, end, severity]);
+		}
+	});
+
+	it("compiles the whole file, keeping its table, enum and class inside, and tokenizes every HTML and XML fixture as Node.js does", async () => {
+		const compiled = await compile(
+			fs.readFileSync(FILE, "utf8"),
+			"syntax-tokenizer.js",
+			FILE
+		);
+		expect(compiled.unexported.map(({ name }) => name)).toEqual([
+			"HTML_ENTITIES",
+			"Quote",
+			"Tokenizer"
+		]);
+		const wasm = instantiate(compiled);
+		const javascript = require(FILE);
+		const live = wasm["ironclad.liveBlocks"]();
+		/** @type {string[]} */
+		const differing = [];
+		for (const [lang, run] of /** @type {const} */ ([
+			["html", "tokenize"],
+			["xml", "tokenizeXml"]
+		])) {
+			const root = path.join(__dirname, "../../fixtures", lang);
+			for (const name of fs.readdirSync(root)) {
+				if (!fs.existsSync(path.join(root, name, `index.${lang}`))) continue;
+				const source = fixture(lang, name);
+				/** @type {unknown[][]} */
+				const expected = [];
+				/** @type {unknown[][]} */
+				const actual = [];
+				const ended = javascript[run](source, 0, recording(expected));
+				if (
+					!util.isDeepStrictEqual(
+						[wasm[run](source, 0, recording(actual)), actual],
+						[ended, expected]
+					)
+				) {
+					differing.push(`${lang}/${name}`);
+				}
+			}
+		}
+		expect(differing).toEqual([]);
+		expect(wasm["ironclad.liveBlocks"]()).toBe(live);
 	});
 });
