@@ -19,7 +19,6 @@ const path = require("path");
 const zlib = require("zlib");
 const { compile, instantiate } = require("./compile");
 
-const TOKENIZER = path.join(__dirname, "../../lib/html/syntax-tokenizer.js");
 const CONSUMER = path.join(
 	__dirname,
 	"../../test/fixtures/ironclad-programs/html-checksum.js"
@@ -96,10 +95,7 @@ const median = (fn, runs) => {
  * @returns {Promise<void>} once the tables are printed
  */
 const main = async (runs) => {
-	// Until a compiled program links another file, the consumer follows the tokenizer.
-	const source = `${fs.readFileSync(TOKENIZER, "utf8")}\n${fs
-		.readFileSync(CONSUMER, "utf8")
-		.replace(/^const \{ Tokenizer \} = require\([^)]*\);$/m, "")}`;
+	const source = fs.readFileSync(CONSUMER, "utf8");
 
 	const javascript = require(CONSUMER);
 
@@ -107,7 +103,7 @@ const main = async (runs) => {
 	const builds = [];
 	for (const optimize of [false, true]) {
 		const start = process.hrtime.bigint();
-		const compiled = await compile(source, "html-checksum.js", TOKENIZER, {
+		const compiled = await compile(source, "html-checksum.js", CONSUMER, {
 			optimize
 		});
 		const seconds = Number(process.hrtime.bigint() - start) / 1e9;
