@@ -113,7 +113,8 @@ const config = (name, entry, dependencies, out, plugins = []) => ({
 	name,
 	dependencies,
 	mode: "development",
-	context: __dirname,
+	// The entries of other tests
+	context: path.resolve(__dirname, ".."),
 	entry,
 	devtool: false,
 	output: {
