@@ -26,7 +26,9 @@ typed by `checkNumbers`, which Binaryen's Relooper turns into structured code.
 It compiles numbers, `boolean`, `if`, `while`, `do…while`, `for`, `break`,
 `continue`, `return`, `switch` (a `br_table` for dense integer cases), `?:`, calls between the file's functions (recursion
 included) and top-level constants holding a literal; anything
-else is refused with its location. A file can `require` the memory
+else is refused with its location. A program links every file it requires
+with a relative path into one module, each file's functions named behind its
+path. A file can `require` the memory
 intrinsics of `memory.js`; `heap.js`, the allocator, is written with them in
 the subset: size-class free lists over a bump pointer, an 8-byte header per
 block, a live count `liveBlocks()` reports, and a trap on a double release.
