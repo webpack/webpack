@@ -101,4 +101,4 @@ function liveBlocks() {
 	return load32(LIVE);
 }
 
-module.exports = { allocate, liveBlocks, release };
+module.exports = { HEAP_START, allocate, liveBlocks, release };

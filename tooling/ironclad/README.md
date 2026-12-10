@@ -33,7 +33,9 @@ block, a live count `liveBlocks()` reports, and a trap on a double release.
 A program that uses typed arrays (`Uint8Array`, `Int32Array`, `Uint32Array`)
 gets `heap.js` compiled in under `ironclad.heap.*` names, and exports
 `ironclad.liveBlocks`: each array is bounds-checked and released when its
-owner's scope ends. A top-level `class` compiles to a fixed layout: fields from
+owner's scope ends. Strings are reference counted, one byte per character when
+they fit, with `strings.js` compiled in as `heap.js` is; literals sit in a data
+segment before the heap. A top-level `class` compiles to a fixed layout: fields from
 its constructor, methods taking `this` first; an instance is owned like an
 array, and returning one moves it to the caller. Moves and borrows are checked on every
 path of each function's control-flow graph, with rustc's codes (E0382, E0499,
