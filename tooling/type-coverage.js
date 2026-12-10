@@ -1506,3 +1506,17 @@ fs.writeFileSync(
 	"utf8"
 );
 console.log(report);
+
+// Untyped identifiers are never justified: write a type. A pull request that
+// adds any fails the Types Coverage job. Needs `--base-counts`: `--base` alone
+// has no untyped column, so a real spot would look like growth from zero.
+if (baseCounts && baseCountsFile) {
+	const headUntyped = totalOf(headCounts, "untyped");
+	const baseUntyped = totalOf(baseCounts, "untyped");
+	if (headUntyped > baseUntyped) {
+		console.error(
+			`This pull request adds ${headUntyped - baseUntyped} untyped identifier(s) (${baseUntyped} → ${headUntyped}). Write a type for each; see coverage/types-coverage-spots.md.`
+		);
+		process.exitCode = 1;
+	}
+}
