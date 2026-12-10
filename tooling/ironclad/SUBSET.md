@@ -15,9 +15,14 @@ the compiler does not handle yet (a class, `for…of`, a closure) is not a rule:
 | `typed-parameter` | Every function parameter has a `@param` type                           | `fn f(a: i32)` needs the type   |
 | `typed-return`    | Every function has a `@returns` type; `{void}` when it returns nothing | `-> i32`, or `()` left implicit |
 
-Number types come from `numbers.d.ts`; a plain `number` is an `f64`. A local
-variable may leave its type out: it takes its initializer's, as `let` does in
-Rust.
+Number types come from `numbers.d.ts`; a plain `number` is an `f64`. A file
+outside `tooling/` may declare one itself, holding what `numbers.d.ts` gives it:
+`/** @typedef {number} i32 */` is `i32` to the checker and `number` to
+TypeScript, so `types.d.ts` does not change. A local variable may leave its type
+out: it takes its initializer's, as `let` does in Rust. A union of string
+literals is a `string` until such unions are enums. `Math.min` and `Math.max`
+of integers of one type keep that type, as the least or greatest is one of
+them.
 
 ```js
 /** @import { i32 } from "../../tooling/ironclad/numbers" */

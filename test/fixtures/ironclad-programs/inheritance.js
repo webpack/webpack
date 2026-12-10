@@ -72,6 +72,7 @@ class Scanner {
 class Counter extends Scanner {
 	constructor() {
 		super();
+		this._state = STATE_TAG - 1;
 		this.texts = 0;
 		this.tags = 0;
 		/** @type {i32[]} */
