@@ -44,12 +44,7 @@ const KNOWN_LEAKS = byCase([
 
 // Cases only the config case runner builds as meant, or that hold their build
 // on purpose; what keeps them is no leak of webpack's.
-const SKIPPED = byCase([
-	[
-		"its plugin throws inside a tap on purpose, which leaves the compiler running, so the rebuild never starts",
-		["errors/plugin-sync-throw"]
-	]
-]);
+const SKIPPED = byCase([]);
 
 /**
  * @param {Compiler | MultiCompiler} compiler what to run
@@ -57,7 +52,12 @@ const SKIPPED = byCase([
  */
 const run = (compiler) =>
 	new Promise((resolve) => {
-		compiler.run(() => resolve());
+		try {
+			compiler.run(() => resolve());
+		} catch (_err) {
+			// a tap that throws on purpose abandons the build: nothing calls back
+			resolve();
+		}
 	});
 
 /**
