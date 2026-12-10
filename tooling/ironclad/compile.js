@@ -22,7 +22,10 @@ const { MAXIMUM_PAGES } = require("./memory");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
+	MODULE_EXPORT,
 	checkSubset,
+	emptyFacts,
+	exportsOf,
 	importOf,
 	listElement,
 	mapTypes,
@@ -325,62 +328,6 @@ const statementsOf = (site) => {
  * @returns {string} the key `Facts` records it by
  */
 const rangeKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
-
-/**
- * @param {JavascriptPath} site the path
- * @param {number} node a statement
- * @returns {[string, string | null, number][] | null} each `[exported name, function name, start]` when it is `module.exports = { … }` or `module.exports.name = value`, `null` for a value that is not a name
- */
-const exportsOf = (site, node) => {
-	if (site.type(node) !== NodeType.ExpressionStatement) return null;
-	const expression = site.field(0, Field.expression, node);
-	if (site.type(expression) !== NodeType.AssignmentExpression) return null;
-	const left = site.field(0, Field.left, expression);
-	const right = site.field(0, Field.right, expression);
-	if (
-		site.type(left) === NodeType.MemberExpression &&
-		!site.flag(Flag.computed, left)
-	) {
-		const object = site.field(0, Field.object, left);
-		if (
-			site.source(site.start(object), site.end(object)) === "module.exports"
-		) {
-			return [
-				[
-					site.name(site.field(0, Field.property, left)),
-					site.type(right) === NodeType.Identifier ? site.name(right) : null,
-					site.start(left)
-				]
-			];
-		}
-	}
-	if (
-		site.type(left) !== NodeType.MemberExpression ||
-		site.source(site.start(left), site.end(left)) !== "module.exports" ||
-		site.type(right) !== NodeType.ObjectExpression
-	) {
-		return null;
-	}
-	/** @type {[string, string | null, number][]} */
-	const entries = [];
-	const count = site.fieldCount(Field.properties, right);
-	for (let i = 0; i < count; i++) {
-		const property = site.field(i, Field.properties, right);
-		const key = site.field(0, Field.key, property);
-		const value = site.field(0, Field.value, property);
-		const named =
-			site.type(property) === NodeType.Property &&
-			!site.flag(Flag.computed, property) &&
-			site.type(key) === NodeType.Identifier &&
-			site.type(value) === NodeType.Identifier;
-		entries.push([
-			named ? site.name(key) : "",
-			named ? site.name(value) : null,
-			site.start(property)
-		]);
-	}
-	return entries;
-};
 
 /**
  * @param {string} operator a binary operator
@@ -768,18 +715,79 @@ const checkFile = (code, filename, runtime) => {
 		const known = runtimeChecks.checks.get(filename);
 		if (known !== undefined) return known;
 	}
-	/** @type {Facts} */
-	const facts = {
-		types: new Map(),
-		signatures: new Map(),
-		classes: new Map(),
-		parents: new Map(),
-		hosts: new Map(),
-		mutable: new Set()
-	};
+	const facts = emptyFacts();
 	const checked = { problems: checkSubset(code, filename, facts), facts };
 	if (runtime) runtimeChecks.checks.set(filename, checked);
 	return checked;
+};
+
+/**
+ * A file of the program, its prefix and name for messages set once the entry is known.
+ * @typedef {object} ProgramFile
+ * @property {string} code its source
+ * @property {string} filename its absolute path
+ * @property {string} file its name, for messages
+ * @property {string} prefix put before its functions and globals, `""` for the entry
+ */
+
+/**
+ * @param {string} source a file's source
+ * @param {string} at its absolute path
+ * @returns {string[]} each program file it requires, in order: runtime files and `memory.js` left out
+ */
+const requiredFiles = (source, at) => {
+	/** @type {string[]} */
+	const required = [];
+	// In order, those in functions too: linked, a late `require` runs with the rest.
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.VariableDeclaration]: (site) => {
+				const count = site.fieldCount(Field.declarations, site.node);
+				for (let i = 0; i < count; i++) {
+					const imported = importOf(
+						site,
+						site.field(i, Field.declarations, site.node),
+						at
+					);
+					if (
+						imported !== null &&
+						imported.filename !== MEMORY_FILE &&
+						!RUNTIME_FILES.has(imported.filename)
+					) {
+						required.push(imported.filename);
+					}
+				}
+			}
+		})
+		.process(source, { sourceType: "script" });
+	return required;
+};
+
+/**
+ * @param {string} code the entry file's source
+ * @param {string} filename its absolute path
+ * @returns {ProgramFile[]} every file it requires, at any depth, each after what it requires, as Node.js runs them; the entry last
+ */
+const programFiles = (code, filename) => {
+	/** @type {ProgramFile[]} */
+	const files = [];
+	const seen = new Set([filename]);
+	/**
+	 * @param {string} source a file's source
+	 * @param {string} at its absolute path
+	 */
+	const visit = (source, at) => {
+		for (const required of requiredFiles(source, at)) {
+			if (seen.has(required)) continue;
+			seen.add(required);
+			const text = fs.readFileSync(required, "utf8");
+			visit(text, required);
+			files.push({ code: text, filename: required, file: "", prefix: "" });
+		}
+	};
+	visit(code, filename);
+	files.push({ code, filename, file: "", prefix: "" });
+	return files;
 };
 
 /**
@@ -901,10 +909,44 @@ const compile = async (
 		};
 
 		/**
+		 * Places a file's string literals: its code's and its tables', not its imports'.
+		 * @param {string} source the file's source
+		 * @param {string} at its absolute path
+		 */
+		const placeFileLiterals = (source, at) => {
+			new JavascriptSourceProcessor()
+				.use({
+					[NodeType.Program]: (site) => {
+						for (const statement of statementsOf(site)) {
+							if (
+								site.type(statement) !== NodeType.VariableDeclaration ||
+								importOf(
+									site,
+									site.field(0, Field.declarations, statement),
+									at
+								) === null
+							) {
+								placeLiterals(site, statement);
+							}
+						}
+					}
+				})
+				.process(source, { sourceType: "script" });
+		};
+
+		/**
 		 * @param {JavascriptPath} site the path
 		 * @param {number} node a function or class
 		 */
 		const placeLiterals = (site, node) => {
+			// A `require`'s request is linked, never read as a string.
+			if (
+				site.type(node) === NodeType.CallExpression &&
+				site.type(site.field(0, Field.callee, node)) === NodeType.Identifier &&
+				site.name(site.field(0, Field.callee, node)) === "require"
+			) {
+				return;
+			}
 			const count = site.childCount(node);
 			for (let i = 0; i < count; i++) {
 				const child = site.child(i, node);
@@ -917,15 +959,185 @@ const compile = async (
 			}
 		};
 
+		// The program's files checked, by path: each once, before any is lowered.
+		/** @type {Map<string, { problems: Problem[], facts: Facts }>} */
+		const checks = new Map();
+		/**
+		 * @param {string} code a file's source
+		 * @param {string} filename its absolute path
+		 * @param {boolean} runtime whether it is a runtime file
+		 * @returns {{ problems: Problem[], facts: Facts }} its check, made once per compile
+		 */
+		const checked = (code, filename, runtime) => {
+			let known = checks.get(filename);
+			if (known === undefined) {
+				known = checkFile(code, filename, runtime);
+				checks.set(filename, known);
+			}
+			return known;
+		};
+
+		// Every class of the program, whichever file declares it: a family spans files.
+		/** @type {Map<string, Map<string, string | null>>} */
+		const programClasses = new Map();
+		/** @type {Map<string, string>} */
+		const programParents = new Map();
+		// Each method's signature, `Class.method`, as the file declaring its class has it.
+		/** @type {Map<string, Signature>} */
+		const programMethods = new Map();
+		// The prefix of the file declaring each class: its methods and glue are named behind it.
+		/** @type {Map<string, string>} */
+		const classPrefixes = new Map();
+
+		/**
+		 * Records the classes a program file declares, before any file is lowered.
+		 * @param {Facts} facts the file's facts
+		 * @param {string} prefix its prefix
+		 * @param {string} file its name, for messages
+		 */
+		const addProgramClasses = (facts, prefix, file) => {
+			for (const [className, fields] of facts.classes) {
+				if (facts.origins.has(className)) continue;
+				if (classPrefixes.has(className)) {
+					throw new Error(
+						`${file}: the class \`${className}\` is declared in another file of the program too`
+					);
+				}
+				programClasses.set(className, fields);
+				classPrefixes.set(className, prefix);
+				const parent = facts.parents.get(className);
+				if (parent !== undefined) programParents.set(className, parent);
+			}
+			for (const [name, signature] of facts.signatures) {
+				const dot = name.indexOf(".");
+				const className = name.slice(0, dot);
+				if (
+					dot !== -1 &&
+					facts.classes.has(className) &&
+					!facts.origins.has(className)
+				) {
+					programMethods.set(name, signature);
+				}
+			}
+		};
+
+		/**
+		 * @param {string} className a class of the program
+		 * @returns {string} the prefix of the file declaring it
+		 */
+		const classPrefix = (className) => classPrefixes.get(className) || "";
+
+		/**
+		 * @param {string} method a method, `Class.method`
+		 * @returns {string} its function's name, behind the prefix of its class's file
+		 */
+		const methodName = (method) =>
+			classPrefix(method.slice(0, method.indexOf("."))) + method;
+
+		// Each class that extends or is extended, by its id: an instance's first word,
+		// which a call of an overridden method and the drop glue dispatch on.
+		/** @type {Map<string, number>} */
+		const classIds = new Map();
+		// Each class's fields at their offsets, natural alignment, and its size.
+		/** @type {Map<string, { size: number, fields: Map<string, { offset: number, type: string | null }> }>} */
+		const layouts = new Map();
+		// Each class's `@drop` method, by class name.
+		/** @type {Map<string, string>} */
+		const dropMethods = new Map();
+
+		// Once every program file's classes are recorded: ids, layouts and `@drop` methods.
+		const layOutClasses = () => {
+			for (const [child, parent] of programParents) {
+				for (const className of [parent, child]) {
+					if (!classIds.has(className)) {
+						classIds.set(className, classIds.size + 1);
+					}
+				}
+			}
+			for (const [className, fields] of programClasses) {
+				let size = classIds.has(className) ? 4 : 0;
+				/** @type {Map<string, { offset: number, type: string | null }>} */
+				const placed = new Map();
+				for (const [field, type] of fields) {
+					const bytes = type !== null && type.endsWith("64") ? 8 : 4;
+					size = Math.ceil(size / bytes) * bytes;
+					placed.set(field, { offset: size, type });
+					size += bytes;
+				}
+				layouts.set(className, { size: Math.max(size, 4), fields: placed });
+			}
+			for (const [name, signature] of programMethods) {
+				const dot = name.indexOf(".");
+				if (signature.drops) {
+					dropMethods.set(name.slice(0, dot), name.slice(dot + 1));
+				}
+			}
+		};
+
+		/**
+		 * @param {string} className a class
+		 * @returns {string[]} it and every class that extends it, at any depth
+		 */
+		const familyOf = (className) =>
+			[...programClasses.keys()].filter((other) => {
+				for (
+					let at = /** @type {string | undefined} */ (other);
+					at !== undefined;
+					at = programParents.get(at)
+				) {
+					if (at === className) return true;
+				}
+				return false;
+			});
+
+		/**
+		 * @param {string} type a type
+		 * @param {string} base a type
+		 * @returns {boolean} whether it is that type, or a class that extends it
+		 */
+		const extendsClass = (type, base) =>
+			type === base ||
+			(programClasses.has(base) && familyOf(base).includes(type));
+
+		/**
+		 * @param {string} className a class
+		 * @param {string} method a method's name
+		 * @returns {string | null} the method an instance of it runs, `Class.method`: its own or the one it inherits
+		 */
+		const methodOf = (className, method) => {
+			for (
+				let at = /** @type {string | undefined} */ (className);
+				at !== undefined;
+				at = programParents.get(at)
+			) {
+				if (programMethods.has(`${at}.${method}`)) return `${at}.${method}`;
+			}
+			return null;
+		};
+
+		// The dispatch functions added, by name.
+		/** @type {Set<string>} */
+		const dispatchers = new Set();
+		// Each program file's start function, in the order Node.js runs their top-level code.
+		/** @type {string[]} */
+		const starts = [];
+		// Each program file's prefix, by path, known before any is lowered: a cycle calls ahead.
+		/** @type {Map<string, string>} */
+		const filePrefixes = new Map();
+		// Each program file's prefix and module-level constants, by path, for the files importing them.
+		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, enums: Set<string> }>} */
+		const fileGlobals = new Map();
+
 		/**
 		 * Lowers one file's functions into the module, its names behind a prefix.
 		 * @param {string} code the source
 		 * @param {string} file its name, for messages
 		 * @param {string} filename its absolute path, to follow `require` and `@import` from
-		 * @param {string} prefix put before each of its functions and globals, `""` for the program
+		 * @param {string} prefix put before each of its functions and globals, `""` for the entry file
+		 * @param {boolean} runtime whether it is a runtime file, whose functions the compiler calls
 		 * @returns {Record<string, Signature>} its exported functions' signatures
 		 */
-		const lowerFile = (code, file, filename, prefix) => {
+		const lowerFile = (code, file, filename, prefix, runtime) => {
 			const locations = new LocConverter(code, "javascript");
 			/**
 			 * @param {{ start: number, message: string }[]} refused what is refused
@@ -940,7 +1152,7 @@ const compile = async (
 						})
 						.join("\n")
 				);
-			const { problems, facts } = checkFile(code, filename, prefix !== "");
+			const { problems, facts } = checked(code, filename, runtime);
 			for (const typeName of facts.hosts.keys()) hostTypes.add(typeName);
 			if (problems.length > 0) {
 				throw new Error(
@@ -980,94 +1192,16 @@ const compile = async (
 				type !== null &&
 				(optionalBase(type) !== null ||
 					ARRAY_ELEMENTS.has(type) ||
-					facts.classes.has(type) ||
+					programClasses.has(type) ||
 					listElement(type) !== null ||
 					keyOf(type) !== null);
-
-			// Each class that extends or is extended, by its id: an instance's first word,
-			// which a call of an overridden method and the drop glue dispatch on.
-			/** @type {Map<string, number>} */
-			const classIds = new Map();
-			for (const [child, parent] of facts.parents) {
-				for (const className of [parent, child]) {
-					if (!classIds.has(className)) {
-						classIds.set(className, classIds.size + 1);
-					}
-				}
-			}
-
-			/**
-			 * @param {string} className a class
-			 * @returns {string[]} it and every class that extends it, at any depth
-			 */
-			const familyOf = (className) =>
-				[...facts.classes.keys()].filter((other) => {
-					for (
-						let at = /** @type {string | undefined} */ (other);
-						at !== undefined;
-						at = facts.parents.get(at)
-					) {
-						if (at === className) return true;
-					}
-					return false;
-				});
-
-			/**
-			 * @param {string} type a type
-			 * @param {string} base a type
-			 * @returns {boolean} whether it is that type, or a class that extends it
-			 */
-			const extendsClass = (type, base) =>
-				type === base ||
-				(facts.classes.has(base) && familyOf(base).includes(type));
-
-			/**
-			 * @param {string} className a class
-			 * @param {string} method a method's name
-			 * @returns {string | null} the method an instance of it runs, `Class.method`: its own or the one it inherits
-			 */
-			const methodOf = (className, method) => {
-				for (
-					let at = /** @type {string | undefined} */ (className);
-					at !== undefined;
-					at = facts.parents.get(at)
-				) {
-					if (facts.signatures.has(`${at}.${method}`)) return `${at}.${method}`;
-				}
-				return null;
-			};
-
-			// Each class's fields at their offsets, natural alignment, and its size.
-			/** @type {Map<string, { size: number, fields: Map<string, { offset: number, type: string | null }> }>} */
-			const layouts = new Map();
-			for (const [className, fields] of facts.classes) {
-				let size = classIds.has(className) ? 4 : 0;
-				/** @type {Map<string, { offset: number, type: string | null }>} */
-				const placed = new Map();
-				for (const [field, type] of fields) {
-					const bytes = type !== null && type.endsWith("64") ? 8 : 4;
-					size = Math.ceil(size / bytes) * bytes;
-					placed.set(field, { offset: size, type });
-					size += bytes;
-				}
-				layouts.set(className, { size: Math.max(size, 4), fields: placed });
-			}
-
-			// Each class's `@drop` method, by class name.
-			/** @type {Map<string, string>} */
-			const dropMethods = new Map();
-			for (const [name, signature] of facts.signatures) {
-				const dot = name.indexOf(".");
-				if (signature.drops && dot !== -1) {
-					dropMethods.set(name.slice(0, dot), name.slice(dot + 1));
-				}
-			}
 
 			/**
 			 * @param {string} className a class
 			 * @returns {string} its drop glue: frees what its fields own, then the instance
 			 */
-			const glueOf = (className) => `${prefix}ironclad.drop.${className}`;
+			const glueOf = (className) =>
+				`${classPrefix(className)}ironclad.drop.${className}`;
 
 			/**
 			 * Frees an owned value: an array's block, or an instance through its
@@ -1084,7 +1218,7 @@ const compile = async (
 				return module.call(
 					type === "string"
 						? `${STRINGS_PREFIX}stringRelease`
-						: facts.classes.has(type)
+						: programClasses.has(type)
 							? glueOf(type)
 							: listElement(type) !== null
 								? listGlue(type)
@@ -1329,6 +1463,59 @@ const compile = async (
 			// Each module-level constant's value, by name, for `case` tests.
 			/** @type {Map<string, number | bigint>} */
 			const globalValues = new Map();
+			// Each constant another program file declares, by its name here: its global there.
+			/** @type {Map<string, string>} */
+			const foreignGlobals = new Map();
+			/**
+			 * @param {string} name a module-level constant, `Enum.member` for an enum's
+			 * @returns {string} its WebAssembly global
+			 */
+			const globalName = (name) => foreignGlobals.get(name) || prefix + name;
+
+			/**
+			 * Binds what a `require` of another program file takes: a function is
+			 * called by its name there, a constant or enum read from its global.
+			 * @param {import("./typecheck").Import} imported the `require`
+			 * @param {number} start where it is
+			 */
+			const bindImports = (imported, start) => {
+				for (const [, local] of imported.names) {
+					// A class is named by its own name, its methods behind its file's prefix.
+					if (programClasses.has(local)) continue;
+					const origin = facts.origins.get(local);
+					const theirPrefix =
+						origin === undefined
+							? undefined
+							: filePrefixes.get(origin.filename);
+					if (origin === undefined || theirPrefix === undefined) {
+						throw new Refusal(
+							`\`${local}\` is not a function, class or constant of the required file`,
+							start
+						);
+					}
+					if (facts.signatures.has(local)) {
+						runtimeImports.set(local, theirPrefix + origin.name);
+						continue;
+					}
+					const theirs = fileGlobals.get(origin.filename);
+					if (theirs === undefined) {
+						throw new Refusal(
+							`\`${local}\` is a constant of a file that requires this one: Node.js runs that file's top-level code after this file's`,
+							start
+						);
+					}
+					for (const [name, type] of theirs.globals) {
+						const member = name.startsWith(`${origin.name}.`);
+						if (name !== origin.name && !member) continue;
+						const here = local + name.slice(origin.name.length);
+						globals.set(here, type);
+						foreignGlobals.set(here, theirs.prefix + name);
+						const value = theirs.values.get(name);
+						if (value !== undefined) globalValues.set(here, value);
+					}
+					if (theirs.enums.has(origin.name)) enums.add(local);
+				}
+			};
 			// Each function of `memory.js` in scope, by its local name.
 			/** @type {Map<string, string>} */
 			const intrinsics = new Map();
@@ -1443,7 +1630,7 @@ const compile = async (
 						type !== undefined &&
 						type !== null &&
 						isOwned(type) &&
-						prefix === ""
+						!runtime
 					) {
 						globals.set(site.name(id), type);
 						statics.set(site.name(id), declarator);
@@ -1587,7 +1774,9 @@ const compile = async (
 				);
 				const family = classIds.has(className);
 				module.addFunction(
-					family ? `${prefix}ironclad.free.${className}` : glueOf(className),
+					family
+						? `${classPrefix(className)}ironclad.free.${className}`
+						: glueOf(className),
 					binaryen.i32,
 					binaryen.none,
 					[],
@@ -1611,7 +1800,7 @@ const compile = async (
 								),
 								module.block(null, [
 									module.call(
-										`${prefix}ironclad.free.${member}`,
+										`${classPrefix(member)}ironclad.free.${member}`,
 										[instance()],
 										binaryen.none
 									),
@@ -1624,10 +1813,6 @@ const compile = async (
 				);
 			};
 
-			// The dispatch functions added, by name.
-			/** @type {Set<string>} */
-			const dispatchers = new Set();
-
 			/**
 			 * @param {string} className the class a call's receiver is typed as
 			 * @param {string} method the method called
@@ -1639,13 +1824,13 @@ const compile = async (
 				const runs = familyOf(className).map(
 					(member) => /** @type {string} */ (methodOf(member, method))
 				);
-				if (runs.every((name) => name === own)) return prefix + own;
-				const name = `${prefix}ironclad.dispatch.${className}.${method}`;
+				if (runs.every((name) => name === own)) return methodName(own);
+				const name = `${classPrefix(className)}ironclad.dispatch.${className}.${method}`;
 				if (dispatchers.has(name)) return name;
 				dispatchers.add(name);
-				const signature = /** @type {Signature} */ (facts.signatures.get(own));
+				const signature = /** @type {Signature} */ (programMethods.get(own));
 				for (const run of runs) {
-					const other = /** @type {Signature} */ (facts.signatures.get(run));
+					const other = /** @type {Signature} */ (programMethods.get(run));
 					if (
 						other.mutatesThis !== signature.mutatesThis ||
 						other.returns !== signature.returns ||
@@ -1685,11 +1870,11 @@ const compile = async (
 								// A `return` takes no value from a call returning nothing.
 								returns === binaryen.none
 									? module.block(null, [
-											module.call(prefix + runs[index], args(), returns),
+											module.call(methodName(runs[index]), args(), returns),
 											module.return()
 										])
 									: module.return(
-											module.call(prefix + runs[index], args(), returns)
+											module.call(methodName(runs[index]), args(), returns)
 										)
 							)
 						),
@@ -1707,13 +1892,13 @@ const compile = async (
 			 */
 			const addClass = (site, node, functions, thisTypes) => {
 				const className = site.name(site.field(0, Field.id, node));
-				const parent = facts.parents.get(className);
+				const parent = programParents.get(className);
 				if (
 					site.field(0, Field.superClass, node) !== 0 &&
-					(parent === undefined || !facts.classes.has(parent))
+					(parent === undefined || !programClasses.has(parent))
 				) {
 					throw new Refusal(
-						"a class may extend only a class of its own file",
+						"a class may extend only a class of the program",
 						site.start(node)
 					);
 				}
@@ -1905,7 +2090,7 @@ const compile = async (
 						return {
 							index: -1,
 							type,
-							global: prefix + name,
+							global: globalName(name),
 							owned: false,
 							mode: isOwned(type) ? "borrow" : "value",
 							mutable: false,
@@ -2635,7 +2820,7 @@ const compile = async (
 					if (member !== null) {
 						return {
 							expression: module.global.get(
-								prefix + member,
+								globalName(member),
 								wasmType(/** @type {string} */ (globals.get(member)), binaryen)
 							),
 							type: /** @type {string} */ (globals.get(member))
@@ -3109,18 +3294,18 @@ const compile = async (
 					if (site.type(callee) === NodeType.Super) {
 						// `super(…)`: the base's constructor runs on this instance.
 						const parent = /** @type {string} */ (
-							facts.parents.get(/** @type {string} */ (thisType))
+							programParents.get(/** @type {string} */ (thisType))
 						);
 						const constructorName = methodOf(parent, "constructor");
 						if (constructorName === null) {
 							return { expression: module.nop(), type: "void" };
 						}
 						const constructor = /** @type {Signature} */ (
-							facts.signatures.get(constructorName)
+							programMethods.get(constructorName)
 						);
 						return {
 							expression: module.call(
-								prefix + constructorName,
+								methodName(constructorName),
 								[
 									module.local.get(0, binaryen.i32),
 									...args.map((arg, i) =>
@@ -3402,20 +3587,20 @@ const compile = async (
 					if (
 						receiver !== undefined &&
 						receiver !== null &&
-						facts.classes.has(receiver)
+						programClasses.has(receiver)
 					) {
 						const implementation = methodOf(receiver, property);
 						const method =
 							implementation === null
 								? undefined
-								: facts.signatures.get(implementation);
+								: programMethods.get(implementation);
 						if (method === undefined || !passes(count, method)) {
 							throw notSupported(node);
 						}
 						// `super.method()` runs the base's own; any other call, what the instance runs.
 						const target =
 							site.type(object) === NodeType.Super
-								? prefix + /** @type {string} */ (implementation)
+								? methodName(/** @type {string} */ (implementation))
 								: methodTarget(receiver, property, site.start(node));
 						const returnType = /** @type {string} */ (method.returns);
 						if (method.drops) {
@@ -4695,7 +4880,7 @@ const compile = async (
 					const constructor =
 						constructorName === null
 							? undefined
-							: facts.signatures.get(constructorName);
+							: programMethods.get(constructorName);
 					const count = site.fieldCount(Field.arguments, node);
 					const parameters =
 						constructor === undefined ? [] : constructor.parameters;
@@ -4733,7 +4918,7 @@ const compile = async (
 						}
 						code.push(
 							module.call(
-								prefix + /** @type {string} */ (constructorName),
+								methodName(/** @type {string} */ (constructorName)),
 								args,
 								binaryen.none
 							)
@@ -5091,6 +5276,12 @@ const compile = async (
 							const count = site.fieldCount(Field.declarations, node);
 							for (let i = 0; i < count; i++) {
 								const declarator = site.field(i, Field.declarations, node);
+								// A `require` in a function, which Node.js runs late: linked, it is a name.
+								const imported = importOf(site, declarator, filename);
+								if (imported !== null) {
+									bindImports(imported, site.start(declarator));
+									continue;
+								}
 								const id = site.field(0, Field.id, declarator);
 								const init = site.field(0, Field.init, declarator);
 								if (site.type(id) !== NodeType.Identifier) {
@@ -5501,10 +5692,7 @@ const compile = async (
 											runtimeImports.set(local, runtimePrefix + name);
 										}
 									} else {
-										throw new Refusal(
-											"`require` of another file is not supported yet",
-											site.start(statement)
-										);
+										bindImports(imported, site.start(statement));
 									}
 									continue;
 								}
@@ -5517,7 +5705,7 @@ const compile = async (
 								const entries = exportsOf(site, statement);
 								if (entries !== null) {
 									exported.push(...entries);
-								} else if (prefix === "") {
+								} else if (!runtime) {
 									topLevel.add(statement);
 								} else {
 									throw notSupportedAt(site, statement);
@@ -5551,7 +5739,7 @@ const compile = async (
 									functions,
 									null
 								);
-								module.setStart(module.getFunction(`${prefix}ironclad.start`));
+								starts.push(`${prefix}ironclad.start`);
 							} catch (err) {
 								if (!(err instanceof Refusal)) throw err;
 								refused.push(err);
@@ -5565,6 +5753,14 @@ const compile = async (
 								refused.push(
 									new Refusal("an export needs to name a function", start)
 								);
+								continue;
+							}
+							if (exportName === MODULE_EXPORT) {
+								unexported.push({
+									name: exportName,
+									reason:
+										"a whole-module export is not shared with JavaScript yet"
+								});
 								continue;
 							}
 							// A table, an enum or a class stays inside: the module's facade gives them to JavaScript.
@@ -5632,16 +5828,55 @@ const compile = async (
 			if (refused.length > 0) {
 				throw refusalError(refused.sort((a, b) => a.start - b.start));
 			}
+			fileGlobals.set(filename, {
+				prefix,
+				globals,
+				values: globalValues,
+				enums
+			});
 			return exports;
 		};
 
-		const exports = lowerFile(code, file, filename, "");
+		const files = programFiles(code, filename);
+		for (const program of files) {
+			const name =
+				program.filename === filename
+					? file
+					: path.relative(path.dirname(filename), program.filename);
+			program.file = name;
+			program.prefix = program.filename === filename ? "" : `${name}:`;
+			filePrefixes.set(program.filename, program.prefix);
+			addProgramClasses(
+				checked(program.code, program.filename, false).facts,
+				program.prefix,
+				name
+			);
+		}
+		layOutClasses();
+		// Every file's literals before the memory is laid out, which the first file to read it does.
+		for (const program of files) {
+			placeFileLiterals(program.code, program.filename);
+		}
+		/** @type {Record<string, Signature>} */
+		let exports = {};
+		// Dependencies first, as Node.js runs them: a file reads what it imports already lowered.
+		for (const program of files) {
+			const lowered = lowerFile(
+				program.code,
+				program.file,
+				program.filename,
+				program.prefix,
+				false
+			);
+			if (program.prefix === "") exports = lowered;
+		}
 		if (usesLists) {
 			lowerFile(
 				fs.readFileSync(ARRAYS_FILE, "utf8"),
 				"arrays.js",
 				ARRAYS_FILE,
-				ARRAYS_PREFIX
+				ARRAYS_PREFIX,
+				true
 			);
 			usesHeap = true;
 		}
@@ -5650,7 +5885,8 @@ const compile = async (
 				fs.readFileSync(MAPS_FILE, "utf8"),
 				"maps.js",
 				MAPS_FILE,
-				MAPS_PREFIX
+				MAPS_PREFIX,
+				true
 			);
 			usesHeap = true;
 		}
@@ -5659,7 +5895,8 @@ const compile = async (
 				fs.readFileSync(STRINGS_FILE, "utf8"),
 				"strings.js",
 				STRINGS_FILE,
-				STRINGS_PREFIX
+				STRINGS_PREFIX,
+				true
 			);
 			// What `instantiate` copies strings in and out with.
 			module.addFunctionExport(
@@ -5676,7 +5913,8 @@ const compile = async (
 				fs.readFileSync(HEAP_FILE, "utf8"),
 				"heap.js",
 				HEAP_FILE,
-				HEAP_PREFIX
+				HEAP_PREFIX,
+				true
 			);
 			module.addFunctionExport(
 				`${HEAP_PREFIX}liveBlocks`,
@@ -5686,6 +5924,22 @@ const compile = async (
 		if (usesToInt32) addToInt32(module, binaryen);
 		if (usesArrayHelpers) addArrayHelpers(module, binaryen);
 		if (usesFind) addFindHelpers(module, binaryen);
+		// One start function: each file's top-level code, in the order Node.js runs it.
+		if (starts.length === 1) {
+			module.setStart(module.getFunction(starts[0]));
+		} else if (starts.length > 1) {
+			module.addFunction(
+				"ironclad.startAll",
+				binaryen.none,
+				binaryen.none,
+				[],
+				module.block(
+					null,
+					starts.map((name) => module.call(name, [], binaryen.none))
+				)
+			);
+			module.setStart(module.getFunction("ironclad.startAll"));
+		}
 		// Only what the exports and the start function reach stays: a program links what it calls.
 		module.runPasses(["remove-unused-module-elements"]);
 		// Binaryen's optimizer and the engines assume a valid module; Binaryen prints what is wrong.

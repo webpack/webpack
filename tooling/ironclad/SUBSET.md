@@ -183,6 +183,23 @@ const BASE: u8 = 10;
 const SCALE: f64 = 0.5;
 ```
 
+## Files
+
+A program is its entry file and every file it requires with a relative path,
+at any depth, linked into one module. `const { a, b: c } = require("./file")`
+and `const x = require("./file")`, for a file whose whole export is one
+binding, name a function, class or constant of that file: a call goes straight
+to it, with no lookup. A `require` inside a function is linked the same way,
+so its file's top-level code runs at start instead of on the first call.
+
+Each file's top-level code runs once, in the order Node.js runs it: a file
+after the files it requires. A cycle is allowed when the files call each
+other: reading a constant of a file whose top-level code has not run yet is
+refused, as Node.js would read `undefined`. A class keeps its name in every
+file, and two files of a program may not declare classes of the same name;
+`require("./file").name` and a `require` memoized in a `let` are not linked
+yet.
+
 ## Memory
 
 `memory.js` gives a program linear memory: `load8`, `load32`, `store8`,
