@@ -192,8 +192,10 @@ describe("MultiCompiler", () => {
 		compiler.run((err, stats) => {
 			if (err) return done(err);
 			expect(
-				/** @type {MultiStats} */ (stats).toJson({ all: false, errors: true })
-					.errors
+				/** @type {import("../../").MultiStats} */ (stats).toJson({
+					all: false,
+					errors: true
+				}).errors
 			).toEqual([]);
 			compiler.close(done);
 		});
