@@ -3695,6 +3695,8 @@ declare class Compilation {
 	 * Creates an instance of Compilation.
 	 */
 	constructor(compiler: Compiler, params: CompilationParams);
+	fullHash?: string;
+	hash?: string;
 	hooks: Readonly<{
 		buildModule: SyncHook<[Module]>;
 		rebuildModule: SyncHook<[Module]>;
@@ -4313,8 +4315,6 @@ declare class Compilation {
 	 */
 	getChunkHashDependencies(chunk: Chunk): ReadonlySet<Chunk>;
 	createHash(): CodeGenerationJob[];
-	fullHash?: string;
-	hash?: string;
 
 	/**
 	 * Processes the provided file.
@@ -6831,8 +6831,8 @@ declare class CssModulesPlugin {
 }
 type CssNodePath<T = number, S = undefined> = Omit<
 	CssSyntaxPath,
-	| "node"
 	| "flag"
+	| "node"
 	| "fieldCount"
 	| "field"
 	| "textOf"
@@ -7513,22 +7513,17 @@ declare interface CssParts {
  */
 declare interface CssPrintOptions {
 	/**
-	 * `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
-	 */
-	charset?: false | "auto";
-
-	/**
-	 * what the target can read (the CSS entries of `output.environment`), so a spelling it would not understand is never reached for; only read while printing, and an absent entry means the modern spelling is available
-	 */
-	environment?: CssEnvironment;
-
-	/**
 	 * renders source this stylesheet embeds: the payload of a `url()` `data:` URL whose media type names a language webpack knows (SVG, CSS, HTML, JSON, JavaScript). Absent, a data URL is emitted exactly as written
 	 */
 	renderEmbeddedSource?: (
 		source: string,
 		info: { type: string; hostType: string }
 	) => undefined | string;
+
+	/**
+	 * what the target can read (the CSS entries of `output.environment`), so a spelling it would not understand is never reached for; only read while printing, and an absent entry means the modern spelling is available
+	 */
+	environment?: CssEnvironment;
 
 	/**
 	 * rewrite a length into a shorter unit it is exactly equal in (`16px` -> `1pc`); off by default because it earns nothing once the asset is compressed, and only read while printing. A time is always rewritten
@@ -7581,6 +7576,11 @@ declare interface CssPrintOptions {
 	 * called with what the print left undone where writing it out would have grown the output past a bound on the input's size: rules nested past that are left nested, prefixed copies past it are not written, and `@custom-media` and `@custom-selector` names past it are left as written. Only read while printing
 	 */
 	warning?: (message: string) => void;
+
+	/**
+	 * `false` when the stylesheet is read as UTF-8 wherever it is served, so no `@charset` is written for it and a string's hex escape of a character past U+FFFF is written as the character, as `declareCharset` writes it. `"auto"` by default, and only read while printing
+	 */
+	charset?: false | "auto";
 
 	/**
 	 * open the stylesheet with `@charset "UTF-8"` exactly when its output holds a non-ASCII character, so it is read as UTF-8 wherever it is served, and write a string's hex escape of a character past U+FFFF as the character, which costs fewer bytes once compressed; for a stylesheet that is a file of its own, as `@charset` is read only as one's opening bytes. Off by default, and only read while printing
@@ -10880,6 +10880,7 @@ declare class EnvironmentPlugin {
 	apply(compiler: Compiler): void;
 }
 type ErrorWithDetail = Error & { details?: string };
+type ErrorWithHideStack = Error & { hideStack?: boolean };
 type EstreeInput =
 	| ImportDeclaration
 	| ExportNamedDeclaration
@@ -14024,8 +14025,8 @@ declare interface HtmlMutableTag {
 }
 type HtmlNodePath<T = number, S = undefined> = Omit<
 	HtmlSyntaxPath,
-	| "node"
 	| "flag"
+	| "node"
 	| "fieldCount"
 	| "field"
 	| "textOf"
@@ -22922,8 +22923,8 @@ declare interface LogEntry {
 		| "warn"
 		| "info"
 		| "log"
-		| "profile"
 		| "debug"
+		| "profile"
 		| "clear"
 		| "trace"
 		| "group"
@@ -22941,8 +22942,8 @@ type LogTypeEnum =
 	| "warn"
 	| "info"
 	| "log"
-	| "profile"
 	| "debug"
+	| "profile"
 	| "clear"
 	| "trace"
 	| "group"
@@ -38289,8 +38290,8 @@ type TupleElement =
 type TypedNode<TNode, T> = TNode & { readonly __nodeType: T };
 type TypedNodePath<TPath, TNode, P extends NodeParts, T, S = undefined> = Omit<
 	TPath,
-	| "node"
 	| "flag"
+	| "node"
 	| "fieldCount"
 	| "field"
 	| "textOf"
@@ -38793,6 +38794,7 @@ declare interface WatcherInfo {
 }
 declare abstract class Watching {
 	startTime: null | number;
+	lastWatcherStartTime?: number;
 	invalid: boolean;
 	handler: CallbackWebpack<Stats, void>;
 	callbacks: ((err: null | Error, result?: void) => void)[];
@@ -38804,7 +38806,6 @@ declare abstract class Watching {
 	running: boolean;
 	watcher?: null | Watcher;
 	pausedWatcher?: null | Watcher;
-	lastWatcherStartTime?: number;
 
 	/**
 	 * Processes the provided file.
@@ -38931,7 +38932,10 @@ declare class WebpackError extends Error {
 	/**
 	 * Creates an instance of WebpackError.
 	 */
-	constructor(message?: string, options?: { cause?: unknown });
+	constructor(
+		message?: string,
+		options?: { cause?: unknown; nestedError?: ErrorWithHideStack }
+	);
 	details?: string;
 	module?: null | Module;
 	loc?: SyntheticDependencyLocation | RealDependencyLocation;
