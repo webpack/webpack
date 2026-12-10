@@ -142,7 +142,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:9f7cab5d",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:f040b443",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:ca2de2ad",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:26693540",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1",
 			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952"
@@ -211,7 +210,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/10412/input.js",
 			"swc minifier: fixture/issues/11684/identifier-preserved/input.js",
 			"swc minifier: fixture/issues/arguments-canonical-index/input.js",
-			"swc minifier: fixture/projects/jquery/27/input.js",
 			"swc minifier: fixture/projects/yui/12/input.js",
 			"swc minifier: fixture/projects/yui/13/input.js",
 			"terser compress: asm/asm_mixed",
@@ -321,8 +319,7 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:65455001",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:89835515",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_test_block_scoped_variables:bc33072e"
+			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:89835515"
 		]
 	],
 	[
@@ -530,12 +527,8 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:a0349765",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:fdd168a6",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:b08316f7",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:1987e8a7",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:b2c0ebf7",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:795cfb69",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:8948ef88",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:72b63932",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:17cf343e"
+			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:8948ef88"
 		]
 	],
 	[
@@ -558,10 +551,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_conditional_expression.rs:minimize_conditional_exprs:20fe2370"
 		]
-	],
-	[
-		"oxc goes further than webpack on what oxc's `peephole/minimize_switch_statements.rs` tests cover",
-		[]
 	],
 	[
 		"inlining: a function, a call in place or a single-use value written where it is used by one side and kept apart by the other",
@@ -651,10 +640,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",
-		[
-			"swc minifier: fixture/projects/backbone/12/input.js",
-			"swc minifier: fixture/projects/backbone/16/input.js"
-		]
+		["swc minifier: fixture/projects/backbone/12/input.js"]
 	],
 	[
 		"oxc drops what nothing reads or what has no effect: unused variables, functions, parameters and pure expressions",
@@ -707,7 +693,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
 		[
-			"swc minifier: fixture/issues/7784/3/input.js",
 			"swc minifier: fixture/issues/7847/input.js",
 			"swc minifier: fixture/issues/d3-color/1/input.js",
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/rejected/input.js",
@@ -720,7 +705,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/10/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
 			"swc minifier: fixture/projects/jquery/15/input.js",
-			"swc minifier: fixture/projects/jquery/20/input.js",
 			"swc minifier: fixture/projects/jquery/21/input.js",
 			"swc minifier: fixture/projects/react/16/input.js",
 			"swc minifier: fixture/projects/underscore/8/input.js",
