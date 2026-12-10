@@ -252,6 +252,16 @@ const isPropertyName = (site) => {
 /** @type {Typed} */
 const UNKNOWN = { type: null, literal: null, float: false };
 
+// What the module's top-level code is checked as: a function of nothing.
+/** @type {Signature} */
+const TOP_LEVEL = {
+	parameters: [],
+	returns: "void",
+	modes: [],
+	mutatesThis: false,
+	drops: false
+};
+
 // Integer types that hold a JavaScript number, by their range.
 /** @type {Map<string, [number, number]>} */
 const SMALL_INTEGERS = new Map([
@@ -293,7 +303,10 @@ const BITWISE = new Set(["|", "&", "^", "<<", ">>"]);
  * @type {Map<string, string>}
  */
 const ARRAY_ELEMENTS = new Map([
+	["Int8Array", "i8"],
 	["Uint8Array", "u8"],
+	["Int16Array", "i16"],
+	["Uint16Array", "u16"],
 	["Int32Array", "i32"],
 	["Uint32Array", "u32"]
 ]);
@@ -304,7 +317,8 @@ const STRING_METHODS = new Map(
 	/** @type {[string, (string | null)[], string][]} */ ([
 		["charCodeAt", ["i32"], "i32"],
 		["slice", ["i32", "i32"], "string"],
-		["indexOf", ["string", "i32"], "i32"]
+		["indexOf", ["string", "i32"], "i32"],
+		["startsWith", ["string", "i32"], "bool"]
 	]).map(([name, parameters, returns]) => [
 		name,
 		{
@@ -880,6 +894,7 @@ const checkNumbers = (code, filename, facts) => {
 		const callee = site.field(0, Field.callee, init);
 		const name =
 			site.type(callee) === NodeType.Identifier ? site.name(callee) : "";
+		if (ARRAY_ELEMENTS.has(name)) return name;
 		const count = site.fieldCount(Field.arguments, init);
 		const items = count === 1 ? site.field(0, Field.arguments, init) : 0;
 		if (name === "Set") {
@@ -908,6 +923,77 @@ const checkNumbers = (code, filename, facts) => {
 			}
 		}
 		return declared;
+	};
+
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node a module-level constant's value
+	 * @returns {string | null} its number type when it is a literal, a constant, or an operator over them
+	 */
+	const constantType = (site, node) => {
+		const value = literalOf(site, node);
+		if (value !== null) return value.type;
+		switch (site.type(node)) {
+			case NodeType.Identifier: {
+				const type = constants.get(site.name(node));
+				// A table, an enum or a `bool` is no number.
+				return type !== undefined &&
+					type !== null &&
+					(SMALL_INTEGERS.has(type) ||
+						BIG_INTEGERS.has(type) ||
+						type === "f32" ||
+						type === "f64")
+					? type
+					: null;
+			}
+			case NodeType.UnaryExpression: {
+				const operator = site.textOf(Part.operator, node);
+				return operator === "~" || operator === "-"
+					? constantType(site, site.field(0, Field.argument, node))
+					: null;
+			}
+			case NodeType.BinaryExpression: {
+				const left = constantType(site, site.field(0, Field.left, node));
+				const right = constantType(site, site.field(0, Field.right, node));
+				if (left === null || left !== right) return null;
+				// `>>>` gives a `u32`, as it does in a function.
+				return site.textOf(Part.operator, node) === ">>>" ? "u32" : left;
+			}
+			default:
+				return null;
+		}
+	};
+
+	/**
+	 * Records an object literal of constants as an enum: `Quote.Double` is a constant.
+	 * @param {JavascriptPath} site the path
+	 * @param {string} name the object's binding
+	 * @param {number} init the object literal
+	 * @returns {boolean} whether every property is a named constant
+	 */
+	const addEnum = (site, name, init) => {
+		if (site.type(init) !== NodeType.ObjectExpression) return false;
+		const count = site.fieldCount(Field.properties, init);
+		/** @type {[string, number, string][]} */
+		const members = [];
+		for (let i = 0; i < count; i++) {
+			const property = site.field(i, Field.properties, init);
+			const key = site.field(0, Field.key, property);
+			const value = site.field(0, Field.value, property);
+			const type =
+				site.type(property) === NodeType.Property &&
+				!site.flag(Flag.computed, property) &&
+				site.type(key) === NodeType.Identifier
+					? constantType(site, value)
+					: null;
+			if (type === null) return false;
+			members.push([site.name(key), value, type]);
+		}
+		for (const [member, value, type] of members) {
+			constants.set(`${name}.${member}`, type);
+			if (facts) facts.types.set(rangeKey(site, value), type);
+		}
+		return true;
 	};
 
 	/** @type {Import[]} */
@@ -946,13 +1032,17 @@ const checkNumbers = (code, filename, facts) => {
 						if (site.type(id) !== NodeType.Identifier) continue;
 						const value = literalOf(site, init);
 						const table = tableType(site, init, declared);
+						if (table === null && addEnum(site, site.name(id), init)) {
+							constants.set(site.name(id), null);
+							continue;
+						}
 						const type =
 							table !== null
 								? table
 								: declared !== null
 									? declared
 									: value === null
-										? null
+										? constantType(site, init)
 										: value.type;
 						if (value !== null && type !== null && !fits(type, value)) {
 							const range = value.literal !== null && sameKind(type, value);
@@ -980,9 +1070,20 @@ const checkNumbers = (code, filename, facts) => {
 		}
 	}
 
-	eachFunction((site, fn, name, doc, thisType) => {
-		const { names } = signatureOf(site, fn, doc);
-		const signature = /** @type {Signature} */ (signatures.get(name));
+	/**
+	 * Checks a function's body, or the module's top-level code as a function of nothing.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} fn a function, or the program
+	 * @param {string} name its name, `""` for the program
+	 * @param {string} doc its JSDoc
+	 * @param {string | null} thisType the class whose method it is
+	 */
+	const checkBody = (site, fn, name, doc, thisType) => {
+		const program = site.type(fn) === NodeType.Program;
+		const { names } = program ? { names: [] } : signatureOf(site, fn, doc);
+		const signature = program
+			? TOP_LEVEL
+			: /** @type {Signature} */ (signatures.get(name));
 		/** @type {Map<string, string | null>[]} */
 		const scopes = [
 			constants,
@@ -1345,6 +1446,21 @@ const checkNumbers = (code, filename, facts) => {
 					const operator = /** @type {string} */ (
 						site.textOf(Part.operator, node)
 					);
+					// A typed array wraps any integer to its element, as `store8` and `store16` do.
+					if (
+						operator === "=" &&
+						site.type(left) === NodeType.MemberExpression &&
+						site.flag(Flag.computed, left) &&
+						ARRAY_ELEMENTS.has(
+							/** @type {string} */ (
+								typeOf(site.field(0, Field.object, left)).type
+							)
+						) &&
+						right.type !== null &&
+						SMALL_INTEGERS.has(right.type)
+					) {
+						return of(target);
+					}
 					store(
 						target,
 						operator === "="
@@ -1382,7 +1498,20 @@ const checkNumbers = (code, filename, facts) => {
 					return of(name);
 				}
 				case NodeType.MemberExpression: {
-					const array = typeOf(site.field(0, Field.object, node)).type;
+					const object = site.field(0, Field.object, node);
+					// `Quote.Double`, a member of a module-level enum no local hides.
+					const member =
+						site.type(object) === NodeType.Identifier &&
+						!site.flag(Flag.computed, node) &&
+						scopes.slice(1).every((scope) => !scope.has(site.name(object)))
+							? constants.get(
+									`${site.name(object)}.${site.name(
+										site.field(0, Field.property, node)
+									)}`
+								)
+							: undefined;
+					if (member !== undefined) return of(member);
+					const array = typeOf(object).type;
 					const property = site.field(0, Field.property, node);
 					const listed = listElement(array);
 					if (listed !== null) {
@@ -1659,13 +1788,35 @@ const checkNumbers = (code, filename, facts) => {
 			}
 		};
 
+		if (program) {
+			// Declarations are typed above; the code between them runs once, at start.
+			const count = site.fieldCount(Field.body, fn);
+			for (let i = 0; i < count; i++) {
+				const statement = site.field(i, Field.body, fn);
+				const type = site.type(statement);
+				if (
+					type !== NodeType.VariableDeclaration &&
+					type !== NodeType.FunctionDeclaration &&
+					type !== NodeType.ClassDeclaration
+				) {
+					check(statement);
+				}
+			}
+			return;
+		}
 		const body = site.field(0, Field.body, fn);
 		if (site.type(body) === NodeType.BlockStatement) {
 			checkList(body, Field.body);
 		} else {
 			store(signature.returns, typeOf(body), body);
 		}
-	});
+	};
+	eachFunction(checkBody);
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.Program]: (site) => checkBody(site, site.node, "", "", null)
+		})
+		.process(code, { sourceType: "script" });
 	return problems;
 };
 

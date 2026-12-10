@@ -170,6 +170,28 @@ function notIntrinsic() {
 	return load8(0);
 }
 
+const Broken = { Off: limit, On: state };
+/** @type {i32} */
+const HALF = limit / 2;
+/** @type {i64} */
+const BIG_HALF = 4n / 2n;
+/** @type {i64} */
+const MIXED = 4n + limit;
+/** @type {i32} */
+const NEGATED_PI = -Math.PI;
+/** @type {i32} */
+const BANG = !limit;
+/** @type {i32} */
+const NONE = null;
+const NOT_LIMIT = !limit;
+const UNDECLARED = nowhere;
+const AGAIN = UNDECLARED;
+/** @type {i32} */
+const DECLARED_UNDECLARED = nowhere;
+const Computed = { ["a"]: 1 };
+
+module.exports.wrong = 1;
+
 module.exports = {
 	branches,
 	computedCall,
