@@ -132,6 +132,12 @@ mutability.
 
 Exports are `module.exports = { … }` or one `module.exports.name = name` each.
 
+A top-level regular expression of one ASCII character class is a constant:
+`/[A-Z]/` with `test(text)` tells whether any unit is in the class, and a
+sticky `/[^…]*/y` with `lastIndex` scans a run, its `lastIndex` a `Cell` the
+expression keeps. The compiler takes the class's members from the expression
+itself, so the two cannot disagree; any other pattern or flag is refused.
+
 ```js
 const ACCESSIBILITY = new Set(["private", "protected", "public"]);
 ```

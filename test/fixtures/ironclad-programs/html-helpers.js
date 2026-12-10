@@ -2,7 +2,7 @@
 
 // The HTML tokenizer's module-level helpers, in its shapes: constants computed
 // from constants, an enum object, a table filled by top-level code, arrow
-// functions and `module.exports.X = X`. Its regular expressions are loops here.
+// functions, regular expressions of one class and `module.exports.X = X`.
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
@@ -183,6 +183,8 @@ const getContentModeForTag = (name, scripting) => {
 	}
 };
 
+const ASCII_UPPER_REGEXP = /[A-Z]/;
+
 /**
  * @param {string} input the input
  * @param {i32} start where the range starts
@@ -192,6 +194,7 @@ const getContentModeForTag = (name, scripting) => {
  */
 const rangeAsciiCaseInsensitiveMatch = (input, start, end, lit) => {
 	if (end - start !== lit.length) return false;
+	if (input.startsWith(lit, start)) return !ASCII_UPPER_REGEXP.test(lit);
 	for (let i = 0; i < lit.length; i++) {
 		let c = input.charCodeAt(start + i);
 		if (c >= 0x41 && c <= 0x5a) c += 0x20;
@@ -234,6 +237,9 @@ const getContentModeForRange = (input, start, end, scripting) => {
 			if (rangeAsciiCaseInsensitiveMatch(input, start, end, "textarea")) {
 				return STATE_RCDATA;
 			}
+			if (rangeAsciiCaseInsensitiveMatch(input, start, end, "Textarea")) {
+				return STATE_RCDATA;
+			}
 			if (rangeAsciiCaseInsensitiveMatch(input, start, end, "noframes")) {
 				return STATE_RAWTEXT;
 			}
@@ -262,31 +268,17 @@ const isXmlWhitespace = (cc) =>
 	cc <= CC_SPACE &&
 	(cc === CC_SPACE || cc === CC_TAB || cc === CC_LF || cc === CC_CR);
 
+const XML_NAME_REGEXP = /[^\t\n\r />=<"'[?]*/y;
+
 /**
  * @param {string} input the input
  * @param {i32} pos where a name starts
  * @returns {i32} where it ends: at whitespace, `/`, `>`, `=`, `<`, a quote, `[` or `?`
  */
 const xmlNameEnd = (input, pos) => {
-	let end = pos;
-	while (end < input.length) {
-		const cc = input.charCodeAt(end);
-		if (
-			isXmlWhitespace(cc) ||
-			cc === CC_SOLIDUS ||
-			cc === CC_GREATER_THAN ||
-			cc === CC_EQUALS ||
-			cc === CC_LESS_THAN ||
-			cc === CC_QUOTATION_MARK ||
-			cc === CC_APOSTROPHE ||
-			cc === CC_LEFT_SQUARE_BRACKET ||
-			cc === CC_QUESTION_MARK
-		) {
-			break;
-		}
-		end++;
-	}
-	return end;
+	XML_NAME_REGEXP.lastIndex = pos;
+	XML_NAME_REGEXP.test(input);
+	return XML_NAME_REGEXP.lastIndex;
 };
 
 /**
