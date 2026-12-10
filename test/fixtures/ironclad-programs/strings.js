@@ -176,7 +176,18 @@ function starts(rounds) {
 	return total;
 }
 
+/**
+ * @param {string} text where to look
+ * @param {string} search what to look for
+ * @param {i32} from where to start
+ * @returns {i32} where `search` first is from `from`, `-1` when absent
+ */
+function find(text, search, from) {
+	return text.indexOf(search, from);
+}
+
 module.exports = {
+	find,
 	joined,
 	keywordKind,
 	readString,

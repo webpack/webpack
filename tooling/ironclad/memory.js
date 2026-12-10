@@ -59,6 +59,28 @@ const store16 = (address, value) => view.setUint16(address, value, true);
 const store32 = (address, value) => view.setInt32(address, value, true);
 
 /**
+ * @param {i32} address where the bytes start
+ * @param {i32} count how many bytes to look at
+ * @param {i32} unit the byte looked for
+ * @returns {i32} its offset from `address`, `-1` when absent
+ */
+const find8 = (address, count, unit) =>
+	new Uint8Array(memory.buffer, address, count).indexOf(unit);
+
+/**
+ * @param {i32} address where the 16-bit units start
+ * @param {i32} count how many units to look at
+ * @param {i32} unit the unit looked for
+ * @returns {i32} its index from `address`, `-1` when absent
+ */
+const find16 = (address, count, unit) => {
+	for (let i = 0; i < count; i++) {
+		if (load16(address + i * 2) === unit) return i;
+	}
+	return -1;
+};
+
+/**
  * @returns {i32} how many 64 KiB pages the memory has
  */
 const memoryPages = () => memory.buffer.byteLength >> 16;
@@ -87,6 +109,8 @@ const trap = () => {
 
 module.exports = {
 	MAXIMUM_PAGES,
+	find16,
+	find8,
 	growMemory,
 	load16,
 	load32,
