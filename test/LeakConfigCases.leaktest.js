@@ -1,7 +1,5 @@
 "use strict";
 
-// cspell:ignore filedirname hashid wrapperless
-
 require("./helpers/warmup-webpack");
 
 const fs = require("fs");
@@ -9,6 +7,7 @@ const path = require("path");
 const rimraf = require("rimraf");
 const { TestRunner } = require("./harness/runner");
 const { byCase, close, collect, snapshot } = require("./helpers/leakCheck");
+const loadWatchConfig = require("./helpers/loadWatchConfig");
 const prepareOptions = require("./helpers/prepareOptions");
 
 /** @import { Compilation, Compiler, Configuration, MultiCompiler } from ".." */
@@ -18,6 +17,12 @@ const prepareOptions = require("./helpers/prepareOptions");
 // it; how to read a failure: TESTING_DOCS.md#leak-cases.
 
 const casesPath = path.join(__dirname, "configCases");
+
+// A case's output snapshots belong to ConfigTestCases; matched under this
+// file's test names they would be missing, which fails a `--ci` run.
+expect.extend({
+	toMatchSnapshot: () => ({ pass: true, message: () => "" })
+});
 
 // Cases matching `LEAK_CASES` (`category/name`), to check a few by hand.
 const filter = process.env.LEAK_CASES
@@ -41,62 +46,8 @@ const KNOWN_LEAKS = byCase([
 // on purpose; what keeps them is no leak of webpack's.
 const SKIPPED = byCase([
 	[
-		"its own assertions fail outside the config case runner, and the errors keep the build",
-		[
-			"concatenate-modules/commonjs-exports-template",
-			"concatenate-modules/commonjs-require-asi-position",
-			"concatenate-modules/commonjs-unused-reexport-asi-position",
-			"concatenate-modules/commonjs-wrapped-assignment-asi-position",
-			"concatenate-modules/commonjs-wrapped-assignment-asi-position-output-module",
-			"concatenate-modules/commonjs-wrapped-assignment-asi-position-require",
-			"concatenate-modules/commonjs-wrapped-body-asi-position",
-			"concatenate-modules/commonjs-wrapped-external-new-expression",
-			"concatenate-modules/commonjs-wrapped-new-expression-output-module",
-			"concatenate-modules/commonjs-wrapped-reference-asi-position",
-			"concatenate-modules/commonjs-wrapped-strict-esm-new-expression",
-			"externals/side-effects-browser-types",
-			"externals/side-effects-library-types",
-			"lazy-barrel/bare-import",
-			"lazy-barrel/import-and-reexport-order",
-			"lazy-barrel/nested-default-reexport",
-			"lazy-barrel/resolved-group-resend",
-			"lazy-barrel/star-all-after-named",
-			"lazy-barrel/star-unused-import",
-			"library/concatenate-modules-named-import-externals",
-			"library/modern-module-named-import-externals",
-			"library/render-order-issue",
-			"optimization/static-export-bindings",
-			"side-effects/commonjs-exports-esm-output",
-			"side-effects/pure-deferred-import",
-			"side-effects/pure-harmony-import",
-			"side-effects/pure-module-instantiation"
-		]
-	],
-	[
 		"its plugin adds a `done` tap per build, which keeps each compilation",
 		["code-generation/release-rendered-module-sources"]
-	],
-	[
-		"requests a local server only the config case runner starts",
-		["asset-modules/http-url", "asset-modules/http-url-userinfo"]
-	],
-	[
-		"checks a chunk group only the config case runner's setup creates",
-		["chunk-graph/available-modules"]
-	],
-	[
-		"reads a manifest another case writes, so it fails when run without that case",
-		[
-			"dll-plugin-entry/1-use-dll",
-			"dll-plugin-entry/2-error-non-entry",
-			"dll-plugin-side-effects/1-use-dll",
-			"dll-plugin/1-issue-10475",
-			"dll-plugin/1-use-dll",
-			"dll-plugin/2-use-dll-without-scope",
-			"dll-plugin/3-use-dll-with-hashid",
-			"dll-plugin/4-use-dll-with-contenthash",
-			"dll-plugin/5-use-dll-scope-index"
-		]
 	],
 	[
 		"its plugin throws inside a tap on purpose, which leaves the build unfinished",
@@ -105,10 +56,6 @@ const SKIPPED = byCase([
 	[
 		"its `fs.symlink` mock keeps the compiler",
 		["output/symlinked-directory-outside"]
-	],
-	[
-		"its plugin expects the config case runner's progress callback",
-		["plugins/progress-plugin"]
 	],
 	[
 		"a loader waits on a 2s timer on purpose, which holds the build until it fires",
@@ -138,15 +85,15 @@ const run = (compiler) =>
 const buildTwice = async (testDirectory, outputDirectory, name) => {
 	const webpack = require("..");
 
-	/** @type {ReturnType<typeof prepareOptions> | undefined} */
-	let loaded;
-	// each case gets fresh modules, so nothing of its config outlives the test
-	jest.isolateModules(() => {
-		loaded = prepareOptions(
-			require(path.join(testDirectory, "webpack.config.js")),
-			{ testPath: outputDirectory }
-		);
-	});
+	// fresh case modules that share webpack itself, so what a case takes from
+	// webpack is the compiler's own: its classes, hooks and helpers
+	const loaded = prepareOptions(
+		loadWatchConfig(
+			path.join(testDirectory, "webpack.config.js"),
+			`${casesPath}${path.sep}`
+		),
+		{ testPath: outputDirectory }
+	);
 	const options = await loaded;
 	const list = /** @type {Configuration[]} */ (
 		Array.isArray(options) ? options : [options]
