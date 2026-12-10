@@ -46,7 +46,8 @@ rustc's E0502 or E0506. The runtime files are checked once per process while the
 stay the same, and a program keeps only the runtime functions its exports and
 start function reach. Top-level code runs once, in the start function: constants fold,
 object literals of constants are enums, arrow functions are functions, and a
-typed array table can be filled by a loop there. A top-level `class` compiles to a fixed layout: fields from
+typed array table can be filled by a loop there. A class field may hold a string, and an owned field may be
+`T | undefined`, a pointer that is null for `undefined`. A top-level `class` compiles to a fixed layout: fields from
 its constructor, methods taking `this` first; an instance is owned like an
 array, and returning one moves it to the caller. Moves and borrows are checked on every
 path of each function's control-flow graph, with rustc's codes (E0382, E0499,

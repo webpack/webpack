@@ -26,6 +26,7 @@ const {
 	importOf,
 	listElement,
 	mapTypes,
+	optionalBase,
 	setElement
 } = require("./typecheck");
 
@@ -807,7 +808,8 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			 */
 			const isOwned = (type) =>
 				type !== null &&
-				(ARRAY_ELEMENTS.has(type) ||
+				(optionalBase(type) !== null ||
+					ARRAY_ELEMENTS.has(type) ||
 					facts.classes.has(type) ||
 					listElement(type) !== null ||
 					keyOf(type) !== null);
@@ -847,11 +849,14 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			/**
 			 * Frees an owned value: an array's block, or an instance through its
 			 * class's drop glue. A `@drop` method is the program's to call.
-			 * @param {string} type a typed array or class
+			 * @param {string} owned a typed array, class, collection or string, or `T | undefined` of one
 			 * @param {ExpressionRef} value its address, `0` for none
 			 * @returns {ExpressionRef} the call
 			 */
-			const releaseValue = (type, value) => {
+			const releaseValue = (owned, value) => {
+				// A `T | undefined` is `0` for `undefined`, which every release skips.
+				const base = optionalBase(owned);
+				const type = base === null ? owned : base;
 				if (type === "string") usesStrings = true;
 				return module.call(
 					type === "string"
@@ -1241,7 +1246,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				/** @type {ExpressionRef[]} */
 				const code = [module.if(module.i32.eqz(instance()), module.return())];
 				for (const { offset, type } of fields.values()) {
-					if (!isOwned(type)) continue;
+					if (!isOwned(type) && type !== "string") continue;
 					code.push(
 						releaseValue(
 							/** @type {string} */ (type),
@@ -1280,12 +1285,6 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						layouts.get(className)
 					);
 				for (const [field, { type }] of layout.fields) {
-					if (type === "string") {
-						throw new Refusal(
-							`the field \`${field}\` holds a string, which a class cannot hold yet`,
-							site.start(node)
-						);
-					}
 					if (type === null) {
 						throw new Refusal(
 							`the field \`${field}\` needs a type: a number, a typed array or a class`,
@@ -1613,13 +1612,32 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							return lowerUnary(node, hint);
 						case NodeType.UpdateExpression:
 							return lowerUpdate(node);
-						case NodeType.BinaryExpression:
+						case NodeType.BinaryExpression: {
+							const operator = site.textOf(Part.operator, node);
+							const left = site.field(0, Field.left, node);
+							const right = site.field(0, Field.right, node);
+							// `x === undefined` of a `T | undefined`: whether its pointer is null.
+							if (
+								(operator === "===" || operator === "!==") &&
+								(isUndefined(left) || isUndefined(right))
+							) {
+								const other = isUndefined(left) ? right : left;
+								const pointer = valueAs(other, typeAt(other));
+								return {
+									expression:
+										operator === "==="
+											? module.i32.eqz(pointer)
+											: module.i32.ne(pointer, module.i32.const(0)),
+									type: "bool"
+								};
+							}
 							return lowerBinary(
 								/** @type {string} */ (site.textOf(Part.operator, node)),
-								operandOf(site.field(0, Field.left, node)),
-								operandOf(site.field(0, Field.right, node)),
+								operandOf(left),
+								operandOf(right),
 								node
 							);
+						}
 						case NodeType.LogicalExpression: {
 							const left = valueAs(site.field(0, Field.left, node), "bool");
 							const right = valueAs(site.field(0, Field.right, node), "bool");
@@ -2009,17 +2027,35 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const placeOf = (node) => {
 					const object = site.field(0, Field.object, node);
-					const type = typeAt(object);
+					const written = typeAt(object);
+					const base = optionalBase(written);
+					const type = base === null ? written : base;
+					/**
+					 * @returns {ExpressionRef} the array or instance; a `T | undefined` that is `undefined` stops the program, as `unwrap` does
+					 */
+					const holder = () => {
+						if (base === null) return valueAs(object, type);
+						const pointer = addLocal(binaryen.i32);
+						return module.block(
+							null,
+							[
+								module.local.set(pointer, valueAs(object, written)),
+								module.if(
+									module.i32.eqz(module.local.get(pointer, binaryen.i32)),
+									module.unreachable()
+								),
+								module.local.get(pointer, binaryen.i32)
+							],
+							binaryen.i32
+						);
+					};
 					const listed = listElement(type);
 					if (listed !== null && site.flag(Flag.computed, node)) {
 						usesLists = true;
 						return {
 							address: module.call(
 								`${ARRAYS_PREFIX}arraySlot`,
-								[
-									valueAs(object, type),
-									valueAs(site.field(0, Field.property, node), "i32")
-								],
+								[holder(), valueAs(site.field(0, Field.property, node), "i32")],
 								binaryen.i32
 							),
 							element: listed
@@ -2034,10 +2070,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							throw notSupported(node);
 						}
 						return {
-							address: module.i32.add(
-								valueAs(object, type),
-								module.i32.const(field.offset)
-							),
+							address: module.i32.add(holder(), module.i32.const(field.offset)),
 							element: field.type
 						};
 					}
@@ -2050,7 +2083,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						address: module.call(
 							ELEMENT,
 							[
-								valueAs(object, type),
+								holder(),
 								valueAs(site.field(0, Field.property, node), "i32"),
 								module.i32.const(shiftOf(type))
 							],
@@ -2808,6 +2841,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						flushTemps();
 					}
 				};
+
+				/**
+				 * @param {number} node an expression
+				 * @returns {boolean} whether it is `undefined`, which no local hides
+				 */
+				const isUndefined = (node) =>
+					site.type(node) === NodeType.Identifier &&
+					site.name(node) === "undefined" &&
+					!lookupLocal("undefined");
 
 				/**
 				 * @param {number} node an expression
@@ -3626,6 +3668,12 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const ownedItem = (node, type) => {
 					if (type === "string") return ownedString(node);
+					const base = optionalBase(type);
+					if (base !== null) {
+						return isUndefined(node)
+							? module.i32.const(0)
+							: ownedValue(node, base);
+					}
 					if (isOwned(type)) return ownedValue(node, type);
 					return valueAs(node, type);
 				};
