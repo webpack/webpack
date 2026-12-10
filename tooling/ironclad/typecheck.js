@@ -318,6 +318,15 @@ const STRING_METHODS = new Map(
 );
 
 /**
+ * @param {string | null} type a type
+ * @returns {string | null} its element type when it is an `Array<T>`, else `null`
+ */
+const listElement = (type) =>
+	type !== null && type.startsWith("Array<") && type.endsWith(">")
+		? type.slice(6, -1)
+		: null;
+
+/**
  * @param {string | null} written a JSDoc type
  * @param {string} filename the file it is written in
  * @returns {string | null} the type the checker reads it as
@@ -556,10 +565,18 @@ const checkNumbers = (code, filename, facts) => {
 	 * @param {string | null} written a JSDoc type
 	 * @returns {string | null} the type the checker reads it as, a class of this file included
 	 */
-	const typeIn = (written) =>
-		written !== null && classes.has(written.trim())
-			? written.trim()
-			: valueType(written, filename);
+	const typeIn = (written) => {
+		if (written === null) return null;
+		const trimmed = written.trim();
+		if (classes.has(trimmed)) return trimmed;
+		// `T[]` and `Array<T>` are one type, written the second way.
+		const list = /^Array<(.+)>$/.exec(trimmed) || /^(.+)\[\]$/.exec(trimmed);
+		if (list !== null) {
+			const element = typeIn(list[1]);
+			return element === null ? null : `Array<${element}>`;
+		}
+		return valueType(written, filename);
+	};
 
 	/**
 	 * @param {Rule} rule the broken rule
@@ -943,6 +960,22 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * @param {number} node an array literal
+		 * @param {string} type the array type it is declared as
+		 * @returns {Typed} that type, each item checked against its element type
+		 */
+		const arrayLiteral = (node, type) => {
+			const element = /** @type {string} */ (listElement(type));
+			const count = site.fieldCount(Field.elements, node);
+			for (let i = 0; i < count; i++) {
+				const item = site.field(i, Field.elements, node);
+				if (item !== 0) store(element, typeOf(item), item);
+			}
+			if (facts) facts.types.set(rangeKey(site, node), type);
+			return of(type);
+		};
+
+		/**
 		 * @param {number} node a call
 		 * @returns {Typed} what it returns
 		 */
@@ -976,6 +1009,14 @@ const checkNumbers = (code, filename, facts) => {
 			const owner =
 				site.type(object) === NodeType.Identifier ? site.name(object) : "";
 			const receiver = typeOf(object).type;
+			const listed = listElement(receiver);
+			if (listed !== null) {
+				if (property === "push" && args.length === 1) {
+					store(listed, args[0], site.field(0, Field.arguments, node));
+					return of("i32");
+				}
+				return property === "pop" && args.length === 0 ? of(listed) : UNKNOWN;
+			}
 			if (receiver === "string") {
 				const method = STRING_METHODS.get(property);
 				if (method === undefined) return UNKNOWN;
@@ -1090,6 +1131,14 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.MemberExpression: {
 					const array = typeOf(site.field(0, Field.object, node)).type;
 					const property = site.field(0, Field.property, node);
+					const listed = listElement(array);
+					if (listed !== null) {
+						if (site.flag(Flag.computed, node)) {
+							store("i32", typeOf(property), property);
+							return of(listed);
+						}
+						return site.name(property) === "length" ? of("i32") : UNKNOWN;
+					}
 					if (array === "string" && !site.flag(Flag.computed, node)) {
 						return site.name(property) === "length" ? of("i32") : UNKNOWN;
 					}
@@ -1108,6 +1157,21 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				case NodeType.ThisExpression:
 					return of(thisType);
+				case NodeType.ArrayExpression: {
+					// Without a declared type, the items' one type, as `vec![…]` infers it.
+					const count = site.fieldCount(Field.elements, node);
+					/** @type {string | null} */
+					let element = null;
+					for (let i = 0; i < count; i++) {
+						const item = site.field(i, Field.elements, node);
+						const type = item === 0 ? null : typeOf(item).type;
+						if (type === null || (element !== null && element !== type)) {
+							return UNKNOWN;
+						}
+						element = type;
+					}
+					return element === null ? UNKNOWN : of(`Array<${element}>`);
+				}
 				case NodeType.ConditionalExpression:
 					condition(site.field(0, Field.test, node));
 					return unify(
@@ -1212,7 +1276,14 @@ const checkNumbers = (code, filename, facts) => {
 						const declarator = site.field(i, Field.declarations, node);
 						const id = site.field(0, Field.id, declarator);
 						const init = site.field(0, Field.init, declarator);
-						const value = init === 0 ? UNKNOWN : typeOf(init);
+						const value =
+							init === 0
+								? UNKNOWN
+								: declared !== null &&
+									  listElement(declared) !== null &&
+									  site.type(init) === NodeType.ArrayExpression
+									? arrayLiteral(init, declared)
+									: typeOf(init);
 						if (declared !== null) store(declared, value, init);
 						if (site.type(id) === NodeType.Identifier) {
 							const type = declared === null ? value.type : declared;
@@ -1399,5 +1470,6 @@ module.exports = {
 	checkNumbers,
 	checkSubset,
 	declarationTypes,
-	importOf
+	importOf,
+	listElement
 };
