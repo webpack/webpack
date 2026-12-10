@@ -136,6 +136,23 @@ is E0596, moving one E0507. Mutable module state (`let`) waits for interior
 mutability.
 
 Exports are `module.exports = { … }` or one `module.exports.name = name` each.
+An exported table, enum or class stays inside the module, listed in the
+compile result's `unexported`: a facade over the module gives them to
+JavaScript. An exported function's parameter may default to a number or `{}`,
+which the host gives when a call leaves it out.
+
+## Objects a host passes in
+
+A `@typedef {object}` is an object a host passes in, such as a tokenizer's
+callbacks. The program holds a handle to it. A function property is called
+through a function the host gives, with only as many arguments as the call
+passes, and `=== undefined` asks the host whether it is there. A value property
+is read the same way: a string arrives as a new string, and a boolean the host
+leaves out reads as `false`, so compare it (`=== true`) as JavaScript would.
+A number property the host may leave out is refused: no number type holds
+`undefined`. A string handed to a callback reaches it as the host's own string
+when it is one the host passed in, so a callback taking the whole input costs
+no copy.
 
 A top-level regular expression of one ASCII character class is a constant:
 `/[A-Z]/` with `test(text)` tells whether any unit is in the class, and a

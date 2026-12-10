@@ -44,6 +44,27 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {Uint8Array<ArrayBuffer>} binary the WebAssembly module
  * @property {Record<string, Signature>} exports each exported function's signature, by its exported name
  * @property {string[]} functions each function the module keeps, the runtime's prefixed, in its order
+ * @property {Record<string, HostImport>} imports each function the host gives, by its name in the `ironclad.host` module
+ * @property {string[]} hostTypes each object type a host passes in, by name
+ * @property {Record<string, ParameterDefault[]>} defaults each exported function's parameter defaults, by its exported name
+ * @property {{ name: string, reason: string }[]} unexported each export left out of the module, a table, an enum or a class, and why
+ */
+
+/**
+ * What a parameter is when a call leaves it out: a number, `"object"` for `{}`, or
+ * `null` for no default.
+ * @typedef {number | "object" | null} ParameterDefault
+ */
+
+/**
+ * A function the host gives a compiled program: whether an object's callback is
+ * there, a value it holds, or a call of the callback.
+ * @typedef {object} HostImport
+ * @property {"has" | "get" | "call"} kind which
+ * @property {string} property the object's property
+ * @property {string | null} type a value's type
+ * @property {(string | null)[]} parameters a callback's parameter types
+ * @property {string | null} returns a callback's return type
  */
 
 /**
@@ -414,6 +435,43 @@ const foldBigints = (operator, left, right) => {
 };
 
 /**
+ * @param {JavascriptPath} site the path
+ * @param {number} fn a function
+ * @param {Refusal[]} refused where a default the boundary cannot give goes
+ * @returns {ParameterDefault[]} each parameter's default
+ */
+const defaultsOf = (site, fn, refused) => {
+	/** @type {ParameterDefault[]} */
+	const found = [];
+	const count = site.fieldCount(Field.params, fn);
+	for (let i = 0; i < count; i++) {
+		const parameter = site.field(i, Field.params, fn);
+		if (site.type(parameter) !== NodeType.AssignmentPattern) {
+			found.push(null);
+			continue;
+		}
+		const value = site.field(0, Field.right, parameter);
+		if (
+			site.type(value) === NodeType.ObjectExpression &&
+			site.fieldCount(Field.properties, value) === 0
+		) {
+			found.push("object");
+		} else if (
+			site.type(value) === NodeType.Literal &&
+			typeof site.value(value) === "number"
+		) {
+			found.push(/** @type {number} */ (site.value(value)));
+		} else {
+			found.push(null);
+			refused.push(
+				new Refusal("a default is a number or `{}` for now", site.start(value))
+			);
+		}
+	}
+	return found;
+};
+
+/**
  * @param {string} type a checker type
  * @param {Binaryen} binaryen Binaryen
  * @returns {number} the WebAssembly type that holds it
@@ -628,6 +686,7 @@ const checkFile = (code, filename, runtime) => {
 		signatures: new Map(),
 		classes: new Map(),
 		parents: new Map(),
+		hosts: new Map(),
 		mutable: new Set()
 	};
 	const checked = { problems: checkSubset(code, filename, facts), facts };
@@ -661,6 +720,18 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		let usesLists = false;
 		/** @type {Set<string>} */
 		const listGlues = new Set();
+		// Each exported function's parameter defaults, for the host to give when a call leaves one out.
+		/** @type {Record<string, ParameterDefault[]>} */
+		const defaults = {};
+		// What the program exports that does not cross to JavaScript yet.
+		/** @type {{ name: string, reason: string }[]} */
+		const unexported = [];
+		// The object types a host passes in, by name.
+		/** @type {Set<string>} */
+		const hostTypes = new Set();
+		// The functions the host gives, by their name in `ironclad.host`.
+		/** @type {Record<string, HostImport>} */
+		const hostImports = {};
 		// Whether a program uses `Map` or `Set`, so `maps.js` is compiled in with it.
 		let usesTables = false;
 		// The table functions added: drop glue and releasing every entry, by name.
@@ -677,8 +748,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				new DataView(bump.buffer).setInt32(0, staticEnd, true);
 				segments.push({ address: 0, data: bump });
 			}
+			// Enough pages to hold every literal; the heap grows the memory past them.
 			module.setMemory(
-				1,
+				Math.max(1, Math.ceil(staticEnd / 65536)),
 				MAXIMUM_PAGES,
 				"memory",
 				segments.map(({ address, data }) => ({
@@ -773,6 +845,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						.join("\n")
 				);
 			const { problems, facts } = checkFile(code, filename, prefix !== "");
+			for (const typeName of facts.hosts.keys()) hostTypes.add(typeName);
 			if (problems.length > 0) {
 				throw new Error(
 					problems
@@ -1088,6 +1161,56 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				return name;
 			};
 
+			/**
+			 * Declares a function the host gives, the first time code needs it.
+			 * @param {"has" | "get" | "call"} kind which
+			 * @param {string} typeName the object's type
+			 * @param {string} property its property
+			 * @returns {{ name: string, member: import("./typecheck").HostMember }} the function's name in the module, and the property
+			 */
+			const hostImport = (kind, typeName, property) => {
+				const member = /** @type {import("./typecheck").HostMember} */ (
+					/** @type {Map<string, import("./typecheck").HostMember>} */ (
+						facts.hosts.get(typeName)
+					).get(property)
+				);
+				const base = `${kind}:${typeName}.${property}`;
+				const name = `ironclad.host.${base}`;
+				if (hostImports[base] !== undefined) return { name, member };
+				hostImports[base] = {
+					kind,
+					property,
+					type: member.type,
+					parameters: member.parameters === null ? [] : member.parameters,
+					returns: member.returns
+				};
+				const parameters =
+					kind === "call"
+						? [
+								binaryen.i32,
+								binaryen.i32,
+								.../** @type {(string | null)[]} */ (member.parameters).map(
+									(type) => wasmType(/** @type {string} */ (type), binaryen)
+								)
+							]
+						: [binaryen.i32];
+				module.addFunctionImport(
+					name,
+					"ironclad.host",
+					base,
+					binaryen.createType(parameters),
+					kind === "has"
+						? binaryen.i32
+						: wasmType(
+								/** @type {string} */ (
+									kind === "get" ? member.type : member.returns
+								),
+								binaryen
+							)
+				);
+				return { name, member };
+			};
+
 			/** @type {Refusal[]} */
 			const refused = [];
 			/** @type {Record<string, Signature>} */
@@ -1101,6 +1224,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			// The top-level statements the start function runs, tables' declarations among them.
 			/** @type {Set<number>} */
 			const topLevel = new Set();
+			// Each module-level enum, by name.
+			/** @type {Set<string>} */
+			const enums = new Set();
 			// Each module-level regular expression, by name: its class, and whether it scans from `lastIndex`.
 			/** @type {Map<string, { bits: number[], beyond: boolean, sticky: boolean }>} */
 			const regexps = new Map();
@@ -1319,6 +1445,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			 * @param {number} init the object literal
 			 */
 			const addEnum = (site, name, init) => {
+				enums.add(name);
 				const count = site.fieldCount(Field.properties, init);
 				for (let i = 0; i < count; i++) {
 					const property = site.field(i, Field.properties, init);
@@ -1556,7 +1683,12 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const scopes = [new Map()];
 				const parameterCount = startup ? 0 : site.fieldCount(Field.params, fn);
 				for (let i = 0; i < parameterCount; i++) {
-					const parameter = site.field(i, Field.params, fn);
+					const written = site.field(i, Field.params, fn);
+					// A default is the host's to give, at the boundary.
+					const parameter =
+						site.type(written) === NodeType.AssignmentPattern
+							? site.field(0, Field.left, written)
+							: written;
 					const type = signature.parameters[i];
 					if (site.type(parameter) !== NodeType.Identifier || type === null) {
 						throw new Refusal(
@@ -2351,6 +2483,35 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const lowerMember = (node) => {
 					const object = site.field(0, Field.object, node);
 					const property = site.field(0, Field.property, node);
+					const holder = facts.types.get(rangeKey(site, object));
+					if (
+						holder !== undefined &&
+						holder !== null &&
+						facts.hosts.has(holder) &&
+						!site.flag(Flag.computed, node)
+					) {
+						const property = site.name(site.field(0, Field.property, node));
+						const read =
+							/** @type {Map<string, import("./typecheck").HostMember>} */ (
+								facts.hosts.get(holder)
+							).get(property);
+						if (read === undefined) throw notSupported(node);
+						const kind = read.parameters === null ? "get" : "has";
+						const { name } = hostImport(kind, holder, property);
+						const type =
+							kind === "has" ? "Function" : /** @type {string} */ (read.type);
+						if (type === "string") usesStrings = true;
+						return {
+							expression: module.call(
+								name,
+								[valueAs(object, holder)],
+								kind === "has" ? binaryen.i32 : wasmType(type, binaryen)
+							),
+							type,
+							// A string the host gives is a new one, the caller's to release.
+							fresh: type === "string"
+						};
+					}
 					const scanned = regexpOf(object);
 					if (
 						scanned !== null &&
@@ -3003,6 +3164,45 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						}
 						throw notSupported(node);
 					}
+					if (
+						receiver !== undefined &&
+						receiver !== null &&
+						facts.hosts.has(receiver)
+					) {
+						const member =
+							/** @type {Map<string, import("./typecheck").HostMember>} */ (
+								facts.hosts.get(receiver)
+							).get(property);
+						if (
+							member === undefined ||
+							member.parameters === null ||
+							count > member.parameters.length
+						) {
+							throw notSupported(node);
+						}
+						const parameters = member.parameters;
+						const { name } = hostImport("call", receiver, property);
+						const returns = /** @type {string} */ (member.returns);
+						if (returns === "string") usesStrings = true;
+						return {
+							expression: module.call(
+								name,
+								[
+									valueAs(object, receiver),
+									// How many the call passes: the host's callback sees no more.
+									module.i32.const(count),
+									...parameters.map((type, i) =>
+										i < count
+											? valueAs(args[i], /** @type {string} */ (type))
+											: constant(/** @type {string} */ (type), 0)
+									)
+								],
+								wasmType(returns, binaryen)
+							),
+							type: returns,
+							fresh: returns === "string"
+						};
+					}
 					const tested = regexpOf(object);
 					if (tested !== null && property === "test" && count === 1) {
 						return lowerRegExpTest(tested, args[0]);
@@ -3121,6 +3321,36 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 									releaseValue(receiver, instance())
 								]),
 								type: "void"
+							};
+						}
+						if (site.type(object) === NodeType.NewExpression) {
+							// `new C().method()`: the instance lives for the call, then is released.
+							const instance = addLocal(binaryen.i32);
+							const wasm = wasmType(returnType, binaryen);
+							const call = module.call(
+								target,
+								[
+									module.local.get(instance, binaryen.i32),
+									...argumentsOf(args, method, [])
+								],
+								wasm
+							);
+							const result = returnType === "void" ? -1 : addLocal(wasm);
+							return {
+								expression: module.block(
+									null,
+									[
+										module.local.set(instance, ownedValue(object, receiver)),
+										result === -1 ? call : module.local.set(result, call),
+										releaseValue(
+											receiver,
+											module.local.get(instance, binaryen.i32)
+										),
+										...(result === -1 ? [] : [module.local.get(result, wasm)])
+									],
+									wasm
+								),
+								type: returnType
 							};
 						}
 						return {
@@ -5198,13 +5428,19 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 								);
 								continue;
 							}
-							if (statics.has(functionName)) {
-								refused.push(
-									new Refusal(
-										"an exported constant needs a number type: a table is not shared with JavaScript yet",
-										start
-									)
-								);
+							// A table, an enum or a class stays inside: the module's facade gives them to JavaScript.
+							const kept = statics.has(functionName)
+								? "a table"
+								: enums.has(functionName)
+									? "an enum"
+									: facts.classes.has(functionName)
+										? "a class"
+										: null;
+							if (kept !== null) {
+								unexported.push({
+									name: exportName,
+									reason: `${kept} is not shared with JavaScript yet`
+								});
 								continue;
 							}
 							// A module-level constant is exported as an immutable global.
@@ -5244,6 +5480,12 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							module.addFunctionExport(functionName, exportName);
 
 							exports[exportName] = signature;
+
+							defaults[exportName] = defaultsOf(
+								site,
+								/** @type {number} */ (functions.get(functionName)),
+								refused
+							);
 						}
 					}
 				})
@@ -5315,7 +5557,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		}
 		// Binaryen copies the binary out of its own memory into a fresh buffer.
 		const binary = /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary());
-		return { binary, exports, functions };
+		return {
+			binary,
+			exports,
+			functions,
+			defaults,
+			unexported,
+			imports: hostImports,
+			hostTypes: [...hostTypes]
+		};
 	} finally {
 		module.dispose();
 	}
@@ -5357,16 +5607,24 @@ const fromWasm = (type, value) => {
  * @returns {Record<string, (...args: unknown[]) => unknown>} its exported functions, returning what the JavaScript would
  */
 const instantiate = (compiled) => {
-	const instance = new WebAssembly.Instance(
-		new WebAssembly.Module(compiled.binary)
-	);
-	const raw = instance.exports;
-	const stringNew = /** @type {(length: number, width: number) => number} */ (
-		raw["ironclad.stringNew"]
-	);
-	const stringRelease = /** @type {(text: number) => void} */ (
-		raw["ironclad.stringRelease"]
-	);
+	// The objects a host passes in, by the handle the program holds for each.
+	/** @type {Map<number, Record<string, unknown>>} */
+	const objects = new Map();
+	let nextHandle = 1;
+	// The strings an exported call copied in, by address: handed back as they came.
+	/** @type {Map<number, string>} */
+	const pinned = new Map();
+	/**
+	 * @param {Record<string, unknown>} object an object a host passes in
+	 * @returns {number} the handle the program holds for it
+	 */
+	const hold = (object) => {
+		const handle = nextHandle++;
+		objects.set(handle, object);
+		return handle;
+	};
+	/** @type {WebAssembly.Exports} */
+	let raw = {};
 	/**
 	 * @returns {DataView} the memory as it is now, past any growth
 	 */
@@ -5381,7 +5639,9 @@ const instantiate = (compiled) => {
 		for (let i = 0; i < text.length; i++) {
 			if (text.charCodeAt(i) > 0xff) width = 2;
 		}
-		const address = stringNew(text.length, width);
+		const address = /** @type {(length: number, width: number) => number} */ (
+			raw["ironclad.stringNew"]
+		)(text.length, width);
 		const memory = view();
 		for (let i = 0; i < text.length; i++) {
 			if (width === 1) {
@@ -5397,10 +5657,12 @@ const instantiate = (compiled) => {
 		return address;
 	};
 	/**
-	 * @param {number} address a string a function returned, with the reference it hands over
-	 * @returns {string} it, as a JavaScript string; the reference is let go
+	 * @param {number} address a string in linear memory
+	 * @returns {string} it, as a JavaScript string
 	 */
-	const copyOut = (address) => {
+	const read = (address) => {
+		const known = pinned.get(address);
+		if (known !== undefined) return known;
 		const memory = view();
 		const length = memory.getInt32(address + 4, true);
 		const width = memory.getInt32(address + 8, true);
@@ -5412,31 +5674,110 @@ const instantiate = (compiled) => {
 					: memory.getUint16(address + CHARACTERS + i * 2, true)
 			);
 		}
-		stringRelease(address);
 		return text;
 	};
+	/**
+	 * @param {number} text a string
+	 * @returns {void}
+	 */
+	const release = (text) =>
+		/** @type {(text: number) => void} */ (raw["ironclad.stringRelease"])(text);
+	/**
+	 * @param {string | null} type a checker type
+	 * @param {unknown} value what the host has
+	 * @returns {unknown} the value WebAssembly takes for that type; a string a new copy the program releases
+	 */
+	const toWasm = (type, value) => {
+		if (type === "string") {
+			return value === undefined ? 0 : copyIn(String(value));
+		}
+		if (type === "bool") return value ? 1 : 0;
+		if (type === "void") return undefined;
+		return value === undefined ? 0 : value;
+	};
+	/** @type {Record<string, (...args: number[]) => unknown>} */
+	const host = {};
+	for (const [
+		name,
+		{ kind, property, type, parameters, returns }
+	] of Object.entries(compiled.imports)) {
+		const objectOf = (/** @type {number} */ handle) =>
+			/** @type {Record<string, unknown>} */ (objects.get(handle));
+		host[name] =
+			kind === "has"
+				? (handle) => (objectOf(handle)[property] !== undefined ? 1 : 0)
+				: kind === "get"
+					? (handle) => toWasm(type, objectOf(handle)[property])
+					: (handle, count, ...args) => {
+							// The callback sees as many arguments as the call passed.
+							const values = args
+								.slice(0, count)
+								.map((arg, i) =>
+									parameters[i] === "string"
+										? read(arg)
+										: fromWasm(/** @type {string} */ (parameters[i]), arg)
+								);
+							const object = objectOf(handle);
+							return toWasm(
+								returns,
+								Reflect.apply(
+									/** @type {(...args: unknown[]) => unknown} */ (
+										object[property]
+									),
+									object,
+									values
+								)
+							);
+						};
+	}
+	const instance = new WebAssembly.Instance(
+		new WebAssembly.Module(compiled.binary),
+		{ "ironclad.host": host }
+	);
+	raw = instance.exports;
 	/** @type {Record<string, (...args: unknown[]) => unknown>} */
 	const functions = {};
 	for (const name of Object.keys(compiled.exports)) {
 		const fn = /** @type {(...args: unknown[]) => unknown} */ (raw[name]);
 		const { parameters, returns } = compiled.exports[name];
+		const defaults = compiled.defaults[name];
 		functions[name] = (...args) => {
-			// The copies are the caller's: the function only borrows them.
+			// The copies and handles are the caller's: the function only borrows them.
 			/** @type {number[]} */
 			const copies = [];
-			const values = args.map((arg, i) => {
-				if (parameters[i] !== "string") return arg;
-				const copy = copyIn(String(arg));
+			/** @type {number[]} */
+			const handles = [];
+			const values = parameters.map((type, i) => {
+				let arg = args[i];
+				if (arg === undefined && defaults[i] !== null) {
+					arg = defaults[i] === "object" ? {} : defaults[i];
+				}
+				if (type !== null && compiled.hostTypes.includes(type)) {
+					const handle = hold(/** @type {Record<string, unknown>} */ (arg));
+					handles.push(handle);
+					return handle;
+				}
+				if (type !== "string") return arg;
+				const text = String(arg);
+				const copy = copyIn(text);
+				pinned.set(copy, text);
 				copies.push(copy);
 				return copy;
 			});
 			try {
 				const result = fn(...values);
-				return returns === "string"
-					? copyOut(/** @type {number} */ (result))
-					: fromWasm(/** @type {string} */ (returns), result);
+				if (returns !== "string") {
+					return fromWasm(/** @type {string} */ (returns), result);
+				}
+				const text = read(/** @type {number} */ (result));
+				release(/** @type {number} */ (result));
+				return text;
 			} finally {
-				for (const copy of copies) stringRelease(copy);
+				for (const copy of copies) {
+					pinned.delete(copy);
+					release(copy);
+				}
+				for (const handle of handles) objects.delete(handle);
 			}
 		};
 	}
