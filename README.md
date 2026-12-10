@@ -150,8 +150,8 @@ Read this before you change a webpack configuration:
 
 - **Prefer what is built in.** CSS, HTML, TypeScript type annotations, JSON, assets, workers, `.env` files, copying files and minification need no loader or plugin. Check [Replaced by built-in features](#replaced-by-built-in-features) before you add a package.
 - **Don't add archived packages.** Most `webpack-contrib` loaders and plugins are archived. Use only those listed in [Ecosystem](#ecosystem), or a framework's own loader such as `vue-loader`.
-- **A rule for `.css`, `.html`, `.ts` or `.wasm` files that sets a `type`, or a loader without `enforce`, turns the default built-in support off.** Remove the old rule instead of keeping both.
-- **Write `webpack.config.js` with `defineConfig`** so the options are type-checked, and validate a configuration with `webpack.validate(config)`.
+- **A rule for `.css`, `.html`, `.ts`, `.mts`, `.cts` or `.wasm` files that sets a `type`, or a loader without `enforce`, turns the default built-in support off.** Remove the old rule instead of keeping both.
+- **Write `webpack.config.js` with `defineConfig` and a `// @ts-check` comment** so editors type-check the options, and validate a configuration with `webpack.validate(config)`.
 - **Find working configurations in [`examples/`](./examples)**: each one has its configuration and the output it produces.
 
 ## Features
@@ -164,7 +164,7 @@ Read this before you change a webpack configuration:
 | Worklets (`addModule()` entries)                                                                                            | `module.parser.javascript.worklet: true`                                                                                                                                           |
 | JSON                                                                                                                        | Always on                                                                                                                                                                          |
 | [Assets](https://webpack.js.org/guides/asset-modules/): images, fonts, any file                                             | `type: "asset"` in a rule, or `new URL("./file.png", import.meta.url)`                                                                                                             |
-| TypeScript type annotations in `.ts`, `.mts` and `.cts` files (`.tsx` and non-erasable syntax such as `enum` need a loader) | On by default unless a rule for `.ts` files sets a `type`, or a loader without `enforce` (`experiments.typescript`)                                                                |
+| TypeScript type annotations in `.ts`, `.mts` and `.cts` files (`.tsx` and non-erasable syntax such as `enum` need a loader) | On by default unless a rule for `.ts`, `.mts` or `.cts` files sets a `type`, or a loader without `enforce` (`experiments.typescript`)                                              |
 | [CSS and CSS Modules](https://webpack.js.org/guides/native-css/#whats-built-in)                                             | On by default unless a rule for `.css` files sets a `type`, or a loader without `enforce` (`experiments.css`)                                                                      |
 | [HTML entries and pages](https://webpack.js.org/guides/native-html/#whats-built-in)                                         | On by default unless a rule for `.html` files sets a `type`, or a loader without `enforce` (`experiments.html`)                                                                    |
 | WebAssembly as ES modules                                                                                                   | On by default unless a rule for `.wasm` files sets a `type`, or a loader without `enforce` (`experiments.asyncWebAssembly`); `import source` also needs `experiments.sourceImport` |
@@ -263,22 +263,22 @@ The [`examples`](./examples) directory holds more than 90 runnable examples, eac
 
 webpack now does what these packages did. Don't add them to a new project, and remove them when you upgrade:
 
-| Package                                                                                                                   | Use instead                                                                           |
-| :------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------ |
-| `css-loader`, `style-loader`, `mini-css-extract-plugin`                                                                   | Built-in CSS (`experiments.css`)                                                      |
-| `html-loader`, `html-webpack-plugin`                                                                                      | Built-in HTML: an `.html` entry or `output.html`                                      |
-| `ts-loader` for type annotations only                                                                                     | Built-in TypeScript (`experiments.typescript`)                                        |
-| `file-loader`, `url-loader`, `raw-loader`                                                                                 | Asset modules: `type: "asset/resource"`, `"asset/inline"` or `"asset/source"`         |
-| `json-loader`                                                                                                             | Built-in JSON                                                                         |
-| `worker-loader`                                                                                                           | `new Worker(new URL("./worker.js", import.meta.url))`                                 |
-| `terser-webpack-plugin`, `css-minimizer-webpack-plugin`, `html-minimizer-webpack-plugin`, `json-minimizer-webpack-plugin` | Built-in minifiers: `optimization.minimize` and `optimization.minimizeOptions`        |
-| `copy-webpack-plugin`                                                                                                     | `output.copy`                                                                         |
-| `thread-loader`                                                                                                           | `experiments.threads` and `threads: true` in a rule                                   |
-| `source-map-loader`                                                                                                       | `extractSourceMap: true` in a rule                                                    |
-| `dotenv-webpack`                                                                                                          | `dotenv: true`                                                                        |
-| `tsconfig-paths-webpack-plugin`                                                                                           | `resolve.tsconfig`                                                                    |
-| `webpack-node-externals`                                                                                                  | `externalsPresets.nodeModules`                                                        |
-| `stylelint-webpack-plugin`                                                                                                | [`diagnostics-webpack-plugin`](https://github.com/webpack/diagnostics-webpack-plugin) |
+| Package                                                                                                                   | Use instead                                                                                                    |
+| :------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------- |
+| `css-loader`, `style-loader`, `mini-css-extract-plugin`                                                                   | Built-in CSS (`experiments.css`)                                                                               |
+| `html-loader`, `html-webpack-plugin`                                                                                      | Built-in HTML: an `.html` entry or `output.html`                                                               |
+| `ts-loader` for type annotations only                                                                                     | Built-in TypeScript (`experiments.typescript`)                                                                 |
+| `file-loader`, `url-loader`, `raw-loader`                                                                                 | Asset modules: `type: "asset/resource"`, `"asset/inline"` or `"asset/source"`                                  |
+| `json-loader`                                                                                                             | Built-in JSON                                                                                                  |
+| `worker-loader`                                                                                                           | `new Worker(new URL("./worker.js", import.meta.url))`                                                          |
+| `terser-webpack-plugin`, `css-minimizer-webpack-plugin`, `html-minimizer-webpack-plugin`, `json-minimizer-webpack-plugin` | Built-in minifiers: `optimization.minimize` and `optimization.minimizeOptions`                                 |
+| `copy-webpack-plugin`                                                                                                     | `output.copy`                                                                                                  |
+| `thread-loader`                                                                                                           | `experiments.threads` and `threads: true` in a rule                                                            |
+| `source-map-loader`                                                                                                       | `extractSourceMap: true` in a rule                                                                             |
+| `dotenv-webpack`                                                                                                          | `dotenv: true`, which exposes only variables prefixed with `WEBPACK_`; set `dotenv.prefix` to keep other names |
+| `tsconfig-paths-webpack-plugin`                                                                                           | `resolve.tsconfig`                                                                                             |
+| `webpack-node-externals`                                                                                                  | `externalsPresets.nodeModules`                                                                                 |
+| `stylelint-webpack-plugin`                                                                                                | [`diagnostics-webpack-plugin`](https://github.com/webpack/diagnostics-webpack-plugin)                          |
 
 ## Ecosystem
 
