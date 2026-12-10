@@ -155,6 +155,19 @@ module.exports.crash = (ms = 0) => {
 	});
 };
 
+// Ends a pool thread with an out-of-memory error (an uncaught throw, no real
+// allocation, so the exit is deterministic); the main-thread fallback returns.
+module.exports.oomCrash = () => {
+	if (!onPoolThread()) return "main thread";
+	return new Promise(() => {
+		setTimeout(() => {
+			throw new Error(
+				"Worker terminated due to reaching memory limit: JS heap out of memory"
+			);
+		}, 0);
+	});
+};
+
 // Asks the main thread for something slow, then exits before it answers, the first time only.
 module.exports.rpcThenCrashOnce = async (context, marker) => {
 	const fs = require("fs");

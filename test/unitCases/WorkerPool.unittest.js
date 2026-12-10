@@ -1398,6 +1398,20 @@ describe("WorkerPool", () => {
 			await pool.end();
 		});
 
+		it("runs a loader call on the main thread when its thread runs out of memory", async () => {
+			const onFallback = jest.fn();
+			const pool = createThreadPool({ max: 1, onFallback });
+			// A compute call keeps the hard out-of-memory boundary (the isolated OOM
+			// runner checks that); a loader falls back, so a thread's limit cannot
+			// fail its module and poison the persistent cache.
+			expect(
+				await pool.runJob(TARGET, "oomCrash", [], { rpc: () => undefined })
+			).toBe("main thread");
+			expect(pool.stats.crashed).toBe(4);
+			expect(onFallback).toHaveBeenCalledTimes(1);
+			await pool.end();
+		});
+
 		it("answers from a retry when the next thread does not crash", async () => {
 			const marker = path.join(
 				require("os").tmpdir(),
