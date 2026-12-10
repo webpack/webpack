@@ -11,7 +11,10 @@ const errors = [
 		/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!\.\.\/\.\.\/\.\.\/ctx-local'/
 	],
 	// The same from a module fetched over http, whose context carries a scheme.
-	[/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!\.\/ctx-remote'/]
+	[/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!\.\/ctx-remote'/],
+	// A context request whose context createRequire moved out of the fetched
+	// content keeps its inline loaders, because its issuer is fetched content.
+	[/Can't resolve '(?:\\x00)?!(?:\\x00)?!changer(?:\\x00)?!\.'/]
 ];
 
 module.exports = [...errors, ...errors, ...errors];

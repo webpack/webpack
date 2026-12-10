@@ -5993,6 +5993,11 @@ declare interface ContextResolveData {
 	missingDependencies: LazySet<string>;
 	contextDependencies: LazySet<string>;
 	dependencies: ContextDependency[];
+
+	/**
+	 * the module that requested the context
+	 */
+	issuer?: string;
 }
 type ContextResolver = KnownContext & Record<any, any>;
 type ContextTimestamp =

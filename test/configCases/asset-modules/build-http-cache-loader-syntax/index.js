@@ -22,3 +22,10 @@ it("should read a webpackContext request in a remote module fetched over http as
 	expect(import("http://localhost:9990/context-http.js")).rejects.toThrow(
 		/Cannot find module/
 	));
+
+it("should read a context request as a file name after createRequire moved a remote module's context out of the cache", () =>
+	expect(
+		import(
+			"remote-cache/http_localhost_9990/create-require-context.js"
+		)
+	).rejects.toThrow(/Cannot find module/));

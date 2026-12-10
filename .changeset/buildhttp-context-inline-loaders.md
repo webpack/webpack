@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Escape inline loaders in `experiments.buildHttp` fetched context requests.
+Escape inline loaders in context requests from `experiments.buildHttp` content.
