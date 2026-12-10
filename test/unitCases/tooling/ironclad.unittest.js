@@ -957,9 +957,11 @@ describe("ironclad/compile", () => {
 				"refused.js:191:20: an object at module level needs constant members, as an enum",
 				"refused.js:193:15: a regular expression needs to be one character class of ASCII, `/[…]/` to test with or `/[…]*/y` to scan a run with",
 				"refused.js:201:2: CallExpression is not supported yet",
-				"refused.js:205:1: an export needs to name a function",
-				"refused.js:217:2: `missing` is not a function in this file",
-				"refused.js:230:2: an export needs to name a function"
+				"refused.js:210:2: TryStatement is not supported yet",
+				"refused.js:225:15: leaving a `try` by `break` or `continue` is not supported yet",
+				"refused.js:234:1: an export needs to name a function",
+				"refused.js:246:2: `missing` is not a function in this file",
+				"refused.js:259:2: an export needs to name a function"
 			].join("\n")
 		);
 	});
@@ -1594,6 +1596,27 @@ describe("ironclad/compiled programs", () => {
 				["tagged", []]
 			])
 		).toEqual([]);
+	});
+
+	it("matches Node.js on `try`/`finally`, `includes` and `toLowerCase`, and traps where `toLowerCase` would map past ASCII", async () => {
+		expect(
+			await differences("finally", [
+				...callsOf("run", [[""], ["input"]]),
+				...callsOf("fallthrough", [[0], [5]]),
+				...callsOf("nested", [[1], [3]]),
+				...callsOf("lowered", [
+					["ABC", "bc"],
+					["ABC", "ab"],
+					["MiXeD", "xe"],
+					["", "a"]
+				])
+			])
+		).toEqual([]);
+		expect(
+			await differences("finally", [["lowered", ["\u00c9", "a"]]])
+		).toEqual([
+			"lowered('\u00c9', 'a'): JavaScript 1, compiled threw 'unreachable'"
+		]);
 	});
 
 	it("differs from Node.js where an i32 overflows, as SUBSET.md says", async () => {
@@ -2478,6 +2501,18 @@ describe("ironclad/strings", () => {
 		]).toEqual([2, 3, 6, 8]);
 		strings.stringRelease(text);
 		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("runs on Node.js: lowercases ASCII, and stops where Unicode's tables would be needed", () => {
+		const live = heap.liveBlocks();
+		const mixed = make("MiXeD-09");
+		const lowered = strings.stringToLowerCase(mixed);
+		expect(read(lowered)).toBe("mixed-09");
+		const wide = make("\u2192");
+		expect(() => strings.stringToLowerCase(wide)).toThrow("unreachable");
+		for (const text of [mixed, lowered, wide]) strings.stringRelease(text);
+		// The trap left the new string it was writing.
+		expect(heap.liveBlocks()).toBe(live + 1);
 	});
 
 	it("runs on Node.js: measures each code point as for…of steps over it", () => {
