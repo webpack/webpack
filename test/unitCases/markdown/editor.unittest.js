@@ -510,3 +510,27 @@ describe("Markdown editor error and walk paths", () => {
 			.process(fixture("markdown", "editor-move-blocks").trimEnd());
 	});
 });
+
+describe("Markdown loose-list tokens", () => {
+	it("emits blank lines between items inside the list and outside items", () => {
+		let items = 0;
+		let lists = 0;
+		/** @type {number[]} */
+		const blankDepths = [];
+		parser.tokenize(fixture("markdown", "list-loose"), 0, {
+			enter: (input, type) => {
+				if (type === parser.TokenType.listUnordered) lists++;
+				if (type === parser.TokenType.listItem) items++;
+				if (type === parser.TokenType.lineEndingBlank) {
+					expect(lists).toBe(1);
+					blankDepths.push(items);
+				}
+			},
+			exit: (input, type) => {
+				if (type === parser.TokenType.listUnordered) lists--;
+				if (type === parser.TokenType.listItem) items--;
+			}
+		});
+		expect(blankDepths).toEqual([0, 0, 1]);
+	});
+});
