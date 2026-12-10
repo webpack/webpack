@@ -450,7 +450,7 @@ if (count === 1) options.cache = undefined;
 
 - Class fields and methods are not read for types: classes join with step 2.3.
 - Numbers are checked inside functions declared at the top level; nested
-  functions and callbacks join with closures (step 4.2). Property reads and
+  functions and callbacks join with closures (step 4.5). Property reads and
   calls to functions in other files have no type yet.
 - Which standard library calls are allowed: their mapping joins step by step,
   as in `COMPILER_PLAN.md`.

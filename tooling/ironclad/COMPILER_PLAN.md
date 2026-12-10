@@ -366,49 +366,70 @@ depends on it.
 | X.4 | M    | A C backend: the same IR rendered to C, as Porffor does                                                                         | the comparison tests pass through a C compiler as through WebAssembly |
 | X.5 | M    | Self-hosting: ironclad compiles its own compiler                                                                                | the compiled compiler compiles the comparison tests to the same bytes |
 
-### Phase 4: what the parser needs
+### Phase 4: what every syntax layer needs
 
-After Phase H; the JavaScript parser reuses what the HTML tokenizer brought.
+After Phase H: the parser and printer of CSS, HTML and JavaScript all end in
+WebAssembly. Their trees are already typed-array columns (`_types`,
+`_starts`, `_ends`, …), so the boundary keeps them in linear memory and
+JavaScript reads them through views, with no copy.
 
-| #   | Size | Step                                                                                                   | Done when                                                                             |
-| --- | ---- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| 4.1 | S    | Audit `syntax-parser.js` against the subset: list every construct it uses that the compiler lacks      | a table of constructs, counts and the step that covers each                           |
-| 4.2 | M    | Closures: captures by borrow or `@move`, `FnOnce`/`FnMut`, passed as callbacks                         | the parser's visitor callbacks compile                                                |
-| 4.3 | M    | Exceptions: `throw`, `try`/`catch`/`finally`, error objects, with WebAssembly exception handling       | the parser's syntax errors are thrown and caught as on Node.js                        |
-| 4.4 | M    | Regular expressions: a compiler from webpack's own regexp parser to WebAssembly code                   | every regexp the parser uses matches as on Node.js                                    |
-| 4.5 | S    | `require` between compiled files: one module per file, or the files linked into one                    | the parser and `data.js` compile together                                             |
-| 4.6 | M    | Annotate `syntax-parser.js` for the subset: types, ownership markers; rewrite what the subset excludes | the file passes the type and borrow checkers, and its own tests still pass on Node.js |
+The audit (4.1), `checkSubset` on each file and the compiler run with the
+subset rules off. The compiler stops at a function's first refusal, so its
+counts are a floor.
 
-### Milestone A: the syntax parser compiled
+| File                      | Lines  | Subset problems | Compiler refusals | Most common                                           |
+| ------------------------- | ------ | --------------- | ----------------- | ----------------------------------------------------- |
+| `css/syntax-tokenizer.js` | 1,875  | 89              | 142               | constants computed by calls, functions of other files |
+| `css/syntax-parser.js`    | 24,062 | 434             | 839               | untyped parameters and returns, 83 regexps            |
+| `css/syntax-printer.js`   | 7,471  | 54              | 267               | untyped returns, 44 regexps, constants                |
+| `html/syntax-parser.js`   | 25,504 | 522             | 680               | untyped parameters and variables, 33 regexps          |
+| `html/syntax-printer.js`  | 1,727  | 3               | 56                | untyped parameters, 8 regexps, other files            |
+| `js/syntax-tokenizer.js`  | 2,274  | 66              | 53                | `this` in functions (40), module state                |
+| `js/syntax-parser.js`     | 18,906 | 328             | 274               | `this` in functions (78), module state, constants     |
+| `js/syntax-printer.js`    | 72,123 | 255             | 126               | untyped parameters, 34 regexps                        |
 
-| #   | Size | Step                                                                               | Done when                                                         |
-| --- | ---- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| A.1 | M    | Compile `syntax-parser.js` to one module, with a JavaScript facade of the same API | `test/fixtures/javascript` parses to the same trees as on Node.js |
-| A.2 | S    | Run its unit tests and the test262 parser corpus against the compiled module       | the same pass list as on Node.js                                  |
-| A.3 | S    | Benchmark against the JavaScript parser                                            | parse time and peak memory measured on the benchmark corpus       |
+Across them: 740 `mismatched-types` and 475 `mixed-types`, mostly offsets
+written `number` (H.7's `i32` fixes them), 325 untyped parameters and
+returns, about 200 regular expressions beyond one character class, 118
+`this` outside a class, 53 accessors, 9 `delete`, 4 `for…in`, 3 `eval`.
 
-### Phase 5: what the printer needs
+| #   | Size | Step                                                                                                                                                                                | Done when                                                                                 |
+| --- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 4.1 | S    | Done: the audit above, every tokenizer, parser and printer                                                                                                                          | a table of constructs, counts and the step that covers each                               |
+| 4.2 | M    | `require` between compiled files, linked into one module: each language's tokenizer, parser, printer and `data.js`; module-level tables computed by calls run in the start function | the HTML tokenizer and parser compile from their own files, with no textual concatenation |
+| 4.3 | M    | Tree columns shared with JavaScript: typed arrays and string tables the program owns in linear memory, read by the facade through views, released when the tree is                  | a tree built in WebAssembly is walked from Node.js with no copy                           |
+| 4.4 | M    | Regular expressions: webpack's own regexp parser (`lib/javascript/regexp.js`) to WebAssembly code: classes, alternation, groups, quantifiers, anchors, `test`, `exec`, `replace`    | every regexp the syntax layers use matches as on Node.js                                  |
+| 4.5 | M    | Closures: captures by borrow or `@move`, `FnOnce`/`FnMut`, passed as visitors and callbacks                                                                                         | the parsers' visitor callbacks compile                                                    |
+| 4.6 | M    | Exceptions: `throw`, `try`/`catch`/`finally`, error objects, with WebAssembly exception handling                                                                                    | each parser's syntax errors are thrown and caught as on Node.js                           |
+| 4.7 | S    | Accessors (`get`/`set`) and `this` in functions called as methods                                                                                                                   | the 53 accessors and 118 uses of `this` compile or are rewritten                          |
+| 4.8 | M    | Number formatting and parsing (`toString`, `Number()`), `Math`; rest parameters for `arguments`                                                                                     | the printers' number output matches Node.js byte for byte                                 |
 
-| #   | Size | Step                                                                                                      | Done when                                                 |
-| --- | ---- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| 5.1 | S    | Audit `syntax-printer.js`: about 2,000 arrow functions, 450 `Map`/`Set`, 350 regexp uses, 400 `arguments` | the same table as 4.1                                     |
-| 5.2 | M    | Rest parameters for every `arguments` use; generators lowered to state machines                           | the printer's helpers that used them compile              |
-| 5.3 | M    | Number formatting and parsing (`toString`, `Number()`), `Math`                                            | the printer's number output matches Node.js byte for byte |
-| 5.4 | M    | Annotate `syntax-printer.js` for the subset, in parts, with its tests passing on Node.js after each       | every part passes the type and borrow checkers            |
+### Milestone A: the parsers compiled
 
-### Milestone B: the syntax printer compiled
+Each step annotates its files in place, as H.7 did, with their tests passing
+on Node.js after each part.
 
-| #   | Size | Step                                                        | Done when                                                              |
-| --- | ---- | ----------------------------------------------------------- | ---------------------------------------------------------------------- |
-| B.1 | M    | Compile `syntax-printer.js` with the parser into one module | every printer and minifier fixture prints the same bytes as on Node.js |
-| B.2 | S    | Run the minify corpora against the compiled printer         | the same output as the JavaScript printer, file for file               |
-| B.3 | S    | Benchmark the parse and print round trip                    | time and peak memory measured against Node.js                          |
+| #   | Size | Step                                                                                      | Done when                                                                                                  |
+| --- | ---- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| A.1 | M    | HTML and XML: `html/syntax-parser.js` with its tokenizer, behind a facade of the same API | `test/fixtures/html` and `xml` give the same trees; `test:html5lib` and `test:xmlconf` the same pass lists |
+| A.2 | M    | CSS: `css/syntax-tokenizer.js` and `syntax-parser.js`                                     | `test/fixtures/css` gives the same trees; `test:css-parsing` the same pass list                            |
+| A.3 | M    | JavaScript: `javascript/syntax-tokenizer.js` and `syntax-parser.js`                       | `test/fixtures/javascript` gives the same trees; `test:test262` the same pass list                         |
+| A.4 | S    | Benchmark each parser against Node.js                                                     | parse time and peak memory measured on the benchmark corpus                                                |
+
+### Phase 5 and Milestone B: the printers compiled
+
+| #   | Size | Step                                                                                         | Done when                                                             |
+| --- | ---- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| B.1 | S    | HTML: `html/syntax-printer.js`, with the nested CSS and JavaScript minifiers it calls        | every HTML and XML printer and minifier fixture prints the same bytes |
+| B.2 | M    | CSS: `css/syntax-printer.js`                                                                 | every CSS printer and minifier fixture prints the same bytes          |
+| B.3 | M    | JavaScript: `javascript/syntax-printer.js` in parts, with `ScopeAnalyzer.js` and `regexp.js` | every JavaScript printer and minifier fixture prints the same bytes   |
+| B.4 | S    | The minify corpora against the compiled printers                                             | the same output as on Node.js, file for file                          |
+| B.5 | S    | Benchmark the parse and print round trip per language                                        | time and peak memory measured against Node.js                         |
 
 ### Phase 6: the rest of webpack
 
 | #   | Size | Step                                                                                                                       | Done when                                                         |
 | --- | ---- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 6.1 | M    | CSS and HTML syntax layers, the same way as JavaScript's                                                                   | their fixtures match Node.js                                      |
 | 6.2 | M    | `lib/util/`: hashing, identifiers, comparators, `LazySet` and the other helpers                                            | their unit tests pass compiled                                    |
 | 6.3 | M    | Host API for what webpack reads and writes: files, paths, processes, timers, through imports or WASI                       | a compiled program reads and writes files on Node.js and natively |
 | 6.4 | M    | `async`, Promises and callbacks lowered to state machines                                                                  | the async parts of `util/` pass                                   |
