@@ -114,15 +114,23 @@ checked mode that traps, as Rust's debug builds do, can follow.
 
 ## Module-level constants
 
-A top-level `const` holding a number or boolean literal is a constant every
-function reads, as Rust's `const`; it takes its JSDoc type or the literal's.
-The compiler makes it an immutable WebAssembly global.
+A top-level `const` holding a number or boolean literal, or an operator over
+literals and earlier constants (`UPPER | LOWER`), is a constant every
+function reads, as Rust's `const`; it takes its JSDoc type or its operands'.
+The compiler folds it and makes it an immutable WebAssembly global. An object
+literal of such constants is an enum: `Quote.Double` reads as a constant, in
+expressions and `case` tests alike. A `const` holding an arrow function or a
+function expression is a function.
 
-A top-level `const` holding an array of literals, a `Set` of literals or of
-such an array, or a `Map` of literal pairs is a table, as Rust's `static`: the
-program builds it once when it starts and keeps it while it runs. Functions
-only lend it: writing one is E0596, moving one E0507. Mutable module state
-(`let`) waits for interior mutability.
+A top-level `const` holding an array of literals, a typed array, a `Set` of
+literals or of such an array, or a `Map` of literal pairs is a table, as
+Rust's `static`. The top-level code between declarations runs once, in the
+start function: there the tables are owned and writable, so a loop can fill
+one, as `LazyLock::new` does. Afterwards functions only lend them: writing one
+is E0596, moving one E0507. Mutable module state (`let`) waits for interior
+mutability.
+
+Exports are `module.exports = { … }` or one `module.exports.name = name` each.
 
 ```js
 const ACCESSIBILITY = new Set(["private", "protected", "public"]);
@@ -168,7 +176,7 @@ heap, and never freed. `strings.js`, written in this subset over `memory.js`
 and `heap.js`, does the work.
 
 The subset has `+` between strings, `===` and `!==`, `length`, `charCodeAt`,
-`slice` and `indexOf`, and `switch` on string literals. `+` between a string
+`slice`, `indexOf` and `startsWith`, and `switch` on string literals. `+` between a string
 and a number is `mixed-types`: convert explicitly. A string cannot be a class
 field yet. An exported function may take and return strings: `instantiate`
 copies each argument into linear memory and releases it after the call, and
@@ -238,9 +246,11 @@ for module in &chunk.modules { chunk.add(module); } // E0502
 
 ## Typed arrays
 
-`Uint8Array`, `Int32Array` and `Uint32Array` hold `u8`, `i32` and `u32`
-elements. An index is an `i32`, `length` is an `i32`, and a value stored has
-the element's type.
+`Int8Array`, `Uint8Array`, `Int16Array`, `Uint16Array`, `Int32Array` and
+`Uint32Array` hold `i8`, `u8`, `i16`, `u16`, `i32` and `u32` elements. An index
+is an `i32` and `length` is an `i32`. A value stored has the element's type, or
+is any integer: an 8- or 16-bit array wraps it as JavaScript does, and as
+`store8` and `store16` do.
 
 A typed array is owned by the `const` its `new` initializes, as a Rust `Vec`
 is: it is released when that binding's scope ends, on every way out of it. A

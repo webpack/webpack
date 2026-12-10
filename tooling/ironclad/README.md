@@ -44,7 +44,9 @@ literals is built once when the program starts. `for…of` walks arrays, strings
 and sets, lending each for its body, so changing one inside its own loop gets
 rustc's E0502 or E0506. The runtime files are checked once per process while their sources
 stay the same, and a program keeps only the runtime functions its exports and
-start function reach. A top-level `class` compiles to a fixed layout: fields from
+start function reach. Top-level code runs once, in the start function: constants fold,
+object literals of constants are enums, arrow functions are functions, and a
+typed array table can be filled by a loop there. A top-level `class` compiles to a fixed layout: fields from
 its constructor, methods taking `this` first; an instance is owned like an
 array, and returning one moves it to the caller. Moves and borrows are checked on every
 path of each function's control-flow graph, with rustc's codes (E0382, E0499,
