@@ -1897,6 +1897,58 @@ describe("cssMinify export", () => {
 		expect(code).toMatchInlineSnapshot('"a{color:red}"');
 	});
 
+	it("maps every rule nested in a block to where its source starts", async () => {
+		const { cssMinify } = require("../../..").css;
+		const css = fixture(
+			"css",
+			"css-minify-export-maps-every-rule-nested-in-a-block"
+		);
+		const { code, map } = await cssMinify({ "a.css": css });
+		const BASE64 =
+			"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+		/** @type {string[]} */
+		const anchored = [];
+		// One generated line, so each segment's columns accumulate from the first.
+		const fields = [0, 0, 0, 0];
+		for (const segment of /** @type {SourceMap} */ (map).mappings.split(",")) {
+			let field = 0;
+			let value = 0;
+			let shift = 0;
+			for (const char of segment) {
+				const digit = BASE64.indexOf(char);
+				value += (digit & 31) << shift;
+				shift += 5;
+				if (digit & 32) continue;
+				fields[field++] += value & 1 ? -(value >> 1) : value >> 1;
+				value = 0;
+				shift = 0;
+			}
+			const lines = css.split("\n");
+			anchored.push(
+				`${code.slice(fields[0], fields[0] + 6)} <- ${lines[fields[2]].slice(fields[3], fields[3] + 6)}`
+			);
+		}
+		// cspell:ignore conta, opac
+		expect(anchored).toEqual([
+			"@layer <- @layer",
+			"a{colo <- a { co",
+			"@media <- @media",
+			"b{colo <- b { co",
+			"@suppo <- @suppo",
+			"i{colo <- i { co",
+			"@conta <- @conta",
+			"u{colo <- u { co",
+			"@scope <- @scope",
+			"s{colo <- s { co",
+			"@start <- @start",
+			"q{opac <- q { op",
+			"p{colo <- p {",
+			"&:hove <- &:hove",
+			"@media <- @media",
+			"body{b <- body {"
+		]);
+	});
+
 	it("keeps a leading character in an embedded stylesheet", async () => {
 		const { cssMinify } = require("../../..").css;
 		const css = fixture(

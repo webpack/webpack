@@ -2,7 +2,9 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -17,7 +19,9 @@ const scriptChunkUrls = [
 
 it("should bundle classic and module <script src> as separate entry chunks and rewrite their src attributes", () => {
 	expect(typeof page).toBe("string");
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 	// Originals replaced
 	expect(page).not.toContain('src="./entry.js"');
 	expect(page).not.toContain('src="./other.js"');
@@ -53,11 +57,17 @@ it("should bundle <script src=data:...> inline JS into chunks", () => {
 it("should bundle classic <script src> through CommonJS resolution", () => {
 	// First script in document order is `./entry.js` (classic, `module.exports = …`).
 	const classicChunk = readChunk(scriptChunkUrls[0]);
-	expect(classicChunk).toMatchSnapshot();
-	expect(classicChunk).toContain('module.exports = "first entry";');
-	expect(classicChunk).toMatch(
-		/(?:var|let|const) __webpack_exports__ = __webpack_require__/
-	);
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(classicChunk).toMatchSnapshot();
+	}
+	expect(classicChunk).toMatch(/\bexports\s*=\s*["'`]first entry["'`]/);
+	// The minifier renames the runtime's identifiers
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(classicChunk).toContain('module.exports = "first entry";');
+		expect(classicChunk).toMatch(
+			/(?:var|let|const) __webpack_exports__ = __webpack_require__/
+		);
+	}
 	expect(classicChunk).not.toContain(
 		"__webpack_require__.r(__webpack_exports__)"
 	);
@@ -65,13 +75,17 @@ it("should bundle classic <script src> through CommonJS resolution", () => {
 
 it("should bundle <script type=module src> through ESM resolution alongside classic scripts", () => {
 	// Find the chunk whose source is module-entry.js (ESM-resolved).
-	const moduleChunk = scriptChunkUrls
-		.map(readChunk)
-		.find((c) => c.includes('"module entry"'));
+	// By name: the minifier drops the unused export holding its text
+	const moduleChunkUrl = scriptChunkUrls.find((url) => /^module-entry\./.test(url));
+	const moduleChunk = moduleChunkUrl && readChunk(moduleChunkUrl);
 	expect(moduleChunk).toBeDefined();
-	expect(moduleChunk).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(moduleChunk).toMatchSnapshot();
+	}
 	// ESM-parsed: harmony hints, no CommonJS-style module.exports.
-	expect(moduleChunk).toContain("unused harmony");
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(moduleChunk).toContain("unused harmony");
+	}
 	expect(moduleChunk).not.toContain("module.exports =");
 	// Chunk format follows `output.module` — no IIFE bootstrap.
 	expect(moduleChunk).not.toContain("// webpackBootstrap");
@@ -81,14 +95,15 @@ it("should bundle <script type=module src> through ESM resolution alongside clas
 it("should chain classic <script src> entries via dependOn so they share a runtime", () => {
 	expect(scriptChunkUrls.length).toBeGreaterThanOrEqual(3);
 	const first = readChunk(scriptChunkUrls[0]);
-	expect(first).toContain("function __webpack_require__(moduleId)");
+	// The runtime's require function is the one that throws this error
+	expect(first).toContain("Cannot find module");
 	// Other classic chunks reuse the first chunk's runtime via dependOn.
 	// (module-entry.js is in a separate `esm-script` group and has its own
 	// runtime, so just check the ones that came from CommonJS source.)
 	for (const url of scriptChunkUrls.slice(1)) {
 		const chunk = readChunk(url);
-		if (chunk.includes("module.exports =") || chunk.includes("console.log(1)")) {
-			expect(chunk).not.toContain("function __webpack_require__(moduleId)");
+		if (/\bexports\s*=/.test(chunk) || chunk.includes("console.log(1)")) {
+			expect(chunk).not.toContain("Cannot find module");
 		}
 	}
 });

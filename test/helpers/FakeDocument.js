@@ -660,7 +660,7 @@ class FakeSheet {
 
 		css = css.replace(IMPORT_URL, (match, quote, url) => {
 			if (!/^https:\/\/test\.cases\/path\//.test(url)) {
-				return `@import url("${url}");`;
+				return match;
 			}
 
 			if (url.startsWith("#")) {
@@ -718,7 +718,7 @@ class FakeSheet {
 			.replace(/\/\*[\s\S]*?\*\//g, "")
 			.replace(IMPORT_URL, (match, quote, url) => {
 				if (!/^https:\/\/test\.cases\/path\//.test(url)) {
-					return url;
+					return quote === '"' ? url : match;
 				}
 
 				if (url.startsWith("#")) {

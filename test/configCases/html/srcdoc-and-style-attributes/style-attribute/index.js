@@ -1,11 +1,15 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("style-attribute: should resolve url() references inside `style` attributes", () => {
 	expect(typeof page).toBe("string");
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 
 	// The CSS declarations themselves pass through unchanged.
-	expect(page).toContain("color: red");
+	expect(page).toMatch(/color:\s*red/);
 
 	// `url(./pixel.png)` (quoted and unquoted) is rewritten to an asset URL.
 	expect(page).not.toContain("url(./pixel.png)");
@@ -17,7 +21,11 @@ it("style-attribute: should resolve url() references inside `style` attributes",
 	expect(page).toMatch(/image-set\(url\(handled-pixel\.png\) 1x\)/);
 
 	// A `style` attribute with no URL-bearing function is left untouched.
-	expect(page).toContain('style="color: blue;"');
+	expect(page).toMatch(/style="color:\s*blue;?"/);
+	// The minifier still minifies it as a declaration list
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(page).toContain('style="color: blue;"');
+	}
 });
 
 it("style-attribute: should decode character references and re-escape on write-back", () => {
@@ -27,7 +35,12 @@ it("style-attribute: should decode character references and re-escape on write-b
 	// A decoded `"` (from `&quot;`) is re-escaped when the processed CSS is
 	// written back into the attribute (quotes are escaped for any quoting
 	// context), keeping the HTML valid.
-	expect(page).toMatch(/style="--quote: &#39;&quot;&#39;;[^"]*"/);
+	// The minifier writes `'` as is: only `"` closes the quoted value
+	expect(page).toMatch(
+		process.env.WEBPACK_TEST_MINIMIZE
+			? /style="--quote:\s*'&quot;';[^"]*"/
+			: /style="--quote: &#39;&quot;&#39;;[^"]*"/
+	);
 
 	// The url() pre-filter runs on the decoded value, so `&#117;rl(` is
 	// recognized and resolved.
