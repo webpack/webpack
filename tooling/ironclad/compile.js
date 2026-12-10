@@ -23,7 +23,8 @@ const {
 	ARRAY_ELEMENTS,
 	checkNumbers,
 	checkSubset,
-	importOf
+	importOf,
+	listElement
 } = require("./typecheck");
 
 const { Field, Flag, NodeType, Part } = syntax.parser;
@@ -127,16 +128,27 @@ const HEAP_PREFIX = "ironclad.heap.";
 const STRINGS_FILE = path.join(__dirname, "strings.js");
 const STRINGS_PREFIX = "ironclad.strings.";
 
+// The arrays runtime, compiled into each program that uses `Array<T>`.
+const ARRAYS_FILE = path.join(__dirname, "arrays.js");
+const ARRAYS_PREFIX = "ironclad.arrays.";
+
 // Each runtime file a compiled file may `require`, by the prefix of its names.
 /** @type {Map<string, string>} */
 const RUNTIME_FILES = new Map([
 	[HEAP_FILE, HEAP_PREFIX],
-	[STRINGS_FILE, STRINGS_PREFIX]
+	[STRINGS_FILE, STRINGS_PREFIX],
+	[ARRAYS_FILE, ARRAYS_PREFIX]
 ]);
 
 // The helpers a typed array compiles to: allocating one, and an element's address.
 const NEW_ARRAY = "ironclad.newArray";
 const ELEMENT = "ironclad.element";
+
+/**
+ * @param {string} element an array's element type
+ * @returns {number} the bytes each item takes: 8 for 64-bit values, 4 for the rest
+ */
+const slotOf = (element) => (element.endsWith("64") ? 8 : 4);
 
 /**
  * @param {string} type a typed array's type
@@ -498,6 +510,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		let usesHeap = false;
 		// Whether a program uses strings, so `strings.js` is compiled in with it.
 		let usesStrings = false;
+		// Whether a program uses `Array<T>`, so `arrays.js` is compiled in with it.
+		let usesLists = false;
+		/** @type {Set<string>} */
+		const listGlues = new Set();
 		let hasMemory = false;
 		// Once, before any load or store: Binaryen ties each to the memory that exists.
 		const ensureMemory = () => {
@@ -626,14 +642,23 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 			const usesArrays = [...facts.types.values()].some(
 				(type) => type !== null && ARRAY_ELEMENTS.has(type)
 			);
-			if (usesArrays || facts.classes.size > 0) usesHeap = true;
+			const usesListTypes = [...facts.types.values()].some(
+				(type) => listElement(type) !== null
+			);
+			if (usesListTypes) usesLists = true;
+			if (usesArrays || usesListTypes || facts.classes.size > 0) {
+				usesHeap = true;
+			}
 
 			/**
 			 * @param {string | null} type a type
 			 * @returns {boolean} whether a binding of it owns memory: a typed array or an instance
 			 */
 			const isOwned = (type) =>
-				type !== null && (ARRAY_ELEMENTS.has(type) || facts.classes.has(type));
+				type !== null &&
+				(ARRAY_ELEMENTS.has(type) ||
+					facts.classes.has(type) ||
+					listElement(type) !== null);
 
 			// Each class's fields at their offsets, natural alignment, and its size.
 			/** @type {Map<string, { size: number, fields: Map<string, { offset: number, type: string | null }> }>} */
@@ -681,10 +706,79 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						? `${STRINGS_PREFIX}stringRelease`
 						: facts.classes.has(type)
 							? glueOf(type)
-							: `${HEAP_PREFIX}release`,
+							: listElement(type) !== null
+								? listGlue(type)
+								: `${HEAP_PREFIX}release`,
 					[value],
 					binaryen.none
 				);
+			};
+
+			/**
+			 * Each array type's drop glue: its items released by their type, then its blocks.
+			 * @param {string} type an `Array<T>`
+			 * @returns {string} the glue's name, the glue added the first time
+			 */
+			const listGlue = (type) => {
+				const name = `${prefix}ironclad.drop.${type}`;
+				if (listGlues.has(name)) return name;
+				listGlues.add(name);
+				usesLists = true;
+				const element = /** @type {string} */ (listElement(type));
+				const array = () => module.local.get(0, binaryen.i32);
+				const index = () => module.local.get(1, binaryen.i32);
+				/** @type {ExpressionRef[]} */
+				const code = [module.if(module.i32.eqz(array()), module.return())];
+				if (isOwned(element) || element === "string") {
+					code.push(
+						module.block("done", [
+							module.loop(
+								"next",
+								module.block(null, [
+									module.br(
+										"done",
+										module.i32.ge_s(
+											index(),
+											module.call(
+												`${ARRAYS_PREFIX}arrayLength`,
+												[array()],
+												binaryen.i32
+											)
+										)
+									),
+									releaseValue(
+										element,
+										module.i32.load(
+											0,
+											4,
+											module.call(
+												`${ARRAYS_PREFIX}arraySlot`,
+												[array(), index()],
+												binaryen.i32
+											)
+										)
+									),
+									module.local.set(
+										1,
+										module.i32.add(index(), module.i32.const(1))
+									),
+									module.br("next")
+								])
+							)
+						])
+					);
+				}
+				code.push(
+					module.call(`${ARRAYS_PREFIX}arrayFree`, [array()], binaryen.none)
+				);
+				module.addFunction(
+					name,
+					binaryen.i32,
+					binaryen.none,
+					[binaryen.i32],
+					module.block(null, code)
+				);
+				return name;
 			};
 
 			/** @type {Refusal[]} */
@@ -1537,6 +1631,22 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const placeOf = (node) => {
 					const object = site.field(0, Field.object, node);
 					const type = typeAt(object);
+					const listed = listElement(type);
+					if (listed !== null && site.flag(Flag.computed, node)) {
+						usesLists = true;
+						return {
+							address: module.call(
+								`${ARRAYS_PREFIX}arraySlot`,
+								[
+									valueAs(object, type),
+									valueAs(site.field(0, Field.property, node), "i32")
+								],
+								binaryen.i32
+							),
+							element: listed,
+							narrow: false
+						};
+					}
 					const layout = layouts.get(type);
 					if (layout !== undefined && !site.flag(Flag.computed, node)) {
 						const field = layout.fields.get(
@@ -1618,6 +1728,21 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const lowerMember = (node) => {
 					const object = site.field(0, Field.object, node);
 					const property = site.field(0, Field.property, node);
+					if (
+						!site.flag(Flag.computed, node) &&
+						site.name(property) === "length" &&
+						listElement(typeAt(object)) !== null
+					) {
+						usesLists = true;
+						return {
+							expression: module.call(
+								`${ARRAYS_PREFIX}arrayLength`,
+								[valueAs(object, typeAt(object))],
+								binaryen.i32
+							),
+							type: "i32"
+						};
+					}
 					if (
 						!site.flag(Flag.computed, node) &&
 						site.name(property) === "length" &&
@@ -1713,7 +1838,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					return {
 						expression: module.block(null, [
 							module.local.set(where, address),
-							module.local.set(value, ownedValue(right, type)),
+							module.local.set(value, ownedItem(right, type)),
 							releaseValue(
 								type,
 								module.i32.load(0, 4, module.local.get(where, binaryen.i32))
@@ -1796,7 +1921,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					);
 					if (
 						site.type(left) === NodeType.MemberExpression &&
-						isOwned(typeAt(left))
+						(isOwned(typeAt(left)) || typeAt(left) === "string")
 					) {
 						if (operator !== "=") throw notSupported(node);
 						return lowerOwnedFieldWrite(left, right);
@@ -2033,6 +2158,60 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						site.type(object) === NodeType.Identifier ? site.name(object) : "";
 					const property = site.name(site.field(0, Field.property, callee));
 					const receiver = facts.types.get(rangeKey(site, object));
+					const listed = receiver === undefined ? null : listElement(receiver);
+					if (listed !== null && (property === "push" || property === "pop")) {
+						usesLists = true;
+						const array = addLocal(binaryen.i32);
+						const get = () => module.local.get(array, binaryen.i32);
+						const lent = lendValue(
+							object,
+							/** @type {string} */ (receiver),
+							"borrowMut",
+							[]
+						);
+						if (property === "push" && count === 1) {
+							return {
+								expression: module.block(
+									null,
+									[
+										module.local.set(array, lent),
+										pushItem(get(), args[0], listed),
+										module.call(
+											`${ARRAYS_PREFIX}arrayLength`,
+											[get()],
+											binaryen.i32
+										)
+									],
+									binaryen.i32
+								),
+								type: "i32"
+							};
+						}
+						if (property === "pop" && count === 0) {
+							// The item moves out: a string comes with its reference, an owner whole.
+							return {
+								expression: module.block(
+									null,
+									[
+										module.local.set(array, lent),
+										loadAt(
+											listed,
+											module.call(
+												`${ARRAYS_PREFIX}arrayPop`,
+												[get()],
+												binaryen.i32
+											),
+											false
+										)
+									],
+									wasmType(listed, binaryen)
+								),
+								type: listed,
+								fresh: listed === "string"
+							};
+						}
+						throw notSupported(node);
+					}
 					if (receiver === "string") {
 						const text = valueAs(object, "string");
 						const argument = (
@@ -2553,9 +2732,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const lendValue = (node, type, kind, lent) => {
 					// A field is lent through what holds it, as Rust borrows `x.field` from `x`.
+					// An item is lent through its array, as Rust borrows `a[i]` from `a`.
 					const holder =
-						site.type(node) === NodeType.MemberExpression &&
-						!site.flag(Flag.computed, node)
+						site.type(node) === NodeType.MemberExpression
 							? site.field(0, Field.object, node)
 							: node;
 					const binding = bindingOf(holder);
@@ -2655,6 +2834,38 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				};
 
 				/**
+				 * @param {number} node a value an array, field or binding keeps
+				 * @param {string} type its type
+				 * @returns {ExpressionRef} it, owned: moved, new, a counted reference, or a copied number
+				 */
+				const ownedItem = (node, type) => {
+					if (type === "string") return ownedString(node);
+					if (isOwned(type)) return ownedValue(node, type);
+					return valueAs(node, type);
+				};
+
+				/**
+				 * Appends an item: its value first, then a slot, so a growing array never moves under it.
+				 * @param {ExpressionRef} array the array, an expression read once
+				 * @param {number} item the item
+				 * @param {string} element the element type
+				 * @returns {ExpressionRef} the append
+				 */
+				const pushItem = (array, item, element) => {
+					const wasm = wasmType(element, binaryen);
+					const value = addLocal(wasm);
+					return module.block(null, [
+						module.local.set(value, ownedItem(item, element)),
+						storeAt(
+							element,
+							module.call(`${ARRAYS_PREFIX}arrayPush`, [array], binaryen.i32),
+							module.local.get(value, wasm),
+							false
+						)
+					]);
+				};
+
+				/**
 				 * @param {number} node what an owning binding is initialized with, or a function returns
 				 * @param {string} type a typed array or class
 				 * @returns {ExpressionRef} a new array or instance, or one a call moves out
@@ -2662,6 +2873,32 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				const ownedValue = (node, type) => {
 					if (site.type(node) === NodeType.Identifier) {
 						return moveValue(node, []);
+					}
+					const listed = listElement(type);
+					if (listed !== null && site.type(node) === NodeType.ArrayExpression) {
+						usesLists = true;
+						const array = addLocal(binaryen.i32);
+						/** @type {ExpressionRef[]} */
+						const code = [
+							module.local.set(
+								array,
+								module.call(
+									`${ARRAYS_PREFIX}arrayNew`,
+									[module.i32.const(slotOf(listed))],
+									binaryen.i32
+								)
+							)
+						];
+						const count = site.fieldCount(Field.elements, node);
+						for (let i = 0; i < count; i++) {
+							const item = site.field(i, Field.elements, node);
+							if (item === 0) throw notSupported(node);
+							code.push(
+								pushItem(module.local.get(array, binaryen.i32), item, listed)
+							);
+						}
+						code.push(module.local.get(array, binaryen.i32));
+						return module.block(null, code, binaryen.i32);
 					}
 					if (site.type(node) === NodeType.CallExpression) {
 						const result = lowerCall(node);
@@ -3093,6 +3330,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						// Before any code: the literals, then the memory, then what reads it.
 						let readsMemory =
 							usesArrays ||
+							usesListTypes ||
 							facts.classes.size > 0 ||
 							[...facts.signatures.values()].some(
 								({ parameters, returns }) =>
@@ -3245,6 +3483,15 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		};
 
 		const exports = lowerFile(code, file, filename, "");
+		if (usesLists) {
+			lowerFile(
+				fs.readFileSync(ARRAYS_FILE, "utf8"),
+				"arrays.js",
+				ARRAYS_FILE,
+				ARRAYS_PREFIX
+			);
+			usesHeap = true;
+		}
 		if (usesStrings) {
 			lowerFile(
 				fs.readFileSync(STRINGS_FILE, "utf8"),
