@@ -51,7 +51,6 @@
   - [Targets and output formats](#targets-and-output-formats)
   - [HTML pages](#html-pages)
   - [Experiments](#experiments)
-  - [Syntax API](#syntax-api)
 - [Examples](#examples)
 - [Ecosystem](#ecosystem)
   - [Plugins](#plugins)
@@ -168,7 +167,7 @@ Preprocessors and template engines (Sass, Less, PostCSS, Pug, Markdown, …) kee
 - **[Tree shaking](https://webpack.js.org/guides/tree-shaking/)**: drop unused exports across ES modules and pure CommonJS modules, guided by `sideEffects`.
 - **Scope hoisting**: concatenate modules into one scope for smaller, faster code.
 - **[Long-term caching](https://webpack.js.org/guides/caching/)**: deterministic module and chunk ids with `[contenthash]` file names.
-- **Built-in minifiers**: webpack's own JavaScript minifier (`webpack.javascript.jsMinify`) accepts terser's option names; CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each one with `optimization.minimizeOptions`.
+- **Built-in minifiers**: webpack's own JavaScript minifier accepts terser's option names; CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each one with `optimization.minimizeOptions`.
 - **Inlining**: inline small chunks into HTML with `output.html.inline` or a `webpackInline` magic comment.
 - **Resource hints**: `webpackPrefetch` and `webpackPreload` magic comments emit `prefetch` and `preload` hints.
 
@@ -234,22 +233,6 @@ Opt-in features under [`experiments`](https://webpack.js.org/configuration/exper
 | `experiments.cacheUnaffected` | Caches unchanged modules in memory between rebuilds.                                                                 |
 | `experiments.lazyCompilation` | Compiles entries and `import()` targets on first use.                                                                |
 | `experiments.futureDefaults`  | Applies the defaults of the next major release.                                                                      |
-
-### Syntax API
-
-webpack exposes the parsers, printers and minifiers it uses for each language, so tools can reuse them without another dependency:
-
-```js
-const webpack = require("webpack");
-
-webpack.javascript.jsMinify; // JavaScript minifier
-webpack.css.cssMinify; // CSS minifier
-webpack.html.htmlMinify; // HTML minifier
-webpack.html.xmlMinify; // SVG and XML minifier
-webpack.css.syntax.parser; // CSS parser
-```
-
-The `syntax` facades are experimental; their API may change in a minor release.
 
 ## Examples
 
