@@ -22,7 +22,6 @@ const { MAXIMUM_PAGES } = require("./memory");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
-	checkNumbers,
 	checkSubset,
 	importOf,
 	listElement,
@@ -34,7 +33,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /** @import { JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
-/** @import { Facts, Signature } from "./typecheck.js" */
+/** @import { Facts, Problem, Signature } from "./typecheck.js" */
 /** @typedef {typeof import("binaryen").default} Binaryen */
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
 /** @typedef {number} ExpressionRef */
@@ -43,6 +42,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} CompiledModule
  * @property {Uint8Array<ArrayBuffer>} binary the WebAssembly module
  * @property {Record<string, Signature>} exports each exported function's signature, by its exported name
+ * @property {string[]} functions each function the module keeps, the runtime's prefixed, in its order
  */
 
 /**
@@ -514,6 +514,41 @@ const missedDrops = (blocks) => {
 	return found;
 };
 
+// The runtime files' checks, by path, from the sources of every runtime file and
+// `memory.js` together: their signatures cross files, so a change to any rechecks all.
+/** @type {{ sources: string, checks: Map<string, { problems: Problem[], facts: Facts }> }} */
+const runtimeChecks = { sources: "", checks: new Map() };
+
+/**
+ * @param {string} code a file's source
+ * @param {string} filename its absolute path
+ * @param {boolean} runtime whether it is a runtime file, checked once while the runtime stays the same
+ * @returns {{ problems: Problem[], facts: Facts }} where it breaks the subset, and what the checker recorded
+ */
+const checkFile = (code, filename, runtime) => {
+	if (runtime) {
+		const sources = [MEMORY_FILE, ...RUNTIME_FILES.keys()]
+			.map((file) => fs.readFileSync(file, "utf8"))
+			.join("\0");
+		if (sources !== runtimeChecks.sources) {
+			runtimeChecks.sources = sources;
+			runtimeChecks.checks.clear();
+		}
+		const known = runtimeChecks.checks.get(filename);
+		if (known !== undefined) return known;
+	}
+	/** @type {Facts} */
+	const facts = {
+		types: new Map(),
+		signatures: new Map(),
+		classes: new Map(),
+		mutable: new Set()
+	};
+	const checked = { problems: checkSubset(code, filename, facts), facts };
+	if (runtime) runtimeChecks.checks.set(filename, checked);
+	return checked;
+};
+
 /**
  * @param {string} code the source
  * @param {string} file its name, for messages
@@ -651,7 +686,7 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						})
 						.join("\n")
 				);
-			const problems = checkSubset(code, filename);
+			const { problems, facts } = checkFile(code, filename, prefix !== "");
 			if (problems.length > 0) {
 				throw new Error(
 					problems
@@ -662,14 +697,6 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						.join("\n")
 				);
 			}
-			/** @type {Facts} */
-			const facts = {
-				types: new Map(),
-				signatures: new Map(),
-				classes: new Map(),
-				mutable: new Set()
-			};
-			checkNumbers(code, filename, facts);
 			const usesArrays = [...facts.types.values()].some(
 				(type) => type !== null && ARRAY_ELEMENTS.has(type)
 			);
@@ -4512,9 +4539,18 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 		}
 		if (usesToInt32) addToInt32(module, binaryen);
 		if (usesArrayHelpers) addArrayHelpers(module, binaryen);
+		// Only what the exports and the start function reach stays: a program links what it calls.
+		module.runPasses(["remove-unused-module-elements"]);
+		/** @type {string[]} */
+		const functions = [];
+		for (let i = 0; i < module.getNumFunctions(); i++) {
+			functions.push(
+				binaryen.getFunctionInfo(module.getFunctionByIndex(i)).name
+			);
+		}
 		// Binaryen copies the binary out of its own memory into a fresh buffer.
 		const binary = /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary());
-		return { binary, exports };
+		return { binary, exports, functions };
 	} finally {
 		module.dispose();
 	}
