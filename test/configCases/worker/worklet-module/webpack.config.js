@@ -24,7 +24,7 @@ class AssertNoBootstrapPlugin {
 					}
 					// Analyzable literal specifier, not the runtime `__webpack_require__.u(id)` form.
 					// minified, the comment and spaces go but the string literal must stay
-					const analyzable = process.env.WEBPACK_TEST_MINIMIZE
+					const analyzable = compilation.options.optimization.minimize
 						? /addModule\(new URL\(["']\.\/\w+\.chunk\.mjs["'],\s*import\.meta\.url\)\)/
 						: /addModule\(new URL\(\/\* worklet import \*\/ "\.\/\w+\.chunk\.mjs", import\.meta\.url\)\)/;
 					if (!analyzable.test(main)) {
