@@ -676,6 +676,7 @@ jobs:
         run: |
           git apply test/patches/jest-worker+30.4.1.patch
           git apply test/patches/jest-runner+30.4.2.patch
+          git apply test/patches/_diag-jest-worker.patch
 
       # Both runtimes run the same suites with jest's parallel workers, the
       # HotTestCases and Chrome-driven ones included. Deno takes a worker per
