@@ -520,9 +520,7 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:a0349765",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:fdd168a6",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:b08316f7",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:795cfb69",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:8948ef88"
+			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:b08316f7"
 		]
 	],
 	[
