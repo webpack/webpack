@@ -25,9 +25,8 @@ export default function swcNextParse(sourceCode, options) {
 		comments: options.comments ? "all" : "none"
 	});
 
-	const comments =
-		/** @type {(Comment & { start: number, end: number })[]} */
-		(result.comments);
+	/** @type {(Comment & { start: number, end: number })[]} */
+	const comments = result.comments;
 
 	// webpack's magic-comment lookup reads `comment.range`
 	for (const comment of comments) {

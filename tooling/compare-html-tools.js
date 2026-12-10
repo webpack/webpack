@@ -683,16 +683,11 @@ const TOOLS = [
 			// ESM only, so the entry its own manifest names is imported by URL —
 			// a bare specifier would resolve against this file, not the cache.
 			const manifest = load("html-minifier-next/package.json");
-			const loading = /** @type {Promise<HtmlMinifier>} */ (
-				import(
-					pathToFileURL(
-						path.join(
-							MODULES,
-							"html-minifier-next",
-							manifest.exports["."].import
-						)
-					).href
-				)
+			/** @type {Promise<HtmlMinifier>} */
+			const loading = import(
+				pathToFileURL(
+					path.join(MODULES, "html-minifier-next", manifest.exports["."].import)
+				).href
 			);
 			return async (html) => (await loading).minify(html, {});
 		}
@@ -702,16 +697,11 @@ const TOOLS = [
 		stage: "minify",
 		create: () => {
 			const manifest = load("html-minifier-next/package.json");
-			const loading = /** @type {Promise<HtmlMinifier>} */ (
-				import(
-					pathToFileURL(
-						path.join(
-							MODULES,
-							"html-minifier-next",
-							manifest.exports["."].import
-						)
-					).href
-				)
+			/** @type {Promise<HtmlMinifier>} */
+			const loading = import(
+				pathToFileURL(
+					path.join(MODULES, "html-minifier-next", manifest.exports["."].import)
+				).href
 			);
 			// html-minifier-terser's options plus the four this fork adds that leave
 			// the page alone; `removeUnusedCSS` and `minifySVG` change what renders.

@@ -276,7 +276,8 @@ const CSS_SLICE_CONTEXT = {
 	[NodeType.Declaration]: ["a{", "}"]
 };
 
-const CSS_VALUE_CONTEXT = /** @type {[string, string]} */ (["a{b:", "}"]);
+/** @type {[string, string]} */
+const CSS_VALUE_CONTEXT = ["a{b:", "}"];
 
 // Reparsing every node costs a parse of its own, so a stylesheet would cost its
 // size times its depth. Each one is capped at this many times its own bytes,

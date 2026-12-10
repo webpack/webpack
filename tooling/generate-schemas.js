@@ -1249,7 +1249,8 @@ const fromMembers = (members, known, head) => {
 		head.additionalProperties === true ? undefined : false;
 	for (const member of members) {
 		if (ts.isIndexSignatureDeclaration(member)) {
-			const valueType = /** @type {ts.TypeNode} */ (member.type);
+			/** @type {ts.TypeNode} */
+			const valueType = member.type;
 			if (
 				valueType.kind === ts.SyntaxKind.AnyKeyword ||
 				valueType.kind === ts.SyntaxKind.UnknownKeyword ||
@@ -1871,9 +1872,8 @@ const main = async () => {
 	 * @returns {Promise<void>} once it has been reported, and written when asked
 	 */
 	const hold = async (schemaFile, generated) => {
-		const committed = /** @type {Schema} */ (
-			JSON.parse(fs.readFileSync(schemaFile, "utf8"))
-		);
+		/** @type {Schema} */
+		const committed = JSON.parse(fs.readFileSync(schemaFile, "utf8"));
 		const name = path.relative(SCHEMAS_DIRECTORY, schemaFile);
 		if (!deepEqual(committed, generated)) {
 			const differences = findDifferences(committed, generated);

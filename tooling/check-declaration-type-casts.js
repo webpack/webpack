@@ -1,0 +1,319 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
+"use strict";
+
+// Fails `yarn lint` on a variable typed by a cast of its initializer,
+// `let x = /** @type {T} */ (init);`, when `init` already fits `T`: the type
+// belongs on the declaration. `--write` moves it there.
+
+const fs = require("fs");
+const path = require("path");
+const ts = require("typescript");
+const { root, write } = require("./argv");
+const createTypeScriptProgram = require("./typescript-program");
+
+const program = createTypeScriptProgram("tsconfig.json");
+const checker = program.getTypeChecker();
+
+/**
+ * @typedef {object} DeclarationCast
+ * @property {ts.SourceFile} sourceFile file holding the declaration
+ * @property {ts.VariableStatement} statement statement declaring the variable
+ * @property {ts.ParenthesizedExpression} node the cast initializing it
+ * @property {ts.JSDoc} comment the comment holding the cast's `@type`
+ * @property {string} type the asserted type, as written
+ * @property {number} newStart where the statement starts once rewritten
+ */
+
+/**
+ * Finds the cast a declaration's type could replace: the only declarator of
+ * a statement without its own `@type`, initialized by a widening cast.
+ * @param {ts.SourceFile} sourceFile the file
+ * @param {ts.VariableStatement} statement the statement
+ * @returns {DeclarationCast | undefined} the cast, when it can move
+ */
+const getDeclarationCast = (sourceFile, statement) => {
+	const { declarations } = statement.declarationList;
+	if (declarations.length !== 1 || ts.getJSDocTypeTag(statement)) return;
+	const [declaration] = declarations;
+	const node = declaration.initializer;
+	if (
+		!node ||
+		!ts.isParenthesizedExpression(node) ||
+		!ts.isIdentifier(declaration.name)
+	) {
+		return;
+	}
+	const tag = ts.getJSDocTypeTag(node);
+	if (
+		!tag ||
+		!ts.isJSDoc(tag.parent) ||
+		tag.parent.parent !== node ||
+		/** @type {ts.NodeArray<ts.JSDocTag>} */ (tag.parent.tags).length !== 1
+	) {
+		return;
+	}
+	// Where a comment inside the parens, such as an `eslint-disable-next-line`,
+	// lands once they go depends on how Prettier breaks the lines
+	if (
+		/\S/.test(
+			sourceFile.text.slice(
+				node.getStart(sourceFile) + 1,
+				node.expression.getStart(sourceFile)
+			)
+		)
+	) {
+		return;
+	}
+	const typeNode = tag.typeExpression.type;
+	// `@type {const}` has no declaration form
+	if (
+		ts.isTypeReferenceNode(typeNode) &&
+		ts.isIdentifier(typeNode.typeName) &&
+		typeNode.typeName.text === "const"
+	) {
+		return;
+	}
+	const asserted = checker.getTypeFromTypeNode(typeNode);
+	const actual = checker.getTypeAtLocation(node.expression);
+	// A narrowing cast is a real assertion, a declaration type can't make it
+	if (!checker.isTypeAssignableTo(actual, asserted)) return;
+	return {
+		sourceFile,
+		statement,
+		node,
+		comment: tag.parent,
+		type: typeNode.getText(sourceFile),
+		newStart: -1
+	};
+};
+
+/**
+ * Moves each cast's comment above its statement and drops the cast's parens,
+ * recording where each statement starts in the result.
+ * @param {ts.SourceFile} sourceFile the file
+ * @param {DeclarationCast[]} items the casts in it, in source order
+ * @returns {string} the rewritten source
+ */
+const rewrite = (sourceFile, items) => {
+	const source = sourceFile.text;
+	let result = "";
+	let last = 0;
+	for (const item of items) {
+		const { statement, node, comment } = item;
+		const { expression } = node;
+		const start = statement.getStart(sourceFile);
+		const lineStart = source.lastIndexOf("\n", start - 1) + 1;
+		const indent = source.slice(lineStart, start).replace(/\S[\s\S]*$/, "");
+		const inner = source
+			.slice(expression.getStart(sourceFile), node.end - 1)
+			.trimEnd();
+		result += `${source.slice(last, start)}${comment.getText(sourceFile)}\n${indent}`;
+		item.newStart = result.length;
+		result += source.slice(start, comment.getStart(sourceFile));
+		// Only a comma expression needs its parens as an initializer
+		result +=
+			ts.isBinaryExpression(expression) &&
+			expression.operatorToken.kind === ts.SyntaxKind.CommaToken
+				? `(${inner})`
+				: inner;
+		last = node.end;
+	}
+	return result + source.slice(last);
+};
+
+/**
+ * @param {ts.Diagnostic} diagnostic a diagnostic
+ * @returns {string} its code and message, without the position a rewrite moves
+ */
+const diagnosticKey = (diagnostic) =>
+	`${diagnostic.code} ${ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n")}`;
+
+/**
+ * Finds the rewritten variables an error is about: the ones named in the
+ * smallest node around the error that names any.
+ * @param {ts.TypeChecker} rewrittenChecker checker of the rewritten program
+ * @param {ts.SourceFile} file the rewritten file
+ * @param {number} position where the error starts
+ * @param {Map<number, DeclarationCast>} byStart casts by rewritten statement start
+ * @returns {Set<DeclarationCast>} the casts the error depends on
+ */
+const blame = (rewrittenChecker, file, position, byStart) => {
+	/** @type {Set<DeclarationCast>} */
+	const blamed = new Set();
+	/**
+	 * @param {ts.Node} node a node around the error
+	 * @returns {void}
+	 */
+	const collect = (node) => {
+		if (ts.isIdentifier(node)) {
+			const symbol = rewrittenChecker.getSymbolAtLocation(node);
+			const declaration = symbol && symbol.valueDeclaration;
+			if (declaration && ts.isVariableDeclaration(declaration)) {
+				const statement = declaration.parent.parent;
+				const cast = byStart.get(statement.getStart(file));
+				if (cast) blamed.add(cast);
+			}
+		}
+		ts.forEachChild(node, collect);
+	};
+	/** @type {ts.Node} */
+	let node = file;
+	// Descend to the innermost node holding the error, then widen back out
+	/** @type {ts.Node[]} */
+	const ancestors = [file];
+	for (;;) {
+		const child = ts.forEachChild(node, (child) =>
+			child.getStart(file) <= position && position < child.end
+				? child
+				: undefined
+		);
+		if (!child) break;
+		ancestors.push(child);
+		node = child;
+	}
+	for (let i = ancestors.length - 1; i > 0 && blamed.size === 0; i--) {
+		collect(ancestors[i]);
+	}
+	return blamed;
+};
+
+/** @type {Map<ts.SourceFile, DeclarationCast[]>} */
+const byFile = new Map();
+
+for (const sourceFile of program.getSourceFiles()) {
+	if (
+		sourceFile.isDeclarationFile ||
+		program.isSourceFileFromExternalLibrary(sourceFile)
+	) {
+		continue;
+	}
+	/** @type {DeclarationCast[]} */
+	const casts = [];
+	/**
+	 * @param {ts.Node} node the node to be walked
+	 * @returns {void}
+	 */
+	const walk = (node) => {
+		const cast =
+			ts.isVariableStatement(node) && getDeclarationCast(sourceFile, node);
+		// A cast nested in a moved one moves on the next run
+		if (cast) casts.push(cast);
+		else ts.forEachChild(node, walk);
+	};
+	walk(sourceFile);
+	if (casts.length > 0) byFile.set(sourceFile, casts);
+}
+
+const options = program.getCompilerOptions();
+const host = ts.createCompilerHost(options);
+const getSourceFile = host.getSourceFile.bind(host);
+/** @type {Map<string, string>} */
+const rewrittenTexts = new Map();
+/** @type {ts.CompilerHost["getSourceFile"]} */
+host.getSourceFile = (fileName, languageVersion, ...rest) => {
+	const text = rewrittenTexts.get(path.resolve(fileName));
+	return text === undefined
+		? getSourceFile(fileName, languageVersion, ...rest)
+		: ts.createSourceFile(fileName, text, languageVersion, true);
+};
+
+// The declared type narrows on initialization where the cast's did not, so
+// re-check the rewritten files and keep each cast an error depends on
+for (;;) {
+	rewrittenTexts.clear();
+	for (const [sourceFile, casts] of byFile) {
+		rewrittenTexts.set(
+			path.resolve(sourceFile.fileName),
+			rewrite(sourceFile, casts)
+		);
+	}
+	if (rewrittenTexts.size === 0) break;
+	const rewrittenProgram = ts.createProgram({
+		rootNames: program.getRootFileNames(),
+		options,
+		host,
+		oldProgram: program
+	});
+	const rewrittenChecker = rewrittenProgram.getTypeChecker();
+	let changed = false;
+	for (const [sourceFile, casts] of byFile) {
+		/** @type {Map<string, number>} */
+		const baseline = new Map();
+		for (const diagnostic of program.getSemanticDiagnostics(sourceFile)) {
+			const key = diagnosticKey(diagnostic);
+			baseline.set(key, (baseline.get(key) || 0) + 1);
+		}
+		const file = /** @type {ts.SourceFile} */ (
+			rewrittenProgram.getSourceFile(sourceFile.fileName)
+		);
+		/** @type {Map<number, DeclarationCast>} */
+		const byStart = new Map(casts.map((cast) => [cast.newStart, cast]));
+		/** @type {Set<DeclarationCast>} */
+		const kept = new Set(
+			// A comment that ran to the closing paren can swallow the code after it
+			rewrittenProgram.getSyntacticDiagnostics(file).length > 0 ? casts : []
+		);
+		for (const diagnostic of rewrittenProgram.getSemanticDiagnostics(file)) {
+			const key = diagnosticKey(diagnostic);
+			const count = baseline.get(key) || 0;
+			if (count > 0) {
+				baseline.set(key, count - 1);
+				continue;
+			}
+			const blamed = blame(
+				rewrittenChecker,
+				file,
+				/** @type {number} */ (diagnostic.start),
+				byStart
+			);
+			// An error no moved variable explains keeps the file as it is
+			for (const cast of blamed.size > 0 ? blamed : casts) kept.add(cast);
+		}
+		if (kept.size === 0) continue;
+		changed = true;
+		const remaining = casts.filter((cast) => !kept.has(cast));
+		if (remaining.length > 0) byFile.set(sourceFile, remaining);
+		else byFile.delete(sourceFile);
+	}
+	if (!changed) break;
+}
+
+let count = 0;
+for (const [sourceFile, casts] of byFile) {
+	count += casts.length;
+	if (write) {
+		fs.writeFileSync(
+			sourceFile.fileName,
+			/** @type {string} */ (
+				rewrittenTexts.get(path.resolve(sourceFile.fileName))
+			)
+		);
+		continue;
+	}
+	const file = path.relative(root, sourceFile.fileName);
+	for (const { node, type } of casts) {
+		const { line, character } = sourceFile.getLineAndCharacterOfPosition(
+			node.getStart()
+		);
+		console.error(
+			`${file}:${line + 1}:${character + 1}: move \`@type {${type}}\` from the initializer to the declaration`
+		);
+	}
+}
+
+if (count > 0) {
+	if (write) {
+		console.log(
+			`Moved ${count} initializer type casts to their declarations, run \`yarn fmt\``
+		);
+	} else {
+		console.error(
+			`\n${count} variables typed by a cast of their initializer: write \`/** @type {T} */ let x = init;\`. Move them with \`node tooling/check-declaration-type-casts.js --write\`.`
+		);
+		process.exitCode = 1;
+	}
+}
