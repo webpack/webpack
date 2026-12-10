@@ -52,6 +52,20 @@ const docBefore = (code, comments, position) => {
 };
 
 /**
+ * @param {string} doc a function's JSDoc
+ * @param {string[]} names its parameters' names
+ * @returns {number} how many leading ones a call must pass: those before the first written `{T=}`
+ */
+const requiredCount = (doc, names) => {
+	const first = names.findIndex(
+		(name) =>
+			name !== "" &&
+			new RegExp(`@param\\s*\\{[^}]*=\\}\\s*\\[?${name}\\b`).test(doc)
+	);
+	return first === -1 ? names.length : first;
+};
+
+/**
  * @param {string} doc a JSDoc comment's text
  * @param {string} name a parameter's name
  * @returns {string | null} the type its `@param` tag writes
@@ -245,6 +259,7 @@ const isPropertyName = (site) => {
  * @property {ParameterMode[]} modes how each parameter takes an array or object: by move unless `@borrow` or `@borrowMut` names it, mutable when `@mut` does
  * @property {boolean} mutatesThis whether a method's `this` is a mutable borrow: `@mut this`, or a constructor
  * @property {boolean} drops whether a method is its class's `@drop`, which consumes the instance
+ * @property {number} required how many leading parameters a call must pass, the rest written `{T=}`
  */
 
 /** @typedef {"move" | "moveMut" | "borrow" | "borrowMut"} ParameterMode */
@@ -259,7 +274,8 @@ const TOP_LEVEL = {
 	returns: "void",
 	modes: [],
 	mutatesThis: false,
-	drops: false
+	drops: false,
+	required: 0
 };
 
 // Integer types that hold a JavaScript number, by their range.
@@ -328,7 +344,8 @@ const STRING_METHODS = new Map(
 			returns,
 			modes: parameters.map(() => "borrow"),
 			mutatesThis: false,
-			drops: false
+			drops: false,
+			required: 0
 		}
 	])
 );
@@ -895,7 +912,8 @@ const checkNumbers = (code, filename, facts) => {
 				returns: returns === null && drops ? "void" : returns,
 				modes,
 				mutatesThis: marked.get("this") === "mut",
-				drops
+				drops,
+				required: requiredCount(doc, names)
 			}
 		};
 	};
@@ -1616,7 +1634,8 @@ const checkNumbers = (code, filename, facts) => {
 					returns: called.returns,
 					modes: called.parameters.map(() => "borrow"),
 					mutatesThis: false,
-					drops: false
+					drops: false,
+					required: 0
 				});
 				return of(called.returns);
 			}
