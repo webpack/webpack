@@ -2840,6 +2840,38 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 					);
 				};
 
+				// What each enclosing `for…of` lends while its body runs, as places: `list`, `this.items`.
+				/** @type {string[]} */
+				const loans = [];
+
+				/**
+				 * @param {number} node an expression
+				 * @returns {string | null} the place it names, as `a.b`; an item, as its array
+				 */
+				const placeName = (node) => {
+					if (site.type(node) === NodeType.Identifier) return site.name(node);
+					if (site.type(node) === NodeType.ThisExpression) return "this";
+					const holder = tableReceiver(node);
+					if (holder !== node) return placeName(holder);
+					if (site.type(node) !== NodeType.MemberExpression) return null;
+					const object = placeName(site.field(0, Field.object, node));
+					if (object === null || site.flag(Flag.computed, node)) return object;
+					return `${object}.${site.name(site.field(0, Field.property, node))}`;
+				};
+
+				/**
+				 * @param {string | null} place a place
+				 * @returns {boolean} whether a `for…of` lends it, or a place it holds or is held by
+				 */
+				const isLent = (place) =>
+					place !== null &&
+					loans.some(
+						(loan) =>
+							loan === place ||
+							loan.startsWith(`${place}.`) ||
+							place.startsWith(`${loan}.`)
+					);
+
 				// `this` in a method: a borrow, mutable in a constructor or `@mut this` method.
 				/** @type {Binding} */
 				const thisBinding = {
@@ -2912,7 +2944,10 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 						);
 						return module.local.get(binding.index, binaryen.i32);
 					}
-					if (lent.some(({ index }) => index === binding.index)) {
+					if (
+						lent.some(({ index }) => index === binding.index) ||
+						isLent(binding.name)
+					) {
 						borrowError(
 							"E0505",
 							`cannot move out of \`${binding.name}\` because it is borrowed`,
@@ -2999,6 +3034,13 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							);
 						}
 					}
+					if (kind === "borrowMut" && isLent(placeName(node))) {
+						borrowError(
+							"E0502",
+							`cannot borrow \`${placeName(node)}\` as mutable because it is also borrowed as immutable`,
+							node
+						);
+					}
 					lent.push({ index: binding.index, kind });
 					if (binding === thisBinding && holder === node) {
 						return module.local.get(0, binaryen.i32);
@@ -3028,6 +3070,19 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				 */
 				const checkWritable = (target) => {
 					const object = site.field(0, Field.object, target);
+					if (site.flag(Flag.computed, target) && isLent(placeName(object))) {
+						borrowError(
+							"E0502",
+							`cannot borrow \`${placeName(object)}\` as mutable because it is also borrowed as immutable`,
+							target
+						);
+					} else if (isLent(placeName(target))) {
+						borrowError(
+							"E0506",
+							`cannot assign to \`${placeName(target)}\` because it is borrowed`,
+							target
+						);
+					}
 					const binding = bindingOf(object);
 					if (binding === null) return;
 					const place = `${binding.name}${
@@ -3578,6 +3633,270 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 				};
 
 				/**
+				 * An index loop over an array's items, a string's code points or a
+				 * table's live entries, the collection lent while the body runs.
+				 * @param {number} node a `for…of`
+				 */
+				const lowerForOf = (node) => {
+					const right = site.field(0, Field.right, node);
+					const callee =
+						site.type(right) === NodeType.CallExpression &&
+						site.fieldCount(Field.arguments, right) === 0
+							? site.field(0, Field.callee, right)
+							: 0;
+					const method =
+						callee !== 0 &&
+						site.type(callee) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, callee)
+							? site.name(site.field(0, Field.property, callee))
+							: "";
+					const viewed =
+						method === "keys" || method === "values" || method === "entries";
+					const source = viewed ? site.field(0, Field.object, callee) : right;
+					const type = typeAt(source);
+					const listed = listElement(type);
+					const tableKey = keyOf(type);
+					const valueType = tableKey === null ? null : tableValueOf(type);
+					// A map gives `[key, value]`, a set its items; a map's `keys()` and `values()` one part.
+					const part =
+						valueType === null && method !== "entries"
+							? "keys"
+							: viewed
+								? method
+								: "entries";
+					if (
+						(listed === null && type !== "string" && tableKey === null) ||
+						(viewed && tableKey === null) ||
+						(part !== "keys" && valueType === null)
+					) {
+						throw new Refusal(
+							"`for…of` iterates an array, a string, a `Map` or a `Set`, or a map's `keys()`, `values()` or `entries()`",
+							site.start(right)
+						);
+					}
+					const left = site.field(0, Field.left, node);
+					const declarator =
+						site.type(left) === NodeType.VariableDeclaration &&
+						site.fieldCount(Field.declarations, left) === 1
+							? site.field(0, Field.declarations, left)
+							: 0;
+					const id = declarator === 0 ? 0 : site.field(0, Field.id, declarator);
+					const pattern =
+						id !== 0 && site.type(id) === NodeType.ArrayPattern ? id : 0;
+					if (
+						id === 0 ||
+						(part === "entries"
+							? pattern === 0 || site.fieldCount(Field.elements, id) !== 2
+							: site.type(id) !== NodeType.Identifier)
+					) {
+						throw new Refusal(
+							"`for…of` needs a `const` or `let` naming each item, or `[key, value]` for a map's entries",
+							site.start(left)
+						);
+					}
+					scopes.push(new Map());
+					const collection = addLocal(binaryen.i32);
+					const items = () => module.local.get(collection, binaryen.i32);
+					if (type === "string") {
+						// A string is iterated through a reference of its own, released with the loop.
+						current.code.push(
+							module.local.set(collection, ownedString(source))
+						);
+						scopes[scopes.length - 1].set("#iterated", {
+							index: collection,
+							type,
+							global: null,
+							owned: true,
+							mode: "value",
+							mutable: false,
+							name: "#iterated",
+							start: site.start(source)
+						});
+					} else {
+						current.code.push(
+							module.local.set(
+								collection,
+								lendValue(source, type, "borrow", [])
+							)
+						);
+					}
+					flushTemps();
+					const index = addLocal(binaryen.i32);
+					const at = () => module.local.get(index, binaryen.i32);
+					// How far the index moves: one item, or a code point's one or two units.
+					const step = addLocal(binaryen.i32);
+					current.code.push(
+						module.local.set(index, module.i32.const(0)),
+						module.local.set(step, module.i32.const(1))
+					);
+					const header = newBlock();
+					const probe = tableKey === null ? null : newBlock();
+					const body = newBlock();
+					const update = newBlock();
+					const exit = newBlock();
+					jump(header);
+					current = header;
+					if (listed !== null) usesLists = true;
+					if (tableKey !== null) usesTables = true;
+					current.terminator = {
+						kind: "branch",
+						condition: module.i32.lt_s(
+							at(),
+							listed !== null
+								? module.call(
+										`${ARRAYS_PREFIX}arrayLength`,
+										[items()],
+										binaryen.i32
+									)
+								: tableKey !== null
+									? module.call(
+											`${MAPS_PREFIX}mapUsed`,
+											[items()],
+											binaryen.i32
+										)
+									: stringCall("stringLength", [items()])
+						),
+						ifTrue: probe === null ? body : probe,
+						ifFalse: exit
+					};
+					const entry = addLocal(binaryen.i32);
+					const entryAt = () => module.local.get(entry, binaryen.i32);
+					if (probe !== null) {
+						// A deleted entry keeps its place in the order, and is skipped.
+						current = probe;
+						current.code.push(
+							module.local.set(
+								entry,
+								module.call(
+									`${MAPS_PREFIX}mapEntryAt`,
+									[items(), at()],
+									binaryen.i32
+								)
+							)
+						);
+						current.terminator = {
+							kind: "branch",
+							condition: entryAt(),
+							ifTrue: body,
+							ifFalse: update
+						};
+					}
+					const place = type === "string" ? null : placeName(source);
+					if (place !== null) loans.push(place);
+					loops.push({
+						breakTo: exit,
+						continueTo: update,
+						depth: scopes.length
+					});
+					current = body;
+					scopes.push(new Map());
+					/**
+					 * @param {number} name an identifier the loop binds, `0` for a hole
+					 * @param {string} itemType its type
+					 * @param {ExpressionRef} value what it holds this turn
+					 * @param {boolean} owned whether it owns that, a string made for this turn
+					 */
+					const bind = (name, itemType, value, owned) => {
+						// A hole, as in `[, value]`, binds nothing.
+						if (name === 0) return;
+						if (site.type(name) !== NodeType.Identifier) {
+							throw notSupported(name);
+						}
+						const local = addLocal(wasmType(itemType, binaryen));
+						current.code.push(module.local.set(local, value));
+						scopes[scopes.length - 1].set(site.name(name), {
+							index: local,
+							type: itemType,
+							global: null,
+							owned,
+							mode: isOwned(itemType) ? "borrow" : "value",
+							mutable: false,
+							name: site.name(name),
+							start: site.start(name)
+						});
+					};
+					if (listed !== null) {
+						bind(
+							id,
+							listed,
+							loadAt(
+								listed,
+								module.call(
+									`${ARRAYS_PREFIX}arraySlot`,
+									[items(), at()],
+									binaryen.i32
+								),
+								false
+							),
+							false
+						);
+					} else if (tableKey === null) {
+						current.code.push(
+							module.local.set(
+								step,
+								stringCall("stringPointLength", [items(), at()])
+							)
+						);
+						bind(
+							id,
+							"string",
+							stringCall("stringSlice", [
+								items(),
+								at(),
+								module.i32.add(at(), module.local.get(step, binaryen.i32))
+							]),
+							true
+						);
+					} else {
+						/** @type {[number, string, number][]} */
+						const parts =
+							part === "entries"
+								? [
+										[site.field(0, Field.elements, id), tableKey, LOW],
+										[
+											site.field(1, Field.elements, id),
+											/** @type {string} */ (valueType),
+											VALUE
+										]
+									]
+								: [
+										part === "keys"
+											? [id, tableKey, LOW]
+											: [id, /** @type {string} */ (valueType), VALUE]
+									];
+						for (const [name, itemType, offset] of parts) {
+							bind(
+								name,
+								itemType,
+								loadAt(
+									itemType,
+									module.i32.add(entryAt(), module.i32.const(offset)),
+									false
+								),
+								false
+							);
+						}
+					}
+					lowerStatement(site.field(0, Field.body, node));
+					releaseDownTo(scopes.length - 1);
+					scopes.pop();
+					jump(update);
+					loops.pop();
+					if (place !== null) loans.pop();
+					current = update;
+					current.code.push(
+						module.local.set(
+							index,
+							module.i32.add(at(), module.local.get(step, binaryen.i32))
+						)
+					);
+					jump(header);
+					current = exit;
+					releaseDownTo(scopes.length - 1);
+					scopes.pop();
+				};
+
+				/**
 				 * @param {number} node a statement
 				 */
 				const lowerStatement = (node) => {
@@ -3812,6 +4131,9 @@ const compile = async (code, file, filename = path.resolve(file)) => {
 							scopes.pop();
 							break;
 						}
+						case NodeType.ForOfStatement:
+							lowerForOf(node);
+							break;
 						case NodeType.SwitchStatement:
 							lowerSwitch(node);
 							break;
