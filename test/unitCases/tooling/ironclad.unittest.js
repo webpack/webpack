@@ -1597,7 +1597,8 @@ describe("ironclad/compare", () => {
 						mutatesThis: false,
 						drops: false
 					}
-				}
+				},
+				functions: ["gcd"]
 			};
 		} finally {
 			module.dispose();
@@ -1660,7 +1661,8 @@ describe("ironclad/compare", () => {
 							mutatesThis: false,
 							drops: false
 						}
-					}
+					},
+					functions: ["gcd", "ironclad.liveBlocks"]
 				};
 			} finally {
 				module.dispose();
@@ -2353,5 +2355,64 @@ describe("ironclad/maps", () => {
 		maps.mapFree(map);
 		for (const text of [narrow, wide, other]) strings.stringRelease(text);
 		expect(heap.liveBlocks()).toBe(live);
+	});
+});
+
+describe("ironclad/runtime linking", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const { compile, instantiate } = require("../../../tooling/ironclad/compile");
+
+	const STRINGS = path.join(__dirname, "../../../tooling/ironclad/strings.js");
+	const FILE = path.join(
+		__dirname,
+		"../../fixtures/ironclad-programs/first-code.js"
+	);
+	const FIRST_CODE = fs.readFileSync(FILE, "utf8");
+
+	/**
+	 * @returns {Promise<number>} what the compiled `firstCode("a")` gives
+	 */
+	const run = async () => {
+		const compiled = instantiate(
+			await compile(FIRST_CODE, "first-code.js", FILE)
+		);
+		return /** @type {(text: string) => number} */ (compiled.firstCode)("a");
+	};
+
+	afterEach(() => {
+		jest.restoreAllMocks();
+	});
+
+	it("links only the runtime functions a program reaches", async () => {
+		const { functions } = await compile(FIRST_CODE, "first-code.js", FILE);
+		expect(
+			functions.filter((name) => name.startsWith("ironclad.strings."))
+		).toEqual([
+			"ironclad.strings.stringNew",
+			"ironclad.strings.stringRelease",
+			"ironclad.strings.unitAt",
+			"ironclad.strings.stringCharCodeAt"
+		]);
+		expect(functions.some((name) => name.startsWith("ironclad.maps."))).toBe(
+			false
+		);
+	});
+
+	it("checks a runtime file again once its source changes", async () => {
+		expect(await run()).toBe(97);
+		const readFileSync = fs.readFileSync;
+		const changed = readFileSync(STRINGS, "utf8").replace(
+			"	return unitAt(text, index);\n",
+			"	return unitAt(text, index) + 1;\n"
+		);
+		jest
+			.spyOn(fs, "readFileSync")
+			.mockImplementation((file, options) =>
+				file === STRINGS ? changed : readFileSync(file, options)
+			);
+		expect(await run()).toBe(98);
+		jest.restoreAllMocks();
+		expect(await run()).toBe(97);
 	});
 });
