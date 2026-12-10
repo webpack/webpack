@@ -27,6 +27,7 @@ const checker = program.getTypeChecker();
  * @property {string} type the asserted type, as written
  * @property {boolean} union whether the declared type narrows to the initializer's
  * @property {number} newStart where the statement starts once rewritten
+ * @property {DeclarationCast[]} nested the casts inside its initializer, checked once it stays
  */
 
 /**
@@ -148,7 +149,8 @@ const getDeclarationCast = (sourceFile, statement) => {
 		comment: tag.parent,
 		type: typeNode.getText(sourceFile),
 		union: asserted.isUnion(),
-		newStart: -1
+		newStart: -1,
+		nested: []
 	};
 };
 
@@ -321,17 +323,29 @@ for (const sourceFile of program.getSourceFiles()) {
 	/** @type {DeclarationCast[]} */
 	const casts = [];
 	/**
-	 * @param {ts.Node} node the node to be walked
-	 * @returns {void}
+	 * @param {DeclarationCast[]} list where the casts found go
+	 * @returns {(node: ts.Node) => void} a walker filling it
 	 */
-	const walk = (node) => {
-		const cast =
-			ts.isVariableStatement(node) && getDeclarationCast(sourceFile, node);
-		// A cast nested in a moved one moves on the next run
-		if (cast) casts.push(cast);
-		else ts.forEachChild(node, walk);
+	const walkInto = (list) => {
+		/**
+		 * @param {ts.Node} node the node to be walked
+		 * @returns {void}
+		 */
+		const walk = (node) => {
+			const cast =
+				ts.isVariableStatement(node) && getDeclarationCast(sourceFile, node);
+			if (!cast) {
+				ts.forEachChild(node, walk);
+				return;
+			}
+			list.push(cast);
+			// Moving this one rewrites them from the original text, so they
+			// are checked only if it stays, or on the next run
+			ts.forEachChild(cast.node, walkInto(cast.nested));
+		};
+		return walk;
 	};
-	walk(sourceFile);
+	walkInto(casts)(sourceFile);
 	if (casts.length > 0) byFile.set(sourceFile, casts);
 }
 
@@ -420,6 +434,8 @@ for (;;) {
 		if (kept.size === 0) continue;
 		changed = true;
 		const remaining = casts.filter((cast) => !kept.has(cast));
+		for (const cast of kept) remaining.push(...cast.nested);
+		remaining.sort((a, b) => a.node.pos - b.node.pos);
 		if (remaining.length > 0) byFile.set(sourceFile, remaining);
 		else byFile.delete(sourceFile);
 	}
