@@ -194,4 +194,51 @@ fn static_moved() -> usize {
     limits.len()
 }
 
+struct Bundle {
+    modules: Vec<i32>,
+    size: i32,
+}
+
+impl Bundle {
+    fn add(&mut self, module: i32) {
+        self.modules.push(module);
+    }
+}
+
+fn push_while_iterating() {
+    let mut list = vec![1];
+    for item in &list {
+        list.push(*item);
+    }
+}
+
+fn write_while_iterating() {
+    let mut list = vec![1];
+    for item in &list {
+        list[0] = *item;
+    }
+}
+
+fn field_while_iterating() -> i32 {
+    let mut bundle = Bundle { modules: vec![], size: 0 };
+    for module in &bundle.modules {
+        bundle.size += *module;
+    }
+    bundle.size
+}
+
+fn method_while_iterating() {
+    let mut bundle = Bundle { modules: vec![], size: 0 };
+    for module in &bundle.modules {
+        bundle.add(*module);
+    }
+}
+
+fn assign_while_iterating() {
+    let mut bundle = Bundle { modules: vec![], size: 0 };
+    for module in &bundle.modules {
+        bundle.modules = vec![*module];
+    }
+}
+
 fn main() {}

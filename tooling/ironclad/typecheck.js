@@ -1158,6 +1158,44 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * @param {number} node what a `for…of` iterates
+		 * @returns {string[] | null} the type of each item, or of a map's key and value; `null` when it is not iterable
+		 */
+		const iteratedTypes = (node) => {
+			const callee =
+				site.type(node) === NodeType.CallExpression &&
+				site.fieldCount(Field.arguments, node) === 0
+					? site.field(0, Field.callee, node)
+					: 0;
+			if (
+				callee !== 0 &&
+				site.type(callee) === NodeType.MemberExpression &&
+				!site.flag(Flag.computed, callee)
+			) {
+				const type = typeOf(site.field(0, Field.object, callee)).type;
+				const mapped = mapTypes(type);
+				const element = setElement(type);
+				const method = site.name(site.field(0, Field.property, callee));
+				if (method === "keys" && mapped !== null) return [mapped.key];
+				if (method === "values" && mapped !== null) return [mapped.value];
+				if (method === "entries" && mapped !== null) {
+					return [mapped.key, mapped.value];
+				}
+				return (method === "keys" || method === "values") && element !== null
+					? [element]
+					: null;
+			}
+			const type = typeOf(node).type;
+			const listed = listElement(type);
+			if (listed !== null) return [listed];
+			if (type === "string") return ["string"];
+			const mapped = mapTypes(type);
+			if (mapped !== null) return [mapped.key, mapped.value];
+			const element = setElement(type);
+			return element === null ? null : [element];
+		};
+
+		/**
 		 * @param {number} node a call
 		 * @returns {Typed} what it returns
 		 */
@@ -1567,6 +1605,37 @@ const checkNumbers = (code, filename, facts) => {
 					if (test !== 0) condition(test);
 					const update = site.field(0, Field.update, node);
 					if (update !== 0) typeOf(update);
+					check(site.field(0, Field.body, node));
+					scopes.pop();
+					break;
+				}
+				case NodeType.ForOfStatement: {
+					scopes.push(new Map());
+					const items = iteratedTypes(site.field(0, Field.right, node));
+					const left = site.field(0, Field.left, node);
+					const id =
+						site.type(left) === NodeType.VariableDeclaration &&
+						site.fieldCount(Field.declarations, left) === 1
+							? site.field(0, Field.id, site.field(0, Field.declarations, left))
+							: 0;
+					/** @type {number[]} */
+					const names = [];
+					if (id !== 0 && site.type(id) === NodeType.ArrayPattern) {
+						const count = site.fieldCount(Field.elements, id);
+						for (let i = 0; i < count; i++) {
+							names.push(site.field(i, Field.elements, id));
+						}
+					} else if (id !== 0) {
+						names.push(id);
+					}
+					// One name takes the one item type; `[key, value]` takes a map's pair.
+					for (const [i, name] of names.entries()) {
+						if (name === 0 || site.type(name) !== NodeType.Identifier) continue;
+						const type =
+							items !== null && items.length === names.length ? items[i] : null;
+						scopes[scopes.length - 1].set(site.name(name), type);
+						if (facts) facts.types.set(rangeKey(site, name), type);
+					}
 					check(site.field(0, Field.body, node));
 					scopes.pop();
 					break;

@@ -1225,6 +1225,31 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("refuses what for…of and places without a binding leave out yet, each with where and why", async () => {
+		const fs = require("fs");
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-iteration.js"
+		);
+		const iterates =
+			"`for…of` iterates an array, a string, a `Map` or a `Set`, or a map's `keys()`, `values()` or `entries()`";
+		const names =
+			"`for…of` needs a `const` or `let` naming each item, or `[key, value]` for a map's entries";
+		await expect(
+			compile(fs.readFileSync(file, "utf8"), "refused-iteration.js", file)
+		).rejects.toThrow(
+			[
+				`refused-iteration.js:11:21: ${iterates}`,
+				`refused-iteration.js:21:20: ${iterates}`,
+				`refused-iteration.js:31:7: ${names}`,
+				`refused-iteration.js:41:7: ${names}`,
+				"refused-iteration.js:52:19: ArrayPattern is not supported yet",
+				"refused-iteration.js:60:2: ArrayExpression is not supported yet"
+			].join("\n")
+		);
+	});
+
 	it("refuses what maps and sets leave out yet, each with where and why", async () => {
 		const fs = require("fs");
 		const { compile } = require("../../../tooling/ironclad/compile");
@@ -1384,6 +1409,26 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("narrow", [[0], [-0], [2.5]]),
 				...callsOf("cleared", [["a"], ["xyz"]]),
 				["modifierCount", []]
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on for…of over arrays, strings, maps and sets, with continue, break and return", async () => {
+		expect(
+			await differences("iteration", [
+				...callsOf("sum", [[0], [10], [100]]),
+				...callsOf("points", [
+					[""],
+					["abc"],
+					["a\u00e9\u{1f600}b"],
+					["\ud800x\udc00"]
+				]),
+				...callsOf("firstWord", [[""], ["   "], ["  \u{1f600} x"], ["hi"]]),
+				...callsOf("tables", [[0], [3], [9]]),
+				...callsOf("keywordsBefore", [["if"], ["return"], ["while"]]),
+				...callsOf("lists", [[0], [1], [6]]),
+				...callsOf("chunk", [[0], [10]]),
+				...callsOf("nested", [[0], [5]])
 			])
 		).toEqual([]);
 	});
@@ -2053,7 +2098,7 @@ describe("ironclad/borrow check", () => {
 			__dirname,
 			"../../fixtures/ironclad-borrows/index.js"
 		);
-		// The same 22 errors `rustc main.rs` gives, beside it, in the same order.
+		// The same 26 errors `rustc main.rs` gives, beside it, in the same order.
 		await expect(
 			compile(fs.readFileSync(file, "utf8"), "index.js", file)
 		).rejects.toThrow(
@@ -2079,7 +2124,11 @@ describe("ironclad/borrow check", () => {
 				"index.js:293:24: error[E0382]: use of moved value: `list`",
 				"index.js:302:2: error[E0596]: cannot borrow `counts` as mutable, as it is not declared as mutable",
 				"index.js:311:2: error[E0596]: cannot borrow immutable static item `LIMITS` as mutable",
-				"index.js:318:17: error[E0507]: cannot move out of static item `LIMITS`"
+				"index.js:318:17: error[E0507]: cannot move out of static item `LIMITS`",
+				"index.js:345:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
+				"index.js:354:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
+				"index.js:373:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
+				"index.js:382:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed"
 			].join("\n")
 		);
 	});
@@ -2166,6 +2215,16 @@ describe("ironclad/strings", () => {
 		}
 		return text;
 	};
+
+	it("runs on Node.js: measures each code point as for…of steps over it", () => {
+		const live = heap.liveBlocks();
+		const text = make("a\u{1f600}\ud800x\udc00\ud800");
+		expect(
+			[0, 1, 3, 4, 5, 6].map((index) => strings.stringPointLength(text, index))
+		).toEqual([1, 2, 1, 1, 1, 1]);
+		strings.stringRelease(text);
+		expect(heap.liveBlocks()).toBe(live);
+	});
 
 	it("runs on Node.js as String.prototype does, and frees each string once", () => {
 		const live = heap.liveBlocks();

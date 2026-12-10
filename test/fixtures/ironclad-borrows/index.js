@@ -319,6 +319,69 @@ function staticMoved() {
 	return limits.length;
 }
 
+class Bundle {
+	constructor() {
+		/** @type {i32[]} */
+		this.modules = [];
+		this.size = 0;
+	}
+
+	/**
+	 * @mut this
+	 * @param {i32} module a module
+	 * @returns {void}
+	 */
+	add(module) {
+		this.modules.push(module);
+	}
+}
+
+/**
+ * @returns {void} rejected: E0502, the loop lends the array
+ */
+function pushWhileIterating() {
+	/** @mut */
+	const list = [1];
+	for (const item of list) list.push(item);
+}
+
+/**
+ * @returns {void} rejected: E0502, an item write borrows the whole array
+ */
+function writeWhileIterating() {
+	/** @mut */
+	const list = [1];
+	for (const item of list) list[0] = item;
+}
+
+/**
+ * @returns {i32} accepted: the loop lends `modules`, not `size`
+ */
+function fieldWhileIterating() {
+	/** @mut */
+	const bundle = new Bundle();
+	for (const module of bundle.modules) bundle.size += module;
+	return bundle.size;
+}
+
+/**
+ * @returns {void} rejected: E0502, a `@mut this` method borrows all of `bundle`
+ */
+function methodWhileIterating() {
+	/** @mut */
+	const bundle = new Bundle();
+	for (const module of bundle.modules) bundle.add(module);
+}
+
+/**
+ * @returns {void} rejected: E0506, the field the loop lends is replaced
+ */
+function assignWhileIterating() {
+	/** @mut */
+	const bundle = new Bundle();
+	for (const module of bundle.modules) bundle.modules = [module];
+}
+
 module.exports = {
 	borrowMutAliased,
 	borrowMutTwice,
