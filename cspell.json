@@ -79,6 +79,7 @@
     "cmodule",
     "codecov",
     "codegen",
+    "codemods",
     "CodeRabbit",
     "coderabbitai",
     "codspeed",

@@ -28,15 +28,42 @@
 
   <h1>webpack</h1>
   <p>
-    Webpack is a module bundler. Its main purpose is to bundle JavaScript files for usage in a browser, yet it is also capable of transforming, bundling, or packaging just about any resource or asset.
+    The module bundler for the web platform. Bundle JavaScript, TypeScript, CSS, HTML, WebAssembly and any other asset into optimized output for browsers, Node.js, Deno, Bun or all of them at once.
+  </p>
+  <p>
+    <a href="https://webpack.js.org/guides/getting-started">Get Started</a> ·
+    <a href="https://webpack.js.org/concepts/">Documentation</a> ·
+    <a href="./examples">Examples</a> ·
+    <a href="https://github.com/webpack/webpack/discussions">Discussions</a> ·
+    <a href="https://discord.gg/webpack">Discord</a>
   </p>
 </div>
 
 ## Table of Contents
 
+- [Highlights](#highlights)
 - [Install](#install)
-- [Introduction](#introduction)
-- [Concepts](#concepts)
+- [Quick start](#quick-start)
+- [Notes for AI coding agents](#notes-for-ai-coding-agents)
+- [Features](#features)
+  - [Languages and file types](#languages-and-file-types)
+  - [Module syntax](#module-syntax)
+  - [Optimization](#optimization)
+  - [Output](#output)
+  - [Targets](#targets)
+  - [Development](#development)
+  - [Build analysis](#build-analysis)
+  - [HTML pages](#html-pages)
+  - [Experiments](#experiments)
+- [Examples](#examples)
+- [Replaced by built-in features](#replaced-by-built-in-features)
+- [Ecosystem](#ecosystem)
+  - [Tools](#tools)
+  - [Plugins](#plugins)
+  - [Loaders](#loaders)
+  - [Building blocks](#building-blocks)
+- [Browser Compatibility](#browser-compatibility)
+- [Learn webpack](#learn-webpack)
 - [Contributing](#contributing)
 - [Support](#support)
 - [Current project members](#current-project-members)
@@ -50,233 +77,333 @@
   - [Backers](#backers)
 - [Special Thanks](#special-thanks-to)
 
+## Highlights
+
+- **Every module format**: [ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), [CommonJS](https://wiki.commonjs.org/) and [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD), even mixed in one project.
+- **Batteries included**: TypeScript, CSS, CSS Modules, HTML, JSON, WebAssembly, assets and `.env` files work without a loader.
+- **Production ready by default**: tree shaking, scope hoisting, code splitting, content hashes and built-in minifiers for JavaScript, CSS, HTML and SVG.
+- **Runs everywhere**: targets for browsers, web workers, Node.js, Electron, NW.js, Deno, Bun and a `universal` target for all of them.
+- **Fast rebuilds**: persistent filesystem cache, lazy compilation, hot module replacement and worker threads for heavy work.
+- **Explains your build**: hints for duplicate packages, circular dependencies, unused modules and size limits.
+- **Extensible**: almost every feature is a plugin on the same [plugin interface](https://webpack.js.org/plugins/) you can use.
+
 ## Install
 
-Install with npm:
-
 ```bash
-npm install --save-dev webpack
+npm install --save-dev webpack webpack-cli
+# or
+yarn add --dev webpack webpack-cli
+# or
+pnpm add --save-dev webpack webpack-cli
+# or
+bun add --dev webpack webpack-cli
 ```
 
-Install with yarn:
+webpack runs on Node.js 10.13 or later.
 
-```bash
-yarn add webpack --dev
+## Quick start
+
+Point an entry at an HTML page. webpack follows its `<script>`, `<link>` and `<img>` tags and bundles everything they reference:
+
+```html
+<!-- src/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Hello webpack</title>
+		<link rel="stylesheet" href="./style.css" />
+	</head>
+	<body>
+		<script type="module" src="./main.ts"></script>
+	</body>
+</html>
 ```
 
-## Introduction
+```js
+// webpack.config.js
+const { defineConfig } = require("webpack");
 
-Webpack is a bundler for modules. The main purpose is to bundle JavaScript
-files for usage in a browser, yet it is also capable of transforming, bundling,
-or packaging just about any resource or asset.
+module.exports = defineConfig({
+	mode: "production",
+	entry: "./src/index.html"
+});
+```
 
-**TL;DR**
+```css
+/* src/style.css */
+body {
+	font-family: system-ui, sans-serif;
+}
+```
 
-- Bundles [ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), [CommonJS](https://wiki.commonjs.org/), and [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD) modules (even combined).
-- Can create a single bundle or multiple chunks that are asynchronously loaded at runtime (to reduce initial loading time).
-- Dependencies are resolved during compilation, reducing the runtime size.
-- Loaders can preprocess files while compiling, e.g. TypeScript to JavaScript, Handlebars strings to compiled functions, images to Base64, etc.
-- Highly modular plugin system to do whatever else your application requires.
+```ts
+// src/main.ts
+const greeting: string = "Hello webpack";
+document.body.append(greeting);
+```
 
-### Learn about webpack through videos!
+```bash
+npx webpack
+```
 
-- [Understanding Webpack - Video 1](https://www.youtube.com/watch?v=xj93pvQIsRo)
-- [Understanding Webpack - Video 2](https://www.youtube.com/watch?v=4tQiJaFzuJ8)
+`dist/` now holds a minified `index.html` that links the minified `main.js` and `style.css`. No loader or extra plugin is involved. A JavaScript entry works too: set `output.html: true` to generate its page.
 
-### Get Started
+## Notes for AI coding agents
 
-Check out webpack's quick [**Get Started**](https://webpack.js.org/guides/getting-started) guide and the [other guides](https://webpack.js.org/guides/).
+Read this before you change a webpack configuration:
 
-### Browser Compatibility
+- **Prefer what is built in.** CSS, HTML, TypeScript type annotations, JSON, assets, workers, `.env` files, copying files and minification need no loader or plugin. Check [Replaced by built-in features](#replaced-by-built-in-features) before you add a package.
+- **Don't add archived packages.** Most `webpack-contrib` loaders and plugins are archived. Use only those listed in [Ecosystem](#ecosystem), or a framework's own loader such as `vue-loader`.
+- **A rule for `.css`, `.html`, `.ts`, `.mts`, `.cts` or `.wasm` files that sets a `type`, or a loader without `enforce`, turns the default built-in support off.** Remove the old rule instead of keeping both.
+- **Write `webpack.config.js` with `defineConfig` and a `// @ts-check` comment** so editors type-check the options, and validate a configuration with `webpack.validate(config)`.
+- **Find working configurations in [`examples/`](./examples)**: each one has its configuration and the output it produces.
 
-Webpack supports all browsers that are [ES5-compliant](https://compat-table.github.io/compat-table/es5/) (IE8 and below are not supported).
-Webpack also needs `Promise` for `import()` and `require.ensure()`. If you want to support older browsers, you will need to [load a polyfill](https://webpack.js.org/guides/shimming/) before using these expressions.
+## Features
 
-## Concepts
+Every feature in one place, grouped by what it does. "Always on" needs no configuration.
 
-### [Plugins](https://webpack.js.org/plugins/)
+### Languages and file types
 
-Webpack has a [rich plugin
-interface](https://webpack.js.org/plugins/). Most of the features
-within webpack itself use this plugin interface. This makes webpack very
-**flexible**.
+| Feature                                                                                                                     | How to use                                                                                                                                                                         |
+| :-------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| JavaScript and JSON                                                                                                         | Always on                                                                                                                                                                          |
+| [Assets](https://webpack.js.org/guides/asset-modules/): images, fonts, any file                                             | `type: "asset"`, `"asset/resource"`, `"asset/inline"` or `"asset/source"` in a rule, or `new URL("./file.png", import.meta.url)`                                                   |
+| TypeScript type annotations in `.ts`, `.mts` and `.cts` files (`.tsx` and non-erasable syntax such as `enum` need a loader) | On by default unless a rule for `.ts`, `.mts` or `.cts` files sets a `type`, or a loader without `enforce` (`experiments.typescript`)                                              |
+| [CSS and CSS Modules](https://webpack.js.org/guides/native-css/#whats-built-in)                                             | On by default unless a rule for `.css` files sets a `type`, or a loader without `enforce` (`experiments.css`)                                                                      |
+| [HTML entries and pages](https://webpack.js.org/guides/native-html/#whats-built-in)                                         | On by default unless a rule for `.html` files sets a `type`, or a loader without `enforce` (`experiments.html`)                                                                    |
+| WebAssembly as ES modules                                                                                                   | On by default unless a rule for `.wasm` files sets a `type`, or a loader without `enforce` (`experiments.asyncWebAssembly`); `import source` also needs `experiments.sourceImport` |
+| `.env` files                                                                                                                | `dotenv: true` exposes variables prefixed with `WEBPACK_`; change it with `dotenv.prefix`                                                                                          |
+| `data:` and `file:` URLs in imports                                                                                         | Always on                                                                                                                                                                          |
 
-Webpack generates HTML pages and extracts CSS files itself — stable and on by
-default since 5.109.0, replacing the deprecated `html-webpack-plugin` and
-`mini-css-extract-plugin`. Point an entry at an `.html` file, or set
-`output.html: true` to generate a page for a JavaScript entry (if a rule of your
-own already handles `.html` files, also set `experiments.html: true`; that
-also resolves an ESM import without an extension, such as `./page`, to `page.html`
-before `page.js`). See what that covers for
-[CSS](https://webpack.js.org/guides/native-css/#whats-built-in) and
-[HTML](https://webpack.js.org/guides/native-html/#whats-built-in).
+Preprocessors such as Sass, Less, Stylus and PostCSS keep their [loaders](#loaders).
 
-|                   Name                    |       Status       |    Install Size     | Description                                                                             |
-| :---------------------------------------: | :----------------: | :-----------------: | :-------------------------------------------------------------------------------------- |
-| [compression-webpack-plugin][compression] | ![compression-npm] | ![compression-size] | Prepares compressed versions of assets to serve them with Content-Encoding              |
-|  [html-bundler-webpack-plugin][bundler]   |   ![bundler-npm]   |   ![bundler-size]   | Renders a template (EJS, Handlebars, Pug) with referenced source asset files into HTML. |
-|         [pug-plugin][pug-plugin]          | ![pug-plugin-npm]  | ![pug-plugin-size]  | Renders Pug files to HTML, extracts JS and CSS from sources specified directly in Pug.  |
+### Module syntax
 
-[compression]: https://github.com/webpack-contrib/compression-webpack-plugin
-[compression-npm]: https://img.shields.io/npm/v/compression-webpack-plugin.svg
-[compression-size]: https://packagephobia.com/badge?p=compression-webpack-plugin
-[bundler]: https://github.com/webdiscus/html-bundler-webpack-plugin
-[bundler-npm]: https://img.shields.io/npm/v/html-bundler-webpack-plugin.svg
-[bundler-size]: https://packagephobia.com/badge?p=html-bundler-webpack-plugin
-[pug-plugin]: https://github.com/webdiscus/pug-plugin
-[pug-plugin-npm]: https://img.shields.io/npm/v/pug-plugin.svg
-[pug-plugin-size]: https://packagephobia.com/badge?p=pug-plugin
+| Feature                                                                                                                                                                                                  | How to use                               |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------- |
+| [ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), [CommonJS](https://wiki.commonjs.org/) and [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD), mixed in one project | Always on                                |
+| Top-level `await`                                                                                                                                                                                        | Always on in ES modules                  |
+| `import()` with magic comments: `webpackChunkName`, `webpackPrefetch`, `webpackPreload`, `webpackInline`                                                                                                 | Always on                                |
+| `import.meta.glob("./pages/*.js")`: import every file a pattern matches                                                                                                                                  | Always on                                |
+| `import.meta.env`: `MODE`, `DEV`, `PROD`, `SSR` and `BASE_URL`                                                                                                                                           | Always on                                |
+| `require.context()`                                                                                                                                                                                      | Always on                                |
+| Web workers: `new Worker(new URL("./worker.js", import.meta.url))`                                                                                                                                       | Always on                                |
+| Worklets: `addModule(new URL("./worklet.js", import.meta.url))`                                                                                                                                          | `module.parser.javascript.worklet: true` |
+| Compile-time constants and globals                                                                                                                                                                       | `DefinePlugin`, `ProvidePlugin`          |
 
-### [Loaders](https://webpack.js.org/loaders/)
+### Optimization
 
-Webpack enables the use of loaders to preprocess files. This allows you to bundle
-**any static resource** way beyond JavaScript. You can easily [write your own
-loaders](https://webpack.js.org/api/loaders/) using Node.js.
+| Feature                                                                                                           | How to use                                                                                                                                                         |
+| :---------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Code splitting](https://webpack.js.org/guides/code-splitting/) by entry, by `import()` or by shared dependencies | `import()` and `optimization.splitChunks`                                                                                                                          |
+| [Tree shaking](https://webpack.js.org/guides/tree-shaking/) across ES modules and pure CommonJS modules           | On in `production` mode, guided by `sideEffects` in `package.json`                                                                                                 |
+| Scope hoisting: concatenate modules into one scope                                                                | On in `production` mode (`optimization.concatenateModules`)                                                                                                        |
+| [Long-term caching](https://webpack.js.org/guides/caching/): deterministic ids and content hashes                 | `[contenthash]` in file names                                                                                                                                      |
+| Minification of JavaScript, CSS, HTML, SVG, XML and JSON                                                          | `optimization.minimize`, on in `production` mode; SVG, XML and JSON also need `optimization.minimizeOptions.xml: {}` and `optimization.minimizeOptions.json: true` |
+| Inline chunks into HTML                                                                                           | `output.html.inline` or a `webpackInline` magic comment                                                                                                            |
+| `prefetch` and `preload` resource hints                                                                           | `webpackPrefetch` and `webpackPreload` magic comments                                                                                                              |
 
-Loaders are activated by using `loadername!` prefixes in `require()` statements,
-or are automatically applied via regex from your webpack configuration.
+CSS and HTML are minified only when webpack handles them without a loader. The CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each minifier with `optimization.minimizeOptions`.
 
-JavaScript, JSON and [assets](https://webpack.js.org/guides/asset-modules/) need no
-loader, and [CSS](https://webpack.js.org/guides/native-css/#whats-built-in) and
-[HTML](https://webpack.js.org/guides/native-html/#whats-built-in) have built-in
-support, so `css-loader`, `style-loader` and `html-loader` are no longer needed —
-but preprocessors and template engines keep their loaders.
+### Output
 
-#### JSON
+| Feature                                                                                                       | How to use                                                                     |
+| :------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------- |
+| HTML pages with injected chunks                                                                               | An `.html` entry, or `output.html` ([details](#html-pages))                    |
+| Libraries as ES modules, CommonJS, UMD, AMD, SystemJS and more                                                | [`output.library`](https://webpack.js.org/configuration/output/#outputlibrary) |
+| [Module Federation](https://webpack.js.org/concepts/module-federation/): share code between builds at runtime | `ModuleFederationPlugin`                                                       |
+| Server-side rendering with collected CSS                                                                      | `SSRManifestPlugin`                                                            |
+| Copy static files                                                                                             | `output.copy`                                                                  |
+| Clean the output directory                                                                                    | `output.clean: true`                                                           |
+| A manifest of emitted assets                                                                                  | `ManifestPlugin`                                                               |
+| Externals for installed packages                                                                              | `externalsPresets.nodeModules`                                                 |
 
-|                                                                                       Name                                                                                       |   Status    | Install Size |           Description            |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------: | :----------: | :------------------------------: |
-| <a href="https://github.com/awnist/cson-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/coffeescript/coffeescript-original.svg"></a> | ![cson-npm] | ![cson-size] | Loads and transpiles a CSON file |
+### Targets
 
-[cson-npm]: https://img.shields.io/npm/v/cson-loader.svg
-[cson-size]: https://packagephobia.com/badge?p=cson-loader
+| Target                                       | Output                                                                 |
+| :------------------------------------------- | :--------------------------------------------------------------------- |
+| `web`, `webworker`, `browserslist`           | Browser bundles, classic scripts or ES modules                         |
+| `node`, `async-node`                         | Node.js bundles; Node.js built-ins stay external                       |
+| `electron-main`, `electron-renderer`, `nwjs` | Desktop app bundles                                                    |
+| `deno`, `deno2`, …                           | ES modules with `node:` built-ins                                      |
+| `bun`, `bun1`, …                             | ES modules with `bun:*` and Node.js built-ins                          |
+| `universal`                                  | One ES module build for browsers, workers, Node.js, Electron and NW.js |
 
-#### Transpiling
+### Development
 
-|                                                                                                                             Name                                                                                                                             |    Status     |  Install Size  | Description                                                                                       |
-| :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------: | :------------: | :------------------------------------------------------------------------------------------------ |
-|                                   <a href="https://github.com/babel/babel-loader"><img width="48" height="48" title="babel-loader" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/babel/babel-original.svg"></a>                                    | ![babel-npm]  | ![babel-size]  | Loads ES2015+ code and transpiles to ES5 using <a href="https://github.com/babel/babel">Babel</a> |
-| <a href="https://github.com/TypeStrong/ts-loader"><img width="48" height="48" src="https://raw.githubusercontent.com/microsoft/TypeScript-Website/f407e1ae19e5e990d9901ac8064a32a8cc60edf0/packages/typescriptlang-org/static/branding/ts-logo-128.svg"></a> |  ![type-npm]  |  ![type-size]  | Loads TypeScript like JavaScript                                                                  |
-|                                 <a href="https://github.com/webpack-contrib/coffee-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/coffeescript/coffeescript-original.svg"></a>                                  | ![coffee-npm] | ![coffee-size] | Loads CoffeeScript like JavaScript                                                                |
+| Feature                                                                                                                                                | How to use                                                                           |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| [Hot module replacement](https://webpack.js.org/guides/hot-module-replacement/) for JavaScript, CSS and HTML; an HTML update patches the page in place | [webpack-dev-server](https://github.com/webpack/webpack-dev-server) with `hot: true` |
+| [Persistent caching](https://webpack.js.org/configuration/cache/) across runs                                                                          | `cache: { type: "filesystem" }`                                                      |
+| [Lazy compilation](https://webpack.js.org/configuration/experiments/#experimentslazycompilation) of entries and `import()` targets                     | `experiments.lazyCompilation`                                                        |
+| [Source maps](https://webpack.js.org/configuration/devtool/) through every built-in transform, minifiers included                                      | `devtool`                                                                            |
+| Build progress in the terminal                                                                                                                         | `infrastructureLogging.progress`                                                     |
+| Typed configuration                                                                                                                                    | `defineConfig` in `webpack.config.js`                                                |
+| `tsconfig.json` paths                                                                                                                                  | `resolve.tsconfig`                                                                   |
 
-[babel-npm]: https://img.shields.io/npm/v/babel-loader.svg
-[babel-size]: https://packagephobia.com/badge?p=babel-loader
-[coffee-npm]: https://img.shields.io/npm/v/coffee-loader.svg
-[coffee-size]: https://packagephobia.com/badge?p=coffee-loader
-[type-npm]: https://img.shields.io/npm/v/ts-loader.svg
-[type-size]: https://packagephobia.com/badge?p=ts-loader
+### Build analysis
 
-#### Templating
+| Feature                                                                                                                                                  | How to use                                                                                |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
+| Asset and entrypoint size limits                                                                                                                         | `performance.hints`, on in `production` mode                                              |
+| Hints for duplicate packages, circular dependencies, unused modules, large modules, missing `sideEffects`, scope hoisting bailouts, source maps and more | `performance.all: true`, with `performance.hints` on                                      |
+| Detailed build statistics                                                                                                                                | `stats` and [webpack-bundle-analyzer](https://github.com/webpack/webpack-bundle-analyzer) |
 
-|                                                                                         Name                                                                                         |     Status      |   Install Size   | Description                                                                             |
-| :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-------------: | :--------------: | :-------------------------------------------------------------------------------------- |
-|      <a href="https://github.com/webdiscus/pug-loader"><img width="48" height="48" src="https://cdn.rawgit.com/pugjs/pug-logo/master/SVG/pug-final-logo-_-colour-128.svg"></a>       |   ![pug-npm]    |   ![pug-size]    | Compiles Pug to a function or HTML string, useful for use with Vue, React, Angular      |
-|    <a href="https://github.com/peerigon/markdown-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/markdown/markdown-original.svg"></a>    |    ![md-npm]    |    ![md-size]    | Compiles Markdown to HTML                                                               |
-|                      <a href="https://github.com/posthtml/posthtml-loader"><img width="48" height="48" src="https://posthtml.github.io/posthtml/logo.svg"></a>                       | ![posthtml-npm] | ![posthtml-size] | Loads and transforms a HTML file using [PostHTML](https://github.com/posthtml/posthtml) |
-| <a href="https://github.com/pcardune/handlebars-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/handlebars/handlebars-original.svg"></a> |   ![hbs-npm]    |   ![hbs-size]    | Compiles Handlebars to HTML                                                             |
+### HTML pages
 
-[pug-npm]: https://img.shields.io/npm/v/@webdiscus/pug-loader.svg
-[pug-size]: https://packagephobia.com/badge?p=@webdiscus/pug-loader
-[md-npm]: https://img.shields.io/npm/v/markdown-loader.svg
-[md-size]: https://packagephobia.com/badge?p=markdown-loader
-[posthtml-npm]: https://img.shields.io/npm/v/posthtml-loader.svg
-[posthtml-size]: https://packagephobia.com/badge?p=posthtml-loader
-[hbs-npm]: https://img.shields.io/npm/v/handlebars-loader.svg
-[hbs-size]: https://packagephobia.com/badge?p=handlebars-loader
+webpack generates HTML pages itself, replacing `html-webpack-plugin` and `mini-css-extract-plugin`:
 
-#### Styling
+```js
+module.exports = {
+	entry: "./src/index.js",
+	output: {
+		html: {
+			title: "My app",
+			favicon: "./src/favicon.png",
+			csp: true
+		}
+	}
+};
+```
 
-|                                                                                      Name                                                                                       |     Status     |  Install Size   | Description                                                              |
-| :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------: | :-------------: | :----------------------------------------------------------------------- |
-| <a href="https://github.com/webpack-contrib/less-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/less/less-plain-wordmark.svg"></a> |  ![less-npm]   |  ![less-size]   | Loads and compiles a LESS file                                           |
-|    <a href="https://github.com/webpack-contrib/sass-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg"></a>    |  ![sass-npm]   |  ![sass-size]   | Loads and compiles a Sass/SCSS file                                      |
-|      <a href="https://github.com/shama/stylus-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/stylus/stylus-original.svg"></a>      | ![stylus-npm]  | ![stylus-size]  | Loads and compiles a Stylus file                                         |
-|   <a href="https://github.com/postcss/postcss-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postcss/postcss-original.svg"></a>    | ![postcss-npm] | ![postcss-size] | Loads and transforms a CSS/SSS file using [PostCSS](https://postcss.org) |
+- `output.html` generates one page per entry and injects its JavaScript and CSS chunks, `dependOn` chunks included.
+- `title`, `meta`, `base`, `favicon` and `manifest` fill the `<head>`, with hashed icons and a web app manifest.
+- `csp` adds a Content-Security-Policy `<meta>` with hashes of the inline content and an optional nonce.
+- `integrity` adds Subresource Integrity hashes to the injected `<script>` and `<link>` tags.
+- `inject` and `inline` choose where chunk tags go and which chunks go inline.
+- Scripts, styles, images, `srcset`, `<iframe srcdoc>`, linked pages and manifest icons in the HTML are resolved and bundled.
+- `<style module>` and linked CSS Modules scope the page's `class` and `id` names.
+- The `injectTags`, `transformTags`, `transformHtml` and `htmlEmitted` hooks of `webpack.html.HtmlModulesPlugin` let plugins change a page.
 
-[less-npm]: https://img.shields.io/npm/v/less-loader.svg
-[less-size]: https://packagephobia.com/badge?p=less-loader
-[sass-npm]: https://img.shields.io/npm/v/sass-loader.svg
-[sass-size]: https://packagephobia.com/badge?p=sass-loader
-[stylus-npm]: https://img.shields.io/npm/v/stylus-loader.svg
-[stylus-size]: https://packagephobia.com/badge?p=stylus-loader
-[postcss-npm]: https://img.shields.io/npm/v/postcss-loader.svg
-[postcss-size]: https://packagephobia.com/badge?p=postcss-loader
+If a rule of your own already handles `.html` files, also set `experiments.html: true`; that also resolves an ESM import without an extension, such as `./page`, to `page.html` before `page.js`.
 
-#### Frameworks
+### Experiments
 
-|                                                                                                    Name                                                                                                     |     Status     |  Install Size   | Description                                                                                            |
-| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------: | :-------------: | :----------------------------------------------------------------------------------------------------- |
-|                      <a href="https://github.com/vuejs/vue-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg"></a>                       |   ![vue-npm]   |   ![vue-size]   | Loads and compiles Vue Components                                                                      |
-| <a href="https://github.com/webpack-contrib/polymer-webpack-loader"><img width="48" height="48" src="https://raw.githubusercontent.com/Polymer/polymer-project.org/master/app/images/logos/p-logo.svg"></a> | ![polymer-npm] | ![polymer-size] | Process HTML & CSS with preprocessor of choice and `require()` Web Components like first-class modules |
-|         <a href="https://github.com/TheLarkInn/angular2-template-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg"></a>         | ![angular-npm] | ![angular-size] | Loads and compiles Angular 2 Components                                                                |
-|                                     <a href="https://github.com/riot/webpack-loader"><img width="48" height="48" src="https://riot.js.org/img/logo/riot-logo.svg"></a>                                      |  ![riot-npm]   |  ![riot-size]   | Riot official webpack loader                                                                           |
-|                  <a href="https://github.com/sveltejs/svelte-loader"><img width="48" height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg"></a>                   | ![svelte-npm]  | ![svelte-size]  | Official Svelte loader                                                                                 |
+Opt-in features under [`experiments`](https://webpack.js.org/configuration/experiments/). Their options may change in a minor release.
 
-[vue-npm]: https://img.shields.io/npm/v/vue-loader.svg
-[vue-size]: https://packagephobia.com/badge?p=vue-loader
-[polymer-npm]: https://img.shields.io/npm/v/polymer-webpack-loader.svg
-[polymer-size]: https://packagephobia.com/badge?p=polymer-webpack-loader
-[angular-npm]: https://img.shields.io/npm/v/angular2-template-loader.svg
-[angular-size]: https://packagephobia.com/badge?p=angular2-template-loader
-[riot-npm]: https://img.shields.io/npm/v/riot-tag-loader.svg
-[riot-size]: https://packagephobia.com/badge?p=riot-tag-loader
-[svelte-npm]: https://img.shields.io/npm/v/svelte-loader.svg
-[svelte-size]: https://packagephobia.com/badge?p=svelte-loader
+| Option                        | What it does                                                                                                         |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------------- |
+| `experiments.threads`         | Runs CPU-heavy plugin work, such as minification, and loader chains of rules with `threads: true` on worker threads. |
+| `experiments.deferImport`     | Supports the TC39 [`import defer`](https://github.com/tc39/proposal-defer-import-eval) proposal.                     |
+| `experiments.sourceImport`    | Supports the TC39 [`import source`](https://github.com/tc39/proposal-source-phase-imports) proposal.                 |
+| `experiments.buildHttp`       | Bundles `http(s):` imports with a lockfile and a content cache.                                                      |
+| `experiments.cacheUnaffected` | Caches unchanged modules in memory between rebuilds.                                                                 |
+| `experiments.lazyCompilation` | Compiles entries and `import()` targets on first use.                                                                |
+| `experiments.futureDefaults`  | Applies the defaults of the next major release.                                                                      |
 
-### Performance
+## Examples
 
-Webpack uses async I/O and has multiple caching levels. This makes webpack fast
-and incredibly **fast** on incremental compilations.
+The [`examples`](./examples) directory holds more than 90 runnable examples, each with its configuration and generated output. A few to start with:
 
-### Module Formats
+- [HTML](./examples/html), [HTML template](./examples/html-template) and [many pages](./examples/many-pages)
+- [CSS](./examples/css) and [TypeScript](./examples/typescript)
+- [Code splitting](./examples/code-splitting), [scope hoisting](./examples/scope-hoisting) and [side effects](./examples/side-effects)
+- [Module Federation](./examples/module-federation), [server-side rendering](./examples/ssr) and [universal target](./examples/universal)
+- [Persistent caching](./examples/persistent-caching), [lazy compilation](./examples/lazy-compilation) and [hot module replacement](./examples/hot-module-replacement)
+- [WebAssembly](./examples/wasm-simple), [workers](./examples/worker) and [`.env` files](./examples/dotenv)
 
-Webpack supports ES2015+, CommonJS and AMD modules **out of the box**. It performs clever static
-analysis on the AST of your code. It even has an evaluation engine to evaluate
-simple expressions. This allows you to **support most existing libraries** out of the box.
+## Replaced by built-in features
 
-### [Code Splitting](https://webpack.js.org/guides/code-splitting/)
+webpack now does what these packages did. Don't add them to a new project, and remove them when you upgrade:
 
-Webpack allows you to split your codebase into multiple chunks. Chunks are
-loaded asynchronously at runtime. This reduces the initial loading time.
+| Package                                                                                                                   | Use instead                                                                                                    |
+| :------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------- |
+| `css-loader`, `style-loader`, `mini-css-extract-plugin`                                                                   | Built-in CSS (`experiments.css`)                                                                               |
+| `html-loader`, `html-webpack-plugin`                                                                                      | Built-in HTML: an `.html` entry or `output.html`                                                               |
+| `ts-loader` for type annotations only                                                                                     | Built-in TypeScript (`experiments.typescript`)                                                                 |
+| `file-loader`, `url-loader`, `raw-loader`                                                                                 | Asset modules: `type: "asset/resource"`, `"asset/inline"` or `"asset/source"`                                  |
+| `json-loader`                                                                                                             | Built-in JSON                                                                                                  |
+| `worker-loader`                                                                                                           | `new Worker(new URL("./worker.js", import.meta.url))`                                                          |
+| `terser-webpack-plugin`, `css-minimizer-webpack-plugin`, `html-minimizer-webpack-plugin`, `json-minimizer-webpack-plugin` | Built-in minifiers: `optimization.minimize` and `optimization.minimizeOptions`                                 |
+| `copy-webpack-plugin`                                                                                                     | `output.copy`                                                                                                  |
+| `thread-loader`                                                                                                           | `experiments.threads` and `threads: true` in a rule                                                            |
+| `source-map-loader`                                                                                                       | `extractSourceMap: true` in a rule                                                                             |
+| `dotenv-webpack`                                                                                                          | `dotenv: true`, which exposes only variables prefixed with `WEBPACK_`; set `dotenv.prefix` to keep other names |
+| `tsconfig-paths-webpack-plugin`                                                                                           | `resolve.tsconfig`                                                                                             |
+| `webpack-node-externals`                                                                                                  | `externalsPresets.nodeModules`                                                                                 |
+| `stylelint-webpack-plugin`                                                                                                | [`diagnostics-webpack-plugin`](https://github.com/webpack/diagnostics-webpack-plugin)                          |
 
-### [Optimizations](https://webpack.js.org/guides/production-build/)
+## Ecosystem
 
-Webpack can do many optimizations to **reduce the output size of your
-JavaScript** by deduplicating frequently used modules, minifying, and giving
-you full control of what is loaded initially and what is loaded at runtime
-through code splitting. It can also make your code chunks **cache
-friendly** by using hashes.
+These packages are maintained by the webpack team in the [webpack organization](https://github.com/webpack). Other `webpack-contrib` packages are archived; use the [built-in features](#replaced-by-built-in-features) instead.
 
-### Developer Tools
+### Tools
 
-If you're working on webpack itself, or building advanced plugins or integrations, the tools below can help you explore internal mechanics, debug plugin life-cycles, and build custom tooling.
+| Package                                                                       | Description                                                    |
+| :---------------------------------------------------------------------------- | :------------------------------------------------------------- |
+| [webpack-cli](https://github.com/webpack/webpack-cli)                         | Command line interface: `webpack build`, `webpack serve`, …    |
+| [webpack-dev-server](https://github.com/webpack/webpack-dev-server)           | Development server with live reload and hot module replacement |
+| [webpack-dev-middleware](https://github.com/webpack/webpack-dev-middleware)   | Serves a build from memory in your own Node.js server          |
+| [webpack-bundle-analyzer](https://github.com/webpack/webpack-bundle-analyzer) | Interactive map of what is in each bundle                      |
+| [codemods](https://github.com/webpack/codemods)                               | Scripts that migrate configurations and code                   |
 
-#### Instrumentation
+### Plugins
 
-| Name                                                      | Status                | Description                                                                                                                       |
-| --------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [tapable-tracer](https://github.com/ertgl/tapable-tracer) | ![tapable-tracer-npm] | Traces tapable hook execution in real-time and collects structured stack frames. Can export to UML for generating visualizations. |
+| Package                                                                             | Description                                                                |
+| :---------------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
+| [diagnostics-webpack-plugin](https://github.com/webpack/diagnostics-webpack-plugin) | Reports ESLint, Stylelint, Oxc, TypeScript, Biome and other linter results |
 
-[tapable-tracer-npm]: https://img.shields.io/npm/v/tapable-tracer.svg
+### Loaders
+
+Use a loader only for a language webpack doesn't read itself. Apply it with `module.rules`; you can also [write your own](https://webpack.js.org/api/loaders/).
+
+| Package                                                     | Description                                        |
+| :---------------------------------------------------------- | :------------------------------------------------- |
+| [sass-loader](https://github.com/webpack/sass-loader)       | Compiles Sass and SCSS to CSS                      |
+| [less-loader](https://github.com/webpack/less-loader)       | Compiles Less to CSS                               |
+| [stylus-loader](https://github.com/webpack/stylus-loader)   | Compiles Stylus to CSS                             |
+| [postcss-loader](https://github.com/webpack/postcss-loader) | Transforms CSS with [PostCSS](https://postcss.org) |
+| [coffee-loader](https://github.com/webpack/coffee-loader)   | Compiles CoffeeScript to JavaScript                |
+
+Set the rule's `type` so the built-in CSS pipeline bundles, scopes and minifies what the loader returns:
+
+```js
+module.exports = {
+	module: {
+		rules: [{ test: /\.scss$/i, use: ["sass-loader"], type: "css/auto" }]
+	}
+};
+```
+
+### Building blocks
+
+Libraries webpack is built on, for plugin and tool authors:
+
+| Package                                                         | Description                                |
+| :-------------------------------------------------------------- | :----------------------------------------- |
+| [tapable](https://github.com/webpack/tapable)                   | The hook system behind every plugin        |
+| [enhanced-resolve](https://github.com/webpack/enhanced-resolve) | Module resolution                          |
+| [webpack-sources](https://github.com/webpack/webpack-sources)   | Source code and source map handling        |
+| [watchpack](https://github.com/webpack/watchpack)               | File and directory watching                |
+| [schema-utils](https://github.com/webpack/schema-utils)         | Options validation for plugins and loaders |
+
+## Browser Compatibility
+
+webpack supports all browsers that are [ES5-compliant](https://compat-table.github.io/compat-table/es5/) (IE8 and below are not supported).
+webpack also needs `Promise` for `import()` and `require.ensure()`. If you want to support older browsers, you will need to [load a polyfill](https://webpack.js.org/guides/shimming/) before using these expressions.
+
+## Learn webpack
+
+- [Getting Started](https://webpack.js.org/guides/getting-started) and the other [guides](https://webpack.js.org/guides/)
+- [Concepts](https://webpack.js.org/concepts/): a high-level overview for beginners
+- [Configuration reference](https://webpack.js.org/configuration/)
+- Videos: [Understanding Webpack - Video 1](https://www.youtube.com/watch?v=xj93pvQIsRo) and [Video 2](https://www.youtube.com/watch?v=4tQiJaFzuJ8)
 
 ## Contributing
 
-**We want contributing to webpack to be fun, enjoyable, and educational for anyone, and everyone.** We have a [vibrant ecosystem](https://medium.com/webpack/contributors-guide/home) that spans beyond this single repo. We welcome you to check out any of the repositories in [our organization](https://github.com/webpack) or [webpack-contrib organization](https://github.com/webpack-contrib) which houses all of our loaders and plugins.
+**We want contributing to webpack to be fun, enjoyable, and educational for anyone, and everyone.** We welcome you to check out any of the repositories in [our organization](https://github.com/webpack) or the [webpack-contrib organization](https://github.com/webpack-contrib), which houses our loaders and plugins.
 
-Contributions go far beyond pull requests and commits. Although we love giving you the opportunity to put your stamp on webpack, we also are thrilled to receive a variety of other contributions including:
+Contributions go far beyond pull requests and commits. We are also thrilled to receive:
 
-- [Documentation](https://github.com/webpack/webpack.js.org) updates, enhancements, designs, or bugfixes
+- [Documentation](https://github.com/webpack/webpack.js.org) updates, enhancements, designs, or bug fixes
 - Spelling or grammar fixes
 - README.md corrections or redesigns
-- Adding unit, or functional tests
-- Triaging GitHub issues -- especially determining whether an issue still persists or is reproducible.
-- [Searching #webpack on twitter](https://twitter.com/search?q=webpack) and helping someone else who needs help
-- Teaching others how to contribute to one of the many webpack's repos!
-- [Blogging, speaking about, or creating tutorials](https://github.com/webpack-contrib/awesome-webpack) about one of webpack's many features.
-- Helping others in our webpack [gitter channel](https://gitter.im/webpack/webpack).
-- [The Contributor's Guide to webpack](https://medium.com/webpack/contributors-guide/home)
+- Unit or integration tests
+- Triage of GitHub issues, especially checking whether an issue still reproduces
+- Answers for other users in [GitHub Discussions](https://github.com/webpack/webpack/discussions) and on [Discord](https://discord.gg/webpack)
+- [Blog posts, talks or tutorials](https://github.com/webpack-contrib/awesome-webpack) about one of webpack's many features
 
-To get started have a look at our [documentation on contributing](https://github.com/webpack/webpack/blob/main/CONTRIBUTING.md).
+To get started, read our [contributing guide](./CONTRIBUTING.md) and [testing guide](./TESTING_DOCS.md).
 
 For when your change reaches npm, see [RELEASE_SCHEDULE.md](./RELEASE_SCHEDULE.md) — patch releases go out as soon as possible, minor releases every 4 weeks on Thursday.
 
@@ -288,9 +415,8 @@ If you create a loader or plugin, we would <3 for you to open source it, and put
 
 We consider webpack to be a low-level tool used not only individually but also layered beneath other awesome tools. Because of its flexibility, webpack isn't always the _easiest_ entry-level solution, however we do believe it is the most powerful. That said, we're always looking for ways to improve and simplify the tool without compromising functionality. If you have any ideas on ways to accomplish this, we're all ears!
 
-If you're just getting started, take a look at [our new docs and concepts page](https://webpack.js.org/concepts/). This has a high level overview that is great for beginners!!
-
-If you have discovered a 🐜 or have a feature suggestion, feel free to create an issue on GitHub.
+- Questions: [GitHub Discussions](https://github.com/webpack/webpack/discussions) or [Discord](https://discord.gg/webpack)
+- Bugs and feature requests: [GitHub issues](https://github.com/webpack/webpack/issues)
 
 ## Current project members
 
