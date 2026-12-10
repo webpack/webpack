@@ -13,8 +13,6 @@ module.exports = {
 		expect(code).toContain('return[x+="foo",y="a",x,y]');
 		expect(code).toContain("return new(yield make())");
 		expect(code).toContain("expect(new(make())(1).v)");
-		expect(code).toContain(
-			'expect(function(){log.push("tail")}()).toBe(void 0)'
-		);
+		expect(code).toContain('expect(void log.push("tail")).toBe(void 0)');
 	}
 };

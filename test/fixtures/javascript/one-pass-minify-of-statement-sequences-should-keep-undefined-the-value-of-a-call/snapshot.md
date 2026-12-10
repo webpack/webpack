@@ -62,5 +62,5 @@ Program[0,133] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var l=[];console.log(function(){l.push(1)}(),function(){l.push(2)}(),l.length)}();
+!function(){var l=[];console.log(void l.push(1),void l.push(2),l.length)}();
 ```
