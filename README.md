@@ -193,18 +193,17 @@ Preprocessors such as Sass, Less, Stylus and PostCSS keep their [loaders](#loade
 
 ### Optimization
 
-| Feature                                                                                                           | How to use                                                                                                            |
-| :---------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
-| [Code splitting](https://webpack.js.org/guides/code-splitting/) by entry, by `import()` or by shared dependencies | `import()` and `optimization.splitChunks`                                                                             |
-| [Tree shaking](https://webpack.js.org/guides/tree-shaking/) across ES modules and pure CommonJS modules           | On in `production` mode, guided by `sideEffects` in `package.json`                                                    |
-| Scope hoisting: concatenate modules into one scope                                                                | On in `production` mode (`optimization.concatenateModules`)                                                           |
-| [Long-term caching](https://webpack.js.org/guides/caching/): deterministic ids and content hashes                 | `[contenthash]` in file names                                                                                         |
-| Minification of JavaScript, and of the CSS and HTML webpack handles without a loader                              | `optimization.minimize`, on in `production` mode                                                                      |
-| Minification of SVG, XML and JSON                                                                                 | `optimization.minimizeOptions.xml: {}` and `optimization.minimizeOptions.json: true`, with `optimization.minimize` on |
-| Inline chunks into HTML                                                                                           | `output.html.inline` or a `webpackInline` magic comment                                                               |
-| `prefetch` and `preload` resource hints                                                                           | `webpackPrefetch` and `webpackPreload` magic comments                                                                 |
+| Feature                                                                                                           | How to use                                                                                                                                                         |
+| :---------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Code splitting](https://webpack.js.org/guides/code-splitting/) by entry, by `import()` or by shared dependencies | `import()` and `optimization.splitChunks`                                                                                                                          |
+| [Tree shaking](https://webpack.js.org/guides/tree-shaking/) across ES modules and pure CommonJS modules           | On in `production` mode, guided by `sideEffects` in `package.json`                                                                                                 |
+| Scope hoisting: concatenate modules into one scope                                                                | On in `production` mode (`optimization.concatenateModules`)                                                                                                        |
+| [Long-term caching](https://webpack.js.org/guides/caching/): deterministic ids and content hashes                 | `[contenthash]` in file names                                                                                                                                      |
+| Minification of JavaScript, CSS, HTML, SVG, XML and JSON                                                          | `optimization.minimize`, on in `production` mode; SVG, XML and JSON also need `optimization.minimizeOptions.xml: {}` and `optimization.minimizeOptions.json: true` |
+| Inline chunks into HTML                                                                                           | `output.html.inline` or a `webpackInline` magic comment                                                                                                            |
+| `prefetch` and `preload` resource hints                                                                           | `webpackPrefetch` and `webpackPreload` magic comments                                                                                                              |
 
-The CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each minifier with `optimization.minimizeOptions`.
+CSS and HTML are minified only when webpack handles them without a loader. The CSS, HTML and SVG minifiers only apply changes that keep the document equivalent. Configure or turn off each minifier with `optimization.minimizeOptions`.
 
 ### Output
 
