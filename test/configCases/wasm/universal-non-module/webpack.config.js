@@ -40,5 +40,17 @@ module.exports = [
 		name: "polyfill",
 		entry: "./index.js",
 		output: { ...common.output, importMetaName: "global.wasmImportMeta" }
+	},
+	{
+		...common,
+		name: "module-filename",
+		entry: "./index.js",
+		output: { ...common.output, filename: "[name].mjs" }
+	},
+	{
+		...common,
+		name: "script-type-module",
+		entry: "./index.js",
+		output: { ...common.output, scriptType: "module" }
 	}
 ];

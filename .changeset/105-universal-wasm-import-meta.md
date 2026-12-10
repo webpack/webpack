@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Report a build error when universal WebAssembly loading would emit `import.meta.url` into output that cannot parse it.
+Error for universal wasm loading in classic workers, warn for other scripts.
