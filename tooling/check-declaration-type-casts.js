@@ -245,15 +245,14 @@ const blame = (rewrittenChecker, file, position, byStart) => {
 };
 
 /**
- * Prints the types a moved cast can reach beyond its own function: the return
- * type of every function around it, the members of every class around it and,
- * for one at the top level, what the module exports.
+ * Prints the types a file hands to others: what it exports, every function's
+ * return type and every class's members, unexported ones too, since a moved
+ * cast can retype any of them and another file can reach each one.
  * @param {ts.TypeChecker} typeChecker the checker of the file's program
  * @param {ts.SourceFile & { symbol?: ts.Symbol }} file the module, with the symbol TypeScript binds a CommonJS one to
- * @param {number[]} starts where the moved statements start in this file
- * @returns {string} those types, in a fixed order
+ * @returns {string} those types, in source order
  */
-const reachableTypes = (typeChecker, file, starts) => {
+const reachableTypes = (typeChecker, file) => {
 	/** @type {string[]} */
 	const lines = [];
 	/**
@@ -274,32 +273,8 @@ const reachableTypes = (typeChecker, file, starts) => {
 			);
 		}
 	};
-	for (const start of starts) {
-		/** @type {ts.Node} */
-		let node = file;
-		/** @type {ts.Node[]} */
-		const ancestors = [];
-		for (;;) {
-			const child = ts.forEachChild(node, (child) =>
-				child.getStart(file) <= start && start < child.end ? child : undefined
-			);
-			if (!child) break;
-			ancestors.push(child);
-			node = child;
-		}
-		let topLevel = true;
-		for (const ancestor of ancestors) {
-			if (ts.isFunctionLike(ancestor)) {
-				topLevel = false;
-				const signature = typeChecker.getSignatureFromDeclaration(ancestor);
-				if (signature) lines.push(`() => ${print(signature.getReturnType())}`);
-			} else if (ts.isClassLike(ancestor)) {
-				topLevel = false;
-				printMembers("class", typeChecker.getTypeAtLocation(ancestor));
-			}
-		}
-		const moduleSymbol = file.symbol;
-		if (!topLevel || !moduleSymbol || !moduleSymbol.exports) continue;
+	const moduleSymbol = file.symbol;
+	if (moduleSymbol && moduleSymbol.exports) {
 		// `exports` holds `export=` too, which `getExportsOfModule` leaves out
 		for (const symbol of moduleSymbol.exports.values()) {
 			const type = typeChecker.getTypeOfSymbolAtLocation(symbol, file);
@@ -307,6 +282,20 @@ const reachableTypes = (typeChecker, file, starts) => {
 			printMembers(symbol.name, type);
 		}
 	}
+	/**
+	 * @param {ts.Node} node the node to be walked
+	 * @returns {void}
+	 */
+	const walk = (node) => {
+		if (ts.isFunctionLike(node)) {
+			const signature = typeChecker.getSignatureFromDeclaration(node);
+			if (signature) lines.push(`() => ${print(signature.getReturnType())}`);
+		} else if (ts.isClassLike(node)) {
+			printMembers("class", typeChecker.getTypeAtLocation(node));
+		}
+		ts.forEachChild(node, walk);
+	};
+	walk(file);
 	return lines.join("\n");
 };
 
@@ -399,19 +388,10 @@ for (;;) {
 			rewrittenProgram.getSyntacticDiagnostics(file).length > 0 ? casts : []
 		);
 		// Only a union narrows, so only its move can retype what another file reads
-		const unions = casts.filter((cast) => cast.union);
 		if (
-			unions.length > 0 &&
-			reachableTypes(
-				rewrittenChecker,
-				file,
-				unions.map((cast) => cast.newStart)
-			) !==
-				reachableTypes(
-					checker,
-					sourceFile,
-					unions.map((cast) => cast.statement.getStart(sourceFile))
-				)
+			casts.some((cast) => cast.union) &&
+			reachableTypes(rewrittenChecker, file) !==
+				reachableTypes(checker, sourceFile)
 		) {
 			for (const cast of casts) if (cast.union) kept.add(cast);
 		}
