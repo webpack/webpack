@@ -5,6 +5,22 @@ const path = require("path");
 /** @import { Configuration, WebpackPluginInstance } from "../../../../" */
 /** @import { CachedSource, Source } from "webpack-sources" */
 
+/**
+ * Counts reads of a source the memory cache keeps across builds, outside the
+ * compilation tap so its closure doesn't keep the compilation.
+ * @param {Source} original the source to count reads of
+ * @returns {() => number} how often it was read so far
+ */
+const countReads = (original) => {
+	const read = original.source.bind(original);
+	let reads = 0;
+	original.source = () => {
+		reads++;
+		return read();
+	};
+	return () => reads;
+};
+
 /** @type {WebpackPluginInstance} */
 const checkSharedSourceCache = {
 	apply(compiler) {
@@ -27,14 +43,10 @@ const checkSharedSourceCache = {
 							compiler.options.devtool === "eval" &&
 							!readCounts.has(source)
 						) {
-							const original = /** @type {CachedSource} */ (source).original();
-							const read = original.source.bind(original);
-							let reads = 0;
-							original.source = () => {
-								reads++;
-								return read();
-							};
-							readCounts.set(source, () => reads);
+							readCounts.set(
+								source,
+								countReads(/** @type {CachedSource} */ (source).original())
+							);
 						}
 					}
 					return source;

@@ -75,22 +75,24 @@ module.exports = (env, { testPath }) =>
 						}
 					});
 					if (mode === "emitted-link" || mode === "nested-link") {
-						// a slow link: a file below it must still wait for it
-						compiler.hooks.emit.tap(PLUGIN_NAME, () => {
-							const fs =
-								/** @type {OutputFileSystem & { slowSymlink?: boolean }} */ (
-									compiler.outputFileSystem
-								);
-							if (fs.slowSymlink) return;
-							const symlink = /** @type {Symlink} */ (fs.symlink);
-							fs.slowSymlink = true;
-							/**
-							 * @param {Parameters<Symlink>} args arguments of fs.symlink
-							 */
-							fs.symlink = (...args) => {
-								setTimeout(() => symlink.apply(fs, args), 50);
-							};
-						});
+						// a slow link: a file below it must still wait for it; a wrapper,
+						// since patching the shared `fs` keeps this compiler alive
+						const outputFileSystem = /** @type {OutputFileSystem} */ (
+							compiler.outputFileSystem
+						);
+						const symlink = /** @type {Symlink} */ (outputFileSystem.symlink);
+						compiler.outputFileSystem = /** @type {OutputFileSystem} */ (
+							Object.create(outputFileSystem, {
+								symlink: {
+									/**
+									 * @param {Parameters<Symlink>} args arguments of fs.symlink
+									 */
+									value: (...args) => {
+										setTimeout(() => symlink.apply(outputFileSystem, args), 50);
+									}
+								}
+							})
+						);
 					}
 					compiler.hooks.thisCompilation.tap(PLUGIN_NAME, (compilation) => {
 						compilation.hooks.processAssets.tap(PLUGIN_NAME, () => {
