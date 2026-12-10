@@ -5431,3 +5431,53 @@ describe("one-pass minify of joined templates", () => {
 		expect(code).toContain("`${x}ab`");
 	});
 });
+
+describe("one-pass minify of a deleted template", () => {
+	it("should drop unread template text on the first pass and keep conversions", () => {
+		const source = fixture("javascript", "one-pass-delete-template-unread");
+		const { code } = minifyOnePass(source, { compress: {}, mangle: true });
+		const again = minifyOnePass(code, { compress: {}, mangle: true }).code;
+
+		expect(code).toBe("`${a}`;");
+		expect(again).toBe(code);
+
+		const hints = [];
+		const a = {
+			[Symbol.toPrimitive](hint) {
+				hints.push(hint);
+				return "";
+			}
+		};
+		vm.runInNewContext(source, { a });
+		expect(hints).toEqual(["string"]);
+		hints.length = 0;
+		vm.runInNewContext(code, { a });
+		expect(hints).toEqual(["string"]);
+	});
+
+	it("should preserve neighboring delete and template behavior", () => {
+		const options = { compress: {}, mangle: true };
+		const minify = (source) => minifyOnePass(source, options).code;
+
+		expect(minify("delete`x${1}`")).toBe("");
+		expect(minify("delete obj.x")).toBe("delete obj.x;");
+		expect(minify("`x${a}`")).toBe("`${a}`;");
+
+		let calls = 0;
+		const source = "delete`x${f()}`";
+		const code = minify(source);
+		expect(code).toBe("`${f()}`;");
+		expect(minify(code)).toBe(code);
+		new Function("f", source)(() => {
+			calls++;
+			return "";
+		});
+		expect(calls).toBe(1);
+		calls = 0;
+		new Function("f", code)(() => {
+			calls++;
+			return "";
+		});
+		expect(calls).toBe(1);
+	});
+});
